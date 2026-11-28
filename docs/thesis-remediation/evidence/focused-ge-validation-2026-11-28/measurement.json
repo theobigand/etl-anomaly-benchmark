@@ -1,0 +1,31 @@
+{
+  "base_head": "333bf499a2efe0298d238fecbdca6861dee22b9c",
+  "command": "python -m mutmut run \"research.ge_validation.*\" in a scratch copy on a case-sensitive volume holding research/, src/etl_benchmark and a narrowed pyproject with process_isolation = forkserver, with only test_ge_validation.py (real Great Expectations 1.24)",
+  "date": "2026-11-28",
+  "environment": {
+    "great_expectations": "1.24.0",
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #147); not the controller campaign, not attested",
+  "modules": {
+    "research/ge_validation.py": {
+      "eligible": 177,
+      "killed": 168,
+      "level": "L2",
+      "raw_score": 94.9,
+      "source_sha256": "c7e9196879938d0acc0903b21a48dd63408f6cd0ec00173bc63ef581c6c2bd23",
+      "status": "PASS_RAW",
+      "survived": 9,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed; no timeout. The survivors are names of the ephemeral GX data source, asset and batch definition and the mode of the context.",
+  "survivors": {
+    "research/ge_validation.py": [
+      "9 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}

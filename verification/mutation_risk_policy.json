@@ -604,6 +604,10 @@
       "level": "L3",
       "reason": "It injects registered faults into a stage of the synthetic pipeline and writes the manifest that holds the ground truth of the injected rows, so a defect changes which rows are faulty, whether the original is kept apart and whether ground truth could leak; it reads no benchmark view, fits no detector, refuses archived evidence paths and no scientific code imports it."
     },
+    "research/ge_validation.py": {
+      "level": "L2",
+      "reason": "It runs a declared Great Expectations contract over a stage of the synthetic pipeline and emits the validation outcomes as structured events and a report, so a defect changes which data quality outcomes are reported, never a scientific result; it reads no benchmark view, fits no detector, learns nothing from the data it checks and no scientific code imports it (ADR-0007)."
+    },
     "research/spark_elt.py": {
       "level": "L2",
       "reason": "It runs the synthetic mart on Spark in local mode and writes the manifest, the failure record and the cross-engine equivalence report of the platform tooling, so a defect changes which engineering artifacts are written or what is called equivalent, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths and no scientific code imports it (ADR-0003)."
