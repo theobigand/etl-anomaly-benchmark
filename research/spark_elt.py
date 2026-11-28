@@ -34,9 +34,14 @@ from pathlib import Path
 from typing import Any
 
 import elt_duckdb
+import obs_events
 import obs_failures
+import obs_logging
+import obs_metrics
 import obs_redaction
+import obs_tracing
 
+LOG = logging.getLogger("etl.spark_elt")
 SQL = (
     "select customer.tier as tier, count(*) as orders, "
     "cast(sum(aggregate(transform(items, i -> i.qty), 0, (a, x) -> a + x)) as bigint) as units, "
@@ -96,6 +101,20 @@ def run_spark(
     factory: Callable[[], Any] = session,
 ) -> dict[str, Any]:
     """Compute the mart on Spark; write it and its manifest under ``out``; return the manifest."""
+    with obs_tracing.span("spark_elt.run"):
+        obs_events.emit(LOG, "stage.started", stage="spark_mart")
+        try:
+            manifest = _run_spark(elt_out, out, factory)
+        except BaseException:
+            obs_metrics.count("etl.spark.runs", outcome="failure")
+            raise
+        obs_events.emit(LOG, "stage.completed", stage="spark_mart", rows=manifest["rows"])
+    obs_metrics.count("etl.spark.runs", outcome="success")
+    obs_metrics.count("etl.rows.processed", manifest["rows"], stage="spark")
+    return manifest
+
+
+def _run_spark(elt_out: Path, out: Path, factory: Callable[[], Any]) -> dict[str, Any]:
     elt_out, out = Path(elt_out), elt_duckdb.check_output_dir(Path(out))
     raw = elt_out / "raw" / "orders.parquet"
     if not raw.is_file():
@@ -254,6 +273,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--elt-out", required=True)
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
+    obs_logging.configure()
+    obs_events.attach()
+    obs_redaction.attach()
+    obs_events.adopt()  # identifiers an orchestrator exported (ETL_CORR_*)
 
     def run() -> int:
         manifest = run_spark(Path(args.elt_out), Path(args.out))
@@ -264,9 +287,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0 if manifest["equivalent"] is not False else 1
 
-    return obs_failures.run_guarded(
-        run, stage="spark_elt", logger=logging.getLogger("etl.spark_elt")
-    )
+    return obs_failures.run_guarded(run, stage="spark_elt", logger=LOG)
 
 
 if __name__ == "__main__":

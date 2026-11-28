@@ -68,6 +68,15 @@ METRICS = {
     "etl.data.freshness": ("histogram", "s", "now minus the newest timestamp of a stage", ()),
     "etl.data.volume_change": ("histogram", "1", "rows over the rows of the previous run", ()),
     "etl.data.schema_drift": ("histogram", "{column}", "missing, extra or retyped columns", ()),
+    "etl.dq.expectations": (
+        "counter",
+        "{expectation}",
+        "data quality expectations checked, by type and outcome",
+        ("expectation", "outcome"),
+    ),
+    "etl.pg.rows": ("counter", "{row}", "rows of the relational load by outcome", ("outcome",)),
+    "etl.pg.integrity": ("counter", "{run}", "integrity experiments by outcome", ("outcome",)),
+    "etl.spark.runs": ("counter", "{run}", "Spark mart runs by outcome", ("outcome",)),
     "etl.dbt.nodes": ("counter", "{node}", "dbt nodes by final status", ("status",)),
     "etl.dbt.node.duration": (
         "histogram",

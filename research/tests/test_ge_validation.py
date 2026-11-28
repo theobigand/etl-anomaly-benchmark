@@ -167,3 +167,50 @@ def test_a_validation_of_an_empty_checked_count_is_not_reported_as_one_row(tmp_p
     out = _stage(tmp_path)
     report = gv.validate_stage(out)
     assert report["rows"] == N and {o["checked"] for o in report["expectations"][:4]} == {N}
+
+
+def test_each_expectation_is_counted_by_type_and_outcome_and_the_run_has_a_span(
+    tmp_path, monkeypatch
+):
+    counts, spans = [], []
+    monkeypatch.setattr(
+        gv.obs_metrics, "count", lambda name, value=1, **a: counts.append((name, value, a))
+    )
+
+    import contextlib
+
+    @contextlib.contextmanager
+    def span(name, **attributes):
+        spans.append((name, attributes))
+        yield None
+
+    monkeypatch.setattr(gv.obs_tracing, "span", span)
+    gv.validate_stage(_stage(tmp_path, order_ids=[0, 0, *range(2, N)]), fail=False)
+    assert spans == [("ge_validation.validate", {"stage": "raw"})]
+    assert counts == [
+        (
+            "etl.dq.expectations",
+            1,
+            {"expectation": "ExpectColumnValuesToNotBeNull", "outcome": "passed"},
+        ),
+        (
+            "etl.dq.expectations",
+            1,
+            {"expectation": "ExpectColumnValuesToBeUnique", "outcome": "failed"},
+        ),
+        (
+            "etl.dq.expectations",
+            1,
+            {"expectation": "ExpectColumnValuesToBeInSet", "outcome": "passed"},
+        ),
+        (
+            "etl.dq.expectations",
+            1,
+            {"expectation": "ExpectColumnValuesToBeBetween", "outcome": "passed"},
+        ),
+        (
+            "etl.dq.expectations",
+            1,
+            {"expectation": "ExpectColumnValuesToNotBeNull", "outcome": "passed"},
+        ),
+    ]

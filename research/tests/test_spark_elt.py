@@ -99,6 +99,17 @@ class Spark:
 
 
 @pytest.fixture
+def logging_setup(monkeypatch):
+    """The command line configures the process's logging; record that and keep tests isolated."""
+    calls = []
+    monkeypatch.setattr(se.obs_logging, "configure", lambda *a, **k: calls.append("configure"))
+    monkeypatch.setattr(se.obs_events, "attach", lambda: calls.append("events"))
+    monkeypatch.setattr(se.obs_redaction, "attach", lambda: calls.append("redaction"))
+    monkeypatch.setattr(se.obs_events, "adopt", lambda: calls.append("adopt"))
+    return calls
+
+
+@pytest.fixture
 def elt_out(tmp_path):
     out = tmp_path / "elt"
     (out / "raw").mkdir(parents=True)
@@ -294,7 +305,7 @@ def test_without_pyspark_the_failure_is_a_permanent_infrastructure_one(monkeypat
 
 
 def test_the_command_line_exit_code_follows_the_equivalence_and_the_failure_class(
-    monkeypatch, capsys, tmp_path
+    monkeypatch, capsys, tmp_path, logging_setup
 ):
     result = {"result": [{"tier": "a"}], "equivalent": True, "rows": 1}
     monkeypatch.setattr(se, "run_spark", lambda elt, out: dict(result))
@@ -399,3 +410,65 @@ def test_the_session_is_a_local_one_partition_session_without_a_web_interface(mo
     calls.clear()
     se.session("local[2]")
     assert calls[0] == ("master", "local[2]")
+
+
+def test_a_run_is_a_span_with_one_success_count_and_its_rows(elt_out, tmp_path, monkeypatch):
+    import contextlib
+
+    counts, spans = [], []
+    monkeypatch.setattr(
+        se.obs_metrics, "count", lambda name, value=1, **a: counts.append((name, value, a))
+    )
+
+    @contextlib.contextmanager
+    def span(name, **attributes):
+        spans.append(name)
+        yield None
+
+    monkeypatch.setattr(se.obs_tracing, "span", span)
+    se.run_spark(elt_out, tmp_path / "spark", lambda: Spark())
+    assert spans == ["spark_elt.run"]
+    assert counts == [
+        ("etl.spark.runs", 1, {"outcome": "success"}),
+        ("etl.rows.processed", 3, {"stage": "spark"}),
+    ]
+
+
+def test_a_failed_run_is_counted_once_as_a_failure_and_never_as_a_success(
+    elt_out, tmp_path, monkeypatch
+):
+    counts = []
+    monkeypatch.setattr(
+        se.obs_metrics, "count", lambda name, value=1, **a: counts.append((name, value, a))
+    )
+    with pytest.raises(se.SparkError):
+        se.run_spark(elt_out, tmp_path / "s", lambda: Spark(fail=RuntimeError("boom")))
+    assert counts == [("etl.spark.runs", 1, {"outcome": "failure"})]
+
+
+def test_the_command_line_configures_logging_and_adopts_the_identifiers(
+    monkeypatch, tmp_path, logging_setup
+):
+    monkeypatch.setattr(se, "run_spark", lambda elt, out: {"result": [], "equivalent": None})
+    assert se.main(["--elt-out", str(tmp_path), "--out", str(tmp_path / "o")]) == 0
+    assert logging_setup == ["configure", "events", "redaction", "adopt"]
+
+
+def test_a_run_emits_a_started_and_a_completed_event_with_the_rows(elt_out, tmp_path, caplog):
+    caplog.set_level("INFO", logger="etl.spark_elt")
+    se.run_spark(elt_out, tmp_path / "spark", lambda: Spark())
+    records = [r for r in caplog.records if r.name == "etl.spark_elt"]
+    assert [(r.getMessage(), r.stage) for r in records] == [
+        ("stage.started", "spark_mart"),
+        ("stage.completed", "spark_mart"),
+    ]
+    assert records[1].rows == 3
+
+
+def test_a_failed_run_emits_a_started_event_and_no_completed_event(elt_out, tmp_path, caplog):
+    caplog.set_level("INFO", logger="etl.spark_elt")
+    with pytest.raises(se.SparkError):
+        se.run_spark(elt_out, tmp_path / "s", lambda: Spark(fail=RuntimeError("boom")))
+    assert [r.getMessage() for r in caplog.records if r.name == "etl.spark_elt"] == [
+        "stage.started"
+    ]
