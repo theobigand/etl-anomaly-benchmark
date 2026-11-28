@@ -616,6 +616,10 @@
       "level": "L2",
       "reason": "It runs the synthetic mart on Spark in local mode and writes the manifest, the failure record and the cross-engine equivalence report of the platform tooling, so a defect changes which engineering artifacts are written or what is called equivalent, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths and no scientific code imports it (ADR-0003)."
     },
+    "research/data_observability.py": {
+      "level": "L2",
+      "reason": "It computes the data observability measurements of a pipeline stage (rows, missing values, duplicate keys, freshness, volume change, schema drift) and records them as bounded operational metrics, so a defect changes which operational numbers are reported, never a scientific result; it reads no benchmark view, fits no detector, never uses an identifier or a row value as a label and no scientific code imports it."
+    },
     "research/dbt_runner.py": {
       "level": "L2",
       "reason": "It runs the dbt project over the synthetic DuckDB ELT output through a separate dbt executable and writes the provenance record of the platform tooling, so a defect changes which engineering artifacts are written or recorded, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths, and no scientific code imports it (ADR-0005)."
