@@ -28,6 +28,7 @@ if args[0] == "build":
     if mode == "no_results":
         sys.exit(0)
     status = "fail" if mode in ("fail_node", "fail_two") else "pass"
+    skipped = mode == "fail_node"
     results = [
         {{"unique_id": "model.orders.a", "status": "success" if mode != "fail_two" else "error",
           "execution_time": 0.25}},
@@ -238,3 +239,17 @@ def test_a_timeout_is_a_transient_infrastructure_failure(monkeypatch):
     monkeypatch.setattr(dr.subprocess, "run", slow)
     with pytest.raises(dr.DbtTimeout):
         dr._invoke("dbt", ["build"], {})
+
+
+def test_a_skipped_node_did_not_fail_and_keeps_a_test_failure_a_data_quality_failure(
+    fake, monkeypatch
+):
+    import obs_failures
+
+    path, out = fake
+    monkeypatch.setenv("FAKE_MODE", "fail_node")  # a test fails and a downstream model is skipped
+    with pytest.raises(dr.DbtDataTestFailure) as error:
+        dr.run_dbt(out, str(path))
+    assert str(error.value).endswith(": test.orders.b")  # the skipped model is not listed
+    assert obs_failures.classify(error.value) == ("data_quality", False)
+    assert "skipped" not in dr.FAILED_STATUSES

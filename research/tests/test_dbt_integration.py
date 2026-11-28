@@ -96,3 +96,16 @@ def test_the_tracked_pipeline_runs_the_real_elt_and_dbt_and_links_them(tmp_path)
     assert row["artifact_digests"]["dbt_run"] == ml.sha256_file(
         tmp_path / "out" / "dbt" / "dbt_run.json"
     )
+
+
+@pytest.mark.parametrize("mechanism", ["duplicate_rows", "univariate_outlier"])
+def test_the_real_dbt_tests_notice_a_fault_injected_into_the_raw_stage(tmp_path, mechanism):
+    import pipeline_faults as pf
+
+    out = tmp_path / "elt"
+    elt.run_elt(out, seed=1, rows=300)
+    summary = pf.run_faulted(out, tmp_path / "faulty", mechanism, 5, 7, dbt=os.environ["DBT_BIN"])
+    assert summary["observed"]["noticed"] is True
+    assert summary["observed"]["failure_class"] == "data_quality"
+    clean = dr.run_dbt(out, os.environ["DBT_BIN"])  # the original is untouched and still passes
+    assert set(clean["nodes"].values()) <= {"success", "pass"}
