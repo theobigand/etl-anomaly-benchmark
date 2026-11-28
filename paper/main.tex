@@ -823,6 +823,22 @@ measured outcomes are in Appendix~\ref{app:outcomes}. The chronological split an
 the window-based drift monitor have a separate protocol: their alert and delay
 measures are not pooled with the row-level metrics of the stratified benchmark.
 
+Around the benchmark I also built an engineering layer that produces no number of this
+paper: a DuckDB extract-load-transform over Parquet, a dbt project, an Airflow workflow,
+MLflow run tracking and structured logging, with traces, logs and metrics read back from
+OpenTelemetry-fed Tempo, Loki and Prometheus services and dashboards in Grafana. It was
+exercised only on seeded synthetic tables, on a single development machine, including a
+task that fails once and recovers, a permanent failure, and a stopped collector; none of it
+reads the benchmark tables or fits a detector, and it lives outside the fingerprinted
+scientific code. Its checks show that the layer works as built, not that any detector
+performs well. The same synthetic runners now also exercise five detection units (row,
+time window, event sequence, relationship, nested path), with a detector-applicability matrix
+and three deterministic constraint baselines. These units and the matrix are proposals that
+still await approval, and the experiments that would use them stay frozen. A separate
+inventory of earlier studies finds that detector outcomes were already produced on $57$ of
+the $235$ acquired provenance groups (sources that share an origin); I treat them as outcome-exposed when planning a confirmatory
+study, and this changes no result reported here.
+
 \section{Results}
 \label{sec:experiments}
 The results follow the four research questions. Tables report means over five seeds on the held-out
