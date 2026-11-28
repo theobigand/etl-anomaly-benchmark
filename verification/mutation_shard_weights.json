@@ -28,6 +28,7 @@
   "research/dataset_registry.py": 417,
   "research/deep_support.py": 14,
   "research/deep_typed.py": 442,
+  "research/data_observability.py": 125,
   "research/dbt_runner.py": 282,
   "research/detector_applicability.py": 337,
   "research/elt_duckdb.py": 352,

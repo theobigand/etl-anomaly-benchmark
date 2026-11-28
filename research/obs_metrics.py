@@ -52,6 +52,22 @@ METRICS = {
     ),
     "etl.stage.duration": ("histogram", "s", "wall time of a stage that completed", ("stage",)),
     "etl.rows.processed": ("counter", "{row}", "rows a stage processed", ("stage",)),
+    "etl.data.rows": ("histogram", "{row}", "rows of a stage", ()),
+    "etl.data.null_rate": (
+        "histogram",
+        "1",
+        "missing values over rows, per declared column",
+        ("column",),
+    ),
+    "etl.data.duplicate_key_rate": (
+        "histogram",
+        "1",
+        "rows repeating an earlier key over rows",
+        (),
+    ),
+    "etl.data.freshness": ("histogram", "s", "now minus the newest timestamp of a stage", ()),
+    "etl.data.volume_change": ("histogram", "1", "rows over the rows of the previous run", ()),
+    "etl.data.schema_drift": ("histogram", "{column}", "missing, extra or retyped columns", ()),
     "etl.dbt.nodes": ("counter", "{node}", "dbt nodes by final status", ("status",)),
     "etl.dbt.node.duration": (
         "histogram",
