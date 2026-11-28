@@ -26,6 +26,12 @@ def test_dbt_build_passes_every_model_and_test(built):
     assert sum(name.startswith("test.") for name in record["nodes"]) == 8
 
 
+def test_every_node_carries_the_execution_time_dbt_reported(built):
+    _, record = built
+    assert set(record["timings"]) == set(record["nodes"])
+    assert all(seconds >= 0 for seconds in record["timings"].values())
+
+
 def test_the_record_links_the_dbt_invocation_to_the_elt_run(built):
     out, record = built
     elt_manifest = json.loads((out / "manifest.json").read_text())

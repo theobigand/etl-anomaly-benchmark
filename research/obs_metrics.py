@@ -53,6 +53,12 @@ METRICS = {
     "etl.stage.duration": ("histogram", "s", "wall time of a stage that completed", ("stage",)),
     "etl.rows.processed": ("counter", "{row}", "rows a stage processed", ("stage",)),
     "etl.dbt.nodes": ("counter", "{node}", "dbt nodes by final status", ("status",)),
+    "etl.dbt.node.duration": (
+        "histogram",
+        "s",
+        "execution time of a dbt node, from run_results.json",
+        ("resource_type", "status"),
+    ),
 }
 _instruments: dict[str, Any] = {}
 _warned: set[str] = set()

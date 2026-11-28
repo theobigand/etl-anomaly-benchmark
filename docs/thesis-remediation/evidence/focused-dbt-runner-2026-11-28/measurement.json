@@ -10,17 +10,17 @@
   "kind": "local focused development measurement of one new engineering module (issue #146); not the controller campaign, not attested",
   "modules": {
     "research/dbt_runner.py": {
-      "eligible": 268,
-      "killed": 268,
+      "eligible": 282,
+      "killed": 282,
       "level": "L2",
       "raw_score": 100.0,
-      "source_sha256": "3f958899a029b8013b7aafb978046923200703d2901f1a2473b49e210f3ac0d7",
+      "source_sha256": "b0021e97e4b87000f95e74890888d274733277899bbb09fbf254e7800620bf27",
       "status": "PASS_RAW",
       "survived": 0,
       "threshold": 90
     }
   },
-  "note": "No timeout and no survivor. The real dbt build is covered by test_dbt_integration.py, which runs in the platform job and is not part of the mutation selection. Re-measured on 2026-11-28 after the failure classes were added (taxonomy of obs_failures). Re-measured after skipped nodes stopped counting as failed nodes.",
+  "note": "No timeout and no survivor. The real dbt build is covered by test_dbt_integration.py, which runs in the platform job and is not part of the mutation selection. Re-measured on 2026-11-28 after the failure classes were added (taxonomy of obs_failures). Re-measured after the node execution times of run_results.json were added to the record.",
   "survivors": {
     "research/dbt_runner.py": []
   },
