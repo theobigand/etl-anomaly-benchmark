@@ -12,83 +12,83 @@
   {
    "backend": "duckdb",
    "exit_code": 0,
-   "peak_rss_bytes": 148291584,
+   "peak_rss_bytes": 148520960,
    "repeat": 1,
    "rows": 1000,
    "telemetry": "off",
-   "wall_s": 0.2706
+   "wall_s": 0.2816
   },
   {
    "backend": "duckdb",
    "exit_code": 0,
-   "peak_rss_bytes": 148455424,
+   "peak_rss_bytes": 148488192,
    "repeat": 2,
    "rows": 1000,
    "telemetry": "off",
-   "wall_s": 0.2704
+   "wall_s": 0.2825
   },
   {
    "backend": "duckdb",
    "exit_code": 0,
-   "peak_rss_bytes": 148291584,
+   "peak_rss_bytes": 148439040,
    "repeat": 3,
    "rows": 1000,
    "telemetry": "off",
-   "wall_s": 0.269
+   "wall_s": 0.2797
   },
   {
    "backend": "duckdb",
    "exit_code": 0,
-   "peak_rss_bytes": 160841728,
+   "peak_rss_bytes": 160432128,
    "repeat": 1,
    "rows": 10000,
    "telemetry": "off",
-   "wall_s": 0.2978
+   "wall_s": 0.306
   },
   {
    "backend": "duckdb",
    "exit_code": 0,
-   "peak_rss_bytes": 160481280,
+   "peak_rss_bytes": 161103872,
    "repeat": 2,
    "rows": 10000,
    "telemetry": "off",
-   "wall_s": 0.2928
+   "wall_s": 0.3109
   },
   {
    "backend": "duckdb",
    "exit_code": 0,
-   "peak_rss_bytes": 160579584,
+   "peak_rss_bytes": 160923648,
    "repeat": 3,
    "rows": 10000,
    "telemetry": "off",
-   "wall_s": 0.2968
+   "wall_s": 0.3038
   },
   {
    "backend": "duckdb",
    "exit_code": 0,
-   "peak_rss_bytes": 224854016,
+   "peak_rss_bytes": 226050048,
    "repeat": 1,
    "rows": 100000,
    "telemetry": "off",
-   "wall_s": 0.553
+   "wall_s": 0.567
   },
   {
    "backend": "duckdb",
    "exit_code": 0,
-   "peak_rss_bytes": 225787904,
+   "peak_rss_bytes": 224657408,
    "repeat": 2,
    "rows": 100000,
    "telemetry": "off",
-   "wall_s": 0.5495
+   "wall_s": 0.5726
   },
   {
    "backend": "duckdb",
    "exit_code": 0,
-   "peak_rss_bytes": 224509952,
+   "peak_rss_bytes": 222625792,
    "repeat": 3,
    "rows": 100000,
    "telemetry": "off",
-   "wall_s": 0.5564
+   "wall_s": 0.5691
   },
   {
    "backend": "spark",
@@ -97,7 +97,7 @@
    "repeat": 1,
    "rows": 1000,
    "telemetry": "off",
-   "wall_s": 5.8841
+   "wall_s": 5.0752
   },
   {
    "backend": "spark",
@@ -106,7 +106,7 @@
    "repeat": 2,
    "rows": 1000,
    "telemetry": "off",
-   "wall_s": 4.3369
+   "wall_s": 4.9345
   },
   {
    "backend": "spark",
@@ -115,7 +115,7 @@
    "repeat": 3,
    "rows": 1000,
    "telemetry": "off",
-   "wall_s": 4.31
+   "wall_s": 4.9484
   },
   {
    "backend": "spark",
@@ -124,7 +124,7 @@
    "repeat": 1,
    "rows": 10000,
    "telemetry": "off",
-   "wall_s": 4.3159
+   "wall_s": 4.9486
   },
   {
    "backend": "spark",
@@ -133,7 +133,7 @@
    "repeat": 2,
    "rows": 10000,
    "telemetry": "off",
-   "wall_s": 4.2913
+   "wall_s": 4.9664
   },
   {
    "backend": "spark",
@@ -142,22 +142,13 @@
    "repeat": 3,
    "rows": 10000,
    "telemetry": "off",
-   "wall_s": 4.3402
+   "wall_s": 4.9427
   },
   {
    "backend": "spark",
    "exit_code": 0,
    "peak_rss_bytes": null,
    "repeat": 1,
-   "rows": 100000,
-   "telemetry": "off",
-   "wall_s": 5.0369
-  },
-  {
-   "backend": "spark",
-   "exit_code": 0,
-   "peak_rss_bytes": null,
-   "repeat": 2,
    "rows": 100000,
    "telemetry": "off",
    "wall_s": 4.9675
@@ -166,18 +157,27 @@
    "backend": "spark",
    "exit_code": 0,
    "peak_rss_bytes": null,
+   "repeat": 2,
+   "rows": 100000,
+   "telemetry": "off",
+   "wall_s": 4.974
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
    "repeat": 3,
    "rows": 100000,
    "telemetry": "off",
-   "wall_s": 4.8807
+   "wall_s": 4.9947
   }
  ],
  "summary": [
   {
    "backend": "duckdb",
    "failed": 0,
-   "median_peak_rss_bytes": 148291584,
-   "median_wall_s": 0.2704,
+   "median_peak_rss_bytes": 148488192,
+   "median_wall_s": 0.2816,
    "rows": 1000,
    "runs": 3,
    "telemetry": "off"
@@ -185,8 +185,8 @@
   {
    "backend": "duckdb",
    "failed": 0,
-   "median_peak_rss_bytes": 160579584,
-   "median_wall_s": 0.2968,
+   "median_peak_rss_bytes": 160923648,
+   "median_wall_s": 0.306,
    "rows": 10000,
    "runs": 3,
    "telemetry": "off"
@@ -194,8 +194,8 @@
   {
    "backend": "duckdb",
    "failed": 0,
-   "median_peak_rss_bytes": 224854016,
-   "median_wall_s": 0.553,
+   "median_peak_rss_bytes": 224657408,
+   "median_wall_s": 0.5691,
    "rows": 100000,
    "runs": 3,
    "telemetry": "off"
@@ -204,7 +204,7 @@
    "backend": "spark",
    "failed": 0,
    "median_peak_rss_bytes": null,
-   "median_wall_s": 4.3369,
+   "median_wall_s": 4.9484,
    "rows": 1000,
    "runs": 3,
    "telemetry": "off"
@@ -213,7 +213,7 @@
    "backend": "spark",
    "failed": 0,
    "median_peak_rss_bytes": null,
-   "median_wall_s": 4.3159,
+   "median_wall_s": 4.9486,
    "rows": 10000,
    "runs": 3,
    "telemetry": "off"
@@ -222,7 +222,7 @@
    "backend": "spark",
    "failed": 0,
    "median_peak_rss_bytes": null,
-   "median_wall_s": 4.9675,
+   "median_wall_s": 4.974,
    "rows": 100000,
    "runs": 3,
    "telemetry": "off"

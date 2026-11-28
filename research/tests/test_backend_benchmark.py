@@ -291,25 +291,33 @@ def test_the_command_line_adds_the_spark_runs_only_when_asked(tmp_path, monkeypa
     assert {r["backend"] for r in json.loads(out.read_text())["runs"]} == {"duckdb", "spark"}
 
 
-def test_the_wall_time_is_the_difference_of_two_readings_rounded_to_four_decimals(monkeypatch):
-    readings = iter([1.0, 3.123456])
-    monkeypatch.setattr(bb.time, "perf_counter", lambda: next(readings))
-    assert bb.measure((PY, "-c", "pass"))["wall_s"] == 2.1235
+def test_the_wall_time_covers_the_command_and_is_rounded_to_four_decimals():
+    result = bb.measure((PY, "-c", "import time; time.sleep(0.3)"))
+    assert 0.3 <= result["wall_s"] < 5 and result["wall_s"] == round(result["wall_s"], 4)
 
 
-def test_the_child_output_is_discarded_and_its_exact_command_and_environment_are_used(monkeypatch):
+def test_a_large_parent_does_not_inflate_the_figure_of_a_small_command():
+    parent = bytearray(400_000_000)  # the measuring process is big while the command is small
+    parent[::4096] = b"x" * len(parent[::4096])  # touch the pages so they are resident
+    small = bb.measure((PY, "-c", "pass"))["peak_rss_bytes"]
+    assert small < 200_000_000
+
+
+def test_the_command_and_the_environment_reach_the_child_through_the_launcher(monkeypatch):
     seen = {}
-    real = bb.subprocess.Popen
+    real = bb.subprocess.run
 
-    def popen(command, **kwargs):
-        seen.update(command=command, **kwargs)
+    def run(command, **kwargs):
+        seen["command"] = command
         return real(command, **kwargs)
 
-    monkeypatch.setattr(bb.subprocess, "Popen", popen)
+    monkeypatch.setattr(bb.subprocess, "run", run)
     bb.measure((PY, "-c", "pass"), {"BENCH_X": "1"})
-    assert seen["command"] == [PY, "-c", "pass"]
-    assert seen["stdout"] is bb.subprocess.DEVNULL and seen["stderr"] is bb.subprocess.DEVNULL
-    assert seen["env"]["BENCH_X"] == "1" and "PATH" in seen["env"]
+    assert seen["command"][:3] == [PY, "-c", bb.LAUNCHER]
+    assert json.loads(seen["command"][3]) == [PY, "-c", "pass"]
+    assert json.loads(seen["command"][4])["BENCH_X"] == "1" and "PATH" in json.loads(
+        seen["command"][4]
+    )
 
 
 def _capture_specs(monkeypatch, argv, tmp_path):

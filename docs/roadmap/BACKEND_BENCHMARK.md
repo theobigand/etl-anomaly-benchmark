@@ -1,8 +1,9 @@
 # Backend performance and resource measurement (#151)
 
 `research/backend_benchmark.py` measures the wall time and the peak resident memory of the synthetic ELT on its two
-backends, each run in a fresh child process (`wait4` gives the memory of that one child, so a big run cannot inflate the
-next), and records the hardware, the configuration and the telemetry state of every run. Synthetic data only; it says
+backends, each run in a fresh child process of a small launcher (`wait4` gives the memory of that one child; on Linux a child
+inherits the peak memory of a big parent, so the launcher keeps the figure to the command alone, checked with a 300 MB parent
+that left a trivial command at 14 MB), and records the hardware, the configuration and the telemetry state of every run. Synthetic data only; it says
 nothing about detection performance.
 
 ```
@@ -27,11 +28,11 @@ The raw record is `docs/thesis-remediation/evidence/backend-benchmark-2026-11-28
 
 | Backend | Rows | Telemetry | Runs | Failed | Wall (s) | Peak memory |
 |---|---:|---|---:|---:|---:|---|
-| duckdb | 1,000 | off | 3 | 0 | 0.27 | 148 MB |
-| duckdb | 10,000 | off | 3 | 0 | 0.30 | 161 MB |
-| duckdb | 100,000 | off | 3 | 0 | 0.55 | 225 MB |
-| spark | 1,000 | off | 3 | 0 | 4.34 | not measured (container client) |
-| spark | 10,000 | off | 3 | 0 | 4.32 | not measured (container client) |
+| duckdb | 1,000 | off | 3 | 0 | 0.28 | 148 MB |
+| duckdb | 10,000 | off | 3 | 0 | 0.31 | 161 MB |
+| duckdb | 100,000 | off | 3 | 0 | 0.57 | 225 MB |
+| spark | 1,000 | off | 3 | 0 | 4.95 | not measured (container client) |
+| spark | 10,000 | off | 3 | 0 | 4.95 | not measured (container client) |
 | spark | 100,000 | off | 3 | 0 | 4.97 | not measured (container client) |
 
 ## How to read it
@@ -39,7 +40,7 @@ The raw record is `docs/thesis-remediation/evidence/backend-benchmark-2026-11-28
 * The DuckDB figure includes writing the synthetic Parquet stages and the manifest, so it measures the whole ELT run.
 * The Spark figure is the container run of the mart only (reading the raw Parquet, the SQL, writing the Parquet and the
   comparison with the DuckDB mart); the data is prepared beforehand. It is dominated by the start of the JVM and Spark
-  (about four seconds at every size here), so the three sizes do not separate the backends.
+  (about five seconds at every size here), so the three sizes do not separate the backends.
 * Spark's peak memory is not reported: the child process of the measurement is the container client, not the JVM, and
   no figure is better than a wrong one.
 * The sizes are small synthetic tables on one development machine with three repeats. This is **not** a claim about

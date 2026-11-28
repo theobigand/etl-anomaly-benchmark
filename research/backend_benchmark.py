@@ -24,7 +24,6 @@ import platform
 import statistics
 import subprocess
 import sys
-import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -54,24 +53,41 @@ def _to_bytes(ru_maxrss: int) -> int:
     return ru_maxrss if sys.platform == "darwin" else ru_maxrss * 1024
 
 
+#: Runs the command as a child of its own and reports that child's rusage. On Linux the child of a
+#: big parent inherits the parent's peak resident memory, so the measuring process is a small
+#: launcher and the command is its child: the figure then belongs to the command alone.
+LAUNCHER = """
+import json, os, subprocess, sys, time
+command, env = json.loads(sys.argv[1]), json.loads(sys.argv[2])
+started = time.perf_counter()
+process = subprocess.Popen(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+_, status, usage = os.wait4(process.pid, 0)
+print(json.dumps({"wall": time.perf_counter() - started, "maxrss": usage.ru_maxrss,
+                  "exit": os.waitstatus_to_exitcode(status)}))
+"""
+
+
 def measure(
     command: tuple[str, ...], env: dict[str, str] | None = None, container: bool = False
 ) -> dict[str, Any]:
     """Run ``command`` once in a child process: wall seconds, peak resident bytes, exit code."""
-    started = time.perf_counter()
-    process = subprocess.Popen(
-        list(command),
-        env={**os.environ, **(env or {})},
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+    launcher = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            LAUNCHER,
+            json.dumps(list(command)),
+            json.dumps({**os.environ, **(env or {})}),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
     )
-    _, status, usage = os.wait4(process.pid, 0)
-    wall = time.perf_counter() - started
-    process.returncode = os.waitstatus_to_exitcode(status)
+    reading = json.loads(launcher.stdout)
     return {
-        "wall_s": round(wall, 4),
-        "peak_rss_bytes": None if container else _to_bytes(usage.ru_maxrss),
-        "exit_code": process.returncode,
+        "wall_s": round(reading["wall"], 4),
+        "peak_rss_bytes": None if container else _to_bytes(reading["maxrss"]),
+        "exit_code": reading["exit"],
     }
 
 
