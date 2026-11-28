@@ -1,0 +1,30 @@
+{
+  "base_head": "f856b42405a8cbb8702cf67ce059e8d28cf81475",
+  "command": "python -m mutmut run \"research.pipeline_faults.*\" in a scratch copy on a case-sensitive volume holding research/, src/etl_benchmark, platform/ and a narrowed pyproject with process_isolation = forkserver, with only test_pipeline_faults.py",
+  "date": "2026-11-28",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #149); not the controller campaign, not attested",
+  "modules": {
+    "research/pipeline_faults.py": {
+      "eligible": 278,
+      "killed": 268,
+      "level": "L3",
+      "raw_score": 96.4,
+      "source_sha256": "2d2e85cdff68973852e47882d40baa650fc08e7ef7a2d75c51fc5325eed82cfa",
+      "status": "PASS_RAW",
+      "survived": 10,
+      "threshold": 95
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed; no timeout. The survivors are keyword variants of the pyarrow conversion that give the same table for the fixture and string-splitting variants of a message parse. The real dbt tests notice both mechanisms in test_dbt_integration.py (platform job).",
+  "survivors": {
+    "research/pipeline_faults.py": [
+      "10 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}
