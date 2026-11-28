@@ -1,0 +1,266 @@
+{
+ "description": "Failures by class, retries and recovery of the pipeline stages, with the failure log lines and their traces.",
+ "editable": false,
+ "links": [],
+ "panels": [
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 0,
+    "y": 0
+   },
+   "id": 1,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum(etl_pipeline_runs_total{outcome=\"failure\"})",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Failed runs",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 6,
+    "y": 0
+   },
+   "id": 2,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum(etl_stage_retries_total)",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Stage retries",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 12,
+    "y": 0
+   },
+   "id": 3,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum(etl_stage_failures_total)",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Failed stage attempts",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 18,
+    "y": 0
+   },
+   "id": 4,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "min(up)",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Stack up (Prometheus scrapes)",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 4
+   },
+   "id": 5,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum by (failure_class) (etl_pipeline_runs_total{outcome=\"failure\"})",
+     "instant": false,
+     "legendFormat": "{{failure_class}}",
+     "refId": "A"
+    }
+   ],
+   "title": "Failed runs by class",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 4
+   },
+   "id": 6,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum by (stage, failure_class) (etl_stage_failures_total)",
+     "instant": false,
+     "legendFormat": "failed {{stage}} {{failure_class}}",
+     "refId": "A"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum by (stage) (etl_stage_retries_total)",
+     "instant": false,
+     "legendFormat": "retried {{stage}}",
+     "refId": "B"
+    }
+   ],
+   "title": "Failed attempts and retries by stage",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 12
+   },
+   "id": 7,
+   "options": {
+    "enableLogDetails": true,
+    "showTime": true,
+    "sortOrder": "Descending",
+    "wrapLogMessage": true
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "expr": "{job=\"etl-pipeline\", event=~\"run.failed|stage.failed|stage.retrying\"}",
+     "refId": "A"
+    }
+   ],
+   "title": "Failures (open the trace from the log line)",
+   "type": "logs"
+  }
+ ],
+ "refresh": "10s",
+ "schemaVersion": 39,
+ "tags": [
+  "etl-platform",
+  "operational"
+ ],
+ "templating": {
+  "list": []
+ },
+ "time": {
+  "from": "now-3h",
+  "to": "now"
+ },
+ "title": "Pipeline Reliability",
+ "uid": "pipeline-reliability",
+ "version": 1
+}

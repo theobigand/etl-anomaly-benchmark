@@ -18,11 +18,14 @@ printed, not hidden. Standard library only. Synthetic data only.
 
 from __future__ import annotations
 
+import base64
+import http.server
 import json
 import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -39,6 +42,9 @@ TEMPO = f"http://127.0.0.1:{os.environ.get('TEMPO_PORT', '53200')}"
 LOKI = f"http://127.0.0.1:{os.environ.get('LOKI_PORT', '53100')}"
 MLFLOW = f"http://127.0.0.1:{os.environ.get('MLFLOW_PORT', '55000')}"
 PROMETHEUS = f"http://127.0.0.1:{os.environ.get('PROMETHEUS_PORT', '59090')}"
+GRAFANA = f"http://127.0.0.1:{os.environ.get('GRAFANA_PORT', '53000')}"
+SINK_PORT = 59999  # the webhook of platform/config/grafana/provisioning/alerting/alerting.yaml
+ALERTS: list[dict] = []
 UNREACHABLE = {"POSTGRES_PASSWORD": "unused", "GRAFANA_ADMIN_PASSWORD": "unused"}
 
 
@@ -132,6 +138,128 @@ def prometheus(query: str) -> float | None:
     found = get(f"{PROMETHEUS}/api/v1/query?" + urllib.parse.urlencode({"query": query}))
     result = (found or {}).get("data", {}).get("result", [])
     return sum(float(item["value"][1]) for item in result) if result else None
+
+
+class Sink(http.server.BaseHTTPRequestHandler):
+    """The action of the alert rules: records what Grafana posts to the operations webhook."""
+
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        ALERTS.append(json.loads(body))
+        self.send_response(200)
+        self.end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+def grafana(path: str, body: dict | None = None) -> dict | list | None:
+    """A Grafana API call as the admin of this run; None when it fails."""
+    login = base64.b64encode(f"admin:{os.environ['GRAFANA_ADMIN_PASSWORD']}".encode()).decode()
+    headers = {"Authorization": f"Basic {login}", "Content-Type": "application/json"}
+    data = json.dumps(body).encode() if body is not None else None
+    request = urllib.request.Request(GRAFANA + path, data=data, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            return json.load(response)
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+
+
+def rule_state(title: str) -> str | None:
+    found = grafana("/api/prometheus/grafana/api/v1/rules") or {}
+    for group in found.get("data", {}).get("groups", []):
+        for rule in group["rules"]:
+            if rule["name"] == title:
+                return rule["state"]
+    return None
+
+
+def grafana_provisioning() -> None:
+    sources = {s["uid"]: s["type"] for s in grafana("/api/datasources") or []}
+    check(
+        sources == {"prometheus": "prometheus", "loki": "loki", "tempo": "tempo"},
+        "Grafana provisioned the Prometheus, Loki and Tempo data sources from files",
+    )
+    for uid in sources:
+        health = grafana(f"/api/datasources/uid/{uid}/health")
+        check(
+            health is not None and health.get("status") == "OK", f"the {uid} data source is healthy"
+        )
+    found = {d["uid"] for d in grafana("/api/search?type=dash-db") or []}
+    check(
+        {"pipeline-overview", "pipeline-reliability", "data-observability"} <= found,
+        "Grafana provisioned the three dashboards from files",
+    )
+    check(
+        rule_state("Pipeline run failed") in ("inactive", "normal"),
+        "the failure alert rule is provisioned and quiet before any failure",
+    )
+
+
+def dashboard_queries() -> None:
+    """Run the real queries of the dashboards through Grafana's data source proxy."""
+    for uid in ("pipeline-overview", "pipeline-reliability", "data-observability"):
+        panels = grafana(f"/api/dashboards/uid/{uid}")["dashboard"]["panels"]
+        stats = [p for p in panels if p["type"] == "stat"]
+        for panel in stats:
+            query = {
+                "refId": "A",
+                "datasource": panel["datasource"],
+                "expr": panel["targets"][0]["expr"],
+                "instant": True,
+            }
+            result = grafana("/api/ds/query", {"queries": [query], "from": "now-1h", "to": "now"})
+            frame = ((result or {}).get("results", {}).get("A", {}) or {}).get("frames")
+            check(
+                bool(frame),
+                f"{uid}: the query of '{panel['title']}' returns a frame from the live backend",
+            )
+    prometheus_query = {
+        "refId": "A",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "expr": "sum(etl_pipeline_runs_total)",
+        "instant": True,
+    }
+    runs = grafana("/api/ds/query", {"queries": [prometheus_query], "from": "now-1h", "to": "now"})
+    values = runs["results"]["A"]["frames"][0]["data"]["values"][1]
+    check(
+        values[0] >= 2, "the Pipeline Overview 'Runs ended' query sees the runs made by this check"
+    )
+    lines = grafana(
+        "/api/ds/query",
+        {"queries": [{"refId": "A", "datasource": {"type": "loki", "uid": "loki"},
+                      "expr": '{job="etl-pipeline", event="run.failed"}', "queryType": "range"}],
+         "from": "now-1h", "to": "now"},
+    )  # fmt: skip
+    check(
+        bool(lines["results"]["A"]["frames"]),
+        "the Reliability log panel finds the run.failed lines in Loki",
+    )
+
+
+def alert_fires() -> None:
+    state = wait_for(
+        "the failure alert to fire",
+        lambda: rule_state("Pipeline run failed") == "firing" or None,
+        seconds=120,
+    )
+    check(bool(state), "the 'Pipeline run failed' alert rule fires after the controlled failure")
+    names = wait_for(
+        "the webhook to receive the alert",
+        lambda: (
+            [a["labels"]["alertname"] for body in ALERTS for a in body.get("alerts", [])] or None
+        ),
+        seconds=120,
+    )
+    check("Pipeline run failed" in names, "the operations webhook received the alert (the action)")
+    sent = ALERTS[-1]["alerts"][0]
+    check(
+        sent["labels"]["severity"] == "critical"
+        and sent["annotations"]["runbook"].startswith("docs/roadmap/RUNBOOKS.md")
+        and sent["annotations"]["dashboard"] == "pipeline-reliability",
+        "the alert carries its severity, dashboard and runbook",
+    )
 
 
 def check(condition: bool, message: str) -> None:
@@ -394,9 +522,15 @@ def main() -> int:
         check=True,
         capture_output=True,
     )  # fmt: skip
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", SINK_PORT), Sink)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    wait_for("Grafana", lambda: grafana("/api/health") or None)
+    grafana_provisioning()
     success()
     success_metrics()
     failure()
+    dashboard_queries()
+    alert_fires()
     airflow()
     outage()
     print("NOTE: dbt and Airflow native telemetry is not forwarded; see OBSERVABILITY_E2E.md")

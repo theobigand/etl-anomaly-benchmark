@@ -1,0 +1,30 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    url: http://prometheus:9090
+    isDefault: true
+  - name: Loki
+    uid: loki
+    type: loki
+    url: http://loki:3100
+    jsonData:
+      # a trace id in a log line opens the trace in Tempo
+      derivedFields:
+        - name: trace
+          matcherRegex: '"trace_id": ?"([0-9a-f]{32})"'
+          url: "$${__value.raw}"
+          datasourceUid: tempo
+  - name: Tempo
+    uid: tempo
+    type: tempo
+    url: http://tempo:3200
+    jsonData:
+      # a trace opens the log lines of its run: the trace id is structured metadata in Loki
+      tracesToLogsV2:
+        datasourceUid: loki
+        spanStartTimeShift: "-5m"
+        spanEndTimeShift: "5m"
+        customQuery: true
+        query: '{job="etl-pipeline"} | trace_id="$${__trace.traceId}"'
