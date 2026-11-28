@@ -101,14 +101,15 @@ environment. A timeout is transient and retried by the pipeline's policy. The no
 *Symptom:* `spark_failure.json` in the output directory, or exit 1 from `spark_elt.py`. *Check:* the file holds the
 application id, the error class and a scrubbed first line of the message. Exit 1 with `equivalent: false` in the manifest
 means the Spark mart differs from the DuckDB mart outside the tolerances: read `equivalence.json` for the difference that is
-not accepted. A different ordering of the null group is accepted and expected. No JVM or `pyspark` is 75.
+not accepted. A different ordering of the null group is accepted and expected. A missing `pyspark` is exit 75; a missing JVM was not
+exercised.
 
 ## Telemetry exporter (collector)
 
 *Symptom:* spans, metrics or log lines are missing in Tempo, Prometheus or Loki. *Check:* is Alloy running
 (`platform/smoke.sh observability`)? With Alloy stopped the pipeline still succeeds: telemetry is lost, never the result,
-so a missing signal is not a failed run (check the exit code and MLflow). The log file volume is read by Alloy, so a log
-line written while Alloy was down is read once it is back; spans and metrics of that period are lost.
+so a missing signal is not a failed run (check the exit code and MLflow). Spans and metrics of the period are lost;
+whether log lines written while Alloy was down are read once it is back was not tested.
 
 ## Resources
 
