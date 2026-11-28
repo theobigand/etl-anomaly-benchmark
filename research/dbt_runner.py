@@ -28,6 +28,8 @@ import elt_duckdb as elt
 import obs_failures
 
 PROJECT = elt.ROOT / "platform" / "dbt_orders"
+#: statuses of a failed node; a skipped node (its parent failed) did not run and did not fail
+FAILED_STATUSES = ("error", "fail", "runtime error")
 ARTIFACTS = ("manifest.json", "run_results.json", "catalog.json")
 TIMEOUT = 600
 
@@ -125,7 +127,7 @@ def run_dbt(elt_out: Path, dbt: str | None = None) -> dict[str, Any]:
     build = _invoke(command, ["build", *flags], env)
     written = (target / "run_results.json").is_file()
     results = read_results(target) if written else {"nodes": {}}
-    failed = sorted(n for n, s in results["nodes"].items() if s not in ("pass", "success"))
+    failed = sorted(n for n, s in results["nodes"].items() if s in FAILED_STATUSES)
     if build.returncode != 0 or failed:
         only_tests = bool(failed) and all(node.startswith("test.") for node in failed)
         raise (DbtDataTestFailure if only_tests else DbtError)(
