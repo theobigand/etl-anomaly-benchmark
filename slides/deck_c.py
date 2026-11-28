@@ -686,7 +686,7 @@ _eng_rows = [
         "proposal",
         "approval and the freeze still apply",
     ),
-    ("Spark, PostgreSQL, Great Expectations telemetry", "not done", "no claim made"),
+    ("Spark, Great Expectations, database telemetry", "not done", "no claim made"),
 ]
 slide(
     "Engineering",
