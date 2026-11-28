@@ -63,6 +63,7 @@
   "research/paper_appendix.py": 171,
   "research/paper_tables.py": 511,
   "research/parquet_reader.py": 154,
+  "research/pg_relational.py": 377,
   "research/pilot_panel_design.py": 701,
   "research/pipeline_batch.py": 1061,
   "research/pipeline_batch_summary.py": 546,

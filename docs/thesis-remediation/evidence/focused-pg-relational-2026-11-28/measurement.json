@@ -1,0 +1,30 @@
+{
+  "base_head": "c3ab7bdfb58b3b2f34a09f84c664f60dfcf9a272",
+  "command": "python -m mutmut run \"research.pg_relational.*\" in a scratch copy on a case-sensitive volume holding research/, src/etl_benchmark and a narrowed pyproject with process_isolation = forkserver, with test_pg_relational.py and test_pg_relational_live.py against a real PostgreSQL 18.7 container (PG_DSN) and psycopg 3.3.9",
+  "date": "2026-11-28",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "postgresql": "18.7",
+    "psycopg": "3.3.9",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #145); not the controller campaign, not attested",
+  "modules": {
+    "research/pg_relational.py": {
+      "eligible": 377,
+      "killed": 377,
+      "level": "L3",
+      "raw_score": 100.0,
+      "source_sha256": "b18bb78d0642d578f8b7eb95df222049813a3fe511cf6ca303ef4df8552a1e3e",
+      "status": "PASS_RAW",
+      "survived": 0,
+      "threshold": 95
+    }
+  },
+  "note": "No timeout and no survivor. The live tests run in the platform job against a PostgreSQL service container.",
+  "survivors": {
+    "research/pg_relational.py": []
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}
