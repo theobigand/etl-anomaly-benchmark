@@ -36,7 +36,11 @@ def stages(monkeypatch):
 
     def run_dbt(out, dbt):
         calls["dbt"] += 1
-        record = {"invocation_id": "inv-1", "nodes": {"model.a": "success", "test.b": "pass"}}
+        record = {
+            "invocation_id": "inv-1",
+            "nodes": {"model.a": "success", "test.b": "pass"},
+            "timings": {"model.a": 0.25, "test.b": 0.5},
+        }
         (Path(out) / "dbt").mkdir(exist_ok=True)
         (Path(out) / "dbt" / "dbt_run.json").write_text(json.dumps(record))
         return record
@@ -378,7 +382,18 @@ def test_a_successful_run_counts_rows_nodes_durations_and_one_success(stages, tm
     assert ("count", "etl.rows.processed", 50, {"stage": "elt"}) in measured
     assert ("count", "etl.dbt.nodes", 1, {"status": "success"}) in measured
     assert ("count", "etl.dbt.nodes", 1, {"status": "pass"}) in measured
-    assert [c for c in measured if c[0] == "observe"] == [
+    assert (
+        "observe",
+        "etl.dbt.node.duration",
+        {"resource_type": "model", "status": "success"},
+    ) in measured
+    assert (
+        "observe",
+        "etl.dbt.node.duration",
+        {"resource_type": "test", "status": "pass"},
+    ) in measured
+    stages = [c for c in measured if c[1] == "etl.stage.duration"]
+    assert stages == [
         ("observe", "etl.stage.duration", {"stage": "elt"}),
         ("observe", "etl.stage.duration", {"stage": "dbt"}),
     ]

@@ -29,8 +29,9 @@ if args[0] == "build":
         sys.exit(0)
     status = "fail" if mode in ("fail_node", "fail_two") else "pass"
     results = [
-        {{"unique_id": "model.orders.a", "status": "success" if mode != "fail_two" else "error"}},
-        {{"unique_id": "test.orders.b", "status": status}},
+        {{"unique_id": "model.orders.a", "status": "success" if mode != "fail_two" else "error",
+          "execution_time": 0.25}},
+        {{"unique_id": "test.orders.b", "status": status, "execution_time": 0.5}},
     ]
     json.dump({{"metadata": {{"invocation_id": "inv-1"}}, "results": results}},
               open(target + "/run_results.json", "w"))
@@ -62,6 +63,7 @@ def test_a_passing_build_writes_a_record_with_invocation_lineage_and_artifact_ha
     assert record["elt_run_id"] == "elt-run"
     assert record["invocation_id"] == "inv-1"
     assert record["nodes"] == {"model.orders.a": "success", "test.orders.b": "pass"}
+    assert record["timings"] == {"model.orders.a": 0.25, "test.orders.b": 0.5}
     assert record["lineage"] == {"model.orders.a": [], "test.orders.b": ["model.orders.a"]}
     assert "installed: 9.9.9" in record["dbt_version"]
     assert set(record["artifacts"]) == set(dr.ARTIFACTS)

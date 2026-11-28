@@ -124,8 +124,14 @@ def run_pipeline(
                 )
                 record, dbt_seconds = _stage("dbt", lambda: dbt_runner.run_dbt(out, dbt), policy)
                 obs_metrics.count("etl.rows.processed", manifest["rows"], stage="elt")
-                for status in record["nodes"].values():
+                for node, status in record["nodes"].items():
                     obs_metrics.count("etl.dbt.nodes", status=status)
+                    obs_metrics.observe(
+                        "etl.dbt.node.duration",
+                        record["timings"][node],
+                        resource_type=node.split(".")[0],
+                        status=status,
+                    )
                 tracked["artifacts"].update(
                     {
                         "elt_manifest": out / "manifest.json",

@@ -315,6 +315,11 @@ def success_metrics() -> None:
     check(stages == 2, "Prometheus holds one duration observation for each of the two stages")
     nodes = wait_for("dbt nodes", lambda: prometheus("sum(etl_dbt_nodes_total)"))
     check(nodes >= 9, "Prometheus counts the dbt nodes by status")
+    timed = wait_for(
+        "dbt node durations",
+        lambda: prometheus('sum(etl_dbt_node_duration_seconds_count{resource_type="test"})'),
+    )
+    check(timed >= 8, "Prometheus holds the execution time dbt reported for each of its tests")
 
 
 def failure() -> None:
@@ -503,6 +508,26 @@ def get_dag(jwt: str) -> bool:
         return False
 
 
+def airflow_native_metrics() -> None:
+    """Airflow's own metrics (not the pipeline's) are in Prometheus after the DAG runs."""
+    names = wait_for(
+        "Airflow's native metrics in Prometheus",
+        lambda: (
+            [
+                n
+                for n in (get(f"{PROMETHEUS}/api/v1/label/__name__/values") or {}).get("data", [])
+                if n.startswith("airflow_")
+            ]
+            or None
+        ),
+        seconds=120,
+    )
+    print("airflow metrics:", ", ".join(sorted(names)))
+    wanted = {"scheduler": "heartbeat", "task instance": "ti_", "DAG run": "dagrun"}
+    for what, part in wanted.items():
+        check(any(part in n for n in names), f"Prometheus holds Airflow's native {what} metrics")
+
+
 def outage() -> None:
     subprocess.run([*COMPOSE, "--profile", "observability", "stop", "alloy"], check=True,
                    capture_output=True, env={**os.environ, **UNREACHABLE})  # fmt: skip
@@ -532,8 +557,9 @@ def main() -> int:
     dashboard_queries()
     alert_fires()
     airflow()
+    airflow_native_metrics()
     outage()
-    print("NOTE: dbt and Airflow native telemetry is not forwarded; see OBSERVABILITY_E2E.md")
+    print("NOTE: native Spark, PostgreSQL and Great Expectations telemetry is not integrated")
     print("PASS: traces, logs and the MLflow run are retrievable and correlated")
     return 0
 

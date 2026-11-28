@@ -79,13 +79,18 @@ def _invoke(command: str, args: list[str], env: dict[str, str]) -> subprocess.Co
 
 
 def read_results(target: Path) -> dict[str, Any]:
-    """Invocation id and node statuses from ``run_results.json``."""
+    """Invocation id, node statuses and execution times from ``run_results.json``."""
     path = target / "run_results.json"
     if not path.is_file():
         raise DbtError("dbt wrote no run_results.json")
     document = json.loads(path.read_text())
     nodes = {item["unique_id"]: item["status"] for item in document["results"]}
-    return {"invocation_id": document["metadata"]["invocation_id"], "nodes": nodes}
+    timings = {item["unique_id"]: float(item["execution_time"]) for item in document["results"]}
+    return {
+        "invocation_id": document["metadata"]["invocation_id"],
+        "nodes": nodes,
+        "timings": timings,
+    }
 
 
 def lineage(target: Path) -> dict[str, list[str]]:
@@ -141,6 +146,7 @@ def run_dbt(elt_out: Path, dbt: str | None = None) -> dict[str, Any]:
         "invocation_id": results["invocation_id"],
         "dbt_version": version,
         "nodes": results["nodes"],
+        "timings": results["timings"],
         "lineage": lineage(target),
         "artifacts": {name: _sha256(target / name) for name in ARTIFACTS},
     }

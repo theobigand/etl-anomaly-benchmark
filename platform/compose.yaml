@@ -69,6 +69,12 @@ services:
       OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
       OTEL_EXPORTER_OTLP_ENDPOINT: http://alloy:4318
       OTEL_METRIC_EXPORT_INTERVAL: "1000"
+      # Airflow's own metrics (scheduler, executor, DAG runs, task instances) go to the same collector
+      AIRFLOW__METRICS__OTEL_ON: "True"
+      AIRFLOW__METRICS__OTEL_HOST: alloy
+      AIRFLOW__METRICS__OTEL_PORT: "4318"
+      AIRFLOW__METRICS__OTEL_INTERVAL_MILLISECONDS: "3000"
+      AIRFLOW__METRICS__OTEL_PREFIX: airflow
     ports: ["127.0.0.1:${AIRFLOW_PORT:-58080}:8080"]
     volumes:
       - airflow-data:/opt/airflow
