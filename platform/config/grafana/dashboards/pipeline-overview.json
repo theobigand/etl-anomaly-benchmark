@@ -1,0 +1,256 @@
+{
+ "description": "Operational view of the synthetic ELT and dbt pipeline: volume, outcome, duration and rows. No scientific score is shown.",
+ "editable": false,
+ "links": [],
+ "panels": [
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 0,
+    "y": 0
+   },
+   "id": 1,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum(etl_pipeline_runs_total)",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Runs ended",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 6,
+    "y": 0
+   },
+   "id": 2,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum(etl_pipeline_runs_total{outcome=\"success\"})",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Successful runs",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 12,
+    "y": 0
+   },
+   "id": 3,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum(etl_pipeline_runs_total{outcome=\"failure\"})",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Failed runs",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 6,
+    "x": 18,
+    "y": 0
+   },
+   "id": 4,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum(etl_rows_processed_total)",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Rows processed",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 4
+   },
+   "id": 5,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum by (outcome) (etl_pipeline_runs_total)",
+     "instant": false,
+     "legendFormat": "{{outcome}}",
+     "refId": "A"
+    }
+   ],
+   "title": "Runs by outcome",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 4
+   },
+   "id": 6,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sum by (stage) (etl_stage_duration_seconds_sum) / sum by (stage) (etl_stage_duration_seconds_count)",
+     "instant": false,
+     "legendFormat": "{{stage}}",
+     "refId": "A"
+    }
+   ],
+   "title": "Mean stage duration",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 12
+   },
+   "id": 7,
+   "options": {
+    "enableLogDetails": true,
+    "showTime": true,
+    "sortOrder": "Descending",
+    "wrapLogMessage": true
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "expr": "{job=\"etl-pipeline\", event=~\"run.started|run.completed|run.failed\"}",
+     "refId": "A"
+    }
+   ],
+   "title": "Run lifecycle events",
+   "type": "logs"
+  }
+ ],
+ "refresh": "10s",
+ "schemaVersion": 39,
+ "tags": [
+  "etl-platform",
+  "operational"
+ ],
+ "templating": {
+  "list": []
+ },
+ "time": {
+  "from": "now-3h",
+  "to": "now"
+ },
+ "title": "Pipeline Overview",
+ "uid": "pipeline-overview",
+ "version": 1
+}

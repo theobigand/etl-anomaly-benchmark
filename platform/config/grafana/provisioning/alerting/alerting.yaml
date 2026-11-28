@@ -1,0 +1,75 @@
+apiVersion: 1
+# Operational alerts of the platform tooling (#163). They are not scientific thresholds. The contact point is a
+# webhook: e2e_check.sh listens on it, a real deployment points it at a pager or chat.
+contactPoints:
+  - orgId: 1
+    name: operations-webhook
+    receivers:
+      - uid: operations-webhook
+        type: webhook
+        settings:
+          url: http://host.docker.internal:59999/alert
+          httpMethod: POST
+policies:
+  - orgId: 1
+    receiver: operations-webhook
+    group_by: [alertname]
+    group_wait: 0s
+    group_interval: 10s
+    repeat_interval: 1h
+groups:
+  - orgId: 1
+    name: pipeline
+    folder: ETL platform
+    interval: 10s
+    rules:
+      - uid: pipeline-run-failed
+        title: Pipeline run failed
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: critical}
+        annotations:
+          summary: A pipeline run ended in failure within the last minutes
+          action: Open the Pipeline Reliability dashboard, read the run.failed log line and follow its trace
+          dashboard: pipeline-reliability
+          runbook: docs/roadmap/RUNBOOKS.md#pipeline-run-failed
+          resolution: Fix the cause named by the failure class, rerun the DAG run; the alert clears when no failure was exported in the last five minutes
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'sum(etl_pipeline_runs_total{outcome="failure"}) or vector(0)', instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [0]}}]
+      - uid: stage-retries
+        title: Stage retried
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: warning}
+        annotations:
+          summary: A stage was repeated after a failed attempt
+          action: Open the Pipeline Reliability dashboard and check which stage retries and why
+          dashboard: pipeline-reliability
+          runbook: docs/roadmap/RUNBOOKS.md#stage-retried
+          resolution: Find the transient cause (service, disk, network); no action if the run then succeeded
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'sum(etl_stage_retries_total) or vector(0)', instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [0]}}]

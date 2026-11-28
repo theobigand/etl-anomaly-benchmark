@@ -48,7 +48,8 @@ services:
   airflow:
     <<: *hardening
     profiles: [orchestration]
-    image: apache/airflow:3.4.0
+    image: etl-airflow:3.4.0-elt
+    build: {context: ., dockerfile: airflow.Dockerfile}
     command: standalone
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
@@ -57,12 +58,31 @@ services:
       AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
       PYTHONPATH: /opt/airflow/research
       AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES: "1"
+      # the pipeline task logs JSON to the volume Alloy tails and exports telemetry to Alloy when it is running
+      ETL_LOG_DEST: file
+      ETL_LOG_FILE: /var/log/etl/airflow.log
+      ETL_LOG_FORMAT: json
+      OTEL_SERVICE_NAME: etl-elt-pipeline
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: none
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://alloy:4318
+      OTEL_METRIC_EXPORT_INTERVAL: "1000"
+      # Airflow's own metrics (scheduler, executor, DAG runs, task instances) go to the same collector
+      AIRFLOW__METRICS__OTEL_ON: "True"
+      AIRFLOW__METRICS__OTEL_HOST: alloy
+      AIRFLOW__METRICS__OTEL_PORT: "4318"
+      AIRFLOW__METRICS__OTEL_INTERVAL_MILLISECONDS: "3000"
+      AIRFLOW__METRICS__OTEL_PREFIX: airflow
     ports: ["127.0.0.1:${AIRFLOW_PORT:-58080}:8080"]
     volumes:
       - airflow-data:/opt/airflow
       - ./dags:/opt/airflow/dags:ro
       - ./probes:/opt/airflow/probes:ro
       - ../research:/opt/airflow/research:ro
+      - ./dbt_orders:/opt/airflow/platform/dbt_orders:ro
+      - etl-logs:/var/log/etl
     mem_limit: 3g
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/api/v2/monitor/health', timeout=4)"]
@@ -142,9 +162,11 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD}
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_ANALYTICS_REPORTING_ENABLED: "false"
+    extra_hosts: ["host.docker.internal:host-gateway"]
     ports: ["127.0.0.1:${GRAFANA_PORT:-53000}:3000"]
     volumes:
-      - ./config/grafana-datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml:ro
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./config/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana-data:/var/lib/grafana
     mem_limit: 768m
     healthcheck:

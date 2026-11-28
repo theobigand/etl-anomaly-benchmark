@@ -28,6 +28,8 @@ import elt_duckdb as elt
 import obs_failures
 
 PROJECT = elt.ROOT / "platform" / "dbt_orders"
+#: statuses of a failed node; a skipped node (its parent failed) did not run and did not fail
+FAILED_STATUSES = ("error", "fail", "runtime error")
 ARTIFACTS = ("manifest.json", "run_results.json", "catalog.json")
 TIMEOUT = 600
 
@@ -79,13 +81,18 @@ def _invoke(command: str, args: list[str], env: dict[str, str]) -> subprocess.Co
 
 
 def read_results(target: Path) -> dict[str, Any]:
-    """Invocation id and node statuses from ``run_results.json``."""
+    """Invocation id, node statuses and execution times from ``run_results.json``."""
     path = target / "run_results.json"
     if not path.is_file():
         raise DbtError("dbt wrote no run_results.json")
     document = json.loads(path.read_text())
     nodes = {item["unique_id"]: item["status"] for item in document["results"]}
-    return {"invocation_id": document["metadata"]["invocation_id"], "nodes": nodes}
+    timings = {item["unique_id"]: float(item["execution_time"]) for item in document["results"]}
+    return {
+        "invocation_id": document["metadata"]["invocation_id"],
+        "nodes": nodes,
+        "timings": timings,
+    }
 
 
 def lineage(target: Path) -> dict[str, list[str]]:
@@ -125,7 +132,7 @@ def run_dbt(elt_out: Path, dbt: str | None = None) -> dict[str, Any]:
     build = _invoke(command, ["build", *flags], env)
     written = (target / "run_results.json").is_file()
     results = read_results(target) if written else {"nodes": {}}
-    failed = sorted(n for n, s in results["nodes"].items() if s not in ("pass", "success"))
+    failed = sorted(n for n, s in results["nodes"].items() if s in FAILED_STATUSES)
     if build.returncode != 0 or failed:
         only_tests = bool(failed) and all(node.startswith("test.") for node in failed)
         raise (DbtDataTestFailure if only_tests else DbtError)(
@@ -141,6 +148,7 @@ def run_dbt(elt_out: Path, dbt: str | None = None) -> dict[str, Any]:
         "invocation_id": results["invocation_id"],
         "dbt_version": version,
         "nodes": results["nodes"],
+        "timings": results["timings"],
         "lineage": lineage(target),
         "artifacts": {name: _sha256(target / name) for name in ARTIFACTS},
     }

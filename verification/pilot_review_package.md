@@ -2,7 +2,8 @@
 
 Status: prepared for an independent statistical reviewer and for the owner. It is not a review, an approval or an
 authorization. The experiment freeze stays active. The design under review is
-[`pilot_statistical_design.md`](pilot_statistical_design.md).
+[`pilot_statistical_design.md`](pilot_statistical_design.md). The current index of the evidence, with figures dated
+2026-11-28, is [`reviewer_package_153.md`](reviewer_package_153.md); the figures below are those of 2026-11-26.
 
 ## 1. Facts re-derived from the committed artifacts (2026-11-26)
 

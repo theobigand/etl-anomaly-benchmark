@@ -7,23 +7,36 @@
     "platform": "macOS-27.2-arm64 (case-sensitive volume)",
     "python": "3.13"
   },
-  "kind": "local focused development measurement of one new engineering module (issues #143, #146, #164); not the controller campaign, not attested",
+  "kind": "local focused development measurement of two new engineering modules (issues #143, #146, #164); not the controller campaign, not attested",
   "modules": {
     "research/elt_pipeline.py": {
-      "eligible": 381,
-      "killed": 369,
+      "eligible": 479,
+      "killed": 464,
       "level": "L2",
       "raw_score": 96.9,
-      "source_sha256": "dcd4572c9a3f01c0f0690d43dd0ca905d6321261bbafe1d46ed14e9bfe497df0",
+      "source_sha256": "233ebd27429ef687d14361c180b90d271df7a88308f885a21995eca1c3aba1b9",
       "status": "PASS_RAW",
-      "survived": 12,
+      "survived": 15,
+      "threshold": 90
+    },
+    "research/obs_metrics.py": {
+      "eligible": 97,
+      "killed": 91,
+      "level": "L2",
+      "raw_score": 93.8,
+      "source_sha256": "c6a359a807113ee12761fc7c7034549a9faace9aaa89756355597a52fea6df1e",
+      "status": "PASS_RAW",
+      "survived": 6,
       "threshold": 90
     }
   },
-  "note": "No survivor was marked equivalent and none was individually reviewed; no timeout. The real ELT and dbt run through the pipeline is covered by test_dbt_integration.py in the platform job.",
+  "note": "No survivor was marked equivalent and none was individually reviewed; no timeout. The real ELT and dbt run through the pipeline is covered by test_dbt_integration.py in the platform job. Re-measured with the operational metrics (obs_metrics, test_obs_metrics.py with a stand-in meter; the real SDK path is the end-to-end check).",
   "survivors": {
     "research/elt_pipeline.py": [
-      "12 survived; not individually owner-reviewed"
+      "15 survived; not individually owner-reviewed"
+    ],
+    "research/obs_metrics.py": [
+      "6 survived; not individually owner-reviewed"
     ]
   },
   "working_tree": "clean apart from the measured module and its tests"
