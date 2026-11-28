@@ -1,0 +1,30 @@
+{
+  "base_head": "dc07db0464891607d4835529743542b11ae546ab",
+  "command": "python -m mutmut run \"research.data_observability.*\" in a scratch copy on a case-sensitive volume holding research/, src/etl_benchmark and a narrowed pyproject with process_isolation = forkserver, with only test_data_observability.py",
+  "date": "2026-11-28",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #165); not the controller campaign, not attested",
+  "modules": {
+    "research/data_observability.py": {
+      "eligible": 125,
+      "killed": 124,
+      "level": "L2",
+      "raw_score": 99.2,
+      "source_sha256": "074bad8ca3fab546899088230591fa0c2cd53f00357b6163ec3ec057d522feb2",
+      "status": "PASS_RAW",
+      "survived": 1,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed; no timeout.",
+  "survivors": {
+    "research/data_observability.py": [
+      "1 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}
