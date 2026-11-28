@@ -1,0 +1,231 @@
+{
+ "hardware": {
+  "cpu_count": 10,
+  "machine": "arm64",
+  "memory_bytes": 17179869184,
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.18",
+  "versions": {}
+ },
+ "repeats": 3,
+ "runs": [
+  {
+   "backend": "duckdb",
+   "exit_code": 0,
+   "peak_rss_bytes": 148520960,
+   "repeat": 1,
+   "rows": 1000,
+   "telemetry": "off",
+   "wall_s": 0.2816
+  },
+  {
+   "backend": "duckdb",
+   "exit_code": 0,
+   "peak_rss_bytes": 148488192,
+   "repeat": 2,
+   "rows": 1000,
+   "telemetry": "off",
+   "wall_s": 0.2825
+  },
+  {
+   "backend": "duckdb",
+   "exit_code": 0,
+   "peak_rss_bytes": 148439040,
+   "repeat": 3,
+   "rows": 1000,
+   "telemetry": "off",
+   "wall_s": 0.2797
+  },
+  {
+   "backend": "duckdb",
+   "exit_code": 0,
+   "peak_rss_bytes": 160432128,
+   "repeat": 1,
+   "rows": 10000,
+   "telemetry": "off",
+   "wall_s": 0.306
+  },
+  {
+   "backend": "duckdb",
+   "exit_code": 0,
+   "peak_rss_bytes": 161103872,
+   "repeat": 2,
+   "rows": 10000,
+   "telemetry": "off",
+   "wall_s": 0.3109
+  },
+  {
+   "backend": "duckdb",
+   "exit_code": 0,
+   "peak_rss_bytes": 160923648,
+   "repeat": 3,
+   "rows": 10000,
+   "telemetry": "off",
+   "wall_s": 0.3038
+  },
+  {
+   "backend": "duckdb",
+   "exit_code": 0,
+   "peak_rss_bytes": 226050048,
+   "repeat": 1,
+   "rows": 100000,
+   "telemetry": "off",
+   "wall_s": 0.567
+  },
+  {
+   "backend": "duckdb",
+   "exit_code": 0,
+   "peak_rss_bytes": 224657408,
+   "repeat": 2,
+   "rows": 100000,
+   "telemetry": "off",
+   "wall_s": 0.5726
+  },
+  {
+   "backend": "duckdb",
+   "exit_code": 0,
+   "peak_rss_bytes": 222625792,
+   "repeat": 3,
+   "rows": 100000,
+   "telemetry": "off",
+   "wall_s": 0.5691
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
+   "repeat": 1,
+   "rows": 1000,
+   "telemetry": "off",
+   "wall_s": 5.0752
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
+   "repeat": 2,
+   "rows": 1000,
+   "telemetry": "off",
+   "wall_s": 4.9345
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
+   "repeat": 3,
+   "rows": 1000,
+   "telemetry": "off",
+   "wall_s": 4.9484
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
+   "repeat": 1,
+   "rows": 10000,
+   "telemetry": "off",
+   "wall_s": 4.9486
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
+   "repeat": 2,
+   "rows": 10000,
+   "telemetry": "off",
+   "wall_s": 4.9664
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
+   "repeat": 3,
+   "rows": 10000,
+   "telemetry": "off",
+   "wall_s": 4.9427
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
+   "repeat": 1,
+   "rows": 100000,
+   "telemetry": "off",
+   "wall_s": 4.9675
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
+   "repeat": 2,
+   "rows": 100000,
+   "telemetry": "off",
+   "wall_s": 4.974
+  },
+  {
+   "backend": "spark",
+   "exit_code": 0,
+   "peak_rss_bytes": null,
+   "repeat": 3,
+   "rows": 100000,
+   "telemetry": "off",
+   "wall_s": 4.9947
+  }
+ ],
+ "summary": [
+  {
+   "backend": "duckdb",
+   "failed": 0,
+   "median_peak_rss_bytes": 148488192,
+   "median_wall_s": 0.2816,
+   "rows": 1000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "duckdb",
+   "failed": 0,
+   "median_peak_rss_bytes": 160923648,
+   "median_wall_s": 0.306,
+   "rows": 10000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "duckdb",
+   "failed": 0,
+   "median_peak_rss_bytes": 224657408,
+   "median_wall_s": 0.5691,
+   "rows": 100000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "spark",
+   "failed": 0,
+   "median_peak_rss_bytes": null,
+   "median_wall_s": 4.9484,
+   "rows": 1000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "spark",
+   "failed": 0,
+   "median_peak_rss_bytes": null,
+   "median_wall_s": 4.9486,
+   "rows": 10000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "spark",
+   "failed": 0,
+   "median_peak_rss_bytes": null,
+   "median_wall_s": 4.974,
+   "rows": 100000,
+   "runs": 3,
+   "telemetry": "off"
+  }
+ ]
+}

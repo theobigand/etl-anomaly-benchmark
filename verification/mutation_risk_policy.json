@@ -608,6 +608,10 @@
       "level": "L2",
       "reason": "It runs a declared Great Expectations contract over a stage of the synthetic pipeline and emits the validation outcomes as structured events and a report, so a defect changes which data quality outcomes are reported, never a scientific result; it reads no benchmark view, fits no detector, learns nothing from the data it checks and no scientific code imports it (ADR-0007)."
     },
+    "research/backend_benchmark.py": {
+      "level": "L2",
+      "reason": "It measures wall time and peak memory of the synthetic ELT backends and records the hardware and the telemetry state of every run, so a defect changes which engineering numbers are reported, never a scientific result; it reads no benchmark view, fits no detector, keeps failed runs out of every statistic and no scientific code imports it."
+    },
     "research/spark_elt.py": {
       "level": "L2",
       "reason": "It runs the synthetic mart on Spark in local mode and writes the manifest, the failure record and the cross-engine equivalence report of the platform tooling, so a defect changes which engineering artifacts are written or what is called equivalent, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths and no scientific code imports it (ADR-0003)."
