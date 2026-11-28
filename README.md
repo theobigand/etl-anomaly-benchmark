@@ -60,6 +60,8 @@ conda activate etl-benchmark
 
 `research/` (acquisition and experimental views) also needs `pyarrow>=21,<27` for parquet and feather files. It is declared in the `research` dependency group of `pyproject.toml`, not in `[project]`, because that table is part of the scientific fingerprint of the archived runs. Install it with `conda install -n etl-benchmark "pyarrow>=21,<27"` or `pip install --group research`; the hash locks in `verification/environment/` already include it.
 
+The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`.
+
 ## Data
 
 The Credit Card Fraud dataset (~150 MB) is not committed. Download it and drop the CSV in `data/`:
