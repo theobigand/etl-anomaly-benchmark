@@ -1,0 +1,30 @@
+{
+  "base_head": "333bf499a2efe0298d238fecbdca6861dee22b9c",
+  "command": "python -m mutmut run \"research.spark_elt.*\" in a scratch copy on a case-sensitive volume holding research/, src/etl_benchmark and a narrowed pyproject with process_isolation = forkserver, with only test_spark_elt.py (stand-in Spark session)",
+  "date": "2026-11-28",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issues #144, #150); not the controller campaign, not attested",
+  "modules": {
+    "research/spark_elt.py": {
+      "eligible": 457,
+      "killed": 420,
+      "level": "L2",
+      "raw_score": 91.9,
+      "source_sha256": "725e102a9ca59635c74fbd46396bdca73089c2315a7931f09ffdf12f1ba016ba",
+      "status": "PASS_RAW",
+      "survived": 37,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed; no timeout. The survivors are keyword variants of directory creation and JSON formatting of the command line and the failure record. The real Spark run is platform/spark_check.sh, not part of the mutation selection.",
+  "survivors": {
+    "research/spark_elt.py": [
+      "37 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}
