@@ -15,6 +15,31 @@ backends' own APIs. It removes everything, volumes included. Synthetic data only
 | Prometheus | | | holds the pipeline metrics, read back by instant queries | labels are bounded words only: outcome, failure class, stage, node status; no run, trace or dataset identifier |
 | Spark, PostgreSQL, Great Expectations | not integrated | not integrated | not integrated | |
 
+## Capabilities and gaps per tool (#164)
+
+Status words: **demonstrated** (read back from the running backends by `platform/e2e_check.sh`), **emitted** (the
+module produces the signal in its own reports or events but nothing forwards it to a backend), **available, not
+configured** (the tool offers a supported mechanism that this stack does not enable), **not integrated** (nothing
+emits it). "Native" means the tool's own telemetry; "wrapper" means the platform's code around the tool.
+
+| Tool | Logs | Metrics | Traces | Propagation of identifiers | Source |
+|---|---|---|---|---|---|
+| Experimental engine (`unit_runner`) | emitted (events) | not exported | emitted (spans, #161) | events carry the bound identifiers | wrapper |
+| DuckDB ELT (`elt_duckdb` in `elt_pipeline`) | demonstrated | demonstrated (stage duration, rows) | demonstrated | demonstrated | wrapper; DuckDB has no telemetry of its own |
+| dbt | not forwarded (dbt's own log file) | demonstrated (node duration and count from `run_results.json`) | demonstrated (stage span only) | demonstrated (invocation id in the record, run identifiers in events) | wrapper around the invocation and its native artifacts |
+| Airflow | task logs only through its API; pipeline logs demonstrated | demonstrated (native scheduler, task instance and DAG run metrics through its OTel settings) | not forwarded (the pipeline's spans are the pipeline's) | demonstrated (the DAG run id comes from Airflow's task environment) | native metrics, wrapper for the rest |
+| MLflow | tags and parameters on the run | stage durations and node count as run metrics | not instrumented | demonstrated (trace id and pipeline run id on the run, link table) | application client |
+| Spark (`spark_elt`) | emitted (application id and failure record in files) | available, not configured (Spark's metrics sinks) | not integrated | application id in the manifest only | wrapper; native sinks unused |
+| PostgreSQL (`pg_relational`) | emitted (stage events without SQL or values) | not integrated (no exporter in the stack) | not integrated | not integrated | wrapper |
+| Great Expectations (`ge_validation`) | emitted (one event per expectation, failure class `data_quality`) | not exported | not integrated | events carry the bound identifiers | wrapper |
+| Alloy, Loki, Tempo, Prometheus, Grafana | demonstrated (they are the path) | Prometheus holds the series; Grafana queries them | Tempo holds the spans | trace id links log lines and traces both ways | native |
+
+The acceptance of #164 asks for the matrix and a demonstrated correlation for each integrated component. The matrix
+above is that record; the correlation is demonstrated for the DuckDB ELT, dbt, Airflow and MLflow path. Spark,
+PostgreSQL and Great Expectations are *emitted* or *not integrated*, not demonstrated, so #164 stays open until they
+reach the backends or the issue is narrowed by its owner. No claim of native tracing is made where it is not supported or
+not enabled.
+
 ## Scenarios checked (2026-11-28, all passed)
 
 1. Success: one trace of three spans in Tempo, the lifecycle events in Loki with the trace id and the DAG run id, and an
