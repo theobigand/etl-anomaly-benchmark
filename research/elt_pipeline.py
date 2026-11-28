@@ -99,6 +99,7 @@ def run_pipeline(
     policy = obs_failures.policy(environment)
     run_id = pipeline_run_id or default_run_id(seed, rows)
     ids = {"pipeline_run_id": run_id, **({"dag_run_id": dag_run_id} if dag_run_id else {})}
+    Path(link_db).parent.mkdir(parents=True, exist_ok=True)
     table = mlflow_link.LinkTable(link_db)
     client = mlflow_link.MlflowRest(mlflow_url) if mlflow_url else None
     out = Path(out)
@@ -144,7 +145,7 @@ def run_pipeline(
                         obs_events.emit(LOG, "artifact.written", artifact=name)
                 summary = {
                     "pipeline_run_id": run_id,
-                    "dag_run_id": dag_run_id,
+                    "dag_run_id": obs_events.current().get("dag_run_id"),
                     "elt_run_id": manifest["run_id"],
                     "dbt_invocation_id": record["invocation_id"],
                     "mlflow_run_id": obs_events.current().get("mlflow_run_id"),
@@ -205,6 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     obs_logging.configure()
     obs_events.attach()
     obs_redaction.attach()
+    obs_events.adopt()  # identifiers an orchestrator exported (ETL_CORR_*, AIRFLOW_CTX_DAG_RUN_ID)
 
     def run() -> int:
         summary = run_pipeline(

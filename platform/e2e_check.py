@@ -20,12 +20,15 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+import orchestration_check as oc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMPOSE = ["docker", "compose", "-f", os.path.join(HERE, "compose.yaml")]
@@ -88,20 +91,23 @@ def pipeline(run_id: str, dag_run_id: str, *, dbt: str = "/usr/local/bin/dbt") -
     return done.returncode, summary
 
 
-def loki_events(run_id: str) -> dict[str, dict]:
-    """Events of a run: name -> the log line as JSON, found by the pipeline run id."""
+def loki_lines(run_id: str) -> list[dict]:
+    """Every log line of a pipeline run as JSON, found by the pipeline run id, oldest first."""
     query = f'{{job="etl-pipeline"}} | pipeline_run_id="{run_id}"'
     end = int(time.time() * 1e9)
     url = f"{LOKI}/loki/api/v1/query_range?" + urllib.parse.urlencode(
         {"query": query, "limit": 200, "start": end - int(3600e9), "end": end + int(60e9)}
     )
     found = get(url)
-    events = {}
+    lines = []
     for stream in (found or {}).get("data", {}).get("result", []):
-        for _, line in stream["values"]:
-            body = json.loads(line)
-            events[body["event"]] = body
-    return events
+        lines += [(int(stamp), json.loads(line)) for stamp, line in stream["values"]]
+    return [body for _, body in sorted(lines, key=lambda item: item[0])]
+
+
+def loki_events(run_id: str) -> dict[str, dict]:
+    """Events of a run: name -> the last log line of that name."""
+    return {body["event"]: body for body in loki_lines(run_id)}
 
 
 def tempo_spans(trace_id: str) -> list[dict]:
@@ -232,6 +238,143 @@ def experiments() -> list[dict]:
     return json.load(urllib.request.urlopen(request, timeout=10))["experiments"]
 
 
+def mlflow_statuses(pipeline_run_id: str) -> list[str]:
+    request = urllib.request.Request(
+        f"{MLFLOW}/api/2.0/mlflow/runs/search",
+        data=json.dumps(
+            {
+                "experiment_ids": [e["experiment_id"] for e in experiments()],
+                "filter": f"tags.`etl.pipeline_run_id` = '{pipeline_run_id}'",
+                "order_by": ["attributes.start_time ASC"],
+            }
+        ).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    runs = json.load(urllib.request.urlopen(request, timeout=10)).get("runs", [])
+    return [run["info"]["status"] for run in runs]
+
+
+def dag_run(jwt: str, mode: str) -> tuple[str, str, dict[str, dict]]:
+    """Trigger the pipeline DAG in a mode; return its run id, final state and task instances."""
+    run = oc.call(
+        "POST", "/api/v2/dags/elt_pipeline/dagRuns", jwt,
+        {"logical_date": None, "conf": {"dbt_mode": mode}},
+    )  # fmt: skip
+    run_id = run["dag_run_id"]
+    state = "queued"
+    for _ in range(150):
+        state = oc.call("GET", f"/api/v2/dags/elt_pipeline/dagRuns/{run_id}", jwt)["state"]
+        if state in ("success", "failed"):
+            break
+        time.sleep(3)
+    instances = oc.call("GET", f"/api/v2/dags/elt_pipeline/dagRuns/{run_id}/taskInstances", jwt)
+    tasks = {t["task_id"]: t for t in instances["task_instances"]}
+    if mode == "real" and state != "success":
+        for name, task in tasks.items():
+            print(
+                f"diagnostic: {name} is {task['state']} after {task['try_number']} attempt(s)",
+                file=sys.stderr,
+            )
+            attempt = task["try_number"] or 1
+            path = f"/api/v2/dags/elt_pipeline/dagRuns/{run_id}/taskInstances/{name}/logs/{attempt}"
+            if task["state"] == "failed":
+                content = oc.call("GET", path + "?full_content=true", jwt)["content"]
+                text = "\n".join(
+                    i.get("event", "") if isinstance(i, dict) else str(i) for i in content
+                )
+                print(text[-3000:], file=sys.stderr)
+    return run_id, state, tasks
+
+
+def airflow() -> None:
+    jwt = oc.token()
+    oc.call("PATCH", "/api/v2/dags/elt_pipeline", jwt, {"is_paused": False})
+    wait_for("the DAG in Airflow", lambda: get_dag(jwt))
+    before = prometheus('sum(etl_pipeline_runs_total{outcome="success"})') or 0
+
+    run_id, state, tasks = dag_run(jwt, "real")
+    pipeline_run = "elt-" + re.sub(r"[^A-Za-z0-9._+=-]", "-", run_id)
+    check(
+        state == "success" and {t["state"] for t in tasks.values()} == {"success"},
+        "Airflow ran the pipeline DAG: both tasks succeeded in order and the DAG run succeeded",
+    )
+    check(tasks["run_pipeline"]["try_number"] == 1, "the pipeline task needed one attempt")
+    events = wait_for(
+        "Airflow events in Loki", lambda: "run.completed" in (e := loki_events(pipeline_run)) and e
+    )
+    check(
+        all(e["dag_run_id"] == run_id for e in events.values()),
+        "every event of the run carries the DAG run id Airflow exported (adopted, not passed)",
+    )
+    trace = events["run.completed"]["trace_id"]
+    check(
+        len(
+            wait_for(
+                "the Airflow trace in Tempo",
+                lambda: len(tempo_spans(trace)) >= 3 and tempo_spans(trace),
+            )
+        )
+        == 3,
+        "Tempo holds the three spans of the Airflow-run pipeline under the logged trace id",
+    )
+    check(
+        mlflow_statuses(pipeline_run) == ["FINISHED"],
+        "MLflow has exactly one run for the pipeline run and it is FINISHED",
+    )
+    grown = wait_for(
+        "the success counter after the Airflow run",
+        lambda: (
+            (prometheus('sum(etl_pipeline_runs_total{outcome="success"})') or 0) > before or None
+        ),
+    )
+    check(bool(grown), "Prometheus counts the Airflow-run pipeline as one more success")
+
+    run_id, state, tasks = dag_run(jwt, "flaky")
+    pipeline_run = "elt-" + re.sub(r"[^A-Za-z0-9._+=-]", "-", run_id)
+    check(
+        state == "success" and tasks["run_pipeline"]["try_number"] == 2,
+        "a task that fails once is retried by Airflow and the DAG run recovers (attempt 2)",
+    )
+    wait_for("the retry in Loki", lambda: "run.completed" in loki_events(pipeline_run) or None)
+    names = [line["event"] for line in loki_lines(pipeline_run) if line["event"].startswith("run.")]
+    check(
+        names == ["run.started", "run.failed", "run.started", "run.completed"],
+        f"Loki shows the failed attempt and the recovery in order ({', '.join(names)})",
+    )
+    check(
+        mlflow_statuses(pipeline_run) == ["FAILED", "FINISHED"],
+        "MLflow keeps one FAILED and one FINISHED run: no misleading duplicate success",
+    )
+
+    run_id, state, tasks = dag_run(jwt, "missing")
+    pipeline_run = "elt-" + re.sub(r"[^A-Za-z0-9._+=-]", "-", run_id)
+    check(
+        state == "failed" and tasks["run_pipeline"]["state"] == "failed"
+        and tasks["check_artifacts"]["state"] == "upstream_failed"
+        and tasks["run_pipeline"]["try_number"] == 2,
+        "a permanent failure exhausts the retry, fails the task and the DAG run, skips the check",
+    )  # fmt: skip
+    wait_for(
+        "both failures in Loki",
+        lambda: (
+            len([x for x in loki_lines(pipeline_run) if x["event"] == "run.failed"]) == 2 or None
+        ),
+    )
+    check(
+        {x["failure_class"] for x in loki_lines(pipeline_run) if x["event"] == "run.failed"}
+        == {"infrastructure"},
+        "Loki classifies both failed attempts as infrastructure",
+    )
+    check(mlflow_statuses(pipeline_run) == ["FAILED", "FAILED"], "MLflow ends both attempts FAILED")
+
+
+def get_dag(jwt: str) -> bool:
+    try:
+        return bool(oc.call("GET", "/api/v2/dags/elt_pipeline", jwt))
+    except (urllib.error.URLError, OSError):
+        return False
+
+
 def outage() -> None:
     subprocess.run([*COMPOSE, "--profile", "observability", "stop", "alloy"], check=True,
                    capture_output=True, env={**os.environ, **UNREACHABLE})  # fmt: skip
@@ -247,13 +390,14 @@ def main() -> int:
         check(ready.status == 200, "Prometheus is ready")
     subprocess.run(
         ["docker", "run", "--rm", "--user", "0", "-v", f"{LOGS}:/logs", IMAGE]
-        + ["chown", "runner", "/logs"],
+        + ["chmod", "1777", "/logs"],
         check=True,
         capture_output=True,
     )  # fmt: skip
     success()
     success_metrics()
     failure()
+    airflow()
     outage()
     print("NOTE: dbt and Airflow native telemetry is not forwarded; see OBSERVABILITY_E2E.md")
     print("PASS: traces, logs and the MLflow run are retrievable and correlated")

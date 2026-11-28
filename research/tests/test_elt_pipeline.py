@@ -53,6 +53,7 @@ def logging_setup(monkeypatch):
     monkeypatch.setattr(ep.obs_logging, "configure", lambda *a, **k: calls.append("configure"))
     monkeypatch.setattr(ep.obs_events, "attach", lambda: calls.append("events"))
     monkeypatch.setattr(ep.obs_redaction, "attach", lambda: calls.append("redaction"))
+    monkeypatch.setattr(oe, "_context", oe.contextvars.ContextVar("test_corr", default=oe._NONE))
     return calls
 
 
@@ -432,3 +433,21 @@ def test_the_metric_attributes_of_the_pipeline_are_all_registered(stages, tmp_pa
     assert {"etl.pipeline.runs", "etl.stage.duration", "etl.rows.processed"} <= set(
         obs_metrics.METRICS
     )
+
+
+def test_the_command_line_adopts_the_identifiers_an_orchestrator_exported(
+    stages, tmp_path, monkeypatch, capsys, logging_setup
+):
+    monkeypatch.setenv("AIRFLOW_CTX_DAG_RUN_ID", "manual__2026-01-01T00:00:00+00:00")
+    argv = ["--out", str(tmp_path / "o"), "--link-db", str(tmp_path / "l.sqlite"), "--rows", "5"]
+    assert ep.main(argv) == 0
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["dag_run_id"] == "manual__2026-01-01T00:00:00+00:00"
+    (row,) = ml.LinkTable(tmp_path / "l.sqlite").rows()
+    assert row["dag_run_id"] == "manual__2026-01-01T00:00:00+00:00"
+
+
+def test_the_directory_of_the_link_table_is_created(stages, tmp_path):
+    link_db = tmp_path / "data" / "nested" / "links.sqlite"
+    ep.run_pipeline(tmp_path / "o", 1, 5, link_db=link_db, env=FAST)
+    assert len(ml.LinkTable(link_db).rows()) == 1

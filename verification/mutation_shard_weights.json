@@ -31,7 +31,7 @@
   "research/dbt_runner.py": 272,
   "research/detector_applicability.py": 337,
   "research/elt_duckdb.py": 352,
-  "research/elt_pipeline.py": 454,
+  "research/elt_pipeline.py": 464,
   "research/experimental_views.py": 18236,
   "research/exposure_inventory.py": 293,
   "research/fault_protocols.py": 870,
