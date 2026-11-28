@@ -672,6 +672,59 @@ slide(
     density="medium",
 )
 
+# engineering layer -------------------------------------------------------
+_eng_rows = [
+    ("DuckDB ELT over Parquet, dbt models and tests", "works", "synthetic tables, one machine"),
+    ("Airflow run, retry and failure of the pipeline", "works", "a task that fails once recovers"),
+    (
+        "MLflow, logs, traces, metrics, Grafana alerts",
+        "works",
+        "read back from the running services",
+    ),
+    (
+        "Five detection units, applicability matrix",
+        "proposal",
+        "approval and the freeze still apply",
+    ),
+    ("Spark, Great Expectations, database telemetry", "not done", "no claim made"),
+]
+slide(
+    "Engineering",
+    "".join(
+        [
+            kicker("Engineering layer"),
+            title("An operated pipeline around the benchmark, with no result of its own", 40, 62),
+            flow(
+                64,
+                190,
+                1152,
+                [
+                    "<div style='border-top:1px solid var(--bone-line)'>"
+                    + "".join(
+                        f"<div style='display:flex;gap:24px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--bone-line)'>"
+                        f"<span style='flex:0 0 560px;font-size:24px'>{a}</span>"
+                        f"<b style='flex:0 0 150px;font-size:26px'>{b}</b>"
+                        f"<span class='note' style='font-size:19px'>{c}</span></div>"
+                        for a, b, c in _eng_rows
+                    )
+                    + "</div>",
+                    "<p class='note' style='font-size:18px'>Synthetic fixtures only: none of it reads the benchmark tables or scores a detector, and no detector result depends on it.</p>",
+                ],
+                maxh=500,
+                gap=14,
+            ),
+            foot(
+                "docs/roadmap/OBSERVABILITY_E2E.md &nbsp;·&nbsp; platform/e2e_check.sh &nbsp;·&nbsp; verification/detector_applicability.md"
+            ),
+        ]
+    ),
+    tone="bone",
+    role="status",
+    family="table",
+    dominant="component status",
+    density="medium",
+)
+
 # takeaway ---------------------------------------------------------------
 slide(
     "Takeaway",
