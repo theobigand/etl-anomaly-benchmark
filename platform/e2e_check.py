@@ -64,7 +64,8 @@ def pipeline(run_id: str, dag_run_id: str, *, dbt: str = "/usr/local/bin/dbt") -
         "ETL_LOG_FORMAT": "json",
         "OTEL_SERVICE_NAME": "etl-elt-pipeline",
         "OTEL_TRACES_EXPORTER": "otlp",
-        "OTEL_METRICS_EXPORTER": "none",
+        "OTEL_METRICS_EXPORTER": "otlp",
+        "OTEL_METRIC_EXPORT_INTERVAL": "1000",
         "OTEL_LOGS_EXPORTER": "none",
         "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
         "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4318",
@@ -120,6 +121,13 @@ def mlflow_run(run_id: str) -> dict:
     }
 
 
+def prometheus(query: str) -> float | None:
+    """The sum of an instant query, or None when the series does not exist (yet)."""
+    found = get(f"{PROMETHEUS}/api/v1/query?" + urllib.parse.urlencode({"query": query}))
+    result = (found or {}).get("data", {}).get("result", [])
+    return sum(float(item["value"][1]) for item in result) if result else None
+
+
 def check(condition: bool, message: str) -> None:
     if not condition:
         raise AssertionError(message)
@@ -159,6 +167,22 @@ def success() -> None:
     )  # fmt: skip
 
 
+def success_metrics() -> None:
+    runs = wait_for(
+        "the success counter in Prometheus",
+        lambda: prometheus('sum(etl_pipeline_runs_total{outcome="success"})'),
+    )
+    check(runs >= 1, "Prometheus counts the successful pipeline run")
+    rows = wait_for("processed rows", lambda: prometheus("sum(etl_rows_processed_total)"))
+    check(rows == 300, "Prometheus holds the 300 rows the ELT stage processed")
+    stages = wait_for(
+        "stage durations", lambda: prometheus("sum(etl_stage_duration_seconds_count)")
+    )
+    check(stages == 2, "Prometheus holds one duration observation for each of the two stages")
+    nodes = wait_for("dbt nodes", lambda: prometheus("sum(etl_dbt_nodes_total)"))
+    check(nodes >= 9, "Prometheus counts the dbt nodes by status")
+
+
 def failure() -> None:
     code, summary = pipeline("e2e-fail", "dag-e2e-fail", dbt="/nonexistent/dbt")
     check(code == 75, "a run whose dbt cannot start exits 75 (infrastructure failure)")
@@ -186,6 +210,17 @@ def failure() -> None:
     )  # fmt: skip
     found = json.load(urllib.request.urlopen(search, timeout=10))["runs"]
     check(len(found) == 1 and found[0]["info"]["status"] == "FAILED", "the MLflow run ended FAILED")
+    failed = wait_for(
+        "the failure counter in Prometheus",
+        lambda: prometheus(
+            'sum(etl_pipeline_runs_total{outcome="failure",failure_class="infrastructure"})'
+        ),
+    )
+    check(failed == 1, "Prometheus counts the failed run under its failure class")
+    check(
+        prometheus('sum(etl_pipeline_runs_total{outcome="success"})') == 1,
+        "the failed run did not add a success",
+    )
 
 
 def experiments() -> list[dict]:
@@ -217,11 +252,10 @@ def main() -> int:
         capture_output=True,
     )  # fmt: skip
     success()
+    success_metrics()
     failure()
     outage()
-    print(
-        "NOTE: the pipeline exports no metrics yet; only its trace and log paths are demonstrated"
-    )
+    print("NOTE: dbt and Airflow native telemetry is not forwarded; see OBSERVABILITY_E2E.md")
     print("PASS: traces, logs and the MLflow run are retrievable and correlated")
     return 0
 

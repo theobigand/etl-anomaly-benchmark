@@ -40,6 +40,7 @@ import mlflow_link
 import obs_events
 import obs_failures
 import obs_logging
+import obs_metrics
 import obs_redaction
 import obs_tracing
 
@@ -52,15 +53,33 @@ def default_run_id(seed: int, rows: int) -> str:
 
 
 def _stage(name: str, call, policy: obs_failures.Policy) -> tuple[Any, float]:
-    """Run one stage under the retry policy with its events and span; return result and seconds."""
+    """Run one stage under the retry policy with its events, span and metrics."""
     started = time.monotonic()
+    attempts = 0
+
+    def counted():
+        nonlocal attempts
+        attempts += 1
+        try:
+            return call()
+        except Exception as error:
+            obs_metrics.count(
+                "etl.stage.failures", stage=name, failure_class=obs_failures.classify(error)[0]
+            )
+            raise
+
     with obs_tracing.span(f"elt_pipeline.{name}"):
         obs_events.emit(LOG, "stage.started", stage=name)
-        result = obs_failures.run_with_retries(
-            call, stage=name, policy=policy, idempotent=True, logger=LOG
-        )
+        try:
+            result = obs_failures.run_with_retries(
+                counted, stage=name, policy=policy, idempotent=True, logger=LOG
+            )
+        finally:
+            if attempts > 1:
+                obs_metrics.count("etl.stage.retries", attempts - 1, stage=name)
         seconds = time.monotonic() - started
         obs_events.emit(LOG, "stage.completed", stage=name, duration_s=round(seconds, 3))
+    obs_metrics.observe("etl.stage.duration", seconds, stage=name)
     return result, seconds
 
 
@@ -103,6 +122,9 @@ def run_pipeline(
                     "elt", lambda: elt_duckdb.run_elt(out, seed, rows), policy
                 )
                 record, dbt_seconds = _stage("dbt", lambda: dbt_runner.run_dbt(out, dbt), policy)
+                obs_metrics.count("etl.rows.processed", manifest["rows"], stage="elt")
+                for status in record["nodes"].values():
+                    obs_metrics.count("etl.dbt.nodes", status=status)
                 tracked["artifacts"].update(
                     {
                         "elt_manifest": out / "manifest.json",
@@ -131,6 +153,7 @@ def run_pipeline(
         except BaseException as error:
             failure_class, transient = obs_failures.classify(error)
             obs_events.emit(LOG, "run.failed", failure_class=failure_class, transient=transient)
+            obs_metrics.count("etl.pipeline.runs", outcome="failure", failure_class=failure_class)
             vars(error)["_etl_logged"] = True  # run_guarded must not report it a second time
             if not client:
                 table.add(_untracked_row("FAILED", {}))
@@ -145,6 +168,7 @@ def run_pipeline(
                     },
                 )
             )
+        obs_metrics.count("etl.pipeline.runs", outcome="success")
         obs_events.emit(
             LOG,
             "run.completed",
