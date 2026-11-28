@@ -14,6 +14,7 @@
   "research/alert_budget.py": 780,
   "research/alert_budget_summary.py": 123,
   "research/analysis_design_simulation.py": 570,
+  "research/backend_benchmark.py": 363,
   "research/batch_panel.py": 418,
   "research/batch_statistics.py": 570,
   "research/build_pool.py": 172,
