@@ -136,7 +136,7 @@ verify-types:
 # missing package into an error instead of a skip.
 verify-platform:
 	PLATFORM_REQUIRE=1 python -m pytest research/tests/test_elt_duckdb.py \
-		research/tests/test_dbt_integration.py -o addopts="-ra -q" -p no:cacheprovider
+		research/tests/test_dbt_integration.py research/tests/test_pg_relational_live.py -o addopts="-ra -q" -p no:cacheprovider
 
 verify-tools:
 	@mkdir -p $(EVIDENCE) experiments/results

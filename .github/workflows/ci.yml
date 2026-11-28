@@ -64,6 +64,17 @@ jobs:
   # pin these packages, so they run here with the dependency group installed; a missing package is an error.
   platform:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust  # a throwaway server on the runner, reachable only from it
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s
+          --health-retries 12
+    env:
+      PG_DSN: postgresql://postgres@127.0.0.1:5432/postgres
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,6 +90,7 @@ jobs:
           bash verification/runner/install_locked.sh "$RUNNER_TEMP/venv" --with-extras --editable-project
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
           bash verification/runner/install_platform.sh "$RUNNER_TEMP/venv" elt
+          bash verification/runner/install_platform.sh "$RUNNER_TEMP/venv" postgres
           # dbt keeps its own environment (ADR-0001, ADR-0005)
           bash verification/runner/install_platform.sh "$RUNNER_TEMP/dbt-venv" dbt
           echo "DBT_BIN=$RUNNER_TEMP/dbt-venv/bin/dbt" >> "$GITHUB_ENV"

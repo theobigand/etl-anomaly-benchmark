@@ -596,9 +596,21 @@
       "level": "L2",
       "reason": "It runs the synthetic DuckDB ELT and the dbt project as one pipeline and ties them to the MLflow link table and the structured events of the platform tooling, so a defect changes which engineering runs, artifacts and failures are recorded, never a scientific result; it reads no benchmark view, fits no detector and no scientific code imports it (ADR-0004, ADR-0005, ADR-0008)."
     },
+    "research/pg_relational.py": {
+      "level": "L3",
+      "reason": "It creates and drops databases and applies an integrity fault to a copy, so a defect could touch a database that is not a disposable one or change the source of the experiment; it reads no benchmark view, fits no detector, keeps SQL, values and connection strings out of reports and events, and no scientific code imports it (ADR-0006)."
+    },
     "research/pipeline_faults.py": {
       "level": "L3",
       "reason": "It injects registered faults into a stage of the synthetic pipeline and writes the manifest that holds the ground truth of the injected rows, so a defect changes which rows are faulty, whether the original is kept apart and whether ground truth could leak; it reads no benchmark view, fits no detector, refuses archived evidence paths and no scientific code imports it."
+    },
+    "research/ge_validation.py": {
+      "level": "L2",
+      "reason": "It runs a declared Great Expectations contract over a stage of the synthetic pipeline and emits the validation outcomes as structured events and a report, so a defect changes which data quality outcomes are reported, never a scientific result; it reads no benchmark view, fits no detector, learns nothing from the data it checks and no scientific code imports it (ADR-0007)."
+    },
+    "research/backend_benchmark.py": {
+      "level": "L2",
+      "reason": "It measures wall time and peak memory of the synthetic ELT backends and records the hardware and the telemetry state of every run, so a defect changes which engineering numbers are reported, never a scientific result; it reads no benchmark view, fits no detector, keeps failed runs out of every statistic and no scientific code imports it."
     },
     "research/spark_elt.py": {
       "level": "L2",
