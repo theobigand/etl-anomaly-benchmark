@@ -30,6 +30,8 @@ from typing import Any
 
 import obs_events
 import obs_failures
+import obs_metrics
+import obs_tracing
 
 LOG = logging.getLogger("etl.ge_validation")
 TIERS = ["basic", "plus", "premium"]
@@ -96,13 +98,22 @@ def _emit(outcome: dict[str, Any]) -> None:
 
 def validate_stage(directory: Path, stage: str = "raw", fail: bool = True) -> dict[str, Any]:
     """Validate ``<directory>/<stage>/orders.parquet`` against ``CONTRACT`` and write the report."""
-    directory = Path(directory)
+    with obs_tracing.span("ge_validation.validate", stage=stage):
+        return _validate(Path(directory), stage, fail)
+
+
+def _validate(directory: Path, stage: str, fail: bool) -> dict[str, Any]:
     source = directory / stage / "orders.parquet"
     if not source.is_file():
         raise obs_failures.ProcessingFailure(f"{directory} holds no {stage} stage to validate")
     outcomes = run_contract(_frame(source))
     for outcome in outcomes:
         _emit(outcome)
+        obs_metrics.count(
+            "etl.dq.expectations",
+            expectation=outcome["expectation"],
+            outcome="passed" if outcome["success"] else "failed",
+        )
     failed = [f"{o['expectation']}({o['column']})" for o in outcomes if not o["success"]]
     report = {
         "stage": stage,

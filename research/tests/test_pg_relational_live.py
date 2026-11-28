@@ -104,3 +104,29 @@ def test_events_and_reports_carry_no_sql_value_or_connection_string(caplog):
         "pg_integrity",
         "pg_integrity",
     ]
+
+
+def test_the_load_and_the_integrity_outcome_are_counted_and_the_run_has_spans(monkeypatch):
+    import contextlib
+
+    counts, spans = [], []
+    monkeypatch.setattr(
+        pg.obs_metrics, "count", lambda name, value=1, **a: counts.append((name, value, a))
+    )
+
+    @contextlib.contextmanager
+    def span(name, **attributes):
+        spans.append((name, attributes))
+        yield None
+
+    monkeypatch.setattr(pg.obs_tracing, "span", span)
+    pg.experiment(DSN, seed=1, faults=5, token="obs1")
+    assert counts == [
+        ("etl.pg.rows", 58, {"outcome": "loaded"}),
+        ("etl.pg.rows", 2, {"outcome": "rejected"}),
+        ("etl.pg.integrity", 1, {"outcome": "key_refused"}),
+    ]
+    assert spans == [
+        ("pg_relational.experiment", {"faults": 5}),
+        ("pg_relational.load", {"rows": 60}),
+    ]

@@ -23,6 +23,7 @@ import http.server
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -34,6 +35,7 @@ import urllib.request
 import orchestration_check as oc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
 COMPOSE = ["docker", "compose", "-f", os.path.join(HERE, "compose.yaml")]
 NETWORK = "etl-platform_default"
 LOGS = "etl-platform_etl-logs"
@@ -528,6 +530,137 @@ def airflow_native_metrics() -> None:
         check(any(part in n for n in names), f"Prometheus holds Airflow's native {what} metrics")
 
 
+def otel_env(service: str) -> list[str]:
+    values = {
+        "OTEL_SERVICE_NAME": service,
+        "OTEL_TRACES_EXPORTER": "otlp",
+        "OTEL_METRICS_EXPORTER": "otlp",
+        "OTEL_LOGS_EXPORTER": "none",
+        "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://alloy:4318",
+        "OTEL_METRIC_EXPORT_INTERVAL": "1000",
+        "OTEL_BSP_SCHEDULE_DELAY": "500",
+    }
+    return [arg for k, v in values.items() for arg in ("-e", f"{k}={v}")]
+
+
+COMPONENTS = """
+import obs_events, obs_logging, obs_redaction, obs_tracing, os
+from pathlib import Path
+import elt_duckdb, ge_validation, pg_relational
+obs_logging.configure(); obs_events.attach(); obs_redaction.attach()
+with obs_events.bind(pipeline_run_id="e2e-components"), obs_tracing.span("components.run"):
+    elt_duckdb.run_elt(Path("/tmp/out"), 1, 300)
+    ge_validation.validate_stage(Path("/tmp/out"), fail=False)
+    pg_relational.experiment(os.environ["PG_DSN"], 1, 5)
+"""
+
+
+def components() -> None:
+    """GE and PostgreSQL in the pipeline image, Spark in its own: spans, events, metrics."""
+    dsn = f"postgresql://etl:{os.environ['POSTGRES_PASSWORD']}@postgres:5432/etl"
+    subprocess.run(
+        ["docker", "run", "--rm", "--memory", "1g", "--network", NETWORK,
+         "-v", f"{os.path.dirname(HERE)}:/repo:ro", "-v", f"{LOGS}:/logs",
+         "-e", "PYTHONPATH=/repo/research", "-e", "ETL_LOG_DEST=file",
+         "-e", "ETL_LOG_FILE=/logs/e2e-components.log", "-e", "ETL_LOG_FORMAT=json",
+         "-e", f"PG_DSN={dsn}", *otel_env("etl-components"),
+         IMAGE, "opentelemetry-instrument", "python", "-c", COMPONENTS],
+        check=True, capture_output=True,
+    )  # fmt: skip
+    events = wait_for(
+        "the component events in Loki",
+        lambda: (
+            {e["stage"] for e in loki_lines("e2e-components") if "stage" in e}
+            >= {"pg_load", "pg_integrity"}
+            and loki_lines("e2e-components")
+        ),
+    )
+    stages = {e["stage"] for e in events if "stage" in e}
+    check(
+        {"pg_load", "pg_integrity"} <= stages and any(s.startswith("ge.") for s in stages),
+        "Loki holds the stage events of the GX contract and of the PostgreSQL experiment",
+    )
+    failed = [e for e in events if e.get("event") == "stage.failed"]
+    check(not failed, "no expectation of the clean synthetic stage failed")
+    trace = wait_for(
+        "the component trace",
+        lambda: next((e["trace_id"] for e in events if e.get("trace_id")), None),
+    )
+    names = {
+        s["name"]
+        for s in wait_for(
+            "component spans in Tempo", lambda: len(tempo_spans(trace)) >= 4 and tempo_spans(trace)
+        )
+    }
+    check(
+        {
+            "components.run",
+            "ge_validation.validate",
+            "pg_relational.experiment",
+            "pg_relational.load",
+        }
+        <= names,
+        "Tempo holds the GX and PostgreSQL spans in one trace",
+    )
+    passed = wait_for(
+        "the expectation counter",
+        lambda: prometheus('sum(etl_dq_expectations_total{outcome="passed"})'),
+    )
+    check(passed >= 5, "Prometheus counts the passed expectations by type and outcome")
+    rejected = wait_for(
+        "the PostgreSQL rows", lambda: prometheus('sum(etl_pg_rows_total{outcome="rejected"})')
+    )
+    check(rejected == 2, "Prometheus counts the two rows the foreign key rejected")
+    check(
+        prometheus('sum(etl_pg_integrity_total{outcome="key_refused"})') == 1,
+        "Prometheus counts the integrity experiment whose key refused the orphans",
+    )
+
+    import tempfile
+
+    data = tempfile.mkdtemp()
+    os.chmod(data, 0o777)
+    subprocess.run(
+        ["docker", "run", "--rm", "--memory", "1g", "-v", f"{REPO}:/repo:ro", "-v", f"{data}:/data",
+         IMAGE, "python", "/repo/research/elt_duckdb.py", "--out", "/data/elt", "--rows", "300"],
+        check=True, capture_output=True,
+    )  # fmt: skip
+    subprocess.run(
+        ["docker", "run", "--rm", "--memory", "2g", "--network", NETWORK,
+         "-v", f"{REPO}:/repo:ro", "-v", f"{data}:/data", "-v", f"{LOGS}:/logs",
+         "-e", "ETL_LOG_DEST=file", "-e", "ETL_LOG_FILE=/logs/e2e-spark.log",
+         "-e", "ETL_LOG_FORMAT=json", "-e", "ETL_CORR_PIPELINE_RUN_ID=e2e-spark",
+         *otel_env("etl-spark"),
+         "etl-spark-otel", "sh", "-c",
+         "cd /repo/research && opentelemetry-instrument python spark_elt.py "
+         "--elt-out /data/elt --out /data/out"],
+        check=True, capture_output=True,
+    )  # fmt: skip
+    runs = wait_for(
+        "the Spark run counter", lambda: prometheus('sum(etl_spark_runs_total{outcome="success"})')
+    )
+    check(runs == 1, "Prometheus counts the Spark run")
+    traceql = urllib.parse.urlencode({"q": '{ resource.service.name = "etl-spark" }', "limit": 20})
+    found = wait_for(
+        "the Spark trace in Tempo",
+        lambda: (get(f"{TEMPO}/api/search?{traceql}") or {}).get("traces") or None,
+    )
+    check(bool(found), "Tempo holds the Spark span under its own service name")
+    spark_events = wait_for(
+        "the Spark events in Loki",
+        lambda: [e for e in loki_lines("e2e-spark") if e.get("event") == "stage.completed"] or None,
+    )
+    check(
+        spark_events[0]["stage"] == "spark_mart"
+        and spark_events[0]["trace_id"] in {t["traceID"] for t in found},
+        "the Spark event in Loki carries the trace id of the Spark trace in Tempo",
+    )
+    rows = prometheus('sum(etl_rows_processed_total{stage="spark"})')
+    check(rows is not None and rows >= 4, "Prometheus holds the rows the Spark mart produced")
+    shutil.rmtree(data, ignore_errors=True)
+
+
 def outage() -> None:
     subprocess.run([*COMPOSE, "--profile", "observability", "stop", "alloy"], check=True,
                    capture_output=True, env={**os.environ, **UNREACHABLE})  # fmt: skip
@@ -550,6 +683,10 @@ def main() -> int:
     server = http.server.ThreadingHTTPServer(("127.0.0.1", SINK_PORT), Sink)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     wait_for("Grafana", lambda: grafana("/api/health") or None)
+    if os.environ.get("E2E_ONLY") == "components":  # iterate on one scenario against the live stack
+        components()
+        print("PASS (components only)")
+        return 0
     grafana_provisioning()
     success()
     success_metrics()
@@ -558,8 +695,9 @@ def main() -> int:
     alert_fires()
     airflow()
     airflow_native_metrics()
+    components()
     outage()
-    print("NOTE: native Spark, PostgreSQL and Great Expectations telemetry is not integrated")
+    print("NOTE: Spark's metrics sink and a PostgreSQL exporter are not configured")
     print("PASS: traces, logs and the MLflow run are retrievable and correlated")
     return 0
 

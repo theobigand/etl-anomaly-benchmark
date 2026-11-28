@@ -29,16 +29,16 @@ emits it). "Native" means the tool's own telemetry; "wrapper" means the platform
 | dbt | not forwarded (dbt's own log file) | demonstrated (node duration and count from `run_results.json`) | demonstrated (stage span only) | demonstrated (invocation id in the record, run identifiers in events) | wrapper around the invocation and its native artifacts |
 | Airflow | task logs only through its API; pipeline logs demonstrated | demonstrated (native scheduler, task instance and DAG run metrics through its OTel settings) | not forwarded (the pipeline's spans are the pipeline's) | demonstrated (the DAG run id comes from Airflow's task environment) | native metrics, wrapper for the rest |
 | MLflow | tags and parameters on the run | stage durations and node count as run metrics | not instrumented | demonstrated (trace id and pipeline run id on the run, link table) | application client |
-| Spark (`spark_elt`) | emitted (application id and failure record in files) | available, not configured (Spark's metrics sinks) | not integrated | application id in the manifest only | wrapper; native sinks unused |
-| PostgreSQL (`pg_relational`) | emitted (stage events without SQL or values) | not integrated (no exporter in the stack) | not integrated | not integrated | wrapper |
-| Great Expectations (`ge_validation`) | emitted (one event per expectation, failure class `data_quality`) | not exported | not integrated | events carry the bound identifiers | wrapper |
+| Spark (`spark_elt`) | demonstrated (stage events in Loki with the trace id; application id and failure record in files) | demonstrated (run counter, rows of the mart) | demonstrated (span under its own service name) | demonstrated (the event carries the trace id of the Spark trace; the pipeline run id is adopted from `ETL_CORR_*`) | wrapper around the driver; Spark's metrics sinks are available, not configured |
+| PostgreSQL (`pg_relational`) | demonstrated (stage events without SQL or values) | demonstrated (rows loaded and rejected, integrity outcome) | demonstrated (experiment and load spans) | demonstrated (events carry the bound identifiers and the trace id) | wrapper; no PostgreSQL exporter in the stack |
+| Great Expectations (`ge_validation`) | demonstrated (one event per expectation, failure class `data_quality`) | demonstrated (expectations by type and outcome) | demonstrated (validation span) | demonstrated (events carry the bound identifiers and the trace id) | wrapper |
 | Alloy, Loki, Tempo, Prometheus, Grafana | demonstrated (they are the path) | Prometheus holds the series; Grafana queries them | Tempo holds the spans | trace id links log lines and traces both ways | native |
 
-The acceptance of #164 asks for the matrix and a demonstrated correlation for each integrated component. The matrix
-above is that record; the correlation is demonstrated for the DuckDB ELT, dbt, Airflow and MLflow path. Spark,
-PostgreSQL and Great Expectations are *emitted* or *not integrated*, not demonstrated, so #164 stays open until they
-reach the backends or the issue is narrowed by its owner. No claim of native tracing is made where it is not supported or
-not enabled.
+The acceptance of #164 asks for the matrix and a demonstrated correlation for each integrated component. The matrix above is
+that record; the correlation is demonstrated for the DuckDB ELT, dbt, Airflow, MLflow, Great Expectations, PostgreSQL and
+Spark path. The signals of Spark, PostgreSQL and Great Expectations are those the platform's wrapper emits around them;
+Spark's own metrics sinks and a PostgreSQL exporter are available but not configured, and no claim of native tracing is
+made where it is not supported or not enabled.
 
 ## Scenarios checked (2026-11-28, all passed)
 
@@ -53,10 +53,17 @@ not enabled.
 5. Grafana (#163): the data sources, the three dashboards and the alert rule are provisioned from files; the queries of every stat panel return frames from the live backends and the Loki log panel finds the `run.failed` lines; after the controlled failure the `Pipeline run failed` rule fires and the operations webhook receives it with its severity, dashboard and runbook.
 6. Telemetry outage: with Alloy stopped the pipeline still succeeds and exits 0 (tracing is failure-proof, ADR-0009).
 
+7. Components (Great Expectations, PostgreSQL, Spark): the declared contract and the PostgreSQL experiment run in the
+   pipeline image under one trace, Spark in its own image with the OpenTelemetry distribution; Loki holds their stage events
+   (no expectation of the clean stage failed), Tempo holds the spans (one trace for the first two, the Spark span under its
+   own service name), Prometheus holds the passed expectations, the two rows the key rejected, the integrity outcome, the
+   Spark run and the rows of its mart, and the Spark event in Loki carries the trace id of the Spark trace in Tempo.
+
 ## Not demonstrated
 
-dbt's structured log events (only the node results of its `run_results.json` are read and forwarded as metrics; whether
-dbt 1.12.7 offers a further supported telemetry interface was not verified), Airflow's traces and logs (only its metrics are forwarded), retention behaviour and a
-retry scenario read back from Prometheus (retries are covered by unit tests; the Airflow retry is read from Loki and
-MLflow). Spark, PostgreSQL and Great Expectations are not integrated. #164 therefore stays open until its per-tool
-capability and gap matrix covers them.
+Spark's own metrics sinks and a PostgreSQL exporter (only what the platform's wrappers emit reaches the backends), dbt's
+structured log events (only the node results of `run_results.json` are forwarded as metrics; whether dbt 1.12.7 offers a
+further supported telemetry interface was not verified), Airflow's traces and logs (only its metrics are forwarded),
+retention behaviour, and a retry scenario read back from Prometheus (retries are covered by unit tests; the Airflow retry is
+read from Loki and MLflow). The data observability measurements (`docs/roadmap/DATA_OBSERVABILITY.md`) are not yet called
+from the pipeline.

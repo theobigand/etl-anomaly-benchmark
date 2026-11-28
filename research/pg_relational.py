@@ -28,6 +28,8 @@ from typing import Any
 import numpy as np
 import obs_events
 import obs_failures
+import obs_metrics
+import obs_tracing
 
 LOG = logging.getLogger("etl.pg_relational")
 NAME = re.compile(r"etl_[a-z0-9_]{1,40}")
@@ -170,6 +172,11 @@ def inject(conn: Any, name: str, source: str, faults: int, seed: int) -> list[in
 
 def experiment(dsn: str, seed: int, faults: int, token: str | None = None) -> dict[str, Any]:
     """Run the whole experiment on two disposable databases and return the report."""
+    with obs_tracing.span("pg_relational.experiment", faults=faults):
+        return _experiment(dsn, seed, faults, token)
+
+
+def _experiment(dsn: str, seed: int, faults: int, token: str | None) -> dict[str, Any]:
     psycopg = _psycopg()
     token = token or secrets.token_hex(4)
     source, copy = f"etl_src_{token}", f"etl_copy_{token}"
@@ -179,7 +186,10 @@ def experiment(dsn: str, seed: int, faults: int, token: str | None = None) -> di
         obs_events.emit(LOG, "stage.started", stage="pg_load")
         create_database(admin, source)
         with connect(dsn, source) as conn:
-            report = load(conn, parents, children)
+            with obs_tracing.span("pg_relational.load", rows=len(children)):
+                report = load(conn, parents, children)
+            obs_metrics.count("etl.pg.rows", report["loaded"], outcome="loaded")
+            obs_metrics.count("etl.pg.rows", report["rejected"], outcome="rejected")
             before = counts(conn)
         obs_events.emit(LOG, "stage.completed", stage="pg_load")
         obs_events.emit(LOG, "stage.started", stage="pg_integrity")
@@ -195,6 +205,9 @@ def experiment(dsn: str, seed: int, faults: int, token: str | None = None) -> di
             except psycopg.errors.ForeignKeyViolation:
                 refused = True
             found = orphans(conn)
+            obs_metrics.count(
+                "etl.pg.integrity", outcome="key_refused" if refused else "key_accepted"
+            )
         with connect(dsn, source) as conn:
             unchanged = counts(conn) == before and orphans(conn) == 0
         obs_events.emit(LOG, "stage.completed", stage="pg_integrity")

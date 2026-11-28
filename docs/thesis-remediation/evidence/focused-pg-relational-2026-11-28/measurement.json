@@ -12,17 +12,17 @@
   "kind": "local focused development measurement of one new engineering module (issue #145); not the controller campaign, not attested",
   "modules": {
     "research/pg_relational.py": {
-      "eligible": 377,
-      "killed": 377,
+      "eligible": 433,
+      "killed": 433,
       "level": "L3",
       "raw_score": 100.0,
-      "source_sha256": "b18bb78d0642d578f8b7eb95df222049813a3fe511cf6ca303ef4df8552a1e3e",
+      "source_sha256": "8e9e82587b00a97f24e7a23ed3edb5b3d6844f7e1e8b9179322e3f7e4687adc9",
       "status": "PASS_RAW",
       "survived": 0,
       "threshold": 95
     }
   },
-  "note": "No timeout and no survivor. The live tests run in the platform job against a PostgreSQL service container.",
+  "note": "No timeout and no survivor. The live tests run in the platform job against a PostgreSQL service container. Re-measured 2026-11-28 after spans, counters and (for Spark) structured events were added for #164.",
   "survivors": {
     "research/pg_relational.py": []
   },
