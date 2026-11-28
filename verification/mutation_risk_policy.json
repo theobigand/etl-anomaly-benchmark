@@ -588,6 +588,10 @@
       "level": "L2",
       "reason": "It runs a synthetic ELT through DuckDB and writes the provenance manifest of the platform tooling, so a defect changes which engineering artifacts are written or recorded, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths, and no scientific code imports it (ADR-0004)."
     },
+    "research/obs_metrics.py": {
+      "level": "L2",
+      "reason": "It records the operational metrics of the platform tooling through OpenTelemetry with registered names and bounded attributes, so a defect changes which operational measurements are exported, never a scientific result; it never raises into the caller, carries no identifier, record value or score, and no scientific code imports it (ADR-0009)."
+    },
     "research/elt_pipeline.py": {
       "level": "L2",
       "reason": "It runs the synthetic DuckDB ELT and the dbt project as one pipeline and ties them to the MLflow link table and the structured events of the platform tooling, so a defect changes which engineering runs, artifacts and failures are recorded, never a scientific result; it reads no benchmark view, fits no detector and no scientific code imports it (ADR-0004, ADR-0005, ADR-0008)."

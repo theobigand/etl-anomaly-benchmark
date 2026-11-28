@@ -40,6 +40,7 @@ import mlflow_link
 import obs_events
 import obs_failures
 import obs_logging
+import obs_metrics
 import obs_redaction
 import obs_tracing
 
@@ -52,15 +53,33 @@ def default_run_id(seed: int, rows: int) -> str:
 
 
 def _stage(name: str, call, policy: obs_failures.Policy) -> tuple[Any, float]:
-    """Run one stage under the retry policy with its events and span; return result and seconds."""
+    """Run one stage under the retry policy with its events, span and metrics."""
     started = time.monotonic()
+    attempts = 0
+
+    def counted():
+        nonlocal attempts
+        attempts += 1
+        try:
+            return call()
+        except Exception as error:
+            obs_metrics.count(
+                "etl.stage.failures", stage=name, failure_class=obs_failures.classify(error)[0]
+            )
+            raise
+
     with obs_tracing.span(f"elt_pipeline.{name}"):
         obs_events.emit(LOG, "stage.started", stage=name)
-        result = obs_failures.run_with_retries(
-            call, stage=name, policy=policy, idempotent=True, logger=LOG
-        )
+        try:
+            result = obs_failures.run_with_retries(
+                counted, stage=name, policy=policy, idempotent=True, logger=LOG
+            )
+        finally:
+            if attempts > 1:
+                obs_metrics.count("etl.stage.retries", attempts - 1, stage=name)
         seconds = time.monotonic() - started
         obs_events.emit(LOG, "stage.completed", stage=name, duration_s=round(seconds, 3))
+    obs_metrics.observe("etl.stage.duration", seconds, stage=name)
     return result, seconds
 
 
@@ -80,6 +99,7 @@ def run_pipeline(
     policy = obs_failures.policy(environment)
     run_id = pipeline_run_id or default_run_id(seed, rows)
     ids = {"pipeline_run_id": run_id, **({"dag_run_id": dag_run_id} if dag_run_id else {})}
+    Path(link_db).parent.mkdir(parents=True, exist_ok=True)
     table = mlflow_link.LinkTable(link_db)
     client = mlflow_link.MlflowRest(mlflow_url) if mlflow_url else None
     out = Path(out)
@@ -103,6 +123,9 @@ def run_pipeline(
                     "elt", lambda: elt_duckdb.run_elt(out, seed, rows), policy
                 )
                 record, dbt_seconds = _stage("dbt", lambda: dbt_runner.run_dbt(out, dbt), policy)
+                obs_metrics.count("etl.rows.processed", manifest["rows"], stage="elt")
+                for status in record["nodes"].values():
+                    obs_metrics.count("etl.dbt.nodes", status=status)
                 tracked["artifacts"].update(
                     {
                         "elt_manifest": out / "manifest.json",
@@ -122,7 +145,7 @@ def run_pipeline(
                         obs_events.emit(LOG, "artifact.written", artifact=name)
                 summary = {
                     "pipeline_run_id": run_id,
-                    "dag_run_id": dag_run_id,
+                    "dag_run_id": obs_events.current().get("dag_run_id"),
                     "elt_run_id": manifest["run_id"],
                     "dbt_invocation_id": record["invocation_id"],
                     "mlflow_run_id": obs_events.current().get("mlflow_run_id"),
@@ -131,6 +154,7 @@ def run_pipeline(
         except BaseException as error:
             failure_class, transient = obs_failures.classify(error)
             obs_events.emit(LOG, "run.failed", failure_class=failure_class, transient=transient)
+            obs_metrics.count("etl.pipeline.runs", outcome="failure", failure_class=failure_class)
             vars(error)["_etl_logged"] = True  # run_guarded must not report it a second time
             if not client:
                 table.add(_untracked_row("FAILED", {}))
@@ -145,6 +169,7 @@ def run_pipeline(
                     },
                 )
             )
+        obs_metrics.count("etl.pipeline.runs", outcome="success")
         obs_events.emit(
             LOG,
             "run.completed",
@@ -181,6 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     obs_logging.configure()
     obs_events.attach()
     obs_redaction.attach()
+    obs_events.adopt()  # identifiers an orchestrator exported (ETL_CORR_*, AIRFLOW_CTX_DAG_RUN_ID)
 
     def run() -> int:
         summary = run_pipeline(
