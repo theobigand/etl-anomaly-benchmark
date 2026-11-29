@@ -192,6 +192,26 @@ def test_retrieval_breaks_cosine_ties_stably_at_8_decimals(monkeypatch):
     assert res[0]["retrieved_ids"] == ["c", "a", "b"]
 
 
+def test_stable_predict_breaks_decision_function_ties_at_6_decimals():
+    import numpy as np
+
+    class _DummyClf:
+        classes_ = np.array(["alpha", "beta", "gamma"])
+
+        def decision_function(self, mat):
+            return np.asarray(mat, dtype=float)
+
+    preds = nlp._stable_predict(
+        _DummyClf(),
+        [
+            [0.50000001, 0.50000004, 0.1],  # tie at 6 decimals -> first class "alpha"
+            [0.500000, 0.500010, 0.1],  # distinct at 5th decimal -> "beta"
+            [0.1, 0.2, 0.9],  # clear winner -> "gamma"
+        ],
+    )
+    assert preds == ["alpha", "beta", "gamma"]
+
+
 def test_train_only_vectorizer_vocabulary_ignores_test_tokens():
     train_texts = ["alpha beta gamma", "alpha delta"]
     test_texts = ["alpha zzzunseentoken999"]

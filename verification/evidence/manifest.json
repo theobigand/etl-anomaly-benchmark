@@ -6,8 +6,8 @@
     "paper/figures/quality_cost.pdf": "7ecbce1921189214de7e613df0746bd794d2cc09369c725886b8d5f7c1921e53",
     "paper/figures/severity_curves.pdf": "d7e7e29076a3f9f5a58c7dabc31d454af2deb0ae8f9ba9b297d43e85a154b811",
     "paper/figures/severity_curves.png": "335a5475a0b5d39e40f0336a3c48c733ca9d9a0f80fa496239a1b59ed1efdb6d",
-    "paper/main.pdf": "27d91836d929db511b51cf853b25f404c68814a2f7a6865cbd0ab3574ebbdde6",
-    "paper/main.tex": "aa42792b535944f9852105cce96a0c10dfba9b946b549fa3b6337944bf0e3bb7",
+    "paper/main.pdf": "9b35bab101ab8e706fd6382c967da46453748870798e47f62121dc6676fd72af",
+    "paper/main.tex": "2df3d7ce3cf4cab4d0277d2fb12426328c05056d59e61aeb3005ca5bc05c3e38",
     "paper/references.bib": "ecf1c74309c1225412785021c141ff71a9a83c6721d57bcf213c04626da5904a",
     "verification/evidence/benchmark_cardio.csv": "9f9403b0354b19a37cbeb21c9e7e5fe193f9020dc68111e45e33a1904f661675",
     "verification/evidence/benchmark_cardio.md": "531d53f4651666cfef55ff226b59d04227cd621784ea75af33ec86ea4d3bd22b",
@@ -100,6 +100,6 @@
   "platform": "macOS-27.0-arm64-arm-64bit",
   "python": "3.11.17",
   "schema_version": 1,
-  "source_revision": "6cab3f70423cb7b3cfabc80d7c341fdf20e42fe3",
+  "source_revision": "91d2e810c611b0cb8d5ea33cb755d6f4e8198112",
   "worktree_dirty": true
 }
