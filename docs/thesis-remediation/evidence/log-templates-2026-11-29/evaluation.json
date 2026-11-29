@@ -1,0 +1,42 @@
+{
+ "docs/thesis-remediation/evidence/drift-threshold-focused-2026-11-15.log": {
+  "lines": 945,
+  "matched": 255,
+  "sha256": "3a12fb0bf9d6b0d3b2807197511e226c4a2274073e1b59c50d449b2288c5d2f1",
+  "templates": 21,
+  "test_lines": 284,
+  "train_lines": 661,
+  "unknown": 29,
+  "unknown_rate": 0.10211267605633803
+ },
+ "docs/thesis-remediation/evidence/temporal-boundary-focused-2026-11-15.log": {
+  "lines": 912,
+  "matched": 243,
+  "sha256": "2cfa24655d6d3e565e21f03ac0a2884e38f61b3a4fbd2c0549a3713847f644b3",
+  "templates": 21,
+  "test_lines": 274,
+  "train_lines": 638,
+  "unknown": 31,
+  "unknown_rate": 0.11313868613138686
+ },
+ "docs/thesis-remediation/evidence/uci-csv-focused-2026-11-15.log": {
+  "lines": 938,
+  "matched": 251,
+  "sha256": "fb9623472af54c4516f8721f5e9de0724773126eb5c8545192d4df065893bd29",
+  "templates": 21,
+  "test_lines": 282,
+  "train_lines": 656,
+  "unknown": 31,
+  "unknown_rate": 0.1099290780141844
+ },
+ "verification/evidence/natural_temporal/run.log": {
+  "lines": 10019,
+  "matched": 3001,
+  "sha256": "5a32bc3d56f687332068152363182e067bef01ca2e1b8e4a5c1215b3337dcf12",
+  "templates": 4,
+  "test_lines": 3006,
+  "train_lines": 7013,
+  "unknown": 5,
+  "unknown_rate": 0.00166333998669328
+ }
+}
