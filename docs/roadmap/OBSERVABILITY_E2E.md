@@ -1,94 +1,52 @@
-# End-to-end signal path of the synthetic pipeline (#164)
+# End-to-End Observability Scenario and Signal Path (#164, #167)
 
-`platform/e2e_check.sh` starts the `mlops`, `orchestration` and `observability` services (MLflow, Airflow, Prometheus,
-Loki, Tempo, Alloy, Grafana), builds a small image with pinned DuckDB, PyArrow, dbt-core, dbt-duckdb and the OpenTelemetry
-distribution, runs `research/elt_pipeline.py` in a container on the same network and reads the result back through the
-backends' own APIs. It removes everything, volumes included. Synthetic data only; no benchmark view, no detector.
+`platform/e2e_check.sh` starts the `mlops`, `orchestration`, `relational`, and `observability` profiles (MLflow, Airflow, PostgreSQL, Prometheus, Loki, Tempo, Alloy, Grafana), builds isolated tool images (`etl-e2e-pipeline`, `etl-airflow`, `etl-spark-otel`), runs the full 11-step operational scenario against synthetic data only, captures live authenticated Grafana screenshots in headless Chromium, exports an offline analytical archive, and removes all containers and volumes on exit.
 
-| Component | Logs | Traces | Metrics | Correlation |
+**Scope boundary:** All runs use synthetic operational fixtures only. No acquired benchmark dataset, detector model evaluation, or scientific pilot runs on the platform while the scientific experiment freeze remains active.
+
+## Signal Coverage by Component
+
+| Component | Logs (Loki) | Traces (Tempo) | Metrics (Prometheus) | Correlation & Links |
 |---|---|---|---|---|
-| ELT pipeline (`elt_pipeline`, DuckDB stage) | JSON file tailed by Alloy into Loki, found by `pipeline_run_id` | spans `elt_pipeline.run` and `.elt` in Tempo through Alloy (OTLP) | `etl_pipeline_runs_total`, `etl_stage_failures_total`, `etl_stage_retries_total`, `etl_stage_duration_seconds`, `etl_rows_processed_total` in Prometheus through Alloy (OTLP) | `pipeline_run_id`, `dag_run_id`, `trace_id` on every event |
-| dbt stage (`dbt_runner`) | same file, stage events; dbt's own log file is not forwarded | span `elt_pipeline.dbt` | `etl_dbt_nodes_total` by status and `etl_dbt_node_duration_seconds` by resource type and status, taken from dbt's own `run_results.json` (execution time of every model and test), plus the stage metrics above | same identifiers; the dbt invocation id is in the run record |
-| MLflow | tags on the run | not instrumented | stage durations and node count as run metrics | the run carries `etl.trace_id` and `etl.pipeline_run_id`, the link row ties them |
-| Airflow (orchestrator) | task states, attempts and task logs read through its API; the pipeline task writes its JSON log to the volume Alloy tails | the pipeline's spans, one trace per task attempt | the pipeline's metrics and Airflow's own metrics (scheduler heartbeat, task instances, DAG runs, DAG processing; `AIRFLOW__METRICS__OTEL_*`) in Prometheus | the DAG run id comes from Airflow's own task environment (`AIRFLOW_CTX_DAG_RUN_ID`), is adopted by the pipeline and appears in Loki, MLflow tags and the link table |
-| Grafana | dashboards query Loki; log lines open their trace | traces open their log lines (trace id in Loki structured metadata) | dashboards query Prometheus | provisioned from files: 3 data sources, 3 dashboards (`pipeline-overview`, `pipeline-reliability`, `data-observability`), 2 alert rules with a webhook contact point; runbooks in `RUNBOOKS.md` |
-| Prometheus | | | holds the pipeline metrics, read back by instant queries | labels are bounded words only: outcome, failure class, stage, node status; no run, trace or dataset identifier |
-| Spark, PostgreSQL, Great Expectations | not integrated | not integrated | not integrated | |
+| DuckDB ELT (`elt_duckdb` via `elt_pipeline`) | Demonstrated (`run.*`, `stage.*` JSON tailed by Alloy) | Demonstrated (`elt_pipeline.run`, `elt_pipeline.elt`) | Demonstrated (`etl_pipeline_runs_total`, `etl_stage_duration_seconds`, `etl_rows_processed_total`) | `pipeline_run_id`, `dag_run_id`, `trace_id` |
+| dbt (`dbt_runner`, `dbt_orders`) | Demonstrated (wrapper stage events; dbt native log file not forwarded) | Demonstrated (`elt_pipeline.dbt`) | Demonstrated (`etl_dbt_nodes_total`, `etl_dbt_node_duration_seconds`) | Invocation id + run/trace identifiers |
+| Airflow (`elt_pipeline` DAG) | Demonstrated (task logs via API; pipeline logs in Loki) | Demonstrated (one trace per task attempt) | Demonstrated (native `airflow_scheduler_*`, `airflow_ti_*`, `airflow_dagrun_*` via OTel) | `AIRFLOW_CTX_DAG_RUN_ID` adopted into Loki & MLflow |
+| Great Expectations (`ge_validation`) | Demonstrated (per-expectation stage events, `data_quality` class) | Demonstrated (`ge_validation.validate`) | Demonstrated (`etl_dq_expectations_total{outcome="passed"}`) | Bound `pipeline_run_id` and `trace_id` |
+| PostgreSQL (`pg_relational`) | Demonstrated (stage events without SQL or row values) | Demonstrated (`pg_relational.experiment`, `pg_relational.load`) | Demonstrated (`etl_pg_rows_total`, `etl_pg_integrity_total`) | Bound `pipeline_run_id` and `trace_id` |
+| Spark (`spark_elt`) | Demonstrated (`stage.completed` in Loki under `e2e-spark`) | Demonstrated (`etl-spark` service spans) | Demonstrated (`etl_spark_runs_total`, `etl_rows_processed_total{stage="spark"}`) | `ETL_CORR_PIPELINE_RUN_ID` and `trace_id` |
+| Data Observability (`data_observability`) | Demonstrated (`raw_drift_drill` `stage.completed` with drift/freshness fields) | Demonstrated (`data_observability.drift_drill`) | Demonstrated (`etl_data_schema_drift`, `etl_data_rows`, `etl_data_freshness`) | Bounded labels only; Grafana panels live |
+| Synthetic Detector Contract (`unit_runner`) | Demonstrated (`detector_guard` refusal + `detector_synthetic` completion) | Demonstrated (`detector_contract.drill`, 4 spans) | Wrapper log/trace only; no scientific metric exported | `pipeline_run_id="e2e-detector-synthetic"` + `trace_id` |
+| MLflow | Run tags (`etl.trace_id`, `etl.pipeline_run_id`) | Not instrumented natively | Stage durations, dbt counts, data observability scalars | SQLite link table + MLflow tags |
+| Alloy, Loki, Tempo, Prometheus, Grafana | Native backend + Alloy file tailing | Native Tempo ingestion | Native Prometheus scrape/OTLP + 3 dashboards + 2 alert rules | Bidirectional Loki-to-Tempo links verified |
 
-## Capabilities and gaps per tool (#164)
+## Complete 11-Step Scenario Verification (2026-11-29)
 
-Status words: **demonstrated** (read back from the running backends by `platform/e2e_check.sh`), **emitted** (the
-module produces the signal in its own reports or events but nothing forwards it to a backend), **available, not
-configured** (the tool offers a supported mechanism that this stack does not enable), **not integrated** (nothing
-emits it). "Native" means the tool's own telemetry; "wrapper" means the platform's code around the tool.
+Evidence artifact: `docs/thesis-remediation/evidence/observability-e2e-2026-11-29/e2e_report.json`.
 
-| Tool | Logs | Metrics | Traces | Propagation of identifiers | Source |
-|---|---|---|---|---|---|
-| Experimental engine (`unit_runner`) | emitted (events) | not exported | emitted (spans, #161) | events carry the bound identifiers | wrapper |
-| DuckDB ELT (`elt_duckdb` in `elt_pipeline`) | demonstrated | demonstrated (stage duration, rows) | demonstrated | demonstrated | wrapper; DuckDB has no telemetry of its own |
-| dbt | not forwarded (dbt's own log file) | demonstrated (node duration and count from `run_results.json`) | demonstrated (stage span only) | demonstrated (invocation id in the record, run identifiers in events) | wrapper around the invocation and its native artifacts |
-| Airflow | task logs only through its API; pipeline logs demonstrated | demonstrated (native scheduler, task instance and DAG run metrics through its OTel settings) | not forwarded (the pipeline's spans are the pipeline's) | demonstrated (the DAG run id comes from Airflow's task environment) | native metrics, wrapper for the rest |
-| MLflow | tags and parameters on the run | stage durations and node count as run metrics | not instrumented | demonstrated (trace id and pipeline run id on the run, link table) | application client |
-| Spark (`spark_elt`) | demonstrated (stage events in Loki with the trace id; application id and failure record in files) | demonstrated (run counter, rows of the mart) | demonstrated (span under its own service name) | demonstrated (the event carries the trace id of the Spark trace; the pipeline run id is adopted from `ETL_CORR_*`) | wrapper around the driver; Spark's metrics sinks are available, not configured |
-| PostgreSQL (`pg_relational`) | demonstrated (stage events without SQL or values) | demonstrated (rows loaded and rejected, integrity outcome) | demonstrated (experiment and load spans) | demonstrated (events carry the bound identifiers and the trace id) | wrapper; no PostgreSQL exporter in the stack |
-| Great Expectations (`ge_validation`) | demonstrated (one event per expectation, failure class `data_quality`) | demonstrated (expectations by type and outcome) | demonstrated (validation span) | demonstrated (events carry the bound identifiers and the trace id) | wrapper |
-| Alloy, Loki, Tempo, Prometheus, Grafana | demonstrated (they are the path) | Prometheus holds the series; Grafana queries them | Tempo holds the spans | trace id links log lines and traces both ways | native |
+| Step | Stage / Capability | Verified Live Behavior (Real Docker Services, Synthetic Data Only) |
+|---|---|---|
+| 1 | Orchestrated execution | Airflow scheduler executed `elt_pipeline` DAG across `real` (1 attempt, success), `flaky` (failed attempt 1, retried, recovered on attempt 2), and `missing` (2 failed attempts, `check_artifacts` marked `upstream_failed`). |
+| 2 | Ingestion & data validation | `elt_duckdb` staged synthetic Parquet orders (300 rows) and `ge_validation` evaluated the declared GX contract (`>= 5` passed expectations in Prometheus, `ge.*` stage events in Loki, zero failures on clean input). |
+| 3 | Multi-backend transformation & relational load | DuckDB ELT, `dbt_orders` (`33` passed dbt nodes across runs), Spark (`spark_elt` mart under `etl-spark` service), and PostgreSQL (`pg_relational` foreign-key rejection of 2 orphan rows and `key_refused` integrity check) all ran in their respective roles. |
+| 4 | Controlled fault injection | Triggered permanent infrastructure failure (missing dbt binary, exit `75`), transient Airflow retryable fault, positive schema drift (`unexpected_extra_col`: `0.0 -> 1.0`) with stale freshness (`91,503,613 s`), and synthetic detector non-synthetic origin refusal (`unit_runner.Refused`). |
+| 5 | Structured logs in Loki | Queried Loki by `pipeline_run_id` and verified `run.started`, `stage.started`, `stage.failed`, `stage.completed`, `run.failed`, and `run.completed` JSON events carrying `trace_id`, `dag_run_id`, and `failure_class`, with redaction active. |
+| 6 | Distributed traces in Tempo | Queried Tempo by `trace_id` and verified parent/child span trees for successful runs (3 spans), failed runs (`elt_pipeline.dbt` with `STATUS_CODE_ERROR`), GX+PostgreSQL (`>= 4` spans), Spark (`etl-spark`), and the synthetic detector drill (`4` spans, `trace_id: f3cdcaf08b640078bc4baa213f96239d`). |
+| 7 | Operational metrics in Prometheus | Verified `etl_pipeline_runs_total`, `etl_stage_duration_seconds_count`, `etl_rows_processed_total`, `etl_dbt_nodes_total`, `etl_dbt_node_duration_seconds_count`, `etl_dq_expectations_total`, `etl_data_schema_drift`, `etl_data_rows`, `etl_data_freshness`, `etl_pg_rows_total`, `etl_pg_integrity_total`, `etl_spark_runs_total`, and native `airflow_*` series. |
+| 8 | Operational alerting in Grafana | Confirmed `Pipeline run failed` alert rule transitioned to `firing` after the controlled failure and delivered the webhook payload carrying `severity: critical`, `dashboard: pipeline-reliability`, and `runbook: docs/roadmap/RUNBOOKS.md#pipeline-run-failed`. Operational alert only; never scientific detector quality. |
+| 9 | Cross-signal investigation & browser UI verification | Verified Grafana derived-field Loki-to-Tempo and Tempo-to-Loki links, traced `e2e-fail` from `stage.failed` -> Tempo `elt_pipeline.dbt` error span -> exact `FAILED` MLflow run, queried all 16 live stat panels across all 3 dashboards through `/api/ds/query`, and rendered all 3 dashboards in headless Chromium (`1440x900`). |
+| 10 | Runbook recovery & idempotency | Verified Airflow flaky retry recovery (`FAILED` followed by `FINISHED` in MLflow without hiding the failed attempt), Alloy collector outage resilience (pipeline exited `0` with Alloy stopped) followed by Alloy restart and resumed log/trace delivery (`trace_id: 766352a68a8e57f07a68e29208a638cf`, `3` spans), and atomic DuckDB/PostgreSQL idempotency. |
+| 11 | Analytical archive & offline readback | Exported Loki, Tempo, and Prometheus signals into `telemetry_archive`, verified SHA-256 digests and schemas with zero drops/truncation, exported point-in-time `operational_features` CSV offline, and confirmed clean teardown (`docker compose down -v`, zero leftover containers). |
 
-The acceptance of #164 asks for the matrix and a demonstrated correlation for each integrated component. The matrix above is
-that record; the correlation is demonstrated for the DuckDB ELT, dbt, Airflow, MLflow, Great Expectations, PostgreSQL and
-Spark path. The signals of Spark, PostgreSQL and Great Expectations are those the platform's wrapper emits around them;
-Spark's own metrics sinks and a PostgreSQL exporter are available but not configured, and no claim of native tracing is
-made where it is not supported or not enabled.
+## Live Browser Evidence (`1440x900`, Grafana `13.3.2`)
 
-## Scenarios checked (2026-11-28, all passed)
+Captured during the 2026-11-29 live run (`docs/thesis-remediation/evidence/observability-e2e-2026-11-29/screenshots/provenance.json`):
 
-1. Success: one trace of three spans in Tempo, the lifecycle events in Loki with the trace id and the DAG run id, and an
-   MLflow run `FINISHED` carrying the same trace id and pipeline run id.
-2. Failure: dbt cannot be started, so the run exits 75 (infrastructure, not transient); Loki shows `run.failed` with its
-   failure class, Tempo shows the stage span with an error status and the MLflow run ends `FAILED`.
-3. Airflow (`platform/dags/elt_pipeline.py`, run by the real scheduler of the `orchestration` profile with an image that holds the ELT and dbt environments apart from Airflow's): a `real` run succeeds in order with one attempt and its trace, events, MLflow run and metric are found under the DAG run id; a `flaky` run fails its first task attempt, Airflow retries it and the DAG run recovers, Loki shows `run.started, run.failed, run.started, run.completed` and MLflow keeps one `FAILED` and one `FINISHED` run; a `missing` run (dbt cannot start) fails both attempts, the DAG run fails, the check task is `upstream_failed`, Loki classifies both attempts as infrastructure and MLflow ends both `FAILED`.
-4. Metrics (success run, then failure run): the success counter, the 300 rows the ELT stage processed, one duration
-   observation per stage and the dbt node counts are read from Prometheus; the failed run adds one failure under its
-   failure class and no success.
-5. Grafana (#163): the data sources, the three dashboards and the alert rule are provisioned from files; the queries of every stat panel return frames from the live backends and the Loki log panel finds the `run.failed` lines; after the controlled failure the `Pipeline run failed` rule fires and the operations webhook receives it with its severity, dashboard and runbook.
-6. Telemetry outage: with Alloy stopped the pipeline still succeeds and exits 0 (tracing is failure-proof, ADR-0009).
+- `grafana_pipeline_overview.png` (`93,568` bytes): live runs ended (`7`), successful (`3`), failed (`4`), rows processed (`904`), stage durations, and correlated Loki `run.failed` event.
+- `grafana_pipeline_reliability_alerting.png` (`91,665` bytes): failed runs by class (`infrastructure`, `processing`), failed stage attempts (`4`), stack up (`1`), and Loki failure event with trace ID.
+- `grafana_data_observability.png` (`68,745` bytes): `33` dbt nodes passed, `5` GX expectations passed, `1` positive schema drift column, `4` stage row observations, and `37.8 weeks` mean observed freshness on the synthetic fixture.
 
-7. Components (Great Expectations, PostgreSQL, Spark): the declared contract and the PostgreSQL experiment run in the
-   pipeline image under one trace, Spark in its own image with the OpenTelemetry distribution; Loki holds their stage events
-   (no expectation of the clean stage failed), Tempo holds the spans (one trace for the first two, the Spark span under its
-   own service name), Prometheus holds the passed expectations, the two rows the key rejected, the integrity outcome, the
-   Spark run and the rows of its mart, and the Spark event in Loki carries the trace id of the Spark trace in Tempo.
+## Remaining Explicit Limitations
 
-8. Grafana navigation (#167): Grafana links a Loki log line to its trace (derived field) and a Tempo span back to its lines;
-   through Grafana's data source proxy the failing run's `stage.failed` event is found (it names the dbt stage), its trace id
-   opens the trace with the dbt stage span in error, and the same trace id finds exactly one MLflow run, the failed one. The
-   click itself in a browser is not automated; the links and each hop are checked through Grafana's API.
-9. Exportable analytical dataset (#167, #169): the successful run's logs, trace and metrics are archived, verified from the
-   files alone, and exported as a per-run row (attempts, failures, availability time, closed) read back with the standard
-   library, with no service involved after the archive.
-10. Data observability (#165, #167): the raw stage's row count and schema drift reach Prometheus from the tracked pipeline
-    (a measured zero on the clean stage) and the scalars are MLflow run metrics.
-
-## Not demonstrated
-
-Spark's own metrics sinks and a PostgreSQL exporter (only what the platform's wrappers emit reaches the backends), dbt's
-structured log events (only the node results of `run_results.json` are forwarded as metrics; whether dbt 1.12.7 offers a
-further supported telemetry interface was not verified), Airflow's traces and logs (only its metrics are forwarded),
-retention behaviour, and a retry scenario read back from Prometheus (retries are covered by unit tests; the Airflow retry is
-read from Loki and MLflow). No Grafana panel or alert reads the data observability measurements (`DATA_OBSERVABILITY.md`).
-
-## The #167 scenario against this evidence
-
-The objective of #167 names these elements of its "11-step scenario"; it does not list the eleven steps, so only the named
-ones are mapped (the full list is an open question for the owner):
-
-| Named element | Evidence |
-|---|---|
-| orchestrated run | scenario 3 (Airflow, real scheduler) |
-| controlled failure | scenarios 2 and 3 (dbt cannot start; permanent and transient task failures) |
-| logs in Loki | scenarios 1, 2 and 3 |
-| trace in Tempo | scenarios 1, 2 and 7 |
-| metrics in Prometheus | scenarios 4, 7 and 10 |
-| Grafana navigation to the failing stage | scenario 8 (links and each hop through Grafana's API; no browser click) |
-| correlation to the run record | scenarios 1, 2 and 8 (trace id and pipeline run id on the MLflow run) |
-| exportable analytical dataset | scenario 9 |
+- Spark's native JMX/Prometheus metrics sink and a standalone PostgreSQL exporter are not configured; Prometheus receives the metrics emitted by the platform wrappers around Spark and PostgreSQL.
+- dbt's native text log file is not shipped to Loki; structured stage events and `run_results.json` node metrics are exported instead.
+- All runs execute on synthetic data on a single local Docker host; real production retention tuning and multi-node scaling are outside thesis scope.

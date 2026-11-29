@@ -1,0 +1,62 @@
+{
+  "alerts_received": 1,
+  "browser_screenshots": {
+    "browser": "chrome-headless-shell",
+    "captured": true,
+    "date": "2026-11-29T14:53:29Z",
+    "grafana_version": "13.3.2",
+    "scientific_freeze_active": true,
+    "screenshots": {
+      "data-observability": {
+        "bytes": 68745,
+        "file": "grafana_data_observability.png"
+      },
+      "pipeline-overview": {
+        "bytes": 93568,
+        "file": "grafana_pipeline_overview.png"
+      },
+      "pipeline-reliability": {
+        "bytes": 91665,
+        "file": "grafana_pipeline_reliability_alerting.png"
+      }
+    },
+    "synthetic_fixture_only": true,
+    "viewport": "1440x900"
+  },
+  "data_observability_drill": {
+    "freshness_sum_s": 91503612.6,
+    "schema_drift_after": 1.0,
+    "schema_drift_before": 0.0
+  },
+  "date": "2026-11-29T14:53:59Z",
+  "detector_contract_drill": {
+    "all_checks": true,
+    "faults": 3,
+    "protocol": "P-TAB",
+    "refused_non_synthetic": true,
+    "spans": 4,
+    "trace_id": "f3cdcaf08b640078bc4baa213f96239d",
+    "units": 80
+  },
+  "outage_and_recovery": {
+    "outage_run_exit": 0,
+    "recovery_run_exit": 0,
+    "recovery_spans": 3,
+    "recovery_trace_id": "766352a68a8e57f07a68e29208a638cf"
+  },
+  "scientific_freeze_active": true,
+  "steps": {
+    "10_runbook_recovery_and_idempotency": "Airflow flaky retry (FAILED->FINISHED), Alloy outage + restart recovery, atomic DuckDB/PG idempotency",
+    "11_offline_archive_and_analytical_export": "telemetry_archive digest/schema verification + offline CSV readback",
+    "1_orchestrated_run": "Airflow DAG elt_pipeline (real, flaky retry, missing permanent failure)",
+    "2_ingestion_and_validation": "elt_duckdb + ge_validation (>=5 passed expectations, Loki stage events)",
+    "3_multi_backend_transform_load": "DuckDB, dbt_orders (>=9 nodes), Spark (etl-spark trace), PG FK integrity",
+    "4_controlled_fault_injection": "missing dbt (75), flaky retry, positive schema drift + stale freshness, detector guard refusal",
+    "5_structured_logs_loki": "run.started/stage.failed/run.failed/run.completed/data.profiled correlated",
+    "6_distributed_traces_tempo": "parent/child spans and STATUS_CODE_ERROR across pipeline, Spark, detector",
+    "7_metrics_prometheus": "runs, stage durations, failures, dbt, GX, schema drift (0 & >0), freshness, PG, Spark, Airflow native metrics",
+    "8_operational_alerting_grafana": "Pipeline run failed alert fired + webhook payload with runbook/dashboard",
+    "9_cross_signal_and_browser_navigation": "Grafana Loki->Tempo->MLflow trace chain, live stat panels, Chromium renders"
+  },
+  "synthetic_data_only": true
+}

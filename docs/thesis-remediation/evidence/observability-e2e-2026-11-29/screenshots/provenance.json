@@ -1,0 +1,22 @@
+{
+  "browser": "chrome-headless-shell",
+  "date": "2026-11-29T14:53:29Z",
+  "grafana_version": "13.3.2",
+  "scientific_freeze_active": true,
+  "screenshots": {
+    "data-observability": {
+      "bytes": 68745,
+      "file": "grafana_data_observability.png"
+    },
+    "pipeline-overview": {
+      "bytes": 93568,
+      "file": "grafana_pipeline_overview.png"
+    },
+    "pipeline-reliability": {
+      "bytes": 91665,
+      "file": "grafana_pipeline_reliability_alerting.png"
+    }
+  },
+  "synthetic_fixture_only": true,
+  "viewport": "1440x900"
+}
