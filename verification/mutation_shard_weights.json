@@ -32,6 +32,7 @@
   "research/data_observability.py": 125,
   "research/telemetry_archive.py": 428,
   "research/kpi_catalog.py": 159,
+  "research/incident_catalog.py": 525,
   "research/dbt_runner.py": 282,
   "research/detector_applicability.py": 337,
   "research/elt_duckdb.py": 352,
