@@ -1,0 +1,30 @@
+{
+  "base_head": "f9649af0fe6c9617c3f109b440b77e31268d5e49",
+  "command": "python -m mutmut run \"research.incident_catalog.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_incident_catalog.py",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #175); not the controller campaign, not attested",
+  "modules": {
+    "research/incident_catalog.py": {
+      "eligible": 525,
+      "killed": 495,
+      "level": "L2",
+      "raw_score": 94.3,
+      "source_sha256": "bd2ca18539ec37f0600fbeca1b660ef49929967f1587e60b9af7adbbea9aa660",
+      "status": "PASS_RAW",
+      "survived": 30,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed.",
+  "survivors": {
+    "research/incident_catalog.py": [
+      "30 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}
