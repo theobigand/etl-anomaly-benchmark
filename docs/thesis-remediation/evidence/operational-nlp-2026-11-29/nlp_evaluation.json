@@ -4,7 +4,7 @@
       "keyword_rule_baseline": {
         "cost": {
           "fit_ms": 0.0,
-          "predict_ms": 1.358
+          "predict_ms": 1.369
         },
         "test": {
           "accuracy": 0.5891,
@@ -35,8 +35,8 @@
       },
       "template_frequency_baseline": {
         "cost": {
-          "fit_ms": 9.018,
-          "predict_ms": 2.926,
+          "fit_ms": 8.81,
+          "predict_ms": 2.876,
           "templates": 33
         },
         "test": {
@@ -52,8 +52,8 @@
       },
       "tfidf_char_logreg": {
         "cost": {
-          "fit_ms": 144.925,
-          "predict_ms": 19.192,
+          "fit_ms": 142.898,
+          "predict_ms": 18.875,
           "vocab_size": 3000
         },
         "test": {
@@ -69,8 +69,8 @@
       },
       "tfidf_word_linsvc": {
         "cost": {
-          "fit_ms": 27.756,
-          "predict_ms": 3.163,
+          "fit_ms": 27.607,
+          "predict_ms": 3.136,
           "vocab_size": 1350
         },
         "test": {
@@ -86,8 +86,8 @@
       },
       "tfidf_word_logreg": {
         "cost": {
-          "fit_ms": 45.714,
-          "predict_ms": 3.349,
+          "fit_ms": 44.727,
+          "predict_ms": 3.325,
           "vocab_size": 1350
         },
         "test": {
@@ -161,15 +161,15 @@
   "retrieval": {
     "by_domain": {
       "mrr": 0.7719,
-      "p_at_1": 0.7368,
-      "p_at_3": 0.7632,
-      "r_at_5": 0.7561
+      "p_at_1": 0.7544,
+      "p_at_3": 0.769,
+      "r_at_5": 0.7596
     },
     "library_size": 361,
     "overall": {
-      "mrr": 0.5418,
-      "p_at_1": 0.4737,
-      "p_at_3": 0.4912,
+      "mrr": 0.5251,
+      "p_at_1": 0.4825,
+      "p_at_3": 0.4971,
       "r_at_5": 0.4947
     },
     "query_excluded": true,

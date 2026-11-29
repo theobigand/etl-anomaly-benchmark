@@ -21,7 +21,6 @@ from typing import Any
 
 import leakage
 import log_templates as lt
-import numpy as np
 import operational_corpus as oc
 import operational_features as of
 from sklearn.cluster import AgglomerativeClustering, MiniBatchKMeans
@@ -140,7 +139,7 @@ def retrieve_similar(
     sims = cosine_similarity(q_mat, lib_mat)
     results = []
     for qi, q in enumerate(queries):
-        order = np.argsort(-sims[qi])
+        order = sorted(range(len(library)), key=lambda idx: -round(float(sims[qi, idx]), 8))
         picked_ids: list[str] = []
         picked_labels: list[str] = []
         for idx in order:
