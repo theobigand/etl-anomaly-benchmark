@@ -24,5 +24,6 @@ refuses any other attribute.
 a future timestamp, missing timestamps, volume change with and without a previous run, a missing, an extra and a retyped
 column, an empty stage, the catalog and the registration of every metric with its unit.
 
-Not done: the measurements are not yet called from the tracked pipeline or the Airflow DAG, no Grafana panel reads them and
-no alert uses them. The previous run's row count has to be supplied by the caller. No false-alert rate is inferred from logs.
+Wired (#167): the tracked pipeline measures the raw stage after the ELT stage, records the histograms and keeps the scalars
+(schema drift, duplicate key rate, freshness) as MLflow run metrics and in its summary; the live stack shows them in
+Prometheus (`OBSERVABILITY_E2E.md`, scenario 10). Not done: no Grafana panel reads them and no alert uses them. The previous run's row count has to be supplied by the caller. No false-alert rate is inferred from logs.

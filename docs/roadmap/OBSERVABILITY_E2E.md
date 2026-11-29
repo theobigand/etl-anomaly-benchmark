@@ -59,11 +59,36 @@ made where it is not supported or not enabled.
    own service name), Prometheus holds the passed expectations, the two rows the key rejected, the integrity outcome, the
    Spark run and the rows of its mart, and the Spark event in Loki carries the trace id of the Spark trace in Tempo.
 
+8. Grafana navigation (#167): Grafana links a Loki log line to its trace (derived field) and a Tempo span back to its lines;
+   through Grafana's data source proxy the failing run's `stage.failed` event is found (it names the dbt stage), its trace id
+   opens the trace with the dbt stage span in error, and the same trace id finds exactly one MLflow run, the failed one. The
+   click itself in a browser is not automated; the links and each hop are checked through Grafana's API.
+9. Exportable analytical dataset (#167, #169): the successful run's logs, trace and metrics are archived, verified from the
+   files alone, and exported as a per-run row (attempts, failures, availability time, closed) read back with the standard
+   library, with no service involved after the archive.
+10. Data observability (#165, #167): the raw stage's row count and schema drift reach Prometheus from the tracked pipeline
+    (a measured zero on the clean stage) and the scalars are MLflow run metrics.
+
 ## Not demonstrated
 
 Spark's own metrics sinks and a PostgreSQL exporter (only what the platform's wrappers emit reaches the backends), dbt's
 structured log events (only the node results of `run_results.json` are forwarded as metrics; whether dbt 1.12.7 offers a
 further supported telemetry interface was not verified), Airflow's traces and logs (only its metrics are forwarded),
 retention behaviour, and a retry scenario read back from Prometheus (retries are covered by unit tests; the Airflow retry is
-read from Loki and MLflow). The data observability measurements (`docs/roadmap/DATA_OBSERVABILITY.md`) are not yet called
-from the pipeline.
+read from Loki and MLflow). No Grafana panel or alert reads the data observability measurements (`DATA_OBSERVABILITY.md`).
+
+## The #167 scenario against this evidence
+
+The objective of #167 names these elements of its "11-step scenario"; it does not list the eleven steps, so only the named
+ones are mapped (the full list is an open question for the owner):
+
+| Named element | Evidence |
+|---|---|
+| orchestrated run | scenario 3 (Airflow, real scheduler) |
+| controlled failure | scenarios 2 and 3 (dbt cannot start; permanent and transient task failures) |
+| logs in Loki | scenarios 1, 2 and 3 |
+| trace in Tempo | scenarios 1, 2 and 7 |
+| metrics in Prometheus | scenarios 4, 7 and 10 |
+| Grafana navigation to the failing stage | scenario 8 (links and each hop through Grafana's API; no browser click) |
+| correlation to the run record | scenarios 1, 2 and 8 (trace id and pipeline run id on the MLflow run) |
+| exportable analytical dataset | scenario 9 |

@@ -77,6 +77,7 @@ def test_a_run_without_mlflow_stores_an_untracked_link_with_the_digests(stages, 
         "dbt_invocation_id": "inv-1",
         "mlflow_run_id": None,
         "trace_id": None,
+        "data_observability": {},
     }
     (row,) = ml.LinkTable(tmp_path / "links.sqlite").rows()
     assert (row["kind"], row["status"]) == ("integration", "UNTRACKED")
@@ -466,3 +467,84 @@ def test_the_directory_of_the_link_table_is_created(stages, tmp_path):
     link_db = tmp_path / "data" / "nested" / "links.sqlite"
     ep.run_pipeline(tmp_path / "o", 1, 5, link_db=link_db, env=FAST)
     assert len(ml.LinkTable(link_db).rows()) == 1
+
+
+def _parquet_stage(tmp_path, columns):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    def run_elt(out, seed, rows):
+        out = Path(out)
+        (out / "raw").mkdir(parents=True, exist_ok=True)
+        pq.write_table(pa.table(columns), out / "raw" / "orders.parquet")
+        manifest = {"run_id": f"elt-{seed}", "rows": rows}
+        (out / "manifest.json").write_text(json.dumps(manifest))
+        return manifest
+
+    return run_elt
+
+
+def test_the_raw_stage_is_measured_and_recorded_and_the_scalars_reach_the_summary(
+    stages, tmp_path, monkeypatch
+):
+    import datetime
+
+    import pyarrow as pa
+
+    now = datetime.datetime.now(datetime.UTC)
+    columns = {
+        "order_id": pa.array([1, 1, 2, 3], pa.int64()),
+        "customer": pa.array([{"a": 1}] * 4),
+        "items": pa.array([[1]] * 4),
+        "ts": pa.array([now] * 4, pa.timestamp("us", tz="UTC")),
+        "amount": pa.array([1.0] * 4, pa.float64()),
+    }  # the declared `note` column is missing: one column of schema drift
+    monkeypatch.setattr(ep.elt_duckdb, "run_elt", _parquet_stage(tmp_path, columns))
+    seen = []
+    monkeypatch.setattr(
+        ep.obs_metrics, "observe", lambda name, value, **a: seen.append((name, value))
+    )
+    summary = ep.run_pipeline(tmp_path / "out", 1, 4, link_db=tmp_path / "l.db", env=FAST)
+    names = {n for n, _ in seen}
+    assert {
+        "etl.data.rows",
+        "etl.data.schema_drift",
+        "etl.data.duplicate_key_rate",
+        "etl.data.freshness",
+        "etl.data.null_rate",
+    } <= names
+    data = summary["data_observability"]
+    assert data["data_schema_drift"] == 1.0 and data["data_duplicate_key_rate"] == 0.25
+    assert 0.0 <= data["data_freshness_s"] < 60.0
+    assert set(data) == {"data_schema_drift", "data_duplicate_key_rate", "data_freshness_s"}
+
+
+def test_the_measurements_are_run_metrics_on_mlflow_and_an_undefined_one_is_left_out(
+    stages,
+    tmp_path,
+    monkeypatch,
+    server,  # noqa: F811
+):
+    import pyarrow as pa
+
+    columns = {
+        "order_id": pa.array([1, 2], pa.int64()),
+        "ts": pa.array([None, None], pa.timestamp("us")),
+    }
+    monkeypatch.setattr(ep.elt_duckdb, "run_elt", _parquet_stage(tmp_path, columns))
+    url = f"http://127.0.0.1:{server.server_port}"
+    summary = ep.run_pipeline(
+        tmp_path / "out", 1, 2, mlflow_url=url, link_db=tmp_path / "l.db", env=FAST
+    )
+    assert "data_freshness_s" not in summary["data_observability"]  # every timestamp is missing
+    assert summary["data_observability"]["data_duplicate_key_rate"] == 0.0
+    logged = server.state["runs"][summary["mlflow_run_id"]]["metrics"]
+    assert logged["data_schema_drift"] == summary["data_observability"]["data_schema_drift"]
+    assert "data_freshness_s" not in logged
+
+
+def test_a_stand_in_stage_without_a_raw_file_records_no_measurement(stages, tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(ep.obs_metrics, "observe", lambda name, value, **a: seen.append(name))
+    summary = ep.run_pipeline(tmp_path / "out", 1, 5, link_db=tmp_path / "l.db", env=FAST)
+    assert summary["data_observability"] == {} and not any(n.startswith("etl.data.") for n in seen)

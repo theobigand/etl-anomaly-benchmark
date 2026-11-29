@@ -52,9 +52,10 @@ behavior was demonstrated, there is no runbook and the table says so. Failure cl
 | Spark | below | `spark_check.sh`, `test_spark_elt.py` |
 | Telemetry exporter (collector) | below | outage scenario of `e2e_check.sh` |
 | Resources | below | `docs/roadmap/BACKEND_BENCHMARK.md`, `TELEMETRY_OVERHEAD.md` |
-| Schema mismatch | none: schema drift is measured on fixtures only, never seen on the live stack | |
-| Freshness | none: the freshness measurement is tested on fixtures only | |
-| Detector | none: no detector runs on the platform while the experiment freeze is active | |
+| Schema mismatch | below | live reading in Prometheus (`platform/e2e_check.sh`); a positive drift on fixtures only (`test_data_observability.py`, `test_elt_pipeline.py`) |
+| Freshness | below | live reading is produced by the pipeline; staleness values on fixtures only (`test_data_observability.py`) |
+| Detector (frozen benchmark) | none: no benchmark detector runs on the platform while the experiment freeze is active | |
+| Operational detection (AIOps) | below | `test_aiops_replay.py`, `test_incident_correlation.py`, `test_root_cause.py` (synthetic telemetry only) |
 
 ## Ingestion (ELT)
 
@@ -118,3 +119,31 @@ whether log lines written while Alloy was down are read once it is back was not 
 at about 150 to 225 MB, the tracked pipeline in its container at about 290 to 350 MB, about 46 MB more with telemetry on
 (`TELEMETRY_OVERHEAD.md`); Spark's start takes about five seconds before any work (`BACKEND_BENCHMARK.md`). The Docker VM
 of the development machine has 7.7 GiB for all services together: start only the profiles needed.
+
+## Schema mismatch
+
+*Signal:* the `etl.data.schema_drift` histogram (columns missing, extra or retyped against the declared raw schema in
+`research/data_observability.py`, `EXPECTED`) is above zero for a run; the same value is the run metric `data_schema_drift` on
+the MLflow run and in the pipeline summary. *Demonstrated:* on the live stack the clean synthetic stage reads 0 and the value
+reaches Prometheus (`e2e_check.sh`); positive values (a missing, an extra and a retyped column) are demonstrated on fixtures
+only, so no live drift incident has been run. *Check (manual recommendation, not run):* compare the columns of
+`raw/orders.parquet` with `EXPECTED`; decide whether the declaration or the producer changed. No Grafana panel or alert reads
+this measurement yet.
+
+## Freshness
+
+*Signal:* `etl.data.freshness` (seconds between now and the newest timestamp of the raw stage; undefined when every timestamp
+is missing, and then no value is recorded, never zero) and the run metric `data_freshness_s`. *Demonstrated:* the pipeline
+records it on every run; the synthetic orders carry fixed past timestamps, so the live value is large by construction and says
+nothing about a real source. The behaviour with a future timestamp, missing timestamps and an empty stage is tested on
+fixtures. *Check (manual recommendation, not run):* a growing value against a real source means the upstream stopped
+delivering; there is no alert on it.
+
+## Operational detection (AIOps)
+
+*Symptom:* many failed attempts or log errors. *Rule:* a log error is not an incident. `incident_correlation` groups failed
+attempts, upstream and downstream failures and same-class same-stage failures into one record and marks the circumstantial
+ones `ambiguous`; `root_cause` ranks candidate causes with the evidence and abstains when two candidates are too close. *Check:*
+read the record's `basis`, `recovered` and evidence, then the ranked candidates; a `diagnosed` status is an inference, never a
+confirmed cause. A slow run that never fails has no record and needs a duration baseline. *Demonstrated:* on the seeded
+synthetic collection and its replay only (`MODEL_CARDS.md`); nothing was run against real operations.

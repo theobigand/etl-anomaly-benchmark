@@ -34,6 +34,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
+import data_observability
 import dbt_runner
 import elt_duckdb
 import mlflow_link
@@ -124,6 +125,7 @@ def run_pipeline(
                 )
                 record, dbt_seconds = _stage("dbt", lambda: dbt_runner.run_dbt(out, dbt), policy)
                 obs_metrics.count("etl.rows.processed", manifest["rows"], stage="elt")
+                observed = _observe(out)
                 for node, status in record["nodes"].items():
                     obs_metrics.count("etl.dbt.nodes", status=status)
                     obs_metrics.observe(
@@ -143,6 +145,7 @@ def run_pipeline(
                         "elt_duration_s": elt_seconds,
                         "dbt_duration_s": dbt_seconds,
                         "dbt_nodes": float(len(record["nodes"])),
+                        **_observed_metrics(observed),
                     }
                 )
                 for name in ("manifest.json", "dbt/dbt_run.json"):
@@ -156,6 +159,7 @@ def run_pipeline(
                     "dbt_invocation_id": record["invocation_id"],
                     "mlflow_run_id": obs_events.current().get("mlflow_run_id"),
                     "trace_id": obs_events.current().get("trace_id"),
+                    "data_observability": _observed_metrics(observed),
                 }
         except BaseException as error:
             failure_class, transient = obs_failures.classify(error)
@@ -183,6 +187,28 @@ def run_pipeline(
             dbt_invocation_id=summary["dbt_invocation_id"],
         )
     return summary
+
+
+def _observe(out: Path) -> dict[str, Any] | None:
+    """Measure and record the raw stage; None when the stage wrote no raw file to measure."""
+    stage_file = out / "raw" / "orders.parquet"
+    if not stage_file.is_file():
+        return None
+    measurements = data_observability.observe(stage_file)
+    data_observability.emit(measurements)
+    return measurements
+
+
+def _observed_metrics(observed: Mapping[str, Any] | None) -> dict[str, float]:
+    """The scalar data observability measurements; an undefined one is left out, never zero."""
+    if observed is None:
+        return {}
+    named = {
+        "data_duplicate_key_rate": observed["duplicate_key_rate"],
+        "data_schema_drift": observed["schema_drift"],
+        "data_freshness_s": observed["freshness"],
+    }
+    return {name: float(value) for name, value in named.items() if value is not None}
 
 
 def _untracked_row(status: str, digests: Mapping[str, str]) -> dict[str, Any]:

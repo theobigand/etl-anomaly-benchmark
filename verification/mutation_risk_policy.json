@@ -672,6 +672,10 @@
       "level": "L2",
       "reason": "It replays archived synthetic telemetry through the operational grouping and diagnosis, writes the replay and evaluation records and tracks the run by digest, so a defect changes an operational demonstration record, never a scientific result; it reads no benchmark view and no scientific code imports it."
     },
+    "research/case_study.py": {
+      "level": "L2",
+      "reason": "It runs the scripted nine-step investigation on the synthetic operational collection and renders the walkthrough from the values it computed, so a defect changes a demonstration text, never a scientific result; steps the catalog cannot support are stated as such, it reads no benchmark view and no scientific code imports it."
+    },
     "research/dbt_runner.py": {
       "level": "L2",
       "reason": "It runs the dbt project over the synthetic DuckDB ELT output through a separate dbt executable and writes the provenance record of the platform tooling, so a defect changes which engineering artifacts are written or recorded, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths, and no scientific code imports it (ADR-0005)."
