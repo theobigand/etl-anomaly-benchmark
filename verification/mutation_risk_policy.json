@@ -628,6 +628,10 @@
       "level": "L2",
       "reason": "It defines the KPIs of the platform and the project with their denominators and computes them from committed evidence, so a defect changes which operational and coverage figures are reported and how they are normalised, never a scientific result; it reads no benchmark view, fits no detector, never reports a ratio without its denominator and no scientific code imports it."
     },
+    "research/operational_models.py": {
+      "level": "L2",
+      "reason": "It loads archived operational telemetry into the analytical models and defines their grains, keys and counter aggregation, so a defect changes which operational counts and durations are reported, never a scientific result; it reads no benchmark view, fits no detector and no scientific code imports it."
+    },
     "research/dbt_runner.py": {
       "level": "L2",
       "reason": "It runs the dbt project over the synthetic DuckDB ELT output through a separate dbt executable and writes the provenance record of the platform tooling, so a defect changes which engineering artifacts are written or recorded, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths, and no scientific code imports it (ADR-0005)."
