@@ -1,0 +1,30 @@
+{
+  "base_head": "018ff3f4840bc4d8065bdd794099d45eb9208c24",
+  "command": "python -m mutmut run \"research.leakage.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_leakage.py",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #177); not the controller campaign, not attested",
+  "modules": {
+    "research/leakage.py": {
+      "eligible": 249,
+      "killed": 243,
+      "level": "L2",
+      "raw_score": 97.6,
+      "source_sha256": "9487d8dcae69cdf1a714761c84a81f5dc0e56ba010921ac6b76fabc583921ae0",
+      "status": "PASS_RAW",
+      "survived": 6,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed.",
+  "survivors": {
+    "research/leakage.py": [
+      "6 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}

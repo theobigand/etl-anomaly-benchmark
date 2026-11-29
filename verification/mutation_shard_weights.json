@@ -35,6 +35,7 @@
   "research/incident_catalog.py": 525,
   "research/operational_models.py": 256,
   "research/operational_features.py": 169,
+  "research/leakage.py": 249,
   "research/dbt_runner.py": 282,
   "research/detector_applicability.py": 337,
   "research/elt_duckdb.py": 352,
