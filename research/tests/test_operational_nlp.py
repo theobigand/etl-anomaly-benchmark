@@ -134,8 +134,8 @@ def test_evaluate_operational_nlp_runs_all_tasks_without_leakage(tmp_path, monke
     ret = report["retrieval"]
     assert ret["query_excluded"] is True
     assert ret["library_size"] == 95 and ret["query_size"] == 38
-    assert ret["overall"] == {"p_at_1": 0.4474, "p_at_3": 0.4649, "r_at_5": 0.3105, "mrr": 0.5456}
-    assert ret["by_domain"] == {"p_at_1": 0.7105, "p_at_3": 0.6754, "r_at_5": 0.5579, "mrr": 0.764}
+    assert ret["overall"] == {"p_at_1": 0.5, "p_at_3": 0.4561, "r_at_5": 0.3053, "mrr": 0.5754}
+    assert ret["by_domain"] == {"p_at_1": 0.7105, "p_at_3": 0.7105, "r_at_5": 0.6, "mrr": 0.7816}
 
     # Unsupervised clustering explicitly disclaims verified semantic labels
     clu = report["clustering"]
@@ -173,6 +173,23 @@ def test_retrieval_strictly_excludes_query_episode():
     assert res[0]["retrieved_ids"][0] == "ep2" and res[0]["retrieved_labels"][0] == "dependency"
     res1 = nlp.retrieve_similar(docs, [docs[0]], top_k=1)
     assert res1[0]["retrieved_ids"] == ["ep2"]
+
+
+def test_retrieval_breaks_cosine_ties_stably_at_8_decimals(monkeypatch):
+    import numpy as np
+
+    lib = [
+        {"episode_id": "a", "text": "alpha", "label": "l1"},
+        {"episode_id": "b", "text": "beta", "label": "l2"},
+        {"episode_id": "c", "text": "gamma", "label": "l3"},
+    ]
+    q = [{"episode_id": "q", "text": "alpha", "label": "l1"}]
+    # Differences below 1e-8 tie and preserve library index order (a before b); 1e-7 wins
+    monkeypatch.setattr(
+        nlp, "cosine_similarity", lambda *_args: np.array([[0.500000001, 0.500000004, 0.5000001]])
+    )
+    res = nlp.retrieve_similar(lib, q, top_k=3)
+    assert res[0]["retrieved_ids"] == ["c", "a", "b"]
 
 
 def test_train_only_vectorizer_vocabulary_ignores_test_tokens():

@@ -38,8 +38,8 @@ Cosine similarity over train-fitted TF-IDF representations retrieves past incide
 
 | Granularity | P@1 | P@3 | R@5 | MRR |
 |---|---:|---:|---:|---:|
-| Exact fault kind | 0.4737 | 0.4912 | 0.4947 | 0.5418 |
-| Fault domain | 0.7368 | 0.7632 | 0.7561 | 0.7719 |
+| Exact fault kind | 0.4825 | 0.4971 | 0.4947 | 0.5251 |
+| Fault domain | 0.7544 | 0.7690 | 0.7596 | 0.7719 |
 
 ## Unsupervised incident clustering
 
@@ -52,6 +52,6 @@ Clustering over train-fitted TF-IDF vectors (`n_clusters=19`) is reported strict
 
 ## Reproducibility and limits
 
-* Reproduce with `.venv/bin/python research/operational_nlp.py --output docs/thesis-remediation/evidence/operational-nlp-2026-11-29/nlp_evaluation.json`.
+* Reproduce by generating Corpus v2 (`scale=4`, seed `2026`) and running `.venv/bin/python research/operational_nlp.py --corpus <corpus_dir> --out docs/thesis-remediation/evidence/operational-nlp-2026-11-29/nlp_evaluation.json`.
 * Unit and leak tests live in `research/tests/test_operational_nlp.py` and `research/tests/test_operational_corpus.py`.
 * Classical TF-IDF models are fast (under 150 ms to fit, under 20 ms to score 202 episodes on one CPU), deterministic, and require zero external services, but remain sensitive to unseen wording templates and blind to silent data corruption.
