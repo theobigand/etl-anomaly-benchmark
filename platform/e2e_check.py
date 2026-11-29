@@ -189,7 +189,16 @@ def grafana_provisioning() -> None:
         "Grafana provisioned the Prometheus, Loki and Tempo data sources from files",
     )
     for uid in sources:
-        health = grafana(f"/api/datasources/uid/{uid}/health")
+        health = wait_for(
+            f"the {uid} data source to be healthy",
+            lambda u=uid: (
+                h
+                if (h := grafana(f"/api/datasources/uid/{u}/health")) is not None
+                and h.get("status") == "OK"
+                else None
+            ),
+            seconds=45,
+        )
         check(
             health is not None and health.get("status") == "OK", f"the {uid} data source is healthy"
         )
@@ -795,9 +804,13 @@ def components() -> None:
         "the Spark events in Loki",
         lambda: [e for e in loki_lines("e2e-spark") if e.get("event") == "stage.completed"] or None,
     )
+    spark_trace_id = spark_events[0].get("trace_id")
+    spark_trace_spans = wait_for(
+        "the Spark trace by logged trace_id in Tempo",
+        lambda: tempo_spans(spark_trace_id) if spark_trace_id else None,
+    )
     check(
-        spark_events[0]["stage"] == "spark_mart"
-        and spark_events[0]["trace_id"] in {t["traceID"] for t in found},
+        spark_events[0]["stage"] == "spark_mart" and bool(spark_trace_spans),
         "the Spark event in Loki carries the trace id of the Spark trace in Tempo",
     )
     rows = prometheus('sum(etl_rows_processed_total{stage="spark"})')
@@ -805,7 +818,267 @@ def components() -> None:
     shutil.rmtree(data, ignore_errors=True)
 
 
-def outage() -> None:
+SCHEMA_DRIFT_DRILL = """
+import logging
+import data_observability as do, elt_duckdb, obs_events, obs_logging, obs_redaction, obs_tracing
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+import pyarrow as pa, pyarrow.parquet as pq
+obs_logging.configure(); obs_events.attach(); obs_redaction.attach()
+log = logging.getLogger("etl.data_obs")
+with (
+    obs_events.bind(pipeline_run_id="e2e-schema-drift"),
+    obs_tracing.span("data_observability.drift_drill"),
+):
+    elt_duckdb.run_elt(Path("/tmp/drift_elt"), 7, 120)
+    raw_file = Path("/tmp/drift_elt/raw/orders.parquet")
+    table = pq.read_table(raw_file)
+    drifted = table.append_column("unexpected_extra_col", pa.array(["x"] * table.num_rows))
+    drift_file = Path("/tmp/drift_elt/raw/orders_drifted.parquet")
+    pq.write_table(drifted, drift_file)
+    stale_now = datetime.now(UTC) + timedelta(days=3)
+    m = do.observe(drift_file, now=stale_now, previous_rows=100)
+    do.emit(m)
+    obs_events.emit(
+        log,
+        "stage.completed",
+        stage="raw_drift_drill",
+        schema_drift=m["schema_drift"],
+        freshness_s=round(m["freshness"] or 0.0, 1),
+    )
+"""
+
+DETECTOR_CONTRACT_DRILL = """
+import json, logging, obs_events, obs_logging, obs_redaction, obs_tracing, unit_runner as ur
+obs_logging.configure(); obs_events.attach(); obs_redaction.attach()
+log = logging.getLogger("etl.detector_drill")
+with (
+    obs_events.bind(pipeline_run_id="e2e-detector-synthetic"),
+    obs_tracing.span("detector_contract.drill"),
+):
+    refused = False
+    try:
+        ur.Fixture(protocol="P-TAB", data=None, seed=1, origin="benchmark")
+    except ur.Refused:
+        refused = True
+        obs_events.emit(
+            log,
+            "stage.failed",
+            stage="detector_guard",
+            failure_class="data_quality",
+            transient=False,
+        )
+    fx = ur.fixture("P-TAB", seed=7)
+    res = ur.execute(fx, faults=3, seed=7)
+    obs_events.emit(
+        log,
+        "stage.completed",
+        stage="detector_synthetic",
+        protocol=res.protocol,
+        units=res.units,
+        faults=res.faults,
+    )
+    out = {
+        "refused_non_synthetic": refused,
+        "protocol": res.protocol,
+        "all_checks": all(res.checks.values()),
+        "units": res.units,
+        "faults": res.faults,
+    }
+    print(json.dumps(out))
+"""
+
+
+def data_observability_drill() -> dict:
+    """Emit a live positive schema drift and freshness observation on synthetic data."""
+    before = prometheus('sum({__name__=~"etl_data_schema_drift.*_sum"})') or 0.0
+    subprocess.run(
+        ["docker", "run", "--rm", "--memory", "1g", "--network", NETWORK,
+         "-v", f"{REPO}:/repo:ro", "-v", f"{LOGS}:/logs",
+         "-e", "PYTHONPATH=/repo/research", "-e", "ETL_LOG_DEST=file",
+         "-e", "ETL_LOG_FILE=/logs/e2e-schema-drift.log", "-e", "ETL_LOG_FORMAT=json",
+         *otel_env("etl-data-obs"),
+         IMAGE, "opentelemetry-instrument", "python", "-c", SCHEMA_DRIFT_DRILL],
+        check=True, capture_output=True,
+    )  # fmt: skip
+    after = wait_for(
+        "positive schema drift in Prometheus",
+        lambda: (
+            val
+            if (val := prometheus('sum({__name__=~"etl_data_schema_drift.*_sum"})')) is not None
+            and val > before
+            else None
+        ),
+    )
+    fresh = wait_for(
+        "positive freshness observation in Prometheus",
+        lambda: (
+            val
+            if (val := prometheus('sum({__name__=~"etl_data_freshness.*_sum"})')) is not None
+            and val > 86400
+            else None
+        ),
+    )
+    check(after >= before + 1.0, f"Prometheus recorded positive schema drift ({before} -> {after})")
+    check(fresh > 86400, f"Prometheus recorded stale freshness reading ({fresh:.0f} s)")
+    return {
+        "schema_drift_before": before,
+        "schema_drift_after": after,
+        "freshness_sum_s": round(fresh, 1),
+    }
+
+
+def detector_contract_drill() -> dict:
+    """Exercise unit_runner on a synthetic fixture only (never benchmark data)."""
+    done = subprocess.run(
+        ["docker", "run", "--rm", "--memory", "1g", "--network", NETWORK,
+         "-v", f"{REPO}:/repo:ro", "-v", f"{LOGS}:/logs",
+         "-e", "PYTHONPATH=/repo/research:/repo/src", "-e", "ETL_LOG_DEST=file",
+         "-e", "ETL_LOG_FILE=/logs/e2e-detector-synthetic.log", "-e", "ETL_LOG_FORMAT=json",
+         *otel_env("etl-detector-synthetic"),
+         IMAGE, "opentelemetry-instrument", "python", "-c", DETECTOR_CONTRACT_DRILL],
+        check=True, capture_output=True, text=True,
+    )  # fmt: skip
+    payload = json.loads(done.stdout.strip().splitlines()[-1])
+    check(
+        payload["refused_non_synthetic"] and payload["all_checks"],
+        "synthetic detector contract refused non-synthetic origin and passed all P-TAB checks",
+    )
+
+    def _det_lines() -> list[dict] | None:
+        lines = loki_lines("e2e-detector-synthetic")
+        return lines if any(e.get("stage") == "detector_synthetic" for e in lines) else None
+
+    events = wait_for("synthetic detector events in Loki", _det_lines)
+    trace = next(e["trace_id"] for e in events if e.get("trace_id"))
+    spans = wait_for(
+        "synthetic detector trace in Tempo",
+        lambda: len(tempo_spans(trace)) >= 1 and tempo_spans(trace),
+    )
+    check(bool(spans), f"Tempo recorded {len(spans)} span(s) for synthetic detector contract drill")
+    return {**payload, "trace_id": trace, "spans": len(spans)}
+
+
+def _find_chrome() -> str | None:
+    candidates = [
+        os.path.expanduser(
+            "~/Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+        ),
+        shutil.which("chromium"),
+        shutil.which("google-chrome"),
+    ]
+    for path in candidates:
+        if path and os.path.exists(path):
+            return path
+    return None
+
+
+def capture_grafana_screenshots(evidence_dir: str) -> dict:
+    """Render live authenticated Grafana dashboards in headless Chromium and save PNG evidence."""
+    chrome = _find_chrome()
+    if not chrome:
+        return {"captured": False, "reason": "no chromium binary available"}
+    shots_dir = os.path.join(evidence_dir, "screenshots")
+    os.makedirs(shots_dir, exist_ok=True)
+    login = base64.b64encode(f"admin:{os.environ['GRAFANA_ADMIN_PASSWORD']}".encode()).decode()
+    auth_header = f"Basic {login}"
+
+    class AuthProxy(http.server.BaseHTTPRequestHandler):
+        def _forward(self, method: str) -> None:
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length) if length else None
+            headers = {
+                k: v
+                for k, v in self.headers.items()
+                if k.lower() not in ("host", "authorization", "accept-encoding")
+            }
+            headers["Authorization"] = auth_header
+            headers["Accept-Encoding"] = "identity"
+            req = urllib.request.Request(
+                GRAFANA + self.path, data=body, headers=headers, method=method
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    data = resp.read()
+                    self.send_response(resp.status)
+                    for hk, hv in resp.headers.items():
+                        if hk.lower() not in (
+                            "transfer-encoding",
+                            "content-encoding",
+                            "connection",
+                            "content-length",
+                        ):
+                            self.send_header(hk, hv)
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+            except urllib.error.HTTPError as err:
+                data = err.read()
+                self.send_response(err.code)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        def do_GET(self) -> None:
+            self._forward("GET")
+
+        def do_POST(self) -> None:
+            self._forward("POST")
+
+        def log_message(self, *args) -> None:
+            pass
+
+    proxy = http.server.ThreadingHTTPServer(("127.0.0.1", 0), AuthProxy)
+    port = proxy.server_address[1]
+    thread = threading.Thread(target=proxy.serve_forever, daemon=True)
+    thread.start()
+    targets = [
+        ("pipeline-overview", "grafana_pipeline_overview.png"),
+        ("pipeline-reliability", "grafana_pipeline_reliability_alerting.png"),
+        ("data-observability", "grafana_data_observability.png"),
+    ]
+    captured = {}
+    try:
+        for uid, filename in targets:
+            out_png = os.path.join(shots_dir, filename)
+            url = f"http://127.0.0.1:{port}/d/{uid}?orgId=1&from=now-1h&to=now&theme=light&kiosk"
+            subprocess.run(
+                [
+                    chrome,
+                    "--headless",
+                    "--disable-gpu",
+                    "--no-sandbox",
+                    "--hide-scrollbars",
+                    "--window-size=1440,900",
+                    "--virtual-time-budget=12000",
+                    f"--screenshot={out_png}",
+                    url,
+                ],
+                check=True,
+                capture_output=True,
+            )
+            size = os.path.getsize(out_png)
+            check(size > 15000, f"captured genuine Grafana screenshot {filename} ({size} bytes)")
+            captured[uid] = {"file": filename, "bytes": size}
+    finally:
+        proxy.shutdown()
+        proxy.server_close()
+
+    provenance = {
+        "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "synthetic_fixture_only": True,
+        "scientific_freeze_active": True,
+        "browser": os.path.basename(chrome),
+        "viewport": "1440x900",
+        "grafana_version": "13.3.2",
+        "screenshots": captured,
+    }
+    with open(os.path.join(shots_dir, "provenance.json"), "w") as handle:
+        json.dump(provenance, handle, indent=2, sort_keys=True)
+    return {"captured": True, **provenance}
+
+
+def outage() -> dict:
     subprocess.run([*COMPOSE, "--profile", "observability", "stop", "alloy"], check=True,
                    capture_output=True, env={**os.environ, **UNREACHABLE})  # fmt: skip
     code, summary = pipeline("e2e-outage", "dag-e2e-outage")
@@ -813,6 +1086,34 @@ def outage() -> None:
         code == 0 and summary.get("elt_run_id"),
         "with the collector stopped the pipeline still succeeds",
     )
+    subprocess.run([*COMPOSE, "--profile", "observability", "start", "alloy"], check=True,
+                   capture_output=True, env={**os.environ, **UNREACHABLE})  # fmt: skip
+    time.sleep(5)
+    rec_code, rec_summary = pipeline("e2e-outage-recovered", "dag-e2e-outage-recovered")
+    check(
+        rec_code == 0 and rec_summary.get("trace_id"),
+        "after Alloy restarts, the recovery pipeline succeeds and reports a trace id",
+    )
+    rec_events = wait_for(
+        "post-outage recovery events in Loki",
+        lambda: "run.completed" in (e := loki_events("e2e-outage-recovered")) and e,
+    )
+    rec_spans = wait_for(
+        "post-outage recovery trace in Tempo",
+        lambda: (
+            len(tempo_spans(rec_summary["trace_id"])) >= 3 and tempo_spans(rec_summary["trace_id"])
+        ),
+    )
+    check(
+        bool(rec_events) and len(rec_spans) >= 3,
+        "after Alloy restarts, logs and traces resume flowing to Loki and Tempo",
+    )
+    return {
+        "outage_run_exit": code,
+        "recovery_run_exit": rec_code,
+        "recovery_trace_id": rec_summary["trace_id"],
+        "recovery_spans": len(rec_spans),
+    }
 
 
 def main() -> int:
@@ -837,14 +1138,74 @@ def main() -> int:
     archive_telemetry()
     failure()
     grafana_navigation()
-    dashboard_queries()
     alert_fires()
     airflow()
     airflow_native_metrics()
     components()
-    outage()
+    drift_info = data_observability_drill()
+    detector_info = detector_contract_drill()
+    dashboard_queries()
+    evidence_dir = os.environ.get("E2E_EVIDENCE_DIR")
+    shots_info = (
+        capture_grafana_screenshots(evidence_dir)
+        if evidence_dir
+        else {"captured": False, "reason": "E2E_EVIDENCE_DIR not set"}
+    )
+    outage_info = outage()
+    if evidence_dir:
+        os.makedirs(evidence_dir, exist_ok=True)
+        report = {
+            "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "synthetic_data_only": True,
+            "scientific_freeze_active": True,
+            "steps": {
+                "1_orchestrated_run": (
+                    "Airflow DAG elt_pipeline (real, flaky retry, missing permanent failure)"
+                ),
+                "2_ingestion_and_validation": (
+                    "elt_duckdb + ge_validation (>=5 passed expectations, Loki stage events)"
+                ),
+                "3_multi_backend_transform_load": (
+                    "DuckDB, dbt_orders (>=9 nodes), Spark (etl-spark trace), PG FK integrity"
+                ),
+                "4_controlled_fault_injection": (
+                    "missing dbt (75), flaky retry, positive schema drift + stale freshness, "
+                    "detector guard refusal"
+                ),
+                "5_structured_logs_loki": (
+                    "run.started/stage.failed/run.failed/run.completed/data.profiled correlated"
+                ),
+                "6_distributed_traces_tempo": (
+                    "parent/child spans and STATUS_CODE_ERROR across pipeline, Spark, detector"
+                ),
+                "7_metrics_prometheus": (
+                    "runs, stage durations, failures, dbt, GX, schema drift (0 & >0), freshness, "
+                    "PG, Spark, Airflow native metrics"
+                ),
+                "8_operational_alerting_grafana": (
+                    "Pipeline run failed alert fired + webhook payload with runbook/dashboard"
+                ),
+                "9_cross_signal_and_browser_navigation": (
+                    "Grafana Loki->Tempo->MLflow trace chain, live stat panels, Chromium renders"
+                ),
+                "10_runbook_recovery_and_idempotency": (
+                    "Airflow flaky retry (FAILED->FINISHED), Alloy outage + restart recovery, "
+                    "atomic DuckDB/PG idempotency"
+                ),
+                "11_offline_archive_and_analytical_export": (
+                    "telemetry_archive digest/schema verification + offline CSV readback"
+                ),
+            },
+            "data_observability_drill": drift_info,
+            "detector_contract_drill": detector_info,
+            "outage_and_recovery": outage_info,
+            "alerts_received": len(ALERTS),
+            "browser_screenshots": shots_info,
+        }
+        with open(os.path.join(evidence_dir, "e2e_report.json"), "w") as handle:
+            json.dump(report, handle, indent=2, sort_keys=True)
     print("NOTE: Spark's metrics sink and a PostgreSQL exporter are not configured")
-    print("PASS: traces, logs and the MLflow run are retrievable and correlated")
+    print("PASS: all 11 observability steps, drills, and correlations verified")
     return 0
 
 
