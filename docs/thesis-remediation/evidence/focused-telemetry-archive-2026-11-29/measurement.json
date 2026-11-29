@@ -1,0 +1,31 @@
+{
+  "base_head": "69506cab470793b73984442c44b5e5cd3fe7dddb",
+  "command": "python -m mutmut run \"research.telemetry_archive.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_telemetry_archive.py",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #169); not the controller campaign, not attested",
+  "modules": {
+    "research/telemetry_archive.py": {
+      "eligible": 428,
+      "killed": 404,
+      "level": "L2",
+      "raw_score": 94.4,
+      "source_sha256": "cb869f7a1352bf38bee2fa52df0e00fa403d9aaf378d81e8efbc33aa03a39a97",
+      "status": "PASS_RAW",
+      "survived": 24,
+      "threshold": 90,
+      "timed_out_counted_as_survived": 1
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed; the single timeout is counted as survived (23 survived plus 1 timed out).",
+  "survivors": {
+    "research/telemetry_archive.py": [
+      "23 survived and 1 timed out; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}

@@ -30,6 +30,7 @@
   "research/deep_support.py": 14,
   "research/deep_typed.py": 442,
   "research/data_observability.py": 125,
+  "research/telemetry_archive.py": 428,
   "research/kpi_catalog.py": 159,
   "research/dbt_runner.py": 282,
   "research/detector_applicability.py": 337,

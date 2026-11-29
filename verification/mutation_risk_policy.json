@@ -620,6 +620,10 @@
       "level": "L2",
       "reason": "It computes the data observability measurements of a pipeline stage (rows, missing values, duplicate keys, freshness, volume change, schema drift) and records them as bounded operational metrics, so a defect changes which operational numbers are reported, never a scientific result; it reads no benchmark view, fits no detector, never uses an identifier or a row value as a label and no scientific code imports it."
     },
+    "research/telemetry_archive.py": {
+      "level": "L2",
+      "reason": "It archives operational telemetry (logs, spans, metrics) with a manifest and verifies it offline, so a defect changes what operational evidence is stored or whether the archive verifies, never a scientific result; it drops ground-truth vocabulary and scrubs secrets, reads no benchmark view, fits no detector and no scientific code imports it."
+    },
     "research/kpi_catalog.py": {
       "level": "L2",
       "reason": "It defines the KPIs of the platform and the project with their denominators and computes them from committed evidence, so a defect changes which operational and coverage figures are reported and how they are normalised, never a scientific result; it reads no benchmark view, fits no detector, never reports a ratio without its denominator and no scientific code imports it."
