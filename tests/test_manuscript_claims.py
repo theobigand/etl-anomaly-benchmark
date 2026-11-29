@@ -8,6 +8,7 @@ from tests.test_fault_matrix import FAULTS
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = (ROOT / "paper" / "main.tex").read_text()
+PAPER_WS = re.sub(r"\s+", " ", PAPER)
 CLAIMS = json.loads((ROOT / "verification" / "claims.json").read_text())
 
 WORDS = {23: "twenty-three", 14: "fourteen", 9: "nine", 3: "three"}
@@ -29,12 +30,12 @@ def test_the_fault_count_in_the_claims_is_the_live_matrix():
 
 def test_fast_figures_match():
     fast = CLAIMS["fast"]
-    assert f"runs {_n(fast['tests'])} tests" in PAPER
-    assert f"{_n(fast['line_covered'])} of\n{_n(fast['line_coverable'])} executable lines" in PAPER
-    assert f"{_n(fast['branch_covered'])} of {_n(fast['branch_coverable'])} branches" in PAPER
+    assert f"runs {_n(fast['tests'])} tests" in PAPER_WS
+    assert f"{_n(fast['line_covered'])} of {_n(fast['line_coverable'])} executable lines" in PAPER_WS
+    assert f"{_n(fast['branch_covered'])} of {_n(fast['branch_coverable'])} branches" in PAPER_WS
     assert fast["line_covered"] == fast["line_coverable"]
     assert fast["branch_covered"] == fast["branch_coverable"]
-    assert f"plus {WORDS[CLAIMS['real_tests']]} that need" in PAPER
+    assert f"plus {WORDS[CLAIMS['real_tests']]} that need" in PAPER_WS
 
 
 def test_verifier_figures_are_reported_apart_from_the_scientific_coverage():
@@ -59,26 +60,26 @@ def test_mutation_figures_match_and_add_up():
 def test_the_scientific_scope_is_not_hidden_behind_the_aggregate():
     m = CLAIMS["mutation"]
     assert m["scientific_killed"] / m["scientific_total"] >= 0.95
-    assert "higher than the score\nof the scientific computation alone" in PAPER
+    assert "higher than the score of the scientific computation alone" in PAPER_WS
 
 
 def test_no_superseded_verification_figure_is_left_in_the_paper():
     for stale in ("561 tests", "1,467", "4,487", "4,594", "107 survivors", "fourteen deliberate"):
-        assert stale not in PAPER, stale
-    assert not re.search(r"each one we examined leaves", PAPER)
+        assert stale not in PAPER_WS, stale
+    assert not re.search(r"each one we examined leaves", PAPER_WS)
 
 
 def test_the_benchmark_comparison_does_not_misstate_adbench():
     # ADBench reports train/inference runtimes and generates local, global,
     # dependency and clustered anomalies; the paper must not deny either.
-    assert "ADBench\nreports training and inference times" in PAPER
-    assert "local, global,\ndependency and clustered anomalies" in PAPER
-    assert "evaluate algorithms \\emph{in vacuum}" not in PAPER
+    assert "ADBench reports training and inference times" in PAPER_WS
+    assert "local, global, dependency and clustered anomalies" in PAPER_WS
+    assert "evaluate algorithms \\emph{in vacuum}" not in PAPER_WS
 
 
 def test_latency_is_described_as_the_detection_stage_only():
-    assert "extraction, transformation and loading are not timed" in PAPER
-    assert "not the latency of a whole ETL run" in PAPER
+    assert "extraction, transformation and loading are not timed" in PAPER_WS
+    assert "not the latency of a whole ETL run" in PAPER_WS
 
 
 # --- external references (#47) ---

@@ -1,13 +1,13 @@
 {
   "artifacts": {
     "paper/figures/heatmap_synthetic.png": "fe24a3044c94b9d194cb66d07fa421c1a746ece11229db8fc908c4185189a687",
-    "paper/figures/pr_curves.pdf": "f66da1aba7f68cffb672ad62361eb99a86ca78f80d758e3d46edbdef38e575ce",
+    "paper/figures/pr_curves.pdf": "12db97392a710ca4e083faa6c8ddd0bac3acc8fe1e4e77f27af7d2ec2a1192c4",
     "paper/figures/pr_curves.png": "4d1c2e741fdbebce6be6d8fdf0a9b856cfb53bfca03de27a94fc59075559a503",
-    "paper/figures/quality_cost.pdf": "215741fa580e9b9e9a16390f6070870e7b8a2d575d289b68f8c449a89875368c",
-    "paper/figures/severity_curves.pdf": "1af0f7ca7fe99467a4c2f4e83046dea4b4b31e95e2283718e01b9887119209eb",
+    "paper/figures/quality_cost.pdf": "7ecbce1921189214de7e613df0746bd794d2cc09369c725886b8d5f7c1921e53",
+    "paper/figures/severity_curves.pdf": "d7e7e29076a3f9f5a58c7dabc31d454af2deb0ae8f9ba9b297d43e85a154b811",
     "paper/figures/severity_curves.png": "335a5475a0b5d39e40f0336a3c48c733ca9d9a0f80fa496239a1b59ed1efdb6d",
-    "paper/main.pdf": "63d0bbd885a890000d4f76ac7e2e0f708d687de919df0b9b091cec61de7c5634",
-    "paper/main.tex": "d4ccbd63d31bdf2f060ccb38ff34ba54bc3b58041df1920a7c81b07fbfe33599",
+    "paper/main.pdf": "95c0a8c2aedf2eaae0c46610d05e09efbd3d4d38feeed1fb37edd7f69fa90132",
+    "paper/main.tex": "df465e1832b1d628589ea9ad817c1b162ad11e17938ce9a935edcd571008e5dd",
     "paper/references.bib": "ecf1c74309c1225412785021c141ff71a9a83c6721d57bcf213c04626da5904a",
     "verification/evidence/benchmark_cardio.csv": "9f9403b0354b19a37cbeb21c9e7e5fe193f9020dc68111e45e33a1904f661675",
     "verification/evidence/benchmark_cardio.md": "531d53f4651666cfef55ff226b59d04227cd621784ea75af33ec86ea4d3bd22b",
@@ -100,6 +100,6 @@
   "platform": "macOS-27.0-arm64-arm-64bit",
   "python": "3.11.17",
   "schema_version": 1,
-  "source_revision": "2dca21fc6c3d77be74a241d240d9d3048d85e4f4",
+  "source_revision": "3f3bd5634740efc5eaf62904035fe92d935593e7",
   "worktree_dirty": true
 }

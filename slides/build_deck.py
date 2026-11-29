@@ -34,7 +34,7 @@ function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.tra
 addEventListener('resize',fit);fit();
 function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));fitFlow(slides[i]);motionPrep(slides[i]);motionFreeze();[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i?'true':'false'));count.textContent=(i+1)+' / '+slides.length;try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
 const next=()=>go(i+1),prev=()=>go(i-1);
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);});
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);else if(e.key==='n'||e.key==='N')document.body.classList.toggle('show-notes');});
 let tx=null;addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;},{passive:true});
 if((!location.search||MOTION_AT!==undefined)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('anim');
@@ -69,14 +69,19 @@ def assemble(write=True):
             if s["sec"] == "Cover"
             else f"<div class='pg' style='position:absolute'>{i + 1}</div>"
         )
+        notes_html = (
+            f"<aside class='notes'><strong>Speaker notes (Slide {i + 1}):</strong> {s['notes']}</aside>"
+            if s.get("notes")
+            else ""
+        )
         out.append(
-            f"<section class='slide {s['tone']}' data-sec='{s['sec']}' data-motion='{s['motion']}' "
-            f"data-variant='{s['variant']}' data-side='{s['side']}' style='{s['lightstyle']}' "
-            f"aria-label='Slide {i + 1}, {s['sec']}'>{s['body']}{pg}</section>"
+            f"<section class='slide {s['tone']}' data-sec='{s['sec']}' data-role='{s['role']}' "
+            f"data-motion='{s['motion']}' data-variant='{s['variant']}' data-side='{s['side']}' "
+            f"style='{s['lightstyle']}' aria-label='Slide {i + 1}, {s['sec']}'>{s['body']}{notes_html}{pg}</section>"
         )
     html = (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-        "<title>Anomaly detection in the ETL pipeline, progress deck</title><style>"
+        "<title>ETL Anomaly Benchmark and Operational Data Platform — Defense Deck</title><style>"
         + CSS
         + "</style></head><body>"
         "<div id='stage'>"

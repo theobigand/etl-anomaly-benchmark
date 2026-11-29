@@ -1,0 +1,30 @@
+{
+  "base_head": "16e9b21",
+  "command": "python -m mutmut run on research/publication_facts.py with research/tests/test_publication_facts.py on case-sensitive scratch volume (forkserver)",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (shared publication facts); not the controller campaign, not attested",
+  "modules": {
+    "research/publication_facts.py": {
+      "eligible": 462,
+      "killed": 448,
+      "level": "L2",
+      "raw_score": 97.0,
+      "source_sha256": "2b5b8330073e3f1a6947ae4f90cec486280821370ff26bb5afb02e60f21c4848",
+      "status": "PASS_RAW",
+      "survived": 14,
+      "threshold": 90
+    }
+  },
+  "note": "No timeout; 14 survived, none marked equivalent.",
+  "survivors": {
+    "research/publication_facts.py": [
+      "14 survived; no timeout; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}

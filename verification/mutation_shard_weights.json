@@ -101,6 +101,7 @@
   "research/portfolio.py": 96,
   "research/prevalence_shift.py": 369,
   "research/provenance_audit.py": 402,
+  "research/publication_facts.py": 462,
   "research/readiness.py": 450,
   "research/recover_partitions.py": 150,
   "research/registry_units.py": 419,

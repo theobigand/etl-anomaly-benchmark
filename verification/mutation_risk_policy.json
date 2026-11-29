@@ -767,6 +767,10 @@
     "research/multimodal_fusion.py": {
       "level": "L2",
       "reason": "Five-configuration isolated multimodal fusion comparison and ablations on synthetic Corpus v2; outside the scientific fingerprint (ADR-0001)."
+    },
+    "research/publication_facts.py": {
+      "level": "L2",
+      "reason": "Shared authoritative loader binding committed evidence files into paper, slides, and portfolio counts; outside the scientific fingerprint (ADR-0001)."
     }
   }
 }

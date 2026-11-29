@@ -42,9 +42,20 @@ unchanged by all of this, so the scientific fingerprint is unchanged.
 | Potential eligible clusters per contrast after the three rule baselines exist | 119 (registry rule) and 95 (all 57 excluded), a structural upper bound for each of F1a, F1b and F1c | `detector_applicability.json` |
 
 The 119 and 95 are not verified eligibility: they ignore mechanism-level applicability, comparable information access and
-paired-outcome loss, and no cell of the applicability matrix is scientifically approved. With 95 potential clusters even
-one comparison is infeasible in some dependence scenarios (78 independent clusters, more with a design effect); the
-design does not lower the effect, the exposure rule or the significance level to make the study fit.
+paired-outcome loss, and no cell of the applicability matrix is scientifically approved. Explicitly reconciling the
+coupled capacity of D-01, D-02, D-06, and D-08 at $\Delta=0.05$, power $0.80$, $\hat{\sigma}=0.10$:
+
+| Pilot size | $r$ | Holdout (5 plumbing excluded) | Holdout (all 57 exposed excluded) | Req. $k=1, DE=1.0$ | Req. $k=3, DE=1.0$ | Req. $k=1, DE=1.3$ | Req. $k=3, DE=1.3$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Balanced 16 | 1.55 | 127 | 103 | 78 | 104 | 102 | 136 |
+| Balanced 24 | 1.40 | 119 | 95 | 64 | 85 | 84 | 111 |
+| Balanced 32 | 1.33 | 111 | 87 | 58 | 77 | 76 | 101 |
+
+Under strict 57-cluster exclusion, balanced 24 (`95` holdout) makes $k=3$ at $DE=1.3$ (`111`) infeasible while keeping
+$k=1$ (`84 <= 95`) feasible; balanced 16 (`103` holdout) leaves only a 1-cluster margin for $k=1, DE=1.3$ (`102`) and
+cannot fit $k=3$ even at $DE=1.0$ (`104`). The three coherent decision bundles (Options A, B, C) are stated in
+`docs/roadmap/OWNER_DECISIONS.md` Section 1a. The design does not lower the effect, the exposure rule, or the
+significance level to make the study fit.
 
 ## 3. Questions for the reviewer
 

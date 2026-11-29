@@ -79,6 +79,7 @@ SUPPLEMENTS = (
     / "docs/thesis-remediation/evidence/focused-operational-corpus-2026-11-29/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-operational-nlp-2026-11-29/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-multimodal-fusion-2026-11-29/measurement.json",
+    ROOT / "docs/thesis-remediation/evidence/focused-publication-facts-2026-11-29/measurement.json",
 )
 
 

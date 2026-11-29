@@ -100,3 +100,12 @@ volume (macOS) and die on the Linux runner. The run is development feedback, not
 
 Not checked: the real-data adapter dry run of unit-level protocols (no adapter exists), relational
 key verification of the 33 P-REL groups, and any held-out outcome (frozen).
+
+## Issue #140 readiness reconciliation (2026-11-29)
+
+To support owner decisions (`docs/roadmap/OWNER_DECISIONS.md`) and independent review (`verification/reviewer_package_153.md`) while keeping `#140` open under the scientific freeze:
+
+* **7-stage funnel (groups / linked clusters):** `acquired 235 / 231` -> `structurally_compatible 235 / 231` -> `executable (registered temporal_batch dry run) 47 / 46` -> `executed 0 / 0` -> `evaluated 0 / 0` -> `included 0 / 0` -> `excluded 0 / 0`.
+* **Blocker attribution over the 188 non-executable groups:** 188 lack a timestamped numeric table for `temporal_batch` and await owner-approved protocol-defined units (`D-13`, `#154`) and registry-driven unit-level runners (`P-TAB 98`, `P-NEST 30`, `P-REL 30`, `P-SEQ 22`, `P-TS 19`, non-additive across multi-category groups).
+* **Detector-unit readiness vs. scientific approval:** 85 of 88 detector-unit cells have a technical path (synthetic fixtures only), 0 of 88 are scientifically approved (`verification/detector_applicability.md`).
+* **Historical exposure cross-link:** 57 of 231 provenance clusters are outcome-exposed in earlier studies (5 plumbing groups recorded in the ledger + 52 groups in `verification/evidence/dataset_registry_v2/exposure_inventory.json`). No real-data benchmark execution occurs until `#153`, `#154`, and owner lift (`D-17`) are recorded.

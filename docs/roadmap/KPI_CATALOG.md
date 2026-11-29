@@ -23,7 +23,7 @@ counts and measurements already recorded in the evidence.
 | `execution.groups_executed` | ratio | acquired groups executed under the utilization protocol | 0 | 235 | 0.000 |
 | `faults.clusters_outcome_exposed` | ratio | provenance clusters with detector outcomes in earlier studies | 57 | 231 | 0.247 |
 | `quality.operational_checks` | not available | no data quality checks recorded over a series of runs | | | |
-| `reproducibility.focused_records_current` | ratio | focused measurement records whose source hash is the hash of the source today | 87 | 87 | 1.000 |
+| `reproducibility.focused_records_current` | ratio | focused measurement records whose source hash is the hash of the source today | 88 | 88 | 1.000 |
 | `telemetry.e2e_steps_verified` | ratio | steps of the 11-step live Docker observability demonstration verified with artifacts | 11 | 11 | 1.000 |
 | `telemetry.wall_overhead_1k_rows` | percent | wall-time overhead of telemetry on against off at 1,000 rows | 8.23 | none | 8.23 |
 
