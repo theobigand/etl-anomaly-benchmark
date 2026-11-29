@@ -34,6 +34,11 @@ import urllib.request
 
 import orchestration_check as oc
 
+sys.path.insert(
+    0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research")
+)
+import telemetry_archive as ta  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 COMPOSE = ["docker", "compose", "-f", os.path.join(HERE, "compose.yaml")]
@@ -270,8 +275,12 @@ def check(condition: bool, message: str) -> None:
     print(f"ok: {message}")
 
 
+OK_RUN: dict = {}
+
+
 def success() -> None:
     code, summary = pipeline("e2e-ok", "dag-e2e-ok")
+    OK_RUN.update(summary)
     check(
         code == 0 and summary.get("trace_id"), "the successful run exits 0 and reports its trace id"
     )
@@ -301,6 +310,40 @@ def success() -> None:
         and run["tags"]["etl.pipeline_run_id"] == "e2e-ok",
         "the MLflow run is FINISHED and carries the same trace id and pipeline run id",
     )  # fmt: skip
+
+
+def archive_telemetry() -> None:
+    """Archive the logs, trace and metrics of the successful run; use them without the services."""
+    import tempfile
+
+    now = time.time()
+    window = (now - 3600, now)
+    query = '{job="etl-pipeline"} | pipeline_run_id="e2e-ok"'
+    sources = [
+        ta.loki(LOKI, query, int(window[0] * 1e9), int((window[1] + 60) * 1e9)),
+        ta.tempo(TEMPO, [OK_RUN["trace_id"]]),
+        ta.prometheus(PROMETHEUS, "etl_pipeline_runs_total", window[0], window[1], 15),
+    ]
+    target = os.path.join(tempfile.mkdtemp(), "archive")
+    manifest = ta.archive(sources, target, window)
+    rows = {name: entry["rows"] for name, entry in manifest["sources"].items()}
+    check(all(rows.values()), f"the archive holds logs, spans and samples of the run ({rows})")
+    check(
+        ta.verify(target) == [],
+        "the archive verifies from its files alone (digests, counts, schemas)",
+    )
+    check(
+        all(
+            e["drops"] == 0 and not e["sampling"]["truncated"] for e in manifest["sources"].values()
+        ),
+        "nothing was dropped or truncated and no ground truth entered the archive",
+    )
+    events = {r["line"] for r in ta.load(target, "loki")}
+    check(
+        any('"run.completed"' in line for line in events),
+        "the archived log lines show the completed run offline",
+    )
+    shutil.rmtree(os.path.dirname(target), ignore_errors=True)
 
 
 def success_metrics() -> None:
@@ -690,6 +733,7 @@ def main() -> int:
     grafana_provisioning()
     success()
     success_metrics()
+    archive_telemetry()
     failure()
     dashboard_queries()
     alert_fires()
