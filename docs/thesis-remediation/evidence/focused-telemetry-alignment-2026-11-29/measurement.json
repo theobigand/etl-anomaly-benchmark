@@ -1,0 +1,30 @@
+{
+  "base_head": "466aa0c807e144de5e724028b0d0c398e85faf79",
+  "command": "python -m mutmut run \"research.telemetry_alignment.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_telemetry_alignment.py",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #174); not the controller campaign, not attested",
+  "modules": {
+    "research/telemetry_alignment.py": {
+      "eligible": 252,
+      "killed": 231,
+      "level": "L2",
+      "raw_score": 91.7,
+      "source_sha256": "31605c3e93436353da597fef2dd60007ef2c060539a576d67384c90883244a6a",
+      "status": "PASS_RAW",
+      "survived": 21,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed.",
+  "survivors": {
+    "research/telemetry_alignment.py": [
+      "21 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}

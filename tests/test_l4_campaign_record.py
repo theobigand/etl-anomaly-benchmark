@@ -27,6 +27,8 @@ SUPPLEMENTS = (
     / "measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-elt-duckdb-2026-11-27" / "measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-dbt-runner-2026-11-28/measurement.json",
+    ROOT
+    / "docs/thesis-remediation/evidence/focused-telemetry-alignment-2026-11-29/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-dashboard-2026-11-29/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-root-cause-2026-11-29/measurement.json",
     ROOT
