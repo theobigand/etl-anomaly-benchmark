@@ -1,5 +1,5 @@
 {
-  "base_head": "831317ee891383f52bcdef9dca90323baf63b856",
+  "base_head": "fbf8ab47fc461a2fca27306473563780683bbe8c",
   "command": "python -m mutmut run \"research.elt_pipeline.*\" in a scratch copy on a case-sensitive volume holding research/, src/etl_benchmark, platform/ and a narrowed pyproject with process_isolation = forkserver, with only test_elt_pipeline.py (stand-in stages and the MLflow REST fake)",
   "date": "2026-11-28",
   "environment": {
@@ -10,14 +10,15 @@
   "kind": "local focused development measurement of two new engineering modules (issues #143, #146, #164); not the controller campaign, not attested",
   "modules": {
     "research/elt_pipeline.py": {
-      "eligible": 479,
-      "killed": 464,
+      "eligible": 512,
+      "killed": 496,
       "level": "L2",
       "raw_score": 96.9,
-      "source_sha256": "233ebd27429ef687d14361c180b90d271df7a88308f885a21995eca1c3aba1b9",
+      "source_sha256": "0c0b4815cc29170c422e36e4de09129249a5a500ac372827591992617344e2a8",
       "status": "PASS_RAW",
-      "survived": 15,
-      "threshold": 90
+      "survived": 16,
+      "threshold": 90,
+      "timed_out_counted_as_survived": 1
     },
     "research/obs_metrics.py": {
       "eligible": 97,
@@ -30,7 +31,7 @@
       "threshold": 90
     }
   },
-  "note": "No survivor was marked equivalent and none was individually reviewed; no timeout. The real ELT and dbt run through the pipeline is covered by test_dbt_integration.py in the platform job. Re-measured with the operational metrics (obs_metrics, test_obs_metrics.py with a stand-in meter; the real SDK path is the end-to-end check). obs_metrics re-measured 2026-11-28 after the data observability metrics were registered: 91 of 97 killed. obs_metrics: new registry entries for #164 are data and add no mutant (eligible count unchanged).",
+  "note": "No survivor was marked equivalent and none was individually reviewed; no timeout. The real ELT and dbt run through the pipeline is covered by test_dbt_integration.py in the platform job. Re-measured with the operational metrics (obs_metrics, test_obs_metrics.py with a stand-in meter; the real SDK path is the end-to-end check). obs_metrics re-measured 2026-11-28 after the data observability metrics were registered: 91 of 97 killed. obs_metrics: new registry entries for #164 are data and add no mutant (eligible count unchanged). Re-measured 2026-11-29 after the raw stage measurements were wired into the pipeline (#167): 496 of 512 killed; 15 survived and 1 timed out (counted as survived); not individually reviewed.",
   "survivors": {
     "research/elt_pipeline.py": [
       "15 survived; not individually owner-reviewed"

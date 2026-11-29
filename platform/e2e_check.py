@@ -245,6 +245,67 @@ def dashboard_queries() -> None:
     )
 
 
+STAGE_FAILED = '{job="etl-pipeline"} | pipeline_run_id="e2e-fail" | json | event="stage.failed"'
+
+
+def grafana_navigation() -> None:
+    """From the failing log line to its trace and the failing stage, through Grafana only."""
+    sources = {s["uid"]: s for s in grafana("/api/datasources") or []}
+    loki_json = grafana("/api/datasources/uid/loki")["jsonData"]
+    tempo_json = grafana("/api/datasources/uid/tempo")["jsonData"]
+    fields = loki_json.get("derivedFields") or []
+    check(
+        any(f.get("datasourceUid") == "tempo" and f.get("matcherRegex") for f in fields),
+        "Grafana links a Loki log line to its trace in Tempo (a derived field on the trace id)",
+    )
+    check(
+        (tempo_json.get("tracesToLogsV2") or {}).get("datasourceUid") == "loki",
+        "Grafana links a Tempo span back to its Loki lines",
+    )
+    check(set(sources) == {"prometheus", "loki", "tempo"}, "the three data sources are present")
+    now = int(time.time() * 1e9)
+    found = grafana(
+        "/api/ds/query",
+        {"queries": [{"refId": "A", "datasource": {"type": "loki", "uid": "loki"},
+                      "expr": STAGE_FAILED,
+                      "queryType": "range"}],
+         "from": str((now - int(3600e9)) // 10**6), "to": str((now + int(60e9)) // 10**6)},
+    )  # fmt: skip
+    frames = ((found or {}).get("results", {}).get("A", {}) or {}).get("frames") or []
+    lines = [json.loads(v) for f in frames for v in f["data"]["values"][2]]
+    check(bool(lines), "Grafana's Loki query finds the failing stage event of the failed run")
+    stage = lines[0]
+    check(stage.get("stage") == "dbt", "the line names the failing stage (dbt)")
+    spans = grafana(f"/api/datasources/proxy/uid/tempo/api/traces/{stage['trace_id']}")
+    names = {
+        s["name"]: s.get("status", {}).get("code")
+        for b in (spans or {}).get("batches", [])
+        for sc in b.get("scopeSpans", [])
+        for s in sc.get("spans", [])
+    }
+    check(
+        names.get("elt_pipeline.dbt") in (2, "STATUS_CODE_ERROR"),
+        "through Grafana's Tempo proxy the trace of that line shows the dbt stage span in error",
+    )
+    search = urllib.request.Request(
+        f"{MLFLOW}/api/2.0/mlflow/runs/search",
+        data=json.dumps(
+            {
+                "experiment_ids": [e["experiment_id"] for e in experiments()],
+                "filter": f"tags.`etl.trace_id` = '{stage['trace_id']}'",
+            }
+        ).encode(),
+        headers={"Content-Type": "application/json"},
+    )  # fmt: skip
+    found = json.load(urllib.request.urlopen(search, timeout=10))["runs"]
+    tags = found[0]["data"]["tags"] if found else []
+    by_key = {t["key"]: t["value"] for t in tags}
+    check(
+        len(found) == 1 and by_key.get("etl.pipeline_run_id") == "e2e-fail",
+        "the trace id of the failing line finds exactly one run record, the failed MLflow run",
+    )
+
+
 def alert_fires() -> None:
     state = wait_for(
         "the failure alert to fire",
@@ -343,7 +404,36 @@ def archive_telemetry() -> None:
         any('"run.completed"' in line for line in events),
         "the archived log lines show the completed run offline",
     )
+    export_dataset(target)
     shutil.rmtree(os.path.dirname(target), ignore_errors=True)
+
+
+def export_dataset(target: str) -> None:
+    """Export the archived run as a per-run table and read it back with the standard library."""
+    import csv
+
+    import operational_features as of
+
+    events = [
+        {**json.loads(r["line"]), "timestamp": r["timestamp"]} for r in ta.load(target, "loki")
+    ]
+    rows = of.snapshot(events, max(e["timestamp"] for e in events))
+    path = os.path.join(os.path.dirname(target), "runs.csv")
+    with open(path, "w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    with open(path, newline="") as handle:
+        read = list(csv.DictReader(handle))
+    mine = [r for r in read if r["run_key"] == "dag-e2e-ok"]
+    check(
+        len(mine) == 1 and mine[0]["attempts"] == "1" and mine[0]["failures"] == "0",
+        "the archived run exports as one analytical row (one attempt, no failure), without the services",
+    )
+    check(
+        mine[0]["available_at_ns"] <= mine[0]["decision_ns"] and mine[0]["open"] == "False",
+        "the exported row carries its availability time and says the run is closed",
+    )
 
 
 def success_metrics() -> None:
@@ -365,6 +455,17 @@ def success_metrics() -> None:
         lambda: prometheus('sum(etl_dbt_node_duration_seconds_count{resource_type="test"})'),
     )
     check(timed >= 8, "Prometheus holds the execution time dbt reported for each of its tests")
+    measured = wait_for(
+        "the data observability histograms",
+        lambda: prometheus('sum({__name__=~"etl_data_schema_drift.*_count"})'),
+    )
+    check(measured >= 1, "Prometheus holds the schema drift reading of the raw stage")
+    drift = prometheus('sum({__name__=~"etl_data_schema_drift.*_sum"})')
+    check(drift == 0, "the clean synthetic stage matches its declared schema (a measured zero)")
+    check(
+        prometheus('sum({__name__=~"etl_data_rows.*_count"})') >= 1,
+        "Prometheus holds the data observability row count of the raw stage",
+    )
 
 
 def failure() -> None:
@@ -735,6 +836,7 @@ def main() -> int:
     success_metrics()
     archive_telemetry()
     failure()
+    grafana_navigation()
     dashboard_queries()
     alert_fires()
     airflow()
