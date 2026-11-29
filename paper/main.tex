@@ -834,7 +834,13 @@ scientific code. Its checks show that the layer works as built, not that any det
 performs well. The same synthetic runners now also exercise five detection units (row,
 time window, event sequence, relationship, nested path), with a detector-applicability matrix
 and three deterministic constraint baselines. These units and the matrix are proposals that
-still await approval, and the experiments that would use them stay frozen. A separate
+still await approval, and the experiments that would use them stay frozen.
+On the operational side, the layer also archives its telemetry, models runs and attempts with
+explicit grains, and generates seeded synthetic fault scenarios with a separate ground-truth
+manifest; simple baselines, an incident grouping and a rule-based ranking of candidate causes with
+abstention are scored against that manifest at a stated alert budget. The rules were written from the
+generator's fault semantics, so these figures check consistency on synthetic faults and are neither
+detector performance nor evidence of diagnostic skill on real operations. A separate
 inventory of earlier studies finds that detector outcomes were already produced on $57$ of
 the $235$ acquired provenance groups (sources that share an origin); I treat them as outcome-exposed when planning a confirmatory
 study, and this changes no result reported here.

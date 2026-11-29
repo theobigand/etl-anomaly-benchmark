@@ -686,7 +686,16 @@ _eng_rows = [
         "proposal",
         "approval and the freeze still apply",
     ),
-    ("Spark, Great Expectations, database telemetry", "not done", "no claim made"),
+    (
+        "Spark, Great Expectations, PostgreSQL, telemetry archive",
+        "works",
+        "synthetic tables, read back from the services",
+    ),
+    (
+        "Incident catalog, grouping, ranked causes, replay",
+        "exploratory",
+        "synthetic scenarios, rules written from the generator",
+    ),
 ]
 slide(
     "Engineering",
@@ -708,7 +717,7 @@ slide(
                         for a, b, c in _eng_rows
                     )
                     + "</div>",
-                    "<p class='note' style='font-size:18px'>Synthetic fixtures only: none of it reads the benchmark tables or scores a detector, and no detector result depends on it.</p>",
+                    "<p class='note' style='font-size:18px'>Synthetic fixtures only: none of it reads the benchmark tables or scores a benchmark detector, and no detector result depends on it. The operational diagnosis is a consistency check on synthetic faults, not evidence of skill.</p>",
                 ],
                 maxh=500,
                 gap=14,
