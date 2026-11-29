@@ -1,0 +1,220 @@
+"""KPI catalog of the platform and the project, with denominators, from committed evidence (#185).
+
+Every KPI has an identifier, an area, a unit, a definition, a numerator, a denominator and a
+source file. ``compute`` reads the sources and returns, per KPI, the numerator, the denominator
+and the ratio, or the reason it is not available. A ratio is never given without its denominator;
+a KPI whose source does not exist yet is ``not_available`` with the reason, never zero. Nothing
+here reads a benchmark view, fits a detector or produces a scientific result: the values are
+counts and measurements already recorded in the evidence files.
+
+Two rules the catalog keeps. A log error is not an independent incident: an incident KPI counts
+incident identifiers, never log lines, and no such KPI exists until the incident catalog (#175)
+does. A coverage figure names its stage: a group that is *acquired* is not *executable*, and
+*executable* is not *executed*, *evaluated* or *included*. Synthetic data only. The module sits
+outside the scientific fingerprint (ADR-0001).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+REGISTRY = "verification/evidence/dataset_registry_v2"
+LEDGER = f"{REGISTRY}/utilization_ledger.json"
+EXPOSURE = f"{REGISTRY}/exposure_inventory.json"
+MATRIX = f"{REGISTRY}/detector_applicability.json"
+BENCH = "docs/thesis-remediation/evidence/backend-benchmark-2026-11-28/bench.json"
+OVERHEAD = "docs/thesis-remediation/evidence/telemetry-overhead-2026-11-28/overhead.json"
+RECORDS = "docs/thesis-remediation/evidence"
+
+
+def _json(path: str) -> Any:
+    return json.loads((ROOT / path).read_text())
+
+
+def _stage(stage: str) -> tuple[int, int]:
+    total = _json(LEDGER)["summary"]["total"]["stages"]
+    return total[stage], total["acquired"]
+
+
+def _clusters_exposed() -> tuple[int, int]:
+    exposed = len(_json(EXPOSURE)["inventory"]["outcome_exposed_clusters"])
+    return exposed, _json(LEDGER)["summary"]["total"]["clusters"]
+
+
+def _cells(statuses: tuple[str, ...]) -> tuple[int, int]:
+    cells = _json(MATRIX)["matrix"]
+    return sum(c["status"] in statuses for c in cells), len(cells)
+
+
+def _approved_cells() -> tuple[int, int]:
+    cells = _json(MATRIX)["matrix"]
+    return sum(c["scientific"] == "approved" for c in cells), len(cells)
+
+
+def _bench(backend: str, rows: int) -> tuple[float, None]:
+    for item in _json(BENCH)["summary"]:
+        if item["backend"] == backend and item["rows"] == rows and item["telemetry"] == "off":
+            return item["median_wall_s"], None
+    raise KeyError(f"{backend} {rows}")
+
+
+def _overhead(rows: str) -> tuple[float, None]:
+    return _json(OVERHEAD)["summary"][rows]["overhead_wall_s_percent"], None
+
+
+def _records_current() -> tuple[int, int]:
+    """Focused measurement records whose recorded source hash is the hash of the source today."""
+    current = total = 0
+    for record in sorted((ROOT / RECORDS).glob("focused-*/measurement.json")):
+        for module, entry in json.loads(record.read_text()).get("modules", {}).items():
+            source = ROOT / module
+            if not source.is_file():
+                continue
+            total += 1
+            current += hashlib.sha256(source.read_bytes()).hexdigest() == entry["source_sha256"]
+    return current, total
+
+
+#: id -> (area, unit, definition, numerator, denominator, source, function)
+KPIS: dict[str, tuple[str, str, str, str, str, str, Callable[[], tuple[float, float | None]]]] = {
+    "coverage.groups_structurally_compatible": (
+        "coverage",
+        "ratio",
+        "acquired groups whose view has the structure of their protocol",
+        "groups structurally compatible",
+        "acquired provenance groups",
+        LEDGER,
+        lambda: _stage("structurally_compatible"),
+    ),
+    "coverage.groups_executable": (
+        "coverage",
+        "ratio",
+        "acquired groups that an adapter dry run accepts (not executed)",
+        "groups executable",
+        "acquired provenance groups",
+        LEDGER,
+        lambda: _stage("executable"),
+    ),
+    "execution.groups_executed": (
+        "execution",
+        "ratio",
+        "acquired groups executed under the utilization protocol",
+        "groups executed",
+        "acquired provenance groups",
+        LEDGER,
+        lambda: _stage("executed"),
+    ),
+    "faults.clusters_outcome_exposed": (
+        "faults",
+        "ratio",
+        "provenance clusters with detector outcomes in earlier studies",
+        "clusters outcome-exposed",
+        "provenance clusters",
+        EXPOSURE,
+        _clusters_exposed,
+    ),
+    "detectors.cells_with_a_technical_path": (
+        "detectors",
+        "ratio",
+        "detector-unit cells that run (existing adapter or featurizer)",
+        "cells supported or adapter implemented",
+        "cells of the applicability matrix",
+        MATRIX,
+        lambda: _cells(("supported_existing_adapter", "adapter_implemented_pending_approval")),
+    ),
+    "detectors.cells_scientifically_approved": (
+        "detectors",
+        "ratio",
+        "detector-unit cells approved for scientific use",
+        "cells approved",
+        "cells of the applicability matrix",
+        MATRIX,
+        _approved_cells,
+    ),
+    "cost.duckdb_elt_wall_100k_rows": (
+        "cost",
+        "seconds",
+        "median wall time of the DuckDB ELT at 100,000 rows, telemetry off",
+        "median wall seconds of three runs",
+        "none (a value, not a ratio)",
+        BENCH,
+        lambda: _bench("duckdb", 100000),
+    ),
+    "cost.spark_mart_wall_100k_rows": (
+        "cost",
+        "seconds",
+        "median wall time of the Spark mart container at 100,000 rows, telemetry off",
+        "median wall seconds of three runs",
+        "none (a value, not a ratio)",
+        BENCH,
+        lambda: _bench("spark", 100000),
+    ),
+    "telemetry.wall_overhead_1k_rows": (
+        "telemetry",
+        "percent",
+        "wall-time overhead of telemetry on against off at 1,000 rows",
+        "median wall on minus off, over off, times 100",
+        "median wall off",
+        OVERHEAD,
+        lambda: _overhead("1000"),
+    ),
+    "reproducibility.focused_records_current": (
+        "reproducibility",
+        "ratio",
+        "focused measurement records whose source hash is the hash of the source today",
+        "records current",
+        "records of existing modules",
+        RECORDS,
+        _records_current,
+    ),
+}
+#: areas the roadmap names whose source does not exist yet, with the reason
+NOT_AVAILABLE = {
+    "quality.operational_checks": "no data quality checks recorded over a series of runs",
+    "aiops.incidents": "no incident catalog (#175); log errors are not independent incidents",
+    "aiops.root_cause_precision": "no root-cause evaluation exists (#182)",
+}
+
+
+def compute() -> dict[str, dict[str, Any]]:
+    """Every KPI with its numerator, denominator and ratio, or why it is not available."""
+    out: dict[str, dict[str, Any]] = {}
+    for name, (area, unit, definition, numerator, denominator, source, function) in KPIS.items():
+        value, base = function()
+        out[name] = {
+            "area": area,
+            "unit": unit,
+            "definition": definition,
+            "numerator_is": numerator,
+            "denominator_is": denominator,
+            "source": source,
+            "numerator": value,
+            "denominator": base,
+            "value": (value / base if base else None) if base is not None else value,
+            "status": "computed",
+        }
+    for name, reason in NOT_AVAILABLE.items():
+        out[name] = {"area": name.split(".")[0], "status": "not_available", "reason": reason}
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args(argv)
+    text = json.dumps(compute(), indent=1, sort_keys=True) + "\n"
+    if args.output:
+        args.output.write_text(text)
+    else:
+        print(text, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
