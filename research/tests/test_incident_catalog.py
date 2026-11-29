@@ -304,3 +304,19 @@ def test_the_telemetry_digest_is_that_of_the_written_file_and_lines_are_sorted_j
     assert first == json.dumps(json.loads(first), sort_keys=True)
     stored = json.loads((tmp_path / "c" / "ground_truth" / "incident_manifest.json").read_text())
     assert stored == manifest
+
+
+def test_verify_catalog_reports_a_digest_mismatch_and_schema_problems_without_returning_labels(
+    built,
+):
+    directory, manifest = built
+    assert ic.verify_catalog(directory) == []
+    path = directory / "telemetry" / "events.jsonl"
+    path.write_text(path.read_text() + "\n")
+    assert ic.verify_catalog(directory) == [
+        "the manifest does not describe this telemetry (digest differs)"
+    ]
+    manifest["incidents"][0]["kind"] = "magic"
+    (directory / "ground_truth" / "incident_manifest.json").write_text(json.dumps(manifest))
+    problems = ic.verify_catalog(directory)
+    assert "invalid manifest: s000: unknown kind" in problems and len(problems) == 2

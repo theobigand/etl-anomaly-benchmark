@@ -1,5 +1,5 @@
 {
-  "base_head": "f9649af0fe6c9617c3f109b440b77e31268d5e49",
+  "base_head": "fd1fe920b664325a42dda16d081846144195908e",
   "command": "python -m mutmut run \"research.incident_catalog.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_incident_catalog.py",
   "date": "2026-11-29",
   "environment": {
@@ -10,20 +10,21 @@
   "kind": "local focused development measurement of one new engineering module (issue #175); not the controller campaign, not attested",
   "modules": {
     "research/incident_catalog.py": {
-      "eligible": 525,
-      "killed": 495,
+      "eligible": 539,
+      "killed": 508,
       "level": "L2",
-      "raw_score": 94.3,
-      "source_sha256": "bd2ca18539ec37f0600fbeca1b660ef49929967f1587e60b9af7adbbea9aa660",
+      "raw_score": 94.2,
+      "source_sha256": "21020d1cad35dfc3b4bf52fa2141b702849f6c19ab2e932e5aa1ad0f820bea0f",
       "status": "PASS_RAW",
-      "survived": 30,
-      "threshold": 90
+      "survived": 31,
+      "threshold": 90,
+      "timed_out_counted_as_survived": 1
     }
   },
-  "note": "No survivor was marked equivalent and none was individually reviewed.",
+  "note": "Re-measured after verify_catalog was added (#184). No survivor was marked equivalent and none was individually reviewed; the single timeout is counted as survived (30 survived plus 1 timed out).",
   "survivors": {
     "research/incident_catalog.py": [
-      "30 survived; not individually owner-reviewed"
+      "31 survived including 1 timeout; not individually owner-reviewed"
     ]
   },
   "working_tree": "clean apart from the measured module and its tests"
