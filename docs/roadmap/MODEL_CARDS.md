@@ -1,7 +1,7 @@
 # AIOps tracking, replay and model cards (#184)
 
 `research/aiops_replay.py` replays an archived synthetic catalog (`INCIDENT_CATALOG.md`) through the grouping and the
-diagnosis with no live service: `python -c "..."` through `aiops_replay.replay(catalog, out, client, table)` writes
+diagnosis with no live service: `aiops_replay.replay(catalog, out, client, table)` writes
 `replay.json` (telemetry digest, configuration, a timeline of incident records as failures arrive, the records and the
 diagnoses; never the manifest) and, separately, `evaluation.json` (the comparison with the manifest, produced after the
 replay). The run is tracked with `mlflow_link.track` as a `synthetic` run; artifacts are referenced by digest. When MLflow
