@@ -755,6 +755,18 @@
     "research/obs_tracing.py": {
       "level": "L2",
       "reason": "It opens optional OpenTelemetry spans around platform work and must never change an outcome: a defect could drop or mislabel telemetry or let a telemetry error surface in the work, never change a scientific result; it reads no dataset, the scientific code does not import it, and without the optional package it does nothing (ADR-0001, ADR-0009)."
+    },
+    "research/operational_corpus.py": {
+      "level": "L2",
+      "reason": "Deterministic synthetic Corpus v2 generator and integrity/leakage verifier for exploratory AIOps evaluation; outside the scientific fingerprint (ADR-0001)."
+    },
+    "research/operational_nlp.py": {
+      "level": "L2",
+      "reason": "Classical local TF-IDF operational log classification, query-excluded retrieval, and clustering on synthetic Corpus v2; outside the scientific fingerprint (ADR-0001)."
+    },
+    "research/multimodal_fusion.py": {
+      "level": "L2",
+      "reason": "Five-configuration isolated multimodal fusion comparison and ablations on synthetic Corpus v2; outside the scientific fingerprint (ADR-0001)."
     }
   }
 }

@@ -167,3 +167,62 @@ def test_the_command_line_writes_sorted_json_or_prints_it(tmp_path, capsys, evid
     assert text == json.dumps(json.loads(text), indent=1, sort_keys=True) + "\n"
     assert kc.main([]) == 0
     assert capsys.readouterr().out == text
+
+
+def test_optional_e2e_nlp_and_fusion_kpis_mark_not_available_when_absent_and_compute_when_present(
+    evidence,
+):
+    absent = kc.compute()
+    for name, expected_source in (
+        ("telemetry.e2e_steps_verified", kc.E2E_REPORT),
+        ("aiops.v2_nlp_macro_f1", kc.NLP_EVAL),
+        ("aiops.v2_retrieval_mrr", kc.NLP_EVAL),
+        ("aiops.v2_hybrid_recall", kc.FUSION_EVAL),
+        ("aiops.v2_hybrid_false_alert_rate", kc.FUSION_EVAL),
+    ):
+        assert absent[name]["status"] == "not_available"
+        assert expected_source in absent[name]["reason"]
+
+    _write(evidence, kc.E2E_REPORT, {"steps": {f"step_{i}": "pass" for i in range(1, 12)}})
+    _write(
+        evidence,
+        kc.NLP_EVAL,
+        {
+            "classification": {"models": {"tfidf_word_logreg": {"test": {"macro_f1": 0.4938}}}},
+            "retrieval": {"overall": {"mrr": 0.5418}},
+        },
+    )
+    _write(
+        evidence,
+        kc.FUSION_EVAL,
+        {
+            "configurations": {
+                "hybrid": {
+                    "strategies": {
+                        "calibrated_score_mean": {
+                            "test": {"recall": 0.9125, "false_alert_burden_per_100": 42.345}
+                        }
+                    }
+                }
+            }
+        },
+    )
+    present = kc.compute()
+    assert present["telemetry.e2e_steps_verified"]["numerator"] == 11.0
+    assert present["telemetry.e2e_steps_verified"]["denominator"] == 11.0
+    assert present["telemetry.e2e_steps_verified"]["value"] == 1.0
+    assert present["telemetry.e2e_steps_verified"]["unit"] == "ratio"
+    assert present["aiops.v2_nlp_macro_f1"]["value"] == 49.38
+    assert present["aiops.v2_nlp_macro_f1"]["unit"] == "percent"
+    assert present["aiops.v2_retrieval_mrr"]["value"] == 54.18
+    assert present["aiops.v2_hybrid_recall"]["value"] == 91.25
+    assert present["aiops.v2_hybrid_false_alert_rate"]["value"] == 42.34
+    for name in (
+        "telemetry.e2e_steps_verified",
+        "aiops.v2_nlp_macro_f1",
+        "aiops.v2_retrieval_mrr",
+        "aiops.v2_hybrid_recall",
+        "aiops.v2_hybrid_false_alert_rate",
+    ):
+        assert present[name]["status"] == "computed"
+        assert present[name]["area"] == name.split(".")[0]

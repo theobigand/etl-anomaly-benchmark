@@ -1,0 +1,181 @@
+{
+  "classification": {
+    "models": {
+      "keyword_rule_baseline": {
+        "cost": {
+          "fit_ms": 0.0,
+          "predict_ms": 1.369
+        },
+        "test": {
+          "accuracy": 0.5891,
+          "macro_f1": 0.4908,
+          "weighted_f1": 0.4972
+        },
+        "val": {
+          "accuracy": 0.4878,
+          "macro_f1": 0.4206,
+          "weighted_f1": 0.4501
+        }
+      },
+      "majority_baseline": {
+        "cost": {
+          "fit_ms": 0.0,
+          "predict_ms": 0.001
+        },
+        "test": {
+          "accuracy": 0.2178,
+          "macro_f1": 0.0163,
+          "weighted_f1": 0.0779
+        },
+        "val": {
+          "accuracy": 0.2146,
+          "macro_f1": 0.0161,
+          "weighted_f1": 0.0759
+        }
+      },
+      "template_frequency_baseline": {
+        "cost": {
+          "fit_ms": 8.81,
+          "predict_ms": 2.876,
+          "templates": 33
+        },
+        "test": {
+          "accuracy": 0.4505,
+          "macro_f1": 0.4346,
+          "weighted_f1": 0.4134
+        },
+        "val": {
+          "accuracy": 0.7366,
+          "macro_f1": 0.6755,
+          "weighted_f1": 0.6794
+        }
+      },
+      "tfidf_char_logreg": {
+        "cost": {
+          "fit_ms": 142.898,
+          "predict_ms": 18.875,
+          "vocab_size": 3000
+        },
+        "test": {
+          "accuracy": 0.4208,
+          "macro_f1": 0.4235,
+          "weighted_f1": 0.3933
+        },
+        "val": {
+          "accuracy": 0.7366,
+          "macro_f1": 0.6619,
+          "weighted_f1": 0.6749
+        }
+      },
+      "tfidf_word_linsvc": {
+        "cost": {
+          "fit_ms": 27.607,
+          "predict_ms": 3.136,
+          "vocab_size": 1350
+        },
+        "test": {
+          "accuracy": 0.4208,
+          "macro_f1": 0.4207,
+          "weighted_f1": 0.3928
+        },
+        "val": {
+          "accuracy": 0.7366,
+          "macro_f1": 0.6619,
+          "weighted_f1": 0.6749
+        }
+      },
+      "tfidf_word_logreg": {
+        "cost": {
+          "fit_ms": 44.727,
+          "predict_ms": 3.325,
+          "vocab_size": 1350
+        },
+        "test": {
+          "accuracy": 0.5099,
+          "macro_f1": 0.4938,
+          "weighted_f1": 0.4561
+        },
+        "val": {
+          "accuracy": 0.7366,
+          "macro_f1": 0.6755,
+          "weighted_f1": 0.6794
+        }
+      }
+    },
+    "note": "Silent data-quality faults emit nominal INFO logs; text classifiers cannot separate them without data-quality signals.",
+    "template_generalization": {
+      "seen_templates": {
+        "count": 89,
+        "tfidf_char_logreg": {
+          "accuracy": 0.7753,
+          "macro_f1": 0.6946,
+          "weighted_f1": 0.7171
+        },
+        "tfidf_word_logreg": {
+          "accuracy": 0.7753,
+          "macro_f1": 0.6946,
+          "weighted_f1": 0.7171
+        }
+      },
+      "unseen_templates": {
+        "count": 113,
+        "tfidf_char_logreg": {
+          "accuracy": 0.1416,
+          "macro_f1": 0.1625,
+          "weighted_f1": 0.1006
+        },
+        "tfidf_word_logreg": {
+          "accuracy": 0.3009,
+          "macro_f1": 0.1989,
+          "weighted_f1": 0.1794
+        }
+      }
+    }
+  },
+  "clustering": {
+    "clusters_are_not_verified_labels": true,
+    "methods": {
+      "agglomerative": {
+        "ari": 0.3306,
+        "completeness": 0.704,
+        "homogeneity": 0.6638,
+        "nmi": 0.6833,
+        "silhouette": 0.4589
+      },
+      "minibatch_kmeans": {
+        "ari": 0.3212,
+        "completeness": 0.7098,
+        "homogeneity": 0.6542,
+        "nmi": 0.6809,
+        "silhouette": 0.4505
+      }
+    },
+    "n_clusters": 19
+  },
+  "corpus_version": "2.0.0",
+  "episodes": {
+    "test": 202,
+    "train": 553,
+    "val": 205
+  },
+  "retrieval": {
+    "by_domain": {
+      "mrr": 0.7719,
+      "p_at_1": 0.7544,
+      "p_at_3": 0.769,
+      "r_at_5": 0.7596
+    },
+    "library_size": 361,
+    "overall": {
+      "mrr": 0.5251,
+      "p_at_1": 0.4825,
+      "p_at_3": 0.4971,
+      "r_at_5": 0.4947
+    },
+    "query_excluded": true,
+    "query_size": 114
+  },
+  "split_audit_findings": [],
+  "status": "exploratory_synthetic",
+  "uses_llm_or_external_api": false
+}

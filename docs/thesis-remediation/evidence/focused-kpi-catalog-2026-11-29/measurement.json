@@ -1,5 +1,5 @@
 {
-  "base_head": "09cf2e26b8d0eb889c6d86a19aff61a1dc303925",
+  "base_head": "16e9b21",
   "command": "python -m mutmut run \"research.kpi_catalog.*\" in a scratch copy on a case-sensitive volume holding research/, src/etl_benchmark, the dataset registry evidence and the evidence records it reads, with a narrowed pyproject and process_isolation = forkserver, with only test_kpi_catalog.py",
   "date": "2026-11-29",
   "environment": {
@@ -10,20 +10,20 @@
   "kind": "local focused development measurement of one new engineering module (issue #185); not the controller campaign, not attested",
   "modules": {
     "research/kpi_catalog.py": {
-      "eligible": 217,
-      "killed": 204,
+      "eligible": 325,
+      "killed": 307,
       "level": "L2",
-      "raw_score": 94.0,
-      "source_sha256": "11de97a191b38f4be7a12ca9b11698377f55027a8965fefff388223f361f78b2",
+      "raw_score": 94.5,
+      "source_sha256": "80cd18397cda057a9e439b4951a260171abe9fd20f78e5dec581deb10391dda6",
       "status": "PASS_RAW",
-      "survived": 13,
+      "survived": 18,
       "threshold": 90
     }
   },
-  "note": "Re-measured after the AIOps KPIs were activated (#185 follow-up). No survivor was marked equivalent and none was individually reviewed; no timeout.",
+  "note": "Re-measured after adding the five optional #167/#172/#180 KPIs. 18 survived and 1 timeout counted conservatively under survived; none marked equivalent.",
   "survivors": {
     "research/kpi_catalog.py": [
-      "13 survived; not individually owner-reviewed"
+      "18 survived; no timeout; not individually owner-reviewed"
     ]
   },
   "working_tree": "clean apart from the measured module and its tests"

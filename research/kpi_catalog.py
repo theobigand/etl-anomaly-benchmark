@@ -34,11 +34,19 @@ EXPOSURE = f"{REGISTRY}/exposure_inventory.json"
 MATRIX = f"{REGISTRY}/detector_applicability.json"
 BENCH = "docs/thesis-remediation/evidence/backend-benchmark-2026-11-28/bench.json"
 OVERHEAD = "docs/thesis-remediation/evidence/telemetry-overhead-2026-11-28/overhead.json"
+E2E_REPORT = "docs/thesis-remediation/evidence/observability-e2e-2026-11-29/e2e_report.json"
+NLP_EVAL = "docs/thesis-remediation/evidence/operational-nlp-2026-11-29/nlp_evaluation.json"
+FUSION_EVAL = "docs/thesis-remediation/evidence/multimodal-fusion-2026-11-29/fusion_evaluation.json"
 RECORDS = "docs/thesis-remediation/evidence"
 
 
 def _json(path: str) -> Any:
     return json.loads((ROOT / path).read_text())
+
+
+def _optional_json(path: str) -> Any | None:
+    target = ROOT / path
+    return json.loads(target.read_text()) if target.is_file() else None
 
 
 def _stage(stage: str) -> tuple[int, int]:
@@ -123,6 +131,51 @@ def _root_cause_correct() -> tuple[int, int]:
 def _root_cause_coverage() -> tuple[int, int]:
     _, result = _aiops()
     return result["diagnosed"], result["injected"]
+
+
+def _e2e_steps() -> tuple[float, float | None] | None:
+    data = _optional_json(E2E_REPORT)
+    if data is None:
+        return None
+    return float(len(data.get("steps", {}))), 11.0
+
+
+def _v2_nlp_macro_f1() -> tuple[float, float | None] | None:
+    data = _optional_json(NLP_EVAL)
+    if data is None:
+        return None
+    val = float(data["classification"]["models"]["tfidf_word_logreg"]["test"]["macro_f1"])
+    return round(val * 100.0, 2), None
+
+
+def _v2_retrieval_mrr() -> tuple[float, float | None] | None:
+    data = _optional_json(NLP_EVAL)
+    if data is None:
+        return None
+    val = float(data["retrieval"]["overall"]["mrr"])
+    return round(val * 100.0, 2), None
+
+
+def _v2_hybrid_recall() -> tuple[float, float | None] | None:
+    data = _optional_json(FUSION_EVAL)
+    if data is None:
+        return None
+    val = float(
+        data["configurations"]["hybrid"]["strategies"]["calibrated_score_mean"]["test"]["recall"]
+    )
+    return round(val * 100.0, 2), None
+
+
+def _v2_hybrid_fab() -> tuple[float, float | None] | None:
+    data = _optional_json(FUSION_EVAL)
+    if data is None:
+        return None
+    val = float(
+        data["configurations"]["hybrid"]["strategies"]["calibrated_score_mean"]["test"][
+            "false_alert_burden_per_100"
+        ]
+    )
+    return round(val, 2), None
 
 
 KPIS: dict[str, tuple[str, str, str, str, str, str, Callable[[], tuple[float, float | None]]]] = {
@@ -247,6 +300,55 @@ KPIS: dict[str, tuple[str, str, str, str, str, str, Callable[[], tuple[float, fl
         "research/root_cause.py",
         _root_cause_coverage,
     ),
+    "telemetry.e2e_steps_verified": (
+        "telemetry",
+        "ratio",
+        "steps of the 11-step live Docker observability demonstration verified with artifacts",
+        "steps verified live",
+        "11 steps of the scenario",
+        E2E_REPORT,
+        _e2e_steps,
+    ),
+    "aiops.v2_nlp_macro_f1": (
+        "aiops",
+        "percent",
+        "held-out test macro-F1 (percent) of train-fitted TF-IDF word logistic classifier "
+        "on Corpus v2",
+        "test macro-F1 times 100",
+        "none (exploratory synthetic score)",
+        NLP_EVAL,
+        _v2_nlp_macro_f1,
+    ),
+    "aiops.v2_retrieval_mrr": (
+        "aiops",
+        "percent",
+        "mean reciprocal rank (percent) of query-excluded historical incident retrieval "
+        "on Corpus v2",
+        "MRR times 100",
+        "none (exploratory synthetic score)",
+        NLP_EVAL,
+        _v2_retrieval_mrr,
+    ),
+    "aiops.v2_hybrid_recall": (
+        "aiops",
+        "percent",
+        "held-out test recall (percent) of hybrid data+telemetry calibrated score fusion "
+        "on Corpus v2",
+        "test recall times 100",
+        "none (read with false alert burden)",
+        FUSION_EVAL,
+        _v2_hybrid_recall,
+    ),
+    "aiops.v2_hybrid_false_alert_rate": (
+        "aiops",
+        "percent",
+        "false alerts per 100 non-incident test runs (percent) for hybrid calibrated score "
+        "fusion on Corpus v2",
+        "false alerts per 100 non-incident runs",
+        "100 non-incident test runs",
+        FUSION_EVAL,
+        _v2_hybrid_fab,
+    ),
 }
 #: areas the roadmap names whose source does not exist yet, with the reason
 NOT_AVAILABLE = {
@@ -258,7 +360,15 @@ def compute() -> dict[str, dict[str, Any]]:
     """Every KPI with its numerator, denominator and ratio, or why it is not available."""
     out: dict[str, dict[str, Any]] = {}
     for name, (area, unit, definition, numerator, denominator, source, function) in KPIS.items():
-        value, base = function()
+        got = function()
+        if got is None:
+            out[name] = {
+                "area": area,
+                "status": "not_available",
+                "reason": f"evidence file {source} not present",
+            }
+            continue
+        value, base = got
         out[name] = {
             "area": area,
             "unit": unit,

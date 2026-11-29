@@ -32,3 +32,12 @@ scientific benchmark.
 
 The incident correlation (#181), root-cause (#182) and anomaly-detection work evaluate against this manifest and read the
 telemetry only through `detector_view`.
+
+## Expanded multimodal operational corpus (Corpus v2, `research/operational_corpus.py`)
+
+To support classical operational NLP (#172), five-way multimodal fusion (#180), and reassessment of pre-onset prediction and root-cause abstention without altering the historical 14-incident v1 catalog above, `research/operational_corpus.py` generates Corpus v2 (`version 2.0.0`, 960 episodes at `scale=4, seed=2026`):
+
+* **Strict tree separation:** `telemetry/{logs,spans,metrics,data_quality,context}.jsonl` vs. `ground_truth/episodes.json` with SHA-256 integrity verification (`audit_detector_view` forbids ground-truth keys or label leakage in any detector-visible file).
+* **Composition:** 640 injected incidents spanning 20 fault and complex regimes (five silent data-quality faults emitting identical nominal INFO logs to normal runs, five transform/relational faults, five infrastructure/operational faults, five complex multi-stage regimes including `progressive_degradation`, `cascading_upstream_downstream`, `ambiguous_cause`, and `unknown_cause`), plus 220 `normal` and 100 `benign_warning` episodes.
+* **Realism stressors:** chronological `train/val/test` splits (`553 / 205 / 202`), unseen log phrasing templates in `test`, missing log or span records on a subset of episodes, and noisy partial precursors before `progressive_degradation`.
+* **Evidence boundary:** Corpus v2 is 100% synthetic exploratory data outside the scientific fingerprint; it preserves the v1 14-incident historical catalog untouched.
