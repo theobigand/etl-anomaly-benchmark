@@ -44,6 +44,7 @@
   "research/aiops_feasibility.py": 113,
   "research/aiops_replay.py": 193,
   "research/case_study.py": 387,
+  "research/portfolio.py": 96,
   "research/dbt_runner.py": 282,
   "research/detector_applicability.py": 337,
   "research/elt_duckdb.py": 352,
