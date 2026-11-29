@@ -1,0 +1,30 @@
+{
+  "base_head": "4680be350d04c6c74cc4ff5229dc385ad54f6298",
+  "command": "python -m mutmut run \"research.portfolio.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_portfolio.py",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #190); not the controller campaign, not attested",
+  "modules": {
+    "research/portfolio.py": {
+      "eligible": 96,
+      "killed": 90,
+      "level": "L2",
+      "raw_score": 93.8,
+      "source_sha256": "d13672e5fa6c60999ec1ef46f9a226e80991d3c5cceaea4f8ea9b6ef754a8b3e",
+      "status": "PASS_RAW",
+      "survived": 6,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed.",
+  "survivors": {
+    "research/portfolio.py": [
+      "6 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}
