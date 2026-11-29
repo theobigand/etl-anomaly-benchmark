@@ -1,0 +1,30 @@
+{
+  "base_head": "95888259048cec8f33801f0a4a5713862116fe36",
+  "command": "python -m mutmut run \"research.log_templates.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_log_templates.py",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #171); not the controller campaign, not attested",
+  "modules": {
+    "research/log_templates.py": {
+      "eligible": 221,
+      "killed": 211,
+      "level": "L2",
+      "raw_score": 95.5,
+      "source_sha256": "59c6e4040f5dcfd1e6174764a67c82883356d7964493d8833df7d5c54a6e072c",
+      "status": "PASS_RAW",
+      "survived": 10,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed.",
+  "survivors": {
+    "research/log_templates.py": [
+      "10 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}
