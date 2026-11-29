@@ -21,6 +21,7 @@ from typing import Any
 
 import leakage
 import log_templates as lt
+import numpy as np
 import operational_corpus as oc
 import operational_features as of
 from sklearn.cluster import AgglomerativeClustering, MiniBatchKMeans
@@ -112,6 +113,13 @@ def _keyword_predict(texts: Sequence[str], fallback: str) -> list[str]:
                 break
         preds.append(hit)
     return preds
+
+
+def _stable_predict(clf: Any, mat: Any) -> list[str]:
+    """Predict labels from 6-decimal rounded decision_function scores for CPU-invariant ties."""
+    scores = np.round(np.asarray(clf.decision_function(mat), dtype=float), 6)
+    classes = list(clf.classes_)
+    return [str(classes[int(scores[i].argmax())]) for i in range(len(scores))]
 
 
 def _cls_metrics(y_true: Sequence[str], y_pred: Sequence[str]) -> dict[str, float]:
@@ -253,9 +261,24 @@ def evaluate_corpus(corpus_dir: Path) -> dict[str, Any]:
 
     # 4-6. TF-IDF linear models (word 1-2 LogReg, word 1-2 LinearSVC, char_wb 3-5 LogReg)
     specs = (
-        ("tfidf_word_logreg", "word", (1, 2), lambda: LogisticRegression(max_iter=400, C=2.0)),
-        ("tfidf_word_linsvc", "word", (1, 2), lambda: LinearSVC(C=1.0, random_state=42)),
-        ("tfidf_char_logreg", "char_wb", (3, 5), lambda: LogisticRegression(max_iter=400, C=2.0)),
+        (
+            "tfidf_word_logreg",
+            "word",
+            (1, 2),
+            lambda: LogisticRegression(max_iter=1000, C=2.0, tol=1e-7),
+        ),
+        (
+            "tfidf_word_linsvc",
+            "word",
+            (1, 2),
+            lambda: LinearSVC(C=1.0, tol=1e-6, random_state=42),
+        ),
+        (
+            "tfidf_char_logreg",
+            "char_wb",
+            (3, 5),
+            lambda: LogisticRegression(max_iter=1000, C=2.0, tol=1e-7),
+        ),
     )
     preds_by_model: dict[str, list[str]] = {}
     word_vec: TfidfVectorizer | None = None
@@ -269,8 +292,8 @@ def evaluate_corpus(corpus_dir: Path) -> dict[str, Any]:
         clf.fit(X_tr, y_tr)
         fit_ms = round((time.perf_counter() - t0) * 1000, 3)
         t1 = time.perf_counter()
-        p_va = list(clf.predict(vec.transform(x_va)))
-        p_te = list(clf.predict(vec.transform(x_te)))
+        p_va = _stable_predict(clf, vec.transform(x_va))
+        p_te = _stable_predict(clf, vec.transform(x_te))
         pred_ms = round((time.perf_counter() - t1) * 1000, 3)
         preds_by_model[name] = p_te
         models_out[name] = {
@@ -345,7 +368,7 @@ def evaluate_corpus(corpus_dir: Path) -> dict[str, Any]:
     # Unsupervised clustering on train incident TF-IDF (explicitly not verified semantic labels)
     assert word_vec is not None
     inc_tr_idx = [i for i, r in enumerate(train_rows) if truth[r["episode_id"]]["is_incident"]]
-    X_clu = word_vec.transform([x_tr[i] for i in inc_tr_idx]).toarray()
+    X_clu = np.round(word_vec.transform([x_tr[i] for i in inc_tr_idx]).toarray(), 8)
     y_clu = [y_tr[i] for i in inc_tr_idx]
     k_clusters = min(len(set(y_clu)), max(2, len(inc_tr_idx) - 1))
     km = MiniBatchKMeans(n_clusters=k_clusters, random_state=42, n_init=5).fit(X_clu)

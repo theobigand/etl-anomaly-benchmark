@@ -27,6 +27,24 @@ specifications: [`verification/unit_amendment_proposals.md`](../../verification/
 - The percentile bootstrap is anti-conservative at 16 clusters; residual curator dependence inflates type I error to
   14 to 21 percent unless curator-block resampling is used.
 
+## 1a. Coupled capacity reconciliation (D-01 x D-02 x D-06 x D-08)
+
+Earlier prose under D-01 noted that a balanced 24-cluster pilot makes $k=3$ primary comparisons feasible at $\Delta=0.05$, power $0.80$, $\hat{\sigma}=0.10$, and design effect $DE=1.3$ ($111$ required clusters). That holds **only** under the narrower 5-plumbing exclusion ($119$ holdout clusters remaining). Combining balanced 24 with strict exclusion of all 57 historically outcome-exposed clusters (D-02 wider rule + D-08) leaves **95** floor-meeting holdout clusters, where $k=3$ at $DE=1.3$ ($111 > 95$) is **infeasible**, while $k=1$ at $DE=1.3$ ($84 \le 95$) remains feasible.
+
+| Pilot size & allocation | Planning ratio $r$ | Holdout (5 plumbing excluded) | Holdout (all 57 exposed excluded) | Req. $k=1, DE=1.0$ | Req. $k=3, DE=1.0$ | Req. $k=1, DE=1.3$ | Req. $k=3, DE=1.3$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Balanced 16 | 1.55 | 127 | 103 | 78 | 104 (tight/infeasible under 57) | 102 | 136 (infeasible) |
+| Balanced 24 | 1.40 | 119 | 95 | 64 | 85 | 84 | 111 (infeasible under 57) |
+| Balanced 32 | 1.33 | 111 | 87 | 58 | 77 | 76 | 101 (infeasible under 57) |
+
+Because D-01, D-02, D-06, and D-08 interact directly, decide them as one coherent bundle:
+
+* **Option A (strictest exposure hygiene, single primary contrast):** Balanced 24 pilot + exclude all 57 outcome-exposed clusters (`95` holdout) + primary confirmatory family $k=1$ (rule-based vs. classical ML, $84 \le 95$ at $DE=1.3$; remaining contrasts exploratory).
+* **Option B (maximize holdout capacity under strict exposure hygiene):** Balanced 16 pilot + exclude all 57 outcome-exposed clusters (`103` holdout) + primary confirmatory family $k=1$ ($102 \le 103$ at $DE=1.3$, tight margin; $k=3$ even at $DE=1.0$ requires $104 > 103$).
+* **Option C (three-contrast family via stratified exposure sensitivity):** Balanced 24 pilot + exclude only the 5 plumbing groups from confirmation (`119` holdout) while stratifying/reporting the 52 earlier-study groups in a mandatory unexposed-only sensitivity analysis ($k=3, DE=1.3 \to 111 \le 119$).
+
+No bundle is pre-approved here; the owner selects one option after independent review (#153).
+
 ## 2. Decisions
 
 Readiness: **ready for owner approval** = no further methodological work; **needs review** = the independent review of
@@ -36,13 +54,15 @@ Readiness: **ready for owner approval** = no further methodological work; **need
 
 - Question: how many provenance clusters in the statistical pilot, and drawn how?
 - Options: 16, 24, 32; current allocation or balanced allocation.
-- Recommended: balanced allocation, 24 clusters (balanced 16 if capacity matters more than sigma precision); not 32.
+- Recommended: balanced allocation, 24 clusters paired with D-02/D-06/D-08 per Section 1a (Option A for strict 57-cluster exclusion + $k=1$, or Option C for 5-plumbing exclusion + $k=3$); balanced 16 only if holdout capacity is prioritized over $\hat{\sigma}$ precision (Option B); not 32.
 - Evidence: balanced 16 / 24 / 32 keep one group per domain, max curator 3 / 5 / 6, retain 127 / 119 / 111 floor-meeting
-  holdout clusters (current 16: 136). The upper ratio is 1.55 / 1.40 / 1.33. At sigma-hat 0.10, k = 3, DE 1.3 the
-  requirement is 136 / 111 / 101: 24 makes the family feasible, 32 adds nothing material.
+  holdout clusters under 5-plumbing exclusion and 103 / 95 / 87 under all-57 exclusion (current 16: 136). The upper ratio
+  is 1.55 / 1.40 / 1.33. At sigma-hat 0.10, k = 3, DE 1.3 the requirement is 136 / 111 / 101: 24 makes k = 3 feasible
+  under 5-plumbing exclusion (119 >= 111) and makes k = 1 feasible under all-57 exclusion (95 >= 84), whereas 32 adds
+  nothing material while reducing strict holdout to 87.
 - Limits: the floor is a structural proxy; C4 and C6 have 14 and 8 eligible clusters, so no panel supports a C4- or
   C6-specific confirmatory claim.
-- Depends on: D-02, D-07, D-08, D-12; D-11 for the seed.
+- Depends on: D-02, D-06, D-07, D-08, D-12; D-11 for the seed.
 - Authorizes: the size and allocation rule. Does not authorize: running the pilot, or any group.
 - Readiness: needs review.
 

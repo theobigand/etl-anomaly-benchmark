@@ -179,3 +179,5 @@ Les résultats actuels et les travaux encore ouverts sont dans `report.md` et
 `src/etl_benchmark` et `experiments/` (97,61 % au run `local-d4304c5`). Le statut
 général est **CERTIFIED en local, non attesté**, et **CERTIFIED en CI, non attesté indépendamment** (run 39112662862, REAL
 hébergé à partir de téléchargements publics vérifiés) ; voir `certification.md`.
+
+La politique unifiée DoR/DoD (expériences vs modifications de code), la matrice des couches de vérification, les frontières de confiance, et la maintenance continue du manuscrit et des diapositives sont consolidées dans [`docs/thesis-remediation/GOVERNANCE_DOR_DOD.md`](../docs/thesis-remediation/GOVERNANCE_DOR_DOD.md) (#109-#112).

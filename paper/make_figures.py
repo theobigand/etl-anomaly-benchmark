@@ -28,7 +28,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "research"), str(ROOT / "src"), str(ROOT / "experiments")]
 
 import full_registry_summary as frs  # noqa: E402
+import matplotlib.patches as mpatches  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+import publication_facts as pub_facts  # noqa: E402
 from paper_tables import NAMES  # noqa: E402
 
 FIGURES = Path(__file__).resolve().parent / "figures"
@@ -216,6 +219,387 @@ def quality_cost() -> None:
     plt.close(fig)
 
 
+def platform_architecture() -> None:
+    """Two-plane vector architecture diagram: Frozen Scientific Benchmark vs Industrial Platform."""
+    facts = pub_facts.load_facts(ROOT)
+    r = facts["readiness"]
+    v = facts["verification"]
+    obs = facts["observability"]
+    ai2 = facts["aiops_v2"]
+
+    fig, ax = plt.subplots(figsize=(7.16, 3.35))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 52)
+    ax.axis("off")
+
+    def box(x, y, w, h, title, body, fc="#FAF8F5", ec="#334155", title_c="#18181B", lw=0.9):
+        patch = mpatches.FancyBboxPatch(
+            (x, y),
+            w,
+            h,
+            boxstyle="round,pad=0.35,rounding_size=0.9",
+            facecolor=fc,
+            edgecolor=ec,
+            linewidth=lw,
+        )
+        ax.add_patch(patch)
+        ax.text(
+            x + 1.4,
+            y + h - 2.3,
+            title,
+            fontsize=6.1,
+            fontweight="bold",
+            color=title_c,
+            va="top",
+        )
+        ax.text(
+            x + 1.4,
+            y + h - 5.0,
+            body,
+            fontsize=5.4,
+            color="#334155",
+            va="top",
+            linespacing=1.35,
+        )
+
+    # Top plane: Frozen Scientific Benchmark
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (1.0, 29.5),
+            98.0,
+            21.2,
+            boxstyle="round,pad=0.4,rounding_size=1.2",
+            facecolor="#F6F3ED",
+            edgecolor="#B45309",
+            linewidth=1.1,
+        )
+    )
+    ax.text(
+        2.5,
+        49.2,
+        "PLANE A: FROZEN SCIENTIFIC BENCHMARK  (SCIENTIFIC_FINGERPRINT: 00bc79c1...5d61)",
+        fontsize=6.8,
+        fontweight="bold",
+        color="#B45309",
+        va="top",
+    )
+    box(
+        2.5,
+        31.2,
+        29.5,
+        14.2,
+        "1. Historical Benchmark Core",
+        "src/etl_benchmark/ + experiments/\n"
+        "17 row detectors (3 rules, 8 ML, 6 neural)\n"
+        "3 worked datasets + 152-table pool\n"
+        "3 synthetic schemas + chrono & LSTM",
+        fc="#FFFFFF",
+        ec="#B45309",
+    )
+    box(
+        34.5,
+        31.2,
+        30.5,
+        14.2,
+        "2. Dataset Registry v2 (Frozen)",
+        f"{r['groups_acquired']} groups / {r['clusters_total']} clusters\n"
+        f"{r['groups_executable']} batch-executable; {r['groups_executed']} executed\n"
+        f"{r['detector_cells_technical']}/{r['detector_cells_total']} tech cells; "
+        f"{r['detector_cells_approved']}/{r['detector_cells_total']} approved\n"
+        f"{r['clusters_outcome_exposed']} outcome-exposed; gates #153/#154",
+        fc="#FFFFFF",
+        ec="#B45309",
+    )
+    box(
+        67.5,
+        31.2,
+        30.0,
+        14.2,
+        "3. Verification & Governance",
+        f"FAST: {v['fast_tests']:,} tests (100% line/branch)\n"
+        f"FAULTS: {v['faults']}/{v['faults']} scientific defects caught\n"
+        f"L1-L4 mutation: 80/90/95/98% tiers\n"
+        f"{v['focused_records_current']}/{v['focused_records_total']} focused records current",
+        fc="#FFFFFF",
+        ec="#B45309",
+    )
+
+    # Isolation boundary banner
+    ax.plot([1.5, 98.5], [26.6, 26.6], linestyle="--", color="#475569", linewidth=0.9)
+    ax.text(
+        50.0,
+        27.2,
+        "ADR-0001 Strict Isolation Boundary: Platform & Synthetic AIOps "
+        "Never Access Frozen Benchmark Data",
+        fontsize=5.8,
+        fontweight="bold",
+        color="#334155",
+        ha="center",
+        va="bottom",
+        bbox={"facecolor": "#FFFFFF", "edgecolor": "none", "pad": 1.2},
+    )
+
+    # Bottom plane: Industrial Data, Observability & AIOps Platform
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (1.0, 1.5),
+            98.0,
+            22.8,
+            boxstyle="round,pad=0.4,rounding_size=1.2",
+            facecolor="#F1F5F9",
+            edgecolor="#334155",
+            linewidth=1.1,
+        )
+    )
+    ax.text(
+        2.5,
+        22.8,
+        "PLANE B: INDUSTRIAL DATA, OBSERVABILITY & EXPLORATORY AIOPS PLATFORM  "
+        "(Synthetic Fixtures Only)",
+        fontsize=6.8,
+        fontweight="bold",
+        color="#1E293B",
+        va="top",
+    )
+    box(
+        2.5,
+        3.2,
+        29.5,
+        15.8,
+        "4. Data, Quality & MLOps Stack",
+        f"DuckDB ELT ({obs['duckdb_100k_s']:.3f}s) & Spark ({obs['spark_100k_s']:.3f}s)\n"
+        "dbt marts + PostgreSQL FK integrity\n"
+        "Great Expectations + 6 DQ metrics\n"
+        "Airflow retries + MLflow lineage",
+        fc="#FFFFFF",
+        ec="#0072B2",
+        title_c="#0072B2",
+    )
+    box(
+        34.5,
+        3.2,
+        30.5,
+        15.8,
+        "5. Live Observability Stack (#167)",
+        f"OTel -> Alloy -> Loki/Tempo/Prom\n"
+        f"{obs['e2e_steps_verified']}/11 live Docker E2E steps verified\n"
+        f"Overhead: +{obs['telemetry_overhead_1k_pct']:.2f}% at 1k rows\n"
+        "3 live Grafana dashboards + 11 runbooks",
+        fc="#FFFFFF",
+        ec="#009E73",
+        title_c="#007253",
+    )
+    box(
+        67.5,
+        3.2,
+        30.0,
+        15.8,
+        "6. Operational NLP & Fusion (#172/#180)",
+        f"Corpus v{ai2['corpus_version']} ({ai2['episodes_total']} episodes, 8-class audit)\n"
+        f"Local TF-IDF (0 LLMs): {ai2['nlp_word_logreg_macro_f1']:.3f} macro-F1\n"
+        f"Hybrid fusion: {ai2['fusion_test']['hybrid']['recall']:.2f} recall, "
+        f"{ai2['fusion_test']['hybrid']['false_alert_burden_per_100']:.1f}/100 FAB\n"
+        "KPI catalog + shared publication_facts",
+        fc="#FFFFFF",
+        ec="#334155",
+        title_c="#1E293B",
+    )
+
+    # Horizontal arrows inside Plane B
+    for x0, x1 in ((32.1, 34.4), (65.1, 67.4)):
+        ax.annotate(
+            "",
+            xy=(x1, 11.0),
+            xytext=(x0, 11.0),
+            arrowprops={"arrowstyle": "->", "color": "#475569", "lw": 1.0},
+        )
+
+    fig.tight_layout(pad=0.2)
+    fig.savefig(FIGURES / "platform_architecture.pdf")
+    plt.close(fig)
+
+
+def corpus_readiness() -> None:
+    """Two-panel vector chart: Dataset Registry v2 funnel and coupled pilot/holdout capacity."""
+    facts = pub_facts.load_facts(ROOT)
+    r = facts["readiness"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.75))
+
+    # Left panel: 7-stage readiness funnel + exposure highlight
+    labels = [
+        "Acquired\ngroups",
+        "Structurally\ncompatible",
+        "Outcome-\nexposed",
+        "Batch\nexecutable",
+        "Scientifically\nexecuted",
+    ]
+    vals = [
+        r["groups_acquired"],
+        r["groups_structurally_compatible"],
+        r["clusters_outcome_exposed"],
+        r["groups_executable"],
+        r["groups_executed"],
+    ]
+    colors = ["#334155", "#0072B2", "#D55E00", "#009E73", "#8C8C8C"]
+    y = np.arange(len(labels))
+    bars = ax1.barh(y, vals, color=colors, height=0.62, edgecolor="none")
+    ax1.set_yticks(y, labels, fontsize=6.5)
+    ax1.invert_yaxis()
+    ax1.set_xlabel("count (groups; exposure in clusters)", fontsize=7)
+    ax1.set_xlim(0, 275)
+    ax1.set_title("(a) Dataset Registry v2 readiness (frozen)", fontsize=7.5, fontweight="bold")
+    ax1.tick_params(labelsize=6.5)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    for bar, val in zip(bars, vals, strict=True):
+        ax1.text(
+            val + 4,
+            bar.get_y() + bar.get_height() / 2,
+            f"{val}",
+            va="center",
+            fontsize=6.5,
+            fontweight="bold",
+            color="#18181B",
+        )
+
+    # Right panel: Coupled pilot vs holdout capacity (D-01 x D-02 x D-06 x D-08)
+    pilots = ["Balanced 16\n(r=1.55)", "Balanced 24\n(r=1.40)", "Balanced 32\n(r=1.33)"]
+    hold_5 = [127, 119, 111]
+    hold_57 = [103, 95, 87]
+    req_k1_de13 = [102, 84, 76]
+    req_k3_de13 = [136, 111, 101]
+    x = np.arange(len(pilots))
+    w = 0.32
+    b1 = ax2.bar(x - w / 2, hold_5, width=w, label="Holdout (5 plumbing excl.)", color="#0072B2")
+    b2 = ax2.bar(
+        x + w / 2, hold_57, width=w, label="Holdout (all 57 exposed excl.)", color="#D55E00"
+    )
+    ax2.plot(
+        x,
+        req_k1_de13,
+        marker="o",
+        linestyle="--",
+        color="#009E73",
+        linewidth=1.2,
+        markersize=4,
+        label="Req. k=1, DE=1.3",
+    )
+    ax2.plot(
+        x,
+        req_k3_de13,
+        marker="s",
+        linestyle=":",
+        color="#000000",
+        linewidth=1.2,
+        markersize=4,
+        label="Req. k=3, DE=1.3",
+    )
+    for bars_g in (b1, b2):
+        for bar in bars_g:
+            h = bar.get_height()
+            ax2.text(
+                bar.get_x() + bar.get_width() / 2,
+                h + 2,
+                f"{int(h)}",
+                ha="center",
+                va="bottom",
+                fontsize=6,
+            )
+    ax2.set_xticks(x, pilots, fontsize=6.5)
+    ax2.set_ylabel("floor-meeting holdout clusters", fontsize=7)
+    ax2.set_ylim(0, 182)
+    ax2.set_title("(b) Coupled pilot vs. holdout capacity", fontsize=7.5, fontweight="bold")
+    ax2.tick_params(labelsize=6.5)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.legend(fontsize=5.5, loc="upper right", frameon=False, ncol=1)
+
+    fig.tight_layout(pad=0.6)
+    fig.savefig(FIGURES / "corpus_readiness.pdf")
+    plt.close(fig)
+
+
+def multimodal_fusion() -> None:
+    """Two-panel vector chart: 5-way multimodal fusion complementarity and NLP template shift."""
+    facts = pub_facts.load_facts(ROOT)
+    ai2 = facts["aiops_v2"]
+    nlp_raw = json.loads(
+        (
+            ROOT / "docs/thesis-remediation/evidence/operational-nlp-2026-11-29/nlp_evaluation.json"
+        ).read_text()
+    )
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.85))
+
+    # Left panel: 5 configurations across key domains + false-alert burden
+    cfgs = ["data_only", "logs_only", "metrics_traces", "all_telemetry", "hybrid"]
+    cfg_labels = ["Data\nonly", "Logs\nonly", "Metrics+\nTraces", "All\nTelem.", "Hybrid"]
+    x = np.arange(len(cfgs))
+    w = 0.25
+    rec_all = [ai2["fusion_test"][c]["recall"] for c in cfgs]
+    rec_dq = [ai2["fusion_domain_recall"][c]["silent_data_quality"] for c in cfgs]
+    fab_rate = [ai2["fusion_test"][c]["false_alert_burden_per_100"] / 100.0 for c in cfgs]
+
+    ax1.bar(x - w, rec_all, width=w, label="Overall recall", color="#0072B2")
+    ax1.bar(x, rec_dq, width=w, label="Silent DQ recall", color="#009E73")
+    ax1.bar(x + w, fab_rate, width=w, label="False-alert rate", color="#D55E00")
+    ax1.set_xticks(x, cfg_labels, fontsize=6.5)
+    ax1.set_ylabel("rate (0 to 1)", fontsize=7)
+    ax1.set_ylim(0, 1.18)
+    ax1.set_title("(a) Five-way fusion on Corpus v2 (n=960)", fontsize=7.5, fontweight="bold")
+    ax1.tick_params(labelsize=6.5)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.legend(fontsize=5.8, loc="upper left", frameon=False, ncol=3)
+
+    # Right panel: Operational NLP models & seen vs unseen template shift
+    models = nlp_raw["classification"]["models"]
+    tgen = nlp_raw["classification"]["template_generalization"]
+    nlp_labels = [
+        "Majority",
+        "Template\nfreq.",
+        "Keyword\nrules",
+        "TF-IDF\nchar",
+        "TF-IDF\nword",
+        "Word\n(seen)",
+        "Word\n(unseen)",
+    ]
+    nlp_vals = [
+        models["majority_baseline"]["test"]["macro_f1"],
+        models["template_frequency_baseline"]["test"]["macro_f1"],
+        models["keyword_rule_baseline"]["test"]["macro_f1"],
+        models["tfidf_char_logreg"]["test"]["macro_f1"],
+        models["tfidf_word_logreg"]["test"]["macro_f1"],
+        tgen["seen_templates"]["tfidf_word_logreg"]["macro_f1"],
+        tgen["unseen_templates"]["tfidf_word_logreg"]["macro_f1"],
+    ]
+    nlp_cols = ["#8C8C8C", "#56B4E9", "#56B4E9", "#0072B2", "#0072B2", "#009E73", "#D55E00"]
+    x2 = np.arange(len(nlp_labels))
+    bars2 = ax2.bar(x2, nlp_vals, color=nlp_cols, width=0.62)
+    ax2.set_xticks(x2, nlp_labels, fontsize=5.8)
+    ax2.set_ylabel("held-out test macro-F1", fontsize=7)
+    ax2.set_ylim(0, 0.85)
+    ax2.set_title("(b) Classical log NLP & template shift", fontsize=7.5, fontweight="bold")
+    ax2.tick_params(labelsize=6.5)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.axvline(4.5, color="#94A3B8", linestyle="--", linewidth=0.8)
+    for bar, val in zip(bars2, nlp_vals, strict=True):
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2,
+            val + 0.02,
+            f"{val:.2f}",
+            ha="center",
+            va="bottom",
+            fontsize=5.8,
+        )
+
+    fig.tight_layout(pad=0.6)
+    fig.savefig(FIGURES / "multimodal_fusion.pdf")
+    plt.close(fig)
+
+
 def main() -> int:
     matplotlib.rcParams["pdf.fonttype"] = 42
     evidence = frs.EVIDENCE
@@ -237,6 +621,9 @@ def main() -> int:
     pr_curves()
     severity_curves()
     quality_cost()
+    platform_architecture()
+    corpus_readiness()
+    multimodal_fusion()
     return 0
 
 

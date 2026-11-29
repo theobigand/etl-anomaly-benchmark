@@ -60,7 +60,7 @@ conda activate etl-benchmark
 
 `research/` (acquisition and experimental views) also needs `pyarrow>=21,<27` for parquet and feather files. It is declared in the `research` dependency group of `pyproject.toml`, not in `[project]`, because that table is part of the scientific fingerprint of the archived runs. Install it with `conda install -n etl-benchmark "pyarrow>=21,<27"` or `pip install --group research`; the hash locks in `verification/environment/` already include it.
 
-The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`.
+The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`. Research governance (experiment vs. code-change DoR/DoD, audited verification layers, certification semantics, and continuous publication maintenance) is consolidated in `docs/thesis-remediation/GOVERNANCE_DOR_DOD.md`.
 
 ## Data
 

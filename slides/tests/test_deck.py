@@ -164,7 +164,10 @@ def _deck_issues_for(opts):
 @needs_chrome
 @pytest.mark.parametrize("opts", [o for _, o in check_layout.FONT_MATRIX], ids=FONT_IDS)
 def test_cover_and_type_slide_have_no_collisions(opts):
-    issues = [i for i in _deck_issues_for(opts) if i["slide"] in (1, 5)]
+    import build_deck  # noqa: F401
+
+    type_slide = next(i + 1 for i, s in enumerate(deck_lib.SLIDES) if s["role"] == "type-icons")
+    issues = [i for i in _deck_issues_for(opts) if i["slide"] in (1, type_slide)]
     assert issues == []
 
 
@@ -208,9 +211,17 @@ def _slides_text():
     return {i + 1: re.sub(r"<[^>]+>", " ", s["body"]) for i, s in enumerate(deck_lib.SLIDES)}
 
 
+def _slide_text_by_role(role: str) -> str:
+    import build_deck  # noqa: F401  (importing registers the slides)
+
+    matches = [s for s in deck_lib.SLIDES if s["role"] == role]
+    assert len(matches) == 1, f"expected 1 slide with role={role!r}, found {len(matches)}"
+    return re.sub(r"<[^>]+>", " ", matches[0]["body"])
+
+
 def test_severity_slide_does_not_claim_a_stable_ranking():
     # the paper says the ranking changes with severity; an earlier title said the opposite
-    text = _slides_text()[23].lower()
+    text = _slide_text_by_role("severity").lower()
     assert "stable" not in text and "same families lead the same columns" not in text
 
 
@@ -219,8 +230,9 @@ def test_pad_plates_state_their_role_and_the_lit_count_is_the_labelled_count():
 
     assert len(deck_b.labelled) == 100 and len(deck_b._cells) == 152
     text = _slides_text()
-    assert "one pad per pool table (152)" in text[24].lower()
-    assert "the 100 lit pads are the labelled problems" in text[24].lower()
+    pool_text = _slide_text_by_role("pool-pads").lower()
+    assert "one pad per pool table (152)" in pool_text
+    assert "the 100 lit pads are the labelled problems" in pool_text
     assert any("raised pads show the anomalous share" in t.lower() for t in text.values())
 
 
@@ -261,7 +273,7 @@ def test_deck_does_not_repeat_a_claim_the_sources_contradict(phrase, reason):
 
 
 def test_slide_47_counts_equal_the_final_campaign_archive():
-    """Publication drift guard: slide 47 states the figures of the campaign archived with the certified release."""
+    """Publication drift guard: mutation-governance slide states the archived certified-release figures."""
     import io
     import json
     import tarfile
@@ -274,9 +286,9 @@ def test_slide_47_counts_equal_the_final_campaign_archive():
         member = next(m for m in tar.getmembers() if m.name.endswith("mutation-campaign.json"))
         analysis = json.load(io.TextIOWrapper(tar.extractfile(member)))["analysis"]
     total, levels, modules = analysis["total"], analysis["levels"], analysis["modules"]
-    text = _slides_text()[47]
+    text = _slide_text_by_role("mutation-governance")
     for figure in (f"{total['eligible']:,}", f"{total['killed']:,}", f"{total['survived']:,}"):
-        assert figure in text, f"slide 47 does not state {figure}"
+        assert figure in text, f"mutation-governance slide does not state {figure}"
     assert f"{total['timeout']} timed out" in text
     for level in ("L2", "L3", "L4"):
         count = sum(1 for m in modules.values() if m["level"] == level)
@@ -327,3 +339,43 @@ def test_the_generated_deck_carries_its_motion_metadata_and_only_animates_when_a
     assert "--lx:" in html and "--sx:" in html
     assert "document.body.classList.add('anim')" in html
     assert "location.search" in html and "prefers-reduced-motion: reduce" in html
+
+
+@needs_chrome
+def test_probe_normalizes_font_size_when_stage_is_scaled(tmp_path):
+    probe_js = (check_layout.HERE / "layout_probe.js").read_text()
+    tpl = (
+        "<!doctype html><html><head><meta charset='utf-8'><style>"
+        "body{{margin:0}} #stage{{width:1280px;height:720px;transform-origin:0 0;transform:scale(0.85)}}"
+        ".slide{{position:relative;width:1280px;height:720px}} .slide>*{{position:absolute}}"
+        "aside.notes{{display:none}}</style></head><body><div id='stage'>"
+        "<section class='slide on'>{body}<aside class='notes'>tiny hidden note</aside></section>"
+        "</div><script>{probe}</script></body></html>"
+    )
+    ok_page = tmp_path / "ok.html"
+    ok_page.write_text(
+        tpl.format(
+            body="<p style='left:60px;top:100px;width:600px;font:14px Arial'>Stage-scaled readable caption</p>",
+            probe=probe_js,
+        )
+    )
+    assert check_layout.probe(ok_page, CHROME) == []
+
+    bad_page = tmp_path / "bad.html"
+    bad_page.write_text(
+        tpl.format(
+            body="<p style='left:60px;top:100px;width:600px;font:11px Arial'>Too small even after scale normalization</p>",
+            probe=probe_js,
+        )
+    )
+    assert any(i["kind"] == "small-text" for i in check_layout.probe(bad_page, CHROME))
+
+
+def test_every_slide_carries_non_empty_speaker_notes():
+    import build_deck  # noqa: F401
+
+    assert len(deck_lib.SLIDES) == 38
+    for idx, s in enumerate(deck_lib.SLIDES, 1):
+        assert s.get("notes", "").strip(), f"slide {idx} ({s['sec']}) is missing speaker notes"
+    html = (SLIDES / "thesis_progress.html").read_text()
+    assert html.count("<aside class='notes'>") == len(deck_lib.SLIDES)

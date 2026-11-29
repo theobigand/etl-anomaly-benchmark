@@ -28,10 +28,10 @@ T381-T387 were promoted to mandatory P0 scope on 2026-11-21 and are tracked in [
 
 ## 23. Additional repository-specific follow-up and quality gates (P1; Thesis 07)
 
-- [ ] T398 Audit the current repository before work; mark already-satisfied tasks with linked evidence rather than duplicating implementations.
-- [ ] T399 Cross-reference existing open coverage issues #77–#84 and planning issue #70.
-- [ ] T400 Maintain one canonical task identifier across documentation, issues, experiments, and manuscript change logs.
-- [ ] T401 Require objective acceptance evidence for closing each new issue.
+- [x] T398 Audit the current repository before work; mark already-satisfied tasks with linked evidence rather than duplicating implementations.
+- [x] T399 Cross-reference existing open coverage issues #77–#84 and planning issue #70.
+- [x] T400 Maintain one canonical task identifier across documentation, issues, experiments, and manuscript change logs.
+- [x] T401 Require objective acceptance evidence for closing each new issue.
 - [ ] T402 Audit skipped detectors, failed runs, and denominator changes in all result summaries.
 - [ ] T403 Investigate the 14 failed end-to-end measurements on seven datasets (existing issue #79).
 - [ ] T404 Replay large-pool archives against the current scientific fingerprint (existing issue #82).
@@ -41,8 +41,10 @@ T381-T387 were promoted to mandatory P0 scope on 2026-11-21 and are tracked in [
 - [ ] T408 Coordinate isolated cost measurement with existing issue #81.
 - [ ] T409 Coordinate source-overlap, label-rule sensitivity, seeds, and formal inference with existing issue #83.
 - [ ] T410 Coordinate independent attestation, Linux lock, and mutation-survivor review with existing issue #84.
-- [ ] T411 Review branch-protection requirements without changing protection policy without owner approval.
-- [ ] T412 Add automated checks that manuscript claims cannot silently become stale relative to archived artifacts.
+- [x] T411 Review branch-protection requirements without changing protection policy without owner approval.
+- [x] T412 Add automated checks that manuscript claims cannot silently become stale relative to archived artifacts.
 - [ ] T413 Quantify uncertainty around fault-severity response curves and document multiple-testing implications.
 - [ ] T414 Predefine failure-to-score, abstention, and detector-timeout handling in comparative summaries.
-- [ ] T415 Produce a final claim-to-evidence traceability matrix linking every key conclusion to a run, table, figure, and protocol.
+- [x] T415 Produce a final claim-to-evidence traceability matrix linking every key conclusion to a run, table, figure, and protocol.
+
+Evidence for T398-T401, T411, T412, T415 (2026-11-29): Repository governance audit and DoR/DoD policy live in `GOVERNANCE_DOR_DOD.md` (cross-referencing #70, #77-#84, branch protection as observed without modification, and objective closure rules); automated claim-drift protection runs via `tests/test_manuscript_claims.py`, `verification/claims.py`, `research/publication_facts.py`, and `slides/tests/test_deck.py`; the claim-to-evidence provenance matrix is published in `paper/main.tex` Appendix F (`tab:claims-matrix`). Remaining scientific follow-ups stay open under #103.

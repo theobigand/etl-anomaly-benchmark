@@ -94,7 +94,7 @@ Outputs: [architecture decisions](../architecture/README.md) (#141).
 
 Experiment tracking, structured logging, centralized logs, tracing, metrics, alerting and data observability (engineering extension).
 
-Outputs: [logging audit](LOGGING_AUDIT.md) (#155) [logging configuration](LOGGING.md) (#156) and [event schema](LOGGING.md#event-schema-v1-and-correlation-identifiers-157) (#157).
+Outputs: [logging audit](LOGGING_AUDIT.md) (#155), [logging configuration](LOGGING.md) (#156), [event schema](LOGGING.md#event-schema-v1-and-correlation-identifiers-157) (#157), [11-step live E2E observability report](OBSERVABILITY_E2E.md) (#167), and [11 operational runbooks](RUNBOOKS.md) (#167).
 
 | Issue | Title | Scope | Authorization | Blocked by |
 | --- | --- | --- | --- | --- |
@@ -116,6 +116,8 @@ Outputs: [logging audit](LOGGING_AUDIT.md) (#155) [logging configuration](LOGGIN
 ### Platform 06 — Intelligent Observability and AIOps
 
 Operational telemetry as a data asset: log analytics, NLP, operational anomaly detection, multimodal learning, incident analysis and conditional failure prediction (separate exploratory research extension).
+
+Outputs: [incident catalog](INCIDENT_CATALOG.md) (#175), [leakage audit](LEAKAGE.md) (#177), [classical local operational NLP](OPERATIONAL_NLP.md) (#172), [five-way multimodal fusion](MULTIMODAL_FUSION.md) (#180), and [AIOps feasibility reassessment](AIOPS_FEASIBILITY.md) (#183).
 
 | Issue | Title | Scope | Authorization | Blocked by |
 | --- | --- | --- | --- | --- |
@@ -139,6 +141,8 @@ Operational telemetry as a data asset: log analytics, NLP, operational anomaly d
 ### Platform 07 — Analytics and Portfolio Experience
 
 Analytical data products, interactive dashboard, architecture documentation, operational demonstrations and portfolio presentation (portfolio extension).
+
+Outputs: [KPI catalog](KPI_CATALOG.md) (#185), [portfolio case study](../portfolio/CASE_STUDY.md) (#190), [publication design system](PUBLICATION_DESIGN.md), shared facts loader (`research/publication_facts.py`), and [continuous publication maintenance policy](../thesis-remediation/GOVERNANCE_DOR_DOD.md) (#109-#112).
 
 | Issue | Title | Scope | Authorization | Blocked by |
 | --- | --- | --- | --- | --- |

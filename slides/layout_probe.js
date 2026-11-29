@@ -40,7 +40,7 @@
     while ((n = w.nextNode())) {
       if (!n.nodeValue.trim()) continue;
       const el = n.parentElement;
-      if (el.closest('title,style,script') || getComputedStyle(el).visibility === 'hidden') continue;
+      if (el.closest('title,style,script,aside.notes') || getComputedStyle(el).visibility === 'hidden') continue;
       const rg = document.createRange();
       rg.selectNodeContents(n);
       const rects = [...rg.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
@@ -51,7 +51,7 @@
     const foot = s.querySelector('.src');
     const footTop = foot ? (foot.getBoundingClientRect().top - sr.top) / k : null;
     items.forEach((it) => {
-      const px = parseFloat(getComputedStyle(it.el).fontSize) * effScale(it.el);
+      const px = (parseFloat(getComputedStyle(it.el).fontSize) * effScale(it.el)) / k;
       const wordy = /[A-Za-z]{4,}/.test(it.text) && it.text.length >= 8 && !it.el.closest('.src');
       if (px < MIN_NUM - 0.05 || (wordy && px < MIN_WORD - 0.05)) add('small-text', it.text + ' (' + px.toFixed(1) + 'px)', {});
       if (footTop !== null && !it.el.closest('.src') && !/^\d+$/.test(it.text)) {

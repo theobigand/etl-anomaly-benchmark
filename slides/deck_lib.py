@@ -15,20 +15,20 @@ HERE = pathlib.Path(__file__).parent
 SLIDES: list[dict] = []
 
 DARK = {
-    "ink": "#ece6da",
-    "soft": "#a9a498",
+    "ink": "#faf8f5",
+    "soft": "#cbd5e1",
     "line": "#ffffff2e",
-    "amber": "#eaa24f",
-    "steel": "#93aab4",
-    "bg": "#141516",
+    "amber": "#e89b4c",
+    "steel": "#93c5fd",
+    "bg": "#1c2430",
 }
 BONE = {
-    "ink": "#151617",
-    "soft": "#55534d",
-    "line": "#15161738",
-    "amber": "#94490a",
-    "steel": "#35505b",
-    "bg": "#e9e8e2",
+    "ink": "#18181b",
+    "soft": "#475569",
+    "line": "#18181b26",
+    "amber": "#b45309",
+    "steel": "#334155",
+    "bg": "#faf8f5",
 }
 
 MATRIX = json.loads((HERE / "art/recall_matrix.json").read_text())
@@ -54,7 +54,7 @@ def flow(x, y, w, blocks, maxh=None, gap=18, style=""):
 def slide(
     sec,
     body,
-    tone="dark",
+    tone="bone",
     role="",
     family="",
     dominant="",
@@ -62,6 +62,7 @@ def slide(
     image="none",
     light="none",
     colour="neutral",
+    notes="",
 ):
     SLIDES.append(
         {
@@ -75,8 +76,56 @@ def slide(
             "image": image,
             "light": light,
             "colour": colour,
+            "notes": notes,
         }
     )
+
+
+def hdr(kicker_text, title_text, badge_text="", badge_cls="hist", title_size=38):
+    """Consistent editorial header leaving y=138..646 clean across all 7 font configs."""
+    parts = [
+        D(64, 34, 780, None, "k", kicker_text),
+        D(
+            64,
+            62,
+            1152,
+            None,
+            "",
+            f"<h2 class='fit1' style='font-size:{title_size}px;line-height:1.08'>{title_text}</h2>",
+        ),
+        D(64, 118, 1152, 1, "hair", ""),
+    ]
+    if badge_text:
+        parts.append(
+            f"<div class='badge {badge_cls}' style='position:absolute;right:64px;top:28px'>{badge_text}</div>"
+        )
+    return "".join(parts)
+
+
+def foot_src(text):
+    return D(64, 668, 1080, None, "src", text)
+
+
+def hbar_svg(x, y, w, h, rows, max_val, bar_color="#0072b2", label_w=230):
+    """Clean horizontal bar SVG with tabular numeric values and >=15px text."""
+    n = len(rows)
+    row_h = h / max(1, n)
+    bar_max = w - label_w - 84
+    inner = []
+    for i, (lab, val, col) in enumerate(rows):
+        cy = i * row_h + row_h * 0.5
+        bh = min(30, row_h * 0.58)
+        bw = max(4, bar_max * (val / max_val)) if max_val else 4
+        c = col or bar_color
+        inner.append(
+            txt(label_w - 14, cy + 5, lab, size=16, fill="#18181b", anchor="end", weight=600)
+        )
+        inner.append(
+            f"<rect x='{label_w}' y='{cy - bh / 2:.1f}' width='{bw:.1f}' height='{bh:.1f}' rx='3' fill='{c}'/>"
+        )
+        val_txt = f"{val:,}" if isinstance(val, int) else f"{val:.2f}"
+        inner.append(mono(label_w + bw + 10, cy + 5, val_txt, size=15, fill="#18181b", weight=700))
+    return svg(x, y, w, h, "".join(inner), "Horizontal bar comparison")
 
 
 def svg(x, y, w, h, inner, label=""):
@@ -748,7 +797,7 @@ def line_panel(
     for g in xticks:
         o.append(txt(X(g), py0 + ph + 19, f"{g:g}", 13, t["soft"], "middle"))
     if xlabel:
-        o.append(txt(px0 + pw / 2, h - 4, xlabel, 14, t["soft"], "middle"))
+        o.append(txt(px0 + pw / 2, h - 6, xlabel, 14, t["soft"], "middle"))
     if ylabel:
         o.append(
             txt(

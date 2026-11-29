@@ -16,12 +16,12 @@
 
 \begin{document}
 
-\title{Benchmarking Rule-Based, Classical Machine Learning,\\
-and Deep Learning Anomaly Detectors\\
-in ETL Data Quality Pipelines}
+\title{ETL Anomaly Benchmark and Operational Data Platform:\\
+Per-Defect Detector Evaluation, Reproducibility Governance,\\
+and Multimodal Pipeline Observability}
 
 \author{\IEEEauthorblockN{Theo Bigand}
-\IEEEauthorblockA{\textit{ESILV --- M2 Data \& Artificial Intelligence} \\
+\IEEEauthorblockA{\textit{ESILV, M2 Data \& Artificial Intelligence} \\
 \textit{Léonard de Vinci Pôle Universitaire}\\
 Courbevoie, France \\
 theobigand@gmail.com}
@@ -30,187 +30,153 @@ theobigand@gmail.com}
 \maketitle
 
 \begin{abstract}
-Modern data pipelines depend on automated data quality controls, yet Extract--Transform--Load
-(ETL) practitioners still rely mostly on hand-written declarative rules. Recent work puts
-machine learning (ML) anomaly detectors inside ETL workflows, but fair comparisons between
-rule-based, classical ML and neural detectors, inside a realistic pipeline and broken down by
-the type of anomaly, remain scarce. I ask which family of detectors to use for which kind of
-data quality problem, how much the answer depends on the operating point and on time, and what
-it costs. To answer, I built an open-source ETL pipeline in which seventeen detectors share one
-\texttt{fit}/\texttt{predict}/\texttt{score} interface: three rules (Z-score, IQR, Great
-Expectations), eight classical ML detectors (Isolation Forest, LOF, One-Class SVM, ECOD, COPOD, HBOS,
-KNN, PCA) and six neural ones (autoencoder, VAE, Deep SVDD, DIF, AE1SVM, LUNAR). I evaluate them over
-five seeds on a stratified held-out split, on a pool of $152$ open datasets (used as $100$ labelled
-problems and, for the $58$ tables large enough, as hosts for six injected anomaly types: $42$ from UCI
-and $16$ from ADBench) and on Faker-generated data with controlled anomaly types. I report each study against hypotheses written before its runs. The aggregate findings on the $100$ labelled
-problems remain descriptive: their historical schema and row filtering precede the split. A train-only replay changes
-average precision little for most problems and a lot for a few, without validating the archived runs. Under that preparation no detector dominates uniformly. The column-wise ECOD, COPOD and HBOS have point
-estimates close to Isolation Forest, and the neural models, tested only in an out-of-the-box CPU configuration and fitted on
-at most $20{,}000$ rows, do not beat the best classical one; overlapping intervals leave these differences unresolved and are not
-evidence that the detectors are equivalent. The per-type view, which depends on numeric-only features for the learned models
-and on generic Great Expectations rules, shows a narrow, largely non-overlapping competence for each family, which holds in
-structure on real tables but not in its values. The operating point moves precision and recall by an order of magnitude with
-the same scores, and a threshold fixed on the past fails when the prevalence moves. Cost depends on the architecture: at
-$3\cdot10^5$ rows, measured on one machine that was not isolated, ECOD, COPOD, HBOS and PCA take seconds, the VAE and Deep SVDD
-three to four minutes, and DIF, AE1SVM and LUNAR exceed a $300$-second budget at $3\cdot10^5$, $3\cdot10^5$ and $10^5$ rows. Within
-these limits, broad coverage needs several families, chosen from the type of fault, with the operating point and the
-prevalence monitored.
+Automated data quality control inside Extract--Transform--Load (ETL) pipelines remains fragmented
+between hand-written declarative rules, standalone anomaly detection benchmarks, and operational
+observability tools. This thesis develops and evaluates a dual-plane system: (1) a frozen
+scientific benchmark comparing seventeen detectors behind one \texttt{fit}/\texttt{predict}/\texttt{score}
+interface (three rules: Z-score, IQR, Great Expectations; eight classical ML models: Isolation
+Forest, LOF, One-Class SVM, ECOD, COPOD, HBOS, KNN, PCA; and six neural models: autoencoder, VAE,
+Deep SVDD, DIF, AE1SVM, LUNAR) across three worked datasets, a $152$-table open pool ($100$
+labelled problems, $58$ numeric typed-injection carriers, and $86$ mixed-schema carriers), and
+controlled synthetic schemas; and (2) an isolated industrial data, MLOps, live observability, and
+exploratory AIOps platform exercised strictly on synthetic fixtures. In the historical benchmark,
+aggregate rankings on the $100$ labelled problems remain descriptive (pre-split preparation bounded
+by a train-only replay), and no detector dominates uniformly; per defect type, each family shows
+narrow, largely non-overlapping competence, while operating-point calibration and prevalence shift
+move precision and recall by an order of magnitude and neural costs exceed a $300$-second budget at
+$10^5$--$3\cdot10^5$ rows. For the next scientific phase, Dataset Registry~v2 indexes $235$
+acquired provenance groups ($231$ clusters; $47$ dry-run executable on \texttt{temporal\_batch};
+$0$ executed under an active scientific freeze; $85/88$ technical vs.\ $0/88$ scientifically
+approved detector-unit cells; $57$ outcome-exposed clusters) with a reconciled statistical pilot
+decision package awaiting independent review. On the engineering plane, an $11$-step live Docker
+observability stack (Airflow, DuckDB, dbt, Spark, PostgreSQL, Great Expectations, MLflow,
+OpenTelemetry, Alloy, Loki, Tempo, Prometheus, Grafana) is demonstrated end to end with $11$
+runbooks, and an exploratory $960$-episode synthetic Corpus~v2 evaluates local TF-IDF operational
+NLP (zero LLMs; $0.4938$ test macro-$F_1$, dropping from $0.6946$ on seen templates to $0.1989$ on
+unseen templates; $0.5251$ exact and $0.7719$ domain retrieval MRR) alongside five isolated
+multimodal fusion configurations where \texttt{hybrid} achieves $1.0000$ recall across all four
+fault domains (versus $0.0000$ silent data-quality recall for \texttt{metrics\_traces} and
+$0.0952$ infrastructure recall for \texttt{data\_only}) while exposing a $56.25/100$ unseen-template
+false-alert burden. Reproducibility is enforced through risk-tiered mutation governance (L1--L4:
+$80/90/95/98\%$, $88/88$ focused records current), $23/23$ deliberate scientific faults caught,
+and fail-closed release checks, reported strictly as bounded software evidence rather than
+independent scientific attestation.
 \end{abstract}
 
 \begin{IEEEkeywords}
-data quality, ETL, anomaly detection, benchmarking, machine learning,
-Great Expectations, Isolation Forest, autoencoder
+data quality, ETL, anomaly detection, benchmarking, data observability,
+AIOps, multimodal fusion, operational NLP, reproducibility, mutation testing
 \end{IEEEkeywords}
 
 \section{Introduction}
 
-Extract--Transform--Load (ETL) pipelines move raw operational data into analytical
-stores, where it feeds dashboards, reports and machine-learning applications. What those uses
-can deliver is bounded by the quality of the data that reaches the store, and organizations
-increasingly treat data as an asset to be governed~\cite{khatri2010data}. Quality control
-therefore has to run automatically and continuously, inside the pipeline.
+Extract--Transform--Load (ETL) pipelines move raw operational records into analytical stores that
+drive reporting, forecasting, and machine learning. Because downstream decisions are bounded by
+upstream data integrity, organizations increasingly treat data as a governed
+asset~\cite{khatri2010data} and embed quality checks directly inside the pipeline. Yet in practice,
+three communities work in silos: data engineers write declarative schema and null rules in Great
+Expectations, Deequ, or Soda~\cite{dataqualitysurvey2024}; anomaly detection researchers benchmark
+tabular algorithms in isolation~\cite{han2022adbench,zhao2019pyod}; and site-reliability teams
+monitor runtime logs, metrics, and traces without linking them to silent data corruption.
 
-The dominant approach in industry remains rule-based: practitioners
-hand-write declarative expectations---``column \texttt{amount} must be
-positive'', ``column \texttt{email} must match a regex''---in
-frameworks such as Great Expectations, Deequ, or
-Soda~\cite{dataqualitysurvey2024}. These rules are auditable and
-cheap to run, but they scale poorly with schema complexity, detect only
-violations the author anticipated, and miss subtle multi-column or
-distributional anomalies. To address these limits, a recent line of
-work has proposed to complement or replace such rules with machine
-learning anomaly detectors embedded directly inside the ETL
-flow~\cite{gopa2025aiaugmented,marupaka2024mlpredictive,sokkula2024implementing}.
-Each family has its own limit. Rules cover only what their author foresaw and say nothing
-of joint behaviour. Statistical detectors (Z-score, IQR) look at one column at a time and
-assume a distribution. Classical machine-learning detectors need numeric features and a
-threshold, and different ones target different anomaly shapes. Neural detectors can model joint
-distributions but need training time, tuning and a larger fit budget. The existing literature,
-however, suffers from three gaps.
+Recent engineering proposals embed machine learning detectors directly in ETL
+flows~\cite{gopa2025aiaugmented,marupaka2024mlpredictive,sokkula2024implementing}, but existing
+studies exhibit four gaps. First, architectural proposals rarely release reproducible code or
+strong baselines: Gopa~\cite{gopa2025aiaugmented} aggregates external figures without code,
+Marupaka and Rangineni~\cite{marupaka2024mlpredictive} claim accuracy gains without naming datasets
+or baselines, and Sokkula and Vuppala~\cite{sokkula2024implementing} run Isolation Forest on Credit
+Card Fraud after SMOTE oversampling, obtaining ROC-AUC $0.51$ and recall $0.02$. Second, generic
+tabular benchmarks such as ADBench~\cite{han2022adbench} (30 algorithms on 57 datasets) and
+PyOD~\cite{zhao2019pyod} evaluate algorithms outside an ETL workflow: ADBench reports training and
+inference times and generates synthetic local, global, dependency and clustered anomalies, but it
+includes no declarative rule baseline and does not measure in-pipeline operational overhead. Third,
+aggregate dataset scores hide narrow per-defect competence~\cite{goldstein2016comparative}: a rule
+that catches $100\%$ of missing values is blind to multivariate outliers, while a density detector
+misses schema drift. Fourth, real ETL failures span both silent data corruption (invisible to
+runtime metrics) and infrastructure crashes (invisible to row-level data checks), yet few studies
+couple data-quality benchmarking with live observability and leak-audited multimodal operational
+diagnostics.
 
-First, the pipelines I reviewed are mostly presented as
-architectures. Gopa~\cite{gopa2025aiaugmented} reports aggregate gains
-taken from other implementations and releases no code, and the abstract
-of Marupaka and Rangineni~\cite{marupaka2024mlpredictive} announces
-accuracy gains without naming a dataset or a baseline. When an
-experiment is reported, it exercises a single algorithm on a single
-dataset: Sokkula and Vuppala~\cite{sokkula2024implementing} run
-Isolation Forest on Credit Card Fraud after oversampling the training
-data with SMOTE, and report an ROC-AUC of 0.51 with a fraud recall of
-0.02. A near-random score on one dataset offers limited insight into
-when ML-based quality control is actually worth adopting.
+\paragraph{Evidence taxonomy and scientific freeze.}
+Because this project spans historical detector benchmarks, next-phase corpus governance, live
+containerized engineering, and exploratory synthetic AIOps, this manuscript enforces a strict
+distinction across five evidence tiers that are never conflated:
+(i)~\emph{Historical Benchmark} (archived pre-freeze detector experiments on the $3$ worked
+datasets, $152$-table pool, and controlled synthetic tables);
+(ii)~\emph{Frozen Readiness} (Dataset Registry~v2 inventory of $235$ acquired provenance groups,
+$0$ executed under an active scientific freeze while independent review and owner decisions remain
+open);
+(iii)~\emph{Live Synthetic Stack} (real Docker execution of Airflow, DuckDB, dbt, Spark,
+PostgreSQL, Great Expectations, MLflow, OpenTelemetry, Alloy, Loki, Tempo, Prometheus, and Grafana
+on synthetic fixtures);
+(iv)~\emph{Exploratory Synthetic AIOps} (Corpus~v2 classical NLP and multimodal fusion evaluations
+on $960$ synthetic episodes); and
+(v)~\emph{Software Governance} (unit, fault-injection, coverage, and mutation verification, which
+is bounded code evidence rather than proof of scientific validity).
 
-Second, the anomaly detection community has produced excellent
-generic benchmarks---ADBench~\cite{han2022adbench} compares 30
-algorithms on 57 tabular datasets; PyOD~\cite{zhao2019pyod} provides a
-unified implementation of a wide range of detectors---but these benchmarks
-evaluate algorithms on their own, outside of an ETL context. ADBench
-reports training and inference times for each algorithm, but it has no
-declarative rule-based baseline of the kind that dominates production
-systems, and it does not measure what a detector costs inside a running
-pipeline (latency, memory, operational overhead).
-
-Third, benchmarks typically report a single aggregated score per
-dataset, hiding the fact that different families of detectors excel at
-different kinds of anomalies~\cite{goldstein2016comparative}. ADBench does look at anomaly types, but
-as geometric types generated on synthetic data (local, global,
-dependency and clustered anomalies), not as the data quality faults an
-ETL pipeline meets. A Z-score detector is essentially unable
-to flag categorical format violations; Great Expectations trivially
-catches null-rate spikes but ignores multivariate
-outliers; autoencoders learn joint
-distributions but can be fooled by concept drift. A practitioner
-choosing a detector today lacks a fine-grained, actionable map from
-anomaly type to recommended method.
-
-\paragraph{Research questions.}\label{sec:rq} Each gap becomes a question that the
-rest of the paper answers, one study at a time.
+\paragraph{Research questions.}\label{sec:rq} The core scientific investigation answers four
+research questions (RQ1--RQ4), complemented by two engineering and governance objectives:
 \begin{enumerate}
     \item[\textbf{RQ1}] Inside one ETL pipeline and behind one interface, how do rule-based,
-    classical machine-learning and neural detectors compare on real and on
-    synthetic data, and does a larger registry change the answer? (first gap)
-    \item[\textbf{RQ2}] Which anomaly types does each family detect, and does that
-    per-type profile survive a change of generator, of injection magnitude and a move
-    to real tables? (third gap)
-    \item[\textbf{RQ3}] How much do the conclusions depend on the operating point
-    (contamination, a label-free threshold) and on time (a chronological split, a
-    change of prevalence)?
-    \item[\textbf{RQ4}] What does a detector cost inside the pipeline, in time and
-    in memory? (second gap)
+    classical machine-learning and neural detectors compare on real and on synthetic data, and does
+    a larger registry change the answer?
+    \item[\textbf{RQ2}] Which anomaly types does each family detect, and does that per-type profile
+    survive a change of generator, of injection magnitude, and a move to real tables?
+    \item[\textbf{RQ3}] How much do the conclusions depend on the operating point (contamination,
+    label-free thresholds) and on time (chronological splits, prevalence shift)?
+    \item[\textbf{RQ4}] What does a detector cost inside the pipeline in time and memory?
 \end{enumerate}
-RQ1 is measured by average precision (AP), ROC-AUC and the metrics at the training-prevalence
-threshold on the three examples, the labelled pool and the synthetic data; RQ2 by recall and precision
-per injected type, on a generator and on real tables, with a severity sweep; RQ3 by precision, recall and
-$F_1$ at an oracle, a training-prevalence and a label-free threshold, with fixed contamination and
-chronological splits; RQ4 by fit and score time and peak memory per detector and row count.
-Each study has a protocol and hypotheses written in the repository before its
-runs (Section~\ref{sec:studies}). A hypothesis that fails is reported as failed.
-The Discussion answers the four questions in turn.
+In addition, the platform plane evaluates: (E1) how live data observability and OpenTelemetry
+signals correlate across real containerized ETL services under faults and collector outages, and
+(E2) how classical local operational NLP (no LLMs) and five isolated multimodal fusion
+configurations trade off silent data-fault recall, infrastructure recall, and unseen-template false
+alerts on a leak-audited synthetic corpus. Each scientific study carries hypotheses written before
+its runs (Section~\ref{sec:studies}); failed and negative outcomes are retained verbatim.
 
-\paragraph{Setting and deployability.} The setting is batch ETL: a detector is fitted on
-an earlier table or period and scores later rows in bulk; the chronological studies replay
-successive batches, and streaming ingestion with online updates is not evaluated. I call a
-detector \emph{deployable} when it can be run and kept running without hidden resources, and I
-examine six aspects: whether it needs labels (an oracle threshold versus one read from the
-training prevalence or a label-free alert budget); how its threshold is set; its cost in time and
-memory; its stability across seeds and over time; the maintenance it asks for (refitting, tuning),
-which is only observed through the fit cost and not measured as engineering effort; and the
-false-positive burden at its operating point. The problem is thus the following: given a table that a pipeline has extracted and transformed,
-decide row by row which records should be flagged before loading, using a detector fitted
-only on earlier data, with a decision that a person can act on. A statistical outlier is a rare value of a model;
-a data-quality defect is a record that is wrong for its purpose. The two overlap only partly, and
-the labelled problems of this paper define anomalies by class membership or by injection, not by
-business impact.
+\paragraph{Setting and deployability.}
+The benchmark setting is batch ETL: a detector is fitted on earlier data and scores later rows in
+bulk. I call a detector \emph{deployable} when it can run and be maintained without hidden
+resources across six dimensions: label requirements, threshold calibration, time and memory cost,
+seed and temporal stability, refitting overhead, and operational false-positive burden. A
+statistical outlier is a rare value under a model, whereas a data-quality defect is a record wrong
+for its purpose; the two overlap only partly.
 
-\paragraph{Contributions.} This paper addresses these three gaps. The number of datasets is a means of covering several regimes,
-not the contribution. I present:
+\paragraph{Contributions.}
 \begin{enumerate}
-    \item \textbf{A reproducible ETL pipeline} in which rule-based and
-    classical ML anomaly detectors share one interface and are scored on
-    the same extract--transform--detect path, released as open-source
-    code. The registry holds three rule-based detectors, eight classical
-    models and six neural ones, all behind the same interface; the LSTM autoencoder and the
-    drift detector are pilots outside this count.
-    \item \textbf{A head-to-head benchmark} of statistical rules
-    (Z-score, IQR, Great Expectations), classical ML detectors
-    (Isolation Forest, LOF, One-Class SVM, ECOD, COPOD, HBOS, KNN, PCA) and neural
-    detectors (autoencoder, VAE, Deep SVDD, DIF, AE1SVM, LUNAR) on real and synthetic datasets, with a
-    stratified held-out split, five seeds, and the ML operating point
-    read from the data, reporting precision, recall, F1, ROC-AUC, AP,
-    precision-recall curves, and detection-stage latency (fit, predict and
-    score; extraction, transformation and loading are not timed).
-    \item \textbf{A per-anomaly-type analysis.} Using a synthetic
-    dataset in which six distinct anomaly categories (missing values,
-    duplicates, univariate outliers, multivariate outliers, temporal
-    drift, invalid formats) are injected at a tunable severity, I produce
-    a method-by-type recall and precision matrix, test its sensitivity
-    under a severity sweep, add the neural models and the further classical detectors, and repeat it on two
-    further schemas. The families turn out to have narrow, largely
-    non-overlapping competence that the aggregate metrics hide.
-    \item \textbf{The same analysis on real data.} The six types are
-    injected into $42$ real UCI tables of a pool of $152$ open datasets, and the
-    detectors are also run on its $100$ labelled problems. The synthetic
-    pattern holds only in part, and no detector is clearly ahead on the
-    labelled problems.
-    \item \textbf{Operating point, time and cost.} The same detectors are compared under an
-    oracle, a training-prevalence and a label-free threshold, under a chronological split and a
-    change of prevalence, and by their fit time and memory as the table grows, so that the
-    answer is stated as a decision and not only as a ranking.
+    \item \textbf{Dual-plane ETL benchmark and industrial platform.} A reproducible open-source
+    benchmark of $17$ detectors behind one interface (plus LSTM and drift pilots), strictly isolated
+    by cryptographic fingerprint from an operational platform spanning DuckDB, Spark, dbt,
+    PostgreSQL, Great Expectations, Airflow, MLflow, and OpenTelemetry/Grafana observability.
+    \item \textbf{Per-defect and whole-pool empirical evaluation (RQ1--RQ4).} Five-seed held-out
+    evaluations across three worked datasets, $100$ labelled pool problems, $58$ numeric and $86$
+    mixed-schema typed-injection carriers, three synthetic schemas, severity sweeps, chronological
+    splits, label-free alert budgets, and detection-stage latency (extraction, transformation and
+    loading are not timed in the detector stage tables; end-to-end pipeline runs are timed apart).
+    \item \textbf{Dataset Registry~v2 readiness and coupled pilot design.} An auditable $7$-stage
+    utilization ledger ($235$ acquired groups, $231$ clusters, $47$ batch-executable, $0$ executed),
+    historical exposure inventory ($57/231$ outcome-exposed clusters), $88$-cell applicability matrix,
+    and coupled pilot/holdout capacity analysis preserving the scientific freeze.
+    \item \textbf{Live $11$-step observability demonstration and exploratory multimodal AIOps.}
+    Live containerized execution with $11$ runbooks and archived Grafana renders, plus Corpus~v2
+    ($960$ synthetic episodes, $8$-class leakage audit) comparing local TF-IDF NLP and five isolated
+    modality configurations (\texttt{data\_only}, \texttt{logs\_only}, \texttt{metrics\_traces},
+    \texttt{all\_telemetry}, \texttt{hybrid}).
+    \item \textbf{Secondary methodological contribution: DoR/DoD and risk-tiered verification
+    governance.} Formalized experiment versus code-change Definition of Ready/Done, $23/23$
+    deliberate scientific faults caught, prospective L1--L4 mutation thresholds ($80/90/95/98\%$),
+    fail-closed certification semantics, and continuous publication maintenance.
 \end{enumerate}
 
-The rest of the paper is organized as follows. Section~II reviews
-related work on data quality in ETL and on anomaly detection
-benchmarks. Section~III describes my pipeline architecture, the
-detectors I compare, the datasets, the metrics, the studies with their
-hypotheses and the verification of the code. Section~IV reports the results, one
-subsection group per research question: the detectors compared on examples and on the labelled
-pool, the per-type profile on synthetic and real tables, the operating point in time, the cost, and
-the extension of every study to the whole pool.
-Section~V answers the research questions, says when rules, classical ML and
-deep learning are each the right tool and what limits the evidence, and
-Section~VI concludes. Appendix~A and B describe the verification of the
-code and its outcomes, Appendix~C gives the full per-type matrices and Appendix~D the detailed
-tables of each study.
+The remainder of the paper is organized as follows. Section~\ref{sec:related} reviews related work.
+Section~\ref{sec:methodology} details the benchmark methodology, dual-plane platform architecture,
+Dataset Registry~v2 readiness, operational NLP/fusion protocol, and verification governance.
+Section~\ref{sec:experiments} reports historical RQ1--RQ4 results followed by live observability
+and exploratory AIOps results. Section~\ref{sec:discussion} synthesizes answers to RQ1--RQ4,
+provides a practitioner decision guide, states threats to validity, and records ethics, licensing,
+and academic declarations. Section~\ref{sec:conclusion} concludes. Appendices~\ref{app:design}
+and~\ref{app:outcomes} document verification design and measured outcomes;
+Appendices~\ref{app:compact}--\ref{app:details} hold the full per-type and per-dataset tables; and
+Appendix~\ref{app:claims-matrix} provides the claim-to-evidence provenance matrix.
 
 \section{Related Work}
 \label{sec:related}
@@ -807,43 +773,126 @@ process per measurement so that the peak resident memory, native allocations inc
 that run alone. The detector is fitted and applied to the same rows, so this is a cost measurement,
 not a quality one.
 
-\subsection{Verification and reproducibility}
-\label{sec:verification}
-The code that produces the results is checked at several levels, described in
-Appendix~\ref{app:design}. A routine suite exercises numerical contracts on small
-generated tables; a mutation campaign and twenty-three deliberate scientific
-defects ask whether those tests can fail; a real-data check compares the
-three research files with an archived manifest; and a release script turns the
-evidence into a verdict (\emph{certified}, \emph{incomplete} or \emph{rejected}) tied to the
-source revision and to a fingerprint of the code that computes results. The
-verdict states where the evidence was produced and never that it was
-independently attested: I wrote the code and launched every run. A failed or
-missing check is a limitation of the evidence, not a successful experiment. The
-measured outcomes are in Appendix~\ref{app:outcomes}. The chronological split and
-the window-based drift monitor have a separate protocol: their alert and delay
-measures are not pooled with the row-level metrics of the stratified benchmark.
+\subsection{Dual-Plane Platform Architecture and Freeze Isolation}
+\label{sec:platform-arch}
+Figure~\ref{fig:platform-arch} summarizes the two strictly separated planes of the repository.
+Plane~A holds the frozen scientific benchmark (\texttt{src/etl\_benchmark/}, \texttt{experiments/},
+\texttt{environment.yml}, and the \texttt{[project]} table of \texttt{pyproject.toml}), bound by
+\texttt{SCIENTIFIC\_FINGERPRINT} (\texttt{00bc79c1...5d61}, recipe~2) and
+\texttt{MEASUREMENT\_FINGERPRINT} (\texttt{9cd603c6...285d}, recipe~1). Plane~B holds the
+industrial data, observability, MLOps, and exploratory AIOps platform (\texttt{platform/} and
+non-benchmark \texttt{research/} modules) under ADR-0001: Plane~B never reads benchmark datasets,
+never modifies registered seeds, partitions, or digests, and leaves both cryptographic fingerprints
+invariant.
 
-Around the benchmark I also built an engineering layer that produces no number of this
-paper: a DuckDB extract-load-transform over Parquet, a dbt project, an Airflow workflow,
-MLflow run tracking and structured logging, with traces, logs and metrics read back from
-OpenTelemetry-fed Tempo, Loki and Prometheus services and dashboards in Grafana. It was
-exercised only on seeded synthetic tables, on a single development machine, including a
-task that fails once and recovers, a permanent failure, and a stopped collector; none of it
-reads the benchmark tables or fits a detector, and it lives outside the fingerprinted
-scientific code. Its checks show that the layer works as built, not that any detector
-performs well. The same synthetic runners now also exercise five detection units (row,
-time window, event sequence, relationship, nested path), with a detector-applicability matrix
-and three deterministic constraint baselines. These units and the matrix are proposals that
-still await approval, and the experiments that would use them stay frozen.
-On the operational side, the layer also archives its telemetry, models runs and attempts with
-explicit grains, and generates seeded synthetic fault scenarios with a separate ground-truth
-manifest; simple baselines, an incident grouping and a rule-based ranking of candidate causes with
-abstention are scored against that manifest at a stated alert budget. The rules were written from the
-generator's fault semantics, so these figures check consistency on synthetic faults and are neither
-detector performance nor evidence of diagnostic skill on real operations. A separate
-inventory of earlier studies finds that detector outcomes were already produced on $57$ of
-the $235$ acquired provenance groups (sources that share an origin); I treat them as outcome-exposed when planning a confirmatory
-study, and this changes no result reported here.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/platform_architecture.pdf}
+\caption{Dual-plane architecture separating the frozen scientific benchmark (Plane~A) from the
+industrial data, live observability, and exploratory AIOps platform (Plane~B). All quantitative
+counts are loaded directly from committed repository evidence via
+\texttt{research/publication\_facts.py}.}
+\label{fig:platform-arch}
+\end{figure*}
+
+Plane~B implements a complete local data-engineering and MLOps workflow on seeded synthetic
+fixtures: DuckDB Parquet ELT ($0.569$\,s median wall time at $100{,}000$ rows, telemetry off) and
+an equivalent Spark mart container ($4.974$\,s at $100{,}000$ rows), dbt transformations, a
+PostgreSQL referential-integrity load, Great Expectations validation plus six per-run data
+observability metrics (row count, null rate, duplicate rate, schema drift, freshness lag, numeric
+distribution shift), Airflow orchestration with transient retries and permanent failure paths, and
+MLflow run tracking linked to pipeline run, DAG run, trace ID, and artifact digests. Runtime logs,
+traces, and metrics flow through OpenTelemetry and Grafana Alloy to Loki, Tempo, and Prometheus,
+backed by provisioned Grafana dashboards and alert rules (telemetry overhead $+8.23\%$ wall time at
+$1{,}000$ rows).
+
+\subsection{Dataset Registry~v2 Readiness and Coupled Pilot Design}
+\label{sec:readiness}
+To prepare the next confirmatory phase without violating the active experiment freeze, Dataset
+Registry~v2 audits $235$ acquired provenance groups ($231$ linked provenance clusters, $246$
+category participations across C1--C6) through a deterministic seven-stage utilization ledger
+(\texttt{research/utilization\_ledger.py}). All $235$ groups are structurally compatible with their
+protocol metadata, $47$ groups ($46$ clusters) pass a registered \texttt{temporal\_batch} adapter
+dry run without fitting or scoring a detector, and $0$ groups have been scientifically executed.
+Across five proposed unit-level protocols (P-TAB \texttt{row}, P-TS \texttt{time\_window}, P-SEQ
+\texttt{event\_sequence}, P-REL \texttt{relationship}, P-NEST \texttt{nested\_path}), $85$ of $88$
+detector-unit cells have a synthetic technical path, while $0$ of $88$ are scientifically approved.
+
+A historical exposure inventory (\texttt{exposure\_inventory.json}) identifies $57$ of $231$
+provenance clusters with prior detector outcomes ($5$ plumbing groups with documented design
+influence plus $52$ groups from earlier pool studies). Reconciling pilot size (D-01), exposure
+exclusion (D-02/D-08), and confirmatory family size (D-06) at $\Delta=0.05$, power $0.80$,
+$\hat{\sigma}=0.10$, and design effect $DE=1.3$ reveals a binding capacity trade-off
+(Figure~\ref{fig:corpus-readiness}): a balanced $24$-cluster pilot ($r=1.40$) retains $119$
+floor-meeting holdout clusters under $5$-plumbing exclusion (fitting $k=3$ contrasts requiring
+$111$ clusters), but only $95$ holdout clusters under strict $57$-cluster exclusion (making $k=3$
+infeasible while keeping a single primary contrast $k=1$ at $84 \le 95$ feasible). Three coherent
+decision bundles (Options~A, B, and C) are packaged in \texttt{OWNER\_DECISIONS.md} and
+\texttt{reviewer\_package\_153.md}; no owner approval or independent statistical review (\#153,
+\#154) has been recorded, so the scientific freeze stays active.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/corpus_readiness.pdf}
+\caption{Frozen Dataset Registry~v2 readiness and coupled statistical pilot capacity
+(\emph{Frozen Readiness} evidence tier; zero benchmark detectors executed). (a) Seven-stage
+utilization counts across $235$ acquired groups and $57$ outcome-exposed clusters. (b) Coupled
+floor-meeting holdout capacity against required clusters at $\Delta=0.05$, power $0.80$,
+$\hat{\sigma}=0.10$, and $DE=1.3$ for $k=1$ and $k=3$ primary contrasts.}
+\label{fig:corpus-readiness}
+\end{figure*}
+
+\subsection{Operational NLP and Multimodal Fusion Protocol (Corpus~v2)}
+\label{sec:aiops-protocol}
+An initial seeded v1 incident catalog (\texttt{research/incident\_catalog.py}, $14$ synthetic
+incidents, two per fault kind) lacked data-quality signals and pre-onset precursors. Preserving v1
+untouched, Corpus~v2 (\texttt{research/operational\_corpus.py}, version \texttt{2.0.0}) generates
+$960$ deterministic synthetic operational episodes ($640$ incidents spanning $20$ fault and complex
+regimes, $220$ ordinary runs, and $100$ benign-warning runs) with strict separation between
+detector-visible \texttt{telemetry/} JSONL streams (\texttt{logs}, \texttt{spans},
+\texttt{metrics}, \texttt{data\_quality}, \texttt{context}) and
+evaluation-only \path{ground_truth/episodes.json}. Five silent data-quality faults emit
+identical nominal INFO logs to ordinary runs so text models cannot shortcut silent corruption.
+Chronological \texttt{train}/\texttt{val}/\texttt{test} splits ($553 / 205 / 202$) introduce unseen
+log phrasing templates in \texttt{test}, drop logs or spans on $30$ test episodes, and inject noisy
+partial precursors before \texttt{progressive\_degradation}. An eight-class leakage audit
+(\texttt{research/leakage.py}: \texttt{ground\_truth}, \texttt{run\_name}, \texttt{path},
+\texttt{duplicate}, \texttt{window}, \texttt{related\_source}, \texttt{repeated\_realization},
+\texttt{preprocessing}) must pass with zero findings before any model fits.
+
+Using strictly train-fitted classical local models with zero LLMs or external APIs
+(\texttt{research/operational\_nlp.py}), I evaluate fault-family classification (majority, keyword
+rules, template-frequency via \texttt{log\_templates.Miner}, word $1$--$2$ TF-IDF logistic
+regression and linear SVM, and character $3$--$5$ TF-IDF logistic regression), query-excluded
+historical incident retrieval (P@1, P@3, R@5, MRR), and exploratory clustering (ARI, NMI,
+silhouette, explicitly disclaimed as non-verified labels). On the exact same splits,
+\texttt{research/multimodal\_fusion.py} compares five strictly isolated modality configurations
+(\texttt{data\_only}, \texttt{logs\_only}, \texttt{metrics\_traces}, \texttt{all\_telemetry},
+\texttt{hybrid}) across three fusion strategies (\texttt{calibrated\_score\_mean},
+\texttt{rule\_or}, \texttt{logistic\_stacking}) thresholded at a $5\%$ validation false-positive
+budget, verified by bit-for-bit cross-modality perturbation invariance tests.
+
+\subsection{Verification, DoR/DoD Governance, and Reproducibility}
+\label{sec:verification}
+Reproducibility and software governance serve as a secondary methodological contribution supporting
+the core detector comparisons without claiming that passing software checks proves scientific
+validity. Repository governance (\path{docs/thesis-remediation/GOVERNANCE_DOR_DOD.md})
+separates \emph{Research Experiment} Definition of Ready and Done (dated protocol, frozen splits
+and seeds, source-aware uncertainty, negative-result retention, archive reconciliation) from
+\emph{Code-Change} DoR/DoD (test-first RED/GREEN on synthetic fixtures, impact-selected gates,
+fingerprint-aware replay without manual restamping, and continuous publication maintenance keeping
+manuscript, slides, and shared evidence synchronized).
+
+As detailed in Appendix~\ref{app:design}, verification operates across layered controls: offline
+unit/contract/property coverage (FAST), twenty-three deliberate scientific defects (FAULTS),
+real-data SHA-256 verification (REAL), verifier self-coverage and static typing (TOOLS/TYPES),
+controlled environment-locked replay (REPRODUCTION), and prospective risk-tiered mutation
+governance (L1 $80\%$, L2 $90\%$, L3 $95\%$, L4 $98\%$, with timeouts never counted as kills and
+unknown modules rejected fail-closed). A release script recomputes every status from raw evidence
+to yield \emph{certified}, \emph{incomplete}, or \emph{rejected}; every verdict states its
+execution host and explicitly disclaims independent third-party attestation. Measured verification
+outcomes are reported in Appendix~\ref{app:outcomes}. The chronological split and window-based
+drift monitor maintain separate protocols and are never pooled with stratified row metrics.
 
 \section{Results}
 \label{sec:experiments}
@@ -1513,6 +1562,95 @@ End-to-end pipeline & 152 & 0 & 0 \\
 \paragraph{What changes and what does not.} The coverage figures change: 151 tables instead of 120 have a detector-quality measurement, and every pipeline run now succeeds. The earlier verdicts do not change, because no new labelled problem was added: the rankings on the $100$ labelled problems, the sensitivity of the H4 ranking to the archive and the train-only replay, and hypothesis P5 on the four labelled chronological tables stand as reported. The new protocols are exploratory extensions with their own written hypotheses (M1 to M3 and C1 to C3). They add two findings: the per-type profile of the numeric protocol carries over to categorical and small tables, and fitting on the past raises the false-positive rate of distance- and reconstruction-based detectors on real time series, which the earlier chronological tables could not show without anomaly labels. Limits: the mixed-schema encoder is one choice among several, eight tables remain too small for any typed experiment, and temporal conclusions rest on seven series with artificial faults plus four labelled tables.
 % END generated coverage v2
 
+\subsection{Live Observability, Operational NLP, and Multimodal AIOps Results}
+\label{sec:platform-results}
+The results in this subsection come exclusively from Plane~B (synthetic fixtures and Corpus~v2) and
+are reported apart from the frozen scientific detector benchmark (Plane~A).
+
+\paragraph{Live $11$-step Docker observability scenario (\emph{Live Synthetic Stack}).}
+Executing \texttt{platform/e2e\_check.sh} against the containerized stack verified all $11$
+observability steps end to end with zero container leftovers after teardown: Airflow retry and
+permanent-failure handling, DuckDB and dbt builds, Spark mart parity, PostgreSQL referential
+integrity enforcement, positive schema drift ($0.0 \to 1.0$) and stale freshness
+($91{,}503{,}613$\,s) observed live in Prometheus and Grafana, a synthetic detector-contract drill
+via \texttt{unit\_runner} on \texttt{P-TAB} ($80$ synthetic units, $3$ injected faults, explicit
+non-synthetic origin refusal logged, $4$ Tempo spans), collector outage resilience and Alloy
+restart recovery ($3$ spans resumed), alert firing and Loki-to-Tempo-to-MLflow correlation,
+exportable archived analytical datasets, and $3$ live authenticated $1440\times900$ Grafana~13.3.2
+dashboard renders (\texttt{observability-e2e-2026-11-29/}). Eleven operational runbooks
+(\texttt{docs/roadmap/RUNBOOKS.md}) document only demonstrated local behavior.
+
+\paragraph{Classical operational NLP without LLMs (\emph{Exploratory Synthetic AIOps}).}
+On Corpus~v2 ($960$ episodes; \texttt{train}$=553$, \texttt{val}$=205$, \texttt{test}$=202$, zero
+leakage findings), train-fitted \texttt{tfidf\_word\_logreg} achieves $0.4938$ held-out test
+macro-$F_1$ ($50.99\%$ accuracy, $45.7$\,ms fit, $3.3$\,ms predict), ahead of
+\texttt{majority\_baseline} ($0.0163$), \texttt{tfidf\_word\_linsvc} ($0.4207$),
+\texttt{tfidf\_char\_logreg} ($0.4235$), and \texttt{template\_frequency\_baseline} ($0.4346$, $33$
+mined templates), and comparable to hand-written \texttt{keyword\_rule\_baseline} ($0.4908$).
+Crucially, stratifying the test split by phrasing shift exposes surface-form fragility
+(Figure~\ref{fig:multimodal-fusion}b): \texttt{tfidf\_word\_logreg} drops from $0.6946$ macro-$F_1$
+($77.5\%$ accuracy) on seen phrasing templates ($n=89$) to $0.1989$ macro-$F_1$ ($30.1\%$ accuracy)
+on unseen templates ($n=113$). Query-excluded historical incident retrieval ($361$ library
+incidents, $114$ test queries) achieves P@1 $= 0.4825$, P@3 $= 0.4971$, R@5 $= 0.4947$, and
+MRR $= 0.5251$ for exact fault kind, rising to P@1 $= 0.7544$ and MRR $= 0.7719$ at the fault
+domain level. Unsupervised clustering (\texttt{agglomerative}: ARI $= 0.3306$, NMI $= 0.6833$,
+silhouette $= 0.4589$; \texttt{minibatch\_kmeans}: ARI $= 0.3212$, NMI $= 0.6809$) is reported
+strictly as exploratory structure discovery (\texttt{clusters\_are\_not\_verified\_labels = true}).
+
+\paragraph{Five-way multimodal fusion and v2 reassessment (\emph{Exploratory Synthetic AIOps}).}
+Table~\ref{tab:aiops-fusion} and Figure~\ref{fig:multimodal-fusion}a compare all five isolated
+modality configurations on identical Corpus~v2 splits (\texttt{calibrated\_score\_mean} at a $5\%$
+validation FPR budget). Modality complementarity is structural: \texttt{metrics\_traces} achieves
+$1.0000$ precision and $0.00$ false alerts per $100$ non-incident runs, yet has $0.0000$ recall on
+silent data-quality corruption; conversely, \texttt{data\_only} achieves $1.0000$ recall on silent
+data-quality and transform faults, yet catches only $0.0952$ of infrastructure/operational faults.
+Combining all channels in \texttt{hybrid} lifts recall to $1.0000$ across all four domains
+(AUPRC $= 0.9918$; $1.0000$ under \texttt{logistic\_stacking}; $F_1 = 0.8932$ under
+\texttt{rule\_or}) and retains $1.0000$ recall on the $30$ missing-modality test episodes (where
+\texttt{logs\_only} coverage drops to $0.9109$). However, every configuration using
+\texttt{logs\_text} suffers unseen-template threshold drift: validation false alerts ($6.25/100$)
+jump to $54.69$--$56.25/100$ on the held-out test split, proving that text-channel thresholds
+calibrated on validation templates do not hold automatically under phrasing shift. On the v2
+reassessment, strictly pre-onset prediction achieves AUPRC $= 0.7249$ with $0.3333$ recall on
+\texttt{progressive\_degradation} versus $0.1364$ on sudden faults at $9.38\%$ FPR; slow-run
+duration robust-Z achieves $1.0000$ delay recall at $0.0000$ FPR ($21.52$\,s threshold); and
+root-cause ranking achieves $0.7754$ coverage ($107/138$) at $0.9346$ top-1 precision over
+diagnosed incidents ($0.2667$ abstention on \texttt{ambiguous\_cause}/\texttt{unknown\_cause}),
+with deterministic replay verified.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/multimodal_fusion.pdf}
+\caption{Exploratory synthetic AIOps evaluations on Corpus~v2 ($n=960$, zero leakage findings;
+\emph{Exploratory Synthetic AIOps} tier). (a) Five isolated modality configurations showing
+structural complementarity between silent data-quality checks and telemetry alongside
+unseen-template false-alert drift. (b) Classical local log NLP models (zero LLMs) and performance
+drop from seen ($n=89$) to unseen ($n=113$) phrasing templates.}
+\label{fig:multimodal-fusion}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Five isolated modality configurations on identical Corpus~v2 held-out test splits
+($n=202$, \texttt{calibrated\_score\_mean} at $5\%$ validation FPR budget; \emph{Exploratory
+Synthetic AIOps}, not real production telemetry). FAB/100 is false alerts per $100$ non-incident
+test runs.}
+\label{tab:aiops-fusion}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+Configuration & Rec. & Prec. & $F_1$ & AUPRC & FAB/100 & Cov. & Lat.\ (s) & Fit (ms) & Silent DQ & Infra/Ops & Complex \\
+\midrule
+\texttt{data\_only} & 0.4275 & 0.9219 & 0.5842 & 0.8476 & 7.81 & 1.0000 & 11.21 & 0.2 & 1.0000 & 0.0952 & 0.1458 \\
+\texttt{logs\_only} & 0.8043 & 0.7603 & 0.7817 & 0.9139 & 54.69 & 0.9109 & 8.36 & 103.0 & 0.5278 & 0.9048 & 0.8958 \\
+\texttt{metrics\_traces} & 0.7246 & 1.0000 & 0.8403 & 0.9128 & 0.00 & 1.0000 & 7.95 & 0.2 & 0.0000 & 0.9524 & 1.0000 \\
+\texttt{all\_telemetry} & 0.8768 & 0.7756 & 0.8231 & 0.9316 & 54.69 & 1.0000 & 8.27 & 101.1 & 0.5278 & 1.0000 & 1.0000 \\
+\texttt{hybrid} & 1.0000 & 0.7931 & 0.8846 & 0.9918 & 56.25 & 1.0000 & 8.87 & 103.0 & 1.0000 & 1.0000 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \section{Discussion}
 \label{sec:discussion}
 
@@ -1688,62 +1826,106 @@ the four-thread run) and those of LUNAR less so, while the autoencoder was invar
 the $10^{-3}$ level without changing its ranking. The medians over the pool agreed between the archived and
 the repeated run, but a single neural result should be read as one realization under the recorded setting.
 
+\paragraph{Practitioner decision guide.}
+Table~\ref{tab:practitioner-guide} consolidates the empirical findings across both planes into an
+actionable selection guide for ETL engineering teams. Rather than choosing one universal algorithm
+from an aggregate ranking, teams should pair deterministic schema/contract checks with targeted
+statistical or classical detectors, monitor alert volume under shift, and combine data-quality
+checks with runtime metrics and traces so neither silent corruption nor infrastructure outages go
+unobserved.
+
+\begin{table*}[t]
+\caption{Practitioner decision guide mapping ETL defect and operational fault regimes to
+recommended controls and deployment caveats, grounded in the benchmark and exploratory platform
+evidence.}
+\label{tab:practitioner-guide}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.21\textwidth}p{0.24\textwidth}p{0.23\textwidth}p{0.24\textwidth}}
+\toprule
+Defect / Fault Regime & Recommended Primary Control & Secondary / Escalation Control & Key Operating-Point \& Drift Caveat \\
+\midrule
+Missing values, schema drift, constraint violations & Declarative contracts (Great Expectations, dbt tests, FK constraints) & Six per-run data observability metrics exported to Prometheus & Rules cover only anticipated invariants; maintain contracts alongside schema changes \\
+Exact or key duplicates & Deterministic deduplication stage / unique key index & Relational integrity checks in warehouse load & Statistical and ML detectors recall $\le 0.39$ of duplicates on row features alone \\
+Single-column univariate outliers & IQR or Z-score (fast, auditable, sub-second) & Column-wise classical models (ECOD, COPOD, HBOS) & Wide tables inflate family-wise false alarms ($>20\%$ clean rows for IQR) \\
+Multivariate relational outliers & Isolation Forest, ECOD/COPOD baseline, or DIF/VAE if budget allows & Fit-capped neural models only when joint violations dominate & Unsupervised thresholds fail under prevalence shift; monitor realized alert rate \\
+Temporal distribution shift & Dedicated windowed drift monitor (KS/PSI) on validation quantiles & LUNAR only if missed drift outweighs high clean-row FPR ($41\%$) & Label-free rolling thresholds fail when true prevalence changes sharply \\
+Infrastructure, latency \& silent DQ operations & Hybrid data-quality + metrics/traces alerts (OpenTelemetry + Alloy) & Local TF-IDF incident retrieval ($0.7719$ domain MRR) for triage & Calibrating text-log thresholds on fixed templates drifts under unseen log phrasing \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \paragraph{Limits of the verification.}
-Complete line and branch coverage does not establish that the scientific assertions detect
-every defect, and mutation testing cannot show whether the injected defects and the tests cover
-every way an experiment can go wrong. The checks were run on one machine by the person who wrote the
-code, and the timings do not transfer to another. The exception is the final release verification, which ran on hosted Linux runners in a hash-locked dependency environment that the evidence records, and part of whose analysis was carried out with a language model. The details, the history of the replays and the
-gaps of the real-data check are in Appendix~\ref{app:outcomes}; they leave some implementation
-errors capable of changing a published result without being caught by the current gates.
+Complete line and branch coverage does not establish that the scientific assertions detect every
+defect, and mutation testing cannot show whether the injected defects and tests cover every way an
+experiment can go wrong. Passing software gates (\emph{certified} local or CI verdicts) constitute
+bounded software-engineering evidence, never proof of scientific validity, external generalization,
+or independent third-party attestation. Likewise, the $11$-step Docker observability run and the
+$960$-episode Corpus~v2 NLP and multimodal fusion evaluations demonstrate engineering wiring and
+exploratory synthetic trade-offs, not real-world production AIOps effectiveness.
+
+\subsection{Data Governance, Ethics, and Academic Declarations}
+\label{sec:declarations}
+\paragraph{Code and data availability.}
+All benchmark code, platform Docker definitions, synthetic generators, verification scripts,
+archived result CSV/JSON summaries, and publication build scripts are publicly available in the
+project repository (\url{https://github.com/theobigand/etl-anomaly-benchmark}). Raw third-party
+datasets are never redistributed in Git; reproducible download instructions, pinned SHA-256
+manifests, and environment locks live in \texttt{data/README.md} and
+\texttt{verification/environment/}.
+
+\paragraph{Dataset governance, licensing, and redistribution limits.}
+The three worked examples and $152$-table pool originate from Kaggle (Credit Card Fraud, Water
+Quality), UCI Machine Learning Repository, and ADBench, while Dataset Registry~v2 catalogs $235$
+publicly acquired provenance groups with per-source license and rights records
+(\texttt{research/dataset\_registry.py}). Because third-party terms (including Kaggle dataset
+redistribution restrictions and mixed CC-BY/ODbL/custom academic licenses) prohibit indiscriminate
+mirroring, raw tables stay untracked locally and are verified by SHA-256 digest before use.
+
+\paragraph{Anonymization limits in banking data.}
+The Credit Card Fraud dataset releases $28$ PCA-transformed components (\texttt{V1}--\texttt{V28})
+alongside \texttt{Time} and \texttt{Amount} to protect cardholder confidentiality. While this
+prevents direct display of raw customer attributes, PCA projection does not constitute formal
+differential privacy, prevents linking transactions per cardholder (forcing global-stream windows
+in the LSTM pilot), and prevents domain-specific semantic rules on individual attributes.
+
+\paragraph{Funding, competing interests, and research integrity.}
+This work was conducted as an unfunded master's thesis at ESILV (Léonard de Vinci Pôle
+Universitaire); no external grant or commercial sponsorship supported the study. The author
+declares no competing financial or non-financial interests. All registered hypotheses, failed
+hypotheses, negative results (such as Water Quality chance performance, Bank Marketing threshold
+failure, and Corpus~v2 unseen-template false-alert drift), and open blockers (\#153, \#154, \#84)
+are preserved without selective reporting. Automated software tools and language-model assistance
+used during engineering and documentation were subject to deterministic test/mutation verification
+and sole human academic accountability; no automated tool is credited as an author.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-I built an ETL pipeline in which three rule-based detectors, eight classical
-machine-learning detectors and six neural ones share one interface and are scored on
-the same held-out path, over five seeds, with the operating point read
-from the data. A controlled dataset labels six anomaly types separately,
-and a severity sweep shows where the per-type ranking changes as the
-injections are scaled. On aggregate metrics the detector families stay
-close on the example and synthetic datasets, and on $100$ labelled problems of a pool of
-$152$ open tables the historical rankings require train-only revalidation
-(Section~\ref{sec:labelled}). The per-type view is where they diverge:
-declarative rules own missing values, statistical rules own single-column
-outliers, tree-, boundary- and reconstruction-based models (Isolation Forest, the
-One-Class SVM, DIF, the VAE) catch implausible combinations, and duplicates and temporal drift need
-dedicated stages, LUNAR being the one learned model that helps on drift, at the price
-of many false alarms. Across the three example datasets, unsupervised detection
-pays off only on Cardio, where the anomalies are genuinely rare and
-outlying. The choice of contamination, the precision-recall trade-off it
-selects, and the pipeline cost further constrain which detector fits a
-real flow.
+This thesis bridges two disconnected practices in data engineering: systematic anomaly-detector
+benchmarking and operational ETL observability. On the frozen scientific plane, seventeen
+detectors behind one interface show that aggregate scores hide sharp per-defect specialization:
+declarative rules own missing values and schema checks, deduplication owns duplicates, statistical
+rules own single-column outliers, classical and neural models add multivariate coverage at
+distinct computational budgets, and thresholds calibrated on past data break under prevalence
+shift. Dataset Registry~v2 prepares the next confirmatory phase across $235$ acquired provenance
+groups ($231$ clusters, $47$ batch-executable, $0$ executed under an active freeze) while exposing
+$57$ historically outcome-exposed clusters and a binding pilot-versus-holdout capacity trade-off
+awaiting independent statistical review (\#153) and owner decisions (\#154, D-01--D-17).
 
-On real tables the pattern is less clean than on the generator. With the six
-types injected into $42$ tables, Great Expectations and the deduplication rule
-still own their types, but the multivariate gap shrinks and the $z$-score
-collapses for a reason that has to do with its training data, not its design.
-On the $100$ labelled problems, the descriptive results are conditional on
-historical pre-split preparation; they do not establish a validated train-only
-ranking or equivalence among the seventeen detectors. Two further schemas keep the profile (rank correlation
-$0.93$) but change how visible multivariate outliers and drift are, and an LSTM
-autoencoder trained to convergence does not catch temporal drift better than
-the row-level detectors. The chronological pilot and the study of decisions under temporal shift, on
-Credit Card and Bank Marketing, point the same way: score rankings survive a
-split by time better than a threshold fixed on the past. On Bank Marketing, where
-the prevalence goes from $5.8\%$ to $39.3\%$, matching the control to it cuts
-the apparent gain of the chronological split from $0.26$ to $0.06$ of AP,
-and a label-free rolling threshold that keeps the training prevalence cannot
-follow it; only one of the four hypotheses of that study holds.
-
-The verification of the code that produces these numbers is part of the contribution. A risk-tiered mutation
-campaign over $100$ modules now has every module that contains mutants at or above its own threshold on Linux, with every exclusion recorded, bound to its
-source and revalidated; it also showed that such a score depends on the host, so that the evidence has to say where it
-was produced. The release script certified one revision of that evidence, attested only as a continuous-integration run; this does not establish that the scientific findings are correct.
-
-The next steps are a check of the injected faults against faults observed in
-real pipelines, and a decision-level study on more datasets with genuine time,
-such as the Kyoto-2006+ traffic, whose data rights I have not verified. The limits of the present
-evidence are stated in Section~\ref{sec:discussion}.
+On the isolated industrial platform plane, an $11$-step containerized observability workflow with
+live Grafana renders and $11$ runbooks demonstrates end-to-end log, trace, metric, MLflow, and
+data-quality correlation on synthetic fixtures. Exploratory Corpus~v2 evaluations ($960$ synthetic
+episodes, zero LLMs) show that classical local TF-IDF classifiers generalize poorly to unseen log
+templates ($0.6946 \to 0.1989$ macro-$F_1$) while five-way multimodal fusion confirms structural
+complementarity between silent data-quality checks and runtime telemetry alongside a clear
+unseen-template false-alert burden. Finally, formalized experiment versus code-change DoR/DoD,
+$23/23$ caught scientific faults, and risk-tiered L1--L4 mutation governance ($88/88$ supplementary
+focused records current) make the entire benchmark-to-publication chain auditable without
+conflating software verification with scientific truth. The next authorized scientific step is
+independent methodological review (\#153) and owner selection of one coupled pilot bundle before
+lifting the freeze.
 
 
 \appendices
@@ -1814,13 +1996,36 @@ and never that it was independently attested: the author wrote the code and
 launched every run.
 
 I treat a failed or missing check as a limitation of the evidence, not as
-a successful experiment. Complete line and branch coverage and a mutation
+a successful experiment. Table~\ref{tab:dor-dod-lifecycle} summarizes the
+end-to-end Definition of Ready (DoR) to Definition of Done (DoD) lifecycle
+separating scientific experiments from code changes (\#109--\#112).
+Complete line and branch coverage and a mutation
 score of at least $95\%$ over the pipeline and the scripts are the targets, and the
 measured values, with what they leave out, are reported in
 Appendix~\ref{app:outcomes}. The
 chronological split and the window-based drift monitor have a separate
 protocol: their alert and delay measures are not pooled with the row-level
 metrics from the stratified benchmark.
+
+\begin{table*}[t]
+\caption{Research governance lifecycle from Definition of Ready (DoR) to scientific reporting (\#109--\#112; authoritative policy in \texttt{docs/thesis-remediation/GOVERNANCE\_DOR\_DOD.md}). Software verification is a necessary reproducibility floor and never establishes statistical validity or independent attestation.}
+\label{tab:dor-dod-lifecycle}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.1cm}p{4.9cm}p{4.9cm}p{4.9cm}@{}}
+\toprule
+Lifecycle stage & Experiment track & Code-change track & Required artifact / residual limit \\
+\midrule
+1.\ DoR & Preregister RQ, hypotheses, dataset licences, partitions, seeds, metrics, abstention rules, compute budget. & Reproduce defect or write failing contract test (RED) and classify affected module tier (L1--L4). & Protocol record or failing test; cannot restamp past runs retroactively. \\
+2.\ Execution & Run frozen pipeline against verified dataset digests without post-hoc threshold tuning. & Minimal root-cause fix preserving scientific fingerprint unless replay is authorized. & Versioned outputs or diff; scientific freeze blocks unauthorized replays. \\
+3.\ Test gates & Routine contracts, leakage checks, REAL SHA-256 checksums, controlled replay. & Impact-scoped FAST, DEEP (L1--L4 mutation), FAULTS (23 defects), types, tools, slides. & Machine-readable evidence records; does not test untested datasets. \\
+4.\ Evidence & Compute raw metrics, intervals, failure/skip counts, environment lock, and source hash. & Verify raw counts, focused \path{source_sha256} match, and clean working tree. & Self-authored unless externally attested; single-host timings vary. \\
+5.\ DoD & All registered checks pass or exceptions recorded; negative outcomes retained in full. & Original test passes (GREEN), zero stale mutation records, no skipped blockers. & Release verdict (\texttt{CERTIFIED}, \texttt{INCOMPLETE}, \texttt{REJECTED}) binds one revision only. \\
+6.\ Reporting & Link every manuscript/slide claim to exact run, table, figure, and evidence tier. & Update paper, slides, manifest hashes, and canonical checklists in one unit. & \path{verification.claims} and Appendix~\ref{app:claims-matrix}; editorial prose only. \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \paragraph{Risk-tiered policy and its final measurement.}
 A verification revision assigns minimum mutation scores of $80\%$
@@ -1954,6 +2159,18 @@ L4 & 78 & $98\%$ & $29{,}294 / 29{,}688$ & $98.67\%$ & $99.00\%$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Current supplementary focused mutation records (2026-11-29).}
+Every newly added or modified module outside the historical controller campaign is tracked in
+\texttt{verification/mutation\_risk\_policy.json} and measured via focused \texttt{mutmut} runs on
+the live source hash (\texttt{tests/test\_l4\_campaign\_record.py}). As of 2026-11-29, all $88$ of
+$88$ supplementary focused records match their live \texttt{source\_sha256} ($0$ stale), with
+every module meeting or exceeding its assigned tier threshold (including the new L2 modules
+\texttt{operational\_corpus.py} $96.3\%$, \texttt{operational\_nlp.py} $91.4\%$,
+\texttt{multimodal\_fusion.py} $92.4\%$, and \texttt{publication\_facts.py} $97.0\%$, with any
+timeout conservatively counted as survived). These focused runs provide current local development
+evidence and are reported strictly apart from the Linux controller campaign in
+Table~\ref{tab:closure}.
 
 \paragraph{What the process contributes.}
 First, thresholds follow consequence, module by module. The earlier criterion was one global score ($97.6\%$ over the pipeline and the scripts) that left the verification tools out altogether.
@@ -2814,6 +3031,33 @@ scores flags almost none of the frauds in the later period (recall at most
 $0.02$). The result is therefore an indication from a small, budget-limited
 experiment on one dataset, not a ranking.
 
+\section{Claim-to-Evidence Provenance Matrix}
+\label{app:claims-matrix}
+Table~\ref{tab:claims-matrix} maps the primary scientific, readiness, platform, and governance
+claims of this thesis to their evidence tier, authoritative archive, and automated verification
+guard.
+
+\begin{table*}[t]
+\caption{Claim-to-evidence provenance matrix (T415). Every quantitative claim in the manuscript
+and presentation traces to a committed archive and automated verification check.}
+\label{tab:claims-matrix}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{0.23\textwidth}p{0.15\textwidth}p{0.29\textwidth}p{0.25\textwidth}}
+\toprule
+Thesis Claim Area & Evidence Tier & Authoritative Artifact & Verification Guard \\
+\midrule
+17-detector worked \& pool tables (RQ1--RQ4) & Historical Benchmark & \path{verification/evidence/} (\texttt{benchmark\_*}, \texttt{full\_registry/}) & \path{test_publication_tables.py}, \path{test_paper_tables.py} \\
+Per-type competence \& severity (RQ2) & Historical Benchmark & \path{verification/evidence/} (\texttt{severity.csv}, \texttt{typed\_injection/}) & \path{test_paper_generated_sections.py} \\
+Dataset Registry~v2 funnel ($235/47/0$, $57$ exposed) & Frozen Readiness & \path{utilization_ledger.json}, \path{exposure_inventory.json} & \path{test_utilization_ledger.py}, \path{test_publication_facts.py} \\
+Coupled pilot capacity ($119$ vs.\ $95$ holdout) & Frozen Readiness & \path{pilot_panel_alternatives.json}, \path{OWNER_DECISIONS.md} & \path{test_pilot_panel_design.py} \\
+11-step Docker observability \& 11 runbooks & Live Synthetic Stack & \path{observability-e2e-2026-11-29/} \path{e2e_report.json} & \path{platform/e2e_check.py}, \path{test_platform_compose.py} \\
+Corpus~v2 NLP \& 5-way multimodal fusion & Exploratory Synthetic AIOps & \path{nlp_evaluation.json}, \path{fusion_evaluation.json} & \path{test_operational_nlp.py}, \path{test_multimodal_fusion.py} \\
+Verification layers, 23 faults \& L1--L4 mutation & Software Governance & \path{verification/claims.json}, \path{final-measurement.json}, 88 focused records & \path{test_manuscript_claims.py}, \path{test_l4_campaign_record.py} \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
