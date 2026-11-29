@@ -48,15 +48,18 @@ nanoseconds; the grouping turns the failures into one incident record (basis: {c
 {kpi:aiops.root_cause_precision} over diagnosed records with coverage {kpi:aiops.root_cause_coverage}; the slow-run kind is
 not detected by the failure rule.
 
+## Expanded exploratory AIOps and live observability evidence
+
+- Live observability scenario (#167): {kpi:telemetry.e2e_steps_verified} steps verified against real Docker services (Airflow, DuckDB, dbt, Spark, PostgreSQL, Great Expectations, MLflow, OpenTelemetry, Alloy, Loki, Tempo, Prometheus, Grafana) on synthetic fixtures, with live authenticated Grafana dashboard renders archived.
+- Operational NLP (#172) on the expanded synthetic Corpus v2 (local TF-IDF only, no LLMs): train-fitted TF-IDF word logistic classifier achieves {kpi:aiops.v2_nlp_macro_f1} held-out test macro-F1 (degrading sharply on unseen phrasing templates and silent data faults); query-excluded historical incident retrieval reaches {kpi:aiops.v2_retrieval_mrr} MRR.
+- Multimodal fusion (#180) across five configurations on identical Corpus v2 splits: hybrid calibrated score fusion reaches {kpi:aiops.v2_hybrid_recall} recall at {kpi:aiops.v2_hybrid_false_alert_rate} false-alert burden, illustrating complementarity between data-quality checks (catching silent data faults) and telemetry (catching infrastructure faults) alongside unseen-template threshold drift.
+
 ## What this does not show
 
 * No detector performance on real ETL data: the benchmark is frozen, and its owner decisions and independent review are
   outstanding.
-* The AIOps rules were written from the synthetic generator's fault semantics: the figures above are a consistency check on
-  {case:run.incidents_injected} injected incidents, not evidence of diagnostic skill and not a statement about real
-  operations.
-* Failure prediction is {case:feasibility.failure_prediction.verdict}, deep models are
+* The historical v1 AIOps figures above come from {case:run.incidents_injected} synthetic incidents (`incident_catalog.py`) and are not evidence of diagnostic skill; the expanded v2 NLP and multimodal fusion evaluations come from the synthetic multimodal corpus (`operational_corpus.py`). Neither is evidence of real-world production operations or scientific benchmark validity.
+* Failure prediction on the v1 collection is {case:feasibility.failure_prediction.verdict}, deep models are
   {case:feasibility.deep_models.verdict}, and the data-only against telemetry comparison is
-  {case:feasibility.modality_comparison.verdict}, all on this collection.
-* The 11-step demonstration of the observability stack is only partly enumerated by its issue; eight named elements are
-  demonstrated.
+  {case:feasibility.modality_comparison.verdict}. On v2, pre-onset failure prediction remains modest on progressive degradation and near-chance on sudden faults.
+* Spark native JMX metrics sinks and a standalone PostgreSQL exporter remain outside the local observability stack.

@@ -1,0 +1,30 @@
+{
+  "base_head": "16e9b21",
+  "command": "python -m mutmut run on research/operational_nlp.py with research/tests/test_operational_nlp.py on case-sensitive scratch volume (forkserver)",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #172); not the controller campaign, not attested",
+  "modules": {
+    "research/operational_nlp.py": {
+      "eligible": 1018,
+      "killed": 941,
+      "level": "L2",
+      "raw_score": 92.4,
+      "source_sha256": "45e8033bd9a7a387cd3746d9ddb4598536b05a4d6b214dac5e2cf895d25b3918",
+      "status": "PASS_RAW",
+      "survived": 77,
+      "threshold": 90
+    }
+  },
+  "note": "74 survived and 1 timeout (counted conservatively under survived); none marked equivalent.",
+  "survivors": {
+    "research/operational_nlp.py": [
+      "77 survived; no timeout; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}

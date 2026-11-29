@@ -118,3 +118,97 @@ def event_split(events: Sequence[Mapping[str, Any]], fraction: float, seed: int)
         ]
 
     return {"scheme": "random_events", "train": runs(True), "test": runs(False), "dropped": []}
+
+
+TASK_FEATURE_ALLOWLISTS: dict[str, tuple[str, ...]] = {
+    "data_only": ("data_quality",),
+    "logs_only": ("logs_structured", "logs_text"),
+    "metrics_traces": ("metrics", "traces"),
+    "all_telemetry": ("logs_structured", "logs_text", "metrics", "traces"),
+    "hybrid": ("data_quality", "logs_structured", "logs_text", "metrics", "traces"),
+    "pre_incident_prediction": ("pre_onset",),
+}
+FORBIDDEN_FEATURE_KEYS = frozenset(
+    {"fault_kind", "fault_domain", "is_incident", "episode_category", "ground_truth"}
+)
+
+
+def audit_corpus_and_features(
+    corpus_dir: Any,
+    feature_rows: Sequence[Mapping[str, Any]],
+    *,
+    preprocessing_fit_splits: set[str] | None = None,
+) -> list[str]:
+    """Audit all 8 named leakage classes (#177): ground_truth, run_name, path, duplicate,
+    window, related_source, repeated_realization, and preprocessing."""
+    import operational_corpus as oc
+
+    findings: list[str] = []
+    # 1. ground_truth
+    for row in feature_rows:
+        leaked_keys = FORBIDDEN_FEATURE_KEYS & set(row)
+        if leaked_keys:
+            findings.append(f"ground_truth: forbidden keys {sorted(leaked_keys)}")
+            break
+
+    # 2. run_name
+    for row in feature_rows:
+        for rid in row.get("run_ids", ()):
+            low = str(rid).lower()
+            if any(w in low for w in oc.FORBIDDEN_TELEMETRY_WORDS):
+                findings.append(f"run_name: fault label leaked in run_id {rid!r}")
+                break
+
+    # 3. path
+    for row in feature_rows:
+        src = str(row.get("source_path", ""))
+        low_src = src.lower()
+        if any(w in low_src for w in oc.FORBIDDEN_TELEMETRY_WORDS) or any(
+            seg in src.split("/") for seg in ("train", "val", "test")
+        ):
+            findings.append(f"path: split or label encoded in path {src!r}")
+            break
+
+    # 4. duplicate payload across splits
+    digests_by_split: dict[str, set[str]] = {}
+    for row in feature_rows:
+        digests_by_split.setdefault(str(row["split"]), set()).add(str(row["payload_digest"]))
+    splits = sorted(digests_by_split)
+    for i, a in enumerate(splits):
+        for b in splits[i + 1 :]:
+            if digests_by_split[a] & digests_by_split[b]:
+                findings.append(f"duplicate: identical payload_digest across {a} and {b}")
+
+    # 5. window (post-decision availability)
+    for row in feature_rows:
+        if row["available_at_ns"] > row["decision_ns"]:
+            findings.append(f"window: episode {row['episode_id']} uses post-decision data")
+            break
+
+    # 6. related_source (shared incident_group across splits)
+    groups_by_split: dict[str, set[str]] = {}
+    for row in feature_rows:
+        groups_by_split.setdefault(str(row["split"]), set()).add(str(row["incident_group"]))
+    for i, a in enumerate(splits):
+        for b in splits[i + 1 :]:
+            if groups_by_split[a] & groups_by_split[b]:
+                findings.append(f"related_source: incident_group shared across {a} and {b}")
+
+    # 7. repeated_realization (unseen test template appearing in train)
+    train_templates = {str(r["template_group"]) for r in feature_rows if r["split"] == "train"}
+    for row in feature_rows:
+        if (
+            row["split"] == "test"
+            and row.get("unseen_template")
+            and str(row["template_group"]) in train_templates
+        ):
+            findings.append("repeated_realization: unseen test template_group found in train")
+            break
+
+    # 8. preprocessing fit split contamination
+    if preprocessing_fit_splits and (set(preprocessing_fit_splits) - {"train"}):
+        findings.append(
+            f"preprocessing: fitted on non-train splits {sorted(preprocessing_fit_splits)}"
+        )
+
+    return findings

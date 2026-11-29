@@ -91,3 +91,113 @@ def leak_check(extract: Extractor, events: Sequence[Event], decision_ns: int) ->
         if row["available_at_ns"] > decision_ns:
             findings.append(f"{row['run_key']}: available after the decision")
     return findings
+
+
+def extract_multimodal_features(
+    corpus_dir: Any, cutoff_by_episode: Mapping[str, int] | None = None
+) -> list[dict[str, Any]]:
+    """Extract point-in-time log, metric, trace, data-quality, and context features per episode."""
+    import hashlib
+    import json
+    from pathlib import Path
+
+    import operational_corpus as oc
+
+    view = oc.detector_view(Path(corpus_dir))
+    by_ep: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for mod in ("logs", "spans", "metrics", "data_quality"):
+        for rec in view[mod]:
+            by_ep.setdefault(rec["episode_id"], {}).setdefault(mod, []).append(rec)
+
+    rows: list[dict[str, Any]] = []
+    for ctx in view["context"]:
+        ep_id = ctx["episode_id"]
+        cutoff = (
+            cutoff_by_episode[ep_id]
+            if cutoff_by_episode and ep_id in cutoff_by_episode
+            else ctx["decision_ns"]
+        )
+        ep_mods = by_ep.get(ep_id, {})
+
+        logs = [r for r in ep_mods.get("logs", []) if r["timestamp"] <= cutoff]
+        spans = [r for r in ep_mods.get("spans", []) if r["timestamp"] <= cutoff]
+        mets = [r for r in ep_mods.get("metrics", []) if r["timestamp"] <= cutoff]
+        dqs = [r for r in ep_mods.get("data_quality", []) if r["timestamp"] <= cutoff]
+        stamps = [ctx["timestamp"]] + [
+            r["timestamp"] for grp in (logs, spans, mets, dqs) for r in grp
+        ]
+        avail_ns = max(stamps)
+
+        m0 = mets[-1] if mets else {}
+        dq0 = dqs[-1] if dqs else {}
+        logs_text = "\n".join(r.get("raw_text", "") for r in logs)
+        logs_struct = {
+            "present": 1.0 if logs else 0.0,
+            "error_events": float(sum(r.get("error_events", 0) for r in logs)),
+            "warning_events": float(sum(r.get("warning_events", 0) for r in logs)),
+            "retries_logged": float(sum(r.get("retries_logged", 0) for r in logs)),
+        }
+        traces_feat = {
+            "present": 1.0 if spans else 0.0,
+            "span_duration_s": float(max((r.get("duration_s", 0.0) for r in spans), default=0.0)),
+            "span_error": float(any(r.get("status_error") for r in spans)),
+            "child_spans": float(sum(r.get("child_spans", 0) for r in spans)),
+        }
+        metrics_feat = {
+            "present": 1.0 if mets else 0.0,
+            "duration_s": float(m0.get("duration_s", 0.0)),
+            "mem_pct": float(m0.get("mem_pct", 0.0)),
+            "cpu_pct": float(m0.get("cpu_pct", 0.0)),
+            "retries": float(m0.get("retries", 0.0)),
+            "rows_processed": float(m0.get("rows_processed", 0.0)),
+            "exporter_drops": float(m0.get("exporter_drops", 0.0)),
+        }
+        pre_onset_feat = {
+            "prev_duration_s": float(m0.get("prev_duration_s", 0.0)),
+            "prev_mem_pct": float(m0.get("prev_mem_pct", 0.0)),
+            "prev_warn_count": float(m0.get("prev_warn_count", 0.0)),
+            "prev_null_fraction": float(dq0.get("prev_null_fraction", 0.0)),
+        }
+        dq_feat = {
+            "present": 1.0 if dqs else 0.0,
+            "null_fraction": float(dq0.get("null_fraction", 0.0)),
+            "duplicate_fraction": float(dq0.get("duplicate_fraction", 0.0)),
+            "schema_drift_columns": float(dq0.get("schema_drift_columns", 0.0)),
+            "constraint_fail_rate": float(dq0.get("constraint_fail_rate", 0.0)),
+            "freshness_lag_s": float(dq0.get("freshness_lag_s", 0.0)),
+            "psi_numeric_shift": float(dq0.get("psi_numeric_shift", 0.0)),
+        }
+        payload = json.dumps(
+            {
+                "ep": ep_id,
+                "logs": logs_text,
+                "metrics": metrics_feat,
+                "traces": traces_feat,
+                "dq": dq_feat,
+            },
+            sort_keys=True,
+        )
+        rows.append(
+            {
+                "episode_id": ep_id,
+                "run_ids": list(ctx["run_ids"]),
+                "topology": ctx["topology"],
+                "stage": ctx["stage"],
+                "split": ctx["split"],
+                "template_group": ctx["template_group"],
+                "incident_group": ctx["incident_group"],
+                "unseen_template": ctx["unseen_template"],
+                "available_modalities": list(ctx["available_modalities"]),
+                "decision_ns": cutoff,
+                "available_at_ns": avail_ns,
+                "source_path": str(Path(corpus_dir) / "telemetry"),
+                "payload_digest": hashlib.sha256(payload.encode()).hexdigest(),
+                "logs_text": logs_text,
+                "logs_structured": logs_struct,
+                "traces": traces_feat,
+                "metrics": metrics_feat,
+                "data_quality": dq_feat,
+                "pre_onset": pre_onset_feat,
+            }
+        )
+    return rows

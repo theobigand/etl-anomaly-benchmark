@@ -10,6 +10,10 @@ counts and measurements already recorded in the evidence.
 | `aiops.incidents` | ratio | injected incidents of the seeded synthetic collection (every fault kind twice) covered by exactly one record (a log error is not an incident; a pure grouping is required) | 12 | 14 | 0.857 |
 | `aiops.root_cause_coverage` | ratio | injected incidents with a diagnosed (not abstained) record; always read with the precision KPI | 12 | 14 | 0.857 |
 | `aiops.root_cause_precision` | ratio | diagnosed incident records whose top-ranked cause is the injected cause (a ranked candidate, not a confirmed cause); abstentions are in the coverage KPI | 12 | 12 | 1.000 |
+| `aiops.v2_hybrid_false_alert_rate` | percent | false alerts per 100 non-incident test runs (percent) for hybrid calibrated score fusion on Corpus v2 | 56.25 | none | 56.25 |
+| `aiops.v2_hybrid_recall` | percent | held-out test recall (percent) of hybrid data+telemetry calibrated score fusion on Corpus v2 | 100 | none | 100 |
+| `aiops.v2_nlp_macro_f1` | percent | held-out test macro-F1 (percent) of train-fitted TF-IDF word logistic classifier on Corpus v2 | 49.38 | none | 49.38 |
+| `aiops.v2_retrieval_mrr` | percent | mean reciprocal rank (percent) of query-excluded historical incident retrieval on Corpus v2 | 54.18 | none | 54.18 |
 | `cost.duckdb_elt_wall_100k_rows` | seconds | median wall time of the DuckDB ELT at 100,000 rows, telemetry off | 0.5691 | none | 0.5691 |
 | `cost.spark_mart_wall_100k_rows` | seconds | median wall time of the Spark mart container at 100,000 rows, telemetry off | 4.974 | none | 4.974 |
 | `coverage.groups_executable` | ratio | acquired groups that an adapter dry run accepts (not executed) | 47 | 235 | 0.200 |
@@ -19,7 +23,8 @@ counts and measurements already recorded in the evidence.
 | `execution.groups_executed` | ratio | acquired groups executed under the utilization protocol | 0 | 235 | 0.000 |
 | `faults.clusters_outcome_exposed` | ratio | provenance clusters with detector outcomes in earlier studies | 57 | 231 | 0.247 |
 | `quality.operational_checks` | not available | no data quality checks recorded over a series of runs | | | |
-| `reproducibility.focused_records_current` | ratio | focused measurement records whose source hash is the hash of the source today | 72 | 77 | 0.935 |
+| `reproducibility.focused_records_current` | ratio | focused measurement records whose source hash is the hash of the source today | 87 | 87 | 1.000 |
+| `telemetry.e2e_steps_verified` | ratio | steps of the 11-step live Docker observability demonstration verified with artifacts | 11 | 11 | 1.000 |
 | `telemetry.wall_overhead_1k_rows` | percent | wall-time overhead of telemetry on against off at 1,000 rows | 8.23 | none | 8.23 |
 
 ## Rules
