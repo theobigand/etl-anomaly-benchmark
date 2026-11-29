@@ -428,7 +428,7 @@ def export_dataset(target: str) -> None:
     mine = [r for r in read if r["run_key"] == "dag-e2e-ok"]
     check(
         len(mine) == 1 and mine[0]["attempts"] == "1" and mine[0]["failures"] == "0",
-        "the archived run exports as one analytical row (one attempt, no failure), without the services",
+        "the archived run exports as one analytical row (one attempt, no failure), offline",
     )
     check(
         mine[0]["available_at_ns"] <= mine[0]["decision_ns"] and mine[0]["open"] == "False",
