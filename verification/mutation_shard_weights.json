@@ -41,6 +41,7 @@
   "research/root_cause.py": 388,
   "research/dashboard.py": 197,
   "research/telemetry_alignment.py": 252,
+  "research/aiops_feasibility.py": 113,
   "research/dbt_runner.py": 282,
   "research/detector_applicability.py": 337,
   "research/elt_duckdb.py": 352,

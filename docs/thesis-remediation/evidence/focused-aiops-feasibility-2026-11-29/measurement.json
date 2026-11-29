@@ -1,0 +1,30 @@
+{
+  "base_head": "6e05db39e03ff85fb3bb74abf268870b42c0304c",
+  "command": "python -m mutmut run \"research.aiops_feasibility.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_aiops_feasibility.py",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issues #179, #180, #183); not the controller campaign, not attested",
+  "modules": {
+    "research/aiops_feasibility.py": {
+      "eligible": 113,
+      "killed": 109,
+      "level": "L2",
+      "raw_score": 96.5,
+      "source_sha256": "ac3a2ff5234f0f8d5213e1cd02fb5671c5cc2e6eb4648e98abea3324f7f471b0",
+      "status": "PASS_RAW",
+      "survived": 4,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed.",
+  "survivors": {
+    "research/aiops_feasibility.py": [
+      "4 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}

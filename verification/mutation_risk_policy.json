@@ -664,6 +664,10 @@
       "level": "L2",
       "reason": "It aligns operational logs, traces and metrics into per-run rows and records duplicates, order, clock skew, delay and missing modalities, so a defect changes an operational dataset, never a scientific result; it reads no benchmark view and no scientific code imports it."
     },
+    "research/aiops_feasibility.py": {
+      "level": "L2",
+      "reason": "It measures whether the synthetic operational collection supports failure prediction, deep models and a modality comparison and returns a verdict, so a defect changes an operational feasibility statement, never a scientific result; it reads no benchmark view and no scientific code imports it."
+    },
     "research/dbt_runner.py": {
       "level": "L2",
       "reason": "It runs the dbt project over the synthetic DuckDB ELT output through a separate dbt executable and writes the provenance record of the platform tooling, so a defect changes which engineering artifacts are written or recorded, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths, and no scientific code imports it (ADR-0005)."
