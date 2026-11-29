@@ -30,13 +30,13 @@
    "threshold": 98
   },
   "research/coverage_matrix.py": {
-   "eligible": 1616,
-   "killed": 1546,
+   "eligible": 1849,
+   "killed": 1760,
    "level": "L3",
-   "raw_score": 95.7,
-   "source_sha256": "16275504b8877c37cc6365254a57e5a6e8ec59ba76fbad772f7e099145b1f880",
+   "raw_score": 95.2,
+   "source_sha256": "fc02e38114f3f46308dbed1e10ece872cabc5fdbe68d28ec5639e8f62a250b2e",
    "status": "PASS_RAW",
-   "survived": 70,
+   "survived": 89,
    "threshold": 95
   },
   "research/coverage_paper.py": {
@@ -81,9 +81,11 @@
   }
  },
  "note": "No survivor was marked equivalent. Several survivors of the L4 modules are equivalent in effect (astype(None) is float64, replace=None equals replace=False, an empty choice with or True, the -1 versus -2 diagonal fill, a sign test at a correlation of exactly zero, np.nan versus None in a missing cell, an excluded diagonal of the swap matrix); they are not removed from the counts. Upper-case path literals were removed from function bodies (path segments are module constants) so a case-insensitive filesystem cannot hide them.",
+ "refreshed_base_head": "2f39f1dd95596ef86dab6ca4d3f1ab36853116cd",
+ "refreshed_date": "2026-11-29",
  "survivors": {
   "research/coverage_matrix.py": [
-   "70 survivors remain (95.7%, threshold 95): fixture-branch and string-literal mutants of build, report and the absent-cell reasons; not individually triaged"
+   "89 unresolved (88 survived, 1 timed out; 95.2%, threshold 95) on 2026-11-29 refresh (case-sensitive /Volumes/etlcs, etl-mutation-venv); timed-out mutant conservatively counted under survived"
   ]
  },
  "working_tree": "uncommitted changes on the base head"
