@@ -37,7 +37,7 @@ def _read_json(root: Path, rel: str) -> dict[str, Any]:
     return json.loads((root / rel).read_text())
 
 
-def load_facts(root: Path | None = None) -> dict[str, Any]:
+def load_facts(root: Path | None = None, *, include_aiops_v1: bool = True) -> dict[str, Any]:
     """Load consolidated authoritative metrics and counts from committed evidence files."""
     base = Path(root) if root is not None else ROOT
     ledger = _read_json(base, PATHS["ledger"])
@@ -61,11 +61,24 @@ def load_facts(root: Path | None = None) -> dict[str, Any]:
     old_root = kpi_catalog.ROOT
     try:
         kpi_catalog.ROOT = base
-        kpis = kpi_catalog.compute()
+        rec_cur, rec_tot = kpi_catalog._records_current()
+        duckdb_s, _ = kpi_catalog._bench("duckdb", 100_000)
+        spark_s, _ = kpi_catalog._bench("spark", 100_000)
+        overhead_pct, _ = kpi_catalog._overhead("1000")
+        aiops_v1: dict[str, Any] | None = None
+        if include_aiops_v1:
+            kpis = kpi_catalog.compute()
+            aiops_v1 = {
+                "incidents_covered": int(kpis["aiops.incidents"]["numerator"]),
+                "incidents_total": int(kpis["aiops.incidents"]["denominator"]),
+                "root_cause_precision": round(
+                    float(kpis["aiops.root_cause_precision"]["value"]), 4
+                ),
+                "root_cause_coverage": round(float(kpis["aiops.root_cause_coverage"]["value"]), 4),
+            }
     finally:
         kpi_catalog.ROOT = old_root
 
-    rec_kpi = kpis["reproducibility.focused_records_current"]
     cal = {
         cfg: fusion["configurations"][cfg]["strategies"]["calibrated_score_mean"]["test"]
         for cfg in ("data_only", "logs_only", "metrics_traces", "all_telemetry", "hybrid")
@@ -108,23 +121,18 @@ def load_facts(root: Path | None = None) -> dict[str, Any]:
             "mutation_survived": int(claims["mutation"]["survived"]),
             "scientific_killed": int(claims["mutation"]["scientific_killed"]),
             "scientific_total": int(claims["mutation"]["scientific_total"]),
-            "focused_records_current": int(rec_kpi["numerator"]),
-            "focused_records_total": int(rec_kpi["denominator"]),
+            "focused_records_current": int(rec_cur),
+            "focused_records_total": int(rec_tot),
         },
         "observability": {
             "e2e_steps_verified": len(e2e["steps"]),
             "alerts_received": int(e2e["alerts_received"]),
             "screenshots": list(e2e["browser_screenshots"]),
-            "duckdb_100k_s": kpis["cost.duckdb_elt_wall_100k_rows"]["value"],
-            "spark_100k_s": kpis["cost.spark_mart_wall_100k_rows"]["value"],
-            "telemetry_overhead_1k_pct": kpis["telemetry.wall_overhead_1k_rows"]["value"],
+            "duckdb_100k_s": duckdb_s,
+            "spark_100k_s": spark_s,
+            "telemetry_overhead_1k_pct": overhead_pct,
         },
-        "aiops_v1": {
-            "incidents_covered": int(kpis["aiops.incidents"]["numerator"]),
-            "incidents_total": int(kpis["aiops.incidents"]["denominator"]),
-            "root_cause_precision": round(float(kpis["aiops.root_cause_precision"]["value"]), 4),
-            "root_cause_coverage": round(float(kpis["aiops.root_cause_coverage"]["value"]), 4),
-        },
+        "aiops_v1": aiops_v1,
         "aiops_v2": {
             "corpus_version": nlp["corpus_version"],
             "episodes_total": sum(nlp["episodes"].values()),

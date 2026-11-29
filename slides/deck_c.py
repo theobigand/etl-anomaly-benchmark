@@ -25,7 +25,7 @@ from deck_lib import (  # noqa: E402
     tbl,
 )
 
-FACTS = publication_facts.load_facts(ROOT)
+FACTS = publication_facts.load_facts(ROOT, include_aiops_v1=False)
 RD = FACTS["readiness"]
 VER = FACTS["verification"]
 V2 = FACTS["aiops_v2"]

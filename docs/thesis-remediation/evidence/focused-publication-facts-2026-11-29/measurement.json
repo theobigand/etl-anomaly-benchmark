@@ -10,11 +10,11 @@
   "kind": "local focused development measurement of one new engineering module (shared publication facts); not the controller campaign, not attested",
   "modules": {
     "research/publication_facts.py": {
-      "eligible": 462,
-      "killed": 448,
+      "eligible": 466,
+      "killed": 452,
       "level": "L2",
       "raw_score": 97.0,
-      "source_sha256": "2b5b8330073e3f1a6947ae4f90cec486280821370ff26bb5afb02e60f21c4848",
+      "source_sha256": "deef5d65bbd8795a209b37045190763f1f2ff99ec71c97458ea41bb7f58fa6a3",
       "status": "PASS_RAW",
       "survived": 14,
       "threshold": 90

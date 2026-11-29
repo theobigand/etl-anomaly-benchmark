@@ -240,3 +240,19 @@ def test_load_facts_and_cli_work_on_real_repository(tmp_path, capsys):
 
     assert pf.main([]) == 0
     assert capsys.readouterr().out == txt
+
+
+def test_load_facts_without_aiops_v1_skips_kpi_compute(tmp_path, monkeypatch):
+    _make_fixture(tmp_path)
+
+    def _boom():
+        raise AssertionError("kpi_catalog.compute must not run when include_aiops_v1=False")
+
+    monkeypatch.setattr(kc, "compute", _boom)
+    facts = pf.load_facts(tmp_path, include_aiops_v1=False)
+    assert facts["aiops_v1"] is None
+    assert facts["observability"]["duckdb_100k_s"] == 0.57
+    assert facts["observability"]["spark_100k_s"] == 4.97
+    assert facts["observability"]["telemetry_overhead_1k_pct"] == 8.23
+    assert facts["verification"]["focused_records_current"] == 1
+    assert facts["verification"]["focused_records_total"] == 1
