@@ -38,6 +38,7 @@
   "research/leakage.py": 249,
   "research/operational_baselines.py": 250,
   "research/incident_correlation.py": 341,
+  "research/root_cause.py": 388,
   "research/dbt_runner.py": 282,
   "research/detector_applicability.py": 337,
   "research/elt_duckdb.py": 352,
