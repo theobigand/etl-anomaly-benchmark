@@ -182,16 +182,24 @@ def detector_view(directory: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
+def verify_catalog(directory: Path) -> list[str]:
+    """Problems with a catalog directory (digest, schema) without returning any label."""
+    base = Path(directory)
+    manifest = json.loads((base / "ground_truth" / "incident_manifest.json").read_text())
+    problems = []
+    digest = hashlib.sha256((base / "telemetry" / "events.jsonl").read_bytes()).hexdigest()
+    if digest != manifest["telemetry_sha256"]:
+        problems.append("the manifest does not describe this telemetry (digest differs)")
+    return problems + [f"invalid manifest: {p}" for p in validate_manifest(manifest)]
+
+
 def evaluation_labels(directory: Path) -> dict[str, Any]:
-    """The manifest, for evaluation only; refused when the telemetry it describes has changed."""
-    manifest = json.loads((Path(directory) / "ground_truth" / "incident_manifest.json").read_text())
-    digest = hashlib.sha256((Path(directory) / "telemetry" / "events.jsonl").read_bytes())
-    if digest.hexdigest() != manifest["telemetry_sha256"]:
-        raise ValueError("the manifest does not describe this telemetry (digest differs)")
-    problems = validate_manifest(manifest)
+    """The manifest, for evaluation only; refused when it does not match its telemetry."""
+    problems = verify_catalog(directory)
     if problems:
-        raise ValueError(f"invalid manifest: {problems}")
-    return manifest
+        raise ValueError("; ".join(problems))
+    path = Path(directory) / "ground_truth" / "incident_manifest.json"
+    return json.loads(path.read_text())
 
 
 def validate_manifest(manifest: dict[str, Any]) -> list[str]:

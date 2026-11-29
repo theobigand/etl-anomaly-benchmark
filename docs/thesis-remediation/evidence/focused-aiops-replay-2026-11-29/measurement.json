@@ -1,0 +1,30 @@
+{
+  "base_head": "fd1fe920b664325a42dda16d081846144195908e",
+  "command": "python -m mutmut run \"research.aiops_replay.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_aiops_replay.py",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #184); not the controller campaign, not attested",
+  "modules": {
+    "research/aiops_replay.py": {
+      "eligible": 193,
+      "killed": 189,
+      "level": "L2",
+      "raw_score": 97.9,
+      "source_sha256": "12e0de97afdf9733c3e601690f28f135c84e177c47ec8ca9464f3adb6ad76533",
+      "status": "PASS_RAW",
+      "survived": 4,
+      "threshold": 90
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed.",
+  "survivors": {
+    "research/aiops_replay.py": [
+      "4 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}
