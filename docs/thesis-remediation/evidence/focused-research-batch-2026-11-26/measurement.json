@@ -245,12 +245,12 @@
   },
   "research/target_framework.py": {
    "eligible": 983,
-   "killed": 939,
+   "killed": 937,
    "level": "L3",
-   "raw_score": 95.5,
-   "source_sha256": "f8b54ffd04f9548c323df5c53eb07cc20e151366fbc5b89a319c493a9bcbd65f",
+   "raw_score": 95.3,
+   "source_sha256": "de0abb1a644a52b3d70d99c99be35444cac855c83e9f48d5aa158cf0784c0af6",
    "status": "PASS_RAW",
-   "survived": 44,
+   "survived": 46,
    "threshold": 95
   },
   "research/uci_wave2.py": {
@@ -285,6 +285,8 @@
   }
  },
  "note": "No survivor was marked equivalent. Timed-out mutants are counted as unresolved (listed under survived). While the tests were hardened, several survivor classes were found to be equivalent in effect (zip(strict=...) between lists of equal length, print(flush=...), rng.choice(replace=None) which numpy reads as False, float('NAN') against float('nan'), None against np.nan in a float column, an argument equal to the default of the called function, a comparison whose boundary is unreachable in floating point); they are not removed from the counts, and where a construct produced several of them it was rewritten (index loops, a shared sampling helper, defaults dropped) so that fewer remain. The argument parsers of eight modules were moved into build_parser() functions, without a change of behaviour, so that their defaults are tested. The survivors of the final runs were not individually triaged.",
+ "refreshed_base_head": "2f39f1dd95596ef86dab6ca4d3f1ab36853116cd",
+ "refreshed_date": "2026-11-29",
  "survivors": {
   "research/acquisition.py": [
    "23 unresolved (22 survived, 1 timed out); not individually triaged"
@@ -350,7 +352,7 @@
    "4 unresolved (4 survived, 0 timed out); not individually triaged"
   ],
   "research/target_framework.py": [
-   "44 unresolved (33 survived, 11 timed out); not individually triaged"
+   "46 unresolved (36 survived, 10 timed out; 95.3%, threshold 95) on 2026-11-29 refresh (case-sensitive /Volumes/etlcs, etl-mutation-venv); timed-out mutants conservatively counted under survived"
   ],
   "research/uci_wave2.py": [
    "1 unresolved (1 survived, 0 timed out); not individually triaged"

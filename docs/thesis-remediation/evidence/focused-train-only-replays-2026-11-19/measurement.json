@@ -11,33 +11,34 @@
   "modules": {
     "research/chrono_train_only.py": {
       "eligible": 556,
-      "killed": 535,
+      "killed": 536,
       "level": "L3",
-      "raw_score": 96.2,
-      "source_sha256": "5141b998ac66685697728cdc5851046d6ddfae93898094f731dc5576bd15c6e6",
+      "raw_score": 96.4,
+      "source_sha256": "25e9cfbb0d1c677d5172df911a1ee3db685bb094a66d30d7ae087b1c3eebd8c0",
       "status": "PASS_RAW",
-      "survived": 21,
+      "survived": 20,
       "threshold": 95
     },
     "research/typed_train_only.py": {
       "eligible": 654,
-      "killed": 643,
+      "killed": 642,
       "level": "L3",
-      "raw_score": 98.3,
-      "source_sha256": "a0b59ae54d6f11d5462e42638bffaef405836e1ca6017addca4cd60012b42452",
+      "raw_score": 98.2,
+      "source_sha256": "1b7c0bae6070c0303b1c06af5c2ee16cc9c019063676d19225e15de36b42d28a",
       "status": "PASS_RAW",
-      "survived": 11,
+      "survived": 12,
       "threshold": 95
     }
   },
   "note": "No survivor was marked equivalent. paper_tables.py (already in the L4 record, level L3) gained generators and was re-measured locally: 753 of 795 mutants killed (38 survived, 3 suspicious and 1 timeout under machine load), 94.7%, with 25 of the survivors being upper-case path or key literals that a case-insensitive macOS filesystem cannot tell apart; paper_appendix.py: 216 of 224 (96.4%). These two are not part of this record and their authoritative figures are those of the next controller campaign on Linux, where the case-sensitive mutants are killed; if that campaign reports paper_tables.py below 95%, the cause is these new generators.",
+  "refreshed_base_head": "2f39f1dd95596ef86dab6ca4d3f1ab36853116cd",
+  "refreshed_date": "2026-11-29",
   "survivors": {
     "research/chrono_train_only.py": [
-      "astype(None) mutants that keep numpy's default dtype (equivalent), upper-case path or key literals that a case-insensitive filesystem cannot tell apart, DataFrame column-name case in the date builder, 'continue' to 'break' in compare, kind='STABLE'"
+      "20 unresolved (20 survived, 0 timed out) on 2026-11-29 refresh (case-sensitive /Volumes/etlcs, etl-mutation-venv); not individually triaged"
     ],
     "research/typed_train_only.py": [
-      "compare: 2,000-draw bootstrap constants, seed and percentile mutants that the recorded interval test does not separate at its tolerance; share threshold '>' to '>=' (a difference of exactly 0.1 cannot be built in floating point)",
-      "run_one/run_adbench groupby sort mutants and main '--methods' default case"
+      "12 unresolved (11 survived, 1 timed out) on 2026-11-29 refresh (case-sensitive /Volumes/etlcs, etl-mutation-venv); timed-out mutant conservatively counted under survived"
     ]
   },
   "working_tree": "uncommitted changes on the base head"
