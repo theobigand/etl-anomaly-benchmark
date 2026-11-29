@@ -261,9 +261,24 @@ def evaluate_corpus(corpus_dir: Path) -> dict[str, Any]:
 
     # 4-6. TF-IDF linear models (word 1-2 LogReg, word 1-2 LinearSVC, char_wb 3-5 LogReg)
     specs = (
-        ("tfidf_word_logreg", "word", (1, 2), lambda: LogisticRegression(max_iter=400, C=2.0)),
-        ("tfidf_word_linsvc", "word", (1, 2), lambda: LinearSVC(C=1.0, random_state=42)),
-        ("tfidf_char_logreg", "char_wb", (3, 5), lambda: LogisticRegression(max_iter=400, C=2.0)),
+        (
+            "tfidf_word_logreg",
+            "word",
+            (1, 2),
+            lambda: LogisticRegression(max_iter=1000, C=2.0, tol=1e-7),
+        ),
+        (
+            "tfidf_word_linsvc",
+            "word",
+            (1, 2),
+            lambda: LinearSVC(C=1.0, tol=1e-6, random_state=42),
+        ),
+        (
+            "tfidf_char_logreg",
+            "char_wb",
+            (3, 5),
+            lambda: LogisticRegression(max_iter=1000, C=2.0, tol=1e-7),
+        ),
     )
     preds_by_model: dict[str, list[str]] = {}
     word_vec: TfidfVectorizer | None = None

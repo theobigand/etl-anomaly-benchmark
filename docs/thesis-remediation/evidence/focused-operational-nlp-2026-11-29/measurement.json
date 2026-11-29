@@ -10,20 +10,20 @@
   "kind": "local focused development measurement of one new engineering module (issue #172); not the controller campaign, not attested",
   "modules": {
     "research/operational_nlp.py": {
-      "eligible": 1054,
-      "killed": 973,
+      "eligible": 1063,
+      "killed": 972,
       "level": "L2",
-      "raw_score": 92.3,
-      "source_sha256": "c6cdf4cddda84624ddb171c062cc6e2d95ca8154d8b4101dee218ff60688a205",
+      "raw_score": 91.4,
+      "source_sha256": "e74a925e408ce310b7b00d25d5b98f2329fa4caee36d7a33be2c7226f16c8877",
       "status": "PASS_RAW",
-      "survived": 81,
+      "survived": 91,
       "threshold": 90
     }
   },
-  "note": "No timeout; 81 survived, none marked equivalent.",
+  "note": "90 survived and 1 timeout (counted conservatively under survived); none marked equivalent.",
   "survivors": {
     "research/operational_nlp.py": [
-      "81 survived; no timeout; not individually owner-reviewed"
+      "90 survived and 1 timeout counted under survived; not individually owner-reviewed"
     ]
   },
   "working_tree": "clean apart from the measured module and its tests"
