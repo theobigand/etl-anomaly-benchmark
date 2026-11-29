@@ -31,7 +31,9 @@ def test_the_fault_count_in_the_claims_is_the_live_matrix():
 def test_fast_figures_match():
     fast = CLAIMS["fast"]
     assert f"runs {_n(fast['tests'])} tests" in PAPER_WS
-    assert f"{_n(fast['line_covered'])} of {_n(fast['line_coverable'])} executable lines" in PAPER_WS
+    assert (
+        f"{_n(fast['line_covered'])} of {_n(fast['line_coverable'])} executable lines" in PAPER_WS
+    )
     assert f"{_n(fast['branch_covered'])} of {_n(fast['branch_coverable'])} branches" in PAPER_WS
     assert fast["line_covered"] == fast["line_coverable"]
     assert fast["branch_covered"] == fast["branch_coverable"]

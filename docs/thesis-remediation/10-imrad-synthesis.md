@@ -42,5 +42,7 @@ Revise manuscript conclusions only after rerunning affected analyses. Keep prere
 - [ ] T331 State remaining statistical limits.
 - [ ] T332 Preserve important negative findings.
 - [ ] T333 Bound operational ETL recommendations to demonstrated evidence.
-- [ ] T334 Add a decision matrix by fault type.
+- [x] T334 Add a decision matrix by fault type.
 - [ ] T335 Distinguish demonstrated findings from future work.
+
+Evidence for T334 (2026-11-29): `paper/main.tex` (`tab:practitioner-guide`, Section VI Practitioner Decision Guide) and `slides/deck_c.py` Slide 32 map each ETL fault class to evidence-backed detector families, cost budgets, and bounded caveats without altering historical scientific findings. Remaining items T304-T333 and T335 remain tracked under #99 pending post-freeze confirmatory results.

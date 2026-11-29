@@ -124,9 +124,7 @@ def hbar_svg(x, y, w, h, rows, max_val, bar_color="#0072b2", label_w=230):
             f"<rect x='{label_w}' y='{cy - bh / 2:.1f}' width='{bw:.1f}' height='{bh:.1f}' rx='3' fill='{c}'/>"
         )
         val_txt = f"{val:,}" if isinstance(val, int) else f"{val:.2f}"
-        inner.append(
-            mono(label_w + bw + 10, cy + 5, val_txt, size=15, fill="#18181b", weight=700)
-        )
+        inner.append(mono(label_w + bw + 10, cy + 5, val_txt, size=15, fill="#18181b", weight=700))
     return svg(x, y, w, h, "".join(inner), "Horizontal bar comparison")
 
 
@@ -799,7 +797,7 @@ def line_panel(
     for g in xticks:
         o.append(txt(X(g), py0 + ph + 19, f"{g:g}", 13, t["soft"], "middle"))
     if xlabel:
-        o.append(txt(px0 + pw / 2, h - 4, xlabel, 14, t["soft"], "middle"))
+        o.append(txt(px0 + pw / 2, h - 6, xlabel, 14, t["soft"], "middle"))
     if ylabel:
         o.append(
             txt(

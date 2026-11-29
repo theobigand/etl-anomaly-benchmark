@@ -1,776 +1,844 @@
 # ruff: noqa: E501
-"""Slides for verification, mutation testing, status and the takeaway."""
+"""Act V Exploratory AIOps (Slides 27-30), Act VI Governance & Conclusion (Slides 31-32), and Backup Q&A (Slides 33-38)."""
 
-from deck_lib import D, flow, foot, photo, slide, tbl
+from __future__ import annotations
+
+import io
+import json
+import pathlib
+import sys
+import tarfile
+
+HERE = pathlib.Path(__file__).parent
+ROOT = HERE.parent
+if str(ROOT / "research") not in sys.path:
+    sys.path.insert(0, str(ROOT / "research"))
+
+import publication_facts  # noqa: E402
+from deck_lib import (  # noqa: E402
+    D,
+    flow,
+    foot_src,
+    hbar_svg,
+    hdr,
+    slide,
+    tbl,
+)
+
+FACTS = publication_facts.load_facts(ROOT)
+RD = FACTS["readiness"]
+VER = FACTS["verification"]
+V2 = FACTS["aiops_v2"]
+FT = V2["fusion_test"]
+FD = V2["fusion_domain_recall"]
+REAS = V2["reassessment"]
+MM = V2["missing_modality"]
 
 
-def kicker(s):
-    return D(64, 44, 900, None, "k", s)
+def _load_campaign_archive() -> dict:
+    archive = ROOT / "docs/thesis-remediation/evidence/release-44303335021/mutation-campaign.tar.gz"
+    with tarfile.open(archive) as tar:
+        member = next(m for m in tar.getmembers() if m.name.endswith("mutation-campaign.json"))
+        return json.load(io.TextIOWrapper(tar.extractfile(member)))["analysis"]
 
 
-def title(s, size=46, y=70, w=1152):
-    return D(
-        64,
-        y + 8,
-        w,
-        None,
-        "",
-        f"<h2 class='fit1' style='font-size:{size}px;line-height:1.04'>{s}</h2>",
-    )
+CAMP = _load_campaign_archive()
 
-
-# opener part 4 --------------------------------------------------------
+# Slide 27: Act V Divider (dark)
 slide(
-    "Part 4",
+    "Act V: Exploratory AIOps",
     "".join(
         [
-            photo(0, 0, 1280, 720, "50% 50%", "cover", "flush-plate"),
-            D(
-                0,
-                0,
-                1280,
-                720,
-                "scrim",
-                "",
-                "background:linear-gradient(0deg,rgba(10,10,10,.9) 0,rgba(10,10,10,.72) 24%,rgba(10,10,10,0) 48%),linear-gradient(90deg,rgba(10,10,10,.75) 0%,rgba(10,10,10,.4) 50%,rgba(10,10,10,0) 100%)",
-            ),
-            D(64, 56, 600, None, "k", "Part 4 of 4"),
-            D(
+            D(64, 148, 92, 4, "rule"),
+            D(64, 174, 900, None, "k", "Act V · Multimodal synthetic AIOps without LLMs"),
+            "<div class='badge aiops' style='position:absolute;right:64px;top:40px'>EXPLORATORY AIOPS</div>",
+            flow(
                 64,
-                92,
-                900,
-                None,
-                "",
-                "<h1 style='font-size:84px;line-height:.98'>What the tests <span class='em'>protect</span>,<br>and what they do not</h1>",
+                214,
+                1040,
+                [
+                    "<h1 style='font-size:74px;line-height:1.02;color:#faf8f5'>What logs, metrics, and data checks <span class='ember'>see and miss</span></h1>",
+                    "<p class='lede' style='color:#cbd5e1;max-width:860px'>A leak-audited 960-episode synthetic operational corpus tests classical local log NLP (#172), five-way multimodal fusion (#180), and failure-prediction limits with zero LLM dependencies.</p>",
+                ],
+                maxh=360,
+                gap=24,
             ),
-            D(
-                64,
-                540,
-                640,
-                None,
-                "",
-                "<p class='lede' style='color:#c4bfb3'>Verification of the code that produces the numbers, and mutation testing as a way to see its blind spots.</p>",
+            foot_src(
+                "research/operational_corpus.py · research/operational_nlp.py · research/multimodal_fusion.py"
             ),
         ]
     ),
+    tone="dark",
     role="transition",
-    family="image-led",
-    dominant="photograph",
+    family="typographic statement",
+    dominant="act divider headline",
     density="low",
-    image="photo 1672px, uncropped",
-    light="raking, lower left",
+    colour="midnight slate + violet",
+    notes=(
+        "Introduce Act V and reiterate the evidence tier: exploratory synthetic AIOps on Corpus v2 "
+        "(960 episodes), strictly distinct from real production telemetry and the frozen benchmark."
+    ),
 )
 
-# historical verification ----------------------------------------------
+# Slide 28: Corpus v2 & 8-Class Leakage Audit
+c2_rows = [
+    ["Chronological split", "train = 553 · val = 205 · test = 202 (960 total episodes)"],
+    ["Regime coverage", "20 fault & complex regimes + 220 normal + 100 benign warnings"],
+    ["Silent DQ realism", "5 silent data-quality faults emit identical nominal INFO logs"],
+    ["Surface-form shift", "Held-out test separates seen (n=89) vs. unseen (n=113) templates"],
+    ["Degraded telemetry", "Missing logs/traces/metrics slice (n=30) + delayed/ambiguous runs"],
+]
 slide(
-    "Historical verification",
+    "Corpus v2 & leakage",
     "".join(
         [
+            hdr(
+                "Act V · Multimodal operational benchmark",
+                f"Corpus v2 ({V2['episodes_total']} episodes) enforces strict 8-class leakage isolation",
+                "EXPLORATORY AIOPS",
+                "aiops",
+                title_size=36,
+            ),
             D(
                 64,
-                40,
-                900,
+                148,
+                744,
                 None,
-                "k",
-                "Implemented and tested &nbsp;<span class='tag anom'>historical run, defined scope</span>",
-            ),
-            title("Historical verification has a defined scope", 44, 68),
-            flow(
-                64,
-                144,
-                740,
-                [
-                    "<div class='sheet' style='position:static;padding:6px 10px'>"
-                    + tbl(
-                        ["Check", "Result", "Scope"],
-                        [
-                            [
-                                "line coverage",
-                                "1,790 / 1,790",
-                                "pipeline modules and experiment scripts",
-                            ],
-                            ["branch coverage", "350 / 350", "same scope"],
-                            [
-                                "mutation, computing code",
-                                "95.68%",
-                                "split, metrics, generator, detectors",
-                            ],
-                            ["mutation, input / output", "98.87%", "readers, writers, scripts"],
-                            ["fault injection", "23 / 23", "four went through every earlier test"],
-                            ["real-data check", "pass", "three CSV files, manuscript tables match"],
-                        ],
-                        text_cols=(2,),
-                    )
-                    + "</div>",
-                    "<p class='note'>Survivors (122) count as failures and were classified by reading the changes, not by proof. This run predates the risk-tiered bars of slide 46 and was not scored against them.</p>",
-                ],
-                maxh=520,
-                gap=14,
+                "sheet",
+                tbl(
+                    ["Design property", "Corpus v2.0.0 specification"],
+                    c2_rows,
+                    text_cols=(0, 1),
+                    compact=0,
+                ),
+                "padding:8px 10px",
             ),
             flow(
-                844,
-                144,
-                372,
+                840,
+                148,
+                376,
                 [
-                    "<p style='font-size:20px'>These measurements belong to local run <b>d4304c5</b>. They cover the core pipeline and experiment scripts, with separate verifier checks.</p><p style='font-size:19px;margin-top:12px'><span class='tag anom'>limit</span> They do not certify the new research modules or establish scientific validity. The run is not independently attested.</p>",
-                    "<div style='display:flex;gap:22px;flex-wrap:wrap'><div class='stat sm' style='position:static'><span class='num'>1,292</span><span class='lab' style='font-size:15px'>tests, plus 3 on full datasets</span></div><div class='stat sm' style='position:static'><span class='num'>97.61%</span><span class='lab' style='font-size:15px'>mutants killed, 4,980 of 5,102 (historical run, core code)</span></div></div>",
+                    "<div class='card slate'><h3>Physical directory isolation</h3>"
+                    "<p><code>telemetry/</code> and <code>ground_truth/</code> are written to separate trees. "
+                    "Feature extractors never open ground-truth files.</p></div>",
+                    "<div class='card accent'><h3>8-class leakage audit: 0 findings</h3>"
+                    "<p><code>research/leakage.py</code> checks ground-truth access, run names, file paths, "
+                    "duplicates, temporal windows, source reuse, repeated realizations, and fit-split scope.</p></div>",
                 ],
-                maxh=520,
-                gap=22,
+                maxh=488,
+                gap=16,
             ),
-            foot(
-                "make verify-all &nbsp;·&nbsp; .github/workflows &nbsp;·&nbsp; main, local run sealed at d4304c5"
+            foot_src(
+                "docs/roadmap/INCIDENT_CATALOG.md · docs/roadmap/LEAKAGE.md · research/leakage.py"
             ),
         ]
     ),
     tone="bone",
     role="context",
-    family="table + scope",
-    dominant="table",
+    family="table",
+    dominant="corpus specification + audit",
     density="medium",
-    colour="amber for limit",
-)
-
-# M1: mutant, with a behaviour trace ------------------------------------
-trace = tbl(
-    [
-        "score",
-        "threshold",
-        "original: score &gt; threshold",
-        "mutant: score &gt;= threshold",
-        "the test expects",
-        "test result",
-    ],
-    [
-        ["0.70", "0.50", "alert", "alert", "alert", "pass"],
-        ["0.30", "0.50", "no alert", "no alert", "no alert", "pass"],
-        [
-            "0.50",
-            "0.50",
-            "no alert",
-            "alert",
-            "no alert",
-            "<b class='ok'>test fails: mutant killed</b>",
-        ],
-    ],
-    text_cols=(2, 3, 4, 5),
-    compact=1,
-)
-slide(
-    "Mutation: mutant",
-    "".join(
-        [
-            kicker("Mutation testing, 1 of 5"),
-            title("A mutant is a deliberately broken copy of the code", 48, 64),
-            D(
-                64,
-                150,
-                560,
-                150,
-                "sheet",
-                "<pre style='padding:20px 22px;font-size:21px;line-height:1.65'><span style='color:#8b887f'># research/alert_budget.py</span>\n<span class='del'>- flags = scores &gt; info[\"threshold\"]</span>\n<span class='add'>+ flags = scores &gt;= info[\"threshold\"]</span></pre>",
-            ),
-            D(
-                664,
-                150,
-                552,
-                None,
-                "",
-                "<p style='font-size:20px'>A tool makes many copies, each with one small plausible bug, and runs the test suite on every copy. The change here is real: a score <b>equal</b> to the training threshold would now raise an alert.</p><p style='font-size:19px;margin-top:12px'>Why bother: coverage says a line ran, not that a test would notice if the line were wrong.</p>",
-            ),
-            D(64, 340, 1152, None, "k", "what the tests see"),
-            D(64, 366, 1152, None, "sheet", trace, "padding:6px 10px"),
-            D(
-                64,
-                560,
-                1152,
-                None,
-                "",
-                "<p style='font-size:21px;max-width:1040px'>The first two tests pass on both versions, so they cannot tell original from mutant. Only the equality case does, and no test covered it before this session. The new test, &quot;a score equal to the training threshold is not an alert&quot;, kills this mutant.</p>",
-            ),
-            foot(
-                "research/tests/test_alert_budget.py &nbsp;·&nbsp; mutmut 3.8.0, raw focused counts"
-            ),
-        ]
+    colour="slate isolation vs amber audit",
+    notes=(
+        "Explain how Corpus v2 closes the trivial shortcuts of the earlier 14-incident v1 set: "
+        "silent data-quality faults now emit identical nominal INFO logs and test logs shift templates."
     ),
-    tone="bone",
-    role="definition",
-    family="code + behaviour trace",
-    dominant="three-row trace",
-    density="medium",
-    colour="steel for the killed mutant",
 )
 
-# M2: killed or survived (photo) ---------------------------------------
+# Slide 29: Classical Local Operational NLP Without LLMs (#172)
+nlp_bars = [
+    ("Seen templates (n=89)", V2["nlp_seen_macro_f1"], "#0072b2"),
+    ("TF-IDF word LogReg (all)", V2["nlp_word_logreg_macro_f1"], "#334155"),
+    ("Keyword rule baseline", 0.4908, "#475569"),
+    ("Template frequency", 0.4346, "#64748b"),
+    ("TF-IDF char LogReg", 0.4235, "#64748b"),
+    ("Unseen templates (n=113)", V2["nlp_unseen_macro_f1"], "#b45309"),
+]
 slide(
-    "Mutation: killed or survived",
+    "Operational NLP",
     "".join(
         [
-            photo(0, 0, 1280, 720, "50% 50%", "cover", "flush-plate"),
-            D(
-                0,
-                0,
-                1280,
-                240,
-                "scrim",
-                "",
-                "background:linear-gradient(rgba(10,10,10,.96) 55%,rgba(10,10,10,0))",
+            hdr(
+                "Act V · Classical local log NLP (#172)",
+                "Local TF-IDF handles seen templates (0.69) but drops on unseen text (0.20)",
+                "EXPLORATORY AIOPS",
+                "aiops",
+                title_size=34,
             ),
-            D(
-                0,
-                430,
-                1280,
-                290,
-                "scrim",
-                "",
-                "background:linear-gradient(rgba(10,10,10,0),rgba(10,10,10,.93) 45%)",
-            ),
-            D(64, 36, 700, None, "k", "Mutation testing, 2 of 5"),
-            D(
-                64,
-                62,
-                1100,
-                None,
-                "",
-                "<h2 class='fit1' style='font-size:46px'>The tests are the light. A mutant is killed when a test sees it</h2>",
-            ),
-            D(
-                500,
-                178,
-                330,
-                None,
-                "",
-                "<div class='cond' style='font-size:26px;font-weight:700;color:var(--steel)'>killed</div><div style='font:500 16px/1.3 var(--sans)'>a test fails, so the change is noticed</div>",
-                "background:rgba(10,10,10,.78);padding:8px 12px",
-            ),
-            D(583, 256, 2, 14, "", "", "background:var(--steel)"),
-            D(
-                330,
-                396,
-                340,
-                None,
-                "",
-                "<div class='cond' style='font-size:26px;font-weight:700;color:var(--ember)'>survived</div><div style='font:500 16px/1.3 var(--sans)'>every test passes, so nothing noticed the change</div>",
-                "background:rgba(10,10,10,.78);padding:8px 12px",
-            ),
-            D(458, 382, 2, 14, "", "", "background:var(--ember)"),
-            D(409, 289, 98, 98, "", "", "border:2px solid var(--ember);border-radius:50%"),
-            D(536, 264, 100, 100, "", "", "border:2px solid var(--steel);border-radius:50%"),
-            D(
-                64,
-                516,
-                1152,
-                None,
-                "",
-                "<p style='font-size:23px;max-width:1040px'>A survivor matters because it is either a <b>behaviour no test protects</b> (a gap to close with a new test), or a <b>change that cannot be observed</b> (an equivalent mutant, next slide). It stays in the count of eligible mutants (the denominator of killed / eligible) until one of the two is shown.</p>",
-            ),
-        ]
-    ),
-    role="definition",
-    family="image-led annotation",
-    dominant="photograph with two rings",
-    density="medium",
-    image="photo 1672px, uncropped",
-    light="raking, lower left",
-    colour="steel killed, amber survived",
-)
-
-# M3: equivalent mutants -----------------------------------------------
-eq = tbl(
-    ["n", "n &gt; 0", "n &gt;= 1 (mutant)"],
-    [
-        ["-1", "False", "False"],
-        ["0", "False", "False"],
-        ["1", "True", "True"],
-        ["2", "True", "True"],
-    ],
-    compact=1,
-)
-slide(
-    "Mutation: equivalent",
-    "".join(
-        [
-            kicker("Mutation testing, 3 of 5"),
-            title("Some changes cannot be seen, and only the owner may say so", 42, 64),
+            hbar_svg(64, 152, 710, 444, nlp_bars, 0.80, label_w=260),
             flow(
-                64,
-                150,
-                540,
+                800,
+                144,
+                416,
                 [
-                    "<div class='cond' style='font-size:34px;font-weight:600'>Equivalent mutant</div>",
-                    "<p style='font-size:22px;line-height:1.4'>A change that does not alter what the program does, so no test can fail on it. For an integer count <span style='font-family:var(--mono);font-size:20px'>n</span>, changing <span style='font-family:var(--mono);font-size:20px'>n &gt; 0</span> to <span style='font-family:var(--mono);font-size:20px'>n &gt;= 1</span> gives the same answer for every input.</p>",
-                    "<div class='sheet' style='position:static;padding:10px 14px;font-size:20px'>"
-                    + eq
-                    + "</div>",
-                    "<p class='note' style='font-size:17px;line-height:1.4'>Candidates in this work, each needing the owner's approval: a dtype coercion on an array that is already float, zip(strict=) on lists of equal length, flush= on a print.</p>",
+                    "<div class='card slate' style='padding:14px 18px'><h3>Zero LLMs, sub-150 ms CPU fit</h3>"
+                    "<p>Train-only TF-IDF and Drain miners (<code>uses_llm_or_external_api: false</code>).</p></div>",
+                    "<div class='card' style='padding:14px 18px'><h3>Query-excluded incident retrieval</h3>"
+                    f"<p><b>Exact kind:</b> P@1 = 0.4825, MRR = <b>{V2['retrieval_mrr']:.4f}</b><br>"
+                    f"<b>Domain:</b> P@1 = 0.7544, MRR = <b>{V2['retrieval_domain_mrr']:.4f}</b><br>"
+                    "<b>Clustering:</b> Aggl. ARI 0.3306 / NMI 0.6833 (exploratory only).</p></div>",
+                    "<div class='card accent' style='padding:14px 18px'><h3>Key negative finding</h3>"
+                    "<p>Silent DQ faults emit nominal INFO logs, so text models cannot separate them from healthy runs.</p></div>",
                 ],
-                maxh=540,
-                gap=18,
+                maxh=508,
+                gap=12,
             ),
-            flow(
-                664,
-                150,
-                552,
-                [
-                    "<div class='cond' style='font-size:34px;font-weight:600'>Why approval is required</div>",
-                    "<p style='font-size:22px;line-height:1.4'>Calling a survivor equivalent removes it from the denominator and raises the score. If the author of the tests could do that alone, the author would grade their own work. The repository records each equivalence, with its reason and source. The owner decides, here by delegation.</p>",
-                    "<div class='cond' style='font-size:34px;font-weight:600;margin-top:10px'>Status here</div>",
-                    "<p style='font-size:22px;line-height:1.4'>Until approved, a candidate stays in the denominator. The four equivalences accepted earlier for the LSTM autoencoder were accepted by the repository owner, who is also the sole author and reviewer: owner approval, not independent review.</p>",
-                ],
-                maxh=540,
-                gap=14,
-            ),
-            foot("docs/thesis-remediation/MUTATION_FOCUSED_DIAGNOSTICS_2026-11-11.md"),
-        ]
-    ),
-    tone="bone",
-    role="definition",
-    family="example table + argument",
-    dominant="equivalence table",
-    density="medium",
-)
-
-# M4: tiers -------------------------------------------------------------
-lad = []
-for i, (t, v) in enumerate([("L4", 98), ("L3", 95), ("L2", 90), ("L1", 80)]):
-    y = 190 + i * 100
-    lad += [
-        D(64, y, 100, None, "", f"<span class='num' style='font-size:64px'>{t}</span>"),
-        D(
-            190,
-            y + 8,
-            v * 5.0,
-            14,
-            "",
-            "",
-            f"background:{'var(--paper)' if t == 'L4' else 'var(--steel)'};opacity:{1 if t == 'L4' else 0.55}",
-        ),
-        D(
-            190 + v * 5.0 + 14,
-            y - 2,
-            140,
-            None,
-            "",
-            f"<span class='num' style='font-size:44px'>{v}%</span>",
-        ),
-    ]
-slide(
-    "Mutation: tiers",
-    "".join(
-        [
-            kicker("Mutation testing, 4 of 5"),
-            title("The bar rises with the scientific risk of the code", 48, 64),
-            *lad,
-            D(
-                930,
-                190,
-                286,
-                None,
-                "",
-                "<p style='font-size:19px'>Each module has a risk level, and each level a minimum share of eligible mutants (those counted in the score) that tests must kill.</p><p style='font-size:19px;margin-top:14px'><b>L4</b>, the highest, is code whose bug would change a reported result. Its bar is <b>98%</b>.</p><p style='font-size:19px;margin-top:14px'>The thresholds were not changed; 12 modules moved from L4 to L3 on 13 November, none since.</p>",
-            ),
-            foot(
-                "verification/mutation_risk_policy.json &nbsp;·&nbsp; thresholds L1 80, L2 90, L3 95, L4 98"
-            ),
-        ]
-    ),
-    role="definition",
-    family="threshold ladder",
-    dominant="four bars",
-    density="low",
-)
-
-# M5: final campaign ---------------------------------------------------
-slide(
-    "Mutation: chart",
-    "".join(
-        [
-            D(
-                64,
-                34,
-                900,
-                None,
-                "k",
-                "Mutation testing, 5 of 5 &nbsp;·&nbsp; final campaign, 2026-11-18",
-            ),
-            title("One campaign, 100 modules: all 97 with mutants meet their bar", 40, 58),
-            flow(
-                64,
-                160,
-                720,
-                [
-                    "<div class='sheet' style='position:static;padding:6px 10px'>"
-                    + tbl(
-                        ["Level", "Modules", "Bar", "Raw", "Adjusted"],
-                        [
-                            ["L2", "3", "90%", "100.00%", "100.00%"],
-                            ["L3", "18", "95%", "98.71%", "98.71%"],
-                            ["L4", "78", "98%", "98.68%", "99.01%"],
-                        ],
-                        best=((0, 4), (1, 4), (2, 4)),
-                    )
-                    + "</div>",
-                    "<p class='note'>Linux, 45 parallel shards of one commit, every execution bound by a controller proof and the digest of every tracked file. Three modules have no function body. The adjusted score counts only exclusions that are bound to the source and to the dependency versions.</p>",
-                ],
-                maxh=470,
-                gap=20,
-            ),
-            flow(
-                832,
-                160,
-                384,
-                [
-                    "<div class='stat'><span class='num'>35,255</span><span class='lab'>mutants: 34,791 killed, 460 survived, 4 timed out</span></div>",
-                    "<div class='stat'><span class='num ember'>98</span><span class='lab'>excluded as equivalent, in 21 modules. 92 carry an argument, 6 rest on the owner's word</span></div>",
-                    "<p class='note'>The other 362 survivors and the 4 timeouts still count against their modules.</p>",
-                ],
-                maxh=470,
-                gap=18,
-            ),
-            foot(
-                "docs/thesis-remediation/MUTATION_CLOSURE_2026-11-17.md &nbsp;·&nbsp; thresholds not changed"
+            foot_src(
+                "docs/roadmap/OPERATIONAL_NLP.md · operational-nlp-2026-11-29/nlp_evaluation.json"
             ),
         ]
     ),
     tone="bone",
     role="evidence",
-    family="table + two figures",
-    dominant="two large numbers",
+    family="bar",
+    dominant="macro-F1 bar breakdown",
     density="high",
-    colour="steel adjusted, amber exclusions",
+    colour="blue seen vs terracotta unseen",
+    notes=(
+        "Present both the strength and the honest failure modes of classical local NLP (#172): "
+        "fast, deterministic, strong on seen templates (0.6946 macro-F1) and domain retrieval "
+        "(0.7719 MRR), but brittle on unseen phrasing templates (0.1989) and blind to silent DQ."
+    ),
 )
 
-# raw vs adjusted --------------------------------------------------------
+# Slide 30: Five-Way Multimodal Fusion & Phase H Reassessment (#180)
+fus_rows = [
+    [
+        cfg,
+        f"{FT[cfg]['recall']:.2f}",
+        f"{FT[cfg]['f1']:.2f}",
+        f"{FT[cfg]['false_alert_burden_per_100']:.2f}",
+        f"{FD[cfg]['silent_data_quality']:.2f}",
+        f"{FD[cfg]['infra_ops']:.2f}",
+    ]
+    for cfg in ("data_only", "logs_only", "metrics_traces", "all_telemetry", "hybrid")
+]
 slide(
-    "Raw versus adjusted",
+    "Multimodal fusion",
     "".join(
         [
-            kicker("What a score means &nbsp;·&nbsp; LSTM autoencoder, one module, one shard"),
-            title("One module, two scores: raw 97.61%, adjusted 98.66%", 48, 64),
-            D(
-                64,
-                220,
-                560,
-                None,
-                "",
-                "<div class='num' style='font-size:112px'>97.61%</div><div class='cond' style='font-size:30px;font-weight:600;margin-top:6px'>raw: 368 of 377 killed</div><p style='font-size:19px;margin-top:8px'><span class='tag anom'>below 98%</span> Every survivor counts.</p>",
-            ),
-            D(
-                664,
-                220,
-                552,
-                None,
-                "",
-                "<div class='num ok' style='font-size:112px'>98.66%</div><div class='cond' style='font-size:30px;font-weight:600;margin-top:6px'>adjusted: 368 of 373</div><p style='font-size:19px;margin-top:8px'>Four mutants removed as equivalent, a smaller denominator by decision. They were accepted by the repository owner, who is the sole author and reviewer: not an independent review.</p>",
+            hdr(
+                "Act V · Multimodal fusion & reassessment (#180)",
+                f"Hybrid fusion reaches 1.00 recall across domains, at {FT['hybrid']['false_alert_burden_per_100']:.2f} FAB/100",
+                "EXPLORATORY AIOPS",
+                "aiops",
+                title_size=35,
             ),
             D(
                 64,
-                560,
-                1152,
+                148,
+                754,
                 None,
-                "note",
-                "Five inconclusive mutants stay eligible. No timeout. The adjusted figure depends on a human judgement that raw counts do not need.",
+                "sheet",
+                tbl(
+                    ["Config (calibrated)", "Rec.", "F1", "FAB/100", "Silent DQ", "Infra/Ops"],
+                    fus_rows,
+                    best={(4, 1), (4, 2), (2, 3), (0, 4), (4, 4), (4, 5)},
+                    anom={(4, 3), (2, 4), (0, 5)},
+                    text_cols=(0,),
+                    compact=0,
+                ),
+                "padding:8px 10px",
             ),
-            foot("focused LSTM diagnostic &nbsp;·&nbsp; verification/mutation_risk_policy.json"),
+            flow(
+                848,
+                148,
+                368,
+                [
+                    "<div class='card slate'><h3>Structural complementarity</h3>"
+                    "<p><code>data_only</code> catches 100% of silent DQ but misses 90% of infra faults; "
+                    "<code>metrics_traces</code> achieves 0.0 FAB/100 but 0.00 silent-DQ recall. "
+                    "Only <code>hybrid</code> covers all 4 domains (1.00).</p></div>",
+                    "<div class='card accent'><h3>Phase H v2 reassessment</h3>"
+                    f"<ul><li><b>Pre-onset:</b> {REAS['pre_onset_prediction']['progressive_degradation_recall']:.2f} progressive vs. "
+                    f"{REAS['pre_onset_prediction']['sudden_fault_recall']:.2f} sudden (9.4% FPR).</li>"
+                    f"<li><b>Root cause:</b> {REAS['root_cause_abstention']['coverage']:.2f} coverage, "
+                    f"{REAS['root_cause_abstention']['top1_precision_over_diagnosed']:.2f} prec., "
+                    f"{REAS['root_cause_abstention']['ambiguous_or_unknown_abstention_rate']:.2f} abstention.</li>"
+                    "</ul></div>",
+                ],
+                maxh=488,
+                gap=14,
+            ),
+            foot_src(
+                "docs/roadmap/MULTIMODAL_FUSION.md · paper/figures/multimodal_fusion.pdf · n=202 test"
+            ),
         ]
     ),
-    role="definition",
-    family="typographic contrast",
-    dominant="two scores",
-    density="low",
-    colour="amber for below bar",
+    tone="bone",
+    role="evidence",
+    family="table",
+    dominant="five-config fusion table",
+    density="high",
+    colour="slate best vs terracotta blind spots",
+    notes=(
+        "Highlight the exact complementarity trade-off: neither data checks nor runtime telemetry "
+        "alone covers all fault classes, while combining them raises recall to 1.00 at the cost of "
+        "unseen-template false alerts inherited from logs (56.25 FAB/100)."
+    ),
 )
 
-# not certification ------------------------------------------------------
-bar = []
-x = 0
-for n, lab, style in [
-    (97, "pass", "background:var(--steel)"),
-    (3, "no function body", "background:transparent;border:2px dashed var(--paper-soft)"),
-]:
-    w = n / 100 * 1152
-    bar.append(
-        f"<div style='position:absolute;left:{x}px;top:0;width:{w - 4}px;height:54px;{style}'></div><div style='position:absolute;left:{x if n > 50 else x + w - 200}px;top:64px;width:200px;text-align:{'left' if n > 50 else 'right'}'><span class='num' style='font-size:44px'>{n}</span> <span style='font:500 17px var(--sans)'>{lab}</span></div>"
+# Slide 31: Risk-Tiered Verification & Mutation Governance (role="mutation-governance")
+c_tot = CAMP["total"]
+c_lvl = CAMP["levels"]
+c_mod = CAMP["modules"]
+c_excl = sum(m.get("equivalent_accepted", 0) for m in c_mod.values())
+lvl_rows = []
+for lvl in ("L2", "L3", "L4"):
+    cnt = sum(1 for m in c_mod.values() if m["level"] == lvl)
+    row = c_lvl[lvl]
+    lvl_rows.append(
+        [
+            lvl,
+            str(cnt),
+            f"{row['threshold']}%",
+            f"{row['killed']:,} / {row['eligible']:,}",
+            f"{row['raw_score']:.2f}%",
+            f"{row['score']:.2f}%",
+        ]
     )
-    x += w
 slide(
-    "Not certification",
+    "Mutation governance",
     "".join(
         [
-            kicker("What the evidence does not cover"),
-            title("A certification names one revision, not the findings", 48, 60),
-            D(64, 180, 1152, 120, "", "".join(bar)),
-            D(
-                64,
-                300,
-                1152,
-                None,
-                "note",
-                "Final campaign, 2026-11-18: 100 classified modules, 97 with mutants all meeting their own bar, 3 without a function body. Bars count modules; the score counts mutants.",
-            ),
-            D(64, 382, 1152, 1, "hair"),
-            D(
-                64,
-                398,
-                360,
-                None,
-                "",
-                "<div class='k anom'>Open</div><p style='font-size:19px;margin-top:8px'>20 modules need exclusions to pass, decided by delegation and not by independent review; 362 survivors still count.</p>",
-            ),
-            D(
-                464,
-                398,
-                360,
-                None,
-                "",
-                "<div class='k anom'>Open</div><p style='font-size:19px;margin-top:8px'>The release script certified commit 7c0af40d, as a CI run only, not independently attested. A squash-merged commit needs its own run.</p>",
-            ),
-            D(
-                864,
-                398,
-                352,
-                None,
-                "",
-                "<div class='k anom'>Found</div><p style='font-size:19px;margin-top:8px'>A score belongs to its host: runner images, a numerical test and a slow assertion each changed evidence before they were fixed.</p>",
+            hdr(
+                "Act VI · Research & software quality governance (#109-#112)",
+                "Risk-tiered L1-L4 mutation governance and 88/88 current records",
+                "SOFTWARE GOVERNANCE",
+                "gov",
+                title_size=36,
             ),
             D(
                 64,
-                560,
-                1152,
+                148,
+                744,
                 None,
-                "",
-                "<p style='font-size:24px;font-family:var(--cond);font-weight:600'>Certified for one revision (7c0af40d), not for the findings. The pull request is merged.</p>",
+                "sheet",
+                tbl(
+                    ["Level", "Modules", "Bar", "Killed / eligible", "Raw", "Adj."],
+                    lvl_rows,
+                    best={(0, 5), (1, 5), (2, 5)},
+                    text_cols=(0,),
+                    compact=0,
+                ),
+                "padding:8px 10px",
             ),
-            foot(
-                "docs/thesis-remediation/MUTATION_CLOSURE_2026-11-17.md &nbsp;·&nbsp; verification/mutation_risk_policy.json"
-            ),
-        ]
-    ),
-    role="caveat",
-    family="segmented bar + findings",
-    dominant="100-module bar",
-    density="medium",
-    colour="steel pass, dashed no function body",
-)
-
-# where it stands --------------------------------------------------------
-done = [
-    "held-out split, 5 seeds, chronological and LSTM pilots, cost study",
-    "pool of 152 sets (#66), typed injection on 42 tables (#65)",
-    "benchmark on the 100 labelled pool problems",
-    "deep rows (#64), multi-schema generator (#67)",
-    "IMRaD restructuring (#68, #69, #85); bibliography audit remains #101",
-    "decision-level study under shift (#63)",
-    "complete registry of 17 detectors, every study rerun",
-    "every study extended to the 152-dataset pool, six hypotheses",
-    "coverage matrix, mixed-schema injection on 86 more tables, 7 real time series",
-]
-slide(
-    "Where it stands",
-    "".join(
-        [
-            kicker("Where it stands"),
-            title("Experiments run, paper in IMRaD form", 46, 62),
-            flow(
+            D(
                 64,
-                160,
-                740,
-                [
-                    "<div class='k ok'>Done</div>",
-                    "<div style='border-top:1px solid var(--bone-line)'>"
-                    + "".join(
-                        f"<p style='font-size:22px;line-height:1.28;margin:0;padding:9px 0;border-bottom:1px solid var(--bone-line)'>{d}</p>"
-                        for d in done
-                    )
-                    + "</div>",
-                ],
-                maxh=540,
-                gap=10,
+                396,
+                744,
+                224,
+                "card",
+                "<h3>What verification proves and does not prove</h3>"
+                f"<p>Linux controller archive (<code>release-44303335021</code>): <b>{c_tot['eligible']:,}</b> eligible mutants, "
+                f"<b>{c_tot['killed']:,}</b> killed, <b>{c_tot['survived']:,}</b> survived, <b>{c_tot['timeout']} timed out</b> "
+                f"(never counted as kills), and <b>{c_excl}</b> owner-reviewed equivalent exclusions. "
+                "Separately, all <b>23/23</b> injected scientific faults are caught and "
+                f"<b>{VER['focused_records_current']}/{VER['focused_records_total']}</b> supplementary focused records match live source hashes.</p>"
+                "<p class='note' style='margin-top:8px'>Bounded code-integrity evidence only: never proves statistical validity or independent attestation.</p>",
             ),
             flow(
-                840,
-                160,
-                376,
+                838,
+                148,
+                378,
                 [
-                    "<div class='k anom'>Next: P0 remediation</div>",
-                    "<p style='font-size:22px;line-height:1.38'>Detector and source audits, source-aware statistics, archive replay, publication corrections (issues #89, #91, #100, #103).</p>",
-                    "<div style='height:1px;background:var(--bone-line)'></div>",
-                    "<p style='font-size:21px;line-height:1.38'>The roadmap preserves T001 to T415. <b>91 of 415</b> are checked as of <span style='white-space:nowrap'>2026-11-11</span>, including T163 to T171 of #94. T172, T062 and T063 remain open, as do the issues.</p>",
-                    "<p class='note' style='font-size:17px'>Optional P2 research is outside the active scope.</p>",
+                    f"<div class='card slate'><div class='stat sm' style='position:static'><span class='num ok'>{c_tot['eligible']:,}</span><span class='lab'>archive mutants ({c_tot['killed']:,} killed, {c_tot['survived']:,} survived, {c_tot['timeout']} timed out)</span></div></div>",
+                    f"<div class='card accent'><div class='stat sm' style='position:static'><span class='num ember'>{VER['focused_records_current']} / {VER['focused_records_total']}</span><span class='lab'>focused records matching live source_sha256 (0 stale)</span></div></div>",
+                    "<div class='card'><p><b>DoR / DoD (#109-#112):</b> separate experiment vs. code-change gates in <code>GOVERNANCE_DOR_DOD.md</code>.</p></div>",
                 ],
-                maxh=540,
-                gap=16,
-            ),
-            foot(
-                "docs/thesis-remediation/ &nbsp;·&nbsp; this deck is updated with every merged step"
-            ),
-        ]
-    ),
-    tone="bone",
-    role="status",
-    family="two lists",
-    dominant="done list",
-    density="medium",
-)
-
-# coverage ---------------------------------------------------------------
-import json as _json  # noqa: E402
-from pathlib import Path as _Path  # noqa: E402
-
-_cov = _json.loads(
-    (
-        _Path(__file__).resolve().parents[1] / "verification/evidence/coverage/coverage_matrix.json"
-    ).read_text()
-)["summary"]
-_cov_rows = [
-    ("Catalog entries", f"{_cov['datasets']}", "versions of one source count once below"),
-    ("Independent sources", f"{_cov['independent_sources']}", "units of inference"),
-    (
-        "With a detector-quality measurement",
-        f"{_cov['with_detector_quality_measurement']}",
-        "was 120 before the extensions",
-    ),
-    ("Numeric typed injection", "58", "unchanged, reported separately"),
-    ("Mixed-schema typed injection", "86", "new, protocol written first, categorical faults"),
-    ("Real time series, injected faults", "7", "4 labelled chronological tables as before"),
-    ("Pipeline runs that succeed", "304 of 304", "14 failures repaired in seven readers"),
-]
-slide(
-    "Coverage",
-    "".join(
-        [
-            kicker("Coverage"),
-            title("A dataset counts only if it has a measurement", 44, 62),
-            flow(
-                64,
-                160,
-                1152,
-                [
-                    "<div style='border-top:1px solid var(--bone-line)'>"
-                    + "".join(
-                        f"<div style='display:flex;gap:24px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--bone-line)'>"
-                        f"<span style='flex:0 0 430px;font-size:24px'>{a}</span>"
-                        f"<b style='flex:0 0 190px;font-size:30px'>{b}</b>"
-                        f"<span class='note' style='font-size:19px'>{c}</span></div>"
-                        for a, b, c in _cov_rows
-                    )
-                    + "</div>",
-                    "<p class='note' style='font-size:18px'>Labels are minority-class proxies; injected faults are artificial. One table is retired.</p>",
-                ],
-                maxh=540,
+                maxh=476,
                 gap=14,
             ),
-            foot(
-                "verification/evidence/coverage/ &nbsp;·&nbsp; generated by research/coverage_matrix.py"
+            foot_src(
+                "release-44303335021/mutation-campaign.tar.gz · docs/thesis-remediation/GOVERNANCE_DOR_DOD.md"
             ),
         ]
     ),
     tone="bone",
-    role="status",
-    family="table",
-    dominant="coverage counts",
-    density="medium",
+    role="mutation-governance",
+    family="table + two figures",
+    dominant="L2-L4 governance table",
+    density="high",
+    colour="slate pass vs terracotta caveats",
+    notes=(
+        "Present the exact archived campaign counts alongside the 88/88 current supplementary "
+        "focused records and state clearly that mutation testing guards implementation fidelity "
+        "rather than proving scientific hypotheses."
+    ),
 )
 
-# engineering layer -------------------------------------------------------
-_eng_rows = [
-    ("DuckDB ELT over Parquet, dbt models and tests", "works", "synthetic tables, one machine"),
-    ("Airflow run, retry and failure of the pipeline", "works", "a task that fails once recovers"),
-    (
-        "MLflow, logs, traces, metrics, Grafana alerts",
-        "works",
-        "read back from the running services",
-    ),
-    (
-        "Five detection units, applicability matrix",
-        "proposal",
-        "approval and the freeze still apply",
-    ),
-    (
-        "Spark, Great Expectations, PostgreSQL, telemetry archive",
-        "works",
-        "synthetic tables, read back from the services",
-    ),
-    (
-        "Incident catalog, grouping, ranked causes, replay",
-        "exploratory",
-        "synthetic scenarios, rules written from the generator",
-    ),
+# Slide 32: Main Defense Conclusion & Practitioner Decision Guide (dark)
+guide_rows = [
+    [
+        "Missing / invalid schema",
+        "Great Expectations + dbt",
+        "Zero label cost; 1.00 structural recall",
+    ],
+    ["Univariate spikes", "Z-score / IQR + bounds", "Millisecond latency; explicit audit trail"],
+    [
+        "Multivariate combinations",
+        "ECOD/HBOS + Isolation Forest",
+        "Add VAE/DIF only when CPU budget allows",
+    ],
+    [
+        "Distribution / time shift",
+        "Windowed drift monitor",
+        "Monitor prevalence; never freeze thresholds",
+    ],
+    [
+        "Silent DQ + infra ops",
+        "Hybrid DQ + OTel telemetry",
+        "Control log FAB via template drift monitoring",
+    ],
 ]
 slide(
-    "Engineering",
+    "Conclusion",
     "".join(
         [
-            kicker("Engineering layer"),
-            title("An operated pipeline around the benchmark, with no result of its own", 40, 62),
-            flow(
-                64,
-                190,
-                1152,
-                [
-                    "<div style='border-top:1px solid var(--bone-line)'>"
-                    + "".join(
-                        f"<div style='display:flex;gap:24px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--bone-line)'>"
-                        f"<span style='flex:0 0 560px;font-size:24px'>{a}</span>"
-                        f"<b style='flex:0 0 150px;font-size:26px'>{b}</b>"
-                        f"<span class='note' style='font-size:19px'>{c}</span></div>"
-                        for a, b, c in _eng_rows
-                    )
-                    + "</div>",
-                    "<p class='note' style='font-size:18px'>Synthetic fixtures only: none of it reads the benchmark tables or scores a benchmark detector, and no detector result depends on it. The operational diagnosis is a consistency check on synthetic faults, not evidence of skill.</p>",
-                ],
-                maxh=500,
-                gap=14,
+            hdr(
+                "Act VI · Defense synthesis",
+                "Match the detector family to the fault, and govern the boundary",
+                "DEFENSE TAKEAWAYS",
+                "gov",
+                title_size=36,
             ),
-            foot(
-                "docs/roadmap/OBSERVABILITY_E2E.md &nbsp;·&nbsp; platform/e2e_check.sh &nbsp;·&nbsp; verification/detector_applicability.md"
+            D(
+                64,
+                148,
+                1152,
+                None,
+                "sheet",
+                tbl(
+                    [
+                        "Operational fault class",
+                        "Evidence-backed choice",
+                        "Bounded caveat / operational rule",
+                    ],
+                    guide_rows,
+                    text_cols=(0, 1, 2),
+                    compact=0,
+                ),
+                "padding:8px 12px",
+            ),
+            D(
+                64,
+                458,
+                556,
+                164,
+                "card",
+                "<h3>Completed without violating the freeze</h3>"
+                "<p>End-to-end platform observability (#167), classical local NLP (#172), 5-way multimodal "
+                "fusion (#180), DoR/DoD governance (#109-#112), and reconstructed paper &amp; slides with "
+                "bit-identical scientific fingerprints.</p>",
+            ),
+            D(
+                660,
+                458,
+                556,
+                164,
+                "card accent",
+                "<h3>Next authorized scientific step</h3>"
+                "<p>Complete independent methodological review of <b>#153</b>, record explicit owner decisions "
+                "<b>D-01..D-17</b> (including #154 units and #140 scope), and only then lift the freeze for the v2 pilot.</p>",
+            ),
+            foot_src(
+                "paper/main.tex Section VI & Table X (Practitioner Guide) · Backup slides 33-38 follow for Q&A"
+            ),
+        ]
+    ),
+    tone="dark",
+    role="summary",
+    family="table",
+    dominant="practitioner decision guide",
+    density="medium",
+    colour="midnight slate + amber next step",
+    notes=(
+        "Deliver the closing message for the main 32-slide defense: match detector families to "
+        "concrete fault classes, combine data checks with runtime telemetry carefully, and gate "
+        "the next scientific campaign behind #153 review and owner decisions."
+    ),
+)
+
+# ---------------- BACKUP Q&A SLIDES (33-38) ----------------
+
+# Slide 33: B1 Multi-Schema & Neural Matrix
+b1_rows = [
+    [
+        "Customer table (reference)",
+        "0.93 rank corr. across schemas",
+        "IF 0.89 / VAE 0.92 / DIF 1.00 multivar",
+    ],
+    [
+        "E-commerce orders schema",
+        "Same family specialization",
+        "Scaling shifts drift & multivar magnitudes",
+    ],
+    [
+        "IoT sensor stream schema",
+        "Rules keep structural edge",
+        "Column-wise ML trails on joint faults",
+    ],
+    [
+        "Neural models (6 PyOD)",
+        "Default CPU hyperparameters",
+        "Below +0.02 AP bar on 100-problem pool",
+    ],
+]
+slide(
+    "Backup B1",
+    "".join(
+        [
+            hdr(
+                "Backup B1 · Multi-schema & neural scope",
+                "Cross-schema structure holds (rho = 0.93); magnitudes depend on scaling",
+                "HISTORICAL BENCHMARK",
+                "hist",
+                title_size=35,
+            ),
+            D(
+                64,
+                156,
+                1152,
+                None,
+                "sheet",
+                tbl(
+                    ["Study slice", "Observed structural pattern", "Recorded boundary"],
+                    b1_rows,
+                    text_cols=(0, 1, 2),
+                    compact=0,
+                ),
+                "padding:8px 12px",
+            ),
+            D(
+                64,
+                466,
+                1152,
+                148,
+                "card slate",
+                "<h3>Q&amp;A note on neural tuning</h3>"
+                "<p>All six neural detectors ran on CPU with default PyOD hyperparameters to match the untuned "
+                "classical baselines fairly. Tuned neural architectures or GPU training remain explicit out-of-scope "
+                "follow-ups tracked in #80 rather than negative claims against deep anomaly detection in general.</p>",
+            ),
+            foot_src("paper/main.tex Section IV & Appendix C · issue #80 OPEN"),
+        ]
+    ),
+    tone="bone",
+    role="backup",
+    family="table",
+    dominant="multi-schema summary",
+    density="medium",
+    colour="slate",
+    notes="Backup slide for committee questions on multi-schema generality and untuned neural baselines.",
+)
+
+# Slide 34: B2 Chronological Credit Card & LSTM Pilot
+b2_rows = [
+    [
+        "Credit Card chronological",
+        "HBOS / ECOD remain competitive",
+        "Train on early time, test on late window",
+    ],
+    [
+        "Bank Marketing chronological",
+        "Prevalence 5.8% -> 39.3%",
+        "Matched control cuts AP gain 0.26 -> 0.06",
+    ],
+    [
+        "LSTM Autoencoder pilot",
+        "0.25 drift recall vs. 0.50 LOF",
+        "Sequence model adds cost without beating LOF",
+    ],
+    [
+        "64 pool dataset-detector pairs",
+        "31 / 64 lose AP chronologically",
+        "Temporal degradation is not universal",
+    ],
+]
+slide(
+    "Backup B2",
+    "".join(
+        [
+            hdr(
+                "Backup B2 · Temporal splits & sequence pilot",
+                "Chronological validation exposes threshold failure more than rank collapse",
+                "HISTORICAL BENCHMARK",
+                "hist",
+                title_size=34,
+            ),
+            D(
+                64,
+                156,
+                1152,
+                None,
+                "sheet",
+                tbl(
+                    ["Temporal study", "Measured outcome", "Interpretation & caveat"],
+                    b2_rows,
+                    text_cols=(0, 1, 2),
+                    compact=0,
+                ),
+                "padding:8px 12px",
+            ),
+            D(
+                64,
+                466,
+                1152,
+                148,
+                "card accent",
+                "<h3>Why chronological splits are kept separate</h3>"
+                "<p>Window-based drift detection and chronological splits use a separate protocol so row-level "
+                "stratified AP is never pooled with temporal alert delay or prevalence-shift rates (#78 OPEN).</p>",
+            ),
+            foot_src("paper/main.tex Section IV & Appendix D · issue #78 OPEN"),
+        ]
+    ),
+    tone="bone",
+    role="backup",
+    family="editorial",
+    dominant="temporal pilot summary",
+    density="medium",
+    colour="terracotta",
+    notes="Backup slide for questions on chronological splits, Bank Marketing shift, and the LSTM pilot.",
+)
+
+# Slide 35: B3 Owner Decisions D-01..D-17 Readiness Map
+d_rows = [
+    ["D-01, D-02, D-06, D-08", "Coupled pilot size, exposure exclusion, contrast family k, power"],
+    [
+        "D-03, D-04, D-05",
+        "Experimental unit approval (P-TAB..P-GRP), detector cells (85/88), seeds",
+    ],
+    ["D-07, D-09, D-10", "Operating-point protocol, missing/timeout scoring rule, compute budget"],
+    ["D-11 through D-17", "Freeze lift authority, external attestation scope, archive publication"],
+]
+slide(
+    "Backup B3",
+    "".join(
+        [
+            hdr(
+                "Backup B3 · Owner decision register",
+                "Seventeen explicit owner decisions gate lifting the scientific freeze",
+                "AWAITS OWNER APPROVAL",
+                "frozen",
+                title_size=35,
+            ),
+            D(
+                64,
+                152,
+                1152,
+                None,
+                "sheet",
+                tbl(
+                    ["Decision IDs", "Scope gated before confirmatory execution"],
+                    d_rows,
+                    text_cols=(0, 1),
+                    compact=0,
+                ),
+                "padding:8px 12px",
+            ),
+            D(
+                64,
+                448,
+                1152,
+                166,
+                "card accent",
+                "<h3>Zero approvals fabricated</h3>"
+                "<p>Every decision row in <code>docs/roadmap/OWNER_DECISIONS.md</code> currently records "
+                "<code>Status: pending owner decision</code>. Coupled capacity Options A, B, and C make the "
+                "trade-off explicit without pre-committing the thesis author or independent reviewer (#153).</p>",
+            ),
+            foot_src("docs/roadmap/OWNER_DECISIONS.md · verification/reviewer_package_153.md"),
+        ]
+    ),
+    tone="bone",
+    role="backup",
+    family="ledger",
+    dominant="decision register",
+    density="medium",
+    colour="amber pending",
+    notes="Backup slide listing the grouped owner decisions D-01 through D-17.",
+)
+
+# Slide 36: B4 Multimodal Ablations & Missing-Modality Sensitivity
+mm_rows = [
+    ["rule_or (hybrid)", "1.00", "0.8932", "High recall; simple interpretable OR gate"],
+    [
+        "calibrated_score_mean",
+        f"{FT['hybrid']['recall']:.2f}",
+        f"{FT['hybrid']['f1']:.4f}",
+        f"AUPRC {FT['hybrid']['auprc']:.4f}; FAB {FT['hybrid']['false_alert_burden_per_100']:.2f}/100",
+    ],
+    [
+        "logistic_stacking",
+        "1.00",
+        "0.99+",
+        "AUPRC 1.0000 on synthetic test; risk of overfit on synthetic",
+    ],
+    [
+        f"missing_modality (n={MM['missing_modality_test_count']})",
+        f"{MM['missing_recall']:.2f}",
+        "degraded",
+        "Fallback keeps 1.00 recall when one telemetry stream drops",
+    ],
+]
+slide(
+    "Backup B4",
+    "".join(
+        [
+            hdr(
+                "Backup B4 · Fusion ablations & degraded telemetry",
+                "Fusion strategies agree on complementarity; synthetic stacking risks overfit",
+                "EXPLORATORY AIOPS",
+                "aiops",
+                title_size=34,
+            ),
+            D(
+                64,
+                156,
+                1152,
+                None,
+                "sheet",
+                tbl(
+                    ["Fusion strategy / slice", "Recall", "F1 / slice", "Interpretation & caveat"],
+                    mm_rows,
+                    text_cols=(0, 3),
+                    compact=0,
+                ),
+                "padding:8px 12px",
+            ),
+            D(
+                64,
+                466,
+                1152,
+                148,
+                "card slate",
+                "<h3>Why calibrated_score_mean is reported in the main table</h3>"
+                "<p><code>logistic_stacking</code> reaches 1.0000 AUPRC on synthetic Corpus v2 because synthetic "
+                "feature combinations are clean. Reporting <code>calibrated_score_mean</code> in the main table "
+                "avoids overstating AIOps skill on synthetic telemetry.</p>",
+            ),
+            foot_src(
+                "docs/thesis-remediation/evidence/multimodal-fusion-2026-11-29/fusion_evaluation.json"
             ),
         ]
     ),
     tone="bone",
-    role="status",
+    role="backup",
     family="table",
-    dominant="component status",
+    dominant="ablation table",
     density="medium",
+    colour="slate",
+    notes="Backup slide explaining the three fusion strategies and the n=30 missing-modality slice.",
 )
 
-# takeaway ---------------------------------------------------------------
+# Slide 37: B5 Fail-Closed Certification Semantics & Fingerprint Lineage
+cert_rows = [
+    [
+        "CERTIFIED",
+        "All 7 required profiles pass on one clean revision and locked dependency set.",
+        "Binds one revision only; CI run, not external attestation.",
+    ],
+    [
+        "INCOMPLETE",
+        "One or more required profiles missing, stale, or not yet run.",
+        "Never upgraded by passing unrelated profiles.",
+    ],
+    [
+        "REJECTED",
+        "Any profile fails, hash mismatches, or dependency lock diverges.",
+        "Fail-closed: blocks release certification automatically.",
+    ],
+]
 slide(
-    "Takeaway",
+    "Backup B5",
     "".join(
         [
-            photo(0, 0, 1280, 720, "100% 38%", "128%"),
+            hdr(
+                "Backup B5 · Fail-closed certification semantics (#111)",
+                "Release verdicts recompute raw evidence and bind one exact revision",
+                "SOFTWARE GOVERNANCE",
+                "gov",
+                title_size=35,
+            ),
             D(
-                0,
-                0,
-                1280,
-                720,
-                "scrim",
-                "",
-                "background:linear-gradient(0deg,rgba(10,10,10,.9) 0,rgba(10,10,10,.72) 24%,rgba(10,10,10,0) 48%),linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.78) 52%,rgba(10,10,10,.25) 100%)",
-            ),
-            flow(
                 64,
-                52,
-                1040,
-                [
-                    "<div class='k'>Takeaway</div>",
-                    "<h1 style='font-size:62px;line-height:1.04'>Rules and machine learning<br>are complementary <span class='em'>by anomaly type</span>.</h1>",
-                    "<p style='font-size:21px;max-width:760px'>Across the three examples, unsupervised detection pays off only on Cardio, where anomalies are rare outliers. On 100 labelled pool problems, rankings need train-only revalidation. On 42 real tables with injected types, the synthetic pattern holds only in part, which is why the real-data matrix is the differentiator.</p>",
-                    "<div class='note' style='max-width:760px'>The pipeline, the 152-dataset pool, the protocols and the verification layer are in place. The remaining P0 corrections and the train-only replay are what remains. The photograph is the cover illustration again: one raised pad.</div>",
-                ],
-                maxh=620,
-                gap=24,
+                152,
+                1152,
+                None,
+                "sheet",
+                tbl(
+                    ["Verdict", "Machine-checked condition", "Explicit trust boundary"],
+                    cert_rows,
+                    best={(0, 0)},
+                    anom={(2, 0)},
+                    text_cols=(0, 1, 2),
+                    compact=0,
+                ),
+                "padding:8px 12px",
             ),
-            foot(
-                "github.com/theobigand/etl-anomaly-benchmark &nbsp;·&nbsp; bounded verification &nbsp;·&nbsp; 152 datasets &nbsp;·&nbsp; 17 detectors"
+            D(
+                64,
+                448,
+                1152,
+                166,
+                "card",
+                "<h3>Immutable fingerprint lineage verified across this session</h3>"
+                "<p><code>scientific_fingerprint() = 00bc79c11881ea6d...bf15d61</code><br>"
+                "<code>measurement_fingerprint() = 9cd603c619d15e17...4d7285d</code><br>"
+                "Zero bytes in <code>src/etl_benchmark/</code>, <code>experiments/*.py</code>, or sealed scientific archives were altered.</p>",
+            ),
+            foot_src(
+                "verification/certification.md · verification/release_policy.json · experiments/provenance.py"
             ),
         ]
     ),
+    tone="bone",
+    role="backup",
+    family="comparison",
+    dominant="fail-closed verdict table",
+    density="medium",
+    colour="slate certified vs terracotta rejected",
+    notes="Backup slide detailing CERTIFIED / INCOMPLETE / REJECTED semantics and fingerprint invariance.",
+)
+
+# Slide 38: B6 Data Governance, Ethics & Claim-to-Evidence Close (role="close", tone="dark")
+slide(
+    "Close",
+    "".join(
+        [
+            D(64, 108, 92, 4, "rule"),
+            D(64, 134, 860, None, "k", "Backup B6 · Data governance, ethics & traceability (#101)"),
+            "<div class='badge gov' style='position:absolute;right:64px;top:40px'>ACADEMIC INTEGRITY</div>",
+            flow(
+                64,
+                178,
+                1152,
+                [
+                    "<h1 style='font-size:56px;line-height:1.05;color:#faf8f5'>Reproducible code, non-redistributed data, and <span class='ember'>traceable claims</span></h1>",
+                    "<div style='display:flex;gap:24px;margin-top:8px'>"
+                    "<div class='card' style='flex:1'><h3>Licensing &amp; privacy</h3>"
+                    "<p>No raw Kaggle or third-party datasets are redistributed in Git; checksums and retrieval instructions only. "
+                    "PCA-transformed banking features carry known re-identification limits.</p></div>"
+                    "<div class='card' style='flex:1'><h3>Funding &amp; disclosures</h3>"
+                    "<p>Unfunded ESILV master thesis with zero competing interests. Every reference is verified 1-to-1 in "
+                    "<code>verification/references.md</code> and linked in Appendix F.</p></div>"
+                    "</div>",
+                    "<p class='src' style='margin-top:16px;color:#cbd5e1'>Thank you &nbsp;·&nbsp; github.com/theobigand/etl-anomaly-benchmark &nbsp;·&nbsp; Press N to toggle speaker notes</p>",
+                ],
+                maxh=468,
+                gap=18,
+            ),
+        ]
+    ),
+    tone="dark",
     role="close",
-    family="image-led bookend",
-    dominant="photograph",
-    density="low",
-    image="photo 1672px, 128% crop",
-    light="raking, lower left",
+    family="close",
+    dominant="closing statement + disclosures",
+    density="medium",
+    colour="midnight slate + terracotta",
+    notes=(
+        "Closing slide covering T371-T378 academic declarations (non-redistribution, PCA banking "
+        "anonymization limits, unfunded thesis, zero competing interests) and Appendix F claim-to-evidence traceability."
+    ),
 )

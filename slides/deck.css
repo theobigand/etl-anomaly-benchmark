@@ -69,6 +69,10 @@ p{font:400 20px/1.42 var(--sans)}
 
 /* tables */
 .sheet{background:#ffffff;border:1px solid var(--bone-line);border-radius:4px;color:var(--ink)}
+.sheet table,.sheet td,.sheet th{color:var(--ink)}
+.dark .sheet{background:var(--graphite-2);border:1px solid var(--graphite-line);color:var(--paper)}
+.dark .sheet table,.dark .sheet td{color:var(--paper);border-bottom-color:var(--graphite-line)}
+.dark .sheet th{background:#18202c;color:var(--paper);border-bottom:2px solid #ffffff44}
 table{border-collapse:collapse;width:100%;font:500 16px/1.28 var(--mono)}
 th{font:600 14px var(--sans);letter-spacing:.02em;text-align:right;padding:8px 10px;border-bottom:2px solid var(--ink);color:var(--ink);background:var(--bone-2)}
 td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--bone-line);font-variant-numeric:tabular-nums}

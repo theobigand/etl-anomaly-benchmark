@@ -36,7 +36,23 @@ SVG from those values. The precision-recall curves (slide 22) are drawn from `ar
 `art/tooling/export_pr_curves.py` with the detectors, datasets and seed of `experiments/run_curves.py`; the severity
 curves (slide 23) are drawn from `verification/evidence/severity.csv`. No archived PNG is embedded in the deck.
 
-## Art direction (2026-11-12)
+## Art direction (2026-11-29 reconstruction)
+
+First-principles defense reconstruction (38 slides: 32 main across six acts plus 6 backup Q&A slides)
+using the Scientific Monograph & Systems Atlas design system (`docs/roadmap/PUBLICATION_DESIGN.md`).
+Warm archival ivory (`#FAF8F5`) carries evidence slides, deep midnight slate (`#1C2430`) carries cover,
+act dividers, and closing synthesis, terracotta (`#B45309` / `#E89B4C`) marks anomalies, blind spots,
+and open governance gates, and mineral slate (`#334155`) marks verified structure. Every substantive
+slide displays one of five explicit evidence-tier badges (`Historical Scientific`, `Frozen Readiness`,
+`Live Synthetic E2E`, `Exploratory AIOps`, `Software Governance`) and carries concise speaker notes
+accessible via the `N` key (`<aside class='notes'>`, hidden in print and layout checks). Shared
+counts are loaded directly from `research/publication_facts.py`, and Slides 24-25 embed genuine live
+Grafana 13.3.2 PNG renders from `slides/assets/`. `layout_probe.js` normalizes rendered font sizes
+by the active `#stage` CSS scale factor (`px / k`) so stage viewport scaling does not trigger false
+small-text positives in full desktop Chromium builds while preserving the strict `13px` / `14px`
+1280x720 thresholds.
+
+## Prior art direction record (2026-11-12)
 
 Concept: raking light. A low light from the lower left shows what a regular surface hides, which is
 the work of an anomaly detector and of a test suite. Amber marks what the light finds or what is still

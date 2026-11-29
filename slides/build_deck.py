@@ -81,7 +81,7 @@ def assemble(write=True):
         )
     html = (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-        "<title>ETL Anomaly Benchmark and Operational Data Platform — Defense Deck</title><style>"
+        "<title>ETL Anomaly Benchmark and Operational Data Platform: Defense Deck</title><style>"
         + CSS
         + "</style></head><body>"
         "<div id='stage'>"

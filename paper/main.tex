@@ -53,7 +53,7 @@ observability stack (Airflow, DuckDB, dbt, Spark, PostgreSQL, Great Expectations
 OpenTelemetry, Alloy, Loki, Tempo, Prometheus, Grafana) is demonstrated end to end with $11$
 runbooks, and an exploratory $960$-episode synthetic Corpus~v2 evaluates local TF-IDF operational
 NLP (zero LLMs; $0.4938$ test macro-$F_1$, dropping from $0.6946$ on seen templates to $0.1989$ on
-unseen templates; $0.5418$ exact and $0.7719$ domain retrieval MRR) alongside five isolated
+unseen templates; $0.5251$ exact and $0.7719$ domain retrieval MRR) alongside five isolated
 multimodal fusion configurations where \texttt{hybrid} achieves $1.0000$ recall across all four
 fault domains (versus $0.0000$ silent data-quality recall for \texttt{metrics\_traces} and
 $0.0952$ infrastructure recall for \texttt{data\_only}) while exposing a $56.25/100$ unseen-template
@@ -1591,8 +1591,8 @@ Crucially, stratifying the test split by phrasing shift exposes surface-form fra
 (Figure~\ref{fig:multimodal-fusion}b): \texttt{tfidf\_word\_logreg} drops from $0.6946$ macro-$F_1$
 ($77.5\%$ accuracy) on seen phrasing templates ($n=89$) to $0.1989$ macro-$F_1$ ($30.1\%$ accuracy)
 on unseen templates ($n=113$). Query-excluded historical incident retrieval ($361$ library
-incidents, $114$ test queries) achieves P@1 $= 0.4737$, P@3 $= 0.4912$, R@5 $= 0.4947$, and
-MRR $= 0.5418$ for exact fault kind, rising to P@1 $= 0.7368$ and MRR $= 0.7719$ at the fault
+incidents, $114$ test queries) achieves P@1 $= 0.4825$, P@3 $= 0.4971$, R@5 $= 0.4947$, and
+MRR $= 0.5251$ for exact fault kind, rising to P@1 $= 0.7544$ and MRR $= 0.7719$ at the fault
 domain level. Unsupervised clustering (\texttt{agglomerative}: ARI $= 0.3306$, NMI $= 0.6833$,
 silhouette $= 0.4589$; \texttt{minibatch\_kmeans}: ARI $= 0.3212$, NMI $= 0.6809$) is reported
 strictly as exploratory structure discovery (\texttt{clusters\_are\_not\_verified\_labels = true}).
@@ -1996,13 +1996,36 @@ and never that it was independently attested: the author wrote the code and
 launched every run.
 
 I treat a failed or missing check as a limitation of the evidence, not as
-a successful experiment. Complete line and branch coverage and a mutation
+a successful experiment. Table~\ref{tab:dor-dod-lifecycle} summarizes the
+end-to-end Definition of Ready (DoR) to Definition of Done (DoD) lifecycle
+separating scientific experiments from code changes (\#109--\#112).
+Complete line and branch coverage and a mutation
 score of at least $95\%$ over the pipeline and the scripts are the targets, and the
 measured values, with what they leave out, are reported in
 Appendix~\ref{app:outcomes}. The
 chronological split and the window-based drift monitor have a separate
 protocol: their alert and delay measures are not pooled with the row-level
 metrics from the stratified benchmark.
+
+\begin{table*}[t]
+\caption{Research governance lifecycle from Definition of Ready (DoR) to scientific reporting (\#109--\#112; authoritative policy in \texttt{docs/thesis-remediation/GOVERNANCE\_DOR\_DOD.md}). Software verification is a necessary reproducibility floor and never establishes statistical validity or independent attestation.}
+\label{tab:dor-dod-lifecycle}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.1cm}p{4.9cm}p{4.9cm}p{4.9cm}@{}}
+\toprule
+Lifecycle stage & Experiment track & Code-change track & Required artifact / residual limit \\
+\midrule
+1.\ DoR & Preregister RQ, hypotheses, dataset licences, partitions, seeds, metrics, abstention rules, compute budget. & Reproduce defect or write failing contract test (RED) and classify affected module tier (L1--L4). & Protocol record or failing test; cannot restamp past runs retroactively. \\
+2.\ Execution & Run frozen pipeline against verified dataset digests without post-hoc threshold tuning. & Minimal root-cause fix preserving scientific fingerprint unless replay is authorized. & Versioned outputs or diff; scientific freeze blocks unauthorized replays. \\
+3.\ Test gates & Routine contracts, leakage checks, REAL SHA-256 checksums, controlled replay. & Impact-scoped FAST, DEEP (L1--L4 mutation), FAULTS (23 defects), types, tools, slides. & Machine-readable evidence records; does not test untested datasets. \\
+4.\ Evidence & Compute raw metrics, intervals, failure/skip counts, environment lock, and source hash. & Verify raw counts, focused \path{source_sha256} match, and clean working tree. & Self-authored unless externally attested; single-host timings vary. \\
+5.\ DoD & All registered checks pass or exceptions recorded; negative outcomes retained in full. & Original test passes (GREEN), zero stale mutation records, no skipped blockers. & Release verdict (\texttt{CERTIFIED}, \texttt{INCOMPLETE}, \texttt{REJECTED}) binds one revision only. \\
+6.\ Reporting & Link every manuscript/slide claim to exact run, table, figure, and evidence tier. & Update paper, slides, manifest hashes, and canonical checklists in one unit. & \path{verification.claims} and Appendix~\ref{app:claims-matrix}; editorial prose only. \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \paragraph{Risk-tiered policy and its final measurement.}
 A verification revision assigns minimum mutation scores of $80\%$
@@ -2143,7 +2166,7 @@ Every newly added or modified module outside the historical controller campaign 
 the live source hash (\texttt{tests/test\_l4\_campaign\_record.py}). As of 2026-11-29, all $88$ of
 $88$ supplementary focused records match their live \texttt{source\_sha256} ($0$ stale), with
 every module meeting or exceeding its assigned tier threshold (including the new L2 modules
-\texttt{operational\_corpus.py} $96.3\%$, \texttt{operational\_nlp.py} $92.4\%$,
+\texttt{operational\_corpus.py} $96.3\%$, \texttt{operational\_nlp.py} $92.5\%$,
 \texttt{multimodal\_fusion.py} $92.4\%$, and \texttt{publication\_facts.py} $97.0\%$, with any
 timeout conservatively counted as survived). These focused runs provide current local development
 evidence and are reported strictly apart from the Linux controller campaign in

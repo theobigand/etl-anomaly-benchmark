@@ -34,3 +34,16 @@ Rights: produced by the author for this thesis; no third-party material.
   predates later code changes and also reused one colour for two methods (ten colours, eleven curves). The slide uses
   the regenerated values and says so; the paper figure is unchanged.
 - Severity curves are read from `verification/evidence/severity.csv` (mean over three seeds, synthetic).
+
+## Live Grafana screenshots (2026-11-29)
+
+Three genuine `1440x900` browser captures from the running Docker Compose Grafana 13.3.2 instance
+during `platform/e2e_check.py` (11-step E2E run, issue #167, archived in
+`docs/thesis-remediation/evidence/observability-e2e-2026-11-29/screenshots/`) are mirrored under
+`slides/assets/` for Slides 24-25 (evidence tier: Live Synthetic E2E, synthetic streams only):
+
+| File | Slide | Resolution | SHA-256 |
+| --- | --- | --- | --- |
+| `slides/assets/grafana_pipeline_overview.png` | Slide 24 | 1440x900 | `e3e26dadc69170d5430150e979132a440b5ea5a54c709d141e9f9ef163ea2b7c` |
+| `slides/assets/grafana_pipeline_reliability_alerting.png` | Slide 25 | 1440x900 | `53b720e0f7fe643b5094daa7bf8742afd1812c6e57a69f2f6e231e66f8ea3d83` |
+| `slides/assets/grafana_data_observability.png` | Slide 25 | 1440x900 | `848c705ce8c667adc05bd552457a89a0ce8ac1f7e9e2249fb70ee0f59fe5824b` |
