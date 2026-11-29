@@ -112,10 +112,24 @@ def test_the_areas_without_a_source_are_not_available_with_a_reason_never_zero(e
             "status": "not_available",
             "reason": reason,
         }
+    assert "aiops.incidents" not in kc.NOT_AVAILABLE
+
+
+def test_the_aiops_kpis_come_from_the_synthetic_collection_with_their_denominators(evidence):
+    out = kc.compute()
+    incidents = out["aiops.incidents"]
+    precision = out["aiops.root_cause_precision"]
+    coverage = out["aiops.root_cause_coverage"]
+    assert incidents["status"] == precision["status"] == coverage["status"] == "computed"
+    assert incidents["denominator"] == coverage["denominator"] == 14
+    assert incidents["numerator"] == 12 and incidents["value"] == pytest.approx(12 / 14)
+    assert precision["denominator"] == coverage["numerator"] == 12
+    assert precision["numerator"] == 12 and precision["value"] == 1.0
     assert (
-        "incident" in kc.NOT_AVAILABLE["aiops.incidents"]
-        and "log errors" in kc.NOT_AVAILABLE["aiops.incidents"]
+        "log error" in incidents["definition"]
+        and "not a confirmed cause" in precision["definition"]
     )
+    assert "coverage" in precision["definition"]
 
 
 def test_every_kpi_names_its_unit_definition_numerator_denominator_and_source(evidence):
@@ -127,7 +141,10 @@ def test_every_kpi_names_its_unit_definition_numerator_denominator_and_source(ev
         assert all(entry[k] for k in ("definition", "numerator_is", "denominator_is", "source")), (
             name
         )
-        assert (kc.ROOT / entry["source"]).exists(), name
+        base = (
+            Path(kc.__file__).parent.parent if entry["source"].startswith("research/") else kc.ROOT
+        )
+        assert (base / entry["source"]).exists(), name
 
 
 def test_the_committed_catalog_computes_from_the_real_evidence_without_error():

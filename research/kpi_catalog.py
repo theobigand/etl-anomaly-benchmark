@@ -8,10 +8,12 @@ here reads a benchmark view, fits a detector or produces a scientific result: th
 counts and measurements already recorded in the evidence files.
 
 Two rules the catalog keeps. A log error is not an independent incident: an incident KPI counts
-incident identifiers, never log lines, and no such KPI exists until the incident catalog (#175)
-does. A coverage figure names its stage: a group that is *acquired* is not *executable*, and
-*executable* is not *executed*, *evaluated* or *included*. Synthetic data only. The module sits
-outside the scientific fingerprint (ADR-0001).
+incident records and injected incidents, never log lines. The AIOps KPIs are computed from the
+seeded synthetic scenario collection of ``incident_catalog`` (a documented small collection, not
+real operations) and the root-cause precision is always read with its coverage. A coverage figure
+names its stage: a group that is *acquired* is not *executable*, and *executable* is not
+*executed*, *evaluated* or *included*. Synthetic data only. The module sits outside the scientific
+fingerprint (ADR-0001).
 """
 
 from __future__ import annotations
@@ -19,11 +21,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 REGISTRY = "verification/evidence/dataset_registry_v2"
 LEDGER = f"{REGISTRY}/utilization_ledger.json"
 EXPOSURE = f"{REGISTRY}/exposure_inventory.json"
@@ -82,6 +86,45 @@ def _records_current() -> tuple[int, int]:
 
 
 #: id -> (area, unit, definition, numerator, denominator, source, function)
+AIOPS_SEED = 2
+AIOPS_KINDS_REPEATS = 2
+
+
+def _aiops() -> tuple[dict[str, Any], dict[str, Any]]:
+    """Grouping and diagnosis of the seeded synthetic scenario collection (every kind twice)."""
+    import tempfile
+
+    import incident_catalog as ic
+    import incident_correlation as icr
+    import root_cause as rc
+
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "catalog"
+        manifest = ic.generate(AIOPS_SEED, ic.KINDS * AIOPS_KINDS_REPEATS, out)
+        events = ic.detector_view(out)
+    incidents = icr.group(events)
+    grouping = icr.score(incidents, manifest)
+    diagnoses = [rc.diagnose(i, events) for i in incidents]
+    return grouping, rc.evaluate(diagnoses, incidents, manifest)
+
+
+def _incidents_covered() -> tuple[int, int]:
+    grouping, _ = _aiops()
+    covered = len(grouping["found"]) - len(grouping["split_incidents"])
+    return covered if grouping["pure"] else 0, grouping["injected"]
+
+
+def _root_cause_correct() -> tuple[int, int]:
+    _, result = _aiops()
+    diagnosed = result["diagnosed"]
+    return round((result["top1_diagnosed"] or 0) * diagnosed), diagnosed
+
+
+def _root_cause_coverage() -> tuple[int, int]:
+    _, result = _aiops()
+    return result["diagnosed"], result["injected"]
+
+
 KPIS: dict[str, tuple[str, str, str, str, str, str, Callable[[], tuple[float, float | None]]]] = {
     "coverage.groups_structurally_compatible": (
         "coverage",
@@ -173,12 +216,41 @@ KPIS: dict[str, tuple[str, str, str, str, str, str, Callable[[], tuple[float, fl
         RECORDS,
         _records_current,
     ),
+    "aiops.incidents": (
+        "aiops",
+        "ratio",
+        "injected incidents of the seeded synthetic collection (every fault kind twice) "
+        "covered by exactly one record "
+        "(a log error is not an incident; a pure grouping is required)",
+        "injected incidents covered by exactly one record",
+        "injected incidents",
+        "research/incident_catalog.py",
+        _incidents_covered,
+    ),
+    "aiops.root_cause_precision": (
+        "aiops",
+        "ratio",
+        "diagnosed incident records whose top-ranked cause is the injected cause "
+        "(a ranked candidate, not a confirmed cause); abstentions are in the coverage KPI",
+        "diagnosed records with the injected cause ranked first",
+        "diagnosed records",
+        "research/root_cause.py",
+        _root_cause_correct,
+    ),
+    "aiops.root_cause_coverage": (
+        "aiops",
+        "ratio",
+        "injected incidents with a diagnosed (not abstained) record; always read with the "
+        "precision KPI",
+        "injected incidents diagnosed",
+        "injected incidents",
+        "research/root_cause.py",
+        _root_cause_coverage,
+    ),
 }
 #: areas the roadmap names whose source does not exist yet, with the reason
 NOT_AVAILABLE = {
     "quality.operational_checks": "no data quality checks recorded over a series of runs",
-    "aiops.incidents": "no incident catalog (#175); log errors are not independent incidents",
-    "aiops.root_cause_precision": "no root-cause evaluation exists (#182)",
 }
 
 

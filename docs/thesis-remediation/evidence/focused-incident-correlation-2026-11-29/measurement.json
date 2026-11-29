@@ -1,0 +1,31 @@
+{
+  "base_head": "7232500e762a79e2fb59dcd11eec1433fd6930ab",
+  "command": "python -m mutmut run \"research.incident_correlation.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only test_incident_correlation.py",
+  "date": "2026-11-29",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of one new engineering module (issue #181); not the controller campaign, not attested",
+  "modules": {
+    "research/incident_correlation.py": {
+      "eligible": 341,
+      "killed": 329,
+      "level": "L2",
+      "raw_score": 96.5,
+      "source_sha256": "a03d6de1ab069dbb68b549981deea2f351ce7b40cb359bc56ad6a34ec25598c5",
+      "status": "PASS_RAW",
+      "survived": 12,
+      "threshold": 90,
+      "timed_out_counted_as_survived": 1
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed; the single timeout is counted as survived (11 survived plus 1 timed out).",
+  "survivors": {
+    "research/incident_correlation.py": [
+      "12 survived including 1 timeout; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured module and its tests"
+}
