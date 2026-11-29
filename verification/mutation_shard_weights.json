@@ -31,7 +31,7 @@
   "research/deep_typed.py": 442,
   "research/data_observability.py": 125,
   "research/telemetry_archive.py": 428,
-  "research/kpi_catalog.py": 159,
+  "research/kpi_catalog.py": 217,
   "research/incident_catalog.py": 525,
   "research/operational_models.py": 256,
   "research/operational_features.py": 169,
