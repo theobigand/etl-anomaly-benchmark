@@ -67,17 +67,19 @@ def test_the_unit_table_agrees_with_the_registry_units_and_detectors_run_on_regi
     assert all(cm.UNITS[unit][1] == "registered" for unit in ru.DETECTOR_UNITS)
 
 
-def test_a_protocol_row_lists_its_own_unit_without_a_runner_and_the_registered_batch_unit(tmp_path):
+def test_a_protocol_row_lists_its_own_unit_with_technical_runner_and_the_registered_batch_unit(
+    tmp_path,
+):
     cells = cm.build(_setup(tmp_path))["protocols"]["P-TS"]
     own, batch = cells
-    assert own == {
-        "unit": "time_window",
-        "operators": ["level_shift"],
-        "detectors": [],
-        "metrics": ["tp", "fp", "fn"],
-        "executable": False,
-    }
+    assert own["unit"] == "time_window"
+    assert own["operators"] == ["level_shift"]
+    assert own["metrics"] == ["tp", "fp", "fn"]
+    assert own["technical_runner"] is True
+    assert own["executable"] is False
+    assert len(own["detectors"]) == 17
     assert batch["unit"] == "temporal_batch" and batch["executable"] is True
+    assert batch["technical_runner"] is True
     assert batch["detectors"] == list(pb.DETECTORS)
     assert batch["operators"] == list(pb.MECHANISMS)
     assert batch["metrics"] == ["recall", "false_alert_rate", "roc_auc", "ap"]
@@ -87,6 +89,7 @@ def test_a_provisional_unit_is_listed_but_never_executable_or_given_detectors(tm
     rel = cm.build(_setup(tmp_path))["protocols"]["P-REL"]
     provisional = next(c for c in rel if c["unit"] == "relational_load")
     assert provisional["executable"] is False and provisional["detectors"] == []
+    assert provisional["technical_runner"] is False
     assert "referential_integrity" in provisional["operators"]
 
 
@@ -95,7 +98,7 @@ def test_groups_get_their_units_per_participation_from_protocol_and_audit_only(t
     (ga,) = groups["ga"]["participations"]
     assert ga["category"] == "C3" and ga["protocol"] == "P-TS"
     assert ga["units"] == [
-        {"unit": "time_window", "runnable": False, "reason": "no registry-driven runner"},
+        {"unit": "time_window", "runnable": False, "reason": cm.UNIT_APPROVAL_REASON},
         {"unit": "temporal_batch", "runnable": True, "reason": ""},
     ]
     (gb,) = groups["gb"]["participations"]

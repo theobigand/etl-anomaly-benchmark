@@ -30,25 +30,23 @@ contracts, technical failure detection), with no access to ground truth for anal
 inference, no score, metric, threshold or selection by performance, and the freeze stays active. What was done under
 that wording, and what it did not change, is in [UNIT_DRY_RUN.md](UNIT_DRY_RUN.md).
 
-## What each issue still needs
+## What each issue still needs (reconciled 2026-11-30, #258)
 
-| Issue | Unit | Registry state (compatibility model, 2026-11-26) | Missing | Permitted next work | Approval boundary |
-|---|---|---|---|---|---|
-| #135 | typed-injection execution for unit-level-compatible groups | P-TAB, P-TS groups resolve to `row` and `time_window` with no unit-level runner | a registry-driven dry-run adapter and per-group reasons | adapter on synthetic fixtures plus metadata verdict per group | none for the dry run; none for results because none are produced |
-| #136 | numeric and temporal batch coverage | 47 groups executable at `temporal_batch`; the other groups carry reasons from the audit | executable count reported apart from the 47; precise reasons | report from the existing audit and compatibility model | batch unit is registered; changing it needs S03 |
-| #137 | event sequence and event window (C4, P-SEQ) | 25 groups on `event_sequence` and `event_window`, 3 C4 groups on P-TAB; none runnable at those units | provisional definition, ground truth, metrics, operators, fixtures | all of it as provisional; synthetic fixtures | approval of the unit before any scientific use (S03) |
-| #138 | relational load (C5, P-REL) | 36 groups on `relationship` and `relational_load`; the registered batch unit runs on 6 | provisional definition; reconcile with T425 in #131 | referential-integrity operator already exists; unit and fixtures | approval before scientific use (S03) |
-| #139 | document batch and nested path (C6, P-NEST) | 30 groups on `nested_path` and `document_batch`; none runnable | provisional unit, path-aware profile and operators | all of it as provisional; synthetic nested fixtures | approval before scientific use (S03) |
-| #154 | amendments | blocked by #137 to #139 | one dated amendment per unit type | draft only | owner approval is recorded only by the owner |
+| Issue | Unit | Registry state (2026-11-30) | Implemented | Approval boundary |
+|---|---|---|---|---|
+| #135 | typed-injection execution (`P-TAB`, `P-TS`) | 152/152 participations pass structural dry run | `unit_dry_run.py` + `protocol_engine.py` (`TypedTabFeaturizer`, `TabularConstraints`, chronological windows) | S03 approval (#154) and freeze lift before scientific runs |
+| #136 | numeric and temporal batch coverage | 47 groups scientifically executable at `temporal_batch` | `registry_units.py` + `pipeline_batch.py` + `utilization_ledger.py` | batch unit is registered; changing it needs S03 |
+| #137 | event sequence and event window (`C4`, `P-SEQ`) | 28/28 participations pass structural dry run | `protocol_engine.py` + `sequence_constraints` on synthetic fixtures | S03 approval (#154) before scientific use |
+| #138 | relational load (`C5`, `P-REL`) | 36/36 participations pass structural dry run; 37/37 views verified | `wave1_relational_relations.json`, `RelationalFeaturizer`, `fk_integrity` on synthetic fixtures | S03 approval (#154) before scientific use |
+| #139 | document batch and nested path (`C6`, `P-NEST`) | 29/30 participations pass structural dry run (`openalex` passes `C5/P-REL`) | `protocol_engine.py` path-aware `nested_path` + `schema_path_rules` on synthetic fixtures | S03 approval (#154) before scientific use |
+| #154 | unit amendments | all technical adapters and runners implemented | unit specs + `protocol_engine.py` + `corpus_technical_audit.md` | owner approval is recorded only by the owner |
 
-## Why C6 has no executable group
+## Why C6 has zero scientifically executable groups
 
-C6 maps to P-NEST, whose two candidate units are `nested_path` (defined by the protocol, no runner) and `document_batch`
-(provisional, no approved definition). Every other category also resolves to the registered `temporal_batch`, which is
-the only unit with a profile and a runner (`DETECTOR_UNITS`), so P-NEST is the only protocol without a route to it.
-Nested documents are not flattened into a table on purpose (#139 non-goal), so C6 stays at zero executable groups until a
-path-aware unit is implemented (#139) and approved (#154). Nothing in the registry privileges a dataset: the model is
-read from protocol, audit and unit tables.
+C6 maps to `P-NEST`, whose two candidate units are `nested_path` (protocol-defined, technical runner implemented in
+`research/protocol_engine.py`) and `document_batch` (provisional). Nested documents are never flattened into a flat
+table (#139 non-goal). Twenty-nine of thirty C6 participations pass structural dry runs, so C6 is technically ready and
+remains at zero scientifically approved groups strictly pending S03 unit approval (#154 / D-13) and freeze lift.
 
 ## What this changes in the ledger
 

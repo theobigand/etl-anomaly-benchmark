@@ -7,7 +7,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -32,7 +32,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -57,7 +57,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -77,7 +77,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -97,7 +97,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -122,7 +122,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -142,7 +142,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -167,7 +167,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -187,7 +187,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -207,7 +207,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -227,7 +227,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -247,7 +247,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -267,7 +267,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -287,7 +287,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -307,7 +307,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -327,7 +327,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -347,7 +347,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -367,7 +367,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -392,7 +392,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -417,7 +417,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -437,7 +437,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -457,7 +457,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -477,7 +477,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -493,7 +493,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -518,7 +518,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -538,7 +538,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -558,7 +558,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -583,7 +583,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -603,7 +603,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -623,7 +623,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -643,7 +643,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -663,7 +663,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -683,7 +683,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -703,7 +703,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -723,7 +723,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -743,7 +743,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -763,7 +763,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -783,7 +783,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -803,7 +803,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -823,7 +823,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -843,7 +843,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -868,7 +868,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -888,7 +888,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -908,7 +908,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -928,7 +928,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -948,7 +948,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -968,7 +968,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -993,7 +993,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -1013,7 +1013,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -1033,7 +1033,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -1053,7 +1053,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -1073,7 +1073,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1098,7 +1098,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -1118,7 +1118,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -1143,7 +1143,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -1168,7 +1168,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -1188,7 +1188,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1213,7 +1213,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -1233,7 +1233,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -1253,7 +1253,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -1273,7 +1273,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -1293,7 +1293,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1318,7 +1318,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -1334,7 +1334,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1355,7 +1355,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -1375,7 +1375,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -1391,7 +1391,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -1416,7 +1416,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -1436,7 +1436,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -1456,7 +1456,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -1481,7 +1481,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -1501,7 +1501,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1526,7 +1526,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1551,7 +1551,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1576,7 +1576,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1601,7 +1601,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1626,7 +1626,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1651,7 +1651,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1676,7 +1676,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1701,7 +1701,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1726,7 +1726,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1751,7 +1751,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1776,7 +1776,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1801,7 +1801,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1826,7 +1826,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -1846,7 +1846,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -1871,7 +1871,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -1896,7 +1896,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -1916,7 +1916,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -1932,7 +1932,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -1957,7 +1957,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -1982,7 +1982,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -2007,7 +2007,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2027,7 +2027,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -2052,7 +2052,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2072,7 +2072,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -2092,7 +2092,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2112,7 +2112,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -2132,7 +2132,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -2157,7 +2157,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -2182,7 +2182,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2202,7 +2202,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2222,7 +2222,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2238,7 +2238,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2258,7 +2258,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -2283,7 +2283,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -2308,7 +2308,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2328,7 +2328,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -2348,7 +2348,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2368,7 +2368,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -2393,7 +2393,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -2413,7 +2413,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2433,7 +2433,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2453,7 +2453,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2473,7 +2473,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -2493,7 +2493,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -2513,7 +2513,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -2533,7 +2533,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -2558,7 +2558,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -2583,7 +2583,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -2603,7 +2603,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2623,7 +2623,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2643,7 +2643,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2663,7 +2663,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -2684,7 +2684,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2704,7 +2704,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2724,7 +2724,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2744,7 +2744,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2764,7 +2764,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2784,7 +2784,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -2809,7 +2809,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2825,7 +2825,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -2850,7 +2850,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2870,7 +2870,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -2890,7 +2890,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2910,7 +2910,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -2930,7 +2930,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -2955,7 +2955,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -2975,7 +2975,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -3000,7 +3000,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -3020,7 +3020,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -3040,7 +3040,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -3060,7 +3060,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -3085,7 +3085,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -3105,7 +3105,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3125,7 +3125,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -3145,7 +3145,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3165,7 +3165,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3185,7 +3185,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3205,7 +3205,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -3230,7 +3230,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -3250,7 +3250,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3270,7 +3270,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -3290,7 +3290,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -3315,7 +3315,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -3335,7 +3335,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -3360,7 +3360,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3380,7 +3380,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3400,7 +3400,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3420,7 +3420,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3440,7 +3440,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3460,7 +3460,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3480,7 +3480,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3500,7 +3500,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3520,7 +3520,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3540,7 +3540,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3560,7 +3560,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3580,7 +3580,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3600,7 +3600,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3620,7 +3620,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3640,7 +3640,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3660,7 +3660,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3680,7 +3680,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3700,7 +3700,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3720,7 +3720,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3740,7 +3740,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3760,7 +3760,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3780,7 +3780,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3800,7 +3800,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3820,7 +3820,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3840,7 +3840,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3860,7 +3860,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3880,7 +3880,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3900,7 +3900,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3920,7 +3920,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3940,7 +3940,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3960,7 +3960,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -3980,7 +3980,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4000,7 +4000,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4020,7 +4020,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4040,7 +4040,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4060,7 +4060,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4080,7 +4080,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4100,7 +4100,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4120,7 +4120,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4140,7 +4140,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4160,7 +4160,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4180,7 +4180,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4200,7 +4200,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4220,7 +4220,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4240,7 +4240,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4260,7 +4260,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4280,7 +4280,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4300,7 +4300,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4320,7 +4320,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4340,7 +4340,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4360,7 +4360,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4380,7 +4380,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4400,7 +4400,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4420,7 +4420,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4440,7 +4440,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4460,7 +4460,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4480,7 +4480,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4500,7 +4500,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4520,7 +4520,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4540,7 +4540,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4560,7 +4560,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4580,7 +4580,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4600,7 +4600,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4620,7 +4620,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4640,7 +4640,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4660,7 +4660,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4680,7 +4680,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4700,7 +4700,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -4725,7 +4725,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4745,7 +4745,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4765,7 +4765,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -4785,7 +4785,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -4801,7 +4801,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -4826,7 +4826,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4846,7 +4846,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -4871,7 +4871,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -4891,7 +4891,7 @@
      "protocol": "P-TS",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "time_window"
       },
@@ -4911,7 +4911,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -4936,7 +4936,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4956,7 +4956,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -4976,7 +4976,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -5001,7 +5001,7 @@
      "protocol": "P-SEQ",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "event_sequence"
       },
@@ -5026,7 +5026,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -5046,7 +5046,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -5071,7 +5071,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -5091,7 +5091,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -5111,7 +5111,7 @@
      "protocol": "P-TAB",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "row"
       },
@@ -5127,7 +5127,7 @@
      "protocol": "P-REL",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "relationship"
       },
@@ -5148,7 +5148,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -5168,7 +5168,7 @@
      "protocol": "P-NEST",
      "units": [
       {
-       "reason": "no registry-driven runner",
+       "reason": "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)",
        "runnable": false,
        "unit": "nested_path"
       },
@@ -5289,7 +5289,25 @@
  "protocols": {
   "P-NEST": [
    {
-    "detectors": [],
+    "detectors": [
+     "ae1svm",
+     "autoencoder",
+     "copod",
+     "deep_svdd",
+     "dif",
+     "ecod",
+     "hbos",
+     "iqr",
+     "isolation_forest",
+     "knn",
+     "lof",
+     "lunar",
+     "ocsvm",
+     "pca",
+     "schema_path_rules",
+     "vae",
+     "zscore"
+    ],
     "executable": false,
     "metrics": [
      "tp",
@@ -5304,6 +5322,7 @@
      "broken_hierarchy",
      "schema_evolution_violation"
     ],
+    "technical_runner": true,
     "unit": "nested_path"
    },
    {
@@ -5322,12 +5341,31 @@
      "null_spike",
      "schema_drop"
     ],
+    "technical_runner": false,
     "unit": "document_batch"
    }
   ],
   "P-REL": [
    {
-    "detectors": [],
+    "detectors": [
+     "ae1svm",
+     "autoencoder",
+     "copod",
+     "deep_svdd",
+     "dif",
+     "ecod",
+     "fk_integrity",
+     "hbos",
+     "iqr",
+     "isolation_forest",
+     "knn",
+     "lof",
+     "lunar",
+     "ocsvm",
+     "pca",
+     "vae",
+     "zscore"
+    ],
     "executable": false,
     "metrics": [
      "tp",
@@ -5342,6 +5380,7 @@
      "duplicate_entity",
      "relationship_anomaly"
     ],
+    "technical_runner": true,
     "unit": "relationship"
    },
    {
@@ -5380,6 +5419,7 @@
      "distribution_shift",
      "silent_corruption"
     ],
+    "technical_runner": true,
     "unit": "temporal_batch"
    },
    {
@@ -5398,12 +5438,31 @@
      "null_spike",
      "referential_integrity"
     ],
+    "technical_runner": false,
     "unit": "relational_load"
    }
   ],
   "P-SEQ": [
    {
-    "detectors": [],
+    "detectors": [
+     "ae1svm",
+     "autoencoder",
+     "copod",
+     "deep_svdd",
+     "dif",
+     "ecod",
+     "hbos",
+     "iqr",
+     "isolation_forest",
+     "knn",
+     "lof",
+     "lunar",
+     "ocsvm",
+     "pca",
+     "sequence_constraints",
+     "vae",
+     "zscore"
+    ],
     "executable": false,
     "metrics": [
      "tp",
@@ -5418,6 +5477,7 @@
      "duplicate_event",
      "abnormal_transition"
     ],
+    "technical_runner": true,
     "unit": "event_sequence"
    },
    {
@@ -5456,6 +5516,7 @@
      "distribution_shift",
      "silent_corruption"
     ],
+    "technical_runner": true,
     "unit": "temporal_batch"
    },
    {
@@ -5473,12 +5534,31 @@
      "stale_batch",
      "schema_drop"
     ],
+    "technical_runner": false,
     "unit": "event_window"
    }
   ],
   "P-TAB": [
    {
-    "detectors": [],
+    "detectors": [
+     "ae1svm",
+     "autoencoder",
+     "copod",
+     "deep_svdd",
+     "dif",
+     "ecod",
+     "great_expectations",
+     "hbos",
+     "iqr",
+     "isolation_forest",
+     "knn",
+     "lof",
+     "lunar",
+     "ocsvm",
+     "pca",
+     "vae",
+     "zscore"
+    ],
     "executable": false,
     "metrics": [
      "tp",
@@ -5494,6 +5574,7 @@
      "cross_field_violation",
      "abnormal_entity_behaviour"
     ],
+    "technical_runner": true,
     "unit": "row"
    },
    {
@@ -5532,12 +5613,31 @@
      "distribution_shift",
      "silent_corruption"
     ],
+    "technical_runner": true,
     "unit": "temporal_batch"
    }
   ],
   "P-TS": [
    {
-    "detectors": [],
+    "detectors": [
+     "ae1svm",
+     "autoencoder",
+     "copod",
+     "deep_svdd",
+     "dif",
+     "ecod",
+     "great_expectations",
+     "hbos",
+     "iqr",
+     "isolation_forest",
+     "knn",
+     "lof",
+     "lunar",
+     "ocsvm",
+     "pca",
+     "vae",
+     "zscore"
+    ],
     "executable": false,
     "metrics": [
      "tp",
@@ -5555,6 +5655,7 @@
      "delayed_arrival",
      "prevalence_change"
     ],
+    "technical_runner": true,
     "unit": "time_window"
    },
    {
@@ -5593,6 +5694,7 @@
      "distribution_shift",
      "silent_corruption"
     ],
+    "technical_runner": true,
     "unit": "temporal_batch"
    }
   ]

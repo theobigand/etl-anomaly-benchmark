@@ -26,6 +26,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import detector_applicability as da
 import pipeline_batch as pb
 import registry_units as ru
 import utilization_ledger as ul
@@ -34,6 +35,9 @@ EVIDENCE = ru.EVIDENCE
 OUTPUT = EVIDENCE / "compatibility_model.json"
 NATURAL, REPLAYED, LOGICAL = "natural", "replayed", "logical"
 PROTOCOL_DEFINED, REGISTERED, PROVISIONAL = "protocol_defined", ru.REGISTERED, "provisional"
+UNIT_APPROVAL_REASON = (
+    "runner implemented (protocol_engine); awaits S03 unit amendment (#154 / D-13)"
+)
 #: unit -> (kind, status, basis); the units of the unit-level protocols are named by the protocols
 UNITS: dict[str, tuple[str, str, str]] = {
     "row": (NATURAL, PROTOCOL_DEFINED, "a row of a source table"),
@@ -59,14 +63,25 @@ def unit_definitions() -> dict[str, dict[str, Any]]:
     }
 
 
+def _protocol_detectors(protocol: str) -> list[str]:
+    """Detectors with an implemented technical contract for this protocol (awaiting S03)."""
+    return sorted(
+        c["detector"]
+        for c in da.matrix()
+        if c["protocol"] == protocol
+        and c["status"] in ("supported_existing_adapter", "adapter_implemented_pending_approval")
+    )
+
+
 def protocol_cells(protocol: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
     """Unit x operator x detector x metric rows of one protocol."""
     cells = [
         {
             "unit": spec["detection_unit"],
             "operators": list(spec["mechanisms"]),
-            "detectors": [],  # no registry-driven unit-level runner exists yet
+            "detectors": _protocol_detectors(protocol),
             "metrics": list(MATCH_METRICS),
+            "technical_runner": True,
             "executable": False,
         }
     ]
@@ -79,6 +94,7 @@ def protocol_cells(protocol: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
                 "operators": list(mechanisms),
                 "detectors": list(pb.DETECTORS) if runnable else [],
                 "metrics": list(BATCH_METRICS),
+                "technical_runner": runnable,
                 "executable": runnable,
             }
         )
@@ -87,7 +103,7 @@ def protocol_cells(protocol: str, spec: dict[str, Any]) -> list[dict[str, Any]]:
 
 def group_units(protocol: str, entry: dict[str, Any], detection_unit: str) -> list[dict[str, Any]]:
     """Units that apply to one participation: the protocol's own and each candidate batch unit."""
-    out = [{"unit": detection_unit, "runnable": False, "reason": "no registry-driven runner"}]
+    out = [{"unit": detection_unit, "runnable": False, "reason": UNIT_APPROVAL_REASON}]
     for item in ru.compatibility(protocol, entry):
         out.append({"unit": item["unit"], "runnable": item["runnable"], "reason": item["reason"]})
     return out

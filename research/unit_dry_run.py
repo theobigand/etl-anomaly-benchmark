@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
@@ -38,6 +39,10 @@ import utilization_ledger as ul
 PROBE = 5000
 EVIDENCE = bp.EVIDENCE
 OUTPUT = EVIDENCE / "structural_dry_run.json"
+ELAPSED_AXIS = re.compile(
+    r"(?:^|_)(?:elapsed|hours_elapsed|elapsed_s|time|timestamp|epoch|met|t_s)(?:$|_)", re.I
+)
+SEQ_ORDER_AXIS = re.compile(r"(?:^|_)(?:order|seq|step|epoch|met|date|time|timestamp)(?:$|_)", re.I)
 CODES = (
     "view_missing",
     "no_table",
@@ -53,9 +58,12 @@ CODES = (
     "unsupported_protocol",
     "adapter_error",
 )
-#: the unit-level protocols have no detector runner and the freeze forbids a scientific run
+#: the unit-level runner is implemented in protocol_engine; S03 approval and freeze block runs
 NUMERIC_AXIS = "numeric epoch or elapsed-time axes are not recognised by this adapter"
-FREEZE_REASON = "the experiment freeze is active and no detector runner exists for this protocol"
+FREEZE_REASON = (
+    "the experiment freeze is active and S03 unit approval (#154 / D-13) is pending "
+    "(runner implemented in protocol_engine)"
+)
 
 
 @dataclass(frozen=True)
@@ -147,6 +155,33 @@ def adapt_tab(
     raise Failure("no_value_column", "no table has a usable column")
 
 
+def _elapsed_axis(frame: pd.DataFrame) -> tuple[str | None, bool]:
+    """Find a numeric elapsed-time or epoch column when no parseable calendar instant exists."""
+    for name in frame.columns:
+        col = frame[name]
+        if not pd.api.types.is_numeric_dtype(col) or pd.api.types.is_bool_dtype(col):
+            continue
+        if not ELAPSED_AXIS.search(str(name)) or col.nunique() <= 1:
+            continue
+        if col.is_monotonic_increasing:
+            return str(name), True
+        keys = [
+            c
+            for c in frame.columns
+            if c != name
+            and not pd.api.types.is_float_dtype(frame[c])
+            and 1 <= frame[c].nunique() < len(frame)
+        ]
+        ordered = any(
+            bool(
+                frame.groupby(k, sort=False)[name].apply(lambda s: s.is_monotonic_increasing).all()
+            )
+            for k in keys[:3]
+        )
+        return str(name), ordered
+    return None, False
+
+
 def adapt_ts(
     paths: list[Path], entry: dict[str, Any], fact: dict[str, Any], views: Path
 ) -> dict[str, Any]:
@@ -155,6 +190,11 @@ def adapt_ts(
     for path in csv_tables(paths):
         frame, withheld = probe(path)
         axis = bp.time_column(frame)
+        elapsed_ordered = False
+        is_elapsed = False
+        if axis is None:
+            axis, elapsed_ordered = _elapsed_axis(frame)
+            is_elapsed = axis is not None
         if axis is None:
             reasons.append(
                 Failure(
@@ -170,7 +210,11 @@ def adapt_ts(
         elif rows < fact["min_units"]:
             reasons.append(Failure("too_few_units", f"{rows} rows, {fact['min_units']} needed"))
         else:
-            ordered = bool(bp.parse_time(frame[axis]).is_monotonic_increasing)
+            ordered = (
+                elapsed_ordered
+                if is_elapsed
+                else bool(bp.parse_time(frame[axis]).is_monotonic_increasing)
+            )
             return {
                 "table": path.name,
                 "rows": rows,
@@ -180,6 +224,39 @@ def adapt_ts(
                 "withheld_columns": withheld,
             }
     raise reasons[0]
+
+
+def _seq_numeric_order(frame: pd.DataFrame) -> str | None:
+    """Find a per-case monotonic sequence order or Unix-epoch timestamp column."""
+    cases = [
+        c
+        for c in frame.columns
+        if not pd.api.types.is_float_dtype(frame[c]) and 2 <= frame[c].nunique() < len(frame)
+    ]
+    for name in frame.columns:
+        col = frame[name]
+        if not pd.api.types.is_numeric_dtype(col) or pd.api.types.is_bool_dtype(col):
+            continue
+        if col.nunique() <= 1:
+            continue
+        non_null = col.dropna()
+        if (
+            pd.api.types.is_integer_dtype(col)
+            and len(non_null) > 0
+            and int(non_null.min()) >= 10**8
+            and int(non_null.max()) <= 10**13
+            and cases
+        ):
+            return str(name)
+        if SEQ_ORDER_AXIS.search(str(name)):
+            for case in cases:
+                if case != name and bool(
+                    frame.groupby(case, sort=False)[name]
+                    .apply(lambda s: s.is_monotonic_increasing)
+                    .all()
+                ):
+                    return str(name)
+    return None
 
 
 def adapt_seq(
@@ -195,14 +272,15 @@ def adapt_seq(
             for c in frame.columns
             if pd.api.types.is_integer_dtype(frame[c]) and frame[c].is_monotonic_increasing
         ]
+        order_col = axis or (ordinal[0] if ordinal else _seq_numeric_order(frame))
         kinds = [
             c
             for c in frame.columns
-            if c != axis and c not in ordinal and not pd.api.types.is_float_dtype(frame[c])
+            if c != order_col and c not in ordinal and not pd.api.types.is_float_dtype(frame[c])
         ]
         kinds = [c for c in kinds if 2 <= frame[c].nunique() <= max(50, len(frame) // 2)]
         rows = rows_of(entry, path)
-        if axis is None and not ordinal:
+        if order_col is None:
             reasons.append(
                 Failure(
                     "no_event_order",
@@ -217,7 +295,7 @@ def adapt_seq(
             return {
                 "table": path.name,
                 "events": rows,
-                "order_column": axis or ordinal[0],
+                "order_column": order_col,
                 "event_type_candidates": len(kinds),
                 "withheld_columns": withheld,
             }
@@ -229,7 +307,14 @@ def adapt_rel(
 ) -> dict[str, Any]:
     """P-REL, unit ``relationship``: declared foreign keys whose columns exist in the tables."""
     keys = rel.declared_keys({fact["view"]: entry}).get(fact["view"], [])
-    tables = {p.stem: set(allowed_columns(p)) for p in csv_tables(paths)}
+    view_root = views / fact["view"]
+    tables: dict[str, set[str]] = {}
+    csvs = csv_tables(paths)
+    for p in csvs:
+        cols = set(allowed_columns(p))
+        tables[p.stem] = cols
+        if view_root.is_dir() and p.is_relative_to(view_root):
+            tables[p.relative_to(view_root).with_suffix("").as_posix()] = cols
     usable = [
         (fk, count)
         for fk, count in keys
@@ -245,7 +330,7 @@ def adapt_rel(
             else "the view manifest declares no foreign key"
         )
         raise Failure("no_relationship", reason)
-    return {"tables": len(tables), "relationships": len(usable)}
+    return {"tables": len(csvs), "relationships": len(usable)}
 
 
 def paths_of(node: Any, prefix: str = "") -> set[str]:
@@ -379,6 +464,12 @@ def run(evidence: Path, views: Path) -> dict[str, Any]:
     registry = json.loads((evidence / "readiness.json").read_text())
     stratum = {d["id"]: d["stratum"] for d in registry["datasets"]}
     manifest = json.loads((evidence / "experimental_views.json").read_text())
+    supplement_file = evidence / "wave1_relational_relations.json"
+    if supplement_file.is_file():
+        supplement = json.loads(supplement_file.read_text())
+        for view_name, relations in supplement.items():
+            if view_name in manifest and not manifest[view_name].get("relations"):
+                manifest[view_name] = {**manifest[view_name], "relations": relations}
     protocols = json.loads((evidence / "anomaly_protocols.json").read_text())["protocols"]
     participations = ul.registry_participations(evidence)
     per_view = Counter(fact["view"] for fact in facts.values())

@@ -29,6 +29,8 @@ unchanged by all of this, so the scientific fingerprint is unchanged.
 | Statement | Value | Source |
 |---|---|---|
 | Acquired provenance groups, clusters, category participations | 235, 231, 246 | `utilization_ledger.json` |
+| Read-only structural dry-run pass (participations / groups >= 1 protocol) | 245 / 246 participations; 235 / 235 groups (`technically_executable: 235`, `scientifically_approved: 47`, `executed: 0`) | `structural_dry_run.json`, `utilization_ledger.json`, `corpus_technical_audit.json` |
+| Verified relational foreign-key views | 37 / 37 relational views (`status: ok`) | `relational_keys.json`, `wave1_relational_relations.json` |
 | Groups with detector outcomes in earlier studies (outcome-exposed) | 57 (5 plumbing groups with documented influence on the design, 52 others) | `exposure_inventory.json` |
 | Documented design influence for the 52 | none established; absence of evidence is not proof of no exposure | same |
 | Floor-meeting unexposed clusters | 143 if every member meets the floor, 144 if any does (the gap is one linked cluster with mixed members) | `pilot_panel_alternatives.json` |

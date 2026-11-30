@@ -42,6 +42,21 @@ STAGES = (
     "included",
     "excluded",
 )
+READINESS_STATES = (
+    "acquired",
+    "structurally_compatible",
+    "technically_assessed",
+    "adapter_ready",
+    "runner_ready",
+    "technically_executable",
+    "scientifically_approved",
+    "scientifically_authorized",
+    "executed",
+    "evaluated",
+    "included",
+    "excluded",
+)
+IMPLEMENTED_UNIT_PROTOCOLS = frozenset({"P-NEST", "P-REL", "P-SEQ", "P-TAB", "P-TS"})
 LEVELS = ("metadata_only", "adapter_dry_run", "synthetic_end_to_end", "scientific_execution")
 EVIDENCE = sc.EVIDENCE
 OUTPUT = EVIDENCE / "utilization_ledger.json"
@@ -60,14 +75,20 @@ PATHS: dict[str, dict[str, Any]] = {
         ),
     },
     "unit_level": {
-        "status": "no_runner",
-        "adapter": "none: only injector mechanics (fault_protocols) exist, with no registry-driven "
-        "loader, partition or detector runner",
-        "synthetic_end_to_end": None,
+        "status": "pending_unit_approval",
+        "adapter": (
+            "unit_dry_run.check_participation + protocol_engine.partition_units/evaluate_synthetic"
+        ),
+        "synthetic_end_to_end": (
+            "research/tests/test_protocol_engine.py::"
+            "test_evaluate_synthetic_runs_learned_detector_end_to_end"
+        ),
     },
 }
 #: the concrete implementation work that would make a group executable on some path
-WORK_UNIT_LEVEL = "registry-driven unit-level runner for {protocol} (loader, partitions, detectors)"
+WORK_UNIT_LEVEL = (
+    "approve S03 unit amendment for {protocol} (runner implemented in protocol_engine; #154 / D-13)"
+)
 WORK_BATCH_UNIT = "approve and implement the {unit} unit (no approved definition)"
 WORK_BATCH_TABLE = "provide a timestamped numeric table for the batch unit (see the limitations)"
 
@@ -201,6 +222,63 @@ def work_items(
     return items
 
 
+def _load_unit_dry_runs(evidence: Path) -> dict[str, list[dict[str, Any]]]:
+    """Optional per-group structural dry-run records produced by ``unit_dry_run.py``."""
+    path = evidence / "structural_dry_run.json"
+    if not path.is_file():
+        return {}
+    return dict(json.loads(path.read_text()).get("groups", {}))
+
+
+def _unit_dry_run_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarise unit-level structural dry-run checks for one group."""
+    if not records:
+        return {"status": "not_attempted", "passed": 0, "total": 0, "failed": []}
+    passed = sum(bool(r["ok"]) for r in records)
+    failed = [
+        {
+            "category": r["category"],
+            "protocol": r["protocol"],
+            "code": r.get("code", ""),
+            "reason": r.get("reason", ""),
+        }
+        for r in records
+        if not r["ok"]
+    ]
+    status = "ok" if passed == len(records) else ("partial" if passed > 0 else "failed")
+    return {"status": status, "passed": passed, "total": len(records), "failed": failed}
+
+
+def readiness_of(
+    stages: dict[str, dict[str, Any]],
+    dry_run: dict[str, Any] | None,
+    unit_dry: dict[str, Any],
+    protocols: list[str],
+    execution: dict[str, bool] | None,
+) -> dict[str, bool]:
+    """Twelve-state readiness taxonomy separating engineering readiness from scientific approval."""
+    batch_ok = dry_run is not None and dry_run["status"] == "ok"
+    unit_ok = unit_dry["passed"] > 0
+    assessed = unit_dry["status"] != "not_attempted" or dry_run is not None
+    adapter_ready = batch_ok or unit_ok
+    runner_ready = batch_ok or (unit_ok and any(p in IMPLEMENTED_UNIT_PROTOCOLS for p in protocols))
+    executed = stages["executed"]["status"] == "yes"
+    return {
+        "acquired": stages["acquired"]["status"] == "yes",
+        "structurally_compatible": stages["structurally_compatible"]["status"] == "yes",
+        "technically_assessed": assessed,
+        "adapter_ready": adapter_ready,
+        "runner_ready": runner_ready,
+        "technically_executable": adapter_ready and runner_ready,
+        "scientifically_approved": stages["executable"]["status"] == "yes",
+        "scientifically_authorized": bool((execution or {}).get("authorized")) or executed,
+        "executed": executed,
+        "evaluated": stages["evaluated"]["status"] == "yes",
+        "included": stages["included"]["status"] == "yes",
+        "excluded": stages["excluded"]["status"] == "yes",
+    }
+
+
 def group_entry(
     group: str,
     row: dict[str, Any],
@@ -211,6 +289,7 @@ def group_entry(
     execution: dict[str, bool] | None,
     exclusion: str | None,
     attempt: bool,
+    unit_dry_records: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     entry = audit[group]
     dry_run = dry_run_batch(entry, group, views) if attempt and entry["eligible"] else None
@@ -218,16 +297,23 @@ def group_entry(
     stages = stages_of(row, dry_run, execution, exclusion)
     used = sorted(set(by_category.values()))
     provisional = provisional_units(used, entry)
+    unit_dry = _unit_dry_run_summary(unit_dry_records or [])
     paths = [
         {
             "path": BATCH,
             "status": PATHS[BATCH]["status"],
             "dry_run": dry_run["status"] if dry_run else "not_applicable",
         },
-        {"path": "unit_level", "status": PATHS["unit_level"]["status"], "dry_run": "not_available"},
+        {
+            "path": "unit_level",
+            "status": PATHS["unit_level"]["status"],
+            "dry_run": unit_dry["status"],
+        },
     ]
     limitations = list(row["batch_approved"]["reasons"])
-    limitations += [f"unit-level protocol {p} has no registry-driven runner" for p in used]
+    limitations += [
+        f"unit-level protocol {p} runner awaits S03 unit approval (#154 / D-13)" for p in used
+    ]
     limitations += [f"{u['unit']}: {u['reason']}" for u in provisional]
     return {
         "categories": row["categories"],
@@ -257,6 +343,8 @@ def group_entry(
         "previous_exposure": bool(row["exposed"]),
         "paths": paths,
         "dry_run": dry_run,
+        "unit_dry_run": unit_dry,
+        "readiness": readiness_of(stages, dry_run, unit_dry, used, execution),
         "evidence_level": evidence_level(stages, ok),
         "stages": stages,
         "limitations": limitations,
@@ -265,7 +353,7 @@ def group_entry(
 
 
 def summarise(groups: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Counts of groups and clusters per stage, by category, protocol and evidence level."""
+    """Counts of groups and clusters per stage, readiness state, category, protocol and unit."""
 
     def counts(members: dict[str, dict[str, Any]]) -> dict[str, Any]:
         return {
@@ -284,8 +372,20 @@ def summarise(groups: dict[str, dict[str, Any]]) -> dict[str, Any]:
             "natural_labels": sum(g["natural_labels"] for g in members.values()),
         }
 
+    def readiness_counts(members: dict[str, dict[str, Any]]) -> dict[str, Any]:
+        return {
+            "groups": {
+                s: sum(bool(g["readiness"][s]) for g in members.values()) for s in READINESS_STATES
+            },
+            "clusters": {
+                s: len({g["cluster"] for g in members.values() if g["readiness"][s]})
+                for s in READINESS_STATES
+            },
+        }
+
     by_category: dict[str, dict[str, Any]] = defaultdict(dict)
     by_protocol: dict[str, dict[str, Any]] = defaultdict(dict)
+    by_unit: dict[str, dict[str, Any]] = defaultdict(dict)
     for category in sorted({c for g in groups.values() for c in g["categories"]}):
         by_category[category] = {
             g_id: g for g_id, g in groups.items() if category in g["categories"]
@@ -294,12 +394,24 @@ def summarise(groups: dict[str, dict[str, Any]]) -> dict[str, Any]:
         by_protocol[protocol] = {
             g_id: g for g_id, g in groups.items() if protocol in g["protocols"]
         }
+    for unit in sorted({p["detection_unit"] for g in groups.values() for p in g["participations"]}):
+        by_unit[unit] = {
+            g_id: g
+            for g_id, g in groups.items()
+            if any(p["detection_unit"] == unit for p in g["participations"])
+        }
     work: Counter[str] = Counter(w for g in groups.values() for w in g["remaining_work"])
     return {
         "total": counts(groups),
         "participations": sum(len(g["categories"]) for g in groups.values()),
         "by_category": {c: counts(m) for c, m in by_category.items()},
         "by_protocol": {p: counts(m) for p, m in by_protocol.items()},
+        "readiness_taxonomy": {
+            "total": readiness_counts(groups),
+            "by_category": {c: readiness_counts(m) for c, m in by_category.items()},
+            "by_protocol": {p: readiness_counts(m) for p, m in by_protocol.items()},
+            "by_unit": {u: readiness_counts(m) for u, m in by_unit.items()},
+        },
         "evidence_levels": dict(
             sorted(Counter(g["evidence_level"] for g in groups.values()).items())
         ),
@@ -320,6 +432,7 @@ def build(
     audit = json.loads((evidence / "batch_eligibility.json").read_text())["groups"]
     protocols = json.loads((evidence / "anomaly_protocols.json").read_text())["protocols"]
     participations = registry_participations(evidence)
+    unit_dry_runs = _load_unit_dry_runs(evidence)
     executions, exclusions = executions or {}, exclusions or {}
     unknown = sorted((set(executions) | set(exclusions)) - set(rows))
     if unknown:
@@ -335,12 +448,14 @@ def build(
             executions.get(g),
             exclusions.get(g),
             attempt,
+            unit_dry_runs.get(g),
         )
         for g, r in rows.items()
     }
     return {
         "levels": list(LEVELS),
         "stages": list(STAGES),
+        "readiness_states": list(READINESS_STATES),
         "paths": PATHS,
         "summary": summarise(groups),
         "groups": groups,

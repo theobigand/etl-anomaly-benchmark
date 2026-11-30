@@ -609,3 +609,174 @@ def test_a_shared_view_gives_each_fact_of_a_run_its_own_table(tmp_path):
     (own,), (other,) = report["g3"], report["g4"]
     assert own["ok"] and own["group"] == "g3" and own["facts"]["table"] == "fa.csv"
     assert (other["ok"], other["code"], other["group"]) == (False, "no_value_column", "g4")
+
+
+def test_time_series_adapter_recognises_numeric_elapsed_time_axes(tmp_path):
+    elapsed = pd.DataFrame(
+        {
+            "series_id": ["s1"] * 15 + ["s2"] * 15,
+            "elapsed_s": list(range(15)) * 2,
+            "kpi_value": [float(i) for i in range(30)],
+        }
+    )
+    _, entry = make_view(tmp_path, "el", {"k.csv": elapsed})
+    res = verdict("P-TS", "time_window", tmp_path, "el", entry)
+    assert res.ok and res.facts["time_column"] == "elapsed_s"
+    assert res.facts["time_ordered_in_probe"] is True
+    assert res.facts["numeric_columns"] == 1
+
+
+def test_sequence_adapter_recognises_per_case_order_and_unix_epochs(tmp_path):
+    per_case = pd.DataFrame(
+        {
+            "source_id": ["a"] * 10 + ["b"] * 10,
+            "flare_order": list(range(1, 11)) * 2,
+            "subclass": ["x", "y"] * 10,
+        }
+    )
+    _, entry = make_view(tmp_path, "pc", {"f.csv": per_case})
+    res_pc = verdict("P-SEQ", "event_sequence", tmp_path, "pc", entry)
+    assert res_pc.ok and res_pc.facts["order_column"] == "flare_order"
+
+    epoch = pd.DataFrame(
+        {
+            "repo_id": ["r1"] * 10 + ["r2"] * 10,
+            "committed_date": [1_700_000_000 + i * 60 for i in range(10)]
+            + [1_650_000_000 + i * 60 for i in range(10)],
+            "git_change_type": ["ADD", "MODIFY"] * 10,
+        }
+    )
+    _, entry = make_view(tmp_path, "ep", {"w.csv": epoch})
+    res_ep = verdict("P-SEQ", "event_sequence", tmp_path, "ep", entry)
+    assert res_ep.ok and res_ep.facts["order_column"] == "committed_date"
+
+
+def test_relational_adapter_supports_subfolder_qualified_relations(tmp_path):
+    root = tmp_path / "m"
+    sub = root / "coffee"
+    sub.mkdir(parents=True)
+    posts = pd.DataFrame({"post_id": range(5)})
+    votes = pd.DataFrame({"post_id": [0, 1, 2, 3]})
+    posts.to_csv(sub / "Posts.csv", index=False)
+    votes.to_csv(sub / "Votes.csv", index=False)
+    entry = {
+        "files": {
+            "coffee/Posts.csv": {"rows": 5, "sha256": sha(sub / "Posts.csv")},
+            "coffee/Votes.csv": {"rows": 4, "sha256": sha(sub / "Votes.csv")},
+        },
+        "relations": [
+            {
+                "child": "coffee/Votes.post_id",
+                "parent": "coffee/Posts.post_id",
+                "checked": 4,
+                "orphans": 0,
+            }
+        ],
+    }
+    res = verdict("P-REL", "relationship", tmp_path, "m", entry, fact_id="m:coffee")
+    assert res.ok and res.facts == {"tables": 2, "relationships": 1}
+
+
+def test_elapsed_axis_and_seq_numeric_order_edge_cases():
+    # Elapsed axis skips bool, constant, and non-matching columns; detects non-monotonic
+    df_bad = pd.DataFrame(
+        {
+            "flag_elapsed": [True, False, True, False],
+            "const_elapsed_s": [1.0, 1.0, 1.0, 1.0],
+            "other": [1, 2, 3, 4],
+            "t_s": [5.0, 1.0, 4.0, 2.0],
+            "grp": ["a", "a", "a", "a"],
+            "flt": [0.1, 0.2, 0.3, 0.4],
+        }
+    )
+    assert udr._elapsed_axis(df_bad) == ("t_s", False)
+    assert udr._elapsed_axis(pd.DataFrame({"val": [1, 2, 3]})) == (None, False)
+    df_grouped_ok = pd.DataFrame(
+        {
+            "k1": [1, 2, 3, 4],
+            "k2": ["a", "a", "b", "b"],
+            "hours_elapsed": [0.0, 1.0, 0.0, 1.0],
+        }
+    )
+    assert udr._elapsed_axis(df_grouped_ok) == ("hours_elapsed", True)
+    df_mono_ok = pd.DataFrame({"elapsed_s": [0, 5, 10, 15], "v": [1.0, 2.0, 3.0, 4.0]})
+    assert udr._elapsed_axis(df_mono_ok) == ("elapsed_s", True)
+
+    # Sequence order rejects bool, constant, out-of-range ints, single-case, and unsorted order
+    df_no_cases = pd.DataFrame({"ts": [1_700_000_000, 1_700_000_060], "c": ["a", "a"]})
+    assert udr._seq_numeric_order(df_no_cases) is None
+    df_low_int = pd.DataFrame({"ts": [10, 20, 30, 40], "c": ["a", "a", "b", "b"]})
+    assert udr._seq_numeric_order(df_low_int) is None
+    df_high_int = pd.DataFrame(
+        {"ts": [10**14, 10**14 + 1, 10**14 + 2, 10**14 + 3], "c": ["a", "a", "b", "b"]}
+    )
+    assert udr._seq_numeric_order(df_high_int) is None
+    df_float_epoch = pd.DataFrame(
+        {
+            "ts": [1_700_000_000.5, 1_700_000_001.5, 1_700_000_002.5, 1_700_000_003.5],
+            "c": ["a", "a", "b", "b"],
+        }
+    )
+    assert udr._seq_numeric_order(df_float_epoch) is None
+    df_bad_order = pd.DataFrame(
+        {
+            "case": ["a", "a", "b", "b"],
+            "step_order": [4, 1, 3, 0],
+            "bool_order": [True, True, False, False],
+            "const_order": [1, 1, 1, 1],
+        }
+    )
+    assert udr._seq_numeric_order(df_bad_order) is None
+    df_epoch_edge = pd.DataFrame(
+        {"case": ["a", "a", "b", "b"], "epoch": [10**8, 10**8 + 1, 10**13 - 1, 10**13]}
+    )
+    assert udr._seq_numeric_order(df_epoch_edge) == "epoch"
+    df_per_case_ok = pd.DataFrame(
+        {"case": ["a", "a", "b", "b"], "ev_order": [1, 2, 1, 2], "val": [0.1, 0.2, 0.3, 0.4]}
+    )
+    assert udr._seq_numeric_order(df_per_case_ok) == "ev_order"
+
+
+def test_run_auto_merges_wave1_relational_supplement(tmp_path):
+    ev, views = tmp_path / "ev", tmp_path / "views"
+    ev.mkdir()
+    d = views / "relv"
+    d.mkdir(parents=True)
+    pd.DataFrame({"id": ["1", "2"]}).to_csv(d / "p.csv", index=False)
+    pd.DataFrame({"id": ["1", "2"]}).to_csv(d / "c.csv", index=False)
+    manifest = {
+        "relv": {
+            "files": {
+                "p.csv": {"rows": 2, "sha256": sha(d / "p.csv")},
+                "c.csv": {"rows": 2, "sha256": sha(d / "c.csv")},
+            }
+        }
+    }
+    (ev / "experimental_views.json").write_text(json.dumps(manifest))
+    (ev / "wave1_relational_relations.json").write_text(
+        json.dumps({"relv": [{"child": "c.id", "parent": "p.id", "checked": 2, "orphans": 0}]})
+    )
+    (ev / "readiness.json").write_text(
+        json.dumps({"ready_groups": {"C5": ["grel"]}, "datasets": [{"id": "d1", "stratum": "C5"}]})
+    )
+    (ev / "readiness_facts.json").write_text(
+        json.dumps(
+            {
+                "facts": {
+                    "d1": {
+                        "independent_group": "grel",
+                        "view": "relv",
+                        "protocol_id": "P-REL",
+                        "units": 100,
+                        "min_units": 10,
+                    }
+                }
+            }
+        )
+    )
+    (ev / "anomaly_protocols.json").write_text(
+        json.dumps({"protocols": {"P-REL": {"detection_unit": "relationship"}}})
+    )
+    report = udr.run(ev, views)
+    assert report["groups"]["grel"][0]["ok"] is True
+    assert report["groups"]["grel"][0]["facts"] == {"tables": 2, "relationships": 1}

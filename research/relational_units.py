@@ -24,25 +24,91 @@ import relational_faults as rf
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "verification/evidence/dataset_registry_v2/experimental_views.json"
+SUPPLEMENT = ROOT / "verification/evidence/dataset_registry_v2/wave1_relational_relations.json"
 #: relations the manifest records that are not modelled as a plain foreign key, with the reason
 UNMODELLED = {
     ("fec_federal_campaign_finance_2024", "pas2.OTHER_ID"): (
         "polymorphic: holds committee and candidate identifiers; its type column is not declared"
     ),
 }
+#: declared foreign-key baselines for Wave-1 views whose manifest predates ``relations``
+WAVE1_DECLARED_FKS: dict[str, list[tuple[str, str, str, str]]] = {
+    "ocds_georgia": [("contracts", "award_id", "awards", "award_id")],
+    "ocds_zambia": [("contracts", "award_id", "awards", "award_id")],
+    "openalex": [
+        ("authorships", "author_id", "authors", "author_id"),
+        ("authorships", "work_id", "works", "work_id"),
+        ("authorships", "institution_id", "institutions", "institution_id"),
+        ("works", "source_id", "sources", "source_id"),
+    ],
+}
+STACK_SITE_FKS: tuple[tuple[str, str, str, str], ...] = (
+    ("Votes", "post_id", "Posts", "post_id"),
+    ("Comments", "post_id", "Posts", "post_id"),
+    ("Badges", "user_id", "Users", "user_id"),
+    ("PostLinks", "post_id", "Posts", "post_id"),
+)
 PLAIN = re.compile(
-    r"^\w+\.\w+$"
-)  # table.column; anything else is a conditional or compound reference
+    r"^[\w/]+\.\w+$"
+)  # table.column or site/table.column; anything else is conditional or compound
 LOADS, FAULT_SHARE, BUDGET = 40, 0.3, 0.05
+
+
+def _measure_relation(
+    views: Path, view: str, child: str, child_col: str, parent: str, parent_col: str
+) -> dict[str, Any]:
+    tables = read_tables(views, view, {child, parent})
+    fk = rf.ForeignKey(child, (child_col,), parent, (parent_col,))
+    found = rf.natural_orphans(fk, tables)
+    checked = found["asserted"]
+    orphans = found["orphans"]
+    return {
+        "child": f"{child}.{child_col}",
+        "parent": f"{parent}.{parent_col}",
+        "checked": checked,
+        "orphans": orphans,
+        "share": orphans / checked if checked else 0.0,
+    }
+
+
+def build_supplement(views: Path, manifest: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    """Compute declared foreign-key baselines for Wave-1 views lacking top-level ``relations``."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    for view, entry in sorted(manifest.items()):
+        if entry.get("relations"):
+            continue
+        specs: list[tuple[str, str, str, str]] = []
+        sampling = entry.get("sampling")
+        sampling_rels = sampling.get("relations", []) if isinstance(sampling, dict) else []
+        if sampling_rels:
+            specs.extend(tuple(r) for r in sampling_rels if len(r) == 4)  # type: ignore[misc]
+        elif view in WAVE1_DECLARED_FKS:
+            specs.extend(WAVE1_DECLARED_FKS[view])
+        elif view == "stackexchange":
+            sites = sorted({f.split("/", 1)[0] for f in entry.get("files", {}) if "/" in f})
+            for site in sites:
+                for c, cc, p, pc in STACK_SITE_FKS:
+                    specs.append((f"{site}/{c}", cc, f"{site}/{p}", pc))
+        measured = [
+            _measure_relation(views, view, c, cc, p, pc)
+            for c, cc, p, pc in specs
+            if (views / view / f"{c}.csv").is_file() and (views / view / f"{p}.csv").is_file()
+        ]
+        if measured:
+            out[view] = measured
+    return out
 
 
 def declared_keys(
     manifest: dict[str, Any],
+    supplement: dict[str, list[dict[str, Any]]] | None = None,
 ) -> dict[str, list[tuple[rf.ForeignKey, dict[str, Any]]]]:
     """Per view, the plain foreign keys of its ``relations`` entries with the recorded counts."""
     out: dict[str, list[tuple[rf.ForeignKey, dict[str, Any]]]] = {}
+    extra = supplement or {}
     for view, entry in sorted(manifest.items()):
-        for relation in entry.get("relations", []):
+        relations = entry.get("relations") or extra.get(view, [])
+        for relation in relations:
             if (view, relation["child"]) in UNMODELLED or not (
                 PLAIN.match(relation["child"]) and PLAIN.match(relation["parent"])
             ):
@@ -119,6 +185,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--views", type=Path, default=ROOT / "data/experimental")
+    parser.add_argument("--supplement", type=Path)
+    parser.add_argument("--write-supplement", type=Path)
     parser.add_argument("--output", type=Path)
     return parser
 
@@ -126,8 +194,16 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     manifest = json.loads(args.manifest.read_text())
+    if args.write_supplement:
+        sup = build_supplement(args.views, manifest)
+        args.write_supplement.write_text(json.dumps(sup, indent=1, sort_keys=True) + "\n")
+        return 0
+    sup_path = args.supplement or (
+        SUPPLEMENT if args.manifest == MANIFEST and SUPPLEMENT.is_file() else None
+    )
+    supplement = json.loads(sup_path.read_text()) if sup_path and sup_path.is_file() else None
     report: dict[str, Any] = {}
-    for view, keys in declared_keys(manifest).items():
+    for view, keys in declared_keys(manifest, supplement=supplement).items():
         names = {n for fk, _ in keys for n in (fk.child, fk.parent)}
         if not all((args.views / view / f"{n}.csv").is_file() for n in names):
             report[view] = {"status": "tables not built locally"}

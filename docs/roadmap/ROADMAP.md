@@ -69,6 +69,7 @@ Outputs: [utilization ledger](../../verification/utilization_ledger.md) (#133) a
 | [#138](https://github.com/theobigand/etl-anomaly-benchmark/issues/138) | Relational experimental units and referential faults (C5, P-REL) | thesis | approval | #134 |
 | [#139](https://github.com/theobigand/etl-anomaly-benchmark/issues/139) | Nested-document experimental units (C6, P-NEST) | thesis | approval | #134 |
 | [#140](https://github.com/theobigand/etl-anomaly-benchmark/issues/140) | Authoritative dataset utilization and exclusion report | thesis | approval | #133, #135, #136, #137, #138, #139 |
+| [#258](https://github.com/theobigand/etl-anomaly-benchmark/issues/258) | Protocol-specific registry execution engine, dry-run resolution, and 235-group utilization audit | thesis | none | #133, #134 |
 
 ### Platform 03 — Industrial ETL and ELT Integration
 
@@ -152,6 +153,8 @@ Outputs: [KPI catalog](KPI_CATALOG.md) (#185), [portfolio case study](../portfol
 | [#188](https://github.com/theobigand/etl-anomaly-benchmark/issues/188) | Architecture and technical documentation | portfolio | none | #141 |
 | [#189](https://github.com/theobigand/etl-anomaly-benchmark/issues/189) | End-to-end demonstration scenarios and incident investigation case study | portfolio | frozen | #167, #180, #182 |
 | [#190](https://github.com/theobigand/etl-anomaly-benchmark/issues/190) | Portfolio case study | portfolio | none | #189 |
+| [#259](https://github.com/theobigand/etl-anomaly-benchmark/issues/259) | First-principles reconstruction of academic paper and oral defense presentation | portfolio | none | #258 |
+| [#260](https://github.com/theobigand/etl-anomaly-benchmark/issues/260) | Standalone interactive thesis exploration website and GitHub Pages deployment | portfolio | none | #259 |
 
 ### Scientific preparation inside the Thesis milestones
 

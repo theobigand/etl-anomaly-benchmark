@@ -1,7 +1,7 @@
 {
  "base_head": "fba2d70ad85dd41a37a1589f7b8ccdcb0f9add5e",
  "command": "python -m mutmut run \"research.<module>.*\" (one run per module, the tests of the module only; experimental_views with test_experimental_views.py, test_view_builders.py and test_view_contracts_extra.py); a timed-out mutant is counted as unresolved",
- "date": "2026-11-26",
+ "date": "2026-11-30",
  "environment": {
   "faker": "40.43.0",
   "great-expectations": "1.24.0",
@@ -204,13 +204,13 @@
    "threshold": 98
   },
   "research/relational_units.py": {
-   "eligible": 314,
-   "killed": 306,
+   "eligible": 470,
+   "killed": 449,
    "level": "L3",
-   "raw_score": 97.5,
-   "source_sha256": "393065ee47baf389a116e74a86d264d83d87b97452f52250a11ac533c98616c4",
+   "raw_score": 95.5,
+   "source_sha256": "6132a4557618091f4387d2c7390dfcd3db8e9bb7813b8d6cc90706cb4c009aaa",
    "status": "PASS_RAW",
-   "survived": 8,
+   "survived": 21,
    "threshold": 95
   },
   "research/schema_rules.py": {
@@ -340,7 +340,27 @@
    "4 unresolved (4 survived, 0 timed out); not individually triaged"
   ],
   "research/relational_units.py": [
-   "8 unresolved (8 survived, 0 timed out); not individually triaged"
+   "x_build_supplement__mutmut_16",
+   "x_build_supplement__mutmut_18",
+   "x_build_supplement__mutmut_3",
+   "x_build_supplement__mutmut_35",
+   "x_build_supplement__mutmut_36",
+   "x_build_supplement__mutmut_38",
+   "x_build_supplement__mutmut_4",
+   "x_build_supplement__mutmut_41",
+   "x_build_supplement__mutmut_43",
+   "x_build_supplement__mutmut_5",
+   "x_build_supplement__mutmut_62",
+   "x_main__mutmut_105",
+   "x_main__mutmut_108",
+   "x_main__mutmut_110",
+   "x_main__mutmut_25",
+   "x_main__mutmut_26",
+   "x_main__mutmut_89",
+   "x_read_tables__mutmut_3",
+   "x_relational_cells__mutmut_13",
+   "x_relational_cells__mutmut_46",
+   "x_relational_cells__mutmut_7"
   ],
   "research/schema_rules.py": [
    "3 unresolved (3 survived, 0 timed out); not individually triaged"
