@@ -220,7 +220,7 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
             "unit_level": {"P-TS": ["m-P-TS"]},
         },
         "label_origin": ["controlled_injection"],
-        "limitations": ["unit-level protocol P-TS has no registry-driven runner"],
+        "limitations": ["unit-level protocol P-TS runner awaits S03 unit approval (#154 / D-13)"],
         "local_view_available": True,
         "metrics": {
             "temporal_batch": ["recall", "false_alert_rate", "roc_auc", "ap"],
@@ -230,10 +230,28 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
         "participations": [{"category": "C3", "detection_unit": "time_window", "protocol": "P-TS"}],
         "paths": [
             {"dry_run": "ok", "path": "temporal_batch", "status": "registered"},
-            {"dry_run": "not_available", "path": "unit_level", "status": "no_runner"},
+            {
+                "dry_run": "not_attempted",
+                "path": "unit_level",
+                "status": "pending_unit_approval",
+            },
         ],
         "previous_exposure": True,
         "protocols": ["P-TS"],
+        "readiness": {
+            "acquired": True,
+            "adapter_ready": True,
+            "evaluated": False,
+            "excluded": False,
+            "executed": False,
+            "included": False,
+            "runner_ready": True,
+            "scientifically_approved": True,
+            "scientifically_authorized": False,
+            "structurally_compatible": True,
+            "technically_assessed": True,
+            "technically_executable": True,
+        },
         "remaining_work": [],
         "stages": {
             "acquired": {"reason": "", "status": "yes"},
@@ -244,6 +262,7 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
             "included": {"reason": "not evaluated", "status": "no"},
             "structurally_compatible": {"reason": "", "status": "yes"},
         },
+        "unit_dry_run": {"failed": [], "passed": 0, "status": "not_attempted", "total": 0},
         "views": ["va"],
     }
     assert groups["gb"] == {
@@ -256,7 +275,7 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
         "label_origin": ["controlled_injection"],
         "limitations": [
             "only 1 continuous columns",
-            "unit-level protocol P-TAB has no registry-driven runner",
+            "unit-level protocol P-TAB runner awaits S03 unit approval (#154 / D-13)",
         ],
         "local_view_available": True,
         "metrics": {"temporal_batch": [], "unit_level": ["tp", "fp", "fn"]},
@@ -264,13 +283,31 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
         "participations": [{"category": "C1", "detection_unit": "row", "protocol": "P-TAB"}],
         "paths": [
             {"dry_run": "not_applicable", "path": "temporal_batch", "status": "registered"},
-            {"dry_run": "not_available", "path": "unit_level", "status": "no_runner"},
+            {
+                "dry_run": "not_attempted",
+                "path": "unit_level",
+                "status": "pending_unit_approval",
+            },
         ],
         "previous_exposure": False,
         "protocols": ["P-TAB"],
+        "readiness": {
+            "acquired": True,
+            "adapter_ready": False,
+            "evaluated": False,
+            "excluded": False,
+            "executed": False,
+            "included": False,
+            "runner_ready": False,
+            "scientifically_approved": False,
+            "scientifically_authorized": False,
+            "structurally_compatible": False,
+            "technically_assessed": False,
+            "technically_executable": False,
+        },
         "remaining_work": [
             "repair the structural compatibility: fewer units than the minimum",
-            "registry-driven unit-level runner for P-TAB (loader, partitions, detectors)",
+            ul.WORK_UNIT_LEVEL.format(protocol="P-TAB"),
             "provide a timestamped numeric table for the batch unit (see the limitations)",
         ],
         "stages": {
@@ -285,6 +322,7 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
             "included": {"reason": "not evaluated", "status": "no"},
             "structurally_compatible": {"reason": "fewer units than the minimum", "status": "no"},
         },
+        "unit_dry_run": {"failed": [], "passed": 0, "status": "not_attempted", "total": 0},
         "views": ["vb"],
     }
     assert groups["gc"] == {
@@ -300,8 +338,8 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
         "label_origin": ["controlled_injection"],
         "limitations": [
             "view vc is not built locally",
-            "unit-level protocol P-REL has no registry-driven runner",
-            "unit-level protocol P-TAB has no registry-driven runner",
+            "unit-level protocol P-REL runner awaits S03 unit approval (#154 / D-13)",
+            "unit-level protocol P-TAB runner awaits S03 unit approval (#154 / D-13)",
             "relational_load: unsupported: the unit has no approved definition",
         ],
         "local_view_available": False,
@@ -313,14 +351,32 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
         ],
         "paths": [
             {"dry_run": "not_applicable", "path": "temporal_batch", "status": "registered"},
-            {"dry_run": "not_available", "path": "unit_level", "status": "no_runner"},
+            {
+                "dry_run": "not_attempted",
+                "path": "unit_level",
+                "status": "pending_unit_approval",
+            },
         ],
         "previous_exposure": False,
         "protocols": ["P-REL", "P-TAB"],
+        "readiness": {
+            "acquired": True,
+            "adapter_ready": False,
+            "evaluated": False,
+            "excluded": False,
+            "executed": False,
+            "included": False,
+            "runner_ready": False,
+            "scientifically_approved": False,
+            "scientifically_authorized": False,
+            "structurally_compatible": False,
+            "technically_assessed": False,
+            "technically_executable": False,
+        },
         "remaining_work": [
             "repair the structural compatibility: view not built locally",
-            "registry-driven unit-level runner for P-REL (loader, partitions, detectors)",
-            "registry-driven unit-level runner for P-TAB (loader, partitions, detectors)",
+            ul.WORK_UNIT_LEVEL.format(protocol="P-REL"),
+            ul.WORK_UNIT_LEVEL.format(protocol="P-TAB"),
             "provide a timestamped numeric table for the batch unit (see the limitations)",
             "approve and implement the relational_load unit (no approved definition)",
         ],
@@ -336,6 +392,7 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
             "included": {"reason": "not evaluated", "status": "no"},
             "structurally_compatible": {"reason": "view not built locally", "status": "no"},
         },
+        "unit_dry_run": {"failed": [], "passed": 0, "status": "not_attempted", "total": 0},
         "views": ["vc"],
     }
 
@@ -352,13 +409,15 @@ def test_a_dry_run_failure_names_the_error_class_and_message(tmp_path):
 def test_the_ledger_header_names_stages_levels_and_paths_and_the_parser_has_safe_defaults(tmp_path):
     ev, views = _setup(tmp_path)
     ledger = ul.build(ev, views)
-    assert sorted(ledger) == ["groups", "levels", "paths", "stages", "summary"]
+    assert sorted(ledger) == ["groups", "levels", "paths", "readiness_states", "stages", "summary"]
     assert ledger["stages"] == [
         "acquired", "structurally_compatible", "executable", "executed", "evaluated",
         "included", "excluded",
     ]  # fmt: skip
+    assert len(ledger["readiness_states"]) == 12
     assert ledger["levels"][0] == "metadata_only" and ledger["levels"][-1] == "scientific_execution"
-    assert ledger["paths"]["unit_level"]["synthetic_end_to_end"] is None
+    assert ledger["paths"]["unit_level"]["status"] == "pending_unit_approval"
+    assert ledger["paths"]["unit_level"]["synthetic_end_to_end"].startswith("research/tests/")
     assert ledger["paths"]["temporal_batch"]["synthetic_end_to_end"].startswith("research/tests/")
     args = ul.build_parser().parse_args([])
     assert args.evidence == ul.EVIDENCE and args.views == ul.sc.VIEWS
@@ -424,10 +483,10 @@ def test_the_remaining_work_is_counted_most_frequent_first_then_by_name(tmp_path
     ev, views = _setup(tmp_path)
     work = ul.build(ev, views)["summary"]["remaining_work"]
     assert list(work.items()) == [
+        (ul.WORK_UNIT_LEVEL.format(protocol="P-TAB"), 2),
         ("provide a timestamped numeric table for the batch unit (see the limitations)", 2),
-        ("registry-driven unit-level runner for P-TAB (loader, partitions, detectors)", 2),
+        (ul.WORK_UNIT_LEVEL.format(protocol="P-REL"), 1),
         ("approve and implement the relational_load unit (no approved definition)", 1),
-        ("registry-driven unit-level runner for P-REL (loader, partitions, detectors)", 1),
         ("repair the structural compatibility: fewer units than the minimum", 1),
         ("repair the structural compatibility: view not built locally", 1),
     ]
@@ -503,3 +562,68 @@ def test_provisional_units_are_listed_once_over_all_protocols_of_a_group():
     assert [u["unit"] for u in units] == ["event_window", "relational_load"]
     assert all(u["reason"].startswith("unsupported") for u in units)
     assert ul.provisional_units(["P-TAB"], entry) == []
+
+
+def test_unit_dry_run_records_populate_readiness_taxonomy_without_claiming_approval(tmp_path):
+    ev, views = _setup(tmp_path)
+    (ev / "structural_dry_run.json").write_text(
+        json.dumps(
+            {
+                "groups": {
+                    "ga": [
+                        {"category": "C3", "protocol": "P-TS", "ok": True, "code": "", "reason": ""}
+                    ],
+                    "gb": [
+                        {
+                            "category": "C1",
+                            "protocol": "P-TAB",
+                            "ok": True,
+                            "code": "",
+                            "reason": "",
+                        }
+                    ],
+                    "gc": [
+                        {
+                            "category": "C5",
+                            "protocol": "P-REL",
+                            "ok": True,
+                            "code": "",
+                            "reason": "",
+                        },
+                        {
+                            "category": "C1",
+                            "protocol": "P-TAB",
+                            "ok": False,
+                            "code": "no_table",
+                            "reason": "missing",
+                        },
+                    ],
+                    "gd": [
+                        {
+                            "category": "C3",
+                            "protocol": "P-TS",
+                            "ok": False,
+                            "code": "no_table",
+                            "reason": "bad",
+                        }
+                    ],
+                }
+            }
+        )
+    )
+    ledger = ul.build(ev, views)
+    assert ledger["groups"]["gb"]["unit_dry_run"]["status"] == "ok"
+    assert ledger["groups"]["gb"]["readiness"]["technically_executable"] is True
+    assert ledger["groups"]["gb"]["readiness"]["scientifically_approved"] is False
+    assert ledger["groups"]["gc"]["unit_dry_run"]["status"] == "partial"
+    assert ledger["groups"]["gc"]["unit_dry_run"]["failed"] == [
+        {"category": "C1", "protocol": "P-TAB", "code": "no_table", "reason": "missing"}
+    ]
+    assert ledger["groups"]["gd"]["unit_dry_run"]["status"] == "failed"
+    tax = ledger["summary"]["readiness_taxonomy"]
+    assert tax["total"]["groups"]["technically_assessed"] == 4
+    assert tax["total"]["groups"]["technically_executable"] == 4
+    assert tax["total"]["groups"]["scientifically_approved"] == 2
+    assert tax["total"]["groups"]["scientifically_authorized"] == 0
+    assert tax["by_unit"]["relationship"]["groups"]["adapter_ready"] == 1
+    assert tax["by_category"]["C5"]["clusters"]["runner_ready"] == 1

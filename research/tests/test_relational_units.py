@@ -184,3 +184,227 @@ def test_keys_of_a_view_are_reported_under_keys(tmp_path):
 def test_a_relation_with_a_conditional_column_is_listed_even_when_the_view_has_plain_ones():
     manifest = {"v": {"relations": [_relation("a.x where y=1", "b.x", 1, 0)]}}
     assert ru.declared_keys(manifest) == {}
+
+
+def test_subfolder_qualified_keys_and_supplement_relations_verify(tmp_path):
+    views = tmp_path / "views"
+    site = views / "multi" / "alpha"
+    site.mkdir(parents=True)
+    pd.DataFrame({"post_id": ["1", "2"]}).to_csv(site / "Posts.csv", index=False)
+    pd.DataFrame({"post_id": ["1", "9", ""]}).to_csv(site / "Votes.csv", index=False)
+    supplement = {
+        "multi": [
+            {
+                "child": "alpha/Votes.post_id",
+                "parent": "alpha/Posts.post_id",
+                "checked": 2,
+                "orphans": 1,
+                "share": 0.5,
+            }
+        ]
+    }
+    manifest = {"multi": {"files": {"alpha/Posts.csv": {}, "alpha/Votes.csv": {}}}}
+    keys = ru.declared_keys(manifest, supplement=supplement)
+    assert list(keys) == ["multi"]
+    fk, rec = keys["multi"][0]
+    assert (fk.child, fk.parent) == ("alpha/Votes", "alpha/Posts")
+    tables = ru.read_tables(views, "multi", {"alpha/Votes", "alpha/Posts"})
+    checks = ru.verify([(fk, rec)], tables)
+    assert checks[0]["match"] is True and checks[0]["found"] == {"checked": 2, "orphans": 1}
+
+
+def test_compute_relations_reads_existing_tables_and_handles_sampling_relations(tmp_path):
+    views = tmp_path / "views"
+    folder = views / "zen_pbdb_relational"
+    folder.mkdir(parents=True)
+    pd.DataFrame({"taxon_no": ["10", "20"], "parent_no": ["", "10"]}).to_csv(
+        folder / "taxa.csv", index=False
+    )
+    pd.DataFrame({"accepted_no": ["10", "99", ""]}).to_csv(folder / "occurrences.csv", index=False)
+    manifest = {
+        "zen_pbdb_relational": {
+            "files": {"occurrences.csv": {}, "taxa.csv": {}},
+            "sampling": {"relations": [["occurrences", "accepted_no", "taxa", "taxon_no"]]},
+        },
+        "string_sampling_view": {"files": {}, "sampling": "full_snapshot"},
+    }
+    sup = ru.build_supplement(views, manifest)
+    assert "string_sampling_view" not in sup
+    assert sup["zen_pbdb_relational"] == [
+        {
+            "child": "occurrences.accepted_no",
+            "parent": "taxa.taxon_no",
+            "checked": 2,
+            "orphans": 1,
+            "share": 0.5,
+        }
+    ]
+
+
+def test_build_supplement_covers_wave1_views_stackexchange_and_cli_flags(tmp_path):
+    views = tmp_path / "views"
+    # ocds_georgia (zero asserted -> share 0.0) & ocds_zambia
+    for name in ("ocds_georgia", "ocds_zambia"):
+        d = views / name
+        d.mkdir(parents=True)
+        pd.DataFrame({"award_id": ["a1", "a2"]}).to_csv(d / "awards.csv", index=False)
+        vals = ["", ""] if name == "ocds_georgia" else ["a1", "missing"]
+        pd.DataFrame({"award_id": vals}).to_csv(d / "contracts.csv", index=False)
+    # openalex
+    oa = views / "openalex"
+    oa.mkdir(parents=True)
+    pd.DataFrame({"author_id": ["u1"]}).to_csv(oa / "authors.csv", index=False)
+    pd.DataFrame({"work_id": ["w1"], "source_id": ["s1"]}).to_csv(oa / "works.csv", index=False)
+    pd.DataFrame({"institution_id": ["i1"]}).to_csv(oa / "institutions.csv", index=False)
+    pd.DataFrame({"source_id": ["s1"]}).to_csv(oa / "sources.csv", index=False)
+    pd.DataFrame({"author_id": ["u1"], "work_id": ["w1"], "institution_id": ["i1"]}).to_csv(
+        oa / "authorships.csv", index=False
+    )
+    # stackexchange with one site subfolder
+    st = views / "stackexchange" / "stats"
+    st.mkdir(parents=True)
+    pd.DataFrame({"post_id": ["p1"]}).to_csv(st / "Posts.csv", index=False)
+    pd.DataFrame({"user_id": ["u1"]}).to_csv(st / "Users.csv", index=False)
+    pd.DataFrame({"post_id": ["p1"]}).to_csv(st / "Votes.csv", index=False)
+    pd.DataFrame({"post_id": ["p1"]}).to_csv(st / "Comments.csv", index=False)
+    pd.DataFrame({"user_id": ["u1"]}).to_csv(st / "Badges.csv", index=False)
+    pd.DataFrame({"post_id": ["p1"]}).to_csv(st / "PostLinks.csv", index=False)
+
+    manifest = {
+        "already_declared": {"relations": [_relation("a.x", "b.x", 1, 0)]},
+        "ocds_georgia": {"files": {}},
+        "ocds_zambia": {"files": {}},
+        "openalex": {"files": {}},
+        "stackexchange": {
+            "files": {
+                "stats/Posts.csv": {},
+                "stats/Users.csv": {},
+                "stats/Votes.csv": {},
+                "stats/Comments.csv": {},
+                "stats/Badges.csv": {},
+                "stats/PostLinks.csv": {},
+                "readme.txt": {},
+            }
+        },
+    }
+    sup = ru.build_supplement(views, manifest)
+    assert "already_declared" not in sup
+    assert sup["ocds_georgia"][0]["share"] == 0.0 and sup["ocds_georgia"][0]["checked"] == 0
+    assert sup["ocds_zambia"][0]["orphans"] == 1 and sup["ocds_zambia"][0]["share"] == 0.5
+    assert len(sup["openalex"]) == 4
+    assert len(sup["stackexchange"]) == 4
+
+    mpath = tmp_path / "manifest.json"
+    spath = tmp_path / "sup.json"
+    opath = tmp_path / "out.json"
+    mpath.write_text(json.dumps(manifest))
+    assert (
+        ru.main(
+            [
+                "--manifest",
+                str(mpath),
+                "--views",
+                str(views),
+                "--write-supplement",
+                str(spath),
+                "--output",
+                str(opath),
+            ]
+        )
+        == 0
+    )
+    assert spath.is_file()
+    written_text = spath.read_text()
+    written = json.loads(written_text)
+    assert written_text == json.dumps(written, indent=1, sort_keys=True) + "\n"
+    assert set(written) == {"ocds_georgia", "ocds_zambia", "openalex", "stackexchange"}
+    assert [r["child"] for r in written["openalex"]] == [
+        "authorships.author_id",
+        "authorships.work_id",
+        "authorships.institution_id",
+        "works.source_id",
+    ]
+    assert [r["child"] for r in written["stackexchange"]] == [
+        "stats/Votes.post_id",
+        "stats/Comments.post_id",
+        "stats/Badges.user_id",
+        "stats/PostLinks.post_id",
+    ]
+    assert (
+        ru.main(
+            [
+                "--manifest",
+                str(mpath),
+                "--views",
+                str(views),
+                "--supplement",
+                str(spath),
+                "--output",
+                str(opath),
+            ]
+        )
+        == 0
+    )
+    report = json.loads(opath.read_text())
+    for v in ("ocds_georgia", "ocds_zambia", "openalex", "stackexchange"):
+        assert report[v]["status"] == "ok"
+
+    # Missing --supplement file is ignored cleanly
+    opath2 = tmp_path / "out2.json"
+    assert (
+        ru.main(
+            [
+                "--manifest",
+                str(mpath),
+                "--views",
+                str(views),
+                "--supplement",
+                str(tmp_path / "absent.json"),
+                "--output",
+                str(opath2),
+            ]
+        )
+        == 0
+    )
+    assert "ocds_georgia" not in json.loads(opath2.read_text())
+
+    # build_supplement skips malformed sampling relation (len != 4) and missing CSV files
+    bad_sup = ru.build_supplement(
+        views,
+        {
+            "bad_rel": {"sampling": {"relations": [["a", "id", "b"]]}},
+            "missing_csv": {"sampling": {"relations": [["no_child", "id", "no_parent", "id"]]}},
+        },
+    )
+    assert bad_sup == {}
+
+
+def test_main_auto_loads_default_supplement_when_manifest_matches_default(tmp_path, monkeypatch):
+    views = tmp_path / "views"
+    d = views / "ocds_georgia"
+    d.mkdir(parents=True)
+    pd.DataFrame({"award_id": ["a1"]}).to_csv(d / "awards.csv", index=False)
+    pd.DataFrame({"award_id": ["a1"]}).to_csv(d / "contracts.csv", index=False)
+    mpath = tmp_path / "experimental_views.json"
+    mpath.write_text(json.dumps({"ocds_georgia": {"files": {}}}))
+    spath = tmp_path / "wave1_relational_relations.json"
+    spath.write_text(
+        json.dumps(
+            {
+                "ocds_georgia": [
+                    {
+                        "child": "contracts.award_id",
+                        "parent": "awards.award_id",
+                        "checked": 1,
+                        "orphans": 0,
+                        "share": 0.0,
+                    }
+                ]
+            }
+        )
+    )
+    monkeypatch.setattr(ru, "MANIFEST", mpath)
+    monkeypatch.setattr(ru, "SUPPLEMENT", spath)
+    opath = tmp_path / "out.json"
+    assert ru.main(["--views", str(views), "--output", str(opath)]) == 0
+    assert json.loads(opath.read_text())["ocds_georgia"]["status"] == "ok"

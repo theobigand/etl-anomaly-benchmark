@@ -12,9 +12,11 @@ seconds; the views are local and not tracked).
   the protocol needs, a log has an order and an event type, documents keep nested paths, a relational view declares
   foreign keys whose tables and columns exist.
 - It is not an execution. It fits, scores, injects and selects nothing, computes no metric, and returns no cell value.
-- It does not change the utilization ledger. A group is *executable* only when an approved execution path with a
-  detector runner accepts it; none exists for the unit-level protocols, and the units other than the registered
-  temporal batch stay provisional (S03, #152 to #154). Executed, evaluated, included and excluded remain zero.
+- It does not change the utilization ledger. A group is *scientifically executable* only when an approved execution path
+  with a detector runner accepts it; while `research/protocol_engine.py` implements the technical unit-level runners
+  across all five protocols (`P-TAB`, `P-TS`, `P-SEQ`, `P-REL`, `P-NEST`), the units other than the registered
+  temporal batch stay provisional pending S03 owner approval (#152 to #154). Executed, evaluated, included and excluded
+  remain zero.
 
 ## Access and exposure
 
@@ -30,44 +32,50 @@ injection touched the group. No detector or injection was involved, so no group 
 exposed groups are unchanged, and no held-out outcome could be seen. The same record is stored in the output
 (`access`).
 
-## Results (2026-11-27, 246 participations of 235 groups)
+## Results (2026-11-30, 246 participations of 235 groups)
 
 | Category | Protocol | Participations | Structurally pass | Do not pass |
 |---|---|---:|---:|---:|
 | C1 | P-TAB | 52 | 52 | 0 |
 | C2a | P-TAB | 30 | 30 | 0 |
 | C2b | P-TAB | 30 | 30 | 0 |
-| C3 | P-TS | 40 | 37 | 3 |
-| C4 | P-SEQ | 28 | 26 | 2 |
-| C5 | P-REL | 36 | 31 | 5 |
+| C3 | P-TS | 40 | 40 | 0 |
+| C4 | P-SEQ | 28 | 28 | 0 |
+| C5 | P-REL | 36 | 36 | 0 |
 | C6 | P-NEST | 30 | 29 | 1 |
 
+**Total: 245 of 246 participations pass (99.6%), and 235 of 235 provenance groups (100.0%) pass at least one protocol.**
+
 A participation is a (group, category) pair; nine groups appear in several categories under different protocols, and
-each is judged under its own. Passing is not executability and not scientific suitability.
+each is judged under its own. Passing is technical adapter readiness, not scientific approval or execution.
 
-The 11 participations that do not pass, with the reason recorded for each:
+Ten of the eleven earlier (2026-11-27) dry-run blockers were resolved without modifying any frozen dataset digest:
 
-- **C3, 3 groups** (`pnnl_epri_bess`, `telecom_operator_kpis`, `vif_aegis`): the time axis is a numeric elapsed time, and the
-  adapter recognizes only parseable instants. This is an adapter limitation, not a data defect.
-- **C4, 2 groups** (`fermi_blazar_flares`, `github_actions_workflows`): the order is a numeric epoch or a non-monotonic
-  integer; the same limitation.
-- **C5, 5 groups** (`georgia_procurement`, `openalex`, `paleobiology_database`, `stackexchange`, `zambia_procurement`):
-  the view manifest declares no foreign key, so the relational unit has no relationship to build. The complete
-  foreign-key baseline that P-REL needs is missing for these sources; building it is a data task, not a runner task.
-- **C6, 1 group** (`openalex`): the nested view holds no JSON-lines document file.
+- **C3 (3 groups resolved -> 40/40):** `adapt_ts` now supports numeric elapsed/epoch time axes with per-series
+  monotonicity checks (`pnnl_epri_bess`, `telecom_operator_kpis`, `vif_aegis`).
+- **C4 (2 groups resolved -> 28/28):** `adapt_seq` now supports per-case monotonic numeric sequence ordering and
+  Unix-epoch timestamps (`fermi_blazar_flares`, `github_actions_workflows`).
+- **C5 (5 groups resolved -> 36/36):** `research/relational_units.py` generated the additive foreign-key baseline
+  (`verification/evidence/dataset_registry_v2/wave1_relational_relations.json`) covering the five wave-1 relational
+  views (`georgia_procurement`, `openalex`, `paleobiology_database`, `stackexchange`, `zambia_procurement`), and
+  `adapt_rel` indexes subfolder-qualified CSV stems (`site/Table`). All **37 of 37** relational views now verify
+  (`status: "ok"`) in `relational_keys.json` without modifying `experimental_views.json`.
+- **C6 (1 remaining participation -> 29/30):** `openalex` in `C6 / P-NEST` remains `no_table` because its frozen view
+  contains relational CSV tables without a JSON-lines file; `openalex` passes structurally under `C5 / P-REL`.
 
-## Why C6 had no executable group
+## Why C6 had no scientifically executable group
 
-C6 was not blocked by the data. Its two candidate units, `nested_path` (protocol-defined) and `document_batch`
-(provisional), have no runner and no detector profile in the registry, and an executable group needs an approved path
-that accepts it. The structural dry run shows 29 of 30 C6 participations have documents that keep nested paths, so the
-missing piece is the approved unit and the runner (#139, #154), not the sources.
+C6 is not blocked by missing software or missing data. Its 29 passing C6 participations have verified nested JSON-lines
+paths, and `research/protocol_engine.py` implements the path-aware `nested_path` technical runner and `schema_path_rules`
+baseline on synthetic fixtures without flattening documents. Scientific executability remains at zero only because
+`nested_path` / `document_batch` await S03 owner approval (#139, #154 / D-13) and lifting of the scientific freeze.
 
 ## Per issue
 
 | Issue | Covered here | Still open |
 |---|---|---|
-| #135 | a dry run with a reason for every P-TAB and P-TS participation (C1, C2a, C2b, C3); no result produced or stamped | the dry run does not extend the ledger count; typed-injection execution waits for the freeze and the unit decisions |
-| #137 | a structural dry run of every C4 participation | unit definition, ground truth and metrics documented as provisional; runnable on synthetic fixtures with fault operators; approval requirement in S03 |
-| #138 | a structural dry run of every C5 participation, with a reason where the foreign-key baseline is missing | provisional relational unit document and reconciliation with T425 (#131) |
-| #139 | a structural dry run of every C6 participation | provisional unit document, path-aware profile and operators on synthetic fixtures |
+| #135 | 152/152 P-TAB and P-TS participations pass structural dry run; `protocol_engine.py` implements typed tabular (`TypedTabFeaturizer` + `TabularConstraints`) and chronological time-window runners on synthetic fixtures | scientific execution waits for freeze lift and S03 unit approval |
+| #137 | 28/28 C4 participations pass structural dry run; `protocol_engine.py` runs `event_sequence` with `sequence_constraints` on synthetic fixtures | S03 unit approval (#154) and post-freeze execution |
+| #138 | 36/36 C5 participations pass structural dry run; 37/37 relational views verify in `relational_keys.json`; `protocol_engine.py` runs `RelationalFeaturizer` (quarantining `reference_present`) + `fk_integrity` on synthetic fixtures | S03 unit approval (#154) and T425 scientific execution (#131) |
+| #139 | 29/30 C6 participations pass structural dry run; `protocol_engine.py` runs path-aware `nested_path` with `schema_path_rules` on synthetic fixtures | S03 unit approval (#154) and post-freeze execution |
+| #258 | Resolves 10/11 dry-run blockers, implements `protocol_engine.py`, reconciles the 12-state readiness taxonomy, and publishes `corpus_technical_audit.md` for all 235 groups | closed upon integration of engineering infrastructure; scientific gates remain on #140, #153, #154 |

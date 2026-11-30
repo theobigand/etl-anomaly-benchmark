@@ -95,3 +95,13 @@ paired-outcome loss, so they overstate what a contrast can use. Whether the 95 c
    exact meaning of its score per operator (`research/rule_baselines.py`).
 3. A unit-level mechanism list per contrast (which operators carry the contrast) before eligibility is verified.
 4. Owner decisions D-02 and D-08 on exposure, which change the pool from 119 to 95.
+
+## 7. Engineering reconciliation (2026-11-30, #258)
+
+`research/protocol_engine.py` now implements protocol-native partitioning, `TypedTabFeaturizer` + `TabularConstraints`
+(resolving categorical-only C2a tables without coercion), `RelationalFeaturizer` (resolving string-only link tables
+while quarantining `reference_present`), and end-to-end synthetic execution across all five protocols (`P-TAB`,
+`P-TS`, `P-SEQ`, `P-REL`, `P-NEST`). The applicability matrix remains **85 of 88 cells with a technical path**, **3 of
+88 justified `scientifically_inappropriate`** (`great_expectations` tabular column rules on `P-SEQ`, `P-REL`,
+`P-NEST`, where `sequence_constraints`, `fk_integrity`, and `schema_path_rules` serve as the native rule baselines),
+and **0 of 88 scientifically approved** pending S03 unit approval (#154 / D-13).

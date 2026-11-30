@@ -63,30 +63,55 @@ recorded, not counted as utilization.
 
 - `temporal_batch` (registered): adapter `registry_units.load_group` + `pipeline_batch.make_batches`
   + `plan_group`. Synthetic end-to-end evidence: `research/tests/test_pipeline_batch.py::test_a_source_run_finds_gross_faults_misses_silent_ones_and_the_random_floor_is_near_chance`.
-  It is the only path any group can currently be executable on.
-- `unit_level` (P-TAB, P-TS, P-SEQ, P-REL, P-NEST): injector mechanics exist (`fault_protocols`,
-  synthetic conformance only). There is no registry-driven loader, partition or detector runner, so
-  no group is executable on it, and no real-data adapter dry run is claimed for it.
+  It is the only scientifically approved path today (47 groups / 46 clusters).
+- `unit_level` (`P-TAB`, `P-TS`, `P-SEQ`, `P-REL`, `P-NEST`; status `pending_unit_approval`):
+  read-only structural dry-run adapters (`research/unit_dry_run.py`) pass on **245 of 246 participations**
+  (**235 of 235 provenance groups** pass at least one protocol), and the complete protocol-native
+  partitioning, featurization, rule/learned execution, and fail-closed authorization engine is implemented
+  and tested on synthetic fixtures in `research/protocol_engine.py`
+  (`research/tests/test_protocol_engine.py::test_evaluate_synthetic_runs_learned_detector_end_to_end`).
+  Groups remain `scientifically_approved: no` on `unit_level` until S03 unit approval (#154 / D-13) and
+  owner lift of the scientific freeze.
 
-## Implementation work before every suitable group can contribute
+## Twelve-state readiness taxonomy (2026-11-30 reconciliation, #258)
 
-Counted over the 188 groups that are not executable (a group can need several items):
+To separate engineering readiness from scientific authorization without collapsing them into one count,
+`utilization_ledger.json` now records a 12-state `readiness_taxonomy` alongside the canonical 7 stages:
+
+| Readiness state | Provenance groups | Provenance clusters | Meaning |
+|---|---:|---:|---|
+| `acquired` | 235 | 231 | Pinned in `experimental_views.json` with verified SHA-256 digests |
+| `structurally_compatible` | 235 | 231 | Satisfies protocol structural requirements in registry metadata |
+| `technically_assessed` | 235 | 231 | Assessed by read-only structural dry run on real local views (`246/246` participations) |
+| `adapter_ready` | 235 | 231 | Passed structural dry run on at least one protocol (`245/246` participations; `openalex` passes `C5/P-REL`, fails `C6/P-NEST`) |
+| `runner_ready` | 235 | 231 | Protocol-native execution runner implemented (`protocol_engine.py` + `pipeline_batch.py`) |
+| `technically_executable` | 235 | 231 | Both `adapter_ready` and `runner_ready` |
+| `scientifically_approved` | 47 | 46 | Accepted by a scientifically approved path (`temporal_batch`; unit-level awaits S03 #154) |
+| `scientifically_authorized` | 0 | 0 | Active scientific freeze remains in effect |
+| `executed` / `evaluated` / `included` / `excluded` | 0 | 0 | Zero benchmark detector runs performed on acquired views |
+
+See [`verification/corpus_technical_audit.md`](corpus_technical_audit.md) (`research/corpus_utilization.py`) for the
+full 235-group technical register and the 5-cohort corpus-wide scientific allocation strategy.
+
+## Governance work before every suitable group can contribute
+
+Counted over the 188 groups not yet on an approved path (a group can need several items):
 
 | Work | Groups |
 |---|---:|
-| Registry-driven unit-level runner for P-TAB (loader, partitions, detectors) | 98 |
-| Registry-driven unit-level runner for P-NEST | 30 |
-| Registry-driven unit-level runner for P-REL | 30 |
-| Registry-driven unit-level runner for P-SEQ | 22 |
-| Registry-driven unit-level runner for P-TS | 19 |
+| Approve S03 unit amendment for P-TAB (runner implemented in `protocol_engine`; #154 / D-13) | 98 |
+| Approve S03 unit amendment for P-NEST (runner implemented in `protocol_engine`; #154 / D-13) | 30 |
+| Approve S03 unit amendment for P-REL (runner implemented in `protocol_engine`; #154 / D-13) | 30 |
+| Approve S03 unit amendment for P-SEQ (runner implemented in `protocol_engine`; #154 / D-13) | 22 |
+| Approve S03 unit amendment for P-TS (runner implemented in `protocol_engine`; #154 / D-13) | 19 |
 | Approve and implement the `document_batch` unit (no approved definition) | 30 |
 | Approve and implement the `relational_load` unit (no approved definition) | 30 |
 | Approve and implement the `event_window` unit (no approved definition) | 22 |
-| Timestamped numeric table for the batch unit (reasons per group in the ledger) | 188 |
+| Timestamped numeric table for the `temporal_batch` unit (reasons per group in the ledger) | 188 |
 
-The unit-level runners (issues #134 and #135) are the main lever: they would make the 188 groups
-executable on a path that does not need a timestamped numeric table. The proposed units need an
-owner decision before any implementation counts (protocol amendment, #152 to #154).
+The technical adapters and runners are now implemented across all five unit-level protocols (`P-TAB`, `P-TS`,
+`P-SEQ`, `P-REL`, `P-NEST`). The remaining blocker for all 188 groups is governance approval (S03 unit
+amendments in #154, independent methodological review in #153, and lifting of the scientific freeze).
 
 ## Verification
 
@@ -101,11 +126,12 @@ volume (macOS) and die on the Linux runner. The run is development feedback, not
 Not checked: the real-data adapter dry run of unit-level protocols (no adapter exists), relational
 key verification of the 33 P-REL groups, and any held-out outcome (frozen).
 
-## Issue #140 readiness reconciliation (2026-11-29)
+## Issue #140 readiness reconciliation (2026-11-30)
 
 To support owner decisions (`docs/roadmap/OWNER_DECISIONS.md`) and independent review (`verification/reviewer_package_153.md`) while keeping `#140` open under the scientific freeze:
 
-* **7-stage funnel (groups / linked clusters):** `acquired 235 / 231` -> `structurally_compatible 235 / 231` -> `executable (registered temporal_batch dry run) 47 / 46` -> `executed 0 / 0` -> `evaluated 0 / 0` -> `included 0 / 0` -> `excluded 0 / 0`.
-* **Blocker attribution over the 188 non-executable groups:** 188 lack a timestamped numeric table for `temporal_batch` and await owner-approved protocol-defined units (`D-13`, `#154`) and registry-driven unit-level runners (`P-TAB 98`, `P-NEST 30`, `P-REL 30`, `P-SEQ 22`, `P-TS 19`, non-additive across multi-category groups).
-* **Detector-unit readiness vs. scientific approval:** 85 of 88 detector-unit cells have a technical path (synthetic fixtures only), 0 of 88 are scientifically approved (`verification/detector_applicability.md`).
-* **Historical exposure cross-link:** 57 of 231 provenance clusters are outcome-exposed in earlier studies (5 plumbing groups recorded in the ledger + 52 groups in `verification/evidence/dataset_registry_v2/exposure_inventory.json`). No real-data benchmark execution occurs until `#153`, `#154`, and owner lift (`D-17`) are recorded.
+* **Canonical 7-stage funnel (groups / linked clusters):** `acquired 235 / 231` -> `structurally_compatible 235 / 231` -> `executable (registered temporal_batch dry run) 47 / 46` -> `executed 0 / 0` -> `evaluated 0 / 0` -> `included 0 / 0` -> `excluded 0 / 0`.
+* **12-state engineering vs. scientific separation (#258):** `235 / 235` provenance groups (`245 / 246` participations) pass read-only structural dry runs and have implemented protocol-native technical runners (`protocol_engine.py`), so `technically_executable = 235 / 231`, while `scientifically_approved = 47 / 46` and `scientifically_authorized = 0 / 0`.
+* **Relational verification:** `37 / 37` relational views verify (`status: "ok"`) across `relational_keys.json` and `wave1_relational_relations.json`.
+* **Detector-unit readiness vs. scientific approval:** 85 of 88 detector-unit cells have a technical path (synthetic fixtures only), 3 of 88 (`great_expectations` on `P-SEQ`, `P-REL`, `P-NEST`) are justified `scientifically_inappropriate`, and 0 of 88 are scientifically approved (`verification/detector_applicability.md`).
+* **Historical exposure cross-link:** 57 of 231 provenance clusters are outcome-exposed in earlier studies (5 plumbing groups + 52 groups in `exposure_inventory.json`). No real-data benchmark execution occurs until `#153`, `#154`, and owner lift (`D-17`) are recorded.

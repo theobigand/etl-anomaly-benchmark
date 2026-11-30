@@ -45,6 +45,28 @@ Because D-01, D-02, D-06, and D-08 interact directly, decide them as one coheren
 
 No bundle is pre-approved here; the owner selects one option after independent review (#153).
 
+## 1b. Engineering readiness reconciliation (2026-11-30, #258)
+
+Technical infrastructure blockers for all 235 acquired provenance groups have been resolved without altering any
+frozen dataset digest or lifting the active scientific freeze:
+
+- **Structural dry runs:** **245 of 246 participations** pass read-only structural validation (`C1 52/52`, `C2a 30/30`,
+  `C2b 30/30`, `C3 40/40`, `C4 28/28`, `C5 36/36`, `C6 29/30`), and **235 of 235 provenance groups** pass at least one
+  protocol (`docs/roadmap/UNIT_DRY_RUN.md`). All **37 of 37** relational views verify (`relational_keys.json` +
+  `wave1_relational_relations.json`). Only `openalex` in `C6 / P-NEST` lacks a JSONL file under the frozen manifest
+  (`openalex` passes `C5 / P-REL`).
+- **Protocol-specific technical runners:** `research/protocol_engine.py` implements partitioning, typed tabular and
+  relational featurization, rule baselines, learned scoring, and fail-closed authorization checks across all five
+  unit-level protocols (`P-TAB`, `P-TS`, `P-SEQ`, `P-REL`, `P-NEST`) on synthetic fixtures.
+- **Twelve-state readiness separation:** `235/235` groups are `technically_executable`, `47/235` are
+  `scientifically_approved` (`temporal_batch`), and `0/235` are `scientifically_authorized` or `executed`.
+- **Corpus-wide allocation:** [`verification/corpus_technical_audit.md`](../../verification/corpus_technical_audit.md)
+  maps all 235 groups (231 clusters) across the five prospective cohorts under Option A (24 strict unexposed pilot
+  clusters, 95 floor-met unexposed confirmatory holdout clusters, disjoint technical plumbing calibration panel,
+  below-floor descriptive/sensitivity clusters, and 57 separated outcome-exposed exploratory clusters).
+- **What remains gated:** Only governance approvals (independent review `#153`, S03 unit amendments `#154 / D-13`,
+  bundle selection D-01/D-02/D-06/D-08, and owner freeze lift D-17) block scientific execution.
+
 ## 2. Decisions
 
 Readiness: **ready for owner approval** = no further methodological work; **needs review** = the independent review of

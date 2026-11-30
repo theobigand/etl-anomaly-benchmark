@@ -13,35 +13,35 @@
  "availability": {
   "P-NEST": {
    "protocol": "P-NEST",
-   "reason": "the experiment freeze is active and no detector runner exists for this protocol",
+   "reason": "the experiment freeze is active and S03 unit approval (#154 / D-13) is pending (runner implemented in protocol_engine)",
    "scientific_execution": false,
    "unit": "nested_path",
    "unit_status": "protocol_defined"
   },
   "P-REL": {
    "protocol": "P-REL",
-   "reason": "the experiment freeze is active and no detector runner exists for this protocol",
+   "reason": "the experiment freeze is active and S03 unit approval (#154 / D-13) is pending (runner implemented in protocol_engine)",
    "scientific_execution": false,
    "unit": "relationship",
    "unit_status": "protocol_defined"
   },
   "P-SEQ": {
    "protocol": "P-SEQ",
-   "reason": "the experiment freeze is active and no detector runner exists for this protocol",
+   "reason": "the experiment freeze is active and S03 unit approval (#154 / D-13) is pending (runner implemented in protocol_engine)",
    "scientific_execution": false,
    "unit": "event_sequence",
    "unit_status": "protocol_defined"
   },
   "P-TAB": {
    "protocol": "P-TAB",
-   "reason": "the experiment freeze is active and no detector runner exists for this protocol",
+   "reason": "the experiment freeze is active and S03 unit approval (#154 / D-13) is pending (runner implemented in protocol_engine)",
    "scientific_execution": false,
    "unit": "row",
    "unit_status": "protocol_defined"
   },
   "P-TS": {
    "protocol": "P-TS",
-   "reason": "the experiment freeze is active and no detector runner exists for this protocol",
+   "reason": "the experiment freeze is active and S03 unit approval (#154 / D-13) is pending (runner implemented in protocol_engine)",
    "scientific_execution": false,
    "unit": "time_window",
    "unit_status": "protocol_defined"
@@ -1064,12 +1064,18 @@
   "fermi_blazar_flares": [
    {
     "category": "C4",
-    "code": "no_event_order",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "event_type_candidates": 3,
+     "events": 3598,
+     "order_column": "start_met",
+     "table": "blazar_flares.csv",
+     "withheld_columns": []
+    },
     "group": "fermi_blazar_flares",
-    "ok": false,
+    "ok": true,
     "protocol": "P-SEQ",
-    "reason": "blazar_flares.csv has no instant or increasing integer column; numeric epoch or elapsed-time axes are not recognised by this adapter",
+    "reason": "",
     "unit": "event_sequence",
     "unit_status": "protocol_defined"
    }
@@ -1241,12 +1247,15 @@
    },
    {
     "category": "C5",
-    "code": "no_relationship",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "relationships": 1,
+     "tables": 2
+    },
     "group": "georgia_procurement",
-    "ok": false,
+    "ok": true,
     "protocol": "P-REL",
-    "reason": "the view manifest declares no foreign key",
+    "reason": "",
     "unit": "relationship",
     "unit_status": "protocol_defined"
    },
@@ -1347,12 +1356,18 @@
   "github_actions_workflows": [
    {
     "category": "C4",
-    "code": "no_event_order",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "event_type_candidates": 7,
+     "events": 85430,
+     "order_column": "committed_date",
+     "table": "workflows.csv",
+     "withheld_columns": []
+    },
     "group": "github_actions_workflows",
-    "ok": false,
+    "ok": true,
     "protocol": "P-SEQ",
-    "reason": "workflows.csv has no instant or increasing integer column; numeric epoch or elapsed-time axes are not recognised by this adapter",
+    "reason": "",
     "unit": "event_sequence",
     "unit_status": "protocol_defined"
    }
@@ -2317,12 +2332,15 @@
   "openalex": [
    {
     "category": "C5",
-    "code": "no_relationship",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "relationships": 4,
+     "tables": 5
+    },
     "group": "openalex",
-    "ok": false,
+    "ok": true,
     "protocol": "P-REL",
-    "reason": "the view manifest declares no foreign key",
+    "reason": "",
     "unit": "relationship",
     "unit_status": "protocol_defined"
    },
@@ -2450,12 +2468,15 @@
    },
    {
     "category": "C5",
-    "code": "no_relationship",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "relationships": 2,
+     "tables": 2
+    },
     "group": "paleobiology_database",
-    "ok": false,
+    "ok": true,
     "protocol": "P-REL",
-    "reason": "the view manifest declares no foreign key",
+    "reason": "",
     "unit": "relationship",
     "unit_status": "protocol_defined"
    }
@@ -2482,12 +2503,19 @@
   "pnnl_epri_bess": [
    {
     "category": "C3",
-    "code": "no_time_axis",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "numeric_columns": 8,
+     "rows": 1452814,
+     "table": "readings.csv",
+     "time_column": "hours_elapsed",
+     "time_ordered_in_probe": true,
+     "withheld_columns": []
+    },
     "group": "pnnl_epri_bess",
-    "ok": false,
+    "ok": true,
     "protocol": "P-TS",
-    "reason": "readings.csv has no parseable instant column; numeric epoch or elapsed-time axes are not recognised by this adapter",
+    "reason": "",
     "unit": "time_window",
     "unit_status": "protocol_defined"
    }
@@ -2781,12 +2809,15 @@
   "stackexchange": [
    {
     "category": "C5",
-    "code": "no_relationship",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "relationships": 4,
+     "tables": 6
+    },
     "group": "stackexchange",
-    "ok": false,
+    "ok": true,
     "protocol": "P-REL",
-    "reason": "the view manifest declares no foreign key",
+    "reason": "",
     "unit": "relationship",
     "unit_status": "protocol_defined"
    }
@@ -2833,12 +2864,19 @@
   "telecom_operator_kpis": [
    {
     "category": "C3",
-    "code": "no_time_axis",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "numeric_columns": 1,
+     "rows": 150332,
+     "table": "telecom_kpis.csv",
+     "time_column": "elapsed_s",
+     "time_ordered_in_probe": true,
+     "withheld_columns": []
+    },
     "group": "telecom_operator_kpis",
-    "ok": false,
+    "ok": true,
     "protocol": "P-TS",
-    "reason": "telecom_kpis.csv has no parseable instant column; numeric epoch or elapsed-time axes are not recognised by this adapter",
+    "reason": "",
     "unit": "time_window",
     "unit_status": "protocol_defined"
    }
@@ -4341,12 +4379,19 @@
   "vif_aegis": [
    {
     "category": "C3",
-    "code": "no_time_axis",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "numeric_columns": 8,
+     "rows": 45141,
+     "table": "obd.csv",
+     "time_column": "t_s",
+     "time_ordered_in_probe": true,
+     "withheld_columns": []
+    },
     "group": "vif_aegis",
-    "ok": false,
+    "ok": true,
     "protocol": "P-TS",
-    "reason": "obd.csv has no parseable instant column; numeric epoch or elapsed-time axes are not recognised by this adapter",
+    "reason": "",
     "unit": "time_window",
     "unit_status": "protocol_defined"
    }
@@ -4536,12 +4581,15 @@
    },
    {
     "category": "C5",
-    "code": "no_relationship",
-    "facts": {},
+    "code": "",
+    "facts": {
+     "relationships": 1,
+     "tables": 2
+    },
     "group": "zambia_procurement",
-    "ok": false,
+    "ok": true,
     "protocol": "P-REL",
-    "reason": "the view manifest declares no foreign key",
+    "reason": "",
     "unit": "relationship",
     "unit_status": "protocol_defined"
    },
@@ -4599,15 +4647,15 @@
    },
    "C3": {
     "participations": 40,
-    "passed": 37
+    "passed": 40
    },
    "C4": {
     "participations": 28,
-    "passed": 26
+    "passed": 28
    },
    "C5": {
     "participations": 36,
-    "passed": 31
+    "passed": 36
    },
    "C6": {
     "participations": 30,
@@ -4615,10 +4663,7 @@
    }
   },
   "failure_codes": {
-   "no_event_order": 2,
-   "no_relationship": 5,
-   "no_table": 1,
-   "no_time_axis": 3
+   "no_table": 1
   }
  }
 }

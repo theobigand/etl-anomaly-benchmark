@@ -771,6 +771,14 @@
     "research/publication_facts.py": {
       "level": "L2",
       "reason": "Shared authoritative loader binding committed evidence files into paper, slides, and portfolio counts; outside the scientific fingerprint (ADR-0001)."
+    },
+    "research/protocol_engine.py": {
+      "level": "L2",
+      "reason": "Protocol-native partitioning, typed tabular and relational featurizers, fail-closed authorization checks, and synthetic unit-level execution engine across P-TAB, P-TS, P-SEQ, P-REL, and P-NEST; never executes on real benchmark data while the freeze is active; outside the scientific fingerprint (ADR-0001)."
+    },
+    "research/corpus_utilization.py": {
+      "level": "L2",
+      "reason": "Corpus-wide 235-group technical audit and prospective five-cohort scientific allocation report generator from committed registry evidence; never reads raw data views or fits detectors; outside the scientific fingerprint (ADR-0001)."
     }
   }
 }

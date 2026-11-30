@@ -1,0 +1,348 @@
+{
+ "ocds_georgia": [
+  {
+   "checked": 18299,
+   "child": "contracts.award_id",
+   "orphans": 0,
+   "parent": "awards.award_id",
+   "share": 0.0
+  }
+ ],
+ "ocds_zambia": [
+  {
+   "checked": 1368,
+   "child": "contracts.award_id",
+   "orphans": 7,
+   "parent": "awards.award_id",
+   "share": 0.005116959064327485
+  }
+ ],
+ "openalex": [
+  {
+   "checked": 4854,
+   "child": "authorships.author_id",
+   "orphans": 0,
+   "parent": "authors.author_id",
+   "share": 0.0
+  },
+  {
+   "checked": 5213,
+   "child": "authorships.work_id",
+   "orphans": 0,
+   "parent": "works.work_id",
+   "share": 0.0
+  },
+  {
+   "checked": 4477,
+   "child": "authorships.institution_id",
+   "orphans": 0,
+   "parent": "institutions.institution_id",
+   "share": 0.0
+  },
+  {
+   "checked": 990,
+   "child": "works.source_id",
+   "orphans": 0,
+   "parent": "sources.source_id",
+   "share": 0.0
+  }
+ ],
+ "stackexchange": [
+  {
+   "checked": 56355,
+   "child": "3dprinting/Votes.post_id",
+   "orphans": 9145,
+   "parent": "3dprinting/Posts.post_id",
+   "share": 0.16227486469701002
+  },
+  {
+   "checked": 25514,
+   "child": "3dprinting/Comments.post_id",
+   "orphans": 0,
+   "parent": "3dprinting/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 34000,
+   "child": "3dprinting/Badges.user_id",
+   "orphans": 0,
+   "parent": "3dprinting/Users.user_id",
+   "share": 0.0
+  },
+  {
+   "checked": 1581,
+   "child": "3dprinting/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "3dprinting/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 237730,
+   "child": "astronomy/Votes.post_id",
+   "orphans": 34194,
+   "parent": "astronomy/Posts.post_id",
+   "share": 0.14383544357043704
+  },
+  {
+   "checked": 80598,
+   "child": "astronomy/Comments.post_id",
+   "orphans": 0,
+   "parent": "astronomy/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 64722,
+   "child": "astronomy/Badges.user_id",
+   "orphans": 1,
+   "parent": "astronomy/Users.user_id",
+   "share": 1.5450696826426872e-05
+  },
+  {
+   "checked": 6552,
+   "child": "astronomy/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "astronomy/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 20765,
+   "child": "beer/Votes.post_id",
+   "orphans": 1906,
+   "parent": "beer/Posts.post_id",
+   "share": 0.09178906814351072
+  },
+  {
+   "checked": 4007,
+   "child": "beer/Comments.post_id",
+   "orphans": 0,
+   "parent": "beer/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 12901,
+   "child": "beer/Badges.user_id",
+   "orphans": 0,
+   "parent": "beer/Users.user_id",
+   "share": 0.0
+  },
+  {
+   "checked": 152,
+   "child": "beer/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "beer/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 22128,
+   "child": "coffee/Votes.post_id",
+   "orphans": 2219,
+   "parent": "coffee/Posts.post_id",
+   "share": 0.10028018799710774
+  },
+  {
+   "checked": 4985,
+   "child": "coffee/Comments.post_id",
+   "orphans": 0,
+   "parent": "coffee/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 14615,
+   "child": "coffee/Badges.user_id",
+   "orphans": 2,
+   "parent": "coffee/Users.user_id",
+   "share": 0.00013684570646595962
+  },
+  {
+   "checked": 622,
+   "child": "coffee/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "coffee/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 105723,
+   "child": "earthscience/Votes.post_id",
+   "orphans": 13723,
+   "parent": "earthscience/Posts.post_id",
+   "share": 0.12980146231189052
+  },
+  {
+   "checked": 32655,
+   "child": "earthscience/Comments.post_id",
+   "orphans": 0,
+   "parent": "earthscience/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 34759,
+   "child": "earthscience/Badges.user_id",
+   "orphans": 0,
+   "parent": "earthscience/Users.user_id",
+   "share": 0.0
+  },
+  {
+   "checked": 1464,
+   "child": "earthscience/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "earthscience/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 113168,
+   "child": "economics/Votes.post_id",
+   "orphans": 16726,
+   "parent": "economics/Posts.post_id",
+   "share": 0.14779796408878834
+  },
+  {
+   "checked": 56560,
+   "child": "economics/Comments.post_id",
+   "orphans": 0,
+   "parent": "economics/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 43498,
+   "child": "economics/Badges.user_id",
+   "orphans": 0,
+   "parent": "economics/Users.user_id",
+   "share": 0.0
+  },
+  {
+   "checked": 1806,
+   "child": "economics/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "economics/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 116840,
+   "child": "fitness/Votes.post_id",
+   "orphans": 17476,
+   "parent": "fitness/Posts.post_id",
+   "share": 0.14957206436152004
+  },
+  {
+   "checked": 44707,
+   "child": "fitness/Comments.post_id",
+   "orphans": 0,
+   "parent": "fitness/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 48426,
+   "child": "fitness/Badges.user_id",
+   "orphans": 0,
+   "parent": "fitness/Users.user_id",
+   "share": 0.0
+  },
+  {
+   "checked": 3357,
+   "child": "fitness/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "fitness/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 181160,
+   "child": "gardening/Votes.post_id",
+   "orphans": 10173,
+   "parent": "gardening/Posts.post_id",
+   "share": 0.05615478030470303
+  },
+  {
+   "checked": 60624,
+   "child": "gardening/Comments.post_id",
+   "orphans": 0,
+   "parent": "gardening/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 57924,
+   "child": "gardening/Badges.user_id",
+   "orphans": 0,
+   "parent": "gardening/Users.user_id",
+   "share": 0.0
+  },
+  {
+   "checked": 2390,
+   "child": "gardening/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "gardening/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 58889,
+   "child": "ham/Votes.post_id",
+   "orphans": 8124,
+   "parent": "ham/Posts.post_id",
+   "share": 0.13795445668970435
+  },
+  {
+   "checked": 24896,
+   "child": "ham/Comments.post_id",
+   "orphans": 0,
+   "parent": "ham/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 23882,
+   "child": "ham/Badges.user_id",
+   "orphans": 0,
+   "parent": "ham/Users.user_id",
+   "share": 0.0
+  },
+  {
+   "checked": 1274,
+   "child": "ham/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "ham/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 80414,
+   "child": "health/Votes.post_id",
+   "orphans": 23217,
+   "parent": "health/Posts.post_id",
+   "share": 0.2887183823712289
+  },
+  {
+   "checked": 26143,
+   "child": "health/Comments.post_id",
+   "orphans": 0,
+   "parent": "health/Posts.post_id",
+   "share": 0.0
+  },
+  {
+   "checked": 32409,
+   "child": "health/Badges.user_id",
+   "orphans": 0,
+   "parent": "health/Users.user_id",
+   "share": 0.0
+  },
+  {
+   "checked": 900,
+   "child": "health/PostLinks.post_id",
+   "orphans": 0,
+   "parent": "health/Posts.post_id",
+   "share": 0.0
+  }
+ ],
+ "zen_pbdb_relational": [
+  {
+   "checked": 195866,
+   "child": "occurrences.accepted_no",
+   "orphans": 195866,
+   "parent": "taxa.taxon_no",
+   "share": 1.0
+  },
+  {
+   "checked": 95846,
+   "child": "taxa.parent_no",
+   "orphans": 95846,
+   "parent": "taxa.taxon_no",
+   "share": 1.0
+  }
+ ]
+}

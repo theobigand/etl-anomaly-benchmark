@@ -1,0 +1,652 @@
+"""Registry-driven protocol execution infrastructure for P-TAB, P-TS, P-SEQ, P-REL, and P-NEST.
+
+Provides protocol-native unit construction, leak-free 70/15/15 partitioning, typed/categorical and
+parent-child relational featurizers, deterministic rule baselines, multi-operator synthetic
+end-to-end evaluation, read-only partition planning, and fail-closed authorization gating.
+
+Outside the scientific fingerprint (ADR-0001). Real-view detector execution is strictly gated by
+an explicit owner authorization record AND S03 unit approval (#154 / D-13); while the experiment
+freeze holds, ``APPROVED_UNITS`` contains only ``temporal_batch`` and real-data runs are refused.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
+
+import fault_protocols as fp
+import numpy as np
+import obs_failures as of
+import pandas as pd
+import rule_baselines as rb
+import unit_runner as ur
+import unit_scoring as us
+
+PROTOCOLS = ("P-TAB", "P-TS", "P-SEQ", "P-REL", "P-NEST")
+PROTOCOL_UNITS = {
+    "P-TAB": "row",
+    "P-TS": "time_window",
+    "P-SEQ": "event_sequence",
+    "P-REL": "relationship",
+    "P-NEST": "nested_path",
+}
+SPLIT_FRACTIONS: tuple[float, float, float] = (0.70, 0.15, 0.15)
+APPROVED_UNITS: frozenset[str] = frozenset({"temporal_batch"})
+SCIENTIFIC_FREEZE_ACTIVE = True
+
+
+@dataclass(frozen=True)
+class PartitionSummary:
+    """Counts produced by protocol-native 70/15/15 partitioning without exposing data values."""
+
+    protocol: str
+    unit: str
+    total_units: int
+    train_units: int
+    validation_units: int
+    test_units: int
+    dropped_boundary_units: int = 0
+
+
+class TypedTabFeaturizer:
+    """P-TAB featurizer supporting numeric, categorical, missingness, and duplicate signals.
+
+    Fits strictly on training rows so categorical-only C2a tables remain runnable without dropping
+    categorical columns or leaking test category frequencies.
+    """
+
+    def __init__(self) -> None:
+        self.numeric_cols: list[str] = []
+        self.cat_cols: list[str] = []
+        self.medians: dict[str, float] = {}
+        self.cat_freqs: dict[str, dict[str, float]] = {}
+
+    def fit(self, df: pd.DataFrame) -> TypedTabFeaturizer:
+        if df.empty or len(df.columns) == 0:
+            raise of.DataQualityFailure("P-TAB featurizer requires at least one row and column")
+        self.numeric_cols = [
+            c
+            for c in df.columns
+            if pd.api.types.is_numeric_dtype(df[c]) and not pd.api.types.is_bool_dtype(df[c])
+        ]
+        self.cat_cols = [c for c in df.columns if c not in self.numeric_cols]
+        self.medians = {}
+        for col in self.numeric_cols:
+            med = float(df[col].median()) if df[col].notna().any() else 0.0
+            self.medians[col] = med
+        self.cat_freqs = {}
+        n = float(len(df))
+        for col in self.cat_cols:
+            counts = df[col].dropna().astype(str).value_counts()
+            self.cat_freqs[col] = {str(k): float(v) / n for k, v in counts.items()}
+        return self
+
+    def transform(self, df: pd.DataFrame) -> pd.DataFrame:
+        cols: dict[str, np.ndarray] = {}
+        for col in self.numeric_cols:
+            series = pd.to_numeric(df[col], errors="coerce")
+            cols[f"num__{col}"] = series.fillna(self.medians[col]).to_numpy(dtype=float)
+        for col in self.cat_cols:
+            freq_map = self.cat_freqs[col]
+            raw = df[col]
+            freqs = np.array(
+                [0.0 if pd.isna(v) else freq_map.get(str(v), 0.0) for v in raw], dtype=float
+            )
+            unseen = np.array(
+                [0.0 if pd.isna(v) else float(str(v) not in freq_map) for v in raw], dtype=float
+            )
+            cols[f"cat_freq__{col}"] = freqs
+            cols[f"cat_unseen__{col}"] = unseen
+        cols["meta__missing_count"] = df.isna().sum(axis=1).to_numpy(dtype=float)
+        row_keys = [
+            hashlib.sha256("|".join("" if pd.isna(v) else str(v) for v in row).encode()).hexdigest()
+            for row in df.itertuples(index=False, name=None)
+        ]
+        counts = Counter(row_keys)
+        cols["meta__duplicate_multiplicity"] = np.array(
+            [float(counts[k] - 1) for k in row_keys], dtype=float
+        )
+        out = pd.DataFrame(cols, index=[str(i) for i in df.index])
+        return out
+
+
+class TabularConstraints:
+    """P-TAB deterministic rule baseline over nulls, unseen categories, bounds, and duplicates."""
+
+    def __init__(self, bounds_quantiles: tuple[float, float] = (0.001, 0.999)) -> None:
+        self.bounds_quantiles = bounds_quantiles
+        self.bounds: dict[str, tuple[float, float]] = {}
+        self.allowed_cats: dict[str, set[str]] = {}
+        self.non_null_cols: set[str] = set()
+        self.fitted = False
+
+    def fit(self, df: pd.DataFrame) -> TabularConstraints:
+        if df.empty or len(df.columns) == 0:
+            raise rb.RuleError("training table must be non-empty")
+        lo_q, hi_q = self.bounds_quantiles
+        self.bounds = {}
+        self.allowed_cats = {}
+        self.non_null_cols = {c for c in df.columns if not df[c].isna().any()}
+        for col in df.columns:
+            if pd.api.types.is_numeric_dtype(df[col]) and not pd.api.types.is_bool_dtype(df[col]):
+                lo, hi = df[col].quantile(lo_q), df[col].quantile(hi_q)
+                if pd.notna(lo) and pd.notna(hi) and lo < hi:
+                    self.bounds[col] = (float(lo), float(hi))
+            else:
+                self.allowed_cats[col] = set(df[col].dropna().astype(str))
+        self.fitted = True
+        return self
+
+    def score(self, df: pd.DataFrame) -> pd.Series:
+        if not self.fitted:
+            raise rb.RuleError("TabularConstraints must be fitted before scoring")
+        violations = np.zeros(len(df), dtype=float)
+        for col in self.non_null_cols:
+            if col in df.columns:
+                violations += df[col].isna().to_numpy(dtype=float)
+        for col, (lo, hi) in self.bounds.items():
+            if col in df.columns:
+                vals = pd.to_numeric(df[col], errors="coerce")
+                violations += ((vals < lo) | (vals > hi)).fillna(False).to_numpy(dtype=float)
+        for col, allowed in self.allowed_cats.items():
+            if col in df.columns:
+                raw = df[col]
+                violations += np.array(
+                    [0.0 if pd.isna(v) else float(str(v) not in allowed) for v in raw], dtype=float
+                )
+        row_keys = [
+            hashlib.sha256("|".join("" if pd.isna(v) else str(v) for v in row).encode()).hexdigest()
+            for row in df.itertuples(index=False, name=None)
+        ]
+        counts = Counter(row_keys)
+        violations += np.array([float(counts[k] > 1) for k in row_keys], dtype=float)
+        return pd.Series(violations, index=[str(i) for i in df.index], dtype=float)
+
+
+class RelationalFeaturizer:
+    """P-REL featurizer preserving parent-child structure, even on string-key-only link tables.
+
+    ``include_oracle_fk`` defaults to False so learned detectors do not receive the declared FK
+    boolean constraint in rule-versus-learned contrasts (unit_scoring.REFERENCE_CHECK_NOTE).
+    """
+
+    def __init__(self, key: str = "parent_id", include_oracle_fk: bool = False) -> None:
+        self.key = key
+        self.include_oracle_fk = include_oracle_fk
+        self.child_num_cols: list[str] = []
+        self.parent_num_cols: list[str] = []
+        self.train_key_freq: dict[str, float] = {}
+        self.child_medians: dict[str, float] = {}
+        self.parent_medians: dict[str, float] = {}
+
+    def fit(self, tables: dict[str, pd.DataFrame]) -> RelationalFeaturizer:
+        child, parent = tables["child"], tables["parent"]
+        if self.key not in child.columns or self.key not in parent.columns:
+            raise of.DataQualityFailure(f"relational tables must contain key column {self.key!r}")
+        self.child_num_cols = [
+            c
+            for c in child.columns
+            if c != self.key
+            and pd.api.types.is_numeric_dtype(child[c])
+            and not pd.api.types.is_bool_dtype(child[c])
+        ]
+        self.parent_num_cols = [
+            c
+            for c in parent.columns
+            if c != self.key
+            and pd.api.types.is_numeric_dtype(parent[c])
+            and not pd.api.types.is_bool_dtype(parent[c])
+        ]
+        n = max(1.0, float(len(child)))
+        counts = child[self.key].dropna().astype(str).value_counts()
+        self.train_key_freq = {str(k): float(v) / n for k, v in counts.items()}
+        self.child_medians = {
+            c: float(child[c].median()) if child[c].notna().any() else 0.0
+            for c in self.child_num_cols
+        }
+        self.parent_medians = {
+            c: float(parent[c].median()) if parent[c].notna().any() else 0.0
+            for c in self.parent_num_cols
+        }
+        return self
+
+    def transform(self, tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
+        child, parent = tables["child"], tables["parent"]
+        cols: dict[str, np.ndarray] = {}
+        for col in self.child_num_cols:
+            cols[f"child__{col}"] = (
+                pd.to_numeric(child[col], errors="coerce")
+                .fillna(self.child_medians[col])
+                .to_numpy(dtype=float)
+            )
+        child_keys = child[self.key].astype(str)
+        batch_counts = Counter(child_keys)
+        cols["rel__train_key_freq"] = np.array(
+            [self.train_key_freq.get(k, 0.0) for k in child_keys], dtype=float
+        )
+        cols["rel__batch_key_degree"] = np.array(
+            [float(batch_counts[k]) for k in child_keys], dtype=float
+        )
+        cols["rel__key_missing"] = child[self.key].isna().to_numpy(dtype=float)
+        if self.parent_num_cols:
+            p_lookup = (
+                parent.assign(_k=parent[self.key].astype(str))
+                .drop_duplicates(subset=["_k"])
+                .set_index("_k")
+            )
+            for col in self.parent_num_cols:
+                mapped = child_keys.map(p_lookup[col])
+                cols[f"parent__{col}"] = (
+                    pd.to_numeric(mapped, errors="coerce")
+                    .fillna(self.parent_medians[col])
+                    .to_numpy(dtype=float)
+                )
+        if self.include_oracle_fk:
+            known = set(parent[self.key].dropna().astype(str))
+            cols["reference_present"] = np.array(
+                [float(pd.notna(v) and str(v) in known) for v in child[self.key]], dtype=float
+            )
+        return pd.DataFrame(cols, index=[str(i) for i in child.index])
+
+
+def partition_units(
+    protocol: str,
+    data: Any,
+    fractions: tuple[float, float, float] = SPLIT_FRACTIONS,
+    window: int = ur.WINDOW,
+) -> tuple[dict[str, Any], PartitionSummary]:
+    """Split protocol-native data into leak-free train, validation, and test partitions."""
+    if protocol not in PROTOCOL_UNITS:
+        raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
+    if not np.isclose(sum(fractions), 1.0) or any(f <= 0 for f in fractions):
+        raise ValueError("partition fractions must be positive and sum to 1.0")
+
+    if protocol == "P-TAB":
+        keys = [str(i) for i in range(len(data))]
+        split = fp.hash_partition(keys, fractions)
+        parts = {
+            "train": data.iloc[[int(k) for k in split["reference"]]].copy(),
+            "validation": data.iloc[[int(k) for k in split["validation"]]].copy(),
+            "test": data.iloc[[int(k) for k in split["test"]]].copy(),
+        }
+        return parts, PartitionSummary(
+            protocol,
+            "row",
+            len(data),
+            len(parts["train"]),
+            len(parts["validation"]),
+            len(parts["test"]),
+        )
+
+    if protocol == "P-TS":
+        n_rows = len(data)
+        c1 = int(n_rows * fractions[0])
+        c2 = int(n_rows * (fractions[0] + fractions[1]))
+        # Drop partial/straddling windows at split boundaries
+        tr_end = (c1 // window) * window
+        va_start = ((c1 + window - 1) // window) * window
+        va_end = va_start + ((c2 - va_start) // window) * window
+        te_start = ((c2 + window - 1) // window) * window
+        te_end = te_start + ((n_rows - te_start) // window) * window
+        parts = {
+            "train": data.iloc[:tr_end].copy(),
+            "validation": data.iloc[va_start:va_end].copy(),
+            "test": data.iloc[te_start:te_end].copy(),
+        }
+        n_series = len(data.columns)
+        total_w = (n_rows // window) * n_series
+        tr_w = (len(parts["train"]) // window) * n_series
+        va_w = (len(parts["validation"]) // window) * n_series
+        te_w = (len(parts["test"]) // window) * n_series
+        dropped = max(0, total_w - (tr_w + va_w + te_w))
+        return parts, PartitionSummary(
+            protocol, "time_window", total_w, tr_w, va_w, te_w, dropped_boundary_units=dropped
+        )
+
+    if protocol == "P-SEQ":
+        keys = sorted(data)
+        split = fp.hash_partition(keys, fractions)
+        parts = {
+            "train": {k: list(data[k]) for k in split["reference"]},
+            "validation": {k: list(data[k]) for k in split["validation"]},
+            "test": {k: list(data[k]) for k in split["test"]},
+        }
+        return parts, PartitionSummary(
+            protocol,
+            "event_sequence",
+            len(keys),
+            len(parts["train"]),
+            len(parts["validation"]),
+            len(parts["test"]),
+        )
+
+    if protocol == "P-REL":
+        child = data["child"]
+        parent = data["parent"]
+        keys = [str(i) for i in range(len(child))]
+        split = fp.hash_partition(keys, fractions)
+        parts = {
+            "train": {
+                "parent": parent.copy(),
+                "child": child.iloc[[int(k) for k in split["reference"]]].copy(),
+            },
+            "validation": {
+                "parent": parent.copy(),
+                "child": child.iloc[[int(k) for k in split["validation"]]].copy(),
+            },
+            "test": {
+                "parent": parent.copy(),
+                "child": child.iloc[[int(k) for k in split["test"]]].copy(),
+            },
+        }
+        return parts, PartitionSummary(
+            protocol,
+            "relationship",
+            len(child),
+            len(parts["train"]["child"]),
+            len(parts["validation"]["child"]),
+            len(parts["test"]["child"]),
+        )
+
+    # P-NEST: hash partition whole records, preserving nested paths
+    keys = [str(i) for i in range(len(data))]
+    split = fp.hash_partition(keys, fractions)
+    parts = {
+        "train": [copy.deepcopy(data[int(k)]) for k in split["reference"]],
+        "validation": [copy.deepcopy(data[int(k)]) for k in split["validation"]],
+        "test": [copy.deepcopy(data[int(k)]) for k in split["test"]],
+    }
+    return parts, PartitionSummary(
+        protocol,
+        "nested_path",
+        len(data),
+        len(parts["train"]),
+        len(parts["validation"]),
+        len(parts["test"]),
+    )
+
+
+def plan_partitions(protocol: str, total_units: int, window: int = ur.WINDOW) -> dict[str, Any]:
+    """Read-only deterministic partition plan from structural unit counts (no data accessed)."""
+    if protocol not in PROTOCOL_UNITS:
+        raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
+    if total_units < 1:
+        return {
+            "protocol": protocol,
+            "unit": PROTOCOL_UNITS[protocol],
+            "total_units": 0,
+            "train": 0,
+            "validation": 0,
+            "test": 0,
+            "non_empty": False,
+        }
+    if protocol == "P-TS":
+        n_win = total_units // window
+        tr = int(n_win * SPLIT_FRACTIONS[0])
+        va = int(n_win * SPLIT_FRACTIONS[1])
+        te = max(0, n_win - tr - va - 2)  # reserve 2 boundary windows
+    else:
+        tr = int(total_units * SPLIT_FRACTIONS[0])
+        va = int(total_units * SPLIT_FRACTIONS[1])
+        te = total_units - tr - va
+    return {
+        "protocol": protocol,
+        "unit": PROTOCOL_UNITS[protocol],
+        "total_units": total_units,
+        "train": tr,
+        "validation": va,
+        "test": te,
+        "non_empty": tr > 0 and va > 0 and te > 0,
+    }
+
+
+def check_unit_authorization(
+    authorization_path: Path | None,
+    protocol: str,
+    groups: list[str],
+    *,
+    approved_units: frozenset[str] = APPROVED_UNITS,
+    freeze_active: bool = SCIENTIFIC_FREEZE_ACTIVE,
+) -> None:
+    """Fail-closed authorization gate protecting real views while the scientific freeze holds."""
+    if protocol not in PROTOCOL_UNITS:
+        raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
+    unit = PROTOCOL_UNITS[protocol]
+    if freeze_active:
+        raise PermissionError(
+            f"scientific freeze is active: real-view execution for {protocol} ({unit}) is refused"
+        )
+    if unit not in approved_units:
+        raise PermissionError(
+            f"unit {unit!r} for {protocol} awaits S03 amendment approval (#154 / D-13)"
+        )
+    if authorization_path is None or not authorization_path.is_file():
+        raise PermissionError("real-view execution requires an explicit --authorization JSON file")
+    record = json.loads(authorization_path.read_text())
+    if record.get("protocol") != protocol or record.get("unit") != unit:
+        raise PermissionError(
+            f"authorization covers {record.get('protocol')}/{record.get('unit')}, "
+            f"not {protocol}/{unit}"
+        )
+    missing = sorted(set(groups) - set(record.get("groups", [])))
+    if missing:
+        raise PermissionError(f"groups not covered by authorization: {missing}")
+
+
+def synthetic_fixture(protocol: str, seed: int, *, variant: str = "default") -> Any:
+    """Seeded synthetic fixtures for standard and edge modalities (C2a categorical, C5 link)."""
+    rng = np.random.default_rng(seed)
+    if protocol == "P-TAB" and variant == "categorical_only":
+        return pd.DataFrame(
+            {
+                "country": rng.choice(["FR", "DE", "ES", "IT"], size=100),
+                "tier": rng.choice(["basic", "plus", "pro"], size=100),
+                "channel": rng.choice(["web", "api", "batch", "cli"], size=100),
+            }
+        )
+    if protocol == "P-REL" and variant == "string_keys_only":
+        parent = pd.DataFrame({"parent_id": [f"P{i:02d}" for i in range(1, 21)]})
+        str_refs = [f"P{int(i):02d}" for i in rng.integers(1, 21, size=100)]
+        str_refs[:2] = ["P98", "P99"]
+        return {
+            "parent": parent,
+            "child": pd.DataFrame({"parent_id": str_refs, "role": rng.choice(["a", "b"], 100)}),
+        }
+    if protocol == "P-TS":
+        return pd.DataFrame(
+            {"s0": rng.normal(0, 1, 24 * ur.WINDOW), "s1": rng.normal(5, 1, 24 * ur.WINDOW)}
+        )
+    if protocol == "P-SEQ":
+        return ur._seq_make(rng)
+    if protocol == "P-REL":
+        parent = pd.DataFrame(
+            {"parent_id": np.arange(1, 21), "parent_weight": rng.uniform(1, 50, size=20)}
+        )
+        int_refs = rng.integers(1, 21, size=100)
+        int_refs[:2] = [90, 91]
+        return {
+            "parent": parent,
+            "child": pd.DataFrame({"parent_id": int_refs, "qty": rng.uniform(1, 10, size=100)}),
+        }
+    if protocol == "P-NEST":
+        return ur._nest_make(rng)
+    return pd.DataFrame(
+        {"amount": rng.uniform(1, 100, size=100), "category": rng.choice(["A", "B"], size=100)}
+    )
+
+
+def _featurize_protocol(protocol: str, train: Any, test: Any) -> tuple[pd.DataFrame, pd.DataFrame]:
+    if protocol == "P-TAB":
+        ft = TypedTabFeaturizer().fit(train)
+        return ft.transform(train), ft.transform(test)
+    if protocol == "P-TS":
+        return us.window_features(train), us.window_features(test)
+    if protocol == "P-SEQ":
+        ft_s = us.SequenceFeaturizer().fit(train)
+        return ft_s.transform(train), ft_s.transform(test)
+    if protocol == "P-REL":
+        ft_r = RelationalFeaturizer().fit(train)
+        return ft_r.transform(train), ft_r.transform(test)
+    if protocol == "P-NEST":
+        ft_n = us.PathFeaturizer().fit(train)
+        return ft_n.transform(train), ft_n.transform(test)
+    raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
+
+
+def _inject_test(protocol: str, test_data: Any, faults: int, seed: int) -> tuple[Any, list[str]]:
+    if protocol == "P-TAB":
+        if "amount" in test_data.columns:
+            reset = test_data.reset_index(drop=True)
+            out, rows = fp.inject_scale(reset, "amount", faults, 10.0, seed)
+            out.index = test_data.index
+            return out, sorted(str(test_data.index[r]) for r in rows)
+        out = test_data.copy()
+        picks = fp.choose_within(list(range(len(out))), faults, seed)
+        col = out.columns[0]
+        for idx in picks:
+            out.iloc[idx, out.columns.get_loc(col)] = "__INVALID_CODE__"
+        return out, sorted(str(out.index[r]) for r in picks)
+    if protocol == "P-TS":
+        n_win = len(test_data) // ur.WINDOW
+        windows = fp.choose_within(list(range(n_win)), faults, seed)
+        out = test_data.copy()
+        for w in windows:
+            out, _ = fp.inject_level_shift(out, "s0", w * ur.WINDOW, ur.WINDOW, 6.0)
+        return out, sorted(str(("s0", w)) for w in windows)
+    if protocol == "P-SEQ":
+        names = fp.choose_within(sorted(test_data), faults, seed)
+        out = copy.deepcopy(test_data)
+        for name in names:
+            out, _ = fp.swap_adjacent(out, name, seed % (len(out[name]) - 1))
+        return out, sorted(names)
+    if protocol == "P-REL":
+        reset_child = test_data["child"].reset_index(drop=True)
+        child_out, rows, _ = fp.break_foreign_key(
+            reset_child, "parent_id", set(test_data["parent"]["parent_id"]), faults, seed
+        )
+        child_out.index = test_data["child"].index
+        return {"parent": test_data["parent"].copy(), "child": child_out}, sorted(
+            str(test_data["child"].index[r]) for r in rows
+        )
+    if protocol == "P-NEST":
+        out, truth = fp.corrupt_path(test_data, ur.PATH, "remove", faults, seed)
+        return out, sorted(str(t) for t in truth)
+    raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
+
+
+def evaluate_synthetic(
+    protocol: str,
+    make_detector: Callable[[], Any] | None = None,
+    *,
+    seed: int = 0,
+    faults: int = 2,
+    budget: float = 0.15,
+    variant: str = "default",
+    use_rule_baseline: bool = False,
+) -> dict[str, Any]:
+    """Run full synthetic partition -> post-split inject -> fit -> score -> budget evaluation."""
+    if faults < 1:
+        raise of.DataQualityFailure("faults must be at least 1")
+    raw = synthetic_fixture(protocol, seed, variant=variant)
+    parts, summary = partition_units(protocol, raw)
+    train_before = copy.deepcopy(parts["train"])
+    test_before = copy.deepcopy(parts["test"])
+    injected, truth = _inject_test(protocol, parts["test"], faults, seed)
+    injected_again, truth_again = _inject_test(protocol, parts["test"], faults, seed)
+    deterministic = truth == truth_again and ur._same(injected, injected_again)
+    input_unmodified = ur._same(test_before, parts["test"]) and ur._same(
+        train_before, parts["train"]
+    )
+    if use_rule_baseline:
+        if protocol == "P-TAB":
+            scores = TabularConstraints().fit(parts["train"]).score(injected)
+        elif protocol == "P-SEQ":
+            scores = rb.SequenceConstraints().fit(parts["train"]).score(injected)
+        elif protocol == "P-REL":
+            child_idx = injected["child"].index
+            raw_scores = rb.ForeignKeyIntegrity().fit(parts["train"]).score(injected)
+            scores = pd.Series(
+                raw_scores.to_numpy(), index=[str(i) for i in child_idx], dtype=float
+            )
+        elif protocol == "P-NEST":
+            scores = rb.SchemaPathRules().fit(parts["train"]).score(injected)
+        else:
+            raise of.InapplicableFailure(f"no dedicated constraint rule for {protocol}")
+    else:
+        if make_detector is None:
+            raise ValueError("make_detector is required when use_rule_baseline is False")
+        train_x, test_x = _featurize_protocol(protocol, parts["train"], injected)
+        detector = make_detector().fit(train_x)
+        scores = detector.score(test_x)
+    if protocol == "P-NEST":
+        target_ids = [str((i, ur.PATH)) for i in range(len(injected))]
+        scores = scores.loc[target_ids]
+    k = us.alert_count(len(scores), budget)
+    alerts = us.select_alerts(scores, k)
+    checks = {
+        "input_unmodified": input_unmodified,
+        "deterministic": deterministic,
+        "truth_inside_test_units": set(truth) <= set(scores.index),
+        "fault_count": len(truth) == faults,
+        "non_empty_partitions": summary.train_units > 0
+        and summary.validation_units > 0
+        and summary.test_units > 0,
+    }
+    if not all(checks.values()):
+        failed = [name for name, ok in checks.items() if not ok]
+        raise of.ProcessingFailure(f"{protocol} synthetic evaluation failed: {', '.join(failed)}")
+    return {
+        "protocol": protocol,
+        "unit": PROTOCOL_UNITS[protocol],
+        "variant": variant,
+        "synthetic": True,
+        "partitions": asdict(summary),
+        "units_scored": len(scores),
+        "positives": len(truth),
+        "k": k,
+        "recall_at_k": us.recall_at_k(alerts, truth),
+        "max_recall": us.max_recall(k, len(truth)),
+        "checks": checks,
+    }
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("command", choices=("synthetic-check", "plan", "run"))
+    parser.add_argument("--protocol", choices=PROTOCOLS, default="P-TAB")
+    parser.add_argument("--units", type=int, default=1000)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--authorization", type=Path)
+    parser.add_argument("--groups", nargs="*", default=[])
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.command == "plan":
+        print(json.dumps(plan_partitions(args.protocol, args.units), indent=1, sort_keys=True))
+        return 0
+    if args.command == "run":
+        check_unit_authorization(args.authorization, args.protocol, list(args.groups))
+        return 0
+    from etl_benchmark.quality.rules import ZScoreDetector
+
+    results = [
+        evaluate_synthetic(p, ZScoreDetector, seed=args.seed)
+        if p == "P-TS"
+        else evaluate_synthetic(p, seed=args.seed, use_rule_baseline=True)
+        for p in PROTOCOLS
+    ]
+    print(json.dumps({"synthetic": True, "results": results}, indent=1, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
