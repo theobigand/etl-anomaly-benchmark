@@ -352,8 +352,7 @@ def test_cli_plan_synthetic_check_and_run_refusal_and_parser_defaults(capsys):
             "non_empty_partitions": True,
             "truth_inside_test_units": True,
         }
-    with pytest.raises(PermissionError, match="scientific freeze"):
-        pe.main(["run", "--protocol", "P-TAB", "--groups", "g1"])
+    assert pe.main(["run", "--protocol", "P-TAB", "--groups", "g1"]) == 2
     with pytest.raises(of.InapplicableFailure, match="unsupported protocol"):
         pe._featurize_protocol("P-NOPE", None, None)
     with pytest.raises(of.InapplicableFailure, match="unsupported protocol"):
@@ -478,7 +477,7 @@ def test_tabular_constraints_lower_bound_missing_columns_and_evaluate_failure_pa
     assert pe.plan_partitions("P-TAB", 1)["non_empty"] is False
 
     # Force a failing check (wrong truth count) -> ProcessingFailure
-    monkeypatch.setattr(pe, "_inject_test", lambda _p, td, _f, _s: (td, ["0"]))
+    monkeypatch.setattr(pe, "_inject_test", lambda _p, td, _f, _s, _path=None: (td, ["0"]))
     with pytest.raises(of.ProcessingFailure, match="fault_count"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
 
@@ -697,10 +696,8 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
         "validation_units": expected_summary.validation_units,
     }
     assert res["units_scored"] == expected_summary.test_units
-    called: list[tuple[object, str, list[str]]] = []
-    monkeypatch.setattr(pe, "check_unit_authorization", lambda a, p, g: called.append((a, p, g)))
-    assert pe.main(["run", "--protocol", "P-REL", "--groups", "g1", "g2"]) == 0
-    assert called == [(None, "P-REL", ["g1", "g2"])]
+    # run is a real execution request: with the freeze active it is refused, never a silent success
+    assert pe.main(["run", "--protocol", "P-REL", "--groups", "g1", "g2"]) == 2
 
     # fit() returns self, validation disjointness, copy isolation on P-REL parent, and nullable col
     t_df = pd.DataFrame({"x": [1.0, 2.0, None, 4.0], "c": ["a", "b", "a", "b"]})
@@ -769,7 +766,7 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
     # Non-deterministic injection & truth outside test units fail evaluate_synthetic
     calls = {"n": 0}
 
-    def nondet(_p, td, _f, _s):
+    def nondet(_p, td, _f, _s, _path=None):
         calls["n"] += 1
         return td.copy(), [str(td.index[0]), str(td.index[calls["n"]])]
 
@@ -777,7 +774,7 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
     with pytest.raises(of.ProcessingFailure, match="deterministic"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
 
-    def mutating_inject(_p, td, _f, _s):
+    def mutating_inject(_p, td, _f, _s, _path=None):
         td.iloc[0, 0] = -999.0
         return td, [str(td.index[0]), str(td.index[1])]
 
@@ -785,6 +782,8 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
     with pytest.raises(of.ProcessingFailure, match="input_unmodified"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
 
-    monkeypatch.setattr(pe, "_inject_test", lambda _p, td, _f, _s: (td.copy(), ["bad1", "bad2"]))
+    monkeypatch.setattr(
+        pe, "_inject_test", lambda _p, td, _f, _s, _path=None: (td.copy(), ["bad1", "bad2"])
+    )
     with pytest.raises(of.ProcessingFailure, match="truth_inside_test_units"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)

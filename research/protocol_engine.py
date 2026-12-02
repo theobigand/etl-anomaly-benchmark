@@ -15,6 +15,7 @@ import argparse
 import copy
 import hashlib
 import json
+import sys
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
@@ -500,11 +501,19 @@ def _featurize_protocol(protocol: str, train: Any, test: Any) -> tuple[pd.DataFr
     raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
 
 
-def _inject_test(protocol: str, test_data: Any, faults: int, seed: int) -> tuple[Any, list[str]]:
+def _inject_test(
+    protocol: str, test_data: Any, faults: int, seed: int, path: str = ur.PATH
+) -> tuple[Any, list[str]]:
     if protocol == "P-TAB":
-        if "amount" in test_data.columns:
+        numeric = [
+            c
+            for c in test_data.columns
+            if pd.api.types.is_numeric_dtype(test_data[c])
+            and not pd.api.types.is_bool_dtype(test_data[c])
+        ]
+        if numeric:
             reset = test_data.reset_index(drop=True)
-            out, rows = fp.inject_scale(reset, "amount", faults, 10.0, seed)
+            out, rows = fp.inject_scale(reset, numeric[0], faults, 10.0, seed)
             out.index = test_data.index
             return out, sorted(str(test_data.index[r]) for r in rows)
         out = test_data.copy()
@@ -516,10 +525,11 @@ def _inject_test(protocol: str, test_data: Any, faults: int, seed: int) -> tuple
     if protocol == "P-TS":
         n_win = len(test_data) // ur.WINDOW
         windows = fp.choose_within(list(range(n_win)), faults, seed)
+        first = str(test_data.columns[0])
         out = test_data.copy()
         for w in windows:
-            out, _ = fp.inject_level_shift(out, "s0", w * ur.WINDOW, ur.WINDOW, 6.0)
-        return out, sorted(str(("s0", w)) for w in windows)
+            out, _ = fp.inject_level_shift(out, first, w * ur.WINDOW, ur.WINDOW, 6.0)
+        return out, sorted(str((first, w)) for w in windows)
     if protocol == "P-SEQ":
         names = fp.choose_within(sorted(test_data), faults, seed)
         out = copy.deepcopy(test_data)
@@ -536,30 +546,33 @@ def _inject_test(protocol: str, test_data: Any, faults: int, seed: int) -> tuple
             str(test_data["child"].index[r]) for r in rows
         )
     if protocol == "P-NEST":
-        out, truth = fp.corrupt_path(test_data, ur.PATH, "remove", faults, seed)
+        out, truth = fp.corrupt_path(test_data, path, "remove", faults, seed)
         return out, sorted(str(t) for t in truth)
     raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
 
 
-def evaluate_synthetic(
+def evaluate_data(
     protocol: str,
+    raw: Any,
     make_detector: Callable[[], Any] | None = None,
     *,
     seed: int = 0,
     faults: int = 2,
     budget: float = 0.15,
-    variant: str = "default",
     use_rule_baseline: bool = False,
+    path: str = ur.PATH,
 ) -> dict[str, Any]:
-    """Run full synthetic partition -> post-split inject -> fit -> score -> budget evaluation."""
+    """Partition -> post-split inject -> fit -> score -> budget evaluation on protocol-shaped data.
+
+    Returns the metrics plus ``detail`` (scores, truth, alerts) for artifact persistence.
+    """
     if faults < 1:
         raise of.DataQualityFailure("faults must be at least 1")
-    raw = synthetic_fixture(protocol, seed, variant=variant)
     parts, summary = partition_units(protocol, raw)
     train_before = copy.deepcopy(parts["train"])
     test_before = copy.deepcopy(parts["test"])
-    injected, truth = _inject_test(protocol, parts["test"], faults, seed)
-    injected_again, truth_again = _inject_test(protocol, parts["test"], faults, seed)
+    injected, truth = _inject_test(protocol, parts["test"], faults, seed, path)
+    injected_again, truth_again = _inject_test(protocol, parts["test"], faults, seed, path)
     deterministic = truth == truth_again and ur._same(injected, injected_again)
     input_unmodified = ur._same(test_before, parts["test"]) and ur._same(
         train_before, parts["train"]
@@ -586,7 +599,7 @@ def evaluate_synthetic(
         detector = make_detector().fit(train_x)
         scores = detector.score(test_x)
     if protocol == "P-NEST":
-        target_ids = [str((i, ur.PATH)) for i in range(len(injected))]
+        target_ids = [str((i, path)) for i in range(len(injected))]
         scores = scores.loc[target_ids]
     k = us.alert_count(len(scores), budget)
     alerts = us.select_alerts(scores, k)
@@ -601,12 +614,10 @@ def evaluate_synthetic(
     }
     if not all(checks.values()):
         failed = [name for name, ok in checks.items() if not ok]
-        raise of.ProcessingFailure(f"{protocol} synthetic evaluation failed: {', '.join(failed)}")
+        raise of.ProcessingFailure(f"{protocol} evaluation failed: {', '.join(failed)}")
     return {
         "protocol": protocol,
         "unit": PROTOCOL_UNITS[protocol],
-        "variant": variant,
-        "synthetic": True,
         "partitions": asdict(summary),
         "units_scored": len(scores),
         "positives": len(truth),
@@ -614,7 +625,35 @@ def evaluate_synthetic(
         "recall_at_k": us.recall_at_k(alerts, truth),
         "max_recall": us.max_recall(k, len(truth)),
         "checks": checks,
+        "detail": {"scores": scores, "truth": list(truth), "alerts": list(alerts)},
     }
+
+
+def evaluate_synthetic(
+    protocol: str,
+    make_detector: Callable[[], Any] | None = None,
+    *,
+    seed: int = 0,
+    faults: int = 2,
+    budget: float = 0.15,
+    variant: str = "default",
+    use_rule_baseline: bool = False,
+) -> dict[str, Any]:
+    """Run full synthetic partition -> post-split inject -> fit -> score -> budget evaluation."""
+    raw = synthetic_fixture(protocol, seed, variant=variant)
+    result = evaluate_data(
+        protocol,
+        raw,
+        make_detector,
+        seed=seed,
+        faults=faults,
+        budget=budget,
+        use_rule_baseline=use_rule_baseline,
+    )
+    result.pop("detail")
+    result["variant"] = variant
+    result["synthetic"] = True
+    return result
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -629,12 +668,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    tokens = list(sys.argv[1:] if argv is None else argv)
+    if tokens[:1] == ["run"]:
+        import unit_executor
+
+        return unit_executor.main(["--mode", "real", *tokens[1:]])
+    args = build_parser().parse_args(tokens)
     if args.command == "plan":
         print(json.dumps(plan_partitions(args.protocol, args.units), indent=1, sort_keys=True))
-        return 0
-    if args.command == "run":
-        check_unit_authorization(args.authorization, args.protocol, list(args.groups))
         return 0
     from etl_benchmark.quality.rules import ZScoreDetector
 

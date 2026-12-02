@@ -17,18 +17,20 @@ Extensions never delay thesis completion. Technologies are adopted only for func
 
 ## Milestones
 
-Existing milestones are preserved. Platform phases reuse the proposed numbering with a distinct prefix so they do not collide with the historical `Thesis NN` meanings. No dates are assigned.
+Milestones were reorganized on 2026-12-02 around completing the thesis; renames keep milestone numbers and issue history. Milestones 1 (Thesis 01, closed history), 5 (Thesis 05), 8 (optional extensions), 11 and 12 (Platform 05 and 06, all issues closed) keep their original names. No dates are assigned.
 
-| Platform phase | GitHub milestone | Notes |
+| Milestone | Former name | Completion condition |
 | --- | --- | --- |
-| 01 Research Foundation | Thesis 01 | Historical, unchanged |
-| 02 Dataset Coverage and Experimental Engine | Platform 02 — Dataset Coverage and Experimental Engine | New |
-| 03 Industrial ETL and ELT Integration | Platform 03 — Industrial ETL and ELT Integration | New |
-| 04 Scientific Experiments and Statistical Analysis | Thesis 02, 03, 04, 05 | Existing milestones, unchanged |
-| 05 MLOps, Logging and Data Observability | Platform 05 — MLOps, Professional Logging and Data Observability | New |
-| 06 Intelligent Observability and AIOps | Platform 06 — Intelligent Observability and AIOps | New |
-| 07 Analytics and Portfolio Experience | Platform 07 — Analytics and Portfolio Experience | New |
-| 08 Thesis Publication and Certified Release | Thesis 06, 07 (Thesis 08 stays optional extensions) | Existing, unchanged |
+| Scientific Execution Engine | Platform 02 | Unit executor merged, governed and validated on synthetic fixtures for every protocol |
+| Statistical Validation | Thesis 02 | #153 review and D-01..D-17 recorded; pilot (#268) analysed |
+| Full-Corpus Evaluation | Thesis 03 | Every suitable group evaluated (#269, #131) or an honest recorded blocker |
+| Scientific Results and Analysis | Thesis 04 | Results integrated into paper, deck and Explorer from shared facts |
+| Research Platform Validation | Platform 03 | Archived raw outputs of local platform checks (#271) |
+| Personal Thesis Explorer | Platform 07 | Local Explorer and deck verified in a browser; accessibility audit (#260) |
+| Academic Publication and Defense | Thesis 06 | Owner attestations and school rules recorded (#101); defense packaging (#272) |
+| Final Thesis Release | Thesis 07 | Certification rerun at the final commit; independent attestation path (#84) |
+
+Platform 05 and 06 history (#155-#184) stays under its closed milestones. New work: #268 pilot, #269 per-cohort evaluation, #270 ledger vocabulary, #271 platform output archive, #272 defense readiness.
 
 Phase numbers describe organization, not a strict schedule.
 

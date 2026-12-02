@@ -772,6 +772,10 @@
       "level": "L2",
       "reason": "Shared authoritative loader binding committed evidence files into paper, slides, and portfolio counts; outside the scientific fingerprint (ADR-0001)."
     },
+    "research/unit_executor.py": {
+      "level": "L4",
+      "reason": "Real-view execution lifecycle that enforces authorization binding (study, purpose, unit, groups, detectors, configuration digest) before any registered view is read, then persists result artifacts; refuses real runs while the freeze holds; synthetic mode is software validation only."
+    },
     "research/protocol_engine.py": {
       "level": "L2",
       "reason": "Protocol-native partitioning, typed tabular and relational featurizers, fail-closed authorization checks, and synthetic unit-level execution engine across P-TAB, P-TS, P-SEQ, P-REL, and P-NEST; never executes on real benchmark data while the freeze is active; outside the scientific fingerprint (ADR-0001)."
