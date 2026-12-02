@@ -1,0 +1,138 @@
+{
+ "e2e_report": {
+  "alerts_received": 1,
+  "browser_screenshots": {
+   "browser": "chrome-headless-shell",
+   "captured": true,
+   "date": "2026-11-29T14:53:29Z",
+   "grafana_version": "13.3.2",
+   "scientific_freeze_active": true,
+   "screenshots": {
+    "data-observability": {
+     "bytes": 68745,
+     "file": "grafana_data_observability.png"
+    },
+    "pipeline-overview": {
+     "bytes": 93568,
+     "file": "grafana_pipeline_overview.png"
+    },
+    "pipeline-reliability": {
+     "bytes": 91665,
+     "file": "grafana_pipeline_reliability_alerting.png"
+    }
+   },
+   "synthetic_fixture_only": true,
+   "viewport": "1440x900"
+  },
+  "data_observability_drill": {
+   "freshness_sum_s": 91503612.6,
+   "schema_drift_after": 1.0,
+   "schema_drift_before": 0.0
+  },
+  "date": "2026-11-29T14:53:59Z",
+  "detector_contract_drill": {
+   "all_checks": true,
+   "faults": 3,
+   "protocol": "P-TAB",
+   "refused_non_synthetic": true,
+   "spans": 4,
+   "trace_id": "f3cdcaf08b640078bc4baa213f96239d",
+   "units": 80
+  },
+  "outage_and_recovery": {
+   "outage_run_exit": 0,
+   "recovery_run_exit": 0,
+   "recovery_spans": 3,
+   "recovery_trace_id": "766352a68a8e57f07a68e29208a638cf"
+  },
+  "scientific_freeze_active": true,
+  "steps": {
+   "10_runbook_recovery_and_idempotency": "Airflow flaky retry (FAILED->FINISHED), Alloy outage + restart recovery, atomic DuckDB/PG idempotency",
+   "11_offline_archive_and_analytical_export": "telemetry_archive digest/schema verification + offline CSV readback",
+   "1_orchestrated_run": "Airflow DAG elt_pipeline (real, flaky retry, missing permanent failure)",
+   "2_ingestion_and_validation": "elt_duckdb + ge_validation (>=5 passed expectations, Loki stage events)",
+   "3_multi_backend_transform_load": "DuckDB, dbt_orders (>=9 nodes), Spark (etl-spark trace), PG FK integrity",
+   "4_controlled_fault_injection": "missing dbt (75), flaky retry, positive schema drift + stale freshness, detector guard refusal",
+   "5_structured_logs_loki": "run.started/stage.failed/run.failed/run.completed/data.profiled correlated",
+   "6_distributed_traces_tempo": "parent/child spans and STATUS_CODE_ERROR across pipeline, Spark, detector",
+   "7_metrics_prometheus": "runs, stage durations, failures, dbt, GX, schema drift (0 & >0), freshness, PG, Spark, Airflow native metrics",
+   "8_operational_alerting_grafana": "Pipeline run failed alert fired + webhook payload with runbook/dashboard",
+   "9_cross_signal_and_browser_navigation": "Grafana Loki->Tempo->MLflow trace chain, live stat panels, Chromium renders"
+  },
+  "synthetic_data_only": true
+ },
+ "runbooks": [
+  {
+   "number": 1,
+   "summary": "*Symptoms:* Exit `75` (`duckdb` missing) or exit `1` (`processing`, transformation error); `stage.failed` for stage `elt` in Loki. *Diagnosis:* Check exit code and Loki `exception` field. Protected directories (`verification/evidence`, `experiments/results`, `docs/thesis-remediation/evidence`) are refused before writin",
+   "title": "Ingestion (DuckDB ELT)"
+  },
+  {
+   "number": 2,
+   "summary": "*Symptoms:* Exit `65` (`data_quality`) from dbt tests or GX validation; `stage.failed` events under `dbt` or `ge.*` in Loki; `etl_dq_expectations_total{outcome=\"failed\"}` or failed `etl_dbt_nodes_total` in Prometheus. *Diagnosis:* Inspect `<out>/dbt/dbt_run.json` and `<out>/quality/ge_validation.json`. A failing `mart_",
+   "title": "Transformation and Data Quality"
+  },
+  {
+   "number": 3,
+   "summary": "*Symptoms:* `etl_pg_rows_total{outcome=\"rejected\"} > 0`, `etl_pg_integrity_total{outcome=\"key_accepted\"}`, or exit `75` (connection error). *Diagnosis:* Inspect `pg_relational` report (`load.rejected` counts rows rejected by foreign key `child_parent_fk`). A `key_accepted` outcome indicates an integrity-constraint regr",
+   "title": "Relational Loading (PostgreSQL)"
+  },
+  {
+   "number": 4,
+   "summary": "*Symptoms:* `etl_data_schema_drift` sum rises above `0` in Prometheus and on the Grafana `Data Observability` dashboard (`Schema drift columns (sum)`), matched by `data_schema_drift > 0` in MLflow and `stage.completed` (`schema_drift`) in Loki. *Diagnosis:* Compare the staged Parquet schema against `research/data_obser",
+   "title": "Schema Mismatch"
+  },
+  {
+   "number": 5,
+   "summary": "*Symptoms:* `elt_pipeline` DAG run enters `failed`; `check_artifacts` marked `upstream_failed`; `airflow_ti_failures_total` increments in Prometheus. *Diagnosis:* Query Airflow REST API `/api/v2/dags/elt_pipeline/dagRuns/<run_id>/taskInstances` and inspect Loki using `dag_run_id` (`pipeline_run_id` is `elt-` plus the s",
+   "title": "Airflow Orchestration"
+  },
+  {
+   "number": 6,
+   "summary": "*Symptoms:* Non-zero exit from `spark_elt.py` or `<out>/spark_failure.json` created; `etl_spark_runs_total{outcome=\"failure\"}` in Prometheus; error span under Tempo service `etl-spark`. *Diagnosis:* Read `spark_failure.json` for Spark `application_id`, error class, and scrubbed message. Exit `1` with `equivalent: false",
+   "title": "Spark Batch Execution"
+  },
+  {
+   "number": 7,
+   "summary": "*Symptoms:* Exit `75` (`cannot start dbt`), timeout retry (`stage.retrying`), or failed test/model nodes in `dbt_run.json` and `etl_dbt_nodes_total`. *Diagnosis:* Confirm `DBT_BIN` or `--dbt` points to dbt's isolated virtualenv (`dbt-core==1.12.7`, `dbt-duckdb==1.11.1`, ADR-0005). Follow the Tempo trace from `stage.fai",
+   "title": "dbt Execution"
+  },
+  {
+   "number": 8,
+   "summary": "*Symptoms:* `unit_runner.Refused` exception or `stage.failed` (`stage=\"detector_guard\"`, `failure_class=\"data_quality\"`) in Loki and Tempo (`detector_contract.drill`). *Diagnosis:* `research/unit_runner.py` and `research/unit_scoring.py` refuse any non-synthetic origin (`origin != \"synthetic\"`) while the scientific exp",
+   "title": "Detector Execution (Synthetic Integration Contract; Scientific Benchmark Frozen)"
+  },
+  {
+   "number": 9,
+   "summary": "*Symptoms:* `etl_data_freshness` increases beyond expected SLA on Grafana `Data Observability` (`Mean observed freshness`) and MLflow `data_freshness_s`, or metric is absent when all timestamps are null (undefined is never coerced to zero). *Diagnosis:* Inspect the newest `ts` value in `raw/orders.parquet` and Loki `st",
+   "title": "Freshness Violations"
+  },
+  {
+   "number": 10,
+   "summary": "*Symptoms:* Pipeline exits `0` and updates MLflow, but logs, spans, or metrics do not appear in Loki, Tempo, or Prometheus. *Diagnosis:* Check Alloy health (`platform/smoke.sh observability` or `docker compose ps alloy`). Per ADR-0009, tracing and metrics export are strictly failure-proof: a stopped collector drops OTL",
+   "title": "Telemetry Exporter / Collector Outages (Alloy)"
+  },
+  {
+   "number": 11,
+   "summary": "*Symptoms:* Container killed with exit `137` (OOM), Docker daemon throttling, or elevated `etl_stage_duration_seconds`. *Diagnosis:* Check container memory budgets in `platform/compose.yaml` (`1g` pipeline/DuckDB, `2g` Spark, `3g` Airflow, `768m` Grafana/Loki/Tempo/Prometheus). Reference local measurements: DuckDB ELT ",
+   "title": "Resource Exhaustion and Memory Management"
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "media/grafana_pipeline_overview.png",
+   "id": "pipeline-overview",
+   "title": "Pipeline Overview (Grafana 13.3.2)"
+  },
+  {
+   "file": "media/grafana_pipeline_reliability_alerting.png",
+   "id": "pipeline-reliability",
+   "title": "Pipeline Reliability & Alerting (Grafana 13.3.2)"
+  },
+  {
+   "file": "media/grafana_data_observability.png",
+   "id": "data-observability",
+   "title": "Data Observability & Schema Drift (Grafana 13.3.2)"
+  }
+ ]
+}

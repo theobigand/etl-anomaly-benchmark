@@ -8,6 +8,14 @@ The question it tries to answer: does adding machine learning to an ETL pipeline
 
 > Theo Bigand, ESILV M1/M2, 2026-2027
 
+## Publications and Interactive Thesis Explorer
+
+- **Interactive Thesis Explorer (GitHub Pages):** [https://theobigand.github.io/etl-anomaly-benchmark/](https://theobigand.github.io/etl-anomaly-benchmark/) (10 interactive modules, 11-step Guided Walkthrough, 235-group registry search, client-side fault simulator, coupled pilot capacity calculator, genuine Grafana 13.3.2 renders, Light/Dark modes, WCAG 2.2 AA).
+- **Reconstructed Academic Paper (35 pages, IEEEtran):** [`paper/main.pdf`](paper/main.pdf) (vector PDF figures, Cividis heatmaps, 36 verified references, Appendix F provenance matrix).
+- **Reconstructed Defense Presentation (32 slides = 26 main + 6 backup):** [`slides/thesis_progress.html`](slides/thesis_progress.html) and [`slides/thesis_progress.pdf`](slides/thesis_progress.pdf) (Swiss Systems Monograph design, verified across 7 Chromium font configurations).
+- **Dataset Registry v2 Utilization:** all `235/235` acquired provenance groups (`231` linked clusters) are technically executable (`245/246` structural dry runs passing, `37/37` relational views verified, protocol-native engine across `P-TAB` through `P-NEST`), while scientific execution remains at `0/235` under the active experiment freeze (`47` groups approved on `temporal_batch`, pending `#153` independent review and `#154` owner decisions).
+- **Website verification commands:** `make export-site-data`, `make build-site`, and `make verify-site`.
+
 ## Status
 
 - [x] ETL pipeline as composable stages (extract, transform, detect, load)

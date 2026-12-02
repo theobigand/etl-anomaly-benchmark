@@ -72,3 +72,7 @@ experiments/results/slides/
 data/loghub/
 data/acquired/
 data/experimental/
+
+# Interactive thesis explorer build/install outputs (publications copied at build time)
+site/node_modules/
+site/public/publications/

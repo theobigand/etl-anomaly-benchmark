@@ -2,7 +2,7 @@ CONDA_ENV := etl-benchmark
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help env update test lint verify-platform verify-fast verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: help env update test lint verify-platform verify-fast verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -21,6 +21,9 @@ help:
 	@echo "  make lock       Record the exact conda and pip packages of the active environment"
 	@echo "  make verify-types mypy: verification/ clean, scientific code may not add errors"
 	@echo "  make verify-slides Rendered-geometry check of the deck in Chromium under 7 font configurations (never skipped)"
+	@echo "  make export-site-data Export public-safe JSON, media, and publication bundles into site/public/"
+	@echo "  make build-site Export public site data and build the static interactive thesis explorer into site/dist/"
+	@echo "  make verify-site Verify site data export freshness, TypeScript types, Vitest suite, and production bundle"
 	@echo "  make mutation-focus MODULE=m  Focused mutmut run of one module (development feedback, not evidence)"
 	@echo "  make verify-tools Measure line/branch coverage of the verifier code in verification/ (separate from FAST)"
 	@echo "  make verify-reproduce Controlled cardio reproduction (archive, same and locked environment), write evidence"
@@ -213,6 +216,16 @@ verify-slides:
 	python slides/build_deck.py --check
 	python slides/check_layout.py --matrix --report-dir experiments/results/slides
 	SLIDES_REQUIRE_BROWSER=1 python -m pytest slides/tests -m browser -o addopts="-ra -q" -p no:cacheprovider
+
+export-site-data:
+	python research/site_export.py --copy-publications
+
+build-site: export-site-data
+	cd site && bun install --frozen-lockfile && bun run build
+
+verify-site: export-site-data
+	git diff --exit-code site/public/data site/public/media
+	cd site && bun install --frozen-lockfile && bun run typecheck && bun run test && bun run build
 
 curves:
 	python experiments/run_curves.py

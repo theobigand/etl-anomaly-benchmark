@@ -69,7 +69,9 @@ Outputs: [utilization ledger](../../verification/utilization_ledger.md) (#133) a
 | [#138](https://github.com/theobigand/etl-anomaly-benchmark/issues/138) | Relational experimental units and referential faults (C5, P-REL) | thesis | approval | #134 |
 | [#139](https://github.com/theobigand/etl-anomaly-benchmark/issues/139) | Nested-document experimental units (C6, P-NEST) | thesis | approval | #134 |
 | [#140](https://github.com/theobigand/etl-anomaly-benchmark/issues/140) | Authoritative dataset utilization and exclusion report | thesis | approval | #133, #135, #136, #137, #138, #139 |
-| [#258](https://github.com/theobigand/etl-anomaly-benchmark/issues/258) | Protocol-specific registry execution engine, dry-run resolution, and 235-group utilization audit | thesis | none | #133, #134 |
+| [#258](https://github.com/theobigand/etl-anomaly-benchmark/issues/258) | Protocol-specific registry execution engine, dry-run resolution, and 235-group utilization audit (CLOSED via PR #261) | thesis | none | #133, #134 |
+| [#259](https://github.com/theobigand/etl-anomaly-benchmark/issues/259) | Complete reconstruction of academic paper, vector figures, and 32-slide defense deck (CLOSED via PR #262) | thesis | none | #258 |
+| [#260](https://github.com/theobigand/etl-anomaly-benchmark/issues/260) | Standalone interactive thesis exploration website and GitHub Pages deployment | portfolio | none | #259 |
 
 ### Platform 03 — Industrial ETL and ELT Integration
 

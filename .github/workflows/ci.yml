@@ -178,3 +178,21 @@ jobs:
             experiments/results/slides/
           if-no-files-found: error
           retention-days: 30
+
+  # Static interactive thesis explorer verification: ensures public JSON/media export is fresh,
+  # TypeScript compiles cleanly, component/domain tests pass, and production bundle builds.
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Verify site data export, types, tests, and static build
+        run: make verify-site
