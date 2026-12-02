@@ -1,6 +1,6 @@
 # ETL anomaly benchmark: a research platform and its operational layer
 
-Snapshot of 2026-11-29. Every number below is a placeholder resolved by `research/portfolio.py` from the KPI catalog or
+Snapshot of 2026-11-30. Every number below is a placeholder resolved by `research/portfolio.py` from the KPI catalog or
 the scripted investigation, so a figure is an output of the code and not a typed value. Regenerate with
 `python research/portfolio.py --date <date> --output docs/portfolio/CASE_STUDY.md`.
 
@@ -51,7 +51,7 @@ not detected by the failure rule.
 ## Expanded exploratory AIOps and live observability evidence
 
 - Live observability scenario (#167): 1.000 (11 / 11) steps verified against real Docker services (Airflow, DuckDB, dbt, Spark, PostgreSQL, Great Expectations, MLflow, OpenTelemetry, Alloy, Loki, Tempo, Prometheus, Grafana) on synthetic fixtures, with live authenticated Grafana dashboard renders archived.
-- Operational NLP (#172) on the expanded synthetic Corpus v2 (local TF-IDF only, no LLMs): train-fitted TF-IDF word logistic classifier achieves 49.38 percent held-out test macro-F1 (degrading sharply on unseen phrasing templates and silent data faults); query-excluded historical incident retrieval reaches 54.18 percent MRR.
+- Operational NLP (#172) on the expanded synthetic Corpus v2 (local TF-IDF only, no LLMs): train-fitted TF-IDF word logistic classifier achieves 49.38 percent held-out test macro-F1 (degrading sharply on unseen phrasing templates and silent data faults); query-excluded historical incident retrieval reaches 52.51 percent MRR.
 - Multimodal fusion (#180) across five configurations on identical Corpus v2 splits: hybrid calibrated score fusion reaches 100 percent recall at 56.25 percent false-alert burden, illustrating complementarity between data-quality checks (catching silent data faults) and telemetry (catching infrastructure faults) alongside unseen-template threshold drift.
 
 ## What this does not show

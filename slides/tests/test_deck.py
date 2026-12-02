@@ -374,8 +374,19 @@ def test_probe_normalizes_font_size_when_stage_is_scaled(tmp_path):
 def test_every_slide_carries_non_empty_speaker_notes():
     import build_deck  # noqa: F401
 
-    assert len(deck_lib.SLIDES) == 38
+    assert len(deck_lib.SLIDES) == 32
     for idx, s in enumerate(deck_lib.SLIDES, 1):
         assert s.get("notes", "").strip(), f"slide {idx} ({s['sec']}) is missing speaker notes"
     html = (SLIDES / "thesis_progress.html").read_text()
     assert html.count("<aside class='notes'>") == len(deck_lib.SLIDES)
+
+
+def test_swiss_monograph_deck_has_zero_badge_pills_and_zero_em_dashes():
+    import build_deck  # noqa: F401
+
+    css = (SLIDES / "deck.css").read_text()
+    assert ".badge" not in css
+    for idx, s in enumerate(deck_lib.SLIDES, 1):
+        assert "badge" not in s["body"], f"slide {idx} contains forbidden badge pill"
+        assert "\u2014" not in s["body"] and "&mdash;" not in s["body"], f"slide {idx} has em dash"
+        assert "\u2014" not in s["notes"], f"slide {idx} speaker notes have em dash"

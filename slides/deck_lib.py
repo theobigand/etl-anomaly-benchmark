@@ -15,20 +15,20 @@ HERE = pathlib.Path(__file__).parent
 SLIDES: list[dict] = []
 
 DARK = {
-    "ink": "#faf8f5",
+    "ink": "#fbfbf9",
     "soft": "#cbd5e1",
-    "line": "#ffffff2e",
-    "amber": "#e89b4c",
+    "line": "#ffffff28",
+    "amber": "#fb923c",
     "steel": "#93c5fd",
-    "bg": "#1c2430",
+    "bg": "#111315",
 }
 BONE = {
-    "ink": "#18181b",
+    "ink": "#111315",
     "soft": "#475569",
-    "line": "#18181b26",
-    "amber": "#b45309",
-    "steel": "#334155",
-    "bg": "#faf8f5",
+    "line": "#11131524",
+    "amber": "#c2410c",
+    "steel": "#1b4d7e",
+    "bg": "#fbfbf9",
 }
 
 MATRIX = json.loads((HERE / "art/recall_matrix.json").read_text())
@@ -81,8 +81,8 @@ def slide(
     )
 
 
-def hdr(kicker_text, title_text, badge_text="", badge_cls="hist", title_size=38):
-    """Consistent editorial header leaving y=138..646 clean across all 7 font configs."""
+def hdr(kicker_text, title_text, scope_text="", title_size=38):
+    """Swiss editorial header with zero pill badges; leaves y=136..648 clean across all 7 font configs."""
     parts = [
         D(64, 34, 780, None, "k", kicker_text),
         D(
@@ -95,10 +95,8 @@ def hdr(kicker_text, title_text, badge_text="", badge_cls="hist", title_size=38)
         ),
         D(64, 118, 1152, 1, "hair", ""),
     ]
-    if badge_text:
-        parts.append(
-            f"<div class='badge {badge_cls}' style='position:absolute;right:64px;top:28px'>{badge_text}</div>"
-        )
+    if scope_text:
+        parts.append(D(860, 34, 356, None, "scope", scope_text))
     return "".join(parts)
 
 
@@ -106,25 +104,29 @@ def foot_src(text):
     return D(64, 668, 1080, None, "src", text)
 
 
-def hbar_svg(x, y, w, h, rows, max_val, bar_color="#0072b2", label_w=230):
+def hbar_svg(x, y, w, h, rows, max_val, bar_color="#1d4ed8", label_w=230):
     """Clean horizontal bar SVG with tabular numeric values and >=15px text."""
     n = len(rows)
     row_h = h / max(1, n)
-    bar_max = w - label_w - 84
+    bar_max = w - label_w - 110
     inner = []
-    for i, (lab, val, col) in enumerate(rows):
+    for i, item in enumerate(rows):
+        lab, val, col = item[:3]
+        note = item[3] if len(item) > 3 else ""
         cy = i * row_h + row_h * 0.5
-        bh = min(30, row_h * 0.58)
+        bh = min(28, row_h * 0.56)
         bw = max(4, bar_max * (val / max_val)) if max_val else 4
         c = col or bar_color
         inner.append(
-            txt(label_w - 14, cy + 5, lab, size=16, fill="#18181b", anchor="end", weight=600)
+            txt(label_w - 14, cy + 5, lab, size=15, fill="#111315", anchor="end", weight=600)
         )
         inner.append(
-            f"<rect x='{label_w}' y='{cy - bh / 2:.1f}' width='{bw:.1f}' height='{bh:.1f}' rx='3' fill='{c}'/>"
+            f"<rect x='{label_w}' y='{cy - bh / 2:.1f}' width='{bw:.1f}' height='{bh:.1f}' fill='{c}'/>"
         )
-        val_txt = f"{val:,}" if isinstance(val, int) else f"{val:.2f}"
-        inner.append(mono(label_w + bw + 10, cy + 5, val_txt, size=15, fill="#18181b", weight=700))
+        val_txt = (f"{val:,}" if isinstance(val, int) else f"{val:.2f}") + (
+            f" {note}" if note else ""
+        )
+        inner.append(mono(label_w + bw + 10, cy + 5, val_txt, size=14, fill="#111315", weight=700))
     return svg(x, y, w, h, "".join(inner), "Horizontal bar comparison")
 
 

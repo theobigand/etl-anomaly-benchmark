@@ -83,6 +83,7 @@ SUPPLEMENTS = (
     ROOT / "docs/thesis-remediation/evidence/focused-protocol-engine-2026-11-30/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-corpus-utilization-2026-11-30/measurement.json",
+    ROOT / "docs/thesis-remediation/evidence/focused-site-export-2026-11-30/measurement.json",
 )
 
 

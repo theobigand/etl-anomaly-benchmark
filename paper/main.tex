@@ -8,17 +8,25 @@
 \usepackage{xcolor}
 \usepackage{url}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{hyperref}
+\definecolor{prussian}{HTML}{1B4D7E}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=prussian,
+    citecolor=prussian,
+    urlcolor=prussian
+}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 
 \begin{document}
 
-\title{ETL Anomaly Benchmark and Operational Data Platform:\\
-Per-Defect Detector Evaluation, Reproducibility Governance,\\
-and Multimodal Pipeline Observability}
+\title{Controlled Batch-Level and Protocol-Aware\\
+Data-Quality Fault Detection and Operational\\
+Observability in ETL-Style Data Loads}
 
 \author{\IEEEauthorblockN{Theo Bigand}
 \IEEEauthorblockA{\textit{ESILV, M2 Data \& Artificial Intelligence} \\
@@ -30,37 +38,39 @@ theobigand@gmail.com}
 \maketitle
 
 \begin{abstract}
-Automated data quality control inside Extract--Transform--Load (ETL) pipelines remains fragmented
-between hand-written declarative rules, standalone anomaly detection benchmarks, and operational
-observability tools. This thesis develops and evaluates a dual-plane system: (1) a frozen
-scientific benchmark comparing seventeen detectors behind one \texttt{fit}/\texttt{predict}/\texttt{score}
-interface (three rules: Z-score, IQR, Great Expectations; eight classical ML models: Isolation
-Forest, LOF, One-Class SVM, ECOD, COPOD, HBOS, KNN, PCA; and six neural models: autoencoder, VAE,
-Deep SVDD, DIF, AE1SVM, LUNAR) across three worked datasets, a $152$-table open pool ($100$
-labelled problems, $58$ numeric typed-injection carriers, and $86$ mixed-schema carriers), and
-controlled synthetic schemas; and (2) an isolated industrial data, MLOps, live observability, and
-exploratory AIOps platform exercised strictly on synthetic fixtures. In the historical benchmark,
-aggregate rankings on the $100$ labelled problems remain descriptive (pre-split preparation bounded
-by a train-only replay), and no detector dominates uniformly; per defect type, each family shows
-narrow, largely non-overlapping competence, while operating-point calibration and prevalence shift
-move precision and recall by an order of magnitude and neural costs exceed a $300$-second budget at
-$10^5$--$3\cdot10^5$ rows. For the next scientific phase, Dataset Registry~v2 indexes $235$
-acquired provenance groups ($231$ clusters; $47$ dry-run executable on \texttt{temporal\_batch};
-$0$ executed under an active scientific freeze; $85/88$ technical vs.\ $0/88$ scientifically
-approved detector-unit cells; $57$ outcome-exposed clusters) with a reconciled statistical pilot
-decision package awaiting independent review. On the engineering plane, an $11$-step live Docker
-observability stack (Airflow, DuckDB, dbt, Spark, PostgreSQL, Great Expectations, MLflow,
-OpenTelemetry, Alloy, Loki, Tempo, Prometheus, Grafana) is demonstrated end to end with $11$
-runbooks, and an exploratory $960$-episode synthetic Corpus~v2 evaluates local TF-IDF operational
-NLP (zero LLMs; $0.4938$ test macro-$F_1$, dropping from $0.6946$ on seen templates to $0.1989$ on
-unseen templates; $0.5251$ exact and $0.7719$ domain retrieval MRR) alongside five isolated
-multimodal fusion configurations where \texttt{hybrid} achieves $1.0000$ recall across all four
-fault domains (versus $0.0000$ silent data-quality recall for \texttt{metrics\_traces} and
-$0.0952$ infrastructure recall for \texttt{data\_only}) while exposing a $56.25/100$ unseen-template
-false-alert burden. Reproducibility is enforced through risk-tiered mutation governance (L1--L4:
-$80/90/95/98\%$, $88/88$ focused records current), $23/23$ deliberate scientific faults caught,
-and fail-closed release checks, reported strictly as bounded software evidence rather than
-independent scientific attestation.
+Automated data quality control in Extract--Transform--Load (ETL) workflows remains split across
+declarative schema checks, offline tabular anomaly benchmarks, and runtime infrastructure
+observability. Because no redistributable open-licence dataset of real production ETL incidents
+with verified per-batch ground truth was identified, this thesis studies controlled batch-level and
+protocol-aware data-quality faults in ETL-style data loads through a unified dual-plane system.
+Plane~A evaluates seventeen detectors behind one \texttt{fit}/\texttt{predict}/\texttt{score}
+interface (three rules: Z-score, IQR, Great Expectations; eight classical models: Isolation Forest,
+LOF, One-Class SVM, ECOD, COPOD, HBOS, KNN, PCA; six neural models: autoencoder, VAE, Deep SVDD,
+DIF, AE1SVM, LUNAR) across three worked benchmarks, a $152$-table open corpus ($100$ labelled
+problems, $58$ numeric typed-injection carriers, $86$ mixed-schema carriers), and three controlled
+synthetic schemas. Aggregate scores on the $100$ labelled problems reveal no universal winner,
+whereas per-defect breakdowns expose sharp, largely complementary family specialization: declarative
+rules capture missing values and schema violations, statistical rules capture single-column
+outliers, and multivariate or reconstruction models capture cross-column corruption at substantially
+higher runtime cost (neural models exceeding a $300$-second budget at $10^5$--$3\cdot10^5$ rows).
+Threshold calibration and prevalence shift move precision and recall by an order of magnitude for
+the same detector scores. To generalize beyond flat tables, Dataset Registry~v2 indexes $235$
+acquired provenance groups ($231$ clusters, $246$ category participations across C1--C6) paired with
+a protocol-native execution engine (\texttt{P-TAB}, \texttt{P-TS}, \texttt{P-SEQ}, \texttt{P-REL},
+\texttt{P-NEST}): $245/246$ participations pass read-only structural dry runs ($235/235$ groups
+technically executable, $37/37$ relational views verified), while scientific authorization remains
+explicitly separated ($47/235$ groups approved on \texttt{temporal\_batch}, $0/235$ executed under
+an active scientific freeze, $85/88$ technical vs.\ $0/88$ approved detector-unit cells, and $57/231$
+outcome-exposed clusters partitioned into a five-cohort allocation strategy awaiting independent
+review). On Plane~B, an isolated industrial stack (Airflow, DuckDB, dbt, Spark, PostgreSQL, Great
+Expectations, MLflow, OpenTelemetry, Alloy, Loki, Tempo, Prometheus, Grafana) verifies $11/11$ live
+containerized observability steps with $11$ runbooks on synthetic fixtures, and a leak-audited
+$960$-episode synthetic Corpus~v2 evaluates local TF-IDF operational NLP (zero LLMs; $0.4938$ test
+macro-$F_1$, dropping from $0.6946$ on seen templates to $0.1989$ on unseen templates; $0.7719$
+domain retrieval MRR) alongside five isolated multimodal fusion configurations where \texttt{hybrid}
+reaches $1.0000$ recall across all four fault domains while exposing $56.25/100$ unseen-template false
+alerts. Software verification enforces $23/23$ caught scientific defects, risk-tiered L1--L4
+mutation thresholds ($80/90/95/98\%$), and fail-closed release checks as bounded software evidence.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -97,22 +107,20 @@ runtime metrics) and infrastructure crashes (invisible to row-level data checks)
 couple data-quality benchmarking with live observability and leak-audited multimodal operational
 diagnostics.
 
-\paragraph{Evidence taxonomy and scientific freeze.}
-Because this project spans historical detector benchmarks, next-phase corpus governance, live
-containerized engineering, and exploratory synthetic AIOps, this manuscript enforces a strict
-distinction across five evidence tiers that are never conflated:
-(i)~\emph{Historical Benchmark} (archived pre-freeze detector experiments on the $3$ worked
-datasets, $152$-table pool, and controlled synthetic tables);
-(ii)~\emph{Frozen Readiness} (Dataset Registry~v2 inventory of $235$ acquired provenance groups,
-$0$ executed under an active scientific freeze while independent review and owner decisions remain
-open);
-(iii)~\emph{Live Synthetic Stack} (real Docker execution of Airflow, DuckDB, dbt, Spark,
-PostgreSQL, Great Expectations, MLflow, OpenTelemetry, Alloy, Loki, Tempo, Prometheus, and Grafana
-on synthetic fixtures);
-(iv)~\emph{Exploratory Synthetic AIOps} (Corpus~v2 classical NLP and multimodal fusion evaluations
-on $960$ synthetic episodes); and
-(v)~\emph{Software Governance} (unit, fault-injection, coverage, and mutation verification, which
-is bounded code evidence rather than proof of scientific validity).
+\paragraph{Scope qualification and scientific freeze boundary.}
+A systematic search for public or partner-supplied production ETL incident logs with verified
+per-batch ground truth yielded no redistributable open-licence corpus. All empirical claims in this
+paper are therefore scoped explicitly to \emph{controlled batch-level and protocol-aware
+data-quality faults in ETL-style data loads} alongside public labelled anomaly tables and synthetic
+operational telemetry. Five evidence scopes are kept strictly distinct throughout: (i)~empirical
+detector benchmark results on the $3$ worked datasets, $152$-table open corpus, and controlled
+synthetic tables; (ii)~engineering readiness of Dataset Registry~v2 ($235$ acquired provenance
+groups, $245/246$ structural dry runs passing, $235/235$ technically executable, $47/235$
+scientifically approved on \texttt{temporal\_batch}, $0/235$ executed under an active scientific
+freeze pending independent review and owner unit approval); (iii)~live containerized platform
+observability on synthetic fixtures; (iv)~exploratory synthetic AIOps evaluations on the
+$960$-episode Corpus~v2; and (v)~software verification and mutation governance, which provide
+bounded code assurance rather than proof of scientific validity.
 
 \paragraph{Research questions.}\label{sec:rq} The core scientific investigation answers four
 research questions (RQ1--RQ4), complemented by two engineering and governance objectives:
@@ -152,10 +160,13 @@ for its purpose; the two overlap only partly.
     mixed-schema typed-injection carriers, three synthetic schemas, severity sweeps, chronological
     splits, label-free alert budgets, and detection-stage latency (extraction, transformation and
     loading are not timed in the detector stage tables; end-to-end pipeline runs are timed apart).
-    \item \textbf{Dataset Registry~v2 readiness and coupled pilot design.} An auditable $7$-stage
-    utilization ledger ($235$ acquired groups, $231$ clusters, $47$ batch-executable, $0$ executed),
-    historical exposure inventory ($57/231$ outcome-exposed clusters), $88$-cell applicability matrix,
-    and coupled pilot/holdout capacity analysis preserving the scientific freeze.
+    \item \textbf{Protocol-aware Dataset Registry~v2 engine and five-cohort allocation.} A
+    twelve-state utilization ledger ($235$ acquired groups, $231$ clusters, $245/246$ structural dry
+    runs passing, $37/37$ relational views verified, $235/235$ groups technically executable via
+    \texttt{protocol\_engine.py}, $47/235$ approved on \texttt{temporal\_batch}, $0/235$ executed),
+    an outcome-exposure inventory ($57/231$ clusters), an $88$-cell detector-unit applicability
+    matrix ($85/88$ technical, $0/88$ approved), and a disjoint five-cohort allocation strategy with
+    coupled pilot/holdout power analysis preserving the active scientific freeze.
     \item \textbf{Live $11$-step observability demonstration and exploratory multimodal AIOps.}
     Live containerized execution with $11$ runbooks and archived Grafana renders, plus Corpus~v2
     ($960$ synthetic episodes, $8$-class leakage audit) comparing local TF-IDF NLP and five isolated
@@ -806,39 +817,72 @@ traces, and metrics flow through OpenTelemetry and Grafana Alloy to Loki, Tempo,
 backed by provisioned Grafana dashboards and alert rules (telemetry overhead $+8.23\%$ wall time at
 $1{,}000$ rows).
 
-\subsection{Dataset Registry~v2 Readiness and Coupled Pilot Design}
+\subsection{Dataset Registry~v2, Protocol Execution Engine, and Coupled Pilot Design}
 \label{sec:readiness}
-To prepare the next confirmatory phase without violating the active experiment freeze, Dataset
-Registry~v2 audits $235$ acquired provenance groups ($231$ linked provenance clusters, $246$
-category participations across C1--C6) through a deterministic seven-stage utilization ledger
-(\texttt{research/utilization\_ledger.py}). All $235$ groups are structurally compatible with their
-protocol metadata, $47$ groups ($46$ clusters) pass a registered \texttt{temporal\_batch} adapter
-dry run without fitting or scoring a detector, and $0$ groups have been scientifically executed.
-Across five proposed unit-level protocols (P-TAB \texttt{row}, P-TS \texttt{time\_window}, P-SEQ
-\texttt{event\_sequence}, P-REL \texttt{relationship}, P-NEST \texttt{nested\_path}), $85$ of $88$
-detector-unit cells have a synthetic technical path, while $0$ of $88$ are scientifically approved.
+To extend evaluation across heterogeneous ETL data modalities without flattening relational or
+nested structures and without violating the active scientific freeze, Dataset Registry~v2 catalogs
+$235$ acquired provenance groups ($231$ linked provenance clusters, $246$ category participations
+across flat tabular~C1, mixed/categorical~C2a, transactional~C2b, time series~C3, event
+sequences~C4, relational tables~C5, and nested documents~C6). To avoid collapsing engineering
+progress with scientific authorization, \texttt{research/utilization\_ledger.py} pairs the canonical
+seven-stage ledger with a twelve-state readiness taxonomy separating structural validation from
+scientific approval.
+
+Under read-only structural dry-run authorization (\texttt{research/unit\_dry\_run.py}, inspecting
+file digests, headers, and bounded prefixes without fitting detectors or reading cell values),
+$245$ of $246$ participations pass across all categories (C1~$52/52$, C2a~$30/30$, C2b~$30/30$,
+C3~$40/40$ including numeric elapsed/epoch time axes, C4~$28/28$ including per-case sequence order
+and Unix epochs, C5~$36/36$ with $37/37$ relational views verified via \texttt{relational\_keys.json}
+and additive \texttt{wave1\_relational\_relations.json}, and C6~$29/30$, where only \texttt{openalex}
+in C6/\texttt{P-NEST} lacks a JSON-lines file under the frozen manifest while passing structurally
+under C5/\texttt{P-REL}). Consequently, $235$ of $235$ provenance groups ($100\%$) pass at least one
+protocol structurally.
+
+Protocol-native execution infrastructure is implemented and verified on synthetic fixtures in
+\texttt{research/protocol\_engine.py} across all five unit-level protocols (\texttt{P-TAB}
+\texttt{row}, \texttt{P-TS} \texttt{time\_window}, \texttt{P-SEQ} \texttt{event\_sequence},
+\texttt{P-REL} \texttt{relationship}, and \texttt{P-NEST} \texttt{nested\_path}), providing
+leak-free $70/15/15$ hash and chronological partitioning with boundary-window dropping,
+\texttt{TypedTabFeaturizer} and \texttt{TabularConstraints} for categorical-only C2a tables,
+\texttt{RelationalFeaturizer} for string-key link tables (quarantining the oracle
+\texttt{reference\_present} feature by default), and fail-closed authorization gating
+(\texttt{SCIENTIFIC\_FREEZE\_ACTIVE = True}, \texttt{APPROVED\_UNITS = \{temporal\_batch\}}).
+Across the $88$-cell detector-unit applicability matrix, $85$ cells carry an implemented technical
+path, $3$ cells (\texttt{great\_expectations} flat column rules on \texttt{P-SEQ}, \texttt{P-REL},
+and \texttt{P-NEST}, where native deterministic baselines \texttt{sequence\_constraints},
+\texttt{fk\_integrity}, and \texttt{schema\_path\_rules} apply) are justified
+\texttt{scientifically\_inappropriate}, and $0$ of $88$ are scientifically approved pending S03 unit
+amendments. Thus $235/235$ groups are \texttt{technically\_executable}, $47/235$ ($46$ clusters) are
+\texttt{scientifically\_approved} on \texttt{temporal\_batch}, and $0/235$ are
+\texttt{scientifically\_authorized} or \texttt{executed}.
 
 A historical exposure inventory (\texttt{exposure\_inventory.json}) identifies $57$ of $231$
-provenance clusters with prior detector outcomes ($5$ plumbing groups with documented design
-influence plus $52$ groups from earlier pool studies). Reconciling pilot size (D-01), exposure
-exclusion (D-02/D-08), and confirmatory family size (D-06) at $\Delta=0.05$, power $0.80$,
-$\hat{\sigma}=0.10$, and design effect $DE=1.3$ reveals a binding capacity trade-off
-(Figure~\ref{fig:corpus-readiness}): a balanced $24$-cluster pilot ($r=1.40$) retains $119$
-floor-meeting holdout clusters under $5$-plumbing exclusion (fitting $k=3$ contrasts requiring
-$111$ clusters), but only $95$ holdout clusters under strict $57$-cluster exclusion (making $k=3$
-infeasible while keeping a single primary contrast $k=1$ at $84 \le 95$ feasible). Three coherent
-decision bundles (Options~A, B, and C) are packaged in \texttt{OWNER\_DECISIONS.md} and
-\texttt{reviewer\_package\_153.md}; no owner approval or independent statistical review (\#153,
-\#154) has been recorded, so the scientific freeze stays active.
+provenance clusters with prior detector outcomes ($5$ plumbing groups plus $52$ groups from earlier
+pool studies). Reconciling pilot size (D-01), exposure exclusion (D-02/D-08), and confirmatory
+family size (D-06) at $\Delta=0.05$, power $0.80$, $\hat{\sigma}=0.10$, and design effect $DE=1.3$
+reveals a binding capacity trade-off (Figure~\ref{fig:corpus-readiness}): a balanced $24$-cluster
+pilot ($r=1.40$) retains $119$ floor-meeting holdout clusters under $5$-plumbing exclusion (fitting
+$k=3$ contrasts requiring $111$ clusters, Option~C), but $95$ holdout clusters under strict
+$57$-cluster exclusion (making $k=3$ infeasible while keeping a single primary contrast $k=1$ at
+$84 \le 95$ feasible, Option~A; Option~B uses a balanced $16$-cluster pilot for $103$ holdout
+clusters at a tight $102 \le 103$ margin). Using cluster-level statistical floors,
+\texttt{research/corpus\_utilization.py} assigns all $235$ groups ($231$ clusters) into five
+disjoint prospective cohorts under Option~A: $24$ pilot clusters ($24$ groups, $5$ batch overlap),
+$95$ strict confirmatory holdout clusters ($96$ groups, $28$ batch overlap), $5$ unexposed
+technical plumbing calibration clusters ($5$ groups, $1$ batch overlap), $50$ below-floor
+descriptive/sensitivity clusters ($53$ groups, $6$ batch overlap), and $57$ outcome-exposed
+exploratory clusters ($57$ groups, $7$ batch overlap). No owner approval or independent statistical
+review (\#153, \#154) has been recorded, so the scientific freeze remains active.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/corpus_readiness.pdf}
-\caption{Frozen Dataset Registry~v2 readiness and coupled statistical pilot capacity
-(\emph{Frozen Readiness} evidence tier; zero benchmark detectors executed). (a) Seven-stage
-utilization counts across $235$ acquired groups and $57$ outcome-exposed clusters. (b) Coupled
-floor-meeting holdout capacity against required clusters at $\Delta=0.05$, power $0.80$,
-$\hat{\sigma}=0.10$, and $DE=1.3$ for $k=1$ and $k=3$ primary contrasts.}
+\caption{Dataset Registry~v2 readiness and coupled statistical pilot capacity (zero acquired groups
+executed under the active scientific freeze). (a)~Engineering readiness ($235/235$ technically
+executable across $245/246$ passing structural dry runs) compared with outcome exposure ($57$
+clusters), registered \texttt{temporal\_batch} approval ($47$ groups), and scientific execution
+($0$). (b)~Coupled floor-meeting holdout capacity against required clusters at $\Delta=0.05$, power
+$0.80$, $\hat{\sigma}=0.10$, and $DE=1.3$ for $k=1$ and $k=3$ primary contrasts.}
 \label{fig:corpus-readiness}
 \end{figure*}
 
@@ -1157,7 +1201,7 @@ one learned model that helps on drift at the price of more false alarms (Section
 \centering
 \includegraphics[width=\columnwidth]{figures/heatmap_full.pdf}
 \caption{Mean detection rate (recall) over five seeds of each method on
-each injected anomaly type, synthetic test split (one generated table per seed). Darker is higher.
+each injected anomaly type, synthetic test split (one generated table per seed). Brighter yellow is higher (Cividis scale).
 \texttt{transform\_dedup} is the deduplication rule of the transform
 stage, shown for reference. The all-zero \texttt{drift} row is a result, not a missing
 value: this per-row detector does not respond at the injected magnitude; windowed drift monitoring
@@ -1567,7 +1611,7 @@ End-to-end pipeline & 152 & 0 & 0 \\
 The results in this subsection come exclusively from Plane~B (synthetic fixtures and Corpus~v2) and
 are reported apart from the frozen scientific detector benchmark (Plane~A).
 
-\paragraph{Live $11$-step Docker observability scenario (\emph{Live Synthetic Stack}).}
+\paragraph{Live $11$-step containerized observability scenario.}
 Executing \texttt{platform/e2e\_check.sh} against the containerized stack verified all $11$
 observability steps end to end with zero container leftovers after teardown: Airflow retry and
 permanent-failure handling, DuckDB and dbt builds, Spark mart parity, PostgreSQL referential
@@ -1580,7 +1624,7 @@ exportable archived analytical datasets, and $3$ live authenticated $1440\times9
 dashboard renders (\texttt{observability-e2e-2026-11-29/}). Eleven operational runbooks
 (\texttt{docs/roadmap/RUNBOOKS.md}) document only demonstrated local behavior.
 
-\paragraph{Classical operational NLP without LLMs (\emph{Exploratory Synthetic AIOps}).}
+\paragraph{Classical operational NLP without LLMs (synthetic Corpus~v2).}
 On Corpus~v2 ($960$ episodes; \texttt{train}$=553$, \texttt{val}$=205$, \texttt{test}$=202$, zero
 leakage findings), train-fitted \texttt{tfidf\_word\_logreg} achieves $0.4938$ held-out test
 macro-$F_1$ ($50.99\%$ accuracy, $45.7$\,ms fit, $3.3$\,ms predict), ahead of
@@ -1597,7 +1641,7 @@ domain level. Unsupervised clustering (\texttt{agglomerative}: ARI $= 0.3306$, N
 silhouette $= 0.4589$; \texttt{minibatch\_kmeans}: ARI $= 0.3212$, NMI $= 0.6809$) is reported
 strictly as exploratory structure discovery (\texttt{clusters\_are\_not\_verified\_labels = true}).
 
-\paragraph{Five-way multimodal fusion and v2 reassessment (\emph{Exploratory Synthetic AIOps}).}
+\paragraph{Five-way multimodal fusion and reassessment (synthetic Corpus~v2).}
 Table~\ref{tab:aiops-fusion} and Figure~\ref{fig:multimodal-fusion}a compare all five isolated
 modality configurations on identical Corpus~v2 splits (\texttt{calibrated\_score\_mean} at a $5\%$
 validation FPR budget). Modality complementarity is structural: \texttt{metrics\_traces} achieves
@@ -1621,19 +1665,18 @@ with deterministic replay verified.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/multimodal_fusion.pdf}
-\caption{Exploratory synthetic AIOps evaluations on Corpus~v2 ($n=960$, zero leakage findings;
-\emph{Exploratory Synthetic AIOps} tier). (a) Five isolated modality configurations showing
-structural complementarity between silent data-quality checks and telemetry alongside
-unseen-template false-alert drift. (b) Classical local log NLP models (zero LLMs) and performance
-drop from seen ($n=89$) to unseen ($n=113$) phrasing templates.}
+\caption{Synthetic Corpus~v2 AIOps evaluations ($n=960$ episodes, zero leakage findings; synthetic
+telemetry only). (a)~Five isolated modality configurations showing structural complementarity
+between silent data-quality checks and runtime telemetry alongside unseen-template false-alert
+drift. (b)~Classical local log NLP models (zero LLMs) and performance drop from seen ($n=89$) to
+unseen ($n=113$) phrasing templates.}
 \label{fig:multimodal-fusion}
 \end{figure*}
 
 \begin{table*}[t]
 \caption{Five isolated modality configurations on identical Corpus~v2 held-out test splits
-($n=202$, \texttt{calibrated\_score\_mean} at $5\%$ validation FPR budget; \emph{Exploratory
-Synthetic AIOps}, not real production telemetry). FAB/100 is false alerts per $100$ non-incident
-test runs.}
+($n=202$, \texttt{calibrated\_score\_mean} at $5\%$ validation FPR budget; synthetic telemetry, not
+real production incidents). FAB/100 is false alerts per $100$ non-incident test runs.}
 \label{tab:aiops-fusion}
 \centering
 \footnotesize
@@ -1903,29 +1946,33 @@ and sole human academic accountability; no automated tool is credited as an auth
 \section{Conclusion}
 \label{sec:conclusion}
 
-This thesis bridges two disconnected practices in data engineering: systematic anomaly-detector
-benchmarking and operational ETL observability. On the frozen scientific plane, seventeen
-detectors behind one interface show that aggregate scores hide sharp per-defect specialization:
-declarative rules own missing values and schema checks, deduplication owns duplicates, statistical
-rules own single-column outliers, classical and neural models add multivariate coverage at
-distinct computational budgets, and thresholds calibrated on past data break under prevalence
-shift. Dataset Registry~v2 prepares the next confirmatory phase across $235$ acquired provenance
-groups ($231$ clusters, $47$ batch-executable, $0$ executed under an active freeze) while exposing
-$57$ historically outcome-exposed clusters and a binding pilot-versus-holdout capacity trade-off
-awaiting independent statistical review (\#153) and owner decisions (\#154, D-01--D-17).
+This thesis investigates controlled batch-level and protocol-aware data-quality fault detection and
+operational observability in ETL-style data loads across two cryptographically separated planes. On
+the scientific benchmark plane, seventeen detectors behind one interface demonstrate that aggregate
+scores conceal sharp per-defect specialization: declarative rules own missing values and schema
+checks, deduplication owns duplicates, statistical rules own single-column outliers, classical and
+neural models add multivariate coverage at distinct computational budgets, and thresholds calibrated
+on past data break under prevalence shift. On Dataset Registry~v2, all $235$ acquired provenance
+groups ($231$ clusters) are now technically ready: $245/246$ participations pass read-only
+structural dry runs, $37/37$ relational views verify, and \texttt{protocol\_engine.py} implements
+protocol-native partitioning, featurization, rule baselines, and fail-closed authorization gating
+across \texttt{P-TAB} through \texttt{P-NEST}, while keeping scientific execution strictly separated
+($47/235$ groups approved on \texttt{temporal\_batch}, $0/235$ executed under the active freeze)
+alongside a disjoint five-cohort allocation strategy resolving the $57$-cluster outcome-exposure
+trade-off.
 
 On the isolated industrial platform plane, an $11$-step containerized observability workflow with
-live Grafana renders and $11$ runbooks demonstrates end-to-end log, trace, metric, MLflow, and
+live Grafana~13.3.2 renders and $11$ runbooks verifies end-to-end log, trace, metric, MLflow, and
 data-quality correlation on synthetic fixtures. Exploratory Corpus~v2 evaluations ($960$ synthetic
-episodes, zero LLMs) show that classical local TF-IDF classifiers generalize poorly to unseen log
+episodes, zero LLMs) show that classical local TF-IDF classifiers drop sharply on unseen log
 templates ($0.6946 \to 0.1989$ macro-$F_1$) while five-way multimodal fusion confirms structural
-complementarity between silent data-quality checks and runtime telemetry alongside a clear
+complementarity between silent data-quality checks and runtime telemetry alongside an
 unseen-template false-alert burden. Finally, formalized experiment versus code-change DoR/DoD,
-$23/23$ caught scientific faults, and risk-tiered L1--L4 mutation governance ($88/88$ supplementary
-focused records current) make the entire benchmark-to-publication chain auditable without
-conflating software verification with scientific truth. The next authorized scientific step is
-independent methodological review (\#153) and owner selection of one coupled pilot bundle before
-lifting the freeze.
+$23/23$ caught scientific faults, and risk-tiered L1--L4 mutation governance with all supplementary
+focused records current against live source digests keep the entire benchmark-to-publication chain
+auditable without conflating software checks with scientific validity. The next authorized
+scientific step is independent methodological review (\#153) and owner selection of one coupled
+pilot bundle before lifting the freeze.
 
 
 \appendices
@@ -2160,17 +2207,18 @@ L4 & 78 & $98\%$ & $29{,}294 / 29{,}688$ & $98.67\%$ & $99.00\%$ \\
 \end{tabular}
 \end{table}
 
-\paragraph{Current supplementary focused mutation records (2026-11-29).}
+\paragraph{Current supplementary focused mutation records (2026-11-30).}
 Every newly added or modified module outside the historical controller campaign is tracked in
 \texttt{verification/mutation\_risk\_policy.json} and measured via focused \texttt{mutmut} runs on
-the live source hash (\texttt{tests/test\_l4\_campaign\_record.py}). As of 2026-11-29, all $88$ of
-$88$ supplementary focused records match their live \texttt{source\_sha256} ($0$ stale), with
-every module meeting or exceeding its assigned tier threshold (including the new L2 modules
+the live source hash (\texttt{tests/test\_l4\_campaign\_record.py}). As of 2026-11-30, all $91$ of
+$91$ supplementary focused records match their live \texttt{source\_sha256} ($0$ stale), with
+every module meeting or exceeding its assigned tier threshold (including the L2 modules
+\texttt{protocol\_engine.py} $91.9\%$, \texttt{corpus\_utilization.py} $91.2\%$,
 \texttt{operational\_corpus.py} $96.3\%$, \texttt{operational\_nlp.py} $91.4\%$,
-\texttt{multimodal\_fusion.py} $92.4\%$, and \texttt{publication\_facts.py} $97.0\%$, with any
-timeout conservatively counted as survived). These focused runs provide current local development
-evidence and are reported strictly apart from the Linux controller campaign in
-Table~\ref{tab:closure}.
+\texttt{multimodal\_fusion.py} $92.4\%$, \texttt{publication\_facts.py} $97.6\%$, and
+\texttt{site\_export.py} $92.3\%$, with any timeout conservatively counted as survived). These
+focused runs provide current local development evidence and are reported strictly apart from the
+Linux controller campaign in Table~\ref{tab:closure}.
 
 \paragraph{What the process contributes.}
 First, thresholds follow consequence, module by module. The earlier criterion was one global score ($97.6\%$ over the pipeline and the scripts) that left the verification tools out altogether.
@@ -3038,23 +3086,23 @@ claims of this thesis to their evidence tier, authoritative archive, and automat
 guard.
 
 \begin{table*}[t]
-\caption{Claim-to-evidence provenance matrix (T415). Every quantitative claim in the manuscript
-and presentation traces to a committed archive and automated verification check.}
+\caption{Claim-to-evidence provenance matrix. Every quantitative claim in the manuscript, defense
+slides, and interactive thesis explorer traces to a committed archive and automated check.}
 \label{tab:claims-matrix}
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{p{0.23\textwidth}p{0.15\textwidth}p{0.29\textwidth}p{0.25\textwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
 \toprule
-Thesis Claim Area & Evidence Tier & Authoritative Artifact & Verification Guard \\
+Thesis Claim Area & Evidence Scope & Authoritative Artifact & Verification Guard \\
 \midrule
-17-detector worked \& pool tables (RQ1--RQ4) & Historical Benchmark & \path{verification/evidence/} (\texttt{benchmark\_*}, \texttt{full\_registry/}) & \path{test_publication_tables.py}, \path{test_paper_tables.py} \\
-Per-type competence \& severity (RQ2) & Historical Benchmark & \path{verification/evidence/} (\texttt{severity.csv}, \texttt{typed\_injection/}) & \path{test_paper_generated_sections.py} \\
-Dataset Registry~v2 funnel ($235/47/0$, $57$ exposed) & Frozen Readiness & \path{utilization_ledger.json}, \path{exposure_inventory.json} & \path{test_utilization_ledger.py}, \path{test_publication_facts.py} \\
-Coupled pilot capacity ($119$ vs.\ $95$ holdout) & Frozen Readiness & \path{pilot_panel_alternatives.json}, \path{OWNER_DECISIONS.md} & \path{test_pilot_panel_design.py} \\
-11-step Docker observability \& 11 runbooks & Live Synthetic Stack & \path{observability-e2e-2026-11-29/} \path{e2e_report.json} & \path{platform/e2e_check.py}, \path{test_platform_compose.py} \\
-Corpus~v2 NLP \& 5-way multimodal fusion & Exploratory Synthetic AIOps & \path{nlp_evaluation.json}, \path{fusion_evaluation.json} & \path{test_operational_nlp.py}, \path{test_multimodal_fusion.py} \\
-Verification layers, 23 faults \& L1--L4 mutation & Software Governance & \path{verification/claims.json}, \path{final-measurement.json}, 88 focused records & \path{test_manuscript_claims.py}, \path{test_l4_campaign_record.py} \\
+17-detector worked \& pool tables (RQ1--RQ4) & Empirical benchmark & \path{verification/evidence/} (\texttt{benchmark\_*}, \texttt{full\_registry/}) & \path{test_publication_tables.py}, \path{test_paper_tables.py} \\
+Per-type competence \& severity (RQ2) & Empirical benchmark & \path{verification/evidence/} (\texttt{severity.csv}, \texttt{typed\_injection/}) & \path{test_paper_generated_sections.py} \\
+235-group dry runs ($245/246$, $37/37$ rel.), engine \& 12-state ledger & Engineering readiness (frozen) & \path{structural_dry_run.json}, \path{utilization_ledger.json}, \path{corpus_technical_audit.json} & \path{test_unit_dry_run.py}, \path{test_protocol_engine.py}, \path{test_corpus_utilization.py} \\
+Coupled pilot capacity ($119$ vs.\ $95$ holdout) & Statistical design (frozen) & \path{pilot_panel_alternatives.json}, \path{exposure_inventory.json}, \path{OWNER_DECISIONS.md} & \path{test_pilot_panel_design.py}, \path{test_exposure_inventory.py} \\
+11-step Docker observability \& 11 runbooks & Live synthetic stack & \path{observability-e2e-2026-11-29/} \path{e2e_report.json} & \path{platform/e2e_check.py}, \path{test_platform_compose.py} \\
+Corpus~v2 NLP \& 5-way multimodal fusion & Exploratory synthetic AIOps & \path{nlp_evaluation.json}, \path{fusion_evaluation.json} & \path{test_operational_nlp.py}, \path{test_multimodal_fusion.py} \\
+Verification layers, 23 faults, L1--L4 mutation \& web export & Software governance & \path{verification/claims.json}, \path{final-measurement.json}, focused records & \path{test_manuscript_claims.py}, \path{test_l4_campaign_record.py}, \path{test_site_export.py} \\
 \bottomrule
 \end{tabular}
 \end{table*}

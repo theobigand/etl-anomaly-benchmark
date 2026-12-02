@@ -24,6 +24,8 @@ PATHS = {
     "exposure": "verification/evidence/dataset_registry_v2/exposure_inventory.json",
     "applicability": "verification/evidence/dataset_registry_v2/detector_applicability.json",
     "pilot": "verification/evidence/dataset_registry_v2/pilot_panel_alternatives.json",
+    "corpus_audit": "verification/evidence/dataset_registry_v2/corpus_technical_audit.json",
+    "relational_keys": "verification/evidence/dataset_registry_v2/relational_keys.json",
     "claims": "verification/claims.json",
     "e2e": "docs/thesis-remediation/evidence/observability-e2e-2026-11-29/e2e_report.json",
     "nlp": "docs/thesis-remediation/evidence/operational-nlp-2026-11-29/nlp_evaluation.json",
@@ -37,6 +39,11 @@ def _read_json(root: Path, rel: str) -> dict[str, Any]:
     return json.loads((root / rel).read_text())
 
 
+def _read_optional(root: Path, rel: str) -> dict[str, Any] | None:
+    target = root / rel
+    return json.loads(target.read_text()) if target.is_file() else None
+
+
 def load_facts(root: Path | None = None, *, include_aiops_v1: bool = True) -> dict[str, Any]:
     """Load consolidated authoritative metrics and counts from committed evidence files."""
     base = Path(root) if root is not None else ROOT
@@ -47,6 +54,8 @@ def load_facts(root: Path | None = None, *, include_aiops_v1: bool = True) -> di
     e2e = _read_json(base, PATHS["e2e"])
     nlp = _read_json(base, PATHS["nlp"])
     fusion = _read_json(base, PATHS["fusion"])
+    corpus_audit = _read_optional(base, PATHS["corpus_audit"])
+    rel_keys = _read_optional(base, PATHS["relational_keys"])
 
     total = ledger["summary"]["total"]
     stages = total["stages"]
@@ -57,6 +66,17 @@ def load_facts(root: Path | None = None, *, include_aiops_v1: bool = True) -> di
         if c["status"] in ("supported_existing_adapter", "adapter_implemented_pending_approval")
     )
     approved_cells = sum(1 for c in cells if c.get("scientific") == "approved")
+    rel_verified = (
+        sum(
+            1
+            for k, v in rel_keys.items()
+            if not k.startswith("_") and isinstance(v, dict) and v.get("status") == "ok"
+        )
+        if rel_keys
+        else 0
+    )
+    audit_sum = corpus_audit["summary"] if corpus_audit else {}
+    cohorts = corpus_audit["allocation_strategy"]["cohorts"] if corpus_audit else {}
 
     old_root = kpi_catalog.ROOT
     try:
@@ -96,7 +116,14 @@ def load_facts(root: Path | None = None, *, include_aiops_v1: bool = True) -> di
             "participations": int(ledger["summary"]["participations"]),
             "groups_structurally_compatible": int(stages["structurally_compatible"]),
             "groups_executable": int(stages["executable"]),
+            "groups_technically_executable": int(
+                audit_sum.get("groups_technically_executable", stages["executable"])
+            ),
             "groups_executed": int(stages["executed"]),
+            "participations_dry_run_passed": int(audit_sum.get("participations_dry_run_passed", 0)),
+            "participations_dry_run_total": int(audit_sum.get("participations_total", 0)),
+            "relational_views_verified": int(rel_verified),
+            "allocation_cohorts": cohorts,
             "clusters_outcome_exposed": len(exposure["inventory"]["outcome_exposed_clusters"]),
             "clusters_plumbing_exposed": int(total["previous_exposure"]),
             "detector_cells_total": len(cells),

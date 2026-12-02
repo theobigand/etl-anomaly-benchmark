@@ -173,7 +173,12 @@ def test_load_facts_consolidates_all_authoritative_sources_from_fixture(tmp_path
         "participations": 12,
         "groups_structurally_compatible": 9,
         "groups_executable": 4,
+        "groups_technically_executable": 4,
         "groups_executed": 0,
+        "participations_dry_run_passed": 0,
+        "participations_dry_run_total": 0,
+        "relational_views_verified": 0,
+        "allocation_cohorts": {},
         "clusters_outcome_exposed": 3,
         "clusters_plumbing_exposed": 1,
         "detector_cells_total": 4,
@@ -226,7 +231,13 @@ def test_load_facts_consolidates_all_authoritative_sources_from_fixture(tmp_path
 def test_load_facts_and_cli_work_on_real_repository(tmp_path, capsys):
     real = pf.load_facts()
     assert real["readiness"]["groups_acquired"] == 235
+    assert real["readiness"]["groups_technically_executable"] == 235
+    assert real["readiness"]["groups_executable"] == 47
     assert real["readiness"]["groups_executed"] == 0
+    assert real["readiness"]["participations_dry_run_passed"] == 245
+    assert real["readiness"]["participations_dry_run_total"] == 246
+    assert real["readiness"]["relational_views_verified"] == 37
+    assert len(real["readiness"]["allocation_cohorts"]) == 5
     assert real["readiness"]["clusters_outcome_exposed"] == 57
     assert real["observability"]["e2e_steps_verified"] == 11
     assert real["aiops_v2"]["episodes_total"] == 960
@@ -256,3 +267,36 @@ def test_load_facts_without_aiops_v1_skips_kpi_compute(tmp_path, monkeypatch):
     assert facts["observability"]["telemetry_overhead_1k_pct"] == 8.23
     assert facts["verification"]["focused_records_current"] == 1
     assert facts["verification"]["focused_records_total"] == 1
+
+
+def test_load_facts_reads_optional_corpus_audit_and_relational_keys(tmp_path):
+    root = _make_fixture(tmp_path)
+    _write(
+        root,
+        pf.PATHS["corpus_audit"],
+        {
+            "summary": {
+                "groups_technically_executable": 9,
+                "participations_dry_run_passed": 11,
+                "participations_total": 12,
+            },
+            "allocation_strategy": {"cohorts": {"unit_pilot_candidate": {"clusters": 3}}},
+        },
+    )
+    _write(
+        root,
+        pf.PATHS["relational_keys"],
+        {
+            "_unmodelled": ["x"],
+            "v1": {"status": "ok"},
+            "v2": {"status": "mismatch"},
+            "v3": "not-a-dict",
+        },
+    )
+    facts = pf.load_facts(root, include_aiops_v1=False)
+    r = facts["readiness"]
+    assert r["groups_technically_executable"] == 9
+    assert r["participations_dry_run_passed"] == 11
+    assert r["participations_dry_run_total"] == 12
+    assert r["relational_views_verified"] == 1
+    assert r["allocation_cohorts"] == {"unit_pilot_candidate": {"clusters": 3}}

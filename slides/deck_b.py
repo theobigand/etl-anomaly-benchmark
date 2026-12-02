@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""Act II continuation (Slides 9-15), Act III Frozen Readiness (Slides 16-20), and Act IV Live Platform (Slides 21-26)."""
+"""Slides 9-23: Plane A pool & per-type findings, Dataset Registry v2 utilization, and Plane B platform."""
 
 from __future__ import annotations
 
@@ -26,14 +26,16 @@ from deck_lib import (  # noqa: E402
     padfield,
     severity_panels,
     slide,
+    svg,
     tbl,
+    txt,
 )
 
 FACTS = publication_facts.load_facts(ROOT, include_aiops_v1=False)
 RD = FACTS["readiness"]
 OBS = FACTS["observability"]
 
-# Slide 9: 152-Table Pool & 100 Labelled Problems (exports _cells len 152 & labelled len 100)
+# Slide 9: 152-Table Historical Pool (dark 2 of 5; exports _cells len 152 & labelled len 100)
 _cells = [(col, r) for r in range(8) for col in range(19)]
 random.Random(24).shuffle(_cells)
 labelled = set(_cells[:100])
@@ -51,24 +53,24 @@ slide(
                 720,
                 "scrim",
                 "",
-                "background:linear-gradient(0deg,rgba(15,20,27,.92) 0,rgba(15,20,27,.72) 26%,rgba(15,20,27,.12) 52%),linear-gradient(90deg,rgba(15,20,27,.84) 0%,rgba(15,20,27,.48) 58%,rgba(15,20,27,.12) 100%)",
+                "background:linear-gradient(0deg,rgba(11,13,16,.93) 0,rgba(11,13,16,.76) 26%,rgba(11,13,16,.14) 52%),linear-gradient(90deg,rgba(11,13,16,.86) 0%,rgba(11,13,16,.52) 58%,rgba(11,13,16,.14) 100%)",
             ),
-            D(64, 44, 720, None, "k", "Act II · Historical benchmark pool (#66)"),
-            "<div class='badge hist' style='position:absolute;right:64px;top:36px'>HISTORICAL BENCHMARK</div>",
+            D(64, 42, 720, None, "k", "Part 2 / Plane A historical corpus"),
+            D(860, 42, 356, None, "scope", "EMPIRICAL BENCHMARK"),
             flow(
                 64,
-                182,
-                860,
+                172,
+                880,
                 [
-                    "<h1 style='font-size:74px;line-height:1.0;color:#faf8f5'>From three tables to a <span class='ember'>152-dataset pool</span></h1>",
-                    "<p class='lede' style='color:#cbd5e1;margin-top:16px'>36 open ADBench tables plus 116 curated UCI tables, pinned by SHA-256 checksums. 100 carry fixed anomaly labels (rarest class fixed before running any detector); 116 UCI tables serve as clean carriers for typed injection.</p>",
-                    "<div style='display:flex;gap:36px;margin-top:18px'>"
-                    "<div class='stat sm' style='position:static'><span class='num ember'>152</span><span class='lab'>pinned open datasets</span></div>"
+                    "<h1 style='font-size:68px;line-height:1.02;color:#fbfbf9'>Scaling from three tables to a <span class='ember'>152-dataset pool</span></h1>",
+                    "<p class='lede' style='color:#cbd5e1;margin-top:12px'>36 ADBench and 116 curated UCI tables pinned by SHA-256 checksums: 100 labelled anomaly problems across 80 distinct sources plus clean carriers for numeric and mixed-schema fault injection.</p>",
+                    "<div style='display:flex;gap:42px;margin-top:18px'>"
+                    "<div class='stat sm' style='position:static'><span class='num ember'>152</span><span class='lab'>checksum-pinned tables</span></div>"
                     "<div class='stat sm' style='position:static'><span class='num'>100</span><span class='lab'>labelled problems (80 sources)</span></div>"
-                    "<div class='stat sm' style='position:static'><span class='num'>42 + 86</span><span class='lab'>real typed-injection carriers</span></div>"
+                    "<div class='stat sm' style='position:static'><span class='num steel'>42 + 86</span><span class='lab'>typed-injection carriers</span></div>"
                     "</div>",
                 ],
-                maxh=410,
+                maxh=420,
                 gap=14,
             ),
             D(
@@ -88,14 +90,15 @@ slide(
     density="low",
     image="SVG plate",
     light="raking, lower left",
-    colour="amber edge = labelled",
+    colour="obsidian + amber lit pads",
     notes=(
-        "Transition from the three worked datasets to the 152-table historical pool: 36 ADBench "
-        "and 116 UCI tables, yielding 100 labelled anomaly problems across 80 distinct sources."
+        "Move from the three worked benchmarks to the 152-dataset pool: 100 labelled anomaly "
+        "problems across 80 independent sources, alongside 42 numeric UCI tables and 86 "
+        "mixed-schema carriers for controlled typed fault injection."
     ),
 )
 
-# Slide 10: 100 Labelled Problems Paired AP & Train-Only Caveat
+# Slide 10: RQ1 100 Labelled Problems Interval Plot
 pool_ap = [
     ("ECOD", 0.240, 0.191, 0.305),
     ("One-Class SVM", 0.240, 0.177, 0.307),
@@ -120,16 +123,15 @@ slide(
     "".join(
         [
             hdr(
-                "Act II · RQ1 aggregate benchmark",
-                "No detector wins overall across 100 labelled problems",
-                "HISTORICAL BENCHMARK",
-                "hist",
-                title_size=38,
+                "Part 2 / RQ1 aggregate benchmark",
+                "No universal detector wins across 100 labelled problems",
+                "EMPIRICAL BENCHMARK",
+                title_size=36,
             ),
             interval_dots(
                 64,
-                132,
-                696,
+                134,
+                700,
                 pool_ap,
                 "bone",
                 vmin=0.09,
@@ -143,38 +145,38 @@ slide(
                 148,
                 424,
                 [
-                    "<div class='card slate'><h3>Key findings (RQ1)</h3>"
+                    "<div class='block'><h3>Aggregate parity across families</h3>"
                     "<ul>"
                     "<li>Every detector ranks first on at least 2 problems and none exceeds 13.</li>"
                     "<li>Fast column-wise models (ECOD 0.240, HBOS 0.237, COPOD 0.216) match Isolation Forest (0.215).</li>"
-                    "<li>Best neural median (DIF 0.226) misses the +0.02 AP bar over best classical.</li>"
+                    "<li>Best neural median (DIF 0.226) stays below best classical (0.240), missing the +0.02 bar.</li>"
                     "</ul></div>",
-                    "<div class='card accent'><h3>Recorded caveats</h3>"
-                    "<p>Pre-split schema filtering makes these historical rankings descriptive; an exploratory train-only replay shifts AP slightly. "
-                    "Source-clustered analysis (80 sources) confirms only Great Expectations falls clearly below Isolation Forest. "
-                    "LOF (92), KNN (92), and OCSVM (84) skip large tables.</p></div>",
+                    "<div class='callout accent'><h3>Source-clustered &amp; replay bounds</h3>"
+                    "<p>Resampling all 80 independent sources with Holm adjustment leaves only Great Expectations "
+                    "clearly below Isolation Forest (p = 0.000). An exploratory train-only replay shifts neural "
+                    "median AP by at most 0.001 (Backup Slide 29).</p></div>",
                 ],
-                maxh=496,
-                gap=16,
+                maxh=490,
+                gap=18,
             ),
-            foot_src(
-                "paper/main.tex Section IV & Section V · historical run retained without restamping"
-            ),
+            foot_src("paper/main.tex Section IV-B & Table IV / 80-source Holm bootstrap"),
         ]
     ),
     tone="bone",
     role="evidence",
     family="interval",
-    dominant="17-detector interval plot",
+    dominant="17-detector AP interval plot",
     density="high",
-    colour="terracotta for Great Expectations",
+    colour="ink intervals + vermilion GE baseline",
     notes=(
-        "Present the 100-problem aggregate result honestly: overlapping intervals mean no single "
-        "winner exists, and the pre-split schema filtering caveat is preserved transparently."
+        "Show the overlapping 95 percent intervals: on aggregate across 100 labelled problems, "
+        "no single algorithm dominates. Cheap column-wise detectors match Isolation Forest, "
+        "neural models add no aggregate lift, and Great Expectations is built for schema rules "
+        "rather than rare-class labels."
     ),
 )
 
-# Slide 11: Synthetic Per-Type Recall Matrix (Cividis)
+# Slide 11: RQ2 Cividis Per-Type Recall Matrix
 sel_methods = [
     ("GE", "Great Expectations"),
     ("Z-score", "Z-score"),
@@ -194,7 +196,7 @@ col_best = [max(range(len(mat_rows)), key=lambda r: mat_data[r][c]) for c in ran
 best_cells = {(col_best[c], c) for c in range(len(TYPES))}
 mat_svg, _ = matrix(
     64,
-    142,
+    144,
     mat_rows,
     ["missing", "dup", "univar", "multivar", "drift", "invalid"],
     mat_data,
@@ -207,53 +209,54 @@ mat_svg, _ = matrix(
     unit="recall",
 )
 slide(
-    "Per-type heatmap",
+    "Per-type specialization",
     "".join(
         [
             hdr(
-                "Act II · RQ2 per-fault specialization",
+                "Part 2 / RQ2 per-fault competence",
                 "Each detector family owns a narrow band of ETL defects",
-                "HISTORICAL BENCHMARK",
-                "hist",
-                title_size=38,
+                "EMPIRICAL BENCHMARK",
+                title_size=36,
             ),
             mat_svg,
             flow(
                 836,
-                150,
+                148,
                 380,
                 [
-                    "<div class='card slate'><h3>Structural vs. statistical vs. ML</h3>"
+                    "<div class='block'><h3>Complementary specialization</h3>"
                     "<ul>"
-                    "<li><b>Rules</b> own missing values and invalid formats; blind to multivariate pairs (recall &le; 0.04).</li>"
-                    "<li><b>Statistical rules</b> (Z-score, IQR) own univariate spikes.</li>"
-                    "<li><b>Learned models</b> add multivariate combinations (IF 0.89, VAE 0.92, DIF 1.00).</li>"
+                    "<li><b>Declarative rules</b> own missing values (1.00); blind to multivariate pairs (&le; 0.04).</li>"
+                    "<li><b>Deduplication stage</b> owns exact duplicates (1.00 vs. &le; 0.39 for all detectors).</li>"
+                    "<li><b>Statistical rules</b> catch univariate spikes in milliseconds.</li>"
+                    "<li><b>Learned models</b> add multivariate outliers (IF 0.89, VAE 0.92, DIF 1.00).</li>"
                     "</ul></div>",
-                    "<div class='card accent'><h3>Transfer boundary</h3>"
-                    "<p>LUNAR reaches 0.65 on drift at the cost of flagging 41% of clean rows. "
-                    "Column scaling alters multivariate and drift magnitudes across schemas.</p></div>",
+                    "<div class='callout accent'><h3>Clean-row false-alarm trade-off</h3>"
+                    "<p>LUNAR leads synthetic drift (0.65) only by flagging 41% of clean rows. "
+                    "Row-level drift scores 0.00; windowed monitoring is required.</p></div>",
                 ],
-                maxh=488,
+                maxh=490,
                 gap=16,
             ),
             foot_src(
-                "slides/art/recall_matrix.json · paper/figures/heatmap_full.pdf · cividis scale"
+                "slides/art/recall_matrix.json / paper/figures/heatmap_full.pdf / Cividis scale"
             ),
         ]
     ),
     tone="bone",
     role="evidence",
     family="matrix",
-    dominant="cividis recall matrix",
+    dominant="Cividis recall heatmap",
     density="high",
-    colour="cividis perceptually uniform",
+    colour="Cividis perceptual scale",
     notes=(
-        "This heatmap is the core scientific finding of RQ2: declarative rules, statistical rules, "
-        "and learned detectors are complementary rather than interchangeable."
+        "This matrix is the central scientific finding of RQ2. Aggregate scores compress opposing "
+        "strengths into similar averages, whereas breaking recall down by fault type reveals "
+        "strict complementarity between declarative rules, statistical rules, deduplication, and ML."
     ),
 )
 
-# Slide 12: Severity Shifts the Ranking (role="severity", severity_panels)
+# Slide 12: RQ2 Severity Shifts the Ranking (role="severity")
 sev_svg = severity_panels(
     64,
     144,
@@ -267,28 +270,28 @@ sev_svg = severity_panels(
     },
 )
 slide(
-    "Severity shifts",
+    "Severity sensitivity",
     "".join(
         [
             hdr(
-                "Act II · RQ2 severity sensitivity",
-                "Detector rankings change as fault severity varies",
-                "HISTORICAL BENCHMARK",
-                "hist",
-                title_size=38,
+                "Part 2 / RQ2 severity sweep",
+                "Detector rankings cross as fault severity varies from 0.5x to 5x",
+                "EMPIRICAL BENCHMARK",
+                title_size=36,
             ),
             sev_svg,
             D(
                 64,
                 532,
                 1152,
-                104,
-                "card accent",
-                "<p><b>Why single-severity benchmarks mislead:</b> across severity levels 0.5x to 5x, "
-                "curves cross and leadership changes. On temporal drift, LOF leads at 1x to 3x before dropping at 5x where "
-                "Isolation Forest overtakes it, while the batch drift monitor emits no row-level flags.</p>",
+                None,
+                "callout accent subtle",
+                "<p><b>Why single-magnitude benchmarks mislead:</b> univariate spikes saturate at 0.5x, "
+                "multivariate IQR jumps from 0.04 to 1.00 once values cross its fence, and on temporal "
+                "drift LOF peaks at 1x to 3x before Isolation Forest overtakes it while the per-row "
+                "drift detector stays at 0.00 throughout.</p>",
             ),
-            foot_src("verification/evidence/severity.csv · paper/figures/severity_curves.pdf"),
+            foot_src("verification/evidence/severity.csv / paper/figures/severity_curves.pdf"),
         ]
     ),
     tone="bone",
@@ -296,663 +299,491 @@ slide(
     family="multiples",
     dominant="three severity line panels",
     density="medium",
-    colour="ink vs terracotta highlights",
+    colour="prussian vs vermilion curves",
     notes=(
-        "Emphasize explicitly that rankings change with fault severity; a benchmark measured at one "
-        "injection strength cannot claim a fixed family ordering."
+        "Emphasize explicitly that the detector ranking changes with injection severity. Any "
+        "benchmark evaluated at one fixed anomaly amplitude risks mistaking a threshold crossing "
+        "for a permanent algorithmic advantage."
     ),
 )
 
-# Slide 13: Real-Table Typed Injection (42 UCI + 86 mixed-schema)
+# Slide 13: External Validity on 42 Real UCI & 86 Mixed-Schema Tables
 inj_rows = [
-    ["Great Expectations", "1.00", "0.00", "0.00", "0.00", "0.00"],
-    ["Z-score", "0.00", "0.84", "0.24", "0.09", "0.05"],
-    ["Isolation Forest", "0.00", "0.71", "0.49", "0.18", "0.09"],
-    ["ECOD / HBOS", "0.00", "0.78", "0.31", "0.14", "0.08"],
-    ["VAE / DIF", "0.00", "0.74", "0.52", "0.20", "0.11"],
-    ["LUNAR", "0.00", "0.69", "0.44", "0.36", "0.41"],
+    ["Great Expectations", "1.00", "0.00", "0.23", "0.00", "0.00", "0.42"],
+    ["Dedup rule", "0.00", "1.00", "0.00", "0.00", "0.00", "0.00"],
+    ["IQR", "0.19", "0.21", "1.00", "0.39", "0.64", "0.93"],
+    ["Isolation Forest", "0.11", "0.13", "0.61", "0.37", "0.45", "0.59"],
+    ["ECOD / COPOD", "0.10", "0.14", "0.44", "0.25", "0.36", "0.44"],
+    ["Autoencoder / DIF", "0.11", "0.12", "0.78", "0.29", "0.37", "0.77"],
+    ["LUNAR", "0.38", "0.25", "0.98", "0.63", "0.78", "0.90"],
 ]
 slide(
-    "Real-table injection",
+    "Real-table transfer",
     "".join(
         [
             hdr(
-                "Act II · External validity on real tables",
-                "Structural roles hold on 42 UCI tables, but multivariate gaps shrink",
-                "HISTORICAL BENCHMARK",
-                "hist",
-                title_size=38,
+                "Part 2 / RQ2 real-table transfer",
+                "Structural rules transfer to 42 real tables; multivariate gaps narrow",
+                "EMPIRICAL BENCHMARK",
+                title_size=36,
             ),
             D(
                 64,
                 148,
-                730,
+                748,
                 None,
                 "sheet",
                 tbl(
-                    [
-                        "Family / model",
-                        "Missing",
-                        "Univariate",
-                        "Multivariate",
-                        "Drift",
-                        "Clean FPR",
-                    ],
+                    ["Detector", "Miss.", "Dup.", "Univ.", "Multiv.", "Drift", "Inv."],
                     inj_rows,
-                    best={(0, 1), (1, 2), (4, 3), (5, 4)},
-                    anom={(5, 5)},
+                    best={(0, 1), (1, 2), (2, 3), (6, 4), (6, 5), (2, 6)},
                     text_cols=(0,),
                     compact=0,
                 ),
-                "padding:8px 10px",
             ),
             flow(
-                826,
+                840,
                 148,
-                390,
+                376,
                 [
-                    "<div class='card slate'><h3>Two real-table studies</h3>"
-                    "<p><b>42 numeric UCI tables (#65):</b> structural rules still dominate missing values, "
-                    "while learned detectors narrow their multivariate advantage over synthetic tables.</p>"
-                    "<p style='margin-top:10px'><b>86 mixed-schema tables:</b> categorical encoding and missingness "
-                    "further shift detector calibration.</p></div>",
-                    "<div class='card accent'><h3>False-alarm cost</h3>"
-                    "<p>LUNAR catches more drift (0.36) but flags 41% of clean rows on synthetic data, "
-                    "confirming recall alone cannot choose a production detector.</p></div>",
+                    "<div class='block'><h3>What holds and what shrinks</h3>"
+                    "<ul>"
+                    "<li>Mean matrix rank correlation across 42 UCI tables is 0.80 (0.93 across 3 synthetic schemas).</li>"
+                    "<li>Great Expectations (1.00 missing) and Dedup (1.00 duplicates) hold everywhere.</li>"
+                    "<li>IF multivariate recall drops from 0.89 (synthetic) to 0.37 (real tables).</li>"
+                    "</ul></div>",
+                    "<div class='callout accent'><h3>False-alarm warning</h3>"
+                    "<p>Only IQR (22% median clean rows, up to 99%) and LUNAR (24% median, up to 97%) "
+                    "flag over a fifth of clean rows on real tables.</p></div>",
                 ],
-                maxh=488,
+                maxh=490,
                 gap=16,
             ),
-            foot_src("paper/figures/typed_pooled.pdf · paper/main.tex Section IV & Section V"),
+            foot_src("paper/figures/typed_pooled.pdf / paper/main.tex Section IV-F & Table XVIII"),
         ]
     ),
     tone="bone",
     role="evidence",
     family="table",
-    dominant="real-table injection summary",
+    dominant="42-table median recall table",
     density="high",
-    colour="slate best vs terracotta FPR",
+    colour="prussian column leaders + vermilion FPR note",
     notes=(
-        "Show what transfers from synthetic generators to 42 real UCI tables and 86 mixed-schema "
-        "tables: structural rule ownership holds, multivariate gaps narrow, and clean-row FPR matters."
+        "Present the external-validity check on 42 real UCI tables and 86 mixed-schema tables: "
+        "declarative rules and deduplication transfer identically, whereas multivariate gains "
+        "shrink and wide tables inflate IQR and LUNAR false-alarm rates."
     ),
 )
 
-# Slide 14: Operating Point & Prevalence Shift (RQ3)
+# Slide 14: RQ3 Operating Point & Temporal Prevalence Shift (compare pair)
+sweep_rows = [
+    ["0.001 (tight)", "0.37", "0.23", "0.10%"],
+    ["0.002 (prev.)", "0.28", "0.32", "0.20%"],
+    ["0.100 (wide)", "0.01", "0.90", "10.2%"],
+]
+shift_rows = [
+    ["Bank Marketing", "5.8% -> 39.3%", "P0 flags 41% / P2 F1 drops to 0.02"],
+    ["Credit Card", "0.18% -> 0.12%", "P0 catches 0/52 frauds (F1 = 0.00)"],
+    ["Label-free 1-2%", "0.5% to 20% shift", "Alert volume moves 0.83x to 2.73x"],
+]
 slide(
-    "Operating point",
+    "Operating point & shift",
     "".join(
         [
             hdr(
-                "Act II · RQ3 threshold & time",
-                "Operating points move precision by 10x and fail under shift",
-                "HISTORICAL BENCHMARK",
-                "hist",
-                title_size=38,
+                "Part 2 / RQ3 calibration & time",
+                "Operating points move precision 10x and break under prevalence shift",
+                "EMPIRICAL BENCHMARK",
+                title_size=36,
             ),
-            D(
+            flow(
                 64,
-                152,
-                556,
-                218,
-                "card accent",
-                "<h3>Contamination choice on Credit Card Fraud</h3>"
-                "<div style='display:flex;gap:28px;margin-top:14px'>"
-                "<div class='stat sm' style='position:static'><span class='num ember'>0.01</span><span class='lab'>IF precision at fixed 0.10 contamination</span></div>"
-                "<div class='stat sm' style='position:static'><span class='num ok'>0.28</span><span class='lab'>IF precision at prevalence (0.20 5-seed mean)</span></div>"
-                "</div>",
+                148,
+                548,
+                [
+                    "<div class='block'><h3>1. Fixed scores, moving threshold (Credit Card IF)</h3>"
+                    "<p>Without changing the estimator or ranking, changing contamination moves fraud "
+                    "precision from <b>0.37</b> to <b>0.008</b> across 0.001 to 0.20 (Table V).</p></div>",
+                    "<div class='sheet' style='position:static'>"
+                    + tbl(
+                        ["Contam.", "Prec.", "Rec.", "Flag %"],
+                        sweep_rows,
+                        best={(0, 1), (1, 2)},
+                        anom={(2, 1)},
+                        text_cols=(0,),
+                        compact=0,
+                    )
+                    + "</div>",
+                    "<div class='callout'><h3>Label-free alert-budget inflation</h3>"
+                    "<p>At fixed 2% thresholds, shifting scores by 1 SD inflates alert volume by "
+                    "<b>+4.1x</b>; a 0.5 SD feature drift inflates alerts by <b>+20.9x</b>.</p></div>",
+                ],
+                maxh=496,
+                gap=16,
             ),
-            D(
-                660,
-                152,
-                556,
-                218,
-                "card slate",
-                "<h3>Chronological prevalence shift (Bank Marketing)</h3>"
-                "<div style='display:flex;gap:28px;margin-top:14px'>"
-                "<div class='stat sm' style='position:static'><span class='num'>5.8%</span><span class='lab'>historical training prevalence</span></div>"
-                "<div class='stat sm' style='position:static'><span class='num ember'>39.3%</span><span class='lab'>later test-window prevalence</span></div>"
-                "</div>",
+            D(640, 148, 1, 480, "vr"),
+            flow(
+                668,
+                148,
+                548,
+                [
+                    "<div class='block'><h3>2. Chronological split vs. prevalence shift</h3>"
+                    "<p>Matching the stratified control to test prevalence removes most of the apparent "
+                    "AP gap on Bank Marketing (median gap 0.26 drops to 0.06).</p></div>",
+                    "<div class='sheet' style='position:static'>"
+                    + tbl(
+                        ["Dataset / study", "Prevalence move", "Threshold outcome"],
+                        shift_rows,
+                        anom={(0, 2), (1, 2)},
+                        text_cols=(0, 1, 2),
+                        compact=1,
+                    )
+                    + "</div>",
+                    "<div class='callout accent'><h3>Operational rule</h3>"
+                    "<p>Never freeze an unsupervised threshold trained on past batches. Monitor "
+                    "realized alert rate and estimate prevalence drift directly.</p></div>",
+                ],
+                maxh=496,
+                gap=16,
             ),
-            D(
-                64,
-                396,
-                1152,
-                222,
-                "card",
-                "<h3>Exploratory label-free alert budgets (100 problems, 5 seeds)</h3>"
-                "<ul>"
-                "<li>Fixing the threshold at the (1 - b) training-score quantile produces realized alert rates of <b>1.05-1.36x</b> nominal at b = 1% for classical models and <b>1.13-2.87x</b> for neural models.</li>"
-                "<li>Under a +0.5 SD feature drift, realized alert volume jumps by <b>+20.9x</b> (95% CI 17.4-24.6) while ROC-AUC stays almost unchanged.</li>"
-                "<li>Matching prevalence on Bank Marketing cuts the apparent chronological AP gain from 0.26 to 0.06; only 31/64 dataset-detector pairs lose AP chronologically.</li>"
-                "</ul>",
-            ),
-            foot_src(
-                "paper/main.tex Table III & Section V · exploratory label-free alert budget study"
-            ),
+            foot_src("paper/main.tex Section IV-G, IV-I & Table V / Backup Slide 30"),
         ]
     ),
     tone="bone",
     role="evidence",
-    family="typographic contrast",
-    dominant="two before/after pairs",
-    density="medium",
-    colour="terracotta shift vs slate",
+    family="compare",
+    dominant="threshold sweep vs prevalence shift pair",
+    density="high",
+    colour="prussian threshold vs vermilion shift failure",
     notes=(
-        "Explain RQ3 clearly: contamination changes Credit Card precision from 0.01 to 0.28 on the "
-        "table seed (0.20 five-seed mean), and label-free quantile thresholds blow up alert volume "
-        "by +20.9x under mild feature drift while ROC-AUC looks flat."
+        "Highlight why threshold governance matters as much as algorithm choice: on the exact "
+        "same Isolation Forest scores, contamination shifts precision by more than an order of "
+        "magnitude, and under chronological prevalence shifts fixed thresholds fail in both directions."
     ),
 )
 
-# Slide 15: Detection Cost & Pipeline Share (RQ4)
+# Slide 15: RQ4 Computational Cost Frontier (1k to 300k rows)
 cost_bars = [
-    ("Z-score / IQR", 0.05, "#334155"),
-    ("ECOD / COPOD / HBOS", 0.85, "#0072b2"),
-    ("Isolation Forest", 4.20, "#0072b2"),
-    ("LOF (300k rows)", 133.0, "#b45309"),
-    ("VAE / Deep SVDD", 240.0, "#b45309"),
-    ("DIF / AE1SVM / LUNAR", 300.0, "#9a3412"),
+    ("Z-score / IQR (300k)", 0.2, "#0f766e", "s (rules)"),
+    ("ECOD / HBOS (300k)", 1.9, "#1b4d7e", "s (col-wise)"),
+    ("Isolation Forest (300k)", 8.4, "#1d4ed8", "s (trees)"),
+    ("Autoencoder (300k)", 44.0, "#475569", "s (MLP)"),
+    ("LOF (300k)", 133.0, "#64748b", "s (neighbors)"),
+    ("VAE / Deep SVDD (300k)", 240.0, "#c2410c", "s (minutes)"),
+    ("DIF / AE1SVM / LUNAR", 300.0, "#9a3412", "s (>cap)"),
 ]
 slide(
-    "Detection cost",
+    "Cost frontier",
     "".join(
         [
             hdr(
-                "Act II · RQ4 runtime & pipeline cost",
-                "Neural detectors cost 10-100x column-wise baselines at 300k rows",
-                "HISTORICAL BENCHMARK",
-                "hist",
-                title_size=38,
+                "Part 2 / RQ4 computational cost",
+                "Rules finish in milliseconds while neural detectors hit the 300 s cap",
+                "EMPIRICAL BENCHMARK",
+                title_size=36,
             ),
-            hbar_svg(64, 152, 710, 444, cost_bars, 300.0, label_w=240),
+            hbar_svg(64, 152, 744, 446, cost_bars, 420.0, label_w=244),
             flow(
-                806,
-                156,
-                410,
+                832,
+                152,
+                384,
                 [
-                    "<div class='card slate'><h3>Pipeline I/O vs. detection share</h3>"
-                    "<div class='stat sm' style='position:static;margin:8px 0'><span class='num'>62%</span><span class='lab'>Isolation Forest share of wall time above 50,000 rows</span></div>"
-                    "<p>For rules and column-wise models, Parquet/CSV writing dominates total ETL time.</p></div>",
-                    "<div class='card accent'><h3>300-second budget ceiling</h3>"
-                    "<p>DIF, AE1SVM, and LUNAR exceed the 300 s single-host CPU budget at 300k rows. "
-                    "LOF finishes 300k rows in 133 s; neural scores also show thread-count sensitivity.</p></div>",
+                    "<div class='block'><h3>Isolated process measurements</h3>"
+                    "<p>Synthetic Gaussian matrices from 1,000 to 300,000 rows (8 features), one fresh "
+                    "process per measurement with a 300 s wall-time cap so native PyTorch memory is "
+                    "isolated cleanly.</p></div>",
+                    "<div class='callout'><h3>Full-pipeline ETL share (152 tables)</h3>"
+                    "<p>For rules, CSV/Parquet write time dominates the pipeline. For Isolation Forest "
+                    "above 50,000 rows, detection itself takes <b>62%</b> of end-to-end wall time.</p></div>",
+                    "<div class='callout accent'><h3>Scaling caveat</h3>"
+                    "<p>LOF and OCSVM were omitted from the 284k fraud run as expected costly; timings "
+                    "are single-host and never claimed as a hardware-independent ranking.</p></div>",
                 ],
-                maxh=476,
+                maxh=488,
                 gap=16,
             ),
             foot_src(
-                "paper/figures/quality_cost.pdf · paper/main.tex Section IV (300k rows, CPU-only)"
+                "paper/figures/quality_cost.pdf / verification/cost_study.md / paper Section IV-J"
             ),
         ]
     ),
     tone="bone",
     role="evidence",
     family="bar",
-    dominant="runtime bar comparison",
+    dominant="300k-row runtime bar chart",
     density="medium",
-    colour="slate fast vs terracotta costly",
+    colour="teal rules -> prussian classical -> vermilion cap",
     notes=(
-        "Summarize RQ4: column-wise detectors cost fractions of a second, Isolation Forest dominates "
-        "above 50k rows (62% of wall time), and several neural detectors exceed the 300 s CPU budget."
+        "Walk down the 300k-row cost profile: rules run in fractions of a second, column-wise "
+        "classical models and Isolation Forest run in seconds, LOF finishes in 133 seconds, and "
+        "DIF, AE1SVM, and LUNAR exceed the 300-second budget."
     ),
 )
 
-# Slide 16: Act III Divider (dark)
+# Slide 16: Act Opener - Dataset Utilization v2 (dark 3 of 5)
 slide(
-    "Act III: Frozen readiness",
+    "Part 3: Corpus utilization",
     "".join(
         [
-            D(64, 148, 92, 4, "rule"),
-            D(64, 174, 900, None, "k", "Act III · Next scientific phase preparation"),
-            "<div class='badge frozen' style='position:absolute;right:64px;top:40px'>FROZEN READINESS</div>",
+            D(64, 118, 96, 3, "rule"),
+            D(64, 144, 820, None, "k", "Part 3 / Resolving scientific dataset utilization"),
+            D(860, 144, 356, None, "scope", "ENGINEERING READINESS (FROZEN)"),
             flow(
                 64,
-                214,
-                1040,
+                182,
+                1140,
                 [
-                    "<h1 style='font-size:74px;line-height:1.02;color:#faf8f5'>Preparing the v2 campaign <span class='ember'>without breaking the freeze</span></h1>",
-                    "<p class='lede' style='color:#cbd5e1;max-width:860px'>Before running a single new benchmark detector, every acquired dataset, exposure cluster, applicability cell, and pilot capacity constraint is audited and locked behind explicit owner decisions.</p>",
+                    "<h1 style='font-size:58px;line-height:1.04;color:#fbfbf9'>From 47 flat tables to <span class='ember'>235 technically executable</span> multi-modal groups</h1>",
+                    "<p class='lede' style='color:#cbd5e1;max-width:960px'>All 235 acquired provenance groups across flat tabular, time-series, sequence, relational, and nested modalities now have registry-driven dry runs, protocol-native engines, and a disjoint five-cohort plan, while respecting the active scientific freeze.</p>",
+                    "<div style='display:flex;gap:48px;margin-top:16px;border-top:1px solid #ffffff28;padding-top:18px'>"
+                    f"<div class='stat sm' style='position:static'><span class='num steel'>{RD['participations_dry_run_passed']}/{RD['participations_dry_run_total']}</span><span class='lab'>read-only dry runs passing</span></div>"
+                    f"<div class='stat sm' style='position:static'><span class='num teal'>{RD['relational_views_verified']}/37</span><span class='lab'>relational FK views verified</span></div>"
+                    f"<div class='stat sm' style='position:static'><span class='num ember'>{RD['groups_executable']} / {RD['groups_executed']}</span><span class='lab'>batch-approved vs. executed</span></div>"
+                    "</div>",
                 ],
-                maxh=360,
-                gap=24,
+                maxh=460,
+                gap=16,
             ),
             foot_src(
-                "verification/utilization_ledger.md · docs/roadmap/OWNER_DECISIONS.md · #140, #153, #154 OPEN"
+                "research/unit_dry_run.py / research/protocol_engine.py / research/corpus_utilization.py"
             ),
         ]
     ),
     tone="dark",
     role="transition",
     family="typographic statement",
-    dominant="act divider headline",
+    dominant="corpus utilization headline + 3 metrics",
     density="low",
-    colour="midnight slate + amber",
+    colour="obsidian + prussian + teal + vermilion",
     notes=(
-        "Signal the transition from completed historical evidence (Act II) to frozen scientific "
-        "readiness for the next phase (Act III). Zero new benchmark experiments have been executed."
+        "Transition to the dataset utilization breakthrough: previously only 47 groups were "
+        "recorded as executable on temporal_batch. We resolved 10 of 11 structural dry-run "
+        "blockers and verified all 37 relational views so 235 of 235 provenance groups are "
+        "technically executable across P-TAB through P-NEST, while keeping scientific execution at zero."
     ),
 )
 
-# Slide 17: Dataset Registry v2 7-Stage Funnel
-funnel_bars = [
-    ("1-3. Acquired & staged", RD["groups_acquired"], "#334155"),
-    ("4. Structurally compatible", RD["groups_structurally_compatible"], "#0072b2"),
-    ("5. Outcome-exposed clusters", RD["clusters_outcome_exposed"], "#b45309"),
-    ("6. Technically executable", RD["groups_executable"], "#15803d"),
-    ("7. Scientifically executed", RD["groups_executed"], "#9a3412"),
+# Slide 17: 12-State Readiness Ledger & Protocol Execution Engine
+rd_bars = [
+    ("Acquired groups", RD["groups_acquired"], "#334155", ""),
+    ("Structurally compatible", RD["groups_structurally_compatible"], "#1b4d7e", ""),
+    (
+        "Dry-run & runner ready",
+        RD["groups_technically_executable"],
+        "#1d4ed8",
+        f"({RD['participations_dry_run_passed']}/{RD['participations_dry_run_total']})",
+    ),
+    ("Outcome-exposed clusters", RD["clusters_outcome_exposed"], "#c2410c", ""),
+    ("Batch-approved (temporal)", RD["groups_executable"], "#0f766e", ""),
+    ("Scientifically executed", RD["groups_executed"], "#94a3b8", "(frozen)"),
 ]
 slide(
-    "Registry v2 funnel",
+    "12-state readiness",
     "".join(
         [
             hdr(
-                "Act III · Dataset utilization (#140)",
-                f"Registry v2 holds {RD['groups_acquired']} groups, {RD['groups_executable']} executable, and 0 executed",
-                "FROZEN READINESS",
-                "frozen",
-                title_size=36,
+                "Part 3 / Dataset Registry v2 utilization",
+                "Twelve-state readiness separates engineering execution from scientific freeze",
+                "ENGINEERING READINESS",
+                title_size=35,
             ),
-            hbar_svg(64, 152, 710, 420, funnel_bars, float(RD["groups_acquired"]), label_w=270),
+            hbar_svg(64, 150, 690, 444, rd_bars, 275, label_w=244),
             flow(
-                806,
-                152,
-                410,
+                784,
+                148,
+                432,
                 [
-                    "<div class='card accent'><h3>Why 188 groups are non-executable</h3>"
+                    "<div class='block'><h3>Protocol-native engine (protocol_engine.py)</h3>"
                     "<ul>"
-                    "<li><b>130</b> lack an approved experimental unit or schema adapter (temporal, stream, log, graph).</li>"
-                    "<li><b>58</b> carry blocked licences, missing labels, or unresolved cleaning contracts.</li>"
+                    "<li>Preserves data semantics across <b>P-TAB</b>, <b>P-TS</b>, <b>P-SEQ</b>, <b>P-REL</b>, and <b>P-NEST</b> without flattening schemas.</li>"
+                    "<li><b>37/37 relational views</b> verified via additive wave-1 FK supplement (zero digest edits).</li>"
+                    "<li><b>RelationalFeaturizer</b> quarantines <code>reference_present</code> outside ML features.</li>"
+                    "<li><b>Fail-closed freeze gate:</b> <code>check_unit_authorization()</code> refuses real views.</li>"
                     "</ul></div>",
-                    "<div class='card slate'><h3>Category breakdown (executable / total)</h3>"
-                    f"<p>C1 Tabular: <b>{RD['by_category']['C1']['executable']}/{RD['by_category']['C1']['groups']}</b> &nbsp;·&nbsp; "
-                    f"C2a/b Temporal: <b>{RD['by_category']['C2a']['executable'] + RD['by_category']['C2b']['executable']}/{RD['by_category']['C2a']['groups'] + RD['by_category']['C2b']['groups']}</b><br>"
-                    f"C3 Stream: <b>{RD['by_category']['C3']['executable']}/{RD['by_category']['C3']['groups']}</b> &nbsp;·&nbsp; "
-                    f"C4-C6 Log/Graph/Rel: <b>{RD['by_category']['C4']['executable'] + RD['by_category']['C5']['executable'] + RD['by_category']['C6']['executable']}/{RD['by_category']['C4']['groups'] + RD['by_category']['C5']['groups'] + RD['by_category']['C6']['groups']}</b> (pending #154).</p></div>",
+                    "<div class='callout accent'><h3>Single remaining structural gap</h3>"
+                    "<p>Only 1 of 246 participations fails dry run (<code>openalex</code> C6/P-NEST "
+                    "<code>no_table</code> under frozen manifest); <code>openalex</code> passes C5/P-REL.</p></div>",
                 ],
-                maxh=476,
+                maxh=496,
                 gap=16,
             ),
             foot_src(
-                "verification/utilization_ledger.md · paper/figures/corpus_readiness.pdf · #140 remains OPEN"
+                "verification/corpus_technical_audit.md / research/utilization_ledger.py / paper Fig. 4"
             ),
         ]
     ),
     tone="bone",
     role="evidence",
     family="bar",
-    dominant="7-stage utilization funnel",
+    dominant="readiness separation chart + engine contract",
     density="high",
-    colour="slate / blue / green / amber",
+    colour="prussian ready vs vermilion exposed vs teal approved",
     notes=(
-        "Walk through the reconciled #140 utilization ledger: 235 acquired provenance groups across "
-        "231 clusters yield 47 technically executable groups today, and strictly 0 scientifically "
-        "executed groups under the active freeze."
+        "Walk down the bars: 235 groups acquired, 235 structurally compatible, and 235 now "
+        "dry-run and runner ready (245 of 246 participations). In contrast, scientific approval "
+        "sits at 47 groups on temporal_batch and scientific execution remains at 0 until the freeze lifts."
     ),
 )
 
-# Slide 18: Five Proposed Units & 85/88 vs 0/88 Applicability
-unit_rows = [
-    ["P-TAB", "Static tabular rows", "47 groups ready", "Pending owner approval (#154)"],
-    ["P-TEMP", "Ordered time-series windows", "Adapter built", "Pending causal-split approval"],
-    ["P-STRM", "Streaming drift batches", "Adapter built", "Pending prequential protocol"],
-    ["P-LOG", "Structured operational logs", "Adapter built", "Pending template-split rule"],
-    ["P-GRP", "Relational / entity graphs", "Adapter built", "Pending entity-disjoint split"],
+# Slide 18: Five-Cohort Allocation & Coupled Pilot Capacity (Options A/B/C)
+cohort_rows = [
+    ["Unit pilot candidate (Option A)", "24", "24", "5", "Unexposed balanced panel (6 per tier)"],
+    [
+        "Strict confirmatory holdout",
+        "95",
+        "96",
+        "28",
+        "Zero prior outcome exposure; meets unit floor",
+    ],
+    ["Technical plumbing calibration", "5", "5", "1", "Unexposed smoke & runtime calibration only"],
+    [
+        "Below-floor descriptive / sens.",
+        "50",
+        "53",
+        "6",
+        "Retained for descriptive sensitivity analysis",
+    ],
+    [
+        "Outcome-exposed exploratory",
+        "57",
+        "57",
+        "7",
+        "Isolated from confirmatory holdout by default",
+    ],
+]
+opt_rows = [
+    [
+        "Option A (Rec.)",
+        "24",
+        "Exclude all 57 exposed",
+        "95",
+        "k = 1 (need 84)",
+        "PASS (11 margin)",
+    ],
+    ["Option B", "16", "Exclude all 57 exposed", "103", "k = 1 (need 102)", "PASS (1 margin)"],
+    ["Option C", "24", "Stratify 52 prior-study", "119", "k = 3 (need 111)", "PASS w/ sensitivity"],
 ]
 slide(
-    "Applicability matrix",
+    "Cohort allocation & capacity",
     "".join(
         [
             hdr(
-                "Act III · Protocol amendments (#154)",
-                f"{RD['detector_cells_technical']}/{RD['detector_cells_total']} cells have a technical path; 0/{RD['detector_cells_total']} are approved",
-                "FROZEN READINESS",
-                "frozen",
-                title_size=36,
+                "Part 3 / Statistical cohort allocation",
+                "Disjoint five-cohort plan reconciles exposure hygiene with pilot power",
+                "STATISTICAL DESIGN (FROZEN)",
+                title_size=35,
             ),
             D(
                 64,
-                148,
-                746,
-                None,
-                "sheet",
-                tbl(
-                    ["Unit", "Data modality", "Engineering state", "Scientific status"],
-                    unit_rows,
-                    text_cols=(0, 1, 2, 3),
-                    compact=0,
-                ),
-                "padding:8px 10px",
-            ),
-            flow(
-                842,
-                148,
-                374,
-                [
-                    f"<div class='card slate'><div class='stat sm' style='position:static'><span class='num ok'>{RD['detector_cells_technical']} / {RD['detector_cells_total']}</span><span class='lab'>detector-category cells with implemented adapter or existing path</span></div></div>",
-                    f"<div class='card accent'><div class='stat sm' style='position:static'><span class='num ember'>{RD['detector_cells_approved']} / {RD['detector_cells_total']}</span><span class='lab'>cells scientifically approved (freeze active; #154 OPEN)</span></div></div>",
-                    "<div class='card'><p><b>3 cells structurally N/A:</b> incompatible modality contracts documented explicitly rather than forced.</p></div>",
-                ],
-                maxh=488,
-                gap=16,
-            ),
-            foot_src(
-                "verification/evidence/dataset_registry_v2/detector_applicability.json · #154 OPEN"
-            ),
-        ]
-    ),
-    tone="bone",
-    role="evidence",
-    family="table + two figures",
-    dominant="85/88 vs 0/88 contrast",
-    density="medium",
-    colour="slate technical vs amber approved",
-    notes=(
-        "Draw the crisp boundary between engineering readiness (85/88 detector-modality cells have "
-        "a technical path) and scientific approval (0/88 approved while #154 remains open)."
-    ),
-)
-
-# Slide 19: Historical Exposure Inventory (57/231 Clusters)
-slide(
-    "Exposure inventory",
-    "".join(
-        [
-            hdr(
-                "Act III · Confirmatory anti-leakage audit",
-                f"{RD['clusters_outcome_exposed']} of {RD['clusters_total']} provenance clusters are outcome-exposed",
-                "FROZEN READINESS",
-                "frozen",
-                title_size=38,
-            ),
-            D(
-                64,
-                156,
-                356,
-                220,
-                "card accent",
-                f"<div class='stat' style='position:static'><span class='num ember'>{RD['clusters_outcome_exposed']}</span><span class='lab'>outcome-exposed clusters (previously inspected in historical runs)</span></div>",
-            ),
-            D(
-                456,
-                156,
-                356,
-                220,
-                "card slate",
-                f"<div class='stat' style='position:static'><span class='num ok'>{RD['clusters_total'] - RD['clusters_outcome_exposed']}</span><span class='lab'>unexposed clusters preserved for clean holdout evaluation</span></div>",
-            ),
-            D(
-                848,
-                156,
-                368,
-                220,
-                "card",
-                f"<div class='stat' style='position:static'><span class='num'>{RD['clusters_plumbing_exposed']}</span><span class='lab'>plumbing-only exposed clusters (schema inspected, no outcomes read)</span></div>",
-            ),
-            D(
-                64,
-                408,
-                1152,
-                214,
-                "card",
-                "<h3>Why cluster-level exposure accounting matters</h3>"
-                "<ul>"
-                "<li><b>No silent reuse:</b> any dataset cluster whose historical detector metrics were inspected cannot enter a fresh confirmatory holdout silently.</li>"
-                "<li><b>Cluster deduplication:</b> 235 acquired groups collapse into 231 independent provenance clusters so twin derivations do not inflate effective sample size.</li>"
-                "<li><b>Owner choice (D-06):</b> exclude only the 5 plumbing-exposed clusters vs. all 57 outcome-exposed clusters from confirmatory holdout capacity.</li>"
-                "</ul>",
-            ),
-            foot_src(
-                "verification/evidence/dataset_registry_v2/exposure_inventory.json · docs/roadmap/OWNER_DECISIONS.md"
-            ),
-        ]
-    ),
-    tone="bone",
-    role="evidence",
-    family="typographic contrast",
-    dominant="three exposure counters",
-    density="medium",
-    colour="terracotta exposed vs slate clean",
-    notes=(
-        "Highlight the exposure audit: 57 of 231 provenance clusters were outcome-exposed in prior "
-        "runs and must be accounted for explicitly before sizing the confirmatory holdout."
-    ),
-)
-
-# Slide 20: Coupled Pilot vs Holdout Capacity (#153 & OWNER_DECISIONS)
-cap_rows = [
-    ["16 clusters", "127", "103", "102", "136", "Option A: k=1 fits both"],
-    ["24 clusters", "119", "95", "84", "111", "Option B: k=3 tight if excl. 57"],
-    ["32 clusters", "111", "87", "76", "101", "Option C: relaxes power or DE"],
-]
-slide(
-    "Pilot capacity",
-    "".join(
-        [
-            hdr(
-                "Act III · Statistical pilot design (#153)",
-                "Pilot size, exposure rule, and confirmatory power are coupled",
-                "AWAITS REVIEW & OWNER",
-                "frozen",
-                title_size=36,
-            ),
-            D(
-                64,
-                148,
+                142,
                 1152,
                 None,
                 "sheet",
                 tbl(
                     [
-                        "Balanced pilot",
-                        "Holdout (excl. 5)",
-                        "Holdout (excl. 57)",
-                        "Need k=1 (DE=1.3)",
-                        "Need k=3 (DE=1.3)",
-                        "Coupled trade-off (D-01 x D-06 x D-08)",
+                        "Prospective cohort (231 clusters / 235 groups)",
+                        "Clusters",
+                        "Groups",
+                        "Batch",
+                        "Governance role",
                     ],
-                    cap_rows,
+                    cohort_rows,
                     best={(0, 1), (1, 1)},
-                    anom={(1, 2), (2, 2)},
-                    text_cols=(0, 5),
-                    compact=0,
+                    anom={(4, 1)},
+                    text_cols=(0, 4),
+                    compact=1,
                 ),
-                "padding:8px 10px",
             ),
             D(
                 64,
-                396,
-                556,
-                222,
-                "card slate",
-                "<h3>Design parameters</h3>"
-                "<p>Effect size <b>&Delta; = 0.05</b>, power <b>0.80</b>, cluster SD <b>&sigma; = 0.10</b>, "
-                "design effect <b>DE = 1.3</b> across paired contrasts (k=1 primary vs. k=3 Bonferroni family). "
-                "Reconciled across <code>OWNER_DECISIONS.md</code> and <code>reviewer_package_153.md</code>.</p>",
+                384,
+                1152,
+                None,
+                "sheet",
+                tbl(
+                    [
+                        "Coupled decision bundle (DE=1.3)",
+                        "Pilot",
+                        "Exposure rule",
+                        "Holdout",
+                        "Primary contrast",
+                        "Feasibility",
+                    ],
+                    opt_rows,
+                    best={(0, 5), (2, 5)},
+                    anom={(1, 5)},
+                    text_cols=(0, 2, 4, 5),
+                    compact=1,
+                ),
             ),
             D(
-                660,
-                396,
-                556,
-                222,
-                "card accent",
-                "<h3>Governance lock (zero approvals recorded)</h3>"
-                "<p>Issues <b>#140</b>, <b>#153</b>, and <b>#154</b> remain <b>OPEN</b>. "
-                "No owner decision (D-01 through D-17) has been signed, no independent methodological "
-                "attestation has been fabricated, and no pilot run has started.</p>",
+                64,
+                568,
+                1152,
+                None,
+                "callout accent",
+                "<p><b>Zero approvals signed:</b> effect size &Delta; = 0.05, power 0.80, &sigma; = 0.10, "
+                "DE = 1.3. Owner decisions D-01 through D-17 (#154) and independent statistical review (#153) remain open.</p>",
             ),
             foot_src(
-                "docs/roadmap/OWNER_DECISIONS.md Section 1a · verification/reviewer_package_153.md"
+                "verification/corpus_technical_audit.json / docs/roadmap/OWNER_DECISIONS.md / reviewer_package_153.md"
             ),
         ]
     ),
     tone="bone",
     role="evidence",
     family="table",
-    dominant="coupled capacity matrix",
+    dominant="five-cohort table + coupled capacity options",
     density="high",
-    colour="slate feasible vs amber tight",
+    colour="prussian feasible vs vermilion exposed",
     notes=(
-        "Show the exact coupled capacity reconciliation from Phase M: excluding all 57 outcome-exposed "
-        "clusters leaves 103/95/87 holdout clusters, which accommodates k=1 contrasts (102/84/76) "
-        "but makes k=3 (136/111/101) tight, framing Options A/B/C cleanly for the owner and reviewer."
+        "Show how the 231 linked clusters partition cleanly without double counting: 24 pilot, "
+        "95 strict unexposed holdout, 5 technical calibration, 50 below-floor sensitivity, and "
+        "57 outcome-exposed exploratory clusters. Option A gives an 11-cluster margin for k=1 at DE=1.3."
     ),
 )
 
-# Slide 21: Act IV Divider (dark)
-slide(
-    "Act IV: Industrial platform",
-    "".join(
-        [
-            D(64, 148, 92, 4, "rule"),
-            D(64, 174, 900, None, "k", "Act IV · Real-service ETL, MLOps & observability"),
-            "<div class='badge live' style='position:absolute;right:64px;top:40px'>LIVE SYNTHETIC E2E</div>",
-            flow(
-                64,
-                214,
-                1040,
-                [
-                    "<h1 style='font-size:74px;line-height:1.02;color:#faf8f5'>From research scripts to a <span class='ember'>live observable data platform</span></h1>",
-                    "<p class='lede' style='color:#cbd5e1;max-width:860px'>Real containerized engines, dbt transformations, Airflow orchestration, MLflow tracking, and an OpenTelemetry + Grafana observability stack verified live on synthetic streams.</p>",
-                ],
-                maxh=360,
-                gap=24,
-            ),
-            foot_src(
-                "platform/docker-compose.yml · docs/roadmap/OBSERVABILITY_E2E.md · #167 CLOSED"
-            ),
-        ]
-    ),
-    tone="dark",
-    role="transition",
-    family="typographic statement",
-    dominant="act divider headline",
-    density="low",
-    colour="midnight slate + green",
-    notes=(
-        "Transition to Act IV: every service shown here ran live in Docker Compose against synthetic "
-        "streams only, strictly outside the frozen scientific benchmark."
-    ),
-)
-
-# Slide 22: Data, Analytics, Quality & MLOps Stack
-stack_rows = [
+# Slide 19: Detector Applicability Matrix (85/88 technical vs 0/88 approved)
+app_rows = [
     [
-        "Compute & ELT",
-        "DuckDB & PySpark marts",
-        f"DuckDB {OBS['duckdb_100k_s']:.3f} s vs. Spark {OBS['spark_100k_s']:.3f} s (100k synthetic rows)",
+        "P-TAB (Row tabular)",
+        "17 / 17",
+        "17",
+        "0",
+        "Full registry via TypedTabFeaturizer + constraints",
     ],
     [
-        "Analytics Eng.",
-        "dbt + PostgreSQL warehouse",
-        "Bronze / silver / gold medallion layers, schema tests, lineage DAG",
+        "P-TS (Time window)",
+        "17 / 17",
+        "17",
+        "0",
+        "Windowed summary features + chronological splits",
+    ],
+    ["P-SEQ (Event sequence)", "17 / 17", "17", "0", "Session/order-preserving sequence features"],
+    [
+        "P-REL (Relational FK)",
+        "17 / 17",
+        "17",
+        "0",
+        "RelationalFeaturizer (reference_present quarantined)",
     ],
     [
-        "Data Quality",
-        "Great Expectations + drift checks",
-        "Null ratio, duplicate rate, schema-drift gauge, freshness age gauge",
-    ],
-    [
-        "Orchestration",
-        "Apache Airflow (compose profile)",
-        "Scheduled DAG runs, retries, failure hooks, backfill controls",
-    ],
-    [
-        "MLOps",
-        "MLflow tracking & registry",
-        "Run params, metrics, model artifacts, isolated from scientific archives",
+        "P-NEST (Nested JSON/XML)",
+        "17 / 20",
+        "17",
+        "0",
+        "3 structural cells marked N/A; path extraction ready",
     ],
 ]
 slide(
-    "Platform stack",
+    "Detector applicability",
     "".join(
         [
             hdr(
-                "Act IV · Data & MLOps engineering",
-                "Containerized medallion ETL, quality gates, and MLOps stack",
-                "LIVE SYNTHETIC E2E",
-                "live",
-                title_size=38,
-            ),
-            D(
-                64,
-                148,
-                1152,
-                None,
-                "sheet",
-                tbl(
-                    ["Layer", "Real service / engine", "Verified synthetic benchmark & contract"],
-                    stack_rows,
-                    best={(0, 2)},
-                    text_cols=(0, 1, 2),
-                    compact=0,
-                ),
-                "padding:8px 12px",
-            ),
-            D(
-                64,
-                474,
-                556,
-                144,
-                "card slate",
-                f"<div class='stat sm' style='position:static'><span class='num ok'>{OBS['duckdb_100k_s']:.3f} s vs. {OBS['spark_100k_s']:.3f} s</span><span class='lab'>100k-row synthetic mart wall time (DuckDB 8.7x faster single-node)</span></div>",
-            ),
-            D(
-                660,
-                474,
-                556,
-                144,
-                "card",
-                "<h3>Compose profiles & clean teardown</h3>"
-                "<p>Modular Docker Compose profiles isolate core storage, orchestration, MLOps, and observability so developers run only the needed stack locally.</p>",
-            ),
-            foot_src(
-                "platform/docker-compose.yml · research/kpi_catalog.py · docs/portfolio/CASE_STUDY.md"
-            ),
-        ]
-    ),
-    tone="bone",
-    role="context",
-    family="table",
-    dominant="five-layer platform table",
-    density="medium",
-    colour="slate highlight",
-    notes=(
-        "Walk through the five platform layers and highlight the measured single-node DuckDB vs. "
-        "PySpark 100k-row synthetic mart latency (0.569 s vs. 4.974 s)."
-    ),
-)
-
-# Slide 23: OpenTelemetry Observability Architecture & 11-Step E2E (#167)
-e2e_steps = [
-    ["1-3", "Stack health, nominal run & Grafana panels", "PASS · 3 dashboards provisioned"],
-    [
-        "4-5",
-        "Injected failure & Alertmanager webhook",
-        f"PASS · {OBS['alerts_received']} live alerts received",
-    ],
-    ["6-7", "Schema drift & stale freshness gauges", "PASS · drift 0.0->1.0; age 91,503,613 s"],
-    [
-        "8-9",
-        "Synthetic unit_runner drill & non-synthetic refusal",
-        "PASS · P-TAB 80 units, 3 faults, 4 Tempo spans",
-    ],
-    [
-        "10-11",
-        "Collector outage, Alloy restart & live browser capture",
-        "PASS · 3 spans resumed + 3 Grafana PNGs",
-    ],
-]
-slide(
-    "Observability E2E",
-    "".join(
-        [
-            hdr(
-                "Act IV · Observability & alerting (#167)",
-                f"All {OBS['e2e_steps_verified']} live OpenTelemetry E2E checks pass including collector recovery",
-                "LIVE SYNTHETIC E2E",
-                "live",
-                title_size=36,
+                "Part 3 / Detector-protocol contract matrix",
+                "85 of 88 detector-unit cells have technical contracts; 0 of 88 approved",
+                "ENGINEERING READINESS",
+                title_size=35,
             ),
             D(
                 64,
@@ -961,231 +792,358 @@ slide(
                 None,
                 "sheet",
                 tbl(
-                    ["Steps", "Live verification scenario", "Observed result (2026-11-29)"],
-                    e2e_steps,
+                    ["Protocol unit", "Tech. cells", "Ready", "Approved", "Implemented pathway"],
+                    app_rows,
+                    best={(0, 1), (1, 1), (2, 1), (3, 1)},
+                    anom={(0, 3), (1, 3), (2, 3), (3, 3), (4, 3)},
+                    text_cols=(0, 4),
+                    compact=0,
+                ),
+            ),
+            flow(
+                868,
+                148,
+                348,
+                [
+                    f"<div class='block'><div class='stat sm' style='position:static'><span class='num ok'>{RD['detector_cells_technical']} / {RD['detector_cells_total']}</span><span class='lab'>cells with implemented technical contract (3 structural N/A)</span></div></div>",
+                    f"<div class='callout accent'><div class='stat sm' style='position:static'><span class='num ember'>{RD['detector_cells_approved']} / {RD['detector_cells_total']}</span><span class='lab'>cells scientifically approved (freeze active)</span></div></div>",
+                    "<div class='callout'><p>Synthetic end-to-end execution passes across all five "
+                    "protocols with deterministic seeds and leakage-guarded featurizers.</p></div>",
+                ],
+                maxh=490,
+                gap=18,
+            ),
+            foot_src(
+                "verification/detector_applicability.md / research/protocol_engine.py / #140 #153 #154 OPEN"
+            ),
+        ]
+    ),
+    tone="bone",
+    role="evidence",
+    family="compare",
+    dominant="85/88 technical vs 0/88 approved matrix",
+    density="medium",
+    colour="prussian technical vs vermilion approval gate",
+    notes=(
+        "Reinforce the distinction between software readiness and scientific authorization: 85 of "
+        "88 detector-unit cells have verified technical contracts across P-TAB through P-NEST "
+        "(with 3 genuine structural N/As), yet 0 of 88 are scientifically approved before review."
+    ),
+)
+
+# Slide 20: Act Opener - Industrial Platform & Live Observability (dark 4 of 5)
+slide(
+    "Part 4: Industrial platform",
+    "".join(
+        [
+            D(64, 138, 96, 3, "rule"),
+            D(64, 166, 860, None, "k", "Part 4 / Plane B real-service data & observability stack"),
+            D(860, 166, 356, None, "scope", "LIVE SYNTHETIC E2E"),
+            flow(
+                64,
+                206,
+                1080,
+                [
+                    "<h1 style='font-size:66px;line-height:1.03;color:#fbfbf9'>From offline scripts to a <span class='ember'>live observable ETL platform</span></h1>",
+                    "<p class='lede' style='color:#cbd5e1;max-width:920px'>Containerized DuckDB, PySpark, dbt, PostgreSQL, Great Expectations, Airflow, MLflow, and OpenTelemetry + Grafana LGTM verified live across 11 end-to-end checks on synthetic fixtures only.</p>",
+                    "<div style='display:flex;gap:48px;margin-top:20px;border-top:1px solid #ffffff28;padding-top:20px'>"
+                    f"<div class='stat sm' style='position:static'><span class='num teal'>{OBS['e2e_steps_verified']}/{OBS['e2e_steps_verified']}</span><span class='lab'>live Docker E2E steps passed</span></div>"
+                    f"<div class='stat sm' style='position:static'><span class='num steel'>{OBS['duckdb_100k_s']:.3f} s</span><span class='lab'>DuckDB 100k-row mart</span></div>"
+                    f"<div class='stat sm' style='position:static'><span class='num ember'>+{OBS['telemetry_overhead_1k_pct']:.2f}%</span><span class='lab'>OTel overhead at 1k rows</span></div>"
+                    "</div>",
+                ],
+                maxh=420,
+                gap=18,
+            ),
+            foot_src(
+                "platform/docker-compose.yml / platform/e2e_check.py / docs/roadmap/OBSERVABILITY_E2E.md"
+            ),
+        ]
+    ),
+    tone="dark",
+    role="transition",
+    family="typographic statement",
+    dominant="platform act opener + 3 metrics",
+    density="low",
+    colour="obsidian + teal + prussian",
+    notes=(
+        "Move to Plane B, the physically isolated industrial platform. Every engine and "
+        "observability service shown in the next slides ran live in Docker Compose against "
+        "synthetic streams only, leaving both scientific fingerprints untouched."
+    ),
+)
+
+# Slide 21: Plane B Medallion ELT, Quality Contracts & MLOps Stack
+stack_rows = [
+    [
+        "ELT Compute",
+        "DuckDB + Arrow/Parquet & PySpark",
+        f"DuckDB {OBS['duckdb_100k_s']:.3f} s vs. Spark {OBS['spark_100k_s']:.3f} s (100k rows; 8.7x speedup)",
+    ],
+    [
+        "Modeling & Warehouse",
+        "dbt Core + PostgreSQL",
+        "Bronze/silver/gold medallion DAG, schema tests, primary/FK integrity",
+    ],
+    [
+        "Data Quality",
+        "Great Expectations + 6 DQ gauges",
+        "Row count, null rate, duplicate rate, schema drift, freshness lag, shift",
+    ],
+    [
+        "Orchestration",
+        "Apache Airflow (compose profile)",
+        "Scheduled DAG runs, transient retries, permanent failure drills",
+    ],
+    [
+        "MLOps Lineage",
+        "MLflow tracking server",
+        "Links run_id, DAG run, OpenTelemetry trace_id, and artifact SHA-256",
+    ],
+]
+slide(
+    "Platform stack",
+    "".join(
+        [
+            hdr(
+                "Part 4 / Plane B data engineering",
+                "Containerized medallion ETL, declarative quality, and MLOps lineage",
+                "LIVE SYNTHETIC E2E",
+                title_size=36,
+            ),
+            D(
+                64,
+                148,
+                1152,
+                None,
+                "sheet",
+                tbl(
+                    [
+                        "Layer",
+                        "Real containerized service",
+                        "Verified synthetic benchmark & contract",
+                    ],
+                    stack_rows,
+                    best={(0, 2)},
+                    text_cols=(0, 1, 2),
+                    compact=0,
+                ),
+            ),
+            D(
+                64,
+                488,
+                556,
+                None,
+                "callout verified",
+                f"<div class='stat sm' style='position:static'><span class='num teal'>{OBS['duckdb_100k_s']:.3f} s vs. {OBS['spark_100k_s']:.3f} s</span><span class='lab'>100k-row synthetic mart wall time (cross-engine output equivalence verified)</span></div>",
+            ),
+            D(
+                660,
+                488,
+                556,
+                None,
+                "callout",
+                "<h3>Modular Docker Compose profiles</h3>"
+                "<p>Separate storage, orchestration, MLOps, and observability profiles allow reproducible "
+                "local verification and clean teardown without touching Plane A files.</p>",
+            ),
+            foot_src(
+                "platform/docker-compose.yml / docs/portfolio/CASE_STUDY.md / ADR-0002 to ADR-0008"
+            ),
+        ]
+    ),
+    tone="bone",
+    role="context",
+    family="table",
+    dominant="five-layer platform table + benchmark",
+    density="medium",
+    colour="prussian + teal verification",
+    notes=(
+        "Summarize the five Plane B data-engineering layers. Cross-engine output equivalence is "
+        "verified between DuckDB and PySpark, with DuckDB running 8.7x faster on a single node "
+        "at 100k rows (0.569 s vs. 4.974 s)."
+    ),
+)
+
+# Slide 22: Live 11-Step OpenTelemetry E2E Verification
+e2e_rows = [
+    ["1 to 3", "Stack health, nominal run & Grafana dashboards", "PASS / 3 dashboards provisioned"],
+    [
+        "4 to 5",
+        "Injected failure & Alertmanager webhook",
+        f"PASS / {OBS['alerts_received']} live alert{'s' if OBS['alerts_received'] != 1 else ''} received",
+    ],
+    [
+        "6 to 7",
+        "Positive schema drift & stale freshness gauges",
+        "PASS / drift 0.0 -> 1.0; age 91.5M s",
+    ],
+    [
+        "8 to 9",
+        "Synthetic P-TAB drill & non-synthetic refusal",
+        "PASS / 80 units, 3 faults, 4 Tempo spans",
+    ],
+    [
+        "10 to 11",
+        "Alloy outage recovery & live Chromium captures",
+        "PASS / 3 spans resumed + 3 PNGs",
+    ],
+]
+otel_svg = svg(
+    862,
+    148,
+    354,
+    470,
+    "".join(
+        [
+            "<rect x='0' y='0' width='354' height='66' fill='#f3f2ee' stroke='#11131522'/>",
+            txt(16, 26, "ETL / Detector Runner", 16, "#111315", "start", 700),
+            txt(16, 48, "structlog + OTel SDK (redacted)", 14, "#475569"),
+            "<line x1='177' y1='66' x2='177' y2='96' stroke='#0f766e' stroke-width='2'/>",
+            "<rect x='0' y='96' width='354' height='66' fill='#f0fdfa' stroke='#0f766e'/>",
+            txt(16, 122, "Grafana Alloy Collector", 16, "#0f766e", "start", 700),
+            txt(16, 144, "OTLP gRPC/HTTP + recovery tested", 14, "#115e59"),
+            "<line x1='177' y1='162' x2='177' y2='192' stroke='#0f766e' stroke-width='2'/>",
+            "<rect x='0' y='192' width='354' height='84' fill='#f3f2ee' stroke='#11131522'/>",
+            txt(16, 218, "LGTM Telemetry Backends", 16, "#111315", "start", 700),
+            txt(16, 242, "Prometheus (metrics) / Loki (logs)", 14, "#475569"),
+            txt(16, 264, "Tempo (traces) correlated by trace_id", 14, "#475569"),
+            "<line x1='177' y1='276' x2='177' y2='306' stroke='#1b4d7e' stroke-width='2'/>",
+            "<rect x='0' y='306' width='354' height='136' fill='#eff6ff' stroke='#1b4d7e'/>",
+            txt(16, 334, "Grafana 13.3.2 & Alertmanager", 16, "#1b4d7e", "start", 700),
+            txt(
+                16,
+                360,
+                f"Overhead: +{OBS['telemetry_overhead_1k_pct']:.2f}% at 1k rows",
+                14,
+                "#1e3a8a",
+            ),
+            txt(16, 384, "11 operational runbooks linked", 14, "#1e3a8a"),
+            txt(16, 408, "Zero benchmark datasets touched", 14, "#1e3a8a"),
+        ]
+    ),
+    "OpenTelemetry to Grafana Alloy to LGTM signal flow",
+)
+slide(
+    "Observability E2E",
+    "".join(
+        [
+            hdr(
+                "Part 4 / Live observability verification",
+                f"All {OBS['e2e_steps_verified']} containerized OpenTelemetry E2E checks pass including outage recovery",
+                "LIVE SYNTHETIC E2E",
+                title_size=34,
+            ),
+            D(
+                64,
+                148,
+                770,
+                None,
+                "sheet",
+                tbl(
+                    ["Steps", "Live verification scenario", "Observed outcome"],
+                    e2e_rows,
                     best={(0, 2), (1, 2), (2, 2), (3, 2), (4, 2)},
                     text_cols=(0, 1, 2),
                     compact=0,
                 ),
-                "padding:8px 10px",
             ),
-            flow(
-                872,
-                148,
-                344,
-                [
-                    f"<div class='card slate'><div class='stat sm' style='position:static'><span class='num ok'>+{OBS['telemetry_overhead_1k_pct']:.2f}%</span><span class='lab'>measured OTel instrumentation overhead on 1k-row synthetic run</span></div></div>",
-                    f"<div class='card accent'><div class='stat sm' style='position:static'><span class='num'>{OBS['e2e_steps_verified']} / {OBS['e2e_steps_verified']}</span><span class='lab'>E2E steps verified live with clean Docker teardown</span></div></div>",
-                    "<div class='card'><p><b>Pipeline:</b> App OTel SDK &rarr; Grafana Alloy &rarr; Prometheus, Loki, Tempo &rarr; Grafana 13.3.2 &amp; Alertmanager.</p></div>",
-                ],
-                maxh=488,
-                gap=16,
+            D(
+                64,
+                512,
+                770,
+                None,
+                "callout verified",
+                "<p><b>Guardrail proof (Step 9):</b> passing any non-synthetic origin to "
+                "<code>unit_runner</code> fails closed immediately, proving runtime isolation from acquired data.</p>",
             ),
+            otel_svg,
             foot_src(
-                "platform/e2e_check.py · docs/thesis-remediation/evidence/observability-e2e-2026-11-29/e2e_report.json"
+                "platform/e2e_check.py / docs/thesis-remediation/evidence/observability-e2e-2026-11-29/e2e_report.json"
             ),
         ]
     ),
     tone="bone",
     role="evidence",
     family="flow diagram",
-    dominant="11-step E2E table + overhead stat",
+    dominant="11-step E2E table + OTel pipeline diagram",
     density="high",
-    colour="green / slate verified",
+    colour="teal verified + prussian pipeline",
     notes=(
-        "Present the live #167 E2E verification: 11/11 steps passed against real containers, "
-        "including positive schema drift, stale freshness, synthetic unit_runner drill with "
-        "non-synthetic origin refusal, and Alloy collector outage recovery."
+        "Walk through the 11 live E2E steps executed against real containers: nominal runs, "
+        "injected failure with live Alertmanager webhooks, positive schema drift and freshness "
+        "gauges, synthetic P-TAB detector drill with non-synthetic origin refusal, and Alloy "
+        "collector outage recovery."
     ),
 )
 
-# Slide 24: Live Grafana Render 1 (Pipeline Overview)
+# Slide 23: Genuine Live Grafana 13.3.2 Dashboards (single cohesive high-impact visual slide)
 slide(
-    "Grafana: overview",
+    "Live Grafana renders",
     "".join(
         [
             hdr(
-                "Act IV · Genuine live dashboard capture (1 of 2)",
-                "Grafana 13.3.2 Pipeline Overview during synthetic E2E execution",
+                "Part 4 / Genuine live dashboard captures",
+                "Grafana 13.3.2 renders live reliability, alerting, and data-drift panels",
                 "LIVE SYNTHETIC E2E",
-                "live",
-                title_size=36,
+                title_size=35,
             ),
             D(
                 64,
                 142,
-                848,
-                492,
+                692,
+                432,
                 "shot-frame",
                 "<img src='assets/grafana_pipeline_overview.png' alt='Live Grafana Pipeline Overview dashboard'/>",
             ),
-            flow(
-                936,
-                148,
-                280,
-                [
-                    "<div class='card slate'><h3>Verified live signals</h3>"
-                    "<ul>"
-                    "<li>Real Prometheus scrape of synthetic ETL runs.</li>"
-                    "<li>Run counts, latency histograms, and stage throughput rendered in headless Chromium (1440x900).</li>"
-                    "</ul></div>",
-                    "<div class='card accent'><h3>Zero synthetic mockups</h3>"
-                    "<p>Captured directly from the running Docker Compose stack during <code>platform/e2e_check.py</code> (PR #255).</p></div>",
-                ],
-                maxh=480,
-                gap=16,
-            ),
-            foot_src(
-                "docs/thesis-remediation/evidence/observability-e2e-2026-11-29/screenshots/pipeline-overview.png"
-            ),
-        ]
-    ),
-    tone="bone",
-    role="evidence",
-    family="image-led",
-    dominant="live Grafana screenshot",
-    density="low",
-    image="live Grafana PNG 1440x900",
-    colour="real telemetry render",
-    notes=(
-        "Point out that this is a genuine headless-Chromium screenshot captured from the live "
-        "Grafana 13.3.2 instance during the 11-step E2E run, not a hand-drawn mockup."
-    ),
-)
-
-# Slide 25: Live Grafana Render 2 (Alerting + Data Observability)
-slide(
-    "Grafana: alerts & DQ",
-    "".join(
-        [
-            hdr(
-                "Act IV · Genuine live dashboard capture (2 of 2)",
-                "Alerting and Data Observability panels confirm live drift and freshness",
-                "LIVE SYNTHETIC E2E",
-                "live",
-                title_size=34,
-            ),
             D(
-                64,
-                146,
-                560,
-                366,
+                776,
+                142,
+                440,
+                210,
                 "shot-frame",
                 "<img src='assets/grafana_pipeline_reliability_alerting.png' alt='Live Grafana Pipeline Reliability and Alerting dashboard'/>",
             ),
             D(
-                656,
-                146,
-                560,
-                366,
+                776,
+                364,
+                440,
+                210,
                 "shot-frame",
                 "<img src='assets/grafana_data_observability.png' alt='Live Grafana Data Observability dashboard'/>",
             ),
             D(
                 64,
-                528,
-                560,
-                96,
-                "card slate",
-                "<p><b>Reliability &amp; Alerting:</b> live alert firing state, error-rate panels, and Alertmanager webhook receipt verified on injected failure.</p>",
+                588,
+                692,
+                None,
+                "note",
+                "<b>Left:</b> Pipeline Overview captured live in headless Chromium (1440x900) from real Prometheus scrapes.",
             ),
             D(
-                656,
-                528,
-                560,
-                96,
-                "card accent",
-                "<p><b>Data Observability (4 new panels):</b> positive schema drift (0.0 &rarr; 1.0), stale freshness age (91,503,613 s), null ratio, and duplicate rate.</p>",
+                776,
+                588,
+                440,
+                None,
+                "note",
+                "<b>Right:</b> Reliability Alerting (top) and Data Observability showing live schema drift 1.0 and stale age (bottom).",
             ),
             foot_src(
-                "platform/config/grafana/dashboards/ · observability-e2e-2026-11-29/screenshots/"
+                "docs/thesis-remediation/evidence/observability-e2e-2026-11-29/screenshots/ (genuine renders, zero mockups)"
             ),
         ]
     ),
     tone="bone",
     role="evidence",
     family="image-led",
-    dominant="two live Grafana dashboards",
-    density="medium",
-    image="two live Grafana PNGs",
-    colour="real telemetry renders",
+    dominant="three genuine live Grafana 13.3.2 captures",
+    density="low",
+    image="three live Grafana PNGs",
+    colour="genuine telemetry renders",
     notes=(
-        "Highlight the four new Data Observability stat panels added in PR #255 showing non-zero "
-        "schema drift and stale freshness age alongside the reliability and alerting dashboard."
-    ),
-)
-
-# Slide 26: 11 Runbooks & Synthetic Detector-Contract Drill
-rb_rows = [
-    ["Ingestion & storage", "Source failure, schema drift, freshness SLA breach, partial load"],
-    ["Compute & pipeline", "Null/duplicate spike, task timeout, DuckDB/Spark OOM, dbt failure"],
-    ["Observability & ops", "Collector outage (Alloy), alert storm suppression, MLflow failure"],
-]
-slide(
-    "Runbooks & drill",
-    "".join(
-        [
-            hdr(
-                "Act IV · Operational readiness (#167)",
-                "Eleven failure runbooks and synthetic detector-contract drill",
-                "LIVE SYNTHETIC E2E",
-                "live",
-                title_size=38,
-            ),
-            D(
-                64,
-                148,
-                690,
-                None,
-                "sheet",
-                tbl(
-                    ["Runbook domain", "Documented procedures (11 total)"],
-                    rb_rows,
-                    text_cols=(0, 1),
-                    compact=0,
-                ),
-                "padding:8px 10px",
-            ),
-            D(
-                64,
-                404,
-                690,
-                214,
-                "card",
-                "<h3>Every runbook follows one deterministic template</h3>"
-                "<p>Symptom query (PromQL / LogQL / TraceQL), immediate blast-radius triage, "
-                "root-cause confirmation, safe rollback or collector recovery command, and post-incident "
-                "verification check without touching frozen scientific datasets.</p>",
-            ),
-            flow(
-                786,
-                148,
-                430,
-                [
-                    "<div class='card slate'><h3>Synthetic unit_runner drill (Step 8)</h3>"
-                    "<ul>"
-                    "<li>Modality: <b>P-TAB</b> synthetic stream only.</li>"
-                    "<li>Evaluated <b>80</b> units with <b>3</b> injected faults.</li>"
-                    "<li>Exported <b>4</b> correlated Tempo trace spans.</li>"
-                    "</ul></div>",
-                    "<div class='card accent'><h3>Guardrail proof (Step 9)</h3>"
-                    "<p>Passing any non-synthetic origin to <code>unit_runner</code> fails closed immediately, "
-                    "proving the platform cannot accidentally execute on acquired scientific datasets.</p></div>",
-                ],
-                maxh=476,
-                gap=16,
-            ),
-            foot_src("docs/roadmap/RUNBOOKS.md · docs/roadmap/OBSERVABILITY_E2E.md · #167 CLOSED"),
-        ]
-    ),
-    tone="bone",
-    role="evidence",
-    family="editorial",
-    dominant="runbook inventory + drill proof",
-    density="medium",
-    colour="slate drill vs amber guardrail",
-    notes=(
-        "Close Act IV by highlighting the 11 operational runbooks and the Step 8/9 fail-closed "
-        "detector-contract drill proving non-synthetic origins are rejected at runtime."
+        "Show all three genuine headless-Chromium captures taken directly from the running "
+        "Grafana 13.3.2 container during e2e_check.py: Pipeline Overview on the left, Reliability "
+        "and Alerting top right, and Data Observability bottom right displaying non-zero schema "
+        "drift and freshness lag."
     ),
 )
