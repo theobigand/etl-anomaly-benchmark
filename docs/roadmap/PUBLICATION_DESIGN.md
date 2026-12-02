@@ -17,7 +17,7 @@ native media:
    32-slide Swiss Systems Monograph deck (`26 main + 6 backup`), zero colored `.badge` pills,
    zero repetitive 3-card box templates, asymmetric 12-column grid variety, genuine Grafana
    13.3.2 screenshots, and oral speaker notes.
-3. **Interactive thesis explorer website (`site/`, GitHub Pages)**: Distill/Swiss reading and
+3. **Interactive thesis explorer website (`site/`, local only)**: Distill/Swiss reading and
    exploration shell in React 19 + TypeScript + Vite with canonical light and dark modes, 10
    routes covering all 12 functional areas plus an 11-step guided walkthrough, and WCAG 2.2 AA
    conformance.

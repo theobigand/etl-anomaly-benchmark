@@ -159,26 +159,6 @@ jobs:
       - name: Deck matches its generator, layout holds in every font configuration, browser tests
         run: make verify-slides
 
-      - name: Render the deck for inspection
-        if: always()
-        run: |
-          mkdir -p experiments/results/slides
-          CH=$(python -c "import sys; sys.path.insert(0, 'slides'); import check_layout; print(check_layout.find_chrome() or '')")
-          test -n "$CH"
-          "$CH" --no-sandbox --headless --no-pdf-header-footer \
-            --print-to-pdf=experiments/results/slides/deck.pdf "file://$PWD/slides/thesis_progress.html"
-          pdftoppm -r 60 -png experiments/results/slides/deck.pdf experiments/results/slides/slide
-
-      - name: Preserve layout reports and renders
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: slides-layout
-          path: |
-            experiments/results/slides/
-          if-no-files-found: error
-          retention-days: 30
-
   # Static interactive thesis explorer verification: ensures public JSON/media export is fresh,
   # TypeScript compiles cleanly, component/domain tests pass, and production bundle builds.
   website:
