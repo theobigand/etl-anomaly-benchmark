@@ -1,0 +1,290 @@
+{
+ "adrs": [
+  {
+   "decision": "",
+   "id": "ADR-0001",
+   "slug": "ADR-0001-dependency-isolation",
+   "source_path": "docs/architecture/adr/ADR-0001-dependency-isolation.md",
+   "status": "Accepted",
+   "title": "ADR-0001: Dependency isolation and the scientific fingerprint"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0002",
+   "slug": "ADR-0002-airflow",
+   "source_path": "docs/architecture/adr/ADR-0002-airflow.md",
+   "status": "Accepted",
+   "title": "ADR-0002: Apache Airflow"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0003",
+   "slug": "ADR-0003-spark",
+   "source_path": "docs/architecture/adr/ADR-0003-spark.md",
+   "status": "Accepted",
+   "title": "ADR-0003: Apache Spark (PySpark)"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0004",
+   "slug": "ADR-0004-duckdb",
+   "source_path": "docs/architecture/adr/ADR-0004-duckdb.md",
+   "status": "Accepted",
+   "title": "ADR-0004: DuckDB"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0005",
+   "slug": "ADR-0005-dbt",
+   "source_path": "docs/architecture/adr/ADR-0005-dbt.md",
+   "status": "Accepted",
+   "title": "ADR-0005: dbt Core with dbt-duckdb"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0006",
+   "slug": "ADR-0006-postgresql",
+   "source_path": "docs/architecture/adr/ADR-0006-postgresql.md",
+   "status": "Accepted",
+   "title": "ADR-0006: PostgreSQL"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0007",
+   "slug": "ADR-0007-great-expectations",
+   "source_path": "docs/architecture/adr/ADR-0007-great-expectations.md",
+   "status": "Accepted",
+   "title": "ADR-0007: Great Expectations"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0008",
+   "slug": "ADR-0008-mlflow",
+   "source_path": "docs/architecture/adr/ADR-0008-mlflow.md",
+   "status": "Accepted",
+   "title": "ADR-0008: MLflow"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0009",
+   "slug": "ADR-0009-opentelemetry",
+   "source_path": "docs/architecture/adr/ADR-0009-opentelemetry.md",
+   "status": "Accepted",
+   "title": "ADR-0009: OpenTelemetry Python"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0010",
+   "slug": "ADR-0010-alloy",
+   "source_path": "docs/architecture/adr/ADR-0010-alloy.md",
+   "status": "Accepted",
+   "title": "ADR-0010: Grafana Alloy"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0011",
+   "slug": "ADR-0011-loki",
+   "source_path": "docs/architecture/adr/ADR-0011-loki.md",
+   "status": "Accepted",
+   "title": "ADR-0011: Grafana Loki"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0012",
+   "slug": "ADR-0012-tempo",
+   "source_path": "docs/architecture/adr/ADR-0012-tempo.md",
+   "status": "Accepted",
+   "title": "ADR-0012: Grafana Tempo"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0013",
+   "slug": "ADR-0013-prometheus",
+   "source_path": "docs/architecture/adr/ADR-0013-prometheus.md",
+   "status": "Accepted",
+   "title": "ADR-0013: Prometheus"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0014",
+   "slug": "ADR-0014-grafana",
+   "source_path": "docs/architecture/adr/ADR-0014-grafana.md",
+   "status": "Accepted",
+   "title": "ADR-0014: Grafana"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0015",
+   "slug": "ADR-0015-dashboard-framework",
+   "source_path": "docs/architecture/adr/ADR-0015-dashboard-framework.md",
+   "status": "Accepted",
+   "title": "ADR-0015: Streamlit (analytical dashboards)"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0016",
+   "slug": "ADR-0016-drain3",
+   "source_path": "docs/architecture/adr/ADR-0016-drain3.md",
+   "status": "Accepted",
+   "title": "ADR-0016: Drain3"
+  },
+  {
+   "decision": "",
+   "id": "ADR-0017",
+   "slug": "ADR-0017-structlog",
+   "source_path": "docs/architecture/adr/ADR-0017-structlog.md",
+   "status": "Accepted",
+   "title": "ADR-0017: structlog"
+  }
+ ],
+ "edges": [
+  {
+   "from": "airflow",
+   "label": "schedules",
+   "to": "duckdb-dbt"
+  },
+  {
+   "from": "airflow",
+   "label": "schedules",
+   "to": "spark"
+  },
+  {
+   "from": "duckdb-dbt",
+   "label": "validates",
+   "to": "gx"
+  },
+  {
+   "from": "duckdb-dbt",
+   "label": "loads keys",
+   "to": "postgres"
+  },
+  {
+   "from": "duckdb-dbt",
+   "label": "logs run_id",
+   "to": "mlflow"
+  },
+  {
+   "from": "airflow",
+   "label": "OTLP logs/traces/metrics",
+   "to": "otel-alloy"
+  },
+  {
+   "from": "otel-alloy",
+   "label": "routes signals",
+   "to": "lgtm"
+  },
+  {
+   "from": "lgtm",
+   "label": "archived telemetry",
+   "to": "aiops-nlp"
+  },
+  {
+   "from": "lgtm",
+   "label": "aligned features",
+   "to": "aiops-fusion"
+  },
+  {
+   "from": "registry-v2",
+   "label": "read-only dry runs",
+   "to": "protocol-engine"
+  },
+  {
+   "from": "src-detectors",
+   "label": "scoring contract",
+   "to": "protocol-engine"
+  }
+ ],
+ "planes": [
+  {
+   "boundary": "Protected by recipe-2 SHA-256 fingerprint (ADR-0001). Never imports platform or observability packages.",
+   "id": "scientific",
+   "name": "Scientific Benchmark Plane (Frozen Core)",
+   "nodes": [
+    {
+     "id": "src-detectors",
+     "label": "17 Detectors (3 Rules, 8 Classical, 6 Neural)",
+     "path": "src/etl_benchmark/"
+    },
+    {
+     "id": "fault-injectors",
+     "label": "Controlled Fault Operators (6 Row + 8 Batch + 5 Protocols)",
+     "path": "experiments/ & research/fault_protocols.py"
+    },
+    {
+     "id": "registry-v2",
+     "label": "Dataset Registry v2 (235 Groups / 231 Clusters)",
+     "path": "verification/evidence/dataset_registry_v2/"
+    },
+    {
+     "id": "protocol-engine",
+     "label": "Protocol Execution Engine (P-TAB..P-NEST, Freeze-Gated)",
+     "path": "research/protocol_engine.py"
+    }
+   ]
+  },
+  {
+   "boundary": "Physically isolated under research/ and platform/; synthetic fixtures only while freeze holds.",
+   "id": "operational",
+   "name": "Industrial ELT & Orchestration Plane",
+   "nodes": [
+    {
+     "id": "airflow",
+     "label": "Apache Airflow DAG Orchestration",
+     "path": "platform/airflow/"
+    },
+    {
+     "id": "duckdb-dbt",
+     "label": "DuckDB + Arrow/Parquet + dbt Core",
+     "path": "research/elt_duckdb.py"
+    },
+    {
+     "id": "spark",
+     "label": "Apache Spark Local ELT Backend",
+     "path": "research/spark_elt.py"
+    },
+    {
+     "id": "postgres",
+     "label": "PostgreSQL Relational Integrity Store",
+     "path": "research/pg_relational.py"
+    },
+    {
+     "id": "gx",
+     "label": "Great Expectations Declarative Contracts",
+     "path": "research/ge_validation.py"
+    },
+    {
+     "id": "mlflow",
+     "label": "MLflow Tracking & Scientific Record Linkage",
+     "path": "research/mlflow_link.py"
+    }
+   ]
+  },
+  {
+   "boundary": "Telemetry redacts ground truth (obs_redaction); AIOps runs on separate synthetic Corpus v2 protocol.",
+   "id": "observability-aiops",
+   "name": "Observability & Exploratory AIOps Plane",
+   "nodes": [
+    {
+     "id": "otel-alloy",
+     "label": "structlog + OpenTelemetry -> Grafana Alloy",
+     "path": "research/obs_tracing.py"
+    },
+    {
+     "id": "lgtm",
+     "label": "Loki + Tempo + Prometheus + Grafana 13.3",
+     "path": "platform/observability/"
+    },
+    {
+     "id": "aiops-nlp",
+     "label": "Classical Local Operational NLP (TF-IDF, No LLMs)",
+     "path": "research/operational_nlp.py"
+    },
+    {
+     "id": "aiops-fusion",
+     "label": "5-Configuration Multimodal Fusion & Root-Cause Ranking",
+     "path": "research/multimodal_fusion.py"
+    }
+   ]
+  }
+ ]
+}

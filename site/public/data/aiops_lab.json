@@ -1,0 +1,857 @@
+{
+ "fusion": {
+  "ablations": {
+   "all_telemetry": {
+    "delta_f1_vs_hybrid": -0.0615,
+    "delta_false_alert_burden": -1.56,
+    "delta_recall_vs_hybrid": -0.1232
+   },
+   "data_only": {
+    "delta_f1_vs_hybrid": -0.3004,
+    "delta_false_alert_burden": -48.44,
+    "delta_recall_vs_hybrid": -0.5725
+   },
+   "logs_only": {
+    "delta_f1_vs_hybrid": -0.1029,
+    "delta_false_alert_burden": -1.56,
+    "delta_recall_vs_hybrid": -0.1957
+   },
+   "metrics_traces": {
+    "delta_f1_vs_hybrid": -0.0443,
+    "delta_false_alert_burden": -56.25,
+    "delta_recall_vs_hybrid": -0.2754
+   }
+  },
+  "alert_budget_val_fpr": 0.05,
+  "configurations": {
+   "all_telemetry": {
+    "allowlist": [
+     "logs_structured",
+     "logs_text",
+     "metrics",
+     "traces"
+    ],
+    "strategies": {
+     "calibrated_score_mean": {
+      "allowlist": [
+       "logs_structured",
+       "logs_text",
+       "metrics",
+       "traces"
+      ],
+      "cost": {
+       "fit_ms": 101.076,
+       "predict_ms": 62.34
+      },
+      "domain_recall": {
+       "complex_multi_stage": 1.0,
+       "infra_ops": 1.0,
+       "silent_data_quality": 0.5278,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.9316,
+       "coverage": 1.0,
+       "detection_latency_s": 8.27,
+       "f1": 0.8231,
+       "false_alert_burden_per_100": 54.69,
+       "fpr": 0.5469,
+       "precision": 0.7756,
+       "recall": 0.8768
+      },
+      "threshold": 0.7897,
+      "val": {
+       "auprc": 0.9591,
+       "coverage": 1.0,
+       "detection_latency_s": 7.7,
+       "f1": 0.8583,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9646,
+       "recall": 0.773
+      }
+     },
+     "logistic_stacking": {
+      "allowlist": [
+       "logs_structured",
+       "logs_text",
+       "metrics",
+       "traces"
+      ],
+      "cost": {
+       "fit_ms": 103.388,
+       "predict_ms": 63.879
+      },
+      "domain_recall": {
+       "complex_multi_stage": 1.0,
+       "infra_ops": 0.9762,
+       "silent_data_quality": 0.5278,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.9377,
+       "coverage": 1.0,
+       "detection_latency_s": 8.29,
+       "f1": 0.8191,
+       "false_alert_burden_per_100": 54.69,
+       "fpr": 0.5469,
+       "precision": 0.7742,
+       "recall": 0.8696
+      },
+      "threshold": 0.5981,
+      "val": {
+       "auprc": 0.9604,
+       "coverage": 1.0,
+       "detection_latency_s": 7.7,
+       "f1": 0.8583,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9646,
+       "recall": 0.773
+      }
+     },
+     "rule_or": {
+      "allowlist": [
+       "logs_structured",
+       "logs_text",
+       "metrics",
+       "traces"
+      ],
+      "cost": {
+       "fit_ms": 102.652,
+       "predict_ms": 62.482
+      },
+      "domain_recall": {
+       "complex_multi_stage": 1.0,
+       "infra_ops": 1.0,
+       "silent_data_quality": 0.5278,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.9258,
+       "coverage": 1.0,
+       "detection_latency_s": 8.27,
+       "f1": 0.8231,
+       "false_alert_burden_per_100": 54.69,
+       "fpr": 0.5469,
+       "precision": 0.7756,
+       "recall": 0.8768
+      },
+      "threshold": 1.5793,
+      "val": {
+       "auprc": 0.9591,
+       "coverage": 1.0,
+       "detection_latency_s": 7.7,
+       "f1": 0.8583,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9646,
+       "recall": 0.773
+      }
+     }
+    }
+   },
+   "data_only": {
+    "allowlist": [
+     "data_quality"
+    ],
+    "strategies": {
+     "calibrated_score_mean": {
+      "allowlist": [
+       "data_quality"
+      ],
+      "cost": {
+       "fit_ms": 0.21,
+       "predict_ms": 0.18
+      },
+      "domain_recall": {
+       "complex_multi_stage": 0.1458,
+       "infra_ops": 0.0952,
+       "silent_data_quality": 1.0,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.8476,
+       "coverage": 1.0,
+       "detection_latency_s": 11.21,
+       "f1": 0.5842,
+       "false_alert_burden_per_100": 7.81,
+       "fpr": 0.0781,
+       "precision": 0.9219,
+       "recall": 0.4275
+      },
+      "threshold": 1.6588,
+      "val": {
+       "auprc": 0.8672,
+       "coverage": 1.0,
+       "detection_latency_s": 11.5,
+       "f1": 0.6256,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9429,
+       "recall": 0.4681
+      }
+     },
+     "logistic_stacking": {
+      "allowlist": [
+       "data_quality"
+      ],
+      "cost": {
+       "fit_ms": 1.196,
+       "predict_ms": 0.291
+      },
+      "domain_recall": {
+       "complex_multi_stage": 0.1458,
+       "infra_ops": 0.0952,
+       "silent_data_quality": 1.0,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.8491,
+       "coverage": 1.0,
+       "detection_latency_s": 11.21,
+       "f1": 0.5842,
+       "false_alert_burden_per_100": 7.81,
+       "fpr": 0.0781,
+       "precision": 0.9219,
+       "recall": 0.4275
+      },
+      "threshold": 0.5982,
+      "val": {
+       "auprc": 0.8706,
+       "coverage": 1.0,
+       "detection_latency_s": 11.5,
+       "f1": 0.6256,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9429,
+       "recall": 0.4681
+      }
+     },
+     "rule_or": {
+      "allowlist": [
+       "data_quality"
+      ],
+      "cost": {
+       "fit_ms": 0.291,
+       "predict_ms": 0.228
+      },
+      "domain_recall": {
+       "complex_multi_stage": 0.1458,
+       "infra_ops": 0.0952,
+       "silent_data_quality": 1.0,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.8491,
+       "coverage": 1.0,
+       "detection_latency_s": 11.21,
+       "f1": 0.5842,
+       "false_alert_burden_per_100": 7.81,
+       "fpr": 0.0781,
+       "precision": 0.9219,
+       "recall": 0.4275
+      },
+      "threshold": 1.6588,
+      "val": {
+       "auprc": 0.8706,
+       "coverage": 1.0,
+       "detection_latency_s": 11.5,
+       "f1": 0.6256,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9429,
+       "recall": 0.4681
+      }
+     }
+    }
+   },
+   "hybrid": {
+    "allowlist": [
+     "data_quality",
+     "logs_structured",
+     "logs_text",
+     "metrics",
+     "traces"
+    ],
+    "strategies": {
+     "calibrated_score_mean": {
+      "allowlist": [
+       "data_quality",
+       "logs_structured",
+       "logs_text",
+       "metrics",
+       "traces"
+      ],
+      "cost": {
+       "fit_ms": 103.002,
+       "predict_ms": 64.306
+      },
+      "domain_recall": {
+       "complex_multi_stage": 1.0,
+       "infra_ops": 1.0,
+       "silent_data_quality": 1.0,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.9918,
+       "coverage": 1.0,
+       "detection_latency_s": 8.87,
+       "f1": 0.8846,
+       "false_alert_burden_per_100": 56.25,
+       "fpr": 0.5625,
+       "precision": 0.7931,
+       "recall": 1.0
+      },
+      "threshold": 0.6902,
+      "val": {
+       "auprc": 0.9999,
+       "coverage": 1.0,
+       "detection_latency_s": 9.41,
+       "f1": 0.986,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9724,
+       "recall": 1.0
+      }
+     },
+     "logistic_stacking": {
+      "allowlist": [
+       "data_quality",
+       "logs_structured",
+       "logs_text",
+       "metrics",
+       "traces"
+      ],
+      "cost": {
+       "fit_ms": 102.207,
+       "predict_ms": 62.199
+      },
+      "domain_recall": {
+       "complex_multi_stage": 1.0,
+       "infra_ops": 1.0,
+       "silent_data_quality": 1.0,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 1.0,
+       "coverage": 1.0,
+       "detection_latency_s": 8.87,
+       "f1": 0.8875,
+       "false_alert_burden_per_100": 54.69,
+       "fpr": 0.5469,
+       "precision": 0.7977,
+       "recall": 1.0
+      },
+      "threshold": 0.0139,
+      "val": {
+       "auprc": 1.0,
+       "coverage": 1.0,
+       "detection_latency_s": 9.41,
+       "f1": 0.986,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9724,
+       "recall": 1.0
+      }
+     },
+     "rule_or": {
+      "allowlist": [
+       "data_quality",
+       "logs_structured",
+       "logs_text",
+       "metrics",
+       "traces"
+      ],
+      "cost": {
+       "fit_ms": 103.222,
+       "predict_ms": 64.355
+      },
+      "domain_recall": {
+       "complex_multi_stage": 1.0,
+       "infra_ops": 1.0,
+       "silent_data_quality": 1.0,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.9864,
+       "coverage": 1.0,
+       "detection_latency_s": 8.87,
+       "f1": 0.8932,
+       "false_alert_burden_per_100": 51.56,
+       "fpr": 0.5156,
+       "precision": 0.807,
+       "recall": 1.0
+      },
+      "threshold": 1.6588,
+      "val": {
+       "auprc": 1.0,
+       "coverage": 1.0,
+       "detection_latency_s": 9.41,
+       "f1": 0.986,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9724,
+       "recall": 1.0
+      }
+     }
+    }
+   },
+   "logs_only": {
+    "allowlist": [
+     "logs_structured",
+     "logs_text"
+    ],
+    "strategies": {
+     "calibrated_score_mean": {
+      "allowlist": [
+       "logs_structured",
+       "logs_text"
+      ],
+      "cost": {
+       "fit_ms": 102.979,
+       "predict_ms": 63.52
+      },
+      "domain_recall": {
+       "complex_multi_stage": 0.8958,
+       "infra_ops": 0.9048,
+       "silent_data_quality": 0.5278,
+       "transform_relational": 0.9167
+      },
+      "test": {
+       "auprc": 0.9139,
+       "coverage": 0.9109,
+       "detection_latency_s": 8.36,
+       "f1": 0.7817,
+       "false_alert_burden_per_100": 54.69,
+       "fpr": 0.5469,
+       "precision": 0.7603,
+       "recall": 0.8043
+      },
+      "threshold": 1.5793,
+      "val": {
+       "auprc": 0.9351,
+       "coverage": 0.8927,
+       "detection_latency_s": 7.25,
+       "f1": 0.8115,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9612,
+       "recall": 0.7021
+      }
+     },
+     "logistic_stacking": {
+      "allowlist": [
+       "logs_structured",
+       "logs_text"
+      ],
+      "cost": {
+       "fit_ms": 103.587,
+       "predict_ms": 63.703
+      },
+      "domain_recall": {
+       "complex_multi_stage": 0.8958,
+       "infra_ops": 0.9048,
+       "silent_data_quality": 0.5278,
+       "transform_relational": 0.9167
+      },
+      "test": {
+       "auprc": 0.9156,
+       "coverage": 0.9109,
+       "detection_latency_s": 8.36,
+       "f1": 0.7817,
+       "false_alert_burden_per_100": 54.69,
+       "fpr": 0.5469,
+       "precision": 0.7603,
+       "recall": 0.8043
+      },
+      "threshold": 0.5436,
+      "val": {
+       "auprc": 0.9361,
+       "coverage": 0.8927,
+       "detection_latency_s": 7.25,
+       "f1": 0.8115,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9612,
+       "recall": 0.7021
+      }
+     },
+     "rule_or": {
+      "allowlist": [
+       "logs_structured",
+       "logs_text"
+      ],
+      "cost": {
+       "fit_ms": 102.555,
+       "predict_ms": 64.724
+      },
+      "domain_recall": {
+       "complex_multi_stage": 0.8958,
+       "infra_ops": 0.9048,
+       "silent_data_quality": 0.5278,
+       "transform_relational": 0.9167
+      },
+      "test": {
+       "auprc": 0.9156,
+       "coverage": 0.9109,
+       "detection_latency_s": 8.36,
+       "f1": 0.7817,
+       "false_alert_burden_per_100": 54.69,
+       "fpr": 0.5469,
+       "precision": 0.7603,
+       "recall": 0.8043
+      },
+      "threshold": 1.5793,
+      "val": {
+       "auprc": 0.9361,
+       "coverage": 0.8927,
+       "detection_latency_s": 7.25,
+       "f1": 0.8115,
+       "false_alert_burden_per_100": 6.25,
+       "fpr": 0.0625,
+       "precision": 0.9612,
+       "recall": 0.7021
+      }
+     }
+    }
+   },
+   "metrics_traces": {
+    "allowlist": [
+     "metrics",
+     "traces"
+    ],
+    "strategies": {
+     "calibrated_score_mean": {
+      "allowlist": [
+       "metrics",
+       "traces"
+      ],
+      "cost": {
+       "fit_ms": 0.211,
+       "predict_ms": 0.172
+      },
+      "domain_recall": {
+       "complex_multi_stage": 1.0,
+       "infra_ops": 0.9524,
+       "silent_data_quality": 0.0,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.9128,
+       "coverage": 1.0,
+       "detection_latency_s": 7.95,
+       "f1": 0.8403,
+       "false_alert_burden_per_100": 0.0,
+       "fpr": 0.0,
+       "precision": 1.0,
+       "recall": 0.7246
+      },
+      "threshold": 0.0,
+      "val": {
+       "auprc": 0.9026,
+       "coverage": 1.0,
+       "detection_latency_s": 7.25,
+       "f1": 0.8151,
+       "false_alert_burden_per_100": 0.0,
+       "fpr": 0.0,
+       "precision": 1.0,
+       "recall": 0.6879
+      }
+     },
+     "logistic_stacking": {
+      "allowlist": [
+       "metrics",
+       "traces"
+      ],
+      "cost": {
+       "fit_ms": 0.875,
+       "predict_ms": 0.261
+      },
+      "domain_recall": {
+       "complex_multi_stage": 1.0,
+       "infra_ops": 0.9524,
+       "silent_data_quality": 0.0,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.9128,
+       "coverage": 1.0,
+       "detection_latency_s": 7.95,
+       "f1": 0.8403,
+       "false_alert_burden_per_100": 0.0,
+       "fpr": 0.0,
+       "precision": 1.0,
+       "recall": 0.7246
+      },
+      "threshold": 0.3843,
+      "val": {
+       "auprc": 0.9026,
+       "coverage": 1.0,
+       "detection_latency_s": 7.25,
+       "f1": 0.8151,
+       "false_alert_burden_per_100": 0.0,
+       "fpr": 0.0,
+       "precision": 1.0,
+       "recall": 0.6879
+      }
+     },
+     "rule_or": {
+      "allowlist": [
+       "metrics",
+       "traces"
+      ],
+      "cost": {
+       "fit_ms": 0.268,
+       "predict_ms": 0.215
+      },
+      "domain_recall": {
+       "complex_multi_stage": 1.0,
+       "infra_ops": 0.9524,
+       "silent_data_quality": 0.0,
+       "transform_relational": 1.0
+      },
+      "test": {
+       "auprc": 0.9128,
+       "coverage": 1.0,
+       "detection_latency_s": 7.95,
+       "f1": 0.8403,
+       "false_alert_burden_per_100": 0.0,
+       "fpr": 0.0,
+       "precision": 1.0,
+       "recall": 0.7246
+      },
+      "threshold": 0.0,
+      "val": {
+       "auprc": 0.9026,
+       "coverage": 1.0,
+       "detection_latency_s": 7.25,
+       "f1": 0.8151,
+       "false_alert_burden_per_100": 0.0,
+       "fpr": 0.0,
+       "precision": 1.0,
+       "recall": 0.6879
+      }
+     }
+    }
+   }
+  },
+  "corpus_version": "2.0.0",
+  "leakage_findings": [],
+  "missing_modality_sensitivity": {
+   "complete_modalities_test_count": 172,
+   "complete_recall": 1.0,
+   "missing_modality_test_count": 30,
+   "missing_recall": 1.0
+  },
+  "status": "exploratory_synthetic",
+  "v2_reassessment": {
+   "corpus_version": "2.0.0",
+   "deterministic_replay_ok": true,
+   "episodes_total": 960,
+   "pre_onset_prediction": {
+    "normal_benign_fpr": 0.0938,
+    "progressive_degradation_recall": 0.3333,
+    "separated_from_post_onset_detection": true,
+    "sudden_fault_recall": 0.1364,
+    "test_auprc": 0.7249,
+    "test_f1_at_10pct_val_fpr": 0.2439
+   },
+   "root_cause_abstention": {
+    "abstained": 31,
+    "ambiguous_or_unknown_abstention_rate": 0.2667,
+    "coverage": 0.7754,
+    "diagnosed": 107,
+    "test_incidents": 138,
+    "top1_precision_over_diagnosed": 0.9346
+   },
+   "slow_run_detection": {
+    "delay_recall": 1.0,
+    "duration_threshold_s": 21.52,
+    "non_incident_fpr": 0.0
+   },
+   "status": "exploratory_synthetic"
+  }
+ },
+ "nlp": {
+  "classification": {
+   "models": {
+    "keyword_rule_baseline": {
+     "cost": {
+      "fit_ms": 0.0,
+      "predict_ms": 1.369
+     },
+     "test": {
+      "accuracy": 0.5891,
+      "macro_f1": 0.4908,
+      "weighted_f1": 0.4972
+     },
+     "val": {
+      "accuracy": 0.4878,
+      "macro_f1": 0.4206,
+      "weighted_f1": 0.4501
+     }
+    },
+    "majority_baseline": {
+     "cost": {
+      "fit_ms": 0.0,
+      "predict_ms": 0.001
+     },
+     "test": {
+      "accuracy": 0.2178,
+      "macro_f1": 0.0163,
+      "weighted_f1": 0.0779
+     },
+     "val": {
+      "accuracy": 0.2146,
+      "macro_f1": 0.0161,
+      "weighted_f1": 0.0759
+     }
+    },
+    "template_frequency_baseline": {
+     "cost": {
+      "fit_ms": 8.81,
+      "predict_ms": 2.876,
+      "templates": 33
+     },
+     "test": {
+      "accuracy": 0.4505,
+      "macro_f1": 0.4346,
+      "weighted_f1": 0.4134
+     },
+     "val": {
+      "accuracy": 0.7366,
+      "macro_f1": 0.6755,
+      "weighted_f1": 0.6794
+     }
+    },
+    "tfidf_char_logreg": {
+     "cost": {
+      "fit_ms": 142.898,
+      "predict_ms": 18.875,
+      "vocab_size": 3000
+     },
+     "test": {
+      "accuracy": 0.4208,
+      "macro_f1": 0.4235,
+      "weighted_f1": 0.3933
+     },
+     "val": {
+      "accuracy": 0.7366,
+      "macro_f1": 0.6619,
+      "weighted_f1": 0.6749
+     }
+    },
+    "tfidf_word_linsvc": {
+     "cost": {
+      "fit_ms": 27.607,
+      "predict_ms": 3.136,
+      "vocab_size": 1350
+     },
+     "test": {
+      "accuracy": 0.4208,
+      "macro_f1": 0.4207,
+      "weighted_f1": 0.3928
+     },
+     "val": {
+      "accuracy": 0.7366,
+      "macro_f1": 0.6619,
+      "weighted_f1": 0.6749
+     }
+    },
+    "tfidf_word_logreg": {
+     "cost": {
+      "fit_ms": 44.727,
+      "predict_ms": 3.325,
+      "vocab_size": 1350
+     },
+     "test": {
+      "accuracy": 0.5099,
+      "macro_f1": 0.4938,
+      "weighted_f1": 0.4561
+     },
+     "val": {
+      "accuracy": 0.7366,
+      "macro_f1": 0.6755,
+      "weighted_f1": 0.6794
+     }
+    }
+   },
+   "note": "Silent data-quality faults emit nominal INFO logs; text classifiers cannot separate them without data-quality signals.",
+   "template_generalization": {
+    "seen_templates": {
+     "count": 89,
+     "tfidf_char_logreg": {
+      "accuracy": 0.7753,
+      "macro_f1": 0.6946,
+      "weighted_f1": 0.7171
+     },
+     "tfidf_word_logreg": {
+      "accuracy": 0.7753,
+      "macro_f1": 0.6946,
+      "weighted_f1": 0.7171
+     }
+    },
+    "unseen_templates": {
+     "count": 113,
+     "tfidf_char_logreg": {
+      "accuracy": 0.1416,
+      "macro_f1": 0.1625,
+      "weighted_f1": 0.1006
+     },
+     "tfidf_word_logreg": {
+      "accuracy": 0.3009,
+      "macro_f1": 0.1989,
+      "weighted_f1": 0.1794
+     }
+    }
+   }
+  },
+  "clustering": {
+   "clusters_are_not_verified_labels": true,
+   "methods": {
+    "agglomerative": {
+     "ari": 0.3306,
+     "completeness": 0.704,
+     "homogeneity": 0.6638,
+     "nmi": 0.6833,
+     "silhouette": 0.4589
+    },
+    "minibatch_kmeans": {
+     "ari": 0.3212,
+     "completeness": 0.7098,
+     "homogeneity": 0.6542,
+     "nmi": 0.6809,
+     "silhouette": 0.4505
+    }
+   },
+   "n_clusters": 19
+  },
+  "corpus_version": "2.0.0",
+  "episodes": {
+   "test": 202,
+   "train": 553,
+   "val": 205
+  },
+  "retrieval": {
+   "by_domain": {
+    "mrr": 0.7719,
+    "p_at_1": 0.7544,
+    "p_at_3": 0.769,
+    "r_at_5": 0.7596
+   },
+   "library_size": 361,
+   "overall": {
+    "mrr": 0.5251,
+    "p_at_1": 0.4825,
+    "p_at_3": 0.4971,
+    "r_at_5": 0.4947
+   },
+   "query_excluded": true,
+   "query_size": 114
+  },
+  "split_audit_findings": [],
+  "status": "exploratory_synthetic",
+  "uses_llm_or_external_api": false
+ }
+}

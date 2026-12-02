@@ -1,0 +1,226 @@
+{
+ "backend_benchmark": [
+  {
+   "backend": "duckdb",
+   "failed": 0,
+   "median_peak_rss_bytes": 148488192,
+   "median_wall_s": 0.2816,
+   "rows": 1000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "duckdb",
+   "failed": 0,
+   "median_peak_rss_bytes": 160923648,
+   "median_wall_s": 0.306,
+   "rows": 10000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "duckdb",
+   "failed": 0,
+   "median_peak_rss_bytes": 224657408,
+   "median_wall_s": 0.5691,
+   "rows": 100000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "spark",
+   "failed": 0,
+   "median_peak_rss_bytes": null,
+   "median_wall_s": 4.9484,
+   "rows": 1000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "spark",
+   "failed": 0,
+   "median_peak_rss_bytes": null,
+   "median_wall_s": 4.9486,
+   "rows": 10000,
+   "runs": 3,
+   "telemetry": "off"
+  },
+  {
+   "backend": "spark",
+   "failed": 0,
+   "median_peak_rss_bytes": null,
+   "median_wall_s": 4.974,
+   "rows": 100000,
+   "runs": 3,
+   "telemetry": "off"
+  }
+ ],
+ "stack": [
+  {
+   "adr": "ADR-0001",
+   "layer": "Scientific Core",
+   "name": "Python 3.11 & Conda Lock",
+   "role": "Pinned scientific runtime preserving exact SHA-256 fingerprint across replays."
+  },
+  {
+   "adr": "ADR-0001",
+   "layer": "Scientific Core",
+   "name": "PyOD & PyTorch",
+   "role": "8 classical ML and 6 neural detectors scored under matched evaluation budgets."
+  },
+  {
+   "adr": "ADR-0002",
+   "layer": "Orchestration",
+   "name": "Apache Airflow",
+   "role": "Schedules ELT DAGs, bounded retries, failure drills, and correlation IDs."
+  },
+  {
+   "adr": "ADR-0003",
+   "layer": "ELT Compute",
+   "name": "Apache Spark (Local)",
+   "role": "Distributed-semantics mart backend verified for cross-engine equivalence."
+  },
+  {
+   "adr": "ADR-0004",
+   "layer": "ELT Compute",
+   "name": "DuckDB & Arrow/Parquet",
+   "role": "Embedded columnar ELT engine for zero-overhead local staging and mart builds."
+  },
+  {
+   "adr": "ADR-0005",
+   "layer": "Data Modeling",
+   "name": "dbt Core (dbt-duckdb)",
+   "role": "Declarative SQL staging, intermediate, and mart DAG with schema tests."
+  },
+  {
+   "adr": "ADR-0006",
+   "layer": "Relational Store",
+   "name": "PostgreSQL",
+   "role": "Enforces primary/foreign-key constraints for referential-integrity drills."
+  },
+  {
+   "adr": "ADR-0007",
+   "layer": "Data Quality",
+   "name": "Great Expectations",
+   "role": "Declarative contract validation compared fairly against learned detectors."
+  },
+  {
+   "adr": "ADR-0008",
+   "layer": "MLOps Tracking",
+   "name": "MLflow",
+   "role": "Links pipeline runs, DAG runs, trace IDs, and artifact digests offline."
+  },
+  {
+   "adr": "ADR-0009",
+   "layer": "Instrumentation",
+   "name": "OpenTelemetry & structlog",
+   "role": "Structured JSON events, parent-child traces, and metrics with redaction."
+  },
+  {
+   "adr": "ADR-0010",
+   "layer": "Telemetry Collector",
+   "name": "Grafana Alloy",
+   "role": "Single OTLP/log collection pipeline decoupling producers from LGTM backends."
+  },
+  {
+   "adr": "ADR-0011",
+   "layer": "Observability",
+   "name": "Grafana Loki",
+   "role": "Centralized structured log aggregation correlated by run_id and trace_id."
+  },
+  {
+   "adr": "ADR-0012",
+   "layer": "Observability",
+   "name": "Grafana Tempo",
+   "role": "Distributed trace backend linking pipeline stages, Spark jobs, and drills."
+  },
+  {
+   "adr": "ADR-0013",
+   "layer": "Observability",
+   "name": "Prometheus",
+   "role": "Scrapes reliability, data freshness, schema drift, and resource metrics."
+  },
+  {
+   "adr": "ADR-0014",
+   "layer": "Observability",
+   "name": "Grafana 13.3.2",
+   "role": "Provisioned dashboards and webhook alerts with runbook deep links."
+  },
+  {
+   "adr": "ADR-0016",
+   "layer": "AIOps",
+   "name": "Drain3 & scikit-learn TF-IDF",
+   "role": "Deterministic local log template mining and classical NLP (no LLMs)."
+  },
+  {
+   "adr": "ADR-0001",
+   "layer": "Verification",
+   "name": "mutmut 3.8 & pytest",
+   "role": "Risk-tiered L1-L4 mutation governance (80/90/95/98%) and 100% branch gates."
+  },
+  {
+   "adr": "ADR-0015",
+   "layer": "Interactive Explorer",
+   "name": "React 19 + TypeScript + Vite",
+   "role": "Static publicly hosted thesis explorer synchronized with committed JSON."
+  }
+ ],
+ "telemetry_overhead": {
+  "1000": {
+   "off": {
+    "max_wall_s": 5.0439,
+    "median_cpu_s": 3.9318135,
+    "median_peak_memory_bytes": 286826496.0,
+    "median_rows_per_s": 202.82662985977083,
+    "median_wall_s": 4.930350000000001,
+    "median_written_bytes": 3772304.5,
+    "min_wall_s": 4.8815,
+    "runs": 10
+   },
+   "on": {
+    "max_wall_s": 5.465,
+    "median_cpu_s": 4.515727,
+    "median_peak_memory_bytes": 332673024.0,
+    "median_rows_per_s": 187.40807795248827,
+    "median_wall_s": 5.33595,
+    "median_written_bytes": 3772308.5,
+    "min_wall_s": 5.2386,
+    "runs": 10
+   },
+   "overhead_cpu_s": 0.5839,
+   "overhead_cpu_s_percent": 14.85,
+   "overhead_peak_memory_bytes": 45846528.0,
+   "overhead_peak_memory_bytes_percent": 15.98,
+   "overhead_wall_s": 0.4056,
+   "overhead_wall_s_percent": 8.23
+  },
+  "20000": {
+   "off": {
+    "max_wall_s": 5.1523,
+    "median_cpu_s": 4.00497,
+    "median_peak_memory_bytes": 350459904.0,
+    "median_rows_per_s": 3964.57650051963,
+    "median_wall_s": 5.04475,
+    "median_written_bytes": 4581836.0,
+    "min_wall_s": 4.9472,
+    "runs": 10
+   },
+   "on": {
+    "max_wall_s": 13.4286,
+    "median_cpu_s": 4.583994000000001,
+    "median_peak_memory_bytes": 396937216.0,
+    "median_rows_per_s": 3720.3785618823586,
+    "median_wall_s": 5.3758,
+    "median_written_bytes": 4581844.5,
+    "min_wall_s": 5.3328,
+    "runs": 10
+   },
+   "overhead_cpu_s": 0.579,
+   "overhead_cpu_s_percent": 14.46,
+   "overhead_peak_memory_bytes": 46477312.0,
+   "overhead_peak_memory_bytes_percent": 13.26,
+   "overhead_wall_s": 0.3311,
+   "overhead_wall_s_percent": 6.56
+  }
+ }
+}
