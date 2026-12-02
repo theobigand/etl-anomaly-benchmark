@@ -25,6 +25,7 @@ import os
 import resource
 import sys
 import time
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -216,7 +217,7 @@ def _load_ts(paths: list[Path], entry: Any, fact: Any, views: Path) -> tuple[Any
     if axis is not None:
         order = bp.parse_time(frame[axis])
         frame = frame.assign(_t=order).sort_values("_t").drop(columns="_t")
-    numeric = frame.drop(columns=[axis] if axis else []).select_dtypes("number")
+    numeric = frame.select_dtypes("number").drop(columns=[axis], errors="ignore")
     if numeric.empty:
         raise of.DataQualityFailure("no numeric series")
     wide = numeric.reset_index(drop=True)
@@ -239,7 +240,8 @@ def _load_seq(paths: list[Path], entry: Any, fact: Any, views: Path) -> tuple[An
     case = max(cases, key=lambda c: frame[c].nunique())
     event = min((c for c in cases if c != case), key=lambda c: frame[c].nunique())
     if order is not None:
-        frame = frame.assign(_t=bp.parse_time(frame[order])).sort_values("_t", kind="stable")
+        frame = frame.assign(_t=bp.parse_time(frame[order]), _i=range(len(frame)))
+        frame = frame.sort_values(["_t", "_i"]).drop(columns=["_t", "_i"])
     traces = {
         str(k): [str(e) for e in grp[event]]
         for k, grp in frame.groupby(case, sort=True)
@@ -285,11 +287,9 @@ def _load_nest(paths: list[Path], entry: Any, fact: Any, views: Path) -> tuple[A
                 continue
             if isinstance(value, dict):
                 records.append(value)
-    counts: dict[str, int] = {}
-    for record in records:
-        for p in ud.paths_of(record):
-            if "." in p and "[]" not in p:
-                counts[p] = counts.get(p, 0) + 1
+    counts = Counter(
+        p for record in records for p in ud.paths_of(record) if "." in p and "[]" not in p
+    )
     if not counts:
         raise of.DataQualityFailure("no nested object path")
     path = max(sorted(counts), key=lambda p: (counts[p], p.count(".")))

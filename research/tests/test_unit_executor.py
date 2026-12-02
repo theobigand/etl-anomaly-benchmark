@@ -256,3 +256,630 @@ def test_seq_loader_builds_ordered_traces(tmp_path):
     traces, meta = ex._load_seq([path], {}, {}, tmp_path)
     assert meta["case_column"] == "case" and meta["event_column"] == "act"
     assert len(traces) == 12 and traces["c0"] == ["a", "b", "c", "a", "b", "c"]
+
+
+# ---- pinned behavior: configuration, parser, persistence, loaders ------------------------------
+
+
+def test_config_digest_is_sha256_of_sorted_json_and_covers_every_field():
+    import hashlib
+    from dataclasses import asdict
+
+    config = cfg("P-TAB", "zscore", groups=("a", "b"), category="C1")
+    expected = hashlib.sha256(json.dumps(asdict(config), sort_keys=True).encode()).hexdigest()
+    assert config.digest() == expected
+    for field, value in [
+        ("seed", 5),
+        ("faults", 3),
+        ("budget", 0.2),
+        ("variant", "x"),
+        ("category", "C2"),
+        ("groups", ("a",)),
+        ("purpose", "pilot"),
+        ("study", "t"),
+        ("mode", "real"),
+        ("detector", "iqr"),
+        ("protocol", "P-TS"),
+    ]:
+        from dataclasses import replace
+
+        assert replace(config, **{field: value}).digest() != config.digest(), field
+
+
+def test_config_defaults_are_pinned():
+    config = cfg("P-TAB")
+    assert (config.mode, config.purpose, config.study, config.seed, config.faults) == (
+        "synthetic",
+        "descriptive",
+        "synthetic-validation",
+        0,
+        2,
+    )
+    assert (config.budget, config.variant, config.groups, config.category) == (
+        0.15,
+        "default",
+        (),
+        "",
+    )
+    assert (
+        ex.MAX_REAL_ROWS == 200_000 and Path("experiments/results/engine_runs") == ex.DEFAULT_OUTPUT
+    )
+    assert ex.PURPOSES == (
+        "pilot",
+        "confirmatory",
+        "exploratory",
+        "descriptive",
+        "sensitivity",
+        "batch",
+    )
+    assert ex.MODES == ("synthetic", "real")
+
+
+@pytest.mark.parametrize(
+    ("config", "message"),
+    [
+        (cfg("P-NOPE"), "^unsupported protocol 'P-NOPE'$"),
+        (cfg("P-TAB", mode="x"), r"^mode must be one of \('synthetic', 'real'\)$"),
+        (cfg("P-TAB", purpose="x"), "^purpose must be one of"),
+        (cfg("P-TAB", faults=0), "^faults must be at least 1$"),
+        (cfg("P-TAB", budget=1.5), r"^budget must lie in \(0, 1\]$"),
+        (cfg("P-TS", "rule_baseline"), "^no rule baseline for P-TS$"),
+        (cfg("P-TAB", "nope"), "^unknown detector 'nope'$"),
+        (cfg("P-TAB", mode="real"), "^a real run names the groups it evaluates$"),
+    ],
+)
+def test_validate_config_messages_are_exact(config, message):
+    with pytest.raises(Exception, match=message):
+        ex.validate_config(config)
+
+
+def test_validate_config_accepts_budget_one_and_every_registered_detector():
+    ex.validate_config(cfg("P-TAB", budget=1.0))
+    for name in ex.DETECTORS:
+        ex.validate_config(cfg("P-TAB", name))
+        assert callable(ex.make_detector(name))
+    assert {"P-TAB", "P-SEQ", "P-REL", "P-NEST"} == ex.RULE_PROTOCOLS
+    assert ex.RULE_BASELINE == "rule_baseline"
+
+
+def test_authorization_messages_are_exact(tmp_path):
+    config = cfg("P-TAB", mode="real", groups=("g1",), study="s", purpose="pilot")
+    for override, message in [
+        ({"study": "o"}, "^authorization study does not match this run$"),
+        ({"purpose": "exploratory"}, "^authorization purpose does not match this run$"),
+        ({"config_sha256": "x"}, "^authorization config_sha256 does not match this run$"),
+        ({"detectors": []}, "^detector 'rule_baseline' is not covered by the authorization$"),
+    ]:
+        with pytest.raises(PermissionError, match=message):
+            _check(_auth(tmp_path, config, **override), config)
+    with pytest.raises(PermissionError, match="scientific freeze"):
+        ex.validate_authorization(_auth(tmp_path, config), config)
+    with pytest.raises(PermissionError, match="explicit --authorization"):
+        ex.validate_authorization(
+            None, config, freeze_active=False, approved_units=frozenset({"row"})
+        )
+
+
+def test_peak_memory_converts_by_platform(monkeypatch):
+    class Usage:
+        ru_maxrss = 3 * 1048576
+
+    monkeypatch.setattr(ex.resource, "getrusage", lambda who: Usage)
+    monkeypatch.setattr(ex.sys, "platform", "darwin")
+    assert ex._peak_memory_mb() == 3.0
+    monkeypatch.setattr(ex.sys, "platform", "linux")
+    assert ex._peak_memory_mb() == 3072.0
+    assert ex.resource.RUSAGE_SELF == 0
+
+
+def test_dump_is_sorted_indented_json_with_trailing_newline_and_str_fallback():
+    text = ex._dump({"b": Path("x"), "a": 1})
+    assert text == '{\n "a": 1,\n "b": "x"\n}\n'
+
+
+def test_atomic_write_creates_parents_and_leaves_no_temp(tmp_path):
+    target = tmp_path / "a" / "b" / "f.txt"
+    ex._atomic_write(target, "hello")
+    assert target.read_text() == "hello" and [p.name for p in target.parent.iterdir()] == ["f.txt"]
+
+
+def test_run_directory_and_artifact_contents_are_pinned(tmp_path):
+    config = cfg("P-TAB", "zscore", seed=4, category="C1", groups=("g",))
+    result = ex.execute(config, output=tmp_path)
+    run_dir = tmp_path / config.digest()[:16]
+    assert [p.name for p in tmp_path.iterdir()] == [config.digest()[:16]]
+    assert json.loads((run_dir / "config.json").read_text()) == {
+        "budget": 0.15,
+        "category": "C1",
+        "detector": "zscore",
+        "faults": 2,
+        "groups": ["g"],
+        "mode": "synthetic",
+        "protocol": "P-TAB",
+        "purpose": "descriptive",
+        "seed": 4,
+        "study": "synthetic-validation",
+        "variant": "default",
+    }
+    assert json.loads((run_dir / "ledger_event.json").read_text()) == {
+        "category": "C1",
+        "config_sha256": config.digest(),
+        "groups": ["g"],
+        "protocol": "P-TAB",
+        "purpose": "descriptive",
+        "scientific": False,
+    }
+    assert result["source"] == {"kind": "synthetic", "variant": "default"}
+    assert result["config_sha256"] == config.digest() and result["config"]["seed"] == 4
+    assert result["unit"] == "row" and result["protocol"] == "P-TAB"
+    assert set(result) == {
+        "protocol", "unit", "partitions", "units_scored", "positives", "k", "recall_at_k",
+        "max_recall", "checks", "status", "scientific", "evidence_class", "config",
+        "config_sha256", "source", "runtime",
+    }  # fmt: skip
+    assert json.loads((run_dir / "result.json").read_text()) == json.loads(json.dumps(result))
+    scores = (run_dir / "scores.csv").read_text().splitlines()
+    assert scores[0] == "unit,score" and len(scores) == result["units_scored"] + 1
+    truth = json.loads((run_dir / "ground_truth.json").read_text())
+    assert set(truth) == {"alerts", "truth"} and len(truth["alerts"]) == result["k"]
+    assert not (run_dir / "failure.json").exists()
+
+
+def test_failure_artifact_contents_and_real_mode_requires_directories(tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise of.DetectorFailure("detector exploded")
+
+    monkeypatch.setattr(pe, "evaluate_data", boom)
+    with pytest.raises(of.DetectorFailure):
+        ex.execute(cfg("P-TAB"), output=tmp_path)
+    failure = json.loads((next(tmp_path.iterdir()) / "failure.json").read_text())
+    assert failure == {"status": "failed", "error": "DetectorFailure: detector exploded"}
+
+
+def test_real_run_without_directories_is_refused(tmp_path):
+    config = cfg("P-TAB", mode="real", groups=("g1",), study="s", purpose="pilot")
+    with pytest.raises(ValueError, match="^a real run needs the evidence and views directories$"):
+        ex.execute(
+            config,
+            output=tmp_path,
+            authorization=_auth(tmp_path, config),
+            freeze_active=False,
+            approved_units=frozenset({"row"}),
+        )
+
+
+def test_real_run_records_loader_metadata_path_and_authorization_digest(tmp_path, monkeypatch):
+    import hashlib
+
+    import pandas as pd
+
+    records = [{"id": i, "a": {"b": i}} for i in range(100)]
+    config = cfg("P-NEST", mode="real", groups=("g1",), study="s", purpose="descriptive")
+    monkeypatch.setattr(ex, "load_real", lambda *a, **k: (records, {"path": "a.b", "records": 100}))
+    auth = _auth(tmp_path, config)
+    result = ex.execute(
+        config,
+        output=tmp_path / "o",
+        authorization=auth,
+        evidence=tmp_path,
+        views=tmp_path,
+        freeze_active=False,
+        approved_units=frozenset({"nested_path"}),
+    )
+    assert result["source"] == {"kind": "registered_view", "path": "a.b", "records": 100}
+    record = json.loads(auth.read_text())
+    digest = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+    assert result["authorization_sha256"] == digest
+    assert result["scientific"] is True and result["evidence_class"] == "descriptive"
+    assert pd is not None
+
+
+def test_evaluate_forwards_every_parameter(monkeypatch):
+    seen = {}
+
+    def fake(protocol, raw, make, **kw):
+        seen.update(protocol=protocol, raw=raw, make=make, **kw)
+        return {}
+
+    monkeypatch.setattr(pe, "evaluate_data", fake)
+    config = cfg("P-TAB", "iforest", seed=7, faults=3, budget=0.3)
+    ex._evaluate(config, "RAW", "p.q")
+    assert seen["make"] is ex.make_detector("iforest")
+    assert (seen["protocol"], seen["raw"], seen["seed"], seen["faults"], seen["budget"]) == (
+        "P-TAB", "RAW", 7, 3, 0.3,
+    )  # fmt: skip
+    assert seen["use_rule_baseline"] is False and seen["path"] == "p.q"
+    ex._evaluate(cfg("P-TAB"), "RAW", "p.q")
+    assert seen["make"] is None and seen["use_rule_baseline"] is True
+
+
+def test_build_parser_defaults_choices_and_required():
+    parser = ex.build_parser()
+    assert parser.description == ex.__doc__.splitlines()[0]
+    args = parser.parse_args(["--protocol", "P-TAB"])
+    assert vars(args) == {
+        "protocol": "P-TAB", "detector": "rule_baseline", "mode": "synthetic",
+        "purpose": "descriptive", "study": "synthetic-validation", "seed": 0, "faults": 2,
+        "budget": 0.15, "variant": "default", "groups": [], "category": "",
+        "output": ex.DEFAULT_OUTPUT, "authorization": None, "evidence": None, "views": None,
+    }  # fmt: skip
+    with pytest.raises(SystemExit):
+        parser.parse_args([])
+    with pytest.raises(SystemExit):
+        parser.parse_args(["--protocol", "P-XX"])
+    with pytest.raises(SystemExit):
+        parser.parse_args(["--protocol", "P-TAB", "--mode", "x"])
+    with pytest.raises(SystemExit):
+        parser.parse_args(["--protocol", "P-TAB", "--purpose", "x"])
+    full = parser.parse_args(
+        ["--protocol", "P-TS", "--detector", "iqr", "--mode", "real", "--purpose", "pilot",
+         "--study", "s", "--seed", "3", "--faults", "4", "--budget", "0.5", "--variant", "v",
+         "--groups", "a", "b", "--category", "C3", "--output", "o", "--authorization", "a.json",
+         "--evidence", "e", "--views", "w"]
+    )  # fmt: skip
+    assert (full.seed, full.faults, full.budget, full.groups) == (3, 4, 0.5, ["a", "b"])
+    assert (full.output, full.authorization, full.evidence, full.views) == (
+        Path("o"), Path("a.json"), Path("e"), Path("w"),
+    )  # fmt: skip
+
+
+def test_main_builds_the_config_and_forwards_paths(monkeypatch, capsys):
+    seen = {}
+
+    def fake(config, **kw):
+        seen["config"], seen["kw"] = config, kw
+        return {"status": "completed", "config": {}, "k": 1}
+
+    monkeypatch.setattr(ex, "execute", fake)
+    code = ex.main(
+        ["--protocol", "P-TS", "--detector", "iqr", "--mode", "real", "--purpose", "pilot",
+         "--study", "s", "--seed", "3", "--faults", "4", "--budget", "0.5", "--variant", "v",
+         "--groups", "a", "b", "--category", "C3", "--output", "o", "--authorization", "a.json",
+         "--evidence", "e", "--views", "w"]
+    )  # fmt: skip
+    assert code == 0
+    assert seen["config"] == ex.ExecutionConfig(
+        protocol="P-TS", detector="iqr", mode="real", purpose="pilot", study="s", seed=3,
+        faults=4, budget=0.5, variant="v", groups=("a", "b"), category="C3",
+    )  # fmt: skip
+    assert seen["kw"] == {
+        "output": Path("o"), "authorization": Path("a.json"), "evidence": Path("e"),
+        "views": Path("w"),
+    }  # fmt: skip
+    assert capsys.readouterr().out == '{\n "k": 1,\n "status": "completed"\n}\n'
+
+
+@pytest.mark.parametrize(
+    "error", [PermissionError("nope"), ValueError("bad"), of.DataQualityFailure("dq")]
+)
+def test_main_reports_refusals_on_stderr_with_exit_code_two(monkeypatch, capsys, error):
+    def refuse(*a, **k):
+        raise error
+
+    monkeypatch.setattr(ex, "execute", refuse)
+    assert ex.main(["--protocol", "P-TAB"]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == "" and captured.err == f"refused: {error}\n"
+
+
+def test_read_allowed_bounds_rows(tmp_path, monkeypatch):
+    import pandas as pd
+
+    path = tmp_path / "t.csv"
+    pd.DataFrame({"x": range(10)}).to_csv(path, index=False)
+    monkeypatch.setattr(ex, "MAX_REAL_ROWS", 4)
+    assert len(ex._read_allowed(path)) == 4
+
+
+def test_ts_loader_without_time_axis_and_without_numeric_series(tmp_path):
+    import pandas as pd
+
+    path = tmp_path / "t.csv"
+    pd.DataFrame({"a": [3.0, 1.0, 2.0], "b": [1, 2, 3], "c": list("xyz")}).to_csv(path, index=False)
+    wide, meta = ex._load_ts([path], {}, {}, tmp_path)
+    assert list(wide.columns) == ["a", "b"] and wide["a"].tolist() == [3.0, 1.0, 2.0]
+    assert meta == {"rows": 3, "series": ["a", "b"], "time_column": None}
+    only_text = tmp_path / "u.csv"
+    pd.DataFrame({"c": list("xyz")}).to_csv(only_text, index=False)
+    with pytest.raises(of.DataQualityFailure, match="^no numeric series$"):
+        ex._load_ts([only_text], {}, {}, tmp_path)
+
+
+def test_seq_loader_failures_and_ordering_without_time(tmp_path):
+    import pandas as pd
+
+    few = tmp_path / "few.csv"
+    pd.DataFrame({"case": ["a", "a", "b", "b"], "act": ["x", "y", "x", "y"]}).to_csv(
+        few, index=False
+    )
+    with pytest.raises(of.DataQualityFailure, match="^fewer than 10 traces with two events$"):
+        ex._load_seq([few], {}, {}, tmp_path)
+    flat = tmp_path / "flat.csv"
+    pd.DataFrame({"only": list("abab")}).to_csv(flat, index=False)
+    with pytest.raises(of.DataQualityFailure, match="^no case and event-type column pair$"):
+        ex._load_seq([flat], {}, {}, tmp_path)
+    rows = [(f"c{c:02d}", ["a", "b", "c"][e % 3]) for c in range(12) for e in range(4)]
+    path = tmp_path / "ok.csv"
+    pd.DataFrame(rows, columns=["case", "act"]).to_csv(path, index=False)
+    traces, meta = ex._load_seq([path], {}, {}, tmp_path)
+    assert meta == {"case_column": "case", "event_column": "act", "cases": 12}
+    assert traces["c00"] == ["a", "b", "c", "a"] and list(traces) == sorted(traces)
+
+
+def test_seq_loader_drops_single_event_cases(tmp_path):
+    import pandas as pd
+
+    rows = [(f"c{c:02d}", "a" if e % 2 else "b") for c in range(12) for e in range(3)]
+    rows.append(("single", "a"))
+    path = tmp_path / "e.csv"
+    pd.DataFrame(rows, columns=["case", "act"]).to_csv(path, index=False)
+    traces, _ = ex._load_seq([path], {}, {}, tmp_path)
+    assert "single" not in traces and len(traces) == 12
+
+
+def test_nest_loader_skips_non_objects_flat_and_bounds_documents(tmp_path, monkeypatch):
+    path = tmp_path / "d.jsonl"
+    path.write_text('[1, 2]\n{"a": {"b": 1}}\n{"a": {"b": 2}}\n{"a": {"b": 3}}\n')
+    monkeypatch.setattr(ex, "MAX_REAL_ROWS", 2)
+    records, meta = ex._load_nest([path], {}, {}, tmp_path)
+    assert records == [{"a": {"b": 1}}, {"a": {"b": 2}}] and meta == {"path": "a.b", "records": 2}
+    flat = tmp_path / "f.jsonl"
+    flat.write_text('{"x": 1}\n{"x": 2}\n')
+    with pytest.raises(of.DataQualityFailure, match="^no nested object path$"):
+        ex._load_nest([flat], {}, {}, tmp_path)
+
+
+def test_rel_loader_uses_the_first_single_column_declared_key(tmp_path, monkeypatch):
+    import pandas as pd
+
+    class FK:
+        def __init__(self, child, parent, columns, parent_columns):
+            self.child, self.parent = child, parent
+            self.columns, self.parent_columns = columns, parent_columns
+
+    parent = tmp_path / "parent.csv"
+    child = tmp_path / "child.csv"
+    pd.DataFrame({"pid": [1, 2], "w": [1.0, 2.0]}).to_csv(parent, index=False)
+    pd.DataFrame({"ref": [1, 2, 2], "q": [1.0, 2.0, 3.0]}).to_csv(child, index=False)
+    import relational_units as rel
+
+    keys = [
+        (FK("child", "parent", ("a", "b"), ("x", "y")), 1),
+        (FK("missing", "parent", ("ref",), ("pid",)), 1),
+        (FK("child", "parent", ("nope",), ("pid",)), 1),
+        (FK("child", "parent", ("ref",), ("pid",)), 3),
+    ]
+    monkeypatch.setattr(rel, "declared_keys", lambda m: {"v": keys})
+    tables, meta = ex._load_rel([parent, child], {}, {"view": "v"}, tmp_path)
+    assert list(tables["child"].columns) == ["parent_id", "q"]
+    assert list(tables["parent"].columns) == ["parent_id", "w"]
+    assert meta == {"child": "child", "parent": "parent", "child_rows": 3}
+    monkeypatch.setattr(rel, "declared_keys", lambda m: {"v": keys[:3]})
+    with pytest.raises(of.DataQualityFailure, match="^no single-column declared foreign key"):
+        ex._load_rel([parent, child], {}, {"view": "v"}, tmp_path)
+
+
+# ---- boundaries and argument forwarding ----------------------------------------------------------
+
+
+def test_fault_count_boundary_accepts_one_and_two():
+    ex.validate_config(cfg("P-TAB", faults=1))
+    ex.validate_config(cfg("P-TAB", faults=2))
+    with pytest.raises(of.DataQualityFailure):
+        ex.validate_config(cfg("P-TAB", faults=0))
+
+
+def test_authorization_forwards_gate_arguments_and_requires_detector_key(tmp_path, monkeypatch):
+    config = cfg("P-TAB", mode="real", groups=("g1",), study="s", purpose="pilot")
+    seen = {}
+
+    def spy(path, protocol, groups, **kw):
+        seen.update(path=path, protocol=protocol, groups=groups, kw=kw)
+
+    monkeypatch.setattr(pe, "check_unit_authorization", spy)
+    path = _auth(tmp_path, config)
+    ex.validate_authorization(path, config, freeze_active=False, approved_units=frozenset({"row"}))
+    assert seen == {
+        "path": path, "protocol": "P-TAB", "groups": ["g1"],
+        "kw": {"freeze_active": False, "approved_units": frozenset({"row"})},
+    }  # fmt: skip
+    ex.validate_authorization(path, config)
+    assert seen["kw"] == {}
+    record = json.loads(path.read_text())
+    del record["detectors"]
+    path.write_text(json.dumps(record))
+    with pytest.raises(PermissionError, match="is not covered by the authorization"):
+        ex.validate_authorization(path, config)
+
+
+def test_peak_memory_is_rounded_to_two_decimals(monkeypatch):
+    class Usage:
+        ru_maxrss = 10**12
+
+    monkeypatch.setattr(ex.resource, "getrusage", lambda who: Usage)
+    monkeypatch.setattr(ex.sys, "platform", "darwin")
+    assert ex._peak_memory_mb() == 953674.32
+    monkeypatch.setattr(ex.sys, "platform", "linux")
+    assert ex._peak_memory_mb() == 976562500.0
+
+
+def test_atomic_write_stages_through_a_sibling_temp_file(tmp_path, monkeypatch):
+    seen = []
+    real = ex.os.replace
+    monkeypatch.setattr(
+        ex.os, "replace", lambda a, b: (seen.append((Path(a).name, Path(b).name)), real(a, b))
+    )
+    ex._atomic_write(tmp_path / "f.json", "x")
+    assert seen == [("f.json.tmp", "f.json")]
+
+
+def test_execute_forwards_seed_variant_and_default_path_to_the_lifecycle(tmp_path, monkeypatch):
+    calls = {}
+    real_fixture = pe.synthetic_fixture
+
+    def fixture(protocol, seed, variant="default"):
+        calls["fixture"] = (protocol, seed, variant)
+        return real_fixture(protocol, seed, variant=variant)
+
+    def evaluate(config, raw, path):
+        calls["path"] = path
+        return real_evaluate(config, raw, path)
+
+    real_evaluate = ex._evaluate
+    monkeypatch.setattr(pe, "synthetic_fixture", fixture)
+    monkeypatch.setattr(ex, "_evaluate", evaluate)
+    ex.execute(cfg("P-TAB", seed=5, variant="categorical_only"), output=tmp_path)
+    assert calls["fixture"] == ("P-TAB", 5, "categorical_only") and calls["path"] == ex.ur.PATH
+
+
+def test_real_run_forwards_arguments_to_load_real_and_validates_each_directory(
+    tmp_path, monkeypatch
+):
+    config = cfg("P-NEST", mode="real", groups=("g1",), category="C6", study="s", purpose="pilot")
+    seen = {}
+
+    def load(*args):
+        seen["args"] = args
+        return [{"a": {"b": i}} for i in range(100)], {"path": "a.b"}
+
+    monkeypatch.setattr(ex, "load_real", load)
+    auth = _auth(tmp_path, config)
+    base = dict(
+        output=tmp_path / "o", authorization=auth, freeze_active=False,
+        approved_units=frozenset({"nested_path"}),
+    )  # fmt: skip
+    ev, vw = tmp_path / "ev", tmp_path / "vw"
+    ex.execute(config, evidence=ev, views=vw, **base)
+    assert seen["args"] == ("P-NEST", "g1", "C6", ev, vw)
+    for kwargs in ({"evidence": None, "views": vw}, {"evidence": ev, "views": None}):
+        with pytest.raises(
+            ValueError, match="^a real run needs the evidence and views directories$"
+        ):
+            ex.execute(config, **kwargs, **{**base, "output": tmp_path / "o2"})
+
+
+def test_real_run_with_default_path_and_group_count_message(tmp_path, monkeypatch):
+    import pandas as pd
+
+    config = cfg("P-TAB", mode="real", groups=("g1",), study="s", purpose="pilot")
+    frame = pd.DataFrame({"amount": [float(i % 50) for i in range(200)]})
+    monkeypatch.setattr(ex, "load_real", lambda *a: (frame, {"rows": 200}))
+    seen = {}
+    real = ex._evaluate
+    monkeypatch.setattr(
+        ex, "_evaluate", lambda c, r, p: (seen.setdefault("path", p), real(c, r, p))[1]
+    )
+    gate = {"evidence": tmp_path, "views": tmp_path, "freeze_active": False}
+    gate["approved_units"] = frozenset({"row"})
+    auth = _auth(tmp_path, config)
+    ex.execute(config, output=tmp_path / "o", authorization=auth, **gate)
+    assert seen["path"] == ex.ur.PATH
+    two = cfg("P-TAB", mode="real", groups=("g1", "g2"), study="s", purpose="pilot")
+    with pytest.raises(ValueError, match="^one group per run; schedule groups sequentially$"):
+        ex.execute(two, output=tmp_path / "o3", authorization=_auth(tmp_path, two), **gate)
+
+
+def test_runtime_seconds_and_error_truncation_are_exact(tmp_path, monkeypatch):
+    ticks = iter([100.0, 100.123456, 200.0])
+    monkeypatch.setattr(ex.time, "perf_counter", lambda: next(ticks))
+    result = ex.execute(cfg("P-TAB"), output=tmp_path / "a")
+    assert result["runtime"]["seconds"] == 0.123
+
+    def boom(*a, **k):
+        raise of.DetectorFailure("y" * 800)
+
+    monkeypatch.setattr(pe, "evaluate_data", boom)
+    with pytest.raises(of.DetectorFailure):
+        ex.execute(cfg("P-TAB", seed=9), output=tmp_path / "b")
+    error = json.loads((next((tmp_path / "b").iterdir()) / "failure.json").read_text())["error"]
+    assert len(error) == 500 and error.startswith("DetectorFailure: yyy")
+
+
+def test_seq_loader_orders_by_time_with_stable_ties_and_excludes_the_time_column(tmp_path):
+    import pandas as pd
+
+    rows = []
+    for c in range(10):
+        rows += [
+            (f"c{c:02d}", "2024-01-01T00:00:02", "b"),
+            (f"c{c:02d}", "2024-01-01T00:00:01", "a"),
+        ]
+        rows += [(f"c{c:02d}", "2024-01-01T00:00:02", "c")]
+    path = tmp_path / "e.csv"
+    pd.DataFrame(rows, columns=["case", "when", "act"]).to_csv(path, index=False)
+    traces, meta = ex._load_seq([path], {}, {}, tmp_path)
+    assert traces["c00"] == ["a", "b", "c"]  # time order, ties keep file order
+    assert meta["case_column"] == "case" and meta["event_column"] == "act"
+
+
+def test_seq_loader_thresholds_are_exact(tmp_path):
+    import pandas as pd
+
+    def table(cases, events_per_case, name):
+        rows = [
+            (f"c{c:02d}", "ab"[(c + e) % 2]) for c in range(cases) for e in range(events_per_case)
+        ]
+        path = tmp_path / name
+        pd.DataFrame(rows, columns=["case", "act"]).to_csv(path, index=False)
+        return path
+
+    traces, _ = ex._load_seq([table(10, 2, "ten.csv")], {}, {}, tmp_path)
+    assert len(traces) == 10 and all(len(v) == 2 for v in traces.values())
+    with pytest.raises(of.DataQualityFailure, match="fewer than 10 traces"):
+        ex._load_seq([table(9, 2, "nine.csv")], {}, {}, tmp_path)
+    # a case with 3 events is kept: only 11 rows per... exact odd length keeps the case column
+    odd = tmp_path / "odd.csv"
+    rows = [(f"c{c:02d}", "ab"[e % 2]) for c in range(11) for e in range(3)]
+    pd.DataFrame(rows, columns=["case", "act"]).to_csv(odd, index=False)
+    traces, meta = ex._load_seq([odd], {}, {}, tmp_path)
+    assert meta["case_column"] == "case" and len(traces) == 11
+
+
+def test_seq_loader_picks_most_varied_case_and_least_varied_event(tmp_path):
+    import pandas as pd
+
+    rows = [(f"c{c:02d}", ["x", "y", "z"][e % 3], "ab"[e % 2]) for c in range(12) for e in range(4)]
+    path = tmp_path / "e.csv"
+    pd.DataFrame(rows, columns=["case", "act3", "act2"]).to_csv(path, index=False)
+    _, meta = ex._load_seq([path], {}, {}, tmp_path)
+    assert meta["case_column"] == "case" and meta["event_column"] == "act2"
+
+
+def test_nest_loader_skips_bad_lines_arrays_and_counts_documents(tmp_path):
+    path = tmp_path / "d.jsonl"
+    lines = ["not json"] + [json.dumps({"a": {"b": 1}, "l": [{"m": 1}]}) for _ in range(3)]
+    lines += [json.dumps({"a": {"c": 1}})] * 2
+    path.write_text("\n".join(lines) + "\n")
+    records, meta = ex._load_nest([path], {}, {}, tmp_path)
+    assert len(records) == 5 and meta["path"] == "a.b"
+    arrays = tmp_path / "arr.jsonl"
+    arrays.write_text('{"l": [{"m": 1}]}\n')
+    with pytest.raises(of.DataQualityFailure, match="^no nested object path$"):
+        ex._load_nest([arrays], {}, {}, tmp_path)
+
+
+def test_rel_loader_looks_up_the_view_manifest_and_handles_absent_keys(tmp_path, monkeypatch):
+    import relational_units as rel
+
+    seen = {}
+
+    def declared(manifest):
+        seen["manifest"] = manifest
+        return {}
+
+    monkeypatch.setattr(rel, "declared_keys", declared)
+    with pytest.raises(of.DataQualityFailure, match="^no single-column declared foreign key"):
+        ex._load_rel([], {"entry": 1}, {"view": "v"}, tmp_path)
+    assert seen["manifest"] == {"v": {"entry": 1}}
+
+
+def test_ts_loader_drops_a_numeric_time_axis(tmp_path, monkeypatch):
+    import batch_panel as bp
+    import pandas as pd
+
+    path = tmp_path / "t.csv"
+    pd.DataFrame({"epoch": [1, 2, 3], "v": [5.0, 6.0, 7.0]}).to_csv(path, index=False)
+    monkeypatch.setattr(bp, "time_column", lambda frame: "epoch")
+    monkeypatch.setattr(bp, "parse_time", lambda col: col)
+    wide, meta = ex._load_ts([path], {}, {}, tmp_path)
+    assert list(wide.columns) == ["v"] and meta["series"] == ["v"]
