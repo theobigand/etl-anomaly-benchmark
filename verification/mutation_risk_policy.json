@@ -783,6 +783,10 @@
     "research/site_export.py": {
       "level": "L2",
       "reason": "Public-safe static JSON and media exporter for the standalone interactive thesis explorer; enforces forbidden-token checks and never accesses raw dataset views or secrets; outside the scientific fingerprint (ADR-0001)."
+    },
+    "research/openalex_nested.py": {
+      "level": "L3",
+      "reason": "Nested OpenAlex works builder that pseudonymises author identifiers and drops display names, ORCID iDs and raw affiliation strings at every depth of a public raw snapshot; a privacy-handling failure would leak personal fields; never runs detectors; outside the scientific fingerprint (ADR-0001)."
     }
   }
 }

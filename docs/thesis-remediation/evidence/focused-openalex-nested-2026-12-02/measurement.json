@@ -1,0 +1,27 @@
+{
+ "base_head": "c57403661c2fead264278797958232cc0b28307a",
+ "command": "python -m mutmut run with research/tests/test_openalex_nested.py in an isolated scratch copy",
+ "date": "2026-12-02",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS-arm64",
+  "python": "3.11.17"
+ },
+ "kind": "focused development measurement for openalex_nested",
+ "modules": {
+  "research/openalex_nested.py": {
+   "eligible": 57,
+   "killed": 57,
+   "level": "L3",
+   "raw_score": 100.0,
+   "source_sha256": "ad418906d8ed5f3817729aa8e4ebcc279e96350bc4bda2f5c6b102382e023069",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 95
+  }
+ },
+ "note": "No mutant was marked equivalent; every mutant was killed.",
+ "survivors": {
+  "research/openalex_nested.py": []
+ }
+}
