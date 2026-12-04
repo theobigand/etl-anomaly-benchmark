@@ -25,6 +25,12 @@
    "uci:942",
    "us_treasury_dts",
    "wri_global_power_plants"
+  ],
+  "sensitivity": [
+   "ea_hydrology",
+   "eia_petroleum_spot_prices",
+   "melbourne_pedestrian",
+   "nasa_omni_near_earth_solar_wind"
   ]
  },
  "approved_units": [
@@ -39,10 +45,16 @@
   "pilot": {
    "exposure_ledger": "verification/evidence/pilot_2026-12-04/exposure_ledger.json",
    "panel": "verification/evidence/pilot_2026-12-04/unit_pilot_panel_frozen.json"
+  },
+  "sensitivity": {
+   "exposure_ledger": "verification/evidence/ts-scaling-sensitivity-2026-12-04/exposure_ledger.json",
+   "panel": "verification/evidence/ts-scaling-sensitivity-2026-12-04/panel.json",
+   "panel_sha256": "d9e87268ac688bdc6368352f015adf81c2760e6ddba771f981b3050cb253f044"
   }
  },
  "lifted_purposes": [
-  "pilot"
+  "pilot",
+  "sensitivity"
  ],
  "note": "Pilot scope only. Confirmatory is never scopable here (D-15); other purposes need their own allowlist.",
  "panel_sha256": "7d84e87325c64eb2ba7d46bb0264e3096f0ba5bc2311644d5aca6ba6ff8e160c",
