@@ -25,15 +25,33 @@ design effect: 416 - 56 = 360 clusters.** There is no surplus under any scenario
 
 ## Descriptive power and minimum detectable effect with 56 clusters (not a redefinition of delta)
 
-| Design effect | n_eff | Power at delta 0.05, sigma-hat 0.181 | MDE (80 percent power) |
-|---:|---:|---:|---:|
-| 1.0 | 56.0 | 0.53 | 0.069 |
-| 1.3 | 43.1 | 0.42 | 0.079 |
-| 1.6 | 35.0 | 0.35 | 0.088 |
-| 2.0 | 28.0 | 0.29 | 0.100 |
+Two scenarios, never to be mixed. **Conservative planning** uses sigma = sigma-hat x r = 0.181 x 1.755 = 0.318, which is the
+registered D-04/D-15 sizing basis. **Observed** uses sigma-hat = 0.181 without variance inflation and is optimistic. Both are
+computed with `research/target_framework.py` (`paired_power`, `minimum_detectable_delta`, `paired_sources`), available n_eff =
+floor(56 / design effect), and written to `verification/evidence/pilot_2026-12-04/analysis/d05_sensitivity.json`.
+The variance inflation r covers uncertainty in sigma estimated from 15 clusters; the design effect covers dependence between
+clusters. They are applied once each.
 
-With the inflated ratio (sigma 0.318) the power at delta 0.05 and design effect 1.3 is 0.17 and the MDE 0.139.
-Break-even sigma-hat for 102 clusters at 56 available is about 0.074; the pilot value is 2.4 times larger.
+| Design effect | n_eff | Conservative: power at 0.05 | Conservative: MDE | Observed: power at 0.05 | Observed: MDE |
+|---:|---:|---:|---:|---:|---:|
+| 1.0 | 56 | 0.21 | 0.121 | 0.53 | 0.069 |
+| 1.3 | 43 | **0.17** | **0.139** | 0.42 | 0.079 |
+| 1.6 | 35 | 0.15 | 0.155 | 0.35 | 0.088 |
+| 2.0 | 28 | 0.13 | 0.175 | 0.29 | 0.100 |
+
+Break-even: the registered requirement fits in 56 clusters at design effect 1.3 only if the planning sigma is at most 0.114, i.e. a
+pilot sigma-hat of about 0.065 at r = 1.755 (about 0.074 at the r = 1.55 floor). The pilot value 0.181 is 2.8 times larger.
+
+## D-05 effect-size sensitivity (design effect 1.3; 0.05 stays the registered smallest effect of interest)
+
+| Absolute recall difference | 0.025 | **0.05** | 0.075 | 0.10 | 0.15 |
+|---|---:|---:|---:|---:|---:|
+| Clusters required, conservative | 1657 | **416** | 188 | 107 | 50 |
+| Clusters required, observed | 540 | 138 | 63 | 37 | 19 |
+| Power with 56 clusters, conservative | 0.08 | **0.17** | 0.33 | 0.52 | 0.86 |
+| Power with 56 clusters, observed | 0.14 | 0.42 | 0.75 | 0.94 | 1.00 |
+
+The grid is descriptive. It does not authorize changing the smallest effect of interest after outcomes are known.
 
 ## Decision
 
@@ -42,6 +60,8 @@ D-15 is **not satisfied** for the rule-versus-classical-ML contrast. Remediation
 - targeted outcome-blind acquisition: a 360-cluster deficit cannot be closed by the corpus work still open (about 15 ungrouped
   valid records, two unresolved sources);
 - relaxing the floors, lowering power or the ratio, using exposed or duplicate clusters, or redefining delta: not permitted.
+
+Under either scenario the registered delta 0.05 is not reachable with 56 clusters (observed variance would still need 138).
 
 Consequences: **no confirmatory authorization is issued; confirmatory remains locked** (scope registry unchanged, confirmatory never
 scopable). The pilot SD is itself imprecise (11 effective clusters) and operator-specific, so a smaller sigma is possible, but
