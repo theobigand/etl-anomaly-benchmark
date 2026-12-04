@@ -88,3 +88,73 @@ def test_technical_exclusions_are_removed_and_recorded(tmp_path):
     assert again["panel_sha256"] != first["panel_sha256"]
     with pytest.raises(ValueError, match="unknown cluster"):
         ppf.freeze(ev, seed=3, size=6, technical_exclusions={"nope": "x"})
+
+
+def test_panel_record_fields_and_digest_are_exact(tmp_path):
+    import hashlib
+
+    ev = _evidence(tmp_path)
+    panel = ppf.freeze(ev, seed=5, size=6)
+    body = {k: v for k, v in panel.items() if k != "panel_sha256"}
+    assert (
+        panel["panel_sha256"]
+        == hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+    )
+    assert set(body) >= {"quotas", "groups", "profile", "clusters", "seed", "size", "input_sha256"}
+    assert body["groups"] and body["quotas"] and body["profile"]
+
+
+def test_cli_parses_exclusions_writes_exact_json_and_has_defaults(tmp_path, monkeypatch):
+    ev = _evidence(tmp_path)
+    out = tmp_path / "panel.json"
+    seen = {}
+    real = ppf.freeze
+
+    def spy(evidence, seed, size, exclusions=None):
+        seen.update(evidence=evidence, seed=seed, size=size, exclusions=exclusions)
+        return real(evidence, seed, size, exclusions)
+
+    monkeypatch.setattr(ppf, "freeze", spy)
+    argv = ["--evidence", str(ev), "--seed", "7", "--size", "6", "--output", str(out)]
+    assert ppf.main([*argv, "--exclude", "g1=floor: a=b", "--exclude", "g2=other"]) == 0
+    assert seen == {
+        "evidence": ev,
+        "seed": 7,
+        "size": 6,
+        "exclusions": {"g1": "floor: a=b", "g2": "other"},
+    }
+    panel = json.loads(out.read_text())
+    assert out.read_text() == json.dumps(panel, indent=1, sort_keys=True) + "\n"
+    assert panel["technical_exclusions"] == {"g1": "floor: a=b", "g2": "other"}
+
+
+def test_cli_default_size_exclusions_and_evidence_directory(tmp_path, monkeypatch):
+    seen = {}
+
+    def spy(evidence, seed, size, exclusions=None):
+        seen.update(evidence=evidence, size=size, exclusions=exclusions)
+        return {"groups": []}
+
+    monkeypatch.setattr(ppf, "freeze", spy)
+    ppf.main(["--seed", "1", "--output", str(tmp_path / "p.json")])
+    assert seen == {"evidence": ppf.EVIDENCE, "size": 24, "exclusions": {}}
+
+
+def test_cli_requires_seed_and_output_documents_itself_and_names_the_existing_file(
+    tmp_path, capsys
+):
+    for argv in (["--output", "o"], ["--seed", "1"]):
+        with pytest.raises(SystemExit) as stopped:
+            ppf.main(argv)
+        assert stopped.value.code == 2
+    with pytest.raises(SystemExit):
+        ppf.main(["--help"])
+    text = " ".join(capsys.readouterr().out.split())
+    assert ppf.__doc__.splitlines()[0] in text
+    assert "CLUSTER=REASON" in text
+    assert "technical exclusion decided before any detector ran (repeatable)" in text
+    existing = tmp_path / "x.json"
+    existing.write_text("{}")
+    with pytest.raises(FileExistsError) as stopped:
+        ppf.main(["--seed", "1", "--output", str(existing)])
+    assert str(stopped.value) == f"{existing} exists: a frozen panel is never redrawn"
