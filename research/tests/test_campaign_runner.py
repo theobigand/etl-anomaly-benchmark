@@ -188,11 +188,7 @@ def test_main_prints_sorted_counts_after_a_limit_and_creates_nested_output(
     argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
     assert cr.main([*argv, "--output", str(out), "--limit", "2"]) == 0
     assert capsys.readouterr().out == '{"completed": 2, "scheduled": 27}\n'
-    assert (
-        (out / "study_spec.json").is_file()
-        and not (out / "STUDY_SPEC.JSON").is_file()
-        or (sorted(p.name for p in out.iterdir()) == ["study_spec.json"])
-    )
+    assert [p.name for p in out.iterdir()] == ["study_spec.json"]
 
 
 def test_main_defaults_to_no_limit_and_the_registered_timeout_and_documents_options(
