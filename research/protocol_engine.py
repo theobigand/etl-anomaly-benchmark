@@ -586,6 +586,21 @@ def _inject_test(
     raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
 
 
+MIN_TEST_UNITS = 1000
+MIN_POSITIVES = 20
+MIN_ALERTS = 10
+
+
+def registered_positives(test_units: int, budget: float) -> int:
+    """Injected positives under the registered rule: max(floor, k); below the floors, refuse."""
+    k = us.alert_count(test_units, budget)
+    if test_units < MIN_TEST_UNITS or k < MIN_ALERTS:
+        raise of.InapplicableFailure(
+            f"below_floor: {test_units} test units, k={k}; need >= {MIN_TEST_UNITS} and {MIN_ALERTS}"
+        )
+    return max(MIN_POSITIVES, k)
+
+
 def evaluate_data(
     protocol: str,
     raw: Any,
@@ -601,9 +616,11 @@ def evaluate_data(
 
     Returns the metrics plus ``detail`` (scores, truth, alerts) for artifact persistence.
     """
-    if faults < 1:
+    if faults < 0:
         raise of.DataQualityFailure("faults must be at least 1")
     parts, summary = partition_units(protocol, raw)
+    if faults == 0:
+        faults = registered_positives(summary.test_units, budget)
     train_before = copy.deepcopy(parts["train"])
     test_before = copy.deepcopy(parts["test"])
     injected, truth = _inject_test(protocol, parts["test"], faults, seed, path)
@@ -675,6 +692,8 @@ def evaluate_synthetic(
     use_rule_baseline: bool = False,
 ) -> dict[str, Any]:
     """Run full synthetic partition -> post-split inject -> fit -> score -> budget evaluation."""
+    if faults < 1:
+        raise of.DataQualityFailure("faults must be at least 1")
     raw = synthetic_fixture(protocol, seed, variant=variant)
     result = evaluate_data(
         protocol,

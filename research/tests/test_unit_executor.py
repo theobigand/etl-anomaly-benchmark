@@ -16,7 +16,19 @@ import unit_executor as ex  # noqa: E402
 ARTIFACTS = {"result.json", "scores.csv", "ground_truth.json", "config.json", "ledger_event.json"}
 
 
+@pytest.fixture(autouse=True)
+def _plumbing_floors(monkeypatch):
+    """Plumbing tests use tiny fixtures; floors are tested in test_registered_fault_rule."""
+    monkeypatch.setattr(pe, "MIN_TEST_UNITS", 1)
+    monkeypatch.setattr(pe, "MIN_ALERTS", 1)
+    monkeypatch.setattr(pe, "MIN_POSITIVES", 1)
+    monkeypatch.setattr(ex, "REAL_BUDGET", 0.15)
+
+
 def cfg(protocol: str, detector: str = "rule_baseline", **kw) -> ex.ExecutionConfig:
+    if kw.get("mode") == "real":
+        kw.setdefault("faults", 0)
+        kw.setdefault("budget", ex.REAL_BUDGET)
     return ex.ExecutionConfig(protocol=protocol, detector=detector, **kw)
 
 

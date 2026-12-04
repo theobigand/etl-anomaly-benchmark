@@ -38,6 +38,7 @@ import unit_runner as ur
 PURPOSES = ("pilot", "confirmatory", "exploratory", "descriptive", "sensitivity", "batch")
 MODES = ("synthetic", "real")
 MAX_REAL_ROWS = 200_000  # bounds memory on the 16 GB target machine
+REAL_BUDGET = 0.01  # D-12: unit-level 1 percent alert budget
 RULE_BASELINE = "rule_baseline"
 RULE_PROTOCOLS = frozenset({"P-TAB", "P-SEQ", "P-REL", "P-NEST"})
 DETECTORS: dict[str, tuple[str, str]] = {
@@ -94,7 +95,7 @@ def validate_config(config: ExecutionConfig) -> None:
         raise ValueError(f"mode must be one of {MODES}")
     if config.purpose not in PURPOSES:
         raise ValueError(f"purpose must be one of {PURPOSES}")
-    if config.faults < 1:
+    if config.faults < (0 if config.mode == "real" else 1):
         raise of.DataQualityFailure("faults must be at least 1")
     if not 0 < config.budget <= 1:
         raise ValueError("budget must lie in (0, 1]")
@@ -105,6 +106,10 @@ def validate_config(config: ExecutionConfig) -> None:
         raise of.InapplicableFailure(f"unknown detector {config.detector!r}")
     if config.mode == "real" and not config.groups:
         raise ValueError("a real run names the groups it evaluates")
+    if config.mode == "real" and (config.faults != 0 or config.budget != REAL_BUDGET):
+        raise ValueError(
+            f"a real run uses the registered positive rule (faults=0) and budget {REAL_BUDGET}"
+        )
 
 
 def make_detector(name: str) -> Any:
