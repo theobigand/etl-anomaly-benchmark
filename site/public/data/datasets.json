@@ -167,7 +167,7 @@
      "tables": 8
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -256,7 +256,7 @@
      "table": "dpe.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -301,7 +301,7 @@
      "table": "uci_360.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -478,7 +478,7 @@
      "table": "results.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -567,7 +567,7 @@
      "table": "daily.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": false
@@ -612,7 +612,7 @@
      "table": "daily.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": false
@@ -657,7 +657,7 @@
      "table": "daily.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": false
@@ -702,7 +702,7 @@
      "table": "uci_357.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -837,7 +837,7 @@
      "table": "cot_positions.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -1103,7 +1103,7 @@
      "table": "cnc_milling.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -1294,7 +1294,7 @@
      "tables": 6
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -1429,7 +1429,7 @@
      "table": "series.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -1564,7 +1564,7 @@
      "table": "permits.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -1655,7 +1655,7 @@
      "table": "casualty.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -1791,7 +1791,7 @@
      "table": "sales.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -1836,7 +1836,7 @@
      "table": "dmsp_auroral.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -2101,7 +2101,7 @@
      "table": "series.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -2146,7 +2146,7 @@
      "table": "spot_prices.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -2234,7 +2234,7 @@
      "table": "uci_799.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -2675,7 +2675,7 @@
      "table": "series.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -2721,7 +2721,7 @@
      "table": "ridership.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -2767,7 +2767,7 @@
      "table": "jobs.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -3028,7 +3028,7 @@
      "table": "water_demand.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -3851,7 +3851,7 @@
      "table": "events.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": false
@@ -3897,7 +3897,7 @@
      "table": "ratios.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -4041,7 +4041,7 @@
      "tables": 11
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -4308,7 +4308,7 @@
      "table": "series.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -4395,7 +4395,7 @@
      "tables": 6
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -4631,7 +4631,7 @@
      "table": "solar_bursts.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": false
@@ -4721,7 +4721,7 @@
      "table": "solar_wind.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -4854,7 +4854,7 @@
      "table": "buoy_observations.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -4900,7 +4900,7 @@
      "table": "hospital_cases.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -5166,7 +5166,7 @@
      "tables": 3
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -5210,7 +5210,7 @@
      "table": "events.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": false
@@ -5390,7 +5390,7 @@
      "table": "trips.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -6080,7 +6080,7 @@
      "table": "rki_hospitalisation.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -6170,7 +6170,7 @@
      "table": "eco2mix.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -6303,7 +6303,7 @@
      "table": "permits.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": false
@@ -6348,7 +6348,7 @@
      "table": "uci_560.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -6394,7 +6394,7 @@
      "table": "incidents.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -6485,7 +6485,7 @@
      "table": "tgv_regularity.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -6573,7 +6573,7 @@
      "table": "uci_851.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -6619,7 +6619,7 @@
      "table": "jobs.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -6751,7 +6751,7 @@
      "table": "uci_849.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -9630,7 +9630,7 @@
      "table": "flat_uci_864_C1.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -9854,7 +9854,7 @@
      "tables": 5
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -10091,7 +10091,7 @@
      "table": "dts_operating_cash.csv"
     }
    ],
-   "scientifically_approved": true,
+   "scientifically_approved": false,
    "technical_blockers": [],
    "technically_executable": true,
    "unit_floor_met": true
@@ -10744,7 +10744,7 @@
  "summary": {
   "clusters_total": 231,
   "groups_executed": 0,
-  "groups_scientifically_approved": 47,
+  "groups_scientifically_approved": 0,
   "groups_technically_executable": 235,
   "groups_total": 235,
   "participations_dry_run_failed": 1,
@@ -10761,7 +10761,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 52,
-      "scientifically_approved": 1,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 52,
       "technically_assessed": 52,
@@ -10775,7 +10775,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 52,
-      "scientifically_approved": 1,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 52,
       "technically_assessed": 52,
@@ -10791,7 +10791,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 30,
-      "scientifically_approved": 6,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 30,
       "technically_assessed": 30,
@@ -10805,7 +10805,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 30,
-      "scientifically_approved": 6,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 30,
       "technically_assessed": 30,
@@ -10821,7 +10821,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 30,
-      "scientifically_approved": 8,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 30,
       "technically_assessed": 30,
@@ -10835,7 +10835,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 30,
-      "scientifically_approved": 8,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 30,
       "technically_assessed": 30,
@@ -10851,7 +10851,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 39,
-      "scientifically_approved": 20,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 39,
       "technically_assessed": 39,
@@ -10865,7 +10865,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 40,
-      "scientifically_approved": 21,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 40,
       "technically_assessed": 40,
@@ -10881,7 +10881,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 27,
-      "scientifically_approved": 5,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 27,
       "technically_assessed": 27,
@@ -10895,7 +10895,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 28,
-      "scientifically_approved": 5,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 28,
       "technically_assessed": 28,
@@ -10911,7 +10911,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 36,
-      "scientifically_approved": 6,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 36,
       "technically_assessed": 36,
@@ -10925,7 +10925,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 36,
-      "scientifically_approved": 6,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 36,
       "technically_assessed": 36,
@@ -11003,7 +11003,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 36,
-      "scientifically_approved": 6,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 36,
       "technically_assessed": 36,
@@ -11017,7 +11017,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 36,
-      "scientifically_approved": 6,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 36,
       "technically_assessed": 36,
@@ -11033,7 +11033,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 24,
-      "scientifically_approved": 3,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 24,
       "technically_assessed": 24,
@@ -11047,7 +11047,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 25,
-      "scientifically_approved": 3,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 25,
       "technically_assessed": 25,
@@ -11063,7 +11063,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 115,
-      "scientifically_approved": 17,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 115,
       "technically_assessed": 115,
@@ -11077,7 +11077,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 115,
-      "scientifically_approved": 17,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 115,
       "technically_assessed": 115,
@@ -11093,7 +11093,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 39,
-      "scientifically_approved": 20,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 39,
       "technically_assessed": 39,
@@ -11107,7 +11107,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 40,
-      "scientifically_approved": 21,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 40,
       "technically_assessed": 40,
@@ -11125,7 +11125,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 24,
-      "scientifically_approved": 3,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 24,
       "technically_assessed": 24,
@@ -11139,7 +11139,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 25,
-      "scientifically_approved": 3,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 25,
       "technically_assessed": 25,
@@ -11185,7 +11185,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 36,
-      "scientifically_approved": 6,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 36,
       "technically_assessed": 36,
@@ -11199,7 +11199,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 36,
-      "scientifically_approved": 6,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 36,
       "technically_assessed": 36,
@@ -11215,7 +11215,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 115,
-      "scientifically_approved": 17,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 115,
       "technically_assessed": 115,
@@ -11229,7 +11229,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 115,
-      "scientifically_approved": 17,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 115,
       "technically_assessed": 115,
@@ -11245,7 +11245,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 39,
-      "scientifically_approved": 20,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 39,
       "technically_assessed": 39,
@@ -11259,7 +11259,7 @@
       "executed": 0,
       "included": 0,
       "runner_ready": 40,
-      "scientifically_approved": 21,
+      "scientifically_approved": 0,
       "scientifically_authorized": 0,
       "structurally_compatible": 40,
       "technically_assessed": 40,
@@ -11276,7 +11276,7 @@
      "executed": 0,
      "included": 0,
      "runner_ready": 231,
-     "scientifically_approved": 46,
+     "scientifically_approved": 0,
      "scientifically_authorized": 0,
      "structurally_compatible": 231,
      "technically_assessed": 231,
@@ -11290,7 +11290,7 @@
      "executed": 0,
      "included": 0,
      "runner_ready": 235,
-     "scientifically_approved": 47,
+     "scientifically_approved": 0,
      "scientifically_authorized": 0,
      "structurally_compatible": 235,
      "technically_assessed": 235,

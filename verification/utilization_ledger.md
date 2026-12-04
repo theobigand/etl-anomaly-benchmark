@@ -63,7 +63,7 @@ recorded, not counted as utilization.
 
 - `temporal_batch` (registered): adapter `registry_units.load_group` + `pipeline_batch.make_batches`
   + `plan_group`. Synthetic end-to-end evidence: `research/tests/test_pipeline_batch.py::test_a_source_run_finds_gross_faults_misses_silent_ones_and_the_random_floor_is_near_chance`.
-  It is the only scientifically approved path today (47 groups / 46 clusters).
+  It is the only registered batch path (47 groups / 46 clusters pass its dry run); no explicit scientific approval record exists for any group.
 - `unit_level` (`P-TAB`, `P-TS`, `P-SEQ`, `P-REL`, `P-NEST`; status `pending_unit_approval`):
   read-only structural dry-run adapters (`research/unit_dry_run.py`) pass on **245 of 246 participations**
   (**235 of 235 provenance groups** pass at least one protocol), and the complete protocol-native
@@ -86,7 +86,7 @@ To separate engineering readiness from scientific authorization without collapsi
 | `adapter_ready` | 235 | 231 | Passed structural dry run on at least one protocol (`245/246` participations; `openalex` passes `C5/P-REL`, fails `C6/P-NEST`) |
 | `runner_ready` | 235 | 231 | Protocol-native execution runner implemented (`protocol_engine.py` + `pipeline_batch.py`) |
 | `technically_executable` | 235 | 231 | Both `adapter_ready` and `runner_ready` |
-| `scientifically_approved` | 47 | 46 | Accepted by a scientifically approved path (`temporal_batch`; unit-level awaits S03 #154) |
+| `scientifically_approved` | 0 | 0 | Requires an explicit, applicable approval record (none recorded); technical executability never implies it (#270) |
 | `scientifically_authorized` | 0 | 0 | Active scientific freeze remains in effect |
 | `executed` / `evaluated` / `included` / `excluded` | 0 | 0 | Zero benchmark detector runs performed on acquired views |
 
@@ -131,7 +131,7 @@ key verification of the 33 P-REL groups, and any held-out outcome (frozen).
 To support owner decisions (`docs/roadmap/OWNER_DECISIONS.md`) and independent review (`verification/reviewer_package_153.md`) while keeping `#140` open under the scientific freeze:
 
 * **Canonical 7-stage funnel (groups / linked clusters):** `acquired 235 / 231` -> `structurally_compatible 235 / 231` -> `executable (registered temporal_batch dry run) 47 / 46` -> `executed 0 / 0` -> `evaluated 0 / 0` -> `included 0 / 0` -> `excluded 0 / 0`.
-* **12-state engineering vs. scientific separation (#258):** `235 / 235` provenance groups (`245 / 246` participations) pass read-only structural dry runs and have implemented protocol-native technical runners (`protocol_engine.py`), so `technically_executable = 235 / 231`, while `scientifically_approved = 47 / 46` and `scientifically_authorized = 0 / 0`.
+* **12-state engineering vs. scientific separation (#258):** `235 / 235` provenance groups (`245 / 246` participations) pass read-only structural dry runs and have implemented protocol-native technical runners (`protocol_engine.py`), so `technically_executable = 235 / 231`, while `scientifically_approved = 0 / 0` and `scientifically_authorized = 0 / 0`.
 * **Relational verification:** `37 / 37` relational views verify (`status: "ok"`) across `relational_keys.json` and `wave1_relational_relations.json`.
 * **Detector-unit readiness vs. scientific approval:** 85 of 88 detector-unit cells have a technical path (synthetic fixtures only), 3 of 88 (`great_expectations` on `P-SEQ`, `P-REL`, `P-NEST`) are justified `scientifically_inappropriate`, and 0 of 88 are scientifically approved (`verification/detector_applicability.md`).
 * **Historical exposure cross-link:** 57 of 231 provenance clusters are outcome-exposed in earlier studies (5 plumbing groups + 52 groups in `exposure_inventory.json`). No real-data benchmark execution occurs until `#153`, `#154`, and owner lift (`D-17`) are recorded.

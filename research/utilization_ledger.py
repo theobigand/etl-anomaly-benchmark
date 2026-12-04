@@ -270,7 +270,7 @@ def readiness_of(
         "adapter_ready": adapter_ready,
         "runner_ready": runner_ready,
         "technically_executable": adapter_ready and runner_ready,
-        "scientifically_approved": stages["executable"]["status"] == "yes",
+        "scientifically_approved": bool((execution or {}).get("approved")),
         "scientifically_authorized": bool((execution or {}).get("authorized")) or executed,
         "executed": executed,
         "evaluated": stages["evaluated"]["status"] == "yes",

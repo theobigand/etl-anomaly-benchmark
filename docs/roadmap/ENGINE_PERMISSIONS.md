@@ -35,7 +35,7 @@ that wording, and what it did not change, is in [UNIT_DRY_RUN.md](UNIT_DRY_RUN.m
 | Issue | Unit | Registry state (2026-11-30) | Implemented | Approval boundary |
 |---|---|---|---|---|
 | #135 | typed-injection execution (`P-TAB`, `P-TS`) | 152/152 participations pass structural dry run | `unit_dry_run.py` + `protocol_engine.py` (`TypedTabFeaturizer`, `TabularConstraints`, chronological windows) | S03 approval (#154) and freeze lift before scientific runs |
-| #136 | numeric and temporal batch coverage | 47 groups scientifically executable at `temporal_batch` | `registry_units.py` + `pipeline_batch.py` + `utilization_ledger.py` | batch unit is registered; changing it needs S03 |
+| #136 | numeric and temporal batch coverage | 47 groups technically executable at `temporal_batch` (none scientifically approved) | `registry_units.py` + `pipeline_batch.py` + `utilization_ledger.py` | batch unit is registered; changing it needs S03 |
 | #137 | event sequence and event window (`C4`, `P-SEQ`) | 28/28 participations pass structural dry run | `protocol_engine.py` + `sequence_constraints` on synthetic fixtures | S03 approval (#154) before scientific use |
 | #138 | relational load (`C5`, `P-REL`) | 36/36 participations pass structural dry run; 37/37 views verified | `wave1_relational_relations.json`, `RelationalFeaturizer`, `fk_integrity` on synthetic fixtures | S03 approval (#154) before scientific use |
 | #139 | document batch and nested path (`C6`, `P-NEST`) | 29/30 participations pass structural dry run (`openalex` passes `C5/P-REL`) | `protocol_engine.py` path-aware `nested_path` + `schema_path_rules` on synthetic fixtures | S03 approval (#154) before scientific use |
