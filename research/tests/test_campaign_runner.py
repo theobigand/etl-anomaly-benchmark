@@ -178,3 +178,31 @@ def test_main_requires_every_path_and_documents_itself(capsys):
     with pytest.raises(SystemExit):
         cr.main(["--help"])
     assert cr.__doc__.splitlines()[0] in capsys.readouterr().out
+
+
+def test_main_prints_sorted_counts_after_a_limit_and_creates_nested_output(
+    tmp_path, monkeypatch, capsys
+):
+    monkeypatch.setattr(pr, "run_one", lambda *a: {"status": "completed"})
+    out = tmp_path / "a" / "b"
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
+    assert cr.main([*argv, "--output", str(out), "--limit", "2"]) == 0
+    assert capsys.readouterr().out == '{"completed": 2, "scheduled": 27}\n'
+    assert (
+        (out / "study_spec.json").is_file()
+        and not (out / "STUDY_SPEC.JSON").is_file()
+        or (sorted(p.name for p in out.iterdir()) == ["study_spec.json"])
+    )
+
+
+def test_main_defaults_to_no_limit_and_the_registered_timeout_and_documents_options(
+    tmp_path, monkeypatch, capsys
+):
+    seen = []
+    monkeypatch.setattr(pr, "run_one", lambda *a: seen.append(a) or {"status": "completed"})
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
+    cr.main([*argv, "--output", str(tmp_path / "o")])
+    assert len(seen) == 27 and {a[5] for a in seen} == {pr.REGISTERED_TIMEOUT}
+    with pytest.raises(SystemExit):
+        cr.main(["--help"])
+    assert "stop after N runs (0 = all)" in " ".join(capsys.readouterr().out.split())
