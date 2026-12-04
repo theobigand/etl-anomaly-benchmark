@@ -373,3 +373,198 @@ def test_main_requires_runs_mapping_and_output_and_documents_itself(capsys):
     assert pa.__doc__.splitlines()[0] in text
     assert "clusters: group->cluster, curators" in text
     assert "JSON list of scheduled run rows" in text
+
+
+SIX = {"a": 0.30, "b": -0.05, "c": 0.12, "d": 0.45, "e": 0.08, "f": 2.0}
+SIX_CURATORS = {"a": "u1", "b": "u1", "c": "u2", "d": "u2", "e": "u3", "f": "u3"}
+
+
+def test_analyse_small_sample_pins_every_statistic():
+    from scipy import stats
+
+    out = pa.analyse(SIX, SIX_CURATORS, 11)
+    x = np.array(sorted(SIX.values()))
+    mean, sd, n = x.mean(), x.std(ddof=1), 6
+    se = sd / np.sqrt(n)
+    t = stats.t.ppf(0.975, n - 1)
+    assert out["n"] == 6 and out["curators"] == 3 and out["seed"] == 11
+    assert out["mean"] == pytest.approx(0.48333333333333334)
+    assert out["sd"] == pytest.approx(sd)
+    assert out["t_ci95"] == pytest.approx([mean - t * se, mean + t * se])
+    assert out["t_p"] == pytest.approx(2 * stats.t.sf(abs(mean / se), n - 1))
+    assert out["median"] == pytest.approx(0.21)
+    assert out["outliers"] == ["f"]
+    assert out["loco_range"] == pytest.approx([0.205, 0.6625])
+    assert out["permutation_p"] == 0.0625  # 4 of the 2**6 sign patterns, exhaustive
+    assert out["bootstrap_ci95"] == pytest.approx([0.0783333333, 1.12])
+    assert out["curator_block_ci95"] == pytest.approx([0.125, 1.04])
+    assert set(out) == {
+        "n", "curators", "mean", "sd", "t_ci95", "t_p", "bootstrap_ci95", "curator_block_ci95",
+        "loco_range", "permutation_p", "median", "outliers", "seed",
+    }  # fmt: skip
+
+
+def test_analyse_beyond_fifteen_clusters_uses_seeded_sign_flips():
+    diffs = {f"c{i}": (i % 5) * 0.1 - 0.15 + (0.9 if i == 15 else 0) for i in range(16)}
+    curators = {f"c{i}": f"u{i % 4}" for i in range(16)}
+    out = pa.analyse(diffs, curators, 5)
+    assert out["permutation_p"] == 0.1192 and out["outliers"] == ["c15"]
+    assert out["bootstrap_ci95"] == pytest.approx([0.0, 0.2125], abs=1e-9)
+    assert out["curator_block_ci95"] == pytest.approx([0.0375, 0.18125])
+    assert out["loco_range"] == pytest.approx([0.05, 0.116666667])
+    assert out["t_p"] == pytest.approx(0.11631913583559787)
+    assert out == pa.analyse(diffs, curators, 5)
+    exact = dict(list(diffs.items())[:15])
+    assert pa.analyse(exact, curators, 5)["permutation_p"] in {k / 2**15 for k in range(2**15 + 1)}
+
+
+def test_analyse_needs_exactly_three_clusters_and_names_the_rule():
+    with pytest.raises(ValueError, match="^at least three clusters are needed$"):
+        pa.analyse({"a": 1.0, "b": 2.0}, {"a": "u", "b": "v"}, 1)
+    three = {"a": 0.1, "b": 0.2, "c": 0.4}
+    assert pa.analyse(three, {"a": "u", "b": "v", "c": "w"}, 1)["n"] == 3
+
+
+def test_analyse_with_zero_variance_reports_unit_p_value_and_no_outliers():
+    flat = {"a": 0.0, "b": 0.0, "c": 0.0}
+    out = pa.analyse(flat, {"a": "u", "b": "v", "c": "w"}, 1)
+    assert out["t_p"] == 1.0 and out["outliers"] == [] and out["sd"] == 0.0
+    assert out["t_ci95"] == [0.0, 0.0]
+
+
+def test_analyse_outlier_fence_is_one_and_a_half_iqr_on_both_sides():
+    diffs = {f"c{i}": v for i, v in enumerate([-3.0, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 3.0])}
+    curators = {c: f"u{i % 2}" for i, c in enumerate(diffs)}
+    out = pa.analyse(diffs, curators, 1)
+    assert out["outliers"] == ["c0", "c7"]
+
+
+def test_percentile_ci_uses_the_two_and_a_half_and_ninety_seven_and_a_half_points():
+    assert pa._percentile_ci(np.arange(1001.0)) == [25.0, 975.0]
+
+
+def test_sizing_pins_the_registered_planning_table():
+    out = pa.sizing(0.2, 10)
+    assert out["sd"] == 0.2 and out["n"] == 10 and out["n_eff"] == 7 and out["delta"] == 0.05
+    assert out["upper_ratio"] == pytest.approx(2.2020661128215577)
+    assert out["ratio"] == pytest.approx(2.2020661128215577)
+    assert out["by_design_effect"] == [
+        {"design_effect": 1.0, "clusters": 611},
+        {"design_effect": 1.3, "clusters": 795},
+        {"design_effect": 1.6, "clusters": 978},
+        {"design_effect": 2.0, "clusters": 1222},
+    ]
+    grid = {(s["ratio"], s["design_effect"]): s["clusters"] for s in out["sensitivity"]}
+    assert len(grid) == 12 and grid[(1.55, 1.3)] == 396 and grid[(1.4, 1.0)] == 249
+    assert grid[(1.7, 2.0)] == 730
+    assert set(out) == {
+        "sd", "n", "n_eff", "upper_ratio", "ratio", "delta", "by_design_effect", "sensitivity",
+    }  # fmt: skip
+
+
+def test_sizing_floors_the_ratio_and_the_effective_sample():
+    big = pa.sizing(0.2, 400)
+    assert big["ratio"] == pa.RATIO_FLOOR and big["upper_ratio"] < pa.RATIO_FLOOR
+    assert pa.sizing(0.2, 2)["n_eff"] == 2 and pa.sizing(0.2, 3)["n_eff"] == 2
+    assert pa.sizing(0.2, 3)["n"] == 3
+
+
+def _event(tmp_path, name, *, result=None, event="default", config=None):
+    run = tmp_path / name
+    run.mkdir()
+    cfg = {"groups": ["g"], "purpose": "pilot", **(config or {})}
+    (run / "result.json").write_text(
+        json.dumps({"config": cfg, "config_sha256": "d1", **(result or {})})
+    )
+    if event == "default":
+        event = {"config_sha256": "d1", "purpose": "pilot", "groups": ["g"]}
+    if event is not None:
+        (run / "ledger_event.json").write_text(json.dumps(event))
+    return run
+
+
+def test_artifact_integrity_flags_each_violation_class_separately(tmp_path):
+    _event(tmp_path, "ok")
+    _event(tmp_path, "nolog", event=None)
+    _event(tmp_path, "digest", event={"config_sha256": "zz", "purpose": "pilot", "groups": ["g"]})
+    _event(tmp_path, "purpose_cfg", config={"purpose": "exploratory"})
+    _event(
+        tmp_path, "purpose_evt", event={"config_sha256": "d1", "purpose": "other", "groups": ["g"]}
+    )
+    _event(tmp_path, "group_cfg", config={"groups": ["x"]})
+    _event(
+        tmp_path, "group_evt", event={"config_sha256": "d1", "purpose": "pilot", "groups": ["x"]}
+    )
+    _event(tmp_path, "no_groups", event={"config_sha256": "d1", "purpose": "pilot"})
+    out = pa.artifact_integrity(tmp_path, {"g"}, "pilot")
+    assert out == {
+        "runs": 8,
+        "violations": {
+            "missing_ledger_event": ["nolog"],
+            "digest": ["digest"],
+            "purpose": ["purpose_cfg", "purpose_evt"],
+            "unexposed_group": ["group_cfg", "group_evt"],
+        },
+    }
+
+
+def test_artifact_integrity_of_clean_runs_and_ignores_directories_without_results(tmp_path):
+    _event(tmp_path, "ok")
+    (tmp_path / "empty").mkdir()
+    assert pa.artifact_integrity(tmp_path, {"g", "h"}, "pilot") == {"runs": 1, "violations": {}}
+
+
+def test_main_thresholds_are_inclusive_at_three_clusters(tmp_path):
+    runs_dir, mapping, _ = _write_campaign(tmp_path, clusters=("a", "b", "c"), with_rel=False)
+    out = tmp_path / "r.json"
+    pa.main(["--runs", str(runs_dir), "--mapping", str(mapping), "--output", str(out)])
+    report = json.loads(out.read_text())
+    assert report["primary"]["n"] == 3 and "note" not in report["primary"]
+    assert report["pooled_secondary"]["n"] == 3
+    assert report["fixed_membership"]["analysis"]["n"] == 3 and "sizing" in report
+
+
+def test_main_records_the_exposure_ledger_it_was_given(tmp_path):
+    runs_dir, mapping, _ = _write_campaign(tmp_path)
+    ledger = tmp_path / "ledger.json"
+    ledger.write_text(json.dumps({"exposed_groups": [], "purpose": "other"}))
+    out = tmp_path / "r.json"
+    argv = ["--runs", str(runs_dir), "--mapping", str(mapping), "--output", str(out)]
+    pa.main([*argv, "--exposure-ledger", str(ledger)])
+    assert json.loads(out.read_text())["artifact_integrity"]["violations"] == {
+        "missing_ledger_event": sorted(f"r{i}" for i in range(44))
+    }
+    for i in range(44):
+        _event(runs_dir, f"e{i}", config={"groups": ["a"]})
+    pa.main([*argv, "--exposure-ledger", str(ledger)])
+    violations = json.loads(out.read_text())["artifact_integrity"]["violations"]
+    assert violations["purpose"] and violations["unexposed_group"]
+
+
+def test_participations_without_category_group_by_empty_category_and_report_members():
+    runs = [
+        {k: v for k, v in r.items() if k != "config"} | {"config": {**r["config"]}}
+        for r in _runs_for("g", "P-TAB", 0.5, 0.2)
+    ]
+    for r in runs:
+        del r["config"]["category"]
+    (part,) = pa.participations(runs)
+    assert part["category"] == "" and part["rule_members"] == 2
+    assert part["ml_members"] == len(pa.ML_FAMILY)
+    (empty,) = pa.participations([r for r in runs if r["config"]["detector"] in ("zscore", "iqr")])
+    assert empty["ml"] is None and empty["rule"] == pytest.approx(0.5)
+    (neither,) = pa.participations([runs[0]])
+    assert neither["ml"] is None and neither["difference"] is None
+
+
+def test_participations_split_by_seed_k_positives_and_units_scored():
+    base = _runs_for("g", "P-TAB", 0.5, 0.2)
+    for field in ("seed", "k", "positives", "units_scored"):
+        varied = [dict(r, config=dict(r["config"])) for r in base]
+        varied[0] = dict(varied[0])
+        if field == "seed":
+            varied[0]["config"]["seed"] = 99
+        else:
+            varied[0][field] = 77
+        parts = pa.participations(varied)
+        assert len(parts) == 1 and parts[0]["rule_members"] + parts[0]["ml_members"] == 9, field
