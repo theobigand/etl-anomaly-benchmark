@@ -1,0 +1,968 @@
+{
+ "arms": {
+  "P-TAB|registered|0.0|pooled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     0.04075399816370769,
+     0.22405903870070062
+    ],
+    "curator_block_ci95": [
+     0.04122985656480666,
+     0.2429959398361278
+    ],
+    "curators": 13,
+    "loco_range": [
+     0.09649495524273499,
+     0.14383736333972733
+    ],
+    "mean": 0.12482512744206054,
+    "median": 0.05714285714285716,
+    "n": 21,
+    "outliers": [
+     "ademe_dpe",
+     "nyc_tlc",
+     "paris_urban_trees"
+    ],
+    "permutation_p": 0.0098,
+    "sd": 0.22142831101245156,
+    "seed": 207645263,
+    "t_ci95": [
+     0.024032168698311415,
+     0.22561808618580964
+    ],
+    "t_p": 0.0177554040036215
+   },
+   "differences": {
+    "ademe_dpe": 0.6914285714285714,
+    "cftc_cot_disaggregated": -0.11607142857142852,
+    "coatings_multinational": 0.012837393021724819,
+    "dft_stats19": 0.048456568557071034,
+    "dgal_alimconfiance": 0.12683578104138854,
+    "fta_national_transit_database": -0.040540540540540515,
+    "hm_land_registry": 0.13148148148148148,
+    "inpi_bce_ratios": 0.0042016806722689065,
+    "italian_road_fines": 0.001911132345915001,
+    "kanto_landslides": 0.16294642857142855,
+    "nhif_hospital_cases": 0.05714285714285716,
+    "ntnu_ev_charging": 0.03159340659340659,
+    "nyc_tlc": 0.5191113234591496,
+    "paleobiology_database": 0.0754897276636407,
+    "paris_urban_trees": 0.5598455598455598,
+    "port_noumea_stopovers": 0.2714285714285714,
+    "sncf_tgv_regularite": -0.010714285714285732,
+    "tx_hhsc_child_care_operations": 0.061688311688311695,
+    "uci:26": -0.2014285714285715,
+    "uci:352": 0.03368370759675107,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_differences": {
+    "ademe_dpe": 0.6914285714285714,
+    "cftc_cot_disaggregated": -0.11607142857142855,
+    "coatings_multinational": 0.012837393021724819,
+    "dft_stats19": 0.04845656855707106,
+    "dgal_alimconfiance": 0.12683578104138854,
+    "fta_national_transit_database": -0.04054054054054057,
+    "hm_land_registry": 0.1314814814814815,
+    "inpi_bce_ratios": 0.0042016806722689065,
+    "italian_road_fines": 0.001911132345915001,
+    "kanto_landslides": 0.16294642857142855,
+    "nhif_hospital_cases": 0.057142857142857106,
+    "ntnu_ev_charging": 0.03159340659340659,
+    "nyc_tlc": 0.5191113234591496,
+    "paleobiology_database": 0.0754897276636407,
+    "paris_urban_trees": 0.5598455598455598,
+    "port_noumea_stopovers": 0.2714285714285714,
+    "sncf_tgv_regularite": -0.010714285714285676,
+    "tx_hhsc_child_care_operations": 0.061688311688311695,
+    "uci:26": -0.2014285714285714,
+    "uci:352": 0.03368370759675107,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 21
+  },
+  "P-TAB|scale|3.0|pooled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     -0.04638819487149981,
+     0.13930481020202842
+    ],
+    "curator_block_ci95": [
+     -0.041781207199724696,
+     0.16322872322111578
+    ],
+    "curators": 13,
+    "loco_range": [
+     0.004749998339133038,
+     0.05375865774235871
+    ],
+    "mean": 0.03744897801005866,
+    "median": 0.0,
+    "n": 21,
+    "outliers": [
+     "ademe_dpe",
+     "dgal_alimconfiance",
+     "fta_national_transit_database",
+     "nyc_tlc",
+     "paris_urban_trees",
+     "uci:26",
+     "uci:76"
+    ],
+    "permutation_p": 0.476,
+    "sd": 0.22616531693244385,
+    "seed": 207645263,
+    "t_ci95": [
+     -0.06550023997660104,
+     0.14039819599671838
+    ],
+    "t_p": 0.4568261067131461
+   },
+   "differences": {
+    "ademe_dpe": 0.6914285714285714,
+    "cftc_cot_disaggregated": 3.469446951953614e-18,
+    "coatings_multinational": -0.015141540487162607,
+    "dft_stats19": -0.011486001435750176,
+    "dgal_alimconfiance": 0.12149532710280375,
+    "fta_national_transit_database": -0.22908622908622905,
+    "hm_land_registry": 0.0171957671957672,
+    "inpi_bce_ratios": 0.0042016806722689065,
+    "italian_road_fines": -0.09340659340659341,
+    "kanto_landslides": 0.0,
+    "nhif_hospital_cases": -0.027472527472527486,
+    "ntnu_ev_charging": -0.008241758241758247,
+    "nyc_tlc": -0.19923554706163402,
+    "paleobiology_database": -0.041567128523650264,
+    "paris_urban_trees": 0.6061776061776061,
+    "port_noumea_stopovers": 0.0035714285714285587,
+    "sncf_tgv_regularite": -0.07857142857142858,
+    "tx_hhsc_child_care_operations": 0.032467532467532464,
+    "uci:26": -0.2014285714285714,
+    "uci:352": 0.015527950310559004,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_differences": {
+    "ademe_dpe": 0.6914285714285714,
+    "cftc_cot_disaggregated": 3.469446951953614e-18,
+    "coatings_multinational": -0.015141540487162607,
+    "dft_stats19": -0.01148600143575018,
+    "dgal_alimconfiance": 0.12149532710280375,
+    "fta_national_transit_database": -0.22908622908622905,
+    "hm_land_registry": 0.017195767195767195,
+    "inpi_bce_ratios": 0.0042016806722689065,
+    "italian_road_fines": -0.09340659340659341,
+    "kanto_landslides": 0.0,
+    "nhif_hospital_cases": -0.027472527472527486,
+    "ntnu_ev_charging": -0.00824175824175824,
+    "nyc_tlc": -0.19923554706163402,
+    "paleobiology_database": -0.041567128523650264,
+    "paris_urban_trees": 0.6061776061776061,
+    "port_noumea_stopovers": 0.0035714285714285587,
+    "sncf_tgv_regularite": -0.07857142857142858,
+    "tx_hhsc_child_care_operations": 0.032467532467532464,
+    "uci:26": -0.2014285714285714,
+    "uci:352": 0.015527950310559004,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 21
+  },
+  "P-TAB|scale|30.0|pooled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     0.11948251270595446,
+     0.3063445147510323
+    ],
+    "curator_block_ci95": [
+     0.11279456786523354,
+     0.3199506195337866
+    ],
+    "curators": 13,
+    "loco_range": [
+     0.18521932226312882,
+     0.23805358682206756
+    ],
+    "mean": 0.20932452460434042,
+    "median": 0.17207792207792208,
+    "n": 21,
+    "outliers": [],
+    "permutation_p": 0.00035,
+    "sd": 0.22634367414073747,
+    "seed": 207645263,
+    "t_ci95": [
+     0.10629411938983713,
+     0.3123549298188437
+    ],
+    "t_p": 0.0004032516412666505
+   },
+   "differences": {
+    "ademe_dpe": 0.6914285714285714,
+    "cftc_cot_disaggregated": -0.13214285714285712,
+    "coatings_multinational": 0.03851217906517443,
+    "dft_stats19": 0.45441493180186643,
+    "dgal_alimconfiance": 0.06408544726301735,
+    "fta_national_transit_database": 0.102960102960103,
+    "hm_land_registry": 0.1965608465608465,
+    "inpi_bce_ratios": 0.0042016806722689065,
+    "italian_road_fines": 0.13234591495461057,
+    "kanto_landslides": 0.44419642857142855,
+    "nhif_hospital_cases": 0.21318681318681326,
+    "ntnu_ev_charging": 0.04807692307692302,
+    "nyc_tlc": 0.5688007644529385,
+    "paleobiology_database": 0.16531294792164358,
+    "paris_urban_trees": 0.5173745173745173,
+    "port_noumea_stopovers": 0.2714285714285714,
+    "sncf_tgv_regularite": 0.3321428571428572,
+    "tx_hhsc_child_care_operations": 0.17207792207792208,
+    "uci:26": -0.2014285714285715,
+    "uci:352": 0.11227902532250361,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_differences": {
+    "ademe_dpe": 0.6914285714285714,
+    "cftc_cot_disaggregated": -0.13214285714285717,
+    "coatings_multinational": 0.03851217906517443,
+    "dft_stats19": 0.45441493180186643,
+    "dgal_alimconfiance": 0.06408544726301735,
+    "fta_national_transit_database": 0.10296010296010294,
+    "hm_land_registry": 0.1965608465608465,
+    "inpi_bce_ratios": 0.0042016806722689065,
+    "italian_road_fines": 0.13234591495461057,
+    "kanto_landslides": 0.44419642857142855,
+    "nhif_hospital_cases": 0.21318681318681326,
+    "ntnu_ev_charging": 0.04807692307692302,
+    "nyc_tlc": 0.5688007644529385,
+    "paleobiology_database": 0.16531294792164353,
+    "paris_urban_trees": 0.5173745173745173,
+    "port_noumea_stopovers": 0.2714285714285714,
+    "sncf_tgv_regularite": 0.33214285714285713,
+    "tx_hhsc_child_care_operations": 0.17207792207792208,
+    "uci:26": -0.2014285714285714,
+    "uci:352": 0.11227902532250361,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 21
+  },
+  "P-TAB|shift|2.0|pooled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     -0.08690661205185081,
+     -0.0039373852301608754
+    ],
+    "curator_block_ci95": [
+     -0.08384740775554322,
+     -0.010510953474685655
+    ],
+    "curators": 14,
+    "loco_range": [
+     -0.05740700429035596,
+     -0.0373764219004212
+    ],
+    "mean": -0.04639031710656645,
+    "median": -0.03230769230769231,
+    "n": 22,
+    "outliers": [
+     "uci:76"
+    ],
+    "permutation_p": 0.04215,
+    "sd": 0.0998043075209191,
+    "seed": 207645263,
+    "t_ci95": [
+     -0.0906410680659602,
+     -0.0021395661471727
+    ],
+    "t_p": 0.04076739984171503
+   },
+   "differences": {
+    "ademe_dpe": -0.022857142857142857,
+    "cftc_cot_disaggregated": -0.11964285714285715,
+    "coatings_multinational": -0.07406188281764318,
+    "dft_stats19": -0.007896625987078248,
+    "dgal_alimconfiance": -0.08411214953271029,
+    "fta_national_transit_database": -0.21879021879021882,
+    "hm_land_registry": 0.1354497354497355,
+    "inpi_bce_ratios": -0.012605042016806726,
+    "italian_road_fines": -0.19899665551839466,
+    "kanto_landslides": -0.14285714285714285,
+    "nhif_hospital_cases": -0.04175824175824176,
+    "ntnu_ev_charging": -0.04945054945054945,
+    "nyc_tlc": -0.010989010989010988,
+    "paleobiology_database": -0.01505016722408027,
+    "paris_urban_trees": -0.1196911196911197,
+    "port_noumea_stopovers": -0.021428571428571432,
+    "sffd_fire_incidents": -0.04887218045112782,
+    "sncf_tgv_regularite": 0.010714285714285714,
+    "tx_hhsc_child_care_operations": 0.012987012987012984,
+    "uci:26": -0.2014285714285714,
+    "uci:352": 0.010750119445771618,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_differences": {
+    "ademe_dpe": -0.022857142857142857,
+    "cftc_cot_disaggregated": -0.11964285714285715,
+    "coatings_multinational": -0.07406188281764318,
+    "dft_stats19": -0.007896625987078248,
+    "dgal_alimconfiance": -0.08411214953271029,
+    "fta_national_transit_database": -0.21879021879021876,
+    "hm_land_registry": 0.13544973544973546,
+    "inpi_bce_ratios": -0.012605042016806726,
+    "italian_road_fines": -0.19899665551839466,
+    "kanto_landslides": -0.14285714285714285,
+    "nhif_hospital_cases": -0.04175824175824176,
+    "ntnu_ev_charging": -0.04945054945054945,
+    "nyc_tlc": -0.010989010989010988,
+    "paleobiology_database": -0.01505016722408027,
+    "paris_urban_trees": -0.11969111969111967,
+    "port_noumea_stopovers": -0.021428571428571432,
+    "sffd_fire_incidents": -0.04887218045112782,
+    "sncf_tgv_regularite": 0.010714285714285714,
+    "tx_hhsc_child_care_operations": 0.012987012987012984,
+    "uci:26": -0.2014285714285714,
+    "uci:352": 0.010750119445771618,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 22
+  },
+  "P-TAB|shift|8.0|pooled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     -0.09472127706894906,
+     0.08670403791460353
+    ],
+    "curator_block_ci95": [
+     -0.10837430802038298,
+     0.08046786700855063
+    ],
+    "curators": 14,
+    "loco_range": [
+     -0.02947617448788104,
+     0.011363134208570524
+    ],
+    "mean": -0.006198826437273586,
+    "median": -0.02435391241923905,
+    "n": 22,
+    "outliers": [],
+    "permutation_p": 0.8986,
+    "sd": 0.22177079999629135,
+    "seed": 207645263,
+    "t_ci95": [
+     -0.10452649068808244,
+     0.09212883781353527
+    ],
+    "t_p": 0.8969407923149081
+   },
+   "differences": {
+    "ademe_dpe": 0.3152380952380952,
+    "cftc_cot_disaggregated": -0.375,
+    "coatings_multinational": -0.20013166556945358,
+    "dft_stats19": -0.027279253409906667,
+    "dgal_alimconfiance": 0.14285714285714285,
+    "fta_national_transit_database": -0.3088803088803089,
+    "hm_land_registry": 0.23068783068783066,
+    "inpi_bce_ratios": -0.07563025210084034,
+    "italian_road_fines": -0.08313425704730049,
+    "kanto_landslides": 0.10044642857142855,
+    "nhif_hospital_cases": 0.0010989010989011505,
+    "ntnu_ev_charging": 0.1456043956043956,
+    "nyc_tlc": -0.22408026755852845,
+    "paleobiology_database": -0.12326803631151459,
+    "paris_urban_trees": 0.48262548262548266,
+    "port_noumea_stopovers": -0.021428571428571436,
+    "sffd_fire_incidents": -0.2167919799498747,
+    "sncf_tgv_regularite": -0.19642857142857145,
+    "tx_hhsc_child_care_operations": 0.025974025974025976,
+    "uci:26": -0.2014285714285715,
+    "uci:352": 0.27257525083612044,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_differences": {
+    "ademe_dpe": 0.31523809523809526,
+    "cftc_cot_disaggregated": -0.375,
+    "coatings_multinational": -0.20013166556945358,
+    "dft_stats19": -0.027279253409906667,
+    "dgal_alimconfiance": 0.14285714285714285,
+    "fta_national_transit_database": -0.3088803088803089,
+    "hm_land_registry": 0.23068783068783066,
+    "inpi_bce_ratios": -0.07563025210084032,
+    "italian_road_fines": -0.08313425704730049,
+    "kanto_landslides": 0.10044642857142855,
+    "nhif_hospital_cases": 0.001098901098901095,
+    "ntnu_ev_charging": 0.1456043956043956,
+    "nyc_tlc": -0.22408026755852845,
+    "paleobiology_database": -0.12326803631151459,
+    "paris_urban_trees": 0.4826254826254827,
+    "port_noumea_stopovers": -0.021428571428571436,
+    "sffd_fire_incidents": -0.2167919799498747,
+    "sncf_tgv_regularite": -0.19642857142857145,
+    "tx_hhsc_child_care_operations": 0.025974025974025976,
+    "uci:26": -0.2014285714285714,
+    "uci:352": 0.2725752508361204,
+    "uci:76": 0.19999999999999996
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 22
+  },
+  "P-TS|level_shift|12.0|series_scaled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     -0.1522321428571427,
+     0.08095238095238089
+    ],
+    "curator_block_ci95": [
+     -0.1522321428571427,
+     0.08095238095238089
+    ],
+    "curators": 3,
+    "loco_range": [
+     -0.06282703488372085,
+     0.053765227021040946
+    ],
+    "mean": -0.014900562938353604,
+    "median": 0.026578073089700997,
+    "n": 3,
+    "outliers": [],
+    "permutation_p": 1.0,
+    "sd": 0.12200046504472613,
+    "seed": 207645263,
+    "t_ci95": [
+     -0.3179665190070357,
+     0.28816539313032846
+    ],
+    "t_p": 0.8520613698230919
+   },
+   "differences": {
+    "ecb_euro_fx_reference_rates": 0.026578073089700997,
+    "metropt_porto": -0.1522321428571427,
+    "usgs_water": 0.08095238095238089
+   },
+   "fixed_differences": {
+    "ecb_euro_fx_reference_rates": 0.026578073089700997,
+    "metropt_porto": -0.1522321428571427,
+    "usgs_water": 0.08095238095238089
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 3
+  },
+  "P-TS|level_shift|2.0|series_scaled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     -0.029017857142857137,
+     0.44285714285714284
+    ],
+    "curator_block_ci95": [
+     -0.029017857142857137,
+     0.44285714285714284
+    ],
+    "curators": 3,
+    "loco_range": [
+     -0.0012198920265780698,
+     0.23471760797342192
+    ],
+    "mean": 0.14680578626799556,
+    "median": 0.026578073089700997,
+    "n": 3,
+    "outliers": [],
+    "permutation_p": 0.75,
+    "sd": 0.25789054106017867,
+    "seed": 207645263,
+    "t_ci95": [
+     -0.49382983228329114,
+     0.7874414048192823
+    ],
+    "t_p": 0.4280837268383104
+   },
+   "differences": {
+    "ecb_euro_fx_reference_rates": 0.026578073089700997,
+    "metropt_porto": -0.029017857142857137,
+    "usgs_water": 0.44285714285714284
+   },
+   "fixed_differences": {
+    "ecb_euro_fx_reference_rates": 0.026578073089700997,
+    "metropt_porto": -0.029017857142857137,
+    "usgs_water": 0.44285714285714284
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 3
+  },
+  "P-TS|registered|0.0|series_scaled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     -0.2069940476190476,
+     0.18095238095238086
+    ],
+    "curator_block_ci95": [
+     -0.2069940476190476,
+     0.18095238095238086
+    ],
+    "curators": 3,
+    "loco_range": [
+     -0.0902079872646733,
+     0.10376522702104093
+    ],
+    "mean": 0.0001788021410114212,
+    "median": 0.026578073089700997,
+    "n": 3,
+    "outliers": [],
+    "permutation_p": 1.0,
+    "sd": 0.19531589538565045,
+    "seed": 207645263,
+    "t_ci95": [
+     -0.4850127792907652,
+     0.485370383572788
+    ],
+    "t_p": 0.9988788067293567
+   },
+   "differences": {
+    "ecb_euro_fx_reference_rates": 0.026578073089700997,
+    "metropt_porto": -0.2069940476190476,
+    "usgs_water": 0.18095238095238086
+   },
+   "fixed_differences": {
+    "ecb_euro_fx_reference_rates": 0.026578073089700997,
+    "metropt_porto": -0.2069940476190476,
+    "usgs_water": 0.18095238095238098
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 3
+  },
+  "P-TS|spike|16.0|series_scaled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     -0.05535714285714288,
+     0.19933554817275745
+    ],
+    "curator_block_ci95": [
+     -0.05535714285714288,
+     0.19933554817275745
+    ],
+    "curators": 3,
+    "loco_range": [
+     0.06517857142857142,
+     0.19252491694352158
+    ],
+    "mean": 0.10989756367663343,
+    "median": 0.18571428571428572,
+    "n": 3,
+    "outliers": [],
+    "permutation_p": 0.5,
+    "sd": 0.14327673649763956,
+    "seed": 207645263,
+    "t_ci95": [
+     -0.24602158067366792,
+     0.4658167080269348
+    ],
+    "t_p": 0.3153159462930544
+   },
+   "differences": {
+    "ecb_euro_fx_reference_rates": 0.19933554817275745,
+    "metropt_porto": -0.05535714285714288,
+    "usgs_water": 0.18571428571428572
+   },
+   "fixed_differences": {
+    "ecb_euro_fx_reference_rates": 0.19933554817275745,
+    "metropt_porto": -0.05535714285714288,
+    "usgs_water": 0.18571428571428572
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 3
+  },
+  "P-TS|spike|4.0|series_scaled": {
+   "analysis": {
+    "bootstrap_ci95": [
+     -0.2197916666666667,
+     -0.03333333333333333
+    ],
+    "curator_block_ci95": [
+     -0.2197916666666667,
+     -0.03333333333333333
+    ],
+    "curators": 3,
+    "loco_range": [
+     -0.15889915559246956,
+     -0.06566998892580289
+    ],
+    "mean": -0.11704388150609081,
+    "median": -0.09800664451827246,
+    "n": 3,
+    "outliers": [],
+    "permutation_p": 0.25,
+    "sd": 0.09467570866626179,
+    "seed": 207645263,
+    "t_ci95": [
+     -0.3522313797906393,
+     0.11814361677845765
+    ],
+    "t_p": 0.16556575901344753
+   },
+   "differences": {
+    "ecb_euro_fx_reference_rates": -0.09800664451827246,
+    "metropt_porto": -0.21979166666666666,
+    "usgs_water": -0.03333333333333333
+   },
+   "fixed_differences": {
+    "ecb_euro_fx_reference_rates": -0.09800664451827243,
+    "metropt_porto": -0.21979166666666666,
+    "usgs_water": -0.03333333333333333
+   },
+   "fixed_members": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "n_clusters": 3
+  }
+ },
+ "complementarity_mean_by_arm": {
+  "P-TAB|registered|0.0|pooled": {
+   "both": 0.1686314495245557,
+   "ml_only": 0.10847085509960797,
+   "neither": 0.4896017128341678,
+   "rule_only": 0.2332959825416685
+  },
+  "P-TAB|scale|3.0|pooled": {
+   "both": 0.09895885821835936,
+   "ml_only": 0.09005491451661185,
+   "neither": 0.6834823347383582,
+   "rule_only": 0.12750389252667052
+  },
+  "P-TAB|scale|30.0|pooled": {
+   "both": 0.2268667757897747,
+   "ml_only": 0.10030344427746166,
+   "neither": 0.3632018110509616,
+   "rule_only": 0.309627968881802
+  },
+  "P-TAB|shift|2.0|pooled": {
+   "both": 0.04972145607924741,
+   "ml_only": 0.0842294456018589,
+   "neither": 0.8282099698236013,
+   "rule_only": 0.037839128495292446
+  },
+  "P-TAB|shift|8.0|pooled": {
+   "both": 0.09986311089371709,
+   "ml_only": 0.17266114561431006,
+   "neither": 0.5610134243149363,
+   "rule_only": 0.1664623191770365
+  },
+  "P-TS|level_shift|12.0|series_scaled": {
+   "both": 0.40366832779623474,
+   "ml_only": 0.1076388888888889,
+   "neither": 0.39595445736434104,
+   "rule_only": 0.09273832595053526
+  },
+  "P-TS|level_shift|2.0|series_scaled": {
+   "both": 0.19721991509782208,
+   "ml_only": 0.01140873015873016,
+   "neither": 0.633156838316722,
+   "rule_only": 0.1582145164267257
+  },
+  "P-TS|registered|0.0|series_scaled": {
+   "both": 0.35500761351052046,
+   "ml_only": 0.10233134920634922,
+   "neither": 0.4401508859357697,
+   "rule_only": 0.10251015134736065
+  },
+  "P-TS|spike|16.0|series_scaled": {
+   "both": 0.5499826965669988,
+   "ml_only": 0.0879718069398302,
+   "neither": 0.16417612587670727,
+   "rule_only": 0.19786937061646367
+  },
+  "P-TS|spike|4.0|series_scaled": {
+   "both": 0.0532265134736065,
+   "ml_only": 0.15240748431155407,
+   "neither": 0.7590023994093761,
+   "rule_only": 0.03536360280546327
+  }
+ },
+ "completed_runs": 1098,
+ "evidence_class": "exploratory_not_confirmatory",
+ "severity_curve": {
+  "P-TAB|registered|pooled": {
+   "copod": {
+    "0.0": 0.15846900155613383
+   },
+   "ecod": {
+    "0.0": 0.15081737680573218
+   },
+   "hbos": {
+    "0.0": 0.05770585513376696
+   },
+   "iforest": {
+    "0.0": 0.044676255268159264
+   },
+   "iqr": {
+    "0.0": 0.3322674490489629
+   },
+   "knn": {
+    "0.0": 0.6574213481964085
+   },
+   "lof": {
+    "0.0": 0.3752633762114798
+   },
+   "pca": {
+    "0.0": 0.49536291919746506
+   },
+   "zscore": {
+    "0.0": 0.4715874150834855
+   }
+  },
+  "P-TAB|scale|pooled": {
+   "copod": {
+    "3.0": 0.11791043569923312,
+    "30.0": 0.17537586252161358
+   },
+   "ecod": {
+    "3.0": 0.12385113594465616,
+    "30.0": 0.15635348494317264
+   },
+   "hbos": {
+    "3.0": 0.05091694446431993,
+    "30.0": 0.05843845586636769
+   },
+   "iforest": {
+    "3.0": 0.02428432637705405,
+    "30.0": 0.05023713583404884
+   },
+   "iqr": {
+    "3.0": 0.20253556303566148,
+    "30.0": 0.5027266026580376
+   },
+   "knn": {
+    "3.0": 0.44450016686535154,
+    "30.0": 0.7575128424071392
+   },
+   "lof": {
+    "3.0": 0.2860743405500439,
+    "30.0": 0.5088166355994973
+   },
+   "pca": {
+    "3.0": 0.27555905924413987,
+    "30.0": 0.5834571232988154
+   },
+   "zscore": {
+    "3.0": 0.2503899384543984,
+    "30.0": 0.5702628866851158
+   }
+  },
+  "P-TAB|shift|pooled": {
+   "copod": {
+    "2.0": 0.11576702906416127,
+    "8.0": 0.15444177046251764
+   },
+   "ecod": {
+    "2.0": 0.11871468323277233,
+    "8.0": 0.14373940215264963
+   },
+   "hbos": {
+    "2.0": 0.046686537003566404,
+    "8.0": 0.06118652210408105
+   },
+   "iforest": {
+    "2.0": 0.02617348557884909,
+    "8.0": 0.05897996555410748
+   },
+   "iqr": {
+    "2.0": 0.11992226156251568,
+    "8.0": 0.25617058041953017
+   },
+   "knn": {
+    "2.0": 0.2650525619457315,
+    "8.0": 0.7256619888167338
+   },
+   "lof": {
+    "2.0": 0.2265678054811301,
+    "8.0": 0.37702588656073305
+   },
+   "pca": {
+    "2.0": 0.13869420946153346,
+    "8.0": 0.3866342599053676
+   },
+   "zscore": {
+    "2.0": 0.05519890758656405,
+    "8.0": 0.2764802797219769
+   }
+  },
+  "P-TS|level_shift|series_scaled": {
+   "copod": {
+    "2.0": 0.16180555555555556,
+    "12.0": 0.4770833333333333
+   },
+   "ecod": {
+    "2.0": 0.0763888888888889,
+    "12.0": 0.5888888888888889
+   },
+   "hbos": {
+    "2.0": 0.11388888888888889,
+    "12.0": 0.4298611111111111
+   },
+   "iforest": {
+    "2.0": 0.1729166666666667,
+    "12.0": 0.34375
+   },
+   "iqr": {
+    "2.0": 0.3550872093023256,
+    "12.0": 0.3550872093023256
+   },
+   "knn": {
+    "2.0": 0.37939276485788115,
+    "12.0": 0.6689760981912145
+   },
+   "lof": {
+    "2.0": 0.3891149870801034,
+    "12.0": 0.5217538759689923
+   },
+   "pca": {
+    "2.0": 0.16689276485788115,
+    "12.0": 0.5488372093023256
+   },
+   "zscore": {
+    "2.0": 0.35578165374677,
+    "12.0": 0.6377260981912145
+   }
+  },
+  "P-TS|registered|series_scaled": {
+   "copod": {
+    "0.0": 0.4215277777777778
+   },
+   "ecod": {
+    "0.0": 0.5138888888888888
+   },
+   "hbos": {
+    "0.0": 0.34652777777777777
+   },
+   "iforest": {
+    "0.0": 0.24305555555555555
+   },
+   "iqr": {
+    "0.0": 0.35508720930232557
+   },
+   "knn": {
+    "0.0": 0.6543927648578811
+   },
+   "lof": {
+    "0.0": 0.5210594315245478
+   },
+   "pca": {
+    "0.0": 0.500920542635659
+   },
+   "zscore": {
+    "0.0": 0.5599483204134367
+   }
+  },
+  "P-TS|spike|series_scaled": {
+   "copod": {
+    "4.0": 0.196624677002584,
+    "16.0": 0.6996124031007751
+   },
+   "ecod": {
+    "4.0": 0.149983850129199,
+    "16.0": 0.6156976744186047
+   },
+   "hbos": {
+    "4.0": 0.05578165374677002,
+    "16.0": 0.6418766149870802
+   },
+   "iforest": {
+    "4.0": 0.1981266149870801,
+    "16.0": 0.6519218346253229
+   },
+   "iqr": {
+    "4.0": 0.15195413436692506,
+    "16.0": 0.6874354005167959
+   },
+   "knn": {
+    "4.0": 0.3543927648578811,
+    "16.0": 0.7464954780361758
+   },
+   "lof": {
+    "4.0": 0.08286498708010336,
+    "16.0": 0.1821705426356589
+   },
+   "pca": {
+    "4.0": 0.4016634366925064,
+    "16.0": 0.9279069767441861
+   },
+   "zscore": {
+    "4.0": 0.025226098191214474,
+    "16.0": 0.8082687338501292
+   }
+  }
+ }
+}
