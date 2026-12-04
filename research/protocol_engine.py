@@ -596,7 +596,7 @@ def registered_positives(test_units: int, budget: float) -> int:
     k = us.alert_count(test_units, budget)
     if test_units < MIN_TEST_UNITS or k < MIN_ALERTS:
         raise of.InapplicableFailure(
-            f"below_floor: {test_units} test units, k={k}; need >= {MIN_TEST_UNITS} and {MIN_ALERTS}"
+            f"below_floor: {test_units} units, k={k}; need >= {MIN_TEST_UNITS} and {MIN_ALERTS}"
         )
     return max(MIN_POSITIVES, k)
 
