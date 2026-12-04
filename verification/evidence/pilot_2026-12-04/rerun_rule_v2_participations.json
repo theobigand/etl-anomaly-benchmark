@@ -1,0 +1,22 @@
+[
+ [
+  "fin_institute_nl",
+  "P-SEQ"
+ ],
+ [
+  "melbourne_pedestrian",
+  "P-TS"
+ ],
+ [
+  "nasa_omni_near_earth_solar_wind",
+  "P-TS"
+ ],
+ [
+  "nih_research_grants",
+  "P-TAB"
+ ],
+ [
+  "us_treasury_dts",
+  "P-TAB"
+ ]
+]

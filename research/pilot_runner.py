@@ -79,6 +79,12 @@ def schedule(
     )
 
 
+def select(rows: list[dict[str, Any]], pairs: list[list[str]]) -> list[dict[str, Any]]:
+    """Schedule rows of the listed (group, protocol) participations only."""
+    wanted = {tuple(pair) for pair in pairs}
+    return [r for r in rows if (r["group"], r["protocol"]) in wanted]
+
+
 def config_for(row: dict[str, Any], study: str = STUDY) -> ex.ExecutionConfig:
     return ex.ExecutionConfig(
         protocol=row["protocol"],
@@ -178,11 +184,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=207645263)
     parser.add_argument("--timeout", type=int, default=REGISTERED_TIMEOUT)
+    parser.add_argument("--only", type=Path, help="JSON list of [group, protocol] pairs")
     parser.add_argument("--limit", type=int, default=0, help="stop after N runs (0 = all)")
     args = parser.parse_args(argv)
     panel = json.loads(args.panel.read_text())
     ledger = json.loads((args.evidence / "utilization_ledger.json").read_text())["groups"]
     rows = schedule(panel["groups"], ledger, args.seed)
+    if args.only:
+        rows = select(rows, json.loads(args.only.read_text()))
     args.output.mkdir(parents=True, exist_ok=True)
     write_manifest(args.output, panel, args.seed, _head())
     log = args.output / "attempts.jsonl"

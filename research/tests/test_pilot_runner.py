@@ -78,3 +78,11 @@ def test_manifest_records_commit_seed_and_panel_digest_once(tmp_path):
     assert first["commit"] == "deadbeef" and first["panel_sha256"] == "abc"
     pr.write_manifest(tmp_path, panel, 6, "other")
     assert json.loads(path.read_text()) == first
+
+
+def test_select_keeps_only_listed_participations():
+    rows = pr.schedule(["a", "multi", "ts"], LEDGER, seed=1)
+    picked = pr.select(rows, [["a", "P-TAB"], ["ts", "P-TS"]])
+    assert {(r["group"], r["protocol"]) for r in picked} == {("a", "P-TAB"), ("ts", "P-TS")}
+    assert len(picked) == 18
+    assert pr.select(rows, []) == []
