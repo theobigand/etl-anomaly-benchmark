@@ -1,0 +1,121 @@
+{
+  "base_head": "36b9dceddccd83ca36c421f33c53d6d854f162ac",
+  "command": "python -m mutmut run \"research.<module>.*\" in a scratch copy on a case-sensitive volume with a narrowed pyproject and process_isolation = forkserver, with only the module's test file",
+  "date": "2026-12-04",
+  "environment": {
+    "mutmut": "3.8.x (etl-mutation-venv)",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement of the scientific-execution research modules (pilot runner and analysis, study panel, campaign runner and analysis, corpus disposition); not the controller campaign, not attested",
+  "modules": {
+    "research/campaign_analysis.py": {
+      "eligible": 326,
+      "killed": 317,
+      "level": "L3",
+      "raw_score": 97.2,
+      "source_sha256": "0f5a0e4598ac8c54eaa73cbd4204fcf55280d0e6fdf3195686d161778997446e",
+      "status": "PASS_RAW",
+      "survived": 9,
+      "threshold": 95
+    },
+    "research/campaign_runner.py": {
+      "eligible": 248,
+      "killed": 245,
+      "level": "L3",
+      "raw_score": 98.8,
+      "source_sha256": "e17ab286f016276541bda98aed555ecd5d23dd632b97712d85b79ebbb9e3a2b2",
+      "status": "PASS_RAW",
+      "survived": 3,
+      "threshold": 95
+    },
+    "research/corpus_disposition.py": {
+      "eligible": 149,
+      "killed": 146,
+      "level": "L2",
+      "raw_score": 98.0,
+      "source_sha256": "cfa803356530bead9ac06e5dfc6b6eeff1f7fd0a0c06a631a31d98e739294176",
+      "status": "PASS_RAW",
+      "survived": 3,
+      "threshold": 90
+    },
+    "research/pilot_analysis.py": {
+      "eligible": 960,
+      "killed": 945,
+      "level": "L4",
+      "raw_score": 98.4,
+      "source_sha256": "b54936c223de6991233e3d6bc7ad1c3de12fb1767062223195e677f34d65d049",
+      "status": "PASS_RAW",
+      "survived": 15,
+      "threshold": 98
+    },
+    "research/pilot_mapping.py": {
+      "eligible": 87,
+      "killed": 86,
+      "level": "L2",
+      "raw_score": 98.9,
+      "source_sha256": "f56b4435401532a6c67c40dc1eae1ae9d36e3c11920756dac2b6a97670bb41f3",
+      "status": "PASS_RAW",
+      "survived": 1,
+      "threshold": 90
+    },
+    "research/pilot_panel_freeze.py": {
+      "eligible": 179,
+      "killed": 175,
+      "level": "L3",
+      "raw_score": 97.8,
+      "source_sha256": "4c6354f498f03aa3c783b9ba401ebf1c2111e76df9bbf8cf833fd160ed85448d",
+      "status": "PASS_RAW",
+      "survived": 4,
+      "threshold": 95
+    },
+    "research/pilot_runner.py": {
+      "eligible": 500,
+      "killed": 492,
+      "level": "L3",
+      "raw_score": 98.4,
+      "source_sha256": "b8266b8c23545cb5769d06414f7630da4ded3e2660600b7b34fae3d338c141b5",
+      "status": "PASS_RAW",
+      "survived": 8,
+      "threshold": 95
+    },
+    "research/study_panel.py": {
+      "eligible": 71,
+      "killed": 70,
+      "level": "L3",
+      "raw_score": 98.6,
+      "source_sha256": "2bb0d41608338c3258b1fc3d98d9aab4571a3a37c1ae86af7e55159fa5ce64f3",
+      "status": "PASS_RAW",
+      "survived": 1,
+      "threshold": 95
+    }
+  },
+  "note": "No survivor was marked equivalent and none was individually reviewed. Some survivors are equivalent on a case-insensitive file system (upper-cased file names) or are redundant argument forms (integers(n) against integers(0, n)).",
+  "survivors": {
+    "research/campaign_analysis.py": [
+      "9 survived; not individually owner-reviewed"
+    ],
+    "research/campaign_runner.py": [
+      "3 survived; not individually owner-reviewed"
+    ],
+    "research/corpus_disposition.py": [
+      "3 survived; not individually owner-reviewed"
+    ],
+    "research/pilot_analysis.py": [
+      "15 survived; not individually owner-reviewed"
+    ],
+    "research/pilot_mapping.py": [
+      "1 survived; not individually owner-reviewed"
+    ],
+    "research/pilot_panel_freeze.py": [
+      "4 survived; not individually owner-reviewed"
+    ],
+    "research/pilot_runner.py": [
+      "8 survived; not individually owner-reviewed"
+    ],
+    "research/study_panel.py": [
+      "1 survived; not individually owner-reviewed"
+    ]
+  },
+  "working_tree": "clean apart from the measured modules and their tests"
+}
