@@ -68,6 +68,8 @@ smaller than the registry's structural floor count (see the exclusions recorded 
 
 ## 6. Resources and failure policy
 
-Sequential execution, one group per invocation, row cap 200,000 per group, runtime and peak RSS recorded. A detector that
+Per-run timeout 900 seconds (registered 2026-12-04 after observing that local outlier factor exceeded 5 minutes on a 30,000-unit group;
+a timeout is a `failed` run with reason `timeout` and follows section 2, so large groups may lose the slowest members and
+attrition by detector is reported). Sequential execution, one group per invocation, row cap 200,000 per group, runtime and peak RSS recorded. A detector that
 cannot run within resources is `failed` with the reason and follows section 2. All scheduled runs, including failures,
 are retained and reported. No retries other than reruns of identical configurations that resume from completed results.
