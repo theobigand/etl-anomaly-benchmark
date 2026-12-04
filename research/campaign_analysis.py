@@ -42,7 +42,7 @@ def arm_reports(
     curator_of: dict[str, str],
     seed: int,
 ) -> dict[ArmKey, dict[str, Any]]:
-    """Per arm: cluster differences (rule - ML), the registered inference and a fixed-ML-membership check."""
+    """Per arm: cluster differences (rule - ML), registered inference, fixed-membership check."""
     out: dict[ArmKey, dict[str, Any]] = {}
     for arm, members in sorted(_by_arm(runs).items()):
         parts = pa.participations(members)
