@@ -450,7 +450,8 @@ def _bound_evidence(record: dict[str, Any], purpose: str, allowed: frozenset[str
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         raise PermissionError(f"no readable evidence binding for {purpose}: {error!r}") from error
     actual = hashlib.sha256(json.dumps(panel, sort_keys=True).encode()).hexdigest()
-    if not stated == actual == record.get("panel_sha256"):
+    registered = paths.get("panel_sha256", record.get("panel_sha256"))
+    if not stated == actual == registered:
         raise PermissionError(f"frozen panel digest mismatch for {purpose}")
     if allowed != frozenset(panel.get("groups", [])):
         raise PermissionError(f"allowlist differs from the frozen panel for {purpose}")
