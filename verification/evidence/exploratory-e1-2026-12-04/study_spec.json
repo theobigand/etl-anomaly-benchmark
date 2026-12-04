@@ -1,0 +1,239 @@
+{
+ "arms": [
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "operator": "scale",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 3.0
+  },
+  {
+   "operator": "scale",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 30.0
+  },
+  {
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 2.0
+  },
+  {
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 8.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 0.0
+  },
+  {
+   "operator": "level_shift",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 2.0
+  },
+  {
+   "operator": "level_shift",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 12.0
+  },
+  {
+   "operator": "spike",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 4.0
+  },
+  {
+   "operator": "spike",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 16.0
+  }
+ ],
+ "owner_seed": 207645263,
+ "participations": [
+  {
+   "category": "C2a",
+   "group": "ademe_dpe",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "cftc_cot_disaggregated",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "coatings_multinational",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "dft_stats19",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "dgal_alimconfiance",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "fta_national_transit_database",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "hm_land_registry",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "inpi_bce_ratios",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "italian_road_fines",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "kanto_landslides",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "nhif_hospital_cases",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "ntnu_ev_charging",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "nyc_tlc",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "paleobiology_database",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "paris_urban_trees",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "port_noumea_stopovers",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "sffd_fire_incidents",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "sncf_tgv_regularite",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "tx_hhsc_child_care_operations",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:26",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "uci:352",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:76",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C3",
+   "group": "cnc_five_axis_milling",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "danish_district_heating",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "dwd_germany",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "ecb_euro_fx_reference_rates",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "german_water_demand",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "metropt_porto",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "ndbc_moored_buoys",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "noaa_coops",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "rki_surveillance",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "rte_france_grid",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "usgs_water",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "vif_aegis",
+   "protocol": "P-TS"
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e1-2026-12-04"
+}

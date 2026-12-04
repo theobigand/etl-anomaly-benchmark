@@ -1,0 +1,28 @@
+{
+ "disposition": "reserved_holdout: not accessed by E1; any use needs a new registered study",
+ "clusters": {
+  "austin_surface_water_quality": "P-TAB",
+  "backblaze": "P-TS",
+  "bloomington_locus_solar_monitoring": "P-TS",
+  "colorado_regulated_storage_tanks": "P-TAB",
+  "cubico_kelmarsh": "P-TS",
+  "delaware_state_purchasing_cards": "P-TAB",
+  "dmsp_ssj_auroral": "P-TS",
+  "fdic_bank_financials": "P-TAB",
+  "florida_bridge_inspections": "P-TAB",
+  "fugaku_riken": "P-TAB",
+  "german_paying_agency": "P-TAB",
+  "gfz_potsdam_kp": "P-TS",
+  "lyft_bikeshare": "P-TAB",
+  "montgomery_county_liquor_control_sales": "P-TAB",
+  "montreal_contracts": "P-TAB",
+  "pnnl_epri_bess": "P-TS",
+  "seattle_fremont_bridge_counter": "P-TS",
+  "sfo_passenger_statistics": "P-TAB",
+  "surf_lisa_slurm": "P-TAB",
+  "telecom_operator_kpis": "P-TS",
+  "uci:760": "P-TAB",
+  "wa_ev_population": "P-TAB"
+ },
+ "selection": "see panel.json selection_rule"
+}
