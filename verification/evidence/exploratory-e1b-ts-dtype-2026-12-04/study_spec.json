@@ -1,0 +1,84 @@
+{
+ "arms": [
+  {
+   "operator": "registered",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 0.0
+  },
+  {
+   "operator": "level_shift",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 2.0
+  },
+  {
+   "operator": "level_shift",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 12.0
+  },
+  {
+   "operator": "spike",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 4.0
+  },
+  {
+   "operator": "spike",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 16.0
+  }
+ ],
+ "owner_seed": 207645263,
+ "participations": [
+  {
+   "category": "C3",
+   "group": "cnc_five_axis_milling",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "danish_district_heating",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "dwd_germany",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "german_water_demand",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "ndbc_moored_buoys",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "noaa_coops",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "rki_surveillance",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "rte_france_grid",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "vif_aegis",
+   "protocol": "P-TS"
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e1b-ts-dtype-2026-12-04"
+}
