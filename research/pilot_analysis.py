@@ -1,8 +1,8 @@
 """Pilot analysis of real unit-level runs: family means, cluster differences, inference, sizing.
 
-Implements ``verification/pilot_protocol_v1.md``: per-participation recall of the rule family minus the
-classical-ML family, averaged per provenance cluster, analysed with an equal-weight Student t and
-registered sensitivities, then sized with the D-04 planning rule. Reads completed run directories
+Implements ``verification/pilot_protocol_v1.md``: per-participation recall of the rule family minus
+the classical-ML family, averaged per provenance cluster, analysed with an equal-weight Student t
+and registered sensitivities, then sized with the D-04 planning rule. Reads completed runs
 only; failed runs are counted and never imputed.
 """
 
@@ -91,7 +91,7 @@ def _percentile_ci(draws: np.ndarray) -> list[float]:
 
 
 def analyse(diffs: dict[str, float], curator_of: dict[str, str], seed: int) -> dict[str, Any]:
-    """Equal-weight t analysis with cluster, curator-block, leave-one-curator-out and sign-flip checks."""
+    """Equal-weight t analysis with cluster, curator-block, leave-one-out and sign-flip checks."""
     clusters = sorted(diffs)
     x = np.array([diffs[c] for c in clusters])
     n = len(x)
@@ -130,7 +130,9 @@ def analyse(diffs: dict[str, float], curator_of: dict[str, str], seed: int) -> d
         "loco_range": [min(loco), max(loco)],
         "permutation_p": float(perm.mean()),
         "median": float(np.median(x)),
-        "outliers": [c for c, v in zip(clusters, x) if v < q1 - fence or v > q3 + fence],
+        "outliers": [
+            c for c, v in zip(clusters, x, strict=True) if v < q1 - fence or v > q3 + fence
+        ],
         "seed": seed,
     }
 
