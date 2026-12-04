@@ -232,3 +232,144 @@ def test_artifact_integrity_flags_divergence_from_governance_records(tmp_path):
         "purpose": ["purpose"],
         "missing_ledger_event": ["noevent"],
     }
+
+
+def _write_campaign(tmp_path, clusters=("a", "b", "c", "d"), with_rel=True):
+    runs_dir = tmp_path / "runs"
+    values = {"a": (0.5, 0.2), "b": (0.4, 0.3), "c": (0.7, 0.2), "d": (0.3, 0.3)}
+    runs = []
+    for group in clusters:
+        runs += _runs_for(group, "P-TAB", *values[group])
+    if with_rel:
+        runs += _runs_for("rel", "P-REL", 1.0, 0.1, category="C5")
+    for n, run in enumerate(runs):
+        d = runs_dir / f"r{n}"
+        d.mkdir(parents=True)
+        (d / "result.json").write_text(json.dumps(run))
+    failed = runs_dir / "f0"
+    failed.mkdir()
+    (failed / "failure.json").write_text("{}")
+    (runs_dir / "attempts.jsonl").write_text(
+        "\n".join(json.dumps({"status": s}) for s in ("completed", "failed", "completed")) + "\n"
+    )
+    mapping = tmp_path / "map.json"
+    names = [*clusters, "rel"]
+    mapping.write_text(
+        json.dumps(
+            {
+                "clusters": {g: g.upper() for g in names},
+                "curators": {g.upper(): f"u{i % 2}" for i, g in enumerate(names)},
+            }
+        )
+    )
+    return runs_dir, mapping, runs
+
+
+def test_main_report_has_exactly_the_registered_sections_and_values(tmp_path):
+    runs_dir, mapping, runs = _write_campaign(tmp_path)
+    ledger = tmp_path / "ledger.json"
+    ledger.write_text(
+        json.dumps({"exposed_groups": ["a", "b", "c", "d", "rel"], "purpose": "pilot"})
+    )
+    schedule = tmp_path / "schedule.json"
+    schedule.write_text(
+        json.dumps(
+            [
+                {"group": g, "category": "C2a", "protocol": "P-TAB", "detector": d}
+                for g in ("a", "b", "c", "d")
+                for d in (*pa.RULE_FAMILY["P-TAB"], *pa.ML_FAMILY)
+            ]
+        )
+    )
+    out = tmp_path / "report.json"
+    argv = ["--runs", str(runs_dir), "--mapping", str(mapping), "--output", str(out)]
+    assert pa.main([*argv, "--exposure-ledger", str(ledger), "--schedule", str(schedule)]) == 0
+    text = out.read_text()
+    report = json.loads(text)
+    assert text == json.dumps(report, indent=1, sort_keys=True) + "\n"
+    assert set(report) == {
+        "failed_runs", "completed_runs", "participations", "cluster_differences_primary",
+        "primary", "pooled_secondary", "artifact_integrity", "attempt_statuses",
+        "evidence_class", "fixed_membership", "attrition", "bounds", "sizing",
+    }  # fmt: skip
+    parts = pa.participations(runs)
+    clusters = json.loads(mapping.read_text())
+    curators = clusters["curators"]
+    primary = pa.cluster_differences(parts, clusters["clusters"])
+    pooled = pa.cluster_differences(parts, clusters["clusters"], protocols=None)
+    assert report["failed_runs"] == 1 and report["completed_runs"] == len(runs)
+    assert report["participations"] == json.loads(
+        json.dumps({"total": 5, "incomplete": 0, "items": parts})
+    )
+    assert report["cluster_differences_primary"] == pytest.approx(primary)
+    assert set(primary) == {"A", "B", "C", "D"} and len(pooled) == 5
+    expected = json.loads(json.dumps(pa.analyse(primary, curators, 207645263)))
+    assert report["primary"] == expected
+    expected_pooled = json.loads(json.dumps(pa.analyse(pooled, curators, 207645263)))
+    assert report["pooled_secondary"] == expected_pooled
+    assert report["attempt_statuses"] == {"completed": 2, "failed": 1}
+    assert report["evidence_class"] == "pilot_design_evidence_not_confirmatory"
+    assert report["artifact_integrity"] == {
+        "runs": len(runs),
+        "violations": {"missing_ledger_event": sorted(f"r{i}" for i in range(len(runs)))},
+    }
+    fixed = pa.fixed_membership_differences(runs, parts, clusters["clusters"])
+    assert report["fixed_membership"] == json.loads(
+        json.dumps(
+            {
+                "members": fixed["members"],
+                "n": 4,
+                "analysis": pa.analyse(fixed["differences"], curators, 207645263),
+            }
+        )
+    )
+    assert report["attrition"] == json.loads(
+        json.dumps(pa.attrition(runs, json.loads(schedule.read_text())))
+    )
+    keys = sorted(
+        {(r["group"], r["category"], r["protocol"]) for r in json.loads(schedule.read_text())}
+    )
+    assert report["bounds"] == json.loads(json.dumps(pa.bounds(parts, keys, clusters["clusters"])))
+    assert report["sizing"] == json.loads(json.dumps(pa.sizing(report["primary"]["sd"], 4)))
+
+
+def test_main_seed_option_changes_the_resampling_and_default_matches_the_owner_seed(tmp_path):
+    runs_dir, mapping, _ = _write_campaign(tmp_path)
+    base = ["--runs", str(runs_dir), "--mapping", str(mapping)]
+    reports = {}
+    for name, extra in (
+        ("default", []),
+        ("explicit", ["--seed", "207645263"]),
+        ("other", ["--seed", "1"]),
+    ):
+        out = tmp_path / f"{name}.json"
+        pa.main([*base, "--output", str(out), *extra])
+        reports[name] = json.loads(out.read_text())["primary"]
+    assert reports["default"] == reports["explicit"]
+    assert reports["default"]["seed"] == 207645263 and reports["other"]["seed"] == 1
+
+
+def test_main_with_fewer_than_three_clusters_reports_a_note_and_no_sizing(tmp_path):
+    runs_dir, mapping, _ = _write_campaign(tmp_path, clusters=("a", "b"), with_rel=False)
+    out = tmp_path / "r.json"
+    pa.main(["--runs", str(runs_dir), "--mapping", str(mapping), "--output", str(out)])
+    report = json.loads(out.read_text())
+    assert report["primary"] == {"n": 2, "note": "fewer than three clusters"}
+    assert report["pooled_secondary"] is None
+    assert report["fixed_membership"]["analysis"] is None and report["fixed_membership"]["n"] == 2
+    assert "sizing" not in report and "attrition" not in report and "bounds" not in report
+    assert "artifact_integrity" not in report
+
+
+def test_main_requires_runs_mapping_and_output_and_documents_itself(capsys):
+    full = ["--runs", "r", "--mapping", "m", "--output", "o"]
+    for drop in range(0, 6, 2):
+        with pytest.raises(SystemExit) as stopped:
+            pa.main(full[:drop] + full[drop + 2 :])
+        assert stopped.value.code == 2
+    with pytest.raises(SystemExit):
+        pa.main(["--help"])
+    text = " ".join(capsys.readouterr().out.split())
+    assert pa.__doc__.splitlines()[0] in text
+    assert "clusters: group->cluster, curators" in text
+    assert "JSON list of scheduled run rows" in text
