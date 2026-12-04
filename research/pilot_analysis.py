@@ -39,21 +39,28 @@ PERMUTATIONS = 20_000
 
 def participations(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Family means per (group, category, protocol); a run is a completed result record."""
-    cells: dict[tuple[str, str, str], dict[str, list[float]]] = defaultdict(
-        lambda: {"rule": [], "ml": []}
+    cells: dict[tuple[str, str, str], dict[str, Any]] = defaultdict(
+        lambda: {"rule": [], "ml": [], "ids": set(), "seen": [], "dup": False}
     )
     for run in runs:
         config = run["config"]
         protocol = config["protocol"]
         detector = config["detector"]
         key = (config["groups"][0], config.get("category", ""), protocol)
+        cell = cells[key]
+        cell["dup"] = cell["dup"] or detector in cell["seen"]
+        cell["seen"].append(detector)
+        cell["ids"].add(
+            (config.get("seed"), run.get("k"), run.get("positives"), run.get("units_scored"))
+        )
         if detector in RULE_FAMILY[protocol]:
             cells[key]["rule"].append(run["recall_at_k"])
         elif detector in ML_FAMILY:
             cells[key]["ml"].append(run["recall_at_k"])
     out = []
     for (group, category, protocol), fam in sorted(cells.items()):
-        complete = bool(fam["rule"]) and bool(fam["ml"])
+        pairing_valid = len(fam["ids"]) == 1 and not fam["dup"]
+        complete = bool(fam["rule"]) and bool(fam["ml"]) and pairing_valid
         rule = float(np.mean(fam["rule"])) if fam["rule"] else None
         ml = float(np.mean(fam["ml"])) if fam["ml"] else None
         out.append(
@@ -65,10 +72,72 @@ def participations(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "ml": ml,
                 "rule_members": len(fam["rule"]),
                 "ml_members": len(fam["ml"]),
+                "pairing_valid": pairing_valid,
                 "complete": complete,
                 "difference": rule - ml if complete else None,
             }
         )
+    return out
+
+
+def attrition(runs: list[dict[str, Any]], scheduled: list[dict[str, Any]]) -> dict[str, Any]:
+    """Scheduled versus completed runs, per detector, and participations with no result at all."""
+    done = {
+        (
+            r["config"]["groups"][0],
+            r["config"].get("category", ""),
+            r["config"]["protocol"],
+            r["config"]["detector"],
+        )
+        for r in runs
+    }
+    by_detector: dict[str, dict[str, int]] = defaultdict(lambda: {"scheduled": 0, "completed": 0})
+    cells: dict[tuple[str, str, str], int] = defaultdict(int)
+    for row in scheduled:
+        key = (row["group"], row["category"], row["protocol"])
+        hit = (*key, row["detector"]) in done
+        by_detector[row["detector"]]["scheduled"] += 1
+        by_detector[row["detector"]]["completed"] += int(hit)
+        cells[key] += int(hit)
+    return {
+        "scheduled_runs": len(scheduled),
+        "completed_runs": sum(d["completed"] for d in by_detector.values()),
+        "by_detector": dict(sorted(by_detector.items())),
+        "participations_scheduled": len(cells),
+        "participations_without_result": sorted([list(k) for k, n in cells.items() if n == 0]),
+    }
+
+
+def bounds(
+    parts: list[dict[str, Any]],
+    scheduled: list[tuple[str, str, str]],
+    cluster_of: dict[str, str],
+    protocols: tuple[str, ...] = PRIMARY_PROTOCOLS,
+) -> dict[str, float]:
+    """Mean cluster difference with every scheduled but incomplete participation set to 0, +1, -1.
+
+    Each cluster's difference is the equal-weight mean over its scheduled participations in the
+    primary protocols; the extremes use the largest possible recall difference, 1.
+    """
+    value = {
+        (p["group"], p["category"], p["protocol"]): p["difference"] for p in parts if p["complete"]
+    }
+    out: dict[str, float] = {}
+    for label, fill in (
+        ("observed_only", None),
+        ("missing_as_zero", 0.0),
+        ("missing_as_plus_max", 1.0),
+        ("missing_as_minus_max", -1.0),
+    ):
+        by_cluster: dict[str, list[float]] = defaultdict(list)
+        for key in scheduled:
+            if key[2] not in protocols:
+                continue
+            got = value.get(key, fill)
+            if got is not None:
+                by_cluster[cluster_of[key[0]]].append(got)
+        means = [float(np.mean(v)) for v in by_cluster.values()]
+        out[label] = float(np.mean(means)) if means else float("nan")
     return out
 
 
@@ -186,6 +255,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=207645263)
+    parser.add_argument("--schedule", type=Path, help="JSON list of scheduled run rows")
     args = parser.parse_args(argv)
     mapping = json.loads(args.mapping.read_text())
     runs, failed = _read_runs(args.runs)
@@ -206,6 +276,11 @@ def main(argv: list[str] | None = None) -> int:
         if len(pooled) >= 3
         else None,
     }
+    if args.schedule is not None:
+        scheduled = json.loads(args.schedule.read_text())
+        report["attrition"] = attrition(runs, scheduled)
+        keys = sorted({(r["group"], r["category"], r["protocol"]) for r in scheduled})
+        report["bounds"] = bounds(parts, keys, mapping["clusters"])
     if len(primary) < 3:
         report["primary"] = {"n": len(primary), "note": "fewer than three clusters"}
     else:

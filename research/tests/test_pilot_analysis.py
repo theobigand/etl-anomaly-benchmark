@@ -113,3 +113,51 @@ def test_cli_reads_runs_and_writes_a_report(tmp_path):
     report = json.loads(out.read_text())
     assert report["primary"]["n"] == 2 and report["failed_runs"] == 1
     assert report["participations"]["total"] == 2
+
+
+def test_mismatched_pairing_makes_the_participation_invalid():
+    runs = _runs_for("g", "P-TAB", 0.5, 0.2)
+    runs[3]["config"]["seed"] = 999  # one member ran on different injected data
+    (part,) = pa.participations(runs)
+    assert part["complete"] is False and part["pairing_valid"] is False
+    runs = _runs_for("g", "P-TAB", 0.5, 0.2)
+    runs[4]["positives"] = 21
+    (part,) = pa.participations(runs)
+    assert part["pairing_valid"] is False
+
+
+def test_duplicate_detector_runs_are_refused_not_double_counted():
+    runs = _runs_for("g", "P-TAB", 0.5, 0.2)
+    runs.append(dict(runs[0]))
+    (part,) = pa.participations(runs)
+    assert part["pairing_valid"] is False
+
+
+def _schedule(groups):
+    return [
+        {"group": g, "protocol": "P-TAB", "category": "C2a", "detector": d, "seed": 1}
+        for g in groups
+        for d in (*pa.RULE_FAMILY["P-TAB"], *pa.ML_FAMILY)
+    ]
+
+
+def test_attrition_counts_scheduled_runs_and_participations_with_no_result():
+    runs = _runs_for("a", "P-TAB", 0.5, 0.2)
+    runs = [r for r in runs if r["config"]["detector"] != "lof"]
+    report = pa.attrition(runs, _schedule(["a", "b"]))
+    assert report["scheduled_runs"] == 18 and report["completed_runs"] == 8
+    assert report["by_detector"]["lof"] == {"scheduled": 2, "completed": 0}
+    assert report["participations_scheduled"] == 2
+    assert report["participations_without_result"] == [["b", "C2a", "P-TAB"]]
+
+
+def test_bounds_replace_missing_participations_by_zero_and_extremes():
+    runs = _runs_for("a", "P-TAB", 0.6, 0.2)  # d = 0.4
+    parts = pa.participations(runs)
+    scheduled = [("a", "C2a", "P-TAB"), ("b", "C2a", "P-TAB")]
+    clusters = {"a": "A", "b": "B"}
+    out = pa.bounds(parts, scheduled, clusters, protocols=("P-TAB", "P-TS"))
+    assert out["observed_only"] == pytest.approx(0.4)
+    assert out["missing_as_zero"] == pytest.approx(0.2)
+    assert out["missing_as_plus_max"] == pytest.approx(0.7)
+    assert out["missing_as_minus_max"] == pytest.approx(-0.3)

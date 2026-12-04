@@ -22,6 +22,7 @@ import unit_executor as ex
 
 ML_FAMILY = pa.ML_FAMILY
 STUDY = "unit-pilot-2026-12-04"
+REGISTERED_TIMEOUT = 900  # pilot_protocol_v1.md section 6
 PROTOCOL_CATEGORIES = {
     "P-TAB": ("C1", "C2a", "C2b", "C4"),
     "P-TS": ("C3",),
@@ -115,7 +116,7 @@ def run_one(
     evidence: Path,
     views: Path,
     log: Path,
-    timeout: int = 3600,
+    timeout: int = REGISTERED_TIMEOUT,
     auth_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Execute one configuration in a subprocess; always log the attempt."""
@@ -176,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--views", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=207645263)
-    parser.add_argument("--timeout", type=int, default=3600)
+    parser.add_argument("--timeout", type=int, default=REGISTERED_TIMEOUT)
     parser.add_argument("--limit", type=int, default=0, help="stop after N runs (0 = all)")
     args = parser.parse_args(argv)
     panel = json.loads(args.panel.read_text())
