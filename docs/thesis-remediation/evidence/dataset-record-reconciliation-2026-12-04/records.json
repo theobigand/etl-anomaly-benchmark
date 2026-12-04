@@ -1,0 +1,4552 @@
+[
+ {
+  "id": "monash:4654773",
+  "family": "monash:sunspot",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "research_only",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4654833",
+  "family": "monash:fred_md",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": false,
+  "licence_class": "restricted",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: not eligible"
+ },
+ {
+  "id": "monash:4656009",
+  "family": "monash:covid_deaths",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656014",
+  "family": "monash:hospital",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656022",
+  "family": "monash:car_parts",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656027",
+  "family": "monash:energy_4s",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656032",
+  "family": "monash:energy_4s",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "monash:4656042",
+  "family": "monash:cif2016",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "monash:4656049",
+  "family": "monash:us_births",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656058",
+  "family": "monash:saugeen",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656096",
+  "family": "monash:tourism",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656110",
+  "family": "monash:nn5",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656132",
+  "family": "monash:traffic_sf",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656144",
+  "family": "monash:solar_nrel",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "monash:4656626",
+  "family": "monash:pedestrian",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4656719",
+  "family": "monash:kdd2018",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:4659727",
+  "family": "monash:aus_electricity",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:5121965",
+  "family": "monash:bitcoin",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: not eligible"
+ },
+ {
+  "id": "monash:5122114",
+  "family": "monash:rideshare",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "monash:5122535",
+  "family": "monash:vehicle_trips",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: not eligible"
+ },
+ {
+  "id": "monash:5184708",
+  "family": "monash:oikolab_weather",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "stackexchange:3dprinting",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "stackexchange:astronomy",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "stackexchange:beer",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "stackexchange:coffee",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "stackexchange:earthscience",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "stackexchange:economics",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "stackexchange:fitness",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "stackexchange:gardening",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "stackexchange:ham",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "stackexchange:health",
+  "family": "stackexchange",
+  "stratum": "C5",
+  "groups": [
+   "stackexchange"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "openfda_drug_event",
+  "family": "openfda_drug_event",
+  "stratum": "C6",
+  "groups": [
+   "openfda_faers"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "openfda_drug_label",
+  "family": "openfda_drug_label",
+  "stratum": "C6",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "openfda_food_enforcement",
+  "family": "openfda_food_enforcement",
+  "stratum": "C6",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: not eligible"
+ },
+ {
+  "id": "openalex:relational",
+  "family": "openalex",
+  "stratum": "C5",
+  "groups": [
+   "openalex"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "openalex:nested",
+  "family": "openalex",
+  "stratum": "C6",
+  "groups": [
+   "openalex"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "openfoodfacts_products",
+  "family": "openfoodfacts",
+  "stratum": "C6",
+  "groups": [
+   "openfoodfacts"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ukspend_mhra",
+  "family": "ukspend_mhra",
+  "stratum": "C2b",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "ukspend_nhsbsa",
+  "family": "ukspend_nhsbsa",
+  "stratum": "C2b",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "ukspend_charity_commission",
+  "family": "ukspend_charity_commission",
+  "stratum": "C2b",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "ukspend_nice",
+  "family": "ukspend_nice",
+  "stratum": "C2b",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "ukspend_ofsted",
+  "family": "ukspend_ofsted",
+  "stratum": "C2b",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "rejected:tate",
+  "family": "ukspend_tate",
+  "stratum": "C2b",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "n/a",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "ocds_montreal",
+  "family": "ocds_montreal",
+  "stratum": "C2b",
+  "groups": [
+   "montreal_contracts"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ocds_montreal:nested",
+  "family": "ocds_montreal",
+  "stratum": "C6",
+  "groups": [
+   "montreal_contracts"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ocds_georgia",
+  "family": "ocds_georgia",
+  "stratum": "C2b",
+  "groups": [
+   "georgia_procurement"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ocds_netherlands",
+  "family": "ocds_netherlands",
+  "stratum": "C2b",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "unclear",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "ocds_zambia",
+  "family": "ocds_zambia",
+  "stratum": "C2b",
+  "groups": [
+   "zambia_procurement"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "rejected:usaspending",
+  "family": "usaspending_fpds",
+  "stratum": "C2b",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "not_verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "ocds_georgia:nested",
+  "family": "ocds_georgia",
+  "stratum": "C6",
+  "groups": [
+   "georgia_procurement"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ocds_georgia:relational",
+  "family": "ocds_georgia",
+  "stratum": "C5",
+  "groups": [
+   "georgia_procurement"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ocds_zambia:nested",
+  "family": "ocds_zambia",
+  "stratum": "C6",
+  "groups": [
+   "zambia_procurement"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ocds_zambia:relational",
+  "family": "ocds_zambia",
+  "stratum": "C5",
+  "groups": [
+   "zambia_procurement"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "bikeshare_capital",
+  "family": "lyft_bikeshare",
+  "stratum": "C2b",
+  "groups": [
+   "lyft_bikeshare"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "research_only",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "bikeshare_jc",
+  "family": "lyft_bikeshare",
+  "stratum": "C2b",
+  "groups": [
+   "lyft_bikeshare"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "research_only",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "slurm_ccin2p3",
+  "family": "slurm_ccin2p3",
+  "stratum": "C4",
+  "groups": [
+   "ccin2p3_slurm"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "clinicaltrials_v2",
+  "family": "clinicaltrials_gov",
+  "stratum": "C6",
+  "groups": [
+   "clinicaltrials_gov"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "crossref_works",
+  "family": "crossref",
+  "stratum": "C6",
+  "groups": [
+   "crossref"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "uci:357",
+  "family": "uci:357",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "uci:374",
+  "family": "uci:374",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "uci:360",
+  "family": "uci:360",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "uci:560",
+  "family": "uci:560",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "uci:799",
+  "family": "uci:799",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "uci:849",
+  "family": "uci:849",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "uci:851",
+  "family": "uci:851",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "uci:172",
+  "family": "uci:172",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "uci:492",
+  "family": "uci:492",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "rki_notaufnahme",
+  "family": "rki",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "rki_hospitalisation",
+  "family": "rki",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "google_cluster_2019a",
+  "family": "google_cluster",
+  "stratum": "C4",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "zen_3pfl",
+  "family": "3pfl",
+  "stratum": "C5",
+  "groups": [
+   "3pfl"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_datacenter_traces",
+  "family": "datacenter_traces",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "unverified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "zen_aegis_vehicle",
+  "family": "zen_aegis_vehicle",
+  "stratum": "C3",
+  "groups": [
+   "vif_aegis"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_nyc_telematics",
+  "family": "zen_nyc_telematics",
+  "stratum": "C3",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "unverified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "zen_pure_requirements",
+  "family": "zen_pure_requirements",
+  "stratum": "C6",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "unverified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "zen_surf_lisa_slurm",
+  "family": "surf_lisa",
+  "stratum": "C4",
+  "groups": [
+   "surf_lisa_slurm"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_fdata_fugaku",
+  "family": "fugaku",
+  "stratum": "C4",
+  "groups": [
+   "fugaku_riken"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_metropt2",
+  "family": "metropt",
+  "stratum": "C3",
+  "groups": [
+   "metropt_porto"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "openlibrary_dump",
+  "family": "openlibrary",
+  "stratum": "C6",
+  "groups": [
+   "openlibrary"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_clue_lds",
+  "family": "clue_lds",
+  "stratum": "C4",
+  "groups": [],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "unverified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: no group link found by system/family/id keys"
+ },
+ {
+  "id": "4tu_bpic12",
+  "family": "4tu_bpic12",
+  "stratum": "C4",
+  "groups": [
+   "fin_institute_nl"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_bpic13_incidents",
+  "family": "4tu_bpic13_incidents",
+  "stratum": "C4",
+  "groups": [
+   "volvo_it"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_bpic15_m5",
+  "family": "4tu_bpic15_m5",
+  "stratum": "C4",
+  "groups": [
+   "dutch_municipalities"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_road_fines",
+  "family": "4tu_road_fines",
+  "stratum": "C4",
+  "groups": [
+   "italian_road_fines"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_bpic19",
+  "family": "4tu_bpic19",
+  "stratum": "C4",
+  "groups": [
+   "coatings_multinational"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_road_fines:transactions",
+  "family": "4tu_road_fines",
+  "stratum": "C2b",
+  "groups": [
+   "italian_road_fines"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_bpic19:transactions",
+  "family": "4tu_bpic19",
+  "stratum": "C2b",
+  "groups": [
+   "coatings_multinational"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_bpic20_domestic",
+  "family": "4tu_bpic20_domestic",
+  "stratum": "C4",
+  "groups": [
+   "tue_travel_claims"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "research_only",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_bpic20_international",
+  "family": "4tu_bpic20_international",
+  "stratum": "C4",
+  "groups": [
+   "tue_travel_claims"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "research_only",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_sepsis",
+  "family": "4tu_sepsis",
+  "stratum": "C4",
+  "groups": [
+   "hospital_sepsis_nl"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "grouplens_movielens",
+  "family": "movielens",
+  "stratum": "C5",
+  "groups": [
+   "grouplens"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "research_only",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_bpic14",
+  "family": "4tu_bpic14",
+  "stratum": "C4",
+  "groups": [
+   "rabobank_ict"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_bpic18",
+  "family": "4tu_bpic18",
+  "stratum": "C4",
+  "groups": [
+   "german_paying_agency"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "4tu_bpic18:transactions",
+  "family": "4tu_bpic18",
+  "stratum": "C2b",
+  "groups": [
+   "german_paying_agency"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_alterneo",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_alterneo"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_aravis",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_aravis"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_citea",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_citea"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_diviamobilites",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_diviamobilites"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_filibus",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_filibus"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_kiceo",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_kiceo"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_optymo",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_optymo"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_palmbus",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_palmbus"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_sankeo",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_sankeo"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_sibra",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_sibra"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_tango",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_tango"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gtfs_fr_transvilles",
+  "family": "gtfs",
+  "stratum": "C5",
+  "groups": [
+   "gtfs_fr_transvilles"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "met_museum_objects",
+  "family": "met_museum",
+  "stratum": "C6",
+  "groups": [
+   "met_museum"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ea_hydrology_flow",
+  "family": "ea_hydrology",
+  "stratum": "C3",
+  "groups": [
+   "ea_hydrology"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "dgfip_dvf",
+  "family": "dgfip_dvf",
+  "stratum": "C2b",
+  "groups": [
+   "dgfip_dvf"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "physionet_mimic_iv_demo",
+  "family": "physionet_mimic_iv_demo",
+  "stratum": "C5",
+  "groups": [
+   "mimic_iv_bidmc"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "physionet_eicu_demo",
+  "family": "physionet_eicu_demo",
+  "stratum": "C5",
+  "groups": [
+   "eicu_philips"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:1:C2a",
+  "family": "uci:1",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:101:C2a",
+  "family": "uci:101",
+  "stratum": "C2a",
+  "groups": [
+   "uci:101"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:105:C2a",
+  "family": "uci:105",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:110:C1",
+  "family": "uci:110",
+  "stratum": "C1",
+  "groups": [
+   "uci:110"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:117:C1",
+  "family": "uci:117",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:12:C2a",
+  "family": "uci:12",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:143:C1",
+  "family": "uci:143",
+  "stratum": "C1",
+  "groups": [
+   "uci:143"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:144:C2a",
+  "family": "uci:144",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:146:C1",
+  "family": "uci:146",
+  "stratum": "C1",
+  "groups": [
+   "uci:146"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:148:C1",
+  "family": "uci:148",
+  "stratum": "C1",
+  "groups": [
+   "uci:148"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:149:C1",
+  "family": "uci:149",
+  "stratum": "C1",
+  "groups": [
+   "uci:149"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:15:C1",
+  "family": "uci:15",
+  "stratum": "C1",
+  "groups": [
+   "uci:15"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:159:C1",
+  "family": "uci:159",
+  "stratum": "C1",
+  "groups": [
+   "uci:159"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:161:C1",
+  "family": "uci:161",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:162:C1",
+  "family": "uci:162",
+  "stratum": "C1",
+  "groups": [
+   "uci:162"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:165:C1",
+  "family": "uci:165",
+  "stratum": "C1",
+  "groups": [
+   "uci:165"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:183:C1",
+  "family": "uci:183",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:189:C1",
+  "family": "uci:189",
+  "stratum": "C1",
+  "groups": [
+   "uci:189"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:19:C2a",
+  "family": "uci:19",
+  "stratum": "C2a",
+  "groups": [
+   "uci:19"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:193:C1",
+  "family": "uci:193",
+  "stratum": "C1",
+  "groups": [
+   "uci:193"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:198:C1",
+  "family": "uci:198",
+  "stratum": "C1",
+  "groups": [
+   "uci:198"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:2:C2a",
+  "family": "uci:2",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:212:C1",
+  "family": "uci:212",
+  "stratum": "C1",
+  "groups": [
+   "uci:212"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:22:C2a",
+  "family": "uci:22",
+  "stratum": "C2a",
+  "groups": [
+   "uci:22"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:222:C1",
+  "family": "uci:222",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:225:C1",
+  "family": "uci:225",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:247:C1",
+  "family": "uci:247",
+  "stratum": "C1",
+  "groups": [
+   "uci:247"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:257:C1",
+  "family": "uci:257",
+  "stratum": "C1",
+  "groups": [
+   "uci:257"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:26:C2a",
+  "family": "uci:26",
+  "stratum": "C2a",
+  "groups": [
+   "uci:26"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:264:C1",
+  "family": "uci:264",
+  "stratum": "C1",
+  "groups": [
+   "uci:264"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:267:C1",
+  "family": "uci:267",
+  "stratum": "C1",
+  "groups": [
+   "uci:267"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:27:C2a",
+  "family": "uci:27",
+  "stratum": "C2a",
+  "groups": [
+   "uci:27"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:270:C1",
+  "family": "uci:270",
+  "stratum": "C1",
+  "groups": [
+   "uci:270"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:277:C1",
+  "family": "uci:277",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:291:C1",
+  "family": "uci:291",
+  "stratum": "C1",
+  "groups": [
+   "uci:291"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:292:C1",
+  "family": "uci:292",
+  "stratum": "C1",
+  "groups": [
+   "uci:292"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:294:C1",
+  "family": "uci:294",
+  "stratum": "C1",
+  "groups": [
+   "uci:294"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:296:C1",
+  "family": "uci:296",
+  "stratum": "C1",
+  "groups": [
+   "uci:296"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:296:C2a",
+  "family": "uci:296",
+  "stratum": "C2a",
+  "groups": [
+   "uci:296"
+  ],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:3:C2a",
+  "family": "uci:3",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:30:C2a",
+  "family": "uci:30",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:31:C1",
+  "family": "uci:31",
+  "stratum": "C1",
+  "groups": [
+   "uci:31"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:312:C1",
+  "family": "uci:312",
+  "stratum": "C1",
+  "groups": [
+   "uci:312"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:32:C2a",
+  "family": "uci:32",
+  "stratum": "C2a",
+  "groups": [
+   "uci:32"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:327:C1",
+  "family": "uci:327",
+  "stratum": "C1",
+  "groups": [
+   "uci:327"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:329:C1",
+  "family": "uci:329",
+  "stratum": "C1",
+  "groups": [
+   "uci:329"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:33:C2a",
+  "family": "uci:33",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:336:C1",
+  "family": "uci:336",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:365:C1",
+  "family": "uci:365",
+  "stratum": "C1",
+  "groups": [
+   "uci:365"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:368:C1",
+  "family": "uci:368",
+  "stratum": "C1",
+  "groups": [
+   "uci:368"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:372:C1",
+  "family": "uci:372",
+  "stratum": "C1",
+  "groups": [
+   "uci:372"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:373:C1",
+  "family": "uci:373",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:379:C1",
+  "family": "uci:379",
+  "stratum": "C1",
+  "groups": [
+   "uci:379"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:381:C1",
+  "family": "uci:381",
+  "stratum": "C1",
+  "groups": [
+   "uci:381"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:396:C1",
+  "family": "uci:396",
+  "stratum": "C1",
+  "groups": [
+   "uci:396"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:426:C1",
+  "family": "uci:426",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:445:C1",
+  "family": "uci:445",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:45:C2a",
+  "family": "uci:45",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:464:C1",
+  "family": "uci:464",
+  "stratum": "C1",
+  "groups": [
+   "uci:464"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:47:C2a",
+  "family": "uci:47",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:50:C1",
+  "family": "uci:50",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:503:C1",
+  "family": "uci:503",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:52:C1",
+  "family": "uci:52",
+  "stratum": "C1",
+  "groups": [
+   "uci:52"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:529:C2a",
+  "family": "uci:529",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:536:C1",
+  "family": "uci:536",
+  "stratum": "C1",
+  "groups": [
+   "uci:536"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:544:C1",
+  "family": "uci:544",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:545:C1",
+  "family": "uci:545",
+  "stratum": "C1",
+  "groups": [
+   "uci:545"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:551:C1",
+  "family": "uci:551",
+  "stratum": "C1",
+  "groups": [
+   "uci:551"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:555:C2a",
+  "family": "uci:555",
+  "stratum": "C2a",
+  "groups": [
+   "uci:555"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:563:C1",
+  "family": "uci:563",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:571:C1",
+  "family": "uci:571",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:572:C1",
+  "family": "uci:572",
+  "stratum": "C1",
+  "groups": [
+   "uci:572"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:579:C1",
+  "family": "uci:579",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:582:C1",
+  "family": "uci:582",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:59:C1",
+  "family": "uci:59",
+  "stratum": "C1",
+  "groups": [
+   "uci:59"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:597:C1",
+  "family": "uci:597",
+  "stratum": "C1",
+  "groups": [
+   "uci:597"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:60:C2a",
+  "family": "uci:60",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:601:C1",
+  "family": "uci:601",
+  "stratum": "C1",
+  "groups": [
+   "uci:601"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:602:C1",
+  "family": "uci:602",
+  "stratum": "C1",
+  "groups": [
+   "uci:602"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:603:C2a",
+  "family": "uci:603",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:69:C2a",
+  "family": "uci:69",
+  "stratum": "C2a",
+  "groups": [
+   "uci:69"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:697:C2a",
+  "family": "uci:697",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:70:C2a",
+  "family": "uci:70",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:722:C1",
+  "family": "uci:722",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:73:C2a",
+  "family": "uci:73",
+  "stratum": "C2a",
+  "groups": [
+   "uci:73"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:75:C1",
+  "family": "uci:75",
+  "stratum": "C1",
+  "groups": [
+   "uci:75"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:755:C1",
+  "family": "uci:755",
+  "stratum": "C1",
+  "groups": [
+   "uci:755"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:759:C2a",
+  "family": "uci:759",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:76:C2a",
+  "family": "uci:76",
+  "stratum": "C2a",
+  "groups": [
+   "uci:76"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:760:C1",
+  "family": "uci:760",
+  "stratum": "C1",
+  "groups": [
+   "uci:760"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:78:C1",
+  "family": "uci:78",
+  "stratum": "C1",
+  "groups": [
+   "uci:78"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:80:C1",
+  "family": "uci:80",
+  "stratum": "C1",
+  "groups": [
+   "uci:80"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:83:C2a",
+  "family": "uci:83",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:848:C1",
+  "family": "uci:848",
+  "stratum": "C1",
+  "groups": [
+   "uci:848"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:850:C1",
+  "family": "uci:850",
+  "stratum": "C1",
+  "groups": [
+   "uci:850"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:863:C1",
+  "family": "uci:863",
+  "stratum": "C1",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:864:C1",
+  "family": "uci:864",
+  "stratum": "C1",
+  "groups": [
+   "uci:864"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:878:C2a",
+  "family": "uci:878",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:887:C2a",
+  "family": "uci:887",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:89:C2a",
+  "family": "uci:89",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:9:C2a",
+  "family": "uci:9",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:90:C2a",
+  "family": "uci:90",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:911:C2a",
+  "family": "uci:911",
+  "stratum": "C2a",
+  "groups": [
+   "uci:911"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:913:C2a",
+  "family": "uci:913",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:915:C2a",
+  "family": "uci:915",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:936:C2a",
+  "family": "uci:936",
+  "stratum": "C2a",
+  "groups": [],
+  "structurally_valid": false,
+  "eligible": false,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "ungrouped: structural validation failed"
+ },
+ {
+  "id": "flat:uci:94:C1",
+  "family": "uci:94",
+  "stratum": "C1",
+  "groups": [
+   "uci:94"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:942:C1",
+  "family": "uci:942",
+  "stratum": "C1",
+  "groups": [
+   "uci:942"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "flat:uci:967:C2a",
+  "family": "uci:967",
+  "stratum": "C2a",
+  "groups": [
+   "uci:967"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "hmlr_price_paid",
+  "family": "hmlr_price_paid",
+  "stratum": "C2b",
+  "groups": [
+   "hm_land_registry"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "uci_online_retail",
+  "family": "uci:352",
+  "stratum": "C2b",
+  "groups": [
+   "uci:352"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_pbdb",
+  "family": "pbdb",
+  "stratum": "C2a",
+  "groups": [
+   "paleobiology_database"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_kelmarsh",
+  "family": "kelmarsh",
+  "stratum": "C3",
+  "groups": [
+   "cubico_kelmarsh"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "wikidata_entities",
+  "family": "wikidata",
+  "stratum": "C6",
+  "groups": [
+   "wikimedia_wikidata"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_bess",
+  "family": "bess",
+  "stratum": "C3",
+  "groups": [
+   "pnnl_epri_bess"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_care_wind_b",
+  "family": "care_wind",
+  "stratum": "C3",
+  "groups": [
+   "fraunhofer_iee_care_wind_b"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "nvd_cve",
+  "family": "nvd",
+  "stratum": "C6",
+  "groups": [
+   "nist_nvd"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_unisg_factory",
+  "family": "unisg_smart_factory",
+  "stratum": "C4",
+  "groups": [
+   "unisg_smart_factory"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_unisg_factory:C3",
+  "family": "unisg_smart_factory",
+  "stratum": "C3",
+  "groups": [
+   "unisg_smart_factory"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_care_wind_a",
+  "family": "care_wind",
+  "stratum": "C3",
+  "groups": [
+   "edp_wind_farm_portugal"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_pbdb_relational",
+  "family": "pbdb",
+  "stratum": "C5",
+  "groups": [
+   "paleobiology_database"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "jolpica_f1",
+  "family": "jolpica_f1",
+  "stratum": "C5",
+  "groups": [
+   "jolpica_f1"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "research_only",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "backblaze_drive_stats",
+  "family": "backblaze",
+  "stratum": "C3",
+  "groups": [
+   "backblaze"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "nyc_tlc_yellow",
+  "family": "nyc_tlc",
+  "stratum": "C2b",
+  "groups": [
+   "nyc_tlc"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "openfda_device_event",
+  "family": "fda_maude",
+  "stratum": "C6",
+  "groups": [
+   "fda_maude"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "usda_fdc_sr_legacy",
+  "family": "usda_fdc",
+  "stratum": "C5",
+  "groups": [
+   "usda_fdc"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "dft_stats19_2023",
+  "family": "dft_stats19",
+  "stratum": "C2a",
+  "groups": [
+   "dft_stats19"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "usgs_continuous_discharge",
+  "family": "usgs_water",
+  "stratum": "C3",
+  "groups": [
+   "usgs_water"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "epa_aqs_ozone_hourly",
+  "family": "epa_aqs",
+  "stratum": "C3",
+  "groups": [
+   "epa_aqs"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "wikimedia_simplewiki_edits",
+  "family": "wikimedia_simplewiki",
+  "stratum": "C4",
+  "groups": [
+   "wikimedia_simplewiki"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "uniprot_kb_reviewed",
+  "family": "uniprot_kb",
+  "stratum": "C6",
+  "groups": [
+   "uniprot_kb"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "osv_go_advisories",
+  "family": "osv_go",
+  "stratum": "C6",
+  "groups": [
+   "osv_go"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gfz_kp_index",
+  "family": "gfz_potsdam_kp",
+  "stratum": "C3",
+  "groups": [
+   "gfz_potsdam_kp"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "dwd_hourly_climate",
+  "family": "dwd_germany",
+  "stratum": "C3",
+  "groups": [
+   "dwd_germany"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "rte_eco2mix_national",
+  "family": "rte_france_grid",
+  "stratum": "C3",
+  "groups": [
+   "rte_france_grid"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ademe_dpe_existant",
+  "family": "ademe_dpe",
+  "stratum": "C2a",
+  "groups": [
+   "ademe_dpe"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "dgal_alimconfiance",
+  "family": "dgal_alimconfiance",
+  "stratum": "C2a",
+  "groups": [
+   "dgal_alimconfiance"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_ev_charging",
+  "family": "ntnu_ev_charging",
+  "stratum": "C2b",
+  "groups": [
+   "ntnu_ev_charging"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "azure_packing_2020",
+  "family": "microsoft_azure_compute",
+  "stratum": "C4",
+  "groups": [
+   "microsoft_azure_compute"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_aoe_interactions",
+  "family": "aoe_gameplay",
+  "stratum": "C4",
+  "groups": [
+   "aoe_gameplay"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "uk_charity_register",
+  "family": "uk_charity_commission",
+  "stratum": "C5",
+  "groups": [
+   "uk_charity_commission"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_japan_buildings",
+  "family": "japan_reconstructed_buildings",
+  "stratum": "C5",
+  "groups": [
+   "japan_reconstructed_buildings"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "noaa_coops_tides",
+  "family": "noaa_coops",
+  "stratum": "C3",
+  "groups": [
+   "noaa_coops"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "noaa_gml_co2_weekly",
+  "family": "noaa_gml_co2",
+  "stratum": "C3",
+  "groups": [
+   "noaa_gml_co2"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_cnc_milling",
+  "family": "cnc_five_axis_milling",
+  "stratum": "C3",
+  "groups": [
+   "cnc_five_axis_milling"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "wb_lending_projects",
+  "family": "world_bank_projects",
+  "stratum": "C2b",
+  "groups": [
+   "world_bank_projects"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_queensland_petrol",
+  "family": "queensland_petroleum_production",
+  "stratum": "C2b",
+  "groups": [
+   "queensland_petroleum_production"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "inpi_bce_ratios",
+  "family": "inpi_bce_ratios",
+  "stratum": "C2b",
+  "groups": [
+   "inpi_bce_ratios"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ror_organizations",
+  "family": "ror",
+  "stratum": "C6",
+  "groups": [
+   "ror"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "rcsb_pdb_entries",
+  "family": "rcsb_pdb",
+  "stratum": "C6",
+  "groups": [
+   "rcsb_pdb"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "nws_weather_alerts",
+  "family": "nws_alerts",
+  "stratum": "C6",
+  "groups": [
+   "nws_alerts"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_port_noumea",
+  "family": "port_noumea_stopovers",
+  "stratum": "C2a",
+  "groups": [
+   "port_noumea_stopovers"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_kanto_landslides",
+  "family": "kanto_landslides",
+  "stratum": "C2a",
+  "groups": [
+   "kanto_landslides"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_nhif_hospital_cases",
+  "family": "nhif_hospital_cases",
+  "stratum": "C2a",
+  "groups": [
+   "nhif_hospital_cases"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ingv_seismic_events",
+  "family": "ingv_seismic",
+  "stratum": "C4",
+  "groups": [
+   "ingv_seismic"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_gha_workflows",
+  "family": "github_actions_workflows",
+  "stratum": "C4",
+  "groups": [
+   "github_actions_workflows"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "wals_cldf",
+  "family": "wals_cldf",
+  "stratum": "C5",
+  "groups": [
+   "wals_cldf"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "cordis_horizon_europe",
+  "family": "cordis_horizon_europe",
+  "stratum": "C5",
+  "groups": [
+   "cordis_horizon_europe"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_telecom_kpis",
+  "family": "telecom_operator_kpis",
+  "stratum": "C3",
+  "groups": [
+   "telecom_operator_kpis"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_dk_district_heating",
+  "family": "danish_district_heating",
+  "stratum": "C3",
+  "groups": [
+   "danish_district_heating"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_water_demand",
+  "family": "german_water_demand",
+  "stratum": "C3",
+  "groups": [
+   "german_water_demand"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_dmsp_auroral",
+  "family": "dmsp_ssj_auroral",
+  "stratum": "C3",
+  "groups": [
+   "dmsp_ssj_auroral"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "us_treasury_dts",
+  "family": "us_treasury_dts",
+  "stratum": "C2b",
+  "groups": [
+   "us_treasury_dts"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "fdic_bank_financials",
+  "family": "fdic_bank_financials",
+  "stratum": "C2b",
+  "groups": [
+   "fdic_bank_financials"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "sncf_tgv_regularite",
+  "family": "sncf_tgv_regularite",
+  "stratum": "C2b",
+  "groups": [
+   "sncf_tgv_regularite"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "dgccrf_fuel_prices",
+  "family": "dgccrf_fuel_prices",
+  "stratum": "C2b",
+  "groups": [
+   "dgccrf_fuel_prices"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "us_federal_register",
+  "family": "federal_register",
+  "stratum": "C6",
+  "groups": [
+   "federal_register"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "datacite_dois",
+  "family": "datacite_dois",
+  "stratum": "C6",
+  "groups": [
+   "datacite_dois"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gbif_cc0_occurrences",
+  "family": "gbif_occurrences",
+  "stratum": "C6",
+  "groups": [
+   "gbif_occurrences"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "chembl_molecules",
+  "family": "chembl_molecules",
+  "stratum": "C6",
+  "groups": [
+   "chembl_molecules"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_florida_bridges",
+  "family": "florida_bridge_inspections",
+  "stratum": "C2a",
+  "groups": [
+   "florida_bridge_inspections"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "wri_power_plants",
+  "family": "wri_global_power_plants",
+  "stratum": "C2a",
+  "groups": [
+   "wri_global_power_plants"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "paris_urban_trees",
+  "family": "paris_urban_trees",
+  "stratum": "C2a",
+  "groups": [
+   "paris_urban_trees"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_moodle_events",
+  "family": "moodle_lms_events",
+  "stratum": "C4",
+  "groups": [
+   "moodle_lms_events"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_norp_solar_bursts",
+  "family": "naoj_norp_solar_bursts",
+  "stratum": "C4",
+  "groups": [
+   "naoj_norp_solar_bursts"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_blazar_flares",
+  "family": "fermi_blazar_flares",
+  "stratum": "C4",
+  "groups": [
+   "fermi_blazar_flares"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": false,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_wind_fragility",
+  "family": "wind_fragility_power_db",
+  "stratum": "C5",
+  "groups": [
+   "wind_fragility_power_db"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_terralore_chronicle",
+  "family": "terralore_chronicle_db",
+  "stratum": "C5",
+  "groups": [
+   "terralore_chronicle_db"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ncei_storm_events_2024",
+  "family": "noaa_ncei_storm_events",
+  "stratum": "C5",
+  "groups": [
+   "noaa_ncei_storm_events"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ourairports_db",
+  "family": "ourairports_db",
+  "stratum": "C5",
+  "groups": [
+   "ourairports_db"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "cftc_cot_disaggregated",
+  "family": "cftc_cot_disaggregated",
+  "stratum": "C2b",
+  "groups": [
+   "cftc_cot_disaggregated"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ndbc_buoys_2023",
+  "family": "ndbc_moored_buoys",
+  "stratum": "C3",
+  "groups": [
+   "ndbc_moored_buoys"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zen_daylight_events",
+  "family": "a_day_in_daylight",
+  "stratum": "C4",
+  "groups": [
+   "a_day_in_daylight"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "cpsc_recalls",
+  "family": "cpsc_recall_notices",
+  "stratum": "C6",
+  "groups": [
+   "cpsc_recall_notices"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "nih_reporter_projects_fy2024",
+  "family": "nih_research_grants",
+  "stratum": "C2a",
+  "groups": [
+   "nih_research_grants"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "ecb_fx_reference_rates",
+  "family": "ecb_euro_fx_reference_rates",
+  "stratum": "C3",
+  "groups": [
+   "ecb_euro_fx_reference_rates"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "seattle_fremont_bridge",
+  "family": "seattle_fremont_bridge_counter",
+  "stratum": "C3",
+  "groups": [
+   "seattle_fremont_bridge_counter"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "nsidc_sea_ice_index",
+  "family": "nsidc_sea_ice_index",
+  "stratum": "C3",
+  "groups": [
+   "nsidc_sea_ice_index"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "nasa_omni_solar_wind",
+  "family": "nasa_omni_near_earth_solar_wind",
+  "stratum": "C3",
+  "groups": [
+   "nasa_omni_near_earth_solar_wind"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "austin_water_quality",
+  "family": "austin_surface_water_quality",
+  "stratum": "C2b",
+  "groups": [
+   "austin_surface_water_quality"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "colorado_dam_safety",
+  "family": "colorado_dam_safety_registry",
+  "stratum": "C2a",
+  "groups": [
+   "colorado_dam_safety_registry"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "colorado_storage_tanks",
+  "family": "colorado_regulated_storage_tanks",
+  "stratum": "C2a",
+  "groups": [
+   "colorado_regulated_storage_tanks"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "sffd_fire_incidents",
+  "family": "sffd_fire_incidents",
+  "stratum": "C2a",
+  "groups": [
+   "sffd_fire_incidents"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "sfo_air_traffic",
+  "family": "sfo_passenger_statistics",
+  "stratum": "C2b",
+  "groups": [
+   "sfo_passenger_statistics"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "tx_hhsc_child_care",
+  "family": "tx_hhsc_child_care_operations",
+  "stratum": "C2a",
+  "groups": [
+   "tx_hhsc_child_care_operations"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "tx_hotel_occupancy_tax",
+  "family": "tx_hotel_occupancy_tax_revenue",
+  "stratum": "C2b",
+  "groups": [
+   "tx_hotel_occupancy_tax_revenue"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "wa_ev_population",
+  "family": "wa_ev_population",
+  "stratum": "C2a",
+  "groups": [
+   "wa_ev_population"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "wa_ghg_reporting",
+  "family": "wa_ecology_ghg_reports",
+  "stratum": "C2b",
+  "groups": [
+   "wa_ecology_ghg_reports"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "seattle_fire_911_calls",
+  "family": "seattle_fire_911_dispatch",
+  "stratum": "C4",
+  "groups": [
+   "seattle_fire_911_dispatch"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "france_baac_road_accidents",
+  "family": "france_baac_road_accidents",
+  "stratum": "C5",
+  "groups": [
+   "france_baac_road_accidents"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "mitre_attack_enterprise_stix",
+  "family": "mitre_attack_knowledge_base",
+  "stratum": "C6",
+  "groups": [
+   "mitre_attack_knowledge_base"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "seattle_building_permits",
+  "family": "seattle_sdci_building_permits",
+  "stratum": "C2a",
+  "groups": [
+   "seattle_sdci_building_permits"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "delaware_well_permits",
+  "family": "delaware_dnrec_well_permits",
+  "stratum": "C2a",
+  "groups": [
+   "delaware_dnrec_well_permits"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "austin_campaign_finance",
+  "family": "city_of_austin_campaign_finance",
+  "stratum": "C2b",
+  "groups": [
+   "city_of_austin_campaign_finance"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "delaware_state_credit_cards",
+  "family": "delaware_state_purchasing_cards",
+  "stratum": "C2b",
+  "groups": [
+   "delaware_state_purchasing_cards"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "montgomery_dlc_sales",
+  "family": "montgomery_county_liquor_control_sales",
+  "stratum": "C2b",
+  "groups": [
+   "montgomery_county_liquor_control_sales"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "fta_ntd_monthly_ridership",
+  "family": "fta_national_transit_database",
+  "stratum": "C2b",
+  "groups": [
+   "fta_national_transit_database"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "bloomington_water_plant_energy",
+  "family": "bloomington_utilities_water_plant",
+  "stratum": "C3",
+  "groups": [
+   "bloomington_utilities_water_plant"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "bloomington_solar_sites",
+  "family": "bloomington_locus_solar_monitoring",
+  "stratum": "C3",
+  "groups": [
+   "bloomington_locus_solar_monitoring"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "bts_daily_mobility_national",
+  "family": "bts_umd_daily_mobility_statistics",
+  "stratum": "C3",
+  "groups": [
+   "bts_umd_daily_mobility_statistics"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "eia_petroleum_spot_prices",
+  "family": "eia_petroleum_spot_prices",
+  "stratum": "C3",
+  "groups": [
+   "eia_petroleum_spot_prices"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "nhc_hurdat2_atlantic",
+  "family": "noaa_nhc_hurdat2_best_track",
+  "stratum": "C4",
+  "groups": [
+   "noaa_nhc_hurdat2_best_track"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "nces_ipeds_2023",
+  "family": "nces_ipeds_postsecondary_surveys",
+  "stratum": "C5",
+  "groups": [
+   "nces_ipeds_postsecondary_surveys"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "apis_guru_openapi_directory",
+  "family": "apis_guru_openapi_directory",
+  "stratum": "C6",
+  "groups": [
+   "apis_guru_openapi_directory"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "zenodo_dataset_records_2023_03",
+  "family": "zenodo_repository_records",
+  "stratum": "C6",
+  "groups": [
+   "zenodo_repository_records"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "cincinnati_fire_cad",
+  "family": "cincinnati_fire_dispatch",
+  "stratum": "C4",
+  "groups": [
+   "cincinnati_fire_dispatch"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "austin_apd_cad",
+  "family": "austin_police_dispatch",
+  "stratum": "C4",
+  "groups": [
+   "austin_police_dispatch"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "fec_federal_campaign_finance_2024",
+  "family": "fec_federal_campaign_finance_filings",
+  "stratum": "C5",
+  "groups": [
+   "fec_federal_campaign_finance_filings"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "reactome_pathway_knowledgebase",
+  "family": "reactome_curated_pathway_database",
+  "stratum": "C5",
+  "groups": [
+   "reactome_curated_pathway_database"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "github_reviewed_advisories",
+  "family": "github_advisory_database",
+  "stratum": "C6",
+  "groups": [
+   "github_advisory_database"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "pubchem_compounds",
+  "family": "ncbi_pubchem_compound_records",
+  "stratum": "C6",
+  "groups": [
+   "ncbi_pubchem_compound_records"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "nasa_cmr_collections",
+  "family": "nasa_common_metadata_repository",
+  "stratum": "C6",
+  "groups": [
+   "nasa_common_metadata_repository"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "doaj_journals",
+  "family": "doaj_directory_of_open_access_journals",
+  "stratum": "C6",
+  "groups": [
+   "doaj_directory_of_open_access_journals"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "gene_ontology_annotations",
+  "family": "gene_ontology_consortium_annotations",
+  "stratum": "C5",
+  "groups": [
+   "gene_ontology_consortium_annotations"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "cincinnati_ecc_calls",
+  "family": "cincinnati_emergency_communications_calls",
+  "stratum": "C4",
+  "groups": [
+   "cincinnati_emergency_communications_calls"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "cdc_covid_vaccination_trends_us",
+  "family": "cdc_covid_vaccination_reporting",
+  "stratum": "C3",
+  "groups": [
+   "cdc_covid_vaccination_reporting"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ },
+ {
+  "id": "noaa_cpc_daily_ao_index",
+  "family": "noaa_cpc_arctic_oscillation_index",
+  "stratum": "C3",
+  "groups": [
+   "noaa_cpc_arctic_oscillation_index"
+  ],
+  "structurally_valid": true,
+  "eligible": true,
+  "licence_class": "open",
+  "upstream_status": "verified",
+  "ready_for_experiments": true,
+  "disposition": "grouped, technically assessed, not scientifically approved, not executed"
+ }
+]
