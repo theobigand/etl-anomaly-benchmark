@@ -447,7 +447,7 @@ def check_unit_authorization(
     approved_units: frozenset[str] = APPROVED_UNITS,
     freeze_active: bool = SCIENTIFIC_FREEZE_ACTIVE,
     purpose: str | None = None,
-    scope_path: Path = SCOPE_PATH,
+    scope_path: Path | None = None,
 ) -> None:
     """Fail-closed authorization gate protecting real views while the scientific freeze holds.
 
@@ -458,7 +458,7 @@ def check_unit_authorization(
         raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
     unit = PROTOCOL_UNITS[protocol]
     if freeze_active and purpose is not None:
-        lifted, scoped_units = load_scope(scope_path)
+        lifted, scoped_units = load_scope(scope_path or SCOPE_PATH)
         if purpose in lifted:
             outside = sorted(set(groups) - lifted[purpose])
             if outside:
@@ -555,6 +555,7 @@ def _inject_test(
             for c in test_data.columns
             if pd.api.types.is_numeric_dtype(test_data[c])
             and not pd.api.types.is_bool_dtype(test_data[c])
+            and test_data[c].nunique(dropna=True) > 1
         ]
         if numeric:
             reset = test_data.reset_index(drop=True)
@@ -569,12 +570,15 @@ def _inject_test(
         return out, sorted(str(out.index[r]) for r in picks)
     if protocol == "P-TS":
         n_win = len(test_data) // ur.WINDOW
-        windows = fp.choose_within(list(range(n_win)), faults, seed)
-        first = str(test_data.columns[0])
+        pairs = [(str(c), w) for c in test_data.columns for w in range(n_win)]
+        picks = fp.choose_within(list(range(len(pairs))), faults, seed)
+        spread = {str(c): float(test_data[c].std()) or 1.0 for c in test_data.columns}
         out = test_data.copy()
-        for w in windows:
-            out, _ = fp.inject_level_shift(out, first, w * ur.WINDOW, ur.WINDOW, 6.0)
-        return out, sorted(str((first, w)) for w in windows)
+        out.columns = [str(c) for c in out.columns]
+        for i in picks:
+            name, w = pairs[i]
+            out, _ = fp.inject_level_shift(out, name, w * ur.WINDOW, ur.WINDOW, 6.0 * spread[name])
+        return out, sorted(str(pairs[i]) for i in picks)
     if protocol == "P-SEQ":
         names = fp.choose_within(sorted(test_data), faults, seed)
         out = copy.deepcopy(test_data)
@@ -594,6 +598,58 @@ def _inject_test(
         out, truth = fp.corrupt_path(test_data, path, "remove", faults, seed)
         return out, sorted(str(t) for t in truth)
     raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
+
+
+def _differs(a: Any, b: Any) -> bool:
+    if isinstance(a, float) and isinstance(b, float) and np.isnan(a) and np.isnan(b):
+        return False
+    return bool(a != b)
+
+
+def injected_units_changed(protocol: str, before: Any, after: Any, truth: list[str]) -> bool:
+    """True if every labelled unit actually differs after injection (a no-op is a failure)."""
+    try:
+        return _all_changed(protocol, before, after, truth)
+    except KeyError:
+        return False  # a label outside the units cannot be a changed unit
+
+
+def _all_changed(protocol: str, before: Any, after: Any, truth: list[str]) -> bool:
+    if protocol == "P-TAB":
+        index = {str(i): i for i in before.index}
+        return all(
+            any(
+                _differs(x, y)
+                for x, y in zip(before.loc[index[t]], after.loc[index[t]], strict=True)
+            )
+            for t in truth
+        )
+    if protocol == "P-TS":
+        n_win = len(before) // ur.WINDOW
+        changed = set()
+        for name in before.columns:
+            moved = ~np.isclose(
+                before[name].to_numpy(float)[: n_win * ur.WINDOW],
+                after[str(name)].to_numpy(float)[: n_win * ur.WINDOW],
+                equal_nan=True,
+            )
+            for w in np.flatnonzero(moved.reshape(n_win, ur.WINDOW).any(axis=1)):
+                changed.add(str((str(name), int(w))))
+        return set(truth) <= changed
+    if protocol == "P-SEQ":
+        return all(before[t] != after[t] for t in truth)
+    if protocol == "P-REL":
+        index = {str(i): i for i in before["child"].index}
+        return all(
+            any(
+                _differs(x, y)
+                for x, y in zip(
+                    before["child"].loc[index[t]], after["child"].loc[index[t]], strict=True
+                )
+            )
+            for t in truth
+        )
+    return sum(a != b for a, b in zip(before, after, strict=True)) >= len(truth)
 
 
 MIN_TEST_UNITS = 1000
@@ -670,6 +726,7 @@ def evaluate_data(
         "deterministic": deterministic,
         "truth_inside_test_units": set(truth) <= set(scores.index),
         "fault_count": len(truth) == faults,
+        "injection_effective": injected_units_changed(protocol, test_before, injected, truth),
         "non_empty_partitions": summary.train_units > 0
         and summary.validation_units > 0
         and summary.test_units > 0,

@@ -348,6 +348,7 @@ def test_cli_plan_synthetic_check_and_run_refusal_and_parser_defaults(capsys):
         assert r["checks"] == {
             "deterministic": True,
             "fault_count": True,
+            "injection_effective": True,
             "input_unmodified": True,
             "non_empty_partitions": True,
             "truth_inside_test_units": True,
@@ -629,9 +630,13 @@ def test_init_defaults_delimiter_boundaries_index_preservation_and_inject_mechan
 
     ts = pd.DataFrame({"s0": [0.0] * 30, "s1": [1.0] * 30})
     ts_inj, ts_truth = pe._inject_test("P-TS", ts, faults=1, seed=0)
-    assert len(ts_truth) == 1 and ts_truth[0].startswith("('s0', ")
-    assert (ts_inj["s0"] - ts["s0"]).max() == pytest.approx(6.0)
-    assert (ts_inj["s1"] == ts["s1"]).all()
+    hit = ts_truth[0].split("'")[1]
+    other = "s1" if hit == "s0" else "s0"
+    assert len(ts_truth) == 1
+    assert (ts_inj[hit] - ts[hit]).max() == pytest.approx(
+        6.0
+    )  # constant series: spread falls back to 1
+    assert (ts_inj[other] == ts[other]).all()
 
     seq = {"c0": ["a", "b", "c", "d"], "c1": ["a", "b", "c", "d"]}
     seq_inj, seq_truth = pe._inject_test("P-SEQ", seq, faults=1, seed=1)

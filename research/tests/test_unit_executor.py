@@ -22,6 +22,7 @@ def _plumbing_floors(monkeypatch):
     monkeypatch.setattr(pe, "MIN_TEST_UNITS", 1)
     monkeypatch.setattr(pe, "MIN_ALERTS", 1)
     monkeypatch.setattr(pe, "MIN_POSITIVES", 1)
+    monkeypatch.setattr(pe, "SCOPE_PATH", pe.SCOPE_PATH.with_name("absent_scope.json"))
     monkeypatch.setattr(ex, "REAL_BUDGET", 0.15)
 
 
