@@ -28,6 +28,20 @@ detectors), registered behaviour of the protocol check, and the participation is
 not repaired in the running pilot. A prospective rule (inject only into windows with observed values) is a candidate amendment for
 later studies and would be applied to every P-TS group, not only this one.
 
+## Registered follow-up for injection-ineffective participations (prospective, registered before any rerun)
+
+Observation (no detector outcome involved): `injection_effective` fails whole participations when the seeded draw lands on a unit
+where the operator is a no-op (a zero or missing value for the x10 scale; an entirely missing window for the level shift). By the
+time of registration it had removed `melbourne_pedestrian`, `nasa_omni_near_earth_solar_wind` (P-TS) and `nih_research_grants`
+(P-TAB) from the primary contrast, every detector of each, so the primary sample shrinks for a reason unrelated to detection.
+
+Plan, to be implemented only after the running campaign exits (the engine is shared with live runs and is not modified meanwhile):
+(1) rule v2, applied uniformly to every participation: draw as before; if every drawn unit is effective keep the draw (so every
+participation that already succeeded is reproduced exactly), otherwise draw the same number of units, with the same seed, among the
+units on which the operator takes effect; (2) rerun, into a separate output directory, only participations that failed with
+`injection_effective`, all of their detectors; (3) keep the original failed attempts and label the rerun results
+`rerun_rule_v2`; the primary analysis is reported with and without them. A participation is never rerun for any other reason.
+
 ## Final counts
 
 Filled in when the runner exits.
