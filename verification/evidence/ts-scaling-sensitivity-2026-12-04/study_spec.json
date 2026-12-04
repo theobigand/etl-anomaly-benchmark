@@ -1,0 +1,35 @@
+{
+ "arms": [
+  {
+   "operator": "registered",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 0.0
+  }
+ ],
+ "owner_seed": 207645263,
+ "participations": [
+  {
+   "category": "C3",
+   "group": "ea_hydrology",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "eia_petroleum_spot_prices",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "melbourne_pedestrian",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "nasa_omni_near_earth_solar_wind",
+   "protocol": "P-TS"
+  }
+ ],
+ "purpose": "sensitivity",
+ "study": "ts-scaling-sensitivity-2026-12-04"
+}

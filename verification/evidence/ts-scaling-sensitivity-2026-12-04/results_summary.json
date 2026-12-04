@@ -1,0 +1,314 @@
+{
+ "attempts": {
+  "ea_hydrology|copod": "completed",
+  "ea_hydrology|ecod": "completed",
+  "ea_hydrology|hbos": "completed",
+  "ea_hydrology|iforest": "completed",
+  "ea_hydrology|iqr": "completed",
+  "ea_hydrology|knn": "completed",
+  "ea_hydrology|lof": "completed",
+  "ea_hydrology|pca": "completed",
+  "ea_hydrology|zscore": "completed",
+  "eia_petroleum_spot_prices|copod": "completed",
+  "eia_petroleum_spot_prices|ecod": "completed",
+  "eia_petroleum_spot_prices|hbos": "completed",
+  "eia_petroleum_spot_prices|iforest": "completed",
+  "eia_petroleum_spot_prices|iqr": "completed",
+  "eia_petroleum_spot_prices|knn": "completed",
+  "eia_petroleum_spot_prices|lof": "completed",
+  "eia_petroleum_spot_prices|pca": "completed",
+  "eia_petroleum_spot_prices|zscore": "completed",
+  "melbourne_pedestrian|copod": "completed",
+  "melbourne_pedestrian|ecod": "completed",
+  "melbourne_pedestrian|hbos": "completed",
+  "melbourne_pedestrian|iforest": "completed",
+  "melbourne_pedestrian|iqr": "completed",
+  "melbourne_pedestrian|knn": "completed",
+  "melbourne_pedestrian|lof": "completed",
+  "melbourne_pedestrian|pca": "completed",
+  "melbourne_pedestrian|zscore": "completed",
+  "nasa_omni_near_earth_solar_wind|copod": "completed",
+  "nasa_omni_near_earth_solar_wind|ecod": "completed",
+  "nasa_omni_near_earth_solar_wind|hbos": "completed",
+  "nasa_omni_near_earth_solar_wind|iforest": "completed",
+  "nasa_omni_near_earth_solar_wind|iqr": "completed",
+  "nasa_omni_near_earth_solar_wind|knn": "completed",
+  "nasa_omni_near_earth_solar_wind|lof": "completed",
+  "nasa_omni_near_earth_solar_wind|pca": "completed",
+  "nasa_omni_near_earth_solar_wind|zscore": "completed"
+ },
+ "clusters": {
+  "ea_hydrology": {
+   "D_pooled_common_ml": 0.2571428571428571,
+   "D_scaled_common_ml": 0.2571428571428571,
+   "cluster": "ea_hydrology",
+   "common_ml": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "pooled": {
+    "k": 10,
+    "max_recall": 0.5,
+    "ml_mean": 0.24285714285714288,
+    "ml_members": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "knn",
+     "lof",
+     "pca"
+    ],
+    "positives": 20,
+    "recall": {
+     "copod": 0.05,
+     "ecod": 0.15,
+     "hbos": 0.05,
+     "iforest": 0.05,
+     "iqr": 0.5,
+     "knn": 0.5,
+     "lof": 0.4,
+     "pca": 0.5,
+     "zscore": 0.5
+    },
+    "rule_mean": 0.5
+   },
+   "scaled": {
+    "k": 10,
+    "max_recall": 0.5,
+    "ml_mean": 0.24285714285714288,
+    "ml_members": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "knn",
+     "lof",
+     "pca"
+    ],
+    "positives": 20,
+    "recall": {
+     "copod": 0.05,
+     "ecod": 0.15,
+     "hbos": 0.05,
+     "iforest": 0.05,
+     "iqr": 0.5,
+     "knn": 0.5,
+     "lof": 0.4,
+     "pca": 0.5,
+     "zscore": 0.5
+    },
+    "rule_mean": 0.5
+   }
+  },
+  "eia_petroleum_spot_prices": {
+   "D_pooled_common_ml": -0.14285714285714285,
+   "D_scaled_common_ml": -0.11428571428571431,
+   "cluster": "eia_petroleum_spot_prices",
+   "common_ml": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "pooled": {
+    "k": 17,
+    "max_recall": 0.85,
+    "ml_mean": 0.14285714285714285,
+    "ml_members": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "knn",
+     "lof",
+     "pca"
+    ],
+    "positives": 20,
+    "recall": {
+     "copod": 0.2,
+     "ecod": 0.25,
+     "hbos": 0.15,
+     "iforest": 0.0,
+     "iqr": 0.0,
+     "knn": 0.05,
+     "lof": 0.35,
+     "pca": 0.0,
+     "zscore": 0.0
+    },
+    "rule_mean": 0.0
+   },
+   "scaled": {
+    "k": 17,
+    "max_recall": 0.85,
+    "ml_mean": 0.16428571428571428,
+    "ml_members": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "knn",
+     "lof",
+     "pca"
+    ],
+    "positives": 20,
+    "recall": {
+     "copod": 0.15,
+     "ecod": 0.15,
+     "hbos": 0.05,
+     "iforest": 0.05,
+     "iqr": 0.05,
+     "knn": 0.15,
+     "lof": 0.55,
+     "pca": 0.05,
+     "zscore": 0.05
+    },
+    "rule_mean": 0.05
+   }
+  },
+  "melbourne_pedestrian": {
+   "D_pooled_common_ml": 0.19437939110070257,
+   "D_scaled_common_ml": 0.08591920374707258,
+   "cluster": "melbourne_pedestrian",
+   "common_ml": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "pooled": {
+    "k": 976,
+    "max_recall": 1.0,
+    "ml_mean": 0.27898126463700235,
+    "ml_members": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "knn",
+     "lof",
+     "pca"
+    ],
+    "positives": 976,
+    "recall": {
+     "copod": 0.251,
+     "ecod": 0.199,
+     "hbos": 0.066,
+     "iforest": 0.288,
+     "iqr": 0.488,
+     "knn": 0.442,
+     "lof": 0.408,
+     "pca": 0.3,
+     "zscore": 0.459
+    },
+    "rule_mean": 0.4733606557377049
+   },
+   "scaled": {
+    "k": 976,
+    "max_recall": 1.0,
+    "ml_mean": 0.08006440281030446,
+    "ml_members": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "knn",
+     "lof",
+     "pca"
+    ],
+    "positives": 976,
+    "recall": {
+     "copod": 0.025,
+     "ecod": 0.016,
+     "hbos": 0.015,
+     "iforest": 0.019,
+     "iqr": 0.169,
+     "knn": 0.15,
+     "lof": 0.181,
+     "pca": 0.154,
+     "zscore": 0.163
+    },
+    "rule_mean": 0.16598360655737704
+   }
+  },
+  "nasa_omni_near_earth_solar_wind": {
+   "D_pooled_common_ml": -0.08970424107142858,
+   "D_scaled_common_ml": 0.18973214285714285,
+   "cluster": "nasa_omni_near_earth_solar_wind",
+   "common_ml": [
+    "copod",
+    "ecod",
+    "hbos",
+    "iforest",
+    "knn",
+    "lof",
+    "pca"
+   ],
+   "pooled": {
+    "k": 512,
+    "max_recall": 1.0,
+    "ml_mean": 0.13169642857142858,
+    "ml_members": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "knn",
+     "lof",
+     "pca"
+    ],
+    "positives": 512,
+    "recall": {
+     "copod": 0.078,
+     "ecod": 0.078,
+     "hbos": 0.078,
+     "iforest": 0.076,
+     "iqr": 0.006,
+     "knn": 0.078,
+     "lof": 0.455,
+     "pca": 0.078,
+     "zscore": 0.078
+    },
+    "rule_mean": 0.0419921875
+   },
+   "scaled": {
+    "k": 512,
+    "max_recall": 1.0,
+    "ml_mean": 0.31026785714285715,
+    "ml_members": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "knn",
+     "lof",
+     "pca"
+    ],
+    "positives": 512,
+    "recall": {
+     "copod": 0.143,
+     "ecod": 0.248,
+     "hbos": 0.574,
+     "iforest": 0.068,
+     "iqr": 0.432,
+     "knn": 0.379,
+     "lof": 0.756,
+     "pca": 0.004,
+     "zscore": 0.568
+    },
+    "rule_mean": 0.5
+   }
+  }
+ }
+}

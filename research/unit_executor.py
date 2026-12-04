@@ -38,6 +38,7 @@ import unit_runner as ur
 PURPOSES = ("pilot", "confirmatory", "exploratory", "descriptive", "sensitivity", "batch")
 MODES = ("synthetic", "real")
 MAX_REAL_ROWS = 200_000  # bounds memory on the 16 GB target machine
+REAL_BUDGET = 0.01  # D-12: unit-level 1 percent alert budget
 RULE_BASELINE = "rule_baseline"
 RULE_PROTOCOLS = frozenset({"P-TAB", "P-SEQ", "P-REL", "P-NEST"})
 DETECTORS: dict[str, tuple[str, str]] = {
@@ -69,9 +70,20 @@ class ExecutionConfig:
     variant: str = "default"
     groups: tuple[str, ...] = ()
     category: str = ""
+    operator: str = "registered"
+    severity: float = 0.0
+    preprocessing: str = "pooled"
 
     def digest(self) -> str:
-        blob = json.dumps(asdict(self), sort_keys=True).encode()
+        record = asdict(self)
+        for key, default in (
+            ("operator", "registered"),
+            ("severity", 0.0),
+            ("preprocessing", "pooled"),
+        ):
+            if record[key] == default:
+                del record[key]  # keeps the digests of runs made before these fields existed
+        blob = json.dumps(record, sort_keys=True).encode()
         return hashlib.sha256(blob).hexdigest()
 
 
@@ -94,7 +106,7 @@ def validate_config(config: ExecutionConfig) -> None:
         raise ValueError(f"mode must be one of {MODES}")
     if config.purpose not in PURPOSES:
         raise ValueError(f"purpose must be one of {PURPOSES}")
-    if config.faults < 1:
+    if config.faults < (0 if config.mode == "real" else 1):
         raise of.DataQualityFailure("faults must be at least 1")
     if not 0 < config.budget <= 1:
         raise ValueError("budget must lie in (0, 1]")
@@ -105,6 +117,25 @@ def validate_config(config: ExecutionConfig) -> None:
         raise of.InapplicableFailure(f"unknown detector {config.detector!r}")
     if config.mode == "real" and not config.groups:
         raise ValueError("a real run names the groups it evaluates")
+    allowed = pe.OPERATORS.get(config.protocol, ("registered",))
+    if config.operator not in allowed:
+        raise of.InapplicableFailure(
+            f"operator {config.operator!r} not defined for {config.protocol}"
+        )
+    if (config.operator == "registered") != (config.severity == 0.0) or config.severity < 0:
+        raise ValueError(
+            "a registered operator has severity 0; any other needs a positive severity"
+        )
+    if config.preprocessing not in ("pooled", "series_scaled") or (
+        config.preprocessing != "pooled" and config.protocol != "P-TS"
+    ):
+        raise of.InapplicableFailure(
+            f"preprocessing {config.preprocessing!r} for {config.protocol}"
+        )
+    if config.mode == "real" and (config.faults != 0 or config.budget != REAL_BUDGET):
+        raise ValueError(
+            f"a real run uses the registered positive rule (faults=0) and budget {REAL_BUDGET}"
+        )
 
 
 def make_detector(name: str) -> Any:
@@ -120,7 +151,7 @@ def validate_authorization(
     approved_units: frozenset[str] | None = None,
 ) -> dict[str, Any]:
     """Bind a real run to its study, purpose, unit, groups, detector and configuration digest."""
-    kwargs: dict[str, Any] = {}
+    kwargs: dict[str, Any] = {"purpose": config.purpose}
     if freeze_active is not None:
         kwargs["freeze_active"] = freeze_active
     if approved_units is not None:
@@ -319,6 +350,9 @@ def _evaluate(config: ExecutionConfig, raw: Any, path: str) -> dict[str, Any]:
         budget=config.budget,
         use_rule_baseline=rule,
         path=path,
+        operator=config.operator,
+        severity=config.severity,
+        preprocessing=config.preprocessing,
     )
 
 
@@ -432,6 +466,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--variant", default="default")
     parser.add_argument("--groups", nargs="*", default=[])
     parser.add_argument("--category", default="")
+    parser.add_argument("--operator", default="registered")
+    parser.add_argument("--severity", type=float, default=0.0)
+    parser.add_argument("--preprocessing", default="pooled")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--authorization", type=Path)
     parser.add_argument("--evidence", type=Path)
@@ -453,6 +490,9 @@ def main(argv: list[str] | None = None) -> int:
         variant=args.variant,
         groups=tuple(args.groups),
         category=args.category,
+        operator=args.operator,
+        severity=args.severity,
+        preprocessing=args.preprocessing,
     )
     try:
         result = execute(

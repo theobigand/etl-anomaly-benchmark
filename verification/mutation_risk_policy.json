@@ -791,6 +791,38 @@
     "research/openalex_nested.py": {
       "level": "L3",
       "reason": "Nested OpenAlex works builder that pseudonymises author identifiers and drops display names, ORCID iDs and raw affiliation strings at every depth of a public raw snapshot; a privacy-handling failure would leak personal fields; never runs detectors; outside the scientific fingerprint (ADR-0001)."
+    },
+    "research/pilot_analysis.py": {
+      "level": "L4",
+      "reason": "Statistical analysis of the pilot: pairing validation, cluster-level contrasts, bootstrap, permutation, leave-one-curator-out, registered sizing and artifact integrity; wrong arithmetic or a lost pairing check changes scientific conclusions."
+    },
+    "research/campaign_analysis.py": {
+      "level": "L3",
+      "reason": "Exploratory arm-wise contrasts, severity curves and rule/ML complementarity from alert sets; reuses the pilot inference and feeds reported exploratory results."
+    },
+    "research/pilot_runner.py": {
+      "level": "L3",
+      "reason": "Schedules pilot participations with a derived seed shared by detectors, writes digest-bound authorizations and runs one subprocess per run with a registered timeout; wrong seeds or authorizations break pairing and governance."
+    },
+    "research/campaign_runner.py": {
+      "level": "L3",
+      "reason": "Expands a registered study spec into participations, arms and detectors with one seed per participation; a wrong expansion silently changes the experiment."
+    },
+    "research/pilot_panel_freeze.py": {
+      "level": "L3",
+      "reason": "Freezes the pilot panel from metadata with input digests and recorded exclusions; refuses to overwrite; the digest binds the scope registry."
+    },
+    "research/study_panel.py": {
+      "level": "L3",
+      "reason": "Freezes a scoped study panel and exposure ledger whose digest the scope registry must match; never for the confirmatory purpose."
+    },
+    "research/pilot_mapping.py": {
+      "level": "L2",
+      "reason": "Maps groups to provenance clusters and curators from registry metadata with explicit errors for unmapped or conflicting groups."
+    },
+    "research/corpus_disposition.py": {
+      "level": "L2",
+      "reason": "Assigns each provenance group one scientific disposition by a fixed priority; descriptive bookkeeping that feeds utilization reporting."
     }
   }
 }

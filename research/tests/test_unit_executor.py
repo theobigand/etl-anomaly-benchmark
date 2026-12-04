@@ -16,7 +16,20 @@ import unit_executor as ex  # noqa: E402
 ARTIFACTS = {"result.json", "scores.csv", "ground_truth.json", "config.json", "ledger_event.json"}
 
 
+@pytest.fixture(autouse=True)
+def _plumbing_floors(monkeypatch):
+    """Plumbing tests use tiny fixtures; floors are tested in test_registered_fault_rule."""
+    monkeypatch.setattr(pe, "MIN_TEST_UNITS", 1)
+    monkeypatch.setattr(pe, "MIN_ALERTS", 1)
+    monkeypatch.setattr(pe, "MIN_POSITIVES", 1)
+    monkeypatch.setattr(pe, "SCOPE_PATH", pe.SCOPE_PATH.with_name("absent_scope.json"))
+    monkeypatch.setattr(ex, "REAL_BUDGET", 0.15)
+
+
 def cfg(protocol: str, detector: str = "rule_baseline", **kw) -> ex.ExecutionConfig:
+    if kw.get("mode") == "real":
+        kw.setdefault("faults", 0)
+        kw.setdefault("budget", ex.REAL_BUDGET)
     return ex.ExecutionConfig(protocol=protocol, detector=detector, **kw)
 
 
@@ -266,8 +279,13 @@ def test_config_digest_is_sha256_of_sorted_json_and_covers_every_field():
     from dataclasses import asdict
 
     config = cfg("P-TAB", "zscore", groups=("a", "b"), category="C1")
-    expected = hashlib.sha256(json.dumps(asdict(config), sort_keys=True).encode()).hexdigest()
-    assert config.digest() == expected
+    legacy = {
+        k: v
+        for k, v in asdict(config).items()
+        if k not in ("operator", "severity", "preprocessing")
+    }
+    expected = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()
+    assert config.digest() == expected  # defaults are omitted so earlier digests stay valid
     for field, value in [
         ("seed", 5),
         ("faults", 3),
@@ -280,6 +298,9 @@ def test_config_digest_is_sha256_of_sorted_json_and_covers_every_field():
         ("mode", "real"),
         ("detector", "iqr"),
         ("protocol", "P-TS"),
+        ("operator", "shift"),
+        ("severity", 2.0),
+        ("preprocessing", "series_scaled"),
     ]:
         from dataclasses import replace
 
@@ -395,9 +416,12 @@ def test_run_directory_and_artifact_contents_are_pinned(tmp_path):
         "faults": 2,
         "groups": ["g"],
         "mode": "synthetic",
+        "operator": "registered",
+        "preprocessing": "pooled",
         "protocol": "P-TAB",
         "purpose": "descriptive",
         "seed": 4,
+        "severity": 0.0,
         "study": "synthetic-validation",
         "variant": "default",
     }
@@ -502,6 +526,7 @@ def test_build_parser_defaults_choices_and_required():
         "purpose": "descriptive", "study": "synthetic-validation", "seed": 0, "faults": 2,
         "budget": 0.15, "variant": "default", "groups": [], "category": "",
         "output": ex.DEFAULT_OUTPUT, "authorization": None, "evidence": None, "views": None,
+        "operator": "registered", "severity": 0.0, "preprocessing": "pooled",
     }  # fmt: skip
     with pytest.raises(SystemExit):
         parser.parse_args([])
@@ -681,10 +706,10 @@ def test_authorization_forwards_gate_arguments_and_requires_detector_key(tmp_pat
     ex.validate_authorization(path, config, freeze_active=False, approved_units=frozenset({"row"}))
     assert seen == {
         "path": path, "protocol": "P-TAB", "groups": ["g1"],
-        "kw": {"freeze_active": False, "approved_units": frozenset({"row"})},
+        "kw": {"purpose": "pilot", "freeze_active": False, "approved_units": frozenset({"row"})},
     }  # fmt: skip
     ex.validate_authorization(path, config)
-    assert seen["kw"] == {}
+    assert seen["kw"] == {"purpose": "pilot"}
     record = json.loads(path.read_text())
     del record["detectors"]
     path.write_text(json.dumps(record))

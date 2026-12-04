@@ -408,6 +408,60 @@ def plan_partitions(protocol: str, total_units: int, window: int = ur.WINDOW) ->
     }
 
 
+SCOPE_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "verification/evidence/scientific_scope/scope_registry.json"
+)
+SCOPABLE_PURPOSES = frozenset({"pilot", "exploratory", "descriptive", "sensitivity", "calibration"})
+
+
+def load_scope(path: Path = SCOPE_PATH) -> tuple[dict[str, frozenset[str]], frozenset[str]]:
+    """Per lifted purpose, its allowlisted groups, and the approved units (D-17); empty if invalid.
+
+    ``confirmatory`` is never scopable here: the confirmatory holdout stays protected until D-15. A
+    purpose without a non-empty group allowlist is not lifted.
+    """
+    try:
+        record = json.loads(path.read_text())
+        purposes, units = record["lifted_purposes"], record["approved_units"]
+        allowed = record["allowed_groups"]
+        if not (
+            isinstance(purposes, list) and isinstance(units, list) and isinstance(allowed, dict)
+        ):
+            return {}, frozenset()
+        lifted = {
+            p: frozenset(allowed[p])
+            for p in purposes
+            if p in SCOPABLE_PURPOSES and isinstance(allowed.get(p), list) and allowed[p]
+        }
+        return lifted, frozenset(units) & set(PROTOCOL_UNITS.values())
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}, frozenset()
+
+
+def _bound_evidence(record: dict[str, Any], purpose: str, allowed: frozenset[str]) -> None:
+    """A lifted purpose must be bound to an unaltered frozen panel and its exposure ledger."""
+    root = SCOPE_PATH.parents[3]
+    try:
+        paths = record["evidence"][purpose]
+        panel = json.loads((root / paths["panel"]).read_text())
+        ledger = json.loads((root / paths["exposure_ledger"]).read_text())
+        stated = panel.pop("panel_sha256")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise PermissionError(f"no readable evidence binding for {purpose}: {error!r}") from error
+    actual = hashlib.sha256(json.dumps(panel, sort_keys=True).encode()).hexdigest()
+    registered = paths.get("panel_sha256", record.get("panel_sha256"))
+    if not stated == actual == registered:
+        raise PermissionError(f"frozen panel digest mismatch for {purpose}")
+    if allowed != frozenset(panel.get("groups", [])):
+        raise PermissionError(f"allowlist differs from the frozen panel for {purpose}")
+    if (
+        ledger.get("panel_sha256") != actual
+        or frozenset(ledger.get("exposed_groups", [])) != allowed
+    ):
+        raise PermissionError(f"exposure ledger diverges from the frozen panel for {purpose}")
+
+
 def check_unit_authorization(
     authorization_path: Path | None,
     protocol: str,
@@ -415,11 +469,28 @@ def check_unit_authorization(
     *,
     approved_units: frozenset[str] = APPROVED_UNITS,
     freeze_active: bool = SCIENTIFIC_FREEZE_ACTIVE,
+    purpose: str | None = None,
+    scope_path: Path | None = None,
 ) -> None:
-    """Fail-closed authorization gate protecting real views while the scientific freeze holds."""
+    """Fail-closed authorization gate protecting real views while the scientific freeze holds.
+
+    A registry (``load_scope``) may lift the freeze for named purposes only; any other purpose or an
+    unreadable registry, keeps the freeze.
+    """
     if protocol not in PROTOCOL_UNITS:
         raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
     unit = PROTOCOL_UNITS[protocol]
+    if freeze_active and purpose is not None:
+        lifted, scoped_units = load_scope(scope_path or SCOPE_PATH)
+        if purpose in lifted:
+            _bound_evidence(
+                json.loads((scope_path or SCOPE_PATH).read_text()), purpose, lifted[purpose]
+            )
+            outside = sorted(set(groups) - lifted[purpose])
+            if outside:
+                raise PermissionError(f"groups not allowlisted for {purpose}: {outside}")
+            freeze_active = False
+            approved_units = approved_units | scoped_units
     if freeze_active:
         raise PermissionError(
             f"scientific freeze is active: real-view execution for {protocol} ({unit}) is refused"
@@ -483,12 +554,15 @@ def synthetic_fixture(protocol: str, seed: int, *, variant: str = "default") -> 
     )
 
 
-def _featurize_protocol(protocol: str, train: Any, test: Any) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _featurize_protocol(
+    protocol: str, train: Any, test: Any, preprocessing: str = "pooled"
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     if protocol == "P-TAB":
         ft = TypedTabFeaturizer().fit(train)
         return ft.transform(train), ft.transform(test)
     if protocol == "P-TS":
-        return us.window_features(train), us.window_features(test)
+        scaler = us.fit_series_scaler(train) if preprocessing == "series_scaled" else None
+        return us.window_features(train, scaler=scaler), us.window_features(test, scaler=scaler)
     if protocol == "P-SEQ":
         ft_s = us.SequenceFeaturizer().fit(train)
         return ft_s.transform(train), ft_s.transform(test)
@@ -501,19 +575,48 @@ def _featurize_protocol(protocol: str, train: Any, test: Any) -> tuple[pd.DataFr
     raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
 
 
+OPERATORS: dict[str, tuple[str, ...]] = {
+    "P-TAB": ("registered", "scale", "shift"),
+    "P-TS": ("registered", "level_shift", "spike"),
+}
+
+
 def _inject_test(
-    protocol: str, test_data: Any, faults: int, seed: int, path: str = ur.PATH
+    protocol: str,
+    test_data: Any,
+    faults: int,
+    seed: int,
+    path: str = ur.PATH,
+    operator: str = "registered",
+    severity: float = 0.0,
 ) -> tuple[Any, list[str]]:
+    if operator not in OPERATORS.get(protocol, ("registered",)):
+        raise of.InapplicableFailure(f"operator {operator!r} not defined for {protocol}")
     if protocol == "P-TAB":
         numeric = [
             c
             for c in test_data.columns
             if pd.api.types.is_numeric_dtype(test_data[c])
             and not pd.api.types.is_bool_dtype(test_data[c])
+            and test_data[c].nunique(dropna=True) > 1
         ]
         if numeric:
             reset = test_data.reset_index(drop=True)
-            out, rows = fp.inject_scale(reset, numeric[0], faults, 10.0, seed)
+            column = reset[numeric[0]]
+            draw = fp.choose_within(list(range(len(reset))), faults, seed)
+            if operator == "shift":
+                effective = [i for i in range(len(reset)) if column.iloc[i] == column.iloc[i]]
+            else:
+                effective = [i for i in range(len(reset)) if column.iloc[i] == column.iloc[i] != 0]
+            pool = None if set(draw) <= set(effective) else effective  # rule v2 fallback
+            if operator == "shift":
+                rows = fp.choose_within(pool or list(range(len(reset))), faults, seed)
+                out = reset.copy()
+                out[numeric[0]] = out[numeric[0]].astype(float)
+                out.loc[out.index[rows], numeric[0]] += severity * float(column.std())
+            else:
+                factor = severity or 10.0
+                out, rows = fp.inject_scale(reset, numeric[0], faults, factor, seed, pool)
             out.index = test_data.index
             return out, sorted(str(test_data.index[r]) for r in rows)
         out = test_data.copy()
@@ -524,14 +627,52 @@ def _inject_test(
         return out, sorted(str(out.index[r]) for r in picks)
     if protocol == "P-TS":
         n_win = len(test_data) // ur.WINDOW
-        windows = fp.choose_within(list(range(n_win)), faults, seed)
-        first = str(test_data.columns[0])
+        pairs = [(str(c), w) for c in test_data.columns for w in range(n_win)]
+        picks = fp.choose_within(list(range(len(pairs))), faults, seed)
+        mid = ur.WINDOW // 2
+        observed = {
+            (str(c), w)
+            for c in test_data.columns
+            for w in np.flatnonzero(
+                test_data[c]
+                .notna()
+                .to_numpy()[: n_win * ur.WINDOW]
+                .reshape(n_win, ur.WINDOW)[:, mid]
+                if operator == "spike"
+                else test_data[c]
+                .notna()
+                .to_numpy()[: n_win * ur.WINDOW]
+                .reshape(n_win, ur.WINDOW)
+                .any(axis=1)
+            )
+        }
+        if not all(pairs[i] in observed for i in picks):  # rule v2 fallback
+            usable = [i for i, pair in enumerate(pairs) if pair in observed]
+            picks = [usable[j] for j in fp.choose_within(list(range(len(usable))), faults, seed)]
+        spread = {str(c): float(test_data[c].std()) or 1.0 for c in test_data.columns}
         out = test_data.copy()
-        for w in windows:
-            out, _ = fp.inject_level_shift(out, first, w * ur.WINDOW, ur.WINDOW, 6.0)
-        return out, sorted(str((first, w)) for w in windows)
+        out.columns = [str(c) for c in out.columns]
+        for i in picks:
+            name, w = pairs[i]
+            if operator == "spike":
+                start, length, size = w * ur.WINDOW + mid, 1, (severity or 8.0) * spread[name]
+            else:
+                start, length, size = w * ur.WINDOW, ur.WINDOW, (severity or 6.0) * spread[name]
+            out, _ = fp.inject_level_shift(out, name, start, length, size)
+        return out, sorted(str(pairs[i]) for i in picks)
     if protocol == "P-SEQ":
         names = fp.choose_within(sorted(test_data), faults, seed)
+
+        def _swappable(name: str) -> bool:
+            events = test_data[name]
+            return (
+                len(events) > 1
+                and events[seed % (len(events) - 1)] != events[seed % (len(events) - 1) + 1]
+            )
+
+        if not all(_swappable(n) for n in names):  # rule v2 fallback
+            usable = [n for n in sorted(test_data) if _swappable(n)]
+            names = fp.choose_within(usable, faults, seed)
         out = copy.deepcopy(test_data)
         for name in names:
             out, _ = fp.swap_adjacent(out, name, seed % (len(out[name]) - 1))
@@ -551,6 +692,73 @@ def _inject_test(
     raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
 
 
+def _differs(a: Any, b: Any) -> bool:
+    if isinstance(a, float) and isinstance(b, float) and np.isnan(a) and np.isnan(b):
+        return False
+    return bool(a != b)
+
+
+def injected_units_changed(protocol: str, before: Any, after: Any, truth: list[str]) -> bool:
+    """True if every labelled unit actually differs after injection (a no-op is a failure)."""
+    try:
+        return _all_changed(protocol, before, after, truth)
+    except KeyError:
+        return False  # a label outside the units cannot be a changed unit
+
+
+def _all_changed(protocol: str, before: Any, after: Any, truth: list[str]) -> bool:
+    if protocol == "P-TAB":
+        index = {str(i): i for i in before.index}
+        return all(
+            any(
+                _differs(x, y)
+                for x, y in zip(before.loc[index[t]], after.loc[index[t]], strict=True)
+            )
+            for t in truth
+        )
+    if protocol == "P-TS":
+        n_win = len(before) // ur.WINDOW
+        changed = set()
+        for name in before.columns:
+            moved = ~np.isclose(
+                before[name].to_numpy(float)[: n_win * ur.WINDOW],
+                after[str(name)].to_numpy(float)[: n_win * ur.WINDOW],
+                equal_nan=True,
+            )
+            for w in np.flatnonzero(moved.reshape(n_win, ur.WINDOW).any(axis=1)):
+                changed.add(str((str(name), int(w))))
+        return set(truth) <= changed
+    if protocol == "P-SEQ":
+        return all(before[t] != after[t] for t in truth)
+    if protocol == "P-REL":
+        index = {str(i): i for i in before["child"].index}
+        return all(
+            any(
+                _differs(x, y)
+                for x, y in zip(
+                    before["child"].loc[index[t]], after["child"].loc[index[t]], strict=True
+                )
+            )
+            for t in truth
+        )
+    return sum(a != b for a, b in zip(before, after, strict=True)) >= len(truth)
+
+
+MIN_TEST_UNITS = 1000
+MIN_POSITIVES = 20
+MIN_ALERTS = 10
+
+
+def registered_positives(test_units: int, budget: float) -> int:
+    """Injected positives under the registered rule: max(floor, k); below the floors, refuse."""
+    k = us.alert_count(test_units, budget)
+    if test_units < MIN_TEST_UNITS or k < MIN_ALERTS:
+        raise of.InapplicableFailure(
+            f"below_floor: {test_units} units, k={k}; need >= {MIN_TEST_UNITS} and {MIN_ALERTS}"
+        )
+    return max(MIN_POSITIVES, k)
+
+
 def evaluate_data(
     protocol: str,
     raw: Any,
@@ -561,18 +769,25 @@ def evaluate_data(
     budget: float = 0.15,
     use_rule_baseline: bool = False,
     path: str = ur.PATH,
+    operator: str = "registered",
+    severity: float = 0.0,
+    preprocessing: str = "pooled",
 ) -> dict[str, Any]:
     """Partition -> post-split inject -> fit -> score -> budget evaluation on protocol-shaped data.
 
     Returns the metrics plus ``detail`` (scores, truth, alerts) for artifact persistence.
     """
-    if faults < 1:
+    if faults < 0:
         raise of.DataQualityFailure("faults must be at least 1")
     parts, summary = partition_units(protocol, raw)
+    if faults == 0:
+        faults = registered_positives(summary.test_units, budget)
     train_before = copy.deepcopy(parts["train"])
     test_before = copy.deepcopy(parts["test"])
-    injected, truth = _inject_test(protocol, parts["test"], faults, seed, path)
-    injected_again, truth_again = _inject_test(protocol, parts["test"], faults, seed, path)
+    injected, truth = _inject_test(protocol, parts["test"], faults, seed, path, operator, severity)
+    injected_again, truth_again = _inject_test(
+        protocol, parts["test"], faults, seed, path, operator, severity
+    )
     deterministic = truth == truth_again and ur._same(injected, injected_again)
     input_unmodified = ur._same(test_before, parts["test"]) and ur._same(
         train_before, parts["train"]
@@ -595,7 +810,7 @@ def evaluate_data(
     else:
         if make_detector is None:
             raise ValueError("make_detector is required when use_rule_baseline is False")
-        train_x, test_x = _featurize_protocol(protocol, parts["train"], injected)
+        train_x, test_x = _featurize_protocol(protocol, parts["train"], injected, preprocessing)
         detector = make_detector().fit(train_x)
         scores = detector.score(test_x)
     if protocol == "P-NEST":
@@ -608,6 +823,7 @@ def evaluate_data(
         "deterministic": deterministic,
         "truth_inside_test_units": set(truth) <= set(scores.index),
         "fault_count": len(truth) == faults,
+        "injection_effective": injected_units_changed(protocol, test_before, injected, truth),
         "non_empty_partitions": summary.train_units > 0
         and summary.validation_units > 0
         and summary.test_units > 0,
@@ -640,6 +856,8 @@ def evaluate_synthetic(
     use_rule_baseline: bool = False,
 ) -> dict[str, Any]:
     """Run full synthetic partition -> post-split inject -> fit -> score -> budget evaluation."""
+    if faults < 1:
+        raise of.DataQualityFailure("faults must be at least 1")
     raw = synthetic_fixture(protocol, seed, variant=variant)
     result = evaluate_data(
         protocol,

@@ -1,0 +1,12 @@
+{
+ "exposed_groups": [
+  "ea_hydrology",
+  "eia_petroleum_spot_prices",
+  "melbourne_pedestrian",
+  "nasa_omni_near_earth_solar_wind"
+ ],
+ "panel_sha256": "d9e87268ac688bdc6368352f015adf81c2760e6ddba771f981b3050cb253f044",
+ "purpose": "sensitivity",
+ "rule": "exposed at launch regardless of run outcome (D-02, D-08)",
+ "study": "ts-scaling-sensitivity-2026-12-04"
+}

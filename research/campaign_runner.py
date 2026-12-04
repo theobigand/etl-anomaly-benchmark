@@ -1,0 +1,95 @@
+"""Run a registered study spec: participations x arms x detectors (resumable).
+
+
+A spec lists the participations (group, category, protocol), the arms (operator, severity and
+preprocessing per protocol) and nothing else; every detector of a participation and arm shares one
+seed derived from the owner seed, so injected data are identical and detectors are paired.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any
+
+import pilot_analysis as pa
+import pilot_runner as pr
+import unit_executor as ex
+
+
+def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
+    seen = set()
+    rows = []
+    for part in spec["participations"]:
+        key = (part["group"], part["protocol"])
+        if key in seen:
+            raise ValueError(f"duplicate participation {key}")
+        seen.add(key)
+        arms = [a for a in spec["arms"] if a["protocol"] == part["protocol"]]
+        if not arms:
+            raise ValueError(f"no arm for {part['protocol']}")
+        seed = pr.derive_seed(spec["owner_seed"], part["group"], part["protocol"])
+        for arm in arms:
+            for detector in (*pa.RULE_FAMILY[part["protocol"]], *pa.ML_FAMILY):
+                rows.append(
+                    {
+                        **part,
+                        "detector": detector,
+                        "seed": seed,
+                        "operator": arm["operator"],
+                        "severity": float(arm["severity"]),
+                        "preprocessing": arm.get("preprocessing", "pooled"),
+                    }
+                )
+    return rows
+
+
+def config_for(row: dict[str, Any], spec: dict[str, Any]) -> ex.ExecutionConfig:
+    return ex.ExecutionConfig(
+        protocol=row["protocol"],
+        detector=row["detector"],
+        mode="real",
+        purpose=spec["purpose"],
+        study=spec["study"],
+        seed=row["seed"],
+        faults=0,
+        budget=ex.REAL_BUDGET,
+        groups=(row["group"],),
+        category=row["category"],
+        operator=row["operator"],
+        severity=row["severity"],
+        preprocessing=row["preprocessing"],
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--views", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--timeout", type=int, default=pr.REGISTERED_TIMEOUT)
+    parser.add_argument("--limit", type=int, default=0, help="stop after N runs (0 = all)")
+    args = parser.parse_args(argv)
+    spec = json.loads(args.spec.read_text())
+    rows = expand(spec)
+    args.output.mkdir(parents=True, exist_ok=True)
+    copy = args.output / "study_spec.json"
+    if not copy.exists():
+        copy.write_text(json.dumps(spec, indent=1, sort_keys=True) + "\n")
+    log = args.output / "attempts.jsonl"
+    counts: dict[str, int] = {}
+    for n, row in enumerate(rows):
+        if args.limit and n >= args.limit:
+            break
+        outcome = pr.run_one(
+            config_for(row, spec), args.output, args.evidence, args.views, log, args.timeout
+        )
+        counts[outcome["status"]] = counts.get(outcome["status"], 0) + 1
+    print(json.dumps({"scheduled": len(rows), **counts}, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

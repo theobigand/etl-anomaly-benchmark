@@ -1,0 +1,105 @@
+{
+ "allowed_groups": {
+  "exploratory": [
+   "ademe_dpe",
+   "cftc_cot_disaggregated",
+   "cnc_five_axis_milling",
+   "coatings_multinational",
+   "danish_district_heating",
+   "dft_stats19",
+   "dgal_alimconfiance",
+   "dwd_germany",
+   "ecb_euro_fx_reference_rates",
+   "fta_national_transit_database",
+   "german_water_demand",
+   "hm_land_registry",
+   "inpi_bce_ratios",
+   "italian_road_fines",
+   "kanto_landslides",
+   "metropt_porto",
+   "ndbc_moored_buoys",
+   "nhif_hospital_cases",
+   "noaa_coops",
+   "ntnu_ev_charging",
+   "nyc_tlc",
+   "paleobiology_database",
+   "paris_urban_trees",
+   "port_noumea_stopovers",
+   "rki_surveillance",
+   "rte_france_grid",
+   "sffd_fire_incidents",
+   "sncf_tgv_regularite",
+   "tx_hhsc_child_care_operations",
+   "uci:26",
+   "uci:352",
+   "uci:76",
+   "usgs_water",
+   "vif_aegis"
+  ],
+  "pilot": [
+   "austin_police_dispatch",
+   "ccin2p3_slurm",
+   "clinicaltrials_gov",
+   "cordis_horizon_europe",
+   "delaware_dnrec_well_permits",
+   "dgccrf_fuel_prices",
+   "dgfip_dvf",
+   "ea_hydrology",
+   "eia_petroleum_spot_prices",
+   "fin_institute_nl",
+   "gene_ontology_consortium_annotations",
+   "georgia_procurement",
+   "grouplens",
+   "melbourne_pedestrian",
+   "mitre_attack_knowledge_base",
+   "nasa_omni_near_earth_solar_wind",
+   "nih_research_grants",
+   "noaa_ncei_storm_events",
+   "ror",
+   "uci:264",
+   "uci:755",
+   "uci:942",
+   "us_treasury_dts",
+   "wri_global_power_plants"
+  ],
+  "sensitivity": [
+   "ea_hydrology",
+   "eia_petroleum_spot_prices",
+   "melbourne_pedestrian",
+   "nasa_omni_near_earth_solar_wind"
+  ]
+ },
+ "approved_units": [
+  "row",
+  "time_window",
+  "event_sequence",
+  "relationship",
+  "nested_path"
+ ],
+ "decision_record": "docs/roadmap/DELEGATED_DECISIONS_2026-12-04.md",
+ "evidence": {
+  "exploratory": {
+   "exposure_ledger": "verification/evidence/exploratory-e1-2026-12-04/exposure_ledger.json",
+   "panel": "verification/evidence/exploratory-e1-2026-12-04/panel.json",
+   "panel_sha256": "ba91d4a8324afa97496f9defc447cbad960a606bf2d0455aa4b7a76546951147"
+  },
+  "pilot": {
+   "exposure_ledger": "verification/evidence/pilot_2026-12-04/exposure_ledger.json",
+   "panel": "verification/evidence/pilot_2026-12-04/unit_pilot_panel_frozen.json"
+  },
+  "sensitivity": {
+   "exposure_ledger": "verification/evidence/ts-scaling-sensitivity-2026-12-04/exposure_ledger.json",
+   "panel": "verification/evidence/ts-scaling-sensitivity-2026-12-04/panel.json",
+   "panel_sha256": "d9e87268ac688bdc6368352f015adf81c2760e6ddba771f981b3050cb253f044"
+  }
+ },
+ "lifted_purposes": [
+  "exploratory",
+  "pilot",
+  "sensitivity"
+ ],
+ "note": "Pilot scope only. Confirmatory is never scopable here (D-15); other purposes need their own allowlist.",
+ "panel_sha256": "7d84e87325c64eb2ba7d46bb0264e3096f0ba5bc2311644d5aca6ba6ff8e160c",
+ "recorded": "2026-12-04",
+ "schema": 1
+}

@@ -348,6 +348,7 @@ def test_cli_plan_synthetic_check_and_run_refusal_and_parser_defaults(capsys):
         assert r["checks"] == {
             "deterministic": True,
             "fault_count": True,
+            "injection_effective": True,
             "input_unmodified": True,
             "non_empty_partitions": True,
             "truth_inside_test_units": True,
@@ -477,7 +478,7 @@ def test_tabular_constraints_lower_bound_missing_columns_and_evaluate_failure_pa
     assert pe.plan_partitions("P-TAB", 1)["non_empty"] is False
 
     # Force a failing check (wrong truth count) -> ProcessingFailure
-    monkeypatch.setattr(pe, "_inject_test", lambda _p, td, _f, _s, _path=None: (td, ["0"]))
+    monkeypatch.setattr(pe, "_inject_test", lambda _p, td, _f, _s, _path=None, *_extra: (td, ["0"]))
     with pytest.raises(of.ProcessingFailure, match="fault_count"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
 
@@ -629,9 +630,13 @@ def test_init_defaults_delimiter_boundaries_index_preservation_and_inject_mechan
 
     ts = pd.DataFrame({"s0": [0.0] * 30, "s1": [1.0] * 30})
     ts_inj, ts_truth = pe._inject_test("P-TS", ts, faults=1, seed=0)
-    assert len(ts_truth) == 1 and ts_truth[0].startswith("('s0', ")
-    assert (ts_inj["s0"] - ts["s0"]).max() == pytest.approx(6.0)
-    assert (ts_inj["s1"] == ts["s1"]).all()
+    hit = ts_truth[0].split("'")[1]
+    other = "s1" if hit == "s0" else "s0"
+    assert len(ts_truth) == 1
+    assert (ts_inj[hit] - ts[hit]).max() == pytest.approx(
+        6.0
+    )  # constant series: spread falls back to 1
+    assert (ts_inj[other] == ts[other]).all()
 
     seq = {"c0": ["a", "b", "c", "d"], "c1": ["a", "b", "c", "d"]}
     seq_inj, seq_truth = pe._inject_test("P-SEQ", seq, faults=1, seed=1)
@@ -766,7 +771,7 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
     # Non-deterministic injection & truth outside test units fail evaluate_synthetic
     calls = {"n": 0}
 
-    def nondet(_p, td, _f, _s, _path=None):
+    def nondet(_p, td, _f, _s, _path=None, *_extra):
         calls["n"] += 1
         return td.copy(), [str(td.index[0]), str(td.index[calls["n"]])]
 
@@ -774,7 +779,7 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
     with pytest.raises(of.ProcessingFailure, match="deterministic"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
 
-    def mutating_inject(_p, td, _f, _s, _path=None):
+    def mutating_inject(_p, td, _f, _s, _path=None, *_extra):
         td.iloc[0, 0] = -999.0
         return td, [str(td.index[0]), str(td.index[1])]
 
@@ -783,7 +788,9 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
 
     monkeypatch.setattr(
-        pe, "_inject_test", lambda _p, td, _f, _s, _path=None: (td.copy(), ["bad1", "bad2"])
+        pe,
+        "_inject_test",
+        lambda _p, td, _f, _s, _path=None, *_extra: (td.copy(), ["bad1", "bad2"]),
     )
     with pytest.raises(of.ProcessingFailure, match="truth_inside_test_units"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)

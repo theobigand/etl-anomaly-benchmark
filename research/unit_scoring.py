@@ -72,12 +72,33 @@ def tab_features(data: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def fit_series_scaler(train: pd.DataFrame) -> dict[str, tuple[float, float]]:
+    """Per-series (mean, scale) from training values only; constant or empty series get scale 1."""
+    scaler: dict[str, tuple[float, float]] = {}
+    for name in train.columns:
+        values = train[name].to_numpy(dtype=float)
+        values = values[~np.isnan(values)]
+        if values.size == 0:
+            scaler[str(name)] = (0.0, 1.0)
+            continue
+        scale = float(values.std())
+        scaler[str(name)] = (float(values.mean()), scale if scale > 0 else 1.0)
+    return scaler
+
+
 # P-TS: window statistics, one row per (series, window)
-def window_features(wide: pd.DataFrame, window: int = ur.WINDOW) -> pd.DataFrame:
+def window_features(
+    wide: pd.DataFrame,
+    window: int = ur.WINDOW,
+    scaler: dict[str, tuple[float, float]] | None = None,
+) -> pd.DataFrame:
     rows: dict[str, list[float]] = {}
     positions = np.arange(window, dtype=float)
     for name in wide.columns:
         values = wide[name].to_numpy(dtype=float)
+        if scaler is not None:
+            centre, scale = scaler[str(name)]
+            values = (values - centre) / scale
         for w in range(len(values) // window):
             chunk = values[w * window : (w + 1) * window]
             slope = float(np.polyfit(positions, chunk, 1)[0])
