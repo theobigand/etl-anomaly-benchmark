@@ -41,6 +41,8 @@ MAX_REAL_ROWS = 200_000  # bounds memory on the 16 GB target machine
 REAL_BUDGET = 0.01  # D-12: unit-level 1 percent alert budget
 RULE_BASELINE = "rule_baseline"
 RULE_PROTOCOLS = frozenset({"P-TAB", "P-SEQ", "P-REL", "P-NEST"})
+PREPROCESSING = {"P-TS": "series_scaled", "P-NEST": "path_scoped"}  # non-default, per protocol
+
 DETECTORS: dict[str, tuple[str, str]] = {
     "zscore": ("etl_benchmark.quality.rules", "ZScoreDetector"),
     "iqr": ("etl_benchmark.quality.rules", "IQRDetector"),
@@ -126,8 +128,9 @@ def validate_config(config: ExecutionConfig) -> None:
         raise ValueError(
             "a registered operator has severity 0; any other needs a positive severity"
         )
-    if config.preprocessing not in ("pooled", "series_scaled") or (
-        config.preprocessing != "pooled" and config.protocol != "P-TS"
+    if (
+        config.preprocessing != "pooled"
+        and PREPROCESSING.get(config.protocol) != config.preprocessing
     ):
         raise of.InapplicableFailure(
             f"preprocessing {config.preprocessing!r} for {config.protocol}"
@@ -295,11 +298,16 @@ def _load_rel(paths: list[Path], entry: Any, fact: Any, views: Path) -> tuple[An
         parent = _read_allowed(by_name[fk.parent])
         if fk.columns[0] not in child or fk.parent_columns[0] not in parent:
             continue
-        tables = {
-            "parent": parent.rename(columns={fk.parent_columns[0]: "parent_id"}),
-            "child": child.rename(columns={fk.columns[0]: "parent_id"}),
-        }
-        return tables, {"child": fk.child, "parent": fk.parent, "child_rows": len(child)}
+        parent = parent.rename(columns={fk.parent_columns[0]: "parent_id"})
+        child = child.rename(columns={fk.columns[0]: "parent_id"})
+        truncated = len(parent) >= MAX_REAL_ROWS
+        dropped = 0
+        if truncated:  # a cut parent table makes orphans that are artefacts of the cut, not data
+            kept = child[child["parent_id"].isin(parent["parent_id"])]
+            dropped, child = len(child) - len(kept), kept
+        tables = {"parent": parent, "child": child}
+        meta = {"child": fk.child, "parent": fk.parent, "child_rows": len(child)}
+        return tables, {**meta, "parent_truncated": truncated, "orphans_dropped": dropped}
     raise of.DataQualityFailure("no single-column declared foreign key with both tables")
 
 

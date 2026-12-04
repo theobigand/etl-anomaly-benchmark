@@ -678,7 +678,13 @@ def test_rel_loader_uses_the_first_single_column_declared_key(tmp_path, monkeypa
     tables, meta = ex._load_rel([parent, child], {}, {"view": "v"}, tmp_path)
     assert list(tables["child"].columns) == ["parent_id", "q"]
     assert list(tables["parent"].columns) == ["parent_id", "w"]
-    assert meta == {"child": "child", "parent": "parent", "child_rows": 3}
+    assert meta == {
+        "child": "child",
+        "parent": "parent",
+        "child_rows": 3,
+        "parent_truncated": False,
+        "orphans_dropped": 0,
+    }
     monkeypatch.setattr(rel, "declared_keys", lambda m: {"v": keys[:3]})
     with pytest.raises(of.DataQualityFailure, match="^no single-column declared foreign key"):
         ex._load_rel([parent, child], {}, {"view": "v"}, tmp_path)
