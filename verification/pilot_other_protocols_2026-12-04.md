@@ -43,8 +43,8 @@ finding about rules in general.
 ## Investigation of the `clinicaltrials_gov` P-NEST timeouts (kNN, LOF)
 
 The unit is a (record, leaf path) pair for every path seen in training. `clinicaltrials_gov` has 12,000 records and **131 leaf
-paths**, so the 1,737 test records expand to 227,547 test rows and the roughly 8,400 training records to over one million fit
-rows; `georgia_procurement` has 23 paths (about 95 s for kNN and 101 s for LOF at 4,117 test records) and `ror` 14 (about 9 s).
+paths**, so the 1,737 test records expand to 227,547 test rows and the 8,529 training records to 1.12 million fit rows;
+`georgia_procurement` has 23 paths (444,000 fit rows; 95 s for kNN and 101 s for LOF) and `ror` 14 (101,000 fit rows; about 9 s).
 The linear-time detectors finish in 8 to 10 s but peak at 2.2 GB because the feature table is built from a dict of per-pair rows.
 kNN and LOF are quadratic in the number of fit rows, so the cause is the unit definition (records x paths) combined with detector
 complexity, not nested depth or the 900 s limit being too tight. Both runs are recorded as timeouts and stay missing in every
