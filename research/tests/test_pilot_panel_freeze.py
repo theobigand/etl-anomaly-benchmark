@@ -76,3 +76,15 @@ def test_cli_writes_panel_and_refuses_overwrite(tmp_path, capsys):
     assert json.loads(out.read_text())["seed"] == 5
     with pytest.raises(FileExistsError):
         ppf.main(["--evidence", str(ev), "--seed", "5", "--size", "6", "--output", str(out)])
+
+
+def test_technical_exclusions_are_removed_and_recorded(tmp_path):
+    ev = _evidence(tmp_path)
+    first = ppf.freeze(ev, seed=3, size=6)
+    victim = first["clusters"][0]
+    again = ppf.freeze(ev, seed=3, size=6, technical_exclusions={victim: "below unit floor"})
+    assert victim not in again["clusters"] and len(again["clusters"]) == 6
+    assert again["technical_exclusions"] == {victim: "below unit floor"}
+    assert again["panel_sha256"] != first["panel_sha256"]
+    with pytest.raises(ValueError, match="unknown cluster"):
+        ppf.freeze(ev, seed=3, size=6, technical_exclusions={"nope": "x"})

@@ -24,9 +24,24 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def freeze(evidence: Path, seed: int, size: int) -> dict[str, Any]:
-    """Deterministic panel of ``size`` unexposed, floor-meeting clusters."""
+def freeze(
+    evidence: Path, seed: int, size: int, technical_exclusions: dict[str, str] | None = None
+) -> dict[str, Any]:
+    """Deterministic panel of ``size`` unexposed, floor-meeting clusters.
+
+    ``technical_exclusions`` maps clusters to a structural reason (unit count below the floor,
+    unloadable view) established before any detector ran; they are treated as below the floor.
+    """
+    technical_exclusions = technical_exclusions or {}
     table = json.loads((evidence / "unit_pilot_panel.json").read_text())["table"]
+    known = {row["cluster"] for row in table.values()}
+    for cluster in technical_exclusions:
+        if cluster not in known:
+            raise ValueError(f"unknown cluster {cluster!r}")
+    table = {
+        g: {**row, "floor": False} if row["cluster"] in technical_exclusions else row
+        for g, row in table.items()
+    }
     exposure = json.loads((evidence / "exposure_inventory.json").read_text())
     marked = ppd.with_exposure(table, exposure["inventory"]["outcome_exposed_groups"])
     panel = ppd.balanced_panel(marked, size, seed)
@@ -38,6 +53,7 @@ def freeze(evidence: Path, seed: int, size: int) -> dict[str, Any]:
         "clusters": panel["clusters"],
         "groups": panel["groups"],
         "profile": ppd.panel_profile(marked, panel["groups"]),
+        "technical_exclusions": dict(sorted(technical_exclusions.items())),
         "input_sha256": {name: _sha(evidence / name) for name in INPUTS},
     }
     digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
@@ -50,10 +66,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--size", type=int, default=24)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        metavar="CLUSTER=REASON",
+        help="technical exclusion decided before any detector ran (repeatable)",
+    )
     args = parser.parse_args(argv)
     if args.output.exists():
         raise FileExistsError(f"{args.output} exists: a frozen panel is never redrawn")
-    panel = freeze(args.evidence, args.seed, args.size)
+    exclusions = dict(item.split("=", 1) for item in args.exclude)
+    panel = freeze(args.evidence, args.seed, args.size, exclusions)
     args.output.write_text(json.dumps(panel, indent=1, sort_keys=True) + "\n")
     return 0
 
