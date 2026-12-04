@@ -1,15 +1,29 @@
 {
  "allowed_groups": {
   "exploratory": [
-   "cnc_five_axis_milling",
-   "danish_district_heating",
-   "dwd_germany",
-   "german_water_demand",
-   "ndbc_moored_buoys",
-   "noaa_coops",
-   "rki_surveillance",
-   "rte_france_grid",
-   "vif_aegis"
+   "cincinnati_emergency_communications_calls",
+   "fec_federal_campaign_finance_filings",
+   "france_baac_road_accidents",
+   "gtfs_fr_alterneo",
+   "gtfs_fr_aravis",
+   "gtfs_fr_citea",
+   "gtfs_fr_diviamobilites",
+   "gtfs_fr_filibus",
+   "gtfs_fr_palmbus",
+   "gtfs_fr_sankeo",
+   "gtfs_fr_sibra",
+   "gtfs_fr_tango",
+   "gtfs_fr_transvilles",
+   "openfoodfacts",
+   "openlibrary",
+   "ourairports_db",
+   "rabobank_ict",
+   "reactome_curated_pathway_database",
+   "terralore_chronicle_db",
+   "tue_travel_claims",
+   "uk_charity_commission",
+   "usda_fdc",
+   "volvo_it"
   ],
   "pilot": [
    "austin_police_dispatch",
@@ -54,9 +68,9 @@
  "decision_record": "docs/roadmap/DELEGATED_DECISIONS_2026-12-04.md",
  "evidence": {
   "exploratory": {
-   "exposure_ledger": "verification/evidence/exploratory-e1b-ts-dtype-2026-12-04/exposure_ledger.json",
-   "panel": "verification/evidence/exploratory-e1b-ts-dtype-2026-12-04/panel.json",
-   "panel_sha256": "01cc19e39a63d5301e62094aaa4d0de545a2fcc49b2efb13208a8194dd0ea714"
+   "exposure_ledger": "verification/evidence/exploratory-e2-structural-2026-12-04/exposure_ledger.json",
+   "panel": "verification/evidence/exploratory-e2-structural-2026-12-04/panel.json",
+   "panel_sha256": "e6d512b06d17d118a5fbb97c665594a0321ca811597a9c26aad7c0aebaebb45b"
   },
   "pilot": {
    "exposure_ledger": "verification/evidence/pilot_2026-12-04/exposure_ledger.json",

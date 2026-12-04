@@ -1,0 +1,172 @@
+{
+ "arms": [
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-SEQ",
+   "severity": 0.0
+  },
+  {
+   "operator": "drop_event",
+   "preprocessing": "pooled",
+   "protocol": "P-SEQ",
+   "severity": 1.0
+  },
+  {
+   "operator": "drop_event",
+   "preprocessing": "pooled",
+   "protocol": "P-SEQ",
+   "severity": 3.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-REL",
+   "severity": 0.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-NEST",
+   "severity": 0.0
+  },
+  {
+   "operator": "type_change",
+   "preprocessing": "pooled",
+   "protocol": "P-NEST",
+   "severity": 1.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "path_scoped",
+   "protocol": "P-NEST",
+   "severity": 0.0
+  },
+  {
+   "operator": "type_change",
+   "preprocessing": "path_scoped",
+   "protocol": "P-NEST",
+   "severity": 1.0
+  }
+ ],
+ "owner_seed": 207645263,
+ "participations": [
+  {
+   "category": "C6",
+   "group": "openfoodfacts",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "openlibrary",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C5",
+   "group": "fec_federal_campaign_finance_filings",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "france_baac_road_accidents",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_alterneo",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_aravis",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_citea",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_diviamobilites",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_filibus",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_palmbus",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_sankeo",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_sibra",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_tango",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_transvilles",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "ourairports_db",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "reactome_curated_pathway_database",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "terralore_chronicle_db",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "uk_charity_commission",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "usda_fdc",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C4",
+   "group": "cincinnati_emergency_communications_calls",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "rabobank_ict",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "tue_travel_claims",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "volvo_it",
+   "protocol": "P-SEQ"
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e2-structural-2026-12-04"
+}
