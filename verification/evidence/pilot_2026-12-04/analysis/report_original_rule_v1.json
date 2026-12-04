@@ -1,0 +1,521 @@
+{
+ "attempt_statuses": {
+  "completed": 153,
+  "failed": 68,
+  "timeout": 2
+ },
+ "attrition": {
+  "by_detector": {
+   "copod": {
+    "completed": 18,
+    "scheduled": 26
+   },
+   "ecod": {
+    "completed": 18,
+    "scheduled": 26
+   },
+   "hbos": {
+    "completed": 18,
+    "scheduled": 26
+   },
+   "iforest": {
+    "completed": 18,
+    "scheduled": 26
+   },
+   "iqr": {
+    "completed": 11,
+    "scheduled": 15
+   },
+   "knn": {
+    "completed": 17,
+    "scheduled": 26
+   },
+   "lof": {
+    "completed": 17,
+    "scheduled": 26
+   },
+   "pca": {
+    "completed": 18,
+    "scheduled": 26
+   },
+   "rule_baseline": {
+    "completed": 7,
+    "scheduled": 11
+   },
+   "zscore": {
+    "completed": 11,
+    "scheduled": 15
+   }
+  },
+  "completed_runs": 153,
+  "participations_scheduled": 26,
+  "participations_without_result": [
+   [
+    "fin_institute_nl",
+    "C4",
+    "P-SEQ"
+   ],
+   [
+    "gene_ontology_consortium_annotations",
+    "C5",
+    "P-REL"
+   ],
+   [
+    "georgia_procurement",
+    "C5",
+    "P-REL"
+   ],
+   [
+    "melbourne_pedestrian",
+    "C3",
+    "P-TS"
+   ],
+   [
+    "mitre_attack_knowledge_base",
+    "C6",
+    "P-NEST"
+   ],
+   [
+    "nasa_omni_near_earth_solar_wind",
+    "C3",
+    "P-TS"
+   ],
+   [
+    "nih_research_grants",
+    "C2a",
+    "P-TAB"
+   ],
+   [
+    "us_treasury_dts",
+    "C2b",
+    "P-TAB"
+   ]
+  ],
+  "scheduled_runs": 223
+ },
+ "bounds": {
+  "missing_as_minus_max": -0.20956079194212224,
+  "missing_as_plus_max": 0.3237725413912111,
+  "missing_as_zero": 0.05710587472454441,
+  "observed_only": 0.07787164735165147
+ },
+ "cluster_differences_primary": {
+  "ccin2p3_slurm": 0.013139034878165312,
+  "delaware_dnrec_well_permits": -0.09285714285714285,
+  "dgccrf_fuel_prices": 0.19494047619047622,
+  "dgfip_dvf": 0.0194235588972431,
+  "ea_hydrology": 0.2571428571428571,
+  "eia_petroleum_spot_prices": -0.14285714285714285,
+  "georgia_procurement": 0.06349206349206349,
+  "uci:264": 0.42207792207792216,
+  "uci:755": 0.19756838905775076,
+  "uci:942": -0.04800936768149883,
+  "wri_global_power_plants": -0.027472527472527472
+ },
+ "completed_runs": 153,
+ "evidence_class": "pilot_design_evidence_not_confirmatory",
+ "failed_runs": 68,
+ "fixed_membership": {
+  "analysis": {
+   "bootstrap_ci95": [
+    -0.011197261115662056,
+    0.17551270361491375
+   ],
+   "curator_block_ci95": [
+    -0.024155174570887766,
+    0.15334149190990695
+   ],
+   "curators": 9,
+   "loco_range": [
+    0.03561889717674901,
+    0.0999445263725309
+   ],
+   "mean": 0.07787164735165147,
+   "median": 0.0194235588972431,
+   "n": 11,
+   "outliers": [],
+   "permutation_p": 0.166015625,
+   "sd": 0.17066773368848656,
+   "seed": 207645263,
+   "t_ci95": [
+    -0.03678449624275698,
+    0.19252779094605993
+   ],
+   "t_p": 0.16114818849357557
+  },
+  "members": [
+   "copod",
+   "ecod",
+   "hbos",
+   "iforest",
+   "knn",
+   "lof",
+   "pca"
+  ],
+  "n": 11
+ },
+ "participations": {
+  "incomplete": 0,
+  "items": [
+   {
+    "category": "C4",
+    "complete": true,
+    "difference": 0.1428571428571429,
+    "group": "austin_police_dispatch",
+    "ml": 0.8571428571428571,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-SEQ",
+    "rule": 1.0,
+    "rule_members": 1
+   },
+   {
+    "category": "C4",
+    "complete": true,
+    "difference": 0.013139034878165312,
+    "group": "ccin2p3_slurm",
+    "ml": 0.4266602962255136,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TAB",
+    "rule": 0.4397993311036789,
+    "rule_members": 2
+   },
+   {
+    "category": "C6",
+    "complete": true,
+    "difference": 0.85,
+    "group": "clinicaltrials_gov",
+    "ml": 0.0,
+    "ml_members": 5,
+    "pairing_valid": true,
+    "protocol": "P-NEST",
+    "rule": 0.85,
+    "rule_members": 1
+   },
+   {
+    "category": "C5",
+    "complete": true,
+    "difference": 0.9918187539332913,
+    "group": "cordis_horizon_europe",
+    "ml": 0.008181246066708623,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-REL",
+    "rule": 1.0,
+    "rule_members": 1
+   },
+   {
+    "category": "C2a",
+    "complete": true,
+    "difference": -0.09285714285714285,
+    "group": "delaware_dnrec_well_permits",
+    "ml": 0.14285714285714285,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TAB",
+    "rule": 0.05,
+    "rule_members": 2
+   },
+   {
+    "category": "C2b",
+    "complete": true,
+    "difference": 0.19494047619047622,
+    "group": "dgccrf_fuel_prices",
+    "ml": 0.29464285714285715,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TAB",
+    "rule": 0.48958333333333337,
+    "rule_members": 2
+   },
+   {
+    "category": "C2b",
+    "complete": true,
+    "difference": 0.0194235588972431,
+    "group": "dgfip_dvf",
+    "ml": 0.04636591478696742,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TAB",
+    "rule": 0.06578947368421052,
+    "rule_members": 2
+   },
+   {
+    "category": "C3",
+    "complete": true,
+    "difference": 0.2571428571428571,
+    "group": "ea_hydrology",
+    "ml": 0.24285714285714288,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TS",
+    "rule": 0.5,
+    "rule_members": 2
+   },
+   {
+    "category": "C3",
+    "complete": true,
+    "difference": -0.14285714285714285,
+    "group": "eia_petroleum_spot_prices",
+    "ml": 0.14285714285714285,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TS",
+    "rule": 0.0,
+    "rule_members": 2
+   },
+   {
+    "category": "C2b",
+    "complete": true,
+    "difference": 0.06349206349206349,
+    "group": "georgia_procurement",
+    "ml": 0.010582010582010581,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TAB",
+    "rule": 0.07407407407407407,
+    "rule_members": 2
+   },
+   {
+    "category": "C6",
+    "complete": true,
+    "difference": 0.27177700348432055,
+    "group": "georgia_procurement",
+    "ml": 0.7282229965156795,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-NEST",
+    "rule": 1.0,
+    "rule_members": 1
+   },
+   {
+    "category": "C5",
+    "complete": true,
+    "difference": 0.945127719962157,
+    "group": "grouplens",
+    "ml": 0.054872280037842946,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-REL",
+    "rule": 1.0,
+    "rule_members": 1
+   },
+   {
+    "category": "C5",
+    "complete": true,
+    "difference": 0.9714285714285714,
+    "group": "noaa_ncei_storm_events",
+    "ml": 0.028571428571428574,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-REL",
+    "rule": 1.0,
+    "rule_members": 1
+   },
+   {
+    "category": "C6",
+    "complete": true,
+    "difference": -1.1102230246251565e-16,
+    "group": "ror",
+    "ml": 0.7000000000000001,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-NEST",
+    "rule": 0.7,
+    "rule_members": 1
+   },
+   {
+    "category": "C1",
+    "complete": true,
+    "difference": 0.42207792207792216,
+    "group": "uci:264",
+    "ml": 0.5779220779220778,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TAB",
+    "rule": 1.0,
+    "rule_members": 2
+   },
+   {
+    "category": "C1",
+    "complete": true,
+    "difference": 0.19756838905775076,
+    "group": "uci:755",
+    "ml": 0.3343465045592705,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TAB",
+    "rule": 0.5319148936170213,
+    "rule_members": 2
+   },
+   {
+    "category": "C1",
+    "complete": true,
+    "difference": -0.04800936768149883,
+    "group": "uci:942",
+    "ml": 0.22014051522248243,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TAB",
+    "rule": 0.1721311475409836,
+    "rule_members": 2
+   },
+   {
+    "category": "C2a",
+    "complete": true,
+    "difference": -0.027472527472527472,
+    "group": "wri_global_power_plants",
+    "ml": 0.046703296703296704,
+    "ml_members": 7,
+    "pairing_valid": true,
+    "protocol": "P-TAB",
+    "rule": 0.019230769230769232,
+    "rule_members": 2
+   }
+  ],
+  "total": 18
+ },
+ "pooled_secondary": {
+  "bootstrap_ci95": [
+   0.11105696831228529,
+   0.4784482319770189
+  ],
+  "curator_block_ci95": [
+   0.11416965745600006,
+   0.49906746724192413
+  ],
+  "curators": 14,
+  "loco_range": [
+   0.24188400156951034,
+   0.32325491627781944
+  ],
+  "mean": 0.28599781053208573,
+  "median": 0.16763453348819202,
+  "n": 17,
+  "outliers": [],
+  "permutation_p": 0.0047,
+  "sd": 0.3996162648905387,
+  "seed": 207645263,
+  "t_ci95": [
+   0.08053408621395097,
+   0.4914615348502205
+  ],
+  "t_p": 0.009394304250701441
+ },
+ "primary": {
+  "bootstrap_ci95": [
+   -0.011197261115662056,
+   0.17551270361491375
+  ],
+  "curator_block_ci95": [
+   -0.024155174570887766,
+   0.15334149190990695
+  ],
+  "curators": 9,
+  "loco_range": [
+   0.03561889717674901,
+   0.0999445263725309
+  ],
+  "mean": 0.07787164735165147,
+  "median": 0.0194235588972431,
+  "n": 11,
+  "outliers": [],
+  "permutation_p": 0.166015625,
+  "sd": 0.17066773368848656,
+  "seed": 207645263,
+  "t_ci95": [
+   -0.03678449624275698,
+   0.19252779094605993
+  ],
+  "t_p": 0.16114818849357557
+ },
+ "sizing": {
+  "by_design_effect": [
+   {
+    "clusters": 381,
+    "design_effect": 1.0
+   },
+   {
+    "clusters": 496,
+    "design_effect": 1.3
+   },
+   {
+    "clusters": 610,
+    "design_effect": 1.6
+   },
+   {
+    "clusters": 762,
+    "design_effect": 2.0
+   }
+  ],
+  "delta": 0.05,
+  "n": 11,
+  "n_eff": 8,
+  "ratio": 2.035272090780168,
+  "sd": 0.17066773368848656,
+  "sensitivity": [
+   {
+    "clusters": 182,
+    "design_effect": 1.0,
+    "ratio": 1.4
+   },
+   {
+    "clusters": 237,
+    "design_effect": 1.3,
+    "ratio": 1.4
+   },
+   {
+    "clusters": 292,
+    "design_effect": 1.6,
+    "ratio": 1.4
+   },
+   {
+    "clusters": 364,
+    "design_effect": 2.0,
+    "ratio": 1.4
+   },
+   {
+    "clusters": 222,
+    "design_effect": 1.0,
+    "ratio": 1.55
+   },
+   {
+    "clusters": 289,
+    "design_effect": 1.3,
+    "ratio": 1.55
+   },
+   {
+    "clusters": 356,
+    "design_effect": 1.6,
+    "ratio": 1.55
+   },
+   {
+    "clusters": 444,
+    "design_effect": 2.0,
+    "ratio": 1.55
+   },
+   {
+    "clusters": 267,
+    "design_effect": 1.0,
+    "ratio": 1.7
+   },
+   {
+    "clusters": 348,
+    "design_effect": 1.3,
+    "ratio": 1.7
+   },
+   {
+    "clusters": 428,
+    "design_effect": 1.6,
+    "ratio": 1.7
+   },
+   {
+    "clusters": 534,
+    "design_effect": 2.0,
+    "ratio": 1.7
+   }
+  ],
+  "upper_ratio": 2.035272090780168
+ }
+}
