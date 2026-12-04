@@ -45,3 +45,44 @@ def test_cli_writes_mapping(tmp_path):
     argv = ["--evidence", str(ev), "--panel", str(panel), "--output", str(out)]
     assert pm.main(argv) == 0
     assert json.loads(out.read_text())["clusters"] == {"a": "X", "c": "Y"}
+
+
+def test_digest_is_the_sha256_of_the_cluster_and_curator_body(tmp_path):
+    import hashlib
+
+    mapping = pm.build(_evidence(tmp_path), ["c", "a", "b"])
+    body = '{"clusters": {"a": "X", "b": "X", "c": "Y"}, "curators": {"X": "u1", "Y": "u2"}}'
+    assert mapping["sha256"] == hashlib.sha256(body.encode()).hexdigest()
+
+
+def test_cli_output_is_indented_json_with_a_trailing_newline(tmp_path, capsys):
+    ev = _evidence(tmp_path)
+    panel = tmp_path / "panel.json"
+    panel.write_text(json.dumps({"groups": ["a", "c"]}))
+    out = tmp_path / "map.json"
+    pm.main(["--evidence", str(ev), "--panel", str(panel), "--output", str(out)])
+    assert out.read_text() == json.dumps(pm.build(ev, ["a", "c"]), indent=1) + "\n"
+
+
+def test_cli_requires_panel_and_output_and_documents_itself(tmp_path, capsys):
+    for argv in (["--output", "o"], ["--panel", "p"], []):
+        with pytest.raises(SystemExit) as stopped:
+            pm.main(argv)
+        assert stopped.value.code == 2
+    with pytest.raises(SystemExit):
+        pm.main(["--help"])
+    assert pm.__doc__.splitlines()[0] in capsys.readouterr().out
+
+
+def test_cli_default_evidence_directory_is_the_registry(tmp_path, monkeypatch):
+    panel = tmp_path / "panel.json"
+    panel.write_text(json.dumps({"groups": ["a"]}))
+    seen = {}
+
+    def fake_build(evidence, groups):
+        seen["evidence"] = evidence
+        return {"clusters": {}, "curators": {}}
+
+    monkeypatch.setattr(pm, "build", fake_build)
+    pm.main(["--panel", str(panel), "--output", str(tmp_path / "o.json")])
+    assert seen["evidence"] == pm.EVIDENCE

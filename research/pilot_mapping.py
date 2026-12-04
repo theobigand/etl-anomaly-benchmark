@@ -27,7 +27,7 @@ def build(evidence: Path, groups: list[str]) -> dict[str, Any]:
         if curators.setdefault(cluster, curator) != curator:
             raise ValueError(f"cluster {cluster} has several curators")
     body = {"clusters": clusters, "curators": dict(sorted(curators.items()))}
-    digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+    digest = hashlib.sha256(json.dumps(body).encode()).hexdigest()
     return {**body, "sha256": digest}
 
 
@@ -38,9 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     groups = json.loads(args.panel.read_text())["groups"]
-    args.output.write_text(
-        json.dumps(build(args.evidence, groups), indent=1, sort_keys=True) + "\n"
-    )
+    args.output.write_text(json.dumps(build(args.evidence, groups), indent=1) + "\n")
     return 0
 
 
