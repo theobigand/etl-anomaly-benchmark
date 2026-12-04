@@ -408,6 +408,30 @@ def plan_partitions(protocol: str, total_units: int, window: int = ur.WINDOW) ->
     }
 
 
+SCOPE_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "verification/evidence/scientific_scope/scope_registry.json"
+)
+SCOPABLE_PURPOSES = frozenset({"pilot", "exploratory", "descriptive", "sensitivity", "calibration"})
+
+
+def load_scope(path: Path = SCOPE_PATH) -> tuple[frozenset[str], frozenset[str]]:
+    """Purposes and units the committed registry lifts from the freeze (D-17); empty if invalid.
+
+    ``confirmatory`` is never scopable here: the confirmatory holdout stays protected until D-15.
+    """
+    try:
+        record = json.loads(path.read_text())
+        purposes, units = record["lifted_purposes"], record["approved_units"]
+        if not (isinstance(purposes, list) and isinstance(units, list)):
+            return frozenset(), frozenset()
+        return frozenset(purposes) & SCOPABLE_PURPOSES, frozenset(units) & set(
+            PROTOCOL_UNITS.values()
+        )
+    except (OSError, ValueError, KeyError, TypeError):
+        return frozenset(), frozenset()
+
+
 def check_unit_authorization(
     authorization_path: Path | None,
     protocol: str,
@@ -415,11 +439,22 @@ def check_unit_authorization(
     *,
     approved_units: frozenset[str] = APPROVED_UNITS,
     freeze_active: bool = SCIENTIFIC_FREEZE_ACTIVE,
+    purpose: str | None = None,
+    scope_path: Path = SCOPE_PATH,
 ) -> None:
-    """Fail-closed authorization gate protecting real views while the scientific freeze holds."""
+    """Fail-closed authorization gate protecting real views while the scientific freeze holds.
+
+    A registry (``load_scope``) may lift the freeze for named purposes only; any other purpose or an
+    unreadable registry, keeps the freeze.
+    """
     if protocol not in PROTOCOL_UNITS:
         raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
     unit = PROTOCOL_UNITS[protocol]
+    if freeze_active and purpose is not None:
+        lifted, scoped_units = load_scope(scope_path)
+        if purpose in lifted:
+            freeze_active = False
+            approved_units = approved_units | scoped_units
     if freeze_active:
         raise PermissionError(
             f"scientific freeze is active: real-view execution for {protocol} ({unit}) is refused"

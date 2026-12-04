@@ -120,7 +120,7 @@ def validate_authorization(
     approved_units: frozenset[str] | None = None,
 ) -> dict[str, Any]:
     """Bind a real run to its study, purpose, unit, groups, detector and configuration digest."""
-    kwargs: dict[str, Any] = {}
+    kwargs: dict[str, Any] = {"purpose": config.purpose}
     if freeze_active is not None:
         kwargs["freeze_active"] = freeze_active
     if approved_units is not None:

@@ -681,10 +681,10 @@ def test_authorization_forwards_gate_arguments_and_requires_detector_key(tmp_pat
     ex.validate_authorization(path, config, freeze_active=False, approved_units=frozenset({"row"}))
     assert seen == {
         "path": path, "protocol": "P-TAB", "groups": ["g1"],
-        "kw": {"freeze_active": False, "approved_units": frozenset({"row"})},
+        "kw": {"purpose": "pilot", "freeze_active": False, "approved_units": frozenset({"row"})},
     }  # fmt: skip
     ex.validate_authorization(path, config)
-    assert seen["kw"] == {}
+    assert seen["kw"] == {"purpose": "pilot"}
     record = json.loads(path.read_text())
     del record["detectors"]
     path.write_text(json.dumps(record))
