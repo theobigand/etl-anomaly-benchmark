@@ -1,7 +1,45 @@
 {
-  "schema": 1,
-  "lifted_purposes": [],
-  "approved_units": [],
-  "decision_record": "docs/roadmap/DELEGATED_DECISIONS_2026-12-04.md",
-  "note": "Empty until the D-14 conditions are met; confirmatory is never scopable here (D-15)."
+ "allowed_groups": {
+  "pilot": [
+   "austin_police_dispatch",
+   "ccin2p3_slurm",
+   "clinicaltrials_gov",
+   "cordis_horizon_europe",
+   "delaware_dnrec_well_permits",
+   "dgccrf_fuel_prices",
+   "dgfip_dvf",
+   "ea_hydrology",
+   "eia_petroleum_spot_prices",
+   "fin_institute_nl",
+   "gene_ontology_consortium_annotations",
+   "georgia_procurement",
+   "grouplens",
+   "melbourne_pedestrian",
+   "mitre_attack_knowledge_base",
+   "nasa_omni_near_earth_solar_wind",
+   "nih_research_grants",
+   "noaa_ncei_storm_events",
+   "ror",
+   "uci:264",
+   "uci:755",
+   "uci:942",
+   "us_treasury_dts",
+   "wri_global_power_plants"
+  ]
+ },
+ "approved_units": [
+  "row",
+  "time_window",
+  "event_sequence",
+  "relationship",
+  "nested_path"
+ ],
+ "decision_record": "docs/roadmap/DELEGATED_DECISIONS_2026-12-04.md",
+ "lifted_purposes": [
+  "pilot"
+ ],
+ "note": "Pilot scope only. Confirmatory is never scopable here (D-15); other purposes need their own allowlist.",
+ "panel_sha256": "7d84e87325c64eb2ba7d46bb0264e3096f0ba5bc2311644d5aca6ba6ff8e160c",
+ "recorded": "2026-12-04",
+ "schema": 1
 }
