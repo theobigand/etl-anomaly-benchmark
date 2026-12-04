@@ -278,6 +278,27 @@ def sizing(sd: float, n: int) -> dict[str, Any]:
     }
 
 
+def artifact_integrity(directory: Path, exposed: set[str], purpose: str) -> dict[str, Any]:
+    """Compare every run with its ledger event, the registered purpose and the exposure ledger."""
+    found: dict[str, list[str]] = defaultdict(list)
+    runs = sorted(p.parent for p in directory.glob("*/result.json"))
+    for run in runs:
+        result = json.loads((run / "result.json").read_text())
+        config = result["config"]
+        event_path = run / "ledger_event.json"
+        if not event_path.is_file():
+            found["missing_ledger_event"].append(run.name)
+            continue
+        event = json.loads(event_path.read_text())
+        if event.get("config_sha256") != result.get("config_sha256"):
+            found["digest"].append(run.name)
+        if config.get("purpose") != purpose or event.get("purpose") != purpose:
+            found["purpose"].append(run.name)
+        if not set(config["groups"]) <= exposed or not set(event.get("groups", [])) <= exposed:
+            found["unexposed_group"].append(run.name)
+    return {"runs": len(runs), "violations": dict(found)}
+
+
 def _read_runs(directory: Path) -> tuple[list[dict[str, Any]], int]:
     runs, failed = [], 0
     for result in sorted(directory.glob("*/result.json")):
@@ -296,6 +317,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=207645263)
+    parser.add_argument("--exposure-ledger", type=Path)
     parser.add_argument("--schedule", type=Path, help="JSON list of scheduled run rows")
     args = parser.parse_args(argv)
     mapping = json.loads(args.mapping.read_text())
@@ -323,6 +345,11 @@ def main(argv: list[str] | None = None) -> int:
         for line in attempts.read_text().splitlines():
             status = json.loads(line)["status"]
             statuses[status] = statuses.get(status, 0) + 1
+    if args.exposure_ledger:
+        ledger = json.loads(args.exposure_ledger.read_text())
+        report["artifact_integrity"] = artifact_integrity(
+            args.runs, set(ledger["exposed_groups"]), ledger["purpose"]
+        )
     report["attempt_statuses"] = dict(sorted(statuses.items()))
     report["evidence_class"] = "pilot_design_evidence_not_confirmatory"
     fixed = fixed_membership_differences(runs, parts, mapping["clusters"])

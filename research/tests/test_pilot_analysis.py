@@ -202,3 +202,33 @@ def test_report_is_labelled_as_pilot_not_confirmatory(tmp_path):
     report = json.loads(out.read_text())
     assert report["evidence_class"] == "pilot_design_evidence_not_confirmatory"
     assert report["attempt_statuses"] == {"completed": 1, "timeout": 1}
+
+
+def _artifact(tmp_path, name, *, group="g1", digest="d1", event_digest="d1", purpose="pilot"):
+    run = tmp_path / name
+    run.mkdir()
+    config = {"groups": [group], "purpose": "pilot", "study": "s"}
+    (run / "result.json").write_text(
+        json.dumps({"status": "completed", "config": config, "config_sha256": digest})
+    )
+    event = {"config_sha256": event_digest, "groups": [group], "purpose": purpose}
+    (run / "ledger_event.json").write_text(json.dumps(event))
+
+
+def test_artifact_integrity_flags_divergence_from_governance_records(tmp_path):
+    _artifact(tmp_path, "ok")
+    _artifact(tmp_path, "digest", event_digest="other")
+    _artifact(tmp_path, "unexposed", group="g9")
+    _artifact(tmp_path, "purpose", purpose="confirmatory")
+    (tmp_path / "noevent").mkdir()
+    (tmp_path / "noevent" / "result.json").write_text(
+        json.dumps({"config": {"groups": ["g1"], "purpose": "pilot"}, "config_sha256": "d"})
+    )
+    report = pa.artifact_integrity(tmp_path, exposed={"g1"}, purpose="pilot")
+    assert report["runs"] == 5
+    assert report["violations"] == {
+        "digest": ["digest"],
+        "unexposed_group": ["unexposed"],
+        "purpose": ["purpose"],
+        "missing_ledger_event": ["noevent"],
+    }

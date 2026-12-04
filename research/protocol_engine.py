@@ -439,6 +439,28 @@ def load_scope(path: Path = SCOPE_PATH) -> tuple[dict[str, frozenset[str]], froz
         return {}, frozenset()
 
 
+def _bound_evidence(record: dict[str, Any], purpose: str, allowed: frozenset[str]) -> None:
+    """A lifted purpose must be bound to an unaltered frozen panel and its exposure ledger."""
+    root = SCOPE_PATH.parents[3]
+    try:
+        paths = record["evidence"][purpose]
+        panel = json.loads((root / paths["panel"]).read_text())
+        ledger = json.loads((root / paths["exposure_ledger"]).read_text())
+        stated = panel.pop("panel_sha256")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise PermissionError(f"no readable evidence binding for {purpose}: {error!r}") from error
+    actual = hashlib.sha256(json.dumps(panel, sort_keys=True).encode()).hexdigest()
+    if not stated == actual == record.get("panel_sha256"):
+        raise PermissionError(f"frozen panel digest mismatch for {purpose}")
+    if allowed != frozenset(panel.get("groups", [])):
+        raise PermissionError(f"allowlist differs from the frozen panel for {purpose}")
+    if (
+        ledger.get("panel_sha256") != actual
+        or frozenset(ledger.get("exposed_groups", [])) != allowed
+    ):
+        raise PermissionError(f"exposure ledger diverges from the frozen panel for {purpose}")
+
+
 def check_unit_authorization(
     authorization_path: Path | None,
     protocol: str,
@@ -460,6 +482,9 @@ def check_unit_authorization(
     if freeze_active and purpose is not None:
         lifted, scoped_units = load_scope(scope_path or SCOPE_PATH)
         if purpose in lifted:
+            _bound_evidence(
+                json.loads((scope_path or SCOPE_PATH).read_text()), purpose, lifted[purpose]
+            )
             outside = sorted(set(groups) - lifted[purpose])
             if outside:
                 raise PermissionError(f"groups not allowlisted for {purpose}: {outside}")

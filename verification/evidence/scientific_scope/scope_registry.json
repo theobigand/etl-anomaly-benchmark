@@ -35,6 +35,12 @@
   "nested_path"
  ],
  "decision_record": "docs/roadmap/DELEGATED_DECISIONS_2026-12-04.md",
+ "evidence": {
+  "pilot": {
+   "exposure_ledger": "verification/evidence/pilot_2026-12-04/exposure_ledger.json",
+   "panel": "verification/evidence/pilot_2026-12-04/unit_pilot_panel_frozen.json"
+  }
+ },
  "lifted_purposes": [
   "pilot"
  ],
