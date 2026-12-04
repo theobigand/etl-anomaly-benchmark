@@ -1,0 +1,2482 @@
+[
+ {
+  "group": "3pfl",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 529,
+  "total": 3824,
+  "meta": {
+   "child": "02_procurement_information",
+   "parent": "04_vendor_information",
+   "child_rows": 3824,
+   "view": "zen_3pfl",
+   "fact": "zen_3pfl"
+  }
+ },
+ {
+  "group": "ademe_dpe",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 7547,
+  "total": 50000,
+  "meta": {
+   "rows": 50000,
+   "view": "ademe_dpe_existant",
+   "fact": "ademe_dpe_existant"
+  }
+ },
+ {
+  "group": "austin_police_dispatch",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 10050,
+  "total": 66666,
+  "meta": {
+   "case_column": "case",
+   "event_column": "activity",
+   "cases": 66666,
+   "view": "austin_apd_cad",
+   "fact": "austin_apd_cad"
+  }
+ },
+ {
+  "group": "austin_surface_water_quality",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 3424,
+  "total": 22887,
+  "meta": {
+   "rows": 22887,
+   "view": "austin_water_quality",
+   "fact": "austin_water_quality"
+  }
+ },
+ {
+  "group": "backblaze",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 246000,
+  "total": 1640000,
+  "meta": {
+   "rows": 200000,
+   "series": [
+    "capacity_bytes",
+    "failure",
+    "smart_10_normalized",
+    "smart_10_raw",
+    "smart_11_normalized",
+    "smart_11_raw",
+    "smart_12_normalized",
+    "smart_12_raw",
+    "smart_13_normalized",
+    "smart_13_raw",
+    "smart_15_normalized",
+    "smart_15_raw",
+    "smart_183_normalized",
+    "smart_183_raw",
+    "smart_184_normalized",
+    "smart_184_raw",
+    "smart_187_normalized",
+    "smart_187_raw",
+    "smart_188_normalized",
+    "smart_188_raw",
+    "smart_189_normalized",
+    "smart_189_raw",
+    "smart_190_normalized",
+    "smart_190_raw",
+    "smart_191_normalized",
+    "smart_191_raw",
+    "smart_192_normalized",
+    "smart_192_raw",
+    "smart_193_normalized",
+    "smart_193_raw",
+    "smart_194_normalized",
+    "smart_194_raw",
+    "smart_195_normalized",
+    "smart_195_raw",
+    "smart_196_normalized",
+    "smart_196_raw",
+    "smart_197_normalized",
+    "smart_197_raw",
+    "smart_198_normalized",
+    "smart_198_raw",
+    "smart_199_normalized",
+    "smart_199_raw",
+    "smart_1_normalized",
+    "smart_1_raw",
+    "smart_200_normalized",
+    "smart_200_raw",
+    "smart_201_normalized",
+    "smart_201_raw",
+    "smart_223_normalized",
+    "smart_223_raw",
+    "smart_225_normalized",
+    "smart_225_raw",
+    "smart_240_normalized",
+    "smart_240_raw",
+    "smart_241_normalized",
+    "smart_241_raw",
+    "smart_242_normalized",
+    "smart_242_raw",
+    "smart_250_normalized",
+    "smart_250_raw",
+    "smart_251_normalized",
+    "smart_251_raw",
+    "smart_252_normalized",
+    "smart_252_raw",
+    "smart_254_normalized",
+    "smart_254_raw",
+    "smart_255_normalized",
+    "smart_255_raw",
+    "smart_2_normalized",
+    "smart_2_raw",
+    "smart_3_normalized",
+    "smart_3_raw",
+    "smart_4_normalized",
+    "smart_4_raw",
+    "smart_5_normalized",
+    "smart_5_raw",
+    "smart_7_normalized",
+    "smart_7_raw",
+    "smart_8_normalized",
+    "smart_8_raw",
+    "smart_9_normalized",
+    "smart_9_raw"
+   ],
+   "time_column": "date",
+   "view": "backblaze_drive_stats",
+   "fact": "backblaze_drive_stats"
+  }
+ },
+ {
+  "group": "bloomington_locus_solar_monitoring",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 8220,
+  "total": 54858,
+  "meta": {
+   "rows": 91437,
+   "series": [
+    "site_id",
+    "watt_min",
+    "watt_max",
+    "watt_avg",
+    "watt_hours",
+    "watt_hours_expected"
+   ],
+   "time_column": "date",
+   "view": "bloomington_solar_sites",
+   "fact": "bloomington_solar_sites"
+  }
+ },
+ {
+  "group": "ccin2p3_slurm",
+  "category": "C4",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "slurm_ccin2p3",
+   "fact": "slurm_ccin2p3"
+  }
+ },
+ {
+  "group": "cftc_cot_disaggregated",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 4089,
+  "total": 27231,
+  "meta": {
+   "rows": 27231,
+   "view": "cftc_cot_disaggregated",
+   "fact": "cftc_cot_disaggregated"
+  }
+ },
+ {
+  "group": "cincinnati_emergency_communications_calls",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 12409,
+  "total": 83951,
+  "meta": {
+   "case_column": "case",
+   "event_column": "type",
+   "cases": 83951,
+   "view": "cincinnati_ecc_calls",
+   "fact": "cincinnati_ecc_calls"
+  }
+ },
+ {
+  "group": "cincinnati_fire_dispatch",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 7960,
+  "total": 53421,
+  "meta": {
+   "case_column": "case",
+   "event_column": "activity",
+   "cases": 53421,
+   "view": "cincinnati_fire_cad",
+   "fact": "cincinnati_fire_cad"
+  }
+ },
+ {
+  "group": "clinicaltrials_gov",
+  "category": "C6",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 1737,
+  "total": 12000,
+  "meta": {
+   "path": "protocolSection.designModule.enrollmentInfo.count",
+   "records": 12000,
+   "view": "clinicaltrials_v2",
+   "fact": "clinicaltrials_v2"
+  }
+ },
+ {
+  "group": "cnc_five_axis_milling",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 56700,
+  "total": 378160,
+  "meta": {
+   "rows": 189089,
+   "series": [
+    "CoolantFlow",
+    "ProgramStatus",
+    "ProgramDetail",
+    "ToolNumber",
+    "DriveStatus",
+    "DoorStatusMain",
+    "DoorStatusTooling",
+    "CabinDoorLockFront",
+    "CabinDoorLockSide",
+    "DNCMode",
+    "SpindleCleaning",
+    "ChipCleaningGunStatus",
+    "OverrideSpindle",
+    "OverrideFeed",
+    "FeedRate",
+    "SpindleSpeed",
+    "SpindleApproval",
+    "RapidTraverseKey",
+    "Warmup",
+    "Production"
+   ],
+   "time_column": "timestamp",
+   "view": "zen_cnc_milling",
+   "fact": "zen_cnc_milling"
+  }
+ },
+ {
+  "group": "coatings_multinational",
+  "category": "C2b",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 2910,
+  "total": 19385,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "activity",
+   "cases": 19385,
+   "view": "4tu_bpic19",
+   "fact": "4tu_bpic19:transactions"
+  }
+ },
+ {
+  "group": "coatings_multinational",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 21790,
+  "total": 144920,
+  "meta": {
+   "rows": 144920,
+   "view": "4tu_bpic19",
+   "fact": "4tu_bpic19:transactions"
+  }
+ },
+ {
+  "group": "coatings_multinational",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 2910,
+  "total": 19385,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "activity",
+   "cases": 19385,
+   "view": "4tu_bpic19",
+   "fact": "4tu_bpic19"
+  }
+ },
+ {
+  "group": "coatings_multinational",
+  "category": "C4",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 21790,
+  "total": 144920,
+  "meta": {
+   "rows": 144920,
+   "view": "4tu_bpic19",
+   "fact": "4tu_bpic19"
+  }
+ },
+ {
+  "group": "colorado_regulated_storage_tanks",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 7873,
+  "total": 52111,
+  "meta": {
+   "rows": 52111,
+   "view": "colorado_storage_tanks",
+   "fact": "colorado_storage_tanks"
+  }
+ },
+ {
+  "group": "cordis_horizon_europe",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 22719,
+  "total": 151382,
+  "meta": {
+   "child": "organization",
+   "parent": "project",
+   "child_rows": 151382,
+   "view": "cordis_horizon_europe",
+   "fact": "cordis_horizon_europe"
+  }
+ },
+ {
+  "group": "cubico_kelmarsh",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 48000,
+  "total": 320000,
+  "meta": {
+   "rows": 200000,
+   "series": [
+    "wind_speed",
+    "wind_direction",
+    "nacelle_position",
+    "power_kw",
+    "reactive_power",
+    "front_bearing_temp",
+    "rear_bearing_temp",
+    "nacelle_ambient_temp",
+    "nacelle_temp",
+    "gear_oil_temp",
+    "generator_front_temp",
+    "generator_rear_temp",
+    "rotor_rpm",
+    "generator_rpm",
+    "voltage_l1",
+    "current_l1"
+   ],
+   "time_column": "timestamp",
+   "view": "zen_kelmarsh",
+   "fact": "zen_kelmarsh"
+  }
+ },
+ {
+  "group": "danish_district_heating",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 3154,
+  "total": 21038,
+  "meta": {
+   "rows": 105192,
+   "series": [
+    "consumption_kwh",
+    "contributing_meters"
+   ],
+   "time_column": "timestamp",
+   "view": "zen_dk_district_heating",
+   "fact": "zen_dk_district_heating"
+  }
+ },
+ {
+  "group": "delaware_dnrec_well_permits",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 3001,
+  "total": 20123,
+  "meta": {
+   "rows": 20123,
+   "view": "delaware_well_permits",
+   "fact": "delaware_well_permits"
+  }
+ },
+ {
+  "group": "delaware_state_purchasing_cards",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 28295,
+  "total": 188670,
+  "meta": {
+   "rows": 188670,
+   "view": "delaware_state_credit_cards",
+   "fact": "delaware_state_credit_cards"
+  }
+ },
+ {
+  "group": "dft_stats19",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 19978,
+  "total": 132977,
+  "meta": {
+   "rows": 132977,
+   "view": "dft_stats19_2023",
+   "fact": "dft_stats19_2023"
+  }
+ },
+ {
+  "group": "dgal_alimconfiance",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 10707,
+  "total": 71228,
+  "meta": {
+   "rows": 71228,
+   "view": "dgal_alimconfiance",
+   "fact": "dgal_alimconfiance"
+  }
+ },
+ {
+  "group": "dgccrf_fuel_prices",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 4886,
+  "total": 32699,
+  "meta": {
+   "rows": 32699,
+   "view": "dgccrf_fuel_prices",
+   "fact": "dgccrf_fuel_prices"
+  }
+ },
+ {
+  "group": "dgfip_dvf",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 11466,
+  "total": 75985,
+  "meta": {
+   "rows": 75985,
+   "view": "dgfip_dvf",
+   "fact": "dgfip_dvf"
+  }
+ },
+ {
+  "group": "dmsp_ssj_auroral",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 19380,
+  "total": 129257,
+  "meta": {
+   "rows": 68034,
+   "series": [
+    "pass_duration_s",
+    "hemisphere",
+    "fom",
+    "lat_eq1",
+    "lat_po1",
+    "lat_po2",
+    "lat_eq2",
+    "lon_eq1",
+    "lon_po1",
+    "lon_po2",
+    "lon_eq2",
+    "mlat_eq1",
+    "mlat_po1",
+    "mlat_po2",
+    "mlat_eq2",
+    "mlt_eq1",
+    "mlt_po1",
+    "mlt_po2",
+    "mlt_eq2"
+   ],
+   "time_column": "timestamp",
+   "view": "zen_dmsp_auroral",
+   "fact": "zen_dmsp_auroral"
+  }
+ },
+ {
+  "group": "dwd_germany",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 12000,
+  "total": 80000,
+  "meta": {
+   "rows": 200000,
+   "series": [
+    "station_id",
+    "temp_c",
+    "rel_humidity_pct",
+    "quality_code"
+   ],
+   "time_column": "timestamp",
+   "view": "dwd_hourly_climate",
+   "fact": "dwd_hourly_climate"
+  }
+ },
+ {
+  "group": "ea_hydrology",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 1051,
+  "total": 7012,
+  "meta": {
+   "rows": 70128,
+   "series": [
+    "value"
+   ],
+   "time_column": "timestamp",
+   "view": "ea_hydrology_flow",
+   "fact": "ea_hydrology_flow"
+  }
+ },
+ {
+  "group": "ecb_euro_fx_reference_rates",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 4387,
+  "total": 29274,
+  "meta": {
+   "rows": 7141,
+   "series": [
+    "USD",
+    "JPY",
+    "BGN",
+    "CYP",
+    "CZK",
+    "DKK",
+    "EEK",
+    "GBP",
+    "HUF",
+    "LTL",
+    "LVL",
+    "MTL",
+    "PLN",
+    "ROL",
+    "RON",
+    "SEK",
+    "SIT",
+    "SKK",
+    "CHF",
+    "ISK",
+    "NOK",
+    "HRK",
+    "RUB",
+    "TRL",
+    "TRY",
+    "AUD",
+    "BRL",
+    "CAD",
+    "CNY",
+    "HKD",
+    "IDR",
+    "ILS",
+    "INR",
+    "KRW",
+    "MXN",
+    "MYR",
+    "NZD",
+    "PHP",
+    "SGD",
+    "THB",
+    "ZAR"
+   ],
+   "time_column": "timestamp",
+   "view": "ecb_fx_reference_rates",
+   "fact": "ecb_fx_reference_rates"
+  }
+ },
+ {
+  "group": "edp_wind_farm_portugal",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 0,
+  "total": 8,
+  "meta": {
+   "rows": 22,
+   "series": [
+    "asset",
+    "event_id",
+    "event_start_id",
+    "event_end_id"
+   ],
+   "time_column": "event_start",
+   "view": "zen_care_wind_a",
+   "fact": "zen_care_wind_a"
+  }
+ },
+ {
+  "group": "eia_petroleum_spot_prices",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 1716,
+  "total": 11517,
+  "meta": {
+   "rows": 10473,
+   "series": [
+    "pet_eer_epd2dxl0_pf4_y35ny_dpg_d",
+    "pet_eer_epd2dc_pf4_y05la_dpg_d",
+    "pet_eer_epd2dxl0_pf4_rgc_dpg_d",
+    "pet_eer_epmrr_pf4_y05la_dpg_d",
+    "pet_eer_epmru_pf4_y35ny_dpg_d",
+    "pet_eer_epd2f_pf4_y35ny_dpg_d",
+    "pet_eer_epllpa_pf4_y44mb_dpg_d",
+    "pet_eer_epmru_pf4_rgc_dpg_d",
+    "pet_eer_epjk_pf4_rgc_dpg_d",
+    "pet_rwtc_d",
+    "pet_rbrte_d"
+   ],
+   "time_column": "timestamp",
+   "view": "eia_petroleum_spot_prices",
+   "fact": "eia_petroleum_spot_prices"
+  }
+ },
+ {
+  "group": "eicu_philips",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 355,
+  "total": 2520,
+  "meta": {
+   "child": "patient",
+   "parent": "hospital",
+   "child_rows": 2520,
+   "view": "physionet_eicu_demo",
+   "fact": "physionet_eicu_demo"
+  }
+ },
+ {
+  "group": "epa_aqs",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 0,
+  "total": 2,
+  "meta": {
+   "rows": 12,
+   "series": [
+    "latitude",
+    "longitude"
+   ],
+   "time_column": null,
+   "view": "epa_aqs_ozone_hourly",
+   "fact": "epa_aqs_ozone_hourly"
+  }
+ },
+ {
+  "group": "fda_maude",
+  "category": "C6",
+  "protocol": "P-NEST",
+  "status": "fail",
+  "error": "DataQualityFailure: no nested object path"
+ },
+ {
+  "group": "fdic_bank_financials",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2750,
+  "total": 18402,
+  "meta": {
+   "rows": 18402,
+   "view": "fdic_bank_financials",
+   "fact": "fdic_bank_financials"
+  }
+ },
+ {
+  "group": "fec_federal_campaign_finance_filings",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 3144,
+  "total": 20937,
+  "meta": {
+   "child": "cm",
+   "parent": "cn",
+   "child_rows": 20937,
+   "view": "fec_federal_campaign_finance_2024",
+   "fact": "fec_federal_campaign_finance_2024"
+  }
+ },
+ {
+  "group": "fin_institute_nl",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 1432,
+  "total": 9832,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "transition",
+   "cases": 9832,
+   "view": "4tu_bpic12",
+   "fact": "4tu_bpic12"
+  }
+ },
+ {
+  "group": "florida_bridge_inspections",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1903,
+  "total": 12986,
+  "meta": {
+   "rows": 12986,
+   "view": "zen_florida_bridges",
+   "fact": "zen_florida_bridges"
+  }
+ },
+ {
+  "group": "france_baac_road_accidents",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 10573,
+  "total": 70248,
+  "meta": {
+   "child": "lieux",
+   "parent": "caracteristiques",
+   "child_rows": 70248,
+   "view": "france_baac_road_accidents",
+   "fact": "france_baac_road_accidents"
+  }
+ },
+ {
+  "group": "fraunhofer_iee_care_wind_b",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 0,
+  "total": 4,
+  "meta": {
+   "rows": 15,
+   "series": [
+    "asset_id",
+    "event_id",
+    "event_start_id",
+    "event_end_id"
+   ],
+   "time_column": "event_start",
+   "view": "zen_care_wind_b",
+   "fact": "zen_care_wind_b"
+  }
+ },
+ {
+  "group": "fta_national_transit_database",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 11170,
+  "total": 74173,
+  "meta": {
+   "rows": 74173,
+   "view": "fta_ntd_monthly_ridership",
+   "fact": "fta_ntd_monthly_ridership"
+  }
+ },
+ {
+  "group": "fugaku_riken",
+  "category": "C4",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 17634,
+  "total": 116977,
+  "meta": {
+   "rows": 116977,
+   "view": "zen_fdata_fugaku",
+   "fact": "zen_fdata_fugaku"
+  }
+ },
+ {
+  "group": "gene_ontology_consortium_annotations",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 10752,
+  "total": 71496,
+  "meta": {
+   "child": "relations",
+   "parent": "terms",
+   "child_rows": 71496,
+   "view": "gene_ontology_annotations",
+   "fact": "gene_ontology_annotations"
+  }
+ },
+ {
+  "group": "georgia_procurement",
+  "category": "C2b",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 4117,
+  "total": 27503,
+  "meta": {
+   "path": "tender.procuringEntity.id",
+   "records": 27503,
+   "view": "ocds_georgia",
+   "fact": "ocds_georgia"
+  }
+ },
+ {
+  "group": "georgia_procurement",
+  "category": "C2b",
+  "protocol": "P-REL",
+  "status": "fail",
+  "error": "DataQualityFailure: no single-column declared foreign key with both tables"
+ },
+ {
+  "group": "georgia_procurement",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2745,
+  "total": 18299,
+  "meta": {
+   "rows": 18299,
+   "view": "ocds_georgia",
+   "fact": "ocds_georgia"
+  }
+ },
+ {
+  "group": "georgia_procurement",
+  "category": "C5",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 4117,
+  "total": 27503,
+  "meta": {
+   "path": "tender.procuringEntity.id",
+   "records": 27503,
+   "view": "ocds_georgia",
+   "fact": "ocds_georgia:relational"
+  }
+ },
+ {
+  "group": "georgia_procurement",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "fail",
+  "error": "DataQualityFailure: no single-column declared foreign key with both tables"
+ },
+ {
+  "group": "georgia_procurement",
+  "category": "C5",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2745,
+  "total": 18299,
+  "meta": {
+   "rows": 18299,
+   "view": "ocds_georgia",
+   "fact": "ocds_georgia:relational"
+  }
+ },
+ {
+  "group": "georgia_procurement",
+  "category": "C6",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 4117,
+  "total": 27503,
+  "meta": {
+   "path": "tender.procuringEntity.id",
+   "records": 27503,
+   "view": "ocds_georgia",
+   "fact": "ocds_georgia:nested"
+  }
+ },
+ {
+  "group": "georgia_procurement",
+  "category": "C6",
+  "protocol": "P-REL",
+  "status": "fail",
+  "error": "DataQualityFailure: no single-column declared foreign key with both tables"
+ },
+ {
+  "group": "georgia_procurement",
+  "category": "C6",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2745,
+  "total": 18299,
+  "meta": {
+   "rows": 18299,
+   "view": "ocds_georgia",
+   "fact": "ocds_georgia:nested"
+  }
+ },
+ {
+  "group": "german_paying_agency",
+  "category": "C2b",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 495,
+  "total": 3269,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "activity",
+   "cases": 3269,
+   "view": "4tu_bpic18",
+   "fact": "4tu_bpic18:transactions"
+  }
+ },
+ {
+  "group": "german_paying_agency",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "4tu_bpic18",
+   "fact": "4tu_bpic18:transactions"
+  }
+ },
+ {
+  "group": "german_paying_agency",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 495,
+  "total": 3269,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "activity",
+   "cases": 3269,
+   "view": "4tu_bpic18",
+   "fact": "4tu_bpic18"
+  }
+ },
+ {
+  "group": "german_paying_agency",
+  "category": "C4",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "4tu_bpic18",
+   "fact": "4tu_bpic18"
+  }
+ },
+ {
+  "group": "german_water_demand",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 2756,
+  "total": 18408,
+  "meta": {
+   "rows": 46026,
+   "series": [
+    "consumption_m3",
+    "temperature_c",
+    "rain_mm",
+    "sun_min"
+   ],
+   "time_column": "timestamp",
+   "view": "zen_water_demand",
+   "fact": "zen_water_demand"
+  }
+ },
+ {
+  "group": "gfz_potsdam_kp",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 9000,
+  "total": 60000,
+  "meta": {
+   "rows": 200000,
+   "series": [
+    "kp",
+    "ap",
+    "definitive"
+   ],
+   "time_column": "timestamp",
+   "view": "gfz_kp_index",
+   "fact": "gfz_kp_index"
+  }
+ },
+ {
+  "group": "grouplens",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 15146,
+  "total": 100836,
+  "meta": {
+   "child": "ratings",
+   "parent": "movies",
+   "child_rows": 100836,
+   "view": "grouplens_movielens",
+   "fact": "grouplens_movielens"
+  }
+ },
+ {
+  "group": "gtfs_fr_alterneo",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 1535,
+  "total": 10483,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 10483,
+   "view": "gtfs_fr_alterneo",
+   "fact": "gtfs_fr_alterneo"
+  }
+ },
+ {
+  "group": "gtfs_fr_aravis",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 3001,
+  "total": 20126,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 20126,
+   "view": "gtfs_fr_aravis",
+   "fact": "gtfs_fr_aravis"
+  }
+ },
+ {
+  "group": "gtfs_fr_citea",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 2668,
+  "total": 17775,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 17775,
+   "view": "gtfs_fr_citea",
+   "fact": "gtfs_fr_citea"
+  }
+ },
+ {
+  "group": "gtfs_fr_diviamobilites",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 4528,
+  "total": 30235,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 30235,
+   "view": "gtfs_fr_diviamobilites",
+   "fact": "gtfs_fr_diviamobilites"
+  }
+ },
+ {
+  "group": "gtfs_fr_filibus",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 1611,
+  "total": 11015,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 11015,
+   "view": "gtfs_fr_filibus",
+   "fact": "gtfs_fr_filibus"
+  }
+ },
+ {
+  "group": "gtfs_fr_kiceo",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 362,
+  "total": 2579,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 2579,
+   "view": "gtfs_fr_kiceo",
+   "fact": "gtfs_fr_kiceo"
+  }
+ },
+ {
+  "group": "gtfs_fr_optymo",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 982,
+  "total": 6846,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 6846,
+   "view": "gtfs_fr_optymo",
+   "fact": "gtfs_fr_optymo"
+  }
+ },
+ {
+  "group": "gtfs_fr_palmbus",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 4239,
+  "total": 28323,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 28323,
+   "view": "gtfs_fr_palmbus",
+   "fact": "gtfs_fr_palmbus"
+  }
+ },
+ {
+  "group": "gtfs_fr_sankeo",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 1910,
+  "total": 13029,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 13029,
+   "view": "gtfs_fr_sankeo",
+   "fact": "gtfs_fr_sankeo"
+  }
+ },
+ {
+  "group": "gtfs_fr_sibra",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 1352,
+  "total": 9204,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 9204,
+   "view": "gtfs_fr_sibra",
+   "fact": "gtfs_fr_sibra"
+  }
+ },
+ {
+  "group": "gtfs_fr_tango",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 3063,
+  "total": 20487,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 20487,
+   "view": "gtfs_fr_tango",
+   "fact": "gtfs_fr_tango"
+  }
+ },
+ {
+  "group": "gtfs_fr_transvilles",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 1972,
+  "total": 13416,
+  "meta": {
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 13416,
+   "view": "gtfs_fr_transvilles",
+   "fact": "gtfs_fr_transvilles"
+  }
+ },
+ {
+  "group": "hm_land_registry",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 27063,
+  "total": 180229,
+  "meta": {
+   "rows": 180229,
+   "view": "hmlr_price_paid",
+   "fact": "hmlr_price_paid"
+  }
+ },
+ {
+  "group": "inpi_bce_ratios",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 3445,
+  "total": 23012,
+  "meta": {
+   "rows": 23012,
+   "view": "inpi_bce_ratios",
+   "fact": "inpi_bce_ratios"
+  }
+ },
+ {
+  "group": "italian_road_fines",
+  "category": "C2b",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 8001,
+  "total": 52425,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "activity",
+   "cases": 52425,
+   "view": "4tu_road_fines",
+   "fact": "4tu_road_fines:transactions"
+  }
+ },
+ {
+  "group": "italian_road_fines",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "4tu_road_fines",
+   "fact": "4tu_road_fines:transactions"
+  }
+ },
+ {
+  "group": "italian_road_fines",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 8001,
+  "total": 52425,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "activity",
+   "cases": 52425,
+   "view": "4tu_road_fines",
+   "fact": "4tu_road_fines"
+  }
+ },
+ {
+  "group": "italian_road_fines",
+  "category": "C4",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "4tu_road_fines",
+   "fact": "4tu_road_fines"
+  }
+ },
+ {
+  "group": "jolpica_f1",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 167,
+  "total": 1173,
+  "meta": {
+   "child": "formula_one_round",
+   "parent": "formula_one_season",
+   "child_rows": 1173,
+   "view": "jolpica_f1",
+   "fact": "jolpica_f1"
+  }
+ },
+ {
+  "group": "kanto_landslides",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 3260,
+  "total": 21814,
+  "meta": {
+   "rows": 21814,
+   "view": "zen_kanto_landslides",
+   "fact": "zen_kanto_landslides"
+  }
+ },
+ {
+  "group": "lyft_bikeshare",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "bikeshare_capital",
+   "fact": "bikeshare_capital"
+  }
+ },
+ {
+  "group": "melbourne_pedestrian",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 97680,
+  "total": 651552,
+  "meta": {
+   "rows": 98723,
+   "series": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T28",
+    "T29",
+    "T30",
+    "T31",
+    "T32",
+    "T33",
+    "T34",
+    "T35",
+    "T36",
+    "T37",
+    "T38",
+    "T39",
+    "T40",
+    "T41",
+    "T42",
+    "T43",
+    "T44",
+    "T45",
+    "T46",
+    "T47",
+    "T48",
+    "T49",
+    "T50",
+    "T51",
+    "T52",
+    "T53",
+    "T54",
+    "T55",
+    "T56",
+    "T57",
+    "T58",
+    "T59",
+    "T60",
+    "T61",
+    "T62",
+    "T63",
+    "T64",
+    "T65",
+    "T66"
+   ],
+   "time_column": "timestamp",
+   "view": "monash_pedestrian",
+   "fact": "monash:4656626"
+  }
+ },
+ {
+  "group": "metropt_porto",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 48000,
+  "total": 320000,
+  "meta": {
+   "rows": 200000,
+   "series": [
+    "TP2",
+    "TP3",
+    "H1",
+    "DV_pressure",
+    "Reservoirs",
+    "Oil_temperature",
+    "Flowmeter",
+    "Motor_current",
+    "COMP",
+    "DV_eletric",
+    "Towers",
+    "MPG",
+    "LPS",
+    "Pressure_switch",
+    "Oil_level",
+    "Caudal_impulses"
+   ],
+   "time_column": "timestamp",
+   "view": "zen_metropt2",
+   "fact": "zen_metropt2"
+  }
+ },
+ {
+  "group": "mimic_iv_bidmc",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 32,
+  "total": 275,
+  "meta": {
+   "child": "hosp_admissions",
+   "parent": "hosp_patients",
+   "child_rows": 275,
+   "view": "physionet_mimic_iv_demo",
+   "fact": "physionet_mimic_iv_demo"
+  }
+ },
+ {
+  "group": "mitre_attack_knowledge_base",
+  "category": "C6",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 4014,
+  "total": 26699,
+  "meta": {
+   "path": "definition.statement",
+   "records": 26699,
+   "view": "mitre_attack_enterprise_stix",
+   "fact": "mitre_attack_enterprise_stix"
+  }
+ },
+ {
+  "group": "montgomery_county_liquor_control_sales",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 20842,
+  "total": 138638,
+  "meta": {
+   "rows": 138638,
+   "view": "montgomery_dlc_sales",
+   "fact": "montgomery_dlc_sales"
+  }
+ },
+ {
+  "group": "montreal_contracts",
+  "category": "C2b",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 4584,
+  "total": 30551,
+  "meta": {
+   "path": "tender.procuringEntity.id",
+   "records": 30551,
+   "view": "ocds_montreal",
+   "fact": "ocds_montreal"
+  }
+ },
+ {
+  "group": "montreal_contracts",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 4584,
+  "total": 30551,
+  "meta": {
+   "rows": 30551,
+   "view": "ocds_montreal",
+   "fact": "ocds_montreal"
+  }
+ },
+ {
+  "group": "montreal_contracts",
+  "category": "C6",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 4584,
+  "total": 30551,
+  "meta": {
+   "path": "tender.procuringEntity.id",
+   "records": 30551,
+   "view": "ocds_montreal",
+   "fact": "ocds_montreal:nested"
+  }
+ },
+ {
+  "group": "montreal_contracts",
+  "category": "C6",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 4584,
+  "total": 30551,
+  "meta": {
+   "rows": 30551,
+   "view": "ocds_montreal",
+   "fact": "ocds_montreal:nested"
+  }
+ },
+ {
+  "group": "moodle_lms_events",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 22,
+  "total": 147,
+  "meta": {
+   "case_column": "user_id",
+   "event_column": "activity",
+   "cases": 147,
+   "view": "zen_moodle_events",
+   "fact": "zen_moodle_events"
+  }
+ },
+ {
+  "group": "nasa_omni_near_earth_solar_wind",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 51246,
+  "total": 341874,
+  "meta": {
+   "rows": 131496,
+   "series": [
+    "imf_spacecraft_id",
+    "plasma_spacecraft_id",
+    "imf_points",
+    "plasma_points",
+    "b_magnitude_nt",
+    "b_vector_magnitude_nt",
+    "b_lat_angle_deg",
+    "b_long_angle_deg",
+    "bx_gse_nt",
+    "by_gse_nt",
+    "bz_gse_nt",
+    "by_gsm_nt",
+    "bz_gsm_nt",
+    "sigma_b_magnitude_nt",
+    "sigma_b_vector_nt",
+    "sigma_bx_nt",
+    "sigma_by_nt",
+    "sigma_bz_nt",
+    "proton_temperature_k",
+    "proton_density_cm3",
+    "flow_speed_kms",
+    "flow_longitude_deg",
+    "flow_latitude_deg",
+    "alpha_proton_ratio",
+    "flow_pressure_npa",
+    "sigma_temperature_k"
+   ],
+   "time_column": "timestamp",
+   "view": "nasa_omni_solar_wind",
+   "fact": "nasa_omni_solar_wind"
+  }
+ },
+ {
+  "group": "nces_ipeds_postsecondary_surveys",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 866,
+  "total": 6049,
+  "meta": {
+   "child": "ic",
+   "parent": "hd",
+   "child_rows": 6049,
+   "view": "nces_ipeds_2023",
+   "fact": "nces_ipeds_2023"
+  }
+ },
+ {
+  "group": "ndbc_moored_buoys",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 36000,
+  "total": 240000,
+  "meta": {
+   "rows": 200000,
+   "series": [
+    "station_id",
+    "WDIR",
+    "WSPD",
+    "GST",
+    "WVHT",
+    "DPD",
+    "APD",
+    "MWD",
+    "PRES",
+    "ATMP",
+    "WTMP",
+    "DEWP"
+   ],
+   "time_column": "timestamp",
+   "view": "ndbc_buoys_2023",
+   "fact": "ndbc_buoys_2023"
+  }
+ },
+ {
+  "group": "nhif_hospital_cases",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 6560,
+  "total": 43503,
+  "meta": {
+   "rows": 43503,
+   "view": "zen_nhif_hospital_cases",
+   "fact": "zen_nhif_hospital_cases"
+  }
+ },
+ {
+  "group": "nih_research_grants",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 12548,
+  "total": 83314,
+  "meta": {
+   "rows": 83314,
+   "view": "nih_reporter_projects_fy2024",
+   "fact": "nih_reporter_projects_fy2024"
+  }
+ },
+ {
+  "group": "noaa_coops",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 7101,
+  "total": 47346,
+  "meta": {
+   "rows": 157823,
+   "series": [
+    "station_id",
+    "water_level_m",
+    "sigma_m"
+   ],
+   "time_column": "timestamp",
+   "view": "noaa_coops_tides",
+   "fact": "noaa_coops_tides"
+  }
+ },
+ {
+  "group": "noaa_cpc_arctic_oscillation_index",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 421,
+  "total": 2808,
+  "meta": {
+   "rows": 28083,
+   "series": [
+    "ao_index_cdas"
+   ],
+   "time_column": "timestamp",
+   "view": "noaa_cpc_daily_ao_index",
+   "fact": "noaa_cpc_daily_ao_index"
+  }
+ },
+ {
+  "group": "noaa_ncei_storm_events",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 6049,
+  "total": 40258,
+  "meta": {
+   "child": "locations",
+   "parent": "details",
+   "child_rows": 40258,
+   "view": "ncei_storm_events_2024",
+   "fact": "ncei_storm_events_2024"
+  }
+ },
+ {
+  "group": "nsidc_sea_ice_index",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 948,
+  "total": 6360,
+  "meta": {
+   "rows": 15908,
+   "series": [
+    "north_extent_mkm2",
+    "north_missing_mkm2",
+    "south_extent_mkm2",
+    "south_missing_mkm2"
+   ],
+   "time_column": "timestamp",
+   "view": "nsidc_sea_ice_index",
+   "fact": "nsidc_sea_ice_index"
+  }
+ },
+ {
+  "group": "ntnu_ev_charging",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 5285,
+  "total": 35377,
+  "meta": {
+   "rows": 35377,
+   "view": "zen_ev_charging",
+   "fact": "zen_ev_charging"
+  }
+ },
+ {
+  "group": "nyc_tlc",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "nyc_tlc_yellow",
+   "fact": "nyc_tlc_yellow"
+  }
+ },
+ {
+  "group": "openfoodfacts",
+  "category": "C6",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 1422,
+  "total": 9688,
+  "meta": {
+   "path": "images.selected",
+   "records": 9688,
+   "view": "openfoodfacts",
+   "fact": "openfoodfacts_products"
+  }
+ },
+ {
+  "group": "openlibrary",
+  "category": "C6",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 2875,
+  "total": 19269,
+  "meta": {
+   "path": "last_modified.type",
+   "records": 19269,
+   "view": "openlibrary_dump",
+   "fact": "openlibrary_dump"
+  }
+ },
+ {
+  "group": "ourairports_db",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 13023,
+  "total": 86377,
+  "meta": {
+   "child": "airports",
+   "parent": "countries",
+   "child_rows": 86377,
+   "view": "ourairports_db",
+   "fact": "ourairports_db"
+  }
+ },
+ {
+  "group": "paleobiology_database",
+  "category": "C2a",
+  "protocol": "P-REL",
+  "status": "fail",
+  "error": "DataQualityFailure: no single-column declared foreign key with both tables"
+ },
+ {
+  "group": "paleobiology_database",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "zen_pbdb",
+   "fact": "zen_pbdb"
+  }
+ },
+ {
+  "group": "paleobiology_database",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "fail",
+  "error": "DataQualityFailure: no single-column declared foreign key with both tables"
+ },
+ {
+  "group": "paleobiology_database",
+  "category": "C5",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "zen_pbdb_relational",
+   "fact": "zen_pbdb_relational"
+  }
+ },
+ {
+  "group": "paris_urban_trees",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 3746,
+  "total": 25000,
+  "meta": {
+   "rows": 25000,
+   "view": "paris_urban_trees",
+   "fact": "paris_urban_trees"
+  }
+ },
+ {
+  "group": "pnnl_epri_bess",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 48000,
+  "total": 320000,
+  "meta": {
+   "rows": 200000,
+   "series": [
+    "hours_elapsed",
+    "day_number",
+    "power",
+    "requested_power",
+    "reactive_power",
+    "requested_reactive_power",
+    "voltage",
+    "voltage_max",
+    "voltage_min",
+    "voltage_avg",
+    "current",
+    "soc",
+    "temp_max",
+    "temp_min",
+    "temp_avg",
+    "temp_ambient"
+   ],
+   "time_column": null,
+   "view": "zen_bess",
+   "fact": "zen_bess"
+  }
+ },
+ {
+  "group": "port_noumea_stopovers",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1077,
+  "total": 7335,
+  "meta": {
+   "rows": 7335,
+   "view": "zen_port_noumea",
+   "fact": "zen_port_noumea"
+  }
+ },
+ {
+  "group": "rabobank_ict",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 2735,
+  "total": 18141,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "activity",
+   "cases": 18141,
+   "view": "4tu_bpic14",
+   "fact": "4tu_bpic14"
+  }
+ },
+ {
+  "group": "reactome_curated_pathway_database",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 3556,
+  "total": 23762,
+  "meta": {
+   "child": "relations",
+   "parent": "pathways",
+   "child_rows": 23762,
+   "view": "reactome_pathway_knowledgebase",
+   "fact": "reactome_pathway_knowledgebase"
+  }
+ },
+ {
+  "group": "rki_surveillance",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 9000,
+  "total": 60000,
+  "meta": {
+   "rows": 200000,
+   "series": [
+    "Bundesland_Id",
+    "7T_Hospitalisierung_Faelle",
+    "7T_Hospitalisierung_Inzidenz"
+   ],
+   "time_column": "timestamp",
+   "view": "panels",
+   "fact": "rki_hospitalisation"
+  }
+ },
+ {
+  "group": "ror",
+  "category": "C6",
+  "protocol": "P-NEST",
+  "status": "ok",
+  "test_units": 1490,
+  "total": 10154,
+  "meta": {
+   "path": "admin.created.date",
+   "records": 10154,
+   "view": "ror_organizations",
+   "fact": "ror_organizations"
+  }
+ },
+ {
+  "group": "rte_france_grid",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 33632,
+  "total": 224384,
+  "meta": {
+   "rows": 70120,
+   "series": [
+    "consommation",
+    "prevision_j1",
+    "prevision_j",
+    "fioul",
+    "charbon",
+    "gaz",
+    "nucleaire",
+    "eolien",
+    "solaire",
+    "hydraulique",
+    "pompage",
+    "bioenergies",
+    "ech_physiques",
+    "taux_co2",
+    "ech_comm_angleterre",
+    "ech_comm_espagne",
+    "ech_comm_italie",
+    "ech_comm_suisse",
+    "ech_comm_allemagne_belgique",
+    "fioul_tac",
+    "fioul_cogen",
+    "fioul_autres",
+    "gaz_tac",
+    "gaz_cogen",
+    "gaz_ccg",
+    "gaz_autres",
+    "hydraulique_fil_eau_eclusee",
+    "hydraulique_lacs",
+    "hydraulique_step_turbinage",
+    "bioenergies_dechets",
+    "bioenergies_biomasse",
+    "bioenergies_biogaz"
+   ],
+   "time_column": "timestamp",
+   "view": "rte_eco2mix_national",
+   "fact": "rte_eco2mix_national"
+  }
+ },
+ {
+  "group": "seattle_fremont_bridge_counter",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 5517,
+  "total": 36801,
+  "meta": {
+   "rows": 122675,
+   "series": [
+    "fremont_bridge",
+    "fremont_bridge_nb",
+    "fremont_bridge_sb"
+   ],
+   "time_column": "timestamp",
+   "view": "seattle_fremont_bridge",
+   "fact": "seattle_fremont_bridge"
+  }
+ },
+ {
+  "group": "sffd_fire_incidents",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 5715,
+  "total": 37906,
+  "meta": {
+   "rows": 37906,
+   "view": "sffd_fire_incidents",
+   "fact": "sffd_fire_incidents"
+  }
+ },
+ {
+  "group": "sfo_passenger_statistics",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 6136,
+  "total": 40803,
+  "meta": {
+   "rows": 40803,
+   "view": "sfo_air_traffic",
+   "fact": "sfo_air_traffic"
+  }
+ },
+ {
+  "group": "sncf_tgv_regularite",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1891,
+  "total": 12907,
+  "meta": {
+   "rows": 12907,
+   "view": "sncf_tgv_regularite",
+   "fact": "sncf_tgv_regularite"
+  }
+ },
+ {
+  "group": "stackexchange",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "fail",
+  "error": "DataQualityFailure: no single-column declared foreign key with both tables"
+ },
+ {
+  "group": "surf_lisa_slurm",
+  "category": "C4",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29932,
+  "total": 199621,
+  "meta": {
+   "rows": 199621,
+   "view": "zen_surf_lisa_slurm",
+   "fact": "zen_surf_lisa_slurm"
+  }
+ },
+ {
+  "group": "telecom_operator_kpis",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 4508,
+  "total": 30066,
+  "meta": {
+   "rows": 150332,
+   "series": [
+    "elapsed_s",
+    "kpi_value"
+   ],
+   "time_column": null,
+   "view": "zen_telecom_kpis",
+   "fact": "zen_telecom_kpis"
+  }
+ },
+ {
+  "group": "terralore_chronicle_db",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 1212,
+  "total": 8268,
+  "meta": {
+   "child": "event_sources",
+   "parent": "events",
+   "child_rows": 8268,
+   "view": "zen_terralore_chronicle",
+   "fact": "zen_terralore_chronicle"
+  }
+ },
+ {
+  "group": "tue_travel_claims",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 1477,
+  "total": 10366,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "resource",
+   "cases": 10366,
+   "view": "4tu_bpic20_domestic",
+   "fact": "4tu_bpic20_domestic"
+  }
+ },
+ {
+  "group": "tx_hhsc_child_care_operations",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2217,
+  "total": 14966,
+  "meta": {
+   "rows": 14966,
+   "view": "tx_hhsc_child_care",
+   "fact": "tx_hhsc_child_care"
+  }
+ },
+ {
+  "group": "uci:26",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 5047,
+  "total": 33779,
+  "meta": {
+   "rows": 33779,
+   "view": "flat_uci_26_C2a",
+   "fact": "flat:uci:26:C2a"
+  }
+ },
+ {
+  "group": "uci:264",
+  "category": "C1",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2217,
+  "total": 14980,
+  "meta": {
+   "rows": 14980,
+   "view": "flat_uci_264_C1",
+   "fact": "flat:uci:264:C1"
+  }
+ },
+ {
+  "group": "uci:352",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 29999,
+  "total": 200000,
+  "meta": {
+   "rows": 200000,
+   "view": "uci_online_retail",
+   "fact": "uci_online_retail"
+  }
+ },
+ {
+  "group": "uci:755",
+  "category": "C1",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 4794,
+  "total": 31991,
+  "meta": {
+   "rows": 31991,
+   "view": "flat_uci_755_C1",
+   "fact": "flat:uci:755:C1"
+  }
+ },
+ {
+  "group": "uci:76",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1899,
+  "total": 12960,
+  "meta": {
+   "rows": 12960,
+   "view": "flat_uci_76_C2a",
+   "fact": "flat:uci:76:C2a"
+  }
+ },
+ {
+  "group": "uci:760",
+  "category": "C1",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 6857,
+  "total": 45450,
+  "meta": {
+   "rows": 45450,
+   "view": "flat_uci_760_C1",
+   "fact": "flat:uci:760:C1"
+  }
+ },
+ {
+  "group": "uci:942",
+  "category": "C1",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 6171,
+  "total": 41039,
+  "meta": {
+   "rows": 41039,
+   "view": "flat_uci_942_C1",
+   "fact": "flat:uci:942:C1"
+  }
+ },
+ {
+  "group": "uk_charity_commission",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 9477,
+  "total": 62876,
+  "meta": {
+   "child": "annual_return_history",
+   "parent": "charity",
+   "child_rows": 62876,
+   "view": "uk_charity_register",
+   "fact": "uk_charity_register"
+  }
+ },
+ {
+  "group": "unisg_smart_factory",
+  "category": "C3",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 26,
+  "total": 176,
+  "meta": {
+   "case_column": "process_instance",
+   "event_column": "process_state",
+   "cases": 176,
+   "view": "zen_unisg_factory",
+   "fact": "zen_unisg_factory:C3"
+  }
+ },
+ {
+  "group": "unisg_smart_factory",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 25,
+  "total": 172,
+  "meta": {
+   "rows": 1727,
+   "series": [
+    "duration_ms"
+   ],
+   "time_column": "start_time",
+   "view": "zen_unisg_factory",
+   "fact": "zen_unisg_factory:C3"
+  }
+ },
+ {
+  "group": "unisg_smart_factory",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 26,
+  "total": 176,
+  "meta": {
+   "case_column": "process_instance",
+   "event_column": "process_state",
+   "cases": 176,
+   "view": "zen_unisg_factory",
+   "fact": "zen_unisg_factory"
+  }
+ },
+ {
+  "group": "unisg_smart_factory",
+  "category": "C4",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 25,
+  "total": 172,
+  "meta": {
+   "rows": 1727,
+   "series": [
+    "duration_ms"
+   ],
+   "time_column": "start_time",
+   "view": "zen_unisg_factory",
+   "fact": "zen_unisg_factory"
+  }
+ },
+ {
+  "group": "us_treasury_dts",
+  "category": "C2b",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 13742,
+  "total": 91119,
+  "meta": {
+   "rows": 91119,
+   "view": "us_treasury_dts",
+   "fact": "us_treasury_dts"
+  }
+ },
+ {
+  "group": "usda_fdc",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 1145,
+  "total": 7793,
+  "meta": {
+   "child": "food",
+   "parent": "food_category",
+   "child_rows": 7793,
+   "view": "usda_fdc_sr_legacy",
+   "fact": "usda_fdc_sr_legacy"
+  }
+ },
+ {
+  "group": "usgs_water",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 3000,
+  "total": 20000,
+  "meta": {
+   "rows": 200000,
+   "series": [
+    "discharge_cfs"
+   ],
+   "time_column": "timestamp",
+   "view": "usgs_continuous_discharge",
+   "fact": "usgs_continuous_discharge"
+  }
+ },
+ {
+  "group": "vif_aegis",
+  "category": "C3",
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 8124,
+  "total": 54168,
+  "meta": {
+   "rows": 45141,
+   "series": [
+    "trip_id",
+    "t_s",
+    "pid_04",
+    "pid_05",
+    "pid_0B",
+    "pid_0C",
+    "pid_0D",
+    "pid_0F",
+    "pid_10",
+    "pid_11",
+    "pid_33",
+    "pid_3C"
+   ],
+   "time_column": null,
+   "view": "zen_aegis_vehicle",
+   "fact": "zen_aegis_vehicle"
+  }
+ },
+ {
+  "group": "volvo_it",
+  "category": "C4",
+  "protocol": "P-SEQ",
+  "status": "ok",
+  "test_units": 1157,
+  "total": 7553,
+  "meta": {
+   "case_column": "case_id",
+   "event_column": "activity",
+   "cases": 7553,
+   "view": "4tu_bpic13_incidents",
+   "fact": "4tu_bpic13_incidents"
+  }
+ },
+ {
+  "group": "wa_ev_population",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 4490,
+  "total": 30000,
+  "meta": {
+   "rows": 30000,
+   "view": "wa_ev_population",
+   "fact": "wa_ev_population"
+  }
+ },
+ {
+  "group": "wind_fragility_power_db",
+  "category": "C5",
+  "protocol": "P-REL",
+  "status": "ok",
+  "test_units": 65,
+  "total": 507,
+  "meta": {
+   "child": "curves",
+   "parent": "sources",
+   "child_rows": 507,
+   "view": "zen_wind_fragility",
+   "fact": "zen_wind_fragility"
+  }
+ },
+ {
+  "group": "wri_global_power_plants",
+  "category": "C2a",
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 5224,
+  "total": 34936,
+  "meta": {
+   "rows": 34936,
+   "view": "wri_power_plants",
+   "fact": "wri_power_plants"
+  }
+ }
+]
