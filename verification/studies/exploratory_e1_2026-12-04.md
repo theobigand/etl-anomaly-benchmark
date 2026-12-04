@@ -42,3 +42,14 @@ subprocess per run, 900 s timeout, resumable. Seeds identical across arms, so th
   alone; no learned selector is trained in E1.
 - Failures, injection ineffectiveness and timeouts are reported by arm and detector; nothing is dropped silently.
 - Interpretation boundary: operator-limited; injected anomalies only; 34 clusters; descriptive and hypothesis-generating.
+
+## Holdout disposition audit (verified 2026-12-04)
+
+- The 56 unexposed executor-eligible P-TAB/P-TS clusters were the whole remaining confirmatory-eligible capacity before E1.
+  Their split was fixed by the committed spec (16:58) before the first run (17:04); the split rule uses only metadata and the
+  seed, never an outcome.
+- Verified disjoint by cluster: pilot 24, E1 evaluated 34 (retired from confirmatory eligibility by exploratory exposure),
+  E1 reserved 22 (not accessed). No E1 cluster is in the reserved list or in the pilot panel.
+- Consequence: the remaining protected capacity is 22 clusters, far below the 416 required by the conservative registered sizing.
+  The E1-evaluated clusters must never be presented as untouched evidence in a later confirmatory study. Any confirmatory use of
+  the 22 reserved clusters needs its own prospectively registered study; none is authorised by E1.
