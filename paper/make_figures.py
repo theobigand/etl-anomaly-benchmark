@@ -310,7 +310,7 @@ def platform_architecture() -> None:
         f"{r['participations_dry_run_passed']}/{r['participations_dry_run_total']} dry runs\n"
         f"{r['groups_technically_executable']} tech. executable; "
         f"{r['relational_views_verified']}/37 rel. views\n"
-        f"{r['groups_executable']} batch-approved; {r['groups_executed']} executed (frozen)\n"
+        f"{r['groups_executable']} passed batch dry run; {r['groups_executed']} executed (frozen)\n"
         f"{r['detector_cells_technical']}/{r['detector_cells_total']} tech cells; "
         f"{r['clusters_outcome_exposed']} outcome-exposed",
         fc="#FFFFFF",
@@ -440,7 +440,7 @@ def corpus_readiness() -> None:
         "Structurally\ncompatible",
         "Dry-run &\nrunner ready",
         "Outcome-\nexposed",
-        "Batch\napproved",
+        "Batch dry run\npassed",
         "Scientifically\nexecuted",
     ]
     vals = [

@@ -246,7 +246,7 @@ def test_a_group_entry_is_exactly_the_documented_record_for_accepted_and_refused
             "executed": False,
             "included": False,
             "runner_ready": True,
-            "scientifically_approved": True,
+            "scientifically_approved": False,
             "scientifically_authorized": False,
             "structurally_compatible": True,
             "technically_assessed": True,
@@ -623,7 +623,19 @@ def test_unit_dry_run_records_populate_readiness_taxonomy_without_claiming_appro
     tax = ledger["summary"]["readiness_taxonomy"]
     assert tax["total"]["groups"]["technically_assessed"] == 4
     assert tax["total"]["groups"]["technically_executable"] == 4
-    assert tax["total"]["groups"]["scientifically_approved"] == 2
+    assert tax["total"]["groups"]["scientifically_approved"] == 0
     assert tax["total"]["groups"]["scientifically_authorized"] == 0
     assert tax["by_unit"]["relationship"]["groups"]["adapter_ready"] == 1
     assert tax["by_category"]["C5"]["clusters"]["runner_ready"] == 1
+
+
+def test_scientific_approval_needs_an_explicit_record_not_technical_executability(tmp_path):
+    ev, views = _setup(tmp_path)
+    base = ul.build(ev, views)["groups"]["ga"]["readiness"]
+    assert base["technically_executable"] is True
+    assert base["scientifically_approved"] is False
+    approved = ul.build(ev, views, executions={"ga": {"approved": True}})
+    ready = approved["groups"]["ga"]["readiness"]
+    assert ready["scientifically_approved"] is True
+    assert ready["executed"] is False
+    assert approved["groups"]["gb"]["readiness"]["scientifically_approved"] is False

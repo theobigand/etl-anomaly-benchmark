@@ -25,8 +25,8 @@ native media:
 Every surface presents the current thesis as one integrated research and engineering project,
 never as a chronological repository log. Engineering readiness (`235/235` provenance groups
 technically executable, `245/246` structural dry runs passing, `37/37` relational views
-verified) is stated cleanly apart from scientific authorization (`47/235` `temporal_batch`
-approved, `0/235` executed under the active freeze) without status-badge clutter.
+verified) is stated cleanly apart from scientific authorization (`0/235` scientifically approved, `47/235` pass the `temporal_batch`
+dry run, `0/235` executed under the active freeze) without status-badge clutter.
 
 ## 2. Rendered design comparison and selection rationale
 
