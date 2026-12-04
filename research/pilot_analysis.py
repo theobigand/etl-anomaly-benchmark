@@ -136,7 +136,7 @@ def analyse(diffs: dict[str, float], curator_of: dict[str, str], seed: int) -> d
 
 
 def sizing(sd: float, n: int) -> dict[str, Any]:
-    """Registered D-04/D-15 planning: ratio = max(floor, upper SD endpoint at n_eff), by design effect."""
+    """Registered D-04/D-15 planning: ratio = max(floor, upper SD endpoint at n_eff)."""
     n_eff = max(2, int(np.floor(n / PILOT_DESIGN_EFFECT)))
     upper = tf.effective_sd_interval(n, PILOT_DESIGN_EFFECT)[1]
     ratio = max(RATIO_FLOOR, upper)

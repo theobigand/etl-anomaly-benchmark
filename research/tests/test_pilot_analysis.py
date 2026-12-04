@@ -1,4 +1,4 @@
-"""Pilot analysis: family means, cluster differences, inference and registered sizing (D-03, D-04)."""
+"""Pilot analysis: family means, cluster differences, inference, registered sizing."""
 
 from __future__ import annotations
 
