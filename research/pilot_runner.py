@@ -140,6 +140,11 @@ def run_one(
         "--output", str(output), "--authorization", str(auth),
         "--evidence", str(evidence), "--views", str(views),
     ]  # fmt: skip
+    if (config.operator, config.severity, config.preprocessing) != ("registered", 0.0, "pooled"):
+        cmd += [
+            "--operator", config.operator, "--severity", str(config.severity),
+            "--preprocessing", config.preprocessing,
+        ]  # fmt: skip
     entry: dict[str, Any] = {
         "digest": config.digest(),
         "config": json.loads(json.dumps(config.__dict__, default=list)),

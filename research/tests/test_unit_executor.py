@@ -526,6 +526,7 @@ def test_build_parser_defaults_choices_and_required():
         "purpose": "descriptive", "study": "synthetic-validation", "seed": 0, "faults": 2,
         "budget": 0.15, "variant": "default", "groups": [], "category": "",
         "output": ex.DEFAULT_OUTPUT, "authorization": None, "evidence": None, "views": None,
+        "operator": "registered", "severity": 0.0, "preprocessing": "pooled",
     }  # fmt: skip
     with pytest.raises(SystemExit):
         parser.parse_args([])
