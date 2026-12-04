@@ -147,7 +147,7 @@ def run_one(
         ]  # fmt: skip
     entry: dict[str, Any] = {
         "digest": config.digest(),
-        "config": json.loads(json.dumps(config.__dict__, default=list)),
+        "config": json.loads(json.dumps(config.__dict__)),
     }
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)

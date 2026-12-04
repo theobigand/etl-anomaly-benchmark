@@ -185,7 +185,7 @@ def test_run_one_runs_the_executor_with_the_exact_command_and_logs_the_attempt(
     assert out["status"] == "completed" and out["returncode"] == 0 and out["stderr"] == ""
     assert json.loads(log.read_text()) == {
         "digest": config.digest(),
-        "config": json.loads(json.dumps(config.__dict__, default=list)),
+        "config": json.loads(json.dumps(config.__dict__)),
         "status": "completed",
         "returncode": 0,
         "stderr": "",
@@ -349,3 +349,50 @@ def test_main_requires_its_paths_and_documents_itself(capsys):
     assert pr.__doc__.splitlines()[0] in text
     assert "JSON list of [group, protocol] pairs" in text
     assert "stop after N runs (0 = all)" in text
+
+
+def test_default_seed_is_the_owner_seed_and_protocols_follow_the_registered_order():
+    ledger = {
+        "zz": {"categories": ["C2a", "C6", "C5"], "protocols": ["P-NEST", "P-TAB", "P-REL"]},
+        "aa": {"categories": ["C4"], "protocols": ["P-SEQ"]},
+    }
+    rows = pr.schedule(["zz", "aa"], ledger)
+    assert rows == pr.schedule(["zz", "aa"], ledger, 207645263)
+    order = []
+    for r in rows:
+        if (r["group"], r["protocol"]) not in order:
+            order.append((r["group"], r["protocol"]))
+    assert order == [("zz", "P-TAB"), ("aa", "P-SEQ"), ("zz", "P-REL"), ("zz", "P-NEST")]
+
+
+def test_main_prints_sorted_counts_creates_nested_output_and_stops_at_the_limit(
+    tmp_path, monkeypatch, capsys
+):
+    panel, evidence = _panel_and_evidence(tmp_path)
+    monkeypatch.setattr(pr, "run_one", lambda *a: {"status": "failed"})
+    monkeypatch.setattr(pr, "_head", lambda: "cafe")
+    out = tmp_path / "x" / "y"
+    argv = ["--panel", str(panel), "--evidence", str(evidence), "--views", "v", "--output"]
+    assert pr.main([*argv, str(out), "--limit", "2"]) == 0
+    assert capsys.readouterr().out == '{"failed": 2, "scheduled": 18}\n'
+    assert pr.main([*argv, str(out), "--limit", "1"]) == 0  # an existing directory is reused
+
+
+def test_attempt_log_lines_have_sorted_keys(tmp_path, monkeypatch):
+    config = pr.config_for(pr.schedule(["a"], LEDGER, seed=5)[0], study="s")
+    monkeypatch.setattr(pr.subprocess, "run", lambda cmd, **kw: _Done(0))
+    log = tmp_path / "l.jsonl"
+    pr.run_one(config, tmp_path, tmp_path, tmp_path, log)
+    keys = list(json.loads(log.read_text()))
+    assert keys == sorted(keys)
+
+
+def test_operator_flags_extend_the_base_command(tmp_path, monkeypatch):
+    base = pr.config_for(pr.schedule(["a"], LEDGER, seed=5)[0], study="s")
+    cmds = []
+    monkeypatch.setattr(pr.subprocess, "run", lambda cmd, **kw: cmds.append(cmd) or _Done(0))
+    pr.run_one(base, tmp_path, tmp_path, tmp_path, tmp_path / "l")
+    arm = ex.ExecutionConfig(**{**base.__dict__, "operator": "shift", "severity": 2.0})
+    pr.run_one(arm, tmp_path, tmp_path, tmp_path, tmp_path / "l")
+    assert cmds[1][: len(cmds[0])][:3] == cmds[0][:3]
+    assert "--protocol" in cmds[1] and "--authorization" in cmds[1]
