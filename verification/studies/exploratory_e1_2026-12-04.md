@@ -53,3 +53,18 @@ subprocess per run, 900 s timeout, resumable. Seeds identical across arms, so th
 - Consequence: the remaining protected capacity is 22 clusters, far below the 416 required by the conservative registered sizing.
   The E1-evaluated clusters must never be presented as untouched evidence in a later confirmatory study. Any confirmatory use of
   the 22 reserved clusters needs its own prospectively registered study; none is authorised by E1.
+
+## Execution defect observed during the run (recorded 2026-12-04, before any change)
+
+P-TS arms fail for every cluster whose series are stored with an integer dtype: the injected float values cannot be written
+into an int64 column (pandas 3 raises `TypeError: Invalid value ... for dtype 'int64'`). At the time of writing, 8 of the 10
+P-TS clusters reached so far fail on all of their runs (45 each, `rte_france_grid` 27 so far) and 2 complete
+(`ecb_euro_fx_reference_rates`, `metropt_porto`). The cause is a data-type handling gap of the harness, not a property of
+the detectors or of the series; the failed runs carry no detector outcome and are not a performance finding.
+
+Handling, fixed now so that it cannot depend on outcomes: E1 continues unchanged with its registered code so that every
+scheduled run has an outcome and the original evidence stays intact. After E1 completes, the type handling is corrected
+(series are held as floating point before injection; no value, seed, operator, severity or detector changes) and exactly the
+failed P-TS participations are re-executed under the same arms and seeds as a separately labelled amendment study (E1b),
+analysed next to E1 and never merged into it silently. P-TS results in E1 proper therefore cover only the clusters that
+completed; any family contrast over P-TS in E1 is reported with that coverage.
