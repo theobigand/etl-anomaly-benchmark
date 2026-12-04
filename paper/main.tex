@@ -115,8 +115,8 @@ data-quality faults in ETL-style data loads} alongside public labelled anomaly t
 operational telemetry. Five evidence scopes are kept strictly distinct throughout: (i)~empirical
 detector benchmark results on the $3$ worked datasets, $152$-table open corpus, and controlled
 synthetic tables; (ii)~engineering readiness of Dataset Registry~v2 ($235$ acquired provenance
-groups, $245/246$ structural dry runs passing, $235/235$ technically executable, $47/235$
-scientifically approved on \texttt{temporal\_batch}, $0/235$ executed under an active scientific
+groups, $245/246$ structural dry runs passing, $235/235$ technically executable, $0/235$
+scientifically approved ($47/235$ pass the \texttt{temporal\_batch} dry run), $0/235$ executed under an active scientific
 freeze pending independent review and owner unit approval); (iii)~live containerized platform
 observability on synthetic fixtures; (iv)~exploratory synthetic AIOps evaluations on the
 $960$-episode Corpus~v2; and (v)~software verification and mutation governance, which provide
@@ -163,7 +163,7 @@ for its purpose; the two overlap only partly.
     \item \textbf{Protocol-aware Dataset Registry~v2 engine and five-cohort allocation.} A
     twelve-state utilization ledger ($235$ acquired groups, $231$ clusters, $245/246$ structural dry
     runs passing, $37/37$ relational views verified, $235/235$ groups technically executable via
-    \texttt{protocol\_engine.py}, $47/235$ approved on \texttt{temporal\_batch}, $0/235$ executed),
+    \texttt{protocol\_engine.py}, $0/235$ scientifically approved, $47/235$ passing the \texttt{temporal\_batch} dry run, $0/235$ executed),
     an outcome-exposure inventory ($57/231$ clusters), an $88$-cell detector-unit applicability
     matrix ($85/88$ technical, $0/88$ approved), and a disjoint five-cohort allocation strategy with
     coupled pilot/holdout power analysis preserving the active scientific freeze.
@@ -852,8 +852,8 @@ path, $3$ cells (\texttt{great\_expectations} flat column rules on \texttt{P-SEQ
 and \texttt{P-NEST}, where native deterministic baselines \texttt{sequence\_constraints},
 \texttt{fk\_integrity}, and \texttt{schema\_path\_rules} apply) are justified
 \texttt{scientifically\_inappropriate}, and $0$ of $88$ are scientifically approved pending S03 unit
-amendments. Thus $235/235$ groups are \texttt{technically\_executable}, $47/235$ ($46$ clusters) are
-\texttt{scientifically\_approved} on \texttt{temporal\_batch}, and $0/235$ are
+amendments. Thus $235/235$ groups are \texttt{technically\_executable}, $47/235$ ($46$ clusters) pass the
+\texttt{temporal\_batch} dry run, $0/235$ are \texttt{scientifically\_approved}, and $0/235$ are
 \texttt{scientifically\_authorized} or \texttt{executed}.
 
 A historical exposure inventory (\texttt{exposure\_inventory.json}) identifies $57$ of $231$
