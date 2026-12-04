@@ -559,7 +559,11 @@ def _inject_test(
         ]
         if numeric:
             reset = test_data.reset_index(drop=True)
-            out, rows = fp.inject_scale(reset, numeric[0], faults, 10.0, seed)
+            column = reset[numeric[0]]
+            draw = fp.choose_within(list(range(len(reset))), faults, seed)
+            effective = [i for i in range(len(reset)) if column.iloc[i] == column.iloc[i] != 0]
+            pool = None if set(draw) <= set(effective) else effective  # rule v2 fallback
+            out, rows = fp.inject_scale(reset, numeric[0], faults, 10.0, seed, pool)
             out.index = test_data.index
             return out, sorted(str(test_data.index[r]) for r in rows)
         out = test_data.copy()
@@ -572,6 +576,20 @@ def _inject_test(
         n_win = len(test_data) // ur.WINDOW
         pairs = [(str(c), w) for c in test_data.columns for w in range(n_win)]
         picks = fp.choose_within(list(range(len(pairs))), faults, seed)
+        observed = {
+            (str(c), w)
+            for c in test_data.columns
+            for w in np.flatnonzero(
+                test_data[c]
+                .notna()
+                .to_numpy()[: n_win * ur.WINDOW]
+                .reshape(n_win, ur.WINDOW)
+                .any(axis=1)
+            )
+        }
+        if not all(pairs[i] in observed for i in picks):  # rule v2 fallback
+            usable = [i for i, pair in enumerate(pairs) if pair in observed]
+            picks = [usable[j] for j in fp.choose_within(list(range(len(usable))), faults, seed)]
         spread = {str(c): float(test_data[c].std()) or 1.0 for c in test_data.columns}
         out = test_data.copy()
         out.columns = [str(c) for c in out.columns]
@@ -581,6 +599,17 @@ def _inject_test(
         return out, sorted(str(pairs[i]) for i in picks)
     if protocol == "P-SEQ":
         names = fp.choose_within(sorted(test_data), faults, seed)
+
+        def _swappable(name: str) -> bool:
+            events = test_data[name]
+            return (
+                len(events) > 1
+                and events[seed % (len(events) - 1)] != events[seed % (len(events) - 1) + 1]
+            )
+
+        if not all(_swappable(n) for n in names):  # rule v2 fallback
+            usable = [n for n in sorted(test_data) if _swappable(n)]
+            names = fp.choose_within(usable, faults, seed)
         out = copy.deepcopy(test_data)
         for name in names:
             out, _ = fp.swap_adjacent(out, name, seed % (len(out[name]) - 1))
