@@ -149,6 +149,26 @@ def run_one(
     return entry
 
 
+def write_manifest(output: Path, panel: dict[str, Any], seed: int, commit: str) -> Path:
+    """Run manifest: code commit, owner seed and panel digest, written once and never replaced."""
+    path = output / "manifest.json"
+    if not path.exists():
+        record = {
+            "commit": commit,
+            "owner_seed": seed,
+            "panel_sha256": panel["panel_sha256"],
+            "study": STUDY,
+            "groups": panel["groups"],
+        }
+        path.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+    return path
+
+
+def _head() -> str:
+    out = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True)
+    return out.stdout.strip()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--panel", type=Path, required=True)
@@ -163,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     ledger = json.loads((args.evidence / "utilization_ledger.json").read_text())["groups"]
     rows = schedule(panel["groups"], ledger, args.seed)
     args.output.mkdir(parents=True, exist_ok=True)
+    write_manifest(args.output, panel, args.seed, _head())
     log = args.output / "attempts.jsonl"
     counts: dict[str, int] = {}
     for n, row in enumerate(rows):

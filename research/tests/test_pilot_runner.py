@@ -69,3 +69,12 @@ def test_run_one_logs_every_attempt_and_classifies_timeout(tmp_path, monkeypatch
     assert json.loads(log.read_text().splitlines()[0])["status"] == "timeout"
     with pytest.raises(ValueError):
         pr.derive_seed(1, "", "P-TAB")
+
+
+def test_manifest_records_commit_seed_and_panel_digest_once(tmp_path):
+    panel = {"panel_sha256": "abc", "groups": ["a"]}
+    path = pr.write_manifest(tmp_path, panel, 5, "deadbeef")
+    first = json.loads(path.read_text())
+    assert first["commit"] == "deadbeef" and first["panel_sha256"] == "abc"
+    pr.write_manifest(tmp_path, panel, 6, "other")
+    assert json.loads(path.read_text()) == first
