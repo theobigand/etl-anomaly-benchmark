@@ -26,3 +26,18 @@ Scope: the local interactive deck (28 slides), its display inside the local Expl
 
 ## Consequence for #260
 The automated audit criterion has an evidence record. The issue stays open for browser, screen-reader and projector verification by a person.
+
+## Addendum (2026-12-04, later): the audited deck was replaced
+
+The owner preferred the previous 44-slide deck (36 main slides, 8 backup slides). It was restored and rebuilt from current registry facts, so the rows above that mention 28 slides, 128 slide/step states and a 28-page PDF describe the superseded alternative direction, not the active deck.
+
+Checks run on the active deck (Chromium headless 1228, 1600x900):
+
+| Check | Result |
+|---|---|
+| axe-core 4.14.1, WCAG 2.x A/AA plus best practice, all 44 slides | 0 violations |
+| Layout script (overlap, clipping, text under 16 px, text outside margins, missing images, console errors) | 0 findings on 44 slides |
+| Motion and keyboard script (navigation, overview, go-to, notes, reduced motion, print, frame time) | all checks pass; reduced motion shows the final state at once with no transitions; print gives 63 pages with every final page showing all steps; frame time averages 16.7 ms |
+| Explorer route | loads in the sandboxed frame; six ArrowRight presses advance from slide 1 to slide 3 step 2; no console errors or failed requests |
+
+Not performed for the active deck: an exhaustive enumeration of every slide/step state by key press, Safari, VoiceOver, a physical projector and human review. #260 stays open for these.
