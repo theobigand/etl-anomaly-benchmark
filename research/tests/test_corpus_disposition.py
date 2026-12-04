@@ -40,3 +40,81 @@ def test_disposition_priority(group, entry, protocols, expected):
 
 def test_a_cluster_without_a_selected_sibling_keeps_a_selectable_group():
     assert cd.classify("x", _entry("c6"), ["P-TS"], CTX, {"c6": {"x"}}) == "pending_selection"
+
+
+def test_a_group_with_every_structural_protocol_is_planned_for_the_structural_study():
+    entry = _entry("c9")
+    protocols = ["P-SEQ", "P-REL", "P-NEST"]
+    assert cd.classify("s1", entry, protocols, CTX, {}) == "planned_exploratory_structural"
+    assert cd.classify("s1", entry, [*protocols, "P-TAB"], CTX, {}) == "pending_selection"
+
+
+def test_build_reads_the_records_and_counts_each_disposition(tmp_path):
+    import json
+
+    ledger = {
+        g: {"protocols": p}
+        for g, p in {
+            "pil": ["P-TAB"],
+            "exp": ["P-TS"],
+            "res": ["P-TAB"],
+            "old": ["P-TAB"],
+            "sib": ["P-TAB"],
+            "bad": ["P-TAB"],
+            "str": ["P-SEQ"],
+            "sml": ["P-TAB"],
+            "tec": ["P-TAB"],
+            "unp": ["P-TAB"],
+        }.items()
+    }
+    table = {
+        "pil": {"cluster": "c1", "floor": True, "exposed": False},
+        "exp": {"cluster": "c2", "floor": True, "exposed": False},
+        "res": {"cluster": "c3", "floor": True, "exposed": False},
+        "old": {"cluster": "c4", "floor": True, "exposed": True},
+        "sib": {"cluster": "c2", "floor": True, "exposed": False},
+        "bad": {"cluster": "c5", "floor": True, "exposed": False},
+        "str": {"cluster": "c6", "floor": True, "exposed": False},
+        "sml": {"cluster": "c7", "floor": False, "exposed": False},
+        "tec": {"cluster": "c8", "floor": True, "exposed": False},
+        "unp": {"cluster": "c9", "floor": True, "exposed": False},
+    }
+    (tmp_path / "utilization_ledger.json").write_text(json.dumps({"groups": ledger}))
+    (tmp_path / "unit_pilot_panel.json").write_text(json.dumps({"table": table}))
+    pilot = tmp_path / "pilot.json"
+    pilot.write_text(json.dumps({"groups": ["pil"], "technical_exclusions": {"c8": "structural"}}))
+    e1 = tmp_path / "e1.json"
+    e1.write_text(json.dumps({"groups": ["exp"]}))
+    reserved = tmp_path / "reserved.json"
+    reserved.write_text(json.dumps({"clusters": {"c3": "P-TAB"}}))
+    pool = tmp_path / "pool.json"
+    rows = [
+        {"group": "str", "status": "ok", "test_units": 1000},
+        {"group": "bad", "status": "fail", "test_units": 0},
+    ]
+    pool.write_text(json.dumps(rows))
+    out = cd.build(tmp_path, pilot, e1, reserved, pool)
+    assert out["dispositions"] == {
+        "bad": "excluded_with_evidence",
+        "exp": "exploratory_evaluation_e1",
+        "old": "prior_evidence_exposed",
+        "pil": "pilot_evidence",
+        "res": "reserved_holdout",
+        "sib": "represented_by_cluster_sibling",
+        "sml": "descriptive_profile_only",
+        "str": "planned_exploratory_structural",
+        "tec": "excluded_with_evidence",
+        "unp": "pending_executor_probe",
+    }
+    assert out["counts"] == {
+        "descriptive_profile_only": 1,
+        "excluded_with_evidence": 2,
+        "exploratory_evaluation_e1": 1,
+        "pending_executor_probe": 1,
+        "pilot_evidence": 1,
+        "planned_exploratory_structural": 1,
+        "prior_evidence_exposed": 1,
+        "represented_by_cluster_sibling": 1,
+        "reserved_holdout": 1,
+    }
+    assert list(out["dispositions"]) == sorted(out["dispositions"])

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import campaign_runner as cr
 import pilot_runner as pr
 import pytest
@@ -54,3 +57,124 @@ def test_expand_refuses_an_arm_or_participation_outside_the_spec():
     dup = {**SPEC, "participations": SPEC["participations"] * 2}
     with pytest.raises(ValueError, match="duplicate"):
         cr.expand(dup)
+
+
+def test_config_for_builds_the_exact_real_configuration():
+    row = {
+        "group": "g1",
+        "category": "C2a",
+        "protocol": "P-TAB",
+        "detector": "iqr",
+        "seed": 11,
+        "operator": "shift",
+        "severity": 2.0,
+        "preprocessing": "pooled",
+    }
+    config = cr.config_for(row, {"study": "st", "purpose": "exploratory"})
+    expected = cr.ex.ExecutionConfig(
+        protocol="P-TAB",
+        detector="iqr",
+        mode="real",
+        purpose="exploratory",
+        study="st",
+        seed=11,
+        faults=0,
+        budget=cr.ex.REAL_BUDGET,
+        groups=("g1",),
+        category="C2a",
+        operator="shift",
+        severity=2.0,
+        preprocessing="pooled",
+    )
+    assert config == expected
+
+
+def test_expand_rows_are_exact_and_default_to_pooled_preprocessing():
+    spec = {
+        "owner_seed": 5,
+        "participations": [{"group": "g", "category": "C2a", "protocol": "P-TAB"}],
+        "arms": [{"protocol": "P-TAB", "operator": "scale", "severity": 3}],
+    }
+    rows = cr.expand(spec)
+    seed = pr.derive_seed(5, "g", "P-TAB")
+    assert rows[0] == {
+        "group": "g",
+        "category": "C2a",
+        "protocol": "P-TAB",
+        "detector": "zscore",
+        "seed": seed,
+        "operator": "scale",
+        "severity": 3.0,
+        "preprocessing": "pooled",
+    }
+    assert [r["detector"] for r in rows] == [*cr.pa.RULE_FAMILY["P-TAB"], *cr.pa.ML_FAMILY]
+    assert isinstance(rows[0]["severity"], float)
+
+
+def test_expand_error_messages_are_exact():
+    spec = {
+        "owner_seed": 1,
+        "participations": [{"group": "g", "category": "c", "protocol": "P-REL"}],
+        "arms": [{"protocol": "P-TAB", "operator": "scale", "severity": 3}],
+    }
+    with pytest.raises(ValueError, match="^no arm for P-REL$"):
+        cr.expand(spec)
+    twice = {**SPEC, "participations": [SPEC["participations"][0]] * 2}
+    with pytest.raises(ValueError, match=r"^duplicate participation \('g1', 'P-TAB'\)$"):
+        cr.expand(twice)
+
+
+def _spec_file(tmp_path):
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps(SPEC))
+    return path
+
+
+def test_main_runs_every_scheduled_row_and_logs_to_the_output_directory(
+    tmp_path, monkeypatch, capsys
+):
+    calls = []
+
+    def fake_run_one(config, output, evidence, views, log, timeout):
+        calls.append((config, output, evidence, views, log, timeout))
+        return {"status": "completed" if len(calls) % 2 else "failed"}
+
+    monkeypatch.setattr(pr, "run_one", fake_run_one)
+    out = tmp_path / "out"
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "ev", "--views", "vw"]
+    assert cr.main([*argv, "--output", str(out)]) == 0
+    rows = cr.expand(SPEC)
+    assert len(calls) == len(rows) == 27
+    first = calls[0]
+    assert first[0] == cr.config_for(rows[0], SPEC)
+    assert first[1:] == (out, Path("ev"), Path("vw"), out / "attempts.jsonl", pr.REGISTERED_TIMEOUT)
+    assert json.loads(capsys.readouterr().out) == {"completed": 14, "failed": 13, "scheduled": 27}
+    assert json.loads((out / "study_spec.json").read_text()) == SPEC
+    assert (out / "study_spec.json").read_text() == json.dumps(
+        SPEC, indent=1, sort_keys=True
+    ) + "\n"
+
+
+def test_main_honours_limit_and_timeout_and_never_replaces_the_stored_spec(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(pr, "run_one", lambda *a: seen.append(a) or {"status": "resumed"})
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "study_spec.json").write_text("kept")
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
+    cr.main([*argv, "--output", str(out), "--limit", "3", "--timeout", "77"])
+    assert len(seen) == 3 and {a[5] for a in seen} == {77}
+    assert (out / "study_spec.json").read_text() == "kept"
+
+
+def test_main_requires_every_path_and_documents_itself(capsys):
+    for missing in (["--evidence", "e", "--views", "v", "--output", "o"],
+                    ["--spec", "s", "--views", "v", "--output", "o"],
+                    ["--spec", "s", "--evidence", "e", "--output", "o"],
+                    ["--spec", "s", "--evidence", "e", "--views", "v"]):  # fmt: skip
+        with pytest.raises(SystemExit) as stopped:
+            cr.main(missing)
+        assert stopped.value.code == 2
+    with pytest.raises(SystemExit):
+        cr.main(["--help"])
+    assert cr.__doc__.splitlines()[0] in capsys.readouterr().out
