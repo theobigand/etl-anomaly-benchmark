@@ -14,9 +14,16 @@ the same injected data to every detector, so detectors are paired within a parti
 min(1, k / P) and is reported with every run.
 
 Operators (one registered operator per protocol, the ones implemented in `protocol_engine._inject_test`): P-TAB ×10 scale
-of the first numeric column; P-TS level shift of 6 on the first series; P-SEQ adjacent swap; P-REL foreign-key break;
+of the first numeric column with more than one distinct value; P-TS a level shift of 6 standard deviations of the series,
+over one window, in (series, window) pairs drawn uniformly over all series and windows (k, P and the injectable set count
+the same units); every injection must change each labelled unit or the run fails `injection_effective`; P-SEQ adjacent swap; P-REL foreign-key break;
 P-NEST path removal. The estimand is therefore operator-limited: it says nothing about other fault mechanisms. Natural
 defects of the sources are not labelled; precision is not reported as real-world precision.
+
+Seeds (D-11): the owner seed is 207645263; the seed of a participation is the first 8 hex digits of
+SHA-256("207645263:<group>:<protocol>") read as an integer (`pilot_runner.derive_seed`), shared by all detectors of that
+participation. Each run's configuration digest binds its authorization; the code version is the git commit recorded in the
+run manifest.
 
 ## 2. Primary contrast (D-06, narrowed)
 
