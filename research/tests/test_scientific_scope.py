@@ -12,6 +12,7 @@ def _scope(tmp_path, **override):
     record = {
         "schema": 1,
         "lifted_purposes": ["pilot"],
+        "allowed_groups": {"pilot": ["g1"]},
         "approved_units": ["row"],
         "decision_record": "docs/roadmap/DELEGATED_DECISIONS_2026-12-04.md",
     }
@@ -43,7 +44,7 @@ def test_scoped_lift_applies_only_to_listed_purposes_and_units(tmp_path):
 
 
 def test_scoped_lift_still_requires_a_matching_authorization_file(tmp_path):
-    scope = _scope(tmp_path)
+    scope = _scope(tmp_path, allowed_groups={"pilot": ["g1", "g2"]})
     with pytest.raises(PermissionError, match="--authorization"):
         pe.check_unit_authorization(None, "P-TAB", ["g1"], purpose="pilot", scope_path=scope)
     with pytest.raises(PermissionError, match="not covered by authorization"):
@@ -69,5 +70,27 @@ def test_scoped_lift_fails_closed_on_missing_or_malformed_registry(tmp_path):
 def test_committed_registry_default_keeps_confirmatory_protected():
     lifted, units = pe.load_scope()
     assert "confirmatory" not in lifted
-    assert lifted <= {"pilot", "exploratory", "descriptive", "sensitivity", "calibration"}
+    assert set(lifted) <= {"pilot", "exploratory", "descriptive", "sensitivity", "calibration"}
     assert units <= set(pe.PROTOCOL_UNITS.values())
+
+
+def test_lifted_purpose_is_limited_to_its_allowlisted_groups(tmp_path):
+    scope = _scope(tmp_path)
+    auth = tmp_path / "auth.json"
+    auth.write_text(json.dumps({"protocol": "P-TAB", "unit": "row", "groups": ["g1", "holdout"]}))
+    with pytest.raises(PermissionError, match="not allowlisted for pilot: \\['holdout'\\]"):
+        pe.check_unit_authorization(
+            auth, "P-TAB", ["g1", "holdout"], purpose="pilot", scope_path=scope
+        )
+
+
+def test_purpose_without_an_allowlist_is_not_lifted(tmp_path):
+    auth = _auth_file(tmp_path)
+    for override in (
+        {"allowed_groups": {}},
+        {"allowed_groups": {"pilot": []}},
+        {"allowed_groups": []},
+    ):
+        scope = _scope(tmp_path, **override)
+        with pytest.raises(PermissionError, match="scientific freeze is active"):
+            pe.check_unit_authorization(auth, "P-TAB", ["g1"], purpose="pilot", scope_path=scope)

@@ -415,21 +415,28 @@ SCOPE_PATH = (
 SCOPABLE_PURPOSES = frozenset({"pilot", "exploratory", "descriptive", "sensitivity", "calibration"})
 
 
-def load_scope(path: Path = SCOPE_PATH) -> tuple[frozenset[str], frozenset[str]]:
-    """Purposes and units the committed registry lifts from the freeze (D-17); empty if invalid.
+def load_scope(path: Path = SCOPE_PATH) -> tuple[dict[str, frozenset[str]], frozenset[str]]:
+    """Per lifted purpose, its allowlisted groups, and the approved units (D-17); empty if invalid.
 
-    ``confirmatory`` is never scopable here: the confirmatory holdout stays protected until D-15.
+    ``confirmatory`` is never scopable here: the confirmatory holdout stays protected until D-15. A
+    purpose without a non-empty group allowlist is not lifted.
     """
     try:
         record = json.loads(path.read_text())
         purposes, units = record["lifted_purposes"], record["approved_units"]
-        if not (isinstance(purposes, list) and isinstance(units, list)):
-            return frozenset(), frozenset()
-        return frozenset(purposes) & SCOPABLE_PURPOSES, frozenset(units) & set(
-            PROTOCOL_UNITS.values()
-        )
+        allowed = record["allowed_groups"]
+        if not (
+            isinstance(purposes, list) and isinstance(units, list) and isinstance(allowed, dict)
+        ):
+            return {}, frozenset()
+        lifted = {
+            p: frozenset(allowed[p])
+            for p in purposes
+            if p in SCOPABLE_PURPOSES and isinstance(allowed.get(p), list) and allowed[p]
+        }
+        return lifted, frozenset(units) & set(PROTOCOL_UNITS.values())
     except (OSError, ValueError, KeyError, TypeError):
-        return frozenset(), frozenset()
+        return {}, frozenset()
 
 
 def check_unit_authorization(
@@ -453,6 +460,9 @@ def check_unit_authorization(
     if freeze_active and purpose is not None:
         lifted, scoped_units = load_scope(scope_path)
         if purpose in lifted:
+            outside = sorted(set(groups) - lifted[purpose])
+            if outside:
+                raise PermissionError(f"groups not allowlisted for {purpose}: {outside}")
             freeze_active = False
             approved_units = approved_units | scoped_units
     if freeze_active:
