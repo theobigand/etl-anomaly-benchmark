@@ -51,7 +51,7 @@ inaccurate earlier wording "seed recorded before any sampling" (see Seed), no cr
 - Executor-verified eligibility (structural load, >= 1,000 test units, unexposed): 103 clusters of the 120 registry
   floor-meeting unexposed clusters; 17 excluded by structure. After the 24-cluster pilot: 79 holdout clusters, of which
   56 have a P-TAB or P-TS participation (the primary contrast). The primary contrast therefore cannot reach 102 unless the
-  pilot sigma-hat is about 0.053 or lower (break-even scales as 1/r^2); at 79 clusters the break-even sigma-hat for the
+  pilot sigma-hat is about 0.074 or lower (the requirement scales with sigma squared: 0.10 x sqrt(56/102)); at 79 clusters the break-even sigma-hat for the
   pooled contrast is about 0.087 at r = 1.55, DE 1.3. Both are reported after the pilot, not assumed.
 
 ## Decisions

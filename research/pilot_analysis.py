@@ -141,6 +141,47 @@ def bounds(
     return out
 
 
+def fixed_membership_differences(
+    runs: list[dict[str, Any]],
+    parts: list[dict[str, Any]],
+    cluster_of: dict[str, str],
+    protocols: tuple[str, ...] = PRIMARY_PROTOCOLS,
+) -> dict[str, Any]:
+    """Cluster differences with the ML family restricted to members present in every primary cell.
+
+    Removes the confound between compute-driven attrition (large groups lose slow members) and the
+    family mean: every participation then compares the rule family with the same ML detectors.
+    """
+    keep = {
+        (p["group"], p["category"], p["protocol"])
+        for p in parts
+        if p["complete"] and p["protocol"] in protocols
+    }
+    members: dict[tuple[str, str, str], dict[str, float]] = defaultdict(dict)
+    rules: dict[tuple[str, str, str], list[float]] = defaultdict(list)
+    for run in runs:
+        c = run["config"]
+        key = (c["groups"][0], c.get("category", ""), c["protocol"])
+        if key not in keep:
+            continue
+        if c["detector"] in ML_FAMILY:
+            members[key][c["detector"]] = run["recall_at_k"]
+        elif c["detector"] in RULE_FAMILY[c["protocol"]]:
+            rules[key].append(run["recall_at_k"])
+    common = set(ML_FAMILY)
+    for found in members.values():
+        common &= set(found)
+    by_cluster: dict[str, list[float]] = defaultdict(list)
+    for key in sorted(keep):
+        if common and key in members and rules[key]:
+            ml = float(np.mean([members[key][d] for d in sorted(common)]))
+            by_cluster[cluster_of[key[0]]].append(float(np.mean(rules[key])) - ml)
+    return {
+        "members": sorted(common),
+        "differences": {c: float(np.mean(v)) for c, v in sorted(by_cluster.items())},
+    }
+
+
 def cluster_differences(
     parts: list[dict[str, Any]],
     cluster_of: dict[str, str],
@@ -274,6 +315,22 @@ def main(argv: list[str] | None = None) -> int:
         "primary": analyse(primary, mapping["curators"], args.seed) if len(primary) >= 3 else None,
         "pooled_secondary": analyse(pooled, mapping["curators"], args.seed)
         if len(pooled) >= 3
+        else None,
+    }
+    attempts = args.runs / "attempts.jsonl"
+    statuses: dict[str, int] = {}
+    if attempts.is_file():
+        for line in attempts.read_text().splitlines():
+            status = json.loads(line)["status"]
+            statuses[status] = statuses.get(status, 0) + 1
+    report["attempt_statuses"] = dict(sorted(statuses.items()))
+    report["evidence_class"] = "pilot_design_evidence_not_confirmatory"
+    fixed = fixed_membership_differences(runs, parts, mapping["clusters"])
+    report["fixed_membership"] = {
+        "members": fixed["members"],
+        "n": len(fixed["differences"]),
+        "analysis": analyse(fixed["differences"], mapping["curators"], args.seed)
+        if len(fixed["differences"]) >= 3
         else None,
     }
     if args.schedule is not None:

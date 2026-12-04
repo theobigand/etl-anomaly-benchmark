@@ -1,0 +1,1563 @@
+[
+{
+"category": "C4",
+"detector": "copod",
+"group": "ccin2p3_slurm",
+"protocol": "P-TAB",
+"seed": 2147272771
+},
+{
+"category": "C4",
+"detector": "ecod",
+"group": "ccin2p3_slurm",
+"protocol": "P-TAB",
+"seed": 2147272771
+},
+{
+"category": "C4",
+"detector": "hbos",
+"group": "ccin2p3_slurm",
+"protocol": "P-TAB",
+"seed": 2147272771
+},
+{
+"category": "C4",
+"detector": "iforest",
+"group": "ccin2p3_slurm",
+"protocol": "P-TAB",
+"seed": 2147272771
+},
+{
+"category": "C4",
+"detector": "iqr",
+"group": "ccin2p3_slurm",
+"protocol": "P-TAB",
+"seed": 2147272771
+},
+{
+"category": "C4",
+"detector": "knn",
+"group": "ccin2p3_slurm",
+"protocol": "P-TAB",
+"seed": 2147272771
+},
+{
+"category": "C4",
+"detector": "lof",
+"group": "ccin2p3_slurm",
+"protocol": "P-TAB",
+"seed": 2147272771
+},
+{
+"category": "C4",
+"detector": "pca",
+"group": "ccin2p3_slurm",
+"protocol": "P-TAB",
+"seed": 2147272771
+},
+{
+"category": "C4",
+"detector": "zscore",
+"group": "ccin2p3_slurm",
+"protocol": "P-TAB",
+"seed": 2147272771
+},
+{
+"category": "C2a",
+"detector": "copod",
+"group": "delaware_dnrec_well_permits",
+"protocol": "P-TAB",
+"seed": 1655718095
+},
+{
+"category": "C2a",
+"detector": "ecod",
+"group": "delaware_dnrec_well_permits",
+"protocol": "P-TAB",
+"seed": 1655718095
+},
+{
+"category": "C2a",
+"detector": "hbos",
+"group": "delaware_dnrec_well_permits",
+"protocol": "P-TAB",
+"seed": 1655718095
+},
+{
+"category": "C2a",
+"detector": "iforest",
+"group": "delaware_dnrec_well_permits",
+"protocol": "P-TAB",
+"seed": 1655718095
+},
+{
+"category": "C2a",
+"detector": "iqr",
+"group": "delaware_dnrec_well_permits",
+"protocol": "P-TAB",
+"seed": 1655718095
+},
+{
+"category": "C2a",
+"detector": "knn",
+"group": "delaware_dnrec_well_permits",
+"protocol": "P-TAB",
+"seed": 1655718095
+},
+{
+"category": "C2a",
+"detector": "lof",
+"group": "delaware_dnrec_well_permits",
+"protocol": "P-TAB",
+"seed": 1655718095
+},
+{
+"category": "C2a",
+"detector": "pca",
+"group": "delaware_dnrec_well_permits",
+"protocol": "P-TAB",
+"seed": 1655718095
+},
+{
+"category": "C2a",
+"detector": "zscore",
+"group": "delaware_dnrec_well_permits",
+"protocol": "P-TAB",
+"seed": 1655718095
+},
+{
+"category": "C2b",
+"detector": "copod",
+"group": "dgccrf_fuel_prices",
+"protocol": "P-TAB",
+"seed": 4261233437
+},
+{
+"category": "C2b",
+"detector": "ecod",
+"group": "dgccrf_fuel_prices",
+"protocol": "P-TAB",
+"seed": 4261233437
+},
+{
+"category": "C2b",
+"detector": "hbos",
+"group": "dgccrf_fuel_prices",
+"protocol": "P-TAB",
+"seed": 4261233437
+},
+{
+"category": "C2b",
+"detector": "iforest",
+"group": "dgccrf_fuel_prices",
+"protocol": "P-TAB",
+"seed": 4261233437
+},
+{
+"category": "C2b",
+"detector": "iqr",
+"group": "dgccrf_fuel_prices",
+"protocol": "P-TAB",
+"seed": 4261233437
+},
+{
+"category": "C2b",
+"detector": "knn",
+"group": "dgccrf_fuel_prices",
+"protocol": "P-TAB",
+"seed": 4261233437
+},
+{
+"category": "C2b",
+"detector": "lof",
+"group": "dgccrf_fuel_prices",
+"protocol": "P-TAB",
+"seed": 4261233437
+},
+{
+"category": "C2b",
+"detector": "pca",
+"group": "dgccrf_fuel_prices",
+"protocol": "P-TAB",
+"seed": 4261233437
+},
+{
+"category": "C2b",
+"detector": "zscore",
+"group": "dgccrf_fuel_prices",
+"protocol": "P-TAB",
+"seed": 4261233437
+},
+{
+"category": "C2b",
+"detector": "copod",
+"group": "dgfip_dvf",
+"protocol": "P-TAB",
+"seed": 3218941846
+},
+{
+"category": "C2b",
+"detector": "ecod",
+"group": "dgfip_dvf",
+"protocol": "P-TAB",
+"seed": 3218941846
+},
+{
+"category": "C2b",
+"detector": "hbos",
+"group": "dgfip_dvf",
+"protocol": "P-TAB",
+"seed": 3218941846
+},
+{
+"category": "C2b",
+"detector": "iforest",
+"group": "dgfip_dvf",
+"protocol": "P-TAB",
+"seed": 3218941846
+},
+{
+"category": "C2b",
+"detector": "iqr",
+"group": "dgfip_dvf",
+"protocol": "P-TAB",
+"seed": 3218941846
+},
+{
+"category": "C2b",
+"detector": "knn",
+"group": "dgfip_dvf",
+"protocol": "P-TAB",
+"seed": 3218941846
+},
+{
+"category": "C2b",
+"detector": "lof",
+"group": "dgfip_dvf",
+"protocol": "P-TAB",
+"seed": 3218941846
+},
+{
+"category": "C2b",
+"detector": "pca",
+"group": "dgfip_dvf",
+"protocol": "P-TAB",
+"seed": 3218941846
+},
+{
+"category": "C2b",
+"detector": "zscore",
+"group": "dgfip_dvf",
+"protocol": "P-TAB",
+"seed": 3218941846
+},
+{
+"category": "C3",
+"detector": "copod",
+"group": "ea_hydrology",
+"protocol": "P-TS",
+"seed": 187379168
+},
+{
+"category": "C3",
+"detector": "ecod",
+"group": "ea_hydrology",
+"protocol": "P-TS",
+"seed": 187379168
+},
+{
+"category": "C3",
+"detector": "hbos",
+"group": "ea_hydrology",
+"protocol": "P-TS",
+"seed": 187379168
+},
+{
+"category": "C3",
+"detector": "iforest",
+"group": "ea_hydrology",
+"protocol": "P-TS",
+"seed": 187379168
+},
+{
+"category": "C3",
+"detector": "iqr",
+"group": "ea_hydrology",
+"protocol": "P-TS",
+"seed": 187379168
+},
+{
+"category": "C3",
+"detector": "knn",
+"group": "ea_hydrology",
+"protocol": "P-TS",
+"seed": 187379168
+},
+{
+"category": "C3",
+"detector": "lof",
+"group": "ea_hydrology",
+"protocol": "P-TS",
+"seed": 187379168
+},
+{
+"category": "C3",
+"detector": "pca",
+"group": "ea_hydrology",
+"protocol": "P-TS",
+"seed": 187379168
+},
+{
+"category": "C3",
+"detector": "zscore",
+"group": "ea_hydrology",
+"protocol": "P-TS",
+"seed": 187379168
+},
+{
+"category": "C3",
+"detector": "copod",
+"group": "eia_petroleum_spot_prices",
+"protocol": "P-TS",
+"seed": 639200768
+},
+{
+"category": "C3",
+"detector": "ecod",
+"group": "eia_petroleum_spot_prices",
+"protocol": "P-TS",
+"seed": 639200768
+},
+{
+"category": "C3",
+"detector": "hbos",
+"group": "eia_petroleum_spot_prices",
+"protocol": "P-TS",
+"seed": 639200768
+},
+{
+"category": "C3",
+"detector": "iforest",
+"group": "eia_petroleum_spot_prices",
+"protocol": "P-TS",
+"seed": 639200768
+},
+{
+"category": "C3",
+"detector": "iqr",
+"group": "eia_petroleum_spot_prices",
+"protocol": "P-TS",
+"seed": 639200768
+},
+{
+"category": "C3",
+"detector": "knn",
+"group": "eia_petroleum_spot_prices",
+"protocol": "P-TS",
+"seed": 639200768
+},
+{
+"category": "C3",
+"detector": "lof",
+"group": "eia_petroleum_spot_prices",
+"protocol": "P-TS",
+"seed": 639200768
+},
+{
+"category": "C3",
+"detector": "pca",
+"group": "eia_petroleum_spot_prices",
+"protocol": "P-TS",
+"seed": 639200768
+},
+{
+"category": "C3",
+"detector": "zscore",
+"group": "eia_petroleum_spot_prices",
+"protocol": "P-TS",
+"seed": 639200768
+},
+{
+"category": "C2b",
+"detector": "copod",
+"group": "georgia_procurement",
+"protocol": "P-TAB",
+"seed": 2105455682
+},
+{
+"category": "C2b",
+"detector": "ecod",
+"group": "georgia_procurement",
+"protocol": "P-TAB",
+"seed": 2105455682
+},
+{
+"category": "C2b",
+"detector": "hbos",
+"group": "georgia_procurement",
+"protocol": "P-TAB",
+"seed": 2105455682
+},
+{
+"category": "C2b",
+"detector": "iforest",
+"group": "georgia_procurement",
+"protocol": "P-TAB",
+"seed": 2105455682
+},
+{
+"category": "C2b",
+"detector": "iqr",
+"group": "georgia_procurement",
+"protocol": "P-TAB",
+"seed": 2105455682
+},
+{
+"category": "C2b",
+"detector": "knn",
+"group": "georgia_procurement",
+"protocol": "P-TAB",
+"seed": 2105455682
+},
+{
+"category": "C2b",
+"detector": "lof",
+"group": "georgia_procurement",
+"protocol": "P-TAB",
+"seed": 2105455682
+},
+{
+"category": "C2b",
+"detector": "pca",
+"group": "georgia_procurement",
+"protocol": "P-TAB",
+"seed": 2105455682
+},
+{
+"category": "C2b",
+"detector": "zscore",
+"group": "georgia_procurement",
+"protocol": "P-TAB",
+"seed": 2105455682
+},
+{
+"category": "C3",
+"detector": "copod",
+"group": "melbourne_pedestrian",
+"protocol": "P-TS",
+"seed": 1830745058
+},
+{
+"category": "C3",
+"detector": "ecod",
+"group": "melbourne_pedestrian",
+"protocol": "P-TS",
+"seed": 1830745058
+},
+{
+"category": "C3",
+"detector": "hbos",
+"group": "melbourne_pedestrian",
+"protocol": "P-TS",
+"seed": 1830745058
+},
+{
+"category": "C3",
+"detector": "iforest",
+"group": "melbourne_pedestrian",
+"protocol": "P-TS",
+"seed": 1830745058
+},
+{
+"category": "C3",
+"detector": "iqr",
+"group": "melbourne_pedestrian",
+"protocol": "P-TS",
+"seed": 1830745058
+},
+{
+"category": "C3",
+"detector": "knn",
+"group": "melbourne_pedestrian",
+"protocol": "P-TS",
+"seed": 1830745058
+},
+{
+"category": "C3",
+"detector": "lof",
+"group": "melbourne_pedestrian",
+"protocol": "P-TS",
+"seed": 1830745058
+},
+{
+"category": "C3",
+"detector": "pca",
+"group": "melbourne_pedestrian",
+"protocol": "P-TS",
+"seed": 1830745058
+},
+{
+"category": "C3",
+"detector": "zscore",
+"group": "melbourne_pedestrian",
+"protocol": "P-TS",
+"seed": 1830745058
+},
+{
+"category": "C3",
+"detector": "copod",
+"group": "nasa_omni_near_earth_solar_wind",
+"protocol": "P-TS",
+"seed": 2536862401
+},
+{
+"category": "C3",
+"detector": "ecod",
+"group": "nasa_omni_near_earth_solar_wind",
+"protocol": "P-TS",
+"seed": 2536862401
+},
+{
+"category": "C3",
+"detector": "hbos",
+"group": "nasa_omni_near_earth_solar_wind",
+"protocol": "P-TS",
+"seed": 2536862401
+},
+{
+"category": "C3",
+"detector": "iforest",
+"group": "nasa_omni_near_earth_solar_wind",
+"protocol": "P-TS",
+"seed": 2536862401
+},
+{
+"category": "C3",
+"detector": "iqr",
+"group": "nasa_omni_near_earth_solar_wind",
+"protocol": "P-TS",
+"seed": 2536862401
+},
+{
+"category": "C3",
+"detector": "knn",
+"group": "nasa_omni_near_earth_solar_wind",
+"protocol": "P-TS",
+"seed": 2536862401
+},
+{
+"category": "C3",
+"detector": "lof",
+"group": "nasa_omni_near_earth_solar_wind",
+"protocol": "P-TS",
+"seed": 2536862401
+},
+{
+"category": "C3",
+"detector": "pca",
+"group": "nasa_omni_near_earth_solar_wind",
+"protocol": "P-TS",
+"seed": 2536862401
+},
+{
+"category": "C3",
+"detector": "zscore",
+"group": "nasa_omni_near_earth_solar_wind",
+"protocol": "P-TS",
+"seed": 2536862401
+},
+{
+"category": "C2a",
+"detector": "copod",
+"group": "nih_research_grants",
+"protocol": "P-TAB",
+"seed": 1762949786
+},
+{
+"category": "C2a",
+"detector": "ecod",
+"group": "nih_research_grants",
+"protocol": "P-TAB",
+"seed": 1762949786
+},
+{
+"category": "C2a",
+"detector": "hbos",
+"group": "nih_research_grants",
+"protocol": "P-TAB",
+"seed": 1762949786
+},
+{
+"category": "C2a",
+"detector": "iforest",
+"group": "nih_research_grants",
+"protocol": "P-TAB",
+"seed": 1762949786
+},
+{
+"category": "C2a",
+"detector": "iqr",
+"group": "nih_research_grants",
+"protocol": "P-TAB",
+"seed": 1762949786
+},
+{
+"category": "C2a",
+"detector": "knn",
+"group": "nih_research_grants",
+"protocol": "P-TAB",
+"seed": 1762949786
+},
+{
+"category": "C2a",
+"detector": "lof",
+"group": "nih_research_grants",
+"protocol": "P-TAB",
+"seed": 1762949786
+},
+{
+"category": "C2a",
+"detector": "pca",
+"group": "nih_research_grants",
+"protocol": "P-TAB",
+"seed": 1762949786
+},
+{
+"category": "C2a",
+"detector": "zscore",
+"group": "nih_research_grants",
+"protocol": "P-TAB",
+"seed": 1762949786
+},
+{
+"category": "C1",
+"detector": "copod",
+"group": "uci:264",
+"protocol": "P-TAB",
+"seed": 2893756202
+},
+{
+"category": "C1",
+"detector": "ecod",
+"group": "uci:264",
+"protocol": "P-TAB",
+"seed": 2893756202
+},
+{
+"category": "C1",
+"detector": "hbos",
+"group": "uci:264",
+"protocol": "P-TAB",
+"seed": 2893756202
+},
+{
+"category": "C1",
+"detector": "iforest",
+"group": "uci:264",
+"protocol": "P-TAB",
+"seed": 2893756202
+},
+{
+"category": "C1",
+"detector": "iqr",
+"group": "uci:264",
+"protocol": "P-TAB",
+"seed": 2893756202
+},
+{
+"category": "C1",
+"detector": "knn",
+"group": "uci:264",
+"protocol": "P-TAB",
+"seed": 2893756202
+},
+{
+"category": "C1",
+"detector": "lof",
+"group": "uci:264",
+"protocol": "P-TAB",
+"seed": 2893756202
+},
+{
+"category": "C1",
+"detector": "pca",
+"group": "uci:264",
+"protocol": "P-TAB",
+"seed": 2893756202
+},
+{
+"category": "C1",
+"detector": "zscore",
+"group": "uci:264",
+"protocol": "P-TAB",
+"seed": 2893756202
+},
+{
+"category": "C1",
+"detector": "copod",
+"group": "uci:755",
+"protocol": "P-TAB",
+"seed": 3760554489
+},
+{
+"category": "C1",
+"detector": "ecod",
+"group": "uci:755",
+"protocol": "P-TAB",
+"seed": 3760554489
+},
+{
+"category": "C1",
+"detector": "hbos",
+"group": "uci:755",
+"protocol": "P-TAB",
+"seed": 3760554489
+},
+{
+"category": "C1",
+"detector": "iforest",
+"group": "uci:755",
+"protocol": "P-TAB",
+"seed": 3760554489
+},
+{
+"category": "C1",
+"detector": "iqr",
+"group": "uci:755",
+"protocol": "P-TAB",
+"seed": 3760554489
+},
+{
+"category": "C1",
+"detector": "knn",
+"group": "uci:755",
+"protocol": "P-TAB",
+"seed": 3760554489
+},
+{
+"category": "C1",
+"detector": "lof",
+"group": "uci:755",
+"protocol": "P-TAB",
+"seed": 3760554489
+},
+{
+"category": "C1",
+"detector": "pca",
+"group": "uci:755",
+"protocol": "P-TAB",
+"seed": 3760554489
+},
+{
+"category": "C1",
+"detector": "zscore",
+"group": "uci:755",
+"protocol": "P-TAB",
+"seed": 3760554489
+},
+{
+"category": "C1",
+"detector": "copod",
+"group": "uci:942",
+"protocol": "P-TAB",
+"seed": 76002385
+},
+{
+"category": "C1",
+"detector": "ecod",
+"group": "uci:942",
+"protocol": "P-TAB",
+"seed": 76002385
+},
+{
+"category": "C1",
+"detector": "hbos",
+"group": "uci:942",
+"protocol": "P-TAB",
+"seed": 76002385
+},
+{
+"category": "C1",
+"detector": "iforest",
+"group": "uci:942",
+"protocol": "P-TAB",
+"seed": 76002385
+},
+{
+"category": "C1",
+"detector": "iqr",
+"group": "uci:942",
+"protocol": "P-TAB",
+"seed": 76002385
+},
+{
+"category": "C1",
+"detector": "knn",
+"group": "uci:942",
+"protocol": "P-TAB",
+"seed": 76002385
+},
+{
+"category": "C1",
+"detector": "lof",
+"group": "uci:942",
+"protocol": "P-TAB",
+"seed": 76002385
+},
+{
+"category": "C1",
+"detector": "pca",
+"group": "uci:942",
+"protocol": "P-TAB",
+"seed": 76002385
+},
+{
+"category": "C1",
+"detector": "zscore",
+"group": "uci:942",
+"protocol": "P-TAB",
+"seed": 76002385
+},
+{
+"category": "C2b",
+"detector": "copod",
+"group": "us_treasury_dts",
+"protocol": "P-TAB",
+"seed": 3677862188
+},
+{
+"category": "C2b",
+"detector": "ecod",
+"group": "us_treasury_dts",
+"protocol": "P-TAB",
+"seed": 3677862188
+},
+{
+"category": "C2b",
+"detector": "hbos",
+"group": "us_treasury_dts",
+"protocol": "P-TAB",
+"seed": 3677862188
+},
+{
+"category": "C2b",
+"detector": "iforest",
+"group": "us_treasury_dts",
+"protocol": "P-TAB",
+"seed": 3677862188
+},
+{
+"category": "C2b",
+"detector": "iqr",
+"group": "us_treasury_dts",
+"protocol": "P-TAB",
+"seed": 3677862188
+},
+{
+"category": "C2b",
+"detector": "knn",
+"group": "us_treasury_dts",
+"protocol": "P-TAB",
+"seed": 3677862188
+},
+{
+"category": "C2b",
+"detector": "lof",
+"group": "us_treasury_dts",
+"protocol": "P-TAB",
+"seed": 3677862188
+},
+{
+"category": "C2b",
+"detector": "pca",
+"group": "us_treasury_dts",
+"protocol": "P-TAB",
+"seed": 3677862188
+},
+{
+"category": "C2b",
+"detector": "zscore",
+"group": "us_treasury_dts",
+"protocol": "P-TAB",
+"seed": 3677862188
+},
+{
+"category": "C2a",
+"detector": "copod",
+"group": "wri_global_power_plants",
+"protocol": "P-TAB",
+"seed": 3511773271
+},
+{
+"category": "C2a",
+"detector": "ecod",
+"group": "wri_global_power_plants",
+"protocol": "P-TAB",
+"seed": 3511773271
+},
+{
+"category": "C2a",
+"detector": "hbos",
+"group": "wri_global_power_plants",
+"protocol": "P-TAB",
+"seed": 3511773271
+},
+{
+"category": "C2a",
+"detector": "iforest",
+"group": "wri_global_power_plants",
+"protocol": "P-TAB",
+"seed": 3511773271
+},
+{
+"category": "C2a",
+"detector": "iqr",
+"group": "wri_global_power_plants",
+"protocol": "P-TAB",
+"seed": 3511773271
+},
+{
+"category": "C2a",
+"detector": "knn",
+"group": "wri_global_power_plants",
+"protocol": "P-TAB",
+"seed": 3511773271
+},
+{
+"category": "C2a",
+"detector": "lof",
+"group": "wri_global_power_plants",
+"protocol": "P-TAB",
+"seed": 3511773271
+},
+{
+"category": "C2a",
+"detector": "pca",
+"group": "wri_global_power_plants",
+"protocol": "P-TAB",
+"seed": 3511773271
+},
+{
+"category": "C2a",
+"detector": "zscore",
+"group": "wri_global_power_plants",
+"protocol": "P-TAB",
+"seed": 3511773271
+},
+{
+"category": "C4",
+"detector": "copod",
+"group": "austin_police_dispatch",
+"protocol": "P-SEQ",
+"seed": 128866789
+},
+{
+"category": "C4",
+"detector": "ecod",
+"group": "austin_police_dispatch",
+"protocol": "P-SEQ",
+"seed": 128866789
+},
+{
+"category": "C4",
+"detector": "hbos",
+"group": "austin_police_dispatch",
+"protocol": "P-SEQ",
+"seed": 128866789
+},
+{
+"category": "C4",
+"detector": "iforest",
+"group": "austin_police_dispatch",
+"protocol": "P-SEQ",
+"seed": 128866789
+},
+{
+"category": "C4",
+"detector": "knn",
+"group": "austin_police_dispatch",
+"protocol": "P-SEQ",
+"seed": 128866789
+},
+{
+"category": "C4",
+"detector": "lof",
+"group": "austin_police_dispatch",
+"protocol": "P-SEQ",
+"seed": 128866789
+},
+{
+"category": "C4",
+"detector": "pca",
+"group": "austin_police_dispatch",
+"protocol": "P-SEQ",
+"seed": 128866789
+},
+{
+"category": "C4",
+"detector": "rule_baseline",
+"group": "austin_police_dispatch",
+"protocol": "P-SEQ",
+"seed": 128866789
+},
+{
+"category": "C6",
+"detector": "copod",
+"group": "clinicaltrials_gov",
+"protocol": "P-NEST",
+"seed": 2939468198
+},
+{
+"category": "C6",
+"detector": "ecod",
+"group": "clinicaltrials_gov",
+"protocol": "P-NEST",
+"seed": 2939468198
+},
+{
+"category": "C6",
+"detector": "hbos",
+"group": "clinicaltrials_gov",
+"protocol": "P-NEST",
+"seed": 2939468198
+},
+{
+"category": "C6",
+"detector": "iforest",
+"group": "clinicaltrials_gov",
+"protocol": "P-NEST",
+"seed": 2939468198
+},
+{
+"category": "C6",
+"detector": "knn",
+"group": "clinicaltrials_gov",
+"protocol": "P-NEST",
+"seed": 2939468198
+},
+{
+"category": "C6",
+"detector": "lof",
+"group": "clinicaltrials_gov",
+"protocol": "P-NEST",
+"seed": 2939468198
+},
+{
+"category": "C6",
+"detector": "pca",
+"group": "clinicaltrials_gov",
+"protocol": "P-NEST",
+"seed": 2939468198
+},
+{
+"category": "C6",
+"detector": "rule_baseline",
+"group": "clinicaltrials_gov",
+"protocol": "P-NEST",
+"seed": 2939468198
+},
+{
+"category": "C5",
+"detector": "copod",
+"group": "cordis_horizon_europe",
+"protocol": "P-REL",
+"seed": 1099711578
+},
+{
+"category": "C5",
+"detector": "ecod",
+"group": "cordis_horizon_europe",
+"protocol": "P-REL",
+"seed": 1099711578
+},
+{
+"category": "C5",
+"detector": "hbos",
+"group": "cordis_horizon_europe",
+"protocol": "P-REL",
+"seed": 1099711578
+},
+{
+"category": "C5",
+"detector": "iforest",
+"group": "cordis_horizon_europe",
+"protocol": "P-REL",
+"seed": 1099711578
+},
+{
+"category": "C5",
+"detector": "knn",
+"group": "cordis_horizon_europe",
+"protocol": "P-REL",
+"seed": 1099711578
+},
+{
+"category": "C5",
+"detector": "lof",
+"group": "cordis_horizon_europe",
+"protocol": "P-REL",
+"seed": 1099711578
+},
+{
+"category": "C5",
+"detector": "pca",
+"group": "cordis_horizon_europe",
+"protocol": "P-REL",
+"seed": 1099711578
+},
+{
+"category": "C5",
+"detector": "rule_baseline",
+"group": "cordis_horizon_europe",
+"protocol": "P-REL",
+"seed": 1099711578
+},
+{
+"category": "C4",
+"detector": "copod",
+"group": "fin_institute_nl",
+"protocol": "P-SEQ",
+"seed": 3060508279
+},
+{
+"category": "C4",
+"detector": "ecod",
+"group": "fin_institute_nl",
+"protocol": "P-SEQ",
+"seed": 3060508279
+},
+{
+"category": "C4",
+"detector": "hbos",
+"group": "fin_institute_nl",
+"protocol": "P-SEQ",
+"seed": 3060508279
+},
+{
+"category": "C4",
+"detector": "iforest",
+"group": "fin_institute_nl",
+"protocol": "P-SEQ",
+"seed": 3060508279
+},
+{
+"category": "C4",
+"detector": "knn",
+"group": "fin_institute_nl",
+"protocol": "P-SEQ",
+"seed": 3060508279
+},
+{
+"category": "C4",
+"detector": "lof",
+"group": "fin_institute_nl",
+"protocol": "P-SEQ",
+"seed": 3060508279
+},
+{
+"category": "C4",
+"detector": "pca",
+"group": "fin_institute_nl",
+"protocol": "P-SEQ",
+"seed": 3060508279
+},
+{
+"category": "C4",
+"detector": "rule_baseline",
+"group": "fin_institute_nl",
+"protocol": "P-SEQ",
+"seed": 3060508279
+},
+{
+"category": "C5",
+"detector": "copod",
+"group": "gene_ontology_consortium_annotations",
+"protocol": "P-REL",
+"seed": 187318974
+},
+{
+"category": "C5",
+"detector": "ecod",
+"group": "gene_ontology_consortium_annotations",
+"protocol": "P-REL",
+"seed": 187318974
+},
+{
+"category": "C5",
+"detector": "hbos",
+"group": "gene_ontology_consortium_annotations",
+"protocol": "P-REL",
+"seed": 187318974
+},
+{
+"category": "C5",
+"detector": "iforest",
+"group": "gene_ontology_consortium_annotations",
+"protocol": "P-REL",
+"seed": 187318974
+},
+{
+"category": "C5",
+"detector": "knn",
+"group": "gene_ontology_consortium_annotations",
+"protocol": "P-REL",
+"seed": 187318974
+},
+{
+"category": "C5",
+"detector": "lof",
+"group": "gene_ontology_consortium_annotations",
+"protocol": "P-REL",
+"seed": 187318974
+},
+{
+"category": "C5",
+"detector": "pca",
+"group": "gene_ontology_consortium_annotations",
+"protocol": "P-REL",
+"seed": 187318974
+},
+{
+"category": "C5",
+"detector": "rule_baseline",
+"group": "gene_ontology_consortium_annotations",
+"protocol": "P-REL",
+"seed": 187318974
+},
+{
+"category": "C5",
+"detector": "copod",
+"group": "georgia_procurement",
+"protocol": "P-REL",
+"seed": 3759642973
+},
+{
+"category": "C5",
+"detector": "ecod",
+"group": "georgia_procurement",
+"protocol": "P-REL",
+"seed": 3759642973
+},
+{
+"category": "C5",
+"detector": "hbos",
+"group": "georgia_procurement",
+"protocol": "P-REL",
+"seed": 3759642973
+},
+{
+"category": "C5",
+"detector": "iforest",
+"group": "georgia_procurement",
+"protocol": "P-REL",
+"seed": 3759642973
+},
+{
+"category": "C5",
+"detector": "knn",
+"group": "georgia_procurement",
+"protocol": "P-REL",
+"seed": 3759642973
+},
+{
+"category": "C5",
+"detector": "lof",
+"group": "georgia_procurement",
+"protocol": "P-REL",
+"seed": 3759642973
+},
+{
+"category": "C5",
+"detector": "pca",
+"group": "georgia_procurement",
+"protocol": "P-REL",
+"seed": 3759642973
+},
+{
+"category": "C5",
+"detector": "rule_baseline",
+"group": "georgia_procurement",
+"protocol": "P-REL",
+"seed": 3759642973
+},
+{
+"category": "C6",
+"detector": "copod",
+"group": "georgia_procurement",
+"protocol": "P-NEST",
+"seed": 3721342658
+},
+{
+"category": "C6",
+"detector": "ecod",
+"group": "georgia_procurement",
+"protocol": "P-NEST",
+"seed": 3721342658
+},
+{
+"category": "C6",
+"detector": "hbos",
+"group": "georgia_procurement",
+"protocol": "P-NEST",
+"seed": 3721342658
+},
+{
+"category": "C6",
+"detector": "iforest",
+"group": "georgia_procurement",
+"protocol": "P-NEST",
+"seed": 3721342658
+},
+{
+"category": "C6",
+"detector": "knn",
+"group": "georgia_procurement",
+"protocol": "P-NEST",
+"seed": 3721342658
+},
+{
+"category": "C6",
+"detector": "lof",
+"group": "georgia_procurement",
+"protocol": "P-NEST",
+"seed": 3721342658
+},
+{
+"category": "C6",
+"detector": "pca",
+"group": "georgia_procurement",
+"protocol": "P-NEST",
+"seed": 3721342658
+},
+{
+"category": "C6",
+"detector": "rule_baseline",
+"group": "georgia_procurement",
+"protocol": "P-NEST",
+"seed": 3721342658
+},
+{
+"category": "C5",
+"detector": "copod",
+"group": "grouplens",
+"protocol": "P-REL",
+"seed": 1730490402
+},
+{
+"category": "C5",
+"detector": "ecod",
+"group": "grouplens",
+"protocol": "P-REL",
+"seed": 1730490402
+},
+{
+"category": "C5",
+"detector": "hbos",
+"group": "grouplens",
+"protocol": "P-REL",
+"seed": 1730490402
+},
+{
+"category": "C5",
+"detector": "iforest",
+"group": "grouplens",
+"protocol": "P-REL",
+"seed": 1730490402
+},
+{
+"category": "C5",
+"detector": "knn",
+"group": "grouplens",
+"protocol": "P-REL",
+"seed": 1730490402
+},
+{
+"category": "C5",
+"detector": "lof",
+"group": "grouplens",
+"protocol": "P-REL",
+"seed": 1730490402
+},
+{
+"category": "C5",
+"detector": "pca",
+"group": "grouplens",
+"protocol": "P-REL",
+"seed": 1730490402
+},
+{
+"category": "C5",
+"detector": "rule_baseline",
+"group": "grouplens",
+"protocol": "P-REL",
+"seed": 1730490402
+},
+{
+"category": "C6",
+"detector": "copod",
+"group": "mitre_attack_knowledge_base",
+"protocol": "P-NEST",
+"seed": 2776335444
+},
+{
+"category": "C6",
+"detector": "ecod",
+"group": "mitre_attack_knowledge_base",
+"protocol": "P-NEST",
+"seed": 2776335444
+},
+{
+"category": "C6",
+"detector": "hbos",
+"group": "mitre_attack_knowledge_base",
+"protocol": "P-NEST",
+"seed": 2776335444
+},
+{
+"category": "C6",
+"detector": "iforest",
+"group": "mitre_attack_knowledge_base",
+"protocol": "P-NEST",
+"seed": 2776335444
+},
+{
+"category": "C6",
+"detector": "knn",
+"group": "mitre_attack_knowledge_base",
+"protocol": "P-NEST",
+"seed": 2776335444
+},
+{
+"category": "C6",
+"detector": "lof",
+"group": "mitre_attack_knowledge_base",
+"protocol": "P-NEST",
+"seed": 2776335444
+},
+{
+"category": "C6",
+"detector": "pca",
+"group": "mitre_attack_knowledge_base",
+"protocol": "P-NEST",
+"seed": 2776335444
+},
+{
+"category": "C6",
+"detector": "rule_baseline",
+"group": "mitre_attack_knowledge_base",
+"protocol": "P-NEST",
+"seed": 2776335444
+},
+{
+"category": "C5",
+"detector": "copod",
+"group": "noaa_ncei_storm_events",
+"protocol": "P-REL",
+"seed": 1539981342
+},
+{
+"category": "C5",
+"detector": "ecod",
+"group": "noaa_ncei_storm_events",
+"protocol": "P-REL",
+"seed": 1539981342
+},
+{
+"category": "C5",
+"detector": "hbos",
+"group": "noaa_ncei_storm_events",
+"protocol": "P-REL",
+"seed": 1539981342
+},
+{
+"category": "C5",
+"detector": "iforest",
+"group": "noaa_ncei_storm_events",
+"protocol": "P-REL",
+"seed": 1539981342
+},
+{
+"category": "C5",
+"detector": "knn",
+"group": "noaa_ncei_storm_events",
+"protocol": "P-REL",
+"seed": 1539981342
+},
+{
+"category": "C5",
+"detector": "lof",
+"group": "noaa_ncei_storm_events",
+"protocol": "P-REL",
+"seed": 1539981342
+},
+{
+"category": "C5",
+"detector": "pca",
+"group": "noaa_ncei_storm_events",
+"protocol": "P-REL",
+"seed": 1539981342
+},
+{
+"category": "C5",
+"detector": "rule_baseline",
+"group": "noaa_ncei_storm_events",
+"protocol": "P-REL",
+"seed": 1539981342
+},
+{
+"category": "C6",
+"detector": "copod",
+"group": "ror",
+"protocol": "P-NEST",
+"seed": 3623754578
+},
+{
+"category": "C6",
+"detector": "ecod",
+"group": "ror",
+"protocol": "P-NEST",
+"seed": 3623754578
+},
+{
+"category": "C6",
+"detector": "hbos",
+"group": "ror",
+"protocol": "P-NEST",
+"seed": 3623754578
+},
+{
+"category": "C6",
+"detector": "iforest",
+"group": "ror",
+"protocol": "P-NEST",
+"seed": 3623754578
+},
+{
+"category": "C6",
+"detector": "knn",
+"group": "ror",
+"protocol": "P-NEST",
+"seed": 3623754578
+},
+{
+"category": "C6",
+"detector": "lof",
+"group": "ror",
+"protocol": "P-NEST",
+"seed": 3623754578
+},
+{
+"category": "C6",
+"detector": "pca",
+"group": "ror",
+"protocol": "P-NEST",
+"seed": 3623754578
+},
+{
+"category": "C6",
+"detector": "rule_baseline",
+"group": "ror",
+"protocol": "P-NEST",
+"seed": 3623754578
+}
+]

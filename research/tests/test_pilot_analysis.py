@@ -161,3 +161,44 @@ def test_bounds_replace_missing_participations_by_zero_and_extremes():
     assert out["missing_as_zero"] == pytest.approx(0.2)
     assert out["missing_as_plus_max"] == pytest.approx(0.7)
     assert out["missing_as_minus_max"] == pytest.approx(-0.3)
+
+
+def test_fixed_membership_uses_only_ml_members_present_in_every_primary_participation():
+    full = _runs_for("a", "P-TAB", 0.6, 0.2)
+    thin = [
+        r
+        for r in _runs_for("b", "P-TAB", 0.6, 0.2)
+        if r["config"]["detector"] not in ("lof", "knn")
+    ]
+    # lof and knn are only in participation a, and member scores differ so that membership matters
+    for r in full:
+        if r["config"]["detector"] in ("lof", "knn"):
+            r["recall_at_k"] = 0.9
+    parts = pa.participations(full + thin)
+    clusters = {"a": "A", "b": "B"}
+    fixed = pa.fixed_membership_differences(full + thin, parts, clusters)
+    assert fixed["members"] == sorted(set(pa.ML_FAMILY) - {"lof", "knn"})
+    assert fixed["differences"] == {"A": pytest.approx(0.4), "B": pytest.approx(0.4)}
+    # the unrestricted means differ for cluster A because lof and knn pull the ML mean up
+    free = pa.cluster_differences(parts, clusters)
+    assert free["A"] < 0.4
+
+
+def test_report_is_labelled_as_pilot_not_confirmatory(tmp_path):
+    runs_dir = tmp_path / "runs"
+    for i, run in enumerate(_runs_for("a", "P-TAB", 0.5, 0.3) + _runs_for("b", "P-TAB", 0.4, 0.3)):
+        d = runs_dir / f"r{i}"
+        d.mkdir(parents=True)
+        (d / "result.json").write_text(json.dumps(run))
+    mapping = tmp_path / "map.json"
+    mapping.write_text(
+        json.dumps({"clusters": {"a": "A", "b": "B"}, "curators": {"A": "u", "B": "v"}})
+    )
+    out = tmp_path / "r.json"
+    (runs_dir / "attempts.jsonl").write_text(
+        json.dumps({"status": "timeout"}) + "\n" + json.dumps({"status": "completed"}) + "\n"
+    )
+    pa.main(["--runs", str(runs_dir), "--mapping", str(mapping), "--output", str(out)])
+    report = json.loads(out.read_text())
+    assert report["evidence_class"] == "pilot_design_evidence_not_confirmatory"
+    assert report["attempt_statuses"] == {"completed": 1, "timeout": 1}
