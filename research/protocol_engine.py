@@ -553,12 +553,15 @@ def synthetic_fixture(protocol: str, seed: int, *, variant: str = "default") -> 
     )
 
 
-def _featurize_protocol(protocol: str, train: Any, test: Any) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _featurize_protocol(
+    protocol: str, train: Any, test: Any, preprocessing: str = "pooled"
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     if protocol == "P-TAB":
         ft = TypedTabFeaturizer().fit(train)
         return ft.transform(train), ft.transform(test)
     if protocol == "P-TS":
-        return us.window_features(train), us.window_features(test)
+        scaler = us.fit_series_scaler(train) if preprocessing == "series_scaled" else None
+        return us.window_features(train, scaler=scaler), us.window_features(test, scaler=scaler)
     if protocol == "P-SEQ":
         ft_s = us.SequenceFeaturizer().fit(train)
         return ft_s.transform(train), ft_s.transform(test)
@@ -571,9 +574,23 @@ def _featurize_protocol(protocol: str, train: Any, test: Any) -> tuple[pd.DataFr
     raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
 
 
+OPERATORS: dict[str, tuple[str, ...]] = {
+    "P-TAB": ("registered", "scale", "shift"),
+    "P-TS": ("registered", "level_shift", "spike"),
+}
+
+
 def _inject_test(
-    protocol: str, test_data: Any, faults: int, seed: int, path: str = ur.PATH
+    protocol: str,
+    test_data: Any,
+    faults: int,
+    seed: int,
+    path: str = ur.PATH,
+    operator: str = "registered",
+    severity: float = 0.0,
 ) -> tuple[Any, list[str]]:
+    if operator not in OPERATORS.get(protocol, ("registered",)):
+        raise of.InapplicableFailure(f"operator {operator!r} not defined for {protocol}")
     if protocol == "P-TAB":
         numeric = [
             c
@@ -586,9 +603,19 @@ def _inject_test(
             reset = test_data.reset_index(drop=True)
             column = reset[numeric[0]]
             draw = fp.choose_within(list(range(len(reset))), faults, seed)
-            effective = [i for i in range(len(reset)) if column.iloc[i] == column.iloc[i] != 0]
+            if operator == "shift":
+                effective = [i for i in range(len(reset)) if column.iloc[i] == column.iloc[i]]
+            else:
+                effective = [i for i in range(len(reset)) if column.iloc[i] == column.iloc[i] != 0]
             pool = None if set(draw) <= set(effective) else effective  # rule v2 fallback
-            out, rows = fp.inject_scale(reset, numeric[0], faults, 10.0, seed, pool)
+            if operator == "shift":
+                rows = fp.choose_within(pool or list(range(len(reset))), faults, seed)
+                out = reset.copy()
+                out[numeric[0]] = out[numeric[0]].astype(float)
+                out.loc[out.index[rows], numeric[0]] += severity * float(column.std())
+            else:
+                factor = severity or 10.0
+                out, rows = fp.inject_scale(reset, numeric[0], faults, factor, seed, pool)
             out.index = test_data.index
             return out, sorted(str(test_data.index[r]) for r in rows)
         out = test_data.copy()
@@ -601,11 +628,17 @@ def _inject_test(
         n_win = len(test_data) // ur.WINDOW
         pairs = [(str(c), w) for c in test_data.columns for w in range(n_win)]
         picks = fp.choose_within(list(range(len(pairs))), faults, seed)
+        mid = ur.WINDOW // 2
         observed = {
             (str(c), w)
             for c in test_data.columns
             for w in np.flatnonzero(
                 test_data[c]
+                .notna()
+                .to_numpy()[: n_win * ur.WINDOW]
+                .reshape(n_win, ur.WINDOW)[:, mid]
+                if operator == "spike"
+                else test_data[c]
                 .notna()
                 .to_numpy()[: n_win * ur.WINDOW]
                 .reshape(n_win, ur.WINDOW)
@@ -620,7 +653,11 @@ def _inject_test(
         out.columns = [str(c) for c in out.columns]
         for i in picks:
             name, w = pairs[i]
-            out, _ = fp.inject_level_shift(out, name, w * ur.WINDOW, ur.WINDOW, 6.0 * spread[name])
+            if operator == "spike":
+                start, length, size = w * ur.WINDOW + mid, 1, (severity or 8.0) * spread[name]
+            else:
+                start, length, size = w * ur.WINDOW, ur.WINDOW, (severity or 6.0) * spread[name]
+            out, _ = fp.inject_level_shift(out, name, start, length, size)
         return out, sorted(str(pairs[i]) for i in picks)
     if protocol == "P-SEQ":
         names = fp.choose_within(sorted(test_data), faults, seed)
@@ -731,6 +768,9 @@ def evaluate_data(
     budget: float = 0.15,
     use_rule_baseline: bool = False,
     path: str = ur.PATH,
+    operator: str = "registered",
+    severity: float = 0.0,
+    preprocessing: str = "pooled",
 ) -> dict[str, Any]:
     """Partition -> post-split inject -> fit -> score -> budget evaluation on protocol-shaped data.
 
@@ -743,8 +783,10 @@ def evaluate_data(
         faults = registered_positives(summary.test_units, budget)
     train_before = copy.deepcopy(parts["train"])
     test_before = copy.deepcopy(parts["test"])
-    injected, truth = _inject_test(protocol, parts["test"], faults, seed, path)
-    injected_again, truth_again = _inject_test(protocol, parts["test"], faults, seed, path)
+    injected, truth = _inject_test(protocol, parts["test"], faults, seed, path, operator, severity)
+    injected_again, truth_again = _inject_test(
+        protocol, parts["test"], faults, seed, path, operator, severity
+    )
     deterministic = truth == truth_again and ur._same(injected, injected_again)
     input_unmodified = ur._same(test_before, parts["test"]) and ur._same(
         train_before, parts["train"]
@@ -767,7 +809,7 @@ def evaluate_data(
     else:
         if make_detector is None:
             raise ValueError("make_detector is required when use_rule_baseline is False")
-        train_x, test_x = _featurize_protocol(protocol, parts["train"], injected)
+        train_x, test_x = _featurize_protocol(protocol, parts["train"], injected, preprocessing)
         detector = make_detector().fit(train_x)
         scores = detector.score(test_x)
     if protocol == "P-NEST":

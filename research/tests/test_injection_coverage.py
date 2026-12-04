@@ -63,7 +63,7 @@ def test_a_noop_injection_becomes_a_processing_failure(monkeypatch):
     monkeypatch.setattr(
         pe,
         "_inject_test",
-        lambda _p, td, _f, _s, _path=None: (td.copy(), [str(i) for i in td.index[:2]]),
+        lambda _p, td, _f, _s, _path=None, *_extra: (td.copy(), [str(i) for i in td.index[:2]]),
     )
     with pytest.raises(of.ProcessingFailure, match="injection_effective"):
         pe.evaluate_data("P-TAB", frame, ZScoreDetector, faults=2, budget=0.15)

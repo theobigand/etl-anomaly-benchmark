@@ -279,8 +279,13 @@ def test_config_digest_is_sha256_of_sorted_json_and_covers_every_field():
     from dataclasses import asdict
 
     config = cfg("P-TAB", "zscore", groups=("a", "b"), category="C1")
-    expected = hashlib.sha256(json.dumps(asdict(config), sort_keys=True).encode()).hexdigest()
-    assert config.digest() == expected
+    legacy = {
+        k: v
+        for k, v in asdict(config).items()
+        if k not in ("operator", "severity", "preprocessing")
+    }
+    expected = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()
+    assert config.digest() == expected  # defaults are omitted so earlier digests stay valid
     for field, value in [
         ("seed", 5),
         ("faults", 3),
@@ -293,6 +298,9 @@ def test_config_digest_is_sha256_of_sorted_json_and_covers_every_field():
         ("mode", "real"),
         ("detector", "iqr"),
         ("protocol", "P-TS"),
+        ("operator", "shift"),
+        ("severity", 2.0),
+        ("preprocessing", "series_scaled"),
     ]:
         from dataclasses import replace
 
@@ -408,9 +416,12 @@ def test_run_directory_and_artifact_contents_are_pinned(tmp_path):
         "faults": 2,
         "groups": ["g"],
         "mode": "synthetic",
+        "operator": "registered",
+        "preprocessing": "pooled",
         "protocol": "P-TAB",
         "purpose": "descriptive",
         "seed": 4,
+        "severity": 0.0,
         "study": "synthetic-validation",
         "variant": "default",
     }

@@ -70,9 +70,20 @@ class ExecutionConfig:
     variant: str = "default"
     groups: tuple[str, ...] = ()
     category: str = ""
+    operator: str = "registered"
+    severity: float = 0.0
+    preprocessing: str = "pooled"
 
     def digest(self) -> str:
-        blob = json.dumps(asdict(self), sort_keys=True).encode()
+        record = asdict(self)
+        for key, default in (
+            ("operator", "registered"),
+            ("severity", 0.0),
+            ("preprocessing", "pooled"),
+        ):
+            if record[key] == default:
+                del record[key]  # keeps the digests of runs made before these fields existed
+        blob = json.dumps(record, sort_keys=True).encode()
         return hashlib.sha256(blob).hexdigest()
 
 
@@ -106,6 +117,21 @@ def validate_config(config: ExecutionConfig) -> None:
         raise of.InapplicableFailure(f"unknown detector {config.detector!r}")
     if config.mode == "real" and not config.groups:
         raise ValueError("a real run names the groups it evaluates")
+    allowed = pe.OPERATORS.get(config.protocol, ("registered",))
+    if config.operator not in allowed:
+        raise of.InapplicableFailure(
+            f"operator {config.operator!r} not defined for {config.protocol}"
+        )
+    if (config.operator == "registered") != (config.severity == 0.0) or config.severity < 0:
+        raise ValueError(
+            "a registered operator has severity 0; any other needs a positive severity"
+        )
+    if config.preprocessing not in ("pooled", "series_scaled") or (
+        config.preprocessing != "pooled" and config.protocol != "P-TS"
+    ):
+        raise of.InapplicableFailure(
+            f"preprocessing {config.preprocessing!r} for {config.protocol}"
+        )
     if config.mode == "real" and (config.faults != 0 or config.budget != REAL_BUDGET):
         raise ValueError(
             f"a real run uses the registered positive rule (faults=0) and budget {REAL_BUDGET}"
@@ -324,6 +350,9 @@ def _evaluate(config: ExecutionConfig, raw: Any, path: str) -> dict[str, Any]:
         budget=config.budget,
         use_rule_baseline=rule,
         path=path,
+        operator=config.operator,
+        severity=config.severity,
+        preprocessing=config.preprocessing,
     )
 
 

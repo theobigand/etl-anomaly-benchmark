@@ -478,7 +478,7 @@ def test_tabular_constraints_lower_bound_missing_columns_and_evaluate_failure_pa
     assert pe.plan_partitions("P-TAB", 1)["non_empty"] is False
 
     # Force a failing check (wrong truth count) -> ProcessingFailure
-    monkeypatch.setattr(pe, "_inject_test", lambda _p, td, _f, _s, _path=None: (td, ["0"]))
+    monkeypatch.setattr(pe, "_inject_test", lambda _p, td, _f, _s, _path=None, *_extra: (td, ["0"]))
     with pytest.raises(of.ProcessingFailure, match="fault_count"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
 
@@ -771,7 +771,7 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
     # Non-deterministic injection & truth outside test units fail evaluate_synthetic
     calls = {"n": 0}
 
-    def nondet(_p, td, _f, _s, _path=None):
+    def nondet(_p, td, _f, _s, _path=None, *_extra):
         calls["n"] += 1
         return td.copy(), [str(td.index[0]), str(td.index[calls["n"]])]
 
@@ -779,7 +779,7 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
     with pytest.raises(of.ProcessingFailure, match="deterministic"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
 
-    def mutating_inject(_p, td, _f, _s, _path=None):
+    def mutating_inject(_p, td, _f, _s, _path=None, *_extra):
         td.iloc[0, 0] = -999.0
         return td, [str(td.index[0]), str(td.index[1])]
 
@@ -788,7 +788,9 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
 
     monkeypatch.setattr(
-        pe, "_inject_test", lambda _p, td, _f, _s, _path=None: (td.copy(), ["bad1", "bad2"])
+        pe,
+        "_inject_test",
+        lambda _p, td, _f, _s, _path=None, *_extra: (td.copy(), ["bad1", "bad2"]),
     )
     with pytest.raises(of.ProcessingFailure, match="truth_inside_test_units"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
