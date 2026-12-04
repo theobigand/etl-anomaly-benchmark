@@ -568,3 +568,160 @@ def test_participations_split_by_seed_k_positives_and_units_scored():
             varied[0][field] = 77
         parts = pa.participations(varied)
         assert len(parts) == 1 and parts[0]["rule_members"] + parts[0]["ml_members"] == 9, field
+
+
+def _no_category(runs):
+    out = []
+    for r in runs:
+        config = {k: v for k, v in r["config"].items() if k != "category"}
+        out.append({**r, "config": config})
+    return out
+
+
+def test_outlier_fence_uses_the_interquartile_range_of_the_cluster_differences():
+    names = {f"c{i}": f"u{i % 2}" for i in range(9)}
+
+    def outliers(top):
+        diffs = {f"c{i}": float(i) for i in range(8)} | {"c8": top}
+        return pa.analyse(diffs, names, 1)["outliers"]
+
+    assert outliers(13.0) == ["c8"]  # beyond q3 + 1.5 * iqr = 12
+    assert outliers(11.95) == []  # just inside it: pins the 25th percentile
+    assert outliers(12.05) == ["c8"]  # just outside: pins the 75th percentile
+    assert outliers(-0.0) == []
+
+
+def test_participations_without_rule_members_have_no_rule_mean():
+    runs = [r for r in _runs_for("g", "P-TAB", 0.5, 0.2) if r["config"]["detector"] in pa.ML_FAMILY]
+    (part,) = pa.participations(runs)
+    assert part["rule"] is None and part["ml"] == pytest.approx(0.2)
+    assert part["complete"] is False and part["difference"] is None
+
+
+def test_pairing_is_invalid_when_any_scoring_identity_field_differs():
+    for field in ("k", "positives", "units_scored"):
+        runs = _runs_for("g", "P-TAB", 0.5, 0.2)
+        runs[0] = {**runs[0], field: 77}
+        (part,) = pa.participations(runs)
+        assert part["pairing_valid"] is False and part["complete"] is False, field
+    runs = _runs_for("g", "P-TAB", 0.5, 0.2)
+    runs[0] = {**runs[0], "config": {**runs[0]["config"], "seed": 99}}
+    (part,) = pa.participations(runs)
+    assert part["pairing_valid"] is False
+    same = [{**r, "units_scored": 5} for r in _runs_for("g", "P-TAB", 0.5, 0.2)]
+    assert pa.participations(same)[0]["pairing_valid"] is True
+
+
+def test_runs_without_a_category_form_their_own_empty_category_everywhere():
+    runs = _no_category(_runs_for("g", "P-TAB", 0.6, 0.2))
+    parts = pa.participations(runs)
+    assert [p["category"] for p in parts] == [""]
+    scheduled = [
+        {"group": "g", "category": "", "protocol": "P-TAB", "detector": d}
+        for d in (*pa.RULE_FAMILY["P-TAB"], *pa.ML_FAMILY)
+    ]
+    out = pa.attrition(runs, scheduled)
+    assert out["completed_runs"] == 9 and out["participations_without_result"] == []
+    fixed = pa.fixed_membership_differences(runs, parts, {"g": "G"})
+    assert fixed["differences"] == pytest.approx({"G": 0.4})
+    assert fixed["members"] == sorted(pa.ML_FAMILY)
+
+
+def test_attrition_reports_missing_participations_and_counts_each_detector():
+    runs = _runs_for("a", "P-TAB", 0.5, 0.2)
+    scheduled = [
+        {"group": g, "category": "C2a", "protocol": "P-TAB", "detector": d}
+        for g in ("a", "b")
+        for d in ("zscore", "iqr", "knn")
+    ]
+    out = pa.attrition(runs, scheduled)
+    assert out["scheduled_runs"] == 6 and out["completed_runs"] == 3
+    assert out["participations_scheduled"] == 2
+    assert out["participations_without_result"] == [["b", "C2a", "P-TAB"]]
+    assert out["by_detector"] == {
+        "iqr": {"scheduled": 2, "completed": 1},
+        "knn": {"scheduled": 2, "completed": 1},
+        "zscore": {"scheduled": 2, "completed": 1},
+    }
+
+
+def test_bounds_skip_non_primary_protocols_without_stopping_and_nan_when_nothing_remains():
+    runs = _runs_for("a", "P-TAB", 0.6, 0.2)
+    parts = pa.participations(runs)
+    keys = [("s", "C4", "P-SEQ"), ("a", "C2a", "P-TAB"), ("b", "C2a", "P-TAB")]
+    out = pa.bounds(parts, keys, {"a": "A", "b": "B", "s": "S"})
+    assert out["observed_only"] == pytest.approx(0.4)
+    assert out["missing_as_zero"] == pytest.approx(0.2)
+    assert out["missing_as_plus_max"] == pytest.approx(0.7)
+    assert out["missing_as_minus_max"] == pytest.approx(-0.3)
+    empty = pa.bounds(parts, [("s", "C4", "P-SEQ")], {"s": "S"})
+    assert set(empty) == {"observed_only", "missing_as_zero", "missing_as_plus_max",
+                          "missing_as_minus_max"}  # fmt: skip
+    assert all(np.isnan(v) for v in empty.values())
+    only_missing = pa.bounds(parts, [("b", "C2a", "P-TAB")], {"b": "B"})
+    assert np.isnan(only_missing["observed_only"]) and only_missing["missing_as_zero"] == 0.0
+
+
+def test_cluster_differences_skip_incomplete_and_other_protocol_participations_in_any_order():
+    runs = _runs_for("a", "P-TAB", 0.6, 0.2)
+    runs += [r for r in _runs_for("b", "P-TAB", 0.6, 0.2) if r["config"]["detector"] != "knn"][:2]
+    runs += _runs_for("c", "P-SEQ", 0.9, 0.1, category="C4")
+    runs += _runs_for("d", "P-TAB", 0.5, 0.3)
+    parts = pa.participations(runs)
+    clusters = {"a": "A", "b": "B", "c": "C", "d": "D"}
+    assert pa.cluster_differences(parts, clusters) == pytest.approx({"A": 0.4, "D": 0.2})
+    assert pa.cluster_differences(parts, clusters, protocols=None) == pytest.approx(
+        {"A": 0.4, "C": 0.8, "D": 0.2}
+    )
+
+
+def test_fixed_membership_intersects_the_ml_members_present_in_every_cell():
+    runs = []
+    for group, drop in (("a", "knn"), ("b", "lof"), ("c", None)):
+        runs += [r for r in _runs_for(group, "P-TAB", 0.6, 0.2) if r["config"]["detector"] != drop]
+    parts = pa.participations(runs)
+    clusters = {"a": "A", "b": "B", "c": "C"}
+    out = pa.fixed_membership_differences(runs, parts, clusters)
+    assert out["members"] == sorted(set(pa.ML_FAMILY) - {"knn", "lof"})
+    assert out["differences"] == pytest.approx({"A": 0.4, "B": 0.4, "C": 0.4})
+
+
+def test_fixed_membership_is_empty_when_cells_share_no_ml_detector():
+    runs = []
+    for group, keep in (("a", "knn"), ("b", "lof")):
+        runs += [
+            r
+            for r in _runs_for(group, "P-TAB", 0.6, 0.2)
+            if r["config"]["detector"] in ("zscore", "iqr", keep)
+        ]
+    parts = pa.participations(runs)
+    assert all(p["complete"] for p in parts)
+    out = pa.fixed_membership_differences(runs, parts, {"a": "A", "b": "B"})
+    assert out == {"members": [], "differences": {}}
+
+
+def test_main_help_texts_and_matching_ledger_purpose_report_clean_integrity(tmp_path, capsys):
+    runs_dir, mapping, _ = _write_campaign(tmp_path)
+    for child in list(runs_dir.glob("r*")):
+        for name in ("result.json",):
+            record = json.loads((child / name).read_text())
+            record["config"]["purpose"] = "pilot"
+            record["config_sha256"] = "d1"
+            (child / name).write_text(json.dumps(record))
+        event = {"config_sha256": "d1", "purpose": "pilot", "groups": record["config"]["groups"]}
+        (child / "ledger_event.json").write_text(json.dumps(event))
+    ledger = tmp_path / "l.json"
+    ledger.write_text(
+        json.dumps({"exposed_groups": ["a", "b", "c", "d", "rel"], "purpose": "pilot"})
+    )
+    out = tmp_path / "r.json"
+    pa.main(
+        ["--runs", str(runs_dir), "--mapping", str(mapping), "--output", str(out)]
+        + ["--exposure-ledger", str(ledger)]
+    )
+    integrity = json.loads(out.read_text())["artifact_integrity"]
+    assert not {"purpose", "digest", "unexposed_group"} & set(integrity["violations"])
+    with pytest.raises(SystemExit):
+        pa.main(["--help"])
+    text = capsys.readouterr().out
+    assert "XX" not in text and "clusters: group->cluster, curators" in " ".join(text.split())
