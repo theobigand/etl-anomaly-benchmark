@@ -1,21 +1,22 @@
 # Cross-study synthesis of the exploratory program (2026-12-05)
 
 Evidence class: exploratory throughout. Nothing here is confirmatory; the confirmatory lock stays active (D-15 sizing is not
-satisfied: the protected capacity is 22 reserved clusters against 416 required by the conservative sizing). Every claim names its
+satisfied: the protected capacity is 31 reserved clusters, 22 before E3 and 9 added by it, against 416 required by the conservative sizing). Every claim names its
 unit of inference, its denominator and the study that supports it. Injected anomalies by versioned operators only: no study here
 measures detection of natural anomalies. Source of each number: the study notes and the machine-readable reports they cite.
 
 ## Corpus and coverage denominators (derivation: `verification/evidence/executor_probe_2026-12-05/corpus_disposition_2026-12-05.json`)
 
-235 provenance groups in 231 clusters, one disposition each (cluster and group counts differ because several groups can share a cluster):
+235 provenance groups in 231 clusters, one disposition each (cluster and group counts differ because several groups can share a cluster). The table below is the
+2026-12-05 disposition file updated by hand for E3 (the 24 `pending_selection` groups became 15 evaluated and 9 reserved); the machine-readable file is regenerated with the coverage matrix:
 
 | Disposition | Groups | Clusters | Meaning |
 |---|---:|---:|---|
 | exploratory_evaluation_e1 | 34 | 34 | executed in E1 (E1b amendment for P-TS) |
 | pilot_evidence | 24 | 24 | executed in the pilot |
 | planned_exploratory_structural | 24 | 23 | executed in E2 where eligible (structural protocols) |
-| pending_selection | 24 | 24 | technically eligible after the 2026-12-05 load probe; no use decided |
-| reserved_holdout | 23 | 22 | not accessed; protected |
+| exploratory_evaluation_e3 | 15 | 15 | the 24 `pending_selection` groups of the probe, evaluated in E3 (14 P-TAB, 1 P-TS) |
+| reserved_holdout | 32 | 31 | not accessed; protected (23 groups before E3, plus 9 reserved by the E3 split rule) |
 | prior_evidence_exposed | 5 | 5 | exposed by earlier work |
 | descriptive_profile_only | 84 | 82 | below the executor floors; descriptive use only |
 | excluded_with_evidence | 17 | 17 | failed load or structural checks, reasons recorded |
@@ -28,12 +29,14 @@ licence-cleared but without a governed view). The historical four datasets recei
 
 | Study | Scope | Scheduled | Completed | Failed / timed out | Unit |
 |---|---|---:|---:|---|---|
-| Pilot (rule v1 + rule-v2 rerun) | 24 clusters, 26 participations | 223 | 197 | 68 failures kept (44 superseded by the rerun), 2 timeouts | cluster |
+| Pilot (rule v1 + rule-v2 rerun) | 24 clusters, 26 participations | 223 | 197 | 68 failures kept (44 superseded by the rerun), 2 timeouts; replayed 2026-12-05 with every committed analysis quantity reproduced exactly | cluster |
 | S1 (P-TS per-series scaling) | 4 clusters | 36 | 36 | 0 | cluster |
 | E1 | 34 clusters (P-TAB 22, P-TS 12), 10 arms | 1,530 | 1,098 | 432 (405 integer-dtype P-TS, 27 P-TAB `sffd_fire_incidents`) | cluster |
 | E1b (E1 amendment) | 9 clusters, 5 P-TS arms | 405 | 405 | 0 | cluster |
 | E2 (structural protocols) | P-REL 17, P-SEQ 4, P-NEST 2 clusters | 296 | 268 | 16 failed, 12 timed out | cluster |
+| E3 (E1 design on new clusters) | 15 clusters (P-TAB 14, P-TS 1), 10 arms | 675 | 675 | 0 | cluster |
 | F1 (fusion, re-ranking only) | 34 clusters, 10 arms | 167 participation-arms | 167 | 0 | cluster |
+| F1 applied unchanged to E3 | 15 clusters, 10 arms | 75 participation-arms | 75 | 0 | cluster |
 | Operational analysis (replayed attempts) | E1, E1b, E2 | 2,231 attempts | 2,231 classified | 8 censored at 900 s in the replay (the committed E2 report has 12) | run (descriptive) |
 
 ## Evidence matrix against the thesis research questions
@@ -57,13 +60,17 @@ licence-cleared but without a governed view). The historical four datasets recei
 4. Operational cost is small for classical detectors on tabular and time-series units and large only for neighbour methods on nested pooled paths.
 5. Execution outcomes depend on the environment at the margin: the E2 replay completed four P-NEST runs that originally timed out; counts of
    completed runs are environment-dependent, group-level contrasts were unchanged.
+6. E3 (15 new clusters, one curator) recurs partly. The per-arm sign of the rule-minus-ML contrast matches E1 in 4 of 5 P-TAB arms (the exception, shift 8 SD, has an E1 mean near zero);
+   after Holm over the five arms only registered x10 and scale x30 are distinguishable from zero. Fusion again beats the ML member in those two arms (smaller gains than in F1) and stays below the
+   leave-one-cluster-out member in all five; it does not recur that fusion matches the member average, since it is below it where one family dominates (`exploratory_e3_results_2026-12-05.md`).
 
 ## Threats to validity
 
 Injected anomalies only; one operator family per arm and severity; per-arm analysis assumes a known mechanism; 34 clusters in E1 (several share a curator, so the effective number of independent
 sources is smaller; the 15 primary pilot clusters span 13 curators); studies designed after earlier results (E1b, S1, F1 disclose which results influenced them); exposure retired the pilot, E1 and E2
 clusters from confirmatory eligibility; exploratory p-values are unadjusted or Holm-adjusted within the family stated per study; the raw runs of E1,
-E1b, E2 and S1 are reconstructed by replay, not the originals.
+E1b, E2, S1 and the pilot are reconstructed by replay, not the originals (the pilot replay reproduces every committed analysis quantity exactly; it cannot be checked
+byte for byte against the lost files); the 15 E3 clusters share one curator, so their intervals understate between-source variation.
 
 ## Negative and inconclusive results retained
 
@@ -72,5 +79,6 @@ No arm shows fusion beating both members with an interval that excludes zero; P-
 
 ## Authorization boundary
 
-Confirmatory execution is not authorized. The 24 `pending_selection` groups and the 22 reserved clusters are untouched by scoring. Using the 24 groups
-(reserve, evaluate exploratorily, or hold) needs its own outcome-blind registration. No confirmatory claim is made anywhere in this program.
+Confirmatory execution is not authorized. The 31 reserved clusters (22 before E3, 9 added by its split rule) are untouched by scoring; the 15 E3 clusters are exposed and retired
+from confirmatory eligibility. No `pending_selection` group remains. The 14 Monash records and `openfda_drug_label` still need upstream terms or a governed view before any use.
+No confirmatory claim is made anywhere in this program.
