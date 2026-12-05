@@ -11,7 +11,8 @@
 | pilot_evidence | 24 | 24 |
 | planned_exploratory_structural | 24 | 23 |
 | prior_evidence_exposed | 5 | 5 |
-| reserved_holdout | 32 | 31 |
+| reserved_holdout | 23 | 22 |
+| reserved_outcome_exposed | 9 | 9 |
 
 | Group | Disposition | Cluster | Curator | Units |
 |---|---|---|---|---:|
@@ -173,7 +174,7 @@
 | uci:149 | descriptive_profile_only | uci:149 | uci | 846 |
 | uci:15 | descriptive_profile_only | uci:15 | uci | 699 |
 | uci:159 | exploratory_evaluation_e3 | uci:159 | uci | 19020 |
-| uci:162 | reserved_holdout | uci:162 | uci | 39644 |
+| uci:162 | reserved_outcome_exposed | uci:162 | uci | 39644 |
 | uci:165 | descriptive_profile_only | uci:165 | uci | 1030 |
 | uci:189 | descriptive_profile_only | uci:189 | uci | 768 |
 | uci:19 | descriptive_profile_only | uci:19 | uci | 1728 |
@@ -195,23 +196,23 @@
 | uci:31 | exploratory_evaluation_e3 | uci:31 | uci | 581012 |
 | uci:312 | descriptive_profile_only | uci:312 | uci | 750 |
 | uci:32 | descriptive_profile_only | uci:32 | uci | 541 |
-| uci:327 | reserved_holdout | uci:327 | uci | 11055 |
+| uci:327 | reserved_outcome_exposed | uci:327 | uci | 11055 |
 | uci:329 | descriptive_profile_only | uci:329 | uci | 1151 |
 | uci:352 | exploratory_evaluation_e1 | uci:352 | uci | 541909 |
-| uci:365 | reserved_holdout | uci:365 | uci | 43405 |
+| uci:365 | reserved_outcome_exposed | uci:365 | uci | 43405 |
 | uci:368 | descriptive_profile_only | uci:368 | uci | 500 |
 | uci:372 | exploratory_evaluation_e3 | uci:372 | uci | 17898 |
 | uci:379 | descriptive_profile_only | uci:379 | uci | 1353 |
-| uci:381 | reserved_holdout | uci:381 | uci | 43824 |
+| uci:381 | reserved_outcome_exposed | uci:381 | uci | 43824 |
 | uci:396 | descriptive_profile_only | uci:396 | uci | 811 |
 | uci:464 | exploratory_evaluation_e3 | uci:464 | uci | 21263 |
 | uci:52 | descriptive_profile_only | uci:52 | uci | 351 |
 | uci:536 | descriptive_profile_only | uci:536 | uci | 4759 |
 | uci:545 | descriptive_profile_only | uci:545 | uci | 3810 |
 | uci:551 | exploratory_evaluation_e3 | uci:551 | uci | 36733 |
-| uci:555 | reserved_holdout | uci:555 | uci | 99826 |
-| uci:572 | reserved_holdout | uci:572 | uci | 6819 |
-| uci:59 | reserved_holdout | uci:59 | uci | 20000 |
+| uci:555 | reserved_outcome_exposed | uci:555 | uci | 99826 |
+| uci:572 | reserved_outcome_exposed | uci:572 | uci | 6819 |
+| uci:59 | reserved_outcome_exposed | uci:59 | uci | 20000 |
 | uci:597 | descriptive_profile_only | uci:597 | uci | 1197 |
 | uci:601 | exploratory_evaluation_e3 | uci:601 | uci | 10000 |
 | uci:602 | exploratory_evaluation_e3 | uci:602 | uci | 13611 |
@@ -223,10 +224,10 @@
 | uci:760 | reserved_holdout | uci:760 | uci | 181800 |
 | uci:78 | descriptive_profile_only | uci:78 | uci | 5473 |
 | uci:80 | exploratory_evaluation_e3 | uci:80 | uci | 10992 |
-| uci:848 | reserved_holdout | uci:848 | uci | 61069 |
+| uci:848 | reserved_outcome_exposed | uci:848 | uci | 61069 |
 | uci:850 | descriptive_profile_only | uci:850 | uci | 900 |
 | uci:864 | exploratory_evaluation_e3 | uci:864 | uci | 10129 |
-| uci:911 | reserved_holdout | uci:911 | uci | 18182 |
+| uci:911 | reserved_outcome_exposed | uci:911 | uci | 18182 |
 | uci:94 | descriptive_profile_only | uci:94 | uci | 4601 |
 | uci:942 | pilot_evidence | uci:942 | uci | 123117 |
 | uci:967 | exploratory_evaluation_e3 | uci:967 | uci | 235795 |

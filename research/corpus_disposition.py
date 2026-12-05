@@ -28,6 +28,8 @@ def classify(
         if group in groups:
             return label
     if cluster in context["reserved_clusters"]:
+        if group in context.get("outcome_exposed", ()):
+            return "reserved_outcome_exposed"
         return "reserved_holdout"
     if entry["exposed"]:
         return "prior_evidence_exposed"
@@ -45,6 +47,15 @@ def classify(
     return "pending_executor_probe"
 
 
+def _outcome_exposed(audit: Path | None) -> set[str]:
+    if audit is None:
+        return set()
+    groups = json.loads(audit.read_text())["groups"]
+    return {
+        g for g, e in groups.items() if e["exposure_restrictions"]["exposure_class"] != "unexposed"
+    }
+
+
 def build(
     evidence: Path,
     pilot: Path,
@@ -52,8 +63,13 @@ def build(
     reserved: Path,
     loadpool: Path,
     extensions: dict[str, tuple[Path, Path]] | None = None,
+    audit: Path | None = None,
 ) -> dict[str, Any]:
-    """``extensions`` maps a disposition label to the (panel, reserved holdout) of a later study."""
+    """``extensions`` maps a disposition label to the (panel, reserved holdout) of a later study.
+
+    ``audit`` is the corpus technical audit; a reserved group whose exposure class is not
+    ``unexposed`` cannot count as confirmatory capacity (D-02).
+    """
     ledger = json.loads((evidence / "utilization_ledger.json").read_text())["groups"]
     table = json.loads((evidence / "unit_pilot_panel.json").read_text())["table"]
     rows = json.loads(loadpool.read_text())
@@ -75,6 +91,7 @@ def build(
         ),
         "eligible": eligible,
         "floor_failed_load": failed,
+        "outcome_exposed": _outcome_exposed(audit),
     }
     siblings: dict[str, set[str]] = defaultdict(set)
     for group, entry in table.items():

@@ -8,7 +8,8 @@
   "pilot_evidence": 24,
   "planned_exploratory_structural": 23,
   "prior_evidence_exposed": 5,
-  "reserved_holdout": 31
+  "reserved_holdout": 22,
+  "reserved_outcome_exposed": 9
  },
  "counts": {
   "descriptive_profile_only": 84,
@@ -18,7 +19,8 @@
   "pilot_evidence": 24,
   "planned_exploratory_structural": 24,
   "prior_evidence_exposed": 5,
-  "reserved_holdout": 32
+  "reserved_holdout": 23,
+  "reserved_outcome_exposed": 9
  },
  "groups": 235,
  "rows": [
@@ -1289,7 +1291,7 @@
   {
    "cluster": "uci:162",
    "curator": "uci",
-   "disposition": "reserved_holdout",
+   "disposition": "reserved_outcome_exposed",
    "domain": "Climate and Environment",
    "group": "uci:162",
    "units": 39644
@@ -1465,7 +1467,7 @@
   {
    "cluster": "uci:327",
    "curator": "uci",
-   "disposition": "reserved_holdout",
+   "disposition": "reserved_outcome_exposed",
    "domain": "Computer Science",
    "group": "uci:327",
    "units": 11055
@@ -1489,7 +1491,7 @@
   {
    "cluster": "uci:365",
    "curator": "uci",
-   "disposition": "reserved_holdout",
+   "disposition": "reserved_outcome_exposed",
    "domain": "Business",
    "group": "uci:365",
    "units": 43405
@@ -1521,7 +1523,7 @@
   {
    "cluster": "uci:381",
    "curator": "uci",
-   "disposition": "reserved_holdout",
+   "disposition": "reserved_outcome_exposed",
    "domain": "Climate and Environment",
    "group": "uci:381",
    "units": 43824
@@ -1577,7 +1579,7 @@
   {
    "cluster": "uci:555",
    "curator": "uci",
-   "disposition": "reserved_holdout",
+   "disposition": "reserved_outcome_exposed",
    "domain": "Business",
    "group": "uci:555",
    "units": 99826
@@ -1585,7 +1587,7 @@
   {
    "cluster": "uci:572",
    "curator": "uci",
-   "disposition": "reserved_holdout",
+   "disposition": "reserved_outcome_exposed",
    "domain": "Business",
    "group": "uci:572",
    "units": 6819
@@ -1593,7 +1595,7 @@
   {
    "cluster": "uci:59",
    "curator": "uci",
-   "disposition": "reserved_holdout",
+   "disposition": "reserved_outcome_exposed",
    "domain": "Computer Science",
    "group": "uci:59",
    "units": 20000
@@ -1689,7 +1691,7 @@
   {
    "cluster": "uci:848",
    "curator": "uci",
-   "disposition": "reserved_holdout",
+   "disposition": "reserved_outcome_exposed",
    "domain": "Biology",
    "group": "uci:848",
    "units": 61069
@@ -1713,7 +1715,7 @@
   {
    "cluster": "uci:911",
    "curator": "uci",
-   "disposition": "reserved_holdout",
+   "disposition": "reserved_outcome_exposed",
    "domain": "Computer Science",
    "group": "uci:911",
    "units": 18182

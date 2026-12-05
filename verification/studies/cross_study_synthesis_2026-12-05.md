@@ -8,7 +8,7 @@ measures detection of natural anomalies. Source of each number: the study notes 
 ## Corpus and coverage denominators (derivation: `verification/evidence/executor_probe_2026-12-05/corpus_disposition_2026-12-05.json`)
 
 235 provenance groups in 231 clusters, one disposition each (cluster and group counts differ because several groups can share a cluster). The table below is the
-2026-12-05 disposition file updated by hand for E3 (the 24 `pending_selection` groups became 15 evaluated and 9 reserved); the machine-readable file is regenerated with the coverage matrix:
+2026-12-05 disposition file built by `research/corpus_disposition.py` with the E3 extension and the audit's outcome-exposure class (the 24 `pending_selection` groups became 15 evaluated and 9 reserved but outcome-exposed); the coverage matrix is regenerated from it:
 
 | Disposition | Groups | Clusters | Meaning |
 |---|---:|---:|---|
@@ -16,7 +16,8 @@ measures detection of natural anomalies. Source of each number: the study notes 
 | pilot_evidence | 24 | 24 | executed in the pilot |
 | planned_exploratory_structural | 24 | 23 | executed in E2 where eligible (structural protocols) |
 | exploratory_evaluation_e3 | 15 | 15 | the 24 `pending_selection` groups of the probe, evaluated in E3 (14 P-TAB, 1 P-TS) |
-| reserved_holdout | 32 | 31 | not scored; 23 groups in 22 clusters are unexposed and usable for confirmation, 9 groups (9 clusters, reserved by the E3 split rule) are outcome-exposed and excluded from confirmation by D-02 |
+| reserved_holdout | 23 | 22 | not scored; unexposed, usable for confirmation |
+| reserved_outcome_exposed | 9 | 9 | not scored; reserved by the E3 split rule but outcome-exposed, excluded from confirmation by D-02 |
 | prior_evidence_exposed | 5 | 5 | exposed by earlier work |
 | descriptive_profile_only | 84 | 82 | below the executor floors; descriptive use only |
 | excluded_with_evidence | 17 | 17 | failed load or structural checks, reasons recorded |

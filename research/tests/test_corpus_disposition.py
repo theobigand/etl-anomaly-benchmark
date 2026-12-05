@@ -170,3 +170,52 @@ def test_build_adds_the_groups_and_reserved_clusters_of_an_extension_study(tmp_p
         "pending_selection": 1,
         "reserved_holdout": 1,
     }
+
+
+def test_a_reserved_group_with_outcome_exposure_is_not_confirmatory_capacity():
+    context = {**CTX, "outcome_exposed": {"r1"}}
+    siblings = {"cr": {"r1", "r2"}}
+    assert cd.classify("r1", _entry("cr"), ["P-TAB"], context, siblings) == (
+        "reserved_outcome_exposed"
+    )
+    assert cd.classify("r2", _entry("cr"), ["P-TAB"], context, siblings) == "reserved_holdout"
+    assert cd.classify("r1", _entry("cr"), ["P-TAB"], CTX, siblings) == "reserved_holdout"
+
+
+def test_an_outcome_exposed_group_outside_a_reserved_cluster_keeps_its_other_disposition():
+    context = {**CTX, "outcome_exposed": {"x"}}
+    assert cd.classify("x", _entry("c6"), ["P-TAB"], context, {}) == "pending_selection"
+
+
+def test_build_reads_the_outcome_class_of_the_audit(tmp_path):
+    import json
+
+    table = {
+        "r": {"cluster": "c3", "floor": True, "exposed": False},
+        "u": {"cluster": "c4", "floor": True, "exposed": False},
+    }
+    ledger = {g: {"protocols": ["P-TAB"]} for g in table}
+    (tmp_path / "utilization_ledger.json").write_text(json.dumps({"groups": ledger}))
+    (tmp_path / "unit_pilot_panel.json").write_text(json.dumps({"table": table}))
+    pilot, e1, reserved = (tmp_path / n for n in ("pilot.json", "e1.json", "reserved.json"))
+    pilot.write_text(json.dumps({"groups": [], "technical_exclusions": {}}))
+    e1.write_text(json.dumps({"groups": []}))
+    reserved.write_text(json.dumps({"clusters": ["c3", "c4"]}))
+    pool = tmp_path / "pool.json"
+    pool.write_text(json.dumps([]))
+    audit = tmp_path / "audit.json"
+    classes = {"r": "outcome", "u": "unexposed"}
+    audit.write_text(
+        json.dumps(
+            {
+                "groups": {
+                    g: {"exposure_restrictions": {"exposure_class": c}} for g, c in classes.items()
+                }
+            }
+        )
+    )
+    out = cd.build(tmp_path, pilot, e1, reserved, pool, audit=audit)
+    assert out["dispositions"] == {"r": "reserved_outcome_exposed", "u": "reserved_holdout"}
+    assert out["counts"] == {"reserved_holdout": 1, "reserved_outcome_exposed": 1}
+    without = cd.build(tmp_path, pilot, e1, reserved, pool)
+    assert without["dispositions"] == {"r": "reserved_holdout", "u": "reserved_holdout"}
