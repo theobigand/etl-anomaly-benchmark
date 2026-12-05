@@ -22,7 +22,8 @@ The pilot rule-v1 replay was running at the same time (about one core each on a 
 | shift 8 SD | +0.076 | [-0.011, +0.164] | 0.13 | -0.006 (n=22) | +0.082 [-0.045, +0.206] | no |
 
 The five pooled P-TAB arms (E1 plus E3, 35 or 36 clusters, 13 or 14 curators) have means +0.179, +0.056, +0.271, -0.055 and +0.026 in the order above.
-No p-value in this table is Holm-adjusted; it is the per-arm descriptive layer of the registered plan.
+The p-values in this table are unadjusted. Holm over the five P-TAB arms (registered plan; `paired_inference.holm`): registered x10 0.0015, scale x3 0.25,
+scale x30 0.0012, shift 2 SD 0.11, shift 8 SD 0.25. Only registered x10 and scale x30 survive; shift 2 SD (unadjusted 0.038) does not.
 
 P-TS (`elder_home` only, one cluster, no interval): rule minus ML is +0.004 (registered), -0.056 (level shift 2), +0.211 (level shift 12),
 +0.315 (spike 4) and +0.174 (spike 16); the E1b means over 12 clusters are +0.066, +0.082, +0.109, -0.073 and +0.111 in the same order.
@@ -60,5 +61,4 @@ nine-detector set 6.7 s against 1.2 s for a pair (median peak memory 334 MB agai
 ## Not done
 
 Operational analysis of the E3 runs (research question 4 beyond the cost figures above) and the P-TS single-cluster comparison with E1b beyond the descriptive row.
-The Holm-adjusted p-values of the recurrence layer were not computed (the registered text asks for them over the five arms; this is a deviation to close before citing recurrence
-p-values).
+The recurrence layer (E3 minus E1) has bootstrap intervals only and no p-value, so no Holm adjustment applies to it; the registered plan's Holm over the five arms was applied to the E3 permutation p-values above.
