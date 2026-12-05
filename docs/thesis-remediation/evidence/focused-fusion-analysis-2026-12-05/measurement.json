@@ -1,0 +1,30 @@
+{
+ "base_head": "d35e05418b565bd794ecd5d98f11101f31341b2c",
+ "command": "python -m mutmut run in a scratch copy on a case-sensitive APFS volume with scratch temporary files on the same volume, a narrowed pyproject (only_mutate = the measured module, test selection = the module's test file), fork isolation, single-threaded BLAS, conda env etl-benchmark",
+ "date": "2026-12-05",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS-27.2.1-arm64 (case-sensitive volume)",
+  "python": "3.11.17"
+ },
+ "kind": "local focused development measurement of the exploratory fusion analysis; not the controller campaign, not attested",
+ "modules": {
+  "research/fusion_analysis.py": {
+   "eligible": 1162,
+   "killed": 1137,
+   "level": "L3",
+   "raw_score": 97.8,
+   "source_sha256": "18d5b80cd7ba8b298f205633341f45a75a043f78c3f24970177e06f000a0ab74",
+   "status": "PASS_RAW",
+   "survived": 25,
+   "threshold": 95
+  }
+ },
+ "note": "No survivor was marked equivalent in the raw score and none was owner-reviewed. The 25 survivors are equivalent or unobservable by inspection: arguments equal to the library default (rankdata method average, csv newline, numpy dtype float, argsort kind on unique SHA-256 keys, stable sort), a uniform scale of every reciprocal-rank term (the order and therefore every recall is unchanged), reindexing to the index of the second rule detector (identical units), sorting a key that only fixes iteration order, a tie threshold of 1e-12 at equality (rule equal to ML already returns no selection), strict zip over equal-length lists, an empty Holm list handled identically, the json default for values that are already serialisable, and the sign of a wall-clock duration. Two earlier measurements are not the record: the first (81.8 percent) ran with scratch files on a case-insensitive volume, so filename-case mutants survived; the second (94.3 percent) preceded tests of the CLI plumbing, the seed propagation, the budgets and the exact fusion values.",
+ "survivors": {
+  "research/fusion_analysis.py": [
+   "25 survived: library-default arguments (rankdata, csv, numpy dtype, argsort kind, dtype) (12), uniform scale of the RRF term (1), index of the second rule detector (1), iteration-order sort key (2), tie threshold at equality and rule-equals-ML (2), zip strictness (3), empty Holm list (1), json default (2), wall-clock sign (1); not individually owner-reviewed"
+  ]
+ },
+ "working_tree": "clean apart from the measured module and its tests"
+}

@@ -6,6 +6,15 @@ the first outcome. Machine-readable report: `verification/evidence/exploratory-f
 replayed E1 and E1b scores (integrity manifest recorded in the report). Inference unit: the provenance cluster (P-TAB 21 to 22,
 P-TS 12). Injected anomalies only; batch top-k setting; not a deployment claim.
 
+## Amendment record (plumbing only, no registered element changed)
+
+The first run used the analysis code of commit 09bde97f. After it, the code was changed in commit ac37498f without touching any
+registered estimand, rule or constant: the unused `cluster_of` argument of the report and an unread `group` key were removed, and
+the registered "fusion step timed separately" item, which the first run computed but did not write, is now reported per arm
+(`fusion_step_median_seconds`, median 0.08 to 0.11 s per participation-arm, scores already in memory). The analysis was rerun on
+the committed code: every other field of the JSON is identical to the first run (verified by a full structural comparison); the
+first-run file is kept in the durable store as `fusion_report_f1_2026-12-05_first_run.json`. The committed report is the rerun.
+
 ## Integrity
 
 167 participation-arms, all complete (nine detectors each), none excluded. Recomputing all 1,503 stored alert sets under the

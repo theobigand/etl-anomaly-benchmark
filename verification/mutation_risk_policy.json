@@ -828,6 +828,10 @@
       "level": "L3",
       "reason": "Computes the reported runtime and memory distributions, right-censoring at the registered timeout, rank correlations and Pareto sets from run artifacts; a wrong quantile, a zero assigned to a failed run or a lost censoring flag changes a reported operational finding."
     },
+    "research/fusion_analysis.py": {
+      "level": "L3",
+      "reason": "Computes the reported fusion results: tie-averaged ranks, reciprocal-rank fusion, budget-matched recall, complementarity counts, leave-one-cluster-out member selection and the frozen-registration guard; a wrong tie rule, rank direction or budget changes a reported scientific finding."
+    },
     "research/operational_figures.py": {
       "level": "L2",
       "reason": "Plots the recorded operational results; a mislabelled axis or a dropped outline is a visible, checkable presentation error, not a computed scientific result."
