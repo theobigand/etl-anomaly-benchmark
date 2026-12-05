@@ -1,40 +1,21 @@
 {
  "allowed_groups": {
   "exploratory": [
-   "ademe_dpe",
-   "cftc_cot_disaggregated",
-   "cnc_five_axis_milling",
-   "coatings_multinational",
-   "danish_district_heating",
-   "dft_stats19",
-   "dgal_alimconfiance",
-   "dwd_germany",
-   "ecb_euro_fx_reference_rates",
-   "fta_national_transit_database",
-   "german_water_demand",
-   "hm_land_registry",
-   "inpi_bce_ratios",
-   "italian_road_fines",
-   "kanto_landslides",
-   "metropt_porto",
-   "ndbc_moored_buoys",
-   "nhif_hospital_cases",
-   "noaa_coops",
-   "ntnu_ev_charging",
-   "nyc_tlc",
-   "paleobiology_database",
-   "paris_urban_trees",
-   "port_noumea_stopovers",
-   "rki_surveillance",
-   "rte_france_grid",
-   "sffd_fire_incidents",
-   "sncf_tgv_regularite",
-   "tx_hhsc_child_care_operations",
-   "uci:26",
-   "uci:352",
-   "uci:76",
-   "usgs_water",
-   "vif_aegis"
+   "elder_home",
+   "uci:148",
+   "uci:159",
+   "uci:270",
+   "uci:294",
+   "uci:31",
+   "uci:372",
+   "uci:464",
+   "uci:551",
+   "uci:601",
+   "uci:602",
+   "uci:73",
+   "uci:80",
+   "uci:864",
+   "uci:967"
   ],
   "pilot": [
    "austin_police_dispatch",
@@ -79,9 +60,9 @@
  "decision_record": "docs/roadmap/DELEGATED_DECISIONS_2026-12-04.md",
  "evidence": {
   "exploratory": {
-   "exposure_ledger": "verification/evidence/exploratory-e1-2026-12-04/exposure_ledger.json",
-   "panel": "verification/evidence/exploratory-e1-2026-12-04/panel.json",
-   "panel_sha256": "ba91d4a8324afa97496f9defc447cbad960a606bf2d0455aa4b7a76546951147"
+   "exposure_ledger": "verification/evidence/exploratory-e3-new-clusters-2026-12-05/exposure_ledger.json",
+   "panel": "verification/evidence/exploratory-e3-new-clusters-2026-12-05/panel.json",
+   "panel_sha256": "74511011db3137c194d7e5955ad1c753410e25a1048f2b0cf368267d43f423e1"
   },
   "pilot": {
    "exposure_ledger": "verification/evidence/pilot_2026-12-04/exposure_ledger.json",

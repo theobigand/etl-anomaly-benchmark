@@ -1,0 +1,23 @@
+{
+ "exposed_groups": [
+  "elder_home",
+  "uci:148",
+  "uci:159",
+  "uci:270",
+  "uci:294",
+  "uci:31",
+  "uci:372",
+  "uci:464",
+  "uci:551",
+  "uci:601",
+  "uci:602",
+  "uci:73",
+  "uci:80",
+  "uci:864",
+  "uci:967"
+ ],
+ "panel_sha256": "74511011db3137c194d7e5955ad1c753410e25a1048f2b0cf368267d43f423e1",
+ "purpose": "exploratory",
+ "rule": "exposed at launch regardless of run outcome (D-02, D-08)",
+ "study": "exploratory-e3-new-clusters-2026-12-05"
+}

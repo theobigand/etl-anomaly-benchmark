@@ -1,0 +1,37 @@
+{
+ "clusters": {
+  "elder_home": "elder_home",
+  "uci:148": "uci:148",
+  "uci:159": "uci:159",
+  "uci:270": "uci:270",
+  "uci:294": "uci:294",
+  "uci:31": "uci:31",
+  "uci:372": "uci:372",
+  "uci:464": "uci:464",
+  "uci:551": "uci:551",
+  "uci:601": "uci:601",
+  "uci:602": "uci:602",
+  "uci:73": "uci:73",
+  "uci:80": "uci:80",
+  "uci:864": "uci:864",
+  "uci:967": "uci:967"
+ },
+ "curators": {
+  "elder_home": "uci",
+  "uci:148": "uci",
+  "uci:159": "uci",
+  "uci:270": "uci",
+  "uci:294": "uci",
+  "uci:31": "uci",
+  "uci:372": "uci",
+  "uci:464": "uci",
+  "uci:551": "uci",
+  "uci:601": "uci",
+  "uci:602": "uci",
+  "uci:73": "uci",
+  "uci:80": "uci",
+  "uci:864": "uci",
+  "uci:967": "uci"
+ },
+ "sha256": "0adc8fbda2a916f60c379c82b9a44e996b09417d6eda484b2ce4e525d9a0a992"
+}

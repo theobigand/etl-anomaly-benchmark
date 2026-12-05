@@ -1,0 +1,32 @@
+{
+ "groups": [
+  "cincinnati_emergency_communications_calls",
+  "fec_federal_campaign_finance_filings",
+  "france_baac_road_accidents",
+  "gtfs_fr_alterneo",
+  "gtfs_fr_aravis",
+  "gtfs_fr_citea",
+  "gtfs_fr_diviamobilites",
+  "gtfs_fr_filibus",
+  "gtfs_fr_palmbus",
+  "gtfs_fr_sankeo",
+  "gtfs_fr_sibra",
+  "gtfs_fr_tango",
+  "gtfs_fr_transvilles",
+  "openfoodfacts",
+  "openlibrary",
+  "ourairports_db",
+  "rabobank_ict",
+  "reactome_curated_pathway_database",
+  "terralore_chronicle_db",
+  "tue_travel_claims",
+  "uk_charity_commission",
+  "usda_fdc",
+  "volvo_it"
+ ],
+ "panel_sha256": "e6d512b06d17d118a5fbb97c665594a0321ca811597a9c26aad7c0aebaebb45b",
+ "purpose": "exploratory",
+ "seed": 207645263,
+ "selection_rule": "every floor-meeting cluster whose participations are all structural (P-SEQ, P-REL, P-NEST) and that is unexposed; within a cluster with several groups the group with most units",
+ "study": "exploratory-e2-structural-2026-12-04"
+}

@@ -8,6 +8,7 @@ import { DatasetsPage } from "./pages/DatasetsPage";
 import { ExperimentsPage } from "./pages/ExperimentsPage";
 import { ObservabilityPage } from "./pages/ObservabilityPage";
 import { OverviewPage } from "./pages/OverviewPage";
+import { ProgramPage } from "./pages/ProgramPage";
 import { PublicationsPage } from "./pages/PublicationsPage";
 import { ReproducibilityPage } from "./pages/ReproducibilityPage";
 import { ResultsPage } from "./pages/ResultsPage";
@@ -60,6 +61,7 @@ export function App({ initialBundle }: { initialBundle?: SiteBundle }) {
         <Route path="/experiments" element={<ExperimentsPage bundle={bundle} />} />
         <Route path="/observability" element={<ObservabilityPage bundle={bundle} />} />
         <Route path="/aiops" element={<AiopsPage bundle={bundle} />} />
+        <Route path="/program" element={<ProgramPage bundle={bundle} />} />
         <Route path="/results" element={<ResultsPage bundle={bundle} />} />
         <Route path="/reproducibility" element={<ReproducibilityPage bundle={bundle} />} />
         <Route path="/publications" element={<PublicationsPage />} />

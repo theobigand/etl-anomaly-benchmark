@@ -1,0 +1,28 @@
+{
+ "base_head": "5fd420f9ed134eec8448876e065862a4314fcdce",
+ "command": "python -m mutmut run \"research.extension_analysis.*\" in a scratch copy on a case-sensitive APFS volume with a narrowed pyproject (only_mutate = research/extension_analysis.py, test selection = research/tests/test_extension_analysis.py), fork isolation, single-threaded numerical libraries, generated mutants rebuilt from scratch",
+ "date": "2026-12-05",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS-27.2.1-arm64 (case-sensitive volume)",
+  "python": "3.11.17"
+ },
+ "kind": "local focused development measurement of the extension analysis of study E3 (recurrence, single-curator inference, pooling); not the controller campaign, not attested",
+ "modules": {
+  "research/extension_analysis.py": {
+   "eligible": 273,
+   "killed": 273,
+   "level": "L3",
+   "raw_score": 100.0,
+   "source_sha256": "684c4a2077cff83535785af16096c9b800f433f071ec26e644feef2fbdd30a9b",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 95
+  }
+ },
+ "note": "No mutant was marked equivalent. A first run with the six tests written with the module gave 230 killed and 43 survived of 273 (84.2 percent, below the L3 threshold of 95); 13 tests were added (seed default and forwarding, the percentile bootstrap pinned against an independent computation, zero-mean sign handling, the three-cluster pooling threshold, required options, the help text, nested output folders, the arm intersection and numpy serialisation) and the measurement was repeated from scratch.",
+ "survivors": {
+  "research/extension_analysis.py": []
+ },
+ "working_tree": "clean apart from the measured module and its tests"
+}

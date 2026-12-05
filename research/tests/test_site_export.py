@@ -186,6 +186,7 @@ def test_export_all_on_committed_evidence_is_public_safe_and_complete(tmp_path, 
         "benchmark_results.json",
         "observability_lab.json",
         "aiops_lab.json",
+        "exploratory_program.json",
     }
     assert set(out["exported"]) == expected_files
     for name in expected_files:
@@ -194,6 +195,32 @@ def test_export_all_on_committed_evidence_is_public_safe_and_complete(tmp_path, 
         se.assert_public_safe(raw, name)
         parsed = json.loads(raw)
         assert raw == json.dumps(parsed, indent=1, sort_keys=True) + "\n"
+
+    program = json.loads((pub / "data/exploratory_program.json").read_text())
+    assert program["matrix"]["groups"] == 235 and program["matrix"]["clusters"] == 231
+    assert sum(program["matrix"]["counts"].values()) == 235
+    assert program["matrix"]["counts"]["exploratory_evaluation_e3"] == 15
+    assert len(program["matrix"]["rows"]) == 235
+    arms = program["e3_recurrence"]
+    assert [a["arm"] for a in arms] == [
+        "P-TAB|registered|0.0|pooled",
+        "P-TAB|scale|3.0|pooled",
+        "P-TAB|scale|30.0|pooled",
+        "P-TAB|shift|2.0|pooled",
+        "P-TAB|shift|8.0|pooled",
+    ]
+    assert sum(a["same_sign"] for a in arms) == 4
+    assert arms[0]["n_new"] == 14 and arms[0]["n_old"] == 21
+    assert set(arms[0]) == {
+        "arm",
+        "mean_old",
+        "mean_new",
+        "ci_old",
+        "ci_new",
+        "n_old",
+        "n_new",
+        "same_sign",
+    }
 
     facts = json.loads((pub / "data/facts.json").read_text())
     assert facts["scientific_freeze_active"] is True
