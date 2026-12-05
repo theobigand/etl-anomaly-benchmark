@@ -1,5 +1,5 @@
 {
- "base_head": "66bc1abe0c85669a4ebc311cb2c324b4a05a5c6b",
+ "base_head": "69dbfe2cd732236bac2c40508be439bcbb64323b",
  "command": "python -m mutmut run \"research.corpus_disposition.*\" in a scratch copy on a case-sensitive APFS volume with a narrowed pyproject (only_mutate = research/corpus_disposition.py, test selection = research/tests/test_corpus_disposition.py), fork isolation, single-threaded numerical libraries, generated mutants rebuilt from scratch",
  "date": "2026-12-05",
  "environment": {
@@ -10,17 +10,17 @@
  "kind": "local focused development re-measurement of the corpus disposition builder after the outcome-exposure class was added (reserved clusters whose group is outcome-exposed become reserved_outcome_exposed); not the controller campaign, not attested",
  "modules": {
   "research/corpus_disposition.py": {
-   "eligible": 194,
-   "killed": 194,
+   "eligible": 195,
+   "killed": 195,
    "level": "L2",
    "raw_score": 100.0,
-   "source_sha256": "b291d80f8ca97806389888885435cd1bed1bfb2708e9e4a3545560cac93e2cff",
+   "source_sha256": "76fc171f6adac4b7885e0d970ff03c9b6a7ab5af241f2dae2748ecdc386228cd",
    "status": "PASS_RAW",
    "survived": 0,
    "threshold": 90
   }
  },
- "note": "Earlier measurement of the E3 extension: 170 of 170 killed. The outcome-exposure change adds a helper, an optional audit argument and three tests: 194 of 194 killed on the case-sensitive volume. A first run in a case-insensitive scratch left two survivors that only change the letter case of an input file name (an artifact of the volume, not of the code); they are killed on the case-sensitive volume. No mutant was marked equivalent.",
+ "note": "Earlier measurement of the E3 extension: 170 of 170 killed. The outcome-exposure change adds a helper, an optional audit argument, an optional reserve for later studies (E2) and four tests: 195 of 195 killed on the case-sensitive volume. A first run in a case-insensitive scratch left two survivors that only change the letter case of an input file name (an artifact of the volume, not of the code); they are killed on the case-sensitive volume. No mutant was marked equivalent.",
  "survivors": {
   "research/corpus_disposition.py": []
  },
