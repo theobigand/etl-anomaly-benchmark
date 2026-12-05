@@ -1,0 +1,5699 @@
+{
+ "arms": {
+  "P-TAB|registered|0.0|pooled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.5078691760482964,
+    "union_recall": 0.5951995837668791
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": 0.16674458306357737,
+     "fusion_minus_rule": 0.02745864538010101
+    },
+    "half": {
+     "fusion_minus_ml": 0.03537675198352317,
+     "fusion_minus_rule": -0.030320828938694682
+    },
+    "k": {
+     "fusion_minus_ml": 0.0889499128827309,
+     "fusion_minus_rule": -0.035875214559329634
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.3733028238629029,
+    "100": 0.3575917659422186
+   },
+   "clusters": [
+    "ademe_dpe",
+    "cftc_cot_disaggregated",
+    "coatings_multinational",
+    "dft_stats19",
+    "dgal_alimconfiance",
+    "fta_national_transit_database",
+    "hm_land_registry",
+    "inpi_bce_ratios",
+    "italian_road_fines",
+    "kanto_landslides",
+    "nhif_hospital_cases",
+    "ntnu_ev_charging",
+    "nyc_tlc",
+    "paleobiology_database",
+    "paris_urban_trees",
+    "port_noumea_stopovers",
+    "sncf_tgv_regularite",
+    "tx_hhsc_child_care_operations",
+    "uci:26",
+    "uci:352",
+    "uci:76"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.05083512802705775,
+       0.1316706463546282
+      ],
+      "curator_block_ci95": [
+       0.04541956774312426,
+       0.13758250430912058
+      ],
+      "curators": 13,
+      "holm_p": 0.00475,
+      "loco_range": [
+       0.07775001244468875,
+       0.09990963319357306
+      ],
+      "mean": 0.0889499128827309,
+      "median": 0.07857142857142856,
+      "n": 21,
+      "outliers": [
+       "nyc_tlc"
+      ],
+      "permutation_p": 0.00025,
+      "sd": 0.09764188123961917,
+      "seed": 207645263,
+      "t_ci95": [
+       0.04450386141601685,
+       0.13339596434944495
+      ],
+      "t_p": 0.0004676410729580758
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.28761904761904755,
+      "cftc_cot_disaggregated": -0.03928571428571427,
+      "coatings_multinational": 0.026662277814351546,
+      "dft_stats19": 0.11809045226130652,
+      "dgal_alimconfiance": 0.13351134846461943,
+      "fta_national_transit_database": 0.0148005148005148,
+      "hm_land_registry": 0.07777777777777777,
+      "inpi_bce_ratios": 0.004201680672268907,
+      "italian_road_fines": 0.09698996655518395,
+      "kanto_landslides": 0.109375,
+      "nhif_hospital_cases": 0.008791208791208791,
+      "ntnu_ev_charging": 0.1456043956043956,
+      "nyc_tlc": 0.3129479216435738,
+      "paleobiology_database": 0.1361681796464405,
+      "paris_urban_trees": 0.22972972972972974,
+      "port_noumea_stopovers": 0.11428571428571428,
+      "sncf_tgv_regularite": -0.01785714285714285,
+      "tx_hhsc_child_care_operations": 0.03896103896103896,
+      "uci:26": -0.024285714285714282,
+      "uci:352": 0.015289058767319638,
+      "uci:76": 0.07857142857142856
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.09896223298177376,
+       0.01904589851667087
+      ],
+      "curator_block_ci95": [
+       -0.10916798742695374,
+       0.010879717393290148
+      ],
+      "curators": 13,
+      "holm_p": 1.0,
+      "loco_range": [
+       -0.04538332761830622,
+       -0.01747849909681993
+      ],
+      "mean": -0.035875214559329634,
+      "median": -0.0071428571428571175,
+      "n": 21,
+      "outliers": [
+       "ademe_dpe",
+       "paris_urban_trees"
+      ],
+      "permutation_p": 0.26775,
+      "sd": 0.14266990724601913,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.10081777772693598,
+       0.02906734860827672
+      ],
+      "t_p": 0.2627791182966566
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.40380952380952373,
+      "cftc_cot_disaggregated": 0.0767857142857143,
+      "coatings_multinational": 0.013824884792626724,
+      "dft_stats19": 0.06963388370423548,
+      "dgal_alimconfiance": 0.006675567423230959,
+      "fta_national_transit_database": 0.05534105534105532,
+      "hm_land_registry": -0.05370370370370371,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": 0.09507883420926899,
+      "kanto_landslides": -0.05357142857142857,
+      "nhif_hospital_cases": -0.04835164835164835,
+      "ntnu_ev_charging": 0.11401098901098902,
+      "nyc_tlc": -0.20616340181557571,
+      "paleobiology_database": 0.0606784519827998,
+      "paris_urban_trees": -0.3301158301158301,
+      "port_noumea_stopovers": -0.1571428571428571,
+      "sncf_tgv_regularite": -0.0071428571428571175,
+      "tx_hhsc_child_care_operations": -0.022727272727272724,
+      "uci:26": 0.17714285714285713,
+      "uci:352": -0.01839464882943143,
+      "uci:76": -0.12142857142857144
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.1686314495245557,
+    "ml_only": 0.10847085509960797,
+    "neither": 0.48960171283416787,
+    "rule_only": 0.2332959825416685
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 419.39,
+     "median_seconds": 16.307
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 419.39,
+     "median_seconds": 14.041000000000002
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 368.22999999999996,
+     "median_seconds": 3.1388571428571432
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 313.94,
+     "median_seconds": 1.992
+    },
+    "single_median_seconds": {
+     "copod": 1.155,
+     "ecod": 1.117,
+     "hbos": 2.065,
+     "iforest": 1.479,
+     "iqr": 0.995,
+     "knn": 3.553,
+     "lof": 3.719,
+     "pca": 1.072,
+     "zscore": 0.997
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.054639654909799544,
+       0.14889728797864576
+      ],
+      "curator_block_ci95": [
+       0.03144553445139142,
+       0.14685567685320575
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.07506050896276475,
+       0.11036787484022295
+      ],
+      "mean": 0.1014085580488896,
+      "median": 0.1111111111111111,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.0007,
+      "sd": 0.1135653105779251,
+      "seed": 207645263,
+      "t_ci95": [
+       0.049714248448351726,
+       0.15310286764942746
+      ],
+      "t_p": 0.0005673032595407404
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.03555555555555556,
+      "cftc_cot_disaggregated": -0.07777777777777777,
+      "coatings_multinational": 0.08141321044546852,
+      "dft_stats19": 0.07537688442211057,
+      "dgal_alimconfiance": 0.14537902388369672,
+      "fta_national_transit_database": 0.04504504504504503,
+      "hm_land_registry": -0.0032921810699588355,
+      "inpi_bce_ratios": 0.003267973856209149,
+      "italian_road_fines": 0.2054998141954663,
+      "kanto_landslides": 0.1423611111111111,
+      "nhif_hospital_cases": 0.16752136752136754,
+      "ntnu_ev_charging": 0.2649572649572649,
+      "nyc_tlc": 0.18803418803418803,
+      "paleobiology_database": 0.24266072092159047,
+      "paris_urban_trees": 0.21921921921921916,
+      "port_noumea_stopovers": 0.1111111111111111,
+      "sncf_tgv_regularite": -0.033333333333333326,
+      "tx_hhsc_child_care_operations": -0.06565656565656565,
+      "uci:26": 0.29333333333333333,
+      "uci:352": 0.004459308807134896,
+      "uci:76": 0.15555555555555545
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.0079457226155714,
+       0.08397671023502094
+      ],
+      "curator_block_ci95": [
+       -0.019545989974166733,
+       0.0724420810154803
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.02032477295403599,
+       0.04266885644361656
+      ],
+      "mean": 0.03633416368098541,
+      "median": 0.005340453938584788,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.14295,
+      "sd": 0.11108569366812034,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.014231437834540693,
+       0.08689976519651152
+      ],
+      "t_p": 0.1495242853907297
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.08190476190476195,
+      "cftc_cot_disaggregated": -0.07857142857142856,
+      "coatings_multinational": 0.08426596445029624,
+      "dft_stats19": -0.014357501794687755,
+      "dgal_alimconfiance": 0.005340453938584788,
+      "fta_national_transit_database": -0.009009009009009028,
+      "hm_land_registry": -0.03333333333333334,
+      "inpi_bce_ratios": 0.0042016806722689065,
+      "italian_road_fines": 0.05542283803153375,
+      "kanto_landslides": -0.10267857142857145,
+      "nhif_hospital_cases": 0.14945054945054947,
+      "ntnu_ev_charging": 0.29120879120879123,
+      "nyc_tlc": 0.0425226946966078,
+      "paleobiology_database": 0.16913521261347347,
+      "paris_urban_trees": 0.10038610038610041,
+      "port_noumea_stopovers": -0.0785714285714286,
+      "sncf_tgv_regularite": -0.08571428571428569,
+      "tx_hhsc_child_care_operations": -0.05194805194805194,
+      "uci:26": 0.1885714285714285,
+      "uci:352": 0.008600095556617294,
+      "uci:76": 0.19999999999999996
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.02743167406668028,
+       0.16801260406456395
+      ],
+      "curator_block_ci95": [
+       0.046874185645657,
+       0.14015393667345488
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.08337053202360417,
+       0.10396416771551792
+      ],
+      "mean": 0.0947173440597289,
+      "median": 0.022727272727272735,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.01515,
+      "sd": 0.168085762575432,
+      "seed": 207645263,
+      "t_ci95": [
+       0.01820562225138056,
+       0.17122906586807723
+      ],
+      "t_p": 0.01779425658352147
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.0,
+      "cftc_cot_disaggregated": -0.012500000000000004,
+      "coatings_multinational": 0.03456221198156682,
+      "dft_stats19": 0.15829145728643215,
+      "dgal_alimconfiance": 0.308411214953271,
+      "fta_national_transit_database": 0.0855855855855856,
+      "hm_land_registry": 0.21666666666666667,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": 0.3277591973244147,
+      "kanto_landslides": -0.078125,
+      "nhif_hospital_cases": -0.2153846153846154,
+      "ntnu_ev_charging": 0.2980769230769231,
+      "nyc_tlc": 0.058528428093645446,
+      "paleobiology_database": 0.3210702341137124,
+      "paris_urban_trees": 0.0,
+      "port_noumea_stopovers": 0.0,
+      "sncf_tgv_regularite": -0.025000000000000022,
+      "tx_hhsc_child_care_operations": 0.022727272727272735,
+      "uci:26": 0.47,
+      "uci:352": 0.01839464882943144,
+      "uci:76": 0.0
+     }
+    }
+   },
+   "participations": 21,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.17966107870363604,
+       -0.09011565339124704
+      ],
+      "curator_block_ci95": [
+       -0.18653584477765156,
+       -0.09271555076503218
+      ],
+      "curators": 13,
+      "loco_range": [
+       -0.14093225749477936,
+       -0.11897095210987052
+      ],
+      "mean": -0.1325346936193778,
+      "median": -0.12142857142857144,
+      "n": 21,
+      "outliers": [
+       "ademe_dpe"
+      ],
+      "permutation_p": 0.0,
+      "sd": 0.106965567764673,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.18122483630894617,
+       -0.08384455092980944
+      ],
+      "t_p": 1.4775867407268178e-05
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.40380952380952373,
+      "cftc_cot_disaggregated": -0.05357142857142856,
+      "coatings_multinational": -0.023699802501645825,
+      "dft_stats19": -0.007896625987078252,
+      "dgal_alimconfiance": -0.17022696929238987,
+      "fta_national_transit_database": -0.15572715572715573,
+      "hm_land_registry": -0.09761904761904762,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": -0.110606784519828,
+      "kanto_landslides": -0.171875,
+      "nhif_hospital_cases": -0.21648351648351646,
+      "ntnu_ev_charging": -0.019230769230769218,
+      "nyc_tlc": -0.24510272336359293,
+      "paleobiology_database": -0.07596751075011945,
+      "paris_urban_trees": -0.3301158301158301,
+      "port_noumea_stopovers": -0.1571428571428571,
+      "sncf_tgv_regularite": -0.18214285714285713,
+      "tx_hhsc_child_care_operations": -0.051948051948051945,
+      "uci:26": -0.16999999999999998,
+      "uci:352": -0.018633540372670804,
+      "uci:76": -0.12142857142857144
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.1339470122699325,
+       -0.03206054007004425
+      ],
+      "curator_block_ci95": [
+       -0.14272680614402794,
+       -0.04108668149196037
+      ],
+      "curators": 13,
+      "loco_range": [
+       -0.09525814116897315,
+       -0.07000721158782992
+      ],
+      "mean": -0.08250119924464527,
+      "median": -0.07214524605828954,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.00705,
+      "sd": 0.1238057114835817,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.13885688345118488,
+       -0.026145515038105666
+      ],
+      "t_p": 0.006268410331820185
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.33238095238095233,
+      "cftc_cot_disaggregated": -0.01607142857142857,
+      "coatings_multinational": -0.02139565503620804,
+      "dft_stats19": 0.06030150753768843,
+      "dgal_alimconfiance": -0.14485981308411214,
+      "fta_national_transit_database": -0.045045045045045064,
+      "hm_land_registry": -0.026719576719576723,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": -0.08408982322025801,
+      "kanto_landslides": -0.09598214285714286,
+      "nhif_hospital_cases": -0.1956043956043956,
+      "ntnu_ev_charging": 0.16208791208791212,
+      "nyc_tlc": -0.2169135212613474,
+      "paleobiology_database": -0.07214524605828954,
+      "paris_urban_trees": -0.3088803088803089,
+      "port_noumea_stopovers": -0.1571428571428571,
+      "sncf_tgv_regularite": -0.16785714285714284,
+      "tx_hhsc_child_care_operations": -0.051948051948051945,
+      "uci:26": 0.11,
+      "uci:352": -0.006450071667462968,
+      "uci:76": -0.12142857142857144
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.0052479900248071434,
+       0.0485781386951179
+      ],
+      "curator_block_ci95": [
+       0.005327896230889912,
+       0.040802225163151164
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.021397520610494148,
+       0.030768978524547574
+      ],
+      "mean": 0.026537349161700634,
+      "median": 0.018749999999999996,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.02765,
+      "sd": 0.05183334325839939,
+      "seed": 207645263,
+      "t_ci95": [
+       0.002943094187228778,
+       0.050131604136172486
+      ],
+      "t_p": 0.029385505558819653
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.05809523809523809,
+      "cftc_cot_disaggregated": 0.018749999999999996,
+      "coatings_multinational": 0.02024358130348913,
+      "dft_stats19": 0.093862167982771,
+      "dgal_alimconfiance": 0.07009345794392523,
+      "fta_national_transit_database": 0.03507078507078506,
+      "hm_land_registry": 0.012037037037037032,
+      "inpi_bce_ratios": 0.0021008403361344537,
+      "italian_road_fines": 0.09603440038222646,
+      "kanto_landslides": 0.027901785714285716,
+      "nhif_hospital_cases": -0.01978021978021979,
+      "ntnu_ev_charging": 0.12980769230769232,
+      "nyc_tlc": 0.05339225991399904,
+      "paleobiology_database": 0.09842331581462016,
+      "paris_urban_trees": -0.05019305019305017,
+      "port_noumea_stopovers": -0.021428571428571436,
+      "sncf_tgv_regularite": -0.012499999999999992,
+      "tx_hhsc_child_care_operations": 0.008116883116883118,
+      "uci:26": 0.07642857142857143,
+      "uci:352": -0.001552795031055899,
+      "uci:76": -0.021428571428571432
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "ademe_dpe": {
+     "k": 75,
+     "max_recall": 1.0,
+     "units": 7547
+    },
+    "cftc_cot_disaggregated": {
+     "k": 40,
+     "max_recall": 1.0,
+     "units": 4089
+    },
+    "coatings_multinational": {
+     "k": 217,
+     "max_recall": 1.0,
+     "units": 21790
+    },
+    "dft_stats19": {
+     "k": 199,
+     "max_recall": 1.0,
+     "units": 19978
+    },
+    "dgal_alimconfiance": {
+     "k": 107,
+     "max_recall": 1.0,
+     "units": 10707
+    },
+    "fta_national_transit_database": {
+     "k": 111,
+     "max_recall": 1.0,
+     "units": 11170
+    },
+    "hm_land_registry": {
+     "k": 270,
+     "max_recall": 1.0,
+     "units": 27063
+    },
+    "inpi_bce_ratios": {
+     "k": 34,
+     "max_recall": 1.0,
+     "units": 3445
+    },
+    "italian_road_fines": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "kanto_landslides": {
+     "k": 32,
+     "max_recall": 1.0,
+     "units": 3260
+    },
+    "nhif_hospital_cases": {
+     "k": 65,
+     "max_recall": 1.0,
+     "units": 6560
+    },
+    "ntnu_ev_charging": {
+     "k": 52,
+     "max_recall": 1.0,
+     "units": 5285
+    },
+    "nyc_tlc": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paleobiology_database": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paris_urban_trees": {
+     "k": 37,
+     "max_recall": 1.0,
+     "units": 3746
+    },
+    "port_noumea_stopovers": {
+     "k": 10,
+     "max_recall": 0.5,
+     "units": 1077
+    },
+    "sncf_tgv_regularite": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1891
+    },
+    "tx_hhsc_child_care_operations": {
+     "k": 22,
+     "max_recall": 1.0,
+     "units": 2217
+    },
+    "uci:26": {
+     "k": 50,
+     "max_recall": 1.0,
+     "units": 5047
+    },
+    "uci:352": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "uci:76": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1899
+    }
+   }
+  },
+  "P-TAB|scale|3.0|pooled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.3183399216581825,
+    "union_recall": 0.3872416100147125
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": 0.07310961441378881,
+     "fusion_minus_rule": 0.034564954503369986
+    },
+    "half": {
+     "fusion_minus_ml": 0.0003444064343535532,
+     "fusion_minus_rule": -0.004423693755034708
+    },
+    "k": {
+     "fusion_minus_ml": 0.02555163286219475,
+     "fusion_minus_rule": -0.011897345147863916
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.21858233455420656,
+    "100": 0.2096896968572747
+   },
+   "clusters": [
+    "ademe_dpe",
+    "cftc_cot_disaggregated",
+    "coatings_multinational",
+    "dft_stats19",
+    "dgal_alimconfiance",
+    "fta_national_transit_database",
+    "hm_land_registry",
+    "inpi_bce_ratios",
+    "italian_road_fines",
+    "kanto_landslides",
+    "nhif_hospital_cases",
+    "ntnu_ev_charging",
+    "nyc_tlc",
+    "paleobiology_database",
+    "paris_urban_trees",
+    "port_noumea_stopovers",
+    "sncf_tgv_regularite",
+    "tx_hhsc_child_care_operations",
+    "uci:26",
+    "uci:352",
+    "uci:76"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.01134041112689737,
+       0.07136263336915862
+      ],
+      "curator_block_ci95": [
+       -0.01031873033727835,
+       0.08343959717401207
+      ],
+      "curators": 13,
+      "holm_p": 1.0,
+      "loco_range": [
+       0.010999098675188664,
+       0.03655653649641799
+      ],
+      "mean": 0.02555163286219475,
+      "median": 0.0028715003589375454,
+      "n": 21,
+      "outliers": [
+       "ademe_dpe",
+       "dgal_alimconfiance",
+       "fta_national_transit_database",
+       "paris_urban_trees",
+       "uci:76"
+      ],
+      "permutation_p": 0.30835,
+      "sd": 0.09947576918165969,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.01972919438742428,
+       0.07083246011181378
+      ],
+      "t_p": 0.2529772132711004
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.27809523809523806,
+      "cftc_cot_disaggregated": 0.0071428571428571435,
+      "coatings_multinational": -0.0026333113890717554,
+      "dft_stats19": 0.0028715003589375454,
+      "dgal_alimconfiance": 0.09946595460614151,
+      "fta_national_transit_database": -0.10231660231660232,
+      "hm_land_registry": 0.006349206349206348,
+      "inpi_bce_ratios": 0.004201680672268907,
+      "italian_road_fines": -0.014094601051122795,
+      "kanto_landslides": -0.011160714285714286,
+      "nhif_hospital_cases": -0.020879120879120885,
+      "ntnu_ev_charging": 0.01373626373626374,
+      "nyc_tlc": -0.05805064500716674,
+      "paleobiology_database": -0.005016722408026757,
+      "paris_urban_trees": 0.3166023166023166,
+      "port_noumea_stopovers": -0.024999999999999998,
+      "sncf_tgv_regularite": -0.035714285714285705,
+      "tx_hhsc_child_care_operations": 0.02272727272727273,
+      "uci:26": -0.024285714285714282,
+      "uci:352": 0.005972288580984233,
+      "uci:76": 0.07857142857142856
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.0713056294034779,
+       0.03765002299771264
+      ],
+      "curator_block_ci95": [
+       -0.08181201945219374,
+       0.0333138325682479
+      ],
+      "curators": 13,
+      "holm_p": 1.0,
+      "loco_range": [
+       -0.01955145750798048,
+       0.00817445426140955
+      ],
+      "mean": -0.011897345147863916,
+      "median": 0.006593406593406598,
+      "n": 21,
+      "outliers": [
+       "ademe_dpe",
+       "fta_national_transit_database",
+       "nyc_tlc",
+       "paris_urban_trees",
+       "uci:26",
+       "uci:76"
+      ],
+      "permutation_p": 0.69635,
+      "sd": 0.13152703262701393,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.07176773260033778,
+       0.04797304230460994
+      ],
+      "t_p": 0.6829061506332448
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.4133333333333332,
+      "cftc_cot_disaggregated": 0.0071428571428571435,
+      "coatings_multinational": 0.01250822909809085,
+      "dft_stats19": 0.014357501794687725,
+      "dgal_alimconfiance": -0.022029372496662227,
+      "fta_national_transit_database": 0.12676962676962675,
+      "hm_land_registry": -0.010846560846560849,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": 0.07931199235547061,
+      "kanto_landslides": -0.011160714285714286,
+      "nhif_hospital_cases": 0.006593406593406598,
+      "ntnu_ev_charging": 0.02197802197802198,
+      "nyc_tlc": 0.14118490205446727,
+      "paleobiology_database": 0.03655040611562351,
+      "paris_urban_trees": -0.28957528957528955,
+      "port_noumea_stopovers": -0.028571428571428557,
+      "sncf_tgv_regularite": 0.04285714285714286,
+      "tx_hhsc_child_care_operations": -0.00974025974025974,
+      "uci:26": 0.17714285714285713,
+      "uci:352": -0.00955566172957477,
+      "uci:76": -0.12142857142857144
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.09895885821835936,
+    "ml_only": 0.09005491451661182,
+    "neither": 0.6834823347383582,
+    "rule_only": 0.12750389252667052
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 449.72,
+     "median_seconds": 16.657
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 449.72,
+     "median_seconds": 13.672
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 403.50999999999993,
+     "median_seconds": 3.4456428571428575
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 318.86,
+     "median_seconds": 1.97
+    },
+    "single_median_seconds": {
+     "copod": 1.191,
+     "ecod": 1.143,
+     "hbos": 2.117,
+     "iforest": 1.523,
+     "iqr": 0.974,
+     "knn": 3.529,
+     "lof": 3.712,
+     "pca": 1.072,
+     "zscore": 0.996
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.008119854425353977,
+       0.09264963991220633
+      ],
+      "curator_block_ci95": [
+       0.006120884547225735,
+       0.09685764158138535
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.03067498938744377,
+       0.057637614640212775
+      ],
+      "mean": 0.047686205091911335,
+      "median": 0.017094017094017117,
+      "n": 21,
+      "outliers": [
+       "paris_urban_trees",
+       "uci:26"
+      ],
+      "permutation_p": 0.03955,
+      "sd": 0.10122561081421926,
+      "seed": 207645263,
+      "t_ci95": [
+       0.0016088594807863385,
+       0.09376355070303632
+      ],
+      "t_p": 0.04319465656119307
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.03555555555555556,
+      "cftc_cot_disaggregated": 0.024999999999999998,
+      "coatings_multinational": 0.029697900665642603,
+      "dft_stats19": 0.011166945840312675,
+      "dgal_alimconfiance": 0.08515057113187952,
+      "fta_national_transit_database": -0.08808808808808807,
+      "hm_land_registry": 0.0004115226337448562,
+      "inpi_bce_ratios": 0.003267973856209149,
+      "italian_road_fines": 0.07617985878855443,
+      "kanto_landslides": 0.0,
+      "nhif_hospital_cases": 0.017094017094017117,
+      "ntnu_ev_charging": 0.012820512820512824,
+      "nyc_tlc": 0.1192865105908584,
+      "paleobiology_database": 0.12151616499442584,
+      "paris_urban_trees": 0.28228228228228225,
+      "port_noumea_stopovers": -0.07222222222222222,
+      "sncf_tgv_regularite": -0.061111111111111116,
+      "tx_hhsc_child_care_operations": 0.025252525252525252,
+      "uci:26": 0.29333333333333333,
+      "uci:352": 0.0003716090672612419,
+      "uci:76": 0.15555555555555545
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.0049778508677836755,
+       0.06292588710357114
+      ],
+      "curator_block_ci95": [
+       -0.007794672139436739,
+       0.06617672528767118
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.011762257928188012,
+       0.035299840066568444
+      ],
+      "mean": 0.028448827274282867,
+      "median": 0.010989010989010992,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.1276,
+      "sd": 0.08176166311287576,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.00876863556628853,
+       0.06566629011485427
+      ],
+      "t_p": 0.12650580696245517
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.1085714285714286,
+      "cftc_cot_disaggregated": 0.025000000000000005,
+      "coatings_multinational": 0.03554970375246873,
+      "dft_stats19": 0.008614501076812636,
+      "dgal_alimconfiance": 0.009345794392523366,
+      "fta_national_transit_database": -0.09395109395109391,
+      "hm_land_registry": 0.0005291005291005284,
+      "inpi_bce_ratios": 0.0042016806722689065,
+      "italian_road_fines": 0.06880076445293834,
+      "kanto_landslides": -0.0625,
+      "nhif_hospital_cases": 0.0879120879120879,
+      "ntnu_ev_charging": 0.010989010989010992,
+      "nyc_tlc": 0.11180124223602486,
+      "paleobiology_database": 0.08886765408504536,
+      "paris_urban_trees": 0.09266409266409265,
+      "port_noumea_stopovers": -0.07142857142857145,
+      "sncf_tgv_regularite": -0.02857142857142858,
+      "tx_hhsc_child_care_operations": 0.032467532467532464,
+      "uci:26": 0.1885714285714285,
+      "uci:352": -0.002866698518872431,
+      "uci:76": 0.19999999999999996
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.018561617346923735,
+       0.10368230176554534
+      ],
+      "curator_block_ci95": [
+       -0.020386287076329147,
+       0.10732087647524446
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.015996987653084143,
+       0.06781475492242868
+      ],
+      "mean": 0.03601302556918281,
+      "median": 0.0,
+      "n": 21,
+      "outliers": [
+       "dgal_alimconfiance",
+       "italian_road_fines",
+       "kanto_landslides",
+       "nhif_hospital_cases",
+       "port_noumea_stopovers",
+       "uci:26"
+      ],
+      "permutation_p": 0.2963,
+      "sd": 0.1448536152597724,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.02992354956885423,
+       0.10194960070721984
+      ],
+      "t_p": 0.26803833853285497
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.0,
+      "cftc_cot_disaggregated": 0.0,
+      "coatings_multinational": 0.00921658986175115,
+      "dft_stats19": 0.005025125628140703,
+      "dgal_alimconfiance": 0.3644859813084112,
+      "fta_national_transit_database": 0.0,
+      "hm_land_registry": 0.03148148148148148,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": 0.12876254180602006,
+      "kanto_landslides": -0.125,
+      "nhif_hospital_cases": -0.13076923076923078,
+      "ntnu_ev_charging": 0.038461538461538464,
+      "nyc_tlc": -0.0033444816053511705,
+      "paleobiology_database": 0.06354515050167225,
+      "paris_urban_trees": 0.08108108108108114,
+      "port_noumea_stopovers": -0.175,
+      "sncf_tgv_regularite": 0.0,
+      "tx_hhsc_child_care_operations": 0.0,
+      "uci:26": 0.47,
+      "uci:352": -0.0016722408026755842,
+      "uci:76": 0.0
+     }
+    }
+   },
+   "participations": 21,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.14141501441777762,
+       -0.050994689643944456
+      ],
+      "curator_block_ci95": [
+       -0.14633940446309138,
+       -0.05119116001997994
+      ],
+      "curators": 13,
+      "loco_range": [
+       -0.10118602486789718,
+       -0.07635480849329071
+      ],
+      "mean": -0.09240140491424513,
+      "median": -0.05852842809364548,
+      "n": 21,
+      "outliers": [
+       "ademe_dpe"
+      ],
+      "permutation_p": 0.0,
+      "sd": 0.10732561161692299,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.14125543760044418,
+       -0.043547372228046076
+      ],
+      "t_p": 0.0007994113318485386
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.4133333333333332,
+      "cftc_cot_disaggregated": -0.007142857142857143,
+      "coatings_multinational": -0.011849901250822905,
+      "dft_stats19": 0.0003589375448671937,
+      "dgal_alimconfiance": -0.14819759679572764,
+      "fta_national_transit_database": -0.10553410553410554,
+      "hm_land_registry": -0.018253968253968255,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": -0.08480649784997611,
+      "kanto_landslides": -0.14285714285714285,
+      "nhif_hospital_cases": -0.12747252747252746,
+      "ntnu_ev_charging": -0.0027472527472527475,
+      "nyc_tlc": -0.05852842809364548,
+      "paleobiology_database": -0.026039178213091256,
+      "paris_urban_trees": -0.3011583011583011,
+      "port_noumea_stopovers": -0.1464285714285714,
+      "sncf_tgv_regularite": -0.035714285714285705,
+      "tx_hhsc_child_care_operations": -0.00974025974025974,
+      "uci:26": -0.16999999999999998,
+      "uci:352": -0.00955566172957477,
+      "uci:76": -0.12142857142857144
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.08337556227466386,
+       -0.017664741705091847
+      ],
+      "curator_block_ci95": [
+       -0.08408645934066931,
+       -0.020456665041735038
+      ],
+      "curators": 13,
+      "loco_range": [
+       -0.056568120988074164,
+       -0.03806642913134352
+      ],
+      "mean": -0.049133560623955276,
+      "median": -0.028571428571428564,
+      "n": 21,
+      "outliers": [
+       "ademe_dpe"
+      ],
+      "permutation_p": 0.0072,
+      "sd": 0.07965390937778725,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.08539158546722915,
+       -0.012875535780681402
+      ],
+      "t_p": 0.01042215321194988
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.2704761904761904,
+      "cftc_cot_disaggregated": -0.007142857142857143,
+      "coatings_multinational": -0.005924950625411452,
+      "dft_stats19": 0.012921751615218953,
+      "dgal_alimconfiance": -0.0807743658210948,
+      "fta_national_transit_database": -0.041184041184041176,
+      "hm_land_registry": -0.004232804232804233,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": -0.05613951266125179,
+      "kanto_landslides": -0.08705357142857142,
+      "nhif_hospital_cases": -0.10000000000000002,
+      "ntnu_ev_charging": 0.024725274725274728,
+      "nyc_tlc": -0.057095078834209265,
+      "paleobiology_database": -0.020305781175346396,
+      "paris_urban_trees": -0.15444015444015444,
+      "port_noumea_stopovers": -0.1392857142857143,
+      "sncf_tgv_regularite": -0.028571428571428564,
+      "tx_hhsc_child_care_operations": -0.003246753246753247,
+      "uci:26": 0.11,
+      "uci:352": -0.002150023889154323,
+      "uci:76": -0.12142857142857144
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.005113278512361632,
+       0.01844480267716498
+      ],
+      "curator_block_ci95": [
+       -0.0039121539406195465,
+       0.017470386328379155
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.00500898375415384,
+       0.010549453430976073
+      ],
+      "mean": 0.006827143857165422,
+      "median": 0.006493506493506494,
+      "n": 21,
+      "outliers": [
+       "ademe_dpe",
+       "uci:26"
+      ],
+      "permutation_p": 0.28555,
+      "sd": 0.028455348129780737,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.006125575318490155,
+       0.019779863032820998
+      ],
+      "t_p": 0.28462055519818463
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.0676190476190476,
+      "cftc_cot_disaggregated": 0.007142857142857143,
+      "coatings_multinational": 0.004937458854509547,
+      "dft_stats19": 0.008614501076812634,
+      "dgal_alimconfiance": 0.038718291054739666,
+      "fta_national_transit_database": 0.012226512226512226,
+      "hm_land_registry": -0.002248677248677249,
+      "inpi_bce_ratios": 0.0021008403361344537,
+      "italian_road_fines": 0.03260869565217391,
+      "kanto_landslides": -0.011160714285714286,
+      "nhif_hospital_cases": -0.007142857142857147,
+      "ntnu_ev_charging": 0.01785714285714286,
+      "nyc_tlc": 0.041567128523650264,
+      "paleobiology_database": 0.015766841853798376,
+      "paris_urban_trees": 0.013513513513513545,
+      "port_noumea_stopovers": -0.026785714285714284,
+      "sncf_tgv_regularite": 0.0035714285714285735,
+      "tx_hhsc_child_care_operations": 0.006493506493506494,
+      "uci:26": 0.07642857142857143,
+      "uci:352": -0.0017916865742952698,
+      "uci:76": -0.021428571428571432
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "ademe_dpe": {
+     "k": 75,
+     "max_recall": 1.0,
+     "units": 7547
+    },
+    "cftc_cot_disaggregated": {
+     "k": 40,
+     "max_recall": 1.0,
+     "units": 4089
+    },
+    "coatings_multinational": {
+     "k": 217,
+     "max_recall": 1.0,
+     "units": 21790
+    },
+    "dft_stats19": {
+     "k": 199,
+     "max_recall": 1.0,
+     "units": 19978
+    },
+    "dgal_alimconfiance": {
+     "k": 107,
+     "max_recall": 1.0,
+     "units": 10707
+    },
+    "fta_national_transit_database": {
+     "k": 111,
+     "max_recall": 1.0,
+     "units": 11170
+    },
+    "hm_land_registry": {
+     "k": 270,
+     "max_recall": 1.0,
+     "units": 27063
+    },
+    "inpi_bce_ratios": {
+     "k": 34,
+     "max_recall": 1.0,
+     "units": 3445
+    },
+    "italian_road_fines": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "kanto_landslides": {
+     "k": 32,
+     "max_recall": 1.0,
+     "units": 3260
+    },
+    "nhif_hospital_cases": {
+     "k": 65,
+     "max_recall": 1.0,
+     "units": 6560
+    },
+    "ntnu_ev_charging": {
+     "k": 52,
+     "max_recall": 1.0,
+     "units": 5285
+    },
+    "nyc_tlc": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paleobiology_database": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paris_urban_trees": {
+     "k": 37,
+     "max_recall": 1.0,
+     "units": 3746
+    },
+    "port_noumea_stopovers": {
+     "k": 10,
+     "max_recall": 0.5,
+     "units": 1077
+    },
+    "sncf_tgv_regularite": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1891
+    },
+    "tx_hhsc_child_care_operations": {
+     "k": 22,
+     "max_recall": 1.0,
+     "units": 2217
+    },
+    "uci:26": {
+     "k": 50,
+     "max_recall": 1.0,
+     "units": 5047
+    },
+    "uci:352": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "uci:76": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1899
+    }
+   }
+  },
+  "P-TAB|scale|30.0|pooled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.61758956591749,
+    "union_recall": 0.715515341779753
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": 0.23419725561254576,
+     "fusion_minus_rule": -0.006396925866625149
+    },
+    "half": {
+     "fusion_minus_ml": 0.058297899448438426,
+     "fusion_minus_rule": -0.054611752138923005
+    },
+    "k": {
+     "fusion_minus_ml": 0.12016579743794456,
+     "fusion_minus_rule": -0.08915872716639586
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.46406266771120874,
+    "100": 0.4381267846915531
+   },
+   "clusters": [
+    "ademe_dpe",
+    "cftc_cot_disaggregated",
+    "coatings_multinational",
+    "dft_stats19",
+    "dgal_alimconfiance",
+    "fta_national_transit_database",
+    "hm_land_registry",
+    "inpi_bce_ratios",
+    "italian_road_fines",
+    "kanto_landslides",
+    "nhif_hospital_cases",
+    "ntnu_ev_charging",
+    "nyc_tlc",
+    "paleobiology_database",
+    "paris_urban_trees",
+    "port_noumea_stopovers",
+    "sncf_tgv_regularite",
+    "tx_hhsc_child_care_operations",
+    "uci:26",
+    "uci:352",
+    "uci:76"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.07855919746587717,
+       0.16516596547270077
+      ],
+      "curator_block_ci95": [
+       0.0625858410573575,
+       0.16777948068166393
+      ],
+      "curators": 13,
+      "holm_p": 0.001,
+      "loco_range": [
+       0.10538795000567297,
+       0.13445684808594724
+      ],
+      "mean": 0.12016579743794456,
+      "median": 0.11208791208791209,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 5e-05,
+      "sd": 0.1060248469185868,
+      "seed": 207645263,
+      "t_ci95": [
+       0.07190386574359814,
+       0.16842772913229098
+      ],
+      "t_p": 4.4096264992859476e-05
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.28761904761904755,
+      "cftc_cot_disaggregated": -0.08392857142857142,
+      "coatings_multinational": 0.05661619486504279,
+      "dft_stats19": 0.28535534816941854,
+      "dgal_alimconfiance": 0.08678237650200264,
+      "fta_national_transit_database": 0.0398970398970399,
+      "hm_land_registry": 0.13730158730158729,
+      "inpi_bce_ratios": 0.004201680672268907,
+      "italian_road_fines": 0.16435738174868614,
+      "kanto_landslides": 0.23883928571428573,
+      "nhif_hospital_cases": 0.11208791208791209,
+      "ntnu_ev_charging": 0.1675824175824176,
+      "nyc_tlc": 0.30482560917343526,
+      "paleobiology_database": 0.20090778786430957,
+      "paris_urban_trees": 0.18725868725868725,
+      "port_noumea_stopovers": 0.11785714285714285,
+      "sncf_tgv_regularite": 0.09642857142857143,
+      "tx_hhsc_child_care_operations": 0.016233766233766243,
+      "uci:26": -0.024285714285714282,
+      "uci:352": 0.04897276636407071,
+      "uci:76": 0.07857142857142856
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.15184312156837307,
+       -0.030232965399783037
+      ],
+      "curator_block_ci95": [
+       -0.1641442333612113,
+       -0.03857010124811068
+      ],
+      "curators": 13,
+      "holm_p": 0.1938,
+      "loco_range": [
+       -0.10359673873612031,
+       -0.07342618733423947
+      ],
+      "mean": -0.08915872716639586,
+      "median": -0.06330625895843288,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.0114,
+      "sd": 0.14774212587179042,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.15641013657118413,
+       -0.021907317761607606
+      ],
+      "t_p": 0.011932830752656316
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.40380952380952373,
+      "cftc_cot_disaggregated": 0.04821428571428572,
+      "coatings_multinational": 0.018104015799868346,
+      "dft_stats19": -0.16905958363244794,
+      "dgal_alimconfiance": 0.022696929238985284,
+      "fta_national_transit_database": -0.06306306306306306,
+      "hm_land_registry": -0.059259259259259234,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": 0.0320114667940755,
+      "kanto_landslides": -0.20535714285714285,
+      "nhif_hospital_cases": -0.10109890109890116,
+      "ntnu_ev_charging": 0.11950549450549455,
+      "nyc_tlc": -0.2639751552795031,
+      "paleobiology_database": 0.035594839942666025,
+      "paris_urban_trees": -0.3301158301158301,
+      "port_noumea_stopovers": -0.15357142857142855,
+      "sncf_tgv_regularite": -0.23571428571428574,
+      "tx_hhsc_child_care_operations": -0.1558441558441558,
+      "uci:26": 0.17714285714285713,
+      "uci:352": -0.06330625895843288,
+      "uci:76": -0.12142857142857144
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.2268667757897747,
+    "ml_only": 0.10030344427746163,
+    "neither": 0.36320181105096155,
+    "rule_only": 0.30962796888180205
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 453.23,
+     "median_seconds": 15.211999999999998
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 453.23,
+     "median_seconds": 13.012
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 395.07142857142856,
+     "median_seconds": 2.9588571428571426
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 318.84,
+     "median_seconds": 1.978
+    },
+    "single_median_seconds": {
+     "copod": 1.129,
+     "ecod": 1.14,
+     "hbos": 2.101,
+     "iforest": 1.497,
+     "iqr": 0.989,
+     "knn": 3.537,
+     "lof": 3.749,
+     "pca": 1.068,
+     "zscore": 0.989
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.0490981469344481,
+       0.16787789649670787
+      ],
+      "curator_block_ci95": [
+       0.01754878221051886,
+       0.16901507640601057
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.07318137391576962,
+       0.12544499271729187
+      ],
+      "mean": 0.10961091177500622,
+      "median": 0.14306949089557786,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.0019,
+      "sd": 0.1429979828690461,
+      "seed": 207645263,
+      "t_ci95": [
+       0.04451901037424716,
+       0.17470281317576528
+      ],
+      "t_p": 0.0021900743111831654
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.03555555555555556,
+      "cftc_cot_disaggregated": -0.10277777777777775,
+      "coatings_multinational": 0.09216589861751154,
+      "dft_stats19": 0.15242881072026804,
+      "dgal_alimconfiance": 0.2741433021806853,
+      "fta_national_transit_database": 0.04404404404404405,
+      "hm_land_registry": 0.025102880658436244,
+      "inpi_bce_ratios": 0.003267973856209149,
+      "italian_road_fines": 0.2133036046079524,
+      "kanto_landslides": 0.2361111111111111,
+      "nhif_hospital_cases": 0.24273504273504276,
+      "ntnu_ev_charging": 0.33547008547008544,
+      "nyc_tlc": 0.14306949089557786,
+      "paleobiology_database": 0.20549981419546642,
+      "paris_urban_trees": 0.1861861861861861,
+      "port_noumea_stopovers": 0.1111111111111111,
+      "sncf_tgv_regularite": -0.06666666666666665,
+      "tx_hhsc_child_care_operations": -0.20707070707070702,
+      "uci:26": 0.29333333333333333,
+      "uci:352": 0.00037160906726124016,
+      "uci:76": 0.15555555555555545
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.016615310356586775,
+       0.08368411623506503
+      ],
+      "curator_block_ci95": [
+       -0.03638384439204599,
+       0.07509092792388422
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.01273077825425008,
+       0.042517724284327825
+      ],
+      "mean": 0.03245349127882798,
+      "median": 0.008600095556617296,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.23105,
+      "sd": 0.12155249743593184,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.022876542189975396,
+       0.08778352474763136
+      ],
+      "t_p": 0.23535753879698965
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.08190476190476195,
+      "cftc_cot_disaggregated": -0.1571428571428571,
+      "coatings_multinational": 0.11454904542462147,
+      "dft_stats19": -0.02799712849964106,
+      "dgal_alimconfiance": 0.08277703604806408,
+      "fta_national_transit_database": -0.023166023166023175,
+      "hm_land_registry": -0.038624338624338644,
+      "inpi_bce_ratios": 0.0042016806722689065,
+      "italian_road_fines": 0.05876731963688486,
+      "kanto_landslides": -0.07142857142857145,
+      "nhif_hospital_cases": 0.1516483516483516,
+      "ntnu_ev_charging": 0.3076923076923077,
+      "nyc_tlc": 0.07883420926899193,
+      "paleobiology_database": 0.11849020544672717,
+      "paris_urban_trees": 0.05791505791505791,
+      "port_noumea_stopovers": -0.02857142857142858,
+      "sncf_tgv_regularite": -0.09285714285714286,
+      "tx_hhsc_child_care_operations": -0.16883116883116883,
+      "uci:26": 0.1885714285714285,
+      "uci:352": 0.008600095556617296,
+      "uci:76": 0.19999999999999996
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.05722986502512681,
+       0.21182479886617459
+      ],
+      "curator_block_ci95": [
+       0.060931762901459824,
+       0.18713596509741054
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.11333161830488592,
+       0.13833016860125524
+      ],
+      "mean": 0.130552541525005,
+      "median": 0.022727272727272763,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.0028,
+      "sd": 0.18545301643910883,
+      "seed": 207645263,
+      "t_ci95": [
+       0.04613534053845275,
+       0.21496974251155726
+      ],
+      "t_p": 0.004237215243313383
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.0,
+      "cftc_cot_disaggregated": -0.024999999999999994,
+      "coatings_multinational": 0.04838709677419356,
+      "dft_stats19": 0.2160804020100503,
+      "dgal_alimconfiance": 0.4112149532710281,
+      "fta_national_transit_database": 0.027027027027027084,
+      "hm_land_registry": 0.37222222222222223,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": 0.42474916387959866,
+      "kanto_landslides": -0.046875,
+      "nhif_hospital_cases": 0.01538461538461533,
+      "ntnu_ev_charging": 0.3942307692307692,
+      "nyc_tlc": -0.0016722408026755842,
+      "paleobiology_database": 0.34448160535117056,
+      "paris_urban_trees": 0.0,
+      "port_noumea_stopovers": 0.0,
+      "sncf_tgv_regularite": -0.025000000000000022,
+      "tx_hhsc_child_care_operations": 0.022727272727272763,
+      "uci:26": 0.47,
+      "uci:352": 0.09364548494983277,
+      "uci:76": 0.0
+     }
+    }
+   },
+   "participations": 21,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.22125776802117805,
+       -0.1384090203776905
+      ],
+      "curator_block_ci95": [
+       -0.23362295632015168,
+       -0.14044969164011864
+      ],
+      "curators": 13,
+      "loco_range": [
+       -0.1887809948363335,
+       -0.1675029851497665
+      ],
+      "mean": -0.17875567746689777,
+      "median": -0.16999999999999998,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.0,
+      "sd": 0.10084981282899932,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.2246619618860412,
+       -0.13284939304775434
+      ],
+      "t_p": 9.208557669790321e-08
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.40380952380952373,
+      "cftc_cot_disaggregated": -0.1482142857142857,
+      "coatings_multinational": -0.03587886767610269,
+      "dft_stats19": -0.21715721464465182,
+      "dgal_alimconfiance": -0.1929238985313752,
+      "fta_national_transit_database": -0.23552123552123552,
+      "hm_land_registry": -0.1502645502645503,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": -0.13115145723841376,
+      "kanto_landslides": -0.25892857142857145,
+      "nhif_hospital_cases": -0.21868131868131865,
+      "ntnu_ev_charging": -0.053571428571428555,
+      "nyc_tlc": -0.2651696129956999,
+      "paleobiology_database": -0.10152890587673198,
+      "paris_urban_trees": -0.3301158301158301,
+      "port_noumea_stopovers": -0.15357142857142855,
+      "sncf_tgv_regularite": -0.2964285714285714,
+      "tx_hhsc_child_care_operations": -0.2045454545454545,
+      "uci:26": -0.16999999999999998,
+      "uci:352": -0.06497849976110846,
+      "uci:76": -0.12142857142857144
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.16358407186076754,
+       -0.057748493556694966
+      ],
+      "curator_block_ci95": [
+       -0.18308793910432092,
+       -0.06796754184917585
+      ],
+      "curators": 13,
+      "loco_range": [
+       -0.1276310005357862,
+       -0.0999669608421375
+      ],
+      "mean": -0.11103429377255726,
+      "median": -0.11882510013351137,
+      "n": 21,
+      "outliers": [
+       "ntnu_ev_charging"
+      ],
+      "permutation_p": 0.00125,
+      "sd": 0.12930434040686506,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.16989292385660265,
+       -0.05217566368851186
+      ],
+      "t_p": 0.0008188183631434591
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.33238095238095233,
+      "cftc_cot_disaggregated": -0.04464285714285714,
+      "coatings_multinational": -0.0302830809743252,
+      "dft_stats19": -0.055635319454414925,
+      "dgal_alimconfiance": -0.11882510013351137,
+      "fta_national_transit_database": -0.16988416988416985,
+      "hm_land_registry": -0.03783068783068785,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": -0.11395126612517915,
+      "kanto_landslides": -0.12053571428571429,
+      "nhif_hospital_cases": -0.16483516483516486,
+      "ntnu_ev_charging": 0.1785714285714286,
+      "nyc_tlc": -0.2620640229335881,
+      "paleobiology_database": -0.08098423315814621,
+      "paris_urban_trees": -0.3301158301158301,
+      "port_noumea_stopovers": -0.15357142857142855,
+      "sncf_tgv_regularite": -0.2785714285714286,
+      "tx_hhsc_child_care_operations": -0.1818181818181818,
+      "uci:26": 0.11,
+      "uci:352": -0.02293358815097946,
+      "uci:76": -0.12142857142857144
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.009453849820833145,
+       0.04187155070139411
+      ],
+      "curator_block_ci95": [
+       -0.01889869550939855,
+       0.03674387836323432
+      ],
+      "curators": 13,
+      "loco_range": [
+       0.003712533364867707,
+       0.019850140463991632
+      ],
+      "mean": 0.015503535135774349,
+      "median": 0.005494505494505481,
+      "n": 21,
+      "outliers": [],
+      "permutation_p": 0.2551,
+      "sd": 0.06104618951851765,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.012284357177855941,
+       0.04329142744940464
+      ],
+      "t_p": 0.25819793531022134
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.05809523809523809,
+      "cftc_cot_disaggregated": -0.017857142857142846,
+      "coatings_multinational": 0.037360105332455575,
+      "dft_stats19": 0.058147882268485315,
+      "dgal_alimconfiance": 0.054739652870493996,
+      "fta_national_transit_database": -0.011583011583011575,
+      "hm_land_registry": 0.03902116402116403,
+      "inpi_bce_ratios": 0.0021008403361344537,
+      "italian_road_fines": 0.09818442427138081,
+      "kanto_landslides": 0.016741071428571428,
+      "nhif_hospital_cases": 0.005494505494505481,
+      "ntnu_ev_charging": 0.14354395604395603,
+      "nyc_tlc": 0.020425226946966073,
+      "paleobiology_database": 0.11825131390348782,
+      "paris_urban_trees": -0.07142857142857141,
+      "port_noumea_stopovers": -0.017857142857142867,
+      "sncf_tgv_regularite": -0.06964285714285713,
+      "tx_hhsc_child_care_operations": -0.0698051948051948,
+      "uci:26": 0.07642857142857143,
+      "uci:352": -0.007166746297181086,
+      "uci:76": -0.021428571428571432
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "ademe_dpe": {
+     "k": 75,
+     "max_recall": 1.0,
+     "units": 7547
+    },
+    "cftc_cot_disaggregated": {
+     "k": 40,
+     "max_recall": 1.0,
+     "units": 4089
+    },
+    "coatings_multinational": {
+     "k": 217,
+     "max_recall": 1.0,
+     "units": 21790
+    },
+    "dft_stats19": {
+     "k": 199,
+     "max_recall": 1.0,
+     "units": 19978
+    },
+    "dgal_alimconfiance": {
+     "k": 107,
+     "max_recall": 1.0,
+     "units": 10707
+    },
+    "fta_national_transit_database": {
+     "k": 111,
+     "max_recall": 1.0,
+     "units": 11170
+    },
+    "hm_land_registry": {
+     "k": 270,
+     "max_recall": 1.0,
+     "units": 27063
+    },
+    "inpi_bce_ratios": {
+     "k": 34,
+     "max_recall": 1.0,
+     "units": 3445
+    },
+    "italian_road_fines": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "kanto_landslides": {
+     "k": 32,
+     "max_recall": 1.0,
+     "units": 3260
+    },
+    "nhif_hospital_cases": {
+     "k": 65,
+     "max_recall": 1.0,
+     "units": 6560
+    },
+    "ntnu_ev_charging": {
+     "k": 52,
+     "max_recall": 1.0,
+     "units": 5285
+    },
+    "nyc_tlc": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paleobiology_database": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paris_urban_trees": {
+     "k": 37,
+     "max_recall": 1.0,
+     "units": 3746
+    },
+    "port_noumea_stopovers": {
+     "k": 10,
+     "max_recall": 0.5,
+     "units": 1077
+    },
+    "sncf_tgv_regularite": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1891
+    },
+    "tx_hhsc_child_care_operations": {
+     "k": 22,
+     "max_recall": 1.0,
+     "units": 2217
+    },
+    "uci:26": {
+     "k": 50,
+     "max_recall": 1.0,
+     "units": 5047
+    },
+    "uci:352": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "uci:76": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1899
+    }
+   }
+  },
+  "P-TAB|shift|2.0|pooled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.18301128707452016,
+    "union_recall": 0.2483990720693569
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": -0.007586127161075332,
+     "fusion_minus_rule": 0.054734145312233064
+    },
+    "half": {
+     "fusion_minus_ml": -0.01235979404585858,
+     "fusion_minus_rule": 0.014541414673185198
+    },
+    "k": {
+     "fusion_minus_ml": -0.01705340572519943,
+     "fusion_minus_rule": 0.029336911381367015
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.11522288552914771,
+    "100": 0.11731471893264138
+   },
+   "clusters": [
+    "ademe_dpe",
+    "cftc_cot_disaggregated",
+    "coatings_multinational",
+    "dft_stats19",
+    "dgal_alimconfiance",
+    "fta_national_transit_database",
+    "hm_land_registry",
+    "inpi_bce_ratios",
+    "italian_road_fines",
+    "kanto_landslides",
+    "nhif_hospital_cases",
+    "ntnu_ev_charging",
+    "nyc_tlc",
+    "paleobiology_database",
+    "paris_urban_trees",
+    "port_noumea_stopovers",
+    "sffd_fire_incidents",
+    "sncf_tgv_regularite",
+    "tx_hhsc_child_care_operations",
+    "uci:26",
+    "uci:352",
+    "uci:76"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.03328031749348887,
+       -0.0012256443096242758
+      ],
+      "curator_block_ci95": [
+       -0.03534896568879722,
+       -0.0009535291790327457
+      ],
+      "curators": 14,
+      "holm_p": 0.6727000000000001,
+      "loco_range": [
+       -0.022829509895705816,
+       -0.012564253077560775
+      ],
+      "mean": -0.01705340572519943,
+      "median": -0.009696186166774402,
+      "n": 22,
+      "outliers": [
+       "fta_national_transit_database",
+       "uci:76"
+      ],
+      "permutation_p": 0.04805,
+      "sd": 0.038696147322871646,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.034210316291544446,
+       0.00010350484114559147
+      ],
+      "t_p": 0.0512752864123488
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.006666666666666668,
+      "cftc_cot_disaggregated": -0.0375,
+      "coatings_multinational": -0.03785385121790652,
+      "dft_stats19": 0.004307250538406318,
+      "dgal_alimconfiance": -0.022696929238985312,
+      "fta_national_transit_database": -0.11132561132561129,
+      "hm_land_registry": 0.031216931216931216,
+      "inpi_bce_ratios": -0.008403361344537816,
+      "italian_road_fines": -0.046583850931677016,
+      "kanto_landslides": -0.06919642857142858,
+      "nhif_hospital_cases": -0.013186813186813187,
+      "ntnu_ev_charging": -0.01098901098901099,
+      "nyc_tlc": -0.007644529383659818,
+      "paleobiology_database": -0.006688963210702343,
+      "paris_urban_trees": -0.07722007722007722,
+      "port_noumea_stopovers": 0.0035714285714285718,
+      "sffd_fire_incidents": -0.02631578947368421,
+      "sncf_tgv_regularite": -0.0035714285714285718,
+      "tx_hhsc_child_care_operations": 0.01298701298701299,
+      "uci:26": -0.024285714285714282,
+      "uci:352": 0.004300047778308647,
+      "uci:76": 0.07857142857142856
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.0014062995528527841,
+       0.056596876594137056
+      ],
+      "curator_block_ci95": [
+       0.006776537218389174,
+       0.05091715059798808
+      ],
+      "curators": 14,
+      "holm_p": 0.7234499999999999,
+      "loco_range": [
+       0.022839560710180996,
+       0.0368720489048697
+      ],
+      "mean": 0.029336911381367015,
+      "median": 0.0237781954887218,
+      "n": 22,
+      "outliers": [
+       "hm_land_registry",
+       "italian_road_fines",
+       "uci:26",
+       "uci:76"
+      ],
+      "permutation_p": 0.05565,
+      "sd": 0.06763972273833734,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.0006528616074315853,
+       0.05932668437016561
+      ],
+      "t_p": 0.054740275514820476
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.016190476190476193,
+      "cftc_cot_disaggregated": 0.08214285714285714,
+      "coatings_multinational": 0.03620803159973667,
+      "dft_stats19": 0.012203876525484566,
+      "dgal_alimconfiance": 0.06141522029372497,
+      "fta_national_transit_database": 0.10746460746460747,
+      "hm_land_registry": -0.10423280423280425,
+      "inpi_bce_ratios": 0.004201680672268907,
+      "italian_road_fines": 0.15241280458671763,
+      "kanto_landslides": 0.07366071428571429,
+      "nhif_hospital_cases": 0.028571428571428574,
+      "ntnu_ev_charging": 0.03846153846153846,
+      "nyc_tlc": 0.0033444816053511705,
+      "paleobiology_database": 0.008361204013377924,
+      "paris_urban_trees": 0.042471042471042476,
+      "port_noumea_stopovers": 0.024999999999999998,
+      "sffd_fire_incidents": 0.022556390977443608,
+      "sncf_tgv_regularite": -0.014285714285714287,
+      "tx_hhsc_child_care_operations": 0.0,
+      "uci:26": 0.17714285714285713,
+      "uci:352": -0.006450071667462969,
+      "uci:76": -0.12142857142857144
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.049721456079247404,
+    "ml_only": 0.08422944560185891,
+    "neither": 0.8282099698236013,
+    "rule_only": 0.03783912849529245
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 451.315,
+     "median_seconds": 15.283000000000001
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 451.315,
+     "median_seconds": 13.345
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 394.50428571428574,
+     "median_seconds": 2.8754285714285714
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 317.905,
+     "median_seconds": 1.8535
+    },
+    "single_median_seconds": {
+     "copod": 1.024,
+     "ecod": 1.036,
+     "hbos": 2.043,
+     "iforest": 1.4809999999999999,
+     "iqr": 0.9215,
+     "knn": 3.5905,
+     "lof": 3.7415000000000003,
+     "pca": 0.9765,
+     "zscore": 0.9319999999999999
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.031524101212737334,
+       0.03810867618325585
+      ],
+      "curator_block_ci95": [
+       -0.04062841345057417,
+       0.046274760550737516
+      ],
+      "curators": 14,
+      "loco_range": [
+       -0.023373553720653337,
+       0.007473500968982265
+      ],
+      "mean": 0.00021778946347615497,
+      "median": -0.010749914000687994,
+      "n": 22,
+      "outliers": [
+       "fta_national_transit_database",
+       "uci:26",
+       "uci:76"
+      ],
+      "permutation_p": 0.99235,
+      "sd": 0.0851099750816476,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.03751785947841746,
+       0.03795343840536977
+      ],
+      "t_p": 0.9905370040067646
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.004444444444444445,
+      "cftc_cot_disaggregated": -0.08055555555555555,
+      "coatings_multinational": -0.055299539170506916,
+      "dft_stats19": 0.008933556672250143,
+      "dgal_alimconfiance": -0.03738317757009346,
+      "fta_national_transit_database": -0.15215215215215216,
+      "hm_land_registry": -0.06131687242798356,
+      "inpi_bce_ratios": -0.00980392156862745,
+      "italian_road_fines": -0.015979189892233348,
+      "kanto_landslides": -0.017361111111111105,
+      "nhif_hospital_cases": -0.03247863247863248,
+      "ntnu_ev_charging": 0.019230769230769232,
+      "nyc_tlc": -0.008547008547008548,
+      "paleobiology_database": 0.0,
+      "paris_urban_trees": -0.012012012012011991,
+      "port_noumea_stopovers": 0.03333333333333333,
+      "sffd_fire_incidents": -0.011695906432748537,
+      "sncf_tgv_regularite": -0.01666666666666667,
+      "tx_hhsc_child_care_operations": 0.010101010101010104,
+      "uci:26": 0.29333333333333333,
+      "uci:352": 0.0,
+      "uci:76": 0.15555555555555545
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.033260862910139216,
+       0.028929589836417892
+      ],
+      "curator_block_ci95": [
+       -0.04277368355002246,
+       0.037518258693744214
+      ],
+      "curators": 14,
+      "loco_range": [
+       -0.02520576327565607,
+       0.0026392622323405924
+      ],
+      "mean": -0.004149710901772471,
+      "median": -0.011064425770308126,
+      "n": 22,
+      "outliers": [
+       "cftc_cot_disaggregated",
+       "fta_national_transit_database",
+       "uci:26",
+       "uci:76"
+      ],
+      "permutation_p": 0.7975,
+      "sd": 0.07612607990034088,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.037902123867303295,
+       0.029602702063758354
+      ],
+      "t_p": 0.8006860955526575
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.009523809523809525,
+      "cftc_cot_disaggregated": -0.10714285714285715,
+      "coatings_multinational": -0.0717577353522054,
+      "dft_stats19": 0.002153625269203159,
+      "dgal_alimconfiance": -0.04672897196261683,
+      "fta_national_transit_database": -0.1467181467181467,
+      "hm_land_registry": -0.04973544973544973,
+      "inpi_bce_ratios": -0.012605042016806726,
+      "italian_road_fines": -0.020066889632107038,
+      "kanto_landslides": -0.01785714285714285,
+      "nhif_hospital_cases": -0.026373626373626377,
+      "ntnu_ev_charging": 0.008241758241758247,
+      "nyc_tlc": -0.004300047778308646,
+      "paleobiology_database": 0.0033444816053511683,
+      "paris_urban_trees": 0.015444015444015441,
+      "port_noumea_stopovers": 0.02857142857142857,
+      "sffd_fire_incidents": -0.022556390977443608,
+      "sncf_tgv_regularite": -0.014285714285714287,
+      "tx_hhsc_child_care_operations": 0.012987012987012991,
+      "uci:26": 0.1885714285714285,
+      "uci:352": -0.0009555661729574779,
+      "uci:76": 0.19999999999999996
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.00019877805569612551,
+       0.0868840008551227
+      ],
+      "curator_block_ci95": [
+       -0.0014136475317697477,
+       0.07945457533642016
+      ],
+      "curators": 14,
+      "loco_range": [
+       0.013263042536529606,
+       0.04424106721424842
+      ],
+      "mean": 0.033958246374281645,
+      "median": 0.0,
+      "n": 22,
+      "outliers": [
+       "ademe_dpe",
+       "dgal_alimconfiance",
+       "hm_land_registry",
+       "sncf_tgv_regularite",
+       "uci:26",
+       "uci:352"
+      ],
+      "permutation_p": 0.1079,
+      "sd": 0.11003469594029903,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.014828404702138226,
+       0.08274489745070152
+      ],
+      "t_p": 0.16251405609652106
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.013333333333333334,
+      "cftc_cot_disaggregated": 0.0125,
+      "coatings_multinational": 0.0023041474654377885,
+      "dft_stats19": 0.005025125628140703,
+      "dgal_alimconfiance": 0.02803738317757009,
+      "fta_national_transit_database": 0.0,
+      "hm_land_registry": 0.23703703703703705,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": 0.005016722408026756,
+      "kanto_landslides": 0.0,
+      "nhif_hospital_cases": 0.0,
+      "ntnu_ev_charging": 0.0,
+      "nyc_tlc": -0.0033444816053511705,
+      "paleobiology_database": -0.005016722408026757,
+      "paris_urban_trees": 0.0,
+      "port_noumea_stopovers": 0.0,
+      "sffd_fire_incidents": 0.008771929824561403,
+      "sncf_tgv_regularite": -0.025,
+      "tx_hhsc_child_care_operations": 0.0,
+      "uci:26": 0.47,
+      "uci:352": 0.025083612040133776,
+      "uci:76": 0.0
+     }
+    }
+   },
+   "participations": 22,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.06867097061959164,
+       -0.026218254199212608
+      ],
+      "curator_block_ci95": [
+       -0.0685945369273444,
+       -0.02636611382133418
+      ],
+      "curators": 14,
+      "loco_range": [
+       -0.05336064191682888,
+       -0.03714431878297806
+      ],
+      "mean": -0.04567341625858246,
+      "median": -0.027537593984962402,
+      "n": 22,
+      "outliers": [
+       "hm_land_registry",
+       "uci:26"
+      ],
+      "permutation_p": 0.0,
+      "sd": 0.0517399444871784,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.06861362249842938,
+       -0.02273321001873554
+      ],
+      "t_p": 0.0004644035308260036
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.008571428571428574,
+      "cftc_cot_disaggregated": -0.04642857142857143,
+      "coatings_multinational": -0.0401579986833443,
+      "dft_stats19": 0.001794687724335966,
+      "dgal_alimconfiance": -0.032042723631508674,
+      "fta_national_transit_database": -0.11711711711711713,
+      "hm_land_registry": -0.15714285714285717,
+      "inpi_bce_ratios": -0.008403361344537816,
+      "italian_road_fines": -0.046583850931677016,
+      "kanto_landslides": -0.06919642857142858,
+      "nhif_hospital_cases": -0.013186813186813187,
+      "ntnu_ev_charging": -0.01098901098901099,
+      "nyc_tlc": -0.008122312470138556,
+      "paleobiology_database": -0.00788342092689919,
+      "paris_urban_trees": -0.07722007722007722,
+      "port_noumea_stopovers": 0.0035714285714285718,
+      "sffd_fire_incidents": -0.03007518796992481,
+      "sncf_tgv_regularite": -0.024999999999999998,
+      "tx_hhsc_child_care_operations": -0.012987012987012986,
+      "uci:26": -0.16999999999999998,
+      "uci:352": -0.007644529383659817,
+      "uci:76": -0.12142857142857144
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.040785898665112404,
+       -0.007878479182096046
+      ],
+      "curator_block_ci95": [
+       -0.04057627539165246,
+       -0.009182277945333087
+      ],
+      "curators": 14,
+      "loco_range": [
+       -0.027876459611681705,
+       -0.017104503971716412
+      ],
+      "mean": -0.022564062230014476,
+      "median": -0.0064405160057333976,
+      "n": 22,
+      "outliers": [
+       "fta_national_transit_database",
+       "uci:26"
+      ],
+      "permutation_p": 0.0063,
+      "sd": 0.040953017924363275,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.04072161316364275,
+       -0.004406511296386202
+      ],
+      "t_p": 0.017300188859771772
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.005714285714285715,
+      "cftc_cot_disaggregated": -0.044642857142857144,
+      "coatings_multinational": -0.03686635944700461,
+      "dft_stats19": 0.009691313711414212,
+      "dgal_alimconfiance": -0.020694259012016016,
+      "fta_national_transit_database": -0.11389961389961391,
+      "hm_land_registry": -0.0216931216931217,
+      "inpi_bce_ratios": -0.004201680672268908,
+      "italian_road_fines": 0.021500238891543233,
+      "kanto_landslides": -0.044642857142857144,
+      "nhif_hospital_cases": -0.002197802197802198,
+      "ntnu_ev_charging": 0.016483516483516484,
+      "nyc_tlc": -0.00716674629718108,
+      "paleobiology_database": -0.002866698518872433,
+      "paris_urban_trees": -0.04440154440154441,
+      "port_noumea_stopovers": 0.010714285714285716,
+      "sffd_fire_incidents": -0.02756892230576441,
+      "sncf_tgv_regularite": -0.0035714285714285726,
+      "tx_hhsc_child_care_operations": -0.003246753246753245,
+      "uci:26": -0.1514285714285714,
+      "uci:352": 0.0014333492594362164,
+      "uci:76": -0.02142857142857144
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.0028029133864458772,
+       0.01612596809539214
+      ],
+      "curator_block_ci95": [
+       -0.0019103097381276055,
+       0.0125771613387578
+      ],
+      "curators": 14,
+      "loco_range": [
+       0.004151349759970399,
+       0.008168546759691721
+      ],
+      "mean": 0.006141752828083788,
+      "median": 0.0015341316292403243,
+      "n": 22,
+      "outliers": [
+       "hm_land_registry",
+       "italian_road_fines",
+       "uci:26"
+      ],
+      "permutation_p": 0.2512,
+      "sd": 0.02336743471037675,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.004218787309044481,
+       0.016502292965212058
+      ],
+      "t_p": 0.23127369174712326
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.0047619047619047615,
+      "cftc_cot_disaggregated": 0.022321428571428572,
+      "coatings_multinational": -0.0008229098090849254,
+      "dft_stats19": 0.008255563531945441,
+      "dgal_alimconfiance": 0.019359145527369826,
+      "fta_national_transit_database": -0.0019305019305019316,
+      "hm_land_registry": -0.036507936507936524,
+      "inpi_bce_ratios": -0.0021008403361344533,
+      "italian_road_fines": 0.052914476827520304,
+      "kanto_landslides": 0.002232142857142857,
+      "nhif_hospital_cases": 0.007692307692307693,
+      "ntnu_ev_charging": 0.01373626373626374,
+      "nyc_tlc": -0.0021500238891543236,
+      "paleobiology_database": 0.0008361204013377915,
+      "paris_urban_trees": -0.017374517374517374,
+      "port_noumea_stopovers": 0.014285714285714285,
+      "sffd_fire_incidents": -0.0018796992481203006,
+      "sncf_tgv_regularite": -0.008928571428571428,
+      "tx_hhsc_child_care_operations": 0.006493506493506494,
+      "uci:26": 0.07642857142857143,
+      "uci:352": -0.0010750119445771618,
+      "uci:76": -0.021428571428571432
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "ademe_dpe": {
+     "k": 75,
+     "max_recall": 1.0,
+     "units": 7547
+    },
+    "cftc_cot_disaggregated": {
+     "k": 40,
+     "max_recall": 1.0,
+     "units": 4089
+    },
+    "coatings_multinational": {
+     "k": 217,
+     "max_recall": 1.0,
+     "units": 21790
+    },
+    "dft_stats19": {
+     "k": 199,
+     "max_recall": 1.0,
+     "units": 19978
+    },
+    "dgal_alimconfiance": {
+     "k": 107,
+     "max_recall": 1.0,
+     "units": 10707
+    },
+    "fta_national_transit_database": {
+     "k": 111,
+     "max_recall": 1.0,
+     "units": 11170
+    },
+    "hm_land_registry": {
+     "k": 270,
+     "max_recall": 1.0,
+     "units": 27063
+    },
+    "inpi_bce_ratios": {
+     "k": 34,
+     "max_recall": 1.0,
+     "units": 3445
+    },
+    "italian_road_fines": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "kanto_landslides": {
+     "k": 32,
+     "max_recall": 1.0,
+     "units": 3260
+    },
+    "nhif_hospital_cases": {
+     "k": 65,
+     "max_recall": 1.0,
+     "units": 6560
+    },
+    "ntnu_ev_charging": {
+     "k": 52,
+     "max_recall": 1.0,
+     "units": 5285
+    },
+    "nyc_tlc": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paleobiology_database": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paris_urban_trees": {
+     "k": 37,
+     "max_recall": 1.0,
+     "units": 3746
+    },
+    "port_noumea_stopovers": {
+     "k": 10,
+     "max_recall": 0.5,
+     "units": 1077
+    },
+    "sffd_fire_incidents": {
+     "k": 57,
+     "max_recall": 1.0,
+     "units": 5715
+    },
+    "sncf_tgv_regularite": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1891
+    },
+    "tx_hhsc_child_care_operations": {
+     "k": 22,
+     "max_recall": 1.0,
+     "units": 2217
+    },
+    "uci:26": {
+     "k": 50,
+     "max_recall": 1.0,
+     "units": 5047
+    },
+    "uci:352": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "uci:76": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1899
+    }
+   }
+  },
+  "P-TAB|shift|8.0|pooled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.472262712514955,
+    "union_recall": 0.6240469085444834
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": 0.11053372941312066,
+     "fusion_minus_rule": 0.02186694141214536
+    },
+    "half": {
+     "fusion_minus_ml": -0.006667800113121499,
+     "fusion_minus_rule": 0.025338340314723637
+    },
+    "k": {
+     "fusion_minus_ml": 0.0064973324916216095,
+     "fusion_minus_rule": 0.012696158928895196
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.27240485103318435,
+    "100": 0.28054365728062874
+   },
+   "clusters": [
+    "ademe_dpe",
+    "cftc_cot_disaggregated",
+    "coatings_multinational",
+    "dft_stats19",
+    "dgal_alimconfiance",
+    "fta_national_transit_database",
+    "hm_land_registry",
+    "inpi_bce_ratios",
+    "italian_road_fines",
+    "kanto_landslides",
+    "nhif_hospital_cases",
+    "ntnu_ev_charging",
+    "nyc_tlc",
+    "paleobiology_database",
+    "paris_urban_trees",
+    "port_noumea_stopovers",
+    "sffd_fire_incidents",
+    "sncf_tgv_regularite",
+    "tx_hhsc_child_care_operations",
+    "uci:26",
+    "uci:352",
+    "uci:76"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.035283888785716734,
+       0.0506909868731112
+      ],
+      "curator_block_ci95": [
+       -0.03923903992114192,
+       0.04611958984461005
+      ],
+      "curators": 14,
+      "holm_p": 1.0,
+      "loco_range": [
+       -0.005052068296146366,
+       0.015310130637481142
+      ],
+      "mean": 0.0064973324916216095,
+      "median": -0.006927854753941713,
+      "n": 22,
+      "outliers": [],
+      "permutation_p": 0.7788,
+      "sd": 0.10570766991350031,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.040370822721615685,
+       0.0533654877048589
+      ],
+      "t_p": 0.7759458203069189
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.0657142857142857,
+      "cftc_cot_disaggregated": -0.17857142857142858,
+      "coatings_multinational": -0.10862409479921001,
+      "dft_stats19": -4.956352788505163e-19,
+      "dgal_alimconfiance": 0.09279038718291054,
+      "fta_national_transit_database": -0.14092664092664092,
+      "hm_land_registry": 0.1505291005291005,
+      "inpi_bce_ratios": -0.01890756302521008,
+      "italian_road_fines": 0.009555661729574758,
+      "kanto_landslides": 0.026785714285714284,
+      "nhif_hospital_cases": -0.05714285714285716,
+      "ntnu_ev_charging": 0.1868131868131868,
+      "nyc_tlc": -0.09340659340659341,
+      "paleobiology_database": -0.013855709507883425,
+      "paris_urban_trees": 0.2490347490347491,
+      "port_noumea_stopovers": -0.05357142857142857,
+      "sffd_fire_incidents": -0.09398496240601505,
+      "sncf_tgv_regularite": -0.03928571428571428,
+      "tx_hhsc_child_care_operations": 0.03571428571428571,
+      "uci:26": -0.024285714285714282,
+      "uci:352": 0.06999522216913522,
+      "uci:76": 0.07857142857142856
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.04384629941888596,
+       0.06618025858995785
+      ],
+      "curator_block_ci95": [
+       -0.038343093559020304,
+       0.07021206081320806
+      ],
+      "curators": 14,
+      "holm_p": 1.0,
+      "loco_range": [
+       0.003946996428910608,
+       0.025182824093309703
+      ],
+      "mean": 0.012696158928895196,
+      "median": 0.03424402230934895,
+      "n": 22,
+      "outliers": [],
+      "permutation_p": 0.6528,
+      "sd": 0.1340862187617235,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.04675433996132722,
+       0.07214665781911761
+      ],
+      "t_p": 0.6614992009128752
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.24952380952380954,
+      "cftc_cot_disaggregated": 0.19642857142857142,
+      "coatings_multinational": 0.09150757077024359,
+      "dft_stats19": 0.027279253409906674,
+      "dgal_alimconfiance": -0.05006675567423232,
+      "fta_national_transit_database": 0.16795366795366792,
+      "hm_land_registry": -0.08015873015873014,
+      "inpi_bce_ratios": 0.05672268907563026,
+      "italian_road_fines": 0.0926899187768753,
+      "kanto_landslides": -0.07366071428571429,
+      "nhif_hospital_cases": -0.058241758241758236,
+      "ntnu_ev_charging": 0.04120879120879122,
+      "nyc_tlc": 0.13067367415193504,
+      "paleobiology_database": 0.10941232680363114,
+      "paris_urban_trees": -0.2335907335907336,
+      "port_noumea_stopovers": -0.03214285714285716,
+      "sffd_fire_incidents": 0.12280701754385966,
+      "sncf_tgv_regularite": 0.1571428571428571,
+      "tx_hhsc_child_care_operations": 0.00974025974025974,
+      "uci:26": 0.17714285714285713,
+      "uci:352": -0.2025800286669852,
+      "uci:76": -0.12142857142857144
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.09986311089371708,
+    "ml_only": 0.1726611456143101,
+    "neither": 0.5610134243149364,
+    "rule_only": 0.16646231917703647
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 436.3,
+     "median_seconds": 15.148
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 436.3,
+     "median_seconds": 13.207
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 395.0542857142857,
+     "median_seconds": 2.8572142857142855
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 318.115,
+     "median_seconds": 1.825
+    },
+    "single_median_seconds": {
+     "copod": 1.0385,
+     "ecod": 1.0465,
+     "hbos": 1.9994999999999998,
+     "iforest": 1.4145,
+     "iqr": 0.9105,
+     "knn": 3.5919999999999996,
+     "lof": 3.8255,
+     "pca": 0.9770000000000001,
+     "zscore": 0.9145
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.018765326520580664,
+       0.09454981038369849
+      ],
+      "curator_block_ci95": [
+       -0.0311231553168429,
+       0.07827986509874166
+      ],
+      "curators": 14,
+      "loco_range": [
+       0.020214959685966837,
+       0.053117955101731076
+      ],
+      "mean": 0.03744592683953117,
+      "median": 0.024618039693416575,
+      "n": 22,
+      "outliers": [],
+      "permutation_p": 0.2191,
+      "sd": 0.1388289057952804,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.024107361679849115,
+       0.09899921535891146
+      ],
+      "t_p": 0.2196826322840087
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.0014814814814815003,
+      "cftc_cot_disaggregated": -0.2916666666666667,
+      "coatings_multinational": -0.06349206349206352,
+      "dft_stats19": 0.02903405918481295,
+      "dgal_alimconfiance": 0.07372793354101764,
+      "fta_national_transit_database": -0.1141141141141141,
+      "hm_land_registry": 0.03868312757201642,
+      "inpi_bce_ratios": -0.02941176470588236,
+      "italian_road_fines": 0.17614269788182835,
+      "kanto_landslides": 0.0,
+      "nhif_hospital_cases": 0.08547008547008544,
+      "ntnu_ev_charging": 0.2863247863247863,
+      "nyc_tlc": 0.07989594946116685,
+      "paleobiology_database": 0.17502787068004458,
+      "paris_urban_trees": 0.1861861861861862,
+      "port_noumea_stopovers": -0.06666666666666668,
+      "sffd_fire_incidents": -0.10721247563352826,
+      "sncf_tgv_regularite": -0.02777777777777779,
+      "tx_hhsc_child_care_operations": 0.020202020202020204,
+      "uci:26": 0.29333333333333333,
+      "uci:352": -0.07395020438498699,
+      "uci:76": 0.15555555555555545
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.05789059530525554,
+       0.05472081434314944
+      ],
+      "curator_block_ci95": [
+       -0.07687039840242811,
+       0.04501510086339538
+      ],
+      "curators": 14,
+      "loco_range": [
+       -0.02106792011231899,
+       0.01547157238171252
+      ],
+      "mean": -0.001140771817456229,
+      "median": -0.01469964411857952,
+      "n": 22,
+      "outliers": [
+       "cftc_cot_disaggregated",
+       "ntnu_ev_charging"
+      ],
+      "permutation_p": 0.97115,
+      "sd": 0.13663566833183619,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.061721633322407904,
+       0.05944008968749545
+      ],
+      "t_p": 0.9691324894722038
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.10476190476190479,
+      "cftc_cot_disaggregated": -0.35,
+      "coatings_multinational": -0.03423304805793287,
+      "dft_stats19": 0.027997128499641075,
+      "dgal_alimconfiance": -0.016021361815754365,
+      "fta_national_transit_database": -0.1467181467181467,
+      "hm_land_registry": -0.028571428571428553,
+      "inpi_bce_ratios": -0.046218487394957986,
+      "italian_road_fines": 0.1409460105112279,
+      "kanto_landslides": -0.13392857142857145,
+      "nhif_hospital_cases": 0.05494505494505497,
+      "ntnu_ev_charging": 0.26098901098901095,
+      "nyc_tlc": 0.0635451505016722,
+      "paleobiology_database": 0.11084567606306736,
+      "paris_urban_trees": 0.023166023166023175,
+      "port_noumea_stopovers": -0.021428571428571436,
+      "sffd_fire_incidents": -0.15538847117794488,
+      "sncf_tgv_regularite": -0.07142857142857145,
+      "tx_hhsc_child_care_operations": 0.025974025974025976,
+      "uci:26": 0.1885714285714285,
+      "uci:352": -0.013377926421404677,
+      "uci:76": 0.19999999999999996
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.008754991264530356,
+       0.15324038111542648
+      ],
+      "curator_block_ci95": [
+       0.008096533309181022,
+       0.13955401538423873
+      ],
+      "curators": 14,
+      "loco_range": [
+       0.04851001779874128,
+       0.0979625292375859
+      ],
+      "mean": 0.0697195821092504,
+      "median": 0.005845896147403678,
+      "n": 22,
+      "outliers": [
+       "hm_land_registry",
+       "kanto_landslides",
+       "nhif_hospital_cases",
+       "ntnu_ev_charging",
+       "uci:26"
+      ],
+      "permutation_p": 0.1126,
+      "sd": 0.19875893761371016,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.01840519394266979,
+       0.1578443581611706
+      ],
+      "t_p": 0.11479895740598216
+     },
+     "by_cluster": {
+      "ademe_dpe": 0.006666666666666654,
+      "cftc_cot_disaggregated": -0.025,
+      "coatings_multinational": 0.0,
+      "dft_stats19": 0.005025125628140703,
+      "dgal_alimconfiance": 0.308411214953271,
+      "fta_national_transit_database": 0.009009009009009007,
+      "hm_land_registry": 0.43703703703703706,
+      "inpi_bce_ratios": 0.0,
+      "italian_road_fines": 0.27759197324414714,
+      "kanto_landslides": -0.234375,
+      "nhif_hospital_cases": -0.25384615384615383,
+      "ntnu_ev_charging": 0.4230769230769231,
+      "nyc_tlc": -0.0033444816053511705,
+      "paleobiology_database": 0.08361204013377926,
+      "paris_urban_trees": 0.054054054054053946,
+      "port_noumea_stopovers": -0.15000000000000002,
+      "sffd_fire_incidents": 0.008771929824561403,
+      "sncf_tgv_regularite": -0.025,
+      "tx_hhsc_child_care_operations": 0.0,
+      "uci:26": 0.47,
+      "uci:352": 0.1421404682274247,
+      "uci:76": 0.0
+     }
+    }
+   },
+   "participations": 22,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.1838908518477063,
+       -0.11113932514692762
+      ],
+      "curator_block_ci95": [
+       -0.1789032913517176,
+       -0.10894707763295781
+      ],
+      "curators": 14,
+      "loco_range": [
+       -0.15422068801114186,
+       -0.1388733369495051
+      ],
+      "mean": -0.14706307704487387,
+      "median": -0.15309961777353084,
+      "n": 22,
+      "outliers": [],
+      "permutation_p": 0.0,
+      "sd": 0.08955120505724806,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.18676785704418702,
+       -0.10735829704556073
+      ],
+      "t_p": 1.5030895965924064e-07
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.3190476190476191,
+      "cftc_cot_disaggregated": -0.2071428571428571,
+      "coatings_multinational": -0.16688610928242267,
+      "dft_stats19": -0.002512562814070352,
+      "dgal_alimconfiance": -0.2109479305740988,
+      "fta_national_transit_database": -0.14414414414414417,
+      "hm_land_registry": -0.18624338624338627,
+      "inpi_bce_ratios": -0.01890756302521008,
+      "italian_road_fines": -0.14548494983277593,
+      "kanto_landslides": -0.25,
+      "nhif_hospital_cases": -0.25384615384615383,
+      "ntnu_ev_charging": -0.09752747252747251,
+      "nyc_tlc": -0.09388437649307214,
+      "paleobiology_database": -0.06258958432871477,
+      "paris_urban_trees": -0.27220077220077227,
+      "port_noumea_stopovers": -0.16071428571428575,
+      "sffd_fire_incidents": -0.09774436090225566,
+      "sncf_tgv_regularite": -0.04285714285714286,
+      "tx_hhsc_child_care_operations": 0.0032467532467532457,
+      "uci:26": -0.16999999999999998,
+      "uci:352": -0.2145246058289537,
+      "uci:76": -0.12142857142857144
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.11859357374549803,
+       -0.051114884897101004
+      ],
+      "curator_block_ci95": [
+       -0.11184558438189028,
+       -0.059803825340750225
+      ],
+      "curators": 14,
+      "loco_range": [
+       -0.0934945040360125,
+       -0.08015238174491672
+      ],
+      "mean": -0.08592467608118674,
+      "median": -0.09245102723363595,
+      "n": 22,
+      "outliers": [
+       "ntnu_ev_charging"
+      ],
+      "permutation_p": 0.00035,
+      "sd": 0.08398349534168494,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.12316087188651667,
+       -0.04868848027585682
+      ],
+      "t_p": 9.651184873561896e-05
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.1895238095238095,
+      "cftc_cot_disaggregated": -0.2071428571428571,
+      "coatings_multinational": -0.14746543778801843,
+      "dft_stats19": 0.025843503230437905,
+      "dgal_alimconfiance": -0.11949265687583445,
+      "fta_national_transit_database": -0.12676962676962678,
+      "hm_land_registry": -0.046296296296296315,
+      "inpi_bce_ratios": -0.010504201680672268,
+      "italian_road_fines": -0.07118967988533206,
+      "kanto_landslides": -0.16517857142857142,
+      "nhif_hospital_cases": -0.21318681318681318,
+      "ntnu_ev_charging": 0.13461538461538464,
+      "nyc_tlc": -0.09245102723363594,
+      "paleobiology_database": -0.05351170568561873,
+      "paris_urban_trees": -0.11389961389961388,
+      "port_noumea_stopovers": -0.1535714285714286,
+      "sffd_fire_incidents": -0.09147869674185463,
+      "sncf_tgv_regularite": -0.01785714285714285,
+      "tx_hhsc_child_care_operations": 0.00974025974025974,
+      "uci:26": -0.027142857142857142,
+      "uci:352": -0.09245102723363596,
+      "uci:76": -0.12142857142857144
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.009746955310421999,
+       0.028764642274899554
+      ],
+      "curator_block_ci95": [
+       -0.003738957188899428,
+       0.02127542697319648
+      ],
+      "curators": 14,
+      "loco_range": [
+       0.007247611152243495,
+       0.014430150834783178
+      ],
+      "mean": 0.009596745710258401,
+      "median": 0.014025327136937823,
+      "n": 22,
+      "outliers": [
+       "ntnu_ev_charging"
+      ],
+      "permutation_p": 0.3589,
+      "sd": 0.04776024327231166,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.011578959860968047,
+       0.03077245128148485
+      ],
+      "t_p": 0.35666763546308694
+     },
+     "by_cluster": {
+      "ademe_dpe": -0.0919047619047619,
+      "cftc_cot_disaggregated": 0.008928571428571433,
+      "coatings_multinational": -0.008558262014483215,
+      "dft_stats19": 0.013639626704953339,
+      "dgal_alimconfiance": 0.021361815754339115,
+      "fta_national_transit_database": 0.01351351351351351,
+      "hm_land_registry": 0.03518518518518519,
+      "inpi_bce_ratios": 0.018907563025210083,
+      "italian_road_fines": 0.05112279025322502,
+      "kanto_landslides": -0.0234375,
+      "nhif_hospital_cases": -0.05769230769230771,
+      "ntnu_ev_charging": 0.11401098901098898,
+      "nyc_tlc": 0.018633540372670804,
+      "paleobiology_database": 0.047778308647873864,
+      "paris_urban_trees": 0.007722007722007722,
+      "port_noumea_stopovers": -0.042857142857142864,
+      "sffd_fire_incidents": 0.014411027568922305,
+      "sncf_tgv_regularite": 0.05892857142857144,
+      "tx_hhsc_child_care_operations": 0.022727272727272724,
+      "uci:26": 0.07642857142857143,
+      "uci:352": -0.066292403248925,
+      "uci:76": -0.021428571428571432
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "ademe_dpe": {
+     "k": 75,
+     "max_recall": 1.0,
+     "units": 7547
+    },
+    "cftc_cot_disaggregated": {
+     "k": 40,
+     "max_recall": 1.0,
+     "units": 4089
+    },
+    "coatings_multinational": {
+     "k": 217,
+     "max_recall": 1.0,
+     "units": 21790
+    },
+    "dft_stats19": {
+     "k": 199,
+     "max_recall": 1.0,
+     "units": 19978
+    },
+    "dgal_alimconfiance": {
+     "k": 107,
+     "max_recall": 1.0,
+     "units": 10707
+    },
+    "fta_national_transit_database": {
+     "k": 111,
+     "max_recall": 1.0,
+     "units": 11170
+    },
+    "hm_land_registry": {
+     "k": 270,
+     "max_recall": 1.0,
+     "units": 27063
+    },
+    "inpi_bce_ratios": {
+     "k": 34,
+     "max_recall": 1.0,
+     "units": 3445
+    },
+    "italian_road_fines": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "kanto_landslides": {
+     "k": 32,
+     "max_recall": 1.0,
+     "units": 3260
+    },
+    "nhif_hospital_cases": {
+     "k": 65,
+     "max_recall": 1.0,
+     "units": 6560
+    },
+    "ntnu_ev_charging": {
+     "k": 52,
+     "max_recall": 1.0,
+     "units": 5285
+    },
+    "nyc_tlc": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paleobiology_database": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "paris_urban_trees": {
+     "k": 37,
+     "max_recall": 1.0,
+     "units": 3746
+    },
+    "port_noumea_stopovers": {
+     "k": 10,
+     "max_recall": 0.5,
+     "units": 1077
+    },
+    "sffd_fire_incidents": {
+     "k": 57,
+     "max_recall": 1.0,
+     "units": 5715
+    },
+    "sncf_tgv_regularite": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1891
+    },
+    "tx_hhsc_child_care_operations": {
+     "k": 22,
+     "max_recall": 1.0,
+     "units": 2217
+    },
+    "uci:26": {
+     "k": 50,
+     "max_recall": 1.0,
+     "units": 5047
+    },
+    "uci:352": {
+     "k": 299,
+     "max_recall": 1.0,
+     "units": 29999
+    },
+    "uci:76": {
+     "k": 18,
+     "max_recall": 0.9,
+     "units": 1899
+    }
+   }
+  },
+  "P-TS|level_shift|12.0|series_scaled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.7996816793936925,
+    "union_recall": 0.8286433064827999
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": 0.0717950661036228,
+     "fusion_minus_rule": 0.06204799435206181
+    },
+    "half": {
+     "fusion_minus_ml": 0.040939442361437595,
+     "fusion_minus_rule": -0.03299113643407489
+    },
+    "k": {
+     "fusion_minus_ml": 0.06886172195930113,
+     "fusion_minus_rule": -0.04045168117004123
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.6502247626643239,
+    "100": 0.6534597053968342
+   },
+   "clusters": [
+    "cnc_five_axis_milling",
+    "danish_district_heating",
+    "dwd_germany",
+    "ecb_euro_fx_reference_rates",
+    "german_water_demand",
+    "metropt_porto",
+    "ndbc_moored_buoys",
+    "noaa_coops",
+    "rki_surveillance",
+    "rte_france_grid",
+    "usgs_water",
+    "vif_aegis"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.0017853870007879683,
+       0.14399879691676887
+      ],
+      "curator_block_ci95": [
+       0.04304170402964865,
+       0.1423792385171123
+      ],
+      "curators": 6,
+      "holm_p": 1.0,
+      "loco_range": [
+       0.05158291746209473,
+       0.09137242242677178
+      ],
+      "mean": 0.06886172195930113,
+      "median": 0.06428728898966993,
+      "n": 12,
+      "outliers": [
+       "cnc_five_axis_milling",
+       "dwd_germany",
+       "german_water_demand",
+       "metropt_porto"
+      ],
+      "permutation_p": 0.10205078125,
+      "sd": 0.13426823929624263,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.01644824726078803,
+       0.15417169117939028
+      ],
+      "t_p": 0.10325935834142227
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.10695389266817841,
+      "danish_district_heating": 0.04608294930875577,
+      "dwd_germany": 0.25892857142857145,
+      "ecb_euro_fx_reference_rates": 0.006644518272425249,
+      "german_water_demand": 0.34920634920634913,
+      "metropt_porto": -0.14285714285714288,
+      "ndbc_moored_buoys": 0.1107142857142857,
+      "noaa_coops": 0.02917505030181086,
+      "rki_surveillance": 0.06825396825396826,
+      "rte_france_grid": 0.06420068027210883,
+      "usgs_water": 0.07857142857142858,
+      "vif_aegis": 0.06437389770723102
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.08679287115704863,
+       -0.00048092889650661817
+      ],
+      "curator_block_ci95": [
+       -0.09079557633731515,
+       -0.02108491798759652
+      ],
+      "curators": 6,
+      "holm_p": 1.0,
+      "loco_range": [
+       -0.050741097563602365,
+       -0.027841227943075284
+      ],
+      "mean": -0.04045168117004123,
+      "median": -0.02431972789115648,
+      "n": 12,
+      "outliers": [
+       "dwd_germany",
+       "german_water_demand"
+      ],
+      "permutation_p": 0.111328125,
+      "sd": 0.08057214759768404,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.09164478139673987,
+       0.010741419056657424
+      ],
+      "t_p": 0.10987319836388937
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.06034265558075082,
+      "danish_district_heating": -0.05069124423963133,
+      "dwd_germany": -0.17916666666666664,
+      "ecb_euro_fx_reference_rates": -0.019933554817275746,
+      "german_water_demand": -0.21164021164021163,
+      "metropt_porto": 0.009374999999999991,
+      "ndbc_moored_buoys": -0.021428571428571436,
+      "noaa_coops": -0.05432595573440645,
+      "rki_surveillance": 0.04603174603174603,
+      "rte_france_grid": -0.027210884353741523,
+      "usgs_water": -0.0023809523809523803,
+      "vif_aegis": -0.034391534391534424
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.5023407042331034,
+    "ml_only": 0.08474981096159556,
+    "neither": 0.21884627071436316,
+    "rule_only": 0.19406321409093794
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 394.195,
+     "median_seconds": 12.9205
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 394.195,
+     "median_seconds": 10.701
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 329.6257142857143,
+     "median_seconds": 2.6384642857142855
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 292.29499999999996,
+     "median_seconds": 2.2195
+    },
+    "single_median_seconds": {
+     "copod": 1.1829999999999998,
+     "ecod": 1.1920000000000002,
+     "hbos": 2.255,
+     "iforest": 1.599,
+     "iqr": 1.112,
+     "knn": 1.6215000000000002,
+     "lof": 1.7065000000000001,
+     "pca": 1.174,
+     "zscore": 1.1155
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.06811013823938916,
+       0.15204659528873063
+      ],
+      "curator_block_ci95": [
+       0.06515405477173503,
+       0.1644677402629958
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.09158822849463576,
+       0.11538237147482522
+      ],
+      "mean": 0.10748982673736669,
+      "median": 0.07960971724412591,
+      "n": 12,
+      "outliers": [
+       "dwd_germany"
+      ],
+      "permutation_p": 0.00048828125,
+      "sd": 0.0784414028113138,
+      "seed": 207645263,
+      "t_ci95": [
+       0.057650537159365495,
+       0.1573291163153679
+      ],
+      "t_p": 0.0006026683957830825
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.06741132667058591,
+      "danish_district_heating": 0.07526881720430112,
+      "dwd_germany": 0.2824074074074072,
+      "ecb_euro_fx_reference_rates": 0.020671834625323,
+      "german_water_demand": 0.21399176954732502,
+      "metropt_porto": 0.036805555555555536,
+      "ndbc_moored_buoys": 0.10277777777777775,
+      "noaa_coops": 0.0438184663536777,
+      "rki_surveillance": 0.0839506172839507,
+      "rte_france_grid": 0.13657407407407407,
+      "usgs_water": 0.06296296296296289,
+      "vif_aegis": 0.1632373113854595
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.06414218662045347,
+       0.16221956539596893
+      ],
+      "curator_block_ci95": [
+       0.06772596635553448,
+       0.192687074829932
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.09324123033980326,
+       0.12548331238817176
+      ],
+      "mean": 0.11086795320831172,
+      "median": 0.08765432098765427,
+      "n": 12,
+      "outliers": [
+       "dwd_germany"
+      ],
+      "permutation_p": 0.0009765625,
+      "sd": 0.09080629280606342,
+      "seed": 207645263,
+      "t_ci95": [
+       0.0531723873404687,
+       0.16856351907615474
+      ],
+      "t_p": 0.001413798393947833
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.024943310657596363,
+      "danish_district_heating": 0.09677419354838712,
+      "dwd_germany": 0.3047619047619048,
+      "ecb_euro_fx_reference_rates": -0.019933554817275746,
+      "german_water_demand": 0.22751322751322756,
+      "metropt_porto": 0.0529761904761904,
+      "ndbc_moored_buoys": 0.13214285714285712,
+      "noaa_coops": 0.06237424547283699,
+      "rki_surveillance": 0.0888888888888888,
+      "rte_france_grid": 0.1926020408163266,
+      "usgs_water": 0.08095238095238089,
+      "vif_aegis": 0.08641975308641975
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.020430420744632433,
+       0.006174762858270988
+      ],
+      "curator_block_ci95": [
+       -0.015036648462201827,
+       -0.0010060362173038215
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.00868661816578486,
+       -0.005560939994625455
+      ],
+      "mean": -0.00782570293158128,
+      "median": 0.0,
+      "n": 12,
+      "outliers": [
+       "vif_aegis"
+      ],
+      "permutation_p": 0.3125,
+      "sd": 0.024479568048935068,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.023379278428822266,
+       0.0077278725656597085
+      ],
+      "t_p": 0.29174287518020176
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.024691358024691357,
+      "danish_district_heating": 0.0,
+      "dwd_germany": 0.0,
+      "ecb_euro_fx_reference_rates": 0.0,
+      "german_water_demand": 0.0,
+      "metropt_porto": -0.034375000000000044,
+      "ndbc_moored_buoys": 0.0,
+      "noaa_coops": -0.007042253521126751,
+      "rki_surveillance": -0.04444444444444451,
+      "rte_france_grid": -0.032738095238095344,
+      "usgs_water": 0.0,
+      "vif_aegis": 0.04938271604938266
+     }
+    }
+   },
+   "participations": 12,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.17607956822493961,
+       -0.06261534789542181
+      ],
+      "curator_block_ci95": [
+       -0.1567595906113571,
+       -0.04057281117491215
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.13486498053557228,
+       -0.07516941349091225
+      ],
+      "mean": -0.11886803374610903,
+      "median": -0.11405336782600366,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.00048828125,
+      "sd": 0.10326360977772353,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.1844786012032144,
+       -0.05325746628900366
+      ],
+      "t_p": 0.0021310175389908674
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.23179642227261274,
+      "danish_district_heating": -0.05069124423963133,
+      "dwd_germany": -0.17916666666666664,
+      "ecb_euro_fx_reference_rates": -0.019933554817275746,
+      "german_water_demand": -0.21693121693121695,
+      "metropt_porto": -0.29017857142857145,
+      "ndbc_moored_buoys": -0.021428571428571436,
+      "noaa_coops": -0.056338028169014086,
+      "rki_surveillance": -0.0023809523809523725,
+      "rte_france_grid": -0.17176870748299322,
+      "usgs_water": -0.0023809523809523803,
+      "vif_aegis": -0.18342151675485013
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.10456843796464856,
+       -0.027748225775898343
+      ],
+      "curator_block_ci95": [
+       -0.09205213260632808,
+       -0.02406154096294942
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.07474101790281282,
+       -0.050654751382665376
+      ],
+      "mean": -0.06685419425428157,
+      "median": -0.07114614065458919,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.0107421875,
+      "sd": 0.06982973588553344,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.1112218917102541,
+       -0.022486496798309052
+      ],
+      "t_p": 0.006873928499852888
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.09851347946586042,
+      "danish_district_heating": -0.04377880184331796,
+      "dwd_germany": -0.11904761904761903,
+      "ecb_euro_fx_reference_rates": -0.013289036544850499,
+      "german_water_demand": -0.10052910052910055,
+      "metropt_porto": -0.15267857142857147,
+      "ndbc_moored_buoys": -0.020634920634920645,
+      "noaa_coops": -0.03420523138832998,
+      "rki_surveillance": 0.06031746031746032,
+      "rte_france_grid": -0.12627551020408165,
+      "usgs_water": 0.009523809523809521,
+      "vif_aegis": -0.1631393298059965
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.007392745693751304,
+       0.03446786838953605
+      ],
+      "curator_block_ci95": [
+       0.007552081229101204,
+       0.029502097619731982
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.01187084475950973,
+       0.020315662431584697
+      ],
+      "mean": 0.01420502039462995,
+      "median": 0.016743039808515988,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.22607421875,
+      "sd": 0.03859070498276902,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.010314343764140957,
+       0.03872438455340086
+      ],
+      "t_p": 0.22854140794180985
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.023305618543713786,
+      "danish_district_heating": -0.002304147465437794,
+      "dwd_germany": 0.039880952380952364,
+      "ecb_euro_fx_reference_rates": -0.006644518272425249,
+      "german_water_demand": 0.06878306878306878,
+      "metropt_porto": -0.06674107142857146,
+      "ndbc_moored_buoys": 0.044642857142857116,
+      "noaa_coops": -0.012575452716297786,
+      "rki_surveillance": 0.05714285714285715,
+      "rte_france_grid": 0.018494897959183663,
+      "usgs_water": 0.03809523809523808,
+      "vif_aegis": 0.014991181657848315
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "cnc_five_axis_milling": {
+     "k": 567,
+     "max_recall": 1.0,
+     "units": 56700
+    },
+    "danish_district_heating": {
+     "k": 31,
+     "max_recall": 1.0,
+     "units": 3154
+    },
+    "dwd_germany": {
+     "k": 120,
+     "max_recall": 1.0,
+     "units": 12000
+    },
+    "ecb_euro_fx_reference_rates": {
+     "k": 43,
+     "max_recall": 1.0,
+     "units": 4387
+    },
+    "german_water_demand": {
+     "k": 27,
+     "max_recall": 1.0,
+     "units": 2756
+    },
+    "metropt_porto": {
+     "k": 480,
+     "max_recall": 1.0,
+     "units": 48000
+    },
+    "ndbc_moored_buoys": {
+     "k": 360,
+     "max_recall": 1.0,
+     "units": 36000
+    },
+    "noaa_coops": {
+     "k": 71,
+     "max_recall": 1.0,
+     "units": 7101
+    },
+    "rki_surveillance": {
+     "k": 90,
+     "max_recall": 1.0,
+     "units": 9000
+    },
+    "rte_france_grid": {
+     "k": 336,
+     "max_recall": 1.0,
+     "units": 33632
+    },
+    "usgs_water": {
+     "k": 30,
+     "max_recall": 1.0,
+     "units": 3000
+    },
+    "vif_aegis": {
+     "k": 81,
+     "max_recall": 1.0,
+     "units": 8124
+    }
+   }
+  },
+  "P-TS|level_shift|2.0|series_scaled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.3628020233508665,
+    "union_recall": 0.42313885049391287
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": 0.05213601390088215,
+     "fusion_minus_rule": 0.02113889523969403
+    },
+    "half": {
+     "fusion_minus_ml": 0.05450006417222686,
+     "fusion_minus_rule": -0.006102770702000631
+    },
+    "k": {
+     "fusion_minus_ml": 0.07150004306039888,
+     "fusion_minus_rule": -0.010718385540465607
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.2661366586171397,
+    "100": 0.2778178903881898
+   },
+   "clusters": [
+    "cnc_five_axis_milling",
+    "danish_district_heating",
+    "dwd_germany",
+    "ecb_euro_fx_reference_rates",
+    "german_water_demand",
+    "metropt_porto",
+    "ndbc_moored_buoys",
+    "noaa_coops",
+    "rki_surveillance",
+    "rte_france_grid",
+    "usgs_water",
+    "vif_aegis"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.00457935945035957,
+       0.1525774088888883
+      ],
+      "curator_block_ci95": [
+       0.017429896465754754,
+       0.20693422717924378
+      ],
+      "curators": 6,
+      "holm_p": 1.0,
+      "loco_range": [
+       0.041852860827794464,
+       0.12158136929117463
+      ],
+      "mean": 0.07150004306039888,
+      "median": 0.0211947828226898,
+      "n": 12,
+      "outliers": [
+       "usgs_water"
+      ],
+      "permutation_p": 0.1025390625,
+      "sd": 0.13599800233847714,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.014908965162990923,
+       0.15790905128378868
+      ],
+      "t_p": 0.09585405326699895
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.052154195011337875,
+      "danish_district_heating": 0.21889400921658986,
+      "dwd_germany": 0.042261904761904764,
+      "ecb_euro_fx_reference_rates": 0.013289036544850499,
+      "german_water_demand": 0.0291005291005291,
+      "metropt_porto": -0.013095238095238096,
+      "ndbc_moored_buoys": 0.06984126984126984,
+      "noaa_coops": 0.2132796780684105,
+      "rki_surveillance": -0.05158730158730158,
+      "rte_france_grid": -0.006802721088435375,
+      "usgs_water": 0.3976190476190476,
+      "vif_aegis": -0.0026455026455026454
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.05381049423472257,
+       0.020390491408332122
+      ],
+      "curator_block_ci95": [
+       -0.07920041783864254,
+       0.02033979426383968
+      ],
+      "curators": 6,
+      "holm_p": 1.0,
+      "loco_range": [
+       -0.04724986438874417,
+       0.010408952330202729
+      ],
+      "mean": -0.010718385540465607,
+      "median": 0.0038690476190476235,
+      "n": 12,
+      "outliers": [
+       "noaa_coops",
+       "rki_surveillance"
+      ],
+      "permutation_p": 0.77294921875,
+      "sd": 0.07041204158352947,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.05545606238570471,
+       0.0340192913047735
+      ],
+      "t_p": 0.6084434383241561
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.0416981607457798,
+      "danish_district_heating": 0.016129032258064474,
+      "dwd_germany": -0.004166666666666659,
+      "ecb_euro_fx_reference_rates": -0.013289036544850499,
+      "german_water_demand": -0.013227513227513227,
+      "metropt_porto": 0.01592261904761905,
+      "ndbc_moored_buoys": -0.020436507936507937,
+      "noaa_coops": -0.21227364185110661,
+      "rki_surveillance": 0.07142857142857142,
+      "rte_france_grid": 0.011904761904761906,
+      "usgs_water": -0.04523809523809524,
+      "vif_aegis": 0.02292768959435626
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.15725086678814956,
+    "ml_only": 0.0501174375480472,
+    "neither": 0.6602958295148916,
+    "rule_only": 0.1323358661489117
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 394.275,
+     "median_seconds": 12.597
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 394.275,
+     "median_seconds": 10.356000000000002
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 327.59928571428577,
+     "median_seconds": 2.5999285714285714
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 290.54499999999996,
+     "median_seconds": 2.241
+    },
+    "single_median_seconds": {
+     "copod": 1.1715,
+     "ecod": 1.1985000000000001,
+     "hbos": 2.1615,
+     "iforest": 1.5945,
+     "iqr": 1.13,
+     "knn": 1.499,
+     "lof": 1.63,
+     "pca": 1.1395,
+     "zscore": 1.111
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.025325073260493453,
+       0.16951268745816467
+      ],
+      "curator_block_ci95": [
+       0.04403483418455033,
+       0.17705824380679716
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.06609380031624236,
+       0.10193832147830036
+      ],
+      "mean": 0.08928968732692588,
+      "median": 0.03375771604938273,
+      "n": 12,
+      "outliers": [
+       "danish_district_heating",
+       "usgs_water"
+      ],
+      "permutation_p": 0.00146484375,
+      "sd": 0.13328221724598752,
+      "seed": 207645263,
+      "t_ci95": [
+       0.004606206628608431,
+       0.17397316802524332
+      ],
+      "t_p": 0.04052753674715144
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.0019596315892612126,
+      "danish_district_heating": 0.38351254480286734,
+      "dwd_germany": 0.061111111111111116,
+      "ecb_euro_fx_reference_rates": 0.020671834625323,
+      "german_water_demand": -0.004115226337448562,
+      "metropt_porto": 0.02430555555555556,
+      "ndbc_moored_buoys": 0.0493827160493827,
+      "noaa_coops": 0.12676056338028163,
+      "rki_surveillance": 0.0432098765432099,
+      "rte_france_grid": 0.009259259259259252,
+      "usgs_water": 0.34444444444444444,
+      "vif_aegis": 0.010973936899862827
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.024151767964695186,
+       0.1988042344490175
+      ],
+      "curator_block_ci95": [
+       0.02772951981784711,
+       0.19551685110663983
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.07239238203265679,
+       0.11143396060911905
+      ],
+      "mean": 0.10048666765691949,
+      "median": 0.037830687830687826,
+      "n": 12,
+      "outliers": [
+       "danish_district_heating",
+       "usgs_water"
+      ],
+      "permutation_p": 0.0078125,
+      "sd": 0.16109802183806618,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.001870132107917158,
+       0.20284346742175613
+      ],
+      "t_p": 0.05363220167053599
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.01889644746787604,
+      "danish_district_heating": 0.4608294930875576,
+      "dwd_germany": 0.07976190476190476,
+      "ecb_euro_fx_reference_rates": -0.019933554817275746,
+      "german_water_demand": 0.042328042328042326,
+      "metropt_porto": 0.022023809523809522,
+      "ndbc_moored_buoys": 0.033333333333333326,
+      "noaa_coops": 0.09456740442655931,
+      "rki_surveillance": 0.08253968253968258,
+      "rte_france_grid": 0.00212585034013605,
+      "usgs_water": 0.4095238095238095,
+      "vif_aegis": 0.01763668430335097
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.005547200946786543,
+       0.007035904340652962
+      ],
+      "curator_block_ci95": [
+       -0.00122347830261138,
+       0.008365936358894103
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.0003817155949709235,
+       0.005108894105372977
+      ],
+      "mean": 0.0017387948509455685,
+      "median": 0.003298611111111101,
+      "n": 12,
+      "outliers": [
+       "danish_district_heating"
+      ],
+      "permutation_p": 0.6875,
+      "sd": 0.011847688278886699,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.005788867146401556,
+       0.009266456848292692
+      ],
+      "t_p": 0.6212138774270205
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.009700176366843033,
+      "danish_district_heating": -0.032258064516129115,
+      "dwd_germany": 0.016666666666666663,
+      "ecb_euro_fx_reference_rates": 0.0,
+      "german_water_demand": 0.0,
+      "metropt_porto": 0.0010416666666666664,
+      "ndbc_moored_buoys": 0.0069444444444444475,
+      "noaa_coops": 0.007042253521126751,
+      "rki_surveillance": 0.005555555555555536,
+      "rte_france_grid": 0.0,
+      "usgs_water": 0.0,
+      "vif_aegis": 0.006172839506172839
+     }
+    }
+   },
+   "participations": 12,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.08234179829300566,
+       -0.0220267679683487
+      ],
+      "curator_block_ci95": [
+       -0.08482149510821542,
+       -0.02154590518377894
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.056374453191401386,
+       -0.032990333160576625
+      ],
+      "mean": -0.0469682931342237,
+      "median": -0.028968253968253962,
+      "n": 12,
+      "outliers": [
+       "noaa_coops"
+      ],
+      "permutation_p": 0.00048828125,
+      "sd": 0.05773108582549102,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.08364887508442424,
+       -0.010287711184023163
+      ],
+      "t_p": 0.016718736178798318
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.05353993449231546,
+      "danish_district_heating": -0.04838709677419358,
+      "dwd_germany": -0.03749999999999999,
+      "ecb_euro_fx_reference_rates": -0.013289036544850499,
+      "german_water_demand": -0.013227513227513227,
+      "metropt_porto": -0.013392857142857142,
+      "ndbc_moored_buoys": -0.020436507936507937,
+      "noaa_coops": -0.21327967806841044,
+      "rki_surveillance": -0.08888888888888889,
+      "rte_france_grid": -0.008503401360544218,
+      "usgs_water": -0.04523809523809524,
+      "vif_aegis": -0.007936507936507936
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.04469502360337704,
+       0.014043519049769445
+      ],
+      "curator_block_ci95": [
+       -0.05814016040688577,
+       0.012671140594932368
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.03457613683825607,
+       0.005395079696322417
+      ],
+      "mean": -0.009601415626788483,
+      "median": 0.009920634920634922,
+      "n": 12,
+      "outliers": [
+       "noaa_coops"
+      ],
+      "permutation_p": 0.802734375,
+      "sd": 0.05760886324480551,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.04620434105411413,
+       0.027001509800537164
+      ],
+      "t_p": 0.5753316429292689
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.029730410682791635,
+      "danish_district_heating": 0.02534562211981564,
+      "dwd_germany": 0.011309523809523816,
+      "ecb_euro_fx_reference_rates": -0.013289036544850499,
+      "german_water_demand": 0.0026455026455026454,
+      "metropt_porto": -0.008779761904761903,
+      "ndbc_moored_buoys": 0.010912698412698416,
+      "noaa_coops": -0.18008048289738435,
+      "rki_surveillance": 0.015079365079365087,
+      "rte_france_grid": 0.008928571428571428,
+      "usgs_water": -0.04523809523809524,
+      "vif_aegis": 0.02821869488536155
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.005140505582639722,
+       0.06449682036264077
+      ],
+      "curator_block_ci95": [
+       0.007415154190448815,
+       0.07911097537606591
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.01713631535719304,
+       0.03716575245121523
+      ],
+      "mean": 0.030390828759966636,
+      "median": 0.008928571428571426,
+      "n": 12,
+      "outliers": [
+       "danish_district_heating",
+       "usgs_water"
+      ],
+      "permutation_p": 0.0087890625,
+      "sd": 0.05644158001321516,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.005470440285477159,
+       0.06625209780541043
+      ],
+      "t_p": 0.08902563100468515
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.005228017132779039,
+      "danish_district_heating": 0.11751152073732718,
+      "dwd_germany": 0.019047619047619053,
+      "ecb_euro_fx_reference_rates": 0.0,
+      "german_water_demand": 0.007936507936507936,
+      "metropt_porto": 0.0014136904761904762,
+      "ndbc_moored_buoys": 0.02470238095238095,
+      "noaa_coops": 0.0005030181086519068,
+      "rki_surveillance": 0.009920634920634917,
+      "rte_france_grid": 0.0025510204081632642,
+      "usgs_water": 0.17619047619047618,
+      "vif_aegis": 0.010141093474426807
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "cnc_five_axis_milling": {
+     "k": 567,
+     "max_recall": 1.0,
+     "units": 56700
+    },
+    "danish_district_heating": {
+     "k": 31,
+     "max_recall": 1.0,
+     "units": 3154
+    },
+    "dwd_germany": {
+     "k": 120,
+     "max_recall": 1.0,
+     "units": 12000
+    },
+    "ecb_euro_fx_reference_rates": {
+     "k": 43,
+     "max_recall": 1.0,
+     "units": 4387
+    },
+    "german_water_demand": {
+     "k": 27,
+     "max_recall": 1.0,
+     "units": 2756
+    },
+    "metropt_porto": {
+     "k": 480,
+     "max_recall": 1.0,
+     "units": 48000
+    },
+    "ndbc_moored_buoys": {
+     "k": 360,
+     "max_recall": 1.0,
+     "units": 36000
+    },
+    "noaa_coops": {
+     "k": 71,
+     "max_recall": 1.0,
+     "units": 7101
+    },
+    "rki_surveillance": {
+     "k": 90,
+     "max_recall": 1.0,
+     "units": 9000
+    },
+    "rte_france_grid": {
+     "k": 336,
+     "max_recall": 1.0,
+     "units": 33632
+    },
+    "usgs_water": {
+     "k": 30,
+     "max_recall": 1.0,
+     "units": 3000
+    },
+    "vif_aegis": {
+     "k": 81,
+     "max_recall": 1.0,
+     "units": 8124
+    }
+   }
+  },
+  "P-TS|registered|0.0|series_scaled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.6981499517334929,
+    "union_recall": 0.7504985570706895
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": 0.045862166186387866,
+     "fusion_minus_rule": 0.06866542527504829
+    },
+    "half": {
+     "fusion_minus_ml": 0.03720530401001332,
+     "fusion_minus_rule": -0.010159471436742284
+    },
+    "k": {
+     "fusion_minus_ml": 0.06304309366128487,
+     "fusion_minus_rule": -0.0027772291078739784
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.5358899357637575,
+    "100": 0.5463827797408997
+   },
+   "clusters": [
+    "cnc_five_axis_milling",
+    "danish_district_heating",
+    "dwd_germany",
+    "ecb_euro_fx_reference_rates",
+    "german_water_demand",
+    "metropt_porto",
+    "ndbc_moored_buoys",
+    "noaa_coops",
+    "rki_surveillance",
+    "rte_france_grid",
+    "usgs_water",
+    "vif_aegis"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.008151498907693339,
+       0.1350459392234087
+      ],
+      "curator_block_ci95": [
+       0.029629144869558876,
+       0.14826586642408904
+      ],
+      "curators": 6,
+      "holm_p": 1.0,
+      "loco_range": [
+       0.047453937673782635,
+       0.09717739112786723
+      ],
+      "mean": 0.06304309366128487,
+      "median": 0.033584221377648604,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.12158203125,
+      "sd": 0.1300112209513571,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.019562095144053576,
+       0.1456482824666233
+      ],
+      "t_p": 0.1211490511214947
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.04509952128999748,
+      "danish_district_heating": 0.14746543778801843,
+      "dwd_germany": 0.23452380952380952,
+      "ecb_euro_fx_reference_rates": 0.006644518272425249,
+      "german_water_demand": 0.28042328042328046,
+      "metropt_porto": -0.16815476190476192,
+      "ndbc_moored_buoys": 0.10416666666666666,
+      "noaa_coops": 0.05835010060362174,
+      "rki_surveillance": -0.04999999999999998,
+      "rte_france_grid": 0.0031887755102040878,
+      "usgs_water": 0.1761904761904762,
+      "vif_aegis": 0.008818342151675472
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.056728194282783265,
+       0.046081360426234105
+      ],
+      "curator_block_ci95": [
+       -0.09178606217805699,
+       0.03153853332904793
+      ],
+      "curators": 6,
+      "holm_p": 1.0,
+      "loco_range": [
+       -0.042747268185215626,
+       0.015422676471063884
+      ],
+      "mean": -0.0027772291078739784,
+      "median": -0.0022817460317460293,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.9228515625,
+      "sd": 0.09640764535983906,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.0640317245964381,
+       0.058477266380690146
+      ],
+      "t_p": 0.9223058165221004
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.1040564373897707,
+      "danish_district_heating": -0.05069124423963133,
+      "dwd_germany": -0.20297619047619045,
+      "ecb_euro_fx_reference_rates": -0.019933554817275746,
+      "german_water_demand": -0.10317460317460318,
+      "metropt_porto": 0.038839285714285736,
+      "ndbc_moored_buoys": 0.00019841269841270167,
+      "noaa_coops": -0.07344064386317907,
+      "rki_surveillance": 0.13095238095238096,
+      "rte_france_grid": 0.04443027210884354,
+      "usgs_water": -0.004761904761904761,
+      "vif_aegis": 0.10317460317460315
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.3804638912547134,
+    "ml_only": 0.10293813235822934,
+    "neither": 0.34783952125966905,
+    "rule_only": 0.16875845512738818
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 389.695,
+     "median_seconds": 12.6785
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 389.695,
+     "median_seconds": 10.447
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 330.60285714285715,
+     "median_seconds": 2.6081785714285717
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 295.625,
+     "median_seconds": 2.2315
+    },
+    "single_median_seconds": {
+     "copod": 1.177,
+     "ecod": 1.1764999999999999,
+     "hbos": 2.207,
+     "iforest": 1.6295000000000002,
+     "iqr": 1.1115,
+     "knn": 1.5225,
+     "lof": 1.6560000000000001,
+     "pca": 1.1385,
+     "zscore": 1.12
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.08026594582091641,
+       0.17767367177342971
+      ],
+      "curator_block_ci95": [
+       0.07992668615771577,
+       0.1774260454703525
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.11384806795814527,
+       0.13722133551745935
+      ],
+      "mean": 0.12750887710978134,
+      "median": 0.12032750342935526,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.00048828125,
+      "sd": 0.09104196109637448,
+      "seed": 207645263,
+      "t_ci95": [
+       0.06966357475400964,
+       0.18535417946555305
+      ],
+      "t_p": 0.0005094171008500417
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.0427199686458945,
+      "danish_district_heating": 0.15412186379928317,
+      "dwd_germany": 0.2777777777777778,
+      "ecb_euro_fx_reference_rates": 0.020671834625323,
+      "german_water_demand": 0.20576131687242805,
+      "metropt_porto": 0.006712962962962921,
+      "ndbc_moored_buoys": 0.0780864197530865,
+      "noaa_coops": 0.08137715179968696,
+      "rki_surveillance": 0.28148148148148155,
+      "rte_france_grid": 0.12268518518518517,
+      "usgs_water": 0.14074074074074083,
+      "vif_aegis": 0.11796982167352535
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.0726017308958821,
+       0.1694718066427523
+      ],
+      "curator_block_ci95": [
+       0.0708543759790192,
+       0.1657701475289801
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.11144879507113425,
+       0.13447305763028053
+      ],
+      "mean": 0.1216058399263175,
+      "median": 0.11909486016628876,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.001953125,
+      "sd": 0.08914088172776131,
+      "seed": 207645263,
+      "t_ci95": [
+       0.06496842577457228,
+       0.17824325407806274
+      ],
+      "t_p": 0.0006236527197150348
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.0413202317964223,
+      "danish_district_heating": 0.1981566820276497,
+      "dwd_germany": 0.23333333333333328,
+      "ecb_euro_fx_reference_rates": -0.019933554817275746,
+      "german_water_demand": 0.14285714285714285,
+      "metropt_porto": -0.005952380952380931,
+      "ndbc_moored_buoys": 0.0761904761904762,
+      "noaa_coops": 0.11066398390342047,
+      "rki_surveillance": 0.26349206349206356,
+      "rte_france_grid": 0.11649659863945583,
+      "usgs_water": 0.18095238095238098,
+      "vif_aegis": 0.12169312169312169
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.058813889639275994,
+       0.02631076550610244
+      ],
+      "curator_block_ci95": [
+       -0.016744614512471657,
+       0.00018443997317236466
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.012693452380952385,
+       -0.003951486697965574
+      ],
+      "mean": -0.011164731444220885,
+      "median": 0.0,
+      "n": 12,
+      "outliers": [
+       "cnc_five_axis_milling",
+       "rki_surveillance",
+       "vif_aegis"
+      ],
+      "permutation_p": 0.7421875,
+      "sd": 0.07884477116372383,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.06126030904617192,
+       0.038930846157730147
+      ],
+      "t_p": 0.6333967840757821
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.0564373897707231,
+      "danish_district_heating": 0.0,
+      "dwd_germany": 0.004166666666666652,
+      "ecb_euro_fx_reference_rates": 0.0,
+      "german_water_demand": -0.01851851851851849,
+      "metropt_porto": -0.019791666666666652,
+      "ndbc_moored_buoys": 0.0,
+      "noaa_coops": -0.007042253521126751,
+      "rki_surveillance": -0.2333333333333334,
+      "rte_france_grid": -0.020833333333333343,
+      "usgs_water": 0.0,
+      "vif_aegis": 0.10493827160493827
+     }
+    }
+   },
+   "participations": 12,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.13689121001825108,
+       -0.05239762415036861
+      ],
+      "curator_block_ci95": [
+       -0.12502377237783677,
+       -0.03441036650721388
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.10286006745923064,
+       -0.06809908144573111
+      ],
+      "mean": -0.09245320659980971,
+      "median": -0.0882410867320324,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.00048828125,
+      "sd": 0.07837538165211788,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.14225054833453538,
+       -0.042655864865084034
+      ],
+      "t_p": 0.0018007374216882242
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.09901738473167043,
+      "danish_district_heating": -0.05069124423963133,
+      "dwd_germany": -0.20357142857142857,
+      "ecb_euro_fx_reference_rates": -0.019933554817275746,
+      "german_water_demand": -0.1322751322751323,
+      "metropt_porto": -0.25625000000000003,
+      "ndbc_moored_buoys": -0.003373015873015865,
+      "noaa_coops": -0.07746478873239436,
+      "rki_surveillance": -0.12380952380952381,
+      "rte_france_grid": -0.09948979591836735,
+      "usgs_water": -0.004761904761904761,
+      "vif_aegis": -0.03880070546737213
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.06794825048662632,
+       0.0021773206529894043
+      ],
+      "curator_block_ci95": [
+       -0.06659283934901929,
+       -0.007383334823447882
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.0348131509241266,
+       -0.020148648759624434
+      ],
+      "mean": -0.030324753426481135,
+      "median": -0.023119858408479667,
+      "n": 12,
+      "outliers": [
+       "metropt_porto"
+      ],
+      "permutation_p": 0.14404296875,
+      "sd": 0.06467026538565873,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.0714142797241566,
+       0.010764772871194334
+      ],
+      "t_p": 0.13258091768210142
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.016628873771730914,
+      "danish_district_heating": -0.04377880184331796,
+      "dwd_germany": -0.14226190476190476,
+      "ecb_euro_fx_reference_rates": -0.013289036544850499,
+      "german_water_demand": -0.055555555555555546,
+      "metropt_porto": -0.15982142857142856,
+      "ndbc_moored_buoys": 0.007738095238095238,
+      "noaa_coops": -0.03319919517102615,
+      "rki_surveillance": 0.052380952380952375,
+      "rte_france_grid": -0.03295068027210884,
+      "usgs_water": 0.019047619047619053,
+      "vif_aegis": 0.021164021164021166
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.005424940231925956,
+       0.052193763360837205
+      ],
+      "curator_block_ci95": [
+       0.013441639826036317,
+       0.04527390034652358
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.025080081964198142,
+       0.033476336872080965
+      ],
+      "mean": 0.030132932276705438,
+      "median": 0.034977324263038546,
+      "n": 12,
+      "outliers": [
+       "metropt_porto"
+      ],
+      "permutation_p": 0.03662109375,
+      "sd": 0.042757172956652205,
+      "seed": 207645263,
+      "t_ci95": [
+       0.0029663206640952525,
+       0.05729954388931562
+      ],
+      "t_p": 0.03274653553620383
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.029478458049886615,
+      "danish_district_heating": 0.04838709677419355,
+      "dwd_germany": 0.015773809523809516,
+      "ecb_euro_fx_reference_rates": -0.006644518272425249,
+      "german_water_demand": 0.0886243386243386,
+      "metropt_porto": -0.06465773809523809,
+      "ndbc_moored_buoys": 0.05218253968253968,
+      "noaa_coops": -0.00754527162977867,
+      "rki_surveillance": 0.04047619047619048,
+      "rte_france_grid": 0.0238095238095238,
+      "usgs_water": 0.0857142857142857,
+      "vif_aegis": 0.05599647266313933
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "cnc_five_axis_milling": {
+     "k": 567,
+     "max_recall": 1.0,
+     "units": 56700
+    },
+    "danish_district_heating": {
+     "k": 31,
+     "max_recall": 1.0,
+     "units": 3154
+    },
+    "dwd_germany": {
+     "k": 120,
+     "max_recall": 1.0,
+     "units": 12000
+    },
+    "ecb_euro_fx_reference_rates": {
+     "k": 43,
+     "max_recall": 1.0,
+     "units": 4387
+    },
+    "german_water_demand": {
+     "k": 27,
+     "max_recall": 1.0,
+     "units": 2756
+    },
+    "metropt_porto": {
+     "k": 480,
+     "max_recall": 1.0,
+     "units": 48000
+    },
+    "ndbc_moored_buoys": {
+     "k": 360,
+     "max_recall": 1.0,
+     "units": 36000
+    },
+    "noaa_coops": {
+     "k": 71,
+     "max_recall": 1.0,
+     "units": 7101
+    },
+    "rki_surveillance": {
+     "k": 90,
+     "max_recall": 1.0,
+     "units": 9000
+    },
+    "rte_france_grid": {
+     "k": 336,
+     "max_recall": 1.0,
+     "units": 33632
+    },
+    "usgs_water": {
+     "k": 30,
+     "max_recall": 1.0,
+     "units": 3000
+    },
+    "vif_aegis": {
+     "k": 81,
+     "max_recall": 1.0,
+     "units": 8124
+    }
+   }
+  },
+  "P-TS|spike|16.0|series_scaled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.8573792577474473,
+    "union_recall": 0.8788686844605773
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": 0.07469751005554814,
+     "fusion_minus_rule": 0.010107902320407
+    },
+    "half": {
+     "fusion_minus_ml": 0.050863677417509974,
+     "fusion_minus_rule": -0.026194852209211125
+    },
+    "k": {
+     "fusion_minus_ml": 0.06572358743770836,
+     "fusion_minus_rule": -0.04560609847131677
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.7178022784089654,
+    "100": 0.7205908076866869
+   },
+   "clusters": [
+    "cnc_five_axis_milling",
+    "danish_district_heating",
+    "dwd_germany",
+    "ecb_euro_fx_reference_rates",
+    "german_water_demand",
+    "metropt_porto",
+    "ndbc_moored_buoys",
+    "noaa_coops",
+    "rki_surveillance",
+    "rte_france_grid",
+    "usgs_water",
+    "vif_aegis"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.02217727438572415,
+       0.1032703466578966
+      ],
+      "curator_block_ci95": [
+       0.04624301144325601,
+       0.10877761957496178
+      ],
+      "curators": 6,
+      "holm_p": 0.2265625,
+      "loco_range": [
+       0.05996763032784016,
+       0.09373069117919032
+      ],
+      "mean": 0.06572358743770836,
+      "median": 0.08664666166541635,
+      "n": 12,
+      "outliers": [
+       "metropt_porto"
+      ],
+      "permutation_p": 0.01416015625,
+      "sd": 0.07453858239886121,
+      "seed": 207645263,
+      "t_ci95": [
+       0.018364031644874802,
+       0.11308314323054192
+      ],
+      "t_p": 0.010960361617274093
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.04119425547996978,
+      "danish_district_heating": 0.08525345622119815,
+      "dwd_germany": 0.1017857142857143,
+      "ecb_euro_fx_reference_rates": 0.08803986710963455,
+      "german_water_demand": 0.18518518518518517,
+      "metropt_porto": -0.1144345238095238,
+      "ndbc_moored_buoys": 0.050595238095238096,
+      "noaa_coops": 0.09054325955734407,
+      "rki_surveillance": 0.023809523809523826,
+      "rte_france_grid": 0.12903911564625853,
+      "usgs_water": 0.10238095238095238,
+      "vif_aegis": 0.005291005291005286
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.07637261855430842,
+       -0.013695492833174842
+      ],
+      "curator_block_ci95": [
+       -0.08410111137478248,
+       -0.03048067330124873
+      ],
+      "curators": 6,
+      "holm_p": 0.3515625,
+      "loco_range": [
+       -0.06031505338787988,
+       -0.03963431823569801
+      ],
+      "mean": -0.04560609847131677,
+      "median": -0.04308114449483499,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.0234375,
+      "sd": 0.05883167641876592,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.08298596232264543,
+       -0.008226234619988108
+      ],
+      "t_p": 0.02120423509521666
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.027084908037289017,
+      "danish_district_heating": -0.020737327188940096,
+      "dwd_germany": 0.0017857142857142952,
+      "ecb_euro_fx_reference_rates": -0.11129568106312292,
+      "german_water_demand": -0.14285714285714282,
+      "metropt_porto": -0.05907738095238096,
+      "ndbc_moored_buoys": 1.586032892321652e-17,
+      "noaa_coops": -0.07444668008048293,
+      "rki_surveillance": 0.0,
+      "rte_france_grid": -0.09460034013605442,
+      "usgs_water": -0.08333333333333333,
+      "vif_aegis": 0.06437389770723105
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.6004567325189992,
+    "ml_only": 0.055523184054802534,
+    "neither": 0.17716721346237052,
+    "rule_only": 0.16685286996382767
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 395.6,
+     "median_seconds": 12.734000000000002
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 395.6,
+     "median_seconds": 10.505
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 332.9599999999999,
+     "median_seconds": 2.6152142857142855
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 293.13,
+     "median_seconds": 2.229
+    },
+    "single_median_seconds": {
+     "copod": 1.1709999999999998,
+     "ecod": 1.1760000000000002,
+     "hbos": 2.1475,
+     "iforest": 1.5990000000000002,
+     "iqr": 1.1115,
+     "knn": 1.6045,
+     "lof": 1.6775,
+     "pca": 1.1444999999999999,
+     "zscore": 1.1175
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.04410494824066098,
+       0.1191572242430522
+      ],
+      "curator_block_ci95": [
+       0.05609978056683478,
+       0.11563947175114175
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.07422007732069354,
+       0.08825035700854567
+      ],
+      "mean": 0.08007210791433944,
+      "median": 0.0761980618611443,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.0009765625,
+      "sd": 0.07042715893879685,
+      "seed": 207645263,
+      "t_ci95": [
+       0.03532482595981083,
+       0.12481938986886805
+      ],
+      "t_p": 0.0023179617482926716
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.019596315892612237,
+      "danish_district_heating": 0.08243727598566308,
+      "dwd_germany": 0.13611111111111107,
+      "ecb_euro_fx_reference_rates": -0.007751937984496193,
+      "german_water_demand": 0.06995884773662553,
+      "metropt_porto": 0.009027777777777746,
+      "ndbc_moored_buoys": 0.040740740740740744,
+      "noaa_coops": 0.12832550860719882,
+      "rki_surveillance": 0.01851851851851849,
+      "rte_france_grid": 0.08763227513227512,
+      "usgs_water": 0.14444444444444438,
+      "vif_aegis": 0.2318244170096022
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.04874371959354807,
+       0.13419193871791274
+      ],
+      "curator_block_ci95": [
+       0.05789146622703227,
+       0.13845499299652791
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.08313118771985374,
+       0.10303454018134574
+      ],
+      "mean": 0.09167977921938975,
+      "median": 0.105905444615122,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.0029296875,
+      "sd": 0.07941377663381088,
+      "seed": 207645263,
+      "t_ci95": [
+       0.04122267278982007,
+       0.14213688564895943
+      ],
+      "t_p": 0.0020892065044532033
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.025951121189216386,
+      "danish_district_heating": 0.10599078341013823,
+      "dwd_germany": 0.1416666666666666,
+      "ecb_euro_fx_reference_rates": -0.03322259136212624,
+      "german_water_demand": 0.10582010582010576,
+      "metropt_porto": 0.01130952380952377,
+      "ndbc_moored_buoys": 0.026984126984127,
+      "noaa_coops": 0.16498993963782704,
+      "rki_surveillance": 0.023809523809523836,
+      "rte_france_grid": 0.12244897959183676,
+      "usgs_water": 0.18571428571428572,
+      "vif_aegis": 0.21869488536155213
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.04155092592592593,
+       0.02203483245149913
+      ],
+      "curator_block_ci95": [
+       -0.009889140841521791,
+       -0.0014880952380951957
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.008293249959916628,
+       -0.005423280423280404
+      ],
+      "mean": -0.007602145796590233,
+      "median": 0.0,
+      "n": 12,
+      "outliers": [
+       "metropt_porto",
+       "ndbc_moored_buoys",
+       "vif_aegis"
+      ],
+      "permutation_p": 0.5625,
+      "sd": 0.05724998811907034,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.043977052847486785,
+       0.028772761254306316
+      ],
+      "t_p": 0.6544799501483858
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.005291005291005346,
+      "danish_district_heating": 0.0,
+      "dwd_germany": 1.1102230246251565e-16,
+      "ecb_euro_fx_reference_rates": 0.0,
+      "german_water_demand": 0.0,
+      "metropt_porto": -0.15833333333333333,
+      "ndbc_moored_buoys": -0.023611111111111138,
+      "noaa_coops": 0.0,
+      "rki_surveillance": 0.0,
+      "rte_france_grid": -0.008928571428571397,
+      "usgs_water": 0.0,
+      "vif_aegis": 0.1049382716049383
+     }
+    }
+   },
+   "participations": 12,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.119899442117995,
+       -0.05598654609966037
+      ],
+      "curator_block_ci95": [
+       -0.11112318568501812,
+       -0.06778608156877775
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.09336695101827233,
+       -0.08101653610601112
+      ],
+      "mean": -0.08741576717801851,
+      "median": -0.07889000670690813,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.00048828125,
+      "sd": 0.058791659577297095,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.12477020554129517,
+       -0.05006132881474185
+      ],
+      "t_p": 0.0003179061512591427
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.03854875283446713,
+      "danish_district_heating": -0.020737327188940096,
+      "dwd_germany": -0.06130952380952381,
+      "ecb_euro_fx_reference_rates": -0.15780730897009967,
+      "german_water_demand": -0.14285714285714282,
+      "metropt_porto": -0.18675595238095238,
+      "ndbc_moored_buoys": -0.04087301587301586,
+      "noaa_coops": -0.07444668008048293,
+      "rki_surveillance": -0.0015873015873015817,
+      "rte_france_grid": -0.10140306122448976,
+      "usgs_water": -0.08333333333333333,
+      "vif_aegis": -0.13932980599647266
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.07252863224092626,
+       -0.025097375896867974
+      ],
+      "curator_block_ci95": [
+       -0.07912414965986393,
+       -0.037215796310079756
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.063388642114778,
+       -0.04435052158108111
+      ],
+      "mean": -0.04880373775317923,
+      "median": -0.045154258886653253,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.0029296875,
+      "sd": 0.04419556759626477,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.07688426171821812,
+       -0.020723213788140335
+      ],
+      "t_p": 0.002817222814980612
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.004787100025195279,
+      "danish_district_heating": 0.020737327188940086,
+      "dwd_germany": -0.029166666666666657,
+      "ecb_euro_fx_reference_rates": -0.07973421926910298,
+      "german_water_demand": -0.07671957671957672,
+      "metropt_porto": -0.1223214285714286,
+      "ndbc_moored_buoys": -0.030952380952380936,
+      "noaa_coops": -0.05935613682092557,
+      "rki_surveillance": 0.0015873015873015897,
+      "rte_france_grid": -0.09778911564625847,
+      "usgs_water": -0.08333333333333333,
+      "vif_aegis": -0.02380952380952379
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.011055642458702703,
+       0.02579951532795724
+      ],
+      "curator_block_ci95": [
+       0.002343057731123498,
+       0.0274589002267574
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.006265383592057752,
+       0.016707818895655226
+      ],
+      "mean": 0.010058744483195799,
+      "median": 0.014562074829931996,
+      "n": 12,
+      "outliers": [
+       "metropt_porto"
+      ],
+      "permutation_p": 0.3525390625,
+      "sd": 0.03452886584761345,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.011879850214283954,
+       0.03199733918067555
+      ],
+      "t_p": 0.3345897195240692
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.00705467372134038,
+      "danish_district_heating": 0.03225806451612901,
+      "dwd_germany": 0.0517857142857143,
+      "ecb_euro_fx_reference_rates": -0.011627906976744167,
+      "german_water_demand": 0.021164021164021156,
+      "metropt_porto": -0.08675595238095239,
+      "ndbc_moored_buoys": 0.025297619047619048,
+      "noaa_coops": 0.00804828973843055,
+      "rki_surveillance": 0.01190476190476191,
+      "rte_france_grid": 0.017219387755102084,
+      "usgs_water": 0.009523809523809526,
+      "vif_aegis": 0.03483245149911818
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "cnc_five_axis_milling": {
+     "k": 567,
+     "max_recall": 1.0,
+     "units": 56700
+    },
+    "danish_district_heating": {
+     "k": 31,
+     "max_recall": 1.0,
+     "units": 3154
+    },
+    "dwd_germany": {
+     "k": 120,
+     "max_recall": 1.0,
+     "units": 12000
+    },
+    "ecb_euro_fx_reference_rates": {
+     "k": 43,
+     "max_recall": 1.0,
+     "units": 4387
+    },
+    "german_water_demand": {
+     "k": 27,
+     "max_recall": 1.0,
+     "units": 2756
+    },
+    "metropt_porto": {
+     "k": 480,
+     "max_recall": 1.0,
+     "units": 48000
+    },
+    "ndbc_moored_buoys": {
+     "k": 360,
+     "max_recall": 1.0,
+     "units": 36000
+    },
+    "noaa_coops": {
+     "k": 71,
+     "max_recall": 1.0,
+     "units": 7101
+    },
+    "rki_surveillance": {
+     "k": 90,
+     "max_recall": 1.0,
+     "units": 9000
+    },
+    "rte_france_grid": {
+     "k": 336,
+     "max_recall": 1.0,
+     "units": 33632
+    },
+    "usgs_water": {
+     "k": 30,
+     "max_recall": 1.0,
+     "units": 3000
+    },
+    "vif_aegis": {
+     "k": 81,
+     "max_recall": 1.0,
+     "units": 8124
+    }
+   }
+  },
+  "P-TS|spike|4.0|series_scaled": {
+   "budget_double_reference": {
+    "fusion_recall": 0.39134600074122566,
+    "union_recall": 0.4996031155640472
+   },
+   "budget_sensitivity_mean_over_clusters": {
+    "double": {
+     "fusion_minus_ml": -0.003036073465815038,
+     "fusion_minus_rule": 0.08707926675142123
+    },
+    "half": {
+     "fusion_minus_ml": -0.007035808474256909,
+     "fusion_minus_rule": 0.02267825794835067
+    },
+    "k": {
+     "fusion_minus_ml": -0.023880000409410056,
+     "fusion_minus_rule": 0.049340556612642465
+    }
+   },
+   "c_sensitivity_fusion_recall_mean_over_clusters": {
+    "10": 0.22427276530134432,
+    "100": 0.2216349164737509
+   },
+   "clusters": [
+    "cnc_five_axis_milling",
+    "danish_district_heating",
+    "dwd_germany",
+    "ecb_euro_fx_reference_rates",
+    "german_water_demand",
+    "metropt_porto",
+    "ndbc_moored_buoys",
+    "noaa_coops",
+    "rki_surveillance",
+    "rte_france_grid",
+    "usgs_water",
+    "vif_aegis"
+   ],
+   "co_primary": {
+    "fusion_minus_ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.06439630263320979,
+       0.011578821875944712
+      ],
+      "curator_block_ci95": [
+       -0.05985376568580407,
+       0.01560225834519853
+      ],
+      "curators": 6,
+      "holm_p": 1.0,
+      "loco_range": [
+       -0.03280589988767034,
+       -0.014849610836239537
+      ],
+      "mean": -0.023880000409410056,
+      "median": -0.008421516754850089,
+      "n": 12,
+      "outliers": [
+       "metropt_porto"
+      ],
+      "permutation_p": 0.2734375,
+      "sd": 0.07041182322527001,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.06861753851643013,
+       0.02085753769761001
+      ],
+      "t_p": 0.2648633389313415
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.00163769211388259,
+      "danish_district_heating": 0.04147465437788018,
+      "dwd_germany": -0.12321428571428573,
+      "ecb_euro_fx_reference_rates": -0.07641196013289038,
+      "german_water_demand": -0.042328042328042326,
+      "metropt_porto": -0.1705357142857143,
+      "ndbc_moored_buoys": -0.017857142857142853,
+      "noaa_coops": 0.05935613682092556,
+      "rki_surveillance": 1.982541115402065e-18,
+      "rte_france_grid": 0.06143707482993195,
+      "usgs_water": -0.0071428571428571435,
+      "vif_aegis": -0.009700176366843033
+     }
+    },
+    "fusion_minus_rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.020640854735771964,
+       0.0790535523565886
+      ],
+      "curator_block_ci95": [
+       -0.00036979908242367544,
+       0.06665913784015057
+      ],
+      "curators": 6,
+      "holm_p": 0.140625,
+      "loco_range": [
+       0.025537024596205257,
+       0.05827102156134898
+      ],
+      "mean": 0.049340556612642465,
+      "median": 0.03772321428571428,
+      "n": 12,
+      "outliers": [
+       "danish_district_heating"
+      ],
+      "permutation_p": 0.0078125,
+      "sd": 0.05440425172564429,
+      "seed": 207645263,
+      "t_ci95": [
+       0.014773744204262453,
+       0.08390736902102247
+      ],
+      "t_p": 0.009380283145494207
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.01675485008818342,
+      "danish_district_heating": 0.16359447004608293,
+      "dwd_germany": 0.06607142857142856,
+      "ecb_euro_fx_reference_rates": 0.02159468438538206,
+      "german_water_demand": 0.010582010582010581,
+      "metropt_porto": 0.04925595238095236,
+      "ndbc_moored_buoys": 0.06210317460317461,
+      "noaa_coops": 0.026156941649899408,
+      "rki_surveillance": 0.10079365079365078,
+      "rte_france_grid": -0.04889455782312927,
+      "usgs_water": 0.026190476190476188,
+      "vif_aegis": 0.09788359788359788
+     }
+    }
+   },
+   "complementarity_share_of_injected": {
+    "both": 0.09839947140402906,
+    "ml_only": 0.1494628876232932,
+    "neither": 0.675895310371437,
+    "rule_only": 0.0762423306012407
+   },
+   "cost_estimate": {
+    "all_nine": {
+     "median_peak_rss_mb": 390.13,
+     "median_seconds": 13.042499999999999
+    },
+    "ml_family": {
+     "median_peak_rss_mb": 390.13,
+     "median_seconds": 10.796
+    },
+    "pair_mean": {
+     "median_peak_rss_mb": 327.5214285714285,
+     "median_seconds": 2.665535714285714
+    },
+    "rule_family": {
+     "median_peak_rss_mb": 293.57000000000005,
+     "median_seconds": 2.2464999999999997
+    },
+    "single_median_seconds": {
+     "copod": 1.182,
+     "ecod": 1.2160000000000002,
+     "hbos": 2.4065000000000003,
+     "iforest": 1.6715,
+     "iqr": 1.131,
+     "knn": 1.5099999999999998,
+     "lof": 1.6855,
+     "pca": 1.1345,
+     "zscore": 1.1155
+    }
+   },
+   "family_fusions_minus_members_mean": {
+    "all": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.025995930121835407,
+       0.132040544301437
+      ],
+      "curator_block_ci95": [
+       0.013770456503014636,
+       0.12520771650121393
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.06441263208137339,
+       0.09386412374216739
+      ],
+      "mean": 0.07872083866718488,
+      "median": 0.07270233196159122,
+      "n": 12,
+      "outliers": [
+       "danish_district_heating",
+       "dwd_germany",
+       "ecb_euro_fx_reference_rates"
+      ],
+      "permutation_p": 0.01513671875,
+      "sd": 0.09846972327794079,
+      "seed": 207645263,
+      "t_ci95": [
+       0.016156161376545047,
+       0.1412855159578247
+      ],
+      "t_p": 0.018248237819039406
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.056241426611796985,
+      "danish_district_heating": 0.2437275985663082,
+      "dwd_germany": 0.2361111111111111,
+      "ecb_euro_fx_reference_rates": -0.08785529715762276,
+      "german_water_demand": -0.041152263374485604,
+      "metropt_porto": 0.04675925925925922,
+      "ndbc_moored_buoys": 0.04753086419753086,
+      "noaa_coops": 0.10328638497652581,
+      "rki_surveillance": 0.13827160493827162,
+      "rte_france_grid": 0.10515873015873017,
+      "usgs_water": 0.007407407407407408,
+      "vif_aegis": 0.08916323731138545
+     }
+    },
+    "ml": {
+     "analysis": {
+      "bootstrap_ci95": [
+       0.04514878394604567,
+       0.1530384211774749
+      ],
+      "curator_block_ci95": [
+       0.042624875976313495,
+       0.14780827824087378
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.08129894384267648,
+       0.10651036033316273
+      ],
+      "mean": 0.09625022233197726,
+      "median": 0.07525510204081633,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.00390625,
+      "sd": 0.09955533080568944,
+      "seed": 207645263,
+      "t_ci95": [
+       0.03299578292586798,
+       0.15950466173808653
+      ],
+      "t_p": 0.00648794765635166
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.05215419501133789,
+      "danish_district_heating": 0.28110599078341014,
+      "dwd_germany": 0.2607142857142857,
+      "ecb_euro_fx_reference_rates": -0.01661129568106315,
+      "german_water_demand": -0.015873015873015858,
+      "metropt_porto": 0.04375000000000001,
+      "ndbc_moored_buoys": 0.07142857142857142,
+      "noaa_coops": 0.18108651911468812,
+      "rki_surveillance": 0.1158730158730159,
+      "rte_france_grid": 0.07908163265306123,
+      "usgs_water": 0.0,
+      "vif_aegis": 0.10229276895943562
+     }
+    },
+    "rule": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.03581845256087194,
+       0.02426135846507426
+      ],
+      "curator_block_ci95": [
+       -0.059121910310144354,
+       0.01567588998970146
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.021753339806279536,
+       0.009789762201379622
+      ],
+      "mean": -0.0028316068709575656,
+      "median": 0.0035218253968253913,
+      "n": 12,
+      "outliers": [
+       "dwd_germany"
+      ],
+      "permutation_p": 0.90234375,
+      "sd": 0.05577986826503716,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.038272444329858483,
+       0.03260923058794336
+      ],
+      "t_p": 0.8636060833121955
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.054673721340388004,
+      "danish_district_heating": 0.048387096774193505,
+      "dwd_germany": -0.14166666666666664,
+      "ecb_euro_fx_reference_rates": -0.034883720930232565,
+      "german_water_demand": 0.0,
+      "metropt_porto": -0.06145833333333335,
+      "ndbc_moored_buoys": 0.037500000000000006,
+      "noaa_coops": 0.007042253521126751,
+      "rki_surveillance": 0.00555555555555555,
+      "rte_france_grid": 0.0014880952380952328,
+      "usgs_water": 0.0,
+      "vif_aegis": 0.04938271604938271
+     }
+    }
+   },
+   "participations": 12,
+   "secondary": {
+    "fusion_minus_best_member_in_hindsight_oracle": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.12428347568926162,
+       -0.04239449421865858
+      ],
+      "curator_block_ci95": [
+       -0.1443795153720403,
+       -0.05096573488550349
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.09491477055392523,
+       -0.0666082235197461
+      ],
+      "mean": -0.08020436362325933,
+      "median": -0.053456627573371045,
+      "n": 12,
+      "outliers": [
+       "dwd_germany"
+      ],
+      "permutation_p": 0.00048828125,
+      "sd": 0.07544801253816784,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.1281417437593532,
+       -0.03226698348716547
+      ],
+      "t_p": 0.003610153705063398
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": -0.053917863441672965,
+      "danish_district_heating": -0.052995391705069124,
+      "dwd_germany": -0.22976190476190478,
+      "ecb_euro_fx_reference_rates": -0.09136212624584716,
+      "german_water_demand": -0.042328042328042326,
+      "metropt_porto": -0.20580357142857145,
+      "ndbc_moored_buoys": -0.05892857142857143,
+      "noaa_coops": -0.02816901408450703,
+      "rki_surveillance": -0.015873015873015872,
+      "rte_france_grid": -0.15412414965986396,
+      "usgs_water": -0.0071428571428571435,
+      "vif_aegis": -0.02204585537918871
+     }
+    },
+    "fusion_minus_leave_one_cluster_out_member": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.030601601042981152,
+       0.025270873384782525
+      ],
+      "curator_block_ci95": [
+       -0.02941781363708275,
+       0.010239869691029746
+      ],
+      "curators": 6,
+      "loco_range": [
+       -0.0070082052546607335,
+       0.0042192791186754924
+      ],
+      "mean": -0.0015309985708929809,
+      "median": 0.006657848324514991,
+      "n": 12,
+      "outliers": [
+       "metropt_porto"
+      ],
+      "permutation_p": 0.921875,
+      "sd": 0.051188470769483935,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.034054601238633575,
+       0.03099260409684761
+      ],
+      "t_p": 0.9193452917397749
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.006172839506172839,
+      "danish_district_heating": 0.07142857142857141,
+      "dwd_germany": -0.035119047619047626,
+      "ecb_euro_fx_reference_rates": -0.06478405315614619,
+      "german_water_demand": -0.010582010582010581,
+      "metropt_porto": -0.10595238095238098,
+      "ndbc_moored_buoys": -0.024801587301587293,
+      "noaa_coops": 0.05935613682092556,
+      "rki_surveillance": 0.047619047619047616,
+      "rte_france_grid": 0.016156462585034,
+      "usgs_water": 0.0071428571428571435,
+      "vif_aegis": 0.014991181657848324
+     }
+    },
+    "fusion_minus_member_average": {
+     "analysis": {
+      "bootstrap_ci95": [
+       -0.011021743331564589,
+       0.03673865476037906
+      ],
+      "curator_block_ci95": [
+       -0.015679217423403474,
+       0.022320725170969592
+      ],
+      "curators": 6,
+      "loco_range": [
+       0.004115759448409419,
+       0.01648497870825664
+      ],
+      "mean": 0.012730278101616206,
+      "median": 0.008541194255479969,
+      "n": 12,
+      "outliers": [],
+      "permutation_p": 0.34423828125,
+      "sd": 0.043749240648737406,
+      "seed": 207645263,
+      "t_ci95": [
+       -0.015066663250324984,
+       0.040527219453557396
+      ],
+      "t_p": 0.33511615499338426
+     },
+     "by_cluster": {
+      "cnc_five_axis_milling": 0.007558578987150415,
+      "danish_district_heating": 0.10253456221198155,
+      "dwd_germany": -0.028571428571428577,
+      "ecb_euro_fx_reference_rates": -0.027408637873754155,
+      "german_water_demand": -0.015873015873015872,
+      "metropt_porto": -0.060639880952380945,
+      "ndbc_moored_buoys": 0.02212301587301588,
+      "noaa_coops": 0.042756539235412484,
+      "rki_surveillance": 0.0503968253968254,
+      "rte_france_grid": 0.006271258503401356,
+      "usgs_water": 0.009523809523809523,
+      "vif_aegis": 0.04409171075837743
+     }
+    }
+   },
+   "units_and_k_by_cluster": {
+    "cnc_five_axis_milling": {
+     "k": 567,
+     "max_recall": 1.0,
+     "units": 56700
+    },
+    "danish_district_heating": {
+     "k": 31,
+     "max_recall": 1.0,
+     "units": 3154
+    },
+    "dwd_germany": {
+     "k": 120,
+     "max_recall": 1.0,
+     "units": 12000
+    },
+    "ecb_euro_fx_reference_rates": {
+     "k": 43,
+     "max_recall": 1.0,
+     "units": 4387
+    },
+    "german_water_demand": {
+     "k": 27,
+     "max_recall": 1.0,
+     "units": 2756
+    },
+    "metropt_porto": {
+     "k": 480,
+     "max_recall": 1.0,
+     "units": 48000
+    },
+    "ndbc_moored_buoys": {
+     "k": 360,
+     "max_recall": 1.0,
+     "units": 36000
+    },
+    "noaa_coops": {
+     "k": 71,
+     "max_recall": 1.0,
+     "units": 7101
+    },
+    "rki_surveillance": {
+     "k": 90,
+     "max_recall": 1.0,
+     "units": 9000
+    },
+    "rte_france_grid": {
+     "k": 336,
+     "max_recall": 1.0,
+     "units": 33632
+    },
+    "usgs_water": {
+     "k": 30,
+     "max_recall": 1.0,
+     "units": 3000
+    },
+    "vif_aegis": {
+     "k": 81,
+     "max_recall": 1.0,
+     "units": 8124
+    }
+   }
+  }
+ },
+ "holm_family_size": 20,
+ "incomplete": [],
+ "manifest_sha256": "5e137d0d19936e42886bc97312d706059e8c51aed5141f21cb5e69b2919cce7d",
+ "participation_arms": 167,
+ "registration_sha256": "07f2c59c62a9328e53264e73eadd76e9e10bd87fffeee2129acefeb0732e5499",
+ "stored_alert_mismatches": 0,
+ "study": "exploratory-fusion-f1-2026-12-05"
+}
