@@ -64,6 +64,12 @@ licence-cleared but without a governed view). The historical four datasets recei
    after Holm over the five arms only registered x10 and scale x30 are distinguishable from zero. Fusion again beats the ML member in those two arms (smaller gains than in F1) and stays below the
    leave-one-cluster-out member in all five; it does not recur that fusion matches the member average, since it is below it where one family dominates (`exploratory_e3_results_2026-12-05.md`).
 
+## Figure
+
+![Rule minus ML recall per P-TAB arm, E1 against E3](figures/e1_e3_rule_minus_ml_2026-12-05.svg)
+
+Cluster means and 95 percent bootstrap intervals of the rule-minus-ML recall at the 1 percent budget, per P-TAB arm, for E1 (21 to 22 clusters) and E3 (14 clusters, one curator). Source: `verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/extension_report_e3_2026-12-05.json`; script: `figures/make_e1_e3_rule_minus_ml.py <repo root> <output stem>`. Exploratory; intervals are unadjusted (Holm results are in the E3 results note).
+
 ## Threats to validity
 
 Injected anomalies only; one operator family per arm and severity; per-arm analysis assumes a known mechanism; 34 clusters in E1 (several share a curator, so the effective number of independent
