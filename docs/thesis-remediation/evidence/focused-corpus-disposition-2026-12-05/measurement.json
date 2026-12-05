@@ -1,0 +1,28 @@
+{
+ "base_head": "5fd420f9ed134eec8448876e065862a4314fcdce",
+ "command": "python -m mutmut run \"research.corpus_disposition.*\" in a scratch copy on a case-sensitive APFS volume with a narrowed pyproject (only_mutate = research/corpus_disposition.py, test selection = research/tests/test_corpus_disposition.py), fork isolation, single-threaded numerical libraries, generated mutants rebuilt from scratch",
+ "date": "2026-12-05",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS-27.2.1-arm64 (case-sensitive volume)",
+  "python": "3.11.17"
+ },
+ "kind": "local focused development re-measurement of the corpus disposition builder after its extension to later studies (E3); not the controller campaign, not attested",
+ "modules": {
+  "research/corpus_disposition.py": {
+   "eligible": 170,
+   "killed": 170,
+   "level": "L2",
+   "raw_score": 100.0,
+   "source_sha256": "d9f4f3d639fc0b53f82fd0a30b7545b4b1f353cf3bc0c0de03630291f3b68fd0",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 90
+  }
+ },
+ "note": "Previous record (2026-12-04, with the other scientific-execution modules): 146 of 149 killed (98.0 percent, 3 survivors). The extension adds an optional mapping of later studies (their groups and reserved clusters) with two tests; a first run left one survivor (a status-or-units eligibility condition), closed by a test with a large unit count that did not load. No mutant was marked equivalent.",
+ "survivors": {
+  "research/corpus_disposition.py": []
+ },
+ "working_tree": "clean apart from the measured module and its tests"
+}

@@ -832,6 +832,10 @@
       "level": "L3",
       "reason": "Computes the reported fusion results: tie-averaged ranks, reciprocal-rank fusion, budget-matched recall, complementarity counts, leave-one-cluster-out member selection and the frozen-registration guard; a wrong tie rule, rank direction or budget changes a reported scientific finding."
     },
+    "research/extension_analysis.py": {
+      "level": "L3",
+      "reason": "Computes the reported recurrence of an earlier study's contrasts on new clusters: the bootstrap interval of the difference of cluster means, the sign agreement, the pooled cluster-level inference over disjoint studies and the removal of curator checks that are undefined for a single curator; a wrong resampling, a lost sign or a curator check kept on one curator changes a reported finding."
+    },
     "research/operational_figures.py": {
       "level": "L2",
       "reason": "Plots the recorded operational results; a mislabelled axis or a dropped outline is a visible, checkable presentation error, not a computed scientific result."

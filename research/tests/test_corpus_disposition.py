@@ -118,3 +118,55 @@ def test_build_reads_the_records_and_counts_each_disposition(tmp_path):
         "reserved_holdout": 1,
     }
     assert list(out["dispositions"]) == sorted(out["dispositions"])
+
+
+def test_an_extension_study_claims_its_groups_and_makes_their_cluster_siblings_represented():
+    context = {**CTX, "extensions": {"exploratory_evaluation_e3": {"g3"}}}
+    siblings = {"c3": {"g3", "sib3"}}
+    assert cd.classify("g3", _entry("c3"), ["P-TAB"], context, siblings) == (
+        "exploratory_evaluation_e3"
+    )
+    assert cd.classify("sib3", _entry("c3"), ["P-TAB"], context, siblings) == (
+        "represented_by_cluster_sibling"
+    )
+    assert cd.classify("g3", _entry("c3"), ["P-TAB"], CTX, siblings) == "pending_executor_probe"
+
+
+def test_build_adds_the_groups_and_reserved_clusters_of_an_extension_study(tmp_path):
+    import json
+
+    table = {
+        "a": {"cluster": "c1", "floor": True, "exposed": False},
+        "b": {"cluster": "c2", "floor": True, "exposed": False},
+        "r": {"cluster": "c3", "floor": True, "exposed": False},
+        "f": {"cluster": "c4", "floor": True, "exposed": False},
+    }
+    ledger = {g: {"protocols": ["P-TAB"]} for g in table}
+    (tmp_path / "utilization_ledger.json").write_text(json.dumps({"groups": ledger}))
+    (tmp_path / "unit_pilot_panel.json").write_text(json.dumps({"table": table}))
+    pilot, e1, reserved = (tmp_path / n for n in ("pilot.json", "e1.json", "reserved.json"))
+    pilot.write_text(json.dumps({"groups": [], "technical_exclusions": {}}))
+    e1.write_text(json.dumps({"groups": []}))
+    reserved.write_text(json.dumps({"clusters": []}))
+    panel, extra_reserved = tmp_path / "e3_panel.json", tmp_path / "e3_reserved.json"
+    panel.write_text(json.dumps({"groups": ["a"]}))
+    extra_reserved.write_text(json.dumps({"clusters": ["c3"]}))
+    pool = tmp_path / "pool.json"
+    rows = [{"group": g, "status": "ok", "test_units": 1000} for g in ("a", "b", "r")]
+    rows.append({"group": "f", "status": "fail", "test_units": 5000})  # large but did not load
+    pool.write_text(json.dumps(rows))
+    out = cd.build(
+        tmp_path, pilot, e1, reserved, pool, {"exploratory_evaluation_e3": (panel, extra_reserved)}
+    )
+    assert out["dispositions"] == {
+        "a": "exploratory_evaluation_e3",
+        "b": "pending_selection",
+        "f": "excluded_with_evidence",
+        "r": "reserved_holdout",
+    }
+    assert out["counts"] == {
+        "excluded_with_evidence": 1,
+        "exploratory_evaluation_e3": 1,
+        "pending_selection": 1,
+        "reserved_holdout": 1,
+    }
