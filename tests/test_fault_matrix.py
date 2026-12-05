@@ -289,13 +289,23 @@ def _run(workdir: Path, files: tuple[str, ...]) -> tuple[int, set[str]]:
     return done.returncode, failed
 
 
+# Local scientific results and archived evidence are large, gitignored or read-only inputs that
+# no targeted test file reads; copying them twice per case once cost tens of GB of scratch space.
+EXCLUDED = (("experiments", "results"), ("verification", "evidence"))
+
+
+def _ignore(directory: str, names: list[str]) -> set[str]:
+    skipped = set(shutil.ignore_patterns("__pycache__", "*.pyc")(directory, names))
+    relative = Path(directory).relative_to(ROOT).parts
+    skipped.update(name for name in names if (*relative, name) in EXCLUDED)
+    return skipped
+
+
 def _copy(destination: Path) -> None:
     for name in COPIED:
         source = ROOT / name
         if source.is_dir():
-            shutil.copytree(
-                source, destination / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
-            )
+            shutil.copytree(source, destination / name, ignore=_ignore)
         else:
             shutil.copy2(source, destination / name)
 

@@ -287,6 +287,7 @@ def partition_units(
         )
 
     if protocol == "P-TS":
+        data = data.astype(float)  # injection writes floats; integer-typed series must accept them
         n_rows = len(data)
         c1 = int(n_rows * fractions[0])
         c2 = int(n_rows * (fractions[0] + fractions[1]))
@@ -555,7 +556,7 @@ def synthetic_fixture(protocol: str, seed: int, *, variant: str = "default") -> 
 
 
 def _featurize_protocol(
-    protocol: str, train: Any, test: Any, preprocessing: str = "pooled"
+    protocol: str, train: Any, test: Any, preprocessing: str = "pooled", path: str = ur.PATH
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     if protocol == "P-TAB":
         ft = TypedTabFeaturizer().fit(train)
@@ -571,6 +572,10 @@ def _featurize_protocol(
         return ft_r.transform(train), ft_r.transform(test)
     if protocol == "P-NEST":
         ft_n = us.PathFeaturizer().fit(train)
+        if preprocessing == "path_scoped":
+            if path not in ft_n.paths:
+                raise of.InapplicableFailure(f"target path {path!r} absent from training records")
+            ft_n.paths = [path]
         return ft_n.transform(train), ft_n.transform(test)
     raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
 
@@ -578,6 +583,8 @@ def _featurize_protocol(
 OPERATORS: dict[str, tuple[str, ...]] = {
     "P-TAB": ("registered", "scale", "shift"),
     "P-TS": ("registered", "level_shift", "spike"),
+    "P-SEQ": ("registered", "drop_event"),
+    "P-NEST": ("registered", "type_change"),
 }
 
 
@@ -660,6 +667,19 @@ def _inject_test(
                 start, length, size = w * ur.WINDOW, ur.WINDOW, (severity or 6.0) * spread[name]
             out, _ = fp.inject_level_shift(out, name, start, length, size)
         return out, sorted(str(pairs[i]) for i in picks)
+    if protocol == "P-SEQ" and operator == "drop_event":
+        dropped = int(severity)
+        if dropped != severity or dropped < 1:
+            raise of.InapplicableFailure(
+                "drop_event severity is a whole number of events, 1 or more"
+            )
+        usable = [n for n in sorted(test_data) if len(test_data[n]) > dropped]
+        names = fp.choose_within(usable, faults, seed)
+        out = copy.deepcopy(test_data)
+        for name in names:
+            start = seed % (len(out[name]) - dropped + 1)
+            del out[name][start : start + dropped]
+        return out, sorted(names)
     if protocol == "P-SEQ":
         names = fp.choose_within(sorted(test_data), faults, seed)
 
@@ -686,6 +706,11 @@ def _inject_test(
         return {"parent": test_data["parent"].copy(), "child": child_out}, sorted(
             str(test_data["child"].index[r]) for r in rows
         )
+    if protocol == "P-NEST" and operator == "type_change":
+        if severity != 1.0:
+            raise of.InapplicableFailure("type_change has a single severity, 1")
+        out, truth = fp.corrupt_path(test_data, path, "type", faults, seed)
+        return out, sorted(str(t) for t in truth)
     if protocol == "P-NEST":
         out, truth = fp.corrupt_path(test_data, path, "remove", faults, seed)
         return out, sorted(str(t) for t in truth)
@@ -810,7 +835,9 @@ def evaluate_data(
     else:
         if make_detector is None:
             raise ValueError("make_detector is required when use_rule_baseline is False")
-        train_x, test_x = _featurize_protocol(protocol, parts["train"], injected, preprocessing)
+        train_x, test_x = _featurize_protocol(
+            protocol, parts["train"], injected, preprocessing, path
+        )
         detector = make_detector().fit(train_x)
         scores = detector.score(test_x)
     if protocol == "P-NEST":

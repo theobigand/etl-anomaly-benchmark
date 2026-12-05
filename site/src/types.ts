@@ -259,6 +259,37 @@ export interface AiopsLabPayload {
   };
 }
 
+export interface ProgramRow {
+  group: string;
+  disposition: string;
+  cluster: string;
+  curator: string;
+  domain: string;
+  units: number;
+}
+
+export interface RecurrenceArm {
+  arm: string;
+  mean_old: number;
+  mean_new: number;
+  ci_old: [number, number];
+  ci_new: [number, number];
+  n_old: number;
+  n_new: number;
+  same_sign: boolean;
+}
+
+export interface ExploratoryProgramPayload {
+  matrix: {
+    groups: number;
+    clusters: number;
+    counts: Record<string, number>;
+    clusters_by_disposition: Record<string, number>;
+    rows: ProgramRow[];
+  };
+  e3_recurrence: RecurrenceArm[];
+}
+
 export interface SiteBundle {
   facts: FactsPayload;
   datasets: DatasetsPayload;
@@ -267,4 +298,5 @@ export interface SiteBundle {
   benchmark: BenchmarkResultsPayload;
   observability: ObservabilityLabPayload;
   aiops: AiopsLabPayload;
+  program: ExploratoryProgramPayload;
 }

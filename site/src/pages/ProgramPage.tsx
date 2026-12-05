@@ -1,0 +1,135 @@
+import { useMemo, useState } from "react";
+import type { SiteBundle } from "../types";
+
+const DISPOSITION_LABELS: Record<string, string> = {
+  pilot_evidence: "Pilot evidence",
+  exploratory_evaluation_e1: "Evaluated in E1",
+  exploratory_evaluation_e3: "Evaluated in E3",
+  reserved_holdout: "Reserved for confirmation (unexposed)",
+  reserved_outcome_exposed: "Unevaluated, outcome-exposed (not confirmatory)",
+  prior_evidence_exposed: "Outcome already exposed",
+  excluded_with_evidence: "Excluded with evidence",
+  descriptive_profile_only: "Descriptive profile only",
+  planned_exploratory_structural: "Planned structural study",
+};
+
+function armLabel(arm: string): string {
+  const [, op, sev] = arm.split("|");
+  if (op === "registered") return "registered fault";
+  return op === "scale" ? `scale x${Number(sev)}` : `shift ${Number(sev)} SD`;
+}
+
+export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
+  const { matrix, e3_recurrence: arms } = bundle.program;
+  const [filter, setFilter] = useState("ALL");
+  const rows = useMemo(
+    () => matrix.rows.filter((r) => filter === "ALL" || r.disposition === filter),
+    [matrix.rows, filter],
+  );
+
+  return (
+    <main className="main">
+      <p className="kicker">Exploratory program, 2026-12-05</p>
+      <h1>Group Coverage and E1-to-E3 Recurrence of the Exploratory Studies</h1>
+      <p className="muted">
+        {matrix.groups} provenance groups in {matrix.clusters} clusters; each group has exactly one
+        disposition. The cluster is the unit of inference. Exploratory evidence: no confirmatory
+        claim.
+      </p>
+
+      <section aria-labelledby="program-counts">
+        <h2 id="program-counts">Groups by disposition</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Disposition</th>
+              <th>Groups</th>
+              <th>Clusters</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(matrix.counts).map(([name, count]) => (
+              <tr key={name}>
+                <td>{DISPOSITION_LABELS[name] ?? name}</td>
+                <td>{count}</td>
+                <td>{matrix.clusters_by_disposition[name]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="program-recurrence">
+        <h2 id="program-recurrence">Rule minus ML recall, E1 against E3 (1% budget)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Arm</th>
+              <th>E1 mean [95% interval]</th>
+              <th>E3 mean [95% interval]</th>
+              <th>Same sign</th>
+            </tr>
+          </thead>
+          <tbody>
+            {arms.map((a) => (
+              <tr key={a.arm}>
+                <td>{armLabel(a.arm)}</td>
+                <td>
+                  {a.mean_old.toFixed(3)} [{a.ci_old[0].toFixed(3)}, {a.ci_old[1].toFixed(3)}] (n=
+                  {a.n_old})
+                </td>
+                <td>
+                  {a.mean_new.toFixed(3)} [{a.ci_new[0].toFixed(3)}, {a.ci_new[1].toFixed(3)}] (n=
+                  {a.n_new})
+                </td>
+                <td>{a.same_sign ? "yes" : "no"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="muted">
+          Unadjusted bootstrap intervals; E3 comes from one curator. After Holm correction over the
+          five arms only the registered fault and scale x30 are distinguishable from zero.
+        </p>
+      </section>
+
+      <section aria-labelledby="program-groups">
+        <h2 id="program-groups">Group matrix</h2>
+        <label>
+          Disposition{" "}
+          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+            <option value="ALL">All</option>
+            {Object.keys(matrix.counts).map((name) => (
+              <option key={name} value={name}>
+                {DISPOSITION_LABELS[name] ?? name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <p className="muted">{rows.length} groups shown</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Disposition</th>
+              <th>Cluster</th>
+              <th>Curator</th>
+              <th>Units</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.group}>
+                <td>{r.group}</td>
+                <td>{DISPOSITION_LABELS[r.disposition] ?? r.disposition}</td>
+                <td>{r.cluster}</td>
+                <td>{r.curator}</td>
+                <td>{r.units}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </main>
+  );
+}

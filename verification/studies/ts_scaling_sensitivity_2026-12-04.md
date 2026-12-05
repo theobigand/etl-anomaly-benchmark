@@ -57,3 +57,11 @@ Observations that are supported by the run data:
 
 Consequence for later studies (as registered before the run): `series_scaled` is the P-TS preprocessing. The pilot
 pooled-scale results remain as reported and are not replaced.
+
+## Pairing verification (2026-12-04)
+
+For all 36 detector runs the pooled pilot run (original or rule-v2 rerun, whichever completed) and the scaled run carry the same
+derived seed, the same `k` and positive count, the same number of scored units and an identical set of injected ground-truth
+units; the only difference is the preprocessing. The contrast between arms is therefore a within-participation paired
+difference on identical fault instances. The scaler is fitted on the training partition only (pinned by
+`research/tests/test_operators.py`), so no validation or test value reaches the fit. Runtime and memory were not analysed here.

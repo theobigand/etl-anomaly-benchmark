@@ -1,0 +1,43 @@
+{
+ "base_head": "29892c5393c2e7ca372c74c59d09bc317a57e5d4",
+ "command": "python -m mutmut run in a scratch copy on a case-sensitive volume with a narrowed pyproject (only_mutate = the measured module, test selection = the module's test file), conda env etl-benchmark",
+ "date": "2026-12-05",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS-27.2.1-arm64 (case-sensitive volume)",
+  "python": "3.11.17"
+ },
+ "kind": "local focused development measurement of the operational performance analysis and its figures; not the controller campaign, not attested",
+ "modules": {
+  "research/operational_figures.py": {
+   "eligible": 311,
+   "killed": 285,
+   "level": "L2",
+   "raw_score": 91.6,
+   "source_sha256": "a1af823703ac878f4b52392d1712774ea6cdcf846f37aef65038fd5e8213c3f2",
+   "status": "PASS_RAW",
+   "survived": 26,
+   "threshold": 90
+  },
+  "research/operational_performance.py": {
+   "eligible": 583,
+   "killed": 580,
+   "level": "L3",
+   "raw_score": 99.5,
+   "source_sha256": "c050f5067a120d4767b7ddc8a9b4e44bfb907a31038d62d15ef22b1aa6eb2ea5",
+   "status": "PASS_RAW",
+   "survived": 3,
+   "threshold": 95
+  }
+ },
+ "note": "No survivor was marked equivalent in the raw score and none was owner-reviewed. The three operational_performance survivors are equivalent by inspection (two dtype arguments on arrays that are already floating point; a timeout argument for a section that contains only completed runs). The operational_figures survivors are cosmetic arguments (font sizes, line widths, label offsets, line colour, upper-cased colour names that matplotlib accepts) and the study name passed to the loader, which the figures do not use; no test pins them because pinning would assert incidental appearance.",
+ "survivors": {
+  "research/operational_figures.py": [
+   "26 survived: cosmetic arguments in figure_cost_detection (20), figure_distributions (5) and the unused study name in main (1); not individually owner-reviewed"
+  ],
+  "research/operational_performance.py": [
+   "3 survived: dtype=float against dtype=None or omitted in _distribution (2), timeout=None for the completed-only size section (1); equivalent by inspection, not owner-reviewed"
+  ]
+ },
+ "working_tree": "clean apart from the measured modules and their tests"
+}

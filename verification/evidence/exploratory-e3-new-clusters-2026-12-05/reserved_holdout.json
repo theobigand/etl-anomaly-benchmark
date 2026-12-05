@@ -1,0 +1,15 @@
+{
+ "clusters": [
+  "uci:162",
+  "uci:327",
+  "uci:365",
+  "uci:381",
+  "uci:555",
+  "uci:572",
+  "uci:59",
+  "uci:848",
+  "uci:911"
+ ],
+ "disposition": "reserved_holdout: not accessed by E3; any use needs a new registered study",
+ "selection": "see panel.json selection_rule"
+}

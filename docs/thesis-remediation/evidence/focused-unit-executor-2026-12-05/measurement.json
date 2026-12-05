@@ -1,0 +1,39 @@
+{
+ "base_head": "10c349c3b6ca1b62eb7b7215553139f42195a1d2",
+ "command": "python -m mutmut run \"research.unit_executor.*\" in a scratch copy on a case-sensitive APFS volume with scratch temporary files on the same volume, a narrowed pyproject (only_mutate = research/unit_executor.py, test selection = research/tests/test_unit_executor.py and research/tests/test_unit_executor_amendments.py), fork isolation, single-threaded numerical libraries, generated mutants and statistics rebuilt from scratch",
+ "date": "2026-12-05",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS-27.2.1-arm64 (case-sensitive volume)",
+  "python": "3.11.17"
+ },
+ "kind": "local focused development re-measurement of the unit classified L4 after the E1, E1b and E2 amendments (operators, severity, preprocessing, relational cut); not the controller campaign, not attested",
+ "modules": {
+  "research/unit_executor.py": {
+   "eligible": 1010,
+   "killed": 1000,
+   "level": "L4",
+   "raw_score": 99.01,
+   "source_sha256": "81299546d355207fb59bb5e7a338b826618d21a688f94d199a6fca935f9cadc1",
+   "status": "PASS_RAW",
+   "survived": 10,
+   "threshold": 98
+  }
+ },
+ "note": "No survivor was marked equivalent and none was owner-reviewed. The 10 survivors are the same 10 mutants of the P-SEQ loader heuristics already disclosed in the 2026-12-02 record (float-dtype check argument, integer-division bound versus true division, key= functions of max/min, the _i tie-break column, the groupby sort flag). A first run of this measurement with the existing tests only gave 855 killed, 42 survived and 113 mutants of load_real without any test (84.7 percent, below the L4 threshold); 20 tests were added in research/tests/test_unit_executor_amendments.py (operator, severity and preprocessing validation, the real-run rule, forwarding to the engine and the command line, the relational cut, and the glue of load_real) with no change to the measured source, and the measurement was repeated from scratch. The eligible count is not comparable one to one with the 783 of the earlier record: the module has grown and this population includes load_real.",
+ "survivors": {
+  "research/unit_executor.py": [
+   "x__load_seq__mutmut_14",
+   "x__load_seq__mutmut_19",
+   "x__load_seq__mutmut_28",
+   "x__load_seq__mutmut_30",
+   "x__load_seq__mutmut_34",
+   "x__load_seq__mutmut_36",
+   "x__load_seq__mutmut_42",
+   "x__load_seq__mutmut_62",
+   "x__load_seq__mutmut_64",
+   "x__load_seq__mutmut_65"
+  ]
+ },
+ "working_tree": "clean apart from the added test file"
+}

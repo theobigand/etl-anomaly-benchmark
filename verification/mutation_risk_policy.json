@@ -823,6 +823,26 @@
     "research/corpus_disposition.py": {
       "level": "L2",
       "reason": "Assigns each provenance group one scientific disposition by a fixed priority; descriptive bookkeeping that feeds utilization reporting."
+    },
+    "research/operational_performance.py": {
+      "level": "L3",
+      "reason": "Computes the reported runtime and memory distributions, right-censoring at the registered timeout, rank correlations and Pareto sets from run artifacts; a wrong quantile, a zero assigned to a failed run or a lost censoring flag changes a reported operational finding."
+    },
+    "research/fusion_analysis.py": {
+      "level": "L3",
+      "reason": "Computes the reported fusion results: tie-averaged ranks, reciprocal-rank fusion, budget-matched recall, complementarity counts, leave-one-cluster-out member selection and the frozen-registration guard; a wrong tie rule, rank direction or budget changes a reported scientific finding."
+    },
+    "research/extension_analysis.py": {
+      "level": "L3",
+      "reason": "Computes the reported recurrence of an earlier study's contrasts on new clusters: the bootstrap interval of the difference of cluster means, the sign agreement, the pooled cluster-level inference over disjoint studies and the removal of curator checks that are undefined for a single curator; a wrong resampling, a lost sign or a curator check kept on one curator changes a reported finding."
+    },
+    "research/group_coverage_matrix.py": {
+      "level": "L2",
+      "reason": "Joins the frozen group table with the corpus disposition into the reported coverage matrix and refuses a group present on one side only; a wrong join or count changes the group and cluster totals quoted in the manuscript, the slides and the Explorer."
+    },
+    "research/operational_figures.py": {
+      "level": "L2",
+      "reason": "Plots the recorded operational results; a mislabelled axis or a dropped outline is a visible, checkable presentation error, not a computed scientific result."
     }
   }
 }

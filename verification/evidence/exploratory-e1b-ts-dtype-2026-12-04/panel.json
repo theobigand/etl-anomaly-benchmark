@@ -1,0 +1,18 @@
+{
+ "groups": [
+  "cnc_five_axis_milling",
+  "danish_district_heating",
+  "dwd_germany",
+  "german_water_demand",
+  "ndbc_moored_buoys",
+  "noaa_coops",
+  "rki_surveillance",
+  "rte_france_grid",
+  "vif_aegis"
+ ],
+ "panel_sha256": "01cc19e39a63d5301e62094aaa4d0de545a2fcc49b2efb13208a8194dd0ea714",
+ "purpose": "exploratory",
+ "seed": 207645263,
+ "selection_rule": "the P-TS participations whose every E1 run failed on the integer-dtype defect; same groups, arms and seeds as E1",
+ "study": "exploratory-e1b-ts-dtype-2026-12-04"
+}

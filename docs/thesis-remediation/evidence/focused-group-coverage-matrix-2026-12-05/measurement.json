@@ -1,0 +1,28 @@
+{
+ "base_head": "8bab3aec3e5501c362482100e9daac5d6dccf7d4",
+ "command": "python -m mutmut run \"research.group_coverage_matrix.*\" in a scratch copy on a case-sensitive APFS volume with a narrowed pyproject (only_mutate = research/group_coverage_matrix.py, test selection = research/tests/test_group_coverage_matrix.py), fork isolation, single-threaded numerical libraries, generated mutants rebuilt from scratch",
+ "date": "2026-12-05",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS-27.2.1-arm64 (case-sensitive volume)",
+  "python": "3.11.17"
+ },
+ "kind": "local focused development measurement of the group-level coverage matrix builder; not the controller campaign, not attested",
+ "modules": {
+  "research/group_coverage_matrix.py": {
+   "eligible": 177,
+   "killed": 177,
+   "level": "L2",
+   "raw_score": 100.0,
+   "source_sha256": "bf9aba03d69ce8ea729874a8a5a543b19fe57ade8a49f2f3f2bfa934496dd75a",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 90
+  }
+ },
+ "note": "No mutant was marked equivalent. The module and its first tests were written together (TEST_FIRST_EXCEPTION: new module with no prior behaviour). A first run gave 150 killed and 27 survived of 177 (84.7 percent, below the L2 threshold of 90); an exact-layout test of the rendered table, required-option tests and a help-text test were added and the measurement was repeated from scratch.",
+ "survivors": {
+  "research/group_coverage_matrix.py": []
+ },
+ "working_tree": "clean apart from the measured module and its tests"
+}

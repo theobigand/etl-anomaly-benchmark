@@ -14,6 +14,13 @@ RESOLVED = ("killed", "survived")
 # Units classified after the 2026-11-13 measurement are measured in their own record; the historical
 # measurement is not restamped.
 SUPPLEMENTS = (
+    ROOT / "docs/thesis-remediation/evidence/focused-fusion-analysis-2026-12-05/measurement.json",
+    ROOT
+    / "docs/thesis-remediation/evidence/focused-corpus-disposition-2026-12-05/measurement.json",
+    ROOT
+    / "docs/thesis-remediation/evidence/focused-extension-analysis-2026-12-05/measurement.json",
+    ROOT
+    / "docs/thesis-remediation/evidence/focused-group-coverage-matrix-2026-12-05/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-new-modules-2026-11-19/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-train-only-replays-2026-11-19/measurement.json",
@@ -26,7 +33,7 @@ SUPPLEMENTS = (
     / "docs/thesis-remediation/evidence/focused-statistical-remediation-2026-11-27"
     / "measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-elt-duckdb-2026-11-27" / "measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-unit-executor-2026-12-02" / "measurement.json",
+    ROOT / "docs/thesis-remediation/evidence/focused-unit-executor-2026-12-05" / "measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-scientific-execution-2026-12-04"
     / "measurement.json",
@@ -84,11 +91,14 @@ SUPPLEMENTS = (
     ROOT / "docs/thesis-remediation/evidence/focused-operational-nlp-2026-11-29/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-multimodal-fusion-2026-11-29/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-publication-facts-2026-11-29/measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-protocol-engine-2026-11-30/measurement.json",
+    ROOT / "docs/thesis-remediation/evidence/focused-protocol-engine-2026-12-05/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-corpus-utilization-2026-11-30/measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-site-export-2026-11-30/measurement.json",
+    ROOT / "docs/thesis-remediation/evidence/focused-site-export-2026-12-05/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-openalex-nested-2026-12-02/measurement.json",
+    ROOT
+    / "docs/thesis-remediation/evidence/focused-operational-performance-2026-12-05"
+    / "measurement.json",
 )
 
 

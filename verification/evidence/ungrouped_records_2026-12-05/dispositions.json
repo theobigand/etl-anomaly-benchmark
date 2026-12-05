@@ -1,0 +1,318 @@
+{
+ "count": 15,
+ "date": "2026-12-05",
+ "dispositions": {
+  "monash:4654773": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "http://www.sidc.be/silso/newdataset"
+    ]
+   ],
+   "size_as_stated": "single series, daily",
+   "title": "Sunspot Daily Dataset (with Missing Values)",
+   "upstream_source_named_in_record": "SILSO sunspot number",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656009": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "https://github.com/CSSEGISandData/COVID-19"
+    ],
+    [
+     "cites",
+     "10.1016/S1473-3099(20)30120-1"
+    ]
+   ],
+   "size_as_stated": "266 series",
+   "title": "COVID-19 Deaths Dataset",
+   "upstream_source_named_in_record": "Johns Hopkins CSSE COVID-19 repository",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656014": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "https://CRAN.R-project.org/package=expsmooth"
+    ]
+   ],
+   "size_as_stated": "767 series, monthly",
+   "title": "Hospital Dataset",
+   "upstream_source_named_in_record": "R package expsmooth (hospital data)",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656022": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "https://CRAN.R-project.org/package=expsmooth"
+    ]
+   ],
+   "size_as_stated": "2674 intermittent series, monthly",
+   "title": "Car Parts Dataset (with Missing Values)",
+   "upstream_source_named_in_record": "R package expsmooth (car parts data)",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656027": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "https://aemo.com.au/"
+    ],
+    [
+     "cites",
+     "http://www.nemweb.com.au"
+    ]
+   ],
+   "size_as_stated": "single 4-second series",
+   "title": "Solar Power Dataset (4 Seconds Observations)",
+   "upstream_source_named_in_record": "AEMO (NEMweb) solar generation",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656049": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "https://CRAN.R-project.org/package=mosaicData"
+    ]
+   ],
+   "size_as_stated": "single daily series",
+   "title": "US Births Dataset",
+   "upstream_source_named_in_record": "R package mosaicData (US births)",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656058": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "http://www.jenvstat.org/v04/i11"
+    ],
+    [
+     "cites",
+     "https://CRAN.R-project.org/package=deseasonalize"
+    ]
+   ],
+   "size_as_stated": "single daily series",
+   "title": "Saugeen River Flow (SaugeenDay) Dataset",
+   "upstream_source_named_in_record": "R package deseasonalize (Saugeen river flow)",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656096": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "10.1016/j.ijforecast.2010.04.009"
+    ],
+    [
+     "cites",
+     "https://cran.r-project.org/web/packages/Tcomp"
+    ]
+   ],
+   "size_as_stated": "366 series",
+   "title": "Tourism Monthly Dataset",
+   "upstream_source_named_in_record": "Tourism forecasting competition data (Athanasopoulos et al. 2011, Tcomp)",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656110": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "10.1016/j.eswa.2012.01.039"
+    ],
+    [
+     "cites",
+     "http://www.neural-forecasting-competition.com/NN5/"
+    ]
+   ],
+   "size_as_stated": "111 series",
+   "title": "NN5 Daily Dataset (with Missing Values)",
+   "upstream_source_named_in_record": "NN5 forecasting competition (UK ATM cash withdrawals)",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656132": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "http://pems.dot.ca.gov/"
+    ],
+    [
+     "cites",
+     "http://arxiv.org/abs/1703.07015"
+    ],
+    [
+     "cites",
+     "https://github.com/laiguokun/multivariate-time-series-data"
+    ]
+   ],
+   "size_as_stated": "862 series",
+   "title": "Traffic Hourly Dataset",
+   "upstream_source_named_in_record": "Caltrans PeMS road occupancy via Lai et al. 2017",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4656719": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "https://www.kdd.org/kdd2018/kdd-cup"
+    ]
+   ],
+   "size_as_stated": "270 series",
+   "title": "KDD Cup Dataset (with Missing Values)",
+   "upstream_source_named_in_record": "KDD Cup 2018 air quality (Beijing and London stations)",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:4659727": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "https://CRAN.R-project.org/package=tsibbledata"
+    ]
+   ],
+   "size_as_stated": "5 series",
+   "title": "Australian Electricity Demand Dataset",
+   "upstream_source_named_in_record": "R package tsibbledata (Australian electricity demand)",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:5122114": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "https://www.kaggle.com/ravi72munde/uber-lyft-cab-prices"
+    ],
+    [
+     "cites",
+     "https://github.com/ravi72munde/scala-spark-cab-rides-predictions"
+    ]
+   ],
+   "size_as_stated": "series count not stated",
+   "title": "Rideshare Dataset with Missing Values",
+   "upstream_source_named_in_record": "Kaggle uber-lyft-cab-prices (NYC rideshare)",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "monash:5184708": {
+   "disposition": "blocked_upstream_terms_not_read",
+   "independence": "distinct generating system by its upstream source, not registered as a group; shared compiler and curator",
+   "reason": "compiler-level CC-BY-4.0 is not sufficient: the record re-publishes a third-party series and states no upstream terms",
+   "related_identifiers": [
+    [
+     "cites",
+     "https://oikolab.com/"
+    ]
+   ],
+   "size_as_stated": "8 series",
+   "title": "Oikolab Weather Dataset",
+   "upstream_source_named_in_record": "Oikolab weather",
+   "upstream_terms_read": false,
+   "upstream_terms_stated_in_record": false,
+   "usable_in_scored_experiment": false,
+   "zenodo_access_right": "open",
+   "zenodo_licence": "cc-by-4.0"
+  },
+  "openfda_drug_label": {
+   "candidate_protocol": "P-NEST (nested documents), exploratory only",
+   "caveats": [
+    "Some openFDA data may not be public domain; such works carry a warning in the relevant documentation",
+    "Drug label API page: content neither altered nor verified by FDA; labelling may not match currently distributed products"
+   ],
+   "disposition": "licence_cleared_view_build_pending",
+   "independence": "one generating system (manufacturer labelling submissions compiled by FDA); a single provenance, not a family of sources",
+   "licence_evidence": "https://open.fda.gov/terms/ (fetched 2026-12-05): content and data are public domain under a CC0 1.0 dedication, unless otherwise noted; works not covered are marked in the relevant documentation",
+   "reason": "no governed view exists yet: registering one needs a builder, digests and an additive registry entry before any scoring",
+   "title": "openFDA drug label",
+   "usable_in_scored_experiment": false
+  }
+ },
+ "shared_source_notes": "4656014 and 4656022 are both extracted from the R package expsmooth: two distinct measured systems, one packaging source. 4656027 (AEMO NEMweb solar) and 4659727 (tsibbledata Australian electricity demand) are both Australian electricity data; whether they share an operator or a provider is not established by the records."
+}

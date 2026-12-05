@@ -22,6 +22,7 @@ function loadCommittedBundle(): SiteBundle {
     benchmark: read("benchmark_results.json"),
     observability: read("observability_lab.json"),
     aiops: read("aiops_lab.json"),
+    program: read("exploratory_program.json"),
   };
 }
 
@@ -48,6 +49,7 @@ describe("Interactive Thesis Explorer routes", () => {
     ["/experiments", /Protocol Contracts \(P-TAB to P-NEST\) and Coupled Pilot Capacity/i],
     ["/observability", /Observability Lab, Live Grafana 13\.3\.2 Renders, and 11 Runbooks/i],
     ["/aiops", /Operational NLP Template Shift and Five-Way Multimodal Fusion/i],
+    ["/program", /Group Coverage and E1-to-E3 Recurrence of the Exploratory Studies/i],
     ["/results", /Empirical Benchmark Tables, PR Curves, Per-Type Matrix, and Decision Guide/i],
     ["/reproducibility", /Verification Pyramid, Mutation Governance, and Cryptographic Fingerprints/i],
     ["/publications", /Academic Paper, Defense Presentation, and Provenance Matrix/i],

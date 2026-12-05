@@ -1,0 +1,398 @@
+[
+ {
+  "category": "C3",
+  "group": "elder_home",
+  "meta": {
+   "fact": "uci:799",
+   "files": [
+    "uci_799.csv"
+   ],
+   "rows": 200000,
+   "series": [
+    "temperature",
+    "humidity",
+    "CO2CosIRValue",
+    "CO2MG811Value",
+    "MOX1",
+    "MOX2",
+    "MOX3",
+    "MOX4",
+    "COValue"
+   ],
+   "time_column": "timestamp",
+   "view": "series"
+  },
+  "protocol": "P-TS",
+  "status": "ok",
+  "test_units": 26999,
+  "total": 1800000
+ },
+ {
+  "category": "C1",
+  "group": "uci:148",
+  "meta": {
+   "fact": "flat:uci:148:C1",
+   "files": [
+    "flat_uci_148_C1.csv"
+   ],
+   "rows": 29000,
+   "view": "flat_uci_148_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 4350,
+  "total": 29000
+ },
+ {
+  "category": "C1",
+  "group": "uci:159",
+  "meta": {
+   "fact": "flat:uci:159:C1",
+   "files": [
+    "flat_uci_159_C1.csv"
+   ],
+   "rows": 19020,
+   "view": "flat_uci_159_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2853,
+  "total": 19020
+ },
+ {
+  "category": "C1",
+  "group": "uci:162",
+  "meta": {
+   "fact": "flat:uci:162:C1",
+   "files": [
+    "flat_uci_162_C1.csv"
+   ],
+   "rows": 39644,
+   "view": "flat_uci_162_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 5948,
+  "total": 39644
+ },
+ {
+  "category": "C1",
+  "group": "uci:270",
+  "meta": {
+   "fact": "flat:uci:270:C1",
+   "files": [
+    "flat_uci_270_C1.csv"
+   ],
+   "rows": 13910,
+   "view": "flat_uci_270_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2087,
+  "total": 13910
+ },
+ {
+  "category": "C1",
+  "group": "uci:294",
+  "meta": {
+   "fact": "flat:uci:294:C1",
+   "files": [
+    "flat_uci_294_C1.csv"
+   ],
+   "rows": 9568,
+   "view": "flat_uci_294_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1436,
+  "total": 9568
+ },
+ {
+  "category": "C1",
+  "group": "uci:31",
+  "meta": {
+   "fact": "flat:uci:31:C1",
+   "files": [
+    "flat_uci_31_C1.csv"
+   ],
+   "rows": 48418,
+   "view": "flat_uci_31_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 7264,
+  "total": 48418
+ },
+ {
+  "category": "C1",
+  "group": "uci:327",
+  "meta": {
+   "fact": "flat:uci:327:C1",
+   "files": [
+    "flat_uci_327_C1.csv"
+   ],
+   "rows": 11055,
+   "view": "flat_uci_327_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1659,
+  "total": 11055
+ },
+ {
+  "category": "C1",
+  "group": "uci:365",
+  "meta": {
+   "fact": "flat:uci:365:C1",
+   "files": [
+    "flat_uci_365_C1.csv"
+   ],
+   "rows": 43405,
+   "view": "flat_uci_365_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 6512,
+  "total": 43405
+ },
+ {
+  "category": "C1",
+  "group": "uci:372",
+  "meta": {
+   "fact": "flat:uci:372:C1",
+   "files": [
+    "flat_uci_372_C1.csv"
+   ],
+   "rows": 17898,
+   "view": "flat_uci_372_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2686,
+  "total": 17898
+ },
+ {
+  "category": "C1",
+  "group": "uci:381",
+  "meta": {
+   "fact": "flat:uci:381:C1",
+   "files": [
+    "flat_uci_381_C1.csv"
+   ],
+   "rows": 43824,
+   "view": "flat_uci_381_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 6575,
+  "total": 43824
+ },
+ {
+  "category": "C1",
+  "group": "uci:464",
+  "meta": {
+   "fact": "flat:uci:464:C1",
+   "files": [
+    "flat_uci_464_C1.csv"
+   ],
+   "rows": 21263,
+   "view": "flat_uci_464_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 3190,
+  "total": 21263
+ },
+ {
+  "category": "C1",
+  "group": "uci:551",
+  "meta": {
+   "fact": "flat:uci:551:C1",
+   "files": [
+    "flat_uci_551_C1.csv"
+   ],
+   "rows": 36733,
+   "view": "flat_uci_551_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 5511,
+  "total": 36733
+ },
+ {
+  "category": "C2a",
+  "group": "uci:555",
+  "meta": {
+   "fact": "flat:uci:555:C2a",
+   "files": [
+    "flat_uci_555_C2a.csv"
+   ],
+   "rows": 49913,
+   "view": "flat_uci_555_C2a"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 7488,
+  "total": 49913
+ },
+ {
+  "category": "C1",
+  "group": "uci:572",
+  "meta": {
+   "fact": "flat:uci:572:C1",
+   "files": [
+    "flat_uci_572_C1.csv"
+   ],
+   "rows": 6819,
+   "view": "flat_uci_572_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1024,
+  "total": 6819
+ },
+ {
+  "category": "C1",
+  "group": "uci:59",
+  "meta": {
+   "fact": "flat:uci:59:C1",
+   "files": [
+    "flat_uci_59_C1.csv"
+   ],
+   "rows": 20000,
+   "view": "flat_uci_59_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 3000,
+  "total": 20000
+ },
+ {
+  "category": "C1",
+  "group": "uci:601",
+  "meta": {
+   "fact": "flat:uci:601:C1",
+   "files": [
+    "flat_uci_601_C1.csv"
+   ],
+   "rows": 10000,
+   "view": "flat_uci_601_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1500,
+  "total": 10000
+ },
+ {
+  "category": "C1",
+  "group": "uci:602",
+  "meta": {
+   "fact": "flat:uci:602:C1",
+   "files": [
+    "flat_uci_602_C1.csv"
+   ],
+   "rows": 13611,
+   "view": "flat_uci_602_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2043,
+  "total": 13611
+ },
+ {
+  "category": "C2a",
+  "group": "uci:73",
+  "meta": {
+   "fact": "flat:uci:73:C2a",
+   "files": [
+    "flat_uci_73_C2a.csv"
+   ],
+   "rows": 8124,
+   "view": "flat_uci_73_C2a"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1220,
+  "total": 8124
+ },
+ {
+  "category": "C1",
+  "group": "uci:80",
+  "meta": {
+   "fact": "flat:uci:80:C1",
+   "files": [
+    "flat_uci_80_C1.csv"
+   ],
+   "rows": 10992,
+   "view": "flat_uci_80_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1650,
+  "total": 10992
+ },
+ {
+  "category": "C1",
+  "group": "uci:848",
+  "meta": {
+   "fact": "flat:uci:848:C1",
+   "files": [
+    "flat_uci_848_C1.csv"
+   ],
+   "rows": 30535,
+   "view": "flat_uci_848_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 4581,
+  "total": 30535
+ },
+ {
+  "category": "C1",
+  "group": "uci:864",
+  "meta": {
+   "fact": "flat:uci:864:C1",
+   "files": [
+    "flat_uci_864_C1.csv"
+   ],
+   "rows": 10129,
+   "view": "flat_uci_864_C1"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 1520,
+  "total": 10129
+ },
+ {
+  "category": "C2a",
+  "group": "uci:911",
+  "meta": {
+   "fact": "flat:uci:911:C2a",
+   "files": [
+    "flat_uci_911_C2a.csv"
+   ],
+   "rows": 18182,
+   "view": "flat_uci_911_C2a"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 2728,
+  "total": 18182
+ },
+ {
+  "category": "C2a",
+  "group": "uci:967",
+  "meta": {
+   "fact": "flat:uci:967:C2a",
+   "files": [
+    "flat_uci_967_C2a.csv"
+   ],
+   "rows": 47159,
+   "view": "flat_uci_967_C2a"
+  },
+  "protocol": "P-TAB",
+  "status": "ok",
+  "test_units": 7075,
+  "total": 47159
+ }
+]
