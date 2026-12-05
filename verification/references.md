@@ -43,6 +43,14 @@ résultats expérimentaux de la thèse ne sont pas concernés.
 | `nguyen2019scalable` | Crossref (10.1007/978-3-030-10925-7_10) | Titre, deux auteurs, LNCS, pages 157-172, 2019 (ECML PKDD 2018). | Le nom AE1SVM vient de PyOD ; l'article n'a pas été relu. |
 | `goodge2022lunar` | Crossref (10.1609/aaai.v36i6.20629) | Titre, quatre auteurs, AAAI 36(6):6737-6745, 2022. | Article non relu. |
 | `chen2025pyod2` | Crossref (10.1145/3701716.3715196) | Titre, treize auteurs, WWW 2025 Companion, pages 2807-2810. | Non relu ; cité pour les modèles profonds de PyOD 2. |
+| `wu2021current` | IEEE TKDE, DOI 10.1109/TKDE.2021.3112126 | Titre, auteurs, revue et DOI contrôlés le 4 décembre 2026. | Article non relu ; cité seulement pour la thèse annoncée par son titre (les benchmarks de séries temporelles sont critiqués). |
+| `paparrizos2022tsbuad` | PVLDB 15(8):1697-1711 | Titre, auteurs, revue, volume et pages contrôlés le 4 décembre 2026. | Article non relu ; cité comme suite d'évaluation pour séries univariées. |
+| `schmidl2022comprehensive` | PVLDB 15(9):1779-1797 | Titre, auteurs, revue, volume et pages contrôlés le 4 décembre 2026. | Article non relu ; cité comme évaluation de détecteurs de séries temporelles. |
+| `campos2016evaluation` | Data Mining and Knowledge Discovery 30(4):891-927 | Titre, auteurs, revue, volume et pages contrôlés le 4 décembre 2026. | Article non relu ; cité pour la comparaison systématique de mesures et de jeux. |
+| `cameron2015practitioner` | Journal of Human Resources 50(2):317-372 | Titre, auteurs, revue, volume et pages contrôlés le 4 décembre 2026. | Article non relu ; cité pour l'inférence robuste par grappes. |
+| `demsar2006statistical` | JMLR 7:1-30 | Titre, auteur, revue, volume et pages contrôlés le 4 décembre 2026. | Article non relu ; cité pour la comparaison de classifieurs sur plusieurs jeux, et pour dire que ce test n'est pas utilisé. |
+| `benjamini1995controlling` | JRSS Series B 57(1):289-300 | Titre, auteurs, revue, volume et pages contrôlés le 4 décembre 2026. | Article non relu ; cité pour le contrôle du taux de fausses découvertes, non utilisé ici. |
+| `holm1979simple` | Scandinavian Journal of Statistics 6(2):65-70 | Titre, auteur, revue, volume et pages contrôlés le 4 décembre 2026. | Article non relu ; cité pour la correction de Holm. |
 | ADBench (relecture) | Texte intégral du PDF (arXiv 2206.09426v2) | 30 algorithmes, 57 jeux, 98 436 expériences ; AUCROC et AUCPR ; temps d'entraînement et d'inférence ; quatre types d'anomalies générés (locales, globales, de dépendance, en grappes) ; aucune occurrence de « threshold », « chronolog » ni de F1 dans le texte. | Les mentions « non trouvé » du tableau de positionnement s'appuient sur cette recherche dans le texte. |
 
 ## Limites

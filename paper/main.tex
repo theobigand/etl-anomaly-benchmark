@@ -99,7 +99,11 @@ Card Fraud after SMOTE oversampling, obtaining ROC-AUC $0.51$ and recall $0.02$.
 tabular benchmarks such as ADBench~\cite{han2022adbench} (30 algorithms on 57 datasets) and
 PyOD~\cite{zhao2019pyod} evaluate algorithms outside an ETL workflow: ADBench reports training and
 inference times and generates synthetic local, global, dependency and clustered anomalies, but it
-includes no declarative rule baseline and does not measure in-pipeline operational overhead. Third,
+includes no declarative rule baseline and does not measure in-pipeline operational overhead. The
+evaluation of detectors is itself contested: Wu and Keogh argue that widely used time-series anomaly
+benchmarks are flawed~\cite{wu2021current}, large evaluation suites exist for univariate
+series~\cite{paparrizos2022tsbuad,schmidl2022comprehensive}, and measures and datasets for
+unsupervised outlier detection have been compared systematically~\cite{campos2016evaluation}. Third,
 aggregate dataset scores hide narrow per-defect competence~\cite{goldstein2016comparative}: a rule
 that catches $100\%$ of missing values is blind to multivariate outliers, while a density detector
 misses schema drift. Fourth, real ETL failures span both silent data corruption (invisible to
@@ -1111,7 +1115,11 @@ sources: 17 ADBench problems derive from a UCI table that is also a labelled UCI
 others share an origin. This is a post-hoc re-analysis of the archived per-seed AP, so its comparisons were chosen from those
 reported above after the results were known and it is exploratory. I averaged the five seeds within each problem,
 then resampled whole sources with replacement (10,000 draws, seed 2026), and adjusted the $p$-values of the
-six comparisons with Holm's method (Table~\ref{tab:clustered}). Resampling sources instead of problems widens
+six comparisons with Holm's method~\cite{holm1979simple} (Table~\ref{tab:clustered}). Treating sources as
+clusters follows the logic of cluster-robust inference~\cite{cameron2015practitioner}; I use a source-level bootstrap
+rather than the rank tests Dem\v{s}ar discusses for comparisons over multiple data
+sets~\cite{demsar2006statistical}, and Holm controls the familywise error rate, whereas false-discovery-rate control~\cite{benjamini1995controlling}
+would be less conservative and was not used. Resampling sources instead of problems widens
 the intervals by at most $22\%$ and changes no sign. Only Great Expectations is clearly below Isolation Forest;
 for every other comparison the interval contains zero, so the data neither separate these detectors nor show them to be
 equivalent: no equivalence margin was specified in advance and none is claimed.
