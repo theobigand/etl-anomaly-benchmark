@@ -82,6 +82,7 @@
   "research/operational_features.py": 612,
   "research/extension_analysis.py": 273,
   "research/fusion_analysis.py": 420,
+  "research/group_coverage_matrix.py": 177,
   "research/operational_figures.py": 190,
   "research/operational_models.py": 256,
   "research/operational_nlp.py": 1018,
