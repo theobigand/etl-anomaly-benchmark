@@ -55,3 +55,7 @@ curation processes); 14 P-TAB clusters; the P-TS arms rest on one cluster; descr
 
 Scope: the `exploratory` entry of the scope registry is rebound to this panel (E2 has no scheduled run left), with its frozen panel and exposure ledger
 bound by digest. No confirmatory source and no reserved cluster is touched.
+
+## Erratum (2026-12-05, after independent review)
+
+The nine groups reserved by the split rule are outcome-exposed in `corpus_technical_audit.json` (exposure_class outcome), like the fifteen evaluated ones, because the pilot-candidate probe drew all 24 groups from the 57-group outcome-exposed cohort. D-02 excludes outcome-exposed groups from confirmation, so these nine clusters count as unevaluated but not as confirmatory capacity: the usable unexposed reserve is 23 groups in 22 clusters. The registration text above is kept as written; `corpus_disposition.py` reads the registry `exposed` flag (five plumbing groups only) and does not yet encode the outcome class. E3 itself is a permitted exploratory use under D-02.

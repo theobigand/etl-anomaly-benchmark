@@ -5,7 +5,7 @@ const DISPOSITION_LABELS: Record<string, string> = {
   pilot_evidence: "Pilot evidence",
   exploratory_evaluation_e1: "Evaluated in E1",
   exploratory_evaluation_e3: "Evaluated in E3",
-  reserved_holdout: "Reserved for confirmation",
+  reserved_holdout: "Unevaluated reserve (9 clusters outcome-exposed)",
   prior_evidence_exposed: "Outcome already exposed",
   excluded_with_evidence: "Excluded with evidence",
   descriptive_profile_only: "Descriptive profile only",

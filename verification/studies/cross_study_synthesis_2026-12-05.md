@@ -1,7 +1,7 @@
 # Cross-study synthesis of the exploratory program (2026-12-05)
 
 Evidence class: exploratory throughout. Nothing here is confirmatory; the confirmatory lock stays active (D-15 sizing is not
-satisfied: the protected capacity is 31 reserved clusters, 22 before E3 and 9 added by it, against 416 required by the conservative sizing). Every claim names its
+satisfied: the usable unexposed reserve is 22 clusters, or 31 clusters counting 9 outcome-exposed ones that D-02 excludes from confirmation, against 416 required by the conservative sizing). Every claim names its
 unit of inference, its denominator and the study that supports it. Injected anomalies by versioned operators only: no study here
 measures detection of natural anomalies. Source of each number: the study notes and the machine-readable reports they cite.
 
@@ -16,12 +16,12 @@ measures detection of natural anomalies. Source of each number: the study notes 
 | pilot_evidence | 24 | 24 | executed in the pilot |
 | planned_exploratory_structural | 24 | 23 | executed in E2 where eligible (structural protocols) |
 | exploratory_evaluation_e3 | 15 | 15 | the 24 `pending_selection` groups of the probe, evaluated in E3 (14 P-TAB, 1 P-TS) |
-| reserved_holdout | 32 | 31 | not accessed; protected (23 groups before E3, plus 9 reserved by the E3 split rule) |
+| reserved_holdout | 32 | 31 | not scored; 23 groups in 22 clusters are unexposed and usable for confirmation, 9 groups (9 clusters, reserved by the E3 split rule) are outcome-exposed and excluded from confirmation by D-02 |
 | prior_evidence_exposed | 5 | 5 | exposed by earlier work |
 | descriptive_profile_only | 84 | 82 | below the executor floors; descriptive use only |
 | excluded_with_evidence | 17 | 17 | failed load or structural checks, reasons recorded |
 
-Executed groups are therefore a subset of the acquired corpus: the pilot (24) and E1 (34) cover 58 groups, plus the E2 structural clusters
+Executed groups are therefore a subset of the acquired corpus: the pilot (24), E1 (34) and E3 (15) cover 73 groups, plus the E2 structural clusters
 (P-REL 17, P-SEQ 4, P-NEST 2 with valid results), which is not the breadth of 235. Fifteen records remain ungrouped (14 Monash series blocked on unread upstream terms, `openfda_drug_label`
 licence-cleared but without a governed view). The historical four datasets receive no special weight in any study here.
 
@@ -85,6 +85,6 @@ No arm shows fusion beating both members with an interval that excludes zero; P-
 
 ## Authorization boundary
 
-Confirmatory execution is not authorized. The 31 reserved clusters (22 before E3, 9 added by its split rule) are untouched by scoring; the 15 E3 clusters are exposed and retired
+Confirmatory execution is not authorized. The 31 unevaluated reserved clusters are untouched by scoring, but only 22 are unexposed and usable for confirmation (the 9 added by the E3 split rule are outcome-exposed, D-02); the 15 E3 clusters are exposed and retired
 from confirmatory eligibility. No `pending_selection` group remains. The 14 Monash records and `openfda_drug_label` still need upstream terms or a governed view before any use.
 No confirmatory claim is made anywhere in this program.
