@@ -155,7 +155,7 @@
   "research/unit_pilot_plan.py": 345,
   "research/unit_runner.py": 472,
   "research/unit_scoring.py": 352,
-  "research/utilization_ledger.py": 995,
+  "research/utilization_ledger.py": 993,
   "research/validity_summary.py": 559,
   "research/xes_stream.py": 281,
   "src/etl_benchmark/__main__.py": 36,
