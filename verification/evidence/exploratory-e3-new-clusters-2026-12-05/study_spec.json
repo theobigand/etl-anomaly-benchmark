@@ -1,0 +1,144 @@
+{
+ "arms": [
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "operator": "scale",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 3.0
+  },
+  {
+   "operator": "scale",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 30.0
+  },
+  {
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 2.0
+  },
+  {
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 8.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 0.0
+  },
+  {
+   "operator": "level_shift",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 2.0
+  },
+  {
+   "operator": "level_shift",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 12.0
+  },
+  {
+   "operator": "spike",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 4.0
+  },
+  {
+   "operator": "spike",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 16.0
+  }
+ ],
+ "owner_seed": 207645263,
+ "participations": [
+  {
+   "category": "C3",
+   "group": "elder_home",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C1",
+   "group": "uci:148",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:159",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:270",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:294",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:31",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:372",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:464",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:551",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:601",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:602",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:73",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:80",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:864",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:967",
+   "protocol": "P-TAB"
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e3-new-clusters-2026-12-05"
+}

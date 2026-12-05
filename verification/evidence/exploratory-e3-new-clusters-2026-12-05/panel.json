@@ -1,0 +1,24 @@
+{
+ "groups": [
+  "elder_home",
+  "uci:148",
+  "uci:159",
+  "uci:270",
+  "uci:294",
+  "uci:31",
+  "uci:372",
+  "uci:464",
+  "uci:551",
+  "uci:601",
+  "uci:602",
+  "uci:73",
+  "uci:80",
+  "uci:864",
+  "uci:967"
+ ],
+ "panel_sha256": "74511011db3137c194d7e5955ad1c753410e25a1048f2b0cf368267d43f423e1",
+ "purpose": "exploratory",
+ "seed": 207645263,
+ "selection_rule": "unexposed executor-eligible clusters of the 2026-12-05 load probe with P-TAB or P-TS; 40 percent per protocol (rounded down) reserved by the lowest SHA-256 rank of 'owner_seed:E1-split:cluster', the rule that reproduces E1's own split; within a cluster the group with most test units",
+ "study": "exploratory-e3-new-clusters-2026-12-05"
+}
