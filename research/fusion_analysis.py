@@ -432,15 +432,13 @@ def _arm_report(
             str(constant): c_mean(constant) for constant in C_SENSITIVITY
         },
         "cost_estimate": _cost(in_arm),
+        "fusion_step_median_seconds": float(
+            np.median([p["record"]["evaluation_seconds"] for p in in_arm])
+        ),
     }
 
 
-def report(
-    parts: list[dict[str, Any]],
-    cluster_of: dict[str, str],
-    curator_of: dict[str, str],
-    seed: int,
-) -> dict[str, Any]:
+def report(parts: list[dict[str, Any]], curator_of: dict[str, str], seed: int) -> dict[str, Any]:
     arm_reports: dict[str, Any] = {}
     p_values: list[tuple[str, str, float]] = []
     for arm in sorted({p["arm"] for p in parts}):
@@ -471,14 +469,13 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"{mismatches} stored alert sets differ from the registered rule")
     parts = []
     for part in complete:
-        started = time.perf_counter()
         scores = {d: read_scores(path) for d, path in part["runs"].items()}
+        started = time.perf_counter()
         record = evaluate_participation(scores, part["truth"], part["k"])
         record["evaluation_seconds"] = time.perf_counter() - started
         parts.append(
             {
                 "cluster": mapping["clusters"][part["group"]],
-                "group": part["group"],
                 "arm": part["arm"],
                 "runtime": part["runtime"],
                 "record": record,
@@ -493,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
         "stored_alert_mismatches": mismatches,
         "participation_arms": len(parts),
         "incomplete": incomplete,
-        **report(parts, mapping["clusters"], mapping["curators"], args.seed),
+        **report(parts, mapping["curators"], args.seed),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(out, indent=1, sort_keys=True, default=str) + "\n")

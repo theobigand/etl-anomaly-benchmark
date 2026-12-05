@@ -312,3 +312,387 @@ def test_main_refuses_when_a_stored_alert_set_does_not_follow_the_registered_rul
     with pytest.raises(SystemExit):
         _run_main(tmp_path, mapping, tmp_path / "r.json")
     assert not (tmp_path / "r.json").exists()
+
+
+UNITS = [str(i) for i in range(10)]
+RULE_SCORES = [10.0 - i for i in range(10)]  # unit 0 is the most anomalous, then 1, 2, ...
+ML_SCORES = [0.5, 1.0, 10.0, 9.0, 0.1, 0.2, 0.3, 0.4, 0.05, 0.06]  # units 2, 3, 1, 0, 7, ...
+ARM = ("P-TAB", "shift", 2.0, "pooled")
+
+
+def _scenario(truth, k=2):
+    """Rule members rank 0,1 first and ML members rank 2,3 first; their fusion at k=2 is {2, 0}."""
+    scores = {d: pd.Series(RULE_SCORES, index=UNITS) for d in fa.RULES}
+    scores.update({d: pd.Series(ML_SCORES, index=UNITS) for d in fa.ML})
+    return fa.evaluate_participation(scores, truth, k=k)
+
+
+def test_fusion_recovers_the_unit_each_member_finds_alone_at_the_same_budget():
+    record = _scenario(["0", "2"])
+    pair = record["pairs"]["zscore+iforest"]
+    assert (pair["rule"], pair["ml"], pair["fusion"]) == (0.5, 0.5, 1.0)
+    assert {key: pair[key] for key in ("both", "rule_only", "ml_only", "neither")} == {
+        "both": 0,
+        "rule_only": 1,
+        "ml_only": 1,
+        "neither": 0,
+    }
+    assert (pair["union"], pair["union_size"]) == (1.0, 4)
+    assert set(record["singles"].values()) == {0.5}
+    assert record["positives"] == 2
+    assert record["units"] == 10
+
+
+def test_every_pair_is_named_rule_plus_ml_and_the_constant_sensitivity_uses_them():
+    record = _scenario(["0", "2"])
+    names = {f"{r}+{m}" for r in fa.RULES for m in fa.ML}
+    assert set(record["pairs"]) == names
+    assert set(record["c_sensitivity"]) == {"10", "100"}
+    for table in record["c_sensitivity"].values():
+        assert table == dict.fromkeys(names, 1.0)
+
+
+def test_budgets_are_half_k_and_double_with_their_own_recall():
+    record = _scenario(["0", "2"])
+    half, same, double = (record["budgets"][b] for b in ("half", "k", "double"))
+    assert (half["k"], same["k"], double["k"]) == (1, 2, 4)
+    one = half["pairs"]["zscore+iforest"]
+    assert (one["rule"], one["ml"], one["fusion"], one["union_size"]) == (0.5, 0.5, 0.5, 2)
+    four = double["pairs"]["zscore+iforest"]
+    assert (four["rule"], four["ml"], four["fusion"], four["union_size"]) == (1.0, 1.0, 1.0, 4)
+    assert record["pairs"] == same["pairs"]
+
+
+def test_family_fusions_report_their_members_mean():
+    record = _scenario(["0", "2"])
+    assert record["families"]["rule"] == {"fusion": 0.5, "members_mean": 0.5}
+    assert record["families"]["ml"] == {"fusion": 0.5, "members_mean": 0.5}
+    assert record["families"]["all"] == {"fusion": 0.5, "members_mean": 0.5}
+
+
+def test_the_highest_scores_are_the_alerts_so_a_low_scored_positive_is_missed():
+    record = _scenario(["8", "9"])
+    assert set(record["singles"].values()) == {0.0}
+    assert record["pairs"]["iqr+lof"]["fusion"] == 0.0
+
+
+@pytest.mark.parametrize(("truth", "expected"), [(["0"], 1.0), (["0", "1", "2", "3"], 0.5)])
+def test_the_attainable_recall_is_k_over_the_injected_count_capped_at_one(truth, expected):
+    assert _scenario(truth)["max_recall"] == expected
+
+
+def test_a_zero_budget_selects_no_alert():
+    scores = pd.Series([3.0, 2.0, 1.0], index=["a", "b", "c"])
+    assert fa.alerts(scores, 0) == []
+
+
+def test_a_missing_score_is_an_error_not_a_low_score():
+    scores = pd.Series([1.0, float("nan")], index=["a", "b"])
+    with pytest.raises(ValueError, match="^a missing score is not a score$"):
+        fa.alerts(scores, 1)
+    members = {d: pd.Series(RULE_SCORES, index=UNITS) for d in fa.RULES + fa.ML}
+    members["knn"] = pd.Series([float("nan")] + RULE_SCORES[1:], index=UNITS)
+    with pytest.raises(ValueError, match="^a missing score is not a score$"):
+        fa.evaluate_participation(members, ["0"], k=2)
+
+
+def test_recall_needs_a_positive_unit():
+    with pytest.raises(ValueError, match="^recall needs at least one positive unit$"):
+        fa.recall(["a"], [])
+
+
+def test_the_arm_defaults_are_the_registered_operator_without_severity_and_pooled_features():
+    assert fa.arm_of({"protocol": "P-TAB"}) == ("P-TAB", "registered", 0.0, "pooled")
+    full = {
+        "protocol": "P-TS",
+        "operator": "spike",
+        "severity": 4,
+        "preprocessing": "series_scaled",
+    }
+    assert fa.arm_of(full) == ("P-TS", "spike", 4.0, "series_scaled")
+
+
+def test_the_member_chosen_without_the_evaluated_clusters_labels_is_the_stronger_elsewhere():
+    means = {"c1": (0.9, 0.1), "c2": (0.8, 0.2), "c3": (0.1, 0.9)}
+    assert fa.selected_member(means, "c3") == "rule"
+    assert fa.selected_member(means, "c1") == "ml"
+    assert fa.selected_member({"c1": (0.5, 0.5), "c2": (0.5, 0.5)}, "c1") is None
+
+
+def test_inference_needs_three_clusters_and_carries_the_seed():
+    curators = {"a": "x", "b": "y", "c": "x"}
+    assert fa.infer({"a": 0.1, "b": 0.2}, curators, seed=5) is None
+    result = fa.infer({"a": 0.1, "b": 0.2, "c": 0.4}, curators, seed=5)
+    assert result["n"] == 3
+    assert result["seed"] == 5
+
+
+def _selection_parts():
+    def record(fusion, rule, ml):
+        pairs = {
+            f"{r}+{m}": {"fusion": fusion, "rule": rule, "ml": ml} for r in fa.RULES for m in fa.ML
+        }
+        return {"pairs": pairs}
+
+    return [
+        {"cluster": "c1", "arm": ARM, "record": record(0.5, 0.9, 0.1)},
+        {"cluster": "c2", "arm": ARM, "record": record(0.5, 0.7, 0.3)},
+        {"cluster": "c3", "arm": ARM, "record": record(0.5, 0.2, 0.8)},
+        {
+            "cluster": "c9",
+            "arm": ("P-TS", "spike", 4.0, "series_scaled"),
+            "record": record(0, 0, 0),
+        },
+    ]
+
+
+def test_selected_member_contrasts_use_only_the_other_clusters_of_the_same_arm():
+    values = fa.selected_contrasts(_selection_parts(), ARM)
+    assert values == pytest.approx({"c1": 0.4, "c2": -0.2, "c3": 0.3})
+
+
+def _loaded_part(scale):
+    seconds = {d: float(i + 1) * scale for i, d in enumerate(fa.RULES + fa.ML)}
+    return {
+        "runtime": {
+            d: {"seconds": s, "peak_rss_mb": 100.0 * (i + 1)}
+            for i, (d, s) in enumerate(seconds.items())
+        }
+    }
+
+
+def test_the_cost_estimate_sums_member_seconds_and_takes_the_largest_member_memory():
+    cost = fa._cost([_loaded_part(1), _loaded_part(2), _loaded_part(3)])
+    # seconds: zscore 1, iqr 2, then iforest..lof 3..9; the scale-2 part is the median
+    assert cost["all_nine"] == {"median_seconds": 90.0, "median_peak_rss_mb": 900.0}
+    assert cost["rule_family"]["median_seconds"] == 6.0
+    assert cost["ml_family"]["median_seconds"] == 2 * (3 + 4 + 5 + 6 + 7 + 8 + 9)
+    assert cost["rule_family"]["median_peak_rss_mb"] == 200.0
+    assert cost["ml_family"]["median_peak_rss_mb"] == 900.0
+    assert cost["pair_mean"]["median_seconds"] == pytest.approx(2 * (1.5 + 6.0))
+    assert cost["pair_mean"]["median_peak_rss_mb"] == pytest.approx(
+        np.mean([max(r, m) for r in (100, 200) for m in (300, 400, 500, 600, 700, 800, 900)])
+    )
+    assert cost["single_median_seconds"]["knn"] == 2 * 8.0
+
+
+def _scenario_parts():
+    parts = []
+    for cluster in ("c1", "c2", "c3"):
+        record = _scenario(["0", "2"])
+        record["evaluation_seconds"] = 0.0
+        parts.append(
+            {
+                "cluster": cluster,
+                "arm": ARM,
+                "runtime": _loaded_part(1)["runtime"],
+                "record": record,
+            }
+        )
+    return parts
+
+
+def test_report_aggregates_exact_gains_complementarity_and_sensitivities_by_cluster():
+    curators = {"c1": "x", "c2": "y", "c3": "x"}
+    out = fa.report(_scenario_parts(), curators, seed=3)
+    assert set(out) == {"arms", "holm_family_size"}
+    arm = out["arms"]["P-TAB|shift|2.0|pooled"]
+    assert set(arm) == {
+        "participations",
+        "clusters",
+        "units_and_k_by_cluster",
+        "co_primary",
+        "secondary",
+        "family_fusions_minus_members_mean",
+        "complementarity_share_of_injected",
+        "budget_sensitivity_mean_over_clusters",
+        "budget_double_reference",
+        "c_sensitivity_fusion_recall_mean_over_clusters",
+        "cost_estimate",
+        "fusion_step_median_seconds",
+    }
+    assert arm["participations"] == 3
+    assert arm["units_and_k_by_cluster"]["c1"] == {"units": 10, "k": 2, "max_recall": 1.0}
+    gains = {name: block["by_cluster"] for name, block in arm["co_primary"].items()}
+    assert gains == {
+        "fusion_minus_rule": dict.fromkeys(("c1", "c2", "c3"), 0.5),
+        "fusion_minus_ml": dict.fromkeys(("c1", "c2", "c3"), 0.5),
+    }
+    assert set(arm["secondary"]) == {
+        "fusion_minus_member_average",
+        "fusion_minus_best_member_in_hindsight_oracle",
+        "fusion_minus_leave_one_cluster_out_member",
+    }
+    assert arm["secondary"]["fusion_minus_member_average"]["by_cluster"]["c1"] == 0.5
+    assert (
+        arm["secondary"]["fusion_minus_best_member_in_hindsight_oracle"]["by_cluster"]["c2"] == 0.5
+    )
+    assert set(arm["family_fusions_minus_members_mean"]) == {"rule", "ml", "all"}
+    assert arm["family_fusions_minus_members_mean"]["all"]["by_cluster"]["c3"] == 0.0
+    assert arm["complementarity_share_of_injected"] == {
+        "both": 0.0,
+        "rule_only": 0.5,
+        "ml_only": 0.5,
+        "neither": 0.0,
+    }
+    assert arm["budget_sensitivity_mean_over_clusters"] == {
+        "half": {"fusion_minus_rule": 0.0, "fusion_minus_ml": 0.0},
+        "k": {"fusion_minus_rule": 0.5, "fusion_minus_ml": 0.5},
+        "double": {"fusion_minus_rule": 0.0, "fusion_minus_ml": 0.0},
+    }
+    assert arm["budget_double_reference"] == {"union_recall": 1.0, "fusion_recall": 1.0}
+    assert arm["c_sensitivity_fusion_recall_mean_over_clusters"] == {"10": 1.0, "100": 1.0}
+    assert out["holm_family_size"] == 2
+    assert arm["co_primary"]["fusion_minus_rule"]["analysis"]["seed"] == 3
+
+
+def test_main_reports_the_manifest_digest_the_incomplete_arms_and_the_seed(tmp_path):
+    mapping = _synthetic_study(tmp_path / "runs", budget=3)
+    manifest = tmp_path / "MANIFEST.sha256"
+    manifest.write_text("abc  file\n")
+    (tmp_path / "mapping.json").write_text(json.dumps(mapping))
+    out = tmp_path / "report.json"
+    fa.main(
+        [
+            "--runs", str(tmp_path / "runs"),
+            "--mapping", str(tmp_path / "mapping.json"),
+            "--registration", str(REGISTRATION),
+            "--manifest", str(manifest),
+            "--seed", "11",
+            "--output", str(out),
+        ]
+    )  # fmt: skip
+    report = json.loads(out.read_text())
+    assert set(report) == {
+        "study",
+        "registration_sha256",
+        "manifest_sha256",
+        "stored_alert_mismatches",
+        "participation_arms",
+        "incomplete",
+        "arms",
+        "holm_family_size",
+    }
+    assert report["study"] == "exploratory-fusion-f1-2026-12-05"
+    assert report["manifest_sha256"] == hashlib.sha256(manifest.read_bytes()).hexdigest()
+    assert report["stored_alert_mismatches"] == 0
+    assert report["incomplete"] == []
+    arm = report["arms"]["P-TAB|shift|2.0|pooled"]
+    assert arm["co_primary"]["fusion_minus_ml"]["analysis"]["seed"] == 11
+
+
+def test_a_failed_run_is_skipped_without_hiding_the_runs_after_it(tmp_path):
+    units = [str(i) for i in range(10)]
+    scores = [float(10 - j) for j in range(10)]
+    stored = fa.alerts(pd.Series(scores, index=units), 2)
+    for i, det in enumerate(fa.RULES + fa.ML):
+        _write_run(
+            tmp_path, f"b{i}", detector=det, group="g1", units=units, truth=["0"],
+            scores=scores, alerts=stored,
+        )  # fmt: skip
+    _write_run(
+        tmp_path, "a-failed", detector="zscore", group="g1", units=units, truth=["0"],
+        scores=scores, alerts=stored,
+    )  # fmt: skip
+    failed = tmp_path / "a-failed" / "result.json"
+    failed.write_text(json.dumps({**json.loads(failed.read_text()), "status": "failed"}))
+    parts, incomplete, mismatches = fa.load_participations([tmp_path])
+    assert len(parts) == 1
+    assert (incomplete, mismatches) == ([], 0)
+    assert parts[0]["seed"] == 1
+    assert parts[0]["k"] == 2
+    assert parts[0]["truth"] == ["0"]
+    assert parts[0]["runtime"]["zscore"] == {"seconds": 1.5, "peak_rss_mb": 100.0}
+
+
+def test_two_completed_runs_of_one_detector_in_a_participation_are_an_error(tmp_path):
+    units = [str(i) for i in range(10)]
+    scores = [float(10 - j) for j in range(10)]
+    stored = fa.alerts(pd.Series(scores, index=units), 2)
+    for name in ("one", "two"):
+        _write_run(
+            tmp_path, name, detector="knn", group="g1", units=units, truth=["0"],
+            scores=scores, alerts=stored,
+        )  # fmt: skip
+    with pytest.raises(ValueError, match="duplicate completed run for .* knn"):
+        fa.load_participations([tmp_path])
+
+
+def test_an_unfrozen_registration_names_both_digests(tmp_path):
+    registration = tmp_path / "registration.md"
+    registration.write_text("changed")
+    actual = hashlib.sha256(b"changed").hexdigest()
+    with pytest.raises(SystemExit, match=f"has sha256 {actual}, expected {'0' * 64}"):
+        fa.verify_registration(registration, expected="0" * 64)
+
+
+def test_no_budget_means_no_alert_and_no_recall_for_any_method():
+    record = _scenario(["0"], k=0)
+    assert set(record["singles"].values()) == {0.0}
+    assert record["pairs"]["zscore+iforest"]["fusion"] == 0.0
+    assert record["pairs"]["zscore+iforest"]["union_size"] == 0
+
+
+def test_every_analysis_in_the_report_carries_the_given_seed_and_selection_uses_other_clusters():
+    parts = _scenario_parts()
+    for part, (rule, ml) in zip(parts, ((0.9, 0.1), (0.7, 0.3), (0.2, 0.8)), strict=True):
+        for pair in part["record"]["pairs"].values():
+            pair.update(fusion=0.5, rule=rule, ml=ml)
+    arms = fa.report(parts, {"c1": "x", "c2": "y", "c3": "x"}, seed=3)["arms"]
+    arm = arms["P-TAB|shift|2.0|pooled"]
+    selected = arm["secondary"]["fusion_minus_leave_one_cluster_out_member"]
+    assert selected["by_cluster"] == pytest.approx({"c1": 0.4, "c2": -0.2, "c3": 0.3})
+    analyses = [b["analysis"] for b in arm["secondary"].values()]
+    analyses += [b["analysis"] for b in arm["co_primary"].values()]
+    analyses += [b["analysis"] for b in arm["family_fusions_minus_members_mean"].values()]
+    assert [a["seed"] for a in analyses] == [3] * len(analyses)
+
+
+def test_an_arm_with_fewer_than_three_clusters_has_no_inference_and_an_empty_holm_family():
+    out = fa.report(_scenario_parts()[:2], {"c1": "x", "c2": "y"}, seed=3)
+    arm = out["arms"]["P-TAB|shift|2.0|pooled"]
+    assert arm["co_primary"]["fusion_minus_rule"]["analysis"] is None
+    assert out["holm_family_size"] == 0
+
+
+def test_the_report_is_written_sorted_and_indented_into_new_directories(tmp_path):
+    mapping = _synthetic_study(tmp_path / "runs", budget=3)
+    out = tmp_path / "nested" / "deeper" / "report.json"
+    _run_main(tmp_path, mapping, out)
+    text = out.read_text()
+    assert text == json.dumps(json.loads(text), indent=1, sort_keys=True) + "\n"
+
+
+def test_the_default_seed_is_the_study_seed_and_the_fusion_step_is_timed(tmp_path):
+    mapping = _synthetic_study(tmp_path / "runs", budget=3)
+    out = tmp_path / "report.json"
+    _run_main(tmp_path, mapping, out)
+    arm = json.loads(out.read_text())["arms"]["P-TAB|shift|2.0|pooled"]
+    assert arm["co_primary"]["fusion_minus_rule"]["analysis"]["seed"] == 207645263
+    assert arm["fusion_step_median_seconds"] > 0
+
+
+@pytest.mark.parametrize("missing", ["--runs", "--mapping", "--registration", "--output"])
+def test_each_required_argument_is_required(tmp_path, missing):
+    arguments = {
+        "--runs": str(tmp_path),
+        "--mapping": str(tmp_path / "m.json"),
+        "--registration": str(REGISTRATION),
+        "--output": str(tmp_path / "o.json"),
+    }
+    argv = [x for k, v in arguments.items() if k != missing for x in (k, v)]
+    with pytest.raises(SystemExit) as error:
+        fa.main(argv)
+    assert error.value.code == 2
+
+
+def test_the_command_line_help_describes_the_study(capsys):
+    with pytest.raises(SystemExit):
+        fa.main(["--help"])
+    assert "Exploratory common-budget rank fusion over stored" in capsys.readouterr().out
+
+
+def test_stored_alert_mismatches_are_counted_in_the_refusal(tmp_path):
+    mapping = _synthetic_study(tmp_path / "runs", budget=5)
+    with pytest.raises(SystemExit, match="^36 stored alert sets differ from the registered rule$"):
+        _run_main(tmp_path, mapping, tmp_path / "r.json")
