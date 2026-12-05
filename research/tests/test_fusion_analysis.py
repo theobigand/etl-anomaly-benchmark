@@ -301,7 +301,8 @@ def test_main_writes_a_report_with_cluster_level_inference_and_holm(tmp_path):
     rule = arm["co_primary"]["fusion_minus_rule"]
     assert set(rule["by_cluster"]) == {"c-g1", "c-g2", "c-g3", "c-g4"}
     assert rule["analysis"]["n"] == 4
-    assert "holm_p" in rule["analysis"]
+    assert rule["analysis"]["holm_p"] >= rule["analysis"]["permutation_p"]
+    assert 0 < rule["analysis"]["holm_p"] <= 1
     assert report["holm_family_size"] == 2
     assert set(arm["budget_sensitivity_mean_over_clusters"]) == {"half", "k", "double"}
     assert arm["cost_estimate"]["all_nine"]["median_seconds"] == pytest.approx(9 * 1.5)
