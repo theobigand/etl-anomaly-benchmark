@@ -40,6 +40,8 @@ where = ["src"]
 pythonpath = ["src"]
 testpaths = ["tests", "research/tests", "slides/tests"]
 addopts = "-ra -q"
+# The fault-matrix tests copy the code and experiments/ per case; keep only failed tests' copies.
+tmp_path_retention_policy = "failed"
 filterwarnings = ["ignore:.pin_memory. argument is set as true:UserWarning"]
 markers = [
     "browser: needs the pinned Chromium; deselected everywhere except the slide-quality gate (SLIDES_REQUIRE_BROWSER=1)",
