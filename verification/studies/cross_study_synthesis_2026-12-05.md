@@ -5,7 +5,7 @@ satisfied: the usable unexposed reserve is 22 clusters, or 31 clusters counting 
 unit of inference, its denominator and the study that supports it. Injected anomalies by versioned operators only: no study here
 measures detection of natural anomalies. Source of each number: the study notes and the machine-readable reports they cite.
 
-## Corpus and coverage denominators (derivation: `verification/evidence/executor_probe_2026-12-05/corpus_disposition_2026-12-05.json`)
+## Corpus and coverage denominators (derivation: `verification/evidence/coverage/corpus_disposition_2026-12-05.json`)
 
 235 provenance groups in 231 clusters, one disposition each (cluster and group counts differ because several groups can share a cluster). The table below is the
 2026-12-05 disposition file built by `research/corpus_disposition.py` with the E3 extension and the audit's outcome-exposure class (the 24 `pending_selection` groups became 15 evaluated and 9 reserved but outcome-exposed); the coverage matrix is regenerated from it:
@@ -90,3 +90,7 @@ No arm shows fusion beating both members with an interval that excludes zero; P-
 Confirmatory execution is not authorized. The 31 unevaluated reserved clusters are untouched by scoring, but only 22 are unexposed and usable for confirmation (the 9 added by the E3 split rule are outcome-exposed, D-02); the 15 E3 clusters are exposed and retired
 from confirmatory eligibility. No `pending_selection` group remains. The 14 Monash records and `openfda_drug_label` still need upstream terms or a governed view before any use.
 No confirmatory claim is made anywhere in this program.
+
+## Review findings carried forward (2026-12-05, model-assisted engineering review)
+
+Confirmed, non-blocking, outputs committed so far are unaffected: `research/operational_performance.py` drops timeouts from the size and scaling summaries and ranks the Pareto front on completed runs only (censoring is reported elsewhere), raises on a cell made only of failed rows, and omits `missing_artifact` runs from the failure-reason table; `research/corpus_disposition.py` checks the reserved cluster before sibling exposure and fails open when no audit is given (the committed data has neither case). The pooled-arm Holm family of E3 was not computed. These are listed as open limitations; fixing them requires a governed mutation re-measurement.

@@ -60,5 +60,5 @@ nine-detector set 6.7 s against 1.2 s for a pair (median peak memory 334 MB agai
 
 ## Not done
 
-Operational analysis of the E3 runs (research question 4 beyond the cost figures above) and the P-TS single-cluster comparison with E1b beyond the descriptive row.
+The second registered Holm family (over the pooled arms) was not computed: `research/extension_analysis.py` has no Holm step, the five-arm Holm above was computed by hand from the report's permutation p-values, and two pooled permutation p-values are exactly 0.0 because the sign-flip sampling used for more than 15 clusters never counts the observed statistic (read them as p below 1/N). The operational analysis of the E3 runs is in `verification/evidence/operational-performance-e3-2026-12-05/`. Not done: the P-TS single-cluster comparison with E1b beyond the descriptive row.
 The recurrence layer (E3 minus E1) has bootstrap intervals only and no p-value, so no Holm adjustment applies to it; the registered plan's Holm over the five arms was applied to the E3 permutation p-values above.
