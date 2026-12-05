@@ -94,7 +94,7 @@ SUPPLEMENTS = (
     ROOT / "docs/thesis-remediation/evidence/focused-protocol-engine-2026-12-05/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-corpus-utilization-2026-11-30/measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-site-export-2026-11-30/measurement.json",
+    ROOT / "docs/thesis-remediation/evidence/focused-site-export-2026-12-05/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-openalex-nested-2026-12-02/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-operational-performance-2026-12-05"

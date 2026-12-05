@@ -16,7 +16,7 @@ async function fetchJson<T>(relPath: string): Promise<T> {
 }
 
 export async function loadSiteBundle(): Promise<SiteBundle> {
-  const [facts, datasets, architecture, technologies, benchmark, observability, aiops] =
+  const [facts, datasets, architecture, technologies, benchmark, observability, aiops, program] =
     await Promise.all([
       fetchJson<SiteBundle["facts"]>("data/facts.json"),
       fetchJson<SiteBundle["datasets"]>("data/datasets.json"),
@@ -25,6 +25,7 @@ export async function loadSiteBundle(): Promise<SiteBundle> {
       fetchJson<SiteBundle["benchmark"]>("data/benchmark_results.json"),
       fetchJson<SiteBundle["observability"]>("data/observability_lab.json"),
       fetchJson<SiteBundle["aiops"]>("data/aiops_lab.json"),
+      fetchJson<SiteBundle["program"]>("data/exploratory_program.json"),
     ]);
-  return { facts, datasets, architecture, technologies, benchmark, observability, aiops };
+  return { facts, datasets, architecture, technologies, benchmark, observability, aiops, program };
 }

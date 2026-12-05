@@ -68,7 +68,7 @@ licence-cleared but without a governed view). The historical four datasets recei
 
 ![Rule minus ML recall per P-TAB arm, E1 against E3](figures/e1_e3_rule_minus_ml_2026-12-05.svg)
 
-Cluster means and 95 percent bootstrap intervals of the rule-minus-ML recall at the 1 percent budget, per P-TAB arm, for E1 (21 to 22 clusters) and E3 (14 clusters, one curator). Source: `verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/extension_report_e3_2026-12-05.json`; script: `figures/make_e1_e3_rule_minus_ml.py <repo root> <output stem>`. Exploratory; intervals are unadjusted (Holm results are in the E3 results note).
+Cluster means and 95 percent bootstrap intervals of the rule-minus-ML recall at the 1 percent budget, per P-TAB arm, for E1 (21 to 22 clusters) and E3 (14 clusters, one curator). Source: `verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/extension_report_e3_2026-12-05.json`; script: `paper/make_e1_e3_figure.py <repo root> <output stem>`. Exploratory; intervals are unadjusted (Holm results are in the E3 results note).
 
 ## Threats to validity
 
