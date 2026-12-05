@@ -87,10 +87,11 @@
    "descriptive_profile_only": 82,
    "excluded_with_evidence": 17,
    "exploratory_evaluation_e1": 34,
+   "exploratory_evaluation_e2": 23,
    "exploratory_evaluation_e3": 15,
    "pilot_evidence": 24,
-   "planned_exploratory_structural": 23,
    "prior_evidence_exposed": 5,
+   "represented_by_cluster_sibling": 1,
    "reserved_holdout": 22,
    "reserved_outcome_exposed": 9
   },
@@ -98,10 +99,11 @@
    "descriptive_profile_only": 84,
    "excluded_with_evidence": 17,
    "exploratory_evaluation_e1": 34,
+   "exploratory_evaluation_e2": 23,
    "exploratory_evaluation_e3": 15,
    "pilot_evidence": 24,
-   "planned_exploratory_structural": 24,
    "prior_evidence_exposed": 5,
+   "represented_by_cluster_sibling": 1,
    "reserved_holdout": 23,
    "reserved_outcome_exposed": 9
   },
@@ -246,7 +248,7 @@
    {
     "cluster": "cincinnati_emergency_communications_calls",
     "curator": "data.cincinnati-oh.gov",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "emergency call handling",
     "group": "cincinnati_emergency_communications_calls",
     "units": 164525
@@ -254,7 +256,7 @@
    {
     "cluster": "cincinnati_emergency_communications_calls",
     "curator": "data.cincinnati-oh.gov",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "represented_by_cluster_sibling",
     "domain": "emergency fire and medical dispatch",
     "group": "cincinnati_fire_dispatch",
     "units": 96071
@@ -510,7 +512,7 @@
    {
     "cluster": "fec_federal_campaign_finance_filings",
     "curator": "fec.gov",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "federal campaign finance",
     "group": "fec_federal_campaign_finance_filings",
     "units": 742533
@@ -550,7 +552,7 @@
    {
     "cluster": "france_baac_road_accidents",
     "curator": "data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "road safety",
     "group": "france_baac_road_accidents",
     "units": 342515
@@ -654,7 +656,7 @@
    {
     "cluster": "gtfs_fr_alterneo",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_alterneo",
     "units": 367750
@@ -662,7 +664,7 @@
    {
     "cluster": "gtfs_fr_aravis",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_aravis",
     "units": 396301
@@ -670,7 +672,7 @@
    {
     "cluster": "gtfs_fr_citea",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_citea",
     "units": 497486
@@ -678,7 +680,7 @@
    {
     "cluster": "gtfs_fr_diviamobilites",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_diviamobilites",
     "units": 712352
@@ -686,7 +688,7 @@
    {
     "cluster": "gtfs_fr_filibus",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_filibus",
     "units": 255903
@@ -710,7 +712,7 @@
    {
     "cluster": "gtfs_fr_palmbus",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_palmbus",
     "units": 836508
@@ -718,7 +720,7 @@
    {
     "cluster": "gtfs_fr_sankeo",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_sankeo",
     "units": 377481
@@ -726,7 +728,7 @@
    {
     "cluster": "gtfs_fr_sibra",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_sibra",
     "units": 269669
@@ -734,7 +736,7 @@
    {
     "cluster": "gtfs_fr_tango",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_tango",
     "units": 387117
@@ -742,7 +744,7 @@
    {
     "cluster": "gtfs_fr_transvilles",
     "curator": "transport.data.gouv.fr",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "public transport timetables",
     "group": "gtfs_fr_transvilles",
     "units": 325127
@@ -1062,7 +1064,7 @@
    {
     "cluster": "openfoodfacts",
     "curator": "openfoodfacts",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "consumer products",
     "group": "openfoodfacts",
     "units": 9688
@@ -1070,7 +1072,7 @@
    {
     "cluster": "openlibrary",
     "curator": "internet archive",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "library catalogue",
     "group": "openlibrary",
     "units": 19269
@@ -1086,7 +1088,7 @@
    {
     "cluster": "ourairports_db",
     "curator": "ourairports",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "aviation infrastructure",
     "group": "ourairports_db",
     "units": 180458
@@ -1134,7 +1136,7 @@
    {
     "cluster": "rabobank_ict",
     "curator": "4tu",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "IT service management",
     "group": "rabobank_ict",
     "units": 46616
@@ -1150,7 +1152,7 @@
    {
     "cluster": "reactome_curated_pathway_database",
     "curator": "reactome.org",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "molecular pathway biology",
     "group": "reactome_curated_pathway_database",
     "units": 486907
@@ -1270,7 +1272,7 @@
    {
     "cluster": "terralore_chronicle_db",
     "curator": "zenodo",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "historical chronicle archives",
     "group": "terralore_chronicle_db",
     "units": 16754
@@ -1286,7 +1288,7 @@
    {
     "cluster": "tue_travel_claims",
     "curator": "4tu",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "university administration",
     "group": "tue_travel_claims",
     "units": 10500
@@ -1830,7 +1832,7 @@
    {
     "cluster": "uk_charity_commission",
     "curator": "ccew",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "charitable sector regulation",
     "group": "uk_charity_commission",
     "units": 19952
@@ -1878,7 +1880,7 @@
    {
     "cluster": "usda_fdc",
     "curator": "usda ars",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "food composition and nutrition",
     "group": "usda_fdc",
     "units": 644125
@@ -1902,7 +1904,7 @@
    {
     "cluster": "volvo_it",
     "curator": "4tu",
-    "disposition": "planned_exploratory_structural",
+    "disposition": "exploratory_evaluation_e2",
     "domain": "IT service management",
     "group": "volvo_it",
     "units": 7554

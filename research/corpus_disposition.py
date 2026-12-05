@@ -62,10 +62,11 @@ def build(
     e1: Path,
     reserved: Path,
     loadpool: Path,
-    extensions: dict[str, tuple[Path, Path]] | None = None,
+    extensions: dict[str, tuple[Path, Path | None]] | None = None,
     audit: Path | None = None,
 ) -> dict[str, Any]:
-    """``extensions`` maps a disposition label to the (panel, reserved holdout) of a later study.
+    """``extensions`` maps a disposition label to the (panel, reserved holdout) of a later study;
+    the reserved holdout is None when the study set none aside.
 
     ``audit`` is the corpus technical audit; a reserved group whose exposure class is not
     ``unexposed`` cannot count as confirmatory capacity (D-02).
@@ -87,7 +88,11 @@ def build(
             for label, (panel, _held) in later.items()
         },
         "reserved_clusters": set(json.loads(reserved.read_text())["clusters"]).union(
-            *(set(json.loads(held.read_text())["clusters"]) for _panel, held in later.values())
+            *(
+                set(json.loads(held.read_text())["clusters"])
+                for _panel, held in later.values()
+                if held is not None
+            )
         ),
         "eligible": eligible,
         "floor_failed_load": failed,

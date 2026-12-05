@@ -219,3 +219,33 @@ def test_build_reads_the_outcome_class_of_the_audit(tmp_path):
     assert out["counts"] == {"reserved_holdout": 1, "reserved_outcome_exposed": 1}
     without = cd.build(tmp_path, pilot, e1, reserved, pool)
     assert without["dispositions"] == {"r": "reserved_holdout", "u": "reserved_holdout"}
+
+
+def test_an_extension_study_without_a_reserve_claims_its_groups_and_represents_siblings(tmp_path):
+    import json
+
+    table = {
+        "a": {"cluster": "c1", "floor": True, "exposed": False},
+        "sib": {"cluster": "c1", "floor": True, "exposed": False},
+        "b": {"cluster": "c2", "floor": True, "exposed": False},
+    }
+    ledger = {g: {"protocols": ["P-SEQ"]} for g in table}
+    (tmp_path / "utilization_ledger.json").write_text(json.dumps({"groups": ledger}))
+    (tmp_path / "unit_pilot_panel.json").write_text(json.dumps({"table": table}))
+    pilot, e1, reserved = (tmp_path / n for n in ("pilot.json", "e1.json", "reserved.json"))
+    pilot.write_text(json.dumps({"groups": [], "technical_exclusions": {}}))
+    e1.write_text(json.dumps({"groups": []}))
+    reserved.write_text(json.dumps({"clusters": []}))
+    panel = tmp_path / "e2_panel.json"
+    panel.write_text(json.dumps({"groups": ["a"]}))
+    pool = tmp_path / "pool.json"
+    rows = [{"group": g, "status": "ok", "test_units": 1000} for g in table]
+    pool.write_text(json.dumps(rows))
+    out = cd.build(
+        tmp_path, pilot, e1, reserved, pool, {"exploratory_evaluation_e2": (panel, None)}
+    )
+    assert out["dispositions"] == {
+        "a": "exploratory_evaluation_e2",
+        "b": "planned_exploratory_structural",
+        "sib": "represented_by_cluster_sibling",
+    }

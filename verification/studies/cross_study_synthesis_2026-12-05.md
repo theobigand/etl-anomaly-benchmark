@@ -14,7 +14,8 @@ measures detection of natural anomalies. Source of each number: the study notes 
 |---|---:|---:|---|
 | exploratory_evaluation_e1 | 34 | 34 | executed in E1 (E1b amendment for P-TS) |
 | pilot_evidence | 24 | 24 | executed in the pilot |
-| planned_exploratory_structural | 24 | 23 | executed in E2 where eligible (structural protocols) |
+| exploratory_evaluation_e2 | 23 | 23 | run in E2 (structural protocols; valid results for P-REL 17, P-SEQ 4, P-NEST 2 clusters, descriptive for the last two) |
+| represented_by_cluster_sibling | 1 | 1 | planned for the structural study, but its cluster is already represented by an E2 group |
 | exploratory_evaluation_e3 | 15 | 15 | the 24 `pending_selection` groups of the probe, evaluated in E3 (14 P-TAB, 1 P-TS) |
 | reserved_holdout | 23 | 22 | not scored; unexposed, usable for confirmation |
 | reserved_outcome_exposed | 9 | 9 | not scored; reserved by the E3 split rule but outcome-exposed, excluded from confirmation by D-02 |
@@ -22,8 +23,8 @@ measures detection of natural anomalies. Source of each number: the study notes 
 | descriptive_profile_only | 84 | 82 | below the executor floors; descriptive use only |
 | excluded_with_evidence | 17 | 17 | failed load or structural checks, reasons recorded |
 
-Executed groups are therefore a subset of the acquired corpus: the pilot (24), E1 (34) and E3 (15) cover 73 groups, plus the E2 structural clusters
-(P-REL 17, P-SEQ 4, P-NEST 2 with valid results), which is not the breadth of 235. Fifteen records remain ungrouped (14 Monash series blocked on unread upstream terms, `openfda_drug_label`
+Executed groups are therefore a subset of the acquired corpus: the pilot (24), E1 (34), E2 (23) and E3 (15) cover 96 groups; E2 has valid results for
+P-REL 17, P-SEQ 4 and P-NEST 2 clusters only. That is not the breadth of 235. Fifteen records remain ungrouped (14 Monash series blocked on unread upstream terms, `openfda_drug_label`
 licence-cleared but without a governed view). The historical four datasets receive no special weight in any study here.
 
 ## Study ledger (denominators kept separate)

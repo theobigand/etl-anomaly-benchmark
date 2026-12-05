@@ -4,7 +4,9 @@ import type { SiteBundle } from "../types";
 const DISPOSITION_LABELS: Record<string, string> = {
   pilot_evidence: "Pilot evidence",
   exploratory_evaluation_e1: "Evaluated in E1",
+  exploratory_evaluation_e2: "Run in E2 (structural protocols)",
   exploratory_evaluation_e3: "Evaluated in E3",
+  represented_by_cluster_sibling: "Cluster already represented",
   reserved_holdout: "Reserved for confirmation (unexposed)",
   reserved_outcome_exposed: "Unevaluated, outcome-exposed (not confirmatory)",
   prior_evidence_exposed: "Outcome already exposed",

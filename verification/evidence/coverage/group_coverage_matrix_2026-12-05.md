@@ -7,10 +7,11 @@
 | descriptive_profile_only | 84 | 82 |
 | excluded_with_evidence | 17 | 17 |
 | exploratory_evaluation_e1 | 34 | 34 |
+| exploratory_evaluation_e2 | 23 | 23 |
 | exploratory_evaluation_e3 | 15 | 15 |
 | pilot_evidence | 24 | 24 |
-| planned_exploratory_structural | 24 | 23 |
 | prior_evidence_exposed | 5 | 5 |
+| represented_by_cluster_sibling | 1 | 1 |
 | reserved_holdout | 23 | 22 |
 | reserved_outcome_exposed | 9 | 9 |
 
@@ -33,8 +34,8 @@
 | cdc_covid_vaccination_reporting | descriptive_profile_only | cdc_covid_vaccination_reporting | data.cdc.gov | 1476 |
 | cftc_cot_disaggregated | exploratory_evaluation_e1 | cftc_cot_disaggregated | publicreporting.cftc.gov | 27231 |
 | chembl_molecules | descriptive_profile_only | chembl_molecules | ebi.ac.uk | 1000 |
-| cincinnati_emergency_communications_calls | planned_exploratory_structural | cincinnati_emergency_communications_calls | data.cincinnati-oh.gov | 164525 |
-| cincinnati_fire_dispatch | planned_exploratory_structural | cincinnati_emergency_communications_calls | data.cincinnati-oh.gov | 96071 |
+| cincinnati_emergency_communications_calls | exploratory_evaluation_e2 | cincinnati_emergency_communications_calls | data.cincinnati-oh.gov | 164525 |
+| cincinnati_fire_dispatch | represented_by_cluster_sibling | cincinnati_emergency_communications_calls | data.cincinnati-oh.gov | 96071 |
 | city_of_austin_campaign_finance | descriptive_profile_only | city_of_austin_campaign_finance | datahub.austintexas.gov | 3654 |
 | clinicaltrials_gov | pilot_evidence | clinicaltrials_gov | clinicaltrials.gov | 12000 |
 | cnc_five_axis_milling | exploratory_evaluation_e1 | cnc_five_axis_milling | zenodo | 189089 |
@@ -66,12 +67,12 @@
 | epa_aqs | excluded_with_evidence | epa_aqs | aqs.epa.gov | 162829 |
 | fda_maude | excluded_with_evidence | fda_maude | openfda | 7355 |
 | fdic_bank_financials | reserved_holdout | fdic_bank_financials | banks.data.fdic.gov | 18402 |
-| fec_federal_campaign_finance_filings | planned_exploratory_structural | fec_federal_campaign_finance_filings | fec.gov | 742533 |
+| fec_federal_campaign_finance_filings | exploratory_evaluation_e2 | fec_federal_campaign_finance_filings | fec.gov | 742533 |
 | federal_register | descriptive_profile_only | federal_register | federalregister.gov | 2000 |
 | fermi_blazar_flares | descriptive_profile_only | fermi_blazar_flares | zenodo | 3598 |
 | fin_institute_nl | pilot_evidence | fin_institute_nl | 4tu | 13087 |
 | florida_bridge_inspections | reserved_holdout | florida_bridge_inspections | zenodo | 12986 |
-| france_baac_road_accidents | planned_exploratory_structural | france_baac_road_accidents | data.gouv.fr | 342515 |
+| france_baac_road_accidents | exploratory_evaluation_e2 | france_baac_road_accidents | data.gouv.fr | 342515 |
 | fraunhofer_iee_care_wind_b | excluded_with_evidence | fraunhofer_iee_care_wind_b | zenodo | 279733 |
 | fta_national_transit_database | exploratory_evaluation_e1 | fta_national_transit_database | datahub.transportation.gov | 74173 |
 | fugaku_riken | reserved_holdout | fugaku_riken | zenodo | 116977 |
@@ -84,18 +85,18 @@
 | github_actions_workflows | descriptive_profile_only | github_actions_workflows | zenodo | 1272 |
 | github_advisory_database | descriptive_profile_only | github_advisory_database | github.com | 1000 |
 | grouplens | pilot_evidence | grouplens | grouplens | 100836 |
-| gtfs_fr_alterneo | planned_exploratory_structural | gtfs_fr_alterneo | transport.data.gouv.fr | 367750 |
-| gtfs_fr_aravis | planned_exploratory_structural | gtfs_fr_aravis | transport.data.gouv.fr | 396301 |
-| gtfs_fr_citea | planned_exploratory_structural | gtfs_fr_citea | transport.data.gouv.fr | 497486 |
-| gtfs_fr_diviamobilites | planned_exploratory_structural | gtfs_fr_diviamobilites | transport.data.gouv.fr | 712352 |
-| gtfs_fr_filibus | planned_exploratory_structural | gtfs_fr_filibus | transport.data.gouv.fr | 255903 |
+| gtfs_fr_alterneo | exploratory_evaluation_e2 | gtfs_fr_alterneo | transport.data.gouv.fr | 367750 |
+| gtfs_fr_aravis | exploratory_evaluation_e2 | gtfs_fr_aravis | transport.data.gouv.fr | 396301 |
+| gtfs_fr_citea | exploratory_evaluation_e2 | gtfs_fr_citea | transport.data.gouv.fr | 497486 |
+| gtfs_fr_diviamobilites | exploratory_evaluation_e2 | gtfs_fr_diviamobilites | transport.data.gouv.fr | 712352 |
+| gtfs_fr_filibus | exploratory_evaluation_e2 | gtfs_fr_filibus | transport.data.gouv.fr | 255903 |
 | gtfs_fr_kiceo | excluded_with_evidence | gtfs_fr_kiceo | transport.data.gouv.fr | 65019 |
 | gtfs_fr_optymo | excluded_with_evidence | gtfs_fr_optymo | transport.data.gouv.fr | 165089 |
-| gtfs_fr_palmbus | planned_exploratory_structural | gtfs_fr_palmbus | transport.data.gouv.fr | 836508 |
-| gtfs_fr_sankeo | planned_exploratory_structural | gtfs_fr_sankeo | transport.data.gouv.fr | 377481 |
-| gtfs_fr_sibra | planned_exploratory_structural | gtfs_fr_sibra | transport.data.gouv.fr | 269669 |
-| gtfs_fr_tango | planned_exploratory_structural | gtfs_fr_tango | transport.data.gouv.fr | 387117 |
-| gtfs_fr_transvilles | planned_exploratory_structural | gtfs_fr_transvilles | transport.data.gouv.fr | 325127 |
+| gtfs_fr_palmbus | exploratory_evaluation_e2 | gtfs_fr_palmbus | transport.data.gouv.fr | 836508 |
+| gtfs_fr_sankeo | exploratory_evaluation_e2 | gtfs_fr_sankeo | transport.data.gouv.fr | 377481 |
+| gtfs_fr_sibra | exploratory_evaluation_e2 | gtfs_fr_sibra | transport.data.gouv.fr | 269669 |
+| gtfs_fr_tango | exploratory_evaluation_e2 | gtfs_fr_tango | transport.data.gouv.fr | 387117 |
+| gtfs_fr_transvilles | exploratory_evaluation_e2 | gtfs_fr_transvilles | transport.data.gouv.fr | 325127 |
 | hm_land_registry | exploratory_evaluation_e1 | hm_land_registry | gov.uk | 180229 |
 | hospital_sepsis_nl | descriptive_profile_only | hospital_sepsis_nl | 4tu | 1050 |
 | ingv_seismic | descriptive_profile_only | ingv_seismic | ingv fdsnws | 1096 |
@@ -135,18 +136,18 @@
 | nyc_tlc | exploratory_evaluation_e1 | nyc_tlc | nyc open data | 320320 |
 | openalex | descriptive_profile_only | openalex | openalex | 4477 |
 | openfda_faers | descriptive_profile_only | openfda_faers | openfda | 4000 |
-| openfoodfacts | planned_exploratory_structural | openfoodfacts | openfoodfacts | 9688 |
-| openlibrary | planned_exploratory_structural | openlibrary | internet archive | 19269 |
+| openfoodfacts | exploratory_evaluation_e2 | openfoodfacts | openfoodfacts | 9688 |
+| openlibrary | exploratory_evaluation_e2 | openlibrary | internet archive | 19269 |
 | osv_go | descriptive_profile_only | github_advisory_database | osv.dev | 4820 |
-| ourairports_db | planned_exploratory_structural | ourairports_db | ourairports | 180458 |
+| ourairports_db | exploratory_evaluation_e2 | ourairports_db | ourairports | 180458 |
 | paleobiology_database | exploratory_evaluation_e1 | paleobiology_database | zenodo | 201107 |
 | paris_urban_trees | exploratory_evaluation_e1 | paris_urban_trees | opendata.paris.fr | 25000 |
 | pnnl_epri_bess | reserved_holdout | pnnl_epri_bess | zenodo | 1452814 |
 | port_noumea_stopovers | exploratory_evaluation_e1 | port_noumea_stopovers | zenodo | 7335 |
 | queensland_petroleum_production | descriptive_profile_only | queensland_petroleum_production | zenodo | 1028 |
-| rabobank_ict | planned_exploratory_structural | rabobank_ict | 4tu | 46616 |
+| rabobank_ict | exploratory_evaluation_e2 | rabobank_ict | 4tu | 46616 |
 | rcsb_pdb | descriptive_profile_only | rcsb_pdb | rcsb pdb | 1000 |
-| reactome_curated_pathway_database | planned_exploratory_structural | reactome_curated_pathway_database | reactome.org | 486907 |
+| reactome_curated_pathway_database | exploratory_evaluation_e2 | reactome_curated_pathway_database | reactome.org | 486907 |
 | rki_surveillance | exploratory_evaluation_e1 | rki_surveillance | zenodo | 343682 |
 | ror | pilot_evidence | ror | zenodo | 10154 |
 | rte_france_grid | exploratory_evaluation_e1 | rte_france_grid | odre.opendatasoft.com | 70120 |
@@ -161,9 +162,9 @@
 | steel_korea | prior_evidence_exposed | steel_korea | uci | 35040 |
 | surf_lisa_slurm | reserved_holdout | surf_lisa_slurm | zenodo | 199621 |
 | telecom_operator_kpis | reserved_holdout | telecom_operator_kpis | zenodo | 150332 |
-| terralore_chronicle_db | planned_exploratory_structural | terralore_chronicle_db | zenodo | 16754 |
+| terralore_chronicle_db | exploratory_evaluation_e2 | terralore_chronicle_db | zenodo | 16754 |
 | tetouan_power | prior_evidence_exposed | tetouan_power | uci | 52416 |
-| tue_travel_claims | planned_exploratory_structural | tue_travel_claims | 4tu | 10500 |
+| tue_travel_claims | exploratory_evaluation_e2 | tue_travel_claims | 4tu | 10500 |
 | tx_hhsc_child_care_operations | exploratory_evaluation_e1 | tx_hhsc_child_care_operations | data.texas.gov | 14966 |
 | tx_hotel_occupancy_tax_revenue | descriptive_profile_only | tx_hotel_occupancy_tax_revenue | data.texas.gov | 2395 |
 | uci:101 | descriptive_profile_only | uci:101 | uci | 958 |
@@ -231,16 +232,16 @@
 | uci:94 | descriptive_profile_only | uci:94 | uci | 4601 |
 | uci:942 | pilot_evidence | uci:942 | uci | 123117 |
 | uci:967 | exploratory_evaluation_e3 | uci:967 | uci | 235795 |
-| uk_charity_commission | planned_exploratory_structural | uk_charity_commission | ccew | 19952 |
+| uk_charity_commission | exploratory_evaluation_e2 | uk_charity_commission | ccew | 19952 |
 | uk_ledger_mhra | descriptive_profile_only | uk_ledger_mhra | data.gov.uk | 1330 |
 | uk_ledger_nhsbsa | descriptive_profile_only | uk_ledger_nhsbsa | data.gov.uk | 3477 |
 | uniprot_kb | descriptive_profile_only | uniprot_kb | uniprot consortium | 1500 |
 | unisg_smart_factory | excluded_with_evidence | unisg_smart_factory | zenodo | 139901 |
 | us_treasury_dts | pilot_evidence | us_treasury_dts | fiscaldata.treasury.gov | 91119 |
-| usda_fdc | planned_exploratory_structural | usda_fdc | usda ars | 644125 |
+| usda_fdc | exploratory_evaluation_e2 | usda_fdc | usda ars | 644125 |
 | usgs_water | exploratory_evaluation_e1 | usgs_water | api.waterdata.usgs.gov | 243474 |
 | vif_aegis | exploratory_evaluation_e1 | vif_aegis | zenodo | 45141 |
-| volvo_it | planned_exploratory_structural | volvo_it | 4tu | 7554 |
+| volvo_it | exploratory_evaluation_e2 | volvo_it | 4tu | 7554 |
 | wa_ecology_ghg_reports | descriptive_profile_only | wa_ecology_ghg_reports | data.wa.gov | 2521 |
 | wa_ev_population | reserved_holdout | wa_ev_population | data.wa.gov | 30000 |
 | wals_cldf | descriptive_profile_only | wals_cldf | github | 3573 |
