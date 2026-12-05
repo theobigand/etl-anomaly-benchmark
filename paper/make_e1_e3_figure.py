@@ -9,7 +9,11 @@ import matplotlib.pyplot as plt
 
 root = Path(sys.argv[1])
 out = Path(sys.argv[2])
-rep = json.loads((root / "verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/extension_report_e3_2026-12-05.json").read_text())
+REPORT = (
+    "verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/"
+    "extension_report_e3_2026-12-05.json"
+)
+rep = json.loads((root / REPORT).read_text())
 arms = [k for k in rep["arms"] if k.startswith("P-TAB")]
 print(list(rep["arms"]["P-TAB|scale|3.0|pooled"]["new"]["analysis"]))
 
@@ -23,10 +27,21 @@ def label(k):
 
 fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=200)
 for i, k in enumerate(arms):
-    for off, key, colour, name in ((-0.12, "old", "#0072B2", "E1 (21 to 22 clusters)"), (0.12, "new", "#D55E00", "E3 (14 clusters)")):
+    for off, key, colour, name in (
+        (-0.12, "old", "#0072B2", "E1 (21 to 22 clusters)"),
+        (0.12, "new", "#D55E00", "E3 (14 clusters)"),
+    ):
         a = rep["arms"][k][key]["analysis"]
         lo, hi = a["bootstrap_ci95"]
-        ax.errorbar(a["mean"], i + off, xerr=[[a["mean"] - lo], [hi - a["mean"]]], fmt="o", color=colour, capsize=3, label=name if i == 0 else None)
+        ax.errorbar(
+            a["mean"],
+            i + off,
+            xerr=[[a["mean"] - lo], [hi - a["mean"]]],
+            fmt="o",
+            color=colour,
+            capsize=3,
+            label=name if i == 0 else None,
+        )
 ax.axvline(0, color="#555555", lw=0.8)
 ax.set_yticks(range(len(arms)), [label(k) for k in arms])
 ax.invert_yaxis()
