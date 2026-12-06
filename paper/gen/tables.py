@@ -1,0 +1,189 @@
+"""LaTeX table bodies generated from committed evidence (run after facts.py)."""
+from __future__ import annotations
+
+import json
+from collections import Counter
+
+from common import BUILD, V2
+
+F = json.loads((BUILD / "facts.json").read_text())
+PF = json.loads((BUILD / "publication_facts.json").read_text())
+
+
+def esc(t: str) -> str:
+    return (t.replace("\\", "").replace("&", "\\&").replace("_", "\\_").replace("%", "\\%").replace("#", "\\#"))
+
+
+def tt(t: str) -> str:
+    return "\\texttt{" + esc(t) + "}"
+
+
+# ---- categories
+STRUCT = {"C1": ("flat tables", "P-TAB"), "C2a": ("mixed and categorical tables", "P-TAB"),
+          "C2b": ("transactional tables", "P-TAB"), "C3": ("time series", "P-TS"),
+          "C4": ("event sequences and logs", "P-SEQ"), "C5": ("relational tables", "P-REL"),
+          "C6": ("nested documents", "P-NEST")}
+lines = []
+tot = Counter()
+for c, (name, pr) in STRUCT.items():
+    b = F["bycat"][c]
+    lines.append(f"{c} & {name} & {pr} & {b['groups']} & {b['clusters']} & {b['exec']} & {b['nat']} \\\\")
+    tot.update(groups=b["groups"], clusters=b["clusters"], exec=b["exec"], nat=b["nat"])
+lines.append("\\midrule")
+lines.append(f"\\multicolumn{{3}}{{l}}{{Sum over categories}} & {tot['groups']} & {tot['clusters']} & {tot['exec']} & {tot['nat']} \\\\")
+lines.append(f"\\multicolumn{{3}}{{l}}{{Distinct groups, clusters}} & {F['nGroups']} & {F['nClusters']} & {F['nTBgroups']} & {F['nNatLabels']} \\\\")
+(BUILD / "tab_categories.tex").write_text("\n".join(lines) + "\n")
+
+# ---- cohorts
+coh = F["cohorts"]
+names = [("strict_confirmatory_holdout", "Confirmatory holdout", "unexposed, floor met; sealed until confirmation"),
+         ("unit_pilot_candidate", "Pilot", "unexposed, floor met; variance estimate only"),
+         ("technical_plumbing_calibration", "Plumbing", "unexposed; software calibration only"),
+         ("below_floor_descriptive_or_sensitivity", "Below floor", "descriptive and sensitivity analyses"),
+         ("outcome_exposed_exploratory", "Outcome-exposed", "exploratory, external validity")]
+L = [f"{n} & {coh[k]['groups']} & {coh[k]['clusters']} & {coh[k]['temporal_batch_overlap_groups']} & {d} \\\\"
+     for k, n, d in names]
+(BUILD / "tab_cohorts.tex").write_text("\n".join(L) + "\n")
+
+# ---- clustered table: keep the source-level columns only (idempotent)
+_cl = BUILD / "tab_clustered.tex"
+_rows = []
+for line in _cl.read_text().splitlines():
+    cells = [c.strip() for c in line.rstrip("\\").strip().split("&")]
+    if len(cells) == 5:
+        _rows.append(f"{cells[0]} & {cells[1]} & {cells[3]} & {cells[4]} \\\\")
+    else:
+        _rows.append(line)
+_cl.write_text("\n".join(_rows) + "\n")
+
+# ---- protocols (appendix)
+ap = json.load(open(V2 / "anomaly_protocols.json"))["protocols"]
+order = ["P-TAB", "P-TS", "P-SEQ", "P-REL", "P-NEST"]
+L = []
+for p in order:
+    d = ap[p]
+    mech = ", ".join(esc(m.replace("_", " ")) for m in d["mechanisms"])
+    L.append(f"\\textbf{{{p}}} & {mech} & {esc(d['needs'])} \\\\")
+    L.append("\\addlinespace[2pt]")
+(BUILD / "tab_protocols.tex").write_text("\n".join(L) + "\n")
+
+# ---- feature access
+app = json.load(open(V2 / "detector_applicability.json"))["matrix"]
+units = [("row", "P-TAB"), ("time_window", "P-TS"), ("event_sequence", "P-SEQ"), ("relationship", "P-REL"), ("nested_path", "P-NEST")]
+L = []
+for u, p in units:
+    cells = [x for x in app if x["unit"] == u]
+    learned = next(x for x in cells if x["family"] == "classical")["representation"]
+    native = [x for x in cells if x["kind"] == "constraint_rule_deterministic"]
+    nat = tt(native[0]["detector"]) if native else "Great Expectations"
+    L.append(f"{p} & {esc(u.replace('_', ' '))} & {esc(learned)} & {nat} \\\\")
+(BUILD / "tab_access.tex").write_text("\n".join(L) + "\n")
+
+# ---- provenance matrix, supertabular body
+rows = json.loads((BUILD / "matrix.json").read_text())
+def catcode(c):
+    return c.replace("a", "a")
+L = []
+for r in rows:
+    gid = esc(r["id"].replace("uci:", "uci")).replace("\\_", "\\_\\allowbreak{}")
+    cats = ",".join(c.replace("C", "") for c in r["cats"])
+    prot = ",".join(p.replace("P-", "") for p in r["protocols"])
+    mark = "\\textbullet" if r["tb"] else ""
+    L.append(f"{{\\ttfamily {gid}}} & {cats} & {prot} & {r['cohort']} & {mark} \\\\")
+(BUILD / "tab_matrix.tex").write_text("\n".join(L) + "\n")
+
+# ---- fusion table
+ft = PF["aiops_v2"]["fusion_test"]
+fd = PF["aiops_v2"]["fusion_domain_recall"]
+lab = {"data_only": "data only", "logs_only": "logs only", "metrics_traces": "metrics and traces",
+       "all_telemetry": "all telemetry", "hybrid": "hybrid"}
+L = []
+for c in ["data_only", "logs_only", "metrics_traces", "all_telemetry", "hybrid"]:
+    r = ft[c]
+    L.append(f"{lab[c]} & {r['recall']:.3f} & {r['precision']:.3f} & {r['f1']:.3f} & {r['auprc']:.3f} & "
+             f"{r['false_alert_burden_per_100']:.1f} & {r['coverage']:.3f} & {r['detection_latency_s']:.1f} \\\\")
+(BUILD / "tab_fusion.tex").write_text("\n".join(L) + "\n")
+
+# ---- e2e steps
+steps = json.loads((BUILD / "e2e_steps.json").read_text())
+short = {
+ "1": ("Orchestrated run", "Airflow DAG with a real run, a flaky retry and a permanent failure"),
+ "2": ("Ingestion and validation", "DuckDB ELT and Great Expectations, at least five passed expectations"),
+ "3": ("Transform and load", "DuckDB, dbt (at least nine nodes), Spark mart, PostgreSQL integrity"),
+ "4": ("Controlled faults", "missing dbt, flaky retry, schema drift and stale freshness, detector guard refusal"),
+ "5": ("Structured logs", "run and stage events correlated in Loki"),
+ "6": ("Distributed traces", "parent and child spans, error status across pipeline, Spark and detector"),
+ "7": ("Metrics", "runs, durations, failures, dbt, expectations, drift, freshness, Spark, Airflow"),
+ "8": ("Alerting", "failed-run alert fired, webhook payload with runbook and dashboard"),
+ "9": ("Cross-signal navigation", "Loki to Tempo to MLflow chain, live panels, browser renders"),
+ "10": ("Recovery and idempotency", "retry recovery, collector outage and restart, atomic loads"),
+ "11": ("Offline archive", "telemetry digest and schema verified, offline readback"),
+}
+L = []
+for k in sorted(steps, key=lambda s: int(s.split("_")[0])):
+    n = k.split("_")[0]
+    t, d = short[n]
+    L.append(f"{n} & {t} & {d} \\\\")
+(BUILD / "tab_live.tex").write_text("\n".join(L) + "\n")
+# ---- capacity table: holdout capacity under strict exposure exclusion vs required clusters
+import pilot_panel_design as ppd  # noqa: E402
+audit = json.load(open(V2 / "corpus_technical_audit.json"))
+scen = audit["allocation_strategy"]["exposure_inventory_scenarios"]["balanced"]
+ratio = {"16": 1.55, "24": 1.40, "32": 1.33}
+L = []
+for size in ("16", "24", "32"):
+    hold = scen[size]["holdout_floor_met"]
+    r1 = ppd.required_sources(0.10, ratio[size], 1, 1.3)
+    r3 = ppd.required_sources(0.10, ratio[size], 3, 1.3)
+    f1 = "feasible" if r1 <= hold else "infeasible"
+    f3 = "feasible" if r3 <= hold else "infeasible"
+    L.append(f"{size} & {ratio[size]:.2f} & {hold} & {r1} ({f1}) & {r3} ({f3}) \\\\")
+(BUILD / "tab_capacity.tex").write_text("\n".join(L) + "\n")
+# ---- registered sizing after the pilot (D-15): required clusters against the usable unexposed reserve
+L = []
+for de, key in ((1.0, "dReqOne"), (1.3, "dReqReg"), (1.6, "dReqSixteen"), (2.0, "dReqTwo")):
+    req = F[key]
+    L.append(f"{de:.1f} & {req} & {F['dUsable']} & {req - F['dUsable']} \\\\")
+(BUILD / "tab_sizing.tex").write_text("\n".join(L) + "\n")
+# ---- study ledger of the exploratory program (counts asserted against the cross-study synthesis in facts.py)
+LEDGER = [
+    ("Pilot (rule v1, rule-v2 rerun)", "24 clusters, 26 participations", "223", "197", "68 failures, 2 timeouts"),
+    ("S1 (P-TS per-series scaling)", "4 clusters", "36", "36", "0"),
+    ("E1", "34 clusters, 10 arms", "1\\,530", "1\\,098", "432 (405 integer dtype)"),
+    ("E1b (amendment of E1)", "9 clusters, 5 P-TS arms", "405", "405", "0"),
+    ("E2 (structural protocols)", "P-REL 17, P-SEQ 4, P-NEST 2", "296", "268", "16 failed, 12 timed out"),
+    ("E3 (E1 design, new clusters)", "15 clusters, 10 arms", "675", "675", "0"),
+    ("F1 (rank fusion, re-ranking only)", "34 clusters, 10 arms", "167", "167", "0"),
+]
+(BUILD / "tab_ledger.tex").write_text("\n".join(" & ".join(r) + " \\\\" for r in LEDGER) + "\n")
+# ---- F1: fusion minus the rule member, the ML member and the member chosen without the cluster's labels
+f1 = json.loads((V2.parent / "exploratory-fusion-f1-2026-12-05" / "fusion_report.json").read_text())
+
+
+def _signed(x):
+    return ("$-$" if x < 0 else "$+$") + f"{abs(x):.3f}"
+
+
+ARMS = {"P-TAB|registered|0.0|pooled": "P-TAB registered $\\times10$", "P-TAB|scale|3.0|pooled": "P-TAB scale $\\times3$",
+        "P-TAB|scale|30.0|pooled": "P-TAB scale $\\times30$", "P-TAB|shift|2.0|pooled": "P-TAB shift 2\\,SD",
+        "P-TAB|shift|8.0|pooled": "P-TAB shift 8\\,SD", "P-TS|registered|0.0|series_scaled": "P-TS level shift 6\\,SD"}
+STAR, DAGGER = "$^\\ast$", "$^\\dagger$"
+L = []
+for k, a in f1["arms"].items():
+    parts = k.split("|")
+    name = ARMS.get(k) or "P-TS " + parts[1].replace("_", " ") + " " + f"{float(parts[2]):g}" + "\\,SD"
+    rule = a["co_primary"]["fusion_minus_rule"]["analysis"]
+    ml = a["co_primary"]["fusion_minus_ml"]["analysis"]
+    loco = a["secondary"]["fusion_minus_leave_one_cluster_out_member"]["analysis"]
+    star = STAR if ml["holm_p"] < 0.05 else ""
+    dagger = DAGGER if loco["bootstrap_ci95"][1] < 0 else ""
+    L.append(f"{name} & {a['participations']} & {_signed(rule['mean'])} & {_signed(ml['mean'])}{star}"
+             f" & {_signed(loco['mean'])}{dagger} \\\\")
+(BUILD / "tab_fusionf.tex").write_text("\n".join(L) + "\n")
+# bundle every generated body into one macro file (an \input inside a tabular breaks the row lookahead)
+out = ["% generated by gen/tables.py; do not edit"]
+for f in sorted(BUILD.glob("tab_*.tex")):
+    name = "tab" + "".join(w.capitalize() for w in f.stem[4:].split("_"))
+    out.append("\\newcommand{\\%s}{%%\n%s}" % (name, f.read_text()))
+(BUILD / "tables.tex").write_text("\n".join(out))
+print("tables ok")

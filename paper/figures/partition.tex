@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize]
+\newcommand{\W}{16.2}
+% one partition row: #1 y, #2 fraction a, #3 fraction b, #4 labels a,b,c, #5 fractions text
+\newcommand{\row}[9]{%
+  \begin{scope}[shift={(0,#1)}]
+    \draw[hair,line width=0.4pt] (0,0) -- (\W,0);
+    \foreach \i in {0,...,59}{\draw[ink,line width=0.3pt] ({\W*(\i+0.5)/60},-0.14) -- ({\W*(\i+0.5)/60},0.14);}
+    \draw[pattern=north east lines,pattern color=hair,draw=accent,line width=0.7pt] ({\W*#3},-0.30) rectangle (\W,0.30);
+    \fill[hair,opacity=0.35] ({\W*#2},-0.30) rectangle ({\W*#3},0.30);
+    \draw[ink,line width=0.4pt] (0,-0.30) -- (0,0.30) ({\W*#2},-0.30) -- ({\W*#2},0.30) ({\W*#3},-0.30) -- ({\W*#3},0.30) (\W,-0.30) -- (\W,0.30);
+    \node[anchor=south west,font=\sffamily\scriptsize\bfseries] at (0.05,0.34) {#4};
+    \node[anchor=south west,font=\sffamily\scriptsize\bfseries] at ({\W*#2+0.05},0.34) {#5};
+    \node[anchor=south west,font=\sffamily\scriptsize\bfseries,text=accent] at ({\W*#3+0.05},0.34) {#6};
+    \node[anchor=north west,font=\ttfamily\scriptsize,text=muted] at (0.05,-0.36) {#7};
+    \node[anchor=north west,font=\ttfamily\scriptsize,text=muted] at ({\W*#2+0.05},-0.36) {#8};
+    \node[anchor=north west,font=\ttfamily\scriptsize,text=muted] at ({\W*#3+0.05},-0.36) {#9};
+  \end{scope}}
+\row{2.1}{0.70}{0.85}{Train}{Validation}{Test, sealed}{fraction 70\,\%}{15\,\%}{15\,\%}
+\row{0.0}{0.40}{0.60}{Reference (fit only)}{Validation (clean)}{Test, sealed}{fraction 40\,\%}{20\,\%}{40\,\%}
+\node[anchor=east,font=\sffamily\scriptsize\bfseries] at (-0.15,2.1) {units};
+\node[anchor=east,font=\sffamily\scriptsize\bfseries] at (-0.15,0.0) {batches};
+% threshold markers
+\foreach \y/\f in {2.1/0.85, 0.0/0.60}{
+  \draw[accent,line width=0.7pt] ({\W*\f},\y-0.30) -- ({\W*\f},\y-0.62);
+}
+\node[anchor=north east,text=accent,font=\sffamily\scriptsize] at ({\W*0.85},1.42) {threshold $\tau_a$ fixed here, on fault-free validation units};
+\node[anchor=north east,text=accent,font=\sffamily\scriptsize] at ({\W*0.60},-0.68) {threshold at the $0.95$ quantile of clean validation scores};
+\end{tikzpicture}

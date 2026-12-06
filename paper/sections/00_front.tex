@@ -1,0 +1,137 @@
+\begin{abstract}\mdseries
+Automated quality control in extract, transform and load (ETL) pipelines is split between declarative
+checks, anomaly-detection benchmarks on isolated tables, and runtime observability. In a pipeline the unit
+that fails is often the load, not the row, and what a detector can see depends on the structure of the data.
+This thesis therefore fixes the unit of evaluation per data structure: rows, time windows, event sequences,
+relationships, nested paths, and the temporal batch. The benchmark rests on a corpus of \nGroups{} provenance groups
+linked into \nClusters{} clusters, with \nPart{} category participations over seven categories, and on five
+protocols that each own their featuriser, fault injector, partitioner and matching rule. Inference treats the
+source cluster as the unit, compares detectors at a matched alert budget, and keeps negative results.
+Scientific execution is gated by purpose and the confirmatory lock is active: \nEval{} of the \nGroups{} groups
+have been evaluated exploratorily on injected faults, none confirmatorily, and the registered confirmatory design needs
+\dReqReg{} clusters where \dUsable{} unexposed clusters remain. The paper reports the evidence that exists, with its
+scope stated each time: an exploratory program (pilot, S1, E1, E1b, E2, E3) in which the sign of the rule-minus-ML contrast
+depends on the fault mechanism, and a rank-fusion study (F1) in which fusion at an equal alert budget does not beat a
+sensibly chosen single detector; archived development studies on synthetic generators and a 152-table pool, in which the
+competence of each detector family is narrow and complementary and the alert threshold moves precision and recall
+by an order of magnitude; a batch-level plumbing pilot on \bSources{} sources; and an industrial platform whose
+containerised data-engineering and observability stack passes an \oSteps{}-step live run and whose operational
+corpus of \aEpisodes{} synthetic episodes shows that hybrid fusion recovers all four fault domains at the price of
+false alerts on unseen log templates.
+\end{abstract}
+\begin{IEEEkeywords}
+data quality, ETL, anomaly detection, benchmarking, provenance, observability, AIOps, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+Data pipelines move operational records into analytical stores that feed reports, forecasts and models, so a
+defect introduced upstream is paid for downstream~\cite{khatri2010data}. Three communities address it separately.
+Data engineers write declarative schema, null and range rules in tools such as Great Expectations and
+Deequ~\cite{dataqualitysurvey2024,schelter2018automating}. Anomaly-detection researchers benchmark algorithms on
+standalone tables~\cite{han2022adbench,zhao2019pyod}. Site-reliability teams watch logs, metrics and traces
+without a view of the data they carry. A rule that finds every missing value is blind to an implausible
+combination of ordinary values, a density detector misses a schema change, and neither sees a load that arrives
+twice~\cite{goldstein2016comparative}.
+
+Two features of real pipelines are poorly served by the tabular benchmark. First, the unit that fails differs
+with the structure of the data. A flat table fails by row, a sensor series by window, a log by sequence, a
+relational extract by a broken reference, a document store by a missing path, and an ETL run by the load
+itself. A single row-level score cannot be compared across these without a rule for what is being scored.
+Second, a threshold is part of the method. The same scores yield a precision of a few percent or a few tens of
+percent depending on how many alerts are allowed, and the allowance is not a property of the detector.
+
+This paper describes a benchmark designed around those two points and the platform that supports it. Its
+contributions are:
+\begin{enumerate}
+\item A corpus of \nGroups{} provenance groups with explicit lineage, in which a group collects every file derived from one upstream source and cohort allocation happens on the \nClusters{} linked clusters, so that two files with a common origin never fall in different cohorts (Section~\ref{sec:corpus}).
+\item Five protocols and a registered temporal-batch protocol that each fix the evaluation unit, the controlled fault mechanisms, the feature access of each detector family and the rule that matches a prediction to the injected truth (Sections~\ref{sec:units} to~\ref{sec:detectors}).
+\item An inference plan with the source cluster as the unit, a matched alert budget, paired contrasts, family-wise correction, and a capacity analysis that states which contrasts the corpus can support (Section~\ref{sec:inference}).
+\item An industrial platform in which data engineering, observability, MLOps, operational NLP and analytics run on seeded synthetic fixtures behind a fingerprint boundary that keeps it from touching the benchmark (Section~\ref{sec:platform}).
+\end{enumerate}
+
+\paragraph{Status of the evidence}
+Scientific execution is gated by purpose. The pilot and the exploratory, sensitivity and amendment studies of
+Section~\ref{sec:exploratory-program} ran on allowlisted groups, under design decisions D-01 to D-17 that were recorded on
+2026-12-04 under the owner's delegation after a documented two-reviewer, model-assisted review of the design, whose blocking
+findings were fixed or adjudicated in the repository record. The confirmatory purpose is not scopable in the executor and
+its execution is not authorized. \nEval{} of the \nGroups{} groups have been evaluated exploratorily (pilot, E1, E2 and
+E3), none confirmatorily; the \nReservedGr{} reserve groups in \nReservedCl{} clusters are unevaluated, and of those only
+\nUsableCl{} clusters are unexposed and usable for confirmation, against the \dReqReg{} that the registered sizing needs
+(Section~\ref{sec:capacity}). The completed studies are exploratory, and confirmation is not feasible with the present
+corpus. The evidence is kept in five classes, each labelled in the text and in its caption: exploratory studies of
+injected faults on the registered corpus; archived development studies on synthetic generators and a 152-table pool; a
+descriptive batch-level plumbing pilot on \bSources{} sources; synthetic operational results from the platform; and
+engineering evidence about the software, including a validation of the unit executor on synthetic fixtures
+(Section~\ref{sec:executor}), which is not a scientific result.
+
+\section{Research Questions and Registered Hypotheses}
+\label{sec:rq}
+Four research questions organise the study. Each has a registered family of contrasts for the confirmatory design, which is locked; Table~\ref{tab:families} lists them,
+and Section~\ref{sec:answers} states what the exploratory evidence says about each question.
+\begin{description}
+\item[RQ1] Behind one interface, how do rule-based, classical and neural detectors compare on recall at a matched alert budget, pooled over the protocols that apply to a source and within each protocol?
+\item[RQ2] Which fault mechanisms does each family detect, and does that per-mechanism profile hold across protocols and from synthetic to real data?
+\item[RQ3] How much do the conclusions depend on the operating point (a label-free alert budget against a threshold read from training prevalence) and on time (a chronological split against a random one)?
+\item[RQ4] What does a detector cost, in alert burden and in fit and score time?
+\end{description}
+
+The primary outcome is recall at a matched alert budget fixed per detection unit as a fraction of the units scored in the test partition, 1\pct{} for confirmation and $0.5$, $2$ and $5\pct{}$ as sensitivity points. Secondary outcomes are the average precision (AP) at a standardised prevalence, ROC-AUC, false-positive burden, and runtime and memory. Smallest effects of interest are recall $0.05$, AP $0.05$, ROC-AUC $0.02$ and a $20\pct{}$ relative change in burden and cost. These are provisional design assumptions, not validated quantities.
+
+\begin{table}[t]
+\caption{Registered families of primary contrasts. Each family is adjusted with Holm's step-down procedure~\cite{holm1979simple} at familywise $\alpha=0.05$; families are not adjusted against each other.}
+\label{tab:families}
+\centering\footnotesize
+\begin{tabular}{@{}llL{5.1cm}r@{}}
+\ltop
+\hd{Family} & \hd{RQ} & \hd{Primary contrasts} & \hd{$k$}\\
+\lmid
+F1 & RQ1 & rules against classical, classical against neural, rules against neural; recall at the matched budget, pooled over applicable protocols & 3\\
+F2 & RQ2 & rules against the best prespecified learned family inside each of the five protocols & 5\\
+F3 & RQ3 & label-free budget against training-prevalence threshold; chronological against random split & 2\\
+F4 & RQ1 & the three F1 contrasts on false-positive burden (log ratio) & 3\\
+F5 & RQ4 & the three F1 contrasts on fit and score time (log ratio) & 3\\
+\lbot
+\end{tabular}
+\end{table}
+
+The temporal-batch protocol carries four hypotheses of its own, written before its runs and treated as exploratory on the plumbing pilot:
+\textbf{B1}, constraint rules reach a recall of at least $0.9$ at the $5\pct{}$ budget on partial load, duplicate load, stale batch, null spike and schema drop at medium and high severity;
+\textbf{B2}, constraint rules find silent corruption and low-severity distribution shift less often than the best learned detector, by a recall gap of at least $0.2$;
+\textbf{B3}, no single family has the best median recall for every mechanism;
+\textbf{B4}, with a contaminated reference, recall falls for every detector family.
+A result that contradicts a hypothesis is reported as it is, and a difference that is not significant is not read as equivalence.
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{Data-quality tooling}
+Data quality is usually framed as governance~\cite{khatri2010data}, and the tools that check it are rule-based. Deequ expresses constraints as unit tests that run as aggregation queries on Spark, validates incrementally, and can suggest constraints and watch the time series of quality metrics~\cite{schelter2018automating}. A recent survey places Great Expectations, Deequ and Soda among $17$ tools~\cite{dataqualitysurvey2024}, next to a broader survey of pipeline tooling~\cite{pipelinetoolssurvey2024}. Rules check what their author anticipated; they do not say how a learned detector would have done on the same data.
+
+\paragraph{Detectors and benchmarks}
+The detectors compared here are standard: Isolation Forest~\cite{liu2008isolation}, LOF~\cite{breunig2000lof}, the one-class SVM~\cite{scholkopf2001support}, and the PyOD family~\cite{zhao2019pyod} surveyed by Chandola et al.~\cite{chandola2009anomaly}. Goldstein and Uchida compare $19$ unsupervised algorithms on $10$ datasets and find that the best choice depends on whether anomalies are local or global~\cite{goldstein2016comparative}. ADBench is the closest benchmark: $30$ algorithms on $57$ datasets with AUCROC and AUCPR, training and inference times, and four generated anomaly types, none of which is a data-quality fault; its text reports no decision-threshold metric and no chronological protocol~\cite{han2022adbench}. AnoShift orders ten years of network traffic in time~\cite{dragoi2022anoshift}; FedAD-Bench compares federated deep models and picks each threshold by maximising $F_1$ on a validation set that shares the test anomaly ratio~\cite{anwar2024fedadbench}; MacrOData extends tabular outlier benchmarking to $2{,}446$ datasets~\cite{ding2026macrodata}; Agyemang compares five detectors on one simulated two-feature set~\cite{agyemang2024anomaly}. Sun et al. study online thresholds that adapt to shift~\cite{sun2024online}.
+
+\paragraph{Machine learning inside ETL}
+Papers on learned detection inside ETL mostly describe architectures. Gopa aggregates figures from enterprise deployments without code~\cite{gopa2025aiaugmented}; Marupaka and Rangineni announce accuracy gains in an abstract that names no dataset or baseline~\cite{marupaka2024mlpredictive}; Sokkula and Vuppala run an Isolation Forest on resampled Credit Card data and obtain an AUC-ROC of $0.51$~\cite{sokkula2024implementing}. Chen et al. train an autoencoder on the ETL subset of one log dataset and compare it only with four neural sequence models~\cite{chen2025etlautoencoder}.
+
+\begin{table*}[t]
+\caption{What each work reports, as far as the cited text shows. ``Not found'' means absent from the text read, not proven absent.}
+\label{tab:positioning}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.5cm}L{3.6cm}L{3.1cm}L{3.5cm}L{3.6cm}@{}}
+\ltop
+\hd{Work} & \hd{Detectors and data} & \hd{Time order} & \hd{Metric at a threshold} & \hd{Per-type results}\\
+\lmid
+ADBench~\cite{han2022adbench} & $30$ algorithms, $57$ datasets & not found & not found (AUCROC, AUCPR) & four generated geometric types\\
+AnoShift~\cite{dragoi2022anoshift} & classical and deep, Kyoto-2006+ & IID, NEAR and FAR splits & not found (ROC-AUC, AP) & none\\
+FedAD-Bench~\cite{anwar2024fedadbench} & deep, federated, $4$ datasets & not found & $F_1$-optimal on validation & none\\
+MacrOData~\cite{ding2026macrodata} & classical, deep, foundation; $2{,}446$ datasets & one split per dataset & not found (AUROC, AUPRC) & none\\
+Agyemang~\cite{agyemang2024anomaly} & $5$ detectors, one simulated set & none & accuracy, precision, recall, $F_1$ & one outlier type\\
+Chen et al.~\cite{chen2025etlautoencoder} & autoencoder against $4$ neural models & not found & AUC, accuracy, precision, recall & types named, no per-type result\\
+\lmid
+This paper & $17$ detectors in three families plus native constraint baselines; \nGroups{} provenance groups; synthetic generators & chronological partitions with boundary dropping; registered temporal batches & recall at a matched alert budget; achieved alert rate reported beside it & mechanisms per protocol, one matching rule per unit\\
+\lbot
+\end{tabular}
+\end{table*}
+
+\paragraph{Neighbouring tasks and the gap}
+Outlier detection ranks records by rarity under a model; validation checks declared constraints; drift monitoring compares a window with a reference; ETL integration decides where these run and what happens to flagged rows. The works above mostly address one of them. Among the sources read, none compares rule-based, classical and learned detectors at a stated operating point, per fault mechanism, on a unit that changes with the structure of the data, together with the cost of running them in a pipeline. The scan was not systematic and full texts were read for only some of the works, so this is a statement about the sources read and not a claim that no such study exists.

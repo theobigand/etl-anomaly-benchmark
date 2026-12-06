@@ -15,7 +15,8 @@ def test_archived_tables_and_figures_match_manifest():
     assert manifest["datasets"]
     assert manifest["artifacts"]
     for name, expected in manifest["artifacts"].items():
-        artifact = root / name
+        # the superseded hand-written manuscript and its figures are archived in paper/legacy
+        artifact = root / ("paper/legacy/" + name[6:] if name.startswith("paper/") else name)
         assert artifact.is_file(), name
         assert hashlib.sha256(artifact.read_bytes()).hexdigest() == expected, name
 

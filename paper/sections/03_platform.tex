@@ -1,0 +1,81 @@
+\section{Industrial Platform}
+\label{sec:platform}
+The platform exists for two reasons. A benchmark of detectors says little about what it takes to run one in a pipeline, and a fault that is silent in the data is a different problem from one that crashes a service. The platform is a local, containerised stack in which data engineering, observability, tracking, operational analysis and indicator reporting run end to end on seeded synthetic fixtures. It makes no scientific claim about the benchmark, and it is built so that it cannot influence one.
+
+\subsection{Architecture and the fingerprint boundary}
+Figure~\ref{fig:arch} shows two planes. Plane~A holds the guarded scientific benchmark: detectors, registered studies, the dataset registry, the protocol engine and the verification tooling, bound by the two fingerprints of Section~\ref{sec:design}. Plane~B holds everything else. An architecture decision record fixes the rule between them: Plane~B never reads a benchmark view, never changes a registered seed, partition or digest, and leaves both fingerprints invariant. Each Plane~B component carries only synthetic data, and a guard in the detector-contract path refuses a non-synthetic origin and logs the refusal.
+
+\begin{figure*}[t]
+\centering
+\input{figures/arch.tex}
+\caption{Two planes separated by a fingerprint boundary. Solid arrows are the primary path from data engineering to indicator reporting; the dashed arrow carries observability measurements directly to the indicators. Plane~B components are listed in Sections~\ref{sec:de} to~\ref{sec:an}.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Data engineering}
+\label{sec:de}
+An ELT run writes seeded synthetic orders to Parquet, transforms them with DuckDB and aggregates a mart by SQL. A manifest records library versions, the seed, the SQL hash, the SHA-256 and row count of every output, and the logical schema before and after, and one DuckDB thread keeps output bytes reproducible. An equivalent Spark mart runs in a container, a dbt project builds its own models on the same fixture, a PostgreSQL load enforces referential integrity, and Great Expectations validates the staged data. Airflow orchestrates the run with bounded retries for transient failures and a permanent-failure path. Outputs are written to a temporary name and renamed, so a failed run leaves nothing. At $100{,}000$ rows the DuckDB mart takes a median of \oDuck\,s and the Spark mart \oSpark\,s, with telemetry off; these are single-machine measurements and say nothing about scale.
+
+Six data-observability measurements are taken per run and stage: row count, null rate of declared columns, duplicate-key rate, freshness (now minus the newest timestamp), volume change against the previous run, and schema drift (declared columns missing, extra columns, and columns of another type). An undefined measurement is not recorded, never recorded as zero. The only metric label is the declared column name, so no run, trace or dataset identifier and no row value can become a label.
+
+\subsection{Observability}
+\label{sec:obs}
+Structured logs, traces and metrics leave the services through OpenTelemetry and Grafana Alloy to Loki, Tempo and Prometheus, and Grafana provides provisioned dashboards and alert rules. A log line carries a run identifier and a trace identifier, and a derived field in Grafana turns a failed-run line into the trace in Tempo. An allowlist keeps log fields to a short list of scalar names, and secrets and the vocabulary of injected-fault ground truth are replaced by a redaction marker before any handler sees a record, so telemetry that a detector can read cannot name the injected fault. Two alert rules are evaluated every ten seconds on pipeline metrics: a failed run, and a stage retried; each sends a payload to a webhook with a runbook and a dashboard. An operational runbook exists for each platform area, and each documents only behaviour that was demonstrated locally. Turning telemetry on adds \oOverhead\pct{} of wall time at $1{,}000$ rows on the synthetic ELT.
+
+\subsection{MLOps}
+\label{sec:mlops}
+A tracked pipeline run is an MLflow run that records the seed and the row count, and a link row ties the MLflow run, the pipeline run, the DAG run, the trace and the artifact digests together, so that any number in a dashboard resolves to the code, configuration and files that produced it. Environment locks pin the library versions of the governed environment, and a detector-contract drill runs the unit runner of the protocol engine on a synthetic P-TAB fixture. Optional dependency groups for the platform sit outside the scientific dependency set, which is why they cannot change a fingerprint.
+
+\subsection{AIOps}
+\label{sec:aiops}
+Operational analysis is read-only. Incident correlation groups failure events into incident records by three ordered rules: every failed attempt and stage of one run is one episode, an episode whose failed stage names an upstream run joins that run's incident, and episodes with the same failure class and failing stage that start close together join with an ambiguity mark. Root-cause analysis ranks six candidate causes for each record with a transparent rule score and the evidence it used, and abstains when the best score is not high or not clearly ahead; a diagnosis is a candidate explanation and not a confirmed cause. On a seeded collection of \aOneTotal{} synthetic incidents, \aOneCovered{} are covered by one record each and every diagnosed record names the injected cause (top-1 precision \aOnePrec). Slow runs without failures have no record and need a duration detector. The collection is small and synthetic, and the numbers describe the wiring.
+
+A larger operational corpus supports the learned analyses. It holds \aEpisodes{} deterministic synthetic episodes with strict separation between detector-visible telemetry streams (logs, spans, metrics, data-quality measurements, context) and evaluation-only ground truth. Silent data-quality faults emit the same nominal log lines as ordinary runs, so text models cannot shortcut them. Chronological splits give \aTrain{}, \aVal{} and \aTest{} episodes for training, validation and test, introduce unseen log templates in the test split, drop logs or spans on some test episodes and add noisy partial precursors before progressive degradation. A leakage audit with eight classes of check (ground truth, run name, path, duplicate, window, related source, repeated realisation, preprocessing) must pass with no finding before any model is fitted. Models are train-fitted and classical, and no language model is called.
+
+\subsection{Analytics}
+\label{sec:an}
+A KPI catalog computes the project and platform indicators from committed evidence files. A ratio always names its denominator, and an indicator whose source does not exist is reported as not available, never as zero. An offline dashboard renders the catalog as one self-contained page with no external script, font or stylesheet, and labels every row by its area as a status, a demonstration on one machine, or an exploratory result; a row that would claim a pilot or confirmatory result is refused, because none exists. This dashboard is distinct from the live Grafana dashboards. A case-study walkthrough follows one injected incident from run to interpretation and states what the telemetry could and could not show.
+
+\subsection{Platform results}
+\label{sec:platres}
+All results in this subsection come from Plane~B on synthetic fixtures and are not evidence about production operations.
+
+\paragraph{Live run}
+The containerised stack passes \oSteps{} verification steps end to end and leaves no container behind (Table~\ref{tab:e2e}). In the controlled-fault step the schema-drift metric moves from \oDriftBefore{} to \oDriftAfter{} and freshness reaches \oFreshMillions{} million seconds, both read live from Prometheus and Grafana; the detector-contract drill covers \oDrillUnits{} synthetic units with \oDrillFaults{} injected faults and emits \oDrillSpans{} spans; after a collector outage and restart the next run resumes with \oRecovSpans{} spans; \oAlerts{} alert fires and reaches the webhook; and \oShots{} Grafana~\oGrafana{} dashboards are rendered in a browser at \oViewport.
+\begin{table}[t]
+\caption{The live verification run on synthetic fixtures. Each step was verified with stored artifacts.}
+\label{tab:e2e}
+\centering\footnotesize
+\begin{tabular}{@{}rL{2.3cm}L{4.9cm}@{}}
+\ltop
+\hd{\#} & \hd{Step} & \hd{Content}\\
+\lmid
+\tabLive
+\lbot
+\end{tabular}
+\end{table}
+
+\paragraph{Operational NLP}
+On the held-out test split a TF-IDF word logistic regression reaches a macro-$F_1$ of \aNlpAll. Stratifying the test split by phrasing exposes its fragility: \aNlpSeen{} on templates seen in training and \aNlpUnseen{} on unseen ones. Query-excluded retrieval of similar historical incidents reaches a mean reciprocal rank of \aMrr{} for the exact fault kind and \aMrrDom{} at the level of the fault domain. Clusters found without labels are reported as exploratory structure and never as labels.
+
+\paragraph{Multimodal fusion}
+Five configurations see isolated subsets of the telemetry, thresholded at a $5\pct{}$ false-positive budget on validation, and Fig.~\ref{fig:fusion} and Table~\ref{tab:fusion} compare them on the same splits. The modalities are complementary. Metrics and traces alone raise no false alert but miss silent data-quality faults entirely (recall \fSilentMT); data-quality measurements alone catch them (\fSilentData) and miss most infrastructure faults (\fInfraData). The hybrid configuration reaches a recall of \fRecHyb{} in every domain, including on the \fMissN{} test episodes with a missing modality (recall \fMissRec). The cost is on the alert side: every configuration that uses log text shows false-alert burdens between \fFabLogs{} and \fFabHyb{} per $100$ non-incident runs on the test split, far above the validation false-positive budget it was calibrated on, because the thresholds were set on templates that the test split no longer uses.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fusion.pdf}
+\caption{Five isolated modality configurations on the synthetic operational corpus, test split, calibrated score mean at a $5\pct{}$ validation false-positive budget. (a) Recall by fault domain. (b) False alerts per $100$ non-incident runs; the hybrid configuration is in oxblood. Synthetic telemetry, not production incidents.}
+\label{fig:fusion}
+\end{figure*}
+\begin{table}[t]
+\caption{Modality configurations on the test split ($n=\aTest{}$ episodes), calibrated score mean. FAB is false alerts per $100$ non-incident runs; Cov. is the share of episodes scored; Lat. is mean detection latency in seconds.}
+\label{tab:fusion}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\ltop
+\hd{Config.} & \hd{Rec.} & \hd{Prec.} & \hd{$F_1$} & \hd{AUPRC} & \hd{FAB} & \hd{Cov.} & \hd{Lat.}\\
+\lmid
+\tabFusion
+\lbot
+\end{tabular}
+\end{table}
+Two further analyses use the same corpus. A strictly pre-onset predictor reaches an AUPRC of \rPreAuprc{} with a recall of \rProgRec{} on progressive degradation and \rSuddenRec{} on sudden faults, so early warning works for gradual faults only. Root-cause ranking diagnoses \rDiag{} of \rIncid{} test incidents (coverage \rCoverage) with a top-1 precision of \rTopOne{} over the diagnosed ones and abstains on the rest. The status of this whole evaluation is \rStatus.

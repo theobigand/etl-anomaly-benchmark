@@ -1,6 +1,6 @@
 """Tie every published verification figure to the run that produced it.
 
-``claims.json`` holds the figures quoted in ``paper/main.tex`` and a
+``claims.json`` holds the figures quoted in the manuscript (``paper/``) and a
 ``published_run`` block that names the run: revision, where it was produced,
 platform and date. A current run keeps its evidence envelopes (and the mutant
 listing) under ``evidence/runs/<id>/``, sealed by sha256; the figures are read
@@ -281,7 +281,8 @@ def main(argv: list[str] | None = None) -> int:
         scope=scope,
         current=not args.structure_only,
     )
-    problems += check_paper(doc, (ROOT / "paper" / "main.tex").read_text())
+    sources = [ROOT / "paper" / "main.tex", *sorted((ROOT / "paper" / "sections").glob("*.tex"))]
+    problems += check_paper(doc, "\n".join(path.read_text() for path in sources))
     for problem in problems:
         print(f"claims: {problem}")
     print(f"claims: {'FAIL' if problems else 'PASS'}")

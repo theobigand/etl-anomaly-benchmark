@@ -1,0 +1,175 @@
+\section{Results}
+\label{sec:results}
+Four kinds of result are kept apart, and none is a confirmatory result of the registered design (Section~\ref{sec:intro}). The exploratory unit-level program ran the registered executor on allowlisted groups with injected faults (Section~\ref{sec:exploratory-program}). Archived development studies, run on synthetic generators and a 152-table development pool, show how the detector families behave when the fault type, the severity and the threshold vary. A batch-level plumbing pilot exercises the registered temporal-batch protocol on \bSources{} sources. Platform measurements are reported in Section~\ref{sec:platform}. Nothing in this section is a confirmatory estimate.
+
+\subsection{Archived development studies}
+\label{sec:archived}
+These studies use the registered detectors but not the registered design. They use five seeds, a $70/15/15$ split, default settings and a contamination equal to the training prevalence unless stated. The data are synthetic customer records with six injected fault types, two further synthetic schemas, \nTyped{} real tables from the UCI repository with typed injection, and \nLabelled{} problems of a 152-table pool of ADBench and UCI tables whose anomalies are the rarest class. Every anomaly is injected or taken from a rare class, so none is a data-quality fault observed in production. The pool preparation reads full-table values and labels before the split, so the pool numbers describe that preparation and not a train-only comparison; a replay of the seventeen detectors on a train-only path changed the medians by small amounts and reordered the leading classical detector.
+
+\paragraph{Per-type competence}
+Aggregate scores hide what a detector is good at, so each of six fault types is scored on its own. Figure~\ref{fig:heat}a gives the recall of the seventeen detectors on a synthetic customer table. The profile is narrow and complementary. Great Expectations finds every missing value (recall \synGEMiss) where the Z-score reaches \synZMiss{} and Isolation Forest \synIFMiss. Statistical rules own single-column outliers: the Z-score reaches \synZUv{} and the interquartile rule \synIQRUv. Implausible combinations of ordinary values are found by models that read several columns: Isolation Forest \synIFMv, the one-class SVM \synOCMv, DIF \synDIFMv, the VAE \synVAEMv; the Z-score and HBOS reach \synZMv{} and \synHBOSMv{} because they read one column at a time. ECOD reaches \synECODMv, which was not expected; probably the injected combination also puts one value into a tail of its own column. Duplicates are found by the deduplication rule of the transform stage (recall \synDedupDup) and by almost no detector. Drift is the weakest column; LUNAR leads with \synLunarDrift, and the dedicated row-level drift detector scores \synDriftDetector.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/heat.pdf}
+\caption{Recall per detector and fault type, archived development studies. (a) Synthetic customer table, mean over five seeds. (b) Median over \nTyped{} real UCI tables with typed injection, five seeds each. The scale is common, light to dark from $0$ to $1$; the oxblood outline marks the best detector of each column, with ties. Rules, classical and neural detectors are separated by white rules. The injected types are artificial and at one severity.}
+\label{fig:heat}
+\end{figure*}
+
+Figure~\ref{fig:heat}b repeats the experiment on real tables and shows what does not transfer. The structural rows hold: Great Expectations finds missing values (\typGEMiss) and deduplication finds duplicates. The values of the other cells move. Isolation Forest drops from \synIFMv{} to \typIFMv{} on multivariate outliers, and the Z-score from \synZUv{} to \typZUv{} on univariate ones. The cause of the second is mechanical and was found after the result was seen, so it is exploratory: invalid rows in the training split inflate the standard deviation, and with them removed the Z-score detects every univariate outlier on all tables. The result says more about non-robust statistics on a contaminated training set than about the Z-score. LUNAR has the highest median on multivariate outliers (\typLunarMv) and on drift (\typLunarDrift), at the price of flagging a large share of clean rows.
+
+\paragraph{Severity}
+The synthetic magnitudes are a design choice, so a single multiplier scales them (Fig.~\ref{fig:severity}). Univariate outliers are saturated at the smallest severity. Multivariate outliers show a threshold: Isolation Forest and the one-class SVM climb towards one, while the interquartile rule jumps from near zero to one once the injected percentile crosses its fence. Drift becomes easier for several detectors and LOF peaks early and then falls. The ranking therefore changes with severity, which limits any claim made at one magnitude.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/severity.pdf}
+\caption{Recall on three fault types against injection severity on the synthetic table, mean over seeds, thirteen classical detectors and rules. Four are drawn in ink or oxblood as named in the first panel; the others are grey. The vertical hairline marks the reference severity.}
+\label{fig:severity}
+\end{figure*}
+
+\paragraph{Labelled problems}
+On the \nLabelled{} labelled problems of the pool the medians of AP lie between \poolMin{} and \poolMax{} (Table~\ref{tab:pool}, Appendix~\ref{app:dev}), and no detector is clearly ahead: ECOD and the one-class SVM share the highest median (\poolECOD), followed by HBOS (\poolHBOS), DIF (\poolDIF), Isolation Forest (\poolIF) and the Z-score (\poolZ). Great Expectations is near chance (\poolGE). The intervals overlap broadly, which means the data neither separate these detectors nor show them equivalent; no equivalence margin was specified and none is claimed. The best detector differs from problem to problem. A source-clustered re-analysis, resampling whole sources and adjusting with Holm's method~\cite{holm1979simple}, widens the intervals slightly and changes no sign (Table~\ref{tab:clustered}); only Great Expectations is clearly below Isolation Forest. Figure~\ref{fig:costq} sets quality against cost.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/costq.pdf}
+\caption{Median AP over the labelled problems, with a $95\pct{}$ bootstrap interval over problems, against detection-stage time at $10^4$ rows. The two axes come from different studies (the labelled pool, and synthetic matrices of eight features), so positions on the horizontal axis are indicative and the figure compares ranks of two separate measurements, not a joint outcome. Great Expectations was not timed and is not drawn.}
+\label{fig:costq}
+\end{figure}
+
+\paragraph{Operating point}
+The same scores give very different decisions at different thresholds (Table~\ref{tab:contam}). On Credit Card Fraud, Isolation Forest at a contamination of $0.001$ and at $0.10$ trades a precision of the order of a third for one of about a hundredth while recall rises from about a fifth to nine tenths; on Cardio the same sweep trades perfect precision at a recall of a third for a recall above nine tenths at a precision near a half. The estimator is fixed; only the threshold moves. Replacing the training prevalence by a constant contamination of $0.02$ raises recall and lowers precision on Credit Card Fraud and does the opposite on Cardio (Table~\ref{tab:fixed}), because the fixed value sits on opposite sides of the true prevalence. The fixed value was chosen after the baseline was known, so this is a sensitivity analysis. A label-free alert budget fixes the alert rate on the training scores, but on held-out rows the realised rate exceeds the nominal one by an amount that depends on the detector; that exploratory study of budgets is not part of the registered design.
+
+\begin{table}[t]
+\caption{Isolation Forest under a contamination sweep, one seed, test split (archived development studies). ``prev.'' is the training prevalence. Columns: contamination, precision, recall, share of test rows flagged in percent.}
+\label{tab:contam}
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\ltop
+\hd{Dataset} & \hd{Contam.} & \hd{Prec.} & \hd{Rec.} & \hd{Flag.\pct{}}\\
+\lmid
+\tabContam
+\lbot
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\caption{Isolation Forest at the training prevalence and at a fixed contamination of $0.02$, means over five splits: $F_1$ and the percentage of test rows flagged (archived development studies, post-hoc).}
+\label{tab:fixed}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\ltop
+\hd{Dataset} & \hd{$F_1$ prev.} & \hd{$F_1$ fixed} & \hd{Flag.\pct{} prev.} & \hd{Flag.\pct{} fixed}\\
+\lmid
+\tabFixed
+\lbot
+\end{tabular}
+\end{table}
+
+\paragraph{Cost}
+Detection cost splits the families (Table~\ref{tab:cost}, Appendix~\ref{app:dev}). At $10^5$ rows the Z-score takes \costHundredKZ, ECOD \costHundredKECOD, Isolation Forest \costHundredKIF{} and LOF \costHundredKLOF; the VAE takes \costHundredKVAE{} and DIF \costHundredKDIF, and the one-class SVM and LUNAR exceed the budget of $300$\,s. These are detection-stage times; reading, cleaning and writing are timed apart.
+
+\subsection{Exploratory unit-level program}
+\label{sec:exploratory-program}
+The group coverage matrix assigns each of the \nGroups{} groups exactly one disposition. \nEval{} groups were evaluated
+exploratorily (\dPilotEval{} in the pilot, \dEOneEval{} in E1, \dETwoEval{} in the structural study E2 and \dEThreeEval{} in the later study E3 on new clusters); \nReservedGr{} groups in \nReservedCl{}
+clusters were left unevaluated, but \dReservedExposed{} of those clusters are outcome-exposed and excluded from confirmation (D-02), so \dUsable{} clusters remain usable (Section~\ref{sec:capacity}).
+The inference unit is the provenance cluster, anomalies are injected by versioned operators, so no study here measures natural anomalies, and the
+families compared are the rule family (Z-score, IQR) and the classical machine-learning family (seven detectors); neural detectors are not part of the unit-level program.
+Each study was registered before it ran. Table~\ref{tab:ledger} keeps the denominators of every study apart.
+\begin{table}[t]
+\caption{Studies of the exploratory program: scheduled and completed runs, and failures kept in the attempt logs (exploratory evidence).}
+\label{tab:ledger}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.0cm}L{2.2cm}rrL{1.4cm}@{}}
+\ltop
+\hd{Study} & \hd{Scope} & \hd{Sched.} & \hd{Compl.} & \hd{Failed}\\
+\lmid
+\tabLedger
+\lbot
+\end{tabular}
+\end{table}
+
+\paragraph{Pilot, S1 and the P-TS amendment}
+The pilot ran \dPilotN{} valid primary clusters; the merged rule-minus-ML difference is $+0.044$ with a $95\pct{}$ interval of $[-0.056, +0.145]$ and a permutation $p$ of $0.364$, which is inconclusive and supplied only the variance estimate for the sizing.
+S1 is a sensitivity study of the P-TS preprocessing, registered before it ran and descriptive at four clusters. Window features were pooled across series without scaling, so a level shift of a low-variance series could sit inside the pooled spread of a high-variance one.
+Scaling each series with the mean and standard deviation of its own training partition changed the recall of individual detectors by more than $0.1$ in opposite directions on the two large clusters (for example the Z-score falls from $0.459$ to $0.163$ on one and HBOS rises from $0.078$ to $0.574$ on the other) and flipped the sign of the family contrast on one of four.
+The pooled representation is therefore not a neutral baseline. Per-series scaling became the P-TS preprocessing of later studies by a decision taken before S1's outcomes were seen, so S1 quantifies the effect and was not used to choose.
+In E1 every P-TS run of nine clusters failed with an integer-dtype error ($405$ runs). The amendment E1b re-executed exactly those nine clusters, five arms and nine detectors ($405$ runs, all completed), holding series as floating point before injection; seeds, operators, severities, detectors, preprocessing and budgets are unchanged, E1's attempt log keeps the failures, and E1b is analysed next to E1 and never merged into its files.
+
+\paragraph{E1, E2 and E3}
+In E1 (\fClustersTab{} P-TAB and \fClustersTs{} P-TS clusters, ten arms) the rule-minus-ML contrast at the registered $1\pct{}$ budget is not one number: it runs from about $+0.21$ for a thirty-fold scale fault to about $-0.07$ for a four-SD spike, and a pooled mean hides sign changes between sources. Mechanism and severity decide which family looks better, partly because a Z-score or IQR rule reads exactly the magnitude that a scale or level fault changes; the results describe operators and not detectors in the abstract. At that budget the share of injected units that neither family detects is the largest share in most arms ($0.36$ to $0.83$ in P-TAB).
+E2 covers the structural protocols with valid results for P-REL ($17$ clusters), P-SEQ ($4$) and P-NEST ($2$): the native constraint rules are ceilings for the structure the operator breaks (a gap of $0.63$ to the learned detectors on P-REL), and P-SEQ and P-NEST contrasts cannot be inferred from two to four clusters.
+E3 repeats the E1 design on new clusters. The rule-minus-ML contrast at a $1\pct{}$ alert budget keeps its sign in four of five P-TAB arms between E1 and E3
+(Figure~\ref{fig:e3-recurrence}); these are exploratory estimates with cluster-level intervals, not confirmation.
+Holm adjustment over the five P-TAB arms of the registered new-study analysis (E3 only) leaves two arms distinguishable from zero, registered ×10
+and scale ×30. The registered pooled E1 and E3 P-TAB family, which is descriptive, adds shift 2 SD, whose negative sign is opposite to the two
+large multiplicative arms. A ten-arm family that also pools the P-TS arms is an unregistered exploratory extension and is not part of the
+registered analysis. Adjusted values are bounded below by the $1/20{,}000$ resolution of the permutation test. The registered sizing was not altered, and the arm-level contrast changes sign across
+mechanisms, so a single pooled confirmatory contrast would average opposing effects; confirmation remains future work.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/e1_e3_rule_minus_ml.png}
+\caption{Rule minus ML recall at a 1 percent alert budget, E1 against E3 (one curator); cluster mean and 95 percent
+bootstrap interval. Exploratory evidence.}
+\label{fig:e3-recurrence}
+\end{figure}
+
+\paragraph{F1: rank fusion at an equal alert budget}
+F1 asks whether combining detectors helps when the alert budget is held fixed. It was registered on 2026-12-05 before its scores were read, but it was designed after the E1 results were known, so it is hypothesis-generating.
+For each cluster and arm, one rule member and one learned member (fourteen pairs) are fused by reciprocal rank with a fixed constant, and the top $k$ is taken, with the same $k$ as each member: the alert budget is unchanged and the added work is a re-ranking of scores that exist.
+Table~\ref{tab:f1} gives the fused minus each member and minus the member chosen without the evaluated cluster's labels (leave one cluster out).
+\begin{table}[t]
+\caption{F1, recall at the registered $1\pct{}$ budget, fusion minus a member, cluster mean (exploratory; \fClustersTab{} P-TAB and \fClustersTs{} P-TS clusters). $^\ast$ survives Holm correction over the \fHolmTotal{} co-primary contrasts (both are against the learned member); $^\dagger$ the cluster-bootstrap interval excludes zero.}
+\label{tab:f1}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.5cm}rrrr@{}}
+\ltop
+\hd{Arm} & \hd{$n$} & \hd{vs rule} & \hd{vs learned} & \hd{vs LOCO}\\
+\lmid
+\tabFusionf
+\lbot
+\end{tabular}
+\end{table}
+The result is negative. Fusion removes most of the loss against the weaker member and gives up most of the gain of the stronger. It is below the leave-one-cluster-out member in all \fLocoNeg{} arms, with an interval that excludes zero in \fLocoExcl{}, and only \fHolmSurv{} of the \fHolmTotal{} co-primary contrasts survive Holm correction: fusion beating the learned member in the two large multiplicative arms, where the rule member is the stronger, so fusion recovers part of the gap to the better member and does not exceed it.
+No arm shows fusion beating both members with an interval that excludes zero. The members do complement each other (the share of injected units found by neither at the registered budget ranges from \fNeitherLo{} to \fNeitherHi{} over the arms), but complementarity is not a gain at an equal alert budget: plain rank fusion does not recover it. Applied unchanged to the \dEThreeEval{} E3 clusters, fusion again stays below the leave-one-cluster-out member in all five P-TAB arms.
+The alert budget and the computational cost are separate axes. Fusion costs \fStepLo{} to \fStepHi{}\,s per participation-arm once the scores exist, whereas running the members costs \fPairLo{} to \fPairHi{}\,s for a pair and \fNineLo{} to \fNineHi{}\,s for all nine detectors (estimated from member runs, not an end-to-end measurement). At twice the budget the fusion-minus-learned contrast is larger in \fBudgetUp{} of \fArms{} arms, which says what a larger budget buys and not that fusion is better at an equal one. A learned or rule-guided combination was not tested and is not excluded.
+
+\paragraph{Operational performance}
+Run cost was measured for the exploratory studies on one laptop (\oHardware{}) with a per-run limit of \oTimeout{}\,s. E1, E1b and E2 were replayed from the commits that registered them, because their original run directories were lost with a removed working copy (\oAttempts{} attempts); E3 was measured at its own run (\oAttemptsEThree{} attempts, none failed or timed out, median \oEThreeMed{}\,s and median peak memory \oEThreePeakMB{}\,MB).
+Typical runs are cheap, with medians of \oRelMed{}\,s on P-REL, \oTabMed{}\,s on P-TAB, \oTsMed{}\,s on P-TS and \oSeqMed{}\,s on P-SEQ. P-NEST is the cost outlier: median \oNestMed{}\,s, peak memory up to \oNestPeakGB{}\,GB, a longest completed run of \oNestMaxS{}\,s, and all \oNestTimeouts{} replay timeouts (KNN and LOF on the pooled paths). Timeouts are censored at the limit, so statistics that include them are lower bounds, and the original E2 run recorded twelve timeouts against eight in the replay, so completion depends on the environment.
+Cost is the detector run as executed (injection, fitting and scoring together). These are serial single-machine measurements, and they support no claim about production scale, throughput or the cost of a deployment.
+
+\subsection{Batch-level plumbing pilot}
+\label{sec:batchpilot}
+The registered temporal-batch protocol was exercised on \bSources{} regularly sampled UCI series, with the eight mechanisms of Table~\ref{tab:mechanisms}, five injection seeds and the full batch profile. These sources were exposed to outcomes, \bSources{} is too few for any ranking, and every statement is descriptive. Figure~\ref{fig:batch} shows the median recall at the $5\pct{}$ budget.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/batch.pdf}
+\caption{Median recall at the label-free $5\pct{}$ budget over \bSources{} plumbing sources, averaged over severities, full batch profile. Ink: constraint rules; oxblood: the best of seven learned detectors; tick: random scorer. The grey segment joins the two. Descriptive only.}
+\label{fig:batch}
+\end{figure}
+
+Constraint rules reach a recall of at least $0.9$ at medium and high severity on partial load (\bBOnePartial\pct{} of sources), duplicate load (\bBOneDup\pct{}), null spike (\bBOneNull\pct{}) and schema drop (\bBOneSchema\pct{}), but only on \bBOneStale\pct{} of sources for stale batch, so B1 is supported for four of the five mechanisms. On silent corruption the rules have a median recall of \bRulesSilent{} and the best learned detector is ahead by a median gap of \bBTwoSilent, which exceeds $0.2$ in \bBTwoSilentShare\pct{} of sources; on distribution shift the rules reach \bRulesShift{} and the gap is \bBTwoShift, at least $0.2$ in \bBTwoShiftShare\pct{} of sources. B2 therefore holds, at most, for distribution shift and only at its threshold. B3 \bBThreeHolds: rules lead on \nBatchRulesWin{} mechanisms and learned detectors on \nBatchLearnWin{}, unit change and distribution shift. With a contaminated reference the mean change of the best recall is \bBFourRules{} for rules, \bBFourStat{} for the statistical detector and \bBFourLearn{} for the learned family, so B4 does not hold: recall rises for the learned family. The false-alert rate of the rules is \bFaRules, above the nominal $5\pct{}$, which is the achieved rate that the protocol requires beside every recall; the random scorer never exceeds a recall of \bRandomMax.
+
+Learned detectors on the full profile sit near the random floor on the gross faults, which is why a compact profile is kept as a second input design. The pilot does not show that a learned detector cannot do better; it shows that on this input design the declarative rules are hard to beat on loads that are visibly wrong, and that silent corruption is hard for both.
+
+\section{Answers to the Research Questions}
+\label{sec:answers}
+Table~\ref{tab:answers} states, for each research question, what the evidence supports, what it does not, and what remains unanswered. Every entry is exploratory: none is a confirmatory estimate, and every comparison rests on injected faults.
+\begin{table*}[t]
+\caption{Research questions and the evidence behind them (all exploratory; injected faults only; the cluster is the unit of inference).}
+\label{tab:answers}
+\centering\footnotesize
+\begin{tabular}{@{}L{0.9cm}L{3.4cm}L{5.4cm}L{3.2cm}L{3.2cm}@{}}
+\ltop
+\hd{RQ} & \hd{Studies} & \hd{Supported} & \hd{Not supported} & \hd{Unanswered}\\
+\lmid
+RQ1 rule, classical and neural detectors at a matched budget & pilot (\dPilotN{} primary clusters), E1 and E3 (rules against seven learned detectors on P-TAB and P-TS), F1; archived pool (17 detectors, AP) & The rule-minus-ML contrast depends on the mechanism: about $+0.21$ to $-0.07$ over the E1 arms, same sign in four of five P-TAB arms in E3, and after Holm over the five E3 arms two arms differ from zero. The pilot difference ($+0.044$) is inconclusive. The pool shows no clear leader. & A universal ranking; equivalence (an interval that contains zero is not equivalence); any confirmatory claim. & Classical against neural and rules against neural at the registered budget: no neural detector ran at unit level.\\
+RQ2 mechanisms per family and robustness & archived typed injection (synthetic and \nTyped{} real tables), S1, E1, E1b, E2, E3 & Mechanism and severity decide the sign: large multiplicative faults and large spikes favour value-reading rules, small shifts and small spikes mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer. Per-series scaling moves single detectors by more than $0.1$ in both directions (S1). Native rules are ceilings for the structure the operator breaks. & Detection of natural anomalies; structural protocols beyond two to four clusters per arm. & Whether the profile survives other operators and generators.\\
+RQ3 operating point and time & archived contamination sweeps and fixed-budget re-analysis, E1, F1 & The operating point moves precision and recall by an order of magnitude on the same scores. At the registered $1\pct{}$ budget, units that neither family finds are the largest share in most arms. A larger budget raises the fusion gain (\fBudgetUp{} of \fArms{} arms), descriptively. & A label-free threshold rule for unit-level runs. & The chronological against random split on the registered units: not tested outside the batch pilot.\\
+RQ4 cost in alerts, time and memory & operational analysis of E1, E1b, E2, E3, F1 & Typical runs take about a second; P-NEST is the outlier (median \oNestMed{}\,s, up to \oNestPeakGB{}\,GB, \oNestTimeouts{} timeouts); runtime tracks the units scored. The alert budget and the compute cost are separate axes (F1). & Production-scale guarantees; a ranking by cost alone. & The false-alert burden contrasts of the registered family at the confirmatory sample size.\\
+\lbot
+\end{tabular}
+\end{table*}

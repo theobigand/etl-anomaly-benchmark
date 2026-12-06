@@ -14,7 +14,7 @@ import paper_appendix as pa  # noqa: E402
 import paper_tables as pt  # noqa: E402
 import pool_extension_paper as pe  # noqa: E402
 
-TEX = pt.ROOT / "paper" / "main.tex"
+TEX = pt.ROOT / "paper" / "legacy" / "main.tex"
 
 
 @pytest.mark.parametrize("module", [pa, pe], ids=["matrices appendix", "pool extension"])
