@@ -412,3 +412,37 @@ def test_build_treats_a_table_sibling_missing_from_the_ledger_and_audit_as_unkno
     ledger.write_text(json.dumps({"groups": {"a": {"protocols": ["P-TAB"]}}}))
     out = cd.build(tmp_path, *args[:4], audit=args[4])["dispositions"]
     assert out == {"a": "reserved_exposure_unknown"}
+
+
+def test_with_extension_relabels_only_evaluated_groups_and_keeps_the_reserve():
+    previous = {
+        "a": "descriptive_profile_only",
+        "b": "excluded_with_evidence",
+        "c": "pilot_evidence",
+        "d": "reserved_outcome_exposed",
+        "e": "prior_evidence_exposed",
+    }
+    out = cd.with_extension(previous, {"a", "b", "e"}, "exploratory_evaluation_e4")
+    assert out["dispositions"] == {
+        "a": "exploratory_evaluation_e4",
+        "b": "exploratory_evaluation_e4",
+        "c": "pilot_evidence",
+        "d": "reserved_outcome_exposed",
+        "e": "exploratory_evaluation_e4",
+    }
+    assert out["counts"] == {
+        "exploratory_evaluation_e4": 3,
+        "pilot_evidence": 1,
+        "reserved_outcome_exposed": 1,
+    }
+
+
+@pytest.mark.parametrize("protected", ["reserved_holdout", "reserved_exposure_unknown"])
+def test_with_extension_refuses_to_touch_the_confirmatory_reserve(protected):
+    with pytest.raises(ValueError, match="^reserved group evaluated: r$"):
+        cd.with_extension({"r": protected}, {"r"}, "x")
+
+
+def test_with_extension_refuses_an_unknown_group():
+    with pytest.raises(ValueError, match="^unknown group: z$"):
+        cd.with_extension({"a": "pilot_evidence"}, {"z"}, "x")
