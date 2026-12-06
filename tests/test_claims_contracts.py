@@ -411,7 +411,12 @@ def _wire(monkeypatch, tmp_path, problems_run=(), problems_paper=()):
         return list(problems_run)
 
     monkeypatch.setattr(claims, "check_run", check_run)
-    monkeypatch.setattr(claims, "check_paper", lambda doc, tex: list(problems_paper))
+
+    def check_paper(doc, tex):
+        seen["tex"] = tex
+        return list(problems_paper)
+
+    monkeypatch.setattr(claims, "check_paper", check_paper)
     (tmp_path / "paper").mkdir(exist_ok=True)
     (tmp_path / "paper" / "main.tex").write_text("tex")
     return seen
@@ -428,6 +433,18 @@ def test_the_check_command_prints_each_problem_then_pass_or_fail(tmp_path, monke
     _wire(monkeypatch, tmp_path, problems_run=["run p"], problems_paper=["paper p"])
     assert claims.main(["check"]) == 1
     assert capsys.readouterr().out == "claims: run p\nclaims: paper p\nclaims: FAIL\n"
+
+
+def test_the_manuscript_text_is_main_then_every_section_in_name_order(tmp_path, monkeypatch):
+    seen = _wire(monkeypatch, tmp_path)
+    sections = tmp_path / "paper" / "sections"
+    sections.mkdir()
+    (sections / "b.tex").write_text("B")
+    (sections / "a.tex").write_text("A")
+    (sections / "notes.txt").write_text("ignored")
+    (tmp_path / "paper" / "main.tex").write_text("M")
+    assert claims.main(["check"]) == 0
+    assert seen["tex"] == "M\nA\nB"
 
 
 def test_the_structure_only_option_skips_the_currency_check(tmp_path, monkeypatch):

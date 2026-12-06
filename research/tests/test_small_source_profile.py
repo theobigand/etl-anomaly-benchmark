@@ -166,3 +166,16 @@ def test_the_cli_and_the_subprocess_runner_carry_the_profile(tmp_path, monkeypat
     )  # fmt: skip
     pr.run_one(default, tmp_path, tmp_path, tmp_path, tmp_path / "log.jsonl")
     assert "--profile" not in seen["cmd"]
+
+
+def test_either_floor_alone_refuses_a_run_for_every_profile():
+    """Enough units but too few alerts, or enough alerts but too few units, both refuse."""
+    for profile, units, wide, narrow in (
+        ("registered", 1000, 0.05, 0.005),
+        ("small_source", 100, 0.5, 0.05),
+    ):
+        assert pe.registered_positives(units, wide, profile=profile) >= 10
+        with pytest.raises(of.InapplicableFailure, match="below_floor"):  # alerts floor fails
+            pe.registered_positives(units, narrow, profile=profile)
+        with pytest.raises(of.InapplicableFailure, match="below_floor"):  # units floor fails
+            pe.registered_positives(units - 1, wide, profile=profile)

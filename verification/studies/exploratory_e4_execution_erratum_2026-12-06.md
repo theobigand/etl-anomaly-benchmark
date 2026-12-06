@@ -31,7 +31,7 @@ forbid concurrency, but it also never planned the particular worker layout below
   skipped.
 - Run completeness: not affected; verified by the digest comparison above and by the E4 manifest (`MANIFEST-e4.sha256`).
 - Outcome calculations: not affected; the analysis reads only scores and ground truth.
-- Timeouts (8): all are kNN or LOF on P-NEST for two large nested sources (4 each). Those detectors are the slow ones in the serial
+- Timeouts (8): all are kNN or LOF on P-NEST for two nested sources (4 each). Those detectors are the slow ones in the serial
   studies too, but several concurrent subprocesses on a 10-core machine with 16 GB of memory may have shortened the effective compute
   per run. A timeout caused partly by contention cannot be separated from a genuine one with the data kept. The 8 are disclosed as
   timeouts, not imputed, and no conclusion depends on them.

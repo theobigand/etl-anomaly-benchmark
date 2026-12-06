@@ -82,6 +82,14 @@ thesis requirement is therefore `T438`, and any gap above `T415` is a validation
 
 Choosing A needs no code change. Adopting any option is an owner decision; this document records it as a recommendation only.
 
+## Addendum (2026-12-06, after exploratory study E4): no new thesis requirement proposed
+
+Exploratory study E4 (issue #285) raised exploratory coverage from 96 to 185 of 235 groups. The sentence above that gives 96 describes
+the state before E4 and is kept as written. E4 answers no existing T-task differently and adds no obligation the thesis must meet: it
+is an exploratory extension tracked by #285, `verification/studies/exploratory_e4_small_sources_2026-12-06.md` and its execution
+erratum. Recommendation: do not add `T438` for E4. If the owner adopts option A, the next thesis requirement, if one ever arises, is
+`T438`; E4-related maintenance (manifest, mutation records, Explorer) belongs to the `M` series. Not applied: this is an owner decision.
+
 ## Per-task dispositions
 
 

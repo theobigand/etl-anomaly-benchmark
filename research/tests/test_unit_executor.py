@@ -578,6 +578,19 @@ def test_main_builds_the_config_and_forwards_paths(monkeypatch, capsys):
     assert capsys.readouterr().out == '{\n "k": 1,\n "status": "completed"\n}\n'
 
 
+def test_main_forwards_the_profile_to_the_config(monkeypatch, capsys):
+    seen = {}
+    monkeypatch.setattr(
+        ex, "execute", lambda config, **kw: seen.setdefault("config", config) and {"status": "ok"}
+    )
+    ex.main(["--protocol", "P-TAB", "--detector", "zscore", "--profile", "small_source"])
+    assert seen["config"].profile == "small_source"
+    seen.clear()
+    ex.main(["--protocol", "P-TAB", "--detector", "zscore"])
+    assert seen["config"].profile == "registered"
+    capsys.readouterr()
+
+
 @pytest.mark.parametrize(
     "error", [PermissionError("nope"), ValueError("bad"), of.DataQualityFailure("dq")]
 )
