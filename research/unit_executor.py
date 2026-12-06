@@ -491,6 +491,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--operator", default="registered")
     parser.add_argument("--severity", type=float, default=0.0)
     parser.add_argument("--preprocessing", default="pooled")
+    parser.add_argument("--profile", default="registered")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--authorization", type=Path)
     parser.add_argument("--evidence", type=Path)
@@ -515,6 +516,7 @@ def main(argv: list[str] | None = None) -> int:
         operator=args.operator,
         severity=args.severity,
         preprocessing=args.preprocessing,
+        profile=args.profile,
     )
     try:
         result = execute(

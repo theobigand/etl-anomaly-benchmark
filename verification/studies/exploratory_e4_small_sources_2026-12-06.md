@@ -65,3 +65,11 @@ claimed, and no result of E4 can serve confirmation.
 
 The `exploratory` entry of the scope registry is rebound to this panel (digest `35583963a60b732f...`); E3 has no scheduled run left. The registry
 still lists no confirmatory purpose. The study runs from a snapshot of its registering commit into the durable store.
+
+## Erratum (2026-12-06, before any completed run)
+
+The first launch from the registering commit `7d73ee77` was refused for all 52 attempted runs: the subprocess command line did not carry the
+`profile` field, so the executor validated the registered 1 percent budget. No run completed and no data were scored; the attempt log is kept
+(`scientific-artifacts/aborted_e4_attempt1_cli_missing_profile_2026-12-06.*`). The fix adds `--profile` to the executor command line and to the
+runner (plumbing only; spec, panel, arms, detectors, seeds, profile and analysis plan are unchanged), and the study runs from a snapshot of the
+fixing commit recorded in `scientific-artifacts/run-e4.sh`. The panel was already exposed at the first launch (D-02, D-08).

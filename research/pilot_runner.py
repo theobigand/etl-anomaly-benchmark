@@ -145,6 +145,8 @@ def run_one(
             "--operator", config.operator, "--severity", str(config.severity),
             "--preprocessing", config.preprocessing,
         ]  # fmt: skip
+    if config.profile != "registered":
+        cmd += ["--profile", config.profile]
     entry: dict[str, Any] = {
         "digest": config.digest(),
         "config": json.loads(json.dumps(config.__dict__)),

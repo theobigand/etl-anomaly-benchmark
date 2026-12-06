@@ -135,3 +135,34 @@ def test_a_study_spec_selects_the_profile():
     assert (config.profile, config.budget, config.faults) == ("small_source", 0.10, 0)
     default = cr.config_for(row, {k: v for k, v in spec.items() if k != "profile"})
     assert (default.profile, default.budget) == ("registered", ex.REAL_BUDGET)
+
+
+def test_the_cli_and_the_subprocess_runner_carry_the_profile(tmp_path, monkeypatch):
+    import pilot_runner as pr
+
+    args = ex.build_parser().parse_args(["--protocol", "P-TAB", "--profile", "small_source"])
+    assert args.profile == "small_source"
+    seen = {}
+
+    def fake_run(cmd, **kwargs):
+        seen["cmd"] = cmd
+
+        class Done:
+            returncode, stderr = 0, ""
+
+        return Done()
+
+    monkeypatch.setattr(pr.subprocess, "run", fake_run)
+    config = ex.ExecutionConfig(
+        "P-TAB", "zscore", mode="real", purpose="exploratory", study="s", budget=0.10,
+        groups=("g",), category="C1", profile="small_source",
+    )  # fmt: skip
+    pr.run_one(config, tmp_path, tmp_path, tmp_path, tmp_path / "log.jsonl")
+    cmd = seen["cmd"]
+    assert cmd[cmd.index("--profile") + 1] == "small_source"
+    default = ex.ExecutionConfig(
+        "P-TAB", "zscore", mode="real", purpose="exploratory", study="s", budget=0.01,
+        groups=("g",), category="C1",
+    )  # fmt: skip
+    pr.run_one(default, tmp_path, tmp_path, tmp_path, tmp_path / "log.jsonl")
+    assert "--profile" not in seen["cmd"]
