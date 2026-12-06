@@ -332,3 +332,28 @@ def test_the_exact_permutation_limit_matches_the_one_used_by_the_analysis():
     assert fifteen * 2**15 == pytest.approx(round(fifteen * 2**15))  # a multiple of 1 / 2^15
     assert xa.EXACT_PERMUTATION_MAX == 15
     assert sixteen * pa.PERMUTATIONS == pytest.approx(round(sixteen * pa.PERMUTATIONS))
+
+
+def _sized(p_new, n_new, p_pooled, n_pooled):
+    return {
+        "new": {"analysis": {"permutation_p": p_new, "n": n_new}},
+        "pooled": {"permutation_p": p_pooled, "n": n_pooled},
+    }
+
+
+def test_the_floor_applies_only_above_the_exact_enumeration_limit():
+    arms = {
+        "at_limit": _sized(0.0, 15, 0.0, 15),
+        "above_limit": _sized(0.0, 16, 0.0, 16),
+    }
+    families = xa.holm_families(arms)
+    for family in ("new_study", "pooled"):
+        cells = families[family]["arms"]
+        assert cells["at_limit"]["p_used"] == 0.0 and "bound" not in cells["at_limit"]
+        assert cells["above_limit"]["p_used"] == pytest.approx(1 / pa.PERMUTATIONS)
+        assert cells["above_limit"]["bound"] == "p below the Monte Carlo resolution"
+
+
+def test_a_tiny_exact_p_is_not_raised_to_the_sampling_floor():
+    cell = xa.holm_families({"a": _sized(1e-6, 10, 0.5, 10)})["new_study"]["arms"]["a"]
+    assert cell["p_used"] == 1e-6 and cell["adjusted_p"] == pytest.approx(1e-6)

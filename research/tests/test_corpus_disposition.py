@@ -362,3 +362,36 @@ def test_build_propagates_one_siblings_exposure_to_the_whole_reserved_cluster(tm
         "b": "reserved_outcome_exposed",
         "c": "reserved_holdout",
     }
+
+
+def test_a_reserved_cluster_missing_from_the_sibling_table_is_judged_on_its_own_group():
+    assert cd.classify("r1", _entry("cr"), ["P-TAB"], CTX, {}) == "reserved_holdout"
+    exposed = {**CTX, "outcome_exposed": {"r1"}}
+    assert cd.classify("r1", _entry("cr"), ["P-TAB"], exposed, {}) == "reserved_outcome_exposed"
+
+
+@pytest.mark.parametrize(
+    "context",
+    [
+        {**CTX, "exploratory": {"e", "r2"}},
+        {**CTX, "extensions": {"exploratory_evaluation_e3": {"r2"}}},
+    ],
+)
+def test_a_reserved_group_is_exposed_by_a_sibling_evaluated_in_any_study(context):
+    siblings = {"cr": {"r1", "r2"}}
+    assert cd.classify("r1", _entry("cr"), ["P-TAB"], context, siblings) == (
+        "reserved_outcome_exposed"
+    )
+
+
+def test_an_empty_exposure_class_is_unknown_not_exposed(tmp_path):
+    import json
+
+    audit = tmp_path / "audit.json"
+    audit.write_text(
+        json.dumps(
+            {"groups": {"a": _cls(""), "b": _cls(7), "c": _cls("outcome"), "d": _cls("unexposed")}}
+        )
+    )
+    exposed, unknown = cd._exposure_classes(audit, {"a", "b", "c", "d"})
+    assert exposed == {"c"} and unknown == {"a", "b"}

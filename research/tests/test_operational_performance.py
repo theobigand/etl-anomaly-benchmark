@@ -570,3 +570,65 @@ def _row(detector, status, seconds, recall, index):
         "peak_rss_mb": 1.0 if status == "completed" else None,
         "size_bucket": "<1000",
     }
+
+
+def _point(status, units, seconds=None, estimated=None):
+    return {
+        "status": status,
+        "units_scored": units,
+        "units_estimated": estimated,
+        "seconds": seconds,
+    }
+
+
+def test_scaling_lower_bound_reports_no_correlation_without_enough_points_or_sizes():
+    empty = op.scaling_lower_bound([], timeout=900.0)
+    assert (empty["n"], empty["n_censored"]) == (0, 0)
+    assert empty["spearman"] is None and empty["p"] is None
+    two = [_point("completed", 1, 1.0), _point("completed", 2, 2.0)]
+    assert op.scaling_lower_bound(two, timeout=900.0)["spearman"] is None
+    constant = [_point("completed", 5, s) for s in (1.0, 2.0, 3.0)]
+    assert op.scaling_lower_bound(constant, timeout=900.0)["spearman"] is None
+
+
+def test_scaling_lower_bound_correlates_from_three_points_and_two_sizes():
+    three = [_point("completed", u, s) for u, s in ((1, 1.0), (1, 2.0), (2, 3.0))]
+    result = op.scaling_lower_bound(three, timeout=900.0)
+    assert result["n"] == 3 and isinstance(result["spearman"], float)
+    assert isinstance(result["p"], float) and 0.0 <= result["p"] <= 1.0
+    assert "lower bound" in result["population"]
+
+
+def test_scaling_lower_bound_ignores_a_timeout_without_a_size():
+    rows = [_point("completed", u, float(u)) for u in (1, 2, 3)] + [_point("timeout", None)]
+    result = op.scaling_lower_bound(rows, timeout=900.0)
+    assert (result["n"], result["n_censored"]) == (3, 0)
+
+
+def test_report_bounds_timeouts_in_size_cells_and_scaling_with_the_registered_limit(study):
+    out = op.report(op.load_study(study, "s"), timeout=900.0, environment="env")
+    assert out["by_size"]["<10000"]["seconds_lower_bound"]["median"] == 26.5
+    knn = out["scaling_by_detector_lower_bound"]["knn"]
+    assert (knn["n"], knn["n_censored"]) == (2, 1)
+    zscore = out["scaling_by_detector_lower_bound"]["zscore"]
+    assert (zscore["n"], zscore["n_censored"]) == (2, 0)
+
+
+def test_report_correlates_timeouts_at_the_limit_per_detector():
+    rows = [
+        {**_row("d", "completed", float(u), 0.5, u), "units_scored": u, "units_estimated": None}
+        for u in (1, 2, 3)
+    ]
+    late = {**_row("d", "timeout", None, None, 9), "units_estimated": 4}
+    other = {**_row("o", "completed", 1.0, 0.5, 0), "units_scored": 1, "units_estimated": None}
+    out = op.report([*rows, late, other], timeout=900.0, environment="env")
+    cell = out["scaling_by_detector_lower_bound"]["d"]
+    assert (cell["n"], cell["n_censored"]) == (4, 1) and cell["spearman"] == pytest.approx(1.0)
+    assert out["scaling_by_detector_lower_bound"]["o"]["n"] == 1
+
+
+def test_size_coverage_counts_each_unsized_attempt_once():
+    sized = _row("d", "completed", 1.0, 0.5, 1)
+    unsized = {**_row("d", "failed", None, None, 2), "size_bucket": None}
+    out = op.report([sized, unsized], timeout=900.0, environment="env")
+    assert out["size_coverage"] == {"sized": 1, "unsized": 1}
