@@ -1,0 +1,257 @@
+{
+  "aiops_v1": {
+    "incidents_covered": 12,
+    "incidents_total": 14,
+    "root_cause_coverage": 0.8571,
+    "root_cause_precision": 1.0
+  },
+  "aiops_v2": {
+    "corpus_version": "2.0.0",
+    "episodes": {
+      "test": 202,
+      "train": 553,
+      "val": 205
+    },
+    "episodes_total": 960,
+    "fusion_domain_recall": {
+      "all_telemetry": {
+        "complex_multi_stage": 1.0,
+        "infra_ops": 1.0,
+        "silent_data_quality": 0.5278,
+        "transform_relational": 1.0
+      },
+      "data_only": {
+        "complex_multi_stage": 0.1458,
+        "infra_ops": 0.0952,
+        "silent_data_quality": 1.0,
+        "transform_relational": 1.0
+      },
+      "hybrid": {
+        "complex_multi_stage": 1.0,
+        "infra_ops": 1.0,
+        "silent_data_quality": 1.0,
+        "transform_relational": 1.0
+      },
+      "logs_only": {
+        "complex_multi_stage": 0.8958,
+        "infra_ops": 0.9048,
+        "silent_data_quality": 0.5278,
+        "transform_relational": 0.9167
+      },
+      "metrics_traces": {
+        "complex_multi_stage": 1.0,
+        "infra_ops": 0.9524,
+        "silent_data_quality": 0.0,
+        "transform_relational": 1.0
+      }
+    },
+    "fusion_test": {
+      "all_telemetry": {
+        "auprc": 0.9316,
+        "coverage": 1.0,
+        "detection_latency_s": 8.27,
+        "f1": 0.8231,
+        "false_alert_burden_per_100": 54.69,
+        "fpr": 0.5469,
+        "precision": 0.7756,
+        "recall": 0.8768
+      },
+      "data_only": {
+        "auprc": 0.8476,
+        "coverage": 1.0,
+        "detection_latency_s": 11.21,
+        "f1": 0.5842,
+        "false_alert_burden_per_100": 7.81,
+        "fpr": 0.0781,
+        "precision": 0.9219,
+        "recall": 0.4275
+      },
+      "hybrid": {
+        "auprc": 0.9918,
+        "coverage": 1.0,
+        "detection_latency_s": 8.87,
+        "f1": 0.8846,
+        "false_alert_burden_per_100": 56.25,
+        "fpr": 0.5625,
+        "precision": 0.7931,
+        "recall": 1.0
+      },
+      "logs_only": {
+        "auprc": 0.9139,
+        "coverage": 0.9109,
+        "detection_latency_s": 8.36,
+        "f1": 0.7817,
+        "false_alert_burden_per_100": 54.69,
+        "fpr": 0.5469,
+        "precision": 0.7603,
+        "recall": 0.8043
+      },
+      "metrics_traces": {
+        "auprc": 0.9128,
+        "coverage": 1.0,
+        "detection_latency_s": 7.95,
+        "f1": 0.8403,
+        "false_alert_burden_per_100": 0.0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "recall": 0.7246
+      }
+    },
+    "missing_modality": {
+      "complete_modalities_test_count": 172,
+      "complete_recall": 1.0,
+      "missing_modality_test_count": 30,
+      "missing_recall": 1.0
+    },
+    "nlp_seen_macro_f1": 0.6946,
+    "nlp_unseen_macro_f1": 0.1989,
+    "nlp_word_logreg_macro_f1": 0.4938,
+    "reassessment": {
+      "corpus_version": "2.0.0",
+      "deterministic_replay_ok": true,
+      "episodes_total": 960,
+      "pre_onset_prediction": {
+        "normal_benign_fpr": 0.0938,
+        "progressive_degradation_recall": 0.3333,
+        "separated_from_post_onset_detection": true,
+        "sudden_fault_recall": 0.1364,
+        "test_auprc": 0.7249,
+        "test_f1_at_10pct_val_fpr": 0.2439
+      },
+      "root_cause_abstention": {
+        "abstained": 31,
+        "ambiguous_or_unknown_abstention_rate": 0.2667,
+        "coverage": 0.7754,
+        "diagnosed": 107,
+        "test_incidents": 138,
+        "top1_precision_over_diagnosed": 0.9346
+      },
+      "slow_run_detection": {
+        "delay_recall": 1.0,
+        "duration_threshold_s": 21.52,
+        "non_incident_fpr": 0.0
+      },
+      "status": "exploratory_synthetic"
+    },
+    "retrieval_domain_mrr": 0.7719,
+    "retrieval_mrr": 0.5251
+  },
+  "observability": {
+    "alerts_received": 1,
+    "duckdb_100k_s": 0.5691,
+    "e2e_steps_verified": 11,
+    "screenshots": [
+      "browser",
+      "captured",
+      "date",
+      "grafana_version",
+      "scientific_freeze_active",
+      "screenshots",
+      "synthetic_fixture_only",
+      "viewport"
+    ],
+    "spark_100k_s": 4.974,
+    "telemetry_overhead_1k_pct": 8.23
+  },
+  "readiness": {
+    "allocation_cohorts": {
+      "below_floor_descriptive_or_sensitivity": {
+        "clusters": 50,
+        "groups": 53,
+        "temporal_batch_overlap_groups": 6
+      },
+      "outcome_exposed_exploratory": {
+        "clusters": 57,
+        "groups": 57,
+        "temporal_batch_overlap_groups": 7
+      },
+      "strict_confirmatory_holdout": {
+        "clusters": 95,
+        "groups": 96,
+        "temporal_batch_overlap_groups": 28
+      },
+      "technical_plumbing_calibration": {
+        "clusters": 5,
+        "groups": 5,
+        "temporal_batch_overlap_groups": 1
+      },
+      "unit_pilot_candidate": {
+        "clusters": 24,
+        "groups": 24,
+        "temporal_batch_overlap_groups": 5
+      }
+    },
+    "by_category": {
+      "C1": {
+        "clusters": 52,
+        "executable": 1,
+        "groups": 52,
+        "natural_labels": 0
+      },
+      "C2a": {
+        "clusters": 30,
+        "executable": 6,
+        "groups": 30,
+        "natural_labels": 0
+      },
+      "C2b": {
+        "clusters": 30,
+        "executable": 8,
+        "groups": 30,
+        "natural_labels": 0
+      },
+      "C3": {
+        "clusters": 39,
+        "executable": 21,
+        "groups": 40,
+        "natural_labels": 3
+      },
+      "C4": {
+        "clusters": 27,
+        "executable": 5,
+        "groups": 28,
+        "natural_labels": 7
+      },
+      "C5": {
+        "clusters": 36,
+        "executable": 6,
+        "groups": 36,
+        "natural_labels": 1
+      },
+      "C6": {
+        "clusters": 28,
+        "executable": 0,
+        "groups": 30,
+        "natural_labels": 7
+      }
+    },
+    "clusters_outcome_exposed": 57,
+    "clusters_plumbing_exposed": 5,
+    "clusters_total": 231,
+    "detector_cells_approved": 0,
+    "detector_cells_technical": 85,
+    "detector_cells_total": 88,
+    "groups_acquired": 235,
+    "groups_executable": 47,
+    "groups_executed": 0,
+    "groups_structurally_compatible": 235,
+    "groups_technically_executable": 235,
+    "participations": 246,
+    "participations_dry_run_passed": 245,
+    "participations_dry_run_total": 246,
+    "relational_views_verified": 37
+  },
+  "scientific_freeze_active": true,
+  "verification": {
+    "fast_tests": 1292,
+    "faults": 23,
+    "focused_records_current": 105,
+    "focused_records_total": 113,
+    "mutation_killed": 4980,
+    "mutation_survived": 122,
+    "mutation_total": 5102,
+    "real_tests": 3,
+    "scientific_killed": 1927,
+    "scientific_total": 2014
+  }
+}

@@ -131,11 +131,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  # Rendered-layout verification of the thesis deck. It is separate from FAST on purpose: FAST must not
+  # Rendered verification of the thesis deck. It is separate from FAST on purpose: FAST must not
   # depend on a browser (and counts a skipped test as a failure), while this job must not be skippable.
-  # It fails if Chromium cannot be provisioned, if the committed deck is stale, or if any font
-  # configuration shows overlapping, clipped, out-of-bounds, undersized or footer-crowding text.
-  # It measures text geometry only; it does not judge contrast, meaning or scientific content.
+  # It fails if Chromium or Node cannot be provisioned, if the committed deck is stale, or if the layout,
+  # motion or axe-core checks of slides/qa.py fail. It does not judge meaning or scientific content.
   slides:
     runs-on: ubuntu-latest
     steps:
@@ -148,15 +147,25 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install the pinned browser runtime
-        # playwright 1.62.0 pins the Chromium build used here; fonts-liberation (Arial and Helvetica
-        # metrics), fonts-dejavu-core (wide sans) and poppler-utils (page images) are installed by name.
+      - name: Install the project environment
+        # the deck generator reads the archived evidence through research/publication_facts.py
         run: |
-          pip install playwright==1.62.0 pytest
+          bash verification/runner/install_locked.sh "$RUNNER_TEMP/venv" --with-extras --editable-project
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the pinned browser runtime
+        # playwright 1.62.0 pins the Chromium build used here; axe-core 4.14.1 is the accessibility engine.
+        run: |
+          pip install playwright==1.62.0
+          npm install -g playwright@1.62.0 axe-core@4.14.1
           python -m playwright install --with-deps chromium-headless-shell
           sudo apt-get install -y --no-install-recommends fonts-liberation fonts-dejavu-core poppler-utils
 
-      - name: Deck matches its generator, layout holds in every font configuration, browser tests
+      - name: Deck matches its generator, content tests, layout, motion and accessibility QA
         run: make verify-slides
 
   # Static interactive thesis explorer verification: ensures public JSON/media export is fresh,

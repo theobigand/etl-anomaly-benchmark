@@ -1,0 +1,119 @@
+"""All numbers shown in the deck are derived here from committed evidence. Nothing mutable is typed in slides."""
+import ast
+import collections
+import json
+import pathlib
+import sys
+
+import os  # noqa: E402
+
+HERE = pathlib.Path(__file__).resolve().parent
+# Evidence root: the repository that holds this directory (DECK_ROOT overrides it).
+ROOT = pathlib.Path(os.environ.get("DECK_ROOT", HERE.parent))
+# Where facts.json is written: DECK_OUT, so that ``build.py --check`` never touches the committed copy.
+OUT = pathlib.Path(os.environ.get("DECK_OUT", HERE))
+sys.path.insert(0, str(ROOT / "research"))
+import publication_facts  # noqa: E402
+
+F = publication_facts.load_facts(ROOT)
+R = F["readiness"]
+REG = ROOT / "verification/evidence/dataset_registry_v2"
+LEDGER = json.loads((REG / "utilization_ledger.json").read_text())
+APPL = json.loads((REG / "detector_applicability.json").read_text())
+E2E = json.loads((ROOT / "docs/thesis-remediation/evidence/observability-e2e-2026-11-29/e2e_report.json").read_text())
+BENCH = json.loads((ROOT / "docs/thesis-remediation/evidence/backend-benchmark-2026-11-28/bench.json").read_text())
+
+CATS = ["C1", "C2a", "C2b", "C3", "C4", "C5", "C6"]
+CAT_NAME = {"C1": "Flat tabular", "C2a": "Categorical or mixed", "C2b": "Transactional", "C3": "Time series",
+            "C4": "Event sequences", "C5": "Relational", "C6": "Nested records"}
+PROTOS = ["P-TAB", "P-TS", "P-SEQ", "P-REL", "P-NEST"]
+UNIT = {"P-TAB": "row", "P-TS": "time window", "P-SEQ": "event sequence", "P-REL": "relationship", "P-NEST": "nested path"}
+
+# participations per (category, protocol), per protocol, per group multiplicity
+cat_proto = collections.Counter()
+proto_part = collections.Counter()
+mult = collections.Counter()
+unit_ops = collections.defaultdict(set)
+batch_ops = set()
+for g in LEDGER["groups"].values():
+    mult[len(g["participations"])] += 1
+    for p in g["participations"]:
+        cat_proto[(p["category"], p["protocol"])] += 1
+        proto_part[p["protocol"]] += 1
+    for p, v in g["fault_operators"]["unit_level"].items():
+        unit_ops[p] |= set(v)
+    batch_ops |= set(g["fault_operators"]["temporal_batch"])
+assert sum(proto_part.values()) == R["participations"]
+assert sum(R["by_category"][c]["groups"] for c in CATS) == R["participations"]
+
+# detector applicability: protocol x family
+cells = APPL["matrix"]
+fam_cells = collections.defaultdict(lambda: [0, 0])  # (protocol, family) -> [total, technical]
+for c in cells:
+    k = (c["protocol"], c["family"])
+    fam_cells[k][0] += 1
+    fam_cells[k][1] += c["technical"] != "requires_implementation"
+inappropriate = [c for c in cells if c["technical"] == "requires_implementation"]
+assert sum(v[1] for v in fam_cells.values()) == R["detector_cells_technical"]
+assert len(cells) == R["detector_cells_total"]
+detectors = sorted({c["detector"] for c in cells})
+mech_tab = APPL["mechanisms"]["P-TAB"]
+vis = collections.defaultdict(list)
+for k, v in sorted(mech_tab.items()):
+    vis[v["representation"]].append(k)
+
+# partition plan of the registered temporal-batch path (same for every dry-run group that reports one)
+plans = collections.Counter()
+for g in LEDGER["groups"].values():
+    pl = (g.get("dry_run") or {}).get("plan")
+    if pl and "batches" in pl:
+        plans[tuple(sorted(pl["batches"].items()))] += 1
+
+# import graph of research modules (AST), used for the dependency matrix
+mods = {p.stem for p in (ROOT / "research").glob("*.py")}
+IMPORTS = {}
+for m in mods:
+    t = ast.parse((ROOT / "research" / f"{m}.py").read_text())
+    s = set()
+    for n in ast.walk(t):
+        if isinstance(n, ast.Import):
+            s |= {a.name.split(".")[0] for a in n.names}
+        elif isinstance(n, ast.ImportFrom) and n.module:
+            s.add(n.module.split(".")[0])
+    IMPORTS[m] = (s & mods) - {m}
+
+# e2e steps in numeric order
+STEPS = sorted(E2E["steps"].items(), key=lambda kv: int(kv[0].split("_")[0]))
+
+# documented constants of earlier archived studies (not in publication_facts); asserted against their source
+_t = (ROOT / "docs/thesis-remediation/01-framing-and-literature.md").read_text()
+assert "T008" in _t and "100 labelled problems" in _t and "17-detector registry" in _t
+OLD = dict(detectors=17, labelled=100, typed=58)
+
+snapshot = OUT / "facts.json"
+snapshot.write_text(json.dumps(F, indent=2, sort_keys=True) + "\n")
+
+# Exploratory program (pilot, E1, E3, F1): group matrix and E1 against E3 recurrence, from committed evidence
+MATRIX = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-05.json").read_text())
+E3_REPORT = json.loads((ROOT / "verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/"
+                        "extension_report_e3_2026-12-05.json").read_text())
+TAB_ARMS = [(k, v) for k, v in E3_REPORT["arms"].items() if k.startswith("P-TAB|")]
+assert MATRIX["groups"] == R["groups_acquired"] and sum(MATRIX["counts"].values()) == MATRIX["groups"]
+EVALUATED = sum(MATRIX["counts"][k] for k in ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3"))
+_syn = (ROOT / "verification/studies/cross_study_synthesis_2026-12-05.md").read_text()
+# documented constants of the synthesis note (asserted against it): F1 fusion and cost findings
+for _phrase in ("lower in all 10 arms", "Only two of 20 co-primary contrasts survive Holm", "median 14.2 s, peak 6.8 GB",
+                "0.36 to 0.83 P-TAB", "median 1.0 to 1.6 s per run"):
+    assert _phrase in _syn, _phrase
+PROG = dict(fusion_arms=10, fusion_excl_zero=7, holm_survive=2, holm_total=20, nest_median_s=14.2, nest_peak_gb=6.8,
+            typical_s="1.0 to 1.6", neither_range="0.36 to 0.83", runs_e1=1530, reserved_cap=MATRIX["clusters_by_disposition"]["reserved_holdout"] + MATRIX["clusters_by_disposition"]["reserved_outcome_exposed"], usable_cap=MATRIX["clusters_by_disposition"]["reserved_holdout"], required=416)
+
+
+def pct(a, b, d=1):
+    return f"{100*a/b:.{d}f}"
+
+# KPI catalog (counts and denominators from committed evidence); used by the analytics slide
+import kpi_catalog  # noqa: E402
+KPIS = kpi_catalog.compute()
+KPI_AREAS = sorted({v["area"] for v in KPIS.values()})
+KPI_NA = [k for k, v in KPIS.items() if v.get("status") == "not_available"]

@@ -2,7 +2,7 @@ CONDA_ENV := etl-benchmark
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help env update test lint verify-platform verify-fast verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: help env update test lint verify-platform verify-fast verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -20,7 +20,7 @@ help:
 	@echo "  make verify-scale Measure bounded detector growth outside FAST"
 	@echo "  make lock       Record the exact conda and pip packages of the active environment"
 	@echo "  make verify-types mypy: verification/ clean, scientific code may not add errors"
-	@echo "  make verify-slides Rendered-geometry check of the deck in Chromium under 7 font configurations (never skipped)"
+	@echo "  make verify-slides Deck matches its generator, content tests, then layout, motion and axe QA in Chromium (never skipped)"
 	@echo "  make export-site-data Export site JSON, media, and local publication copies into site/public/"
 	@echo "  make build-site Export site data and build the local thesis explorer into site/dist/ (local use only; never deploy)"
 	@echo "  make verify-site Verify site data export freshness, TypeScript types, Vitest suite, and production bundle"
@@ -37,7 +37,8 @@ help:
 	@echo "  make heatmap         Multi-seed method-by-anomaly-type benchmark, render the heatmap"
 	@echo "  make severity        Detection-rate versus injection-severity curves"
 	@echo "  make curves          Precision-recall curves + contamination sweep"
-	@echo "  make slides          Render slides/thesis_progress.pdf from the HTML deck"
+	@echo "  make slides          Rebuild slides/deck.html and render slides/deck.pdf"
+	@echo "  make paper           Rebuild paper/main.pdf from the archived evidence (needs latexmk)"
 	@echo "  make run        Run everything (pipeline then benchmark)"
 	@echo "  make clean      Remove generated artifacts"
 
@@ -193,13 +194,16 @@ severity:
 	python experiments/run_severity.py
 
 slides:
-	$(CHROME) --headless --no-pdf-header-footer \
-	  --print-to-pdf=slides/thesis_progress.pdf \
-	  "file://$(CURDIR)/slides/thesis_progress.html"
+	python slides/build.py
+	python slides/render.py pdf
 
-# Slide quality: require the committed deck to match its generator, then measure rendered
-# geometry in headless Chromium under every font configuration and run the browser regression tests.
-# Fails when no Chromium is found; it is never skipped. Needs CHROME or a Playwright Chromium.
+paper:
+	PYTHON=$(shell command -v python) paper/build.sh
+
+# Slide quality: require the committed deck to match its generator, run the content tests, then the
+# layout, motion and axe QA in headless Chromium (slides/qa.py, via pytest). Fails when no Chromium or Node
+# is found; it is never skipped. Needs CHROME or a Playwright Chromium, and the npm packages
+# playwright and axe-core on NODE_PATH or installed globally.
 # Development feedback only, never evidence: focused native mutation run of one module, e.g.
 #   make mutation-focus MODULE=research.typed_run
 # mutants/mutmut-stats.json maps tests to functions and is derived data (it holds no verdicts). A test
@@ -213,9 +217,8 @@ mutation-focus:
 	python -m mutmut results --all true | grep "$(MODULE)\." | awk '{print $$NF}' | sort | uniq -c
 
 verify-slides:
-	python slides/build_deck.py --check
-	python slides/check_layout.py --matrix --report-dir experiments/results/slides
-	SLIDES_REQUIRE_BROWSER=1 python -m pytest slides/tests -m browser -o addopts="-ra -q" -p no:cacheprovider
+	python slides/build.py --check
+	SLIDES_REQUIRE_BROWSER=1 python -m pytest slides/tests -o addopts="-ra -q" -p no:cacheprovider
 
 export-site-data:
 	python research/site_export.py --copy-publications
