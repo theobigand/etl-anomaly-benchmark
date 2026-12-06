@@ -75,6 +75,7 @@ class ExecutionConfig:
     operator: str = "registered"
     severity: float = 0.0
     preprocessing: str = "pooled"
+    profile: str = "registered"
 
     def digest(self) -> str:
         record = asdict(self)
@@ -82,6 +83,7 @@ class ExecutionConfig:
             ("operator", "registered"),
             ("severity", 0.0),
             ("preprocessing", "pooled"),
+            ("profile", "registered"),
         ):
             if record[key] == default:
                 del record[key]  # keeps the digests of runs made before these fields existed
@@ -135,9 +137,12 @@ def validate_config(config: ExecutionConfig) -> None:
         raise of.InapplicableFailure(
             f"preprocessing {config.preprocessing!r} for {config.protocol}"
         )
-    if config.mode == "real" and (config.faults != 0 or config.budget != REAL_BUDGET):
+    rule = pe.get_profile(config.profile)  # raises ValueError for an unknown profile
+    budget = REAL_BUDGET if config.profile == "registered" else rule.budget
+    if config.mode == "real" and (config.faults != 0 or config.budget != budget):
+        suffix = "" if config.profile == "registered" else f" of its profile {config.profile!r}"
         raise ValueError(
-            f"a real run uses the registered positive rule (faults=0) and budget {REAL_BUDGET}"
+            f"a real run uses the registered positive rule (faults=0) and budget {budget}{suffix}"
         )
 
 
@@ -361,7 +366,16 @@ def _evaluate(config: ExecutionConfig, raw: Any, path: str) -> dict[str, Any]:
         operator=config.operator,
         severity=config.severity,
         preprocessing=config.preprocessing,
+        profile=config.profile,
     )
+
+
+def _config_record(config: ExecutionConfig) -> dict[str, Any]:
+    """The config as persisted; the default profile is omitted so old artifacts stay identical."""
+    record = asdict(config)
+    if record["profile"] == "registered":
+        del record["profile"]
+    return record
 
 
 def _persist(
@@ -381,11 +395,11 @@ def _persist(
         "status": "completed",
         "scientific": scientific,
         "evidence_class": config.purpose if scientific else "synthetic_software_validation",
-        "config": asdict(config),
+        "config": _config_record(config),
         "config_sha256": config.digest(),
         **extra,
     }
-    _atomic_write(root / "config.json", _dump(asdict(config)))
+    _atomic_write(root / "config.json", _dump(_config_record(config)))
     _atomic_write(
         root / "ledger_event.json",
         _dump(
@@ -477,6 +491,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--operator", default="registered")
     parser.add_argument("--severity", type=float, default=0.0)
     parser.add_argument("--preprocessing", default="pooled")
+    parser.add_argument("--profile", default="registered")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--authorization", type=Path)
     parser.add_argument("--evidence", type=Path)
@@ -501,6 +516,7 @@ def main(argv: list[str] | None = None) -> int:
         operator=args.operator,
         severity=args.severity,
         preprocessing=args.preprocessing,
+        profile=args.profile,
     )
     try:
         result = execute(

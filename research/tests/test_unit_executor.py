@@ -282,7 +282,7 @@ def test_config_digest_is_sha256_of_sorted_json_and_covers_every_field():
     legacy = {
         k: v
         for k, v in asdict(config).items()
-        if k not in ("operator", "severity", "preprocessing")
+        if k not in ("operator", "severity", "preprocessing", "profile")
     }
     expected = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()
     assert config.digest() == expected  # defaults are omitted so earlier digests stay valid
@@ -513,8 +513,11 @@ def test_evaluate_forwards_every_parameter(monkeypatch):
         "P-TAB", "RAW", 7, 3, 0.3,
     )  # fmt: skip
     assert seen["use_rule_baseline"] is False and seen["path"] == "p.q"
+    assert seen["profile"] == "registered"
     ex._evaluate(cfg("P-TAB"), "RAW", "p.q")
     assert seen["make"] is None and seen["use_rule_baseline"] is True
+    ex._evaluate(cfg("P-TAB", profile="small_source"), "RAW", "p.q")
+    assert seen["profile"] == "small_source"
 
 
 def test_build_parser_defaults_choices_and_required():
@@ -527,6 +530,7 @@ def test_build_parser_defaults_choices_and_required():
         "budget": 0.15, "variant": "default", "groups": [], "category": "",
         "output": ex.DEFAULT_OUTPUT, "authorization": None, "evidence": None, "views": None,
         "operator": "registered", "severity": 0.0, "preprocessing": "pooled",
+        "profile": "registered",
     }  # fmt: skip
     with pytest.raises(SystemExit):
         parser.parse_args([])
@@ -572,6 +576,19 @@ def test_main_builds_the_config_and_forwards_paths(monkeypatch, capsys):
         "views": Path("w"),
     }  # fmt: skip
     assert capsys.readouterr().out == '{\n "k": 1,\n "status": "completed"\n}\n'
+
+
+def test_main_forwards_the_profile_to_the_config(monkeypatch, capsys):
+    seen = {}
+    monkeypatch.setattr(
+        ex, "execute", lambda config, **kw: seen.setdefault("config", config) and {"status": "ok"}
+    )
+    ex.main(["--protocol", "P-TAB", "--detector", "zscore", "--profile", "small_source"])
+    assert seen["config"].profile == "small_source"
+    seen.clear()
+    ex.main(["--protocol", "P-TAB", "--detector", "zscore"])
+    assert seen["config"].profile == "registered"
+    capsys.readouterr()
 
 
 @pytest.mark.parametrize(

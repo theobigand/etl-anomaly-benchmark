@@ -10,9 +10,10 @@ The question it tries to answer: does adding machine learning to an ETL pipeline
 
 ## Publications and Interactive Thesis Explorer
 
-- **Interactive Thesis Explorer (local only, `site/`; never deployed):** 10 interactive modules, 11-step Guided Walkthrough, 235-group registry search, client-side fault simulator, coupled pilot capacity calculator, genuine Grafana 13.3.2 renders, Light/Dark modes, WCAG 2.2 AA.
-- **Reconstructed Academic Paper (35 pages, IEEEtran):** [`paper/main.pdf`](paper/main.pdf) (vector PDF figures, Cividis heatmaps, 36 verified references, Appendix F provenance matrix).
-- **Reconstructed Defense Presentation (32 slides = 26 main + 6 backup):** [`slides/thesis_progress.html`](slides/thesis_progress.html) and [`slides/thesis_progress.pdf`](slides/thesis_progress.pdf) (Swiss Systems Monograph design, verified across 7 Chromium font configurations).
+- **Manuscript (version-controlled, not a release):** [`paper/`](paper/) (IEEEtran, 19 pages), built PDF [`paper/main.pdf`](paper/main.pdf); numbers and tables are generated from the archived evidence (`paper/build.sh`, `make paper`).
+- **Defence deck (version-controlled, not a release):** [`slides/`](slides/) (cobalt identity, 41 main slides and 8 backups), runnable [`slides/deck.html`](slides/deck.html) and [`slides/deck.pdf`](slides/deck.pdf) (`make slides`, `make verify-slides`).
+- **Thesis Explorer (local only, `private/explorer/`; never deployed):** interactive explorer of the repository, served on loopback. The earlier static site in `site/` is not deployed either.
+- Build, maintenance and storage commands: [`docs/maintenance/THESIS_DELIVERABLES.md`](docs/maintenance/THESIS_DELIVERABLES.md). Tracking the manuscript and the deck is not a release, a DOI or a deployment.
 - **Dataset Registry v2 Utilization:** all `235/235` acquired provenance groups (`231` linked clusters) are technically executable (`245/246` structural dry runs passing, `37/37` relational views verified, protocol-native engine across `P-TAB` through `P-NEST`), while scientific execution remains at `0/235` under the active experiment freeze (`47` groups approved on `temporal_batch`, pending `#153` independent review and `#154` owner decisions).
 - **Website verification commands:** `make export-site-data`, `make build-site`, and `make verify-site`.
 

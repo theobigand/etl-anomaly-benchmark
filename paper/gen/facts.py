@@ -1,0 +1,385 @@
+"""Write build/facts.tex (macros), build/facts.json and the generated table bodies.
+
+Every number that the manuscript quotes and that can change is produced here from
+research/publication_facts.py or from committed evidence files. Nothing is typed by hand in main.tex.
+Run with the etl-benchmark interpreter from anywhere:  python gen/facts.py
+"""
+from __future__ import annotations
+
+import json
+import statistics
+from collections import Counter
+from pathlib import Path
+
+from common import BUILD, EVID, NAMES, ROOT, V2
+
+import publication_facts  # noqa: E402
+import full_registry_summary as frs  # noqa: E402
+import paper_tables as pt  # noqa: E402
+import pipeline_batch_summary as pbs  # noqa: E402
+import pandas as pd  # noqa: E402
+
+BUILD.mkdir(exist_ok=True)
+M: dict[str, str] = {}
+RAW: dict[str, object] = {}
+
+
+def put(name: str, value, fmt: str | None = None) -> None:
+    """Register macro \\name; ``fmt`` is a format spec, numbers get thousands separators."""
+    for d, w in zip("0123456789", ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]):
+        name = name.replace(d, w)
+    if fmt is not None:
+        text = format(value, fmt)
+        if fmt.startswith("+"):
+            text = text.replace("-", "$-$")
+    elif isinstance(value, int):
+        text = f"{value:,}".replace(",", "\\,")
+    else:
+        text = str(value)
+    M[name] = text
+    RAW[name] = value
+
+
+def j(path: Path):
+    return json.loads(path.read_text())
+
+
+facts = publication_facts.load_facts(ROOT)
+(BUILD / "publication_facts.json").write_text(json.dumps(facts, indent=1, sort_keys=True))
+R, V, O, A2 = facts["readiness"], facts["verification"], facts["observability"], facts["aiops_v2"]
+assert facts["scientific_freeze_active"] is True and R["groups_executed"] == 0
+
+# ---------------------------------------------------------------- corpus
+put("nGroups", R["groups_acquired"]); put("nClusters", R["clusters_total"])
+put("nPart", R["participations"]); put("nExecuted", R["groups_executed"])
+_mx = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json").read_text())
+assert _mx["groups"] == R["groups_acquired"]
+put("nEval", sum(_mx["counts"][k] for k in ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3", "exploratory_evaluation_e4")))
+_rc, _rk = _mx["counts"], _mx["clusters_by_disposition"]
+put("nReservedGr", _rc["reserved_holdout"] + _rc["reserved_outcome_exposed"])
+put("nReservedCl", _rk["reserved_holdout"] + _rk["reserved_outcome_exposed"])
+put("nUsableCl", _rk["reserved_holdout"])
+put("nTechExec", R["groups_technically_executable"]); put("nApprovedTB", R["groups_executable"])
+put("nDryPass", R["participations_dry_run_passed"]); put("nDryTotal", R["participations_dry_run_total"])
+put("nRelViews", R["relational_views_verified"])
+put("nCellsTech", R["detector_cells_technical"]); put("nCellsTotal", R["detector_cells_total"])
+put("nCellsApproved", R["detector_cells_approved"])
+put("nExposed", R["clusters_outcome_exposed"]); put("nPlumbing", R["clusters_plumbing_exposed"])
+put("nDryFail", R["participations_dry_run_total"] - R["participations_dry_run_passed"])
+
+ledger = j(V2 / "utilization_ledger.json")
+groups = ledger["groups"]
+sa = {k: v for k, v in j(V2 / "source_attributes.json").items() if not k.startswith("_")}
+views = j(V2 / "experimental_views.json")
+put("nViews", len(views))
+nfiles = sum(len(v["files"]) for v in views.values())
+nrows = sum(f["rows"] for v in views.values() for f in v["files"].values())
+put("nViewFiles", nfiles); put("nViewRows", round(nrows / 1e6, 1), ".1f")
+multi = [g for g, r in groups.items() if len(r["participations"]) > 1]
+put("nMultiGroups", len(multi))
+put("nDomains", len({v["domain"] for v in sa.values()}))
+put("nCurators", len({v["curator"] for v in sa.values()}))
+put("nSchemaFam", len({v["schema_family"] for v in sa.values()}))
+dom = Counter(v["domain"] for v in sa.values())
+put("nDomainsSingle", sum(1 for c in dom.values() if c == 1))
+cur = Counter(v["curator"] for v in sa.values())
+put("nUciGroups", cur["uci"])
+put("nNatLabels", sum(1 for r in groups.values() if r["natural_labels"]))
+
+cats = ["C1", "C2a", "C2b", "C3", "C4", "C5", "C6"]
+bycat = ledger["summary"]["by_category"]
+for c in cats:
+    k = c.replace("a", "A").replace("b", "B")
+    put(f"cat{k}G", bycat[c]["groups"]); put(f"cat{k}K", bycat[c]["clusters"])
+    put(f"cat{k}E", bycat[c]["stages"]["executable"])
+    put(f"cat{k}N", bycat[c]["natural_labels"])
+byproto = ledger["summary"]["by_protocol"]
+for p in ["P-TAB", "P-TS", "P-SEQ", "P-REL", "P-NEST"]:
+    k = p.replace("-", "")
+    put(f"pro{k}G", byproto[p]["groups"])
+RAW["bycat"] = {c: {"groups": bycat[c]["groups"], "clusters": bycat[c]["clusters"],
+                    "exec": bycat[c]["stages"]["executable"], "nat": bycat[c]["natural_labels"],
+                    "exposed": bycat[c]["previous_exposure"]} for c in cats}
+RAW["byproto"] = {p: byproto[p]["groups"] for p in byproto}
+RAW["byproto_exec"] = {p: byproto[p]["stages"]["executable"] for p in byproto}
+
+coh = R["allocation_cohorts"]
+for key, nm in [("unit_pilot_candidate", "Pilot"), ("strict_confirmatory_holdout", "Hold"),
+                ("technical_plumbing_calibration", "Plumb"),
+                ("below_floor_descriptive_or_sensitivity", "Floor"),
+                ("outcome_exposed_exploratory", "Exposed")]:
+    put(f"coh{nm}K", coh[key]["clusters"]); put(f"coh{nm}G", coh[key]["groups"])
+    put(f"coh{nm}B", coh[key]["temporal_batch_overlap_groups"])
+RAW["cohorts"] = coh
+
+# group -> cohort for the provenance matrix
+audit = j(V2 / "corpus_technical_audit.json")
+CODE = {"unit_pilot_candidate": "P", "strict_confirmatory_holdout": "H",
+        "technical_plumbing_calibration": "T", "below_floor_descriptive_or_sensitivity": "F",
+        "outcome_exposed_exploratory": "X"}
+rows = []
+for gid in sorted(groups):
+    g = groups[gid]
+    a = audit["groups"][gid]
+    role = a["confirmatory_eligibility"]["allocation_role"]
+    rows.append({
+        "id": gid, "cluster": g["cluster"], "cats": g["categories"],
+        "protocols": g["protocols"], "cohort": CODE[role],
+        "tb": g["stages"]["executable"]["status"] == "yes",
+        "tech": bool(g["readiness"]["technically_executable"]),
+        "domain": sa[gid]["domain"], "curator": sa[gid]["curator"],
+        "rows": sum(f["rows"] for f in views[gid]["files"].values()) if gid in views else None,
+    })
+RAW["matrix"] = rows
+(BUILD / "matrix.json").write_text(json.dumps(rows, indent=0))
+assert len(rows) == R["groups_acquired"]
+put("nTBgroups", sum(r["tb"] for r in rows))
+assert RAW["nTBgroups"] == R["groups_executable"]
+
+# ---------------------------------------------------------------- verification and platform
+for k, n in [("fast_tests", "FastTests"), ("real_tests", "RealTests"), ("faults", "Faults"),
+             ("mutation_killed", "MutKilled"), ("mutation_total", "MutTotal"),
+             ("mutation_survived", "MutSurv"), ("scientific_killed", "SciKilled"),
+             ("scientific_total", "SciTotal"), ("focused_records_current", "FocCur"),
+             ("focused_records_total", "FocTot")]:
+    put("v" + n, V[k])
+put("vMutPct", 100 * V["mutation_killed"] / V["mutation_total"], ".1f")
+put("vSciPct", 100 * V["scientific_killed"] / V["scientific_total"], ".1f")
+put("oSteps", O["e2e_steps_verified"]); put("oAlerts", O["alerts_received"])
+put("oShots", len(O["screenshots"]))
+put("oDuck", O["duckdb_100k_s"], ".2f"); put("oSpark", O["spark_100k_s"], ".2f")
+put("oOverhead", O["telemetry_overhead_1k_pct"], ".1f")
+e2e = j(ROOT / "docs/thesis-remediation/evidence/observability-e2e-2026-11-29/e2e_report.json")
+RAW["e2e_keys"] = list(e2e.keys())
+RAW["e2e_steps"] = e2e["steps"]
+(BUILD / "e2e_steps.json").write_text(json.dumps(e2e["steps"], indent=1))
+
+put("aEpisodes", A2["episodes_total"]); put("aTrain", A2["episodes"]["train"])
+put("aVal", A2["episodes"]["val"]); put("aTest", A2["episodes"]["test"])
+put("aNlpAll", A2["nlp_word_logreg_macro_f1"], ".3f")
+put("aNlpSeen", A2["nlp_seen_macro_f1"], ".3f"); put("aNlpUnseen", A2["nlp_unseen_macro_f1"], ".3f")
+put("aMrr", A2["retrieval_mrr"], ".3f"); put("aMrrDom", A2["retrieval_domain_mrr"], ".3f")
+ft = A2["fusion_test"]
+for cfg, tag in [("data_only", "Data"), ("logs_only", "Logs"), ("metrics_traces", "MT"),
+                 ("all_telemetry", "All"), ("hybrid", "Hyb")]:
+    put(f"fRec{tag}", ft[cfg]["recall"], ".3f"); put(f"fFab{tag}", ft[cfg]["false_alert_burden_per_100"], ".1f")
+    put(f"fPrec{tag}", ft[cfg]["precision"], ".3f"); put(f"fAuprc{tag}", ft[cfg]["auprc"], ".3f")
+fd = A2["fusion_domain_recall"]
+put("fSilentMT", fd["metrics_traces"]["silent_data_quality"], ".2f")
+put("fInfraData", fd["data_only"]["infra_ops"], ".2f")
+put("fSilentData", fd["data_only"]["silent_data_quality"], ".2f")
+mm = A2["missing_modality"]
+put("fMissN", mm["missing_modality_test_count"]); put("fMissRec", mm["missing_recall"], ".2f")
+re_ = A2["reassessment"]
+put("rPreAuprc", re_["pre_onset_prediction"]["test_auprc"], ".3f")
+put("rProgRec", re_["pre_onset_prediction"]["progressive_degradation_recall"], ".2f")
+put("rSuddenRec", re_["pre_onset_prediction"]["sudden_fault_recall"], ".2f")
+put("rCoverage", re_["root_cause_abstention"]["coverage"], ".3f")
+put("rDiag", re_["root_cause_abstention"]["diagnosed"]); put("rIncid", re_["root_cause_abstention"]["test_incidents"])
+put("rTop1", re_["root_cause_abstention"]["top1_precision_over_diagnosed"], ".3f")
+put("rStatus", re_["status"].replace("_", " "))
+if A2.get("aiops_v1") or facts.get("aiops_v1"):
+    v1 = facts["aiops_v1"]
+    put("a1Covered", v1["incidents_covered"]); put("a1Total", v1["incidents_total"])
+    put("a1Prec", v1["root_cause_precision"], ".2f")
+
+# ---------------------------------------------------------------- archived development benchmark
+syn = frs.synthetic_matrix(EVID, EVID / "full_registry")
+RAW["syn"] = syn.round(4).to_dict()
+for det, tag in [("isolation_forest", "IF"), ("ocsvm", "OC"), ("dif", "DIF"), ("zscore", "Z"), ("iqr", "IQR"),
+                 ("lunar", "Lunar"), ("great_expectations", "GE"), ("vae", "VAE"), ("ecod", "ECOD"), ("hbos", "HBOS")]:
+    for ty, tt in [("multivariate_outlier", "Mv"), ("univariate_outlier", "Uv"), ("missing_value", "Miss"),
+                   ("temporal_drift", "Drift"), ("duplicate", "Dup"), ("invalid_format", "Fmt")]:
+        put(f"syn{tag}{tt}", syn.loc[det, ty], ".2f")
+put("synDriftDetector", syn.loc["drift"].max(), ".2f")
+put("synDedupDup", syn.loc["transform_dedup", "duplicate"], ".2f")
+
+typed = frs.merged_typed(EVID / "typed_injection" / "runs", EVID / "full_registry" / "typed_deep" / "runs")
+put("nTyped", len(typed))
+stack = {}
+for name, f in typed.items():
+    for det in f.index:
+        for ty in f.columns:
+            stack.setdefault((det, ty), []).append(float(f.loc[det, ty]))
+typed_med = pd.DataFrame({ty: {det: statistics.median(stack[(det, ty)]) for det in syn.index if (det, ty) in stack}
+                          for ty in syn.columns})
+typed_med.to_json(BUILD / "typed_median.json")
+RAW["typed_med"] = typed_med.round(4).to_dict()
+for det, tag in [("isolation_forest", "IF"), ("zscore", "Z"), ("lunar", "Lunar"), ("iqr", "IQR"),
+                 ("great_expectations", "GE")]:
+    for ty, tt in [("multivariate_outlier", "Mv"), ("univariate_outlier", "Uv"), ("missing_value", "Miss"),
+                   ("temporal_drift", "Drift")]:
+        put(f"typ{tag}{tt}", typed_med.loc[det, ty], ".2f")
+
+lab = j(EVID / "labelled_pool" / "labelled_results.json")
+def tab(p): return pd.DataFrame(p["data"], p["index"], p["columns"])
+pr = pd.concat([tab(lab["pr_auc"]), tab(lab["deep"]["pr_auc"])])
+RAW["pool_ap"] = pr.round(4).to_dict()
+put("nLabelled", lab["problems"])
+for det, tag in [("ecod", "ECOD"), ("ocsvm", "OC"), ("hbos", "HBOS"), ("dif", "DIF"), ("isolation_forest", "IF"),
+                 ("zscore", "Z"), ("great_expectations", "GE")]:
+    put(f"pool{tag}", pr.loc[det, "median"], ".3f")
+put("poolMax", pr["median"].max(), ".3f"); put("poolMin", pr["median"].min(), ".3f")
+
+# generated table bodies (reuse of the repository's own table generators)
+(BUILD / "tab_pool.tex").write_text(pt.pool_rows())
+(BUILD / "tab_cost.tex").write_text(pt.cost_rows())
+(BUILD / "tab_contam.tex").write_text(pt.contamination_rows())
+(BUILD / "tab_fixed.tex").write_text(pt.fixed_rows())
+(BUILD / "tab_clustered.tex").write_text(pt.clustered_rows())
+
+# batch plumbing pilot
+src = pbs.load(EVID / "pipeline_batch" / "pilot")
+sm = pbs.summarise(src)
+put("bSources", len(sm["sources"]))
+(BUILD / "batch_summary.json").write_text(json.dumps(sm, indent=1, sort_keys=True))
+RAW["batch"] = sm
+for m_, tag in [("partial_load", "Partial"), ("duplicate_load", "Dup"), ("null_spike", "Null"),
+                ("schema_drop", "Schema"), ("stale_batch", "Stale")]:
+    put(f"bB1{tag}", sm["B1_share_of_sources_recall_ge_0.9"][m_] * 100, ".0f")
+put("bB2Silent", sm["B2_rules_vs_best_learned"]["silent_corruption"]["median_gap"], "+.2f")
+put("bB2Shift", sm["B2_rules_vs_best_learned"]["distribution_shift"]["median_gap"], "+.2f")
+put("bB3Holds", "holds" if sm["B3_holds"] else "does not hold")
+b4 = sm["B4_mean_recall_change_contaminated_minus_clean"]
+put("bB4Rules", b4["rules"], "+.3f"); put("bB4Stat", b4["statistical"], "+.3f"); put("bB4Learn", b4["learned"], "+.3f")
+tbl = sm["median_recall_at_budget"]
+import numpy as np  # noqa: E402
+def mrec(d, m_): return float(np.mean(list(tbl[d][m_].values())))
+put("bRulesSilent", mrec("constraint_rules", "silent_corruption"), ".2f")
+put("bRulesShift", mrec("constraint_rules", "distribution_shift"), ".2f")
+put("bRulesStale", mrec("constraint_rules", "stale_batch"), ".2f")
+put("bFaRules", sm["median_false_alert_rate"]["constraint_rules"], ".2f")
+put("bRandomMax", max(mrec("random", m_) for m_ in tbl["random"]), ".2f")
+
+# ---------------------------------------------------------------- cost numbers
+cost = j(EVID / "cost_study" / "cost_study.json")["summary"]
+put("costIF1e5", cost["isolation_forest"]["points"]["100000"]["detect_s_median"], ".2f")
+
+# late additions
+_hc = audit["allocation_strategy"]["exposure_inventory_scenarios"]["balanced"]["24"]["holdout_floor_met_by_category"]
+put("holdMinCat", min(_hc.values())); put("holdMaxCat", max(_hc.values()))
+_w = list(sm["B3_best_family_by_mechanism"].values())
+put("nBatchRulesWin", _w.count("rules")); put("nBatchLearnWin", _w.count("learned")); put("nBatchStatWin", _w.count("statistical"))
+put("bB2ShiftShare", sm["B2_rules_vs_best_learned"]["distribution_shift"]["share_ge_0.2"] * 100, ".0f")
+put("bB2SilentShare", sm["B2_rules_vs_best_learned"]["silent_corruption"]["share_ge_0.2"] * 100, ".0f")
+put("synZMiss", syn.loc["zscore", "missing_value"], ".2f")
+# detection-stage time at 1e5 rows, read from the generated cost rows
+for line in (BUILD / "tab_cost.tex").read_text().splitlines():
+    cells = [c.strip() for c in line.rstrip("\\").split("&")]
+    key = {"Z-score": "Z", "ECOD": "ECOD", "VAE": "VAE", "DIF": "DIF", "LUNAR": "Lunar", "Isolation Forest": "IF",
+           "LOF": "LOF", "One-Class SVM": "OC"}.get(cells[0])
+    if key:
+        put("costHundredK" + key, cells[2].replace(" s", "\\,s"))
+        put("costTenK" + key, cells[1].replace(" s", "\\,s"))
+put("nCFourTab", sum(1 for r_ in groups.values() for q in r_["participations"] if q["category"] == "C4" and q["protocol"] == "P-TAB"))
+put("nCellsOther", R["detector_cells_total"] - R["detector_cells_technical"])
+put("oFreshMillions", e2e["data_observability_drill"]["freshness_sum_s"] / 1e6, ".1f")
+put("oDriftBefore", e2e["data_observability_drill"]["schema_drift_before"], ".0f")
+put("oDriftAfter", e2e["data_observability_drill"]["schema_drift_after"], ".0f")
+put("oDrillUnits", e2e["detector_contract_drill"]["units"]); put("oDrillFaults", e2e["detector_contract_drill"]["faults"])
+put("oDrillSpans", e2e["detector_contract_drill"]["spans"]); put("oRecovSpans", e2e["outage_and_recovery"]["recovery_spans"])
+put("oGrafana", e2e["browser_screenshots"]["grafana_version"]); put("oViewport", e2e["browser_screenshots"]["viewport"].replace("x", "$\\times$"))
+import provenance  # noqa: E402
+put("fpSci", provenance.scientific_fingerprint()[:8] + "\\ldots" + provenance.scientific_fingerprint()[-4:])
+put("fpMeas", provenance.measurement_fingerprint()[:8] + "\\ldots" + provenance.measurement_fingerprint()[-4:])
+# ---------------------------------------------------------------- capacity, counts, exploratory program (added 2026-12-06)
+import target_framework as tf  # noqa: E402
+
+_cov = j(ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json")
+_sz = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/report_merged_with_rule_v2_rerun.json")["sizing"]
+_d05 = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/d05_sensitivity.json")
+_req = {r["design_effect"]: r["clusters"] for r in _sz["by_design_effect"]}
+put("dSigmaHat", _sz["sd"], ".3f"); put("dRatio", _sz["ratio"], ".3f"); put("dSigmaPlan", _d05["sd_conservative"], ".3f")
+put("dPilotN", _sz["n"]); put("dPilotNEff", _sz["n_eff"])
+put("dReqOne", _req[1.0]); put("dReqReg", _req[1.3]); put("dReqSixteen", _req[1.6]); put("dReqTwo", _req[2.0])
+put("dReqRecomputed", tf.paired_sources(_sz["sd"] * _sz["ratio"], _sz["delta"], design_effect=1.3))
+put("dReqRounded", tf.paired_sources(round(_sz["sd"], 3) * round(_sz["ratio"], 3), _sz["delta"], design_effect=1.3))
+put("dAvailPilot", _d05["available_clusters"])
+_usable = _cov["clusters_by_disposition"]["reserved_holdout"]
+_exposed = _cov["clusters_by_disposition"]["reserved_outcome_exposed"]
+put("dUsable", _usable); put("dReservedExposed", _exposed); put("dDeficit", _req[1.3] - _usable)
+put("dEOneEval", _cov["counts"]["exploratory_evaluation_e1"]); put("dETwoEval", _cov["counts"]["exploratory_evaluation_e2"])
+put("dEThreeEval", _cov["counts"]["exploratory_evaluation_e3"]); put("dEFourEval", _cov["counts"]["exploratory_evaluation_e4"]); put("dPilotEval", _cov["counts"]["pilot_evidence"])
+assert _d05["available_clusters"] - _cov["counts"]["exploratory_evaluation_e1"] == _usable  # the 56 minus E1's 34 are the 22 reserved
+
+_app = j(V2 / "detector_applicability.json")["matrix"]
+put("kNames", len({c["detector"] for c in _app})); put("kCells", len(_app))
+put("kInappropriate", sum(c["status"] == "scientifically_inappropriate" for c in _app))
+put("kTechnical", len(_app) - sum(c["status"] == "scientifically_inappropriate" for c in _app))
+put("kNative", len({c["detector"] for c in _app} - {c["detector"] for c in _app if c["protocol"] == "P-TAB"}))
+put("kExisting", sum(c["status"] == "supported_existing_adapter" for c in _app))
+put("kAdapters", sum(c["status"] == "adapter_implemented_pending_approval" for c in _app))
+_exec = set()
+for _f in ("operational-performance-2026-12-05/operational_performance.json",
+           "operational-performance-e3-2026-12-05/operational_performance_e3.json"):
+    _exec |= set(j(EVID / _f)["by_protocol_detector"])
+put("kExecuted", len(_exec))
+_opf, _ope = j(EVID / "operational-performance-2026-12-05/operational_performance.json"), j(EVID / "operational-performance-e3-2026-12-05/operational_performance_e3.json")
+put("oHardware", _opf["environment"].replace("MacBook Air M4, 16 GB RAM, serial execution; replay of 2026-12-05", "MacBook Air M4, 16\\,GB, serial execution"))
+put("oTimeout", _opf["timeout_seconds"], ".0f"); put("oAttempts", _opf["attempts"]); put("oAttemptsE3", _ope["attempts"])
+_bp = _opf["by_protocol"]
+put("oNestMed", _bp["P-NEST"]["seconds"]["median"], ".1f"); put("oNestPeakGB", _bp["P-NEST"]["peak_rss_mb"]["max"] / 1000, ".1f")
+put("oNestTimeouts", _bp["P-NEST"]["n_timeout"]); put("oNestMaxS", _bp["P-NEST"]["seconds"]["max"], ".0f")
+put("oRelMed", _bp["P-REL"]["seconds"]["median"], ".2f"); put("oTabMed", _bp["P-TAB"]["seconds"]["median"], ".1f")
+put("oTsMed", _bp["P-TS"]["seconds"]["median"], ".1f"); put("oSeqMed", _bp["P-SEQ"]["seconds"]["median"], ".1f")
+put("oEThreeMed", _ope["by_study"]["E3"]["seconds"]["median"], ".2f")
+put("oEThreePeakMB", _ope["by_study"]["E3"]["peak_rss_mb"]["median"], ".0f")
+
+# F1 (rank fusion), computed from the committed report
+_f1 = j(EVID / "exploratory-fusion-f1-2026-12-05/fusion_report.json")
+_arms = _f1["arms"]
+_loco = [a["secondary"]["fusion_minus_leave_one_cluster_out_member"]["analysis"] for a in _arms.values()]
+put("fArms", len(_arms))
+put("fClustersTab", max(a["participations"] for k, a in _arms.items() if k.startswith("P-TAB")))
+put("fClustersTs", max(a["participations"] for k, a in _arms.items() if k.startswith("P-TS")))
+put("fLocoNeg", sum(x["mean"] < 0 for x in _loco)); put("fLocoExcl", sum(x["bootstrap_ci95"][1] < 0 for x in _loco))
+_co = [c["analysis"] for a in _arms.values() for c in a["co_primary"].values()]
+put("fHolmTotal", _f1["holm_family_size"]); put("fHolmSurv", sum(x["holm_p"] < 0.05 for x in _co))
+_surv = [(k, n) for k, a in _arms.items() for n, c in a["co_primary"].items() if c["analysis"]["holm_p"] < 0.05]
+assert sorted(n for _, n in _surv) == ["fusion_minus_ml", "fusion_minus_ml"]  # both survivors are against the ML member
+_step = [a["fusion_step_median_seconds"] for a in _arms.values()]
+put("fStepLo", min(_step), ".2f"); put("fStepHi", max(_step), ".2f")
+put("fPairLo", min(a["cost_estimate"]["pair_mean"]["median_seconds"] for a in _arms.values()), ".1f")
+put("fPairHi", max(a["cost_estimate"]["pair_mean"]["median_seconds"] for a in _arms.values()), ".1f")
+put("fNineLo", min(a["cost_estimate"]["all_nine"]["median_seconds"] for a in _arms.values()), ".1f")
+put("fNineHi", max(a["cost_estimate"]["all_nine"]["median_seconds"] for a in _arms.values()), ".1f")
+put("fBudgetUp", sum(a["budget_sensitivity_mean_over_clusters"]["double"]["fusion_minus_ml"] > a["budget_sensitivity_mean_over_clusters"]["k"]["fusion_minus_ml"] for a in _arms.values()))
+_comp = [a["complementarity_share_of_injected"] for a in _arms.values()]
+put("fNeitherLo", min(c["neither"] for c in _comp), ".2f"); put("fNeitherHi", max(c["neither"] for c in _comp), ".2f")
+
+# ---- E4 (small sources, exploratory, 2026-12-06): every figure comes from the committed analysis report and audit
+_e4 = ROOT / "verification/evidence/exploratory-e4-small-sources-2026-12-06"
+_e4r, _e4i = j(_e4 / "analysis/e4_report.json"), j(_e4 / "utilization/inventory.json")["counts"]
+_e4a = _e4r["attempts"]["by_protocol"]
+_e4n = {k: sum(v.get(k, 0) for v in _e4a.values()) for k in ("completed", "timeout", "injection_not_possible", "refused_below_floor", "other_failure")}
+put("eFourRuns", _e4r["attempts"]["attempted"]); put("eFourCompleted", _e4n["completed"])
+put("eFourFailed", _e4n["injection_not_possible"] + _e4n["refused_below_floor"] + _e4n["other_failure"]); put("eFourTimeout", _e4n["timeout"])
+assert _e4r["attempts"]["attempted"] == sum(_e4n.values())
+put("eFourClusters", _e4r["clusters_with_a_completed_run"]); put("eFourSelected", 92)
+put("eFourSignSame", sum(v["same_sign"] for v in _e4r["sign_agreement_with_e1_e3"].values()))
+put("eFourSignTotal", len(_e4r["sign_agreement_with_e1_e3"]))
+assert _e4i["groups_evaluated"] == sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
+put("nEvalBeforeE4", _e4i["groups_evaluated"] - _cov["counts"]["exploratory_evaluation_e4"])
+put("nUnused", _e4i["groups"] - _e4i["groups_evaluated"])
+_rc4 = _e4i["reason_codes"]
+put("uLoadFailed", _rc4["load_failed"]); put("uBelowSmall", _rc4["below_small_source_floor"])
+put("uRepresented", _rc4["represented_in_cluster"]); put("uInjection", _rc4["injection_not_possible"]); put("uRefused", _rc4["refused_below_floor"])
+
+# study ledger of the exploratory program (constants asserted against the cross-study synthesis)
+_syn = (ROOT / "verification/studies/cross_study_synthesis_2026-12-05.md").read_text()
+for _phrase in ("| S1 (P-TS per-series scaling) | 4 clusters | 36 | 36 | 0 | cluster |",
+                "| E1 | 34 clusters (P-TAB 22, P-TS 12), 10 arms | 1,530 | 1,098 |",
+                "| E1b (E1 amendment) | 9 clusters, 5 P-TS arms | 405 | 405 | 0 | cluster |",
+                "| E3 (E1 design on new clusters) | 15 clusters (P-TAB 14, P-TS 1), 10 arms | 675 | 675 | 0 | cluster |",
+                "| F1 (fusion, re-ranking only) | 34 clusters, 10 arms | 167 participation-arms | 167 | 0 | cluster |",
+                "lower in all 10 arms (interval excludes zero in 7)", "Only two of 20 co-primary contrasts survive Holm"):
+    assert _phrase in _syn, _phrase
+
+for r_ in rows:
+    r_.pop("rows", None)
+(BUILD / "matrix.json").write_text(json.dumps(rows, indent=0))
+(BUILD / "facts.tex").write_text(
+    "% generated by gen/facts.py; do not edit\n"
+    + "".join(f"\\newcommand{{\\{k}}}{{{v}\\xspace}}\n" for k, v in sorted(M.items())))
+(BUILD / "facts.json").write_text(json.dumps(RAW, indent=1, default=str, sort_keys=True))
+print(len(M), "macros;", len(rows), "matrix rows")

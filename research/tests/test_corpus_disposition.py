@@ -412,3 +412,121 @@ def test_build_treats_a_table_sibling_missing_from_the_ledger_and_audit_as_unkno
     ledger.write_text(json.dumps({"groups": {"a": {"protocols": ["P-TAB"]}}}))
     out = cd.build(tmp_path, *args[:4], audit=args[4])["dispositions"]
     assert out == {"a": "reserved_exposure_unknown"}
+
+
+def test_with_extension_relabels_only_evaluated_groups_and_keeps_the_reserve():
+    previous = {
+        "a": "descriptive_profile_only",
+        "b": "excluded_with_evidence",
+        "c": "pilot_evidence",
+        "d": "reserved_outcome_exposed",
+        "e": "prior_evidence_exposed",
+    }
+    out = cd.with_extension(previous, {"a", "b", "e"}, "exploratory_evaluation_e4")
+    assert out["dispositions"] == {
+        "a": "exploratory_evaluation_e4",
+        "b": "exploratory_evaluation_e4",
+        "c": "pilot_evidence",
+        "d": "reserved_outcome_exposed",
+        "e": "exploratory_evaluation_e4",
+    }
+    assert out["counts"] == {
+        "exploratory_evaluation_e4": 3,
+        "pilot_evidence": 1,
+        "reserved_outcome_exposed": 1,
+    }
+
+
+@pytest.mark.parametrize("protected", ["reserved_holdout", "reserved_exposure_unknown"])
+def test_with_extension_refuses_to_touch_the_confirmatory_reserve(protected):
+    with pytest.raises(ValueError, match="^reserved group evaluated: r$"):
+        cd.with_extension({"r": protected}, {"r"}, "x")
+
+
+def test_with_extension_refuses_an_unknown_group():
+    with pytest.raises(ValueError, match="^unknown group: z$"):
+        cd.with_extension({"a": "pilot_evidence"}, {"z"}, "x")
+
+
+def test_main_relabels_from_the_attempt_logs_and_writes_the_counts(tmp_path):
+    import json
+
+    previous = tmp_path / "previous.json"
+    previous.write_text(
+        json.dumps(
+            {
+                "dispositions": {
+                    "a": "descriptive_profile_only",
+                    "b": "pilot_evidence",
+                    "r": "reserved_holdout",
+                }
+            }
+        )
+    )
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    entries = [
+        {"digest": "1", "status": "completed", "config": {"groups": ["a"]}},
+        {"digest": "2", "status": "failed", "stderr": "", "config": {"groups": ["r"]}},
+    ]
+    (logs / "attempts.jsonl").write_text("\n".join(json.dumps(e) for e in entries))
+    out = tmp_path / "out.json"
+    code = cd.main(
+        [
+            "--previous",
+            str(previous),
+            "--attempts",
+            str(logs),
+            "--label",
+            "study_x",
+            "--output",
+            str(out),
+        ]
+    )
+    assert code == 0
+    assert (
+        out.read_text()
+        == json.dumps(
+            {
+                "counts": {"pilot_evidence": 1, "reserved_holdout": 1, "study_x": 1},
+                "dispositions": {"a": "study_x", "b": "pilot_evidence", "r": "reserved_holdout"},
+            },
+            indent=1,
+            sort_keys=True,
+        )
+        + "\n"
+    )
+
+
+@pytest.mark.parametrize("missing", ["--previous", "--attempts", "--label", "--output"])
+def test_main_requires_every_option(tmp_path, missing):
+    given = {"--previous": "p", "--attempts": "a", "--label": "l", "--output": "o"}
+    argv = [x for k, v in given.items() if k != missing for x in (k, v)]
+    with pytest.raises(SystemExit) as stopped:
+        cd.main(argv)
+    assert stopped.value.code == 2
+
+
+def test_main_refuses_to_relabel_a_reserved_group_that_has_a_completed_run(tmp_path):
+    import json
+
+    previous = tmp_path / "p.json"
+    previous.write_text(json.dumps({"dispositions": {"r": "reserved_holdout"}}))
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    (logs / "attempts.jsonl").write_text(
+        json.dumps({"digest": "1", "status": "completed", "config": {"groups": ["r"]}})
+    )
+    with pytest.raises(ValueError, match="^reserved group evaluated: r$"):
+        cd.main(
+            [
+                "--previous",
+                str(previous),
+                "--attempts",
+                str(logs),
+                "--label",
+                "x",
+                "--output",
+                str(tmp_path / "o"),
+            ]
+        )

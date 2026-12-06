@@ -301,3 +301,18 @@ def test_load_real_turns_a_digest_mismatch_into_a_data_quality_failure(
     ) as info:
         ex.load_real("P-TAB", "g", "C2a", evidence, views)
     assert info.value.__cause__ is failure
+
+
+def test_a_real_run_names_its_profile_when_the_profile_is_not_the_registered_one():
+    bad = ex.ExecutionConfig(
+        protocol="P-TAB",
+        detector="zscore",
+        mode="real",
+        purpose="exploratory",
+        groups=("g",),
+        faults=0,
+        budget=0.15,
+        profile="small_source",
+    )
+    with pytest.raises(ValueError, match="budget 0.1 of its profile 'small_source'$"):
+        ex.validate_config(bad)

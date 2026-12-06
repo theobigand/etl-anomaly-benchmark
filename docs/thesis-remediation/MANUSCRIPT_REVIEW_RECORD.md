@@ -1,0 +1,62 @@
+# Manuscript review record against the 28 owner-review tasks (volume 10)
+
+Date: 2026-12-06. Evidence class: model-assisted review of the manuscript against archived evidence (see
+`docs/roadmap/REVIEW_POLICY.md`). This record does not approve anything: every owner-approval cell is **pending** until the owner
+records a decision, and the 28 tasks stay unticked in the canonical checklists.
+
+Pages refer to `paper/main.pdf` as built from the tracked sources (22 pages, `paper/build.sh`). Numeric statements in the manuscript are
+generated from archived evidence by `paper/gen/` and are held to the same figures as the deck by `tests/test_deliverable_consistency.py`.
+
+## 1. Findings corrected in the manuscript
+
+| Finding | Correction | Where (page) | Evidence |
+|---|---|---|---|
+| A. Two capacity statements | The sigma 0.10 table is labelled superseded planning. A D-15 sizing table gives 416 required, 22 usable unexposed, deficit 394, with the 56, 34, 22 chain. Confirmation is not feasible and confirmatory execution is not authorized; the completed studies are exploratory and the protocol is unchanged. | Abstract p. 1; Capacity, p. 8; Results intro and program, p. 11 | `verification/d15_application_2026-12-04.md`, `verification/d15_feasibility_review_2026-12-06.md`, pilot sizing report |
+| B. Review and freeze wording | Status paragraph states the delegated D-01 to D-17 decisions after a documented model-assisted review, the purpose-scoped execution gate, and that the pilot and exploratory studies already ran. The "independent review, then pilot" next step is replaced by the acquisition-or-amendment decision. | p. 1 to 2; Conclusion p. 18 | `docs/roadmap/REVIEW_POLICY.md`, `DELEGATED_DECISIONS_2026-12-04.md`, `verification/evidence/scientific_scope/scope_registry.json` |
+| C. Missing studies | S1, E1b with its amendment, F1 (negative result, alert budget against compute cost) and operational performance (hardware, timeouts, limits, no production-scale claim) are reported with denominators. | p. 10 to 12 | `ts_scaling_sensitivity_*`, `exploratory_e1b_*`, `exploratory_fusion_f1_results_*`, `operational-performance*` |
+| D. Equivalence wording | "match Isolation Forest" is replaced by a statement of no ranking and no equivalence. | Discussion p. 17 | `verification/evidence/validity/summary.md` |
+| E. No explicit RQ answers | Table of RQ1 to RQ4: studies, what is supported, what is not, what is unanswered. | p. 14 | `cross_study_synthesis_2026-12-05.md` |
+| F. Counts | 20 identifiers = 17 registry detectors + 3 native baselines; 88 cells; 85 with a technical path; 3 inappropriate; 42 executed exploratorily; hosted Linux workflows install the CPU PyTorch extras, so neural models are included there, and the hosted real-data profile does not. | p. 7; Reproducibility p. 16 | `dataset_registry_v2/detector_applicability.json`, `.github/workflows/ci.yml` |
+
+## 2. Review table
+
+Status: **S** satisfied, **P** partially satisfied in the revised manuscript. Owner approval is pending for every row.
+
+| Task | Requirement | Section, page | Evidence | Correction made or still open | Status | Owner approval |
+|---|---|---|---|---|---|---|
+| T304 | Organize results by RQ1 to RQ4 | Answers to the Research Questions, p. 14 | cross-study synthesis | RQ table added; Results stay organized by study | S | pending |
+| T307 | Corrected paired comparisons | Results p. 11 to 12; appendix | `exploratory_e3_results_2026-12-05.md` | Holm outcome stated in text; a three-family table of adjusted values is not added | P | pending |
+| T308 | Dispersion across datasets | p. 12 (F1 table), p. 14 | `exploratory_e1_results_2026-12-04.md` | Sign changes across sources are stated; per-arm cluster SD range is not tabulated | P | pending |
+| T309 | Negative outcomes and non-convergence | p. 12, p. 14 | F1 results; neural convergence audit | F1 negative result added; the neural convergence audit is not summarised | P | pending |
+| T310 | Separate original from additional studies | p. 11 (study ledger) | E1b and S1 records | Ledger names every study and amendment | S | pending |
+| T311 | Exact sample sizes | p. 11 to 12 | d15 feasibility review | Ledger and F1 table carry denominators; n is not in the E1/E3 recurrence caption | P | pending |
+| T312 | No cross-population metric comparison | Section V.C; cost figure | `DESIGN_DECISION_2026-11-21.md` | Unchanged, already satisfied | S | pending |
+| T313 | Remove unsupported equivalence claims | p. 9, p. 17 | `validity/summary.md` | Discussion wording corrected | S | pending |
+| T314 | Limit neural conclusions | p. 7, p. 17 | `verification/deep_models.md` | Unchanged, already satisfied; unit-level neural gap now stated | S | pending |
+| T315 | Role of numeric-only preprocessing | p. 7 to 8 | `verification/typed_mixed.md` | No change | P | pending |
+| T316 | Limits of the generic GE suite | Limitations p. 17 | `RULE_DEFINITIONS_2026-11-03.md` | Sentence added | S | pending |
+| T317 | Training-data contamination | Limitations p. 17 | `POOL_TRAIN_ONLY_REPLAY_2026-11-18.md` | Sentence added | S | pending |
+| T318 | Dependence between datasets | p. 17 | corpus disposition audit | Unchanged, already satisfied; shared curator of E3 stated | S | pending |
+| T319 | Limits of synthetic injections | p. 17 | `anomaly_protocols.md` | Unchanged, already satisfied; operator-not-detector stated | S | pending |
+| T320 | Outlier versus ETL fault detection | p. 4 | claim ladder | Unchanged | S | pending |
+| T321 | False-alert costs | Limitations p. 17 | `ALERT_BUDGETS_2026-11-11.md` | States that the operator cost is not measured | S | pending |
+| T322 | Temporal validation limits | p. 14, p. 17 | `temporal_pilot_results.md` | Chronological comparison stated as outside the registered design | S | pending |
+| T323 | CPU-only and untuned models | p. 17 | `verification/deep_models.md` | Named in the limitations | S | pending |
+| T324 | Separate observation, interpretation, recommendation | Discussion p. 17 | none | Not changed | P | pending |
+| T326 | Answer RQ1 | p. 14 | cross-study synthesis | Answer with the unanswered neural contrasts | S | pending |
+| T327 | Answer RQ2 | p. 14 | typed injection results | Answer with transfer limits | S | pending |
+| T328 | Answer RQ3 | p. 14 | temporal decision | Operating point answered; chronological half marked unanswered | S | pending |
+| T329 | Answer RQ4 | p. 12, p. 14 | `operational-performance*` | Answer with hardware, timeouts, no production claim | S | pending |
+| T330 | External-validity limits | p. 17 | none | Unchanged, already satisfied | S | pending |
+| T331 | Remaining statistical limits | p. 8, p. 17 | d15 review | Capacity contradiction resolved | S | pending |
+| T332 | Preserve negative findings | p. 10 to 12 | pilot and F1 results | Inconclusive pilot contrast and F1 negative result kept | S | pending |
+| T333 | Bound operational recommendations | p. 17 | none | Unchanged, already satisfied | S | pending |
+| T335 | Demonstrated findings versus future work | p. 18 | `REVIEW_POLICY.md` | Stale next step replaced | S | pending |
+
+Totals: 22 satisfied, 6 partial (T307, T308, T309, T311, T315, T324), none unsupported. The partial items are optional polish and
+are listed for owner decision; none changes a claim.
+
+## 3. Not done
+
+No owner approval is recorded. No detector was rerun and no reserved outcome was inspected. Only the macros that feed the new text were
+cross-checked against evidence; the pool, cost and platform tables are unchanged from the earlier build.

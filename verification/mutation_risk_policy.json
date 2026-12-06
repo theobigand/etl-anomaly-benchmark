@@ -843,6 +843,18 @@
     "research/operational_figures.py": {
       "level": "L2",
       "reason": "Plots the recorded operational results; a mislabelled axis or a dropped outline is a visible, checkable presentation error, not a computed scientific result."
+    },
+    "research/e4_analysis.py": {
+      "level": "L3",
+      "reason": "Registered analysis of the small-source exploratory study: cluster-level contrasts, Holm per protocol, sign agreement with the registered studies, size dependence and the attempt table that discloses failures; wrong arithmetic or a lost failure changes reported exploratory results."
+    },
+    "research/small_source_panel.py": {
+      "level": "L3",
+      "reason": "Outcome-blind selection of the small-source study population from load-only probe rows, with the confirmatory reserve excluded; a wrong selection silently changes which sources the study covers or touches the reserve."
+    },
+    "research/utilization_audit.py": {
+      "level": "L2",
+      "reason": "Source-level utilization audit and reason matrix over committed registry evidence and attempt logs; reporting only, never reads raw data or fits detectors; outside the scientific fingerprint (ADR-0001)."
     }
   }
 }

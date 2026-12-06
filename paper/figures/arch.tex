@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize,
+  node/.style={draw=ink,line width=0.5pt,rounded corners=2pt,minimum height=0.95cm,minimum width=2.9cm,align=center,inner sep=2pt,fill=white},
+  band/.style={font=\sffamily\scriptsize\bfseries,text=muted,anchor=west},
+  arr/.style={-{Stealth[length=1.6mm,width=1.2mm]},line width=0.5pt,rounded corners=3pt},
+  dsh/.style={-{Stealth[length=1.6mm,width=1.2mm]},line width=0.5pt,dash pattern=on 3pt off 2pt,rounded corners=3pt}]
+% Plane A
+\node[band] at (0,3.55) {PLANE A, SCIENTIFIC BENCHMARK (GUARDED)};
+\node[node] (a1) at (2.0,2.75) {Detectors and\\ registered studies};
+\node[node] (a2) at (6.0,2.75) {Registry and\\ protocol engine};
+\node[node] (a3) at (10.0,2.75) {Verification and\\ mutation governance};
+% boundary
+\draw[accent,line width=0.9pt,dash pattern=on 4pt off 2pt] (-0.4,1.85) -- (12.4,1.85);
+\node[anchor=south west,text=accent,font=\sffamily\scriptsize\bfseries,fill=white,inner sep=1.5pt] at (3.2,1.74) {FINGERPRINT BOUNDARY: PLANE B READS NO BENCHMARK VIEW AND CHANGES NO SEED, PARTITION OR DIGEST};
+% Plane B
+\node[band] at (0,1.25) {PLANE B, INDUSTRIAL PLATFORM (SYNTHETIC FIXTURES)};
+\node[node,minimum width=2.15cm] (b1) at (1.15,0.2) {Data\\ engineering};
+\node[node,minimum width=2.15cm] (b2) at (3.85,0.2) {MLOps\\ tracking};
+\node[node,minimum width=2.15cm] (b3) at (6.55,0.2) {Observability\\ stack};
+\node[node,minimum width=2.15cm] (b4) at (9.25,0.2) {AIOps\\ analysis};
+\node[node,minimum width=2.15cm] (b5) at (11.95,0.2) {Analytics\\ and KPIs};
+\draw[arr] (b1) -- (b2); \draw[arr] (b2) -- (b3); \draw[arr] (b3) -- (b4); \draw[arr] (b4) -- (b5);
+\draw[dsh] (b3.south) -- ++(0,-0.45) -| (b5.south);
+\draw[arr] (a1) -- (a2); \draw[arr] (a2) -- (a3);
+\end{tikzpicture}

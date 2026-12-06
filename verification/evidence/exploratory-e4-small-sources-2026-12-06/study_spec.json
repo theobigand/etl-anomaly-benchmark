@@ -1,0 +1,583 @@
+{
+ "arms": [
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "operator": "scale",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 3.0
+  },
+  {
+   "operator": "scale",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 30.0
+  },
+  {
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 2.0
+  },
+  {
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 8.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 0.0
+  },
+  {
+   "operator": "level_shift",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 2.0
+  },
+  {
+   "operator": "level_shift",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 12.0
+  },
+  {
+   "operator": "spike",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 4.0
+  },
+  {
+   "operator": "spike",
+   "preprocessing": "series_scaled",
+   "protocol": "P-TS",
+   "severity": 16.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-SEQ",
+   "severity": 0.0
+  },
+  {
+   "operator": "drop_event",
+   "preprocessing": "pooled",
+   "protocol": "P-SEQ",
+   "severity": 1.0
+  },
+  {
+   "operator": "drop_event",
+   "preprocessing": "pooled",
+   "protocol": "P-SEQ",
+   "severity": 3.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-REL",
+   "severity": 0.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-NEST",
+   "severity": 0.0
+  },
+  {
+   "operator": "type_change",
+   "preprocessing": "pooled",
+   "protocol": "P-NEST",
+   "severity": 1.0
+  },
+  {
+   "operator": "registered",
+   "preprocessing": "path_scoped",
+   "protocol": "P-NEST",
+   "severity": 0.0
+  },
+  {
+   "operator": "type_change",
+   "preprocessing": "path_scoped",
+   "protocol": "P-NEST",
+   "severity": 1.0
+  }
+ ],
+ "owner_seed": 207645263,
+ "participations": [
+  {
+   "category": "C6",
+   "group": "apis_guru_openapi_directory",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "chembl_molecules",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "crossref",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "datacite_dois",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "doaj_directory_of_open_access_journals",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "federal_register",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "gbif_occurrences",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "nasa_common_metadata_repository",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "ncbi_pubchem_compound_records",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "nws_alerts",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "openfda_faers",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "osv_go",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "rcsb_pdb",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "uniprot_kb",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "wikimedia_wikidata",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "zambia_procurement",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C6",
+   "group": "zenodo_repository_records",
+   "protocol": "P-NEST"
+  },
+  {
+   "category": "C5",
+   "group": "3pfl",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "eicu_philips",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_kiceo",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "gtfs_fr_optymo",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "japan_reconstructed_buildings",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "jolpica_f1",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "mimic_iv_bidmc",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "nces_ipeds_postsecondary_surveys",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "wals_cldf",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C5",
+   "group": "wind_fragility_power_db",
+   "protocol": "P-REL"
+  },
+  {
+   "category": "C4",
+   "group": "aoe_gameplay",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "cincinnati_fire_dispatch",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "dutch_municipalities",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "fermi_blazar_flares",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "github_actions_workflows",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "hospital_sepsis_nl",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "ingv_seismic",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "microsoft_azure_compute",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "naoj_norp_solar_bursts",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "noaa_nhc_hurdat2_best_track",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C4",
+   "group": "wikimedia_simplewiki",
+   "protocol": "P-SEQ"
+  },
+  {
+   "category": "C2b",
+   "group": "city_of_austin_campaign_finance",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "colorado_dam_safety_registry",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "queensland_petroleum_production",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "seattle_sdci_building_permits",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "tx_hotel_occupancy_tax_revenue",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:101",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:110",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:143",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:146",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:149",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:15",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:165",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:189",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:19",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:193",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:198",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:212",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:22",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:247",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:257",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:267",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:27",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:291",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:292",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:296",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:312",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:32",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:329",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:368",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:379",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:396",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:52",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:536",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:545",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:597",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "uci:69",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:75",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:78",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:850",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "uci:94",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "uk_ledger_mhra",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "uk_ledger_nhsbsa",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "wa_ecology_ghg_reports",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "world_bank_projects",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2b",
+   "group": "zambia_procurement",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C3",
+   "group": "airquality_italy",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "bts_umd_daily_mobility_statistics",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "candanedo_umons",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "cdc_covid_vaccination_reporting",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "noaa_cpc_arctic_oscillation_index",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "noaa_gml_co2",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "nsidc_sea_ice_index",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "seoul_bike",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "steel_korea",
+   "protocol": "P-TS"
+  },
+  {
+   "category": "C3",
+   "group": "tetouan_power",
+   "protocol": "P-TS"
+  }
+ ],
+ "profile": "small_source",
+ "purpose": "exploratory",
+ "study": "exploratory-e4-small-sources-2026-12-06"
+}

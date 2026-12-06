@@ -15,6 +15,7 @@ from typing import Any
 
 import pilot_analysis as pa
 import pilot_runner as pr
+import protocol_engine as pe
 import unit_executor as ex
 
 
@@ -54,12 +55,13 @@ def config_for(row: dict[str, Any], spec: dict[str, Any]) -> ex.ExecutionConfig:
         study=spec["study"],
         seed=row["seed"],
         faults=0,
-        budget=ex.REAL_BUDGET,
+        budget=pe.get_profile(spec.get("profile", "registered")).budget,
         groups=(row["group"],),
         category=row["category"],
         operator=row["operator"],
         severity=row["severity"],
         preprocessing=row["preprocessing"],
+        profile=spec.get("profile", "registered"),
     )
 
 
@@ -71,14 +73,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=pr.REGISTERED_TIMEOUT)
     parser.add_argument("--limit", type=int, default=0, help="stop after N runs (0 = all)")
+    parser.add_argument("--protocols", nargs="*", default=[])
+    parser.add_argument("--shard", default="0/1")
+    parser.add_argument("--log-name", default="attempts.jsonl")
     args = parser.parse_args(argv)
     spec = json.loads(args.spec.read_text())
-    rows = expand(spec)
+    rows = [r for r in expand(spec) if not args.protocols or r["protocol"] in args.protocols]
+    index, count = (int(x) for x in args.shard.split("/"))
+    rows = rows[index::count]
     args.output.mkdir(parents=True, exist_ok=True)
     copy = args.output / "study_spec.json"
     if not copy.exists():
         copy.write_text(json.dumps(spec, indent=1, sort_keys=True) + "\n")
-    log = args.output / "attempts.jsonl"
+    log = args.output / args.log_name
     counts: dict[str, int] = {}
     for n, row in enumerate(rows):
         if args.limit and n >= args.limit:

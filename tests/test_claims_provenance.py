@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.manuscript_text import manuscript
 from tests.test_evidence_schema import (
     ENVIRONMENT,
     SOURCE,
@@ -301,8 +302,7 @@ def test_the_repository_claims_name_a_run_that_exists_in_the_history(monkeypatch
 
 def test_the_paper_of_this_repository_names_its_run():
     doc = claims.load()
-    tex = (ROOT / "paper" / "main.tex").read_text()
-    assert claims.check_paper(doc, tex) == []
+    assert claims.check_paper(doc, manuscript()) == []
     assert ENVIRONMENT  # fixtures imported for the shared builders
 
 

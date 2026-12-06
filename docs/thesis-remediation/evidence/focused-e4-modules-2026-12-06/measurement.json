@@ -1,0 +1,64 @@
+{
+ "base_head": "c2dd9cb857f0cfc8c28fe841da25e3d43943196c",
+ "command": "python -m mutmut run \"research.<module>.*\" per module, each with its own test file in a scratch copy holding research/, src/etl_benchmark, the committed registry evidence the tests read and a narrowed pyproject",
+ "date": "2026-12-06",
+ "environment": {
+  "mutmut": "3.8.x (etl-mutation-venv)",
+  "platform": "macOS-27.2-arm64",
+  "python": "3.13"
+ },
+ "kind": "local focused development measurement of the modules added for the small-source extension; not the controller campaign, not attested",
+ "modules": {
+  "research/e4_analysis.py": {
+   "eligible": 336,
+   "killed": 336,
+   "level": "L3",
+   "raw_score": 100.0,
+   "source_sha256": "14695aef776b2262f3edf2e6fd93c82652b15f516c9f1613a0dd01763fc212a0",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 95
+  },
+  "research/small_source_panel.py": {
+   "eligible": 170,
+   "killed": 170,
+   "level": "L3",
+   "raw_score": 100.0,
+   "source_sha256": "bf6ec45fc93164206b18ff4b9c90c531fc64bef40c27af28ffc014f853d0b5f9",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 95
+  },
+  "research/utilization_audit.py": {
+   "eligible": 589,
+   "killed": 575,
+   "level": "L2",
+   "raw_score": 97.6,
+   "source_sha256": "3029c3fbca4399aa7a8acb8e60a45d87b87e2784d9724b831dcc56190838db6f",
+   "status": "PASS_RAW",
+   "survived": 14,
+   "threshold": 90
+  }
+ },
+ "note": "First measurements. No survivor was marked equivalent. e4_analysis and small_source_panel have no survivor. The survivors of utilization_audit are twelve file-name case mutants (they survive only on a case-insensitive volume) and two mutants of the max key that picks the most frequent failure reason in _selected_reason; none was individually reviewed beyond that classification.",
+ "survivors": {
+  "research/e4_analysis.py": [],
+  "research/small_source_panel.py": [],
+  "research/utilization_audit.py": [
+   "    x__selected_reason__mutmut_13",
+   "    x__selected_reason__mutmut_15",
+   "    x_build__mutmut_14",
+   "    x_build__mutmut_21",
+   "    x_build__mutmut_26",
+   "    x_build__mutmut_33",
+   "    x_build__mutmut_4",
+   "    x_build__mutmut_40",
+   "    x_build__mutmut_46",
+   "    x_build__mutmut_49",
+   "    x_build__mutmut_54",
+   "    x_build__mutmut_9",
+   "    x_main__mutmut_43",
+   "    x_main__mutmut_57"
+  ]
+ }
+}

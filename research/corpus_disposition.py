@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -130,3 +131,41 @@ def build(
         for group in sorted(ledger)
     }
     return {"dispositions": out, "counts": dict(sorted(Counter(out.values()).items()))}
+
+
+RESERVED = {"reserved_holdout", "reserved_exposure_unknown"}
+
+
+def with_extension(previous: dict[str, str], evaluated: set[str], label: str) -> dict[str, Any]:
+    """Relabel the groups an exploratory study evaluated; every other disposition is kept.
+
+    The confirmatory reserve is never relabelled: a reserved group in ``evaluated`` is an error.
+    """
+    for group in sorted(evaluated):
+        if group not in previous:
+            raise ValueError(f"unknown group: {group}")
+        if previous[group] in RESERVED:
+            raise ValueError(f"reserved group evaluated: {group}")
+    out = {g: (label if g in evaluated else d) for g, d in previous.items()}
+    return {"dispositions": out, "counts": dict(sorted(Counter(out.values()).items()))}
+
+
+def main(argv: list[str] | None = None) -> int:
+    from utilization_audit import completed_groups
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--previous", type=Path, required=True)
+    parser.add_argument("--attempts", type=Path, required=True)
+    parser.add_argument("--label", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    previous = json.loads(args.previous.read_text())["dispositions"]
+    runs = completed_groups(args.attempts)
+    evaluated = {g for g, cell in runs.items() if cell["completed"]}
+    result = with_extension(previous, evaluated, args.label)
+    args.output.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

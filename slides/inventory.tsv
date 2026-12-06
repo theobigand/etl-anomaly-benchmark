@@ -1,0 +1,50 @@
+num	key	theme	layout	steps	frames	section	title
+1	title	blue	title	1		Thesis defence	
+2	silent	blue	two-lane schematic	3	1,2	Research problem	A load can fail while every row looks plausible
+3	gap	ink	venn	4		Motivation	Three practices each see part of the problem
+4	faults	paper	stage diagram	4		Motivation	Eight batch-level faults enter at three ETL stages
+5	rq	paper	ruled rows	3		Research questions	Four research and two platform questions
+6	contrib	blue	two-plane diagram	4		Contributions	Five contributions on two separated planes
+7	sec1	sun	section	0		Part one	
+8	counting	paper	grid + readouts	3		Corpus	Three counts answer three different questions
+9	categories	blue	dot field	3		Corpus	246 category participations across seven categories
+10	protocols	paper	glyph columns	3		Corpus	A protocol fixes what one evaluated unit is
+11	cohorts	ink	stacked bar	5		Corpus	Data that designs a protocol stays apart from data that confirms it
+12	design	blue	partition animation	5	2,4,5	Experimental design	Partition first, inject second, fit on train only
+13	operators	paper	columns of chips	2		Experimental design	42 fault mechanisms, defined per protocol
+14	visibility	ink	lens	3	2	Experimental design	A numeric featuriser caps what detectors see
+15	sec2	sun	section	0		Part two	
+16	detectors	paper	matrix	4		Detection approaches	20 detectors, 88 cells, 85 with a technical path
+17	fitscore	blue	two-panel chart	5	2,4	Detection approaches	The alert budget fixes the threshold
+18	inference	paper	hierarchy	5		Evaluation design	The unit of inference is the source group
+19	sec3	sun	section	0		Part three	
+20	arch	ink	layer bands	6	3	Integrated architecture	One data path through six layers
+21	dataflow	blue	flow animation	7	3,5	Data engineering	A dataset moves from ingestion to a quality gate
+22	collect	ink	signal flow	5	3	Observability	Every stage emits logs, traces and metrics
+23	incident	blue	incident animation	5	2,4	Observability	From an alert to the failing stage in a few clicks
+24	e2e	paper	step grid	4		Evidence: observability	11 verified steps, from a run to an archive
+25	grafana	paper	screenshot	3		Evidence: observability	A failed detector guard, read from the log line
+26	recovery	ink	three timelines	3	2	Evidence: observability	Retry, outage and rerun stay consistent
+27	correlation	paper	cluster animation	4		Evidence: AIOps, synthetic data	Correlation groups log errors into incidents
+28	preonset	blue	timeline animation	4	2,4	Evidence: AIOps, synthetic data	Warning before onset needs a precursor
+29	fusion	ink	bubble matrix	5		Evidence: AIOps, synthetic data	On synthetic episodes, no single signal source covers every fault domain
+30	nlp	paper	bars + waffle	4		Evidence: AIOps, synthetic data	Text model: 0.69 seen, 0.20 unseen templates
+31	analytics	ink	grouped lists	3		Analytics	Every KPI has a denominator or a stated reason
+32	verify	paper	readout bars	4		Evidence: verification	Verification bounds the code, not the science
+33	executor	blue	lifecycle	4	2,4	Evidence: software validation	The unit executor is validated on synthetic fixtures; real runs are exploratory and scoped
+34	program	ink	stacked bar	3		Exploratory evidence	Exploratory studies cover 185 of 235 groups
+35	recurrence	paper	dot plot	3		Exploratory evidence	The rule-minus-ML contrast is not one number, and it recurs
+36	fusion1	blue	numerals	4		Exploratory evidence	Rule and ML detectors miss different units, and plain rank fusion does not recover the difference
+37	cost1	paper	numerals	2		Exploratory evidence	Typical runs are cheap; nested pooled tables are the cost outlier
+38	program_limits	ink	ruled rows	3		Exploratory evidence	What the exploratory program supports, and what it does not
+39	status	ink	statement + chain	4		Scientific status	No confirmatory result yet, by design
+40	limits	paper	ruled rows	3		Limitations	Seven limits I would put in front of you myself
+41	conclusion	sun	closing	3		Conclusion	
+B1	b0	sun	section	0		Backup	
+B2	b1	paper	bar list	0		Backup: accounting	Seven stages per group, counted from the ledger
+B3	b2	paper	table	0		Backup: accounting	Per-category ledger
+B4	b3	paper	table	0		Backup: accounting	Five disjoint cohorts (design-time allocation)
+B5	b4	paper	ruled rows	0		Backup: statistics	Statistical design in four lines
+B6	b5	paper	table	0		Backup: AIOps	Fusion configurations on the synthetic test split
+B7	b6	paper	numerals	0		Backup: costs	Platform costs measured on one laptop
+B8	b7	paper	table	0		Backup: evidence scope	What each piece of evidence can support

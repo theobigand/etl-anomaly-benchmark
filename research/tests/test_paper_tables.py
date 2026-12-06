@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import paper_tables as pt  # noqa: E402
 
-TEX = pt.ROOT / "paper" / "main.tex"
+TEX = pt.ROOT / "paper" / "legacy" / "main.tex"
 
 
 @pytest.mark.parametrize("label", list(pt.TABLES))

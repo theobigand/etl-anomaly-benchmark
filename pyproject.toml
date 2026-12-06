@@ -56,6 +56,9 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Deliverable authoring scripts keep a compact, layout-oriented style (several statements per line,
+# long literal tables). They are checked by their builds and tests (paper/build.sh, slides/build.py --check).
+extend-exclude = ["paper/gen", "slides/build.py", "slides/data.py", "slides/kit.py", "slides/render.py", "slides/slides_a.py", "slides/slides_b.py", "slides/slides_c.py", "slides/slides_x.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

@@ -14,6 +14,7 @@ RESOLVED = ("killed", "survived")
 # Units classified after the 2026-11-13 measurement are measured in their own record; the historical
 # measurement is not restamped.
 SUPPLEMENTS = (
+    ROOT / "docs/thesis-remediation/evidence/focused-e4-modules-2026-12-06/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-fusion-analysis-2026-12-05/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-corpus-disposition-2026-12-05/measurement.json",

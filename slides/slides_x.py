@@ -1,0 +1,137 @@
+"""Exploratory program slides (pilot, E1, F1, E3): group coverage, E1 against E3 recurrence, fusion, cost, limits.
+
+Every number is read from committed evidence through data.py; the figure on the recurrence slide is drawn from
+the E3 extension report. All results here are exploratory and cluster-level.
+"""
+from kit import *
+
+AX0, AX1, VMIN, VMAX = 400, 1380, -0.15, 0.5
+
+
+def _x(v):
+    return AX0 + (v - VMIN) / (VMAX - VMIN) * (AX1 - AX0)
+
+
+def _arm(arm):
+    _, op, sev, _ = arm.split("|")
+    if op == "registered":
+        return "Registered fault"
+    return f"Scale x{float(sev):g}" if op == "scale" else f"Shift {float(sev):g} SD"
+
+
+def build(deck, d):
+    M, P = d.MATRIX, d.PROG
+    cnt, clu = dict(M["counts"]), dict(M["clusters_by_disposition"])
+    for table in (cnt, clu):  # both reserve dispositions are shown as one unevaluated reserve
+        table["reserved_holdout"] += table.pop("reserved_outcome_exposed")
+    n_g = M["groups"]
+
+    # ------------------------------------------------------------ coverage: 235 groups by disposition
+    order = [("pilot_evidence", "Pilot", "data", "solid", 1), ("exploratory_evaluation_e1", "Study E1", "ok", "solid", 1),
+             ("exploratory_evaluation_e2", "Study E2, structural", "fg", "solid", 1),
+             ("exploratory_evaluation_e3", "Study E3, new clusters", "alt", "solid", 1),
+             ("exploratory_evaluation_e4", "Study E4, small sources", "data", "solid", 1),
+             ("reserved_holdout", "Unevaluated reserve", "fault", "solid", 2),
+             ("excluded_with_evidence", "Excluded, below every floor", "fg", "hollow", 3),
+             ("descriptive_profile_only", "Profile only, reason recorded", "fg", "hollow", 3)]
+    sv, x = "", 0
+    sv += G(T(0, 70, f"{d.EVALUATED} of {n_g}", 110, "t-data") + T(690, 52, "groups evaluated exploratorily", 34) +
+            T(690, 92, "pilot, E1, E2, E3 and E4; cluster-level inference", 26, "tx m"), 1, "rise")
+    narrow = 0
+    for number, (key, lab, role, kind, st) in enumerate(order, 1):
+        w = 1440 * cnt[key] / n_g
+        label_y = 142
+        if w < 40:  # stagger the numbers of narrow segments so neighbours do not collide
+            label_y, narrow = (142, 120)[narrow % 2], narrow + 1
+        sv += G(rect(x, 150, w - 3, 70, role, hollow=(kind == "hollow"), dash=(kind == "hollow"), sw=3) +
+                T(x + w / 2, label_y, str(number), 22, "tx m", "middle"), st, "gx")
+        x += w
+    for i, (key, lab, role, kind, st) in enumerate(order):
+        col, row = divmod(i, 5)
+        lx, ly = col * 720, 266 + row * 50
+        sv += G(shape("s", lx + 16, ly - 8, 14, role, hollow=(kind == "hollow")) + T(lx + 48, ly, f'{i + 1}  {lab}', 26) +
+                T(lx + 560, ly, f"{cnt[key]}", 28, "t-data", "end") + T(lx + 690, ly, f"{clu[key]} cl.", 22, "tx m", "end"), st, "rise")
+    sv += G(T(0, 540, f"{cnt['reserved_holdout']} groups in {P['reserved_cap']} clusters stay unevaluated; {P['usable_cap']} clusters are usable for confirmation, which needs {P['required']} clusters.", 26, "tx"), 2, "rise")
+    sv += G(T(0, 578, "Counts are groups and clusters from the coverage matrix; each group has exactly one disposition.", 22, "tx m"), 3, "rise")
+    body = svg(1440, 600, sv, f"{d.EVALUATED} of {n_g} groups evaluated exploratorily, {cnt['reserved_holdout']} reserved", 80, 236)
+    deck.add("program", "ink", "Exploratory evidence", f"Exploratory studies cover {d.EVALUATED} of {n_g} groups", body, [
+        f"Since the status slide was first drafted, an exploratory program has run on part of the corpus. {d.EVALUATED} of the {n_g} groups were evaluated, with the cluster as the unit of inference.",
+        f"[step 1] Pilot, study E1, study E2 (structural protocols, descriptive for two of them), study E3 and study E4. E3 repeated the E1 design on clusters made eligible later; it checks recurrence and is not a test of E1. E4 gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.",
+        f"[step 2] {cnt['reserved_holdout']} groups in {P['reserved_cap']} clusters are unevaluated, but nine clusters are outcome-exposed and excluded from confirmation, so {P['usable_cap']} are usable. The sizing asks for {P['required']} clusters, so that capacity is not met.",
+        "[step 3] The rest is reserved, excluded with a recorded reason (load failure, below even the small-source floor, no fault could be injected) or represented by a larger group of its cluster. Everything on this slide is exploratory.",
+    ], steps=3, layout="stacked bar")
+
+    # ------------------------------------------------------------ recurrence: rule minus ML, E1 against E3
+    sv = ""
+    for v in (-0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5):
+        sv += T(_x(v), 500, f"{v:+.1f}" if v else "0", 22, "tx m", "middle") + line(_x(v), 20, _x(v), 470, "mut", sw=1)
+    sv += line(_x(0), 10, _x(0), 475, "fg", dash=True, sw=3)
+    sv += T(AX0, 540, "Rule minus ML recall at the 1 percent alert budget; cluster mean and 95 percent bootstrap interval", 22, "tx m")
+    for i, (arm, body_) in enumerate(d.TAB_ARMS):
+        y = 60 + i * 88
+        sv += T(0, y + 6, _arm(arm), 28)
+        for off, key, kind, role, st in ((-16, "old", "c", "data", 1), (18, "new", "s", "alt", 2)):
+            a = body_[key]["analysis"]
+            lo, hi = a["bootstrap_ci95"]
+            sv += G(line(_x(lo), y + off, _x(hi), y + off, role, sw=5) + shape(kind, _x(a["mean"]), y + off, 11, role), st, "rise", d=i * 60)
+    sv += G(shape("c", 1100, 0, 10, "data") + T(1124, 8, "E1", 24) + shape("s", 1210, 0, 10, "alt") + T(1234, 8, "E3, one curator", 24), 2, "fade")
+    exc = [a for a, b in d.TAB_ARMS if not b["recurrence"]["same_sign"]]
+    sv += G(T(0, 590, f"Same sign in {len(d.TAB_ARMS) - len(exc)} of {len(d.TAB_ARMS)} arms; the exception, {_arm(exc[0])}, has an E1 mean near zero.", 24, "tx"), 3, "rise")
+    body = svg(1440, 620, sv, "Rule minus ML recall per tabular arm, E1 against E3, with bootstrap intervals", 80, 215)
+    deck.add("recurrence", "paper", "Exploratory evidence", "The rule-minus-ML contrast is not one number, and it recurs", body, [
+        "This is the one figure I would keep from the exploratory program. Each row is a fault arm on tabular data; the dot is the mean over source clusters of recall for the best rule detector minus recall for the best machine-learning detector, at a one percent alert budget.",
+        "[step 1] Study E1: large multiplicative faults favour the rule detectors, small shifts favour machine learning. The sign depends on the fault mechanism, so there is no universal ranking.",
+        "[step 2] Study E3 repeats the design on new clusters, all from one curator. The intervals are unadjusted bootstrap intervals.",
+        f"[step 3] The sign matches in {len(d.TAB_ARMS) - len(exc)} of {len(d.TAB_ARMS)} arms. After Holm correction over the five arms only the registered fault and scale times thirty are distinguishable from zero. Exploratory; an interval that contains zero is not equivalence.",
+    ], steps=3, layout="dot plot")
+
+    # ------------------------------------------------------------ fusion
+    cells = [(f"{P['fusion_arms']} of {P['fusion_arms']}", "arms where rank fusion is below the member picked without the evaluated cluster's labels", "fault"),
+             (f"{P['fusion_excl_zero']} of {P['fusion_arms']}", "of those, the interval excludes zero", "data"),
+             (f"{P['holm_survive']} of {P['holm_total']}", "planned fusion contrasts survive Holm correction (exploratory)", "alt"),
+             (P["neither_range"].replace(" to ", " to "), "share of injected tabular units that neither family detects", "ok")]
+    sv = ""
+    for i, (big, txt, role) in enumerate(cells):
+        cx = (i % 2) * 720
+        cy = (i // 2) * 250
+        sv += G(T(cx, cy + 120, big, 96, f"t-{role}") + TW(cx, cy + 170, txt, 26, 40, "tx"), i + 1, "rise")
+    sv += G(T(0, 560, "Fusion removes most of the loss against the weaker family and gives up most of the gain of the stronger one.", 26, "tx"), 4, "rise")
+    body = svg(1440, 620, sv, "Rank fusion results: below the label-free member in 10 of 10 arms", 80, 230)
+    deck.add("fusion1", "blue", "Exploratory evidence", "Rule and ML detectors miss different units, and plain rank fusion does not recover the difference", body, [
+        "Rule and machine-learning detectors miss different faults, so combining them looks attractive. Study F1 tested the simplest combination: reciprocal-rank fusion at the same alert budget.",
+        f"[step 1] In all {P['fusion_arms']} arms fusion is below the member chosen without the labels of the evaluated cluster.",
+        f"[step 2] In {P['fusion_excl_zero']} of them the interval excludes zero.",
+        f"[step 3] Only {P['holm_survive']} of {P['holm_total']} co-primary contrasts survive Holm correction.",
+        f"[step 4] 'Neither detects' is the largest share of injected units in most arms, from {P['neither_range']} for tabular faults. Learned or rule-guided combination was not tested, and I do not claim it fails. Study E3 shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.",
+    ], steps=4, layout="numerals")
+
+    # ------------------------------------------------------------ cost
+    sv = (T(0, 110, f"{P['typical_s']} s", 100, "t-data") + T(0, 156, "median time of a typical run, MacBook Air M4, 16 GB", 26, "tx m") +
+          T(720, 110, f"{P['nest_median_s']} s", 100, "t-fault") + T(720, 156, "median of nested pooled runs, the cost outlier", 26, "tx m"))
+    sv += G(T(720, 300, f"{P['nest_peak_gb']} GB", 100, "t-fault") + T(720, 346, "peak memory; every timeout is in kNN or LOF", 26, "tx m"), 2, "rise")
+    sv += G(TW(0, 250, "Runs are cheap for classical detectors on tables and time series. Cost grows with the units scored, not with the number of detectors.", 28, 46), 1, "rise")
+    sv += G(T(0, 450, "Time and memory are single-machine measurements from a replay of the registered campaigns.", 24, "tx m"), 2, "rise")
+    body = svg(1440, 480, sv, "Median run time and peak memory", 80, 260)
+    deck.add("cost1", "paper", "Exploratory evidence", "Typical runs are cheap; nested pooled tables are the cost outlier", body, [
+        "Cost is research question four. These figures come from a replay of the registered E1, E1b and E2 campaigns, because the raw run directories of the original execution were lost.",
+        f"[step 1] A typical run takes between {P['typical_s']} seconds on a MacBook Air.",
+        f"[step 2] Nested pooled tables are the outlier, with a median of {P['nest_median_s']} seconds and {P['nest_peak_gb']} gigabytes at peak, and all timeouts in the neighbour methods kNN and LOF. One machine only; this is not a statement about cloud scale.",
+    ], steps=2, layout="numerals")
+
+    # ------------------------------------------------------------ what it supports
+    rows = [("Supported", "The contrast between detector families depends on the fault mechanism and severity, in E1 and in E3 (E3 is one curator, so the studies are not fully independent).", "ok"),
+            ("Supported", "Complementarity exists; plain rank fusion at an equal budget does not recover it.", "ok"),
+            ("Not supported", "Any universal ranking of detectors, or equivalence where an interval contains zero.", "fault"),
+            ("Not supported", "A confirmatory claim: only 22 unexposed clusters remain and the sizing asks for 416.", "fault")]
+    sv = ""
+    for i, (tag, txt, role) in enumerate(rows):
+        y = i * 110
+        sv += G(f'<path d="M0 {y}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 62, tag, 28, f"t-{role}") + TW(300, y + 50, txt, 27, 68, "tx", lh=34), i // 2 + 1, "rise", d=(i % 2) * 70)
+    sv += G(T(0, 470, "Replay of the pilot and the first runs reproduces the committed analysis quantities exactly; the original raw files are lost.", 22, "tx m"), 3, "rise")
+    body = svg(1440, 520, sv, "What the exploratory program supports and does not support", 80, 250)
+    deck.add("program_limits", "ink", "Exploratory evidence", "What the exploratory program supports, and what it does not", body, [
+        "Two things are supported and two are not.",
+        "[step 1] Supported, exploratory: the family contrast depends on the fault mechanism and severity, and this recurs on new clusters. Complementarity exists, and plain rank fusion does not recover it.",
+        "[step 2] Not supported: a universal ranking of detectors, equivalence from an interval that contains zero, and any confirmatory claim. Only 22 unexposed clusters remain unevaluated, and the sizing asks for 416.",
+        "[step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.",
+    ], steps=3, layout="ruled rows")

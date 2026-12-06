@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import sys
 from pathlib import Path
@@ -191,6 +192,27 @@ def test_run_one_runs_the_executor_with_the_exact_command_and_logs_the_attempt(
         "stderr": "",
     }
     assert log.read_text().endswith("\n") and auth.is_file()
+
+
+def test_run_one_names_a_non_registered_profile_on_the_executor_command_line(tmp_path, monkeypatch):
+    base = pr.config_for(pr.schedule(["a"], LEDGER, seed=5)[0], study="s")
+    commands = []
+
+    def fake(cmd, **kw):
+        commands.append(cmd)
+        return _Done(0, "")
+
+    monkeypatch.setattr(pr.subprocess, "run", fake)
+    for index, profile in enumerate(("registered", "small_source")):
+        config = dataclasses.replace(base, profile=profile)
+        pr.run_one(
+            config, tmp_path / "o", tmp_path / "e", tmp_path / "v", tmp_path / f"{index}.jsonl"
+        )
+    assert "--profile" not in commands[0]
+    assert commands[1][-2:] == ["--profile", "small_source"]
+    # the authorization file name carries the digest, which depends on the profile
+    plain = [part for part in commands[0] if "authorizations" not in part]
+    assert [part for part in commands[1][:-2] if "authorizations" not in part] == plain
 
 
 def test_run_one_marks_failures_keeps_the_stderr_tail_and_appends_to_the_log(tmp_path, monkeypatch):

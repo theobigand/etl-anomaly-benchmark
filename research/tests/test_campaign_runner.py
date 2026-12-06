@@ -202,3 +202,54 @@ def test_main_defaults_to_no_limit_and_the_registered_timeout_and_documents_opti
     with pytest.raises(SystemExit):
         cr.main(["--help"])
     assert "stop after N runs (0 = all)" in " ".join(capsys.readouterr().out.split())
+
+
+def test_main_can_restrict_to_protocols_and_write_a_separate_log(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(pr, "run_one", lambda *a: seen.append(a) or {"status": "completed"})
+    protocol = cr.expand(SPEC)[0]["protocol"]
+    wanted = [r for r in cr.expand(SPEC) if r["protocol"] == protocol]
+    assert 0 < len(wanted) < len(cr.expand(SPEC))
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
+    out = tmp_path / "o"
+    cr.main(
+        [*argv, "--output", str(out), "--protocols", protocol, "--log-name", "attempts.x.jsonl"]
+    )
+    assert len(seen) == len(wanted)
+    assert {a[0].protocol for a in seen} == {protocol}
+    assert {a[4] for a in seen} == {out / "attempts.x.jsonl"}
+
+
+def test_main_shards_are_disjoint_and_cover_the_schedule(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(pr, "run_one", lambda *a: seen.append(a[0]) or {"status": "completed"})
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
+    for i in range(3):
+        cr.main([*argv, "--output", str(tmp_path / f"o{i}"), "--shard", f"{i}/3"])
+    expected = [cr.config_for(r, SPEC) for r in cr.expand(SPEC)]
+    assert len(seen) == len(expected) == 27
+    assert sorted(map(repr, seen)) == sorted(map(repr, expected))
+
+
+def test_main_accepts_several_protocols_and_a_named_log(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(pr, "run_one", lambda *a: seen.append(a) or {"status": "completed"})
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
+    cr.main([*argv, "--output", str(tmp_path / "o"), "--protocols", "P-TAB", "P-TS"])
+    assert len(seen) == 27
+    assert {a[4].name for a in seen} == {"attempts.jsonl"}
+    seen.clear()
+    cr.main(
+        [*argv, "--output", str(tmp_path / "o2"), "--protocols", "P-TS", "--log-name", "x.jsonl"]
+    )
+    assert len(seen) == 9 and {a[4].name for a in seen} == {"x.jsonl"}
+
+
+def test_the_profile_of_the_spec_sets_the_config_and_defaults_to_registered():
+    registered = cr.config_for(cr.expand(SPEC)[0], SPEC)
+    small = cr.config_for(cr.expand(SPEC)[0], {**SPEC, "profile": "small_source"})
+    assert registered.profile == "registered"
+    assert small.profile == "small_source"
+    assert small.budget != registered.budget
+    assert small.budget == pytest.approx(0.10)
+    assert registered.budget == pytest.approx(0.01)

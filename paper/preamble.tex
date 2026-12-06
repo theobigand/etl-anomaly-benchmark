@@ -1,0 +1,45 @@
+% Ledger design direction translated to IEEEtran. Fonts: XCharter text,
+% TeX Gyre Heros for labels and table heads, Inconsolata for identifiers.
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{XCharter}
+\usepackage[scale=0.90]{tgheros}
+\usepackage[scaled=0.86]{zi4}
+\usepackage[xcharter]{newtxmath}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{url}
+\definecolor{ink}{HTML}{1B1B19}
+\definecolor{muted}{HTML}{5B5A55}
+\definecolor{accent}{HTML}{8C2F24}
+\definecolor{hair}{HTML}{CFCCC0}
+\color{ink}
+\def\UrlFont{\ttfamily\small}
+% ledger rules: double rule above table heads and below totals, hairlines between rows
+\newcommand{\ltop}{\specialrule{0.7pt}{0pt}{1.2pt}\specialrule{0.3pt}{0pt}{2pt}}
+\newcommand{\lbot}{\specialrule{0.3pt}{2pt}{1.2pt}\specialrule{0.7pt}{0pt}{0pt}}
+\newcommand{\lmid}{\specialrule{0.25pt}{1.5pt}{1.5pt}}
+\newcommand{\hd}[1]{{\sffamily\scriptsize\bfseries\MakeUppercase{#1}}}
+\newcommand{\id}[1]{\texttt{#1}}
+% pending: hatched cell with the word, never a number
+\newcommand{\pend}[1][1.25cm]{\tikz[baseline=(c.base)]{\node[inner sep=0pt,minimum width=#1,minimum height=2.3ex,
+  pattern=north east lines,pattern color=hair] {}; \node[fill=white,inner sep=1pt,text=muted,font=\ttfamily\scriptsize] (c) {pending};}}
+\newcommand{\metric}[1]{\textsf{#1}}
+\renewcommand{\arraystretch}{1.08}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{3.2pt}
+\input{build/facts.tex}
+\input{build/tables.tex}
+\newcommand{\pct}{\nobreak\,\%}
