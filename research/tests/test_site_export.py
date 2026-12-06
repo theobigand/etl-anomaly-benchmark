@@ -266,9 +266,8 @@ def test_export_all_on_committed_evidence_is_public_safe_and_complete(tmp_path, 
     assert len(aiops["fusion"]["configurations"]) == 5
 
     assert (pub / "publications/main.pdf").is_file()
-    assert (pub / "publications/thesis_progress.html").is_file()
-    assert (pub / "publications/assets/grafana_pipeline_overview.png").is_file()
-    assert (pub / "publications/art/assets/web/cover-plate.jpg").is_file()
+    # the exporter still names the earlier deck files; they are copied only when they exist
+    assert not (pub / "publications/thesis_progress.html").exists()
 
     # --no-media skips copying media and omitted --copy-publications skips publications/
     pub2 = tmp_path / "public2"

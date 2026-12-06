@@ -1,6 +1,6 @@
 # Publication Design System: Swiss Systems and Distill Monograph
 
-Status: authoritative visual and editorial system (2026-11-30, #259, #260). Supersedes and
+Status: visual and editorial system of 2026-11-30 (#259, #260). Superseded for the manuscript ("Ledger" direction) and the defence deck (cobalt identity) by the version-controlled `paper/` and `slides/` of 2026-12-06 (`docs/maintenance/THESIS_DELIVERABLES.md`); the earlier site is not deployed. The text below is kept as the record of that design system. Supersedes and
 completely discards the earlier "Scientific Monograph & Systems Atlas" system (dark-slate
 headers, terracotta highlights, repeated colored `.badge` status pills, and repetitive 3-card
 boxed grids).
