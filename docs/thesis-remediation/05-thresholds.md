@@ -19,7 +19,7 @@ Keep oracle and deployable regimes distinct. A threshold selected using test lab
 - [x] T169 Test threshold stability when anomaly prevalence changes.
 - [x] T170 Test stability when the score distribution changes.
 - [x] T171 Document when a fixed threshold becomes obsolete.
-- [ ] T172 Promote oracle and label-free results into the main tables.
+- [ ] T172 Promote oracle and label-free results into the main tables. _(2026-12-06: SUP, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
 - [x] T173 Check whether saved train/test scores permit threshold recalculation without refitting.
 
 Evidence for T159-T162 and T173: the original train-prevalence protocol is archived and unchanged

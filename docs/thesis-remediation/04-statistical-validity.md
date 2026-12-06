@@ -8,18 +8,18 @@ Statistical inference must respect repeated seeds, paired datasets, and shared s
 
 - [x] T126 Recompute comparisons using matched datasets and partitions.
 - [x] T127 Compare paired AP differences, not just marginal confidence intervals.
-- [ ] T128 Report effect sizes for primary comparisons.
+- [x] T128 Report effect sizes for primary comparisons.
 - [x] T129 Compute uncertainty intervals for paired differences.
 - [x] T130 Do not interpret a non-significant result as equivalence.
-- [ ] T131 Define a region of practical equivalence if equivalence is claimed.
+- [ ] T131 Define a region of practical equivalence if equivalence is claimed. _(2026-12-06: NA, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
 - [x] T132 Verify whether a plus/minus 0.02 AP margin is justified and prespecified.
-- [ ] T133 Optionally estimate posterior superiority and practical-equivalence probabilities.
-- [ ] T134 Do not attribute Bayesian probabilities to Wilcoxon signed-rank tests.
-- [ ] T135 Check baycomp assumptions against source dependence and repeated seeds.
+- [ ] T133 Optionally estimate posterior superiority and practical-equivalence probabilities. _(2026-12-06: NA, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T134 Do not attribute Bayesian probabilities to Wilcoxon signed-rank tests. _(2026-12-06: NA, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T135 Check baycomp assumptions against source dependence and repeated seeds. _(2026-12-06: NA, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
 - [x] T136 Compare ECOD vs Isolation Forest, DIF vs ECOD, and cross-family representatives.
-- [ ] T137 Define primary comparisons before inspecting new outcomes.
+- [x] T137 Define primary comparisons before inspecting new outcomes.
 - [x] T138 Apply appropriate multiple-comparison correction.
-- [ ] T139 Add source_id to result records.
+- [x] T139 Add source_id to result records.
 - [x] T140 Group derived problems by original data source.
 - [x] T141 Bootstrap source clusters instead of individual problem rows.
 - [x] T142 Keep observations from each source together when resampling.
@@ -29,7 +29,7 @@ Statistical inference must respect repeated seeds, paired datasets, and shared s
 - [x] T146 Compare cluster-aware and original intervals.
 - [x] T147 Count actual unique sources rather than assuming 81 clusters.
 - [x] T148 Run sensitivity analyses excluding overlapping ADBench/UCI sources.
-- [ ] T149 Revise Table III and statistical conclusions from corrected analyses.
+- [ ] T149 Revise Table III and statistical conclusions from corrected analyses. _(2026-12-06: SUP, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
 
 Evidence for the checked tasks of this section: [source-clustered re-analysis](SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md)
 (`research/source_clustered.py`, `verification/evidence/source_clustered/analysis.json`). Still open here: T128 (effect sizes
@@ -39,12 +39,12 @@ conclusions are unchanged; the re-analysis is reported beside them).
 
 ## 11. Operational and fault-specific metrics (P1; Thesis 02)
 
-- [ ] T150 Add precision, recall, and F1 where operationally relevant.
-- [ ] T151 Add false-positive rate.
-- [ ] T152 Add false alerts per 1,000 rows.
-- [ ] T153 Add precision at a fixed alert budget.
-- [ ] T154 Measure recall across several alert budgets.
-- [ ] T155 Compare methods under equivalent operating constraints when possible.
-- [ ] T156 Define duplicate detection at row, pair, or group level.
-- [ ] T157 Measure incorrect row removals during deduplication.
-- [ ] T158 Keep row-level metrics distinct from batch/window-level drift metrics.
+- [x] T150 Add precision, recall, and F1 where operationally relevant.
+- [x] T151 Add false-positive rate.
+- [ ] T152 Add false alerts per 1,000 rows. _(2026-12-06: LIM, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [x] T153 Add precision at a fixed alert budget.
+- [x] T154 Measure recall across several alert budgets.
+- [x] T155 Compare methods under equivalent operating constraints when possible.
+- [ ] T156 Define duplicate detection at row, pair, or group level. _(2026-12-06: LIM, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T157 Measure incorrect row removals during deduplication. _(2026-12-06: LIM, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [x] T158 Keep row-level metrics distinct from batch/window-level drift metrics.
