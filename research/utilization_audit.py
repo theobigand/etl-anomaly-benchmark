@@ -14,6 +14,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from e4_analysis import failure_reason
+
 EVALUATED = {
     "pilot_evidence": "pilot",
     "exploratory_evaluation_e1": "E1",
@@ -29,7 +31,11 @@ REASON_CODES = (
     "load_failed",
     "represented_in_cluster",
     "represented_by_cluster_sibling",
-    "run_failed",
+    "refused_below_floor",
+    "injection_not_possible",
+    "timeout_only",
+    "other_failure",
+    "not_run",
 )
 
 
@@ -37,7 +43,7 @@ def _load(path: Path) -> Any:
     return json.loads(path.read_text())
 
 
-def completed_groups(attempts: Path | None) -> dict[str, dict[str, int]]:
+def completed_groups(attempts: Path | None) -> dict[str, dict[str, Any]]:
     """Per group: completed and failed run counts (latest status per digest).
 
     ``attempts`` is one attempt log or a directory holding ``attempts*.jsonl`` logs.
@@ -50,18 +56,48 @@ def completed_groups(attempts: Path | None) -> dict[str, dict[str, int]]:
         for line in path.read_text().splitlines():
             entry = json.loads(line)
             latest[entry["digest"]] = entry
-    out: dict[str, dict[str, int]] = defaultdict(lambda: {"completed": 0, "failed": 0})
+    out: dict[str, dict[str, Any]] = defaultdict(
+        lambda: {"completed": 0, "failed": 0, "reasons": Counter()}
+    )
     for entry in latest.values():
-        group = entry["config"]["groups"][0]
-        out[group]["completed" if entry["status"] == "completed" else "failed"] += 1
+        cell = out[entry["config"]["groups"][0]]
+        if entry["status"] == "completed":
+            cell["completed"] += 1
+        else:
+            cell["failed"] += 1
+            cell["reasons"][failure_reason(entry)] += 1
+    for cell in out.values():
+        cell["reasons"] = dict(cell["reasons"])
     return dict(out)
+
+
+_FAILURE_CODES = {
+    "refused_below_floor": (
+        "refused_below_floor",
+        "every run was refused: the injected positives or alerts fall below the profile floor",
+    ),
+    "injection_not_possible": (
+        "injection_not_possible",
+        "no run could inject faults: too few usable units for the operator",
+    ),
+    "timeout": ("timeout_only", "every run reached the 900 s limit"),
+    "other_failure": ("other_failure", "every run failed; see the attempt log"),
+}
+
+
+def _selected_reason(cell: dict[str, Any] | None) -> tuple[str, str]:
+    """Reason for a group selected for E4 without a completed run."""
+    if not cell or not cell["failed"]:
+        return "not_run", "selected for E4 but no run has been attempted"
+    top = max(cell["reasons"], key=lambda k: cell["reasons"][k])
+    return _FAILURE_CODES[top]
 
 
 def reason(
     group: str,
     disposition: str,
     selection: dict[str, Any],
-    e4: dict[str, dict[str, int]],
+    e4: dict[str, dict[str, Any]],
 ) -> tuple[str, str]:
     """One (code, text) per group; the first rule that applies wins."""
     if disposition in EVALUATED:
@@ -76,11 +112,10 @@ def reason(
             "reserved cluster that is outcome-exposed; excluded by D-02",
         )
     blocked = [b for b in selection.get("blocked", []) if b["group"] == group]
+    blocked = [b for b in selection.get("blocked", []) if b["group"] == group]
     chosen = [s for s in selection.get("selected", []) if s["group"] == group]
-    if chosen and e4.get(group, {}).get("failed", 0) > 0:
-        return "run_failed", "selected for E4 but every run failed; see the attempt log"
     if chosen:
-        return "run_failed", "selected for E4; no completed run yet"
+        return _selected_reason(e4.get(group))
     if blocked:
         code = blocked[0]["reason"].split(":")[0]
         text = "; ".join(sorted({b["reason"] for b in blocked}))
