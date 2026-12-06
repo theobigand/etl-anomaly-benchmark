@@ -157,11 +157,13 @@ jobs:
         with:
           node-version: "22"
 
+      - uses: oven-sh/setup-bun@v2
+
       - name: Install the pinned browser runtime
-        # playwright 1.62.0 pins the Chromium build used here; axe-core 4.14.1 is the accessibility engine.
+        # the Chromium build comes from the python playwright package; the node playwright and axe-core packages used by
+        # slides/qa.py are pinned in slides/package.json and installed by `make verify-slides`.
         run: |
           pip install playwright==1.62.0
-          npm install -g playwright@1.62.0 axe-core@4.14.1
           python -m playwright install --with-deps chromium-headless-shell
           sudo apt-get install -y --no-install-recommends fonts-liberation fonts-dejavu-core poppler-utils
 
