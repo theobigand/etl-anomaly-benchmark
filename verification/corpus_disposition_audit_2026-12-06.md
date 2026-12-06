@@ -20,7 +20,7 @@ outcome-exposed (`reserved_outcome_exposed`). No `pending_selection` or `pending
 
 | Reason | Groups | Evidence |
 |---|---:|---|
-| Total units below the registered floor (a 70/15/15 split needs about 6,667 units for 1,000 test units) | 82 | units 310 to 6,598: 20 below 1,000, 50 from 1,000 to 3,999, 14 from 4,000 to 6,666 |
+| Total units below the registered floor (a 70/15/15 split needs about 6,667 units for 1,000 test units) | 82 | units 310 to 6,598: 20 below 1,000, 50 from 1,000 to 3,999, 14 from 4,000 to 6,666 (the bands count all 84 profile-only groups, including the two groups of the next row) |
 | Floor undetermined, recorded unit count also below the floor | 2 | `loghub_collection` (2,000 units, a sampled collection) and `openalex` (4,477 units from a much larger source) |
 
 By category: C1 29, C6 20, C4 13, C2a 8, C2b 7, C3 3, C5 2, two multi-category groups. The floor is a registered protocol

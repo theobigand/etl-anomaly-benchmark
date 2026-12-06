@@ -34,7 +34,7 @@ are injection preconditions (no or too few candidates). The full taxonomy is in 
   0.34 s, P-TAB 1.3 s, P-TS 1.6 s, P-SEQ 2.0 s, P-NEST 14.2 s.
 - P-NEST dominates cost: peak resident memory up to 6.8 GB (median 1.7 GB) and a 690 s maximum; all 8 timeouts
   (`knn`, `lof` on the 15-minute limit) are P-NEST. P-TAB, P-TS, P-SEQ and P-REL stay below 1.3 GB.
-- Runtime grows with the number of scored units (Spearman 0.92 for `zscore`; for `knn` 0.82 over completed runs and 0.74 when its 4 timeouts enter at the limit as a lower bound); detector medians
+- Runtime grows with the number of scored units (Spearman 0.92 for `zscore`; for `knn` 0.82 over completed runs and 0.74 when its 4 timeouts enter at the limit (a censored correlation, which can move either way; medians and means are the lower bounds)); detector medians
   among the vector detectors differ by about a factor of two (1.0 to 2.1 s), whereas protocol medians span
   more than a factor of forty; this is a descriptive contrast, not a tested variance decomposition.
 - Pareto-efficient detectors by protocol (median recall against median runtime, pooled over groups):

@@ -2156,63 +2156,63 @@
    "n": 75,
    "n_censored": 0,
    "p": 2.1725809058163338e-08,
-   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is a lower bound",
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
    "spearman": 0.5923162020843875
   },
   "ecod": {
    "n": 75,
    "n_censored": 0,
    "p": 1.2011241823191014e-08,
-   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is a lower bound",
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
    "spearman": 0.6008823264277852
   },
   "hbos": {
    "n": 75,
    "n_censored": 0,
    "p": 0.0005216852085741407,
-   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is a lower bound",
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
    "spearman": 0.3910941960114115
   },
   "iforest": {
    "n": 75,
    "n_censored": 0,
    "p": 5.481465286207565e-09,
-   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is a lower bound",
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
    "spearman": 0.6118462429232709
   },
   "iqr": {
    "n": 75,
    "n_censored": 0,
    "p": 4.4859512096538306e-08,
-   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is a lower bound",
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
    "spearman": 0.5814861547844055
   },
   "knn": {
    "n": 75,
    "n_censored": 0,
    "p": 3.6191364123108436e-14,
-   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is a lower bound",
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
    "spearman": 0.7392904510251825
   },
   "lof": {
    "n": 75,
    "n_censored": 0,
    "p": 1.957663351288563e-18,
-   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is a lower bound",
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
    "spearman": 0.8079307040465141
   },
   "pca": {
    "n": 75,
    "n_censored": 0,
    "p": 4.024080212478147e-10,
-   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is a lower bound",
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
    "spearman": 0.6455651022165187
   },
   "zscore": {
    "n": 75,
    "n_censored": 0,
    "p": 2.6619224895459605e-09,
-   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is a lower bound",
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
    "spearman": 0.621584198682969
   }
  },

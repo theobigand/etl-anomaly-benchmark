@@ -7,7 +7,7 @@ active. Sources: `verification/d15_application_2026-12-04.md`, `research/target_
 ## Is the sizing correct?
 
 Recomputed with `target_framework.paired_sources` from the inputs registered in D-15 (delta 0.05, alpha 0.05, power 0.80, one contrast,
-sigma-hat 0.181, upper variance ratio 1.755, planning sigma 0.318):
+sigma-hat 0.181, upper SD ratio 1.755, planning sigma 0.318):
 
 | Design effect | Recomputed clusters | Registered |
 |---:|---:|---:|
@@ -41,7 +41,7 @@ statements; the registered pooled contrast does not.
 ## Availability
 
 After E1, E2 and E3, the usable unexposed reserve is 23 groups in 22 clusters (9 further reserved clusters are outcome-exposed and excluded by
-D-02). The deficit at the registered design effect is 416 - 22 = 394 clusters. Two thirds of the whole acquired corpus (231 clusters) would
+D-02). The deficit at the registered design effect is 416 - 22 = 394 clusters. About 1.7 times the whole acquired corpus (231 clusters) would
 have to be added again, outcome-blind, with new exposure audits.
 
 ## Recommendation

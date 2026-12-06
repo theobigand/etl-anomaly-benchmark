@@ -2,8 +2,9 @@
 
 Reads the attempt log and result artifacts of one or more studies. Only completed runs carry a
 measurement; timed-out and failed runs are counted and never assigned a zero. Timeouts are
-right-censored at the registered limit, so any statistic that includes them is a lower bound and is
-labelled as such. Measurements come from one machine and do not support production-scale claims.
+right-censored at the registered limit, so any median, mean or quantile that includes them is a
+lower bound and is labelled as such. Measurements come from one machine and do not support
+production-scale claims.
 """
 
 from __future__ import annotations
@@ -188,7 +189,7 @@ def scaling(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def scaling_lower_bound(rows: list[dict[str, Any]], *, timeout: float) -> dict[str, Any]:
-    """Rank correlation of runtime with units, timeouts entering at the limit (a lower bound)."""
+    """Rank correlation of runtime with units, timeouts entering at the limit (censored values)."""
     points = [(r["units_scored"], r["seconds"]) for r in rows if r["status"] == "completed"]
     late = [
         (r["units_estimated"], timeout)
@@ -202,7 +203,7 @@ def scaling_lower_bound(rows: list[dict[str, Any]], *, timeout: float) -> dict[s
         "spearman": None,
         "p": None,
         "population": "completed runs plus timeouts at the limit, sized from siblings; "
-        "the correlation is a lower bound",
+        "the correlation is computed on censored values and is not a bound",
     }
     if len(points) >= 3 and len({u for u, _ in points}) >= 2:
         result = stats.spearmanr([u for u, _ in points], [s for _, s in points])

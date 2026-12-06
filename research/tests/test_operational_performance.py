@@ -537,7 +537,7 @@ def test_scaling_lower_bound_includes_timeouts_at_the_limit_and_says_so():
     result = op.scaling_lower_bound(done + [late], timeout=900.0)
     assert result["n"] == 4 and result["n_censored"] == 1
     assert result["spearman"] == pytest.approx(1.0)
-    assert "lower bound" in result["population"]
+    assert "censored" in result["population"]
     assert op.scaling_lower_bound(done, timeout=900.0)["n_censored"] == 0
 
 
@@ -596,7 +596,7 @@ def test_scaling_lower_bound_correlates_from_three_points_and_two_sizes():
     result = op.scaling_lower_bound(three, timeout=900.0)
     assert result["n"] == 3 and isinstance(result["spearman"], float)
     assert isinstance(result["p"], float) and 0.0 <= result["p"] <= 1.0
-    assert "lower bound" in result["population"]
+    assert "censored" in result["population"]
 
 
 def test_scaling_lower_bound_ignores_a_timeout_without_a_size():
