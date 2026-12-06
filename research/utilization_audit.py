@@ -108,7 +108,6 @@ def reason(
             "reserved cluster that is outcome-exposed; excluded by D-02",
         )
     blocked = [b for b in selection.get("blocked", []) if b["group"] == group]
-    blocked = [b for b in selection.get("blocked", []) if b["group"] == group]
     chosen = [s for s in selection.get("selected", []) if s["group"] == group]
     if chosen:
         return _selected_reason(e4.get(group))
@@ -133,7 +132,7 @@ def build(root: Path, attempts: Path | None = None) -> dict[str, Any]:
         / "docs/thesis-remediation/evidence/dataset-record-reconciliation-2026-12-04/records.json"
     )
     probe = {}
-    selection = {"selected": [], "blocked": []}
+    selection: dict[str, Any] = {}
     e4_dir = ev / "exploratory-e4-small-sources-2026-12-06"
     if (e4_dir / "selection.json").is_file():
         selection = _load(e4_dir / "selection.json")
@@ -241,7 +240,7 @@ def matrix_markdown(inventory: dict[str, Any]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--attempts", type=Path)
     parser.add_argument("--output", type=Path, required=True)

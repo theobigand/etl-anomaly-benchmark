@@ -5,11 +5,11 @@ from __future__ import annotations
 import small_source_panel as sp
 
 
-def _row(group, protocol="P-TAB", total=500, status="ok", **extra):
+def _row(group, protocol="P-TAB", total=500, status="ok", category="C1", **extra):
     return {
         "group": group,
         "protocol": protocol,
-        "category": "C1",
+        "category": category,
         "status": status,
         "total": total,
         **extra,
@@ -80,3 +80,36 @@ def test_the_floor_is_the_profile_floor_per_protocol_unit():
         [_row("a", "P-TS", total=2000), _row("e", "P-TS", total=4000)], DISP, CLUSTERS, []
     )
     assert [r["group"] for r in out["selected"]] == ["e"]  # 400 windows -> 160 test windows
+
+
+def test_blocked_entries_keep_the_protocol_and_category_of_the_row():
+    rows = [
+        _row("r", protocol="P-TS", category="C9"),
+        _row("g", status="fail", error="boom"),
+        _row("g", status="fail"),
+    ]
+    out = sp.select(rows, DISP, CLUSTERS, ["R"])
+    assert out["blocked"] == [
+        {
+            "group": "r",
+            "protocol": "P-TS",
+            "category": "C9",
+            "reason": "reserved_cluster: confirmatory reserve is untouched",
+        },
+        {"group": "g", "protocol": "P-TAB", "category": "C1", "reason": "load_failed: boom"},
+        {"group": "g", "protocol": "P-TAB", "category": "C1", "reason": "load_failed: unknown"},
+    ]
+
+
+def test_a_smaller_group_of_a_cluster_is_blocked_with_its_protocol_and_category():
+    rows = [_row("a", total=900), _row("f", total=500, category="C7")]
+    out = sp.select(rows, DISP, CLUSTERS, [])
+    assert [r["group"] for r in out["selected"]] == ["a"]
+    assert out["blocked"] == [
+        {
+            "group": "f",
+            "protocol": "P-TAB",
+            "category": "C7",
+            "reason": "represented_in_cluster: a larger group of this cluster is selected",
+        }
+    ]

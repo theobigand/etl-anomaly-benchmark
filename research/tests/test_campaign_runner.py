@@ -229,3 +229,27 @@ def test_main_shards_are_disjoint_and_cover_the_schedule(tmp_path, monkeypatch):
     expected = [cr.config_for(r, SPEC) for r in cr.expand(SPEC)]
     assert len(seen) == len(expected) == 27
     assert sorted(map(repr, seen)) == sorted(map(repr, expected))
+
+
+def test_main_accepts_several_protocols_and_a_named_log(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(pr, "run_one", lambda *a: seen.append(a) or {"status": "completed"})
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
+    cr.main([*argv, "--output", str(tmp_path / "o"), "--protocols", "P-TAB", "P-TS"])
+    assert len(seen) == 27
+    assert {a[4].name for a in seen} == {"attempts.jsonl"}
+    seen.clear()
+    cr.main(
+        [*argv, "--output", str(tmp_path / "o2"), "--protocols", "P-TS", "--log-name", "x.jsonl"]
+    )
+    assert len(seen) == 9 and {a[4].name for a in seen} == {"x.jsonl"}
+
+
+def test_the_profile_of_the_spec_sets_the_config_and_defaults_to_registered():
+    registered = cr.config_for(cr.expand(SPEC)[0], SPEC)
+    small = cr.config_for(cr.expand(SPEC)[0], {**SPEC, "profile": "small_source"})
+    assert registered.profile == "registered"
+    assert small.profile == "small_source"
+    assert small.budget != registered.budget
+    assert small.budget == pytest.approx(0.10)
+    assert registered.budget == pytest.approx(0.01)

@@ -153,7 +153,7 @@ def with_extension(previous: dict[str, str], evaluated: set[str], label: str) ->
 def main(argv: list[str] | None = None) -> int:
     from utilization_audit import completed_groups
 
-    parser = argparse.ArgumentParser(description="Relabel the groups a later study evaluated")
+    parser = argparse.ArgumentParser()
     parser.add_argument("--previous", type=Path, required=True)
     parser.add_argument("--attempts", type=Path, required=True)
     parser.add_argument("--label", required=True)

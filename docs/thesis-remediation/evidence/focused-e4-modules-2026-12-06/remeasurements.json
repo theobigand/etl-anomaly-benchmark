@@ -1,0 +1,43 @@
+{
+ "base_head": "c2dd9cb857f0cfc8c28fe841da25e3d43943196c",
+ "date": "2026-12-06",
+ "kind": "local focused re-measurement of changed governed modules; does not replace or relabel their earlier records",
+ "modules": {
+  "research/campaign_runner.py": {
+   "change": "--shard option and profile-aware expansion",
+   "eligible": 299,
+   "killed": 294,
+   "level": "L3",
+   "raw_score": 98.3,
+   "source_sha256": "bc72a969df9f03dc7ccd86d70d3841866f087e9e8f305376407e295fd88e6bdc",
+   "survived": 5,
+   "survivors": [
+    "    x_main__mutmut_50",
+    "    x_main__mutmut_54",
+    "    x_main__mutmut_59",
+    "    x_main__mutmut_64",
+    "    x_main__mutmut_67"
+   ],
+   "threshold": 95
+  },
+  "research/corpus_disposition.py": {
+   "change": "with_extension relabelling and its command line",
+   "eligible": 342,
+   "killed": 340,
+   "level": "L2",
+   "raw_score": 99.4,
+   "source_sha256": "737d9f833435b694b6098e63c9d146465ac39a0cd0745c92a31a7a3729fc5c5c",
+   "survived": 2,
+   "survivors": [
+    "    x_build__mutmut_12",
+    "    x_build__mutmut_5"
+   ],
+   "threshold": 90
+  }
+ },
+ "unmeasured_changed_modules": [
+  "research/unit_executor.py (L4)",
+  "research/protocol_engine.py (L2)",
+  "research/pilot_runner.py (L3)"
+ ]
+}

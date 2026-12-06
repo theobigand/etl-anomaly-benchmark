@@ -73,9 +73,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=pr.REGISTERED_TIMEOUT)
     parser.add_argument("--limit", type=int, default=0, help="stop after N runs (0 = all)")
-    parser.add_argument("--protocols", nargs="*", default=[], help="run only these protocols")
-    parser.add_argument("--shard", default="0/1", help="run rows i, i+n, i+2n... as i/n")
-    parser.add_argument("--log-name", default="attempts.jsonl", help="attempt log file name")
+    parser.add_argument("--protocols", nargs="*", default=[])
+    parser.add_argument("--shard", default="0/1")
+    parser.add_argument("--log-name", default="attempts.jsonl")
     args = parser.parse_args(argv)
     spec = json.loads(args.spec.read_text())
     rows = [r for r in expand(spec) if not args.protocols or r["protocol"] in args.protocols]

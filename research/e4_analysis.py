@@ -25,7 +25,7 @@ def failure_reason(entry: dict[str, Any]) -> str:
     """One coarse, evidence-based reason for a run that did not complete."""
     if entry["status"] == "timeout":
         return "timeout"
-    text = entry.get("stderr", "")
+    text = str(entry.get("stderr"))
     if "refused: below_floor" in text:
         return "refused_below_floor"
     if "choose_within" in text or "cannot select" in text:
@@ -51,18 +51,19 @@ def attempt_table(directory: Path) -> dict[str, Any]:
     """Latest status per run digest over every attempt log of the study, by protocol and reason."""
     latest = latest_attempts(sorted(directory.glob("attempts*.jsonl")))
     by_protocol: dict[str, Counter[str]] = defaultdict(Counter)
-    by_group: dict[str, Counter[str]] = defaultdict(Counter)
+    attempted: set[str] = set()
+    completed: set[str] = set()
     for entry in latest.values():
-        protocol = entry["config"]["protocol"]
+        group = entry["config"]["groups"][0]
+        attempted.add(group)
+        if entry["status"] == "completed":
+            completed.add(group)
         label = "completed" if entry["status"] == "completed" else failure_reason(entry)
-        by_protocol[protocol][label] += 1
-        by_group[entry["config"]["groups"][0]][label] += 1
+        by_protocol[entry["config"]["protocol"]][label] += 1
     return {
         "attempted": len(latest),
         "by_protocol": {k: dict(v) for k, v in sorted(by_protocol.items())},
-        "groups_without_completed_run": sorted(
-            g for g, c in by_group.items() if not c["completed"]
-        ),
+        "groups_without_completed_run": sorted(attempted - completed),
     }
 
 
@@ -136,10 +137,10 @@ def analyse(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--mapping", type=Path, required=True)
-    parser.add_argument("--reference", type=Path, required=True, help="E3 extension report")
+    parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=207645263)
     args = parser.parse_args(argv)
@@ -148,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     runs = ca.load_runs(args.runs)
     report = analyse(runs, mapping["clusters"], mapping["curators"], reference, args.seed)
     report["attempts"] = attempt_table(args.runs)
-    args.output.write_text(json.dumps(report, indent=1, sort_keys=True, default=float) + "\n")
+    args.output.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     return 0
 
 
