@@ -73,14 +73,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=int, default=pr.REGISTERED_TIMEOUT)
     parser.add_argument("--limit", type=int, default=0, help="stop after N runs (0 = all)")
+    parser.add_argument("--protocols", nargs="*", default=[], help="run only these protocols")
+    parser.add_argument("--log-name", default="attempts.jsonl", help="attempt log file name")
     args = parser.parse_args(argv)
     spec = json.loads(args.spec.read_text())
-    rows = expand(spec)
+    rows = [r for r in expand(spec) if not args.protocols or r["protocol"] in args.protocols]
     args.output.mkdir(parents=True, exist_ok=True)
     copy = args.output / "study_spec.json"
     if not copy.exists():
         copy.write_text(json.dumps(spec, indent=1, sort_keys=True) + "\n")
-    log = args.output / "attempts.jsonl"
+    log = args.output / args.log_name
     counts: dict[str, int] = {}
     for n, row in enumerate(rows):
         if args.limit and n >= args.limit:

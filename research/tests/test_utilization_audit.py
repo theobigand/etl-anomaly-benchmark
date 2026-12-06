@@ -1,0 +1,60 @@
+"""Invariants of the source-level utilization audit, checked against the committed evidence."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+import utilization_audit as ua
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.fixture(scope="module")
+def inventory():
+    return ua.build(ROOT)
+
+
+def test_units_are_counted_separately(inventory):
+    counts = inventory["counts"]
+    assert (counts["records"], counts["groups"], counts["clusters"]) == (338, 235, 231)
+    assert counts["records_in_groups"] + counts["records_ungrouped"] == 338
+    assert sum(counts["reason_codes"].values()) == 235
+
+
+def test_every_group_has_a_concrete_coded_reason(inventory):
+    vague = {"profile-only", "not selected", "out of scope", "closed"}
+    for group in inventory["groups"]:
+        assert group["reason_code"] in ua.REASON_CODES
+        assert len(group["reason"]) > 15 and group["reason"].lower() not in vague
+
+
+def test_reserved_groups_are_never_selected_for_a_study(inventory):
+    for group in inventory["groups"]:
+        if group["reason_code"].startswith("reserved"):
+            assert group["e4_probe"] is None and group["e4_runs"] is None
+
+
+def test_the_latest_attempt_per_digest_decides(tmp_path):
+    log = tmp_path / "attempts.jsonl"
+    rows = [
+        {"digest": "a", "status": "failed", "config": {"groups": ["g"]}},
+        {"digest": "a", "status": "completed", "config": {"groups": ["g"]}},
+        {"digest": "b", "status": "timeout", "config": {"groups": ["g"]}},
+    ]
+    log.write_text("\n".join(json.dumps(r) for r in rows))
+    assert ua.completed_groups(log) == {"g": {"completed": 1, "failed": 1}}
+    assert ua.completed_groups(None) == {}
+
+
+def test_a_group_with_a_completed_extension_run_counts_as_evaluated():
+    code, _ = ua.reason("g", "descriptive_profile_only", {}, {"g": {"completed": 3, "failed": 0}})
+    assert code == "evaluated"
+    code, _ = ua.reason("g", "reserved_holdout", {}, {})
+    assert code == "reserved_confirmatory"
+
+
+def test_the_matrix_lists_every_group(inventory):
+    markdown = ua.matrix_markdown(inventory)
+    assert markdown.count("\n| ") >= 235

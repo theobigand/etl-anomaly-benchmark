@@ -202,3 +202,19 @@ def test_main_defaults_to_no_limit_and_the_registered_timeout_and_documents_opti
     with pytest.raises(SystemExit):
         cr.main(["--help"])
     assert "stop after N runs (0 = all)" in " ".join(capsys.readouterr().out.split())
+
+
+def test_main_can_restrict_to_protocols_and_write_a_separate_log(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(pr, "run_one", lambda *a: seen.append(a) or {"status": "completed"})
+    protocol = cr.expand(SPEC)[0]["protocol"]
+    wanted = [r for r in cr.expand(SPEC) if r["protocol"] == protocol]
+    assert 0 < len(wanted) < len(cr.expand(SPEC))
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
+    out = tmp_path / "o"
+    cr.main(
+        [*argv, "--output", str(out), "--protocols", protocol, "--log-name", "attempts.x.jsonl"]
+    )
+    assert len(seen) == len(wanted)
+    assert {a[0].protocol for a in seen} == {protocol}
+    assert {a[4] for a in seen} == {out / "attempts.x.jsonl"}
