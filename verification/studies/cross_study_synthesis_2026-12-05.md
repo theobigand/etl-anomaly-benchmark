@@ -63,7 +63,7 @@ licence-cleared but without a governed view). The historical four datasets recei
 5. Execution outcomes depend on the environment at the margin: the E2 replay completed four P-NEST runs that originally timed out; counts of
    completed runs are environment-dependent, group-level contrasts were unchanged.
 6. E3 (15 new clusters, one curator) recurs partly. The per-arm sign of the rule-minus-ML contrast matches E1 in 4 of 5 P-TAB arms (the exception, shift 8 SD, has an E1 mean near zero);
-   after Holm over the five arms only registered x10 and scale x30 are distinguishable from zero. Fusion again beats the ML member in those two arms (smaller gains than in F1) and stays below the
+   after Holm over the five arms of the registered new-study family (E3 only) only registered x10 and scale x30 are distinguishable from zero (the registered pooled E1 plus E3 P-TAB family adds shift 2 SD; a ten-arm family that also pools P-TS is an unregistered exploratory extension; see the reconciliation table in the E3 results note). Fusion again beats the ML member in those two arms (smaller gains than in F1) and stays below the
    leave-one-cluster-out member in all five; it does not recur that fusion matches the member average, since it is below it where one family dominates (`exploratory_e3_results_2026-12-05.md`).
 
 ## Figure

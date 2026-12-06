@@ -10,11 +10,11 @@
   "kind": "local focused development measurement after the 2026-12-06 engineering fixes; not the controller campaign, not attested",
   "modules": {
     "research/corpus_disposition.py": {
-      "eligible": 259,
-      "killed": 259,
+      "eligible": 261,
+      "killed": 261,
       "level": "L2",
       "raw_score": 100.0,
-      "source_sha256": "76d1396f871c5e6f67241bc8e03d66220c123ade6fe9aab78da81c8d571e4f1a",
+      "source_sha256": "ae0f889280c68da8c2d35dd3e6536c2547a25397b73cfd262dc46983715ec32f",
       "status": "PASS_RAW",
       "survived": 0,
       "threshold": 90

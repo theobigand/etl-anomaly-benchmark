@@ -395,3 +395,20 @@ def test_an_empty_exposure_class_is_unknown_not_exposed(tmp_path):
     )
     exposed, unknown = cd._exposure_classes(audit, {"a", "b", "c", "d"})
     assert exposed == {"c"} and unknown == {"a", "b"}
+
+
+def test_build_treats_a_table_sibling_missing_from_the_ledger_and_audit_as_unknown_exposure(
+    tmp_path,
+):
+    import json
+
+    args = _corpus(
+        tmp_path,
+        {"a": ("c1", False), "s": ("c1", False)},
+        ["c1"],
+        {"a": _cls("unexposed")},
+    )
+    ledger = tmp_path / "utilization_ledger.json"
+    ledger.write_text(json.dumps({"groups": {"a": {"protocols": ["P-TAB"]}}}))
+    out = cd.build(tmp_path, *args[:4], audit=args[4])["dispositions"]
+    assert out == {"a": "reserved_exposure_unknown"}
