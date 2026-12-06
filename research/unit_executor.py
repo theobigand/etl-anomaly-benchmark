@@ -140,9 +140,9 @@ def validate_config(config: ExecutionConfig) -> None:
     rule = pe.get_profile(config.profile)  # raises ValueError for an unknown profile
     budget = REAL_BUDGET if config.profile == "registered" else rule.budget
     if config.mode == "real" and (config.faults != 0 or config.budget != budget):
+        suffix = "" if config.profile == "registered" else f" of its profile {config.profile!r}"
         raise ValueError(
-            f"a real run uses the registered positive rule (faults=0) and budget {budget}"
-            f" of its profile {config.profile!r}"
+            f"a real run uses the registered positive rule (faults=0) and budget {budget}{suffix}"
         )
 
 
