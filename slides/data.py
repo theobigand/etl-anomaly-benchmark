@@ -94,12 +94,12 @@ snapshot = OUT / "facts.json"
 snapshot.write_text(json.dumps(F, indent=2, sort_keys=True) + "\n")
 
 # Exploratory program (pilot, E1, E3, F1): group matrix and E1 against E3 recurrence, from committed evidence
-MATRIX = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-05.json").read_text())
+MATRIX = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json").read_text())
 E3_REPORT = json.loads((ROOT / "verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/"
                         "extension_report_e3_2026-12-05.json").read_text())
 TAB_ARMS = [(k, v) for k, v in E3_REPORT["arms"].items() if k.startswith("P-TAB|")]
 assert MATRIX["groups"] == R["groups_acquired"] and sum(MATRIX["counts"].values()) == MATRIX["groups"]
-EVALUATED = sum(MATRIX["counts"][k] for k in ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3"))
+EVALUATED = sum(MATRIX["counts"][k] for k in ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3", "exploratory_evaluation_e4"))
 _syn = (ROOT / "verification/studies/cross_study_synthesis_2026-12-05.md").read_text()
 # documented constants of the synthesis note (asserted against it): F1 fusion and cost findings
 for _phrase in ("lower in all 10 arms", "Only two of 20 co-primary contrasts survive Holm", "median 14.2 s, peak 6.8 GB",

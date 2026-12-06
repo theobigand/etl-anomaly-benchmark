@@ -244,7 +244,7 @@
  "verification": {
   "fast_tests": 1292,
   "faults": 23,
-  "focused_records_current": 105,
+  "focused_records_current": 99,
   "focused_records_total": 113,
   "mutation_killed": 4980,
   "mutation_survived": 122,

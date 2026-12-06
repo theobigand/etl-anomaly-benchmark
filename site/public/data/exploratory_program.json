@@ -84,26 +84,24 @@
  "matrix": {
   "clusters": 231,
   "clusters_by_disposition": {
-   "descriptive_profile_only": 82,
-   "excluded_with_evidence": 17,
+   "descriptive_profile_only": 8,
+   "excluded_with_evidence": 9,
    "exploratory_evaluation_e1": 34,
    "exploratory_evaluation_e2": 23,
    "exploratory_evaluation_e3": 15,
+   "exploratory_evaluation_e4": 89,
    "pilot_evidence": 24,
-   "prior_evidence_exposed": 5,
-   "represented_by_cluster_sibling": 1,
    "reserved_holdout": 22,
    "reserved_outcome_exposed": 9
   },
   "counts": {
-   "descriptive_profile_only": 84,
-   "excluded_with_evidence": 17,
+   "descriptive_profile_only": 9,
+   "excluded_with_evidence": 9,
    "exploratory_evaluation_e1": 34,
    "exploratory_evaluation_e2": 23,
    "exploratory_evaluation_e3": 15,
+   "exploratory_evaluation_e4": 89,
    "pilot_evidence": 24,
-   "prior_evidence_exposed": 5,
-   "represented_by_cluster_sibling": 1,
    "reserved_holdout": 23,
    "reserved_outcome_exposed": 9
   },
@@ -112,7 +110,7 @@
    {
     "cluster": "3pfl",
     "curator": "zenodo",
-    "disposition": "excluded_with_evidence",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "public procurement and research funding",
     "group": "3pfl",
     "units": 50271
@@ -136,7 +134,7 @@
    {
     "cluster": "airquality_italy",
     "curator": "uci",
-    "disposition": "prior_evidence_exposed",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "environmental monitoring",
     "group": "airquality_italy",
     "units": 9357
@@ -144,7 +142,7 @@
    {
     "cluster": "aoe_gameplay",
     "curator": "zenodo",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Games",
     "group": "aoe_gameplay",
     "units": 2881
@@ -152,7 +150,7 @@
    {
     "cluster": "apis_guru_openapi_directory",
     "curator": "github.com/APIs-guru",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "web API description registry",
     "group": "apis_guru_openapi_directory",
     "units": 2529
@@ -200,7 +198,7 @@
    {
     "cluster": "bts_umd_daily_mobility_statistics",
     "curator": "data.bts.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "population mobility",
     "group": "bts_umd_daily_mobility_statistics",
     "units": 1923
@@ -208,7 +206,7 @@
    {
     "cluster": "candanedo_umons",
     "curator": "uci",
-    "disposition": "prior_evidence_exposed",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "building energy and occupancy",
     "group": "candanedo_umons",
     "units": 20560
@@ -224,7 +222,7 @@
    {
     "cluster": "cdc_covid_vaccination_reporting",
     "curator": "data.cdc.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "public health immunization reporting",
     "group": "cdc_covid_vaccination_reporting",
     "units": 1476
@@ -240,7 +238,7 @@
    {
     "cluster": "chembl_molecules",
     "curator": "ebi.ac.uk",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "medicinal chemistry bioactivity",
     "group": "chembl_molecules",
     "units": 1000
@@ -256,7 +254,7 @@
    {
     "cluster": "cincinnati_emergency_communications_calls",
     "curator": "data.cincinnati-oh.gov",
-    "disposition": "represented_by_cluster_sibling",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "emergency fire and medical dispatch",
     "group": "cincinnati_fire_dispatch",
     "units": 96071
@@ -264,7 +262,7 @@
    {
     "cluster": "city_of_austin_campaign_finance",
     "curator": "datahub.austintexas.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "political campaign finance disclosure",
     "group": "city_of_austin_campaign_finance",
     "units": 3654
@@ -296,7 +294,7 @@
    {
     "cluster": "colorado_dam_safety_registry",
     "curator": "data.colorado.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "dam safety regulation",
     "group": "colorado_dam_safety_registry",
     "units": 2737
@@ -328,7 +326,7 @@
    {
     "cluster": "crossref",
     "curator": "crossref",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "scholarly metadata",
     "group": "crossref",
     "units": 2000
@@ -352,7 +350,7 @@
    {
     "cluster": "datacite_dois",
     "curator": "api.datacite.org",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "scholarly metadata",
     "group": "datacite_dois",
     "units": 1000
@@ -416,7 +414,7 @@
    {
     "cluster": "doaj_directory_of_open_access_journals",
     "curator": "doaj.org",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "open access journal registry",
     "group": "doaj_directory_of_open_access_journals",
     "units": 999
@@ -424,7 +422,7 @@
    {
     "cluster": "dutch_municipalities",
     "curator": "4tu",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "public administration",
     "group": "dutch_municipalities",
     "units": 1156
@@ -472,7 +470,7 @@
    {
     "cluster": "eicu_philips",
     "curator": "physionet",
-    "disposition": "excluded_with_evidence",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "intensive care",
     "group": "eicu_philips",
     "units": 434660
@@ -528,7 +526,7 @@
    {
     "cluster": "fermi_blazar_flares",
     "curator": "zenodo",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "high-energy gamma-ray astrophysics",
     "group": "fermi_blazar_flares",
     "units": 3598
@@ -584,7 +582,7 @@
    {
     "cluster": "gbif_occurrences",
     "curator": "api.gbif.org",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "biodiversity species occurrences",
     "group": "gbif_occurrences",
     "units": 1500
@@ -632,7 +630,7 @@
    {
     "cluster": "github_actions_workflows",
     "curator": "zenodo",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "software CI/CD workflow evolution",
     "group": "github_actions_workflows",
     "units": 1272
@@ -696,7 +694,7 @@
    {
     "cluster": "gtfs_fr_kiceo",
     "curator": "transport.data.gouv.fr",
-    "disposition": "excluded_with_evidence",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "public transport timetables",
     "group": "gtfs_fr_kiceo",
     "units": 65019
@@ -760,7 +758,7 @@
    {
     "cluster": "hospital_sepsis_nl",
     "curator": "4tu",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "hospital pathways",
     "group": "hospital_sepsis_nl",
     "units": 1050
@@ -768,7 +766,7 @@
    {
     "cluster": "ingv_seismic",
     "curator": "ingv fdsnws",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "geophysical seismology",
     "group": "ingv_seismic",
     "units": 1096
@@ -792,7 +790,7 @@
    {
     "cluster": "japan_reconstructed_buildings",
     "curator": "zenodo",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "architectural heritage and archaeology",
     "group": "japan_reconstructed_buildings",
     "units": 1014
@@ -800,7 +798,7 @@
    {
     "cluster": "jolpica_f1",
     "curator": "jolpica",
-    "disposition": "excluded_with_evidence",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "motorsport competition records",
     "group": "jolpica_f1",
     "units": 52234
@@ -856,7 +854,7 @@
    {
     "cluster": "microsoft_azure_compute",
     "curator": "github",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "cloud compute infrastructure",
     "group": "microsoft_azure_compute",
     "units": 6086
@@ -904,7 +902,7 @@
    {
     "cluster": "naoj_norp_solar_bursts",
     "curator": "zenodo",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "solar radio astrophysics",
     "group": "naoj_norp_solar_bursts",
     "units": 4239
@@ -912,7 +910,7 @@
    {
     "cluster": "nasa_common_metadata_repository",
     "curator": "cmr.earthdata.nasa.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "earth science data catalogue",
     "group": "nasa_common_metadata_repository",
     "units": 900
@@ -928,7 +926,7 @@
    {
     "cluster": "ncbi_pubchem_compound_records",
     "curator": "pubchem.ncbi.nlm.nih.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "chemical structure records",
     "group": "ncbi_pubchem_compound_records",
     "units": 1000
@@ -936,7 +934,7 @@
    {
     "cluster": "nces_ipeds_postsecondary_surveys",
     "curator": "nces.ed.gov",
-    "disposition": "excluded_with_evidence",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "postsecondary education statistics",
     "group": "nces_ipeds_postsecondary_surveys",
     "units": 434081
@@ -984,7 +982,7 @@
    {
     "cluster": "noaa_cpc_arctic_oscillation_index",
     "curator": "cpc.ncep.noaa.gov",
-    "disposition": "excluded_with_evidence",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "atmospheric circulation climate index",
     "group": "noaa_cpc_arctic_oscillation_index",
     "units": 28083
@@ -992,7 +990,7 @@
    {
     "cluster": "noaa_gml_co2",
     "curator": "noaa",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "environmental monitoring",
     "group": "noaa_gml_co2",
     "units": 2740
@@ -1008,7 +1006,7 @@
    {
     "cluster": "noaa_nhc_hurdat2_best_track",
     "curator": "nhc.noaa.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "tropical cyclone climatology",
     "group": "noaa_nhc_hurdat2_best_track",
     "units": 1988
@@ -1016,7 +1014,7 @@
    {
     "cluster": "nsidc_sea_ice_index",
     "curator": "nsidc",
-    "disposition": "excluded_with_evidence",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "cryosphere sea ice extent",
     "group": "nsidc_sea_ice_index",
     "units": 15908
@@ -1032,7 +1030,7 @@
    {
     "cluster": "nws_alerts",
     "curator": "api.weather.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "operational weather hazard alerting",
     "group": "nws_alerts",
     "units": 2000
@@ -1056,7 +1054,7 @@
    {
     "cluster": "openfda_faers",
     "curator": "openfda",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "pharmacovigilance",
     "group": "openfda_faers",
     "units": 4000
@@ -1080,7 +1078,7 @@
    {
     "cluster": "github_advisory_database",
     "curator": "osv.dev",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "cybersecurity vulnerability records",
     "group": "osv_go",
     "units": 4820
@@ -1128,7 +1126,7 @@
    {
     "cluster": "queensland_petroleum_production",
     "curator": "zenodo",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "hydrocarbon resource extraction",
     "group": "queensland_petroleum_production",
     "units": 1028
@@ -1144,7 +1142,7 @@
    {
     "cluster": "rcsb_pdb",
     "curator": "rcsb pdb",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "structural biology",
     "group": "rcsb_pdb",
     "units": 1000
@@ -1200,7 +1198,7 @@
    {
     "cluster": "seattle_sdci_building_permits",
     "curator": "data.seattle.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "building permitting",
     "group": "seattle_sdci_building_permits",
     "units": 5603
@@ -1208,7 +1206,7 @@
    {
     "cluster": "seoul_bike",
     "curator": "uci",
-    "disposition": "prior_evidence_exposed",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "bike sharing",
     "group": "seoul_bike",
     "units": 8760
@@ -1248,7 +1246,7 @@
    {
     "cluster": "steel_korea",
     "curator": "uci",
-    "disposition": "prior_evidence_exposed",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "industrial energy",
     "group": "steel_korea",
     "units": 35040
@@ -1280,7 +1278,7 @@
    {
     "cluster": "tetouan_power",
     "curator": "uci",
-    "disposition": "prior_evidence_exposed",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "energy",
     "group": "tetouan_power",
     "units": 52416
@@ -1304,7 +1302,7 @@
    {
     "cluster": "tx_hotel_occupancy_tax_revenue",
     "curator": "data.texas.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "local tourism tax revenue",
     "group": "tx_hotel_occupancy_tax_revenue",
     "units": 2395
@@ -1312,7 +1310,7 @@
    {
     "cluster": "uci:101",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Games",
     "group": "uci:101",
     "units": 958
@@ -1320,7 +1318,7 @@
    {
     "cluster": "uci:110",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Biology",
     "group": "uci:110",
     "units": 1484
@@ -1328,7 +1326,7 @@
    {
     "cluster": "uci:143",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Business",
     "group": "uci:143",
     "units": 690
@@ -1336,7 +1334,7 @@
    {
     "cluster": "uci:146",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Climate and Environment",
     "group": "uci:146",
     "units": 6435
@@ -1352,7 +1350,7 @@
    {
     "cluster": "uci:149",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Other",
     "group": "uci:149",
     "units": 846
@@ -1360,7 +1358,7 @@
    {
     "cluster": "uci:15",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Health and Medicine",
     "group": "uci:15",
     "units": 699
@@ -1384,7 +1382,7 @@
    {
     "cluster": "uci:165",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Physics and Chemistry",
     "group": "uci:165",
     "units": 1030
@@ -1392,7 +1390,7 @@
    {
     "cluster": "uci:189",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Health and Medicine",
     "group": "uci:189",
     "units": 768
@@ -1400,7 +1398,7 @@
    {
     "cluster": "uci:19",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Other",
     "group": "uci:19",
     "units": 1728
@@ -1408,7 +1406,7 @@
    {
     "cluster": "uci:193",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Health and Medicine",
     "group": "uci:193",
     "units": 2126
@@ -1416,7 +1414,7 @@
    {
     "cluster": "uci:198",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Physics and Chemistry",
     "group": "uci:198",
     "units": 1941
@@ -1424,7 +1422,7 @@
    {
     "cluster": "uci:212",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Health and Medicine",
     "group": "uci:212",
     "units": 310
@@ -1432,7 +1430,7 @@
    {
     "cluster": "uci:22",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Games",
     "group": "uci:22",
     "units": 3196
@@ -1440,7 +1438,7 @@
    {
     "cluster": "uci:247",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Business",
     "group": "uci:247",
     "units": 536
@@ -1448,7 +1446,7 @@
    {
     "cluster": "uci:257",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Computer Science",
     "group": "uci:257",
     "units": 403
@@ -1472,7 +1470,7 @@
    {
     "cluster": "uci:267",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Computer Science",
     "group": "uci:267",
     "units": 1372
@@ -1480,7 +1478,7 @@
    {
     "cluster": "uci:27",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Business",
     "group": "uci:27",
     "units": 690
@@ -1496,7 +1494,7 @@
    {
     "cluster": "uci:291",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Physics and Chemistry",
     "group": "uci:291",
     "units": 1503
@@ -1504,7 +1502,7 @@
    {
     "cluster": "uci:292",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Business",
     "group": "uci:292",
     "units": 440
@@ -1520,7 +1518,7 @@
    {
     "cluster": "uci:296",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Health and Medicine",
     "group": "uci:296",
     "units": 1080
@@ -1536,7 +1534,7 @@
    {
     "cluster": "uci:312",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Business",
     "group": "uci:312",
     "units": 750
@@ -1544,7 +1542,7 @@
    {
     "cluster": "uci:32",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Physics and Chemistry",
     "group": "uci:32",
     "units": 541
@@ -1560,7 +1558,7 @@
    {
     "cluster": "uci:329",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Health and Medicine",
     "group": "uci:329",
     "units": 1151
@@ -1584,7 +1582,7 @@
    {
     "cluster": "uci:368",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Business",
     "group": "uci:368",
     "units": 500
@@ -1600,7 +1598,7 @@
    {
     "cluster": "uci:379",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Computer Science",
     "group": "uci:379",
     "units": 1353
@@ -1616,7 +1614,7 @@
    {
     "cluster": "uci:396",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Business",
     "group": "uci:396",
     "units": 811
@@ -1632,7 +1630,7 @@
    {
     "cluster": "uci:52",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Physics and Chemistry",
     "group": "uci:52",
     "units": 351
@@ -1640,7 +1638,7 @@
    {
     "cluster": "uci:536",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Computer Science",
     "group": "uci:536",
     "units": 4759
@@ -1648,7 +1646,7 @@
    {
     "cluster": "uci:545",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Biology",
     "group": "uci:545",
     "units": 3810
@@ -1688,7 +1686,7 @@
    {
     "cluster": "uci:597",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Business",
     "group": "uci:597",
     "units": 1197
@@ -1712,7 +1710,7 @@
    {
     "cluster": "uci:69",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Biology",
     "group": "uci:69",
     "units": 3190
@@ -1728,7 +1726,7 @@
    {
     "cluster": "uci:75",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Physics and Chemistry",
     "group": "uci:75",
     "units": 6598
@@ -1760,7 +1758,7 @@
    {
     "cluster": "uci:78",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Computer Science",
     "group": "uci:78",
     "units": 5473
@@ -1784,7 +1782,7 @@
    {
     "cluster": "uci:850",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Biology",
     "group": "uci:850",
     "units": 900
@@ -1808,7 +1806,7 @@
    {
     "cluster": "uci:94",
     "curator": "uci",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "Computer Science",
     "group": "uci:94",
     "units": 4601
@@ -1840,7 +1838,7 @@
    {
     "cluster": "uk_ledger_mhra",
     "curator": "data.gov.uk",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "public expenditure",
     "group": "uk_ledger_mhra",
     "units": 1330
@@ -1848,7 +1846,7 @@
    {
     "cluster": "uk_ledger_nhsbsa",
     "curator": "data.gov.uk",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "public expenditure",
     "group": "uk_ledger_nhsbsa",
     "units": 3477
@@ -1856,7 +1854,7 @@
    {
     "cluster": "uniprot_kb",
     "curator": "uniprot consortium",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "molecular biology",
     "group": "uniprot_kb",
     "units": 1500
@@ -1912,7 +1910,7 @@
    {
     "cluster": "wa_ecology_ghg_reports",
     "curator": "data.wa.gov",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "industrial greenhouse gas reporting",
     "group": "wa_ecology_ghg_reports",
     "units": 2521
@@ -1928,7 +1926,7 @@
    {
     "cluster": "wals_cldf",
     "curator": "github",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "linguistic typology",
     "group": "wals_cldf",
     "units": 3573
@@ -1936,7 +1934,7 @@
    {
     "cluster": "wikimedia_simplewiki",
     "curator": "wikimedia",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "collaborative editing activity",
     "group": "wikimedia_simplewiki",
     "units": 1416
@@ -1944,7 +1942,7 @@
    {
     "cluster": "wikimedia_wikidata",
     "curator": "wikimedia",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "open knowledge base",
     "group": "wikimedia_wikidata",
     "units": 1611
@@ -1952,7 +1950,7 @@
    {
     "cluster": "wind_fragility_power_db",
     "curator": "zenodo",
-    "disposition": "excluded_with_evidence",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "power infrastructure structural engineering",
     "group": "wind_fragility_power_db",
     "units": 48662
@@ -1960,7 +1958,7 @@
    {
     "cluster": "world_bank_projects",
     "curator": "world bank",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "sovereign development finance",
     "group": "world_bank_projects",
     "units": 5000
@@ -1976,7 +1974,7 @@
    {
     "cluster": "zambia_procurement",
     "curator": "ocds registry",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "public procurement",
     "group": "zambia_procurement",
     "units": 2999
@@ -1984,7 +1982,7 @@
    {
     "cluster": "zenodo_repository_records",
     "curator": "zenodo.org",
-    "disposition": "descriptive_profile_only",
+    "disposition": "exploratory_evaluation_e4",
     "domain": "research data repository",
     "group": "zenodo_repository_records",
     "units": 4105

@@ -1,9 +1,9 @@
 /* Deck engine and theme tokens. Sizes are CSS px on a 1600 x 900 stage. No external resources. */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
- --head:'Futura','Avenir Next','Trebuchet MS',sans-serif;
- --text:'Avenir Next','Futura','Trebuchet MS',sans-serif;
- --mono:Menlo,'SF Mono',monospace;
+ --head:'Futura','Avenir Next','Trebuchet MS','Helvetica Neue',Arial,'Liberation Sans','DejaVu Sans',sans-serif;
+ --text:'Avenir Next','Futura','Trebuchet MS','Helvetica Neue',Arial,'Liberation Sans','DejaVu Sans',sans-serif;
+ --mono:Menlo,'SF Mono','DejaVu Sans Mono','Liberation Mono',monospace;
  --ease:cubic-bezier(.2,.7,.2,1);
 }
 html,body{height:100%;background:#07082a;overflow:hidden}

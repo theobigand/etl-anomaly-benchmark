@@ -339,7 +339,7 @@ BENCHMARK_CSV_FILES = {
 
 BENCH_REL = "docs/thesis-remediation/evidence/backend-benchmark-2026-11-28/bench.json"
 OVERHEAD_REL = "docs/thesis-remediation/evidence/telemetry-overhead-2026-11-28/overhead.json"
-MATRIX_REL = "verification/evidence/coverage/group_coverage_matrix_2026-12-05.json"
+MATRIX_REL = "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json"
 E3_REL = (
     "verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/"
     "extension_report_e3_2026-12-05.json"

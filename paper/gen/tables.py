@@ -155,13 +155,45 @@ LEDGER = [
     ("E3 (E1 design, new clusters)", "15 clusters, 10 arms", "675", "675", "0"),
     ("F1 (rank fusion, re-ranking only)", "34 clusters, 10 arms", "167", "167", "0"),
 ]
+_e4a = json.loads((V2.parent / "exploratory-e4-small-sources-2026-12-06" / "analysis" / "e4_report.json").read_text())
+_n = {k: sum(v.get(k, 0) for v in _e4a["attempts"]["by_protocol"].values()) for k in ("completed", "timeout")}
+_tot = _e4a["attempts"]["attempted"]
+LEDGER.insert(6, ("E4 (small sources, 10\\pct{} budget)", f"{_e4a['clusters_with_a_completed_run']} clusters, five protocols",
+                  f"{_tot:,}".replace(",", "\\,"), f"{_n['completed']:,}".replace(",", "\\,"),
+                  f"{_tot - _n['completed'] - _n['timeout']} failed, {_n['timeout']} timed out"))
 (BUILD / "tab_ledger.tex").write_text("\n".join(" & ".join(r) + " \\\\" for r in LEDGER) + "\n")
-# ---- F1: fusion minus the rule member, the ML member and the member chosen without the cluster's labels
-f1 = json.loads((V2.parent / "exploratory-fusion-f1-2026-12-05" / "fusion_report.json").read_text())
-
-
 def _signed(x):
     return ("$-$" if x < 0 else "$+$") + f"{abs(x):.3f}"
+
+
+def _s2(x):
+    return ("$-$" if x < 0 else "$+$") + f"{abs(x):.2f}"
+
+
+def _pv(x):
+    return "$<$0.001" if x < 0.0005 else f"{x:.3f}"
+
+
+# ---- E4: rule minus ML per arm, small_source profile (exploratory; sign compared with E1+E3 only)
+e4 = json.loads((V2.parent / "exploratory-e4-small-sources-2026-12-06" / "analysis" / "e4_report.json").read_text())
+L = []
+for proto, body in e4["by_protocol"].items():
+    for arm, x in body["arms"].items():
+        an = x["analysis"]
+        if an is None:
+            continue
+        p = arm.split("|")
+        label = f"{proto} {p[1].replace('_', ' ')}"
+        label += "" if p[2] == "0.0" else f" {float(p[2]):g}"
+        label += "" if proto in ("P-TAB", "P-TS") else f" ({p[3].replace('_', ' ')})"
+        ci = an["bootstrap_ci95"]
+        sg = e4["sign_agreement_with_e1_e3"].get(arm)
+        mark = "" if sg is None else ("same" if sg["same_sign"] else "opposite")
+        L.append(f"{esc(label)} & {x['n_clusters']} & {_signed(an['mean'])} & [{_s2(ci[0])}, {_s2(ci[1])}] & "
+                 f"{_pv(body['holm']['arms'][arm]['adjusted_p'])} & {mark} \\\\")
+(BUILD / "tab_efour.tex").write_text("\n".join(L) + "\n")
+# ---- F1: fusion minus the rule member, the ML member and the member chosen without the cluster's labels
+f1 = json.loads((V2.parent / "exploratory-fusion-f1-2026-12-05" / "fusion_report.json").read_text())
 
 
 ARMS = {"P-TAB|registered|0.0|pooled": "P-TAB registered $\\times10$", "P-TAB|scale|3.0|pooled": "P-TAB scale $\\times3$",

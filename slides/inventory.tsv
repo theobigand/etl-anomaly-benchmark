@@ -32,7 +32,7 @@ num	key	theme	layout	steps	frames	section	title
 31	analytics	ink	grouped lists	3		Analytics	Every KPI has a denominator or a stated reason
 32	verify	paper	readout bars	4		Evidence: verification	Verification bounds the code, not the science
 33	executor	blue	lifecycle	4	2,4	Evidence: software validation	The unit executor is validated on synthetic fixtures; real runs are exploratory and scoped
-34	program	ink	stacked bar	3		Exploratory evidence	Exploratory studies cover 96 of 235 groups
+34	program	ink	stacked bar	3		Exploratory evidence	Exploratory studies cover 185 of 235 groups
 35	recurrence	paper	dot plot	3		Exploratory evidence	The rule-minus-ML contrast is not one number, and it recurs
 36	fusion1	blue	numerals	4		Exploratory evidence	Rule and ML detectors miss different units, and plain rank fusion does not recover the difference
 37	cost1	paper	numerals	2		Exploratory evidence	Typical runs are cheap; nested pooled tables are the cost outlier

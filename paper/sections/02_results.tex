@@ -72,7 +72,7 @@ Detection cost splits the families (Table~\ref{tab:cost}, Appendix~\ref{app:dev}
 \subsection{Exploratory unit-level program}
 \label{sec:exploratory-program}
 The group coverage matrix assigns each of the \nGroups{} groups exactly one disposition. \nEval{} groups were evaluated
-exploratorily (\dPilotEval{} in the pilot, \dEOneEval{} in E1, \dETwoEval{} in the structural study E2 and \dEThreeEval{} in the later study E3 on new clusters); \nReservedGr{} groups in \nReservedCl{}
+exploratorily (\dPilotEval{} in the pilot, \dEOneEval{} in E1, \dETwoEval{} in the structural study E2 and \dEThreeEval{} in the later study E3 on new clusters and \dEFourEval{} in the small-source study E4, up from \nEvalBeforeEFour{}); \nReservedGr{} groups in \nReservedCl{}
 clusters were left unevaluated, but \dReservedExposed{} of those clusters are outcome-exposed and excluded from confirmation (D-02), so \dUsable{} clusters remain usable (Section~\ref{sec:capacity}).
 The inference unit is the provenance cluster, anomalies are injected by versioned operators, so no study here measures natural anomalies, and the
 families compared are the rule family (Z-score, IQR) and the classical machine-learning family (seven detectors); neural detectors are not part of the unit-level program.
@@ -114,6 +114,24 @@ mechanisms, so a single pooled confirmatory contrast would average opposing effe
 bootstrap interval. Exploratory evidence.}
 \label{fig:e3-recurrence}
 \end{figure}
+
+\paragraph{E4: sources below the registered size floors}
+The registered floors (1,000 test units, 20 positives, 10 alerts) leave \nEvalBeforeEFour{} groups evaluated and most of the rest described only. E4 gives the groups below those floors an exploratory pathway under a separately labelled \texttt{small\_source} profile (a $10\pct{}$ alert budget, at least 100 test units, 10 positives and 10 alerts), registered before it ran and never pooled with registered-profile results.
+Of \eFourRuns{} runs scheduled over \eFourSelected{} groups, \eFourCompleted{} completed, \eFourFailed{} failed (no fault could be injected, or the guard refused the run) and \eFourTimeout{} timed out; these stay in the denominator.
+\eFourClusters{} clusters have a completed run. Table~\ref{tab:efour} gives the cluster-level rule-minus-ML contrast per arm. The sign agrees with the pooled E1 and E3 contrast on \eFourSignSame{} of \eFourSignTotal{} comparable arms, so the arm-level pattern (large multiplicative faults favour rules, small shifts favour learned models, P-TAB shift 2\,SD negative) reappears on sources the registered floors excluded; magnitudes are not comparable because the budget differs.
+The P-REL contrast is a ceiling effect of the native constraint rules, P-SEQ contrasts are near zero, and the P-NEST pooled type-change arm shows a size dependence, a caution on tiny sources. The study is exploratory and does not change the confirmatory capacity.
+\begin{table}[t]
+\caption{E4, rule minus ML recall at the $10\pct{}$ profile budget, cluster mean with cluster-bootstrap interval, Holm over the arms of each protocol; last column: sign against the pooled E1 and E3 contrast (descriptive; exploratory).}
+\label{tab:efour}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrl@{}}
+\ltop
+\hd{Arm} & \hd{Clusters} & \hd{Mean} & \hd{95\pct{} interval} & \hd{Holm $p$} & \hd{Sign}\\
+\lmid
+\tabEfour
+\lbot
+\end{tabular}
+\end{table}
 
 \paragraph{F1: rank fusion at an equal alert budget}
 F1 asks whether combining detectors helps when the alert budget is held fixed. It was registered on 2026-12-05 before its scores were read, but it was designed after the E1 results were known, so it is hypothesis-generating.

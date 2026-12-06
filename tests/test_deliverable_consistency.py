@@ -16,7 +16,7 @@ from tests.manuscript_text import manuscript
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = json.loads(
-    (ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-05.json").read_text()
+    (ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json").read_text()
 )
 SIZING = json.loads(
     (

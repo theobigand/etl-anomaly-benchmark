@@ -52,9 +52,9 @@ assert facts["scientific_freeze_active"] is True and R["groups_executed"] == 0
 # ---------------------------------------------------------------- corpus
 put("nGroups", R["groups_acquired"]); put("nClusters", R["clusters_total"])
 put("nPart", R["participations"]); put("nExecuted", R["groups_executed"])
-_mx = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-05.json").read_text())
+_mx = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json").read_text())
 assert _mx["groups"] == R["groups_acquired"]
-put("nEval", sum(_mx["counts"][k] for k in ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3")))
+put("nEval", sum(_mx["counts"][k] for k in ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3", "exploratory_evaluation_e4")))
 _rc, _rk = _mx["counts"], _mx["clusters_by_disposition"]
 put("nReservedGr", _rc["reserved_holdout"] + _rc["reserved_outcome_exposed"])
 put("nReservedCl", _rk["reserved_holdout"] + _rk["reserved_outcome_exposed"])
@@ -285,7 +285,7 @@ put("fpMeas", provenance.measurement_fingerprint()[:8] + "\\ldots" + provenance.
 # ---------------------------------------------------------------- capacity, counts, exploratory program (added 2026-12-06)
 import target_framework as tf  # noqa: E402
 
-_cov = j(ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-05.json")
+_cov = j(ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json")
 _sz = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/report_merged_with_rule_v2_rerun.json")["sizing"]
 _d05 = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/d05_sensitivity.json")
 _req = {r["design_effect"]: r["clusters"] for r in _sz["by_design_effect"]}
@@ -299,7 +299,7 @@ _usable = _cov["clusters_by_disposition"]["reserved_holdout"]
 _exposed = _cov["clusters_by_disposition"]["reserved_outcome_exposed"]
 put("dUsable", _usable); put("dReservedExposed", _exposed); put("dDeficit", _req[1.3] - _usable)
 put("dEOneEval", _cov["counts"]["exploratory_evaluation_e1"]); put("dETwoEval", _cov["counts"]["exploratory_evaluation_e2"])
-put("dEThreeEval", _cov["counts"]["exploratory_evaluation_e3"]); put("dPilotEval", _cov["counts"]["pilot_evidence"])
+put("dEThreeEval", _cov["counts"]["exploratory_evaluation_e3"]); put("dEFourEval", _cov["counts"]["exploratory_evaluation_e4"]); put("dPilotEval", _cov["counts"]["pilot_evidence"])
 assert _d05["available_clusters"] - _cov["counts"]["exploratory_evaluation_e1"] == _usable  # the 56 minus E1's 34 are the 22 reserved
 
 _app = j(V2 / "detector_applicability.json")["matrix"]
@@ -346,6 +346,24 @@ put("fNineHi", max(a["cost_estimate"]["all_nine"]["median_seconds"] for a in _ar
 put("fBudgetUp", sum(a["budget_sensitivity_mean_over_clusters"]["double"]["fusion_minus_ml"] > a["budget_sensitivity_mean_over_clusters"]["k"]["fusion_minus_ml"] for a in _arms.values()))
 _comp = [a["complementarity_share_of_injected"] for a in _arms.values()]
 put("fNeitherLo", min(c["neither"] for c in _comp), ".2f"); put("fNeitherHi", max(c["neither"] for c in _comp), ".2f")
+
+# ---- E4 (small sources, exploratory, 2026-12-06): every figure comes from the committed analysis report and audit
+_e4 = ROOT / "verification/evidence/exploratory-e4-small-sources-2026-12-06"
+_e4r, _e4i = j(_e4 / "analysis/e4_report.json"), j(_e4 / "utilization/inventory.json")["counts"]
+_e4a = _e4r["attempts"]["by_protocol"]
+_e4n = {k: sum(v.get(k, 0) for v in _e4a.values()) for k in ("completed", "timeout", "injection_not_possible", "refused_below_floor", "other_failure")}
+put("eFourRuns", _e4r["attempts"]["attempted"]); put("eFourCompleted", _e4n["completed"])
+put("eFourFailed", _e4n["injection_not_possible"] + _e4n["refused_below_floor"] + _e4n["other_failure"]); put("eFourTimeout", _e4n["timeout"])
+assert _e4r["attempts"]["attempted"] == sum(_e4n.values())
+put("eFourClusters", _e4r["clusters_with_a_completed_run"]); put("eFourSelected", 92)
+put("eFourSignSame", sum(v["same_sign"] for v in _e4r["sign_agreement_with_e1_e3"].values()))
+put("eFourSignTotal", len(_e4r["sign_agreement_with_e1_e3"]))
+assert _e4i["groups_evaluated"] == sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
+put("nEvalBeforeE4", _e4i["groups_evaluated"] - _cov["counts"]["exploratory_evaluation_e4"])
+put("nUnused", _e4i["groups"] - _e4i["groups_evaluated"])
+_rc4 = _e4i["reason_codes"]
+put("uLoadFailed", _rc4["load_failed"]); put("uBelowSmall", _rc4["below_small_source_floor"])
+put("uRepresented", _rc4["represented_in_cluster"]); put("uInjection", _rc4["injection_not_possible"]); put("uRefused", _rc4["refused_below_floor"])
 
 # study ledger of the exploratory program (constants asserted against the cross-study synthesis)
 _syn = (ROOT / "verification/studies/cross_study_synthesis_2026-12-05.md").read_text()

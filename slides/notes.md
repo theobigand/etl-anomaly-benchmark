@@ -382,15 +382,15 @@ This slide shows the lifecycle in synthetic mode, which is software validation a
 
 [step 4] Atomic artifact persistence, and a finished run with the same configuration digest is returned as it is, so runs are resumable. Synthetic mode uses seeded fixtures and never reads a registered view. Real mode is fail-closed: the purpose scope registry, the unit approval and an authorisation record bound to the exact configuration are all checked before any view is opened. A request from a frontend is not approval.
 
-## 34  Exploratory studies cover 96 of 235 groups  (stacked bar, ink, 3 steps)
+## 34  Exploratory studies cover 185 of 235 groups  (stacked bar, ink, 3 steps)
 
-Since the status slide was first drafted, an exploratory program has run on part of the corpus. 96 of the 235 groups were evaluated, with the cluster as the unit of inference.
+Since the status slide was first drafted, an exploratory program has run on part of the corpus. 185 of the 235 groups were evaluated, with the cluster as the unit of inference.
 
-[step 1] Pilot, study E1, study E2 (structural protocols, descriptive for two of them) and study E3: disjoint in clusters. E3 repeated the E1 design on clusters made eligible later; it checks recurrence and is not a test of E1.
+[step 1] Pilot, study E1, study E2 (structural protocols, descriptive for two of them), study E3 and study E4. E3 repeated the E1 design on clusters made eligible later; it checks recurrence and is not a test of E1. E4 gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.
 
 [step 2] 32 groups in 31 clusters are unevaluated, but nine clusters are outcome-exposed and excluded from confirmation, so 22 are usable. The sizing asks for 416 clusters, so that capacity is not met.
 
-[step 3] The rest is planned, already exposed, excluded with a recorded reason, or kept as a profile because it is below the size floor. Everything on this slide is exploratory.
+[step 3] The rest is reserved, excluded with a recorded reason (load failure, below even the small-source floor, no fault could be injected) or represented by a larger group of its cluster. Everything on this slide is exploratory.
 
 ## 35  The rule-minus-ML contrast is not one number, and it recurs  (dot plot, paper, 3 steps)
 
@@ -434,7 +434,7 @@ Two things are supported and two are not.
 
 ## 39  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
-This is the one slide where I state the status in full. Exploratory studies evaluated 96 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
+This is the one slide where I state the status in full. Exploratory studies evaluated 185 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
 
 Four conditions stand before a confirmatory result, and the first two are about data, not code.
 

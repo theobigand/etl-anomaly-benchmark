@@ -30,14 +30,13 @@ def build(deck, d):
     order = [("pilot_evidence", "Pilot", "data", "solid", 1), ("exploratory_evaluation_e1", "Study E1", "ok", "solid", 1),
              ("exploratory_evaluation_e2", "Study E2, structural", "fg", "solid", 1),
              ("exploratory_evaluation_e3", "Study E3, new clusters", "alt", "solid", 1),
+             ("exploratory_evaluation_e4", "Study E4, small sources", "data", "solid", 1),
              ("reserved_holdout", "Unevaluated reserve", "fault", "solid", 2),
-             ("represented_by_cluster_sibling", "Cluster already represented", "fg", "hollow", 3),
-             ("prior_evidence_exposed", "Outcome already exposed", "fg", "hollow", 3),
-             ("excluded_with_evidence", "Excluded, reason recorded", "fg", "hollow", 3),
-             ("descriptive_profile_only", "Profile only, below floor", "fg", "hollow", 3)]
+             ("excluded_with_evidence", "Excluded, below every floor", "fg", "hollow", 3),
+             ("descriptive_profile_only", "Profile only, reason recorded", "fg", "hollow", 3)]
     sv, x = "", 0
     sv += G(T(0, 70, f"{d.EVALUATED} of {n_g}", 110, "t-data") + T(690, 52, "groups evaluated exploratorily", 34) +
-            T(690, 92, "pilot, E1, E2 and E3; cluster-level inference", 26, "tx m"), 1, "rise")
+            T(690, 92, "pilot, E1, E2, E3 and E4; cluster-level inference", 26, "tx m"), 1, "rise")
     narrow = 0
     for number, (key, lab, role, kind, st) in enumerate(order, 1):
         w = 1440 * cnt[key] / n_g
@@ -57,9 +56,9 @@ def build(deck, d):
     body = svg(1440, 600, sv, f"{d.EVALUATED} of {n_g} groups evaluated exploratorily, {cnt['reserved_holdout']} reserved", 80, 236)
     deck.add("program", "ink", "Exploratory evidence", f"Exploratory studies cover {d.EVALUATED} of {n_g} groups", body, [
         f"Since the status slide was first drafted, an exploratory program has run on part of the corpus. {d.EVALUATED} of the {n_g} groups were evaluated, with the cluster as the unit of inference.",
-        f"[step 1] Pilot, study E1, study E2 (structural protocols, descriptive for two of them) and study E3: disjoint in clusters. E3 repeated the E1 design on clusters made eligible later; it checks recurrence and is not a test of E1.",
+        f"[step 1] Pilot, study E1, study E2 (structural protocols, descriptive for two of them), study E3 and study E4. E3 repeated the E1 design on clusters made eligible later; it checks recurrence and is not a test of E1. E4 gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.",
         f"[step 2] {cnt['reserved_holdout']} groups in {P['reserved_cap']} clusters are unevaluated, but nine clusters are outcome-exposed and excluded from confirmation, so {P['usable_cap']} are usable. The sizing asks for {P['required']} clusters, so that capacity is not met.",
-        "[step 3] The rest is planned, already exposed, excluded with a recorded reason, or kept as a profile because it is below the size floor. Everything on this slide is exploratory.",
+        "[step 3] The rest is reserved, excluded with a recorded reason (load failure, below even the small-source floor, no fault could be injected) or represented by a larger group of its cluster. Everything on this slide is exploratory.",
     ], steps=3, layout="stacked bar")
 
     # ------------------------------------------------------------ recurrence: rule minus ML, E1 against E3
