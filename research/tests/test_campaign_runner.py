@@ -218,3 +218,14 @@ def test_main_can_restrict_to_protocols_and_write_a_separate_log(tmp_path, monke
     assert len(seen) == len(wanted)
     assert {a[0].protocol for a in seen} == {protocol}
     assert {a[4] for a in seen} == {out / "attempts.x.jsonl"}
+
+
+def test_main_shards_are_disjoint_and_cover_the_schedule(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(pr, "run_one", lambda *a: seen.append(a[0]) or {"status": "completed"})
+    argv = ["--spec", str(_spec_file(tmp_path)), "--evidence", "e", "--views", "v"]
+    for i in range(3):
+        cr.main([*argv, "--output", str(tmp_path / f"o{i}"), "--shard", f"{i}/3"])
+    expected = [cr.config_for(r, SPEC) for r in cr.expand(SPEC)]
+    assert len(seen) == len(expected) == 27
+    assert sorted(map(repr, seen)) == sorted(map(repr, expected))

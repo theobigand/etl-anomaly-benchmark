@@ -1,7 +1,8 @@
 """Analysis of the exploratory small-source study (E4), as registered before its execution.
 
 Unit of inference: the provenance cluster. Per protocol and arm: cluster-level rule-minus-ML
-contrast with the existing routines, Holm over the arms of each protocol, sign agreement with the E1 plus E3
+contrast with the existing routines, Holm over the arms of each protocol, sign agreement with
+the E1 plus E3
 contrast, size dependence, and the failure table. Results of the ``small_source`` profile are never
 pooled with those of the registered profile; the reference is used for the sign only.
 """
