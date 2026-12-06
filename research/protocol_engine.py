@@ -375,7 +375,9 @@ def partition_units(
     )
 
 
-def plan_partitions(protocol: str, total_units: int, window: int = ur.WINDOW) -> dict[str, Any]:
+def plan_partitions(
+    protocol: str, total_units: int, window: int = ur.WINDOW, profile: str = "registered"
+) -> dict[str, Any]:
     """Read-only deterministic partition plan from structural unit counts (no data accessed)."""
     if protocol not in PROTOCOL_UNITS:
         raise of.InapplicableFailure(f"unsupported protocol {protocol!r}")
@@ -389,14 +391,15 @@ def plan_partitions(protocol: str, total_units: int, window: int = ur.WINDOW) ->
             "test": 0,
             "non_empty": False,
         }
+    fractions = get_profile(profile).fractions
     if protocol == "P-TS":
         n_win = total_units // window
-        tr = int(n_win * SPLIT_FRACTIONS[0])
-        va = int(n_win * SPLIT_FRACTIONS[1])
+        tr = int(n_win * fractions[0])
+        va = int(n_win * fractions[1])
         te = max(0, n_win - tr - va - 2)  # reserve 2 boundary windows
     else:
-        tr = int(total_units * SPLIT_FRACTIONS[0])
-        va = int(total_units * SPLIT_FRACTIONS[1])
+        tr = int(total_units * fractions[0])
+        va = int(total_units * fractions[1])
         te = total_units - tr - va
     return {
         "protocol": protocol,
@@ -774,14 +777,51 @@ MIN_POSITIVES = 20
 MIN_ALERTS = 10
 
 
-def registered_positives(test_units: int, budget: float) -> int:
-    """Injected positives under the registered rule: max(floor, k); below the floors, refuse."""
+@dataclass(frozen=True)
+class Profile:
+    """Split, budget and floors of a run. Results of different profiles are never pooled."""
+
+    fractions: tuple[float, float, float]
+    budget: float
+    min_test_units: int
+    min_positives: int
+    min_alerts: int
+
+
+PROFILES: dict[str, Profile] = {
+    "registered": Profile(SPLIT_FRACTIONS, 0.01, MIN_TEST_UNITS, MIN_POSITIVES, MIN_ALERTS),
+    # Exploratory extension for sources below the registered size floor: a wider test share and a
+    # 10 percent budget keep at least 10 alerts on 100 test units. Never used for confirmation.
+    "small_source": Profile((0.5, 0.1, 0.4), 0.10, 100, 10, 10),
+}
+
+
+def get_profile(name: str) -> Profile:
+    if name == "registered":  # read the module constants at call time
+        return Profile(SPLIT_FRACTIONS, 0.01, MIN_TEST_UNITS, MIN_POSITIVES, MIN_ALERTS)
+    try:
+        return PROFILES[name]
+    except KeyError:
+        raise ValueError(f"unknown profile {name!r}; expected one of {sorted(PROFILES)}") from None
+
+
+def registered_positives(test_units: int, budget: float, profile: str = "registered") -> int:
+    """Injected positives under the profile's rule: max(floor, k); below the floors, refuse."""
+    rule = get_profile(profile)
     k = us.alert_count(test_units, budget)
-    if test_units < MIN_TEST_UNITS or k < MIN_ALERTS:
+    if test_units < rule.min_test_units or k < rule.min_alerts:
         raise of.InapplicableFailure(
-            f"below_floor: {test_units} units, k={k}; need >= {MIN_TEST_UNITS} and {MIN_ALERTS}"
+            f"below_floor: {test_units} units, k={k}; "
+            f"need >= {rule.min_test_units} and {rule.min_alerts}"
         )
-    return max(MIN_POSITIVES, k)
+    return max(rule.min_positives, k)
+
+
+def meets_floor(protocol: str, total_units: int, profile: str = "registered") -> bool:
+    """Whether a source of ``total_units`` protocol units passes the profile's floors."""
+    rule = get_profile(profile)
+    test = plan_partitions(protocol, total_units, profile=profile)["test"]
+    return test >= rule.min_test_units and us.alert_count(test, rule.budget) >= rule.min_alerts
 
 
 def evaluate_data(
@@ -797,6 +837,7 @@ def evaluate_data(
     operator: str = "registered",
     severity: float = 0.0,
     preprocessing: str = "pooled",
+    profile: str = "registered",
 ) -> dict[str, Any]:
     """Partition -> post-split inject -> fit -> score -> budget evaluation on protocol-shaped data.
 
@@ -804,9 +845,9 @@ def evaluate_data(
     """
     if faults < 0:
         raise of.DataQualityFailure("faults must be at least 1")
-    parts, summary = partition_units(protocol, raw)
+    parts, summary = partition_units(protocol, raw, get_profile(profile).fractions)
     if faults == 0:
-        faults = registered_positives(summary.test_units, budget)
+        faults = registered_positives(summary.test_units, budget, profile)
     train_before = copy.deepcopy(parts["train"])
     test_before = copy.deepcopy(parts["test"])
     injected, truth = _inject_test(protocol, parts["test"], faults, seed, path, operator, severity)

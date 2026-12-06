@@ -1,0 +1,1051 @@
+{
+ "blocked": [
+  {
+   "category": "C4",
+   "group": "a_day_in_daylight",
+   "protocol": "P-SEQ",
+   "reason": "below_small_source_floor: 20 test units, need 100"
+  },
+  {
+   "category": "C6",
+   "group": "cpsc_recall_notices",
+   "protocol": "P-NEST",
+   "reason": "load_failed: DataQualityFailure: no nested object path"
+  },
+  {
+   "category": "C3",
+   "group": "edp_wind_farm_portugal",
+   "protocol": "P-TS",
+   "reason": "below_small_source_floor: 2 test units, need 100"
+  },
+  {
+   "category": "C3",
+   "group": "epa_aqs",
+   "protocol": "P-TS",
+   "reason": "below_small_source_floor: 0 test units, need 100"
+  },
+  {
+   "category": "C6",
+   "group": "fda_maude",
+   "protocol": "P-NEST",
+   "reason": "load_failed: DataQualityFailure: no nested object path"
+  },
+  {
+   "category": "C3",
+   "group": "fraunhofer_iee_care_wind_b",
+   "protocol": "P-TS",
+   "reason": "below_small_source_floor: 1 test units, need 100"
+  },
+  {
+   "category": "C4",
+   "group": "loghub_collection",
+   "protocol": "P-SEQ",
+   "reason": "below_small_source_floor: 45 test units, need 100"
+  },
+  {
+   "category": "C6",
+   "group": "met_museum",
+   "protocol": "P-NEST",
+   "reason": "load_failed: DataQualityFailure: no nested object path"
+  },
+  {
+   "category": "C4",
+   "group": "moodle_lms_events",
+   "protocol": "P-SEQ",
+   "reason": "below_small_source_floor: 60 test units, need 100"
+  },
+  {
+   "category": "C5",
+   "group": "openalex",
+   "protocol": "P-REL",
+   "reason": "load_failed: DataQualityFailure: no single-column declared foreign key with both tables"
+  },
+  {
+   "category": "C6",
+   "group": "openalex",
+   "protocol": "P-NEST",
+   "reason": "load_failed: StopIteration: "
+  },
+  {
+   "category": "C4",
+   "group": "seattle_fire_911_dispatch",
+   "protocol": "P-SEQ",
+   "reason": "load_failed: DataQualityFailure: no case and event-type column pair"
+  },
+  {
+   "category": "C5",
+   "group": "stackexchange",
+   "protocol": "P-REL",
+   "reason": "load_failed: DataQualityFailure: no single-column declared foreign key with both tables"
+  },
+  {
+   "category": "C3",
+   "group": "unisg_smart_factory",
+   "protocol": "P-TS",
+   "reason": "below_small_source_floor: 67 test units, need 100"
+  },
+  {
+   "category": "C4",
+   "group": "unisg_smart_factory",
+   "protocol": "P-SEQ",
+   "reason": "below_small_source_floor: 71 test units, need 100"
+  },
+  {
+   "category": "C5",
+   "group": "zambia_procurement",
+   "protocol": "P-REL",
+   "reason": "load_failed: DataQualityFailure: no single-column declared foreign key with both tables"
+  },
+  {
+   "category": "C6",
+   "group": "github_advisory_database",
+   "protocol": "P-NEST",
+   "reason": "represented_in_cluster: a larger group of this cluster is selected"
+  },
+  {
+   "category": "C6",
+   "group": "nist_nvd",
+   "protocol": "P-NEST",
+   "reason": "represented_in_cluster: a larger group of this cluster is selected"
+  }
+ ],
+ "by_protocol": {
+  "P-NEST": 17,
+  "P-REL": 10,
+  "P-SEQ": 11,
+  "P-TAB": 45,
+  "P-TS": 10
+ },
+ "selected": [
+  {
+   "category": "C6",
+   "cluster": "apis_guru_openapi_directory",
+   "disposition": "descriptive_profile_only",
+   "group": "apis_guru_openapi_directory",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 1013,
+   "total": 2529
+  },
+  {
+   "category": "C6",
+   "cluster": "chembl_molecules",
+   "disposition": "descriptive_profile_only",
+   "group": "chembl_molecules",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 400,
+   "total": 1000
+  },
+  {
+   "category": "C6",
+   "cluster": "crossref",
+   "disposition": "descriptive_profile_only",
+   "group": "crossref",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 800,
+   "total": 2000
+  },
+  {
+   "category": "C6",
+   "cluster": "datacite_dois",
+   "disposition": "descriptive_profile_only",
+   "group": "datacite_dois",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 400,
+   "total": 1000
+  },
+  {
+   "category": "C6",
+   "cluster": "doaj_directory_of_open_access_journals",
+   "disposition": "descriptive_profile_only",
+   "group": "doaj_directory_of_open_access_journals",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 401,
+   "total": 999
+  },
+  {
+   "category": "C6",
+   "cluster": "federal_register",
+   "disposition": "descriptive_profile_only",
+   "group": "federal_register",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 800,
+   "total": 2000
+  },
+  {
+   "category": "C6",
+   "cluster": "gbif_occurrences",
+   "disposition": "descriptive_profile_only",
+   "group": "gbif_occurrences",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 600,
+   "total": 1500
+  },
+  {
+   "category": "C6",
+   "cluster": "nasa_common_metadata_repository",
+   "disposition": "descriptive_profile_only",
+   "group": "nasa_common_metadata_repository",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 360,
+   "total": 900
+  },
+  {
+   "category": "C6",
+   "cluster": "ncbi_pubchem_compound_records",
+   "disposition": "descriptive_profile_only",
+   "group": "ncbi_pubchem_compound_records",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 400,
+   "total": 1000
+  },
+  {
+   "category": "C6",
+   "cluster": "nws_alerts",
+   "disposition": "descriptive_profile_only",
+   "group": "nws_alerts",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 800,
+   "total": 2000
+  },
+  {
+   "category": "C6",
+   "cluster": "openfda_faers",
+   "disposition": "descriptive_profile_only",
+   "group": "openfda_faers",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 1600,
+   "total": 4000
+  },
+  {
+   "category": "C6",
+   "cluster": "github_advisory_database",
+   "disposition": "descriptive_profile_only",
+   "group": "osv_go",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 1928,
+   "total": 4820
+  },
+  {
+   "category": "C6",
+   "cluster": "rcsb_pdb",
+   "disposition": "descriptive_profile_only",
+   "group": "rcsb_pdb",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 400,
+   "total": 1000
+  },
+  {
+   "category": "C6",
+   "cluster": "uniprot_kb",
+   "disposition": "descriptive_profile_only",
+   "group": "uniprot_kb",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 600,
+   "total": 1500
+  },
+  {
+   "category": "C6",
+   "cluster": "wikimedia_wikidata",
+   "disposition": "descriptive_profile_only",
+   "group": "wikimedia_wikidata",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 645,
+   "total": 1611
+  },
+  {
+   "category": "C6",
+   "cluster": "zambia_procurement",
+   "disposition": "descriptive_profile_only",
+   "group": "zambia_procurement",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 7189,
+   "total": 17971
+  },
+  {
+   "category": "C6",
+   "cluster": "zenodo_repository_records",
+   "disposition": "descriptive_profile_only",
+   "group": "zenodo_repository_records",
+   "inference": "cluster_level",
+   "protocol": "P-NEST",
+   "test_units": 1643,
+   "total": 4105
+  },
+  {
+   "category": "C5",
+   "cluster": "3pfl",
+   "disposition": "excluded_with_evidence",
+   "group": "3pfl",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 1530,
+   "total": 3824
+  },
+  {
+   "category": "C5",
+   "cluster": "eicu_philips",
+   "disposition": "excluded_with_evidence",
+   "group": "eicu_philips",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 1008,
+   "total": 2520
+  },
+  {
+   "category": "C5",
+   "cluster": "gtfs_fr_kiceo",
+   "disposition": "excluded_with_evidence",
+   "group": "gtfs_fr_kiceo",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 1033,
+   "total": 2579
+  },
+  {
+   "category": "C5",
+   "cluster": "gtfs_fr_optymo",
+   "disposition": "excluded_with_evidence",
+   "group": "gtfs_fr_optymo",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 2739,
+   "total": 6846
+  },
+  {
+   "category": "C5",
+   "cluster": "japan_reconstructed_buildings",
+   "disposition": "descriptive_profile_only",
+   "group": "japan_reconstructed_buildings",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 406,
+   "total": 1014
+  },
+  {
+   "category": "C5",
+   "cluster": "jolpica_f1",
+   "disposition": "excluded_with_evidence",
+   "group": "jolpica_f1",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 470,
+   "total": 1173
+  },
+  {
+   "category": "C5",
+   "cluster": "mimic_iv_bidmc",
+   "disposition": "excluded_with_evidence",
+   "group": "mimic_iv_bidmc",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 111,
+   "total": 275
+  },
+  {
+   "category": "C5",
+   "cluster": "nces_ipeds_postsecondary_surveys",
+   "disposition": "excluded_with_evidence",
+   "group": "nces_ipeds_postsecondary_surveys",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 2421,
+   "total": 6049
+  },
+  {
+   "category": "C5",
+   "cluster": "wals_cldf",
+   "disposition": "descriptive_profile_only",
+   "group": "wals_cldf",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 30591,
+   "total": 76475
+  },
+  {
+   "category": "C5",
+   "cluster": "wind_fragility_power_db",
+   "disposition": "excluded_with_evidence",
+   "group": "wind_fragility_power_db",
+   "inference": "cluster_level",
+   "protocol": "P-REL",
+   "test_units": 204,
+   "total": 507
+  },
+  {
+   "category": "C4",
+   "cluster": "aoe_gameplay",
+   "disposition": "descriptive_profile_only",
+   "group": "aoe_gameplay",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 790,
+   "total": 1973
+  },
+  {
+   "category": "C4",
+   "cluster": "cincinnati_emergency_communications_calls",
+   "disposition": "represented_by_cluster_sibling",
+   "group": "cincinnati_fire_dispatch",
+   "inference": "descriptive_only",
+   "protocol": "P-SEQ",
+   "test_units": 21369,
+   "total": 53421
+  },
+  {
+   "category": "C4",
+   "cluster": "dutch_municipalities",
+   "disposition": "descriptive_profile_only",
+   "group": "dutch_municipalities",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 463,
+   "total": 1156
+  },
+  {
+   "category": "C4",
+   "cluster": "fermi_blazar_flares",
+   "disposition": "descriptive_profile_only",
+   "group": "fermi_blazar_flares",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 145,
+   "total": 359
+  },
+  {
+   "category": "C4",
+   "cluster": "github_actions_workflows",
+   "disposition": "descriptive_profile_only",
+   "group": "github_actions_workflows",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 1021,
+   "total": 2552
+  },
+  {
+   "category": "C4",
+   "cluster": "hospital_sepsis_nl",
+   "disposition": "descriptive_profile_only",
+   "group": "hospital_sepsis_nl",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 421,
+   "total": 1049
+  },
+  {
+   "category": "C4",
+   "cluster": "ingv_seismic",
+   "disposition": "descriptive_profile_only",
+   "group": "ingv_seismic",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 439,
+   "total": 1096
+  },
+  {
+   "category": "C4",
+   "cluster": "microsoft_azure_compute",
+   "disposition": "descriptive_profile_only",
+   "group": "microsoft_azure_compute",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 2435,
+   "total": 6086
+  },
+  {
+   "category": "C4",
+   "cluster": "naoj_norp_solar_bursts",
+   "disposition": "descriptive_profile_only",
+   "group": "naoj_norp_solar_bursts",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 135,
+   "total": 336
+  },
+  {
+   "category": "C4",
+   "cluster": "noaa_nhc_hurdat2_best_track",
+   "disposition": "descriptive_profile_only",
+   "group": "noaa_nhc_hurdat2_best_track",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 784,
+   "total": 1957
+  },
+  {
+   "category": "C4",
+   "cluster": "wikimedia_simplewiki",
+   "disposition": "descriptive_profile_only",
+   "group": "wikimedia_simplewiki",
+   "inference": "cluster_level",
+   "protocol": "P-SEQ",
+   "test_units": 5536,
+   "total": 13838
+  },
+  {
+   "category": "C2b",
+   "cluster": "city_of_austin_campaign_finance",
+   "disposition": "descriptive_profile_only",
+   "group": "city_of_austin_campaign_finance",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1462,
+   "total": 3654
+  },
+  {
+   "category": "C2a",
+   "cluster": "colorado_dam_safety_registry",
+   "disposition": "descriptive_profile_only",
+   "group": "colorado_dam_safety_registry",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1096,
+   "total": 2737
+  },
+  {
+   "category": "C2b",
+   "cluster": "queensland_petroleum_production",
+   "disposition": "descriptive_profile_only",
+   "group": "queensland_petroleum_production",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 412,
+   "total": 1028
+  },
+  {
+   "category": "C2a",
+   "cluster": "seattle_sdci_building_permits",
+   "disposition": "descriptive_profile_only",
+   "group": "seattle_sdci_building_permits",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 2242,
+   "total": 5603
+  },
+  {
+   "category": "C2b",
+   "cluster": "tx_hotel_occupancy_tax_revenue",
+   "disposition": "descriptive_profile_only",
+   "group": "tx_hotel_occupancy_tax_revenue",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 959,
+   "total": 2395
+  },
+  {
+   "category": "C2a",
+   "cluster": "uci:101",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:101",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 384,
+   "total": 958
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:110",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:110",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 594,
+   "total": 1484
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:143",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:143",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 276,
+   "total": 690
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:146",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:146",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 2575,
+   "total": 6435
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:149",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:149",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 339,
+   "total": 846
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:15",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:15",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 281,
+   "total": 699
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:165",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:165",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 412,
+   "total": 1030
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:189",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:189",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 308,
+   "total": 768
+  },
+  {
+   "category": "C2a",
+   "cluster": "uci:19",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:19",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 692,
+   "total": 1728
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:193",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:193",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 851,
+   "total": 2126
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:198",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:198",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 777,
+   "total": 1941
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:212",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:212",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 124,
+   "total": 310
+  },
+  {
+   "category": "C2a",
+   "cluster": "uci:22",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:22",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1279,
+   "total": 3196
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:247",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:247",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 215,
+   "total": 536
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:257",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:257",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 162,
+   "total": 403
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:267",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:267",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 549,
+   "total": 1372
+  },
+  {
+   "category": "C2a",
+   "cluster": "uci:27",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:27",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 276,
+   "total": 690
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:291",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:291",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 602,
+   "total": 1503
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:292",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:292",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 176,
+   "total": 440
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:296",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:296",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 432,
+   "total": 1080
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:312",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:312",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 300,
+   "total": 750
+  },
+  {
+   "category": "C2a",
+   "cluster": "uci:32",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:32",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 217,
+   "total": 541
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:329",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:329",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 461,
+   "total": 1151
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:368",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:368",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 200,
+   "total": 500
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:379",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:379",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 542,
+   "total": 1353
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:396",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:396",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 325,
+   "total": 811
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:52",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:52",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 141,
+   "total": 351
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:536",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:536",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1905,
+   "total": 4759
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:545",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:545",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1524,
+   "total": 3810
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:597",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:597",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 480,
+   "total": 1197
+  },
+  {
+   "category": "C2a",
+   "cluster": "uci:69",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:69",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1276,
+   "total": 3190
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:75",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:75",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 2640,
+   "total": 6598
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:78",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:78",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 2190,
+   "total": 5473
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:850",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:850",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 360,
+   "total": 900
+  },
+  {
+   "category": "C1",
+   "cluster": "uci:94",
+   "disposition": "descriptive_profile_only",
+   "group": "uci:94",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1841,
+   "total": 4601
+  },
+  {
+   "category": "C2b",
+   "cluster": "uk_ledger_mhra",
+   "disposition": "descriptive_profile_only",
+   "group": "uk_ledger_mhra",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 532,
+   "total": 1330
+  },
+  {
+   "category": "C2b",
+   "cluster": "uk_ledger_nhsbsa",
+   "disposition": "descriptive_profile_only",
+   "group": "uk_ledger_nhsbsa",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1392,
+   "total": 3477
+  },
+  {
+   "category": "C2b",
+   "cluster": "wa_ecology_ghg_reports",
+   "disposition": "descriptive_profile_only",
+   "group": "wa_ecology_ghg_reports",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1009,
+   "total": 2521
+  },
+  {
+   "category": "C2b",
+   "cluster": "world_bank_projects",
+   "disposition": "descriptive_profile_only",
+   "group": "world_bank_projects",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 2000,
+   "total": 5000
+  },
+  {
+   "category": "C2b",
+   "cluster": "zambia_procurement",
+   "disposition": "descriptive_profile_only",
+   "group": "zambia_procurement",
+   "inference": "cluster_level",
+   "protocol": "P-TAB",
+   "test_units": 1201,
+   "total": 2999
+  },
+  {
+   "category": "C3",
+   "cluster": "airquality_italy",
+   "disposition": "prior_evidence_exposed",
+   "group": "airquality_italy",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 4864,
+   "total": 121641
+  },
+  {
+   "category": "C3",
+   "cluster": "bts_umd_daily_mobility_statistics",
+   "disposition": "descriptive_profile_only",
+   "group": "bts_umd_daily_mobility_statistics",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 1152,
+   "total": 28845
+  },
+  {
+   "category": "C3",
+   "cluster": "candanedo_umons",
+   "disposition": "prior_evidence_exposed",
+   "group": "candanedo_umons",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 5755,
+   "total": 143920
+  },
+  {
+   "category": "C3",
+   "cluster": "cdc_covid_vaccination_reporting",
+   "disposition": "descriptive_profile_only",
+   "group": "cdc_covid_vaccination_reporting",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 1534,
+   "total": 38376
+  },
+  {
+   "category": "C3",
+   "cluster": "noaa_cpc_arctic_oscillation_index",
+   "disposition": "excluded_with_evidence",
+   "group": "noaa_cpc_arctic_oscillation_index",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 1122,
+   "total": 28083
+  },
+  {
+   "category": "C3",
+   "cluster": "noaa_gml_co2",
+   "disposition": "descriptive_profile_only",
+   "group": "noaa_gml_co2",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 656,
+   "total": 16440
+  },
+  {
+   "category": "C3",
+   "cluster": "nsidc_sea_ice_index",
+   "disposition": "excluded_with_evidence",
+   "group": "nsidc_sea_ice_index",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 2544,
+   "total": 63632
+  },
+  {
+   "category": "C3",
+   "cluster": "seoul_bike",
+   "disposition": "prior_evidence_exposed",
+   "group": "seoul_bike",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 3152,
+   "total": 78840
+  },
+  {
+   "category": "C3",
+   "cluster": "steel_korea",
+   "disposition": "prior_evidence_exposed",
+   "group": "steel_korea",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 9810,
+   "total": 245280
+  },
+  {
+   "category": "C3",
+   "cluster": "tetouan_power",
+   "disposition": "prior_evidence_exposed",
+   "group": "tetouan_power",
+   "inference": "cluster_level",
+   "protocol": "P-TS",
+   "test_units": 16771,
+   "total": 419328
+  }
+ ]
+}

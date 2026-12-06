@@ -282,7 +282,7 @@ def test_config_digest_is_sha256_of_sorted_json_and_covers_every_field():
     legacy = {
         k: v
         for k, v in asdict(config).items()
-        if k not in ("operator", "severity", "preprocessing")
+        if k not in ("operator", "severity", "preprocessing", "profile")
     }
     expected = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()
     assert config.digest() == expected  # defaults are omitted so earlier digests stay valid
@@ -513,8 +513,11 @@ def test_evaluate_forwards_every_parameter(monkeypatch):
         "P-TAB", "RAW", 7, 3, 0.3,
     )  # fmt: skip
     assert seen["use_rule_baseline"] is False and seen["path"] == "p.q"
+    assert seen["profile"] == "registered"
     ex._evaluate(cfg("P-TAB"), "RAW", "p.q")
     assert seen["make"] is None and seen["use_rule_baseline"] is True
+    ex._evaluate(cfg("P-TAB", profile="small_source"), "RAW", "p.q")
+    assert seen["profile"] == "small_source"
 
 
 def test_build_parser_defaults_choices_and_required():

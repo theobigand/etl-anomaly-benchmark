@@ -15,6 +15,7 @@ from typing import Any
 
 import pilot_analysis as pa
 import pilot_runner as pr
+import protocol_engine as pe
 import unit_executor as ex
 
 
@@ -54,12 +55,13 @@ def config_for(row: dict[str, Any], spec: dict[str, Any]) -> ex.ExecutionConfig:
         study=spec["study"],
         seed=row["seed"],
         faults=0,
-        budget=ex.REAL_BUDGET,
+        budget=pe.get_profile(spec.get("profile", "registered")).budget,
         groups=(row["group"],),
         category=row["category"],
         operator=row["operator"],
         severity=row["severity"],
         preprocessing=row["preprocessing"],
+        profile=spec.get("profile", "registered"),
     )
 
 
