@@ -62,3 +62,17 @@ nine-detector set 6.7 s against 1.2 s for a pair (median peak memory 334 MB agai
 
 The second registered Holm family (all arms of the pooled E1+E3 analysis, unit the provenance cluster, 10 arms) was computed on 2026-12-06 by `xa.holm_families` from the permutation p-values already in the report; the five-arm family above reproduces the earlier hand computation. Pooled adjusted p: registered x10 and scale x30 below 0.001 (the Monte Carlo permutation gave p = 0, entered at its resolution 1/20,000, so these are bounds), shift 2 SD 0.022, P-TS spike 16 SD 0.026, level shift 12 SD 0.29, all others 0.78 to 0.85. Deviation from the registration ("Pooled: E1 and E3 P-TAB clusters", descriptive): the 10-arm family also contains the five P-TS arms. The registered P-TAB-only family of five arms gives adjusted p 0.00025 (registered x10), 0.00025 (scale x30), 0.0081 (shift 2 SD), 0.31 (scale x3) and 0.46 (shift 8 SD), from the same permutation p-values; the P-TS spike 16 SD result (0.026 in the 10-arm family) is therefore an additional exploratory inference that the plan did not register. The pooled family combines two studies per arm (not across arms), the P-TS arms rest on 13 clusters of which one is from E3, and the pooled analysis was registered as descriptive; the adjusted values are exploratory. The operational analysis of the E3 runs is in `verification/evidence/operational-performance-e3-2026-12-05/`. Not done: the P-TS single-cluster comparison with E1b beyond the descriptive row.
 The recurrence layer (E3 minus E1) has bootstrap intervals only and no p-value, so no Holm adjustment applies to it; the registered plan's Holm over the five arms was applied to the E3 permutation p-values above.
+
+## Which arms differ from zero after correction (reconciliation, 2026-12-06)
+
+Three Holm families exist; they answer different questions and none is confirmation.
+
+| Family | Registered | Data | Arms distinguishable from zero after Holm (0.05) |
+|---|---|---|---|
+| New study | Yes (primary for E3) | E3 clusters only, P-TAB, five arms | registered x10 (0.0015) and scale x30 (0.0012); shift 2 SD (0.11) does not |
+| Pooled P-TAB | Yes, descriptive | E1 plus E3 P-TAB clusters, 35 or 36 clusters, five arms | registered x10 and scale x30 (0.00025 each, bounded by the permutation resolution) and shift 2 SD (0.0081); scale x3 (0.31) and shift 8 SD (0.46) do not |
+| Ten-arm extension | No | Pooled P-TAB arms plus five P-TS arms (P-TS from 13 clusters, one from E3) | adds P-TS spike 16 SD (0.026) and moves shift 2 SD to 0.022 |
+
+Earlier statements that "only two arms survive" refer to the E3-only family and remain correct for it; the pooled family adds shift 2 SD because
+36 clusters give more power than 14 and its sign (negative, ML ahead of the rule) is opposite to the registered x10 and x30 arms. The
+ten-arm family is an unregistered exploratory extension and must not be described as the registered analysis.
