@@ -142,7 +142,10 @@ def test_main_writes_per_arm_reports_recurrence_and_pooled_inference(tmp_path):
     )  # fmt: skip
     report = json.loads(out.read_text())
     assert code == 0
-    assert set(report) == {"arms", "new_study_curators", "seed"}
+    assert set(report) == {"arms", "holm", "new_study_curators", "seed"}
+    assert report["holm"]["unit"] == "provenance cluster"
+    assert sorted(report["holm"]["pooled"]["arms"]) == ["P-TAB|scale|3.0|pooled"]
+    assert sorted(report["holm"]["new_study"]["arms"]) == ["P-TAB|scale|3.0|pooled"]
     arm = report["arms"]["P-TAB|scale|3.0|pooled"]
     assert set(arm) == {"new", "old", "recurrence", "pooled"}
     assert arm["new"]["analysis"]["n"] == 4
@@ -268,3 +271,64 @@ def test_pooling_needs_three_clusters_and_forwards_the_seed():
     assert xa.pooled({"a": 0.1}, {"b": 0.2}, curators, 1) is None
     out = xa.pooled({"a": 0.1, "b": 0.2}, {"c": 0.3}, curators, 7)
     assert out["n"] == 3 and out["seed"] == 7
+
+
+def _arm_report(p_new, p_pooled, n_pooled=36):
+    return {
+        "new": {"analysis": None if p_new is None else {"permutation_p": p_new}},
+        "pooled": None if p_pooled is None else {"permutation_p": p_pooled, "n": n_pooled},
+    }
+
+
+def test_holm_families_follow_the_registration_one_for_the_new_study_and_one_pooled():
+    arms = {
+        "P-TAB|a": _arm_report(0.001, 0.01),
+        "P-TAB|b": _arm_report(0.04, 0.02),
+        "P-TAB|c": _arm_report(0.30, 0.50),
+        "P-TS|d": _arm_report(None, 0.04),
+    }
+    families = xa.holm_families(arms)
+    new = families["new_study"]
+    assert sorted(new["arms"]) == ["P-TAB|a", "P-TAB|b", "P-TAB|c"]
+    assert new["arms"]["P-TAB|a"]["adjusted_p"] == pytest.approx(0.003)
+    assert new["arms"]["P-TAB|b"]["adjusted_p"] == pytest.approx(0.08)
+    assert new["arms"]["P-TAB|c"]["adjusted_p"] == pytest.approx(0.30)
+    pooled = families["pooled"]
+    assert sorted(pooled["arms"]) == ["P-TAB|a", "P-TAB|b", "P-TAB|c", "P-TS|d"]
+    assert pooled["arms"]["P-TAB|a"]["adjusted_p"] == pytest.approx(0.04)
+    assert pooled["arms"]["P-TS|d"]["adjusted_p"] == pytest.approx(0.08)
+    assert pooled["arms"]["P-TAB|c"]["adjusted_p"] == pytest.approx(0.50)
+    assert new["size"] == 3 and pooled["size"] == 4
+
+
+def test_a_monte_carlo_permutation_p_of_zero_enters_holm_at_its_floor():
+    families = xa.holm_families({"P-TAB|a": _arm_report(0.5, 0.0, n_pooled=36)})
+    cell = families["pooled"]["arms"]["P-TAB|a"]
+    assert cell["p"] == 0.0 and cell["p_used"] == pytest.approx(1 / pa.PERMUTATIONS)
+    assert cell["bound"] == "p below the Monte Carlo resolution"
+    exact = xa.holm_families({"P-TAB|a": _arm_report(0.0, 0.2, n_pooled=10)})
+    assert exact["pooled"]["arms"]["P-TAB|a"]["p_used"] == 0.2
+
+
+def test_the_exact_permutation_of_a_small_study_is_not_floored():
+    families = xa.holm_families({"P-TAB|a": _arm_report(0.0002, 0.5)})
+    cell = families["new_study"]["arms"]["P-TAB|a"]
+    assert cell["p_used"] == 0.0002 and "bound" not in cell
+
+
+def test_holm_families_of_no_arms_are_empty():
+    assert xa.holm_families({}) == {
+        "new_study": {"size": 0, "arms": {}},
+        "pooled": {"size": 0, "arms": {}},
+        "unit": "provenance cluster",
+    }
+
+
+def test_the_exact_permutation_limit_matches_the_one_used_by_the_analysis():
+    values = {f"c{i}": 1.0 + i for i in range(16)}
+    curators = {c: c for c in values}
+    sixteen = pa.analyse(values, curators, 1)["permutation_p"]
+    fifteen = pa.analyse(dict(list(values.items())[:15]), curators, 1)["permutation_p"]
+    assert fifteen * 2**15 == pytest.approx(round(fifteen * 2**15))  # a multiple of 1 / 2^15
+    assert xa.EXACT_PERMUTATION_MAX == 15
+    assert sixteen * pa.PERMUTATIONS == pytest.approx(round(sixteen * pa.PERMUTATIONS))

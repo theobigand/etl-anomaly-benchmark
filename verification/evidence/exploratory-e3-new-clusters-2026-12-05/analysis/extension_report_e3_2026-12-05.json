@@ -1577,6 +1577,96 @@
    "recurrence": null
   }
  },
+ "holm": {
+  "new_study": {
+   "arms": {
+    "P-TAB|registered|0.0|pooled": {
+     "adjusted_p": 0.00146484375,
+     "p": 0.0003662109375,
+     "p_used": 0.0003662109375
+    },
+    "P-TAB|scale|3.0|pooled": {
+     "adjusted_p": 0.254638671875,
+     "p": 0.190673828125,
+     "p_used": 0.190673828125
+    },
+    "P-TAB|scale|30.0|pooled": {
+     "adjusted_p": 0.001220703125,
+     "p": 0.000244140625,
+     "p_used": 0.000244140625
+    },
+    "P-TAB|shift|2.0|pooled": {
+     "adjusted_p": 0.113525390625,
+     "p": 0.037841796875,
+     "p_used": 0.037841796875
+    },
+    "P-TAB|shift|8.0|pooled": {
+     "adjusted_p": 0.254638671875,
+     "p": 0.1273193359375,
+     "p_used": 0.1273193359375
+    }
+   },
+   "size": 5
+  },
+  "pooled": {
+   "arms": {
+    "P-TAB|registered|0.0|pooled": {
+     "adjusted_p": 0.0005,
+     "bound": "p below the Monte Carlo resolution",
+     "p": 0.0,
+     "p_used": 5e-05
+    },
+    "P-TAB|scale|3.0|pooled": {
+     "adjusted_p": 0.7789999999999999,
+     "p": 0.1558,
+     "p_used": 0.1558
+    },
+    "P-TAB|scale|30.0|pooled": {
+     "adjusted_p": 0.0005,
+     "bound": "p below the Monte Carlo resolution",
+     "p": 0.0,
+     "p_used": 5e-05
+    },
+    "P-TAB|shift|2.0|pooled": {
+     "adjusted_p": 0.0216,
+     "p": 0.0027,
+     "p_used": 0.0027
+    },
+    "P-TAB|shift|8.0|pooled": {
+     "adjusted_p": 0.849609375,
+     "p": 0.4638,
+     "p_used": 0.4638
+    },
+    "P-TS|level_shift|12.0|series_scaled": {
+     "adjusted_p": 0.287109375,
+     "p": 0.0478515625,
+     "p_used": 0.0478515625
+    },
+    "P-TS|level_shift|2.0|series_scaled": {
+     "adjusted_p": 0.849609375,
+     "p": 0.21240234375,
+     "p_used": 0.21240234375
+    },
+    "P-TS|registered|0.0|series_scaled": {
+     "adjusted_p": 0.849609375,
+     "p": 0.304443359375,
+     "p_used": 0.304443359375
+    },
+    "P-TS|spike|16.0|series_scaled": {
+     "adjusted_p": 0.025634765625,
+     "p": 0.003662109375,
+     "p_used": 0.003662109375
+    },
+    "P-TS|spike|4.0|series_scaled": {
+     "adjusted_p": 0.849609375,
+     "p": 0.28076171875,
+     "p_used": 0.28076171875
+    }
+   },
+   "size": 10
+  },
+  "unit": "provenance cluster"
+ },
  "new_study_curators": [
   "uci"
  ],
