@@ -1,0 +1,24 @@
+2026-12-06T09:48:06Z
+ Volume etl-platform_mlflow-data Creating 
+ Volume etl-platform_etl-logs Creating 
+ Network etl-platform_default Creating 
+ Volume etl-platform_airflow-data Creating 
+ Volume etl-platform_airflow-data Created 
+ Volume etl-platform_etl-logs Created 
+ Volume etl-platform_mlflow-data Created 
+ Network etl-platform_default Created 
+ Container etl-platform-mlflow-1 Creating 
+ Container etl-platform-airflow-1 Creating 
+ Container etl-platform-mlflow-1 Created 
+ Container etl-platform-airflow-1 Created 
+ Container etl-platform-mlflow-1 Starting 
+ Container etl-platform-airflow-1 Starting 
+ Container etl-platform-mlflow-1 Started 
+ Container etl-platform-airflow-1 Started 
+ Container etl-platform-airflow-1 Waiting 
+ Container etl-platform-mlflow-1 Waiting 
+ Container etl-platform-mlflow-1 Healthy 
+ Container etl-platform-airflow-1 Healthy 
+dag run manual__2026-12-06T09:48:17.954577+00:00
+PASS: states, correlation and failure events seen through the orchestrator
+exit=0

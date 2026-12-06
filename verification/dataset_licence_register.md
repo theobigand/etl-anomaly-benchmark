@@ -68,23 +68,21 @@ e-mail address that was not provided. The "Not accepted yet" table above still h
 | FRED-MD (Monash record 4654833; series from FRED) | restricted | FRED Services Terms of Use: non-commercial, educational and personal use with attribution, and a prohibition on using FRED content in connection with the development or training of any software program or system or machine learning | not used: learned detectors are trained on the data; the compiler's CC BY label does not lift the upstream clause |
 | CC-IN2P3 2024 Workload Dataset (Zenodo 18668107) | open (CC BY 4.0) | Zenodo metadata `cc-by-4.0`, open access; the depositors are the dataset's authors and the producing centre's staff (first party) | acquired for two months; user and account identifiers are already pseudonymised by the producer |
 
-## Update 2026-12-05 (Monash upstream terms, openFDA drug label)
+## Update 2026-12-06 (Monash upstream terms read; openFDA drug label)
 
-Read on 2026-12-05: the Zenodo record page of each of 17 Monash records that were still ungrouped with an unverified
-upstream status (ids 4656009, 4656014, 4656022, 4656027, 4656042, 4656049, 4656058, 4656096, 4656110, 4656132,
-4656144, 4656719, 4659727, 5121965, 5122114, 5122535, 5184708).
+Supersedes the 2026-12-05 update above. The provider pages of the 20 ungrouped Monash records were opened on 2026-12-06
+(`docs/thesis-remediation/evidence/monash-upstream-terms-2026-12-06/`). Cleared: JHU CSSE COVID-19 deaths (CC BY 4.0),
+the Kaggle rideshare set (CC0 as declared by the uploader, provider API terms unread), SILSO sunspot (CC BY-NC,
+non-commercial). Research use only: tourism. Restricted and not used: OikoLab (internal business purposes), FRED-MD.
+Fourteen records stay unresolved because their provider terms were unreadable or absent (AEMO, NREL, NN5, KDD Cup,
+bitinfocharts, CIF 2016, NYC TLC, Caltrans PeMS, Saugeen, expsmooth, NCHS and tsibbledata data). No record is promoted to
+ready or added to the corpus counts.
 
-| Finding | Detail |
-|---|---|
-| Compiler licence | CC BY 4.0 on every record (Zenodo metadata, compiler's own work). |
-| Upstream terms | Not stated on any record. Each record names an original source (JHU CSSE repository, R packages `expsmooth`, `mosaicData`, `deseasonalize`, `tsibbledata`, AEMO, NN5 and KDD Cup 2018 competitions, Caltrans PeMS and the Lai et al. benchmark, NREL, bitinfocharts, Kaggle and fivethirtyeight repositories, OikoLab) but no terms or licence URL. The upstream homepages were not opened, so their terms are unread, not cleared. |
-| Reading of the record title | Record 4656027 is the 4-second solar power series from AEMO, and 4656144 the 10-minute NREL-derived solar series. |
-
-Decision: the upstream status of these records stays `not_verified`. A compiler's CC BY label does not carry the terms of
-the original provider (see FRED-MD above, which carries a prohibition on machine-learning use), so none of the records
-is promoted to ready or grouped into the corpus. No further reading is planned unless the corpus is reopened; the 17
-records do not change any count in the registry (235 groups, 231 clusters).
-
-`openfda_drug_label` (licence open, structurally valid) is also left ungrouped by decision: it would form a 236th group
-in the openFDA cluster that `openfda_faers` already represents, adds no independent cluster, and would change counts that
-every published artifact pins. The decision is revisited only if the corpus is reopened.
+`openfda_drug_label` (CC0, 31 MB, nested label documents, structurally valid, acquired 2026-11-21): the earlier reason for
+leaving it out, that it would change pinned counts, was not a scientific criterion and is withdrawn. The registry defines a
+cluster by generating system, and the drug label (manufacturer-authored structured product labeling) is a different
+generating system from the FAERS report stream that `openfda_faers` represents, so it is an independent candidate cluster
+and a P-NEST candidate (nested documents; text-heavy). It is not in the corpus because it has no governed view, no
+technical-audit entry, no exposure-audit entry and no utilization-ledger entry; adding it unaudited would give it an
+unknown exposure class, which the fail-closed rule now treats as non-confirmatory. Building the view and the audit entry is
+engineering work that belongs to the corpus extension, not to this review.

@@ -6,6 +6,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 158.5,
@@ -40,6 +41,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 145.32999999999998,
@@ -74,6 +76,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 92.86000000000001,
@@ -108,6 +111,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 108.85500000000002,
@@ -142,6 +146,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 94.89999999999998,
@@ -176,6 +181,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 116.05500000000006,
@@ -210,6 +216,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 116.66999999999996,
@@ -244,6 +251,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 120.57000000000002,
@@ -278,6 +286,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 98.64999999999998,
@@ -314,6 +323,7 @@
    "n_attempts": 525,
    "n_completed": 525,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 140.77999999999997,
@@ -348,6 +358,7 @@
    "n_attempts": 150,
    "n_completed": 150,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 97.20750000000001,
@@ -384,6 +395,7 @@
    "n_attempts": 126,
    "n_completed": 126,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 110.91499999999999,
@@ -418,6 +430,7 @@
    "n_attempts": 252,
    "n_completed": 252,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 117.33500000000001,
@@ -452,6 +465,7 @@
    "n_attempts": 252,
    "n_completed": 252,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 117.5875,
@@ -486,6 +500,7 @@
    "n_attempts": 18,
    "n_completed": 18,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 69.40499999999997,
@@ -520,6 +535,7 @@
    "n_attempts": 9,
    "n_completed": 9,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 30.71999999999997,
@@ -554,6 +570,7 @@
    "n_attempts": 18,
    "n_completed": 18,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 44.93000000000001,
@@ -590,6 +607,7 @@
    "n_attempts": 630,
    "n_completed": 630,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 116.84,
@@ -624,6 +642,7 @@
    "n_attempts": 45,
    "n_completed": 45,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 48.14000000000004,
@@ -660,6 +679,7 @@
    "n_attempts": 70,
    "n_completed": 70,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 152.65,
@@ -694,6 +714,7 @@
    "n_attempts": 70,
    "n_completed": 70,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 136.1675,
@@ -728,6 +749,7 @@
    "n_attempts": 70,
    "n_completed": 70,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 80.77750000000003,
@@ -762,6 +784,7 @@
    "n_attempts": 70,
    "n_completed": 70,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 109.99000000000001,
@@ -796,6 +819,7 @@
    "n_attempts": 70,
    "n_completed": 70,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 85.4025,
@@ -830,6 +854,7 @@
    "n_attempts": 70,
    "n_completed": 70,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 109.1325,
@@ -864,6 +889,7 @@
    "n_attempts": 70,
    "n_completed": 70,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 100.9425,
@@ -898,6 +924,7 @@
    "n_attempts": 70,
    "n_completed": 70,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 117.54249999999999,
@@ -932,6 +959,7 @@
    "n_attempts": 70,
    "n_completed": 70,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 92.48500000000001,
@@ -966,6 +994,7 @@
    "n_attempts": 5,
    "n_completed": 5,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 23.5,
@@ -1000,6 +1029,7 @@
    "n_attempts": 5,
    "n_completed": 5,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 12.460000000000036,
@@ -1034,6 +1064,7 @@
    "n_attempts": 5,
    "n_completed": 5,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 17.680000000000007,
@@ -1068,6 +1099,7 @@
    "n_attempts": 5,
    "n_completed": 5,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 13.180000000000007,
@@ -1102,6 +1134,7 @@
    "n_attempts": 5,
    "n_completed": 5,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 7.949999999999989,
@@ -1136,6 +1169,7 @@
    "n_attempts": 5,
    "n_completed": 5,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 26.899999999999977,
@@ -1170,6 +1204,7 @@
    "n_attempts": 5,
    "n_completed": 5,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 34.06999999999999,
@@ -1204,6 +1239,7 @@
    "n_attempts": 5,
    "n_completed": 5,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 14.819999999999993,
@@ -1238,6 +1274,7 @@
    "n_attempts": 5,
    "n_completed": 5,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 27.399999999999977,
@@ -1274,6 +1311,7 @@
    "n_attempts": 126,
    "n_completed": 126,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 110.91499999999999,
@@ -1308,6 +1346,7 @@
    "n_attempts": 126,
    "n_completed": 126,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 120.04499999999999,
@@ -1342,6 +1381,7 @@
    "n_attempts": 126,
    "n_completed": 126,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 111.41999999999996,
@@ -1376,6 +1416,7 @@
    "n_attempts": 126,
    "n_completed": 126,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 118.63249999999996,
@@ -1410,6 +1451,7 @@
    "n_attempts": 126,
    "n_completed": 126,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 112.88499999999999,
@@ -1444,6 +1486,7 @@
    "n_attempts": 9,
    "n_completed": 9,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 52.81,
@@ -1478,6 +1521,7 @@
    "n_attempts": 9,
    "n_completed": 9,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 68.10000000000002,
@@ -1512,6 +1556,7 @@
    "n_attempts": 9,
    "n_completed": 9,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 30.71999999999997,
@@ -1546,6 +1591,7 @@
    "n_attempts": 9,
    "n_completed": 9,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 44.610000000000014,
@@ -1580,6 +1626,7 @@
    "n_attempts": 9,
    "n_completed": 9,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 43.31,
@@ -1616,6 +1663,7 @@
    "n_attempts": 630,
    "n_completed": 630,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 116.84,
@@ -1650,6 +1698,7 @@
    "n_attempts": 45,
    "n_completed": 45,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 48.14000000000004,
@@ -1686,6 +1735,7 @@
    "n_attempts": 675,
    "n_completed": 675,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 133.17499999999998,
@@ -1722,6 +1772,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 158.5,
@@ -1756,6 +1807,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 145.32999999999998,
@@ -1790,6 +1842,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 92.86000000000001,
@@ -1824,6 +1877,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 108.85500000000002,
@@ -1858,6 +1912,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 94.89999999999998,
@@ -1892,6 +1947,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 116.05500000000006,
@@ -1926,6 +1982,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 116.66999999999996,
@@ -1960,6 +2017,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 120.57000000000002,
@@ -1994,6 +2052,7 @@
    "n_attempts": 75,
    "n_completed": 75,
    "n_failed": 0,
+   "n_missing_artifact": 0,
    "n_timeout": 0,
    "peak_rss_mb": {
     "iqr": 98.64999999999998,
@@ -2029,7 +2088,8 @@
  "limitations": [
   "Measurements come from a single laptop under serial execution; they do not support production-scale performance claims.",
   "Timeouts are right-censored at the registered limit; statistics that include them are lower bounds.",
-  "Failed runs carry no measurement and are counted separately, never as zero cost.",
+  "Failed runs carry no measurement and are counted separately, never as zero cost; a completed attempt whose artifact is missing is reported as missing evidence, not as a detector failure.",
+  "scaling_by_detector and the cost summaries named seconds are over completed runs only; the lower-bound sections include timeouts at the registered limit, sized from completed siblings of the same configuration where that size is unambiguous.",
   "Cost is the detector run as executed (injection, fitting and scoring together); shared preparation is not separately instrumented."
  ],
  "pareto_front_by_protocol": {
@@ -2090,6 +2150,75 @@
    "p": 2.6619224895459605e-09,
    "spearman": 0.621584198682969
   }
+ },
+ "scaling_by_detector_lower_bound": {
+  "copod": {
+   "n": 75,
+   "n_censored": 0,
+   "p": 2.1725809058163338e-08,
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
+   "spearman": 0.5923162020843875
+  },
+  "ecod": {
+   "n": 75,
+   "n_censored": 0,
+   "p": 1.2011241823191014e-08,
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
+   "spearman": 0.6008823264277852
+  },
+  "hbos": {
+   "n": 75,
+   "n_censored": 0,
+   "p": 0.0005216852085741407,
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
+   "spearman": 0.3910941960114115
+  },
+  "iforest": {
+   "n": 75,
+   "n_censored": 0,
+   "p": 5.481465286207565e-09,
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
+   "spearman": 0.6118462429232709
+  },
+  "iqr": {
+   "n": 75,
+   "n_censored": 0,
+   "p": 4.4859512096538306e-08,
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
+   "spearman": 0.5814861547844055
+  },
+  "knn": {
+   "n": 75,
+   "n_censored": 0,
+   "p": 3.6191364123108436e-14,
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
+   "spearman": 0.7392904510251825
+  },
+  "lof": {
+   "n": 75,
+   "n_censored": 0,
+   "p": 1.957663351288563e-18,
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
+   "spearman": 0.8079307040465141
+  },
+  "pca": {
+   "n": 75,
+   "n_censored": 0,
+   "p": 4.024080212478147e-10,
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
+   "spearman": 0.6455651022165187
+  },
+  "zscore": {
+   "n": 75,
+   "n_censored": 0,
+   "p": 2.6619224895459605e-09,
+   "population": "completed runs plus timeouts at the limit, sized from siblings; the correlation is computed on censored values and is not a bound",
+   "spearman": 0.621584198682969
+  }
+ },
+ "size_coverage": {
+  "sized": 675,
+  "unsized": 0
  },
  "timeout_seconds": 900.0
 }

@@ -34,13 +34,13 @@ are injection preconditions (no or too few candidates). The full taxonomy is in 
   0.34 s, P-TAB 1.3 s, P-TS 1.6 s, P-SEQ 2.0 s, P-NEST 14.2 s.
 - P-NEST dominates cost: peak resident memory up to 6.8 GB (median 1.7 GB) and a 690 s maximum; all 8 timeouts
   (`knn`, `lof` on the 15-minute limit) are P-NEST. P-TAB, P-TS, P-SEQ and P-REL stay below 1.3 GB.
-- Runtime grows with the number of scored units (Spearman 0.92 for `zscore`, 0.82 for `knn`); detector medians
+- Runtime grows with the number of scored units (Spearman 0.92 for `zscore`; for `knn` 0.82 over completed runs and 0.74 when its 4 timeouts enter at the limit (a censored correlation, which can move either way; medians and means are the lower bounds)); detector medians
   among the vector detectors differ by about a factor of two (1.0 to 2.1 s), whereas protocol medians span
   more than a factor of forty; this is a descriptive contrast, not a tested variance decomposition.
 - Pareto-efficient detectors by protocol (median recall against median runtime, pooled over groups):
-  P-TAB iqr, zscore, pca, knn; P-TS zscore, knn; P-SEQ, P-REL rule_baseline; P-NEST knn. The pooled medians mix
+  P-TAB iqr, zscore, pca, knn; P-TS zscore, knn; P-SEQ, P-REL rule_baseline; P-NEST rule_baseline. The pooled medians mix
   different groups per detector and are descriptive, not a ranking. `hbos` is never Pareto-efficient;
-  `knn` buys its recall at the largest cost except in P-NEST, where it is also the cheapest accurate option.
+  `knn` buys its recall at the largest cost. In P-NEST, `knn` and `lof` have the same median recall as `rule_baseline` (0.85) but 4 of 8 runs time out, so their runtime median is a lower bound of about 470 s against 13.4 s; an earlier version of this report ranked `knn` cheapest there because it used completed runs only (median 9.7 s). Timed-out runs enter every cost summary and the front at the limit; `scaling_by_detector` stays over completed runs and `scaling_by_detector_lower_bound` includes the timeouts, sized from completed runs of the same configuration (448 of 2,231 attempts cannot be sized: failed runs and some timeouts).
 
 ## Limits
 
@@ -58,3 +58,7 @@ Peak memory is the per-run process maximum. Artifact integrity does not establis
 - Replay provenance (SHA-256 of each `attempts.jsonl`): E1 `262a723b78ed3101be36d6eb2b2232398642d80e286217477e6882ddaccdde96`
   (1,098 results), E1b `6dda873de2f59b46019e155c06afe42b05bd23835934afd506c0fc685bfc4a34` (405),
   E2 `1e61f228c88fcd29d73f62daabb4ecce95f1fabfc06e706731de4ecd88331bde` (272).
+
+## Correction 2026-12-06
+
+The cost front now uses the lower-bound runtime (timeouts at 900 s), the report separates `missing_artifact` outcomes from detector failures, and a cell with only failed runs yields counts without a distribution. The committed counts of completed runs are unchanged.

@@ -200,6 +200,7 @@ def test_a_loaded_row_carries_every_field_of_its_run(study):
         "recall_at_k": 0.2,
         "seconds": 1.0,
         "peak_rss_mb": 100.0,
+        "units_estimated": None,
         "size_bucket": "<10000",
     }
 
@@ -336,7 +337,7 @@ def test_report_structure_counts_and_front_on_the_fixture(study):
     rows = op.load_study(study, "s")
     out = op.report(rows, timeout=900.0, environment="env")
     assert out["environment"] == "env" and out["timeout_seconds"] == 900.0
-    assert out["attempts"] == 5 and len(out["limitations"]) == 4
+    assert out["attempts"] == 5 and len(out["limitations"]) == 5
     assert [k for k in out["limitations"] if "lower bounds" in k]
     assert out["by_study"]["s"]["n_attempts"] == 5
     assert sorted(out["by_study_detector"]) == ["s|knn", "s|zscore"]
@@ -345,7 +346,7 @@ def test_report_structure_counts_and_front_on_the_fixture(study):
     assert out["by_protocol"]["P-TAB"]["n_attempts"] == 5
     assert list(out["by_operator"]) == ["P-TAB|shift"]
     assert list(out["by_severity"]) == ["P-TAB|shift|2.0"]
-    assert list(out["by_size"]) == ["<10000"] and out["by_size"]["<10000"]["n_attempts"] == 3
+    assert list(out["by_size"]) == ["<10000"] and out["by_size"]["<10000"]["n_attempts"] == 5
     assert out["failure_reasons"] == {"s": {"timeout": 1, "exit 1": 1}}
     assert out["scaling_by_detector"]["zscore"]["n"] == 2
     assert out["scaling_by_detector"]["knn"]["n"] == 1
@@ -463,3 +464,171 @@ def test_command_line_help_documents_the_study_argument_and_purpose(capsys):
     text = capsys.readouterr().out
     assert "--study NAME=DIR" in text
     assert "Operational performance of campaign runs" in text
+
+
+def test_a_cell_made_only_of_failed_runs_reports_counts_and_no_measurement(study):
+    rows = [r for r in op.load_study(study, "s") if r["digest"] == "f1"]
+    (cell,) = op.summarise(rows, ("detector",), timeout=900.0).values()
+    assert (cell["n_attempts"], cell["n_completed"], cell["n_timeout"]) == (1, 0, 0)
+    assert cell["n_failed"] == 1 and cell["n_missing_artifact"] == 0
+    assert cell["seconds"] is None and cell["seconds_lower_bound"] is None
+    assert cell["median_recall"] is None and cell["success_fraction"] == 0.0
+
+
+def test_a_missing_artifact_is_its_own_outcome_and_keeps_the_ledger_balanced(tmp_path):
+    root = tmp_path / "s"
+    root.mkdir()
+    lines = [
+        _attempt("m1", "completed", detector="zscore", protocol="P-TAB"),
+        _attempt("f1", "failed", detector="zscore", protocol="P-TAB", returncode=1),
+    ]
+    (root / "attempts.jsonl").write_text("\n".join(json.dumps(x) for x in lines) + "\n")
+    rows = op.load_study(root, "s")
+    assert {r["digest"]: r["reason"] for r in rows}["m1"] == "missing_artifact"
+    out = op.report(rows, timeout=900.0, environment="env")
+    cell = out["by_study"]["s"]
+    assert cell["n_missing_artifact"] == 1 and cell["n_failed"] == 1
+    assert (
+        cell["n_completed"] + cell["n_timeout"] + cell["n_failed"] + cell["n_missing_artifact"]
+        == cell["n_attempts"]
+    )
+    assert out["failure_reasons"]["s"]["missing_artifact"] == 1
+    assert sum(out["failure_reasons"]["s"].values()) == 2
+
+
+def test_an_unfinished_run_is_sized_from_completed_siblings_of_its_own_configuration(study):
+    rows = {r["digest"]: r for r in op.load_study(study, "s")}
+    assert rows["t1"]["units_scored"] is None and rows["t1"]["units_estimated"] == 1000
+    assert rows["t1"]["size_bucket"] == "<10000" and rows["f1"]["size_bucket"] == "<10000"
+    assert rows["a1"]["units_estimated"] is None
+
+
+def test_siblings_with_conflicting_sizes_leave_the_run_unsized(study):
+    _write_run(
+        study,
+        "a9",
+        detector="iqr",
+        protocol="P-TAB",
+        seconds=1.0,
+        rss=1.0,
+        units=5000,
+        recall=0.1,
+    )
+    line = _attempt("a9", "completed", detector="iqr", protocol="P-TAB")
+    with (study / "attempts.jsonl").open("a") as handle:
+        handle.write(json.dumps(line) + "\n")
+    rows = {r["digest"]: r for r in op.load_study(study, "s")}
+    assert rows["t1"]["units_estimated"] is None and rows["t1"]["size_bucket"] is None
+
+
+def test_size_cells_count_timeouts_and_bound_them_instead_of_dropping_them(study):
+    out = op.report(op.load_study(study, "s"), timeout=900.0, environment="env")
+    cell = out["by_size"]["<10000"]
+    assert cell["n_timeout"] == 1 and cell["seconds_lower_bound"]["censored_n"] == 1
+    assert out["size_coverage"] == {"sized": 5, "unsized": 0}
+
+
+def test_scaling_lower_bound_includes_timeouts_at_the_limit_and_says_so():
+    done = [
+        {"status": "completed", "units_scored": u, "units_estimated": None, "seconds": s}
+        for u, s in ((1, 1.0), (2, 2.0), (3, 3.0))
+    ]
+    late = {"status": "timeout", "units_scored": None, "units_estimated": 4, "seconds": None}
+    result = op.scaling_lower_bound(done + [late], timeout=900.0)
+    assert result["n"] == 4 and result["n_censored"] == 1
+    assert result["spearman"] == pytest.approx(1.0)
+    assert "censored" in result["population"]
+    assert op.scaling_lower_bound(done, timeout=900.0)["n_censored"] == 0
+
+
+def test_the_pareto_front_cannot_rank_a_detector_cheap_that_times_out():
+    rows = []
+    for index in range(2):
+        rows.append(_row("fast", "completed", 1.0, 0.6, index))
+        rows.append(_row("slow", "completed", 0.5, 0.5, index))
+    rows += [_row("slow", "timeout", None, None, 9)] * 3
+    front = op.report(rows, timeout=900.0, environment="env")["pareto_front_by_protocol"]
+    assert front["P-TAB"] == ["fast"]
+
+
+def _row(detector, status, seconds, recall, index):
+    return {
+        "study": "s",
+        "digest": f"{detector}{index}",
+        "status": status,
+        "reason": None if status == "completed" else status,
+        "protocol": "P-TAB",
+        "detector": detector,
+        "family": "ml",
+        "group": "g",
+        "operator": "shift",
+        "severity": 1.0,
+        "units_scored": 100 if status == "completed" else None,
+        "units_estimated": None,
+        "recall_at_k": recall,
+        "seconds": seconds,
+        "peak_rss_mb": 1.0 if status == "completed" else None,
+        "size_bucket": "<1000",
+    }
+
+
+def _point(status, units, seconds=None, estimated=None):
+    return {
+        "status": status,
+        "units_scored": units,
+        "units_estimated": estimated,
+        "seconds": seconds,
+    }
+
+
+def test_scaling_lower_bound_reports_no_correlation_without_enough_points_or_sizes():
+    empty = op.scaling_lower_bound([], timeout=900.0)
+    assert (empty["n"], empty["n_censored"]) == (0, 0)
+    assert empty["spearman"] is None and empty["p"] is None
+    two = [_point("completed", 1, 1.0), _point("completed", 2, 2.0)]
+    assert op.scaling_lower_bound(two, timeout=900.0)["spearman"] is None
+    constant = [_point("completed", 5, s) for s in (1.0, 2.0, 3.0)]
+    assert op.scaling_lower_bound(constant, timeout=900.0)["spearman"] is None
+
+
+def test_scaling_lower_bound_correlates_from_three_points_and_two_sizes():
+    three = [_point("completed", u, s) for u, s in ((1, 1.0), (1, 2.0), (2, 3.0))]
+    result = op.scaling_lower_bound(three, timeout=900.0)
+    assert result["n"] == 3 and isinstance(result["spearman"], float)
+    assert isinstance(result["p"], float) and 0.0 <= result["p"] <= 1.0
+    assert "censored" in result["population"]
+
+
+def test_scaling_lower_bound_ignores_a_timeout_without_a_size():
+    rows = [_point("completed", u, float(u)) for u in (1, 2, 3)] + [_point("timeout", None)]
+    result = op.scaling_lower_bound(rows, timeout=900.0)
+    assert (result["n"], result["n_censored"]) == (3, 0)
+
+
+def test_report_bounds_timeouts_in_size_cells_and_scaling_with_the_registered_limit(study):
+    out = op.report(op.load_study(study, "s"), timeout=900.0, environment="env")
+    assert out["by_size"]["<10000"]["seconds_lower_bound"]["median"] == 26.5
+    knn = out["scaling_by_detector_lower_bound"]["knn"]
+    assert (knn["n"], knn["n_censored"]) == (2, 1)
+    zscore = out["scaling_by_detector_lower_bound"]["zscore"]
+    assert (zscore["n"], zscore["n_censored"]) == (2, 0)
+
+
+def test_report_correlates_timeouts_at_the_limit_per_detector():
+    rows = [
+        {**_row("d", "completed", float(u), 0.5, u), "units_scored": u, "units_estimated": None}
+        for u in (1, 2, 3)
+    ]
+    late = {**_row("d", "timeout", None, None, 9), "units_estimated": 4}
+    other = {**_row("o", "completed", 1.0, 0.5, 0), "units_scored": 1, "units_estimated": None}
+    out = op.report([*rows, late, other], timeout=900.0, environment="env")
+    cell = out["scaling_by_detector_lower_bound"]["d"]
+    assert (cell["n"], cell["n_censored"]) == (4, 1) and cell["spearman"] == pytest.approx(1.0)
+    assert out["scaling_by_detector_lower_bound"]["o"]["n"] == 1
+
+
+def test_size_coverage_counts_each_unsized_attempt_once():
+    sized = _row("d", "completed", 1.0, 0.5, 1)
+    unsized = {**_row("d", "failed", None, None, 2), "size_bucket": None}
+    out = op.report([sized, unsized], timeout=900.0, environment="env")
+    assert out["size_coverage"] == {"sized": 1, "unsized": 1}

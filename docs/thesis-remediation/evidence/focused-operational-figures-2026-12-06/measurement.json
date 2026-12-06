@@ -1,0 +1,25 @@
+{
+  "base_head": "ff1f05d29f6296d9fef98945cc8a517425812318",
+  "command": "python -m mutmut run \"research.operational_figures.*\" in a scratch copy on a case-sensitive volume with only test_operational_figures.py",
+  "date": "2026-12-06",
+  "environment": {
+    "mutmut": "3.8.0",
+    "platform": "macOS-27.2-arm64 (case-sensitive volume)",
+    "python": "3.13"
+  },
+  "kind": "local focused development measurement after the 2026-12-06 engineering fixes; not the controller campaign, not attested",
+  "modules": {
+    "research/operational_figures.py": {
+      "eligible": 347,
+      "killed": 320,
+      "level": "L2",
+      "raw_score": 92.22,
+      "source_sha256": "f372ace80143229afde5a7a34ce000e555a2e5b93083c59f7e643f8de97b317d",
+      "status": "PASS_RAW",
+      "survived": 27,
+      "threshold": 90
+    }
+  },
+  "note": "Full module measurement on the final source and tests. A first full run exposed survivors in the code added on 2026-12-06; tests were added for them and the whole module was measured again (operational_figures was not changed after its first full run). Remaining survivors were not individually reviewed and none was marked equivalent; no timeout.",
+  "working_tree": "uncommitted: measured module and its tests as of this change"
+}

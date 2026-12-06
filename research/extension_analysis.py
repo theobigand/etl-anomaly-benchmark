@@ -14,8 +14,11 @@ from typing import Any
 import campaign_analysis as ca
 import numpy as np
 import pilot_analysis as pa
+from paired_inference import holm
 
 CURATOR_KEYS = ("curator_block_ci95", "loco_range", "curators")
+# pilot_analysis.analyse enumerates every sign flip up to this many clusters and samples above it.
+EXACT_PERMUTATION_MAX = 15
 
 
 def single_curator_reports(
@@ -63,6 +66,51 @@ def pooled(
     return pa.analyse(values, curator_of, seed) if len(values) >= 3 else None
 
 
+def _family(entries: dict[str, tuple[float, int]]) -> dict[str, Any]:
+    """Holm over one family; a Monte Carlo p of zero enters at the sampling resolution."""
+    names = sorted(entries)
+    used = []
+    for name in names:
+        p_value, n = entries[name]
+        monte_carlo = n > EXACT_PERMUTATION_MAX
+        used.append(max(p_value, 1 / pa.PERMUTATIONS) if monte_carlo else p_value)
+    adjusted = holm(used)
+    cells: dict[str, Any] = {}
+    for name, floor_p, adj in zip(names, used, adjusted, strict=True):
+        cell: dict[str, Any] = {
+            "p": entries[name][0],
+            "p_used": float(floor_p),
+            "adjusted_p": float(adj),
+        }
+        if floor_p != entries[name][0]:
+            cell["bound"] = "p below the Monte Carlo resolution"
+        cells[name] = cell
+    return {"size": len(names), "arms": cells}
+
+
+def holm_families(arms: dict[str, Any]) -> dict[str, Any]:
+    """The two registered Holm families, unit = provenance cluster.
+
+    ``new_study``: arms with cluster-level inference on the new clusters alone (one-cluster arms
+    have none). ``pooled``: every arm with a pooled analysis over the old and new clusters.
+    """
+    new_entries = {
+        arm: (a["new"]["analysis"]["permutation_p"], a["new"]["analysis"].get("n", 0))
+        for arm, a in arms.items()
+        if a["new"]["analysis"] is not None
+    }
+    pooled_entries = {
+        arm: (a["pooled"]["permutation_p"], a["pooled"]["n"])
+        for arm, a in arms.items()
+        if a["pooled"] is not None
+    }
+    return {
+        "new_study": _family(new_entries),
+        "pooled": _family(pooled_entries),
+        "unit": "provenance cluster",
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--new", type=Path, action="append", required=True)
@@ -90,6 +138,7 @@ def main(argv: list[str] | None = None) -> int:
         }
     out = {
         "arms": arms,
+        "holm": holm_families(arms),
         "new_study_curators": sorted(set(new_map["curators"].values())),
         "seed": args.seed,
     }
