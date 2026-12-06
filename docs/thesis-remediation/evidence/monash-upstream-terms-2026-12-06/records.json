@@ -261,5 +261,35 @@
    "independence": "distinct generating system; all share the Monash compiler as curator, so independence is not assumed",
    "in_corpus_counts": false
   }
- ]
+ ],
+ "direct_verification": {
+  "date": "2026-12-06",
+  "method": "curl of the public terms URL; quote searched in the raw page text (HTML tags stripped)",
+  "records": [
+   {
+    "record": "monash:4656009",
+    "url": "https://github.com/CSSEGISandData/COVID-19",
+    "result": "quote found",
+    "page_sha256_prefix": "836cd13a58"
+   },
+   {
+    "record": "monash:4656096",
+    "url": "see records",
+    "result": "quote found",
+    "page_sha256_prefix": "ef7a491671"
+   },
+   {
+    "record": "monash:5122114",
+    "url": "https://www.kaggle.com/api/v1/datasets/view/ravi72munde/uber-lyft-cab-prices",
+    "result": "licenseNameNullable CC0: Public Domain found in the API response; this is the uploader's declaration, not a statement by the original provider",
+    "page_sha256_prefix": "bc532ebb9d"
+   },
+   {
+    "record": "monash:4654773",
+    "url": "https://www.sidc.be/SILSO/datafiles",
+    "result": "'Data policy: CC BY-NC' and 'Licence: CC BY-NC' found on the SILSO page",
+    "page_sha256_prefix": "d577972b57"
+   }
+  ]
+ }
 }

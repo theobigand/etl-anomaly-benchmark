@@ -2,8 +2,9 @@
 
 Evidence class: documentation review of public pages. The Monash and Zenodo `cc-by-4.0` label is the compiler's licence
 and does not carry the terms of the original provider; `records.json` therefore records, per record, what the provider's
-own page says. Quotes were returned by a fetch tool that summarises pages, so they are close to verbatim but not
-character-exact; re-check a quote in a browser before relying on it.
+own page says. The quotes were first returned by a fetch tool that summarises pages; on 2026-12-06 the cleared, research-use and
+non-commercial records were re-fetched directly and each quote was found in the raw page text (`direct_verification` in
+`records.json`). Records without that direct check keep their stated status and nothing is cleared on the strength of a summary alone.
 
 ## Which records
 

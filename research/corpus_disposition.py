@@ -101,7 +101,7 @@ def build(
     structural = {g for g, e in table.items() if e["cluster"] in technical}
     failed = (probed - eligible) | structural
     later = extensions or {}
-    exposed_groups, unknown_groups = _exposure_classes(audit, set(ledger))
+    exposed_groups, unknown_groups = _exposure_classes(audit, set(ledger) | set(table))
     context = {
         "pilot": set(json.loads(pilot.read_text())["groups"]),
         "exploratory": set(json.loads(e1.read_text())["groups"]),
