@@ -5,8 +5,8 @@
 
 Needs node, the npm packages ``playwright`` and ``axe-core`` (pinned in slides/package.json; install
 them with ``cd slides && bun install --frozen-lockfile``, or provide them globally or on NODE_PATH)
-and a Chromium: CHROME, a Playwright headless shell, or one on PATH. Exits non-zero when any script fails
-or nothing could run.
+and a Chromium: CHROME, a Playwright headless shell, or one on PATH. Exits non-zero when any script
+fails or nothing could run.
 """
 
 import os
