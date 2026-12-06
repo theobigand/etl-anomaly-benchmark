@@ -10,13 +10,13 @@ are tracked here as mandatory instead of in the optional list of `12-extensions-
 
 ## Promoted from the optional list (same identifiers)
 
-- [ ] T381 Build a semi-realistic ETL dataset with complete business constraints.
-- [ ] T382 Integrate anonymized real ETL incidents if lawful data is available (see T426).
-- [ ] T383 Add collective batch-level anomalies.
-- [ ] T384 Add conditional anomalies.
-- [ ] T385 Test cross-table inconsistencies.
-- [ ] T386 Test schema evolution.
-- [ ] T387 Test ordinary seasonal changes to estimate false alarms.
+- [ ] T381 Build a semi-realistic ETL dataset with complete business constraints. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T382 Integrate anonymized real ETL incidents if lawful data is available (see T426). _(2026-12-06: NA, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T383 Add collective batch-level anomalies. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T384 Add conditional anomalies. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T385 Test cross-table inconsistencies. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T386 Test schema evolution. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T387 Test ordinary seasonal changes to estimate false alarms. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
 
 ## New tasks
 
@@ -27,14 +27,14 @@ are tracked here as mandatory instead of in the optional list of `12-extensions-
 - [x] T420 Run learned detectors on batch profiles; record not-applicable cases (too few reference batches) as such.
 - [x] T421 Use a label-free alert-budget operating point; report false alerts per clean batch; no oracle thresholds.
 - [x] T422 Add the contaminated-reference sensitivity arm.
-- [ ] T423 Run the plumbing pilot on the eight real series (descriptive, no ranking claim). Status 2026-11-25: six series have results; UCI 247 is excluded (536 rows, recorded); UCI 799 is eligible and not run (the experiment freeze).
-- [ ] T424 Run a variance pilot of 24 to 48 sources at batch level; estimate the between-source SD, the source-by-detector variance and the within-source ICC; then fix the sample size in a dated addendum before the confirmatory run. Status 2026-11-25: design addendum proposed in `verification/batch_pilot_addendum_proposal.md` (not approved); estimators implemented and tested on synthetic data; pilot not run.
-- [ ] T425 Add relational sources (two or more tables with keys) and the referential-integrity operator. Status 2026-11-30: the operator (`research/relational_faults.py`) and key declarations are verified across all 37 of 37 relational views (`relational_keys.json` + `wave1_relational_relations.json`, 36/36 C5 participations pass structural dry run); provisional runner (`research/protocol_engine.py`, `research/relational_units.py`) is tested on synthetic fixtures; the unit itself needs the owner's S03 approval before scientific execution.
+- [ ] T423 Run the plumbing pilot on the eight real series (descriptive, no ranking claim). Status 2026-11-25: six series have results; UCI 247 is excluded (536 rows, recorded); UCI 799 is eligible and not run (the experiment freeze). _(2026-12-06: LOCK, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T424 Run a variance pilot of 24 to 48 sources at batch level; estimate the between-source SD, the source-by-detector variance and the within-source ICC; then fix the sample size in a dated addendum before the confirmatory run. Status 2026-11-25: design addendum proposed in `verification/batch_pilot_addendum_proposal.md` (not approved); estimators implemented and tested on synthetic data; pilot not run. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T425 Add relational sources (two or more tables with keys) and the referential-integrity operator. Status 2026-11-30: the operator (`research/relational_faults.py`) and key declarations are verified across all 37 of 37 relational views (`relational_keys.json` + `wave1_relational_relations.json`, 36/36 C5 participations pass structural dry run); provisional runner (`research/protocol_engine.py`, `research/relational_units.py`) is tested on synthetic fixtures; the unit itself needs the owner's S03 approval before scientific execution. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
 - [x] T426 Search for real ETL incident data or a partner; check the licence before any download; record the outcome even if none exists. Status 2026-11-30: public dataset and partner search found no redistributable open-licence production ETL incident log dataset with verified per-batch ground truth across data-quality fault types; recorded outcome triggers the mandatory T427 wording qualification across paper, slides, and website.
 - [x] T427 Tie the title, abstract and conclusion to the evidence tier: "ETL pipelines" without qualification only with real incident evidence; otherwise "controlled batch-level data-quality faults in ETL-style loads". Status 2026-11-30: enforced across manuscript title/abstract/conclusion (`paper/main.tex`), defense presentation (`slides/`), and interactive thesis website (`site/`).
-- [ ] T428 Check realism where natural labels exist: natural chronological series aggregated to batches against injected faults of the same mechanism; report agreement and the families it cannot cover.
-- [ ] T429 Update the manuscript, slides, coverage generator and evidence index together once results exist.
-- [ ] T430 Account for source families (lineage) in the coverage matrix for the batch study; never count batches, seeds or injected variants as sources. Status 2026-11-25: per-group coverage of both studies with linked clusters and exposure is generated (`research/study_coverage.py`, `study_coverage.json`); the manuscript coverage matrix (`research/coverage_matrix.py`) is not yet linked to it and is updated with the results (T429).
+- [ ] T428 Check realism where natural labels exist: natural chronological series aggregated to batches against injected faults of the same mechanism; report agreement and the families it cannot cover. _(2026-12-06: LOCK, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T429 Update the manuscript, slides, coverage generator and evidence index together once results exist. _(2026-12-06: LIM, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T430 Account for source families (lineage) in the coverage matrix for the batch study; never count batches, seeds or injected variants as sources. Status 2026-11-25: per-group coverage of both studies with linked clusters and exposure is generated (`research/study_coverage.py`, `study_coverage.json`); the manuscript coverage matrix (`research/coverage_matrix.py`) is not yet linked to it and is updated with the results (T429). _(2026-12-06: LIM, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
 
 ## Acceptance criteria
 

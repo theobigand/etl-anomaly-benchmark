@@ -7,26 +7,26 @@ Keep the existing verification/milestones.json historical evidence unchanged. Ne
 ## 20. Reproducibility, provenance, and certified release (P0; Thesis 07)
 
 - [x] T336 Add the exact repository URL to the manuscript.
-- [ ] T337 Create an immutable release corresponding to the final paper.
-- [ ] T338 Assign a permanent DOI if an archival deposit is possible.
-- [ ] T339 Verify the commit matching the certified results.
+- [ ] T337 Create an immutable release corresponding to the final paper. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T338 Assign a permanent DOI if an archival deposit is possible. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [ ] T339 Verify the commit matching the certified results. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
 - [x] T340 Do not assume an older suggested commit hash matches the future final release.
 - [x] T341 Record exact Python, PyOD, scikit-learn, PyTorch, and Great Expectations versions.
-- [ ] T342 Document processor, memory, operating system, and architecture for each environment.
-- [ ] T343 Verify the Credit Card Fraud dataset SHA-256 hash.
-- [ ] T344 Compare against a newly obtained authorized copy if possible.
+- [ ] T342 Document processor, memory, operating system, and architecture for each environment. _(2026-12-06: LIM, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [x] T343 Verify the Credit Card Fraud dataset SHA-256 hash.
+- [ ] T344 Compare against a newly obtained authorized copy if possible. _(2026-12-06: LOCK, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
 - [x] T345 Otherwise preserve the explicit provenance limitation.
-- [ ] T346 Publish a dataset manifest.
-- [ ] T347 Publish experimental configurations.
-- [ ] T348 Publish random seeds and partitions.
-- [ ] T349 Publish raw scores or sufficient intermediates for statistical reproduction.
-- [ ] T350 Bind each result to code, configuration, and environment.
+- [x] T346 Publish a dataset manifest.
+- [x] T347 Publish experimental configurations.
+- [x] T348 Publish random seeds and partitions.
+- [ ] T349 Publish raw scores or sufficient intermediates for statistical reproduction. _(2026-12-06: LIM, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [x] T350 Bind each result to code, configuration, and environment.
 - [x] T351 Add leakage regression tests.
-- [ ] T352 Add injection-generator validation tests.
-- [ ] T353 Add inductive-scoring tests.
-- [ ] T354 Add metric-consistency tests.
-- [ ] T355 Add determinism tests where feasible.
-- [ ] T356 Test no-positive datasets, constant columns, missingness, unseen categories, and small samples.
+- [x] T352 Add injection-generator validation tests.
+- [x] T353 Add inductive-scoring tests.
+- [x] T354 Add metric-consistency tests.
+- [x] T355 Add determinism tests where feasible.
+- [x] T356 Test no-positive datasets, constant columns, missingness, unseen categories, and small samples.
 - [x] T357 Do not present 100% test coverage as proof of scientific validity.
 - [x] T358 Preserve originally preregistered protocols and hypotheses.
 - [x] T359 Record follow-up experiments as dated exploratory addenda.
@@ -35,8 +35,8 @@ Keep the existing verification/milestones.json historical evidence unchanged. Ne
 - [x] T362 Run appropriate tests and checks after modifications.
 - [x] T363 Regenerate tables and figures from certified artifacts.
 - [x] T364 Validate hashes of changed artifacts.
-- [ ] T365 Produce a new release consistent with the final PDF.
-- [ ] T366 Provide a reduced-cost reproduction path for readers.
+- [ ] T365 Produce a new release consistent with the final PDF. _(2026-12-06: OWN, see THESIS_OBLIGATIONS_RECONCILIATION_2026-12-06.md)_
+- [x] T366 Provide a reduced-cost reproduction path for readers.
 
 Evidence for T351: [pool-preparation validation](POOL_PREPROCESSING_VALIDATION_2026-11-03.md),
 implementation `edc3592`, evaluation-feature/label perturbations and three injected
