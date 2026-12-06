@@ -38,13 +38,18 @@ def _load(path: Path) -> Any:
 
 
 def completed_groups(attempts: Path | None) -> dict[str, dict[str, int]]:
-    """Per group: completed and failed run counts of an attempt log (latest status per digest)."""
-    if attempts is None or not attempts.is_file():
+    """Per group: completed and failed run counts (latest status per digest).
+
+    ``attempts`` is one attempt log or a directory holding ``attempts*.jsonl`` logs.
+    """
+    if attempts is None or not attempts.exists():
         return {}
+    files = sorted(attempts.glob("attempts*.jsonl")) if attempts.is_dir() else [attempts]
     latest: dict[str, dict[str, Any]] = {}
-    for line in attempts.read_text().splitlines():
-        entry = json.loads(line)
-        latest[entry["digest"]] = entry
+    for path in files:
+        for line in path.read_text().splitlines():
+            entry = json.loads(line)
+            latest[entry["digest"]] = entry
     out: dict[str, dict[str, int]] = defaultdict(lambda: {"completed": 0, "failed": 0})
     for entry in latest.values():
         group = entry["config"]["groups"][0]

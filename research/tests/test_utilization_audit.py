@@ -58,3 +58,10 @@ def test_a_group_with_a_completed_extension_run_counts_as_evaluated():
 def test_the_matrix_lists_every_group(inventory):
     markdown = ua.matrix_markdown(inventory)
     assert markdown.count("\n| ") >= 235
+
+
+def test_a_directory_of_logs_is_merged(tmp_path):
+    for name, status in (("attempts.a.jsonl", "completed"), ("attempts.b.jsonl", "failed")):
+        row = {"digest": name, "status": status, "config": {"groups": ["g"]}}
+        (tmp_path / name).write_text(json.dumps(row))
+    assert ua.completed_groups(tmp_path) == {"g": {"completed": 1, "failed": 1}}
