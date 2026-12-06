@@ -12,8 +12,8 @@ The registry holds 21 Monash records. `monash:4656626` (pedestrian) is already r
 ungrouped because it links by another key), so 20 records are ungrouped. They split as follows, which explains the
 earlier counts: the 14 series of the 2026-12-04 addendum are the 13 eligible records with unverified upstream status plus
 sunspot (4654773); the 17 Zenodo pages read on 2026-12-05 are the 18 unverified records minus 4656032; the six records
-outside the 14 are four that failed structural validation or eligibility (4656032, 4656042, 4656144, 5121965, 5122535
-counted with their reason) and FRED-MD (restricted). `records.json` lists all 20.
+outside the 14 are five that failed structural validation or eligibility (4656032, 4656042, 4656144, 5121965, 5122535)
+and FRED-MD (restricted). `records.json` lists all 20.
 
 ## Result
 
