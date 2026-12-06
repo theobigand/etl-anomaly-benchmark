@@ -504,7 +504,7 @@ def build(deck, d):
     rr = random.Random(4)
     for i in range(n_t):
         tv.append(.62 + rr.random() * .0 if False else rr.random() * .38 + .1)
-    for i in inj_idx:
+    for i in sorted(inj_idx):
         tv[i] = .82 + rr.random() * .12
     tv[22] = .30  # one injected fault stays below the threshold (a miss)
     tv[9] = .74   # one false alert on a clean unit
