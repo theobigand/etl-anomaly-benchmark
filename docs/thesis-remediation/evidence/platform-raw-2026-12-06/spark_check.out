@@ -1,0 +1,54 @@
+2026-12-06T09:44:36Z
+ Image etl-platform-etl Building 
+ Image etl-platform-elt Building 
+ Image etl-platform-etl Built 
+ Image etl-platform-elt Built 
+09:44:38Z [etl.spark_elt] INFO stage.started
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+09:44:43Z [etl.spark_elt] INFO stage.completed
+{
+ "application_id": "local-1796550279865",
+ "engine": {
+  "master": "local[1]",
+  "spark": "4.3.0"
+ },
+ "equivalent": true,
+ "output": {
+  "path": "mart",
+  "sha256": [
+   "52143382d3d5da7fee997070a2e9499f36e30626d779458516591ef67ea0cfe5"
+  ]
+ },
+ "rows": 4,
+ "sql_sha256": "15922cdaac65464de81f01357439669f08ac39992ddaf2c72e6bf1632b2b7561"
+}
+09:44:43Z [py4j.clientserver] INFO Closing down clientserver connection
+{
+ "differences": [
+  {
+   "accepted": true,
+   "candidate": [
+    null,
+    "basic",
+    "plus",
+    "premium"
+   ],
+   "kind": "ordering",
+   "reason": "ascending sorts place the null group last in DuckDB and first in Spark",
+   "reference": [
+    "basic",
+    "plus",
+    "premium",
+    null
+   ]
+  }
+ ],
+ "equivalent": true,
+ "tolerances": {
+  "amount_relative": 1e-09,
+  "orders": "exact",
+  "units": "exact"
+ }
+}
+exit=0

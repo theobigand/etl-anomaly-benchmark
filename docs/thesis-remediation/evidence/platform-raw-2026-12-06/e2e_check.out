@@ -1,0 +1,169 @@
+2026-12-06T09:44:45Z
+ Image etl-platform-etl Building 
+ Image etl-airflow:3.4.0-elt Building 
+ Image etl-airflow:3.4.0-elt Built 
+ Image etl-platform-etl Built 
+ Volume etl-platform_etl-logs Creating 
+ Volume etl-platform_grafana-data Creating 
+ Volume etl-platform_loki-data Creating 
+ Network etl-platform_default Creating 
+ Volume etl-platform_airflow-data Creating 
+ Volume etl-platform_mlflow-data Creating 
+ Volume etl-platform_prometheus-data Creating 
+ Volume etl-platform_postgres-data Creating 
+ Volume etl-platform_tempo-data Creating 
+ Volume etl-platform_prometheus-data Created 
+ Volume etl-platform_postgres-data Created 
+ Volume etl-platform_loki-data Created 
+ Volume etl-platform_airflow-data Created 
+ Volume etl-platform_etl-logs Created 
+ Volume etl-platform_grafana-data Created 
+ Volume etl-platform_mlflow-data Created 
+ Volume etl-platform_tempo-data Created 
+ Network etl-platform_default Created 
+ Container etl-platform-prometheus-1 Creating 
+ Container etl-platform-postgres-1 Creating 
+ Container etl-platform-grafana-1 Creating 
+ Container etl-platform-loki-1 Creating 
+ Container etl-platform-mlflow-1 Creating 
+ Container etl-platform-airflow-1 Creating 
+ Container etl-platform-tempo-1 Creating 
+ Container etl-platform-mlflow-1 Created 
+ Container etl-platform-prometheus-1 Created 
+ Container etl-platform-grafana-1 Created 
+ Container etl-platform-tempo-1 Created 
+ Container etl-platform-loki-1 Created 
+ Container etl-platform-alloy-1 Creating 
+ Container etl-platform-postgres-1 Created 
+ Container etl-platform-airflow-1 Created 
+ Container etl-platform-alloy-1 Created 
+ Container etl-platform-grafana-1 Starting 
+ Container etl-platform-loki-1 Starting 
+ Container etl-platform-tempo-1 Starting 
+ Container etl-platform-prometheus-1 Starting 
+ Container etl-platform-mlflow-1 Starting 
+ Container etl-platform-airflow-1 Starting 
+ Container etl-platform-postgres-1 Starting 
+ Container etl-platform-grafana-1 Started 
+ Container etl-platform-loki-1 Started 
+ Container etl-platform-tempo-1 Started 
+ Container etl-platform-prometheus-1 Started 
+ Container etl-platform-prometheus-1 Waiting 
+ Container etl-platform-mlflow-1 Started 
+ Container etl-platform-airflow-1 Started 
+ Container etl-platform-postgres-1 Started 
+ Container etl-platform-prometheus-1 Healthy 
+ Container etl-platform-alloy-1 Starting 
+ Container etl-platform-alloy-1 Started 
+ Container etl-platform-tempo-1 Waiting 
+ Container etl-platform-prometheus-1 Waiting 
+ Container etl-platform-grafana-1 Waiting 
+ Container etl-platform-airflow-1 Waiting 
+ Container etl-platform-alloy-1 Waiting 
+ Container etl-platform-mlflow-1 Waiting 
+ Container etl-platform-loki-1 Waiting 
+ Container etl-platform-postgres-1 Waiting 
+ Container etl-platform-tempo-1 Healthy 
+ Container etl-platform-postgres-1 Healthy 
+ Container etl-platform-loki-1 Healthy 
+ Container etl-platform-alloy-1 Healthy 
+ Container etl-platform-prometheus-1 Healthy 
+ Container etl-platform-grafana-1 Healthy 
+ Container etl-platform-mlflow-1 Healthy 
+ Container etl-platform-airflow-1 Healthy 
+ok: Prometheus is ready
+ok: Grafana provisioned the Prometheus, Loki and Tempo data sources from files
+ok: the loki data source is healthy
+ok: the prometheus data source is healthy
+ok: the tempo data source is healthy
+ok: Grafana provisioned the three dashboards from files
+ok: the failure alert rule is provisioned and quiet before any failure
+ok: the successful run exits 0 and reports its trace id
+ok: Tempo returns the run and both stage spans of one trace (elt_pipeline.dbt, elt_pipeline.elt, elt_pipeline.run)
+ok: Loki returns the lifecycle events found by the pipeline run id
+ok: every logged event carries the trace id and the DAG run id
+ok: the MLflow run is FINISHED and carries the same trace id and pipeline run id
+ok: Prometheus counts the successful pipeline run
+ok: Prometheus holds the 300 rows the ELT stage processed
+ok: Prometheus holds one duration observation for each of the two stages
+ok: Prometheus counts the dbt nodes by status
+ok: Prometheus holds the execution time dbt reported for each of its tests
+ok: Prometheus holds the schema drift reading of the raw stage
+ok: the clean synthetic stage matches its declared schema (a measured zero)
+ok: Prometheus holds the data observability row count of the raw stage
+ok: the archive holds logs, spans and samples of the run ({'loki': 8, 'tempo': 3, 'prometheus': 1})
+ok: the archive verifies from its files alone (digests, counts, schemas)
+ok: nothing was dropped or truncated and no ground truth entered the archive
+ok: the archived log lines show the completed run offline
+ok: the archived run exports as one analytical row (one attempt, no failure), offline
+ok: the exported row carries its availability time and says the run is closed
+ok: a run whose dbt cannot start exits 75 (infrastructure failure)
+ok: Loki shows run.failed with its failure class and that it is not transient
+ok: Tempo shows the failed stage with an error status
+ok: the MLflow run ended FAILED
+ok: Prometheus counts the failed run under its failure class
+ok: the failed run did not add a success
+ok: Grafana links a Loki log line to its trace in Tempo (a derived field on the trace id)
+ok: Grafana links a Tempo span back to its Loki lines
+ok: the three data sources are present
+ok: Grafana's Loki query finds the failing stage event of the failed run
+ok: the line names the failing stage (dbt)
+ok: through Grafana's Tempo proxy the trace of that line shows the dbt stage span in error
+ok: the trace id of the failing line finds exactly one run record, the failed MLflow run
+ok: the 'Pipeline run failed' alert rule fires after the controlled failure
+ok: the operations webhook received the alert (the action)
+ok: the alert carries its severity, dashboard and runbook
+ok: Airflow ran the pipeline DAG: both tasks succeeded in order and the DAG run succeeded
+ok: the pipeline task needed one attempt
+ok: every event of the run carries the DAG run id Airflow exported (adopted, not passed)
+ok: Tempo holds the three spans of the Airflow-run pipeline under the logged trace id
+ok: MLflow has exactly one run for the pipeline run and it is FINISHED
+ok: Prometheus counts the Airflow-run pipeline as one more success
+ok: a task that fails once is retried by Airflow and the DAG run recovers (attempt 2)
+ok: Loki shows the failed attempt and the recovery in order (run.started, run.failed, run.started, run.completed)
+ok: MLflow keeps one FAILED and one FINISHED run: no misleading duplicate success
+ok: a permanent failure exhausts the retry, fails the task and the DAG run, skips the check
+ok: Loki classifies both failed attempts as infrastructure
+ok: MLflow ends both attempts FAILED
+airflow metrics: airflow_api_server_dag_bag_cache_hit_total, airflow_api_server_dag_bag_cache_size, airflow_asset_orphaned, airflow_connection_test_active, airflow_connection_test_pending, airflow_dag_processing_file_path_queue_size, airflow_dag_processing_file_path_queue_update_count_total, airflow_dag_processing_import_errors, airflow_dag_processing_last_run_seconds_ago, airflow_dag_processing_last_run_seconds_ago_elt_pipeline, airflow_dag_processing_last_run_seconds_ago_synthetic_orchestration, airflow_dag_processing_processes, airflow_dag_processing_total_parse_time, airflow_dag_processor_heartbeat_total, airflow_dag_serialization_version_created_elt_pipeline_dags_folder_total, airflow_dag_serialization_version_created_synthetic_orchestration_dags_folder_total, airflow_dag_serialization_version_created_total, airflow_dagbag_size, airflow_executor_open_slots, airflow_executor_open_slots_localexecutor, airflow_executor_queued_tasks, airflow_executor_queued_tasks_localexecutor, airflow_executor_running_tasks, airflow_executor_running_tasks_localexecutor, airflow_job_start_total, airflow_operator_failures_bashoperator_total, airflow_operator_failures_total, airflow_operator_successes_bashoperator_total, airflow_operator_successes_total, airflow_pool_deferred_slots, airflow_pool_deferred_slots_default_pool, airflow_pool_open_slots, airflow_pool_open_slots_default_pool, airflow_pool_queued_slots, airflow_pool_queued_slots_default_pool, airflow_pool_running_slots, airflow_pool_running_slots_default_pool, airflow_pool_scheduled_slots, airflow_pool_scheduled_slots_default_pool, airflow_pool_starving_tasks, airflow_pool_starving_tasks_default_pool, airflow_scheduler_dag_bag_cache_hit_total, airflow_scheduler_dag_bag_cache_miss_total, airflow_scheduler_dagruns_queued, airflow_scheduler_dagruns_running, airflow_scheduler_executor_events_batch_size, airflow_scheduler_executor_events_processed_total, airflow_scheduler_heartbeat_total, airflow_scheduler_orphaned_tasks_adopted_total, airflow_scheduler_orphaned_tasks_cleared_total, airflow_scheduler_tasks_executable, airflow_scheduler_tasks_starving, airflow_task_instance_created_bashoperator_total, airflow_task_instance_created_total, airflow_ti_failures_total, airflow_ti_finish_elt_pipeline_check_artifacts_success_total, airflow_ti_finish_elt_pipeline_run_pipeline_failed_total, airflow_ti_finish_elt_pipeline_run_pipeline_success_total, airflow_ti_finish_elt_pipeline_run_pipeline_up_for_retry_total, airflow_ti_finish_total, airflow_ti_running, airflow_ti_running_default_elt_pipeline_run_pipeline, airflow_ti_start_elt_pipeline_check_artifacts_total, airflow_ti_start_elt_pipeline_run_pipeline_total, airflow_ti_start_total, airflow_ti_successes_total, airflow_triggerer_capacity_left, airflow_triggerer_capacity_left_75bb6b89c79b, airflow_triggerer_heartbeat_total, airflow_triggers_running, airflow_triggers_running_75bb6b89c79b
+ok: Prometheus holds Airflow's native scheduler metrics
+ok: Prometheus holds Airflow's native task instance metrics
+ok: Prometheus holds Airflow's native DAG run metrics
+ok: Loki holds the stage events of the GX contract and of the PostgreSQL experiment
+ok: no expectation of the clean synthetic stage failed
+ok: Tempo holds the GX and PostgreSQL spans in one trace
+ok: Prometheus counts the passed expectations by type and outcome
+ok: Prometheus counts the two rows the foreign key rejected
+ok: Prometheus counts the integrity experiment whose key refused the orphans
+ok: Prometheus counts the Spark run
+ok: Tempo holds the Spark span under its own service name
+ok: the Spark event in Loki carries the trace id of the Spark trace in Tempo
+ok: Prometheus holds the rows the Spark mart produced
+ok: Prometheus recorded positive schema drift (0.0 -> 1.0)
+ok: Prometheus recorded stale freshness reading (93849415 s)
+ok: synthetic detector contract refused non-synthetic origin and passed all P-TAB checks
+ok: Tempo recorded 4 span(s) for synthetic detector contract drill
+ok: pipeline-overview: the query of 'Runs ended' returns a frame from the live backend
+ok: pipeline-overview: the query of 'Successful runs' returns a frame from the live backend
+ok: pipeline-overview: the query of 'Failed runs' returns a frame from the live backend
+ok: pipeline-overview: the query of 'Rows processed' returns a frame from the live backend
+ok: pipeline-reliability: the query of 'Failed runs' returns a frame from the live backend
+ok: pipeline-reliability: the query of 'Stage retries' returns a frame from the live backend
+ok: pipeline-reliability: the query of 'Failed stage attempts' returns a frame from the live backend
+ok: pipeline-reliability: the query of 'Stack up (Prometheus scrapes)' returns a frame from the live backend
+ok: data-observability: the query of 'dbt nodes passed' returns a frame from the live backend
+ok: data-observability: the query of 'dbt nodes not passed' returns a frame from the live backend
+ok: data-observability: the query of 'Data quality failures' returns a frame from the live backend
+ok: data-observability: the query of 'Rows processed' returns a frame from the live backend
+ok: data-observability: the query of 'GX expectations passed' returns a frame from the live backend
+ok: data-observability: the query of 'Schema drift columns (sum)' returns a frame from the live backend
+ok: data-observability: the query of 'Stage row observations' returns a frame from the live backend
+ok: data-observability: the query of 'Mean observed freshness' returns a frame from the live backend
+ok: the Pipeline Overview 'Runs ended' query sees the runs made by this check
+ok: the Reliability log panel finds the run.failed lines in Loki
+ok: with the collector stopped the pipeline still succeeds
+ok: after Alloy restarts, the recovery pipeline succeeds and reports a trace id
+ok: after Alloy restarts, logs and traces resume flowing to Loki and Tempo
+NOTE: Spark's metrics sink and a PostgreSQL exporter are not configured
+PASS: all 11 observability steps, drills, and correlations verified
+exit=0
