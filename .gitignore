@@ -82,3 +82,6 @@ data/experimental/
 site/node_modules/
 slides/node_modules/
 site/public/publications/
+
+# Local-only Thesis Explorer (never published)
+/private/

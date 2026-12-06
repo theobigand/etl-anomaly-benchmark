@@ -1,6 +1,6 @@
 # Thesis deliverables: build, maintenance and storage
 
-Last updated 2026-12-06. This page covers the manuscript, the defence deck and the local Thesis Explorer. Scientific
+Last updated 2026-12-07. This page covers the manuscript, the defence deck and the local Thesis Explorer. Scientific
 status and decisions live in `docs/thesis-remediation/` and `docs/roadmap/`; this page does not restate them.
 
 ## What is tracked
@@ -16,7 +16,7 @@ Tracking the manuscript and the deck is a storage decision. It is not a release:
 published as a release or uploaded to an external service, and none of it carries analytics. Publishing needs a separate,
 explicit owner request. The repository is public, so what is tracked here is visible to anyone who can read it.
 
-`private/` contains only the Explorer. Rendered PNGs, contact sheets, step screenshots and LaTeX build trees are regenerated
+`private/` contains only the Explorer and is excluded by the versioned `.gitignore`. Rendered PNGs, contact sheets, step screenshots and LaTeX build trees are regenerated
 outputs and are not tracked.
 
 ## Build from a clean checkout
@@ -35,7 +35,7 @@ outputs and are not tracked.
 ## Where the numbers come from
 
 The manuscript, the deck and the Explorer read the same facts: `research/publication_facts.py`, the dataset-registry ledgers in
-`verification/evidence/dataset_registry_v2/`, the coverage matrix `verification/evidence/coverage/group_coverage_matrix_2026-12-05.json`,
+`verification/evidence/dataset_registry_v2/`, the coverage matrix `verification/evidence/coverage/group_coverage_matrix_2026-12-06.json`,
 the study reports in `verification/studies/` with their analysis JSON, the operational-performance evidence and
 `verification/claims.json`. No number is typed into a section when a generated macro exists; a changed fact changes the
 deliverables only by regeneration.
@@ -63,12 +63,28 @@ Re-measure mutation only for modules whose source changed.
 
 - Raw experiment outputs, attempt logs, scores and ground truth live in the durable store `Master Thesis Bootcamp/scientific-artifacts/`,
   outside the repository, with `MANIFEST.sha256` (`bash ../scientific-artifacts/make-manifest.sh verify`, expected
-  `manifest verified: 17296 files`). A second copy on the same disk (`scientific-artifacts-backup-2026-12-05/`) protects against
+  `manifest verified: 17296 files`) and, for the exploratory study E4, `MANIFEST-e4.sha256` (`bash ../scientific-artifacts/make-manifest-e4.sh verify`,
+  expected `e4 manifest verified:    34202 files`). `make-manifest.sh` and its manifest must stay unchanged: the manifest hashes the script. A second copy on the same disk (`scientific-artifacts-backup-2026-12-05/`) protects against
   deletion and corruption of the original, not against failure of the disk.
 - An independent backup needs a physically separate, explicitly authorized device. Nothing has been copied to one.
 - Tests and mutation runs use bounded scratch (`TMPDIR` under the job directory), never copy `experiments/results`,
   `verification/evidence` or datasets, and keep at least 20 GB free before expensive runs.
 - Do not remove a worktree, branch or scratch directory before confirming that every gitignored result is in the store.
+
+## Integration state and remaining owner actions
+
+- Integrated through the pull request that merged `feat/corpus-utilization-extension-2026-12-06` into `main` with a merge commit
+  (find it with `git log --merges --first-parent main -3`). Published scope: the repository changes audited on 2026-12-06,
+  including `paper/legacy/` (previously published files that the evidence manifest hash-pins). Not published: the Explorer, raw
+  artifacts, restricted datasets, reserved outcomes, credentials and personal files. No Pages site, release, DOI or upload.
+- Scientific state: 235 groups in 231 clusters; 185 groups in 184 clusters evaluated (E4 added 89 in 89); 50 unevaluated, each with a
+  disposition; E4 3,363 attempts (3,243 completed, 112 failed, 8 timed out, kept as recorded). Confirmatory execution stays locked:
+  416 clusters required, 22 usable unexposed, deficit 394.
+- Mutation testing is a maintenance requirement, not an objective: re-measure a governed module only when its source changes
+  meaningfully, under the existing tiers; never chase 100 percent. Historical aggregate scores in the manuscript are not current
+  measurements.
+- Owner actions that remain: lift the confirmatory lock only with new independent clusters and a recorded authorization; an
+  independent backup on a physically separate authorized device; any publication beyond this repository.
 
 ## Local notes
 
