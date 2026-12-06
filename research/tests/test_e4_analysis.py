@@ -69,3 +69,15 @@ def test_sign_agreement_skips_arms_without_analysis_or_reference():
     assert set(out) == {"P-TAB|scale|3.0|pooled", "P-TAB|shift|2.0|pooled"}
     assert out["P-TAB|scale|3.0|pooled"]["same_sign"] is True
     assert out["P-TAB|shift|2.0|pooled"]["same_sign"] is False
+
+
+def test_a_completed_attempt_wins_over_an_interrupted_one_in_another_log(tmp_path):
+    def row(status, code):
+        return json.dumps(
+            {"digest": "1", "status": status, "returncode": code, "config": {"groups": ["g"]}}
+        )
+
+    (tmp_path / "attempts.a.jsonl").write_text(row("completed", 0))
+    (tmp_path / "attempts.b.jsonl").write_text(row("failed", -10))
+    latest = e4.latest_attempts(sorted(tmp_path.glob("attempts*.jsonl")))
+    assert latest["1"]["status"] == "completed"

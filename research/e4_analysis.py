@@ -33,13 +33,23 @@ def failure_reason(entry: dict[str, Any]) -> str:
     return "other_failure"
 
 
-def attempt_table(directory: Path) -> dict[str, Any]:
-    """Latest status per run digest over every attempt log of the study, by protocol and reason."""
+def latest_attempts(files: list[Path]) -> dict[str, dict[str, Any]]:
+    """One entry per run digest over the attempt logs: a completed attempt wins, otherwise the
+    last one read. A run completes once (its result file exists); a later failure of the same
+    digest is an interrupted duplicate and stays in the log without changing the outcome."""
     latest: dict[str, dict[str, Any]] = {}
-    for path in sorted(directory.glob("attempts*.jsonl")):
+    for path in files:
         for line in path.read_text().splitlines():
             entry = json.loads(line)
-            latest[entry["digest"]] = entry
+            held = latest.get(entry["digest"])
+            if held is None or held["status"] != "completed":
+                latest[entry["digest"]] = entry
+    return latest
+
+
+def attempt_table(directory: Path) -> dict[str, Any]:
+    """Latest status per run digest over every attempt log of the study, by protocol and reason."""
+    latest = latest_attempts(sorted(directory.glob("attempts*.jsonl")))
     by_protocol: dict[str, Counter[str]] = defaultdict(Counter)
     by_group: dict[str, Counter[str]] = defaultdict(Counter)
     for entry in latest.values():

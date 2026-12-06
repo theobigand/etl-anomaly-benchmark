@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from e4_analysis import failure_reason
+from e4_analysis import failure_reason, latest_attempts
 
 EVALUATED = {
     "pilot_evidence": "pilot",
@@ -51,11 +51,7 @@ def completed_groups(attempts: Path | None) -> dict[str, dict[str, Any]]:
     if attempts is None or not attempts.exists():
         return {}
     files = sorted(attempts.glob("attempts*.jsonl")) if attempts.is_dir() else [attempts]
-    latest: dict[str, dict[str, Any]] = {}
-    for path in files:
-        for line in path.read_text().splitlines():
-            entry = json.loads(line)
-            latest[entry["digest"]] = entry
+    latest = latest_attempts(files)
     out: dict[str, dict[str, Any]] = defaultdict(
         lambda: {"completed": 0, "failed": 0, "reasons": Counter()}
     )
