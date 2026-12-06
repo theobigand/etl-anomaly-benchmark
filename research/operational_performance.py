@@ -23,7 +23,11 @@ LIMITATIONS = (
     "production-scale performance claims.",
     "Timeouts are right-censored at the registered limit; statistics that include them are "
     "lower bounds.",
-    "Failed runs carry no measurement and are counted separately, never as zero cost.",
+    "Failed runs carry no measurement and are counted separately, never as zero cost; a completed "
+    "attempt whose artifact is missing is reported as missing evidence, not as a detector failure.",
+    "scaling_by_detector and the cost summaries named seconds are over completed runs only; the "
+    "lower-bound sections include timeouts at the registered limit, sized from completed siblings "
+    "of the same configuration where that size is unambiguous.",
     "Cost is the detector run as executed (injection, fitting and scoring together); shared "
     "preparation is not separately instrumented.",
 )
@@ -93,6 +97,7 @@ def load_study(directory: Path, study: str) -> list[dict[str, Any]]:
             result = results.get(_config_key(config))
             if result is None:
                 row["status"] = "missing_artifact"
+                row["reason"] = "missing_artifact"
             else:
                 row.update(
                     units_scored=result["units_scored"],
@@ -100,9 +105,30 @@ def load_study(directory: Path, study: str) -> list[dict[str, Any]]:
                     seconds=result["runtime"]["seconds"],
                     peak_rss_mb=result["runtime"]["peak_rss_mb"],
                 )
-        row["size_bucket"] = _size_bucket(row["units_scored"])
+        row["units_estimated"] = None
         rows.append(row)
+    _size_unfinished_runs(rows)
+    for row in rows:
+        row["size_bucket"] = _size_bucket(
+            row["units_scored"] if row["units_scored"] is not None else row["units_estimated"]
+        )
     return rows
+
+
+def _size_unfinished_runs(rows: list[dict[str, Any]]) -> None:
+    """Give a run without a measurement the size its completed siblings agree on, if any."""
+    sizes: dict[tuple[Any, ...], set[int]] = {}
+    for row in rows:
+        if row["units_scored"] is not None:
+            sizes.setdefault(_cell(row), set()).add(row["units_scored"])
+    for row in rows:
+        known = sizes.get(_cell(row), set())
+        if row["units_scored"] is None and len(known) == 1:
+            row["units_estimated"] = next(iter(known))
+
+
+def _cell(row: dict[str, Any]) -> tuple[Any, ...]:
+    return (row["study"], row["group"], row["protocol"], row["operator"], row["severity"])
 
 
 def _distribution(values: list[float]) -> dict[str, float] | None:
@@ -130,18 +156,24 @@ def summarise(
     for key, members in sorted(cells.items()):
         done = [r for r in members if r["status"] == "completed"]
         timeouts = [r for r in members if r["status"] == "timeout"]
-        failed = [r for r in members if r["status"] not in ("completed", "timeout")]
+        missing = [r for r in members if r["status"] == "missing_artifact"]
+        failed = [
+            r for r in members if r["status"] not in ("completed", "timeout", "missing_artifact")
+        ]
         bounded = [r["seconds"] for r in done] + [timeout] * len(timeouts)
         out[key] = {
             "n_attempts": len(members),
             "n_completed": len(done),
             "n_timeout": len(timeouts),
             "n_failed": len(failed),
+            "n_missing_artifact": len(missing),
             "timeout_fraction": len(timeouts) / len(members),
             "success_fraction": len(done) / len(members),
             "seconds": _distribution([r["seconds"] for r in done]),
             "peak_rss_mb": _distribution([r["peak_rss_mb"] for r in done]),
-            "seconds_lower_bound": {**_distribution(bounded), "censored_n": len(timeouts)},
+            "seconds_lower_bound": (
+                {**_distribution(bounded), "censored_n": len(timeouts)} if bounded else None
+            ),
             "median_recall": float(np.median([r["recall_at_k"] for r in done])) if done else None,
         }
     return out
@@ -153,6 +185,29 @@ def scaling(rows: list[dict[str, Any]]) -> dict[str, Any]:
         return {"n": len(done), "spearman": None, "p": None}
     result = stats.spearmanr([r["units_scored"] for r in done], [r["seconds"] for r in done])
     return {"n": len(done), "spearman": float(result.statistic), "p": float(result.pvalue)}
+
+
+def scaling_lower_bound(rows: list[dict[str, Any]], *, timeout: float) -> dict[str, Any]:
+    """Rank correlation of runtime with units, timeouts entering at the limit (a lower bound)."""
+    points = [(r["units_scored"], r["seconds"]) for r in rows if r["status"] == "completed"]
+    late = [
+        (r["units_estimated"], timeout)
+        for r in rows
+        if r["status"] == "timeout" and r.get("units_estimated") is not None
+    ]
+    points += late
+    out: dict[str, Any] = {
+        "n": len(points),
+        "n_censored": len(late),
+        "spearman": None,
+        "p": None,
+        "population": "completed runs plus timeouts at the limit, sized from siblings; "
+        "the correlation is a lower bound",
+    }
+    if len(points) >= 3 and len({u for u, _ in points}) >= 2:
+        result = stats.spearmanr([u for u, _ in points], [s for _, s in points])
+        out.update(spearman=float(result.statistic), p=float(result.pvalue))
+    return out
 
 
 def pareto_front(cells: dict[str, dict[str, float]]) -> list[str]:
@@ -188,7 +243,7 @@ def report(rows: list[dict[str, Any]], *, timeout: float, environment: str) -> d
             cell = by_pd[f"{protocol}|{detector}"]
             if cell["seconds"] is not None:
                 cells[detector] = {
-                    "median_seconds": cell["seconds"]["median"],
+                    "median_seconds": cell["seconds_lower_bound"]["median"],
                     "median_recall": cell["median_recall"],
                 }
         fronts[protocol] = pareto_front(cells)
@@ -209,8 +264,16 @@ def report(rows: list[dict[str, Any]], *, timeout: float, environment: str) -> d
         "by_size": summarise(
             [r for r in rows if r["size_bucket"]], ("size_bucket",), timeout=timeout
         ),
+        "size_coverage": {
+            "sized": sum(1 for r in rows if r["size_bucket"]),
+            "unsized": sum(1 for r in rows if not r["size_bucket"]),
+        },
         "scaling_by_detector": {
             d: scaling([r for r in rows if r["detector"] == d])
+            for d in sorted({r["detector"] for r in rows})
+        },
+        "scaling_by_detector_lower_bound": {
+            d: scaling_lower_bound([r for r in rows if r["detector"] == d], timeout=timeout)
             for d in sorted({r["detector"] for r in rows})
         },
         "pareto_front_by_protocol": fronts,

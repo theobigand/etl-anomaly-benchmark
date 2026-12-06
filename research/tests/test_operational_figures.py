@@ -45,6 +45,7 @@ def test_cost_cells_are_medians_over_completed_runs_of_one_protocol():
     assert sorted(cells) == ["knn", "lof", "zscore"]
     assert cells["zscore"] == {"median_seconds": 2.0, "median_recall": pytest.approx(0.3)}
     assert cells["lof"] == {"median_seconds": 60.0, "median_recall": 0.1}
+    assert of.cost_cells(ROWS, "P-TAB", timeout=900.0)["lof"]["median_seconds"] == 480.0
     assert of.cost_cells(ROWS, "P-REL") == {}
 
 
@@ -110,7 +111,7 @@ def test_cost_figure_places_every_detector_at_its_medians_and_labels_it():
     )
     assert points["zscore"] == pytest.approx((2.0, 0.3))
     assert points["knn"] == (50.0, 0.5)
-    assert points["lof"] == (60.0, 0.1)
+    assert points["lof"] == (480.0, 0.1)
     assert [len(ax.collections) for ax in fig.axes] == [3, 0, 0, 0, 1]
 
 
@@ -218,7 +219,8 @@ def test_captions_state_what_is_plotted_and_what_is_excluded():
     cost = of.figure_cost_detection(ROWS).get_suptitle()
     assert cost == (
         "Detection quality versus cost per protocol; black outline = Pareto-efficient "
-        "(cheaper and not less accurate). Medians over pooled completed runs; exploratory."
+        "(cheaper and not less accurate). Medians over pooled runs; timed-out runs enter the "
+        "runtime at the limit (lower bound); exploratory."
     )
 
 
@@ -246,9 +248,9 @@ def test_command_line_combines_studies_and_splits_names_at_the_first_equals_sign
     figure_rows = []
     original = of.figure_cost_detection
 
-    def spy(rows):
+    def spy(rows, timeout):
         figure_rows.extend(rows)
-        return original(rows)
+        return original(rows, timeout)
 
     monkeypatch.setattr(of, "figure_cost_detection", spy)
     argv = ["--study", f"one={first}", "--study", f"two={second}"]
@@ -273,3 +275,14 @@ def test_command_line_closes_every_figure_it_creates(tmp_path):
     _write_study(study)
     of.main(["--study", f"s={study}", "--output-dir", str(tmp_path / "o")])
     assert plt.get_fignums() == []
+
+
+def test_cost_cells_bound_a_detector_that_times_out_at_the_registered_limit():
+    rows = [
+        _row("P-TAB", "knn", 1.0, 10.0, 0.5),
+        _row("P-TAB", "knn", None, None, None, status="timeout"),
+        _row("P-TAB", "knn", None, None, None, status="timeout"),
+    ]
+    assert of.cost_cells(rows, "P-TAB")["knn"]["median_seconds"] == 1.0
+    bounded = of.cost_cells(rows, "P-TAB", timeout=900.0)
+    assert bounded["knn"] == {"median_seconds": 900.0, "median_recall": 0.5}

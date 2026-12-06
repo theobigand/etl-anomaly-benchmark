@@ -47,8 +47,13 @@ def _distribution_panel(ax: Any, rows: list[dict[str, Any]], field: str, label: 
     ax.set_xlabel(label)
 
 
-def cost_cells(rows: list[dict[str, Any]], protocol: str) -> dict[str, dict[str, float]]:
-    """Median runtime and recall per detector over the completed runs of one protocol."""
+def cost_cells(
+    rows: list[dict[str, Any]], protocol: str, timeout: float | None = None
+) -> dict[str, dict[str, float]]:
+    """Median runtime and recall per detector over the completed runs of one protocol.
+
+    With ``timeout``, timed-out runs enter the runtime median at the limit (a lower bound), so a
+    detector that hits the limit cannot look cheap; recall stays over completed runs."""
     cells = {}
     for detector in sorted({r["detector"] for r in rows if r["protocol"] == protocol}):
         done = [
@@ -60,10 +65,31 @@ def cost_cells(rows: list[dict[str, Any]], protocol: str) -> dict[str, dict[str,
         ]
         if done:
             cells[detector] = {
-                "median_seconds": float(np.median([r["seconds"] for r in done])),
+                "median_seconds": float(
+                    np.median(_seconds(rows, protocol, detector, done, timeout))
+                ),
                 "median_recall": float(np.median([r["recall_at_k"] for r in done])),
             }
     return cells
+
+
+def _seconds(
+    rows: list[dict[str, Any]],
+    protocol: str,
+    detector: str,
+    done: list[dict[str, Any]],
+    timeout: float | None,
+) -> list[float]:
+    late = (
+        [
+            timeout
+            for r in rows
+            if r["protocol"] == protocol and r["detector"] == detector and r["status"] == "timeout"
+        ]
+        if timeout is not None
+        else []
+    )
+    return [r["seconds"] for r in done] + late
 
 
 def figure_distributions(rows: list[dict[str, Any]], timeout: float) -> Figure:
@@ -80,11 +106,11 @@ def figure_distributions(rows: list[dict[str, Any]], timeout: float) -> Figure:
     return fig
 
 
-def figure_cost_detection(rows: list[dict[str, Any]]) -> Figure:
+def figure_cost_detection(rows: list[dict[str, Any]], timeout: float = 900.0) -> Figure:
     fig, axes = plt.subplots(1, len(PROTOCOLS), figsize=(15, 3.6), sharey=True)
     for index, protocol in enumerate(PROTOCOLS):
         ax = axes[index]
-        cells = cost_cells(rows, protocol)
+        cells = cost_cells(rows, protocol, timeout)
         front = set(op.pareto_front(cells))
         for name, cell in cells.items():
             ax.scatter(
@@ -107,7 +133,8 @@ def figure_cost_detection(rows: list[dict[str, Any]]) -> Figure:
     axes[0].set_ylabel("Median recall@k")
     fig.suptitle(
         "Detection quality versus cost per protocol; black outline = Pareto-efficient "
-        "(cheaper and not less accurate). Medians over pooled completed runs; exploratory.",
+        "(cheaper and not less accurate). Medians over pooled runs; timed-out runs enter the "
+        "runtime at the limit (lower bound); exploratory.",
         fontsize=9,
     )
     fig.tight_layout()
@@ -127,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for name, fig in (
         ("runtime_memory_by_detector.png", figure_distributions(rows, args.timeout)),
-        ("cost_versus_detection.png", figure_cost_detection(rows)),
+        ("cost_versus_detection.png", figure_cost_detection(rows, args.timeout)),
     ):
         fig.savefig(args.output_dir / name, dpi=200)
         plt.close(fig)

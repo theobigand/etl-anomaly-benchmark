@@ -18,6 +18,18 @@ def _entry(cluster, floor=True, exposed=False):
     return {"cluster": cluster, "floor": floor, "exposed": exposed}
 
 
+def _cls(value):
+    return {"exposure_restrictions": {"exposure_class": value}}
+
+
+def _unexposed_audit(tmp_path, groups):
+    import json
+
+    audit = tmp_path / "unexposed_audit.json"
+    audit.write_text(json.dumps({"groups": {g: _cls("unexposed") for g in groups}}))
+    return audit
+
+
 @pytest.mark.parametrize(
     ("group", "entry", "protocols", "expected"),
     [
@@ -93,7 +105,7 @@ def test_build_reads_the_records_and_counts_each_disposition(tmp_path):
         {"group": "bad", "status": "fail", "test_units": 0},
     ]
     pool.write_text(json.dumps(rows))
-    out = cd.build(tmp_path, pilot, e1, reserved, pool)
+    out = cd.build(tmp_path, pilot, e1, reserved, pool, audit=_unexposed_audit(tmp_path, ledger))
     assert out["dispositions"] == {
         "bad": "excluded_with_evidence",
         "exp": "exploratory_evaluation_e1",
@@ -156,7 +168,13 @@ def test_build_adds_the_groups_and_reserved_clusters_of_an_extension_study(tmp_p
     rows.append({"group": "f", "status": "fail", "test_units": 5000})  # large but did not load
     pool.write_text(json.dumps(rows))
     out = cd.build(
-        tmp_path, pilot, e1, reserved, pool, {"exploratory_evaluation_e3": (panel, extra_reserved)}
+        tmp_path,
+        pilot,
+        e1,
+        reserved,
+        pool,
+        {"exploratory_evaluation_e3": (panel, extra_reserved)},
+        audit=_unexposed_audit(tmp_path, ("a", "b", "f", "r")),
     )
     assert out["dispositions"] == {
         "a": "exploratory_evaluation_e3",
@@ -178,7 +196,9 @@ def test_a_reserved_group_with_outcome_exposure_is_not_confirmatory_capacity():
     assert cd.classify("r1", _entry("cr"), ["P-TAB"], context, siblings) == (
         "reserved_outcome_exposed"
     )
-    assert cd.classify("r2", _entry("cr"), ["P-TAB"], context, siblings) == "reserved_holdout"
+    assert cd.classify("r2", _entry("cr"), ["P-TAB"], context, siblings) == (
+        "reserved_outcome_exposed"
+    )
     assert cd.classify("r1", _entry("cr"), ["P-TAB"], CTX, siblings) == "reserved_holdout"
 
 
@@ -218,7 +238,10 @@ def test_build_reads_the_outcome_class_of_the_audit(tmp_path):
     assert out["dispositions"] == {"r": "reserved_outcome_exposed", "u": "reserved_holdout"}
     assert out["counts"] == {"reserved_holdout": 1, "reserved_outcome_exposed": 1}
     without = cd.build(tmp_path, pilot, e1, reserved, pool)
-    assert without["dispositions"] == {"r": "reserved_holdout", "u": "reserved_holdout"}
+    assert without["dispositions"] == {
+        "r": "reserved_exposure_unknown",
+        "u": "reserved_exposure_unknown",
+    }
 
 
 def test_an_extension_study_without_a_reserve_claims_its_groups_and_represents_siblings(tmp_path):
@@ -248,4 +271,94 @@ def test_an_extension_study_without_a_reserve_claims_its_groups_and_represents_s
         "a": "exploratory_evaluation_e2",
         "b": "planned_exploratory_structural",
         "sib": "represented_by_cluster_sibling",
+    }
+
+
+def test_a_reserved_group_is_exposed_when_a_sibling_in_its_cluster_was_evaluated():
+    siblings = {"cr": {"r1", "p"}}
+    assert cd.classify("r1", _entry("cr"), ["P-TAB"], CTX, siblings) == "reserved_outcome_exposed"
+
+
+def test_a_reserved_group_is_exposed_when_a_sibling_carries_prior_exposure():
+    context = {**CTX, "exposed_clusters": {"cr"}}
+    assert cd.classify("r1", _entry("cr"), ["P-TAB"], context, {"cr": {"r1"}}) == (
+        "reserved_outcome_exposed"
+    )
+
+
+def test_a_reserved_cluster_with_unknown_exposure_is_not_confirmatory_capacity():
+    context = {**CTX, "exposure_unknown": {"r2"}}
+    siblings = {"cr": {"r1", "r2"}}
+    assert cd.classify("r1", _entry("cr"), ["P-TAB"], context, siblings) == (
+        "reserved_exposure_unknown"
+    )
+
+
+def test_exposure_wins_over_unknown_exposure():
+    context = {**CTX, "exposure_unknown": {"r2"}, "outcome_exposed": {"r1"}}
+    siblings = {"cr": {"r1", "r2"}}
+    assert cd.classify("r2", _entry("cr"), ["P-TAB"], context, siblings) == (
+        "reserved_outcome_exposed"
+    )
+
+
+def _corpus(tmp_path, groups, reserved_clusters, audit_groups):
+    """Synthetic corpus: ``groups`` maps a group to (cluster, ledger exposed flag)."""
+    import json
+
+    table = {g: {"cluster": c, "floor": True, "exposed": x} for g, (c, x) in groups.items()}
+    ledger = {g: {"protocols": ["P-TAB"]} for g in table}
+    (tmp_path / "utilization_ledger.json").write_text(json.dumps({"groups": ledger}))
+    (tmp_path / "unit_pilot_panel.json").write_text(json.dumps({"table": table}))
+    pilot, e1, reserved, pool, audit = (
+        tmp_path / n for n in ("pilot.json", "e1.json", "reserved.json", "pool.json", "audit.json")
+    )
+    pilot.write_text(json.dumps({"groups": [], "technical_exclusions": {}}))
+    e1.write_text(json.dumps({"groups": []}))
+    reserved.write_text(json.dumps({"clusters": reserved_clusters}))
+    pool.write_text(json.dumps([]))
+    audit.write_text(json.dumps({"groups": audit_groups}))
+    return pilot, e1, reserved, pool, audit
+
+
+def test_build_rejects_confirmatory_capacity_for_groups_the_audit_does_not_describe(tmp_path):
+    args = _corpus(
+        tmp_path,
+        {"known": ("c1", False), "silent": ("c2", False), "blank": ("c3", False)},
+        ["c1", "c2", "c3"],
+        {"known": _cls("unexposed"), "blank": {"exposure_restrictions": {}}},
+    )
+    out = cd.build(tmp_path, *args[:4], audit=args[4])["dispositions"]
+    assert out == {
+        "known": "reserved_holdout",
+        "silent": "reserved_exposure_unknown",
+        "blank": "reserved_exposure_unknown",
+    }
+
+
+def test_build_treats_a_ledger_exposure_flag_as_exposure_even_if_the_audit_says_unexposed(
+    tmp_path,
+):
+    args = _corpus(
+        tmp_path,
+        {"a": ("c1", True), "b": ("c1", False)},
+        ["c1"],
+        {"a": _cls("unexposed"), "b": _cls("unexposed")},
+    )
+    out = cd.build(tmp_path, *args[:4], audit=args[4])["dispositions"]
+    assert out == {"a": "reserved_outcome_exposed", "b": "reserved_outcome_exposed"}
+
+
+def test_build_propagates_one_siblings_exposure_to_the_whole_reserved_cluster(tmp_path):
+    args = _corpus(
+        tmp_path,
+        {"a": ("c1", False), "b": ("c1", False), "c": ("c2", False)},
+        ["c1", "c2"],
+        {"a": _cls("outcome"), "b": _cls("unexposed"), "c": _cls("unexposed")},
+    )
+    out = cd.build(tmp_path, *args[:4], audit=args[4])["dispositions"]
+    assert out == {
+        "a": "reserved_outcome_exposed",
+        "b": "reserved_outcome_exposed",
+        "c": "reserved_holdout",
     }

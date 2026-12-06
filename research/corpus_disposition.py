@@ -28,8 +28,16 @@ def classify(
         if group in groups:
             return label
     if cluster in context["reserved_clusters"]:
-        if group in context.get("outcome_exposed", ()):
+        members = siblings.get(cluster, set()) | {group}
+        evaluated = context["pilot"] | context["exploratory"] | set().union(*extensions.values())
+        if (
+            cluster in context.get("exposed_clusters", ())
+            or members & context.get("outcome_exposed", set())
+            or members & evaluated
+        ):
             return "reserved_outcome_exposed"
+        if members & context.get("exposure_unknown", set()):
+            return "reserved_exposure_unknown"
         return "reserved_holdout"
     if entry["exposed"]:
         return "prior_evidence_exposed"
@@ -47,13 +55,23 @@ def classify(
     return "pending_executor_probe"
 
 
-def _outcome_exposed(audit: Path | None) -> set[str]:
-    if audit is None:
-        return set()
-    groups = json.loads(audit.read_text())["groups"]
-    return {
-        g for g, e in groups.items() if e["exposure_restrictions"]["exposure_class"] != "unexposed"
-    }
+def _exposure_classes(audit: Path | None, groups: set[str]) -> tuple[set[str], set[str]]:
+    """(outcome-exposed groups, groups whose exposure is unknown).
+
+    Fail closed: without an audit, or for a group the audit does not describe or whose class is
+    absent or not a string, exposure is unknown and the group cannot count as confirmatory capacity.
+    """
+    described = json.loads(audit.read_text())["groups"] if audit is not None else {}
+    exposed: set[str] = set()
+    unknown: set[str] = set()
+    for group in groups:
+        restrictions = described.get(group, {}).get("exposure_restrictions")
+        label = restrictions.get("exposure_class") if isinstance(restrictions, dict) else None
+        if not isinstance(label, str) or not label:
+            unknown.add(group)
+        elif label != "unexposed":
+            exposed.add(group)
+    return exposed, unknown
 
 
 def build(
@@ -68,8 +86,11 @@ def build(
     """``extensions`` maps a disposition label to the (panel, reserved holdout) of a later study;
     the reserved holdout is None when the study set none aside.
 
-    ``audit`` is the corpus technical audit; a reserved group whose exposure class is not
-    ``unexposed`` cannot count as confirmatory capacity (D-02).
+    ``audit`` is the corpus technical audit. A reserved group is confirmatory capacity only if no
+    group of its cluster is evaluated, flagged as exposed in the ledger or outcome-exposed in the
+    audit (D-02), and the audit describes every group of the cluster; otherwise it is
+    ``reserved_outcome_exposed`` or, when the audit is absent or silent,
+    ``reserved_exposure_unknown``.
     """
     ledger = json.loads((evidence / "utilization_ledger.json").read_text())["groups"]
     table = json.loads((evidence / "unit_pilot_panel.json").read_text())["table"]
@@ -80,6 +101,7 @@ def build(
     structural = {g for g, e in table.items() if e["cluster"] in technical}
     failed = (probed - eligible) | structural
     later = extensions or {}
+    exposed_groups, unknown_groups = _exposure_classes(audit, set(ledger))
     context = {
         "pilot": set(json.loads(pilot.read_text())["groups"]),
         "exploratory": set(json.loads(e1.read_text())["groups"]),
@@ -96,7 +118,9 @@ def build(
         ),
         "eligible": eligible,
         "floor_failed_load": failed,
-        "outcome_exposed": _outcome_exposed(audit),
+        "outcome_exposed": exposed_groups,
+        "exposure_unknown": unknown_groups,
+        "exposed_clusters": {e["cluster"] for e in table.values() if e["exposed"]},
     }
     siblings: dict[str, set[str]] = defaultdict(set)
     for group, entry in table.items():
