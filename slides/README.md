@@ -64,4 +64,4 @@ Behaviour. State is a pure function of (slide, step), so backward navigation, re
 
 ## Limits
 
-Fonts (Futura, Avenir Next, Menlo) are macOS system fonts: the PDF is portable, the HTML is not. The Grafana screenshot (`assets/`) is the only raster. Mutable facts are read at build time; rebuild after any evidence change.
+Fonts (Futura, Avenir Next, Menlo) are macOS system fonts: the PDF embeds them and is portable, the HTML is not. The stylesheet lists Liberation Sans, DejaVu Sans and DejaVu Sans Mono as fallbacks, so the HTML builds and renders on Linux, but with different metrics: the committed `deck.pdf` is the macOS rendering, and the layout, motion and axe QA has only been run on macOS. A Linux run of `make verify-slides` is the open portability check. The Grafana screenshot (`assets/`) is the only raster. Mutable facts are read at build time; rebuild after any evidence change.

@@ -202,8 +202,8 @@ paper:
 
 # Slide quality: require the committed deck to match its generator, run the content tests, then the
 # layout, motion and axe QA in headless Chromium (slides/qa.py, via pytest). Fails when no Chromium or Node
-# is found; it is never skipped. Needs CHROME or a Playwright Chromium, and the npm packages
-# playwright and axe-core on NODE_PATH or installed globally.
+# is found; it is never skipped. Needs CHROME or a Playwright Chromium; the npm packages playwright and
+# axe-core are pinned in slides/package.json and installed by the target.
 # Development feedback only, never evidence: focused native mutation run of one module, e.g.
 #   make mutation-focus MODULE=research.typed_run
 # mutants/mutmut-stats.json maps tests to functions and is derived data (it holds no verdicts). A test
@@ -217,6 +217,7 @@ mutation-focus:
 	python -m mutmut results --all true | grep "$(MODULE)\." | awk '{print $$NF}' | sort | uniq -c
 
 verify-slides:
+	cd slides && bun install --frozen-lockfile
 	python slides/build.py --check
 	SLIDES_REQUIRE_BROWSER=1 python -m pytest slides/tests -o addopts="-ra -q" -p no:cacheprovider
 

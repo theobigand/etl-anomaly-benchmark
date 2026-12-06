@@ -1,0 +1,9 @@
+{
+  "name": "deck-qa",
+  "private": true,
+  "description": "Pinned tooling for the deck layout, motion and axe QA (slides/qa.py).",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1"
+  }
+}
