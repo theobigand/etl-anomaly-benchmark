@@ -1,9 +1,9 @@
 {
   "evidence_state": {
     "evidence-path-missing": 34,
-    "no-evidence-pointer": 144,
+    "no-evidence-pointer": 133,
     "not-applicable-unticked": 167,
-    "section-evidence-exists": 92
+    "section-evidence-exists": 103
   },
   "milestone": {
     "M03": 125,
@@ -31,8 +31,8 @@
   },
   "status": {
     "BLOCKED": 4,
-    "COMPLETED": 92,
-    "IMPLEMENTED_UNVERIFIED": 178,
+    "COMPLETED": 103,
+    "IMPLEMENTED_UNVERIFIED": 167,
     "INCOMPLETE": 114,
     "OWNER_DEPENDENT": 45,
     "SUPERSEDED": 4

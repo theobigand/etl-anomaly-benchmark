@@ -445,7 +445,7 @@ def _section_evidence(lines: list[str]) -> dict[str, list[tuple[set[int] | None,
             section = m.group(1)
         elif line.startswith("## "):
             section = line[3:].strip()
-        if line.startswith("Evidence for") or (line.startswith("Evidence") and "task" in line[:40]):
+        if line.startswith("Evidence"):
             para = [line]
             for nxt in lines[i + 1 :]:
                 if not nxt.strip() or nxt.startswith(("- ", "#")):

@@ -85,4 +85,4 @@ S13 (live acquisition) and S15, S16, S21 stay recorded without an issue until an
 2. M02: typed contracts (A-03), configuration and resource guard (A-04, A-09), security audit (A-07).
 3. M03/M04: dated search protocol for the literature refresh (F-01) and the outcome-blind coverage-target table (D-01); no acquisition before the table is committed.
 4. M09: dated analysis note for the exploratory analyses of E1 to E4 and F1 (ST-02) before any number is read.
-5. R-02: stratified verification sample of the 178 ticked-but-unverified tasks and repair of the 34 broken evidence pointers.
+5. R-02: stratified verification sample of the 167 ticked-but-unverified tasks and repair of the 34 broken evidence pointers.
