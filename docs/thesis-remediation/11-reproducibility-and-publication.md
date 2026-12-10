@@ -52,14 +52,14 @@ Evidence for T336, T340, T341, T345, T357-T364 (2026-11-29): `paper/main.tex` re
 - [x] T369 Add recent references only after primary-source verification.
 - [x] T370 Standardize bibliography formatting.
 - [x] T371 Add code and data availability statements.
-- [x] T372 Add a funding declaration based on the actual funding situation.
-- [x] T373 Add an accurate competing-interests declaration.
+- [ ] T372 Add a funding declaration based on the actual funding situation. _(2026-12-10: needs owner attestation, see docs/maintenance/PROJECT_AUDIT_2026-12-10.md, B6)_
+- [ ] T373 Add an accurate competing-interests declaration. _(2026-12-10: needs owner attestation, see docs/maintenance/PROJECT_AUDIT_2026-12-10.md, B6)_
 - [x] T374 Describe dataset governance.
 - [x] T375 Verify licenses before claiming all data can be freely redistributed.
 - [x] T376 Document restrictions on Kaggle and other datasets.
 - [x] T377 Describe limitations of anonymization in banking data.
-- [x] T378 Comply with applicable institutional disclosure and research-integrity policies.
-- [x] T379 Verify IEEE formatting against the master's thesis submission requirements.
+- [ ] T378 Comply with applicable institutional disclosure and research-integrity policies. _(2026-12-10: needs owner attestation, see docs/maintenance/PROJECT_AUDIT_2026-12-10.md, B6)_
+- [ ] T379 Verify IEEE formatting against the master's thesis submission requirements. _(2026-12-10: needs owner attestation, see docs/maintenance/PROJECT_AUDIT_2026-12-10.md, B6)_
 - [x] T380 Proofread the final PDF for symbols, tables, captions, equations, pagination, and references.
 
 Evidence for T367-T380 (#101, 2026-11-29): Every entry in `paper/references.bib` maintains 1-to-1 primary-source verification in `verification/references.md` with standardized IEEE formatting; `paper/main.tex` includes explicit Code and Data Availability, Dataset Governance and Non-Redistribution (Kaggle/UCI/ADBench licence boundaries), Banking Anonymization Limitations (PCA-transformed features), Unfunded Thesis Declaration, Zero Competing Interests, and Institutional Research Integrity disclosures; `paper/main.pdf` (35 pages, IEEEtran two-column format) compiled cleanly with zero new overfull hboxes, passed `tests/test_manuscript_claims.py` and `python -m verification.claims check --structure-only`, and was visually inspected page by page.
