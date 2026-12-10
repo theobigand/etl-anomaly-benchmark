@@ -26,10 +26,10 @@ Status: **S** satisfied, **P** partially satisfied in the revised manuscript. Ow
 |---|---|---|---|---|---|---|
 | T304 | Organize results by RQ1 to RQ4 | Answers to the Research Questions, p. 14 | cross-study synthesis | RQ table added; Results stay organized by study | S | pending |
 | T307 | Corrected paired comparisons | Results p. 11 to 12; appendix | `exploratory_e3_results_2026-12-05.md` | Holm outcome stated in text; a three-family table of adjusted values is not added | P | pending |
-| T308 | Dispersion across datasets | p. 12 (F1 table), p. 14 | `exploratory_e1_results_2026-12-04.md` | Sign changes across sources are stated; per-arm cluster SD range is not tabulated | P | pending |
+| T308 | Dispersion across datasets | p. 12 (F1 table), p. 14 | `exploratory_e1_results_2026-12-04.md` | Sign changes across sources are stated; the across-cluster SD range per P-TAB arm (E1 and E3) is now given in the E3 paragraph, generated from the extension report | S | pending |
 | T309 | Negative outcomes and non-convergence | p. 12, p. 14 | F1 results; neural convergence audit | F1 negative result added; the neural convergence audit is not summarised | P | pending |
 | T310 | Separate original from additional studies | p. 11 (study ledger) | E1b and S1 records | Ledger names every study and amendment | S | pending |
-| T311 | Exact sample sizes | p. 11 to 12 | d15 feasibility review | Ledger and F1 table carry denominators; n is not in the E1/E3 recurrence caption | P | pending |
+| T311 | Exact sample sizes | p. 11 to 12 | d15 feasibility review | Ledger and F1 table carry denominators; the E1/E3 recurrence caption now states 21 or 22 and 14 clusters | S | pending |
 | T312 | No cross-population metric comparison | Section V.C; cost figure | `DESIGN_DECISION_2026-11-21.md` | Unchanged, already satisfied | S | pending |
 | T313 | Remove unsupported equivalence claims | p. 9, p. 17 | `validity/summary.md` | Discussion wording corrected | S | pending |
 | T314 | Limit neural conclusions | p. 7, p. 17 | `verification/deep_models.md` | Unchanged, already satisfied; unit-level neural gap now stated | S | pending |
@@ -53,7 +53,7 @@ Status: **S** satisfied, **P** partially satisfied in the revised manuscript. Ow
 | T333 | Bound operational recommendations | p. 17 | none | Unchanged, already satisfied | S | pending |
 | T335 | Demonstrated findings versus future work | p. 18 | `REVIEW_POLICY.md` | Stale next step replaced | S | pending |
 
-Totals: 22 satisfied, 6 partial (T307, T308, T309, T311, T315, T324), none unsupported. The partial items are optional polish and
+Totals: 24 satisfied, 4 partial (T307, T309, T315, T324), none unsupported. The partial items are optional polish and
 are listed for owner decision; none changes a claim.
 
 ## 3. Not done

@@ -101,7 +101,7 @@ In E1 every P-TS run of nine clusters failed with an integer-dtype error ($405$ 
 In E1 (\fClustersTab{} P-TAB and \fClustersTs{} P-TS clusters, ten arms) the rule-minus-ML contrast at the registered $1\pct{}$ budget is not one number: it runs from about $+0.21$ for a thirty-fold scale fault to about $-0.07$ for a four-SD spike, and a pooled mean hides sign changes between sources. Mechanism and severity decide which family looks better, partly because a Z-score or IQR rule reads exactly the magnitude that a scale or level fault changes; the results describe operators and not detectors in the abstract. At that budget the share of injected units that neither family detects is the largest share in most arms ($0.36$ to $0.83$ in P-TAB).
 E2 covers the structural protocols with valid results for P-REL ($17$ clusters), P-SEQ ($4$) and P-NEST ($2$): the native constraint rules are ceilings for the structure the operator breaks (a gap of $0.63$ to the learned detectors on P-REL), and P-SEQ and P-NEST contrasts cannot be inferred from two to four clusters.
 E3 repeats the E1 design on new clusters. The rule-minus-ML contrast at a $1\pct{}$ alert budget keeps its sign in four of five P-TAB arms between E1 and E3
-(Figure~\ref{fig:e3-recurrence}); these are exploratory estimates with cluster-level intervals, not confirmation.
+(Figure~\ref{fig:e3-recurrence}); these are exploratory estimates with cluster-level intervals, not confirmation. The standard deviation of the contrast across clusters is $\sdEOneLo{}$ to $\sdEOneHi{}$ per P-TAB arm in E1 and $\sdEThreeLo{}$ to $\sdEThreeHi{}$ in E3, so individual sources differ widely and the intervals of the means reflect the number of clusters.
 Holm adjustment over the five P-TAB arms of the registered new-study analysis (E3 only) leaves two arms distinguishable from zero, registered ×10
 and scale ×30. The registered pooled E1 and E3 P-TAB family, which is descriptive, adds shift 2 SD, whose negative sign is opposite to the two
 large multiplicative arms. A ten-arm family that also pools the P-TS arms is an unregistered exploratory extension and is not part of the
@@ -111,7 +111,7 @@ mechanisms, so a single pooled confirmatory contrast would average opposing effe
 \centering
 \includegraphics[width=\columnwidth]{figures/e1_e3_rule_minus_ml.png}
 \caption{Rule minus ML recall at a 1 percent alert budget, E1 against E3 (one curator); cluster mean and 95 percent
-bootstrap interval. Exploratory evidence.}
+bootstrap interval; E1 has 21 or 22 clusters per arm and E3 has 14. Exploratory evidence.}
 \label{fig:e3-recurrence}
 \end{figure}
 
