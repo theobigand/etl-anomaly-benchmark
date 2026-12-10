@@ -71,9 +71,22 @@ None of these has been performed. The automated runs (axe on the deck, Playwrigh
 | M6 | Human usability and second critique | #267 | A reader other than the author | Read the deck against the paper and list every claim the evidence does not support | Zero unsupported claims | None found, or each is fixed | Any left |
 | M7 | Defense rehearsal | #272 | A listener, timer | Run `REHEARSAL_GUIDE.md` against the question bank | Within the allotted time and every claim traceable | Both | Over time or untraceable claim |
 
+### Suggested order for M1 to M7 (least effort first)
+
+1. M1 and M2 together: one Safari session on the deck and the Explorer.
+2. M5 in the same sitting (dark theme and narrow widths use the same Explorer).
+3. M3: one VoiceOver session over the deck and the Explorer.
+4. M6: a second reader of the deck against the paper, ideally the supervisor.
+5. M7: rehearsal with a listener, after M6 so that fixes are in.
+6. M4 last, on the defense projector, once the deck is final.
+
+Record each result as in the table above; none has been performed.
+
 ## 5. Roadmap
 
 No academic deadline exists in the repository and none is invented here.
+
+**State in GitHub:** every open issue carries its roadmap and status label and a status block (audit section 11).
 
 **A, before submission:** D10 (declarations and school rules), D1, D2, D11, D12; D3, D4, D5, D8 recorded so that the limitation issues close with a disposition; the tracker #191.
 **B, before the defense:** M1 to M7; packaging checklist of #272; D6 (release after the defense).
