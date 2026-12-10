@@ -57,7 +57,7 @@ SURFACES = {
 
 # Wording that the thesis has retired, or that contradicts the recorded state.
 RETIRED = [
-    r"independent human review",
+    r"(?<!no )(?<!not )(?<!without )independent human review",  # a negated disclosure is allowed
     r"independent methodological review",
     r"awaiting independent review",
     r"independent review of the (statistical )?design",

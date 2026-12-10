@@ -412,6 +412,11 @@ def fixed_rows(evidence: Path = EVIDENCE) -> str:
     return "\n".join(lines)
 
 
+def _p_text(value: float) -> str:
+    """A resampled p-value is never exactly zero; print the resolution floor instead."""
+    return "$<$0.001" if value < 0.0005 else f"{value:.3f}"
+
+
 def clustered_rows(evidence: Path = EVIDENCE) -> str:
     """Rows of the paired-difference table: problem and source bootstrap, Holm-adjusted p."""
     analysis = json.loads((evidence / "source_clustered" / "analysis.json").read_text())
@@ -426,7 +431,7 @@ def clustered_rows(evidence: Path = EVIDENCE) -> str:
         lines.append(
             rf"{NAMES[first]} $-$ {NAMES[second]} & {item['problems']} "
             f"& {cell(item['by_problem'])} & {cell(item['by_source'])} "
-            f"& {item['holm_p_by_source']:.3f} \\\\"
+            f"& {_p_text(item['holm_p_by_source'])} \\\\"
         )
     return "\n".join(lines)
 
