@@ -8,7 +8,7 @@ status and decisions live in `docs/thesis-remediation/` and `docs/roadmap/`; thi
 | Deliverable | Location | Tracked | Built result | Command |
 |---|---|---|---|---|
 | Manuscript (IEEEtran, 19 pages) | `paper/` | yes: sources, generators, figures, bibliography, `main.pdf` | `paper/main.pdf` | `make paper` (`paper/build.sh`) |
-| Defence deck (cobalt, 41 main slides and 8 backups) | `slides/` | yes: sources, engine, QA scripts, `deck.html`, `deck.pdf`, notes, inventory | `slides/deck.html`, `slides/deck.pdf` | `make slides` |
+| Defence deck (cobalt, 42 main slides and 8 backups) | `slides/` | yes: sources, engine, QA scripts, `deck.html`, `deck.pdf`, notes, inventory | `slides/deck.html`, `slides/deck.pdf` | `make slides` |
 | Thesis Explorer (React, Bun, loopback only) | `private/explorer/` | no: local and git-excluded | `private/explorer/dist/` | `cd private/explorer && bun run build && bun server/index.ts` |
 | Historical static site | `site/` | yes, not deployed | `site/dist/` | `make build-site` |
 

@@ -403,6 +403,31 @@ def build(deck, d):
         "[step 4] Atomic artifact persistence, and a finished run with the same configuration digest is returned as it is, so runs are resumable. Synthetic mode uses seeded fixtures and never reads a registered view. Real mode is fail-closed: the purpose scope registry, the unit approval and an authorisation record bound to the exact configuration are all checked before any view is opened. A request from a frontend is not approval.",
     ], steps=4, frames=(2, 4), layout="lifecycle")
 
+    # ---------------------------------------------------------------- answers to the research questions
+    ans = [("RQ1", "The rule against learned contrast depends on the fault mechanism, and the archived pool shows no clear leader. Neural detectors were not run at unit level."),
+           ("RQ2", "Mechanism and severity decide the sign. The profile holds in outline from synthetic to real tables, but not for multivariate and drift cells."),
+           ("RQ3", "The operating point moves precision and recall by an order of magnitude. The chronological against random split is not answered."),
+           ("RQ4", "Typical runs take about a second; nested pooled paths are the cost outlier. No claim about production scale.")]
+    sv = ""
+    for i, (rid, t_) in enumerate(ans):
+        y = i * 130
+        words = t_.split()
+        l1, l2, n = [], [], 0
+        cur = l1
+        for w in words:
+            if n + len(w) > 92 and cur is l1:
+                cur = l2; n = 0
+            cur.append(w); n += len(w) + 1
+        sv += G(f'<path d="M0 {y-8}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 62, rid, 46, "t-data") + T(150, y + 44, " ".join(l1), 28, "tx") + (T(150, y + 84, " ".join(l2), 28, "tx") if l2 else ""), i + 1, "rise")
+    sv += G(T(0, 560, "All four answers are exploratory, on injected faults, with the source group as the unit of inference.", 24, "tx m"), 4, "fade")
+    body = svg(1440, 600, sv, "Answers to the four research questions", 80, 240)
+    deck.add("rqanswers", "paper", "Research questions", "What the exploratory evidence answers, and what it leaves open", body, [
+        "[step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. No neural detector ran at unit level, so the neural contrasts are open.",
+        "[step 2] RQ2. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.",
+        "[step 3] RQ3. The operating point alone moves precision and recall by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot.",
+        "[step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.",
+    ], steps=4, layout="ruled rows")
+
     # ---------------------------------------------------------------- status: pending result
     gates = ["Enough unexposed clusters: 416 needed", "Outcome-blind acquisition or an amended design", "Owner authorisation of the confirmatory purpose", "One sealed run on the confirmatory cohort"]
     sv = ""
@@ -460,6 +485,6 @@ def build(deck, d):
         "To conclude, three statements.",
         "[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why there are five protocols and a temporal-batch path.",
         f"[step 2] Second, the corpus of {n_g} groups, the protocol engine and the platform are built, checked and documented.",
-        "[step 3] Third, the step that would give a scientific answer, the sealed run on the confirmatory cohort, has not been taken, because the decisions that authorise it are pending. What I can show is that the instrument works and has produced exploratory evidence: a fail-closed engine, an observable pipeline, an exploratory AIOps layer, verification of the code, and cluster-level studies on part of the corpus. It is not a ranking of detectors, and I would rather you hold me to that sentence.",
+        "[step 3] Third, the step that would give a scientific answer, the sealed run on the confirmatory cohort, has not been taken: it is not feasible with the present corpus, which has 22 usable unexposed clusters against 416 required, and it has not been authorised. What I can show is that the instrument works and has produced exploratory evidence: a fail-closed engine, an observable pipeline, an exploratory AIOps layer, verification of the code, and cluster-level studies on part of the corpus. It is not a ranking of detectors, and I would rather you hold me to that sentence.",
         "Thank you. I am happy to take questions; the backup slides cover the statistics, the accounting and the full inventories.",
     ], steps=3, layout="closing", kicker="Conclusion", status=False)

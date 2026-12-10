@@ -52,7 +52,7 @@ To study detectors you need faults you control. The registry defines eight batch
 
 [step 2] Two further questions belong to the platform. E1: do telemetry signals stay correlated across real containerised services under faults and collector outages. E2: can local text models and signal fusion separate silent data faults from infrastructure faults.
 
-[step 3] Look at the markers. For RQ1 to RQ4, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and for it every answer is pending. For E1 and E2 evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.
+[step 3] Look at the markers. For RQ1 to RQ4, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and on it the answers so far are exploratory, with no confirmatory result. For E1 and E2 evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.
 
 ## 6  Five contributions on two separated planes  (two-plane diagram, blue, 4 steps)
 
@@ -432,7 +432,17 @@ Two things are supported and two are not.
 
 [step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.
 
-## 39  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
+## 39  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
+
+[step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. No neural detector ran at unit level, so the neural contrasts are open.
+
+[step 2] RQ2. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.
+
+[step 3] RQ3. The operating point alone moves precision and recall by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot.
+
+[step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
+
+## 40  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
 This is the one slide where I state the status in full. Exploratory studies evaluated 185 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
 
@@ -446,7 +456,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted, not a human review.
 
-## 40  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
+## 41  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
 None of these is hidden in an appendix. They are the reason the claims on the next slide are as narrow as they are.
 
@@ -456,7 +466,7 @@ None of these is hidden in an appendix. They are the reason the claims on the ne
 
 [step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
 
-## 41  Conclusion  (closing, sun, 3 steps)
+## 42  Conclusion  (closing, sun, 3 steps)
 
 To conclude, three statements.
 
@@ -464,7 +474,7 @@ To conclude, three statements.
 
 [step 2] Second, the corpus of 235 groups, the protocol engine and the platform are built, checked and documented.
 
-[step 3] Third, the step that would give a scientific answer, the sealed run on the confirmatory cohort, has not been taken, because the decisions that authorise it are pending. What I can show is that the instrument works and has produced exploratory evidence: a fail-closed engine, an observable pipeline, an exploratory AIOps layer, verification of the code, and cluster-level studies on part of the corpus. It is not a ranking of detectors, and I would rather you hold me to that sentence.
+[step 3] Third, the step that would give a scientific answer, the sealed run on the confirmatory cohort, has not been taken: it is not feasible with the present corpus, which has 22 usable unexposed clusters against 416 required, and it has not been authorised. What I can show is that the instrument works and has produced exploratory evidence: a fail-closed engine, an observable pipeline, an exploratory AIOps layer, verification of the code, and cluster-level studies on part of the corpus. It is not a ranking of detectors, and I would rather you hold me to that sentence.
 
 Thank you. I am happy to take questions; the backup slides cover the statistics, the accounting and the full inventories.
 
