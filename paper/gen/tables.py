@@ -51,7 +51,8 @@ _rows = []
 for line in _cl.read_text().splitlines():
     cells = [c.strip() for c in line.rstrip("\\").strip().split("&")]
     if len(cells) == 5:
-        _rows.append(f"{cells[0]} & {cells[1]} & {cells[3]} & {cells[4]} \\\\")
+        _p = "$<$0.001" if cells[4] == "0.000" else cells[4]  # a resampled p is never exactly zero
+        _rows.append(f"{cells[0]} & {cells[1]} & {cells[3]} & {_p} \\\\")
     else:
         _rows.append(line)
 _cl.write_text("\n".join(_rows) + "\n")
