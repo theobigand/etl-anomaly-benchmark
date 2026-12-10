@@ -1,0 +1,41 @@
+{
+  "evidence_state": {
+    "evidence-path-missing": 34,
+    "no-evidence-pointer": 144,
+    "not-applicable-unticked": 167,
+    "section-evidence-exists": 92
+  },
+  "milestone": {
+    "M03": 125,
+    "M04": 3,
+    "M05": 66,
+    "M06": 36,
+    "M07": 43,
+    "M08": 17,
+    "M09": 48,
+    "M10": 4,
+    "M12": 2,
+    "M13": 3,
+    "M17": 51,
+    "M18": 39
+  },
+  "old_disposition": {
+    "LIM": 94,
+    "LOCK": 4,
+    "NA": 7,
+    "OPT": 13,
+    "OWN": 13,
+    "REV": 28,
+    "SUP": 4,
+    "none": 274
+  },
+  "status": {
+    "BLOCKED": 4,
+    "COMPLETED": 92,
+    "IMPLEMENTED_UNVERIFIED": 178,
+    "INCOMPLETE": 114,
+    "OWNER_DEPENDENT": 45,
+    "SUPERSEDED": 4
+  },
+  "tasks": 437
+}

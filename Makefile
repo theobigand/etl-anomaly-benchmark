@@ -54,6 +54,7 @@ test:
 lint:
 	ruff check .
 	ruff format --check .
+	python -m tools.boundaries
 
 EVIDENCE := experiments/results/evidence
 
