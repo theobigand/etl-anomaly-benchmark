@@ -1,0 +1,1154 @@
+[
+ {
+  "key": "R-01",
+  "milestone": "M01 Strategic Reconciliation",
+  "title": "[Program] Maintain the task traceability matrix and the obligations register",
+  "priority": "p0",
+  "origin": "Owner brief 2026-12-11; T001-T437",
+  "depends": "-",
+  "objective": "Keep every historical task and later obligation mapped to status, evidence, milestone and issue.",
+  "scope": "tools/traceability_matrix.py, docs/maintenance/traceability/.",
+  "non_goals": "Rewriting historical volumes or ticking boxes without evidence.",
+  "acceptance": [
+   "Matrix regenerates deterministically and covers T001-T437 plus the OBL register",
+   "Every status change cites a command or record",
+   "Counts in the program report equal the matrix summary"
+  ],
+  "evidence": "CSV and summary JSON committed; test run output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "R-02",
+  "milestone": "M01 Strategic Reconciliation",
+  "title": "[Program] Verify the 178 ticked-but-unverified tasks against implementation and evidence",
+  "priority": "p1",
+  "origin": "Owner brief 2026-12-11 section 2",
+  "depends": "R-01",
+  "objective": "Replace checkbox trust by read-and-verify evidence for tasks the matrix marks IMPLEMENTED_UNVERIFIED.",
+  "scope": "Stratified sample first, then the remainder by volume; repair broken evidence pointers (34 missing paths).",
+  "non_goals": "Re-running scientific experiments.",
+  "acceptance": [
+   "Each task moves to COMPLETED with an evidence pointer or is reopened with a reason",
+   "Broken evidence paths are repaired or the task is reopened",
+   "The sampling method and results are recorded"
+  ],
+  "evidence": "Updated matrix rows plus a verification record per volume.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "A-01",
+  "milestone": "M02 Architecture Rebuild",
+  "title": "[Architecture] Target modular-monorepo architecture, domain boundaries and ADR set",
+  "priority": "p0",
+  "origin": "Owner brief section 3",
+  "depends": "R-01",
+  "objective": "Define domains, dependency rules, typed contracts, data and control flows, migration, verification and rollback.",
+  "scope": "docs/architecture: ADR-0018 onwards, MIGRATION_PLAN, domain map.",
+  "non_goals": "Moving scientific code before the fingerprint impact is proven.",
+  "acceptance": [
+   "ADRs record each decision with alternatives and consequences",
+   "Every research module is assigned to exactly one domain",
+   "Migration is additive and reversible, with a rollback per step"
+  ],
+  "evidence": "Merged ADRs and the domain map; test that the map covers all modules.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "A-02",
+  "milestone": "M02 Architecture Rebuild",
+  "title": "[Architecture] Boundary checker and dependency-rule ratchet in the lint gate",
+  "priority": "p0",
+  "origin": "ADR on domain boundaries",
+  "depends": "A-01",
+  "objective": "Fail the build on a new forbidden cross-domain import while existing violations sit in a baseline.",
+  "scope": "Stdlib ast checker, declarative rules, baseline allowlist, Makefile hook.",
+  "non_goals": "Fixing every historical violation in one change.",
+  "acceptance": [
+   "A new violation fails the check (RED shown first)",
+   "The baseline matches today's violations exactly",
+   "The check runs in make verify-fast"
+  ],
+  "evidence": "Test output and gate output on a clean tree.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "A-03",
+  "milestone": "M02 Architecture Rebuild",
+  "title": "[Architecture] Stable typed contracts for detectors, protocols, operators and dataset records",
+  "priority": "p1",
+  "origin": "Owner brief section 3",
+  "depends": "A-01",
+  "objective": "Introduce versioned typed interfaces with facades over current modules.",
+  "scope": "Protocols/dataclasses, contract tests, no behavior change.",
+  "non_goals": "Changing scientific semantics or fingerprints.",
+  "acceptance": [
+   "Each contract has a conformance test that current implementations pass",
+   "Fingerprint and replay checks are unchanged",
+   "Contracts are versioned"
+  ],
+  "evidence": "Conformance test output; unchanged fingerprint record.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "A-04",
+  "milestone": "M02 Architecture Rebuild",
+  "title": "[Architecture] Layered configuration and reproducible run configuration",
+  "priority": "p1",
+  "origin": "Owner brief sections 3 and 5",
+  "depends": "A-03",
+  "objective": "One documented configuration model for local resources, profiles and run specs.",
+  "scope": "Schema, loader, validation tests.",
+  "non_goals": "Changing registered study specs.",
+  "acceptance": [
+   "Invalid configuration fails closed",
+   "Run specs are hashed into the run record",
+   "Existing campaigns load unchanged"
+  ],
+  "evidence": "Tests and a sample record.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "A-05",
+  "milestone": "M02 Architecture Rebuild",
+  "title": "[Architecture] Additive migration of research/ into domain packages with compatibility facades",
+  "priority": "p1",
+  "origin": "Owner brief section 3",
+  "depends": "A-01, A-03",
+  "objective": "Move code in small reversible steps while old import paths keep working.",
+  "scope": "One domain per PR; replay check per step.",
+  "non_goals": "Deleting old paths in the same step.",
+  "acceptance": [
+   "Old and new import paths both work for one release cycle",
+   "Replay of one registered study reproduces its fingerprint",
+   "Each step has a rollback note"
+  ],
+  "evidence": "Replay output and test results per step.",
+  "authorization": "Fingerprint-affecting moves need replay evidence; no restamping."
+ },
+ {
+  "key": "A-06",
+  "milestone": "M02 Architecture Rebuild",
+  "title": "[Architecture] Modular CI by domain with caching and milestone gates",
+  "priority": "p1",
+  "origin": "Owner brief section 10; private repository rule",
+  "depends": "A-02",
+  "objective": "Targeted local checks per domain and full gates at milestones, without hosted CI additions.",
+  "scope": "Makefile targets, change-based selection, cache policy.",
+  "non_goals": "Adding hosted pipelines to a private repository; weakening gates.",
+  "acceptance": [
+   "Domain targets run only affected checks",
+   "Full gate runs at milestones and passes",
+   "Gate timing is recorded"
+  ],
+  "evidence": "Timed local runs.",
+  "authorization": "Existing hosted CI of this public repository is kept as is."
+ },
+ {
+  "key": "A-07",
+  "milestone": "M02 Architecture Rebuild",
+  "title": "[Architecture] Security by design: dependency audit, secrets, service isolation, permissions",
+  "priority": "p1",
+  "origin": "Owner brief section 10",
+  "depends": "A-01",
+  "objective": "Audit dependencies and secrets, document isolation and permissions, close findings.",
+  "scope": "pip-audit or equivalent on the pinned lock, secret scan, Compose isolation review.",
+  "non_goals": "Upgrading pinned research dependencies as a side effect.",
+  "acceptance": [
+   "Findings are listed with severity and disposition",
+   "No secrets in tracked files",
+   "Compose profiles run with least privilege where feasible"
+  ],
+  "evidence": "Audit outputs and fixes.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "A-08",
+  "milestone": "M02 Architecture Rebuild",
+  "title": "[Architecture] Plan the public/private component separation (one logical project)",
+  "priority": "p2",
+  "origin": "Owner brief section 3",
+  "depends": "A-01",
+  "objective": "Design the split between public components and unpublished private scientific work.",
+  "scope": "Plan, directory conventions, anonymity and novelty considerations.",
+  "non_goals": "Changing repository visibility or redistributing tracked PDFs.",
+  "acceptance": [
+   "Plan lists what is public, private and why",
+   "No visibility change is made",
+   "Owner decision points are explicit"
+  ],
+  "evidence": "Plan document.",
+  "authorization": "Owner decision required before any change of visibility, release, publication, cost or protected evidence."
+ },
+ {
+  "key": "A-09",
+  "milestone": "M02 Architecture Rebuild",
+  "title": "[Architecture] Resource budgets and monitoring for CPU, RAM and disk on the M4 host",
+  "priority": "p1",
+  "origin": "Owner brief sections 5 and 10",
+  "depends": "A-04",
+  "objective": "Enforce budgets and a free-space guard before expensive runs.",
+  "scope": "Guard script, scheduler hook, scratch rules.",
+  "non_goals": "Corrupting or moving evidence.",
+  "acceptance": [
+   "A run refuses to start below the free-space threshold",
+   "Scratch is bounded and cleaned on success",
+   "Failure diagnostics are retained"
+  ],
+  "evidence": "Guard tests and a recorded refusal.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "F-01",
+  "milestone": "M03 Scientific Foundations",
+  "title": "[Science] Deep literature refresh per scientific axis and novelty assessment",
+  "priority": "p0",
+  "origin": "Owner brief sections 4 and 9",
+  "depends": "-",
+  "objective": "Establish what is known per axis and where a contribution can still be claimed after evaluation.",
+  "scope": "Search protocol, per-axis review notes, verified citations.",
+  "non_goals": "Asserting novelty before evaluation.",
+  "acceptance": [
+   "Each axis has a dated review with search strings and sources",
+   "Every cited entry is read at source level",
+   "Novelty claims are conditional on evaluation"
+  ],
+  "evidence": "Review notes and bibliography verification.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "F-02",
+  "milestone": "M03 Scientific Foundations",
+  "title": "[Science] Hierarchical ETL anomaly and fault taxonomy compared with established taxonomies",
+  "priority": "p1",
+  "origin": "Council direction; T-series SO19",
+  "depends": "F-01",
+  "objective": "Build the taxonomy and test its coverage against incidents and existing taxonomies.",
+  "scope": "Taxonomy, mapping tables, coverage test.",
+  "non_goals": "Treating the taxonomy as validated before the coverage test.",
+  "acceptance": [
+   "Taxonomy has levels and definitions",
+   "Mapping to at least the taxonomies found in F-01 is complete",
+   "Coverage gaps are reported"
+  ],
+  "evidence": "Taxonomy file, mapping table, coverage report.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "F-03",
+  "milestone": "M03 Scientific Foundations",
+  "title": "[Science] Separate protocols for natural anomalies, documented incidents and injected anomalies",
+  "priority": "p1",
+  "origin": "Owner brief section 4.3",
+  "depends": "F-01",
+  "objective": "Define three evidence classes with distinct claim rules.",
+  "scope": "Protocol documents and claim-ladder wording.",
+  "non_goals": "Mixing classes in one estimand.",
+  "acceptance": [
+   "Each class has eligibility, labels and claim limits",
+   "Existing studies are classified",
+   "Manuscript wording follows the classes"
+  ],
+  "evidence": "Protocol documents; classification table.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "D-01",
+  "milestone": "M04 Dataset Engineering",
+  "title": "[Data] Outcome-blind targeted acquisition plan with quantified coverage targets",
+  "priority": "p0",
+  "origin": "Owner brief section 5; T430",
+  "depends": "F-01, F-02",
+  "objective": "Fix per-category coverage targets (sources, domains, curators, structures, sizes, mechanisms) before acquiring.",
+  "scope": "Target table, acquisition protocol, exposure rules.",
+  "non_goals": "Looking at outcomes during acquisition.",
+  "acceptance": [
+   "Targets are numbers with a rationale",
+   "Acquisition steps are outcome-blind and logged",
+   "Reserved evidence stays sealed"
+  ],
+  "evidence": "Plan and acquisition log.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "D-02",
+  "milestone": "M04 Dataset Engineering",
+  "title": "[Data] Unified catalog of datasets, versions, licences, provenance and exposure",
+  "priority": "p1",
+  "origin": "Owner brief section 5; #140",
+  "depends": "-",
+  "objective": "One authoritative catalog with an explicit disposition per dataset.",
+  "scope": "Catalog build from existing registries and ledgers.",
+  "non_goals": "Re-labelling exposure status.",
+  "acceptance": [
+   "Every acquired dataset and registered view has a disposition",
+   "Licences and versions are recorded",
+   "Catalog regenerates from sources"
+  ],
+  "evidence": "Catalog and its test.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "D-03",
+  "milestone": "M04 Dataset Engineering",
+  "title": "[Data] Support for currently incompatible structures and the 94 ineligible tables",
+  "priority": "p2",
+  "origin": "#77; T405",
+  "depends": "D-01",
+  "objective": "Develop justified protocols for structures that are excluded today.",
+  "scope": "Eligibility analysis; protocol per structure.",
+  "non_goals": "Relaxing eligibility rules to include data.",
+  "acceptance": [
+   "Each excluded structure is dispositioned",
+   "New protocols are registered before use",
+   "No eligibility is relaxed"
+  ],
+  "evidence": "Protocol records.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "D-04",
+  "milestone": "M04 Dataset Engineering",
+  "title": "[Data] Public incident and natural-anomaly search with provenance and licence checks",
+  "priority": "p1",
+  "origin": "T382, T426; owner brief section 4.3",
+  "depends": "F-03",
+  "objective": "Search public datasets and documented incidents; never invent incident evidence.",
+  "scope": "Search log, candidate table, verification.",
+  "non_goals": "Fabricating or inferring incidents.",
+  "acceptance": [
+   "Search log is dated and reproducible",
+   "Each candidate has provenance, licence and label review",
+   "Negative findings are recorded"
+  ],
+  "evidence": "Search log and candidate table.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "E-01",
+  "milestone": "M05 Experimental Engine",
+  "title": "[Engine] Detector, protocol and operator interfaces with applicability rules",
+  "priority": "p0",
+  "origin": "Owner brief section 5",
+  "depends": "A-03",
+  "objective": "Make the engine modular and extensible while keeping scientific compatibility.",
+  "scope": "Registry, interfaces, applicability rules, versioning.",
+  "non_goals": "Changing results of registered studies.",
+  "acceptance": [
+   "New detector can be added by registration only",
+   "Registered studies reproduce unchanged",
+   "Applicability rules are tested"
+  ],
+  "evidence": "Tests and a reproduced fingerprint.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "E-02",
+  "milestone": "M05 Experimental Engine",
+  "title": "[Engine] Memory-aware scheduling, checkpoints, resume, retry and deduplication",
+  "priority": "p1",
+  "origin": "Owner brief section 5",
+  "depends": "A-09",
+  "objective": "Bounded concurrency with append-only attempt logs and automatic resume.",
+  "scope": "Scheduler, retry policy, dedup keys.",
+  "non_goals": "Overwriting evidence.",
+  "acceptance": [
+   "Kill-and-resume reproduces the same attempt set",
+   "Concurrency is bounded by memory",
+   "Duplicates are detected"
+  ],
+  "evidence": "Resume test and attempt log.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "E-03",
+  "milestone": "M05 Experimental Engine",
+  "title": "[Engine] Experiment tracking and archival lifecycle",
+  "priority": "p1",
+  "origin": "Owner brief section 5",
+  "depends": "E-02",
+  "objective": "Single lifecycle from run to sealed archive with manifests.",
+  "scope": "Lifecycle states, manifest automation.",
+  "non_goals": "Relocating live caches without verification.",
+  "acceptance": [
+   "Every run ends sealed with a manifest",
+   "Verification command passes",
+   "Failed runs keep diagnostics"
+  ],
+  "evidence": "Manifest verification output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "E-04",
+  "milestone": "M05 Experimental Engine",
+  "title": "[Engine] Extended HPO, AutoML and multi-objective selection (quality, latency, memory, cost)",
+  "priority": "p1",
+  "origin": "#80; owner brief sections 4.1 and 5",
+  "depends": "E-01",
+  "objective": "Leakage-safe nested selection with fair budgets and documented defaults.",
+  "scope": "Search spaces, budgets, Pareto selection, fit-cap ablation.",
+  "non_goals": "Selecting on test labels.",
+  "acceptance": [
+   "Nested selection prevents leakage (tested)",
+   "Budgets are equal across families",
+   "Pareto output is reproducible"
+  ],
+  "evidence": "Tests and a pilot report.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "E-05",
+  "milestone": "M05 Experimental Engine",
+  "title": "[Engine] Batch, micro-batch and streaming research protocols",
+  "priority": "p0",
+  "origin": "#131; T423-T425",
+  "depends": "E-01, D-01",
+  "objective": "Distinct protocols, the batch variance pilot, the relational_load unit and the natural-label check.",
+  "scope": "Protocols, units, pilots.",
+  "non_goals": "Pooling protocols.",
+  "acceptance": [
+   "Each protocol is registered separately",
+   "Variance pilot answers the sizing question",
+   "relational_load unit passes dry-run"
+  ],
+  "evidence": "Registrations and pilot output.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "E-06",
+  "milestone": "M05 Experimental Engine",
+  "title": "[Engine] Chronological, isolated latency, memory, throughput, cost, drift and streaming experiments",
+  "priority": "p1",
+  "origin": "#78, #81, #98",
+  "depends": "E-05",
+  "objective": "Campaigns for temporal validity and cost on an isolated machine.",
+  "scope": "Campaign specs, isolation rules.",
+  "non_goals": "Concurrent timing.",
+  "acceptance": [
+   "Timings are isolated and repeated",
+   "Capped and uncapped runs are separate",
+   "Results enter cost tables"
+  ],
+  "evidence": "Campaign records.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "DE-01",
+  "milestone": "M06 Detector Ecosystem",
+  "title": "[Detectors] 18-method core expanded by literature, with applicability and convergence checks",
+  "priority": "p0",
+  "origin": "Council 18-method core; owner brief section 4.2",
+  "depends": "F-01, E-01",
+  "objective": "Cover neural, classical, rule-based, temporal, streaming and structure-specific methods with fair constraints.",
+  "scope": "Inventory, adapters, convergence and leakage checks.",
+  "non_goals": "Adding detectors without applicability rules.",
+  "acceptance": [
+   "Each detector has applicability, training constraints and convergence checks",
+   "Leakage tests pass",
+   "Inventory is versioned"
+  ],
+  "evidence": "Inventory and tests.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "DE-02",
+  "milestone": "M06 Detector Ecosystem",
+  "title": "[Detectors] Neural detectors at unit level",
+  "priority": "p1",
+  "origin": "SO18; S02",
+  "depends": "DE-01",
+  "objective": "Run neural detectors under unit protocols with convergence audits.",
+  "scope": "Unit-level campaigns after registration.",
+  "non_goals": "Claims beyond tested conditions.",
+  "acceptance": [
+   "Convergence audited per run",
+   "Cost recorded",
+   "Failures kept in denominators"
+  ],
+  "evidence": "Campaign results.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "DE-03",
+  "milestone": "M06 Detector Ecosystem",
+  "title": "[Detectors] Fair rule-versus-model factorial comparison and equal-resource comparison",
+  "priority": "p1",
+  "origin": "#95; T175-T198",
+  "depends": "DE-01",
+  "objective": "Compare at equal resources and alert budgets and under tuned best-achievable conditions.",
+  "scope": "Factorial design, domain rules, encodings.",
+  "non_goals": "Hiding rule-definition cost.",
+  "acceptance": [
+   "Both comparisons reported separately",
+   "Human cost of rules documented",
+   "Same data, partitions and injections across arms"
+  ],
+  "evidence": "Study report.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "FE-01",
+  "milestone": "M07 Fault Engineering",
+  "title": "[Faults] Independent injectors and mechanism, intensity, label and contamination sensitivity",
+  "priority": "p1",
+  "origin": "SO23; S06; #96",
+  "depends": "E-01",
+  "objective": "Compare at least two injector implementations per fault type.",
+  "scope": "Second injector, sensitivity design.",
+  "non_goals": "Replacing the current injector.",
+  "acceptance": [
+   "Two injectors per type where meaningful",
+   "Sensitivity curves with uncertainty",
+   "Ground truth validated automatically"
+  ],
+  "evidence": "Study report.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "FE-02",
+  "milestone": "M07 Fault Engineering",
+  "title": "[Faults] Multivariate and cross-column faults, format and duplicate faults, collective and schema faults",
+  "priority": "p1",
+  "origin": "T199-T232; T383-T387",
+  "depends": "E-01",
+  "objective": "Extend operators with validated ground truth.",
+  "scope": "Operators, validators, tests.",
+  "non_goals": "Unvalidated labels.",
+  "acceptance": [
+   "Each operator has a validator and tests",
+   "Applicability matrix updated",
+   "Existing operators unchanged"
+  ],
+  "evidence": "Operator tests.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "AI-01",
+  "milestone": "M08 Adaptive Intelligence",
+  "title": "[Adaptive] Performance maps by detector, mechanism, dataset properties and protocol",
+  "priority": "p1",
+  "origin": "SO21; S04",
+  "depends": "ST-02",
+  "objective": "Map which properties go with which detector family.",
+  "scope": "Descriptor registry, maps.",
+  "non_goals": "Confirmatory claims.",
+  "acceptance": [
+   "Descriptor list is registered before analysis",
+   "Maps carry uncertainty",
+   "Post-hoc status stated"
+  ],
+  "evidence": "Analysis note and maps.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "AI-02",
+  "milestone": "M08 Adaptive Intelligence",
+  "title": "[Adaptive] Adaptive selector and multi-detector combiner with regret evaluation",
+  "priority": "p1",
+  "origin": "SO21; owner brief section 4.2",
+  "depends": "AI-01",
+  "objective": "Label-free descriptors choose or combine detectors; evaluate regret across independent sources.",
+  "scope": "Selector, combiner, leave-source-out regret.",
+  "non_goals": "Using labels at deployment.",
+  "acceptance": [
+   "Regret vs strong baselines reported with intervals",
+   "Generalization across sources and curators tested",
+   "Uncertainty reported"
+  ],
+  "evidence": "Report.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "AI-03",
+  "milestone": "M08 Adaptive Intelligence",
+  "title": "[Adaptive] Multi-stage adaptive hybrid pipelines",
+  "priority": "p1",
+  "origin": "#97; T234-T245",
+  "depends": "DE-01",
+  "objective": "Rule, clean and detect stages with adaptive combination.",
+  "scope": "Pipelines, incremental-cost evaluation.",
+  "non_goals": "Claims without equal-budget baselines.",
+  "acceptance": [
+   "Each hybrid compared with all components",
+   "Incremental recall and false alerts measured",
+   "Cost reported"
+  ],
+  "evidence": "Study report.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "ST-01",
+  "milestone": "M09 Statistical and Confirmatory Research",
+  "title": "[Statistics] Frequentist and hierarchical Bayesian comparison with ROPE",
+  "priority": "p1",
+  "origin": "SO20; T131-T135",
+  "depends": "E-05",
+  "objective": "Compare approaches with prespecified practical bounds and multiplicity control.",
+  "scope": "Models, ROPE bounds registered, comparison.",
+  "non_goals": "Bayesian wording for non-Bayesian tests.",
+  "acceptance": [
+   "ROPE bounds prespecified",
+   "Provenance dependence modelled",
+   "Both approaches reported"
+  ],
+  "evidence": "Analysis note.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "ST-02",
+  "milestone": "M09 Statistical and Confirmatory Research",
+  "title": "[Statistics] Exploratory post-hoc analyses of E1-E4/F1: descriptors, diversity, influence, stability",
+  "priority": "p0",
+  "origin": "Retrospective section 5.5; owner brief 4.4",
+  "depends": "-",
+  "objective": "Use exposed archives only; label every result exploratory.",
+  "scope": "Dated note first; analyses A-D.",
+  "non_goals": "Reserved evidence; confirmation.",
+  "acceptance": [
+   "Note committed before numbers are read",
+   "E4 budget, curator concentration, repeated participation and missingness handled",
+   "Paper, slides and Explorer synchronised"
+  ],
+  "evidence": "Note, outputs, sync record.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "ST-03",
+  "milestone": "M09 Statistical and Confirmatory Research",
+  "title": "[Statistics] New prospective confirmatory program (estimands, power, stopping, exposure)",
+  "priority": "p0",
+  "origin": "Owner brief 4.5; D-15",
+  "depends": "ST-02, D-01",
+  "objective": "Design a scientifically justified program; retain the 416-cluster record and lock.",
+  "scope": "Estimands per mechanism, sizing, protocol draft.",
+  "non_goals": "Retroactive confirmation or threshold changes.",
+  "acceptance": [
+   "Estimands and sizing justified",
+   "Sealed holdout stays protected",
+   "Approval path explicit"
+  ],
+  "evidence": "Protocol draft.",
+  "authorization": "Owner decision required before any change of visibility, release, publication, cost or protected evidence."
+ },
+ {
+  "key": "IN-01",
+  "milestone": "M10 Industrial Data Engineering",
+  "title": "[Industrial] ETL, ELT and hybrid architecture comparison",
+  "priority": "p1",
+  "origin": "Owner brief section 6",
+  "depends": "A-03",
+  "objective": "Compare architectures on realistic workloads.",
+  "scope": "Benchmarks.",
+  "non_goals": "Preselected stack.",
+  "acceptance": [
+   "Same workloads on each architecture",
+   "Criteria documented",
+   "Results archived"
+  ],
+  "evidence": "Benchmark report.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "IN-02",
+  "milestone": "M10 Industrial Data Engineering",
+  "title": "[Industrial] Event-driven architecture: evaluate Kafka, Spark Structured Streaming and alternatives",
+  "priority": "p1",
+  "origin": "Owner brief section 6",
+  "depends": "A-09",
+  "objective": "Implement local batch, micro-batch and streaming pipelines with an evidence-based stack choice.",
+  "scope": "ADR with ARM64 and resource criteria, prototype.",
+  "non_goals": "Choosing a stack by preference.",
+  "acceptance": [
+   "ADR compares candidates by criteria",
+   "Live local run verified",
+   "Resource use measured"
+  ],
+  "evidence": "ADR and run output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "IN-03",
+  "milestone": "M10 Industrial Data Engineering",
+  "title": "[Industrial] File, API, database and event-stream connectors",
+  "priority": "p2",
+  "origin": "Owner brief section 6",
+  "depends": "IN-02",
+  "objective": "Connector interfaces with tests.",
+  "scope": "Connectors with local test servers.",
+  "non_goals": "External services.",
+  "acceptance": [
+   "Each connector has a contract test",
+   "Failure behavior documented",
+   "No secrets"
+  ],
+  "evidence": "Tests.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "IN-04",
+  "milestone": "M10 Industrial Data Engineering",
+  "title": "[Industrial] Dimensional models, marts, multi-engine transformations and lakehouse assessment",
+  "priority": "p2",
+  "origin": "Owner brief section 6",
+  "depends": "IN-01",
+  "objective": "Models over DuckDB, Spark, PostgreSQL, Arrow/Parquet and dbt; lakehouse only if justified.",
+  "scope": "dbt models, assessment ADR.",
+  "non_goals": "Adding a lakehouse without need.",
+  "acceptance": [
+   "Models tested by dbt",
+   "Assessment ADR decides",
+   "Cross-engine parity checked"
+  ],
+  "evidence": "dbt test output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "IN-05",
+  "milestone": "M10 Industrial Data Engineering",
+  "title": "[Industrial] Data governance: contracts, schema evolution, catalog, lineage, quality, business rules",
+  "priority": "p1",
+  "origin": "Owner brief section 6",
+  "depends": "A-03",
+  "objective": "Enforceable contracts and lineage.",
+  "scope": "Contracts, GE suites, lineage capture.",
+  "non_goals": "Replacing GE without reason.",
+  "acceptance": [
+   "Contract violations quarantine data",
+   "Schema evolution scenarios pass",
+   "Lineage queryable"
+  ],
+  "evidence": "Tests and demo.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "IN-06",
+  "milestone": "M10 Industrial Data Engineering",
+  "title": "[Industrial] Failure simulation environment with reproducible scenarios",
+  "priority": "p1",
+  "origin": "Owner brief section 6",
+  "depends": "IN-02",
+  "objective": "Ingestion, processing, storage, late/duplicate events, schema changes, outages, resource pressure, retries, quarantine, recovery, idempotence.",
+  "scope": "Scenario catalog, runner, assertions.",
+  "non_goals": "Production chaos testing.",
+  "acceptance": [
+   "Each scenario is reproducible",
+   "Idempotence asserted",
+   "Recovery measured"
+  ],
+  "evidence": "Scenario run records.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "IN-07",
+  "milestone": "M10 Industrial Data Engineering",
+  "title": "[Industrial] Engine comparison on realistic workloads and evidence-based automatic routing",
+  "priority": "p2",
+  "origin": "Owner brief section 6",
+  "depends": "IN-01, IN-06",
+  "objective": "Route workloads to engines by measured evidence.",
+  "scope": "Router and benchmark.",
+  "non_goals": "Routing by assumption.",
+  "acceptance": [
+   "Routing rule derived from measurements",
+   "Router beats a fixed engine on the workload mix",
+   "Fallback tested"
+  ],
+  "evidence": "Benchmark and router tests.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "OB-01",
+  "milestone": "M11 Data and System Observability",
+  "title": "[Observability] Spark metrics and PostgreSQL exporter, end-to-end correlation of logs, traces, metrics and data quality",
+  "priority": "p1",
+  "origin": "#164, #155-#167; S12",
+  "depends": "A-09",
+  "objective": "Close the telemetry gaps and correlate signals end to end.",
+  "scope": "Spark metrics config, exporter, panels.",
+  "non_goals": "Adding unneeded services.",
+  "acceptance": [
+   "Spark and PostgreSQL metrics visible in Grafana",
+   "Correlation drilldown works live",
+   "Overhead measured"
+  ],
+  "evidence": "Live check output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "OB-02",
+  "milestone": "M11 Data and System Observability",
+  "title": "[Observability] SLI, SLO and SLA definitions, error budgets and contextual alerts",
+  "priority": "p2",
+  "origin": "Owner brief 7.1",
+  "depends": "OB-01",
+  "objective": "Define service objectives and alerts.",
+  "scope": "Definitions, rules as code.",
+  "non_goals": "Paging real people.",
+  "acceptance": [
+   "SLIs measured",
+   "Error budgets computed",
+   "Alerts carry context"
+  ],
+  "evidence": "Rule tests and a drill.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "OB-03",
+  "milestone": "M11 Data and System Observability",
+  "title": "[Observability] Semantic log analysis and Drain3 reconciliation",
+  "priority": "p1",
+  "origin": "#171; S11",
+  "depends": "-",
+  "objective": "Resolve Drain3 labelling and configuration mismatch; justify template, NLP and embedding techniques with actual use.",
+  "scope": "Drain3 comparison, label fix, pipeline.",
+  "non_goals": "Embeddings without evidence.",
+  "acceptance": [
+   "Drain3 compared with the in-repo miner or removed with justification",
+   "Explorer labels are accurate",
+   "Actual use verified"
+  ],
+  "evidence": "Comparison report.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "MO-01",
+  "milestone": "M12 MLOps Lifecycle",
+  "title": "[MLOps] Lifecycle: training, versioning, validation, deployment, monitoring, retraining, champion/challenger, promotion, rollback",
+  "priority": "p1",
+  "origin": "#168; S19b",
+  "depends": "OB-01",
+  "objective": "Turn tracking into a lifecycle with registry and rollback.",
+  "scope": "MLflow registry, promotion rules, rollback.",
+  "non_goals": "Remote serving.",
+  "acceptance": [
+   "Promotion needs validation evidence",
+   "Rollback tested",
+   "Challenger comparison recorded"
+  ],
+  "evidence": "Lifecycle run record.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "MO-02",
+  "milestone": "M12 MLOps Lifecycle",
+  "title": "[MLOps] Model, data and concept drift monitoring and constrained adaptation with fail-safe rollback",
+  "priority": "p2",
+  "origin": "Owner brief 7.2",
+  "depends": "MO-01",
+  "objective": "Monitor drift and allow adaptation only after validation.",
+  "scope": "Monitors, adaptation gate.",
+  "non_goals": "Unvalidated adaptation.",
+  "acceptance": [
+   "Drift detected on replayed drift",
+   "Adaptation gated",
+   "Rollback fail-safe"
+  ],
+  "evidence": "Drill output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "AO-01",
+  "milestone": "M13 AIOps Benchmark",
+  "title": "[AIOps] Separate AIOps benchmark across detection, diagnosis, prediction and remediation",
+  "priority": "p1",
+  "origin": "#169-#184; owner brief 7.3",
+  "depends": "OB-01",
+  "objective": "Compare approaches, separating synthetic, injected and real evidence.",
+  "scope": "Benchmark protocol, leakage audit.",
+  "non_goals": "Real claims on synthetic data.",
+  "acceptance": [
+   "Evidence classes separated",
+   "Latency and false alerts measured",
+   "Remediation safety evaluated"
+  ],
+  "evidence": "Benchmark report.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "AO-02",
+  "milestone": "M13 AIOps Benchmark",
+  "title": "[AIOps] Adaptive multimodal fusion and incident correlation, deduplication and propagation reconstruction",
+  "priority": "p2",
+  "origin": "#180, #181",
+  "depends": "AO-01",
+  "objective": "Compare fusion and correlation methods.",
+  "scope": "Methods, evaluation.",
+  "non_goals": "-",
+  "acceptance": [
+   "Fusion compared with single modality",
+   "Propagation reconstructed on scenarios",
+   "Dedup metrics reported"
+  ],
+  "evidence": "Report.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "AO-03",
+  "milestone": "M13 AIOps Benchmark",
+  "title": "[AIOps] Root-cause approaches (statistical, causal, topological, rule-based) and incident prediction",
+  "priority": "p2",
+  "origin": "#182, #183",
+  "depends": "AO-01",
+  "objective": "Compare RCA methods and evaluate prediction.",
+  "scope": "Methods, evaluation.",
+  "non_goals": "-",
+  "acceptance": [
+   "Four RCA families compared",
+   "Prediction feasibility reported",
+   "Abstention handled"
+  ],
+  "evidence": "Report.",
+  "authorization": "Engineering and protocol design authorized by the 2026-12-11 owner brief. Any scientific run needs a registered protocol, unit approval, a bound authorization record and the freeze lifted; protected evidence stays sealed."
+ },
+ {
+  "key": "AG-01",
+  "milestone": "M14 Agentic Systems",
+  "title": "[Agents] Scientific agents for research support",
+  "priority": "p2",
+  "origin": "#104-#108",
+  "depends": "A-07",
+  "objective": "Agents for literature, analysis planning and verification support, with safety rules.",
+  "scope": "Design, sandboxed prototype.",
+  "non_goals": "Arbitrary shell execution; external disclosure.",
+  "acceptance": [
+   "Least privilege and audit trail",
+   "Untrusted inputs treated as data",
+   "No model-assisted review presented as human attestation"
+  ],
+  "evidence": "Prototype run record.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "AG-02",
+  "milestone": "M14 Agentic Systems",
+  "title": "[Agents] Operational agents for monitoring, diagnosis and remediation with policy gates",
+  "priority": "p2",
+  "origin": "#104-#108",
+  "depends": "AO-01, MO-01",
+  "objective": "Safe, reversible, preauthorized, auditable actions with human escalation.",
+  "scope": "Policy gates, dry runs, bounded execution, rollback.",
+  "non_goals": "Unsafe or irreversible actions.",
+  "acceptance": [
+   "Dry run precedes every action",
+   "Rollback tested",
+   "Unsafe action escalates"
+  ],
+  "evidence": "Safety test output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "BI-01",
+  "milestone": "M15 Analytics and BI",
+  "title": "[Analytics] Evaluate BI tools (Metabase, Superset, Tableau, others) under local and free constraints",
+  "priority": "p2",
+  "origin": "Owner brief section 8",
+  "depends": "IN-04",
+  "objective": "Decide on evidence and integrate one.",
+  "scope": "ADR with criteria, integration.",
+  "non_goals": "Paid tools.",
+  "acceptance": [
+   "ADR with criteria",
+   "Integration verified live",
+   "Governed KPIs used"
+  ],
+  "evidence": "ADR and screenshot.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "BI-02",
+  "milestone": "M15 Analytics and BI",
+  "title": "[Analytics] Governed KPIs and dbt analytical/dimensional models; enriched Grafana",
+  "priority": "p2",
+  "origin": "#185, #186",
+  "depends": "BI-01",
+  "objective": "KPI governance over dbt models.",
+  "scope": "KPI catalog update.",
+  "non_goals": "-",
+  "acceptance": [
+   "KPIs have definitions and denominators",
+   "dbt tests pass",
+   "Grafana panels added"
+  ],
+  "evidence": "dbt output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "BI-03",
+  "milestone": "M15 Analytics and BI",
+  "title": "[Analytics] AIOps console: incident timelines, diagnosis, recommendations and remediation status",
+  "priority": "p2",
+  "origin": "Owner brief section 8",
+  "depends": "AO-01",
+  "objective": "Read-only console for incidents.",
+  "scope": "Console views.",
+  "non_goals": "Control interface.",
+  "acceptance": [
+   "Timelines and diagnosis views work",
+   "Recommendations shown",
+   "No action execution from the console"
+  ],
+  "evidence": "Browser check.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "EX-01",
+  "milestone": "M16 Explorer and Design System",
+  "title": "[Explorer] Original coherent design system shared by Explorer and presentations",
+  "priority": "p1",
+  "origin": "Owner brief section 8",
+  "depends": "-",
+  "objective": "One design language with tokens.",
+  "scope": "Tokens, components, documentation.",
+  "non_goals": "Generic templates.",
+  "acceptance": [
+   "Tokens used by Explorer and slides",
+   "Accessibility checks pass",
+   "Rendered output inspected"
+  ],
+  "evidence": "Rendered screenshots.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "EX-02",
+  "milestone": "M16 Explorer and Design System",
+  "title": "[Explorer] Comprehensive local exploration environment with honest denominators and uncertainty",
+  "priority": "p1",
+  "origin": "#260; owner brief section 8",
+  "depends": "EX-01, ST-02",
+  "objective": "Dataset, detector, mechanism and protocol comparisons; interactive filtered statistics; architecture maps and flows; consultation only.",
+  "scope": "Explorer features.",
+  "non_goals": "Hosting; launch controls.",
+  "acceptance": [
+   "Denominators visible",
+   "Uncertainty shown",
+   "Local only, no analytics"
+  ],
+  "evidence": "Browser verification.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "EX-03",
+  "milestone": "M16 Explorer and Design System",
+  "title": "[Explorer] Professional case study with actual results and demonstrable workflows",
+  "priority": "p2",
+  "origin": "#190; S14a",
+  "depends": "ST-02",
+  "objective": "Regenerate the case study from current facts with a real/synthetic statement.",
+  "scope": "Generated case study.",
+  "non_goals": "Stale numbers.",
+  "acceptance": [
+   "Numbers match facts",
+   "Real vs synthetic stated",
+   "Demo commands reproducible"
+  ],
+  "evidence": "Generated file and test.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "DR-01",
+  "milestone": "M17 Documentation and Reproducibility",
+  "title": "[Docs] Centralized current-architecture documentation and generated API and technical references",
+  "priority": "p1",
+  "origin": "Owner brief section 10",
+  "depends": "A-01",
+  "objective": "Docs reflect current behavior; history preserved.",
+  "scope": "Generated references.",
+  "non_goals": "Rewriting history.",
+  "acceptance": [
+   "References generated from code",
+   "Stale statements removed",
+   "Historical records preserved"
+  ],
+  "evidence": "Docs build output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "DR-02",
+  "milestone": "M17 Documentation and Reproducibility",
+  "title": "[Docs] Reproducible scientific package (authorized code, data, configurations, results, manifests, instructions)",
+  "priority": "p1",
+  "origin": "Owner brief section 9",
+  "depends": "E-03",
+  "objective": "Package that rebuilds results.",
+  "scope": "Package builder and check.",
+  "non_goals": "Unauthorized redistribution.",
+  "acceptance": [
+   "Fresh checkout reproduces a registered result",
+   "Manifests verify",
+   "Authorization recorded"
+  ],
+  "evidence": "Reproduction log.",
+  "authorization": "Owner decision required before any change of visibility, release, publication, cost or protected evidence."
+ },
+ {
+  "key": "DR-03",
+  "milestone": "M17 Documentation and Reproducibility",
+  "title": "[Docs] Versioned generation pipeline for paper, slides, Explorer and documentation from authoritative facts",
+  "priority": "p1",
+  "origin": "Owner brief section 9",
+  "depends": "-",
+  "objective": "No manually duplicated counts.",
+  "scope": "Shared facts, build, consistency tests.",
+  "non_goals": "-",
+  "acceptance": [
+   "All counts come from facts",
+   "Consistency tests pass",
+   "Rebuild is one command"
+  ],
+  "evidence": "Build output.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "PU-01",
+  "milestone": "M18 Scientific Publication",
+  "title": "[Publication] Evolve the single ETL anomaly-detection paper and appendices after each campaign",
+  "priority": "p1",
+  "origin": "Owner brief section 9",
+  "depends": "ST-02",
+  "objective": "Keep manuscript and claims current.",
+  "scope": "Manuscript updates, appendices.",
+  "non_goals": "Premature publication.",
+  "acceptance": [
+   "Claims map to studies and denominators",
+   "Appendices complete",
+   "Limitations explicit"
+  ],
+  "evidence": "Build and claim checks.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "PU-02",
+  "milestone": "M18 Scientific Publication",
+  "title": "[Publication] Main academic presentation and complementary technical presentation",
+  "priority": "p1",
+  "origin": "Owner brief section 9",
+  "depends": "PU-01, EX-01",
+  "objective": "Two decks kept consistent with the paper.",
+  "scope": "Decks, QA.",
+  "non_goals": "-",
+  "acceptance": [
+   "Both decks build",
+   "Consistency tests pass",
+   "Manual checks left to the owner"
+  ],
+  "evidence": "Rendered deck QA.",
+  "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
+ },
+ {
+  "key": "PU-03",
+  "milestone": "M18 Scientific Publication",
+  "title": "[Publication] Preprint and submission readiness, venue anonymity and novelty",
+  "priority": "p2",
+  "origin": "Owner brief section 9",
+  "depends": "F-01, PU-01",
+  "objective": "Prepare, never publish.",
+  "scope": "Checklist.",
+  "non_goals": "Publication without owner approval.",
+  "acceptance": [
+   "Checklist complete",
+   "Anonymity plan",
+   "Owner decision recorded"
+  ],
+  "evidence": "Checklist.",
+  "authorization": "Owner decision required before any change of visibility, release, publication, cost or protected evidence."
+ }
+]
