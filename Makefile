@@ -25,7 +25,7 @@ help:
 	@echo "  make build-site Export site data and build the local thesis explorer into site/dist/ (local use only; never deploy)"
 	@echo "  make verify-site Verify site data export freshness, TypeScript types, Vitest suite, and production bundle"
 	@echo "  make mutation-focus MODULE=m  Focused mutmut run of one module (development feedback, not evidence)"
-	@echo "  make verify-tools Measure line/branch coverage of the verifier code in verification/ (separate from FAST)"
+	@echo "  make verify-tools Enforce 100% line/branch coverage of verification/ (measured in the verify-fast pytest run)"
 	@echo "  make verify-reproduce Controlled cardio reproduction (archive, same and locked environment), write evidence"
 	@echo "  make verify-release Certify the evidence required by verification/release_policy.json for the current clean revision"
 	@echo "  make verify-all   Run all three verification profiles"
@@ -59,10 +59,13 @@ EVIDENCE := experiments/results/evidence
 
 verify-fast: lint
 	@mkdir -p experiments/results $(EVIDENCE)
-	@rm -f experiments/results/verification_fast.json $(EVIDENCE)/fast.json
-	@set +e; pytest -m 'not real and not fault' --cov=src/etl_benchmark --cov=experiments --cov-branch \
-		--cov-report=term-missing:skip-covered --cov-report=json:coverage.json \
-		--junitxml=experiments/results/pytest.xml; tests_status=$$?; \
+	@rm -f experiments/results/verification_fast.json $(EVIDENCE)/fast.json experiments/results/verifier_coverage.json coverage.json
+	@set +e; pytest -m 'not real and not fault' --cov=src/etl_benchmark --cov=experiments --cov=verification --cov-branch \
+		--cov-report= --junitxml=experiments/results/pytest.xml; tests_status=$$?; \
+		coverage report --include='src/etl_benchmark/*,experiments/*' --skip-covered -m; \
+		coverage json --include='src/etl_benchmark/*,experiments/*' -o coverage.json -q; json_status=$$?; \
+		coverage json --include='verification/*' -o experiments/results/verifier_coverage.json -q; \
+		tools_json_status=$$?; \
 		python verification/refresh_profile.py --coverage coverage.json \
 		--template verification/profile.template.json --output verification/profile.json; \
 		profile_status=$$?; \
@@ -72,8 +75,8 @@ verify-fast: lint
 		python -m verification.evidence_schema fast --coverage coverage.json \
 		--junit experiments/results/pytest.xml --output $(EVIDENCE)/fast.json; \
 		evidence_status=$$?; \
-		test $$tests_status -eq 0 -a $$profile_status -eq 0 -a $$report_status -eq 0 \
-		-a $$evidence_status -eq 0
+		test $$tests_status -eq 0 -a $$json_status -eq 0 -a $$tools_json_status -eq 0 -a $$profile_status -eq 0 \
+		-a $$report_status -eq 0 -a $$evidence_status -eq 0
 
 # Experimental research scope is measured separately from the historical FAST denominator.
 verify-preprocessing:
@@ -142,11 +145,14 @@ verify-platform:
 	PLATFORM_REQUIRE=1 python -m pytest research/tests/test_elt_duckdb.py \
 		research/tests/test_dbt_integration.py research/tests/test_pg_relational_live.py -o addopts="-ra -q" -p no:cacheprovider
 
+# The verifier coverage is measured in the same pytest run as FAST (verify-fast writes the data file and
+# experiments/results/verifier_coverage.json); this target enforces the 100 percent gate on it and writes the
+# evidence, so the suite is not executed twice. Run `make verify-fast` first.
 verify-tools:
 	@mkdir -p $(EVIDENCE) experiments/results
-	@rm -f $(EVIDENCE)/tools.json experiments/results/verifier_coverage.json
-	@set +e; pytest -m 'not real and not fault' -q --cov=verification --cov-branch --cov-fail-under=100 \
-		--cov-report=term-missing:skip-covered --cov-report=json:experiments/results/verifier_coverage.json; \
+	@test -f experiments/results/verifier_coverage.json || { echo "run make verify-fast first: it measures verification/ in the same run"; exit 1; }
+	@rm -f $(EVIDENCE)/tools.json
+	@set +e; coverage report --include='verification/*' --fail-under=100 --skip-covered -m; \
 		tests_status=$$?; python -m verification.evidence_schema tools \
 		--coverage experiments/results/verifier_coverage.json --output $(EVIDENCE)/tools.json; \
 		evidence_status=$$?; test $$tests_status -eq 0 -a $$evidence_status -eq 0
