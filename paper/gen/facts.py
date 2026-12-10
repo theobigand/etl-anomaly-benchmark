@@ -358,6 +358,10 @@ assert _e4r["attempts"]["attempted"] == sum(_e4n.values())
 put("eFourClusters", _e4r["clusters_with_a_completed_run"]); put("eFourSelected", 92)
 put("eFourSignSame", sum(v["same_sign"] for v in _e4r["sign_agreement_with_e1_e3"].values()))
 put("eFourSignTotal", len(_e4r["sign_agreement_with_e1_e3"]))
+_e3x = j(EVID / "exploratory-e3-new-clusters-2026-12-05/analysis/extension_report_e3_2026-12-05.json")["arms"]
+for _tag, _name in (("old", "EOne"), ("new", "EThree")):
+    _sd = [a[_tag]["analysis"]["sd"] for k, a in _e3x.items() if k.startswith("P-TAB")]
+    put("sd" + _name + "Lo", min(_sd), ".2f"); put("sd" + _name + "Hi", max(_sd), ".2f")
 assert _e4i["groups_evaluated"] == sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
 put("nEvalBeforeE4", _e4i["groups_evaluated"] - _cov["counts"]["exploratory_evaluation_e4"])
 put("nUnused", _e4i["groups"] - _e4i["groups_evaluated"])
