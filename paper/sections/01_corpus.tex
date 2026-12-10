@@ -183,7 +183,7 @@ P-NEST & path & presence, type, depth, number and size of each leaf path & schem
 \end{tabular}
 \end{table}
 
-Across the units there are \nCellsTotal{} detector-unit cells. \nCellsTech{} carry an implemented technical path verified on synthetic fixtures and \nCellsOther{} (the flat Great Expectations suite on P-SEQ, P-REL and P-NEST) are judged scientifically inappropriate. The readiness ledger of the matrix lists \nCellsApproved{} cells as scientifically approved, a record made before the five units were approved on 2026-12-04 (D-13); the executed cells are counted above.
+The flat Great Expectations suite on P-SEQ, P-REL and P-NEST is judged scientifically inappropriate (the counts are given above). The readiness ledger of the matrix lists \nCellsApproved{} cells as scientifically approved, a record made before the five units were approved on 2026-12-04 (D-13); the executed cells are counted above.
 
 For temporal batches the learned detectors run on the batch profile, next to three label-free baselines. \texttt{constraint\_rules} learns declarative constraints from the reference batches in the manner of data-validation tools (schema present, null share, row-count range, freshness lag, duplicate share, column means within the range of reference means) and scores the largest normalised excess. \texttt{volume\_freshness} uses row count and freshness lag only. \texttt{distribution\_distance} standardises the per-column Kolmogorov--Smirnov distance to the pooled reference. A random scorer is the floor every detector must beat, and neural detectors are not run below $200$ reference batches and are recorded as not applicable, never as a low score.
 
