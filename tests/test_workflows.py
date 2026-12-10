@@ -154,12 +154,17 @@ def test_verifier_coverage_is_enforced_and_reported_apart_from_fast():
     assert "make verify-tools" in _text("ci.yml")
     makefile = (WORKFLOWS.parents[1] / "Makefile").read_text()
     # One pytest run measures both scopes; the verifier scope is exported apart from the FAST
-    # coverage.json and verify-tools enforces the 100 percent gate on it without a second run.
-    assert "--cov=verification" in makefile and "--fail-under=100" in makefile
+    # coverage.json. verify-tools gates on that export, and measures it itself only without one.
+    assert "--cov=verification" in makefile
     assert "--include='verification/*' -o experiments/results/verifier_coverage.json" in makefile
     assert "--include='src/etl_benchmark/*,experiments/*' -o coverage.json" in makefile
     tools = makefile[makefile.index("verify-tools:\n") : makefile.index("verify-reproduce:")]
-    assert "pytest" not in tools
+    # the 100 percent gate lives here, on the exported JSON and not on the shared .coverage file
+    assert "--cov-fail-under=100" in tools
+    assert "missing_lines']==0 and t['missing_branches']==0" in tools
+    assert "coverage report" not in tools
+    # the fresh-checkout path used by the release workflow still measures by itself
+    assert "if [ ! -f experiments/results/verifier_coverage.json ]" in tools
 
 
 def test_the_release_job_keeps_downloaded_bundles_outside_the_checkout():

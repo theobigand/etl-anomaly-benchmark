@@ -145,17 +145,23 @@ verify-platform:
 	PLATFORM_REQUIRE=1 python -m pytest research/tests/test_elt_duckdb.py \
 		research/tests/test_dbt_integration.py research/tests/test_pg_relational_live.py -o addopts="-ra -q" -p no:cacheprovider
 
-# The verifier coverage is measured in the same pytest run as FAST (verify-fast writes the data file and
-# experiments/results/verifier_coverage.json); this target enforces the 100 percent gate on it and writes the
-# evidence, so the suite is not executed twice. Run `make verify-fast` first.
+# The verifier coverage is normally measured in the verify-fast run, which exports
+# experiments/results/verifier_coverage.json. This target enforces the 100 percent line and branch gate on
+# that export and writes the evidence. Without the export (a fresh checkout, as in the release workflow) it
+# measures verification/ itself with the same selection. The gate reads the exported JSON, never the shared
+# .coverage data file, which other targets overwrite.
 verify-tools:
 	@mkdir -p $(EVIDENCE) experiments/results
-	@test -f experiments/results/verifier_coverage.json || { echo "run make verify-fast first: it measures verification/ in the same run"; exit 1; }
 	@rm -f $(EVIDENCE)/tools.json
-	@set +e; coverage report --include='verification/*' --fail-under=100 --skip-covered -m; \
-		tests_status=$$?; python -m verification.evidence_schema tools \
+	@set +e; run_status=0; \
+		if [ ! -f experiments/results/verifier_coverage.json ]; then \
+		pytest -m 'not real and not fault' -q --cov=verification --cov-branch --cov-fail-under=100 \
+		--cov-report=term-missing:skip-covered --cov-report=json:experiments/results/verifier_coverage.json; \
+		run_status=$$?; fi; \
+		python -c "import json,sys; t=json.load(open('experiments/results/verifier_coverage.json'))['totals']; ok=t['missing_lines']==0 and t['missing_branches']==0 and t['num_statements']>0; print('verifier coverage:', t['covered_lines'], '/', t['num_statements'], 'lines,', t['covered_branches'], '/', t['num_branches'], 'branches'); sys.exit(0 if ok else 1)"; \
+		gate_status=$$?; python -m verification.evidence_schema tools \
 		--coverage experiments/results/verifier_coverage.json --output $(EVIDENCE)/tools.json; \
-		evidence_status=$$?; test $$tests_status -eq 0 -a $$evidence_status -eq 0
+		evidence_status=$$?; test $$run_status -eq 0 -a $$gate_status -eq 0 -a $$evidence_status -eq 0
 
 verify-reproduce:
 	@mkdir -p $(EVIDENCE) experiments/results
