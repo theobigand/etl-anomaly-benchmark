@@ -330,7 +330,7 @@ def build(deck, d):
     body = svg(1440, 560, '<g transform="translate(0,120)">' + inner + "</g>", f"Stacked bar of {n_g} groups in five disjoint cohorts", 80, 250)
     deck.add("cohorts", "ink", "Corpus", "Data that designs a protocol stays apart from data that confirms it", body, [
         f"A corpus of this size is useful only if the data used to design a protocol is kept apart from the data that confirms it. The allocation policy splits the {n_g} groups into five disjoint cohorts.",
-        f"[step 1] The strict confirmatory holdout: {co['strict_confirmatory_holdout']['groups']} groups in {co['strict_confirmatory_holdout']['clusters']} clusters, never exposed to an earlier outcome.",
+        f"[step 1] The strict confirmatory holdout: {co['strict_confirmatory_holdout']['groups']} groups in {co['strict_confirmatory_holdout']['clusters']} clusters, unexposed at allocation time. This is the design-time role: the pilot and the exploratory studies later used many of these groups, which is why only 22 clusters remain usable for confirmation.",
         f"[step 2] At allocation time, {co['outcome_exposed_exploratory']['groups']} outcome-exposed groups, kept for external validity and never mixed into the confirmatory claim.",
         f"[step 3] {co['below_floor_descriptive_or_sensitivity']['groups']} groups fall below a structural floor and are descriptive or sensitivity only.",
         f"[step 4] {co['unit_pilot_candidate']['groups']} are candidates for a unit pilot; the hatching marks that they are still candidates.",
