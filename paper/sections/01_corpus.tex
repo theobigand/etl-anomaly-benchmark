@@ -35,12 +35,12 @@ Domains are free text in the registry and are not a controlled vocabulary: \nDom
 \subsection{Readiness and cohorts}
 Readiness is recorded in twelve states that keep engineering separate from scientific approval. All \nGroups{} groups are acquired, structurally compatible and technically executable; \nTBgroups{} groups are accepted by the registered temporal-batch path; none is scientifically authorised in the readiness ledger, and the exploratory evaluations of Section~\ref{sec:exploratory-program} are not counted as ledger evaluations. Read-only structural dry runs, which check digests, headers and a bounded prefix and never read a cell value or fit a detector, pass on \nDryPass{} of \nDryTotal{} participations. The one failure is a nested-document participation of one source whose JSON-lines file is absent from the frozen manifest; the same source passes as a relational participation. \nRelViews{} relational views have their keys verified.
 
-At allocation time (2026-11), \nExposed{} of the \nClusters{} clusters carried detector outcomes from the development studies, \nPlumbing{} of them in software plumbing runs; the exploratory program has exposed more since (Section~\ref{sec:capacity}). Outcome-exposed clusters cannot serve as unexposed confirmatory data. The prospective allocation therefore splits the corpus into five disjoint cohorts (Fig.~\ref{fig:cohorts}, Table~\ref{tab:cohorts}): a pilot that estimates variance components only, a confirmatory holdout that stays sealed, a plumbing panel for software calibration, a below-floor set kept for descriptive and sensitivity analyses, and the outcome-exposed clusters, kept as an exploratory arm for external validity.
+At allocation time (2026-11), \nExposed{} of the \nClusters{} clusters carried detector outcomes from the development studies, \nPlumbing{} of them in software plumbing runs; the exploratory program has exposed more since (Section~\ref{sec:capacity}). Outcome-exposed clusters cannot serve as unexposed confirmatory data. The prospective allocation therefore splits the corpus into five disjoint cohorts (Fig.~\ref{fig:cohorts}, Table~\ref{tab:cohorts}): a pilot that estimates variance components only, a confirmatory holdout (design-time role), a plumbing panel for software calibration, a below-floor set kept for descriptive and sensitivity analyses, and the outcome-exposed clusters, kept as an exploratory arm for external validity.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/cohorts.pdf}
-\caption{Disjoint prospective cohorts, in provenance clusters (total \nClusters{}). Hatching marks the outcome-exposed clusters. The allocation is the registered one; the confirmatory holdout stays locked, and the exploratory program has since exposed further clusters (Section~\ref{sec:capacity}).}
+\caption{Disjoint prospective cohorts, in provenance clusters (total \nClusters{}). Hatching marks the outcome-exposed clusters. This is the design-time allocation; the confirmatory purpose stays locked, but the exploratory program used many groups of the allocated holdout (Table~\ref{tab:roleuse}) and has exposed further clusters (Section~\ref{sec:capacity}).}
 \label{fig:cohorts}
 \end{figure}
 
@@ -53,6 +53,19 @@ At allocation time (2026-11), \nExposed{} of the \nClusters{} clusters carried d
 \hd{Cohort} & \hd{Groups} & \hd{Clus.} & \hd{Batch} & \hd{Role}\\
 \lmid
 \tabCohorts
+\lbot
+\end{tabular}
+\end{table}
+The allocation is a plan, not a record of use. The pilot and the exploratory panels were drawn after allocation, under the delegated decisions of Section~\ref{sec:exploratory-program}, and they used groups of several design-time cohorts (Table~\ref{tab:roleuse}): most pilot, E1 and E2 groups carry the design-time role of confirmatory holdout, which is why the holdout that remains unexposed is much smaller than the allocated one. What remains usable for confirmation is defined by the exposure ledger and not by the design-time cohort.
+\begin{table}[t]
+\caption{Design-time cohort (P pilot candidate, H confirmatory holdout, T plumbing, F below floor, X outcome-exposed) of the groups used by each exploratory study and of the reserve, in groups. The reserve rows are the groups left unevaluated.}
+\label{tab:roleuse}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\ltop
+\hd{Use} & \hd{Groups} & \hd{P} & \hd{H} & \hd{T} & \hd{F} & \hd{X}\\
+\lmid
+\tabRoleuse
 \lbot
 \end{tabular}
 \end{table}
@@ -126,10 +139,10 @@ Within each group the units are ordered by time where an order exists and split 
 \subsection{Sealing, fingerprints and exposure}
 A fingerprint of every partition is computed before any detector sees the data and is stored beside the seed and the configuration. A result without a matching fingerprint is rejected, not restamped. Two cryptographic fingerprints bind the scientific code and the measurement code (\fpSci{} and \fpMeas{}, truncated), and the industrial platform is not allowed to change either. If scientific behaviour changes, the affected experiments are replayed. Negative and null results are retained in the same ledger as positive ones.
 
-A cluster is exposed when a detector or an injection has touched it. Exposure is recorded and never counted as utilisation, and exposed clusters are excluded from the confirmatory holdout. Pilot and confirmatory clusters are disjoint; where groups share a generating system, duplicated records or a substantially shared population, the other members of a linked set are kept out of the confirmatory holdout when the inventory allows it.
+A cluster is exposed when a detector or an injection has touched it. Exposure is recorded and never counted as utilisation, and exposed clusters are excluded from the confirmatory holdout. Exposed clusters never serve as unexposed confirmatory data, and pilot-exposed clusters leave the confirmatory pool; where groups share a generating system, duplicated records or a substantially shared population, the other members of a linked set are kept out of the confirmatory holdout when the inventory allows it.
 
 \subsection{Alert budgets}
-Detectors are compared at an equal alert volume, not at their default thresholds. For unit-level protocols the allowance is $k=\lfloor B\,N\rfloor$ alerts over $N$ eligible test units, with the same $k$ for both detectors of a pair, no exception for a minimum of one alert, and ties broken by the SHA-256 of the unit identifier. A source enters a confirmatory contrast only with at least $20$ positives and $k\ge 10$, which means $N\ge 1{,}000$ at the $1\pct{}$ budget. Recall is then at most $\min(1,k/P)$ for $P$ positives. For batches the registered threshold is the $0.95$ quantile of the clean validation scores, and a batch alerts when strictly above it. With $16$ to $21$ validation batches this flags exactly one validation batch, so the false-alert probability of a new clean batch is not a clean $5\pct{}$: its expectation under exchangeable continuous scores is $1-\bigl(0.95(n-1)+1\bigr)/(n+1)$, which is $9.3\pct{}$ at $n=20$. The budget is a target, and the achieved false-alert rate is reported beside every recall.
+Detectors are compared at an equal alert volume, not at their default thresholds. For unit-level protocols the allowance is $k=\lfloor B\,N\rfloor$ alerts over $N$ eligible test units, with the same $k$ for both detectors of a pair, no exception for a minimum of one alert, and ties broken by the SHA-256 of the unit identifier. A source enters a confirmatory contrast only with at least $20$ positives and $k\ge 10$, which means $N\ge 1{,}000$ at the $1\pct{}$ budget. Recall is then at most $\min(1,k/P)$ for $P$ positives. In the exploratory studies the number of injected units is close to the budget: in the E3 runs $P$ equals $k$ in 450 of 675 completed runs and exceeds it by 4 to 9 in the rest, so recall at $k$ is close to precision at $k$, the share of injected units that no detector finds is bounded by this design, and absolute recall levels are specific to this prevalence. For batches the registered threshold is the $0.95$ quantile of the clean validation scores, and a batch alerts when strictly above it. With $16$ to $21$ validation batches this flags exactly one validation batch, so the false-alert probability of a new clean batch is not a clean $5\pct{}$: its expectation under exchangeable continuous scores is $1-\bigl(0.95(n-1)+1\bigr)/(n+1)$, which is $9.3\pct{}$ at $n=20$. The budget is a target, and the achieved false-alert rate is reported beside every recall.
 
 A label-free threshold is compared with the usual one, in which a contamination equal to the training prevalence sets the flag threshold of a learned detector. The latter reads training labels. Formally, with $V_0$ the fault-free validation units and $s(b)$ the score of unit $b$, the operating threshold for an alert budget $a$ is
 \begin{equation}
@@ -188,10 +201,10 @@ with tied scores entering together at one cutoff. It does not interpolate and di
 The unit of inference is the independent source cluster, never a seed, a fault variant, a table, a batch or a window. Within a cluster two detectors are compared only on the same observations: the same train, validation and test partitions, the same fault realisations and the same alert-budget rule. Seeds, severities and mechanisms are averaged to one value per cluster and detector, which improves precision inside a cluster and adds no clusters. A detector that is not applicable to a protocol is recorded as not applicable and the cluster leaves that contrast; a technical failure is recorded and never imputed; the number of clusters is reported with every estimate. Contrasts between structurally incompatible detectors are not formed.
 
 \subsection{Estimation, correction and capacity}
-Population estimates are means of per-cluster paired differences with a cluster bootstrap interval, and a curator-block resampling is the robustness check, since a percentile bootstrap is anti-conservative at small cluster counts and residual curator dependence inflates the type~I error. A hierarchical model with domain and schema-family effects is the registered primary analysis in principle, but domain and schema family are not estimable at pilot size (Section~\ref{sec:corpus}). The sixteen primary contrasts of Table~\ref{tab:families} are adjusted with Holm's step-down procedure~\cite{holm1979simple} inside their families. The pilot estimates variance components only and none of its results enters a confirmatory estimate.
+\label{sec:capacity}
+Population estimates are means of per-cluster paired differences with a cluster bootstrap interval, and a curator-block resampling is the robustness check, since a percentile bootstrap is anti-conservative at small cluster counts and residual curator dependence inflates the type~I error. A hierarchical model with domain and schema-family effects is the registered primary analysis in principle, but domain and schema family are not estimable at pilot size (Section~\ref{sec:corpus}). The sixteen primary contrasts of Table~\ref{tab:families} are adjusted with Holm's step-down procedure~\cite{holm1979simple} inside their families. The sizing of Table~\ref{tab:capacity} covers one pooled primary contrast, not the sixteen contrasts of the families. Because the arm-level contrast changes sign across mechanisms, a pooled contrast would average opposing effects, and a per-arm confirmation would need about 45 to 210 clusters per arm according to the D-15 feasibility review; neither design has been adopted. The pilot estimates variance components only and none of its results enters a confirmatory estimate.
 
 \paragraph{Capacity}
-\label{sec:capacity}
 Three figures have been quoted for the cluster requirement. They answer different questions and are dated here. Before the
 pilot, sample size was planned for a smallest effect $\Delta=0.05$ in recall with an \emph{assumed} standard deviation $\hat\sigma=0.10$,
 inflated by a planning ratio $r$ for the uncertainty of a pilot of $16$, $24$ or $32$ clusters, and a design effect of $1.3$.
@@ -209,7 +222,7 @@ the standard deviation was an assumption and not an estimate, and the table is k
 \lbot
 \end{tabular}
 \end{table}
-After the pilot, D-15 replaced the assumption by the estimate. The \dPilotN{} valid pilot clusters give $\hat\sigma=\dSigmaHat$ and an upper variance ratio $r=\dRatio$ at $n_{\mathrm{eff}}=\dPilotNEff$, hence a planning standard deviation of $\dSigmaPlan$.
+After the pilot, D-15 replaced the assumption by the estimate. The \dPilotN{} valid pilot clusters give $\hat\sigma=\dSigmaHat$ and an upper standard-deviation ratio $r=\dRatio$ at $n_{\mathrm{eff}}=\dPilotNEff$, hence a planning standard deviation of $\dSigmaPlan$.
 Table~\ref{tab:sizing} gives the registered requirement, \dReqReg{} clusters at a design effect of $1.3$, and the usable unexposed clusters that remain. Recomputing from the rounded inputs
 ($\dSigmaHat\times\dRatio$) gives \dReqRounded{}; the unrounded inputs reproduce \dReqRecomputed{}, which is the registered figure and is not changed.
 \begin{table}[t]

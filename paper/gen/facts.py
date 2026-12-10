@@ -291,6 +291,12 @@ _d05 = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/d05_sensitivity
 _req = {r["design_effect"]: r["clusters"] for r in _sz["by_design_effect"]}
 put("dSigmaHat", _sz["sd"], ".3f"); put("dRatio", _sz["ratio"], ".3f"); put("dSigmaPlan", _d05["sd_conservative"], ".3f")
 put("dPilotN", _sz["n"]); put("dPilotNEff", _sz["n_eff"])
+_ps = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/report_merged_with_rule_v2_rerun.json")["pooled_secondary"]
+put("dPilotSecN", _ps["n"]); put("dPilotSecMean", _ps["mean"], ".3f"); put("dPilotSecLo", _ps["bootstrap_ci95"][0], "+.3f")
+put("dPilotSecHi", _ps["bootstrap_ci95"][1], "+.3f"); put("dPilotSecP", _ps["permutation_p"], ".3f")
+_cm = j(EVID / "exploratory-e1-2026-12-04/analysis/report_e1_plus_e1b.json")["complementarity_mean_by_arm"]
+_one = [x["rule_only"] + x["ml_only"] for x in _cm.values()]
+put("eOneFamLo", min(_one), ".2f"); put("eOneFamHi", max(_one), ".2f")
 put("dReqOne", _req[1.0]); put("dReqReg", _req[1.3]); put("dReqSixteen", _req[1.6]); put("dReqTwo", _req[2.0])
 put("dReqRecomputed", tf.paired_sources(_sz["sd"] * _sz["ratio"], _sz["delta"], design_effect=1.3))
 put("dReqRounded", tf.paired_sources(round(_sz["sd"], 3) * round(_sz["ratio"], 3), _sz["delta"], design_effect=1.3))

@@ -63,3 +63,5 @@ résultats expérimentaux de la thèse ne sont pas concernés.
   Elsevier) ont répondu 403 ; pour ces entrées les métadonnées viennent de
   Crossref et le contenu des articles n'a pas été relu.
 - Les chiffres propres à la thèse sont hors de ce contrôle.
+| `breck2019data` | Google Research publication page and a search listing of the SysML 2019 programme (2026-12-10); full text not read | Title, five authors (Breck, Polyzotis, Roy, Whang, Zinkevich), SysML 2019; a data-validation system for machine-learning pipelines. | Cited only for the existence of schema-based validation of incoming ML data at batch level; no figure or result is taken from it. |
+| `wu2021current` | arXiv 2009.13807 abstract page and IEEE listing (2026-12-10); full text not read | Two authors, accepted by IEEE TKDE, DOI 10.1109/TKDE.2021.3112126; four flaws named in the abstract: triviality, unrealistic anomaly density, mislabeled ground truth, run-to-failure bias. | Cited for that critique of public time-series benchmarks only; volume and pages are not recorded because they were not verified. |
