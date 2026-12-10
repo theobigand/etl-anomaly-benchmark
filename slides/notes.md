@@ -108,7 +108,7 @@ The right unit depends on the data shape. The glyphs are schematic; the coloured
 
 A corpus of this size is useful only if the data used to design a protocol is kept apart from the data that confirms it. The allocation policy splits the 235 groups into five disjoint cohorts.
 
-[step 1] The strict confirmatory holdout: 96 groups in 95 clusters, never exposed to an earlier outcome.
+[step 1] The strict confirmatory holdout: 96 groups in 95 clusters, unexposed at allocation time. This is the design-time role: the pilot and the exploratory studies later used many of these groups, which is why only 22 clusters remain usable for confirmation.
 
 [step 2] At allocation time, 57 outcome-exposed groups, kept for external validity and never mixed into the confirmatory claim.
 
