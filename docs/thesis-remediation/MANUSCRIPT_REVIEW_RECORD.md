@@ -61,14 +61,14 @@ every owner approval stays pending, and the four items T307, T309, T315 and T324
 No owner approval is recorded. No detector was rerun and no reserved outcome was inspected. Only the macros that feed the new text were
 cross-checked against evidence; the pool, cost and platform tables are unchanged from the earlier build.
 
-## Independent adversarial review, 2026-12-10 (model-assisted)
+## Adversarial review, 2026-12-10 (model-assisted)
 
-Findings and dispositions. The reviewer was a model; no human review is implied.
+Reviewer: a same-provider model subagent, read-only, given the manuscript and the evidence directory; a second pass by a separate reviewer subagent audited the fixes. Neither is human review. Further findings of that second pass: the 22 usable clusters include one below-floor cluster (now disclosed), the declarations of funding and competing interests are withheld pending owner attestation, and the human-review test was narrowed to an allowlist of the two disclosure sentences.
 
 | Finding | Disposition |
 |---|---|
 | C1 design-time allocation versus executed use | Fixed: generated Table V of design-time cohort by study use; cohort caption and the disjointness sentence corrected. |
-| C2 AI-involvement declaration | Fixed: the declarations and the status paragraph state the delegation, the model-assisted writing and review, and that no independent human review of the decisions took place. The retired-wording test now rejects only positive claims (negated disclosures are allowed). Institutional rules are not asserted (owner decision D10). |
+| C2 AI-involvement declaration | Fixed for the disclosure of the language-model role; the funding, competing-interest and integrity statements are now explicitly pending the owner (D10), not asserted. Detail: the declarations and the status paragraph state the delegation, the model-assisted writing and review, and that no independent human review of the decisions took place. The retired-wording test now rejects only positive claims (negated disclosures are allowed). Institutional rules are not asserted (owner decision D10). |
 | S1 contrast definition | Fixed: the contrast and the unit-level rules are defined. |
 | S2 primary endpoint | Reconciled by explanation: the family structure is the earlier registration, D-06 narrowed the single sized confirmatory contrast; stated in the design section. Not changed retrospectively. |
 | S3 threshold claim | Reworded to the measured statement (precision moves by an order of magnitude on identical scores). |
@@ -76,4 +76,4 @@ Findings and dispositions. The reviewer was a model; no human review is implied.
 | S5 k equals positives | Stated with the E3 count (450 of 675). |
 | S6 pilot secondary result | Reported with its caveats. |
 | S7 related work | Breck 2019 and Wu and Keogh 2021 added with verification records; Redyuk 2021 not added because it could not be verified. Table II row for this paper corrected. |
-| Minor | Pilot ledger row, section cross-reference, abstract, sign-agreement qualifier, Table XXIII `0.000` now `<0.001`, Table XV clipping fixed. The 88/85/3 duplication was not found as a verbatim duplicate. |
+| Minor | Pilot ledger row, section cross-reference, abstract, sign-agreement qualifier, Table XXIV `0.000` now `<0.001` (formatted in `paper/gen/tables.py`; the hash-pinned legacy archive is unchanged), Table XV clipping fixed. The repeated detector-cell denominators (88 and 85) in the paper were merged into one sentence. |

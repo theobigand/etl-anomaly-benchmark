@@ -5,6 +5,8 @@ This is the single document for what only the owner can do. Everything else in t
 nothing here records an approval, an attestation or a human check. A decision counts only when the
 owner states it and it is written into the named issue.
 
+Capacity note: one of the 22 usable clusters holds two below-floor groups and is not strict-eligible, so at most 21 clusters could serve and the deficit is at least 395. The registered figures (22, 394) are kept for traceability and the paper states this.
+
 Evidence status of the thesis: all executed studies are exploratory (185 of 235 groups evaluated).
 The confirmatory lock stays active: 416 clusters are required, 22 are unexposed and usable, the deficit is 394.
 
@@ -13,7 +15,7 @@ The confirmatory lock stays active: 416 clusters are required, 22 are unexposed 
 | Class | Statements | Basis |
 |---|---|---|
 | Supported by the evidence, as stated | The instrument (corpus accounting, five protocols, injection operators, matched-alert-budget scoring, cluster-level inference) is built and verified; the corpus is acquired and technically executable | Verification, mutation and coverage records; corpus audit |
-| Exploratory findings (report with the label) | The sign of the rule-minus-ML contrast depends on the fault mechanism (E1, E3, E4, E1 arms agree with E3 on 9 of 10 arms by sign); rank fusion at an equal alert budget does not beat the leave-one-cluster-out member (F1); learned detectors on a diluted profile sit near the random floor; on injected faults, the unit-level rules are value thresholds and structural constraints | E1, E1b, E3, E4, F1 reports; intervals and Holm values are descriptive |
+| Exploratory findings (report with the label) | The sign of the rule-minus-ML contrast depends on the fault mechanism (E1, E3, E4; E1 and E3 agree in sign on 4 of 5 P-TAB arms and E4 agrees with the pooled E1 and E3 contrast on 9 of 10 arms); rank fusion at an equal alert budget does not beat the leave-one-cluster-out member (F1); learned detectors on a diluted profile sit near the random floor; on injected faults, the unit-level rules are value thresholds and structural constraints | E1, E1b, E3, E4, F1 reports; intervals and Holm values are descriptive |
 | Findings needing cautious wording | The pilot secondary pooled contrast (+0.237, n=22, p=0.007) mixes protocols and was not the registered primary; absolute recall levels depend on a prevalence close to the alert budget (P equals k in 450 of 675 E3 runs); curator dependence inflates precision of every interval | Pilot report; E3 results; limitations section |
 | Not supported | Any statement about natural anomalies; any claim that rules or learned detectors win in general; any statement that a constraint layer should come first as a recommendation beyond the observed mechanisms; neural detectors at unit level (none executed) | No study measures these |
 | Cannot be confirmed under the lock | Every contrast in the registered families; the narrowed D-06 contrast (needs 416 clusters) | Sizing; 22 unexposed clusters |
@@ -49,7 +51,7 @@ For each decision: the question, options, recommendation, consequences, affected
 1. Was the thesis funded in any way, and by whom (grant, employer, scholarship, none)?
 2. Do you or a co-author hold any competing interest relevant to the datasets, detectors or tools compared?
 3. Which academic integrity statement does the school require, and in what wording?
-4. What does the school's policy allow regarding language-model assistance, and what must be declared? The manuscript now discloses that language-model agents contributed to engineering, writing and, under your delegation, the registered design decisions and their review. Is that disclosure sufficient and acceptable to the school or your supervisor?
+4. `REVIEW_POLICY.md` says the absence of human review is not restated in routine deliverables, while the delegated decisions record says the review must be described as it was. The manuscript now states the absence twice (status paragraph and declarations), at the owner's request for transparency. Do you want it kept, shortened, or removed? Also: what does the school's policy allow regarding language-model assistance, and what must be declared? The manuscript now discloses that language-model agents contributed to engineering, writing and, under your delegation, the registered design decisions and their review. Is that disclosure sufficient and acceptable to the school or your supervisor?
 5. Did your supervisor or any other person read the design decisions D-01 to D-17 or the manuscript? If yes, who, when and in what capacity. Only this can be described as human review.
 6. Did you personally make, approve or only delegate each of D-01 to D-17? The manuscript says they were taken by the implementing agent under your delegation; confirm or correct.
 7. What are the school's formatting rules (template, page limit, language, front matter, bibliography style)? The paper is an IEEE-style manuscript; confirm that it is the required form or supply the template.
@@ -76,4 +78,4 @@ No academic deadline exists in the repository and none is invented here.
 **A, before submission:** D10 (declarations and school rules), D1, D2, D11, D12; D3, D4, D5, D8 recorded so that the limitation issues close with a disposition; the tracker #191.
 **B, before the defense:** M1 to M7; packaging checklist of #272; D6 (release after the defense).
 **C, optional:** #80 tuning, #81 isolated timings, #82 replay (each after a stated purpose and an authorization); further CI-time reduction; removal of the 41 public functions that only tests reference (see the audit), which needs a governance review of mutation scope.
-**D, future research:** confirmatory study on an outcome-blind sample of 416 clusters; batch-level study (T424, T425); neural detectors at unit level; optional Thesis 08 items.
+**D, future research:** the attestation transfer of D7 (#84) if a supervisor requests it; confirmatory study on an outcome-blind sample of 416 clusters; batch-level study (T424, T425); neural detectors at unit level; optional Thesis 08 items.

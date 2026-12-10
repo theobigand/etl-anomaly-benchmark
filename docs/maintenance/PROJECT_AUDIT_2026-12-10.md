@@ -10,7 +10,7 @@ The confirmatory lock stays active. Figures below were read from GitHub and `mai
   `git log main` (commits that cite the issue number).
 - A closed issue is listed as completed only when its closing evidence exists in `main`: a linked pull request, a commit citing the
   issue, or fully ticked criteria whose cited files exist. This is a record check. Behaviour was not re-executed issue by issue, and the
-  legacy issues #2 to #54 rely on the 2026-12-06 reconciliation (`LEGACY_ISSUE_RECONCILIATION_2026-12-06.md`), which re-checked 123 cited files.
+  legacy issues #2 to #47 rely on the 2026-12-06 reconciliation (`LEGACY_ISSUE_RECONCILIATION_2026-12-06.md`), which re-checked 123 cited files.
 - No issue was reopened. Two inconsistencies were found and corrected (section 2).
 - Pull-request column format: linked closing pull requests + commits citing the issue.
 
@@ -70,13 +70,13 @@ No issue is classified duplicate, obsolete or incorrectly closed. Columns: boxes
 | #45 | closed | - | 0/6 | 0+3 | Completed and verified | - | closed with evidence; non-blocking limitations recorded in body (no independent attestation) |
 | #46 | closed | - | 0/6 | 0+2 | Completed and verified | - | legacy issue; closing comment and cited files re-checked 2026-12-06 |
 | #47 | closed | - | 0/5 | 0+1 | Completed and verified | - | closed with evidence; non-blocking limitations recorded in body (no independent attestation) |
-| #48 | closed | - | 0/5 | 0+8 | Completed and verified | - | legacy issue; closing comment and cited files re-checked 2026-12-06 |
+| #48 | closed | - | 0/5 | 0+8 | Completed and verified | - | legacy issue; closing comment and cited files not covered by the 2026-12-06 reconciliation; closing comment read in the second pass only for #51 to #53 |
 | #49 | closed | - | 0/6 | 0+0 | Completed and verified | - | legacy post-audit issue; evidence checked 2026-12-06 |
-| #50 | closed | - | 0/0 | 1+3 | Completed and verified | - | legacy issue; closing comment and cited files re-checked 2026-12-06 |
-| #51 | closed | - | 0/8 | 0+8 | Completed and verified | - | legacy issue; closing comment and cited files re-checked 2026-12-06 |
-| #52 | closed | - | 0/8 | 0+5 | Completed and verified | - | legacy issue; closing comment and cited files re-checked 2026-12-06 |
-| #53 | closed | - | 0/7 | 0+3 | Completed and verified | - | legacy issue; closing comment and cited files re-checked 2026-12-06 |
-| #54 | closed | - | 0/6 | 0+2 | Completed and verified | - | legacy issue; closing comment and cited files re-checked 2026-12-06 |
+| #50 | closed | - | 0/0 | 1+3 | Completed and verified | - | legacy issue; closing comment and cited files not covered by the 2026-12-06 reconciliation; closing comment read in the second pass only for #51 to #53 |
+| #51 | closed | - | 0/8 | 0+8 | Completed and verified | - | legacy issue; closing comment and cited files not covered by the 2026-12-06 reconciliation; closing comment read in the second pass only for #51 to #53 |
+| #52 | closed | - | 0/8 | 0+5 | Completed and verified | - | legacy issue; closing comment and cited files not covered by the 2026-12-06 reconciliation; closing comment read in the second pass only for #51 to #53 |
+| #53 | closed | - | 0/7 | 0+3 | Completed and verified | - | legacy issue; closing comment and cited files not covered by the 2026-12-06 reconciliation; closing comment read in the second pass only for #51 to #53 |
+| #54 | closed | - | 0/6 | 0+2 | Completed and verified | - | legacy issue; closing comment and cited files not covered by the 2026-12-06 reconciliation; closing comment read in the second pass only for #51 to #53 |
 | #57 | closed | - | 0/0 | 0+2 | Completed and verified | - | closing evidence in merged work |
 | #63 | closed | - | 0/0 | 0+4 | Completed and verified | - | closing evidence in merged work |
 | #64 | closed | - | 0/0 | 1+3 | Completed and verified | - | closing evidence in merged work |
@@ -187,7 +187,7 @@ No issue is classified duplicate, obsolete or incorrectly closed. Columns: boxes
 | #259 | closed | Personal Thesis Explorer | 0/4 | 1+1 | Superseded (in part) | - | private-deliverable decision and deck choice; tracked deliverables restored 2026-12-06 |
 | #260 | open | Personal Thesis Explorer | 5/2 | 1+1 | Requires human verification | P1 | Local explorer built; GitHub Pages criterion superseded by the local-only policy; Safari, VoiceOver, projector and dark-theme checks not performed |
 | #266 | open | Scientific Execution Engin | 4/2 | 0+0 | Blocked | P0 | Needs confirmatory runs (22 usable clusters of 416 required) and an owner authorization record; exploratory coverage 185 of 235 |
-| #267 | open | Personal Thesis Explorer | 3/3 | 0+0 | Requires human verification | P1 | Local deliverables maintained; Safari and VoiceOver pass, projector check and second critique not performed |
+| #267 | open | Personal Thesis Explorer | 3/3 | 0+0 | Requires human verification | P1 | Local deliverables maintained; Safari and VoiceOver checks, projector check and second critique remain to be performed |
 | #268 | closed | Statistical Validation | 4/0 | 0+0 | Completed and verified | - | closing evidence in merged work |
 | #269 | open | Full-Corpus Evaluation | 2/3 | 0+0 | Blocked | P0 | Reserve groups (32) unevaluated under the lock; 9 profile-only and 9 excluded with recorded reasons |
 | #270 | closed | Scientific Execution Engin | 4/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
@@ -301,7 +301,7 @@ Defense needs the manual checks and a rehearsal. The exploratory evidence base (
 Evidence class: model-assisted; not independent human review.
 
 - **Manuscript.** An adversarial model review found two critical defects (design-time allocation presented as executed use; incomplete disclosure of the language-model role in the design decisions) and seven substantial ones. Dispositions are in `MANUSCRIPT_REVIEW_RECORD.md`. The retired-wording test in `tests/test_deliverable_consistency.py` banned the phrase "independent human review" even in a negated disclosure; it now bans only positive uses, so the manuscript can state that no independent human review took place.
-- **Dead-code sweep.** No Python module under `src`, `research`, `experiments`, `verification` or `platform` is unreferenced by non-test code, Makefile, workflow or script (`platform/overhead_check.py` is a documented CLI), and no declared dependency is unused. Forty-one public functions and classes are referenced only by tests (for example in `research/batch_statistics.py`, `verification/evidence_schema.py` and `research/fusion_analysis.py`). They sit inside the governed mutation scope, so removing them changes bound mutation evidence; they were left in place and listed as optional work (roadmap C). No tracked evidence, dataset, protocol or archive was removed. The untracked `experiments/results/cardio-env-audit/` and `pool_train_only_replay/` are evidence and were left alone.
+- **Dead-code sweep.** No Python module under `src`, `research`, `experiments`, `verification` or `platform` is unreferenced by non-test code, Makefile, workflow or script (`platform/overhead_check.py` is a documented CLI), and a text match found no declared dependency without a reference (a coarse heuristic: the declaration itself can count as a use, vulture was not installed, and no artefact of the method was kept). Forty-one public functions and classes are referenced only by tests (for example in `research/batch_statistics.py`, `verification/evidence_schema.py` and `research/fusion_analysis.py`). They sit inside the governed mutation scope, so removing them changes bound mutation evidence; they were left in place and listed as optional work (roadmap C). No tracked evidence, dataset, protocol or archive was removed. The untracked `experiments/results/cardio-env-audit/` and `pool_train_only_replay/` are evidence and were left alone.
 - **Closure challenge.** Closed issues #3 to #54 still carry unticked boxes. #2 to #47 were reconciled on 2026-12-06. #48 to #54 were not in that scope; their closing comments (#51, #52, #53 read in full) cite the merged pull request, the hosted certification runs and the findings, so the closures stand. The unticked boxes are a bookkeeping gap, not missing work. No issue was reopened.
-- **Platform.** The `platform`, `faults`, `slides` and `website` jobs pass in CI on every pull request of this pass. The platform objectives were compared with the issue register only; no end-to-end re-execution of the live stack was done in this pass.
-- **Owner material.** `OWNER_DECISIONS_AND_VERIFICATION_2026-12-10.md` replaces sections 6 and 8 as the single owner document: recommended claim scope, D1 to D12, the D10 factual questions, the manual checklist and the A to D roadmap.
+- **Platform.** The `platform`, `faults`, `slides` and `website` jobs passed on #292 and #294; #293 failed once on the hash-pinned legacy manuscript, which was restored. The platform objectives were compared with the issue register only; no end-to-end re-execution of the live stack was done in this pass.
+- **Owner material.** `OWNER_DECISIONS_AND_VERIFICATION_2026-12-10.md` supersedes sections 6 and 8, which are kept as the register of 2026-12-10, as the single owner document: recommended claim scope, D1 to D12, the D10 factual questions, the manual checklist and the A to D roadmap.
