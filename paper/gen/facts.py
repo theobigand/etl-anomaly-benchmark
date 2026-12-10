@@ -303,6 +303,9 @@ put("dReqRounded", tf.paired_sources(round(_sz["sd"], 3) * round(_sz["ratio"], 3
 put("dAvailPilot", _d05["available_clusters"])
 _usable = _cov["clusters_by_disposition"]["reserved_holdout"]
 _exposed = _cov["clusters_by_disposition"]["reserved_outcome_exposed"]
+_ca = j(V2 / "corpus_technical_audit.json")["groups"]
+_res = [g for g, d in j(ROOT / "verification/evidence/coverage/corpus_disposition_2026-12-06.json")["dispositions"].items() if d == "reserved_holdout"]
+put("dUsableStrict", len({_ca[g]["cluster_id"] for g in _res if _ca[g]["confirmatory_eligibility"]["eligible_strict_unexposed"]}))
 put("dUsable", _usable); put("dReservedExposed", _exposed); put("dDeficit", _req[1.3] - _usable)
 put("dEOneEval", _cov["counts"]["exploratory_evaluation_e1"]); put("dETwoEval", _cov["counts"]["exploratory_evaluation_e2"])
 put("dEThreeEval", _cov["counts"]["exploratory_evaluation_e3"]); put("dEFourEval", _cov["counts"]["exploratory_evaluation_e4"]); put("dPilotEval", _cov["counts"]["pilot_evidence"])

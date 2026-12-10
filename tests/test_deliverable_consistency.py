@@ -57,7 +57,7 @@ SURFACES = {
 
 # Wording that the thesis has retired, or that contradicts the recorded state.
 RETIRED = [
-    r"(?<!no )(?<!not )(?<!without )independent human review",  # a negated disclosure is allowed
+    r"independent human review",
     r"independent methodological review",
     r"awaiting independent review",
     r"independent review of the (statistical )?design",
@@ -72,7 +72,31 @@ RETIRED = [
 @pytest.mark.parametrize("surface", sorted(SURFACES))
 @pytest.mark.parametrize("pattern", RETIRED)
 def test_no_surface_uses_retired_wording(surface, pattern):
-    assert not re.search(pattern, SURFACES[surface](), flags=re.I), pattern
+    assert not re.search(pattern, _without_disclosures(SURFACES[surface]()), flags=re.I), pattern
+
+
+# The only places that may name human review are the two sentences that disclose its absence.
+DISCLOSURES = (
+    "no independent human review of it took place",
+    "no independent human review of those decisions took place",
+)
+
+
+def _without_disclosures(text: str) -> str:
+    for sentence in DISCLOSURES:
+        text = text.replace(sentence, " ")
+    return text
+
+
+def test_a_claim_of_human_review_still_fails_while_the_disclosure_passes():
+    assert re.search(
+        r"independent human review", "after independent human review it was approved", flags=re.I
+    )
+    assert not re.search(
+        r"independent human review",
+        _without_disclosures("(no independent human review of it took place)"),
+        flags=re.I,
+    )
 
 
 @pytest.mark.parametrize("surface", ["manuscript", "deck", "notes"])
