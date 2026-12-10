@@ -106,7 +106,19 @@ Holm adjustment over the five P-TAB arms of the registered new-study analysis (E
 and scale ×30. The registered pooled E1 and E3 P-TAB family, which is descriptive, adds shift 2 SD, whose negative sign is opposite to the two
 large multiplicative arms. A ten-arm family that also pools the P-TS arms is an unregistered exploratory extension and is not part of the
 registered analysis. Adjusted values are bounded below by the $1/20{,}000$ resolution of the permutation test. The registered sizing was not altered, and the arm-level contrast changes sign across
-mechanisms, so a single pooled confirmatory contrast would average opposing effects; confirmation remains future work.
+mechanisms, so a single pooled confirmatory contrast would average opposing effects; confirmation remains future work. Table~\ref{tab:holm} gives the permutation $p$ values and the Holm-adjusted values of the three families side by side, so that no arm is read against a family it was not registered in.
+\begin{table}[t]
+\caption{Rule-minus-ML contrast at the $1\pct{}$ budget: permutation $p$ of E3 and Holm-adjusted $p$ by family. A: registered new-study family (E3 only, five P-TAB arms); B: pooled E1 and E3 P-TAB family (five arms, adjusted here from the stored permutation $p$; descriptive); C: unregistered ten-arm family adding the five P-TS arms (pooled E1 and E3). Exploratory; values are bounded below by the permutation resolution.}
+\label{tab:holm}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.6cm}rrrr@{}}
+\ltop
+\hd{Arm} & \hd{$p$} & \hd{A} & \hd{B} & \hd{C}\\
+\lmid
+\tabHolm
+\lbot
+\end{tabular}
+\end{table}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/e1_e3_rule_minus_ml.png}
