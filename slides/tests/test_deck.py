@@ -36,9 +36,9 @@ def test_committed_deck_notes_and_inventory_match_the_generator():
     assert done.returncode == 0, done.stdout + done.stderr
 
 
-def test_the_inventory_is_41_main_slides_then_8_backups_with_unbroken_numbers():
+def test_the_inventory_is_42_main_slides_then_8_backups_with_unbroken_numbers():
     labels = [r[0] for r in ROWS]
-    assert labels == [str(i) for i in range(1, 42)] + [f"B{i}" for i in range(1, 9)]
+    assert labels == [str(i) for i in range(1, 43)] + [f"B{i}" for i in range(1, 9)]
     assert len(re.findall(r'<[a-z]+ class="slide ', HTML)) == len(ROWS)
 
 

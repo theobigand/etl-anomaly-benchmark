@@ -107,7 +107,7 @@ def build(deck, d):
           ("RQ4", "What does a detector cost inside the pipeline, in time and memory?"),
           ("E1", "Do telemetry signals from real containerised ETL services stay correlated under faults and collector outages?"),
           ("E2", "Can local text models and signal fusion separate silent data faults from infrastructure faults?")]
-    ev = ["Earlier pool studies archived; protocol corpus pending"] * 4 + ["Live run on a synthetic fixture", "Exploratory, synthetic corpus"]
+    ev = ["Earlier pool studies archived; protocol corpus exploratory only"] * 4 + ["Live run on a synthetic fixture", "Exploratory, synthetic corpus"]
     inner = ""
     for i, (rid, q) in enumerate(rq):
         y = i * 92 + (22 if i >= 4 else 0)
@@ -128,13 +128,13 @@ def build(deck, d):
             inner += G(rect(1090, y + 20, 22, 22, "ok") + T(1126, y + 40, ev[i], 21, "tx"), 3, "fade")
         else:
             inner += G(rect(1090, y + 8, 22, 22, "ok") + T(1126, y + 27, "Earlier pool studies, archived", 21, "tx") +
-                       rect(1090, y + 42, 22, 22, "fg", hollow=True, dash=True, sw=3) + T(1126, y + 61, "Protocol corpus: pending", 21, "tx m"), 3, "fade")
-    leg = G(T(0, 596, "Filled square: evidence exists, archived. Hollow dashed square: pending.", 22, "tx m"), 3, "fade")
+                       rect(1090, y + 42, 22, 22, "fg", hollow=True, dash=True, sw=3) + T(1126, y + 61, "Protocol corpus: exploratory", 21, "tx m"), 3, "fade")
+    leg = G(T(0, 596, "Filled square: evidence exists, archived. Hollow dashed square: exploratory only, not confirmed.", 22, "tx m"), 3, "fade")
     body = svg(1440, 640, inner + leg, "Four research questions and two platform questions with evidence status", 80, 232)
     deck.add("rq", "paper", "Research questions", "Four research and two platform questions", body, [
         "[step 1] The four research questions are the benchmark half. RQ1 compares the three detector families behind one interface. RQ2 asks which fault types each family sees and whether that profile holds when the generator, the magnitude or the data changes. RQ3 asks how much the answer depends on the operating point and on time. RQ4 asks what a detector costs inside a pipeline.",
         "[step 2] Two further questions belong to the platform. E1: do telemetry signals stay correlated across real containerised services under faults and collector outages. E2: can local text models and signal fusion separate silent data faults from infrastructure faults.",
-        "[step 3] Look at the markers. For RQ1 to RQ4, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and for it every answer is pending. For E1 and E2 evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.",
+        "[step 3] Look at the markers. For RQ1 to RQ4, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and on it the answers so far are exploratory, with no confirmatory result. For E1 and E2 evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.",
     ], steps=3, layout="ruled rows")
 
     # ---------------------------------------------------------------- 6 contributions

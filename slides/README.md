@@ -1,6 +1,6 @@
 # Defence deck
 
-The thesis defence deck (cobalt identity, 41 main slides and 8 backups, `B1` to `B8`). It is a version-controlled
+The thesis defence deck (cobalt identity, 42 main slides and 8 backups, `B1` to `B8`). It is a version-controlled
 deliverable of this repository. Tracking it is not a release: nothing here is deployed, hosted, given a DOI or published
 elsewhere, and the deck adds no analytics. No runtime network access: one HTML file, inline CSS and JS, one local PNG,
 system fonts.
@@ -60,7 +60,7 @@ Behaviour. State is a pure function of (slide, step), so backward navigation, re
 
 ## PDF
 
-`?print` shows the final state of every slide (no hidden initial state, transient layers removed, hidden elements `visibility:hidden` so they are absent from the text layer) and appends supplementary frames for sequences that one state cannot convey (`frames` argument in the slide source), labelled "Sequence frame: step k of n" at the bottom. the 49 slides produce 68 pages. Fonts are embedded.
+`?print` shows the final state of every slide (no hidden initial state, transient layers removed, hidden elements `visibility:hidden` so they are absent from the text layer) and appends supplementary frames for sequences that one state cannot convey (`frames` argument in the slide source), labelled "Sequence frame: step k of n" at the bottom. the 50 slides produce 69 pages. Fonts are embedded.
 
 ## Limits
 
