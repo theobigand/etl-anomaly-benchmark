@@ -53,3 +53,15 @@ academic use. Any hosted, modified or redistributed deployment needs a licence r
 Resource use of each service on the 16 GB host, behaviour of the images under the Docker runtime of the host, and
 mutual compatibility of the components inside one Compose network are measured in #142, #151 and #162, not
 asserted here. Python 3.15 is excluded for Airflow and Great Expectations by their metadata; the project uses 3.11.
+
+## Program design records (2026-12-11)
+
+Cross-cutting decisions of the modular-monorepo rebuild, separate from the component records above.
+
+| Record | Decision |
+|---|---|
+| [DR-0001](decisions/DR-0001-modular-monorepo-domains.md) | Twelve domains, allowed dependency direction, ratchet checker |
+| [DR-0002](decisions/DR-0002-additive-migration-and-fingerprint-safety.md) | Additive migration that keeps the scientific fingerprint and evidence bindings valid |
+| [DR-0003](decisions/DR-0003-technology-evaluation-criteria.md) | Technology evaluation criteria, standing stack, open evaluations |
+
+Migration steps, rollback and recovery: [MIGRATION_PLAN.md](MIGRATION_PLAN.md).
