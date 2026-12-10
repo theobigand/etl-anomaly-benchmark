@@ -1,0 +1,136 @@
+{
+ "issues": {
+  "77": {
+   "milestone": "M04 Dataset Engineering",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "78": {
+   "milestone": "M05 Experimental Engine",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "80": {
+   "milestone": "M05 Experimental Engine",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "81": {
+   "milestone": "M05 Experimental Engine",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "82": {
+   "milestone": "M05 Experimental Engine",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "83": {
+   "milestone": "M09 Statistical and Confirmatory Research",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "84": {
+   "milestone": "M17 Documentation and Reproducibility",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "93": {
+   "milestone": "M09 Statistical and Confirmatory Research",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "94": {
+   "milestone": "M09 Statistical and Confirmatory Research",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "95": {
+   "milestone": "M06 Detector Ecosystem",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "96": {
+   "milestone": "M07 Fault Engineering",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "97": {
+   "milestone": "M08 Adaptive Intelligence",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "98": {
+   "milestone": "M05 Experimental Engine",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "99": {
+   "milestone": "M18 Scientific Publication",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "100": {
+   "milestone": "M17 Documentation and Reproducibility",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "101": {
+   "milestone": "M18 Scientific Publication",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "102": {
+   "milestone": "M01 Strategic Reconciliation",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "103": {
+   "milestone": "M17 Documentation and Reproducibility",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "131": {
+   "milestone": "M05 Experimental Engine",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "140": {
+   "milestone": "M04 Dataset Engineering",
+   "note": "Overlaps the other two of #140, #266 and #269. Consolidation waits for a criterion-by-criterion map; no criterion is dropped."
+  },
+  "191": {
+   "milestone": "M01 Strategic Reconciliation",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "266": {
+   "milestone": "M04 Dataset Engineering",
+   "note": "Overlaps the other two of #140, #266 and #269. Consolidation waits for a criterion-by-criterion map; no criterion is dropped."
+  },
+  "267": {
+   "milestone": "M16 Explorer and Design System",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "269": {
+   "milestone": "M04 Dataset Engineering",
+   "note": "Overlaps the other two of #140, #266 and #269. Consolidation waits for a criterion-by-criterion map; no criterion is dropped."
+  },
+  "272": {
+   "milestone": "M18 Scientific Publication",
+   "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged."
+  },
+  "104": {
+   "milestone": "M14 Agentic Systems",
+   "note": "Revived as part of the agent program (scientific and operational agents); previous optional status no longer exempts it."
+  },
+  "105": {
+   "milestone": "M14 Agentic Systems",
+   "note": "Revived as part of the agent program (scientific and operational agents); previous optional status no longer exempts it."
+  },
+  "106": {
+   "milestone": "M14 Agentic Systems",
+   "note": "Revived as part of the agent program (scientific and operational agents); previous optional status no longer exempts it."
+  },
+  "107": {
+   "milestone": "M14 Agentic Systems",
+   "note": "Revived as part of the agent program (scientific and operational agents); previous optional status no longer exempts it."
+  },
+  "108": {
+   "milestone": "M14 Agentic Systems",
+   "note": "Revived as part of the agent program (scientific and operational agents); previous optional status no longer exempts it."
+  },
+  "260": {
+   "milestone": "M16 Explorer and Design System",
+   "note": "Local-only distribution rule applies: no hosting. Manual accessibility checks remain owner-dependent.",
+   "title": "[Platform P08] Standalone interactive thesis exploration environment (local only)"
+  },
+  "259": {
+   "milestone": "M18 Scientific Publication",
+   "note": "Reopened: none of its four acceptance criteria is ticked and the owner decisions of 2026-12-02 and 2026-12-04 changed the deliverables. Close with per-criterion evidence or recorded supersession."
+  }
+ },
+ "reopen": [
+  259
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "version": 1,
+ "note": "First-pass domain map of 2026-12-11 (ADR-0018). Patterns are matched on repository-relative paths; a module must match exactly one domain. Revise through an ADR, not silently.",
+ "domains": [
+  {
+   "name": "kernel",
+   "patterns": [
+    "^src/etl_benchmark/"
+   ]
+  },
+  {
+   "name": "fingerprint",
+   "patterns": [
+    "^experiments/(?!verify_real|check_mutation|verification_report)[^/]+\\.py$"
+   ]
+  },
+  {
+   "name": "verification",
+   "patterns": [
+    "^verification/[^/]+\\.py$",
+    "^experiments/(verify_real|check_mutation|verification_report)\\.py$",
+    "^research/(provenance_audit|exposure_inventory|utilization_audit|utilization_ledger|corpus_disposition|corpus_utilization)\\.py$"
+   ]
+  },
+  {
+   "name": "publication",
+   "patterns": [
+    "^research/(paper_|publication_facts|coverage_paper|pool_extension_paper|site_export|dashboard|kpi_catalog|case_study|portfolio|typed_figures|operational_figures|roadmap_tasks)"
+   ]
+  },
+  {
+   "name": "observability",
+   "patterns": [
+    "^research/(obs_|telemetry_|mlflow_link|log_templates|data_observability)"
+   ]
+  },
+  {
+   "name": "aiops",
+   "patterns": [
+    "^research/(?!operational_figures)(aiops_|operational_|incident_|root_cause|multimodal_fusion|leakage)"
+   ]
+  },
+  {
+   "name": "industrial",
+   "patterns": [
+    "^research/(elt_|dbt_runner|spark_elt|pg_relational|backend_benchmark|ge_validation|parquet_reader)"
+   ]
+  },
+  {
+   "name": "datasets",
+   "patterns": [
+    "^research/(?!\\w*_summary)(acquisition|build_pool|dataset_|uci_|openalex|xes_stream|pool_(check|chrono|etl|full|preprocessing|typed|train_only(?!_))|normalise|coverage_matrix|group_coverage|flat_readiness|readiness|study_coverage|experimental_views|registry_units|small_source|study_panel|pilot_panel|multi_schema|natural_temporal|recover_partitions|time_scan)"
+   ]
+  },
+  {
+   "name": "faults",
+   "patterns": [
+    "^research/(?!\\w*_summary)(injection|fault_protocols|pipeline_faults|relational_faults|relational_units|typed_(benchmark|masking|mixed|summary|train_only)|pipeline_batch|batch_panel|chrono_)"
+   ]
+  },
+  {
+   "name": "detectors",
+   "patterns": [
+    "^research/(?!\\w*_summary)(lstm_|rule_baselines|schema_rules|deep_|neural_budget|detector_applicability|compatibility_model)"
+   ]
+  },
+  {
+   "name": "engine",
+   "patterns": [
+    "^research/(?!\\w*_summary)(campaign_runner|unit_|protocol_engine|pilot_runner|pilot_mapping|target_framework|labelled_|full_registry|typed_run)"
+   ]
+  },
+  {
+   "name": "statistics",
+   "patterns": [
+    "^research/(paired_|source_clustered|batch_statistics|alert_budget|matched_alert|prevalence_shift|score_shift|label_sensitivity|analysis_design|campaign_analysis|e4_analysis|fusion_analysis|extension_analysis|pilot_analysis|validity_summary|cost_study|temporal_|pool_train_only_compare|pool_train_only_replay|pool_extension_summary|natural_temporal_summary|pipeline_batch_summary|schema_rules_summary|labelled_summary|full_registry_summary|typed_mixed_summary|alert_budget_summary)",
+    "^research/\\w+_summary\\.py$"
+   ]
+  }
+ ],
+ "allow": {
+  "kernel": [],
+  "fingerprint": [
+   "kernel"
+  ],
+  "datasets": [
+   "kernel",
+   "fingerprint"
+  ],
+  "detectors": [
+   "kernel",
+   "fingerprint"
+  ],
+  "faults": [
+   "kernel",
+   "fingerprint",
+   "datasets"
+  ],
+  "engine": [
+   "datasets",
+   "detectors",
+   "faults",
+   "fingerprint",
+   "kernel",
+   "observability"
+  ],
+  "statistics": [
+   "kernel",
+   "fingerprint",
+   "datasets",
+   "faults",
+   "detectors",
+   "engine"
+  ],
+  "verification": [
+   "kernel",
+   "fingerprint",
+   "datasets",
+   "faults",
+   "detectors",
+   "engine",
+   "statistics"
+  ],
+  "observability": [
+   "kernel",
+   "fingerprint"
+  ],
+  "industrial": [
+   "kernel",
+   "fingerprint",
+   "observability"
+  ],
+  "aiops": [
+   "kernel",
+   "fingerprint",
+   "observability"
+  ],
+  "publication": [
+   "kernel",
+   "fingerprint",
+   "datasets",
+   "faults",
+   "detectors",
+   "engine",
+   "statistics",
+   "verification",
+   "observability",
+   "industrial",
+   "aiops"
+  ]
+ },
+ "baseline": [
+  [
+   "research/campaign_runner.py",
+   "research/pilot_analysis.py"
+  ],
+  [
+   "research/chrono_injected.py",
+   "research/deep_support.py"
+  ],
+  [
+   "research/chrono_train_only.py",
+   "research/temporal_pilot.py"
+  ],
+  [
+   "research/compatibility_model.py",
+   "research/pipeline_batch.py"
+  ],
+  [
+   "research/compatibility_model.py",
+   "research/registry_units.py"
+  ],
+  [
+   "research/compatibility_model.py",
+   "research/utilization_ledger.py"
+  ],
+  [
+   "research/detector_applicability.py",
+   "research/pilot_panel_design.py"
+  ],
+  [
+   "research/experimental_views.py",
+   "research/parquet_reader.py"
+  ],
+  [
+   "research/flat_readiness.py",
+   "research/provenance_audit.py"
+  ],
+  [
+   "research/full_registry_summary.py",
+   "research/typed_figures.py"
+  ],
+  [
+   "research/incident_catalog.py",
+   "research/elt_duckdb.py"
+  ],
+  [
+   "research/lstm_pilot.py",
+   "research/paired_bootstrap.py"
+  ],
+  [
+   "research/lstm_pilot.py",
+   "research/temporal_pilot.py"
+  ],
+  [
+   "research/multi_schema.py",
+   "research/deep_support.py"
+  ],
+  [
+   "research/natural_temporal.py",
+   "research/temporal_decision.py"
+  ],
+  [
+   "research/neural_budget_probe.py",
+   "research/labelled_benchmark.py"
+  ],
+  [
+   "research/neural_budget_probe.py",
+   "research/pool_preprocessing.py"
+  ],
+  [
+   "research/neural_budget_probe.py",
+   "research/pool_train_only_replay.py"
+  ],
+  [
+   "research/operational_corpus.py",
+   "research/elt_duckdb.py"
+  ],
+  [
+   "research/operational_performance.py",
+   "research/pilot_analysis.py"
+  ],
+  [
+   "research/pg_relational.py",
+   "research/fault_protocols.py"
+  ],
+  [
+   "research/pilot_panel_design.py",
+   "research/target_framework.py"
+  ],
+  [
+   "research/pilot_runner.py",
+   "research/pilot_analysis.py"
+  ],
+  [
+   "research/pipeline_batch.py",
+   "research/deep_support.py"
+  ],
+  [
+   "research/pipeline_faults.py",
+   "research/dbt_runner.py"
+  ],
+  [
+   "research/pipeline_faults.py",
+   "research/elt_duckdb.py"
+  ],
+  [
+   "research/pipeline_faults.py",
+   "research/obs_events.py"
+  ],
+  [
+   "research/pipeline_faults.py",
+   "research/obs_failures.py"
+  ],
+  [
+   "research/pool_chrono.py",
+   "research/temporal_decision.py"
+  ],
+  [
+   "research/pool_full.py",
+   "research/deep_support.py"
+  ],
+  [
+   "research/pool_full.py",
+   "research/labelled_benchmark.py"
+  ],
+  [
+   "research/pool_train_only.py",
+   "research/deep_support.py"
+  ],
+  [
+   "research/pool_typed.py",
+   "research/injection.py"
+  ],
+  [
+   "research/pool_typed.py",
+   "research/typed_benchmark.py"
+  ],
+  [
+   "research/pool_typed.py",
+   "research/typed_run.py"
+  ],
+  [
+   "research/recover_partitions.py",
+   "research/labelled_benchmark.py"
+  ],
+  [
+   "research/registry_units.py",
+   "research/batch_panel.py"
+  ],
+  [
+   "research/registry_units.py",
+   "research/pipeline_batch.py"
+  ],
+  [
+   "research/rule_baselines.py",
+   "research/unit_runner.py"
+  ],
+  [
+   "research/rule_baselines.py",
+   "research/unit_scoring.py"
+  ],
+  [
+   "research/schema_rules.py",
+   "research/injection_mixed.py"
+  ],
+  [
+   "research/schema_rules.py",
+   "research/typed_benchmark.py"
+  ],
+  [
+   "research/schema_rules.py",
+   "research/typed_mixed.py"
+  ],
+  [
+   "research/small_source_panel.py",
+   "research/protocol_engine.py"
+  ],
+  [
+   "research/study_coverage.py",
+   "research/batch_statistics.py"
+  ],
+  [
+   "research/study_panel.py",
+   "research/protocol_engine.py"
+  ],
+  [
+   "research/telemetry_alignment.py",
+   "research/operational_features.py"
+  ],
+  [
+   "research/telemetry_archive.py",
+   "research/elt_duckdb.py"
+  ],
+  [
+   "research/typed_benchmark.py",
+   "research/deep_support.py"
+  ],
+  [
+   "research/typed_masking.py",
+   "research/typed_run.py"
+  ],
+  [
+   "research/typed_mixed.py",
+   "research/deep_support.py"
+  ],
+  [
+   "research/typed_train_only.py",
+   "research/typed_run.py"
+  ],
+  [
+   "research/unit_dry_run.py",
+   "research/utilization_ledger.py"
+  ],
+  [
+   "research/unit_executor.py",
+   "research/utilization_ledger.py"
+  ],
+  [
+   "research/unit_pilot_plan.py",
+   "research/batch_statistics.py"
+  ]
+ ]
+}
