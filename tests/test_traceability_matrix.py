@@ -155,3 +155,23 @@ def test_a_task_that_names_an_existing_issue_is_tracked_there(tmp_path):
     )
     rows = {r.task: r for r in tm.build(tmp_path)}
     assert (rows["T407"].issue, rows["T411"].issue) == ("#80", "#103")
+
+
+def test_a_verdict_overrides_the_status_and_evidence_of_a_ticked_task(tmp_path):
+    vol = tmp_path / "docs/thesis-remediation"
+    vol.mkdir(parents=True)
+    (vol / "12-x.md").write_text("## 23. Gates\n\n- [x] T407 Done on paper.\n- [x] T411 Also.\n")
+    trace = tmp_path / "docs/maintenance/traceability"
+    trace.mkdir(parents=True)
+    (trace / "R02_VERDICTS_2026-12-11.csv").write_text(
+        "task,status,evidence,note,issue\n"
+        "T407,INCOMPLETE,,the claim is absent,#315\n"
+        "T411,COMPLETED,paper/a.tex:3,,\n"
+    )
+    rows = {r.task: r for r in tm.build(tmp_path)}
+    assert (rows["T407"].status, rows["T407"].carried_by, rows["T407"].evidence_state) == (
+        "INCOMPLETE",
+        "#315",
+        "absence-recorded",
+    )
+    assert (rows["T411"].status, rows["T411"].evidence) == ("COMPLETED", "paper/a.tex:3")

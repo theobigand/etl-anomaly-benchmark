@@ -1,0 +1,8 @@
+# Hosted runner: small disk, no desktop.
+[resources]
+min_free_disk_gb = 5.0
+max_workers = 2
+scratch_budget_gb = 3.0
+
+[platform]
+compose_profiles = ["core"]

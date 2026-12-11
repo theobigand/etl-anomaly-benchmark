@@ -152,3 +152,19 @@ def test_label_changes_drop_stale_labels_but_keep_the_chosen_status():
         ["program:2026-12"],
         ["roadmap:D-future", "status:if-time"],
     )
+
+
+def test_sync_boxes_ticks_verified_tasks_and_unticks_incomplete_ones_with_a_note():
+    rows = {
+        "T001": {"status": "COMPLETED", "issue": "#9", "carried_by": ""},
+        "T002": {"status": "INCOMPLETE", "issue": "#9", "carried_by": "#315"},
+        "T003": {"status": "SUPERSEDED", "issue": "#9", "carried_by": ""},
+    }
+    body = "intro\n- [ ] T001 a\n- [x] T002 b\n- [x] T003 c\n- [x] T004 unknown\n- [x] plain"
+    new, changes = gp.sync_boxes(body, rows)
+    lines = new.split("\n")
+    assert lines[1].startswith("- [x] T001 a") and "verified" in lines[1]
+    assert lines[2].startswith("- [ ] T002 b") and "carried by #315" in lines[2]
+    assert lines[3:] == ["- [x] T003 c", "- [x] T004 unknown", "- [x] plain"]
+    assert changes == [("T001", "ticked"), ("T002", "unticked")]
+    assert gp.sync_boxes(new, rows)[1] == []

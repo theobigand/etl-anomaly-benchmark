@@ -15,10 +15,11 @@ import csv
 import json
 import re
 from collections import Counter
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 
 VOLUME_DIR = "docs/thesis-remediation"
+TRACE_DIR = "docs/maintenance/traceability"
 TASK = re.compile(r"^\s*- \[([ x])\] (T\d{3})\b(.*)$")
 TAG = re.compile(r"_\((\d{4}-\d{2}-\d{2}): ([A-Z]+)")
 HEADING = re.compile(r"^## (\d+[a-c]?)\.")
@@ -396,6 +397,7 @@ class Row:
     revised_objective: str
     authorization: str
     depends: str
+    carried_by: str = ""
 
 
 def _paths(line: str) -> list[str]:
@@ -473,6 +475,30 @@ def _revision(number: int) -> tuple[str, str, str, str] | None:
     return None
 
 
+def _verdicts(root: Path) -> dict[str, dict[str, str]]:
+    """Task-by-task verdicts of the R-02 review (read against the implementation)."""
+    path = root / TRACE_DIR / "R02_VERDICTS_2026-12-11.csv"
+    if not path.exists():
+        return {}
+    with path.open() as handle:
+        return {r["task"]: r for r in csv.DictReader(handle)}
+
+
+def _apply_verdict(row: Row, verdict: dict[str, str]) -> Row:
+    status = verdict["status"]
+    state = {"COMPLETED": "verified-2026-12-11", "SUPERSEDED": "superseded-recorded"}.get(
+        status, "absence-recorded"
+    )
+    return replace(
+        row,
+        status=status,
+        evidence_state=state,
+        evidence=verdict["evidence"],
+        carried_by=verdict["issue"],
+        revised_objective=verdict["note"] if status != "COMPLETED" else row.revised_objective,
+    )
+
+
 def build(root: Path) -> list[Row]:
     rows: dict[str, Row] = {}
     for path in sorted((root / VOLUME_DIR).glob("[0-9][0-9]-*.md")):
@@ -502,7 +528,10 @@ def build(root: Path) -> list[Row]:
             rows[task] = _row(
                 root, volume, section, task, text, f"{path.name}:{number}", checked, old, scoped
             )
-    return [rows[t] for t in sorted(rows)]
+    verdicts = _verdicts(root)
+    return [
+        _apply_verdict(rows[t], verdicts[t]) if t in verdicts else rows[t] for t in sorted(rows)
+    ]
 
 
 def _row(root, volume, section, task, text, source, checked, old, cited) -> Row:
