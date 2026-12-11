@@ -50,4 +50,10 @@ Tests: `research/tests/test_x1_analysis.py` (hand-computed cases, the REML close
 
 ## Deliverable synchronisation
 
-No change to the paper, slides or Explorer: the study is post hoc and exploratory, carries no claim beyond description of an exposed corpus, and its module is not certified at its tier. Recorded no-change outcome; revisit when the module is certified and the owner chooses to report exploratory results.
+Disposition (revised after review): no change to `publication_facts.py`, the manuscript, the slides or the Explorer. The first version of this section said the module was not certified at its tier; that reason is superseded, because the module now has a focused measurement at L3. The decision rests on the findings themselves:
+
+- What the study supports is descriptive: on the exposed corpus the rule family recalls more than the ML family at the registered arm and the sign survives every cluster, curator and domain removal; curator concentration is high (one curator supplies 78 percent of the E4 clusters). The paper already presents E1 to E4 as exposed-corpus results and states the curator dependence, so these statements add no claim.
+- What would be new are negative results (no moderator survives the plan-literal Holm family; a depth-2 tree or a logistic model does not beat the best constant policy; missingness association not estimable). They are limits of a 35 to 45 cluster sample with one dominant curator, not findings about detectors. Putting them in the deliverables as results would invite a ranking or feasibility reading the data cannot carry.
+- The registered criteria were not relaxed to reach a publishable result.
+
+Resolving the limitation needs, in order: a larger and more curator-diverse set of clusters (the coverage proposal D-01 and the confirmatory program of M09), the descriptors computed on the new groups before any outcome is read, and the selector rerun with leakage-safe splits on that data. Until then the report and this note are the record; when D-01 data exist, the facts are generated from the report and the paper limitations paragraph is updated in the same cycle.
