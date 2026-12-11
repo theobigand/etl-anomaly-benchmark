@@ -57,6 +57,17 @@ SECTION_ISSUE = {
     "23": "#103",
 }
 VOLUME_ISSUE = {"13": "#131"}
+# Tasks that name an existing issue in their own text are tracked there.
+TASK_ISSUE = {
+    "T403": "#79",
+    "T404": "#82",
+    "T405": "#77",
+    "T406": "#78",
+    "T407": "#80",
+    "T408": "#81",
+    "T409": "#83",
+    "T410": "#84",
+}
 # Milestone that owns the already-completed work of a volume.
 VOLUME_MILESTONE = {
     **{v: "M03" for v in ("01", "02", "03")},
@@ -524,7 +535,9 @@ def _row(root, volume, section, task, text, source, checked, old, cited) -> Row:
         evidence_state=state,
         evidence=";".join(found),
         milestone=milestone,
-        issue=VOLUME_ISSUE.get(volume) or SECTION_ISSUE.get(section, "#103"),
+        issue=TASK_ISSUE.get(task)
+        or VOLUME_ISSUE.get(volume)
+        or SECTION_ISSUE.get(section, "#103"),
         revised_objective=""
         if checked
         else (revision[1] if revision else "Owner decision pending; no revised objective recorded"),

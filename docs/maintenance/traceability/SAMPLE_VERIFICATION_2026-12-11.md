@@ -4,8 +4,8 @@ Purpose: first step of issue R-02. A ticked task is IMPLEMENTED_UNVERIFIED when 
 exists. This sample checks whether the claimed behaviour is present in the repository. It checks presence of code, tests or records, not
 scientific correctness, and it is not independent review.
 
-Method: tasks with status IMPLEMENTED_UNVERIFIED were stratified by volume; two per volume were drawn with `random.seed(20261211)` (24 drawn);
-the 12 below were checked with a targeted search of code, tests and records. The other 12 are not checked and stay unverified.
+Method: tasks with status IMPLEMENTED_UNVERIFIED were stratified by volume; two per volume (one for volume 12) were drawn with `random.seed(20261211)`: 25 tasks drawn;
+the 12 below were checked with a targeted search of code, tests and records. The other 13 drawn tasks were not checked and stay unverified.
 
 | Task | Claim | Finding |
 |---|---|---|

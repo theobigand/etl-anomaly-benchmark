@@ -145,3 +145,13 @@ def test_a_dated_evidence_paragraph_without_task_names_covers_the_section(tmp_pa
     )
     (vol / "N.md").write_text("n")
     assert tm.build(tmp_path)[0].status == "COMPLETED"
+
+
+def test_a_task_that_names_an_existing_issue_is_tracked_there(tmp_path):
+    vol = tmp_path / "docs/thesis-remediation"
+    vol.mkdir(parents=True)
+    (vol / "12-x.md").write_text(
+        "## 23. Gates\n\n- [ ] T407 Coordinate with issue #80.\n- [ ] T411 Other.\n"
+    )
+    rows = {r.task: r for r in tm.build(tmp_path)}
+    assert (rows["T407"].issue, rows["T411"].issue) == ("#80", "#103")

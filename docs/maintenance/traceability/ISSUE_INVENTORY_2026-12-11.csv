@@ -1,0 +1,167 @@
+number,title,state,old_milestone,new_milestone,ticked,unticked,klass
+2,[Roadmap] Scientific verification and test coverage across MSc M1–M2,closed,,,0,35,closed-unticked-legacy-reconciled-2026-12-06
+3,[M1 · P0] Audit the existing tests and establish a scientific-risk baseline,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+4,"[M1 · P0] Organize pytest fixtures, categories and hermetic test data",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+5,"[M1 · P1] Document RED–GREEN–REFACTOR, test readiness and completion criteria",closed,,,0,4,closed-unticked-legacy-reconciled-2026-12-06
+6,[M1 · P1] Measure meaningful line and branch coverage with an auditable target,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+7,[M2 · P1] Introduce focused mutation testing and justify the 95% goal,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+8,"[M1 · P0] Verify split partitions, duplicated entities and held-out isolation",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+9,[M1 · P0] Prove fit-only preprocessing and prevent feature/label leakage,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+10,"[M1 · P0] Specify train-only contamination, calibration and test-set blindness",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+11,[M1 · P0] Validate synthetic anomaly injection and ground-truth semantics,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+12,"[M1 · P0] Verify real-dataset loading, labels, provenance and missing-data policy",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+13,[M1 · P0] Check metric calculations against hand-computed golden cases,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+14,"[M1 · P0] Verify per-anomaly precision/recall, dedup reference and heatmap integrity",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+15,[M1 · P0] Enforce detector fit/predict/score contracts across rule and PyOD methods,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+16,"[M1 · P0] Test ETL stage integration, deduplication and persistent outputs",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+17,[M1 · P1] Add property-based and metamorphic scientific invariants,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+18,"[M1 · P1] Record seeds, dependency environment and reproducible experiment settings",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+19,"[M1 · P1] Validate multi-seed aggregation, comparison fairness and statistical uncertainty",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+20,"[M1 · P1] Smoke-test experiment CLIs, output schemas and thesis figures end to end",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+21,[M1 · P0] Implement FAST verification in CI and optional DEEP/REAL_ENVIRONMENT profiles,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+22,[M1 · P1] Prove the test system catches deliberate scientific regressions,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+23,[M1 · P1] Emit machine-readable evidence and a transparent verification status,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+24,"[M1 · P1] Align test documentation, thesis methodology and reported limitations",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+25,[M2 · P1] Validate chronological evaluation and the windowed drift monitor,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+26,[M2 · P1] Test Autoencoder and LSTM-Autoencoder integration and protocol parity,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+27,[M2 · P1] Execute real-dataset verification with provenance and explicit availability,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+28,[M2 · P2] Benchmark computation costs and scalability without misleading timing gates,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+29,[M2 · P2] Stress experimental robustness to evolving schemas and adverse input cases,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+30,[M2 · P1] Perform final thesis-release verification and archive result evidence,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+31,[M2 · P2] Extend mutation testing to the experiment scripts,closed,,,0,4,closed-unticked-legacy-reconciled-2026-12-06
+38,[Post-audit · P0] Fail closed when a requested reproduction level is NOT_RUN,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+39,[Post-audit · P0] Define and enforce the complete scientific release certification contract,closed,,,0,6,closed-unticked-legacy-reconciled-2026-12-06
+40,[Post-audit · P1] Validate compatible scientific environments across evidence profiles,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+41,[Post-audit · P1] Prevent mutation-score inflation by shrinking the eligible code scope,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+42,"[Post-audit · P1] Reconcile verification claims, manuscript figures and historical reports",closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+43,[Post-audit · P1] Separate benchmark-method provenance from verification and resource-measurement provenance,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+44,[Post-audit · P1] Securely supply REAL evidence to the remote scientific-release workflow,closed,,,0,6,closed-unticked-legacy-reconciled-2026-12-06
+45,[Post-audit · P1] Extend independent reproduction beyond Cardio and lock Linux execution,closed,,,0,6,closed-unticked-legacy-reconciled-2026-12-06
+46,[Post-audit · P1] Enable safe main branch protection after required CI checks stabilize,closed,,,0,6,closed-unticked-legacy-reconciled-2026-12-06
+47,[Post-audit · P2] Independently verify remaining external scientific citations in the thesis,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+48,[Post-audit · P2] Make experimental output writes atomic and reject partial artifacts,closed,,,0,5,closed-unticked-legacy-reconciled-2026-12-06
+49,[Post-audit · P0] Final independent closeout of PR #37 and evidence-backed certification,closed,,,0,6,closed-unticked-legacy-reconciled-2026-12-06
+50,[Follow-up] Restrict redirects in verification/real_acquire.py to the allowed hosts,closed,,,0,0,closed-no-checkboxes
+51,[M2 · P0] Design and execute chronological evaluation on genuine temporal datasets,closed,,,0,8,closed-unticked-legacy-reconciled-2026-12-06
+52,[M2 · P1] Implement and scientifically evaluate a CPU-budgeted LSTM-Autoencoder,closed,,,0,8,closed-unticked-legacy-reconciled-2026-12-06
+53,[M2 · P1] Execute controlled detector-cost and scalability experiment,closed,,,0,7,closed-unticked-legacy-reconciled-2026-12-06
+54,[Maintenance · P2] Characterize intermittent Linux mutation timeouts without weakening DEEP,closed,,,0,6,closed-unticked-legacy-reconciled-2026-12-06
+57,[Follow-up] Reuse cached mutation verdicts for code and tests that did not change,closed,,,0,0,closed-no-checkboxes
+63,"[M2 · P1] Decision-level evaluation under temporal shift: positioning, datasets and pre-registered protocol (IMRaD study)",closed,,,0,0,closed-no-checkboxes
+64,[Plan 1/7 · M2-D] Deep models in the per-anomaly-type heatmap (autoencoder and LSTM autoencoder),closed,,,0,0,closed-no-checkboxes
+65,[Plan 2/7 · M2-D] Type-controlled anomaly injection on real tabular datasets (the main differentiator),closed,,,0,0,closed-no-checkboxes
+66,"[Plan 1/7 · M2-D] Dataset registry: ADBench-scale or larger pool of public tabular datasets, one normalisation policy, rights and provenance",closed,,,0,0,closed-no-checkboxes
+67,"[Plan 4/7 · M2-D] Multi-schema Faker generator (several data domains, not one customer table)",closed,,,0,0,closed-no-checkboxes
+68,"[Plan 5/7 · M2-D] Related work, positioning and bibliography verification",closed,,,0,0,closed-no-checkboxes
+69,[Plan 6/7 · M2-E] IMRaD restructuring of the manuscript and condensing the verification material,closed,,,0,0,closed-no-checkboxes
+70,"[Plan 7/7 · M2] Calendar, gates and scope-cut policy (IMRaD only, no Demo Paper)",closed,,,0,0,closed-no-checkboxes
+77,[Coverage] Typed injection on the 94 pool tables that are not eligible,open,Thesis 08 — Optional research extensions,M04 Dataset Engineering,1,1,open-moved
+78,[Coverage] Chronological study on more than five datasets with a real time variable,open,Thesis 08 — Optional research extensions,M05 Experimental Engine,1,1,open-moved
+79,[Coverage] Handle the 14 failed end-to-end pipeline measures (7 datasets),closed,Full-Corpus Evaluation,Full-Corpus Evaluation,3,0,closed-all-criteria-ticked
+80,[Coverage] Fit-size cap and default hyperparameters: ablation and tuning study,open,Thesis 04 — Hybrid pipelines and detector ablations,M05 Experimental Engine,0,0,open-moved
+81,[Coverage] Isolated timings on real pool datasets,open,Thesis 05 — Temporal validity and operational cost,M05 Experimental Engine,0,0,open-moved
+82,[Coverage] Replay the large pool archives on the current scientific fingerprint,open,Thesis 07 — Reproducibility and certified release,M05 Experimental Engine,0,0,open-moved
+83,"[Coverage] Label-rule sensitivity, twin sources, more seeds and formal tests",open,Thesis 02 — Statistical validity and deployment thresholds,M09 Statistical and Confirmatory Research,0,0,open-moved
+84,"[Coverage] Independent attestation, Linux lock with PyTorch, remaining mutation survivors",open,Thesis 07 — Reproducibility and certified release,M17 Documentation and Reproducibility,0,0,open-moved
+85,"[Paper] IMRaD review: research questions, methods in results, length, table count",closed,,,0,0,closed-no-checkboxes
+88,"[Thesis R01] Abstract, introduction, and related-work corrections",closed,Thesis 01 — Manuscript and methods corrections,Thesis 01 — Manuscript and methods corrections,41,0,closed-all-criteria-ticked
+89,"[Thesis R02] Detector definitions, inductive scoring, and leakage controls",closed,Thesis 01 — Manuscript and methods corrections,Thesis 01 — Manuscript and methods corrections,39,0,closed-all-criteria-ticked
+90,"[Thesis R03] Dataset inventory, source overlap, and selection provenance",closed,Thesis 01 — Manuscript and methods corrections,Thesis 01 — Manuscript and methods corrections,24,0,closed-all-criteria-ticked
+91,[Thesis R04] Average Precision terminology and metric definitions,closed,Statistical Validation,Statistical Validation,15,0,closed-all-criteria-ticked
+92,"[Thesis R05] Figures, tables, and publication data lineage",closed,Thesis 01 — Manuscript and methods corrections,Thesis 01 — Manuscript and methods corrections,31,0,closed-all-criteria-ticked
+93,"[Thesis R06] Paired inference, source-clustered uncertainty, and operational metrics",open,Thesis 02 — Statistical validity and deployment thresholds,M09 Statistical and Confirmatory Research,25,13,open-moved
+94,[Thesis R07] Oracle versus label-free deployment thresholds,open,Thesis 02 — Statistical validity and deployment thresholds,M09 Statistical and Confirmatory Research,14,6,open-moved
+95,[Thesis R08] Fair rules-versus-models comparison and richer feature representations,open,Thesis 03 — Fair baselines and ETL fault fidelity,M06 Detector Ecosystem,6,24,open-moved
+96,[Thesis R09] Robust statistics and realistic ETL fault injection,open,Thesis 03 — Fair baselines and ETL fault fidelity,M07 Fault Engineering,15,25,open-moved
+97,[Thesis R10] Hybrid ETL pipelines and inductive detector ablations,open,Thesis 04 — Hybrid pipelines and detector ablations,M08 Adaptive Intelligence,5,31,open-moved
+98,[Thesis R11] Temporal validation and operational cost measurements,open,Thesis 05 — Temporal validity and operational cost,M05 Experimental Engine,20,24,open-moved
+99,"[Thesis R12] IMRaD results, discussion, and conclusion rewrite",open,Thesis 06 — IMRaD synthesis and academic quality,M18 Scientific Publication,2,35,open-moved
+100,"[Thesis R13] Reproducibility, provenance, and certified release",open,Thesis 07 — Reproducibility and certified release,M17 Documentation and Reproducibility,24,12,open-moved
+101,"[Thesis R14] Bibliography, data governance, and academic formatting",open,Thesis 06 — IMRaD synthesis and academic quality,M18 Scientific Publication,13,6,open-moved
+102,[Thesis R15] Optional research extensions and deployment scenarios,open,Thesis 08 — Optional research extensions,M01 Strategic Reconciliation,0,22,open-moved
+103,[Thesis R16] Repository-specific quality gates and existing issue coordination,open,Thesis 07 — Reproducibility and certified release,M17 Documentation and Reproducibility,8,15,open-moved
+104,"[Optional · Agentic A1] Assess feasibility, related work, and scientific positioning",open,Thesis 08 — Optional research extensions,M14 Agentic Systems,0,11,open-moved
+105,[Optional · Agentic A2] Define fair semantic-rule baselines and fit/predict/score behavior,open,Thesis 08 — Optional research extensions,M14 Agentic Systems,0,11,open-moved
+106,[Optional · Agentic A3] Prototype bounded agentic declarative-rule generation at fit time,open,Thesis 08 — Optional research extensions,M14 Agentic Systems,0,12,open-moved
+107,[Optional · Agentic A4] Evaluate agent-generated constraints against fair ETL anomaly baselines,open,Thesis 08 — Optional research extensions,M14 Agentic Systems,0,12,open-moved
+108,[Optional · Agentic A5] Reproducibility audit and conditional IMRaD integration decision,open,Thesis 08 — Optional research extensions,M14 Agentic Systems,0,11,open-moved
+109,[Thesis G01] Formalize Definition of Ready and Definition of Done for research and code changes,closed,Final Thesis Release,Final Thesis Release,22,0,closed-all-criteria-ticked
+110,[Thesis G02] Audit and document the layered testing and scientific verification gates,closed,Final Thesis Release,Final Thesis Release,15,0,closed-all-criteria-ticked
+111,"[Thesis G03] Specify evidence provenance, certification semantics, and release governance",closed,Final Thesis Release,Final Thesis Release,14,0,closed-all-criteria-ticked
+112,"[Thesis G04] Integrate research governance, DoR/DoD, and test evidence into Methods and appendices",closed,Academic Publication and Defense,Academic Publication and Defense,15,0,closed-all-criteria-ticked
+116,[Thesis G05] Apply mutation thresholds by scientific risk,closed,Final Thesis Release,Final Thesis Release,11,0,closed-all-criteria-ticked
+129,"[Thesis 01] Dataset coverage matrix, audit and diversity report",closed,Full-Corpus Evaluation,Full-Corpus Evaluation,2,0,closed-all-criteria-ticked
+131,[Thesis R17] Mandatory batch-level ETL pipeline fault study,open,Full-Corpus Evaluation,M05 Experimental Engine,17,17,open-moved
+133,[Platform E01] Utilization ledger: seven-stage status of every provenance group,closed,Scientific Execution Engine,Scientific Execution Engine,4,0,closed-all-criteria-ticked
+134,[Platform E02] Registry-driven execution and compatibility model by category and protocol,closed,Scientific Execution Engine,Scientific Execution Engine,4,0,closed-all-criteria-ticked
+135,[Platform E03] Typed-injection execution coverage for all unit-level-compatible groups,closed,Scientific Execution Engine,Scientific Execution Engine,2,0,closed-all-criteria-ticked
+136,[Platform E04] Numeric and temporal batch execution coverage,closed,Scientific Execution Engine,Scientific Execution Engine,2,0,closed-all-criteria-ticked
+137,"[Platform E05] Event-log experimental units (C4, P-SEQ)",closed,Scientific Execution Engine,Scientific Execution Engine,3,0,closed-all-criteria-ticked
+138,"[Platform E06] Relational experimental units and referential faults (C5, P-REL)",closed,Scientific Execution Engine,Scientific Execution Engine,3,0,closed-all-criteria-ticked
+139,"[Platform E07] Nested-document experimental units (C6, P-NEST)",closed,Scientific Execution Engine,Scientific Execution Engine,2,0,closed-all-criteria-ticked
+140,[Platform E08] Authoritative dataset utilization and exclusion report,open,Scientific Execution Engine,M04 Dataset Engineering,0,2,open-moved
+141,"[Platform D01] Architecture decisions, technology selection and dependency isolation",closed,Research Platform Validation,Research Platform Validation,3,0,closed-all-criteria-ticked
+142,"[Platform D02] Local runtime: Docker Compose profiles, free container runtime, resource limits",closed,Research Platform Validation,Research Platform Validation,3,0,closed-all-criteria-ticked
+143,"[Platform D03] DuckDB, Arrow and Parquet: local ELT and storage strategy",closed,Research Platform Validation,Research Platform Validation,3,0,closed-all-criteria-ticked
+144,[Platform D04] PySpark ETL backend (local mode),closed,Research Platform Validation,Research Platform Validation,3,0,closed-all-criteria-ticked
+145,[Platform D05] PostgreSQL relational store and integrity experiments,closed,Research Platform Validation,Research Platform Validation,2,0,closed-all-criteria-ticked
+146,"[Platform D06] dbt Core with dbt-duckdb: staging, intermediate and mart models",closed,Research Platform Validation,Research Platform Validation,3,0,closed-all-criteria-ticked
+147,[Platform D07] Great Expectations in pipelines and fair declarative-versus-learned comparison,closed,Research Platform Validation,Research Platform Validation,2,0,closed-all-criteria-ticked
+148,[Platform D08] Apache Airflow orchestration (lightweight local deployment),closed,Research Platform Validation,Research Platform Validation,2,0,closed-all-criteria-ticked
+149,[Platform D09] Fault injection into actual pipeline stages,closed,Research Platform Validation,Research Platform Validation,2,0,closed-all-criteria-ticked
+150,[Platform D10] Cross-engine scientific comparability,closed,Research Platform Validation,Research Platform Validation,2,0,closed-all-criteria-ticked
+151,[Platform D11] Backend performance and resource measurement,closed,Research Platform Validation,Research Platform Validation,2,0,closed-all-criteria-ticked
+152,[Platform S01] Unit-level variance pilot: reconcile the 16-group design with the 235-group corpus,closed,Statistical Validation,Statistical Validation,3,0,closed-all-criteria-ticked
+153,"[Platform S02] Pilot statistical design: estimands, budgets, identifiability and conservative sample size",closed,Statistical Validation,Statistical Validation,2,0,closed-all-criteria-ticked
+154,[Platform S03] Protocol amendments for new execution pathways and category-specific units,closed,Statistical Validation,Statistical Validation,2,0,closed-all-criteria-ticked
+155,"[Platform L01] Audit existing logging, telemetry and error handling",closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+156,[Platform L02] Central logging configuration (stdlib logging + structlog),closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+157,[Platform L03] Versioned event schema and correlation identifiers,closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+158,"[Platform L04] Error handling, failure classification and bounded retries",closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+159,[Platform L05] Sensitive-data redaction and ground-truth isolation,closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+160,"[Platform L06] Log lifecycle: rotation, retention and flushing",closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",1,0,closed-all-criteria-ticked
+161,[Platform L07] OpenTelemetry instrumentation and resilient export,closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+162,"[Platform L08] Local observability stack: Alloy, Loki, Tempo, Prometheus, Grafana",closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+163,[Platform L09] Grafana dashboards and operational alerts as code,closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+164,"[Platform L10] Telemetry integration of Airflow, Spark, dbt, databases, Great Expectations and the experimental engine",closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+165,[Platform L11] Data observability metrics,closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",1,0,closed-all-criteria-ticked
+166,[Platform L12] Instrumentation overhead experiment,closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",1,0,closed-all-criteria-ticked
+167,[Platform L13] Runbooks and end-to-end observability demonstration,closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+168,[Platform M01] MLflow tracking with scientific-record linkage,closed,"Platform 05 — MLOps, Professional Logging and Data Observability","Platform 05 — MLOps, Professional Logging and Data Observability",2,0,closed-all-criteria-ticked
+169,"[Platform A01] Telemetry data contracts, ingestion and archival",closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,2,0,closed-all-criteria-ticked
+170,[Platform A02] Operational data models and analytical grains,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+171,[Platform A03] Log parsing and template extraction (Drain3 evaluation),closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,2,0,closed-all-criteria-ticked
+172,[Platform A04] NLP pathway for error and incident text,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,2,0,closed-all-criteria-ticked
+173,[Platform A05] Operational feature engineering with point-in-time correctness,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+174,[Platform A06] Telemetry alignment and multimodal datasets,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+175,[Platform A07] Incident and fault-scenario catalog with protected ground truth,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+176,[Platform A08] Separate AIOps scientific protocol,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+177,[Platform A09] Leakage-prevention framework and audit,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+178,[Platform A10] Operational baselines: statistical and classical ML,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+179,[Platform A11] Sequence-based and deep models (conditional),closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+180,[Platform A12] Multimodal fusion and data-only vs telemetry vs hybrid comparison,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+181,"[Platform A13] Incident correlation, deduplication and alert prioritization",closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+182,[Platform A14] Probable root-cause identification and diagnostic evaluation,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+183,[Platform A15] Failure prediction feasibility,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+184,"[Platform A16] AIOps tracking, replayed inference demo and model documentation",closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
+185,[Platform P01] Analytical models and KPIs,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
+186,[Platform P02] Interactive scientific and analytical dashboard,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
+187,[Platform P03] CI and local verification for optional services,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
+188,[Platform P04] Architecture and technical documentation,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
+189,[Platform P05] End-to-end demonstration scenarios and incident investigation case study,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
+190,[Platform P06] Portfolio case study,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
+191,[Tracker] ETL Anomaly Benchmark platform roadmap,open,Final Thesis Release,M01 Strategic Reconciliation,2,0,open-moved
+200,[Governance] Roadmap synchronization workflow still requires exactly 415 tasks,closed,Final Thesis Release,Final Thesis Release,1,1,closed-partly-ticked-needs-criterion-review
+258,"[Platform E09] Protocol-specific registry execution engine, dry-run resolution, and 235-group utilization audit",closed,Scientific Execution Engine,Scientific Execution Engine,5,0,closed-all-criteria-ticked
+259,[Publication] First-principles reconstruction of academic paper and oral defense presentation,closed,Personal Thesis Explorer,M18 Scientific Publication,0,4,closed-reopened
+260,[Platform P08] Standalone interactive thesis exploration website and GitHub Pages deployment,open,Personal Thesis Explorer,M16 Explorer and Design System,5,2,open-moved
+266,[Platform E09] Full-corpus scientific utilization: every acquired dataset evaluated,open,Scientific Execution Engine,M04 Dataset Engineering,4,2,open-moved
+267,"[Platform S04] Local-only thesis deliverables: paper, defense slides and personal Thesis Explorer",open,Personal Thesis Explorer,M16 Explorer and Design System,3,3,open-moved
+268,[Engine] Execute the unit-level statistical pilot and record results,closed,Statistical Validation,Statistical Validation,4,0,closed-all-criteria-ticked
+269,[Corpus] Per-cohort execution and evaluation of all 235 groups,open,Full-Corpus Evaluation,M04 Dataset Engineering,2,3,open-moved
+270,[Governance] Separate ledger vocabulary: scientifically_approved vs executable,closed,Scientific Execution Engine,Scientific Execution Engine,4,0,closed-all-criteria-ticked
+271,[Platform] Archive raw outputs of local platform checks,closed,Research Platform Validation,Research Platform Validation,2,0,closed-all-criteria-ticked
+272,[Publication] Defense readiness and final packaging,open,Academic Publication and Defense,M18 Scientific Publication,0,2,open-moved
+278,[Study E1] Exploratory multi-operator P-TAB and P-TS campaign: execution and analysis,closed,Scientific Execution Engine,Scientific Execution Engine,6,0,closed-all-criteria-ticked
+279,"[Study E2] Structural-protocol exploratory study (P-SEQ, P-REL, P-NEST)",closed,Scientific Execution Engine,Scientific Execution Engine,6,0,closed-all-criteria-ticked
+285,[Study E4] Exploratory small-source extension of the corpus evaluation,closed,Full-Corpus Evaluation,Full-Corpus Evaluation,12,0,closed-all-criteria-ticked

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "First-pass domain map of 2026-12-11 (ADR-0018). Patterns are matched on repository-relative paths; a module must match exactly one domain. Revise through an ADR, not silently.",
+ "note": "First-pass domain map of 2026-12-11 (DR-0001). Patterns are matched on repository-relative paths; a module must match exactly one domain. Revise through an ADR, not silently.",
  "domains": [
   {
    "name": "contracts",

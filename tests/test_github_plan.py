@@ -111,3 +111,44 @@ def test_known_issues_land_in_the_expected_milestone(n, expected):
         (root / "docs/maintenance/traceability/issue_plan_existing.json").read_text()
     )
     assert existing["issues"][str(n)]["milestone"].startswith(expected)
+
+
+def test_task_identifiers_are_compressed_into_ranges():
+    assert (
+        gp.compress(["T126", "T127", "T128", "T131", "T133", "T134"])
+        == "T126-T128, T131, T133-T134"
+    )
+    assert gp.compress([]) == ""
+
+
+def test_the_status_block_lists_tasks_links_priority_and_precedence_over_the_old_block():
+    block = gp.status_block("M05 X", {"INCOMPLETE": 2}, "Note.", "T258-T263", "#330, #331", "p1")
+    assert "T258-T263" in block and "#330, #331" in block and "Priority: P1" in block
+    assert "this block takes precedence" in block and "2 incomplete" in block
+
+
+def test_every_link_of_an_existing_issue_names_a_planned_key():
+    root = Path(__file__).resolve().parents[1]
+    keys = {
+        e["key"]
+        for e in json.loads(
+            (root / "docs/maintenance/traceability/issue_plan_new.json").read_text()
+        )
+    }
+    existing = json.loads(
+        (root / "docs/maintenance/traceability/issue_plan_existing.json").read_text()
+    )
+    for number, item in existing["issues"].items():
+        assert set(item.get("links", [])) <= keys, number
+
+
+def test_label_changes_drop_stale_labels_but_keep_the_chosen_status():
+    have = {"roadmap:D-future", "status:awaiting-owner", "status:if-time", "area:datasets"}
+    assert gp.label_changes(have, "status:actionable") == (
+        ["program:2026-12", "status:actionable"],
+        ["roadmap:D-future", "status:awaiting-owner", "status:if-time"],
+    )
+    assert gp.label_changes(have, "status:awaiting-owner") == (
+        ["program:2026-12"],
+        ["roadmap:D-future", "status:if-time"],
+    )
