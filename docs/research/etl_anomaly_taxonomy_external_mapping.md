@@ -1,0 +1,47 @@
+# Mapping of the working taxonomy (v0.2) to the Catalog of Data Errors, 2026-12-11
+
+Issue F-02 (#310), second acceptance criterion. Evidence class: desk research, model-assisted; not independent review and not a validation of the taxonomy.
+Data: `etl_anomaly_taxonomy_external_mapping.json`; consistency: `research/tests/test_taxonomy_mapping.py`.
+
+## Sources and how deeply each was read
+
+| Source | Role | Read |
+|---|---|---|
+| Bhadauria, Harmouch, Naumann, Srivastava, Ehrlinger, *A Catalog of Data Errors*, arXiv 2604.09277 (2026), 34 pages | the mapped taxonomy: 35 types in missing, incorrect, redundant; classified by granularity and by syntactic or semantic context | full text opened; abstract, section 2 (dimensions, Table 1, Figure 3), section 6 (scope limits) and the definitions of the types read; the detection and cleaning section (7) and the related-work section (8) only skimmed |
+| Restat, Hausler, Bruns, Störl, *An Error Taxonomy for Property Graph Data*, arXiv 2610.23083 (2026) | confirms that tabular taxonomies descend from Rahm and Do, Kim et al. and Oliveira et al.; graph-specific types are out of this project's structures | introduction and related-work comparison read; its graph types not mapped |
+| Arocena et al., *Messing up with BART*, PVLDB 9 (2015) | error generation that guarantees detectability under denial constraints (typos, duplicates, outliers, missing and bogus values) | text opened and the generator design read; it is an injector, not a taxonomy |
+| Abdelaal, Hammacher, Schöning, *REIN: A Comprehensive Benchmark Framework for Data Cleaning Methods in ML Pipelines*, arXiv 2302.04702 (2023) | benchmark of data-cleaning methods with injected error types (missing values, outliers, duplicates, pattern and rule violations, inconsistencies) | text opened; error and detector table read |
+| Bhatia, Eghan, Grichi, Cavanagh, Jiang, Adams, *Towards a Change Taxonomy for Machine Learning Pipelines*, arXiv 2203.11365 (2022) | changes in ML repositories (data and dependency management), a change taxonomy rather than a fault taxonomy | abstract and introduction read; not mapped |
+| *Data pipeline quality: influencing factors, root causes of data-related issues, and processing problem areas for developers*, J. Syst. Softw. (2023), OpenAlex W4386797617 | root causes of data-pipeline issues | not accessible in full (hybrid access): abstract only, not used as evidence |
+
+Not found in this round and therefore not mapped: a taxonomy of temporal data defects (Josko et al., cited by the Catalog), the classic Rahm and Do and Kim et al. papers, and any taxonomy of sequence, nested-document or orchestration faults. The comparison is complete only for the Catalog.
+
+## Result
+
+| Relation | Catalogue types |
+|---|---:|
+| exact | 6 |
+| partial | 13 |
+| related | 1 |
+| broader | 1 |
+| gap | 10 |
+| out_of_scope | 4 |
+
+35 catalogue types in total. 21 (exact, partial, related and broader) map to leaves that exist in v0.1 (D1 to D6, T2, T3, S1, S2, S5, B1, B3, X1, M1, M2, D3, D5); the 10 gaps led to five candidate leaves of taxonomy v0.2 (D7 disguised missing value, D8 text-level corruption, D9 inconsistent representation, D10 misaligned or swapped fields, M3 dependency violation); four types are out of scope with a stated reason (biased data, semantically ambiguous data, legal rule violation, irrelevant data).
+
+In the other direction, 11 leaves of the project have no counterpart in the Catalog: 11 leaves of the project (T1, T4, T5, S3, S4, B2, X2, X3, O1, O2, W1) are listed in the mapping file as project-only with the reason. The reason is structural: the Catalog is limited to tabular data in relational databases and excludes metadata errors (its section 6.1), so sequences, nested records, series, batches, orchestration, operations and streaming are not covered by it. That is a scope difference, not evidence that these classes are unimportant.
+
+## What the comparison does and does not support
+
+- The taxonomy was missing five classes that the Catalog treats as separate error types and that are plausible ETL faults (placeholders for missing values, encoding damage, inconsistent formats, misaligned fields, broken dependencies). They are added as candidates without operators; nothing is claimed about whether detectors handle them.
+- The Catalog treats outliers and bias as error indicators, not errors. The project uses injected outliers as mechanisms (D1, D2, T2) and detection as the task; the mapping records that this is a different use of the same word.
+- The Catalog's categories (missing, incorrect, redundant) classify by manifestation. The project's six dimensions (mechanism, symptom, structure, stage, unit, ground truth) are orthogonal to that; a Catalog type can map to several leaves and a leaf to several types. The mapping is many-to-many by design.
+- The Catalog covers 35 types for tabular data; the project's eleven leaves over sequences, series, batches, orchestration, operations and streaming have no external taxonomy in the works read. A claim that the taxonomy is novel there is not supported: no taxonomy was found in the works read, and the search did not cover the operations and AIOps taxonomies systematically.
+- Coverage against documented real incidents is not tested. The project's incident catalogue (`docs/roadmap/INCIDENT_CATALOG.md`) is synthetic and its kinds (failure, timeout, retry storm, delay, unavailability, resource pressure, dependency failure) map to X3 and O1 only, so it cannot validate the data-level leaves. Public post-mortems of data incidents have to be collected and read before a coverage claim is made.
+
+## Prioritised implementation requirements
+
+1. D10 misaligned fields and D7 disguised missing values: cheap row-level operators on flat tables (P-TAB) that rule baselines can and cannot see; both are common extraction faults. Needs a P-TAB operator, a label definition (rows touched) and an exposure decision. Depends on the operator registry only.
+2. M1, M2, M3 rule and dependency violations: required for a fair rule-baseline arm (rules see these by construction); needs a rule-set registry per dataset so that the injected violation is detectable by a stated constraint, in the manner of BART's detectability guarantee. Depends on D-01 (which datasets carry constraints).
+3. D8 text-level corruption, D9 inconsistent representation: need text-capable detectors; defer until a text unit exists in the protocol.
+4. T4, T5, X3, O1, O2, W1: already candidates; their data structures belong to M08 and M13 work, not to this issue.
