@@ -52,3 +52,9 @@ Evidence class: `pip-audit 2.10.1` over `verification/environment/linux-x86_64-p
 - `torch 2.15.0+cpu` is served by the PyTorch index and could not be audited against PyPI. That is a coverage gap of this audit, not a finding.
 - The other four Linux locks (scientific, ELT, dbt, PostgreSQL) have no advisories as of the audit; re-run before every release (`uvx pip-audit -r <lock> --no-deps --disable-pip`).
 - Not triaged here: Python and Node dependencies of `site/` (not audited).
+
+## Post-merge verification, 2026-12-11 (main at `439af1f8`, hosted CI success)
+
+`uvx pip-audit==2.10.1 -r <lock> --no-deps --disable-pip` over the five Linux locks as merged: scientific, ELT, dbt and PostgreSQL report no known vulnerability; the extras lock (pinning `filelock==4.3.0`) reports none either, and
+skips only `torch 2.15.0+cpu`, which is served by the PyTorch index and cannot be audited against PyPI (a coverage gap, unchanged). The 30 filelock advisories are therefore remediated in the merged lock. The macOS conda lock and the
+`site/` and `slides/` Bun lockfiles were not audited in this pass.
