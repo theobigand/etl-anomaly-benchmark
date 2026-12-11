@@ -53,6 +53,7 @@
   "research/incident_correlation.py": 341,
   "research/injection.py": 336,
   "research/injection_mixed.py": 647,
+  "research/injection_rows.py": 86,
   "research/kpi_catalog.py": 325,
   "research/label_sensitivity.py": 431,
   "research/labelled_benchmark.py": 475,
