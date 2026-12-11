@@ -1,5 +1,5 @@
 {
- "version": "0.1",
+ "version": "0.2",
  "date": "2026-12-11",
  "status": "working taxonomy, not validated; coverage test pending (F-02)",
  "dimensions": {
@@ -494,6 +494,81 @@
    "status": "candidate",
    "support": "streaming literature, abstract level",
    "example": ""
+  },
+  {
+   "id": "D7",
+   "family": "D",
+   "name": "Disguised missing value",
+   "mechanism": "a placeholder replaces a missing value (999, -1, 'N/A', 1900-01-01) so the null test passes",
+   "symptom": "a spike of one constant in a column; null share unchanged",
+   "structure": "flat table",
+   "stage": "extract",
+   "unit": "cell",
+   "ground_truth": "cells replaced by the placeholder",
+   "operators": [],
+   "status": "candidate",
+   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "example": "amount stored as -1 when the source had no value"
+  },
+  {
+   "id": "D8",
+   "family": "D",
+   "name": "Text-level corruption",
+   "mechanism": "characters of a text value are altered (typo, wrong encoding or mojibake, truncation, transposed words)",
+   "symptom": "strings outside the vocabulary or with replacement characters",
+   "structure": "flat table (text columns)",
+   "stage": "extract",
+   "unit": "cell",
+   "ground_truth": "cells whose text was altered",
+   "operators": [],
+   "status": "candidate",
+   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "example": "'Zürich' loaded as 'ZÃ¼rich'"
+  },
+  {
+   "id": "D9",
+   "family": "D",
+   "name": "Inconsistent representation",
+   "mechanism": "one value appears in several representations (date formats, synonyms, case, unit spellings)",
+   "symptom": "several spellings of one category; heterogeneous formats in a column",
+   "structure": "flat table",
+   "stage": "transform",
+   "unit": "cell",
+   "ground_truth": "cells re-written in a second representation",
+   "operators": [],
+   "status": "candidate",
+   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "example": "'2026-12-01' and '01/12/2026' in one date column"
+  },
+  {
+   "id": "D10",
+   "family": "D",
+   "name": "Misaligned or swapped fields",
+   "mechanism": "values land in the wrong column after a delimiter or mapping error",
+   "symptom": "a column holds values of another column's domain",
+   "structure": "flat table",
+   "stage": "extract",
+   "unit": "row",
+   "ground_truth": "rows with shifted or swapped fields",
+   "operators": [],
+   "status": "candidate",
+   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "example": "street name in the postcode column"
+  },
+  {
+   "id": "M3",
+   "family": "M",
+   "name": "Dependency violation",
+   "mechanism": "a functional or conditional dependency between columns is broken",
+   "symptom": "the same determinant maps to several dependants",
+   "structure": "flat table",
+   "stage": "transform",
+   "unit": "row",
+   "ground_truth": "rows violating the dependency",
+   "operators": [],
+   "status": "candidate",
+   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "example": "one postcode with two different cities"
   }
  ]
 }

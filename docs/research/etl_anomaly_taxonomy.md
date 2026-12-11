@@ -1,4 +1,4 @@
-# Working taxonomy of ETL and data-platform anomalies (v0.1, 2026-12-11)
+# Working taxonomy of ETL and data-platform anomalies (v0.2, 2026-12-11)
 
 Status: working taxonomy, **not validated**. It is the machine-readable file `etl_anomaly_taxonomy.json` in readable form; `research/tests/test_taxonomy.py` checks that every operator it names exists in the code and that every registered operator appears here. Issue F-02. The council's earlier fifteen-type fault list is a proposal recorded in `docs/thesis-remediation/DESIGN_DECISION_2026-11-21.md`; its text was not recovered as a list here, so this version is built from the operators that exist and from candidate classes, not from that list.
 
@@ -27,6 +27,10 @@ A fault is described on six independent dimensions, so that one anomaly is not c
 | D4 | Missing-value spike | a column or batch receives nulls at an abnormal rate | null share jumps | flat table | extract | row or cell | cells set to null | B:null_spike | implemented |
 | D5 | Silent value corruption | values altered without changing type or schema | statistics drift, rules still pass | flat table | transform | row | rows altered | B:silent_corruption | implemented |
 | D6 | Format and type corruption | values change representation (string for number, date format) | parse errors or coerced values | flat table | extract | cell | cells whose type changed | - | candidate |
+| D7 | Disguised missing value | a placeholder replaces a missing value (999, -1, 'N/A', 1900-01-01) so the null test passes | a spike of one constant in a column; null share unchanged | flat table | extract | cell | cells replaced by the placeholder | - | candidate |
+| D8 | Text-level corruption | characters of a text value are altered (typo, wrong encoding or mojibake, truncation, transposed words) | strings outside the vocabulary or with replacement characters | flat table (text columns) | extract | cell | cells whose text was altered | - | candidate |
+| D9 | Inconsistent representation | one value appears in several representations (date formats, synonyms, case, unit spellings) | several spellings of one category; heterogeneous formats in a column | flat table | transform | cell | cells re-written in a second representation | - | candidate |
+| D10 | Misaligned or swapped fields | values land in the wrong column after a delimiter or mapping error | a column holds values of another column's domain | flat table | extract | row | rows with shifted or swapped fields | - | candidate |
 | T1 | Level shift | a series changes mean from a change point | step in the level | time series | transform | window | windows after the change point | P-X:P-TS:level_shift | implemented |
 | T2 | Spike | isolated point or short burst far from the local level | single-window outlier | time series | transform | window | windows containing a spiked point | P-X:P-TS:spike | implemented |
 | T3 | Stale data | source stops updating, latest values repeat or lag | timestamps lag the reference | time series or batch | extract | batch | stale batches | B:stale_batch | implemented |
@@ -39,6 +43,7 @@ A fault is described on six independent dimensions, so that one anomaly is not c
 | S5 | Schema drop or drift | a column disappears or is renamed | missing or new field | flat table | extract | batch | batches with the changed schema | B:schema_drop | implemented |
 | M1 | Cross-field invariant violation | values valid alone but inconsistent together (end before start, total not sum) | rule check fails | flat table | transform | row | rows violating the rule | - | candidate |
 | M2 | Domain-rule violation | value outside business-permitted set or range | domain test fails | flat table | transform | row | rows outside the set | - | candidate |
+| M3 | Dependency violation | a functional or conditional dependency between columns is broken | the same determinant maps to several dependants | flat table | transform | row | rows violating the dependency | - | candidate |
 | B1 | Partial load | only part of an expected batch arrives | row count below expectation | batch | load | batch | truncated batches | B:partial_load | implemented |
 | B2 | Distribution shift of a batch | a whole batch is drawn from a different distribution | batch statistics drift | batch | extract | batch | shifted batches | B:distribution_shift | implemented |
 | B3 | Unit change of a batch | all values of a column change unit | scale change across the batch | batch | extract | batch | batches with the unit change | B:unit_change | implemented |
@@ -53,14 +58,14 @@ Operator reference prefixes: `P-X:<protocol>:<operator>` is an entry of `researc
 
 ## Coverage of the current experimental engine (from the code, not from results)
 
-- Leaves with an existing operator: 18 of 27. Leaves without one (candidates): D6, T4, T5, M1, M2, X3, O1, O2, W1.
+- Leaves with an existing operator: 18 of 32. Leaves without one (candidates): D6, D7, D8, D9, D10, T4, T5, M1, M2, M3, X3, O1, O2, W1. D7 to D10 and M3 were added in v0.2 from the comparison with the Catalog of Data Errors (`etl_anomaly_taxonomy_external_mapping.md`); no existing leaf or identifier changed.
 - By family: data-level has operators for scaling, shifting, duplication, null spikes and silent corruption (the last three only as batch mechanisms of the pipeline-batch protocol); temporal has level shift, spike and stale batch; structural has orphan references, dropped and swapped events, nested type change and schema drop; batch-level has partial load, distribution shift and unit change; pipeline-execution has two dbt-level faults.
-- Gaps: no operator exists for format and type corruption (D6), gaps and seasonality breaks (T4, T5), cross-field or domain-rule violations (M1, M2), job failure and retry (X3), resource and log anomalies (O1, O2) and streaming disorder (W1). M1 and M2 matter for the thesis because rule baselines are a comparison arm and need rule-violating faults that rules can and cannot see.
+- Gaps: no operator exists for format and type corruption (D6), disguised missing values, text-level corruption, inconsistent representation and misaligned fields (D7 to D10), dependency violations (M3), gaps and seasonality breaks (T4, T5), cross-field or domain-rule violations (M1, M2), job failure and retry (X3), resource and log anomalies (O1, O2) and streaming disorder (W1). M1 and M2 matter for the thesis because rule baselines are a comparison arm and need rule-violating faults that rules can and cannot see.
 - Operators are not independent of the detectors that use them: the reported variants of the scale, shift and level-shift operators are the same operators the registered studies already ran, so coverage here is coverage of what exists, not evidence that detectors handle the class.
 
 ## Comparison with established taxonomies
 
-Not done. The first literature round (`verification/literature/`) listed candidate taxonomies by title and abstract only (for example works on a catalogue of data errors, error generation for data-cleaning evaluation, pipeline-quality root causes and a taxonomy of data errors in property graphs), and no full text was read, so no category-by-category mapping is claimed. Acceptance criterion 2 of F-02 (complete mapping to the taxonomies found in F-01) stays open until those full texts are read.
+Done for the tabular data-error taxonomies that could be read in full; see `etl_anomaly_taxonomy_external_mapping.md` (table: `etl_anomaly_taxonomy_external_mapping.json`, checked by `research/tests/test_taxonomy_mapping.py`). Summary: the Catalog of Data Errors (Bhadauria et al., 2026; 35 types in the categories missing, incorrect, redundant) overlaps this taxonomy on the flat-table leaves and is silent on sequences, nested records, time series, batches, orchestration, operations and streaming, which it excludes by scope. Coverage against real incidents is not claimed; see the mapping note.
 
 ## Unit and applicability
 
