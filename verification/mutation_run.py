@@ -13,13 +13,18 @@ import hashlib
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import tomllib
+from dataclasses import dataclass
 from importlib.metadata import distributions
 from pathlib import Path
 from uuid import uuid4
 
+from contracts.resources import GIB, ResourceBudget
+from tools import resource_guard, scratch
+from tools.settings import load
 from verification import mutation_cache, mutation_scope
 from verification.mutation_policy import _relative, validate_policy
 
@@ -41,6 +46,27 @@ ENVIRONMENT_KEYS = (
     "VECLIB_MAXIMUM_THREADS",
     "CUDA_VISIBLE_DEVICES",
 )
+
+
+@dataclass(frozen=True)
+class Resources:
+    """Resource controls of a native run: budget, scratch base and scratch retention."""
+
+    budget: ResourceBudget
+    scratch_base: Path | None
+    keep_on_success: bool
+    keep_on_failure: bool
+
+
+def resources() -> Resources:
+    """The layered settings of ``config/`` of this repository (defaults, environment file)."""
+    settings = load(Path(__file__).resolve().parents[1])
+    return Resources(
+        settings.resources,
+        Path(settings.scratch_dir) if settings.scratch_dir else None,
+        settings.keep_scratch_on_success,
+        settings.keep_scratch_on_failure,
+    )
 
 
 def collect_runtime(env: dict[str, str]) -> dict:
@@ -96,11 +122,32 @@ def _require_terminal_group(pid: int) -> None:
     raise ValueError("native process group still has workers; retain pending execution")
 
 
-def run(root: Path, *, max_children: int = 2, names: tuple[str, ...] = ()) -> dict:
-    """Run the configured scope exclusively; preserve partial results honestly."""
-    if type(max_children) is not int or max_children <= 0:
+def run(root: Path, *, max_children: int | None = None, names: tuple[str, ...] = ()) -> dict:
+    """Run the configured scope exclusively; preserve partial results honestly.
+
+    The host must meet the resource budget before anything is created. Without ``max_children``
+    the workers follow the budget (cores, memory above the floor, configured cap). The native
+    process gets its own scratch directory as ``TMPDIR`` and is stopped, with its process group,
+    when that scratch exceeds its budget; a successful run's scratch is removed, a failed one stays.
+    """
+    if max_children is not None and (type(max_children) is not int or max_children <= 0):
         raise ValueError("max children must be a positive integer")
     root = root.resolve()
+    limits = resources()
+    budget = limits.budget
+    available = resource_guard.available_ram()
+    verdict = resource_guard.evaluate(
+        shutil.disk_usage(root).free,
+        available,
+        budget.min_free_disk_gb,
+        budget.min_available_ram_gb,
+    )
+    if not verdict.ok:
+        raise ValueError("resource guard refused: " + "; ".join(verdict.reasons))
+    if max_children is None:
+        max_children = budget.workers_for(available, os.cpu_count() or 1)
+        if max_children == 0:
+            raise ValueError("not enough available memory for one native worker")
     sources, configured = _scope(root)
     cache = _relative(mutation_cache.MUTANTS, root)
     cache.mkdir(parents=True, exist_ok=True)
@@ -120,21 +167,29 @@ def run(root: Path, *, max_children: int = 2, names: tuple[str, ...] = ()) -> di
         attempt = _relative(f"mutants/attempts/{uuid4().hex}", root)
         attempt.mkdir(parents=True)
         log_path = attempt / "native.log"
-        with log_path.open("x") as log:
-            process = subprocess.Popen(
-                command,
-                cwd=root,
-                env=env,
-                stdout=log,
-                stderr=subprocess.STDOUT,
-                start_new_session=True,
-            )
+        area = scratch.create(limits.scratch_base, "mutation")
+
+        def record_start(pid: int) -> None:
             document = json.loads(pending.read_text())
-            document["native_pid"] = process.pid
+            document["native_pid"] = pid
             document["native_log"] = log_path.relative_to(root).as_posix()
             mutation_cache._write_json(pending, document)
-            exit_code = process.wait()
-        _require_terminal_group(process.pid)
+
+        with log_path.open("x") as log:
+            outcome = scratch.run_bounded(
+                command,
+                area,
+                int(budget.scratch_budget_gb * GIB),
+                limits.keep_on_success,
+                limits.keep_on_failure,
+                cwd=root,
+                environment=FIXED_ENV,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                on_start=record_start,
+            )
+            exit_code = outcome.returncode
+        _require_terminal_group(outcome.pid)
         if _scope(root) != (sources, configured):
             raise ValueError("scope changed during native execution; retain pending execution")
         observed = {**collect_runtime(env), "native_command": command}
@@ -145,12 +200,18 @@ def run(root: Path, *, max_children: int = 2, names: tuple[str, ...] = ()) -> di
             native_exit_code=exit_code,
             mutated_sources=configured,
         )
+        scratch_record = {
+            "peak_bytes": outcome.peak_bytes,
+            "over_budget": outcome.over_budget,
+            "kept": str(outcome.scratch) if outcome.kept else None,
+        }
         record_path = attempt / "execution.json"
         mutation_cache._write_json(
             record_path,
             {
-                "native_pid": process.pid,
+                "native_pid": outcome.pid,
                 "admission": admission,
+                "scratch": scratch_record,
                 "proof": proof,
                 "native_log": log_path.relative_to(root).as_posix(),
                 "native_log_sha256": hashlib.sha256(log_path.read_bytes()).hexdigest(),
@@ -162,16 +223,24 @@ def run(root: Path, *, max_children: int = 2, names: tuple[str, ...] = ()) -> di
             "proof_sha256": proof["sha256"],
             "native_log": log_path.relative_to(root).as_posix(),
             "attempt_record": record_path.relative_to(root).as_posix(),
+            "scratch": scratch_record,
         }
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    parser.add_argument("--max-children", type=int, default=2)
+    parser.add_argument(
+        "--max-children",
+        type=lambda v: v if v == "auto" else int(v),
+        default=2,
+        help="native workers: a number (default 2, so cached verdicts keep one runtime), "
+        "or 'auto' from the resource budget (the count enters the runtime binding)",
+    )
     parser.add_argument("--names", nargs="*", default=[], help="native mutant-name patterns")
     args = parser.parse_args(argv)
-    report = run(args.root, max_children=args.max_children, names=tuple(args.names))
+    children = None if args.max_children == "auto" else args.max_children
+    report = run(args.root, max_children=children, names=tuple(args.names))
     print(json.dumps(report, sort_keys=True))
     return 0 if report["native_exit_code"] == 0 else 1
 

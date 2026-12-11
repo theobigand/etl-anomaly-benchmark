@@ -179,7 +179,8 @@ def _execution_summary(
     """Verify the controller's attempt record and keep the parts a shard must prove."""
     content = attempt.read_bytes()
     document = json.loads(content)
-    if set(document) != {"native_pid", "admission", "proof", "native_log", "native_log_sha256"}:
+    required = {"native_pid", "admission", "proof", "native_log", "native_log_sha256"}
+    if set(document) - {"scratch"} != required:  # "scratch" is the controller's resource account
         raise ValueError("invalid attempt record")
     proof = document["proof"]
     if proof.get("version") != mutation_cache.EXECUTION_VERSION or proof.get("sha256") != (
