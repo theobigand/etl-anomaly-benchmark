@@ -1,0 +1,72 @@
+# Working taxonomy of ETL and data-platform anomalies (v0.1, 2026-12-11)
+
+Status: working taxonomy, **not validated**. It is the machine-readable file `etl_anomaly_taxonomy.json` in readable form; `research/tests/test_taxonomy.py` checks that every operator it names exists in the code and that every registered operator appears here. Issue F-02. The council's earlier fifteen-type fault list is a proposal recorded in `docs/thesis-remediation/DESIGN_DECISION_2026-11-21.md`; its text was not recovered as a list here, so this version is built from the operators that exist and from candidate classes, not from that list.
+
+## Dimensions
+
+A fault is described on six independent dimensions, so that one anomaly is not confused with its symptom or its label: **mechanism** (how the data were altered), **symptom** (what an observer sees), **structure** (data structure affected), **stage** (pipeline stage where it enters), **unit** (experimental unit of detection) and **ground truth** (how the positive label is defined). Families below are a first level; leaves are the second. Families are candidate dimensions, not a final partition: a leaf may be reachable through more than one family (a duplicated load is both data-level and batch-level), and the primary family is the one of its registered operator.
+
+## Families
+
+- **D Data-level**: Anomalies of values or records that are visible without ordering or relations.
+- **T Temporal**: Anomalies defined by position in time: level, spike, gap, staleness.
+- **S Structural**: Violations of relations, sequence order or nested structure.
+- **M Semantic and business-rule**: Values that are individually valid but violate a domain rule or cross-field invariant.
+- **B Batch-level**: Faults of a load as a whole: partial, duplicated, stale, drifting.
+- **X Pipeline execution**: Faults of the job itself: failure, retry, ordering, partial publication.
+- **O Infrastructure and operational**: Resource, latency and log-level symptoms of the platform.
+- **W Streaming**: Faults specific to unbounded, event-time processing.
+
+## Leaves
+
+| ID | Name | Mechanism | Symptom | Structure | Stage | Unit | Ground truth | Operators | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| D1 | Scaled values | multiplication of a numeric column by a factor (unit or magnitude error) | values far outside the column range | flat table | transform | row | rows touched by the injector | P-X:P-TAB:scale | implemented |
+| D2 | Shifted values | additive offset applied to a numeric column | distribution moves, individual values stay plausible | flat table | transform | row | rows touched by the injector | P-X:P-TAB:shift | implemented |
+| D3 | Duplicated records | repeated rows with identical content | exact or near duplicate keys | flat table | load | row | the repeated copies | B:duplicate_load | implemented |
+| D4 | Missing-value spike | a column or batch receives nulls at an abnormal rate | null share jumps | flat table | extract | row or cell | cells set to null | B:null_spike | implemented |
+| D5 | Silent value corruption | values altered without changing type or schema | statistics drift, rules still pass | flat table | transform | row | rows altered | B:silent_corruption | implemented |
+| D6 | Format and type corruption | values change representation (string for number, date format) | parse errors or coerced values | flat table | extract | cell | cells whose type changed | - | candidate |
+| T1 | Level shift | a series changes mean from a change point | step in the level | time series | transform | window | windows after the change point | P-X:P-TS:level_shift | implemented |
+| T2 | Spike | isolated point or short burst far from the local level | single-window outlier | time series | transform | window | windows containing a spiked point | P-X:P-TS:spike | implemented |
+| T3 | Stale data | source stops updating, latest values repeat or lag | timestamps lag the reference | time series or batch | extract | batch | stale batches | B:stale_batch | implemented |
+| T4 | Gap or missing window | expected observations absent for an interval | hole in the series | time series | extract | window | windows without data | - | candidate |
+| T5 | Seasonality or trend break | periodic pattern disappears or shifts phase | residual structure changes | time series | transform | window | windows after the break | - | candidate |
+| S1 | Broken reference | child rows point to parents that do not exist | orphan keys | relational tables | load | child row | child rows with an unresolved reference | U:P-REL, R:inject_orphans | implemented |
+| S2 | Dropped event | an event disappears from a trace | trace misses a step | event sequence | extract | trace | traces with a removed event | P-X:P-SEQ:drop_event | implemented |
+| S3 | Reordered events | adjacent events swapped | order violates the process model | event sequence | transform | trace | traces with swapped events | U:P-SEQ | implemented |
+| S4 | Nested type change | a nested field changes type | type mismatch at a path | nested records | extract | record and path | paths whose type changed | P-X:P-NEST:type_change | implemented |
+| S5 | Schema drop or drift | a column disappears or is renamed | missing or new field | flat table | extract | batch | batches with the changed schema | B:schema_drop | implemented |
+| M1 | Cross-field invariant violation | values valid alone but inconsistent together (end before start, total not sum) | rule check fails | flat table | transform | row | rows violating the rule | - | candidate |
+| M2 | Domain-rule violation | value outside business-permitted set or range | domain test fails | flat table | transform | row | rows outside the set | - | candidate |
+| B1 | Partial load | only part of an expected batch arrives | row count below expectation | batch | load | batch | truncated batches | B:partial_load | implemented |
+| B2 | Distribution shift of a batch | a whole batch is drawn from a different distribution | batch statistics drift | batch | extract | batch | shifted batches | B:distribution_shift | implemented |
+| B3 | Unit change of a batch | all values of a column change unit | scale change across the batch | batch | extract | batch | batches with the unit change | B:unit_change | implemented |
+| X1 | Duplicate rows through a pipeline stage | a stage emits repeated rows that a uniqueness test catches | uniqueness test fails | dbt model | transform | table | faulted run | F:duplicate_rows | implemented |
+| X2 | Outlier through a pipeline stage | a stage emits an extreme value that changes a mart | mart differs from reference | dbt model | transform | table | faulted run | F:univariate_outlier | implemented |
+| X3 | Job failure, retry or partial publication | job aborts or retries and publishes twice or half | missing or doubled outputs | orchestration | orchestrate | run | run record | - | candidate |
+| O1 | Resource or latency anomaly | runtime, memory or queue depth leave their normal range | metric alerts | metrics | operate | interval | labelled interval | - | candidate |
+| O2 | Log pattern anomaly | unusual log template or error burst | new or rare templates | logs | operate | window | labelled window | - | candidate |
+| W1 | Late or out-of-order events | event-time arrives after the watermark or in the wrong order | watermark violations | event stream | ingest | event | affected events | - | candidate |
+
+Operator reference prefixes: `P-X:<protocol>:<operator>` is an entry of `research/protocol_engine.OPERATORS`; `B:` a mechanism of `research/pipeline_batch.MECHANISMS`; `F:` a mechanism of `research/pipeline_faults.MECHANISMS`; `U:` the injector of a runner in `research/unit_runner.RUNNERS`; `R:` a function of `research/relational_faults.py`.
+
+## Coverage of the current experimental engine (from the code, not from results)
+
+- Leaves with an existing operator: 18 of 27. Leaves without one (candidates): D6, T4, T5, M1, M2, X3, O1, O2, W1.
+- By family: data-level has operators for scaling, shifting, duplication, null spikes and silent corruption (the last three only as batch mechanisms of the pipeline-batch protocol); temporal has level shift, spike and stale batch; structural has orphan references, dropped and swapped events, nested type change and schema drop; batch-level has partial load, distribution shift and unit change; pipeline-execution has two dbt-level faults.
+- Gaps: no operator exists for format and type corruption (D6), gaps and seasonality breaks (T4, T5), cross-field or domain-rule violations (M1, M2), job failure and retry (X3), resource and log anomalies (O1, O2) and streaming disorder (W1). M1 and M2 matter for the thesis because rule baselines are a comparison arm and need rule-violating faults that rules can and cannot see.
+- Operators are not independent of the detectors that use them: the reported variants of the scale, shift and level-shift operators are the same operators the registered studies already ran, so coverage here is coverage of what exists, not evidence that detectors handle the class.
+
+## Comparison with established taxonomies
+
+Not done. The first literature round (`verification/literature/`) listed candidate taxonomies by title and abstract only (for example works on a catalogue of data errors, error generation for data-cleaning evaluation, pipeline-quality root causes and a taxonomy of data errors in property graphs), and no full text was read, so no category-by-category mapping is claimed. Acceptance criterion 2 of F-02 (complete mapping to the taxonomies found in F-01) stays open until those full texts are read.
+
+## Unit and applicability
+
+The experimental unit follows the protocol: row (P-TAB), window (P-TS), trace (P-SEQ), child row (P-REL), record-and-path (P-NEST), batch (pipeline-batch) and table or run (pipeline faults). Detector applicability per unit is in `research/detector_applicability.py`; a leaf is detectable by a detector family only through its unit, which is why the unit is a dimension of the taxonomy.
+
+## What was not checked
+
+Coverage against real incidents (`docs/roadmap/INCIDENT_CATALOG.md` was not mapped leaf by leaf), completeness of the family list, inter-rater agreement of the leaf assignment, and the original fifteen-type proposal.
+

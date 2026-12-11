@@ -2,7 +2,7 @@ CONDA_ENV := etl-benchmark
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help env update test lint resource-guard verify-platform verify-fast verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: help env update test lint resource-guard jobs bounded verify-platform verify-fast verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -10,6 +10,8 @@ help:
 	@echo "  make update     Update conda env"
 	@echo "  make test       Run pytest"
 	@echo "  make resource-guard  Refuse an expensive run below the disk and memory budget"
+	@echo "  make jobs            Run a command list with bounded workers, bounded scratch and a resumable ledger"
+	@echo "  make bounded         Run one command with a bounded scratch directory"
 	@echo "  make lint       Run ruff check + format"
 	@echo "  make verify-fast  Lint, test, measure exact line/branch coverage, write evidence"
 	@echo "  make verify-preprocessing  Test frozen pool preparation, separate 100% coverage and three isolation defects"
@@ -59,6 +61,15 @@ lint:
 
 resource-guard:
 	python -m tools.resource_guard --min-free-gb 20
+
+# Bounded, resumable batch: make jobs LEDGER=path/ledger.jsonl COMMANDS=path/commands.txt [ENV=local]
+# One command per line; finished jobs are skipped on the next call (see config/README.md).
+jobs:
+	python -m tools.jobs $(if $(ENV),--env $(ENV)) --ledger $(LEDGER) $(COMMANDS)
+
+# Run one command with a bounded scratch directory: make bounded CMD="pytest -q tests/test_x.py"
+bounded:
+	python -m tools.scratch $(if $(ENV),--env $(ENV)) -- $(CMD)
 
 EVIDENCE := experiments/results/evidence
 

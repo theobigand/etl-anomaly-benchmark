@@ -1,0 +1,499 @@
+{
+ "version": "0.1",
+ "date": "2026-12-11",
+ "status": "working taxonomy, not validated; coverage test pending (F-02)",
+ "dimensions": {
+  "mechanism": "how the data were altered",
+  "symptom": "what an observer sees",
+  "structure": "data structure affected",
+  "stage": "pipeline stage where the fault enters",
+  "unit": "experimental unit of detection",
+  "ground_truth": "how the positive label is defined"
+ },
+ "families": [
+  {
+   "id": "D",
+   "name": "Data-level",
+   "definition": "Anomalies of values or records that are visible without ordering or relations."
+  },
+  {
+   "id": "T",
+   "name": "Temporal",
+   "definition": "Anomalies defined by position in time: level, spike, gap, staleness."
+  },
+  {
+   "id": "S",
+   "name": "Structural",
+   "definition": "Violations of relations, sequence order or nested structure."
+  },
+  {
+   "id": "M",
+   "name": "Semantic and business-rule",
+   "definition": "Values that are individually valid but violate a domain rule or cross-field invariant."
+  },
+  {
+   "id": "B",
+   "name": "Batch-level",
+   "definition": "Faults of a load as a whole: partial, duplicated, stale, drifting."
+  },
+  {
+   "id": "X",
+   "name": "Pipeline execution",
+   "definition": "Faults of the job itself: failure, retry, ordering, partial publication."
+  },
+  {
+   "id": "O",
+   "name": "Infrastructure and operational",
+   "definition": "Resource, latency and log-level symptoms of the platform."
+  },
+  {
+   "id": "W",
+   "name": "Streaming",
+   "definition": "Faults specific to unbounded, event-time processing."
+  }
+ ],
+ "leaves": [
+  {
+   "id": "D1",
+   "family": "D",
+   "name": "Scaled values",
+   "mechanism": "multiplication of a numeric column by a factor (unit or magnitude error)",
+   "symptom": "values far outside the column range",
+   "structure": "flat table",
+   "stage": "transform",
+   "unit": "row",
+   "ground_truth": "rows touched by the injector",
+   "operators": [
+    "P-X:P-TAB:scale"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": "amounts in cents instead of euros"
+  },
+  {
+   "id": "D2",
+   "family": "D",
+   "name": "Shifted values",
+   "mechanism": "additive offset applied to a numeric column",
+   "symptom": "distribution moves, individual values stay plausible",
+   "structure": "flat table",
+   "stage": "transform",
+   "unit": "row",
+   "ground_truth": "rows touched by the injector",
+   "operators": [
+    "P-X:P-TAB:shift"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": "a calibration offset"
+  },
+  {
+   "id": "D3",
+   "family": "D",
+   "name": "Duplicated records",
+   "mechanism": "repeated rows with identical content",
+   "symptom": "exact or near duplicate keys",
+   "structure": "flat table",
+   "stage": "load",
+   "unit": "row",
+   "ground_truth": "the repeated copies",
+   "operators": [
+    "B:duplicate_load"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": "re-run of a load without idempotency"
+  },
+  {
+   "id": "D4",
+   "family": "D",
+   "name": "Missing-value spike",
+   "mechanism": "a column or batch receives nulls at an abnormal rate",
+   "symptom": "null share jumps",
+   "structure": "flat table",
+   "stage": "extract",
+   "unit": "row or cell",
+   "ground_truth": "cells set to null",
+   "operators": [
+    "B:null_spike"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "D5",
+   "family": "D",
+   "name": "Silent value corruption",
+   "mechanism": "values altered without changing type or schema",
+   "symptom": "statistics drift, rules still pass",
+   "structure": "flat table",
+   "stage": "transform",
+   "unit": "row",
+   "ground_truth": "rows altered",
+   "operators": [
+    "B:silent_corruption"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "D6",
+   "family": "D",
+   "name": "Format and type corruption",
+   "mechanism": "values change representation (string for number, date format)",
+   "symptom": "parse errors or coerced values",
+   "structure": "flat table",
+   "stage": "extract",
+   "unit": "cell",
+   "ground_truth": "cells whose type changed",
+   "operators": [],
+   "status": "candidate",
+   "support": "literature, abstract level (error catalogues, data-cleaning benchmarks)",
+   "example": ""
+  },
+  {
+   "id": "T1",
+   "family": "T",
+   "name": "Level shift",
+   "mechanism": "a series changes mean from a change point",
+   "symptom": "step in the level",
+   "structure": "time series",
+   "stage": "transform",
+   "unit": "window",
+   "ground_truth": "windows after the change point",
+   "operators": [
+    "P-X:P-TS:level_shift"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": "sensor re-calibrated"
+  },
+  {
+   "id": "T2",
+   "family": "T",
+   "name": "Spike",
+   "mechanism": "isolated point or short burst far from the local level",
+   "symptom": "single-window outlier",
+   "structure": "time series",
+   "stage": "transform",
+   "unit": "window",
+   "ground_truth": "windows containing a spiked point",
+   "operators": [
+    "P-X:P-TS:spike"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "T3",
+   "family": "T",
+   "name": "Stale data",
+   "mechanism": "source stops updating, latest values repeat or lag",
+   "symptom": "timestamps lag the reference",
+   "structure": "time series or batch",
+   "stage": "extract",
+   "unit": "batch",
+   "ground_truth": "stale batches",
+   "operators": [
+    "B:stale_batch"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "T4",
+   "family": "T",
+   "name": "Gap or missing window",
+   "mechanism": "expected observations absent for an interval",
+   "symptom": "hole in the series",
+   "structure": "time series",
+   "stage": "extract",
+   "unit": "window",
+   "ground_truth": "windows without data",
+   "operators": [],
+   "status": "candidate",
+   "support": "literature, abstract level (time-series anomaly benchmarks)",
+   "example": ""
+  },
+  {
+   "id": "T5",
+   "family": "T",
+   "name": "Seasonality or trend break",
+   "mechanism": "periodic pattern disappears or shifts phase",
+   "symptom": "residual structure changes",
+   "structure": "time series",
+   "stage": "transform",
+   "unit": "window",
+   "ground_truth": "windows after the break",
+   "operators": [],
+   "status": "candidate",
+   "support": "literature, abstract level",
+   "example": ""
+  },
+  {
+   "id": "S1",
+   "family": "S",
+   "name": "Broken reference",
+   "mechanism": "child rows point to parents that do not exist",
+   "symptom": "orphan keys",
+   "structure": "relational tables",
+   "stage": "load",
+   "unit": "child row",
+   "ground_truth": "child rows with an unresolved reference",
+   "operators": [
+    "U:P-REL",
+    "R:inject_orphans"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "S2",
+   "family": "S",
+   "name": "Dropped event",
+   "mechanism": "an event disappears from a trace",
+   "symptom": "trace misses a step",
+   "structure": "event sequence",
+   "stage": "extract",
+   "unit": "trace",
+   "ground_truth": "traces with a removed event",
+   "operators": [
+    "P-X:P-SEQ:drop_event"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "S3",
+   "family": "S",
+   "name": "Reordered events",
+   "mechanism": "adjacent events swapped",
+   "symptom": "order violates the process model",
+   "structure": "event sequence",
+   "stage": "transform",
+   "unit": "trace",
+   "ground_truth": "traces with swapped events",
+   "operators": [
+    "U:P-SEQ"
+   ],
+   "status": "implemented",
+   "support": "project operator (unit_runner P-SEQ injector swaps two adjacent events)",
+   "example": ""
+  },
+  {
+   "id": "S4",
+   "family": "S",
+   "name": "Nested type change",
+   "mechanism": "a nested field changes type",
+   "symptom": "type mismatch at a path",
+   "structure": "nested records",
+   "stage": "extract",
+   "unit": "record and path",
+   "ground_truth": "paths whose type changed",
+   "operators": [
+    "P-X:P-NEST:type_change"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "S5",
+   "family": "S",
+   "name": "Schema drop or drift",
+   "mechanism": "a column disappears or is renamed",
+   "symptom": "missing or new field",
+   "structure": "flat table",
+   "stage": "extract",
+   "unit": "batch",
+   "ground_truth": "batches with the changed schema",
+   "operators": [
+    "B:schema_drop"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "M1",
+   "family": "M",
+   "name": "Cross-field invariant violation",
+   "mechanism": "values valid alone but inconsistent together (end before start, total not sum)",
+   "symptom": "rule check fails",
+   "structure": "flat table",
+   "stage": "transform",
+   "unit": "row",
+   "ground_truth": "rows violating the rule",
+   "operators": [],
+   "status": "candidate",
+   "support": "literature, abstract level (rule-based data validation, declarative constraints)",
+   "example": ""
+  },
+  {
+   "id": "M2",
+   "family": "M",
+   "name": "Domain-rule violation",
+   "mechanism": "value outside business-permitted set or range",
+   "symptom": "domain test fails",
+   "structure": "flat table",
+   "stage": "transform",
+   "unit": "row",
+   "ground_truth": "rows outside the set",
+   "operators": [],
+   "status": "candidate",
+   "support": "literature, abstract level",
+   "example": ""
+  },
+  {
+   "id": "B1",
+   "family": "B",
+   "name": "Partial load",
+   "mechanism": "only part of an expected batch arrives",
+   "symptom": "row count below expectation",
+   "structure": "batch",
+   "stage": "load",
+   "unit": "batch",
+   "ground_truth": "truncated batches",
+   "operators": [
+    "B:partial_load"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "B2",
+   "family": "B",
+   "name": "Distribution shift of a batch",
+   "mechanism": "a whole batch is drawn from a different distribution",
+   "symptom": "batch statistics drift",
+   "structure": "batch",
+   "stage": "extract",
+   "unit": "batch",
+   "ground_truth": "shifted batches",
+   "operators": [
+    "B:distribution_shift"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "B3",
+   "family": "B",
+   "name": "Unit change of a batch",
+   "mechanism": "all values of a column change unit",
+   "symptom": "scale change across the batch",
+   "structure": "batch",
+   "stage": "extract",
+   "unit": "batch",
+   "ground_truth": "batches with the unit change",
+   "operators": [
+    "B:unit_change"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "X1",
+   "family": "X",
+   "name": "Duplicate rows through a pipeline stage",
+   "mechanism": "a stage emits repeated rows that a uniqueness test catches",
+   "symptom": "uniqueness test fails",
+   "structure": "dbt model",
+   "stage": "transform",
+   "unit": "table",
+   "ground_truth": "faulted run",
+   "operators": [
+    "F:duplicate_rows"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "X2",
+   "family": "X",
+   "name": "Outlier through a pipeline stage",
+   "mechanism": "a stage emits an extreme value that changes a mart",
+   "symptom": "mart differs from reference",
+   "structure": "dbt model",
+   "stage": "transform",
+   "unit": "table",
+   "ground_truth": "faulted run",
+   "operators": [
+    "F:univariate_outlier"
+   ],
+   "status": "implemented",
+   "support": "project operator",
+   "example": ""
+  },
+  {
+   "id": "X3",
+   "family": "X",
+   "name": "Job failure, retry or partial publication",
+   "mechanism": "job aborts or retries and publishes twice or half",
+   "symptom": "missing or doubled outputs",
+   "structure": "orchestration",
+   "stage": "orchestrate",
+   "unit": "run",
+   "ground_truth": "run record",
+   "operators": [],
+   "status": "candidate",
+   "support": "project incident catalogue (docs/roadmap/INCIDENT_CATALOG.md) and AIOps literature, abstract level",
+   "example": ""
+  },
+  {
+   "id": "O1",
+   "family": "O",
+   "name": "Resource or latency anomaly",
+   "mechanism": "runtime, memory or queue depth leave their normal range",
+   "symptom": "metric alerts",
+   "structure": "metrics",
+   "stage": "operate",
+   "unit": "interval",
+   "ground_truth": "labelled interval",
+   "operators": [],
+   "status": "candidate",
+   "support": "AIOps literature, abstract level; project observability layer",
+   "example": ""
+  },
+  {
+   "id": "O2",
+   "family": "O",
+   "name": "Log pattern anomaly",
+   "mechanism": "unusual log template or error burst",
+   "symptom": "new or rare templates",
+   "structure": "logs",
+   "stage": "operate",
+   "unit": "window",
+   "ground_truth": "labelled window",
+   "operators": [],
+   "status": "candidate",
+   "support": "AIOps literature, abstract level; project log templates",
+   "example": ""
+  },
+  {
+   "id": "W1",
+   "family": "W",
+   "name": "Late or out-of-order events",
+   "mechanism": "event-time arrives after the watermark or in the wrong order",
+   "symptom": "watermark violations",
+   "structure": "event stream",
+   "stage": "ingest",
+   "unit": "event",
+   "ground_truth": "affected events",
+   "operators": [],
+   "status": "candidate",
+   "support": "streaming literature, abstract level",
+   "example": ""
+  }
+ ]
+}

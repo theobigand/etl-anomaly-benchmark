@@ -204,5 +204,6 @@
   "verification/scaling.py": 307,
   "research/e4_analysis.py": 336,
   "research/small_source_panel.py": 170,
-  "research/utilization_audit.py": 589
+  "research/utilization_audit.py": 589,
+  "research/x1_analysis.py": 624
 }
