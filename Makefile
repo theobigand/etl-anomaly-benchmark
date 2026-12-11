@@ -2,7 +2,7 @@ CONDA_ENV := etl-benchmark
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help env update test lint resource-guard jobs bounded verify-platform verify-fast verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: help env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -14,6 +14,7 @@ help:
 	@echo "  make bounded         Run one command with a bounded scratch directory"
 	@echo "  make lint       Run ruff check + format"
 	@echo "  make verify-fast  Lint, test, measure exact line/branch coverage, write evidence"
+	@echo "  make verify-affected  Run only the tests the change since BASE (default origin/main) can affect; everything when shared tooling changed"
 	@echo "  make verify-preprocessing  Test frozen pool preparation, separate 100% coverage and three isolation defects"
 	@echo "  make verify-platform Tests of the optional platform extensions (needs the elt dependency group)"
 	@echo "  make verify-deep  Mutation campaign on src/etl_benchmark and experiments, enforce 95%"
@@ -243,6 +244,11 @@ mutation-focus:
 	rm -f mutants/mutmut-stats.json
 	OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES python -m mutmut run "$(MODULE).*"
 	python -m mutmut results --all true | grep "$(MODULE)\." | awk '{print $$NF}' | sort | uniq -c
+
+# Development and job accelerator, never milestone evidence: tests selected from the domain map
+# (tools/affected.py). The full gate (verify-fast) still runs at milestones.
+verify-affected:
+	python -m tools.affected --base $(or $(BASE),origin/main) --run
 
 verify-slides:
 	cd slides && bun install --frozen-lockfile
