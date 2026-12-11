@@ -225,7 +225,8 @@
    "title": "[Platform P08] Standalone interactive thesis exploration environment (local only)",
    "links": [
     "EX-02"
-   ]
+   ],
+   "status": "status:awaiting-owner"
   },
   "259": {
    "milestone": "M18 Scientific Publication",

@@ -86,3 +86,10 @@ def test_the_committed_configuration_passes_on_the_repository():
     config = json.loads((root / "docs/architecture/boundaries.json").read_text())
     result = bd.check(root, config)
     assert (result.violations, result.unassigned, result.stale) == ([], [], [])
+
+
+def test_the_committed_baseline_cannot_grow_silently():
+    """The ratchet only reports new edges; this pin makes widening the baseline a visible edit."""
+    root = Path(__file__).resolve().parents[1]
+    config = json.loads((root / "docs/architecture/boundaries.json").read_text())
+    assert len(config["baseline"]) <= 55

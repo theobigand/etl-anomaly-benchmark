@@ -4,7 +4,7 @@ Status: accepted, 2026-12-11 (owner brief of the same date). Enforced by `tools/
 
 ## Context
 
-`research/` holds 152 flat modules with 292 internal imports; `src/etl_benchmark` (23 modules), `experiments/` (10) and `verification/` (28)
+`research/` holds 152 flat modules with 292 internal imports; `src/etl_benchmark` (23 modules), `experiments/` (10) and `verification/` (22)
 sit beside it. Nothing states which module may depend on which. The platform (observability, industrial ELT, AIOps) and the scientific
 instrument share the namespace although they are separate systems by design. Moving files first would change evidence bindings (DR-0002).
 
@@ -30,12 +30,13 @@ instrument share the namespace although they are separate systems by design. Mov
 
 2. Allowed direction (lower to higher): contracts, kernel < fingerprint < datasets, detectors < faults < engine < statistics < verification;
    observability < industrial, aiops; publication may read everything and nothing may read publication.
-   The scientific domains and the platform domains do not import each other (shared run identifiers are the only coupling).
+   Scientific and platform domains are separate except for the engine, which may use observability (run events and traces); a few historical crossings in both directions sit in the baseline.
 3. Ratchet: existing violations are listed in `baseline` (55 edges on 2026-12-11, mostly datasets/detectors/faults/engine mutual use).
    A new violation, an unassigned module, a double assignment or a baseline entry that no longer occurs fails `make lint`.
-   The baseline can only shrink. Each entry is a candidate for a facade or a move (DR-0002).
+   The baseline is meant to shrink: `tests/test_boundaries.py` pins its size at 55, so adding an entry is a visible edit that review must justify. Each entry is a candidate for a facade or a move (DR-0002).
 4. `tools/` holds repository tooling outside the governed mutation roots (the roots test pins the four governed roots).
-   Justification: no scientific output, deterministic, stdlib only, covered by behavioural tests. Anything that produces scientific
+   `contracts/` is also outside the governed roots (type definitions only, covered by contract tests).
+   Justification: no scientific output, deterministic, stdlib only, covered by behavioural tests; the GitHub write path of `tools/github_plan.py` is network code with unit-tested planning and rendering but no network test. Anything that produces scientific
    evidence stays in `research/` or `verification/` and enters the governed scope.
 
 ## Alternatives considered
@@ -52,3 +53,7 @@ the baseline records exactly where. Changing a pattern is a reviewed change to `
 ## Verification and rollback
 
 `python -m tools.boundaries` (also in `make lint`) and `tests/test_boundaries.py`. Rollback: remove the `python -m tools.boundaries` line from the Makefile.
+
+## Known limits of the checker (independent review, 2026-12-11)
+
+Not resolved: relative imports, dynamic imports (`importlib`, a module name read from configuration), bare imports that rely on `sys.path.insert` across scanned roots, and imports of a package through its `__init__.py` (these files are not scanned). Folders outside the scanned roots (`platform/`, `slides/`, `site/`) are not governed, although `platform/` imports research modules. Each is tracked in issue A-02 as follow-up work.

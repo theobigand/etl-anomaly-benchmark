@@ -147,6 +147,8 @@ def label_changes(have: set[str], status: str) -> tuple[list[str], list[str]]:
 
 
 def gh(*args: str, stdin: str | None = None, tries: int = 5) -> str:
+    if args[:2] == ("issue", "create"):
+        tries = 1  # a lost reply must not create a duplicate; the title match adopts it on re-run
     for attempt in range(tries):
         run = subprocess.run(["gh", *args], input=stdin, capture_output=True, text=True)
         if run.returncode == 0:
@@ -313,7 +315,8 @@ def cmd_existing(root: Path, apply: bool) -> None:
         for label in drop:
             args += ["--remove-label", label]
         gh(*args, stdin=body)
-        if int(number) in spec["reopen"] and view["state"] == "CLOSED":
+        first_application = MARK[0] not in view["body"]
+        if int(number) in spec["reopen"] and view["state"] == "CLOSED" and first_application:
             gh("issue", "reopen", number, "--repo", REPO)
         time.sleep(1)
 

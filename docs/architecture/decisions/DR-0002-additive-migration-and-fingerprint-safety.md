@@ -13,7 +13,7 @@ Status: accepted, 2026-12-11.
 
 ## Decision
 
-1. `src/etl_benchmark` and `experiments/*.py` are frozen for the migration: no move, no edit, no new file. New kernel behaviour goes into
+1. All of `src/` (the fingerprint hashes `src/**/*.py`; a new package there changes every future fingerprint) and `experiments/*.py` are frozen for the migration: no move, no edit, no new file. New kernel behaviour goes into
    new modules under a new domain package and reaches the kernel only through its public interface.
 2. Migration is additive: a step adds a typed contract or a domain package and a compatibility facade; old import paths keep working for
    one release cycle; deleting an old path is a later, separate step.
