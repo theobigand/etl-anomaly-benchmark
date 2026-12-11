@@ -51,6 +51,7 @@ AREA = {
     "M17": "area:reproducibility",
     "M18": "area:publication",
 }
+STALE_LABELS = ("roadmap:C-optional", "roadmap:D-future", "status:if-time", "status:awaiting-owner")
 DOD = (
     "All acceptance criteria are met and each is backed by a recorded command, test or artifact; "
     "relevant tests and gates pass locally; the paper, slides and Explorer are updated or a "
@@ -90,21 +91,59 @@ def labels_for(entry: dict) -> list[str]:
     return out
 
 
-def status_block(milestone: str, counts: dict[str, int], note: str) -> str:
-    tally = (
-        ", ".join(f"{v} {k.lower().replace('_', ' ')}" for k, v in sorted(counts.items()))
-        or "no task rows"
-    )
-    return (
-        f"{MARK[0]}\n**Program status (2026-12-11).** Milestone: {milestone}. "
-        f"Historical tasks: {tally}.\n"
-        f"{note}\nNothing here records an approval, attestation or human check.\n{MARK[1]}\n\n"
-    )
+def compress(ids: list[str]) -> str:
+    """Compact a sorted list of T-identifiers into ranges (T126-T158, T200)."""
+    nums = sorted(int(i[1:]) for i in ids)
+    out, start = [], 0
+    while start < len(nums):
+        end = start
+        while end + 1 < len(nums) and nums[end + 1] == nums[end] + 1:
+            end += 1
+        out.append(f"T{nums[start]:03d}" + (f"-T{nums[end]:03d}" if end > start else ""))
+        start = end + 1
+    return ", ".join(out)
+
+
+def status_block(
+    milestone: str,
+    counts: dict[str, int],
+    note: str,
+    tasks: str = "",
+    links: str = "",
+    priority: str = "",
+) -> str:
+    tally = ", ".join(f"{v} {k.lower().replace('_', ' ')}" for k, v in sorted(counts.items()))
+    lines = [
+        f"{MARK[0]}",
+        f"**Program status (2026-12-11).** Milestone: {milestone}."
+        + (f" Priority: {priority.upper()}." if priority else ""),
+        f"Historical tasks ({tally or 'no task rows'}): {tasks or 'none mapped to this issue'}.",
+        note,
+    ]
+    if links:
+        lines.append(f"Work now continues in: {links}.")
+    lines += [
+        "Authorization: engineering is authorized by the owner brief of 2026-12-11; a scientific "
+        "run needs a registered protocol, unit approval, a bound authorization record and the "
+        "freeze lifted. Definition of Done: the criteria below plus the program Definition of "
+        "Done of the linked issues. Where the roadmap-status block below (2026-12-10) says "
+        "optional or future, this block takes precedence.",
+        "Nothing here records an approval, attestation or human check.",
+        MARK[1],
+    ]
+    return "\n".join(lines) + "\n\n"
 
 
 def apply_status_block(body: str, block: str) -> str:
     pattern = re.compile(re.escape(MARK[0]) + r".*?" + re.escape(MARK[1]) + r"\n*", re.S)
     return block + pattern.sub("", body or "", count=1)
+
+
+def label_changes(have: set[str], status: str) -> tuple[list[str], list[str]]:
+    """Labels to add and to remove for an existing issue; the chosen status is never removed."""
+    drop = sorted((have & set(STALE_LABELS)) - {status})
+    add = sorted({"program:2026-12", status} - have)
+    return add, drop
 
 
 def gh(*args: str, stdin: str | None = None, tries: int = 5) -> str:
@@ -145,9 +184,13 @@ def order(plan: list[dict]) -> list[dict]:
     return out
 
 
-def task_counts(root: Path, issue: int) -> dict[str, int]:
+def task_rows(root: Path, issue: int) -> list[dict]:
     rows = csv.DictReader((root / TRACE / "TASK_MATRIX_2026-12-11.csv").open())
-    return dict(Counter(r["status"] for r in rows if r["issue"] == f"#{issue}"))
+    return [r for r in rows if r["issue"] == f"#{issue}"]
+
+
+def task_counts(root: Path, issue: int) -> dict[str, int]:
+    return dict(Counter(r["status"] for r in task_rows(root, issue)))
 
 
 def cmd_milestones(root: Path, apply: bool) -> None:
@@ -220,15 +263,35 @@ def cmd_new(root: Path, apply: bool) -> None:
 
 def cmd_existing(root: Path, apply: bool) -> None:
     spec = json.loads((root / TRACE / "issue_plan_existing.json").read_text())
+    keymap = json.loads((root / TRACE / "issue_map.json").read_text())
+    plan = {e["key"]: e for e in load_plan(root)}
     for number, item in sorted(spec["issues"].items(), key=lambda kv: int(kv[0])):
-        view = json.loads(gh("issue", "view", number, "--repo", REPO, "--json", "body,state,title"))
-        block = status_block(item["milestone"], task_counts(root, int(number)), item["note"])
+        view = json.loads(
+            gh("issue", "view", number, "--repo", REPO, "--json", "body,state,title,labels")
+        )
+        rows = task_rows(root, int(number))
+        links = ", ".join(f"#{keymap[k]}" for k in item.get("links", []) if k in keymap)
+        priority = ", ".join(
+            sorted({plan[k]["priority"] for k in item.get("links", [])}, reverse=False)[:1]
+        )
+        block = status_block(
+            item["milestone"],
+            task_counts(root, int(number)),
+            item["note"],
+            compress([r["task"] for r in rows]),
+            links,
+            item.get("priority", priority),
+        )
         body = apply_status_block(view["body"], block)
+        have = {label["name"] for label in view["labels"]}
+        add, drop = label_changes(have, item.get("status", "status:actionable"))
         print(
             "issue",
             number,
             item["milestone"],
-            "reopen" if number in map(str, spec["reopen"]) else "",
+            "reopen" if int(number) in spec["reopen"] else "",
+            add,
+            drop,
         )
         if not apply:
             continue
@@ -245,6 +308,10 @@ def cmd_existing(root: Path, apply: bool) -> None:
         ]
         if item.get("title"):
             args += ["--title", item["title"]]
+        for label in add:
+            args += ["--add-label", label]
+        for label in drop:
+            args += ["--remove-label", label]
         gh(*args, stdin=body)
         if int(number) in spec["reopen"] and view["state"] == "CLOSED":
             gh("issue", "reopen", number, "--repo", REPO)
