@@ -1,0 +1,37 @@
+{
+ "command": "python -m mutmut run \"research.pilot_runner.*\" in a scratch copy (research/, src, tools, contracts, config, verification) with a narrowed pyproject (only_mutate = research/pilot_runner.py; tests = research/tests/test_pilot_runner.py and test_small_source_profile.py), default APFS volume (case-insensitive), generated mutants rebuilt from scratch",
+ "date": "2026-12-11",
+ "environment": {
+  "mutmut": "3.8.0 (etl-mutation-venv)",
+  "platform": "macOS arm64 (case-insensitive default volume)",
+  "python": "3.13"
+ },
+ "kind": "local focused re-measurement of pilot_runner.py after the resource integration (bounded scratch, admission guard, host-sized workers); does not replace or relabel earlier records; not the controller campaign, not attested",
+ "modules": {
+  "research/pilot_runner.py": {
+   "eligible": 641,
+   "killed": 631,
+   "level": "L3",
+   "raw_score": 98.44,
+   "source_sha256": "8d7b08a661c5c73db450fa78eb613e2b96ed7c2283a58cb91c0f8736a50297a8",
+   "status": "PASS_RAW",
+   "survived": 10,
+   "threshold": 95
+  }
+ },
+ "note": "A first run gave 598 killed and 43 survived (93.3 percent, below L3); tests were added for the settings pass-through, the exact refusal message, the registered protocol order, nested output creation, the memory admission check, the command line, the logged configuration, a short stderr, the help text and the environment and CPU count wiring, and the run was repeated. The ten remaining survivors were not marked equivalent or reviewed: two are the case of result.json and utilization_ledger.json, which a case-insensitive volume cannot tell apart; four wrap a help string in XX, which the help test accepts because it checks for the phrase as a substring; two are in pool.shutdown(wait); two are the --limit default, whose effect the tests do not reach. The measurement was run on a case-insensitive volume, unlike the earlier case-sensitive records.",
+ "survivors": {
+  "research/pilot_runner.py": [
+   "x_main__mutmut_109",
+   "x_main__mutmut_65",
+   "x_main__mutmut_70",
+   "x_main__mutmut_74",
+   "x_main__mutmut_79",
+   "x_main__mutmut_91",
+   "x_main__mutmut_99",
+   "x_run_one__mutmut_6",
+   "x_run_rows__mutmut_14",
+   "x_run_rows__mutmut_15"
+  ]
+ }
+}

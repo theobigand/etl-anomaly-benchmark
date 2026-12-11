@@ -563,3 +563,156 @@ def test_main_refuses_to_start_when_no_worker_fits(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="not enough available memory"):
         pr.main([*argv, "--output", str(tmp_path / "o")])
     assert not (tmp_path / "o").exists()
+
+
+# ---- pinned behaviour of the resource wiring (survivors of the focused mutation run) ---------
+
+
+def test_default_limits_carry_the_layered_settings_and_the_environment(monkeypatch, tmp_path):
+    import types
+
+    seen = {}
+
+    def fake_load(root, env):
+        seen["args"] = (root, env)
+        return types.SimpleNamespace(
+            resources="budget",
+            scratch_dir=str(tmp_path / "s"),
+            keep_scratch_on_success=True,
+            keep_scratch_on_failure=False,
+        )
+
+    monkeypatch.setattr(pr, "load", fake_load)
+    limits = pr.default_limits(tmp_path, "ci")
+    assert seen["args"] == (tmp_path, "ci")
+    assert limits == pr.Limits("budget", tmp_path / "s", True, False)
+    assert isinstance(limits.scratch_base, Path)
+    monkeypatch.setattr(
+        pr,
+        "load",
+        lambda root, env: types.SimpleNamespace(
+            resources="b",
+            scratch_dir="",
+            keep_scratch_on_success=False,
+            keep_scratch_on_failure=True,
+        ),
+    )
+    assert pr.default_limits(tmp_path).scratch_base is None
+
+
+def test_worker_count_refusal_message_is_exact():
+    from contracts.resources import ResourceBudget
+
+    with pytest.raises(RuntimeError) as error:
+        pr.worker_count("auto", ResourceBudget(), 1 * pr.GIB, 8)
+    assert str(error.value) == "not enough available memory to start a worker; nothing was run"
+
+
+def test_an_unregistered_protocol_is_refused_by_the_registered_order():
+    ledger = {"a": {"categories": ["C1"], "protocols": ["P-XXX"]}}
+    with pytest.raises((ValueError, KeyError)) as error:
+        pr.schedule(["a"], ledger)
+    assert isinstance(error.value, ValueError)
+
+
+def test_run_one_creates_a_nested_output_directory(tmp_path, monkeypatch):
+    _fake_executor(tmp_path, monkeypatch, "exit 0\n")
+    out = pr.run_one(
+        _config(),
+        tmp_path / "x" / "y",
+        tmp_path,
+        tmp_path,
+        tmp_path / "l",
+        limits=_limits(tmp_path),
+    )
+    assert out["status"] == "completed" and (tmp_path / "x" / "y").is_dir()
+
+
+def test_a_host_below_the_memory_budget_defers_the_run(tmp_path, monkeypatch):
+    from contracts.resources import ResourceBudget
+
+    _fake_executor(tmp_path, monkeypatch, "exit 0\n")
+    monkeypatch.setattr(pr.resource_guard, "available_ram", lambda: 1)
+    budget = ResourceBudget(min_free_disk_gb=0.001, min_available_ram_gb=1.0)
+    out = pr.run_one(
+        _config(), tmp_path / "o", tmp_path, tmp_path, tmp_path / "l",
+        limits=_limits(tmp_path, budget=budget),
+    )  # fmt: skip
+    assert out["status"] == "deferred" and "available memory" in out["reasons"][0]
+
+
+def test_optional_flags_extend_the_command_instead_of_replacing_it(tmp_path, monkeypatch):
+    calls = []
+
+    def fake(command, area, budget_bytes, keep_ok, keep_failed, **kw):
+        calls.append(command)
+        return pr.scratch.Outcome(0, area, 0, False, False)
+
+    monkeypatch.setattr(pr.scratch, "run_bounded", fake)
+    base = _config()
+    for config in (
+        ex.ExecutionConfig(**{**base.__dict__, "operator": "shift", "severity": 2.0}),
+        dataclasses.replace(base, profile="small_source"),
+    ):
+        pr.run_one(config, tmp_path, tmp_path, tmp_path, tmp_path / "l", limits=_limits(tmp_path))
+    for command in calls:
+        assert command[0] == pr.sys.executable and command[2:4] == ["--mode", "real"]
+        assert "--protocol" in command and "--authorization" in command
+
+
+def test_the_logged_entry_carries_the_exact_configuration(tmp_path, monkeypatch):
+    _fake_executor(tmp_path, monkeypatch, "exit 0\n")
+    config = _config()
+    log = tmp_path / "l.jsonl"
+    pr.run_one(config, tmp_path / "o", tmp_path, tmp_path, log, limits=_limits(tmp_path))
+    entry = json.loads(log.read_text())
+    assert entry["config"] == json.loads(json.dumps(config.__dict__))
+    assert entry["digest"] == config.digest()
+
+
+def test_a_short_stderr_is_kept_whole(tmp_path, monkeypatch):
+    _fake_executor(tmp_path, monkeypatch, "echo abc >&2\nexit 1\n")
+    out = pr.run_one(
+        _config(), tmp_path / "o", tmp_path, tmp_path, tmp_path / "l", limits=_limits(tmp_path)
+    )
+    assert out["status"] == "failed" and out["stderr"] == "abc"
+
+
+def test_help_documents_each_option(capsys):
+    with pytest.raises(SystemExit):
+        pr.main(["--help"])
+    text = " ".join(capsys.readouterr().out.split())
+    for phrase in (
+        "JSON list of [group, protocol] pairs",
+        "stop after N runs (0 = all)",
+        "parallel runs: a number or 'auto'",
+        "settings environment (config/environments)",
+    ):
+        assert phrase in text
+
+
+def test_main_passes_the_environment_and_the_host_cpu_count(tmp_path, monkeypatch):
+    panel, evidence = _panel_and_evidence(tmp_path)
+    seen = {}
+    real = pr.default_limits
+
+    def fake_limits(env=None):
+        seen.setdefault("env", env)
+        return real()
+
+    monkeypatch.setattr(pr, "default_limits", fake_limits)
+    monkeypatch.setattr(pr, "run_one", lambda *a, **k: {"status": "completed"})
+    monkeypatch.setattr(pr, "_head", lambda: "cafe")
+    cpus = []
+
+    def fake_workers(spec, budget, ram, cpu):
+        cpus.append(cpu)
+        return 1
+
+    monkeypatch.setattr(pr, "worker_count", fake_workers)
+    argv = ["--panel", str(panel), "--evidence", str(evidence), "--views", "v", "--limit", "1"]
+    monkeypatch.setattr(pr.os, "cpu_count", lambda: 8)
+    assert pr.main([*argv, "--output", str(tmp_path / "o"), "--env", "ci"]) == 0
+    monkeypatch.setattr(pr.os, "cpu_count", lambda: None)
+    assert pr.main([*argv, "--output", str(tmp_path / "o2")]) == 0
+    assert seen["env"] == "ci" and cpus == [8, 1]
