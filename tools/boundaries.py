@@ -17,7 +17,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-SCAN = ("src", "research", "verification", "experiments")
+SCAN = ("src", "contracts", "research", "verification", "experiments")
 SKIP_PARTS = {"__pycache__", "tests", "node_modules"}
 
 

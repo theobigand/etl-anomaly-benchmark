@@ -10,10 +10,11 @@ instrument share the namespace although they are separate systems by design. Mov
 
 ## Decision
 
-1. One repository, twelve domains, assigned by exclusive path patterns (a module matching two domains is an error):
+1. One repository, thirteen domains, assigned by exclusive path patterns (a module matching two domains is an error):
 
 | Domain | Modules | Role |
 |---|---:|---|
+| contracts | 1 | versioned typed contracts (`contracts/`), no project imports; every domain may import them |
 | kernel | 23 | `src/etl_benchmark`: pipeline, detectors, splits, metrics; no project imports |
 | fingerprint | 7 | `experiments/*.py` bound by the scientific fingerprint (recipe 2) |
 | datasets | 33 | acquisition, catalog, registry, readiness, ledgers, pools |
@@ -27,7 +28,7 @@ instrument share the namespace although they are separate systems by design. Mov
 | aiops | 13 | operational corpus, models, incidents, fusion |
 | publication | 13 | paper tables, facts, Explorer export, dashboard |
 
-2. Allowed direction (lower to higher): kernel < fingerprint < datasets, detectors < faults < engine < statistics < verification;
+2. Allowed direction (lower to higher): contracts, kernel < fingerprint < datasets, detectors < faults < engine < statistics < verification;
    observability < industrial, aiops; publication may read everything and nothing may read publication.
    The scientific domains and the platform domains do not import each other (shared run identifiers are the only coupling).
 3. Ratchet: existing violations are listed in `baseline` (55 edges on 2026-12-11, mostly datasets/detectors/faults/engine mutual use).
