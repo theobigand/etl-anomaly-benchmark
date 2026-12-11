@@ -26,8 +26,8 @@ objective, milestone (M01 to M18), tracking issue, authorization status and depe
 
 | Status | Tasks | Meaning |
 |---|---:|---|
-| COMPLETED | 92 | Ticked and every evidence path cited for it in its section exists |
-| IMPLEMENTED_UNVERIFIED | 178 | Ticked, but no evidence pointer (144) or at least one cited path is missing (34) |
+| COMPLETED | 103 | Ticked and every evidence path cited for it in its section exists |
+| IMPLEMENTED_UNVERIFIED | 167 | Ticked, but no evidence pointer (133) or at least one cited path is missing (34) |
 | INCOMPLETE | 114 | Unticked; revised objective assigned (94 former LIM, 13 OPT and 7 NA tasks) |
 | OWNER_DEPENDENT | 45 | Needs an owner action, approval or declaration, including the four tasks with no recorded disposition |
 | BLOCKED | 4 | Held by the confirmatory lock or by missing authorization |
@@ -39,7 +39,7 @@ Rules that matter:
 
 - An earlier LIM, OPT, NA or LOCK disposition is history, not an exemption. Each such task now has a revised objective and a milestone.
 - COMPLETED means the cited evidence files exist. It is not a re-verification of their content. Task `R-02` in the issue plan verifies the
-  178 unverified tasks, starting with a stratified sample, and repairs the 34 broken evidence pointers (most cite files removed by the
+  167 unverified tasks, starting with a stratified sample, and repairs the 34 broken evidence pointers (most cite files removed by the
   December manuscript reconstruction, for example `paper/make_figures.py`).
 - No box was ticked, unticked or edited in the historical volumes.
 

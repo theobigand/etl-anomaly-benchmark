@@ -135,3 +135,13 @@ def test_the_csv_uses_unix_line_endings(repo, tmp_path):
     out = tmp_path / "m.csv"
     tm.write_csv(tm.build(repo), out)
     assert b"\r" not in out.read_bytes()
+
+
+def test_a_dated_evidence_paragraph_without_task_names_covers_the_section(tmp_path):
+    vol = tmp_path / "docs/thesis-remediation"
+    vol.mkdir(parents=True)
+    (vol / "01-x.md").write_text(
+        "## 01. S\n\n- [x] T010 a.\n\nEvidence (2026-11-19): see [note](N.md).\n"
+    )
+    (vol / "N.md").write_text("n")
+    assert tm.build(tmp_path)[0].status == "COMPLETED"
