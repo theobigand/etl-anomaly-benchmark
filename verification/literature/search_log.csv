@@ -32,3 +32,47 @@ date,index,axis,query,total_matches,returned
 2026-12-11,OpenAlex,A11,LLM agents incident remediation operations,2687,25
 2026-12-11,OpenAlex,A11,agentic AI safe tool use evaluation,145225,25
 2026-12-11,OpenAlex,A11,LLM agents for data engineering pipelines,48723,25
+2026-12-11,arXiv,A1,data pipeline anomaly detection,,14
+2026-12-11,DBLP,A1,data pipeline anomaly detection,,failed: JSONDecodeError
+2026-12-11,arXiv,A1,ETL data quality monitoring,,12
+2026-12-11,DBLP,A1,ETL data quality monitoring,,failed: JSONDecodeError
+2026-12-11,arXiv,A2,data validation machine learning pipelines,,15
+2026-12-11,DBLP,A2,data validation machine learning pipelines,,failed: JSONDecodeError
+2026-12-11,arXiv,A2,data unit tests,,13
+2026-12-11,DBLP,A2,data unit tests,,failed: JSONDecodeError
+2026-12-11,arXiv,A3,tabular anomaly detection benchmark,,15
+2026-12-11,DBLP,A3,tabular anomaly detection benchmark,,failed: JSONDecodeError
+2026-12-11,arXiv,A3,unsupervised outlier detection evaluation,,14
+2026-12-11,DBLP,A3,unsupervised outlier detection evaluation,,failed: JSONDecodeError
+2026-12-11,arXiv,A4,data error injection benchmark,,13
+2026-12-11,DBLP,A4,data error injection benchmark,,failed: JSONDecodeError
+2026-12-11,arXiv,A4,synthetic anomaly generation benchmark,,15
+2026-12-11,DBLP,A4,synthetic anomaly generation benchmark,,failed: JSONDecodeError
+2026-12-11,arXiv,A5,data error taxonomy,,13
+2026-12-11,DBLP,A5,data error taxonomy,,failed: JSONDecodeError
+2026-12-11,arXiv,A5,data pipeline quality issues,,13
+2026-12-11,DBLP,A5,data pipeline quality issues,,failed: JSONDecodeError
+2026-12-11,arXiv,A6,Bayesian comparison of classifiers,,9
+2026-12-11,DBLP,A6,Bayesian comparison of classifiers,,failed: JSONDecodeError
+2026-12-11,arXiv,A6,statistical comparison multiple datasets,,9
+2026-12-11,DBLP,A6,statistical comparison multiple datasets,,failed: JSONDecodeError
+2026-12-11,arXiv,A7,outlier detection model selection,,13
+2026-12-11,DBLP,A7,outlier detection model selection,,failed: JSONDecodeError
+2026-12-11,arXiv,A7,algorithm selection anomaly detection,,14
+2026-12-11,DBLP,A7,algorithm selection anomaly detection,,failed: JSONDecodeError
+2026-12-11,arXiv,A8,concept drift detection benchmark,,15
+2026-12-11,DBLP,A8,concept drift detection benchmark,,failed: JSONDecodeError
+2026-12-11,arXiv,A8,data stream anomaly detection evaluation,,14
+2026-12-11,DBLP,A8,data stream anomaly detection evaluation,,failed: JSONDecodeError
+2026-12-11,arXiv,A9,data observability,,12
+2026-12-11,DBLP,A9,data observability,,failed: JSONDecodeError
+2026-12-11,arXiv,A9,machine learning monitoring production,,15
+2026-12-11,DBLP,A9,machine learning monitoring production,,failed: JSONDecodeError
+2026-12-11,arXiv,A10,AIOps incident management,,15
+2026-12-11,DBLP,A10,AIOps incident management,,failed: JSONDecodeError
+2026-12-11,arXiv,A10,root cause analysis microservices benchmark,,15
+2026-12-11,DBLP,A10,root cause analysis microservices benchmark,,failed: JSONDecodeError
+2026-12-11,arXiv,A11,LLM agents incident remediation,,15
+2026-12-11,DBLP,A11,LLM agents incident remediation,,failed: JSONDecodeError
+2026-12-11,arXiv,A11,LLM agents data engineering,,14
+2026-12-11,DBLP,A11,LLM agents data engineering,,failed: JSONDecodeError
