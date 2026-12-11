@@ -31,7 +31,7 @@ instrument share the namespace although they are separate systems by design. Mov
 2. Allowed direction (lower to higher): contracts, kernel < fingerprint < datasets, detectors < faults < engine < statistics < verification;
    observability < industrial, aiops; publication may read everything and nothing may read publication.
    Scientific and platform domains are separate except for the engine, which may use observability (run events and traces); a few historical crossings in both directions sit in the baseline.
-3. Ratchet: existing violations are listed in `baseline` (55 edges on 2026-12-11, mostly datasets/detectors/faults/engine mutual use).
+3. Ratchet: existing violations are listed in `baseline` (56 edges on 2026-12-11, mostly datasets/detectors/faults/engine mutual use).
    A new violation, an unassigned module, a double assignment, a baseline entry that no longer occurs or an entry without a reason and a ticket fails `make lint`.
    The baseline is meant to shrink and every entry names its ticket. Each entry is a candidate for a facade or a move (DR-0002).
 4. `tools/` holds repository tooling outside the governed mutation roots (the roots test pins the four governed roots).
