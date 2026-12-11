@@ -50,6 +50,13 @@ adopted (SO18 to SO23 of the retrospective), and the S-series of the strategic r
 non-goals, origin, dependencies, priority, acceptance criteria, required evidence and authorization status, and becomes one GitHub issue.
 `issue_plan_existing.json` maps every existing open issue, and the closed issues to reopen, to the new milestones.
 
+## Issue inventory
+
+`ISSUE_INVENTORY_2026-12-11.csv` has one row per issue of the pre-change snapshot (166): state, old and new milestone, ticked and unticked criteria boxes, and a class
+(`python -m tools.issue_inventory <snapshot> --csv ...`). Classes: 76 closed with all boxes ticked, 11 closed without boxes, 46 closed with only unticked boxes (#2 to #54, reconciled
+against their closing evidence on 2026-12-06), 1 closed partly ticked (#200), 31 open and moved, 1 reopened (#259). The inventory counts boxes; the criteria of the closed
+issues, including #133 to #190, were not re-checked against the implementation here. That belongs to R-02 and to each milestone gate.
+
 ## Archive
 
 See `docs/maintenance/ARCHIVE_PROTECTION_2026-12-11.md`.

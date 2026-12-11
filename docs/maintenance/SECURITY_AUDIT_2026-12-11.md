@@ -32,10 +32,11 @@ The 30 advisories on one tooling package carry an unusual run of identifiers; th
 text, decide whether the package is reachable in a scientific run (the lock is tooling), and plan a pin change as its own change. The scientific lock is clean at this date.
 The macOS conda lock (`conda-darwin-arm64.explicit.txt`) was not audited (pip-audit reads Python requirement files).
 
-## Service isolation (read of `platform/compose.yaml`)
+## Service isolation (parsed `platform/compose.yaml`, anchors resolved)
 
-All 21 service entries use `security_opt: no-new-privileges`; every published port is bound to `127.0.0.1`; memory limits are set (13 limit lines); no `privileged`,
-`network_mode: host`, added capabilities or Docker socket mounts were found by search. Container-internal binds to `0.0.0.0` (MLflow, Alloy, Streamlit) are reachable only through the loopback publication.
+13 services. All 13 set `no-new-privileges:true` (through a shared anchor) and a memory limit; every published port is bound to `127.0.0.1`; none is
+`privileged`, uses `network_mode: host`, adds capabilities or mounts the Docker socket. Container-internal binds to `0.0.0.0` (MLflow, Alloy, Streamlit) are reachable only through the loopback publication.
+Correction of the first version of this record: it reported 21 service entries from a text search; the parsed file has 13.
 
 ## Not checked
 

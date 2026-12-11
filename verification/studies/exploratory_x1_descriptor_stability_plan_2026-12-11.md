@@ -50,3 +50,8 @@ New executable code lives in a governed `research/` module with a risk-tier entr
 ## Stop conditions
 
 Stop and record the reason if: any reserved cluster appears in an input; fewer than 30 clusters remain in an arm (that arm is described, not modelled); an input fingerprint differs from its registered value (a replay, not a restamp, is needed).
+
+## Erratum, 2026-12-11 (before any analysis)
+
+The exclusion paragraph counts the confirmatory reserve as "23 unexposed, 9 outcome-exposed" clusters. In `group_coverage_matrix_2026-12-06.json` the reserve is 23 groups
+(`reserved_holdout`) in 22 clusters plus 9 outcome-exposed groups in 9 clusters. The exclusion rule is unchanged: every cluster that holds a reserved group is excluded. Only the count was wrong.
