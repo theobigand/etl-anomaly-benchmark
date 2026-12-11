@@ -2,13 +2,14 @@ CONDA_ENV := etl-benchmark
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help env update test lint verify-platform verify-fast verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: help env update test lint resource-guard verify-platform verify-fast verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
 	@echo "  make env        Create conda env from environment.yml"
 	@echo "  make update     Update conda env"
 	@echo "  make test       Run pytest"
+	@echo "  make resource-guard  Refuse an expensive run below the disk and memory budget"
 	@echo "  make lint       Run ruff check + format"
 	@echo "  make verify-fast  Lint, test, measure exact line/branch coverage, write evidence"
 	@echo "  make verify-preprocessing  Test frozen pool preparation, separate 100% coverage and three isolation defects"
@@ -55,6 +56,9 @@ lint:
 	ruff check .
 	ruff format --check .
 	python -m tools.boundaries
+
+resource-guard:
+	python -m tools.resource_guard --min-free-gb 20
 
 EVIDENCE := experiments/results/evidence
 
