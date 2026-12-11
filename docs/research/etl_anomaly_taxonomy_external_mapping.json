@@ -1,0 +1,377 @@
+{
+ "source": "Bhadauria, Harmouch, Naumann, Srivastava, Ehrlinger: A Catalog of Data Errors (arXiv 2604.09277, 2026), Table 1",
+ "taxonomy_version": "0.2",
+ "relations": [
+  "exact",
+  "partial",
+  "related",
+  "broader",
+  "gap",
+  "out_of_scope"
+ ],
+ "entries": [
+  {
+   "id": "M1",
+   "category": "missing",
+   "name": "Missing value",
+   "relation": "partial",
+   "project_leaves": [
+    "D4"
+   ],
+   "note": "D4 injects an abnormal null rate in a batch; a single missing value is the unit the catalogue defines."
+  },
+  {
+   "id": "M2",
+   "category": "missing",
+   "name": "Disguised missing value",
+   "relation": "gap",
+   "project_leaves": [
+    "D7"
+   ],
+   "note": "No project operator; proposed leaf D7 (sentinel values pass a null test)."
+  },
+  {
+   "id": "M3",
+   "category": "missing",
+   "name": "Partial-empty tuple or attribute",
+   "relation": "partial",
+   "project_leaves": [
+    "D4"
+   ],
+   "note": "Same mechanism as D4 at a different granularity."
+  },
+  {
+   "id": "M4",
+   "category": "missing",
+   "name": "Missing tuple",
+   "relation": "partial",
+   "project_leaves": [
+    "B1",
+    "S2"
+   ],
+   "note": "Absent rows of a load (B1) and an absent event of a trace (S2) are two granularities of an absent record."
+  },
+  {
+   "id": "M5",
+   "category": "missing",
+   "name": "Empty attribute",
+   "relation": "related",
+   "project_leaves": [
+    "S5"
+   ],
+   "note": "A column that is entirely null is not the same as a dropped column; S5 changes the schema, the catalogue's type changes the content."
+  },
+  {
+   "id": "M6",
+   "category": "missing",
+   "name": "Biased data",
+   "relation": "out_of_scope",
+   "project_leaves": [],
+   "note": "A property of how a population was sampled, an error indicator for downstream ML, not a fault injected into a pipeline run."
+  },
+  {
+   "id": "I1",
+   "category": "incorrect",
+   "name": "Invalid value or tuple",
+   "relation": "partial",
+   "project_leaves": [
+    "D6",
+    "M2"
+   ],
+   "note": "Violation of type, domain or format; D6 and M2 are candidates without operators."
+  },
+  {
+   "id": "I2",
+   "category": "incorrect",
+   "name": "Out-of-vocabulary word",
+   "relation": "gap",
+   "project_leaves": [
+    "D8"
+   ],
+   "note": "Text level; proposed leaf D8."
+  },
+  {
+   "id": "I3",
+   "category": "incorrect",
+   "name": "Misspelling",
+   "relation": "gap",
+   "project_leaves": [
+    "D8"
+   ],
+   "note": "Text level; proposed leaf D8."
+  },
+  {
+   "id": "I4",
+   "category": "incorrect",
+   "name": "Typo",
+   "relation": "gap",
+   "project_leaves": [
+    "D8"
+   ],
+   "note": "Text level; proposed leaf D8."
+  },
+  {
+   "id": "I5",
+   "category": "incorrect",
+   "name": "Misscan",
+   "relation": "gap",
+   "project_leaves": [
+    "D8"
+   ],
+   "note": "Optical-recognition errors; same family as D8."
+  },
+  {
+   "id": "I6",
+   "category": "incorrect",
+   "name": "Incorrect encoding",
+   "relation": "gap",
+   "project_leaves": [
+    "D8"
+   ],
+   "note": "Mojibake is a frequent extraction fault; proposed leaf D8."
+  },
+  {
+   "id": "I7",
+   "category": "incorrect",
+   "name": "Synonym",
+   "relation": "gap",
+   "project_leaves": [
+    "D9"
+   ],
+   "note": "Several representations of one value; proposed leaf D9."
+  },
+  {
+   "id": "I8",
+   "category": "incorrect",
+   "name": "Word transposition",
+   "relation": "gap",
+   "project_leaves": [
+    "D8"
+   ],
+   "note": "Text level; proposed leaf D8."
+  },
+  {
+   "id": "I9",
+   "category": "incorrect",
+   "name": "Misfielded value",
+   "relation": "gap",
+   "project_leaves": [
+    "D10"
+   ],
+   "note": "A valid value in the wrong column, typical of delimiter or mapping errors; proposed leaf D10."
+  },
+  {
+   "id": "I10",
+   "category": "incorrect",
+   "name": "Noise",
+   "relation": "partial",
+   "project_leaves": [
+    "D5"
+   ],
+   "note": "Random perturbation without a type or schema change is close to silent value corruption (D5)."
+  },
+  {
+   "id": "I11",
+   "category": "incorrect",
+   "name": "Semantically ambiguous data",
+   "relation": "out_of_scope",
+   "project_leaves": [],
+   "note": "Needs domain semantics that a label-free detector cannot use."
+  },
+  {
+   "id": "I12",
+   "category": "incorrect",
+   "name": "Outlier",
+   "relation": "partial",
+   "project_leaves": [
+    "D1",
+    "D2",
+    "T2"
+   ],
+   "note": "The catalogue treats outliers as an error indicator, not an error. The project injects outliers through D1, D2 and T2 as the mechanism and uses detection of them as the task."
+  },
+  {
+   "id": "I13",
+   "category": "incorrect",
+   "name": "Syntax violation",
+   "relation": "partial",
+   "project_leaves": [
+    "D6"
+   ],
+   "note": "Candidate D6 (format and type corruption)."
+  },
+  {
+   "id": "I14",
+   "category": "incorrect",
+   "name": "Heterogeneous formatting",
+   "relation": "gap",
+   "project_leaves": [
+    "D9"
+   ],
+   "note": "Proposed leaf D9."
+  },
+  {
+   "id": "I15",
+   "category": "incorrect",
+   "name": "Incorrect unit",
+   "relation": "exact",
+   "project_leaves": [
+    "D1",
+    "B3"
+   ],
+   "note": "A unit error is a scale error of a column (D1) or of a whole batch (B3)."
+  },
+  {
+   "id": "I16",
+   "category": "incorrect",
+   "name": "Incorrect reference",
+   "relation": "exact",
+   "project_leaves": [
+    "S1"
+   ],
+   "note": "A foreign key pointing to no parent is S1 (orphan keys)."
+  },
+  {
+   "id": "I17",
+   "category": "incorrect",
+   "name": "Constraint violation",
+   "relation": "broader",
+   "project_leaves": [
+    "M1",
+    "M2"
+   ],
+   "note": "Parent category of I18 to I23; no single leaf."
+  },
+  {
+   "id": "I18",
+   "category": "incorrect",
+   "name": "Domain constraint violation",
+   "relation": "exact",
+   "project_leaves": [
+    "M2"
+   ],
+   "note": "Candidate M2 (domain-rule violation); no operator yet."
+  },
+  {
+   "id": "I19",
+   "category": "incorrect",
+   "name": "Uniqueness violation",
+   "relation": "partial",
+   "project_leaves": [
+    "D3",
+    "X1"
+   ],
+   "note": "Duplicate keys; D3 injects duplicated records and X1 triggers a uniqueness test through a pipeline stage."
+  },
+  {
+   "id": "I20",
+   "category": "incorrect",
+   "name": "Attribute dependency violation",
+   "relation": "partial",
+   "project_leaves": [
+    "M1",
+    "M3"
+   ],
+   "note": "Cross-field invariants (M1) and dependencies (M3)."
+  },
+  {
+   "id": "I21",
+   "category": "incorrect",
+   "name": "Functional dependency violation",
+   "relation": "exact",
+   "project_leaves": [
+    "M3"
+   ],
+   "note": "Proposed leaf M3."
+  },
+  {
+   "id": "I22",
+   "category": "incorrect",
+   "name": "Conditional functional dependency violation",
+   "relation": "partial",
+   "project_leaves": [
+    "M3"
+   ],
+   "note": "Proposed leaf M3, conditional form."
+  },
+  {
+   "id": "I23",
+   "category": "incorrect",
+   "name": "Cyclic dependency violation",
+   "relation": "partial",
+   "project_leaves": [
+    "S1"
+   ],
+   "note": "A self-referencing relation with a cycle is a reference fault with a different invariant."
+  },
+  {
+   "id": "I24",
+   "category": "incorrect",
+   "name": "Business rule violation",
+   "relation": "exact",
+   "project_leaves": [
+    "M2"
+   ],
+   "note": "Candidate M2; rule baselines of the project are built on this class."
+  },
+  {
+   "id": "I25",
+   "category": "incorrect",
+   "name": "Database administrator rule violation",
+   "relation": "partial",
+   "project_leaves": [
+    "M2"
+   ],
+   "note": "A rule set by the operator, same detection mechanism as M2."
+  },
+  {
+   "id": "I26",
+   "category": "incorrect",
+   "name": "Legal rule violation",
+   "relation": "out_of_scope",
+   "project_leaves": [],
+   "note": "Detectable only with legal context; not a data-only anomaly."
+  },
+  {
+   "id": "I27",
+   "category": "incorrect",
+   "name": "Outdated data",
+   "relation": "partial",
+   "project_leaves": [
+    "T3"
+   ],
+   "note": "T3 (stale data) covers a source that stops updating; the catalogue also counts values that were correct and became obsolete without any timestamp."
+  },
+  {
+   "id": "R1",
+   "category": "redundant",
+   "name": "Duplicate tuples",
+   "relation": "exact",
+   "project_leaves": [
+    "D3"
+   ],
+   "note": "B:duplicate_load."
+  },
+  {
+   "id": "R2",
+   "category": "redundant",
+   "name": "Irrelevant data",
+   "relation": "out_of_scope",
+   "project_leaves": [],
+   "note": "Defined relative to a task; not a fault of a pipeline run."
+  }
+ ],
+ "project_only": {
+  "T1": "series structure; the catalogue is relational and has no temporal change-point type",
+  "T4": "absent observations over an interval; related to missing tuple but defined by the time axis",
+  "T5": "periodic structure; not in a relational error catalogue",
+  "S3": "event sequences are outside the catalogue",
+  "S4": "nested records are outside the catalogue (the property-graph taxonomy covers graphs, not nested documents)",
+  "B2": "distribution shift of a batch; the catalogue has no batch-level type except biased data",
+  "X2": "pipeline stage output; outside the catalogue",
+  "X3": "orchestration faults; outside the catalogue",
+  "O1": "metrics; outside the catalogue",
+  "O2": "logs; outside the catalogue",
+  "W1": "event-time streams; outside the catalogue"
+ }
+}
