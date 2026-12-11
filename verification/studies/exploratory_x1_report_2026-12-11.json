@@ -1,0 +1,307 @@
+{
+  "arms": {
+    "E1+E3|P-TAB|registered|0.0|pooled": {
+      "descriptor_coverage": 19,
+      "diversity": {
+        "effective_curators": 3.700906344410876
+      },
+      "influence": {
+        "largest_curator_share": 0.4857142857142857,
+        "leave_one_cluster_out_range": [
+          0.16410822272429704,
+          0.19036872692597773
+        ],
+        "leave_one_curator_out_range": [
+          0.14383736333972733,
+          0.1895866551117282
+        ],
+        "mean": 0.17917451840156204,
+        "sign_survives_every_removal": true
+      },
+      "mean": 0.17917451840156204,
+      "moderators": {
+        "columns": {
+          "status": "not estimated: descriptor known for 14 of 35 clusters"
+        },
+        "has_missing": {
+          "status": "not estimated: descriptor known for 14 of 35 clusters"
+        },
+        "log10_units": {
+          "status": "not estimated: descriptor known for 19 of 35 clusters"
+        }
+      },
+      "n_clusters": 35,
+      "selector": {
+        "log10_units": {
+          "evaluated": false,
+          "reason": "fewer than 30 clusters with the descriptor"
+        }
+      },
+      "status": "modelled"
+    },
+    "E1+E3|P-TAB|scale|3.0|pooled": {
+      "descriptor_coverage": 19,
+      "diversity": {
+        "effective_curators": 3.700906344410876
+      },
+      "influence": {
+        "largest_curator_share": 0.4857142857142857,
+        "leave_one_cluster_out_range": [
+          0.03758712286023152,
+          0.06716695479300462
+        ],
+        "leave_one_curator_out_range": [
+          0.03758712286023152,
+          0.06810335781143168
+        ],
+        "mean": 0.05626830710504123,
+        "sign_survives_every_removal": true
+      },
+      "mean": 0.05626830710504123,
+      "moderators": {
+        "columns": {
+          "status": "not estimated: descriptor known for 14 of 35 clusters"
+        },
+        "has_missing": {
+          "status": "not estimated: descriptor known for 14 of 35 clusters"
+        },
+        "log10_units": {
+          "status": "not estimated: descriptor known for 19 of 35 clusters"
+        }
+      },
+      "n_clusters": 35,
+      "selector": {
+        "log10_units": {
+          "evaluated": false,
+          "reason": "fewer than 30 clusters with the descriptor"
+        }
+      },
+      "status": "modelled"
+    },
+    "E1+E3|P-TAB|scale|30.0|pooled": {
+      "descriptor_coverage": 19,
+      "diversity": {
+        "effective_curators": 3.700906344410876
+      },
+      "influence": {
+        "largest_curator_share": 0.4857142857142857,
+        "leave_one_cluster_out_range": [
+          0.2584823591414181,
+          0.28474286334309884
+        ],
+        "leave_one_curator_out_range": [
+          0.23805358682206756,
+          0.2827050482170484
+        ],
+        "mean": 0.27085225092105103,
+        "sign_survives_every_removal": true
+      },
+      "mean": 0.27085225092105103,
+      "moderators": {
+        "columns": {
+          "status": "not estimated: descriptor known for 14 of 35 clusters"
+        },
+        "has_missing": {
+          "status": "not estimated: descriptor known for 14 of 35 clusters"
+        },
+        "log10_units": {
+          "status": "not estimated: descriptor known for 19 of 35 clusters"
+        }
+      },
+      "n_clusters": 35,
+      "selector": {
+        "log10_units": {
+          "evaluated": false,
+          "reason": "fewer than 30 clusters with the descriptor"
+        }
+      },
+      "status": "modelled"
+    },
+    "E1+E3|P-TAB|shift|2.0|pooled": {
+      "descriptor_coverage": 20,
+      "diversity": {
+        "effective_curators": 3.903614457831325
+      },
+      "influence": {
+        "largest_curator_share": 0.4722222222222222,
+        "leave_one_cluster_out_range": [
+          -0.062004931711057615,
+          -0.04904574803758822
+        ],
+        "leave_one_curator_out_range": [
+          -0.06169781527499039,
+          -0.04991511975149937
+        ],
+        "mean": -0.054727016941306016,
+        "sign_survives_every_removal": true
+      },
+      "mean": -0.054727016941306016,
+      "moderators": {
+        "columns": {
+          "status": "not estimated: descriptor known for 14 of 36 clusters"
+        },
+        "has_missing": {
+          "status": "not estimated: descriptor known for 14 of 36 clusters"
+        },
+        "log10_units": {
+          "status": "not estimated: descriptor known for 20 of 36 clusters"
+        }
+      },
+      "n_clusters": 36,
+      "selector": {
+        "log10_units": {
+          "evaluated": false,
+          "reason": "fewer than 30 clusters with the descriptor"
+        }
+      },
+      "status": "modelled"
+    },
+    "E1+E3|P-TAB|shift|8.0|pooled": {
+      "descriptor_coverage": 20,
+      "diversity": {
+        "effective_curators": 3.903614457831325
+      },
+      "influence": {
+        "largest_curator_share": 0.4722222222222222,
+        "leave_one_cluster_out_range": [
+          0.012528115241644145,
+          0.03703170045951508
+        ],
+        "leave_one_curator_out_range": [
+          -0.02144846636987199,
+          0.03703170045951508
+        ],
+        "mean": 0.025586375446750773,
+        "sign_survives_every_removal": false
+      },
+      "mean": 0.025586375446750773,
+      "moderators": {
+        "columns": {
+          "status": "not estimated: descriptor known for 14 of 36 clusters"
+        },
+        "has_missing": {
+          "status": "not estimated: descriptor known for 14 of 36 clusters"
+        },
+        "log10_units": {
+          "status": "not estimated: descriptor known for 20 of 36 clusters"
+        }
+      },
+      "n_clusters": 36,
+      "selector": {
+        "log10_units": {
+          "evaluated": false,
+          "reason": "fewer than 30 clusters with the descriptor"
+        }
+      },
+      "status": "modelled"
+    },
+    "E1+E3|P-TS|level_shift|12.0|series_scaled": {
+      "diversity": {
+        "effective_curators": 3.755555555555556
+      },
+      "mean": 0.11710329601031685,
+      "n_clusters": 13,
+      "status": "described only: 13 clusters, fewer than 30"
+    },
+    "E1+E3|P-TS|level_shift|2.0|series_scaled": {
+      "diversity": {
+        "effective_curators": 3.755555555555556
+      },
+      "mean": 0.07155937975855137,
+      "n_clusters": 13,
+      "status": "described only: 13 clusters, fewer than 30"
+    },
+    "E1+E3|P-TS|registered|0.0|series_scaled": {
+      "diversity": {
+        "effective_curators": 3.755555555555556
+      },
+      "mean": 0.061103171363635425,
+      "n_clusters": 13,
+      "status": "described only: 13 clusters, fewer than 30"
+    },
+    "E1+E3|P-TS|spike|16.0|series_scaled": {
+      "diversity": {
+        "effective_curators": 3.755555555555556
+      },
+      "mean": 0.11611547726563655,
+      "n_clusters": 13,
+      "status": "described only: 13 clusters, fewer than 30"
+    },
+    "E1+E3|P-TS|spike|4.0|series_scaled": {
+      "diversity": {
+        "effective_curators": 3.755555555555556
+      },
+      "mean": -0.043351332245020385,
+      "n_clusters": 13,
+      "status": "described only: 13 clusters, fewer than 30"
+    },
+    "E2|P-NEST|registered|0.0|path_scoped": {
+      "diversity": {
+        "effective_curators": 2.0
+      },
+      "mean": 0.14285714285714285,
+      "n_clusters": 2,
+      "status": "described only: 2 clusters, fewer than 30"
+    },
+    "E2|P-NEST|registered|0.0|pooled": {
+      "diversity": {
+        "effective_curators": 2.0
+      },
+      "mean": 0.5,
+      "n_clusters": 2,
+      "status": "described only: 2 clusters, fewer than 30"
+    },
+    "E2|P-NEST|type_change|1.0|path_scoped": {
+      "diversity": {
+        "effective_curators": 2.0
+      },
+      "mean": 0.19285714285714284,
+      "n_clusters": 2,
+      "status": "described only: 2 clusters, fewer than 30"
+    },
+    "E2|P-NEST|type_change|1.0|pooled": {
+      "diversity": {
+        "effective_curators": 2.0
+      },
+      "mean": 0.27,
+      "n_clusters": 2,
+      "status": "described only: 2 clusters, fewer than 30"
+    },
+    "E2|P-REL|registered|0.0|pooled": {
+      "diversity": {
+        "effective_curators": 2.7009345794392523
+      },
+      "mean": 0.6303476148215829,
+      "n_clusters": 17,
+      "status": "described only: 17 clusters, fewer than 30"
+    },
+    "E2|P-SEQ|drop_event|1.0|pooled": {
+      "diversity": {
+        "effective_curators": 1.6
+      },
+      "mean": 0.1268390510325994,
+      "n_clusters": 4,
+      "status": "described only: 4 clusters, fewer than 30"
+    },
+    "E2|P-SEQ|drop_event|3.0|pooled": {
+      "diversity": {
+        "effective_curators": 1.6
+      },
+      "mean": 0.1431110257723161,
+      "n_clusters": 4,
+      "status": "described only: 4 clusters, fewer than 30"
+    },
+    "E2|P-SEQ|registered|0.0|pooled": {
+      "diversity": {
+        "effective_curators": 1.0
+      },
+      "mean": 0.22341269841269845,
+      "n_clusters": 2,
+      "status": "described only: 2 clusters, fewer than 30"
+    }
+  },
+  "evidence_class": "exploratory_post_hoc_not_confirmatory",
+  "min_clusters": 30,
+  "plan": "verification/studies/exploratory_x1_descriptor_stability_plan_2026-12-11.md",
+  "seed": 20261211
+}
