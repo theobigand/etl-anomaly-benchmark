@@ -4,7 +4,7 @@ Part of F-02 (#310). Evidence classes are kept apart. Nothing here validates the
 
 ## A. Synthetic operational incident catalogue (`research/incident_catalog.py`)
 
-Seeded synthetic data, written for the platform, not observed in an industrial system. Its six fault kinds are operational events, not data anomalies.
+Seeded synthetic data, written for the platform, not observed in an industrial system. Its seven fault kinds are operational events, not data anomalies.
 
 | Kind | Taxonomy leaf | Remark |
 |---|---|---|
@@ -14,8 +14,9 @@ Seeded synthetic data, written for the platform, not observed in an industrial s
 | delay | O1, T3 stale data (downstream effect) | the data effect is not in the catalogue |
 | unavailability | X3, T4 gap or missing window (downstream effect) | same |
 | resource_pressure | O1 | exact |
+| dependency_failure | X3, S1 broken reference (only if the dependency is a data reference) | the catalogue models a failed upstream run, which X3 covers; S1 would need a data-level cause |
 
-Result: 6 of 6 kinds map, but only to two operational leaves (O1, X3) and none of the data-level leaves. The catalogue therefore says nothing about the 16 data-level and 5 batch-level leaves. It tests the operational branch only, and only by construction of the same author; it cannot show that the taxonomy is complete.
+Result: 7 of 7 kinds map, but only to two operational leaves (O1, X3) and none of the data-level leaves. The catalogue therefore says nothing about the 16 data-level and 5 batch-level leaves. It tests the operational branch only, and only by construction of the same author; it cannot show that the taxonomy is complete.
 
 ## B. Public reports found by a web search (anecdotal, not verified)
 
