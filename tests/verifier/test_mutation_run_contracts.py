@@ -136,7 +136,14 @@ def test_an_attempt_keeps_the_native_log_and_the_execution_record_under_their_na
     assert result["native_log"] == f"mutants/attempts/{attempts[0].name}/native.log"
     assert result["attempt_record"] == f"mutants/attempts/{attempts[0].name}/execution.json"
     record = json.loads((attempts[0] / "execution.json").read_text())
-    assert set(record) == {"native_pid", "admission", "proof", "native_log", "native_log_sha256"}
+    assert set(record) == {
+        "native_pid",
+        "admission",
+        "proof",
+        "native_log",
+        "native_log_sha256",
+        "scratch",
+    }
     assert record["native_log"] == result["native_log"]
 
 
@@ -170,7 +177,7 @@ def test_the_command_line_forwards_its_names_and_prints_the_report_with_sorted_k
     assert capsys.readouterr().out == '{"a": 2, "b": 1, "native_exit_code": 0}\n'
     assert seen == {"root": tmp_path, "max_children": 4, "names": ("x*", "y*")}
     api.main(["--root", str(tmp_path)])
-    assert seen["names"] == () and seen["max_children"] == 2
+    assert seen["names"] == () and seen["max_children"] is None  # None: sized from the host
     monkeypatch.setattr(api, "run", lambda *a, **k: {"native_exit_code": 3})
     assert api.main([]) == 1
 

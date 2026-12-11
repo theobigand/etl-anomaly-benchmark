@@ -18,8 +18,10 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import IO
 
 from contracts.resources import GIB
 from tools import resource_guard
@@ -95,6 +97,8 @@ class Outcome:
     peak_bytes: int
     over_budget: bool
     kept: bool
+    pid: int = 0
+    timed_out: bool = False
 
 
 def run_bounded(
@@ -104,25 +108,46 @@ def run_bounded(
     keep_on_success: bool = False,
     keep_on_failure: bool = True,
     poll_seconds: float = 1.0,
+    *,
+    cwd: Path | None = None,
+    environment: dict[str, str] | None = None,
+    stdout: IO[str] | int | None = None,
+    stderr: IO[str] | int | None = None,
+    timeout_seconds: float | None = None,
+    on_start: Callable[[int], None] | None = None,
 ) -> Outcome:
-    """Run ``command`` with ``TMPDIR`` set to ``scratch``; stop it when the budget is exceeded."""
-    env = {**os.environ, "TMPDIR": str(scratch)}
-    process = subprocess.Popen(command, env=env, start_new_session=True)
-    peak, over = 0, False
+    """Run ``command`` with ``TMPDIR`` set to ``scratch``; stop it past its budget or timeout.
+
+    ``environment`` extends the process environment (``TMPDIR`` always points at the scratch).
+    ``on_start`` receives the process id as soon as the command exists, so a caller can record
+    it before waiting. A timed-out or over-budget command is stopped with its whole process group.
+    """
+    env = {**os.environ, **(environment or {}), "TMPDIR": str(scratch)}
+    process = subprocess.Popen(
+        command, env=env, cwd=cwd, stdout=stdout, stderr=stderr, start_new_session=True
+    )
+    if on_start is not None:
+        on_start(process.pid)
+    started = time.monotonic()
+    peak, over, late = 0, False, False
     while process.poll() is None:
         peak = max(peak, size_of(scratch))
         if peak > budget_bytes:
             over = True
             _stop(process)
             break
+        if timeout_seconds is not None and time.monotonic() - started > timeout_seconds:
+            late = True
+            _stop(process)
+            break
         time.sleep(poll_seconds)
     code = process.wait()
     peak = max(peak, size_of(scratch))
-    failed = over or code != 0
+    failed = over or late or code != 0
     keep = keep_on_failure if failed else keep_on_success
     if not keep:
         remove(scratch)
-    return Outcome(1 if over else code, scratch, peak, over, keep)
+    return Outcome(1 if over or late else code, scratch, peak, over, keep, process.pid, late)
 
 
 def main(argv: list[str] | None = None) -> int:

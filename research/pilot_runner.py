@@ -11,14 +11,30 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import shutil
 import subprocess
 import sys
+import tempfile
+import threading
+from collections import Counter
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import pilot_analysis as pa
-import protocol_engine as pe
-import unit_executor as ex
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:  # tools/ and contracts/ live at the repository root
+    sys.path.insert(0, str(_ROOT))
+
+import pilot_analysis as pa  # noqa: E402
+import protocol_engine as pe  # noqa: E402
+import unit_executor as ex  # noqa: E402
+
+from contracts.resources import GIB, ResourceBudget  # noqa: E402
+from tools import resource_guard, scratch  # noqa: E402
+from tools.settings import load  # noqa: E402
 
 ML_FAMILY = pa.ML_FAMILY
 STUDY = "unit-pilot-2026-12-04"
@@ -31,6 +47,40 @@ PROTOCOL_CATEGORIES = {
     "P-NEST": ("C6",),
 }
 ORDER = ("P-TAB", "P-TS", "P-SEQ", "P-REL", "P-NEST")
+_LOG_LOCK = threading.Lock()
+
+
+@dataclass(frozen=True)
+class Limits:
+    """Resource controls of a run: admission budget, scratch base and scratch retention."""
+
+    budget: ResourceBudget
+    scratch_base: Path | None = None
+    keep_on_success: bool = False
+    keep_on_failure: bool = True
+
+
+def default_limits(root: Path = _ROOT, env: str | None = None) -> Limits:
+    """The layered settings of ``config/`` (defaults, environment file, process environment)."""
+    settings = load(root, env)
+    return Limits(
+        settings.resources,
+        Path(settings.scratch_dir) if settings.scratch_dir else None,
+        settings.keep_scratch_on_success,
+        settings.keep_scratch_on_failure,
+    )
+
+
+def worker_count(spec: str, budget: ResourceBudget, ram: int | None, cpus: int) -> int:
+    """Workers for ``--workers``: a fixed positive number, or ``auto`` from the resource budget."""
+    if spec == "auto":
+        workers = budget.workers_for(ram, cpus)
+        if workers == 0:
+            raise RuntimeError("not enough available memory to start a worker; nothing was run")
+        return workers
+    if not spec.isdigit() or int(spec) < 1:
+        raise ValueError(f"--workers must be 'auto' or a positive number, got {spec!r}")
+    return int(spec)
 
 
 def derive_seed(owner_seed: int, group: str, protocol: str) -> int:
@@ -124,11 +174,29 @@ def run_one(
     log: Path,
     timeout: int = REGISTERED_TIMEOUT,
     auth_dir: Path | None = None,
+    limits: Limits | None = None,
 ) -> dict[str, Any]:
-    """Execute one configuration in a subprocess; always log the attempt."""
+    """Execute one configuration in a bounded subprocess; always log the attempt.
+
+    The subprocess gets its own scratch directory as ``TMPDIR`` and is stopped with its process
+    group past the timeout or the scratch budget. A run the host cannot admit (free disk or
+    memory below the budget) is returned as ``deferred`` and is not an attempt: nothing is logged,
+    so a later call runs it.
+    """
     done = output / config.digest()[:16] / "result.json"
     if done.is_file():
         return {"status": "resumed", "digest": config.digest()}
+    limits = limits or default_limits()
+    budget = limits.budget
+    output.mkdir(parents=True, exist_ok=True)
+    verdict = resource_guard.evaluate(
+        shutil.disk_usage(output).free,
+        resource_guard.available_ram(),
+        budget.min_free_disk_gb,
+        budget.min_available_ram_gb,
+    )
+    if not verdict.ok:
+        return {"status": "deferred", "digest": config.digest(), "reasons": verdict.reasons}
     auth = write_authorization(auth_dir or output / "authorizations", config)
     cmd = [
         sys.executable,
@@ -151,16 +219,56 @@ def run_one(
         "digest": config.digest(),
         "config": json.loads(json.dumps(config.__dict__)),
     }
-    try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)
-        entry["status"] = "completed" if proc.returncode == 0 else "failed"
-        entry["returncode"] = proc.returncode
-        entry["stderr"] = proc.stderr.strip()[-400:]
-    except subprocess.TimeoutExpired:
+    area = scratch.create(limits.scratch_base, config.digest()[:16])
+    with tempfile.TemporaryFile("w+") as errors:
+        outcome = scratch.run_bounded(
+            cmd,
+            area,
+            int(budget.scratch_budget_gb * GIB),
+            limits.keep_on_success,
+            limits.keep_on_failure,
+            stdout=subprocess.DEVNULL,
+            stderr=errors,
+            timeout_seconds=timeout,
+        )
+        errors.seek(0)
+        stderr = errors.read()
+    if outcome.timed_out:
         entry["status"] = "timeout"
-    with log.open("a") as handle:
+    else:
+        entry["status"] = "completed" if outcome.returncode == 0 else "failed"
+        entry["returncode"] = outcome.returncode
+        entry["stderr"] = stderr.strip()[-400:]
+    if outcome.over_budget:
+        entry["resource"] = "scratch_over_budget"
+    entry["peak_scratch_bytes"] = outcome.peak_bytes
+    if outcome.kept:
+        entry["scratch_kept"] = str(outcome.scratch)
+    with _LOG_LOCK, log.open("a") as handle:
         handle.write(json.dumps(entry, sort_keys=True) + "\n")
     return entry
+
+
+def run_rows(
+    rows: list[dict[str, Any]], run: Callable[[dict[str, Any]], dict[str, Any]], workers: int
+) -> Counter[str]:
+    """Run the schedule rows with bounded concurrency; return the count of each status.
+
+    An interrupt stops submitting new runs, lets the running ones finish and re-raises.
+    """
+    counts: Counter[str] = Counter()
+    pool = ThreadPoolExecutor(max_workers=workers)
+    futures = [pool.submit(run, row) for row in rows]
+    try:
+        for future in futures:
+            counts[future.result()["status"]] += 1
+    except KeyboardInterrupt:
+        for future in futures:
+            future.cancel()
+        raise
+    finally:
+        pool.shutdown(wait=True)
+    return counts
 
 
 def write_manifest(output: Path, panel: dict[str, Any], seed: int, commit: str) -> Path:
@@ -193,23 +301,34 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=int, default=REGISTERED_TIMEOUT)
     parser.add_argument("--only", type=Path, help="JSON list of [group, protocol] pairs")
     parser.add_argument("--limit", type=int, default=0, help="stop after N runs (0 = all)")
+    parser.add_argument("--workers", default="1", help="parallel runs: a number or 'auto'")
+    parser.add_argument("--env", help="settings environment (config/environments)")
     args = parser.parse_args(argv)
     panel = json.loads(args.panel.read_text())
     ledger = json.loads((args.evidence / "utilization_ledger.json").read_text())["groups"]
     rows = schedule(panel["groups"], ledger, args.seed)
     if args.only:
         rows = select(rows, json.loads(args.only.read_text()))
+    limits = default_limits(env=args.env)
+    workers = worker_count(
+        args.workers, limits.budget, resource_guard.available_ram(), os.cpu_count() or 1
+    )
     args.output.mkdir(parents=True, exist_ok=True)
     write_manifest(args.output, panel, args.seed, _head())
     log = args.output / "attempts.jsonl"
-    counts: dict[str, int] = {}
-    for n, row in enumerate(rows):
-        if args.limit and n >= args.limit:
-            break
-        outcome = run_one(
-            config_for(row), args.output, args.evidence, args.views, log, args.timeout
-        )
-        counts[outcome["status"]] = counts.get(outcome["status"], 0) + 1
+    counts = run_rows(
+        rows[: args.limit] if args.limit else rows,
+        lambda row: run_one(
+            config_for(row),
+            args.output,
+            args.evidence,
+            args.views,
+            log,
+            args.timeout,
+            limits=limits,
+        ),  # fmt: skip
+        workers,
+    )
     print(json.dumps({"scheduled": len(rows), **counts}, sort_keys=True))
     return 0
 
