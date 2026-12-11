@@ -1162,3 +1162,96 @@ def test_analyse_takes_the_population_of_a_later_study_from_that_study_only(tmp_
     _edit_json(root / x1.INPUTS, change)
     arm = x1.analyse(root, {})["arms"]["E4|" + key]
     assert arm["status"] == "modelled" and arm["missingness"]["absent"] == ["gx1"]
+
+
+def test_check_exports_names_the_study_and_the_arm_of_each_refusal():
+    import copy
+    import json
+
+    inputs = json.loads((ROOT / x1.INPUTS).read_text())
+    arm = "P-TAB|registered|0.0|pooled"
+    bad = copy.deepcopy(inputs)
+    diffs = bad["studies"]["E3"]["arms"][arm]["differences"]
+    diffs[sorted(diffs)[0]] += 0.01
+    with pytest.raises(
+        ValueError, match=f"^E3 contrasts differ from the committed report in {arm}$"
+    ):
+        x1.check_exports(ROOT, bad)
+    bad = copy.deepcopy(inputs)
+    diffs = bad["studies"]["E4"]["arms"][arm]["differences"]
+    del diffs[sorted(diffs)[0]]
+    with pytest.raises(
+        ValueError, match=f"^E4 cluster count differs from the committed report in {arm}$"
+    ):
+        x1.check_exports(ROOT, bad)
+
+
+def test_export_inputs_hashes_results_filters_by_protocol_and_checks_the_export(
+    tmp_path, monkeypatch
+):
+    import hashlib
+
+    root, store = _synthetic_store(tmp_path)
+    e1 = store / x1.STUDY_DIRS["E1"][0]
+    for digest, detector, recall in (
+        ("0000000000000a01", "zscore", 0.7),
+        ("0000000000000a02", "iforest", 0.1),
+    ):
+        _write_run(e1, digest, "ga", detector, recall, protocol="P-REL", operator="registered")
+    seen = []
+    monkeypatch.setattr(x1, "check_exports", lambda r, out: seen.append((r, out)))
+    body = x1.export_inputs(root, store)
+    assert seen == [(root, body)]
+    digest = hashlib.sha256(
+        b"".join(p.read_bytes() for p in sorted(e1.glob("*/result.json")))
+    ).hexdigest()
+    assert body["store"]["result_sha256"]["E1"] == digest
+    assert body["store"]["result_sha256"]["E3"] == hashlib.sha256(b"").hexdigest()
+    arm = "P-TAB|scale|3.0|pooled"
+    assert body["studies"]["E1"]["arms"][arm]["participations"] == {"ca": 1, "cb": 1}
+    assert "P-REL|registered|3.0|pooled" in body["studies"]["E1"]["arms"]
+    assert set(body["groups"]) == {"ga", "gb", "gc"}
+
+
+def test_extract_descriptors_rounds_to_twelve_places_and_goes_on_after_a_missing_unit(
+    tmp_path, monkeypatch
+):
+    import pandas as pd
+    import unit_executor as ue
+
+    root = _descriptor_root(tmp_path)
+    frame = pd.DataFrame({"a": [1.0, 2.0], "b": ["x", "y"], "c": ["u", "u"]})
+
+    def fake(protocol, group, category, evidence, views):
+        return frame, {"fact": "fb" if group == "g0" else "fa", "view": "va", "files": ["a.csv"]}
+
+    monkeypatch.setattr(ue, "load_real", fake)
+    groups = {g: {"category": "C1", "cluster": f"c{g}"} for g in ("g0", "g1")}
+    body = x1.extract_descriptors(root, Path("views"), groups)
+    assert body["groups"]["g0"] == {"failure": "registry units missing"}
+    assert body["groups"]["g1"]["share_numeric"] == round(1 / 3, 12)
+    assert body["groups"]["g1"]["share_numeric"] != round(1 / 3, 13)
+
+
+def test_curators_and_clusters_tolerate_a_mapping_without_a_section(tmp_path):
+    import json
+
+    root = synthetic_root(tmp_path)
+    folder = root / x1.EVIDENCE / "exploratory-e1-2026-12-04"
+    folder.mkdir(parents=True)
+    (folder / "group_cluster_mapping.json").write_text(json.dumps({"clusters": {"g0": "c0"}}))
+    assert x1.curators_of(root) == {}
+    assert x1.cluster_mapping(root)["curators"] == {}
+    assert x1.cluster_mapping(root)["clusters"] == {"g0": "c0"}
+
+
+def test_missingness_is_estimable_with_exactly_five_present_clusters():
+    features = {f"k{i}": {"columns": float(i)} for i in range(15)}
+    res = x1.missingness({f"k{i}" for i in range(5)}, set(features), features)
+    assert set(res["association"]) == {"columns"}
+
+
+def test_the_reserve_refusal_lists_every_reserved_cluster_with_commas(tmp_path):
+    root = _store(tmp_path)
+    with pytest.raises(ValueError, match="in an X1 input: c2, c3$"):
+        x1.refuse_reserved(root, {"c2", "c3"})
