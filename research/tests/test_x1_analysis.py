@@ -9,6 +9,9 @@ import pytest
 import x1_analysis as x1
 
 ROOT = Path(__file__).resolve().parents[2]
+GOLDEN_SELECTOR_CI = (-0.23, -0.09)  # curator scheme, characterization at the same seed
+GOLDEN_SELECTOR_BLOCK_CI = (-0.3, -0.02)
+GOLDEN_SPEARMAN_CI = (-0.01757956312587863, 0.8507619788873266)  # seed 20261211, characterization
 
 
 def test_holm_matches_the_textbook_example_and_is_monotone():
@@ -716,3 +719,213 @@ def test_main_descriptors_writes_the_file_and_reports_failures(tmp_path, monkeyp
     assert x1.main(["--root", str(root), "descriptors", "--views", "v"]) == 0
     assert capsys.readouterr().out.strip() == f"1 groups, 0 failed -> {x1.DESCRIPTORS}"
     assert "ga" in json.loads((root / x1.DESCRIPTORS).read_text())["groups"]
+
+
+# --- survivors of the focused mutation run, reviewed one function at a time ---
+
+
+def test_holm_caps_the_adjusted_values_at_one_and_keeps_them_monotone():
+    assert x1.holm({"a": 0.6, "b": 0.7, "c": 0.9}) == {"a": 1.0, "b": 1.0, "c": 1.0}
+    out = x1.holm({"a": 0.01, "b": 0.04, "c": 0.03})
+    assert out == {"a": pytest.approx(0.03), "c": pytest.approx(0.06), "b": pytest.approx(0.06)}
+
+
+def test_frame_descriptors_count_every_column_of_each_kind():
+    import pandas as pd
+
+    frame = pd.DataFrame(
+        {
+            "n1": [1, 2, 3, 4],
+            "n2": [1.0, 2.0, 3.0, 4.0],
+            "c1": ["a", "a", "b", "b"],
+            "c2": ["a", "a", None, "b"],
+            "flag": [True, False, True, True],
+            "t": ["w", "x", "y", "z"],
+        }
+    )
+    out = x1.frame_descriptors(frame)
+    assert out["share_numeric"] == pytest.approx(2 / 6)
+    assert out["share_categorical"] == pytest.approx(3 / 6)
+    assert out["share_text"] == pytest.approx(1 / 6)
+    assert out["columns"] == 6.0 and out["rows_read"] == 4.0
+    assert out["missing_share"] == pytest.approx(1 / 24)
+
+
+def test_cluster_descriptors_skip_a_failed_group_wherever_it_comes():
+    groups = {"bad": {"failure": "x"}, "g1": {"columns": 4.0}, "g2": {"columns": 8.0}}
+    out = x1.cluster_descriptors(groups, {"bad": "c", "g1": "c", "g2": "c"})
+    assert out == {"c": {"columns": 6.0}}
+
+
+def test_level_difference_keeps_its_shape_when_no_level_is_large_enough():
+    res = x1.level_difference({"a": 1.0, "b": 2.0}, {"a": "A", "b": "B"})
+    assert res == {"levels": {}, "difference": None, "p": None}
+
+
+def test_level_difference_range_of_three_levels_and_the_permutation_p_value():
+    contrasts = {
+        f"{name}{i}": value
+        for name, value in (("a", 1.0), ("b", 2.0), ("c", 10.0))
+        for i in range(5)
+    }
+    level = {k: k[0].upper() for k in contrasts}
+    assert x1.level_difference(contrasts, level)["difference"] == pytest.approx(9.0)
+    flat = {f"k{i}": 0.5 for i in range(12)}
+    res = x1.level_difference(flat, {k: ("A" if i % 2 else "B") for i, k in enumerate(flat)})
+    assert res["difference"] == 0.0 and res["p"] == 1.0
+
+
+def test_spearman_bootstrap_needs_three_points_and_is_reproducible():
+    assert x1.spearman_bootstrap([1.0, 2.0], [1.0, 2.0]) == {
+        "n": 2,
+        "rho": None,
+        "p": None,
+        "ci95": None,
+    }
+    three = x1.spearman_bootstrap([1.0, 2.0, 3.0], [1.0, 3.0, 2.0])
+    assert three["n"] == 3 and three["rho"] == pytest.approx(0.5)
+    assert set(three) == {"n", "rho", "p", "ci95"}
+    x = [float(i % 5) for i in range(14)]
+    y = [float((i * 3) % 7) for i in range(14)]
+    first = x1.spearman_bootstrap(x, y)
+    assert first == x1.spearman_bootstrap(x, y)
+    assert first["ci95"] == [pytest.approx(v, abs=1e-9) for v in GOLDEN_SPEARMAN_CI]
+    assert x1.spearman_bootstrap([1.0] * 5, [1.0, 2.0, 3.0, 4.0, 5.0])["rho"] is None
+
+
+def test_influence_gives_a_cluster_without_a_curator_its_own_curator():
+    out = x1.influence({"a": 1.0, "b": 2.0, "c": 3.0}, {"a": "X"})
+    assert out["leave_one_curator_out_range"] == [1.5, 2.5]
+    assert out["largest_curator_share"] == pytest.approx(1 / 3)
+    assert out["sign_survives_every_removal"] is True
+
+
+def test_influence_reports_that_no_sign_survives_a_zero_mean():
+    out = x1.influence({"a": 1.0, "b": -1.0}, {"a": "X", "b": "Y"})
+    assert out["mean"] == 0.0 and out["sign_survives_every_removal"] is False
+
+
+def test_influence_with_a_single_curator_has_no_curator_removal_range():
+    out = x1.influence({"a": 1.0, "b": 2.0, "c": 3.0}, {k: "X" for k in "abc"})
+    assert out["leave_one_curator_out_range"] is None
+    assert out["largest_curator_share"] == 1.0
+    assert out["leave_one_cluster_out_range"] == [1.5, 2.5]
+
+
+def test_random_intercept_without_between_variance_is_the_plain_mean_and_its_error():
+    values = {f"k{i}": float(i % 3 + 1) for i in range(6)}
+    out = x1.random_intercept(values, {k: ("A" if int(k[1:]) < 3 else "B") for k in values})
+    assert out["status"] == "estimated" and out["n_groups"] == 2 and out["boundary"] is True
+    assert out["mean"] == pytest.approx(2.0) and out["sigma2"] == pytest.approx(0.8)
+    assert out["se"] == pytest.approx((0.8 / 6) ** 0.5)
+    assert out["ci95"] == [
+        pytest.approx(2.0 - 1.959964 * out["se"]),
+        pytest.approx(2.0 + 1.959964 * out["se"]),
+    ]
+    assert out["tau2"] == 0.0 and out["icc"] == 0.0
+
+
+def test_random_intercept_finds_the_between_curator_variance():
+    values, group = {}, {}
+    for j, centre in enumerate((-1.0, 0.0, 1.0, 2.0)):
+        for i, offset in enumerate((-0.1, 0.0, 0.1)):
+            values[f"g{j}{i}"] = centre + offset
+            group[f"g{j}{i}"] = f"G{j}"
+    out = x1.random_intercept(values, group)
+    assert out["boundary"] is False
+    # balanced one-way layout: sigma2 = MSW, tau2 = (MSB - MSW) / n, var(mean) = MSB / N
+    msw, msb = 0.08 / 8, 3 * 5 / 3
+    assert out["sigma2"] == pytest.approx(msw, rel=1e-4)
+    assert out["tau2"] == pytest.approx((msb - msw) / 3, rel=1e-3)
+    assert out["icc"] == pytest.approx(out["tau2"] / (out["tau2"] + out["sigma2"]))
+    assert out["mean"] == pytest.approx(0.5) and out["se"] == pytest.approx(
+        (msb / 12) ** 0.5, rel=1e-3
+    )
+    assert x1.random_intercept({"a": 1.0}, {"a": "X"})["status"].startswith("not estimated")
+
+
+def test_random_intercept_in_a_default_group_per_cluster_needs_repeated_clusters():
+    out = x1.random_intercept({"a": 1.0, "b": 2.0, "c": 3.0}, {})
+    assert out["status"].startswith("not estimated: 3 clusters in 3")
+
+
+def test_main_requires_a_step_and_the_inputs_of_that_step(tmp_path):
+    for argv in ([], ["export"], ["descriptors"], ["bogus"]):
+        with pytest.raises(SystemExit) as stop:
+            x1.main(["--root", str(tmp_path), *argv])
+        assert stop.value.code == 2
+
+
+def test_missingness_needs_five_absent_and_five_present_clusters_exactly():
+    features = {f"k{i}": {"columns": float(i)} for i in range(15)}
+    population = set(features)
+    five = x1.missingness({f"k{i}" for i in range(10)}, population, features)
+    assert set(five["association"]) == {"columns"}
+    assert five["association"]["columns"]["n"] == 15
+    few_present = x1.missingness({f"k{i}" for i in range(4)}, population, features)
+    assert few_present["association"].startswith("not estimable: 11 absent and 4 present")
+    assert x1.missingness({f"k{i}" for i in range(11)}, population, features)[
+        "association"
+    ].startswith("not estimable: 4 absent and 11 present")
+
+
+def _split_selector_inputs(n=40, rules=30):
+    keys = [f"c{i}" for i in range(n)]
+    features = {k: {"x": float(i)} for i, k in enumerate(keys)}
+    contrasts = {k: (0.4 if i < rules else -0.1) for i, k in enumerate(keys)}
+    return contrasts, features, {k: f"u{i // 4}" for i, k in enumerate(keys)}
+
+
+def test_selector_cv_constant_policies_regret_and_majority_use_the_right_signs():
+    contrasts, features, curator = _split_selector_inputs()
+    loco = x1.selector_cv(contrasts, features, curator)["leave_one_cluster_out"]
+    # rules lose 0.1 on 10 clusters, ML loses 0.4 on 30
+    assert loco["mean_regret"]["always_rules"] == pytest.approx(10 * 0.1 / 40)
+    assert loco["mean_regret"]["always_ml"] == pytest.approx(30 * 0.4 / 40)
+    assert loco["mean_regret"]["train_majority"] == pytest.approx(10 * 0.1 / 40)
+    assert loco["regret_difference_vs"]["always_ml"]["tree"]["mean"] < 0
+
+
+def test_selector_cv_counts_a_zero_contrast_as_a_win_for_the_rules():
+    contrasts, features, curator = _split_selector_inputs(rules=0)
+    contrasts = {
+        k: (0.0 if i < 30 else -0.2)
+        for i, k in enumerate(sorted(contrasts, key=lambda s: int(s[1:])))
+    }
+    loco = x1.selector_cv(contrasts, features, curator)["leave_one_cluster_out"]
+    assert loco["mean_regret"]["train_majority"] == pytest.approx(0.0, abs=0.06)
+    assert loco["mean_regret"]["always_rules"] == pytest.approx(10 * 0.2 / 40)
+
+
+def test_selector_cv_never_trains_on_the_held_out_unit(monkeypatch):
+    from sklearn.tree import DecisionTreeClassifier
+
+    sizes = []
+    original = DecisionTreeClassifier.fit
+
+    def spy(self, x, y, *args, **kwargs):
+        sizes.append(len(x))
+        return original(self, x, y, *args, **kwargs)
+
+    monkeypatch.setattr(DecisionTreeClassifier, "fit", spy)
+    contrasts, features, curator = _selector_inputs()
+    x1.selector_cv(contrasts, features, curator)
+    assert sizes.count(39) == 40 and sizes.count(36) == 10 and len(sizes) == 50
+
+
+def test_selector_cv_without_a_curator_map_holds_out_single_clusters():
+    contrasts, features, _ = _selector_inputs()
+    res = x1.selector_cv(contrasts, features, {})
+    assert (
+        res["leave_one_curator_out"]["mean_regret"] == res["leave_one_cluster_out"]["mean_regret"]
+    )
+
+
+def test_selector_cv_intervals_are_reproducible_and_bracket_the_mean_difference():
+    contrasts, features, curator = _selector_inputs()
+    first = x1.selector_cv(contrasts, features, curator)
+    assert first == x1.selector_cv(contrasts, features, curator)
+    diff = first["leave_one_curator_out"]["regret_difference_vs"]["always_rules"]["tree"]
+    assert diff["ci95"] == [pytest.approx(v, abs=1e-9) for v in GOLDEN_SELECTOR_CI]
+    assert diff["ci95_unit_block"] == [pytest.approx(v, abs=1e-9) for v in GOLDEN_SELECTOR_BLOCK_CI]
+    assert diff["ci95"][0] <= diff["mean"] <= diff["ci95"][1]

@@ -89,7 +89,7 @@ def influence(contrasts: dict[str, float], curator_of: dict[str, str]) -> dict[s
     return {
         "mean": full,
         "leave_one_cluster_out_range": [min(by_cluster), max(by_cluster)],
-        "leave_one_curator_out_range": [min(means), max(means)],
+        "leave_one_curator_out_range": [min(means), max(means)] if means else None,
         "sign_survives_every_removal": all(
             math.copysign(1.0, m) == sign for m in by_cluster + means
         ),
