@@ -3,6 +3,12 @@
  "note": "First-pass domain map of 2026-12-11 (ADR-0018). Patterns are matched on repository-relative paths; a module must match exactly one domain. Revise through an ADR, not silently.",
  "domains": [
   {
+   "name": "contracts",
+   "patterns": [
+    "^contracts/"
+   ]
+  },
+  {
    "name": "kernel",
    "patterns": [
     "^src/etl_benchmark/"
@@ -79,24 +85,32 @@
   }
  ],
  "allow": {
-  "kernel": [],
+  "contracts": [],
+  "kernel": [
+   "contracts"
+  ],
   "fingerprint": [
+   "contracts",
    "kernel"
   ],
   "datasets": [
-   "kernel",
-   "fingerprint"
+   "contracts",
+   "fingerprint",
+   "kernel"
   ],
   "detectors": [
-   "kernel",
-   "fingerprint"
+   "contracts",
+   "fingerprint",
+   "kernel"
   ],
   "faults": [
-   "kernel",
+   "contracts",
+   "datasets",
    "fingerprint",
-   "datasets"
+   "kernel"
   ],
   "engine": [
+   "contracts",
    "datasets",
    "detectors",
    "faults",
@@ -105,48 +119,54 @@
    "observability"
   ],
   "statistics": [
-   "kernel",
-   "fingerprint",
+   "contracts",
    "datasets",
-   "faults",
-   "detectors",
-   "engine"
-  ],
-  "verification": [
-   "kernel",
-   "fingerprint",
-   "datasets",
-   "faults",
    "detectors",
    "engine",
+   "faults",
+   "fingerprint",
+   "kernel"
+  ],
+  "verification": [
+   "contracts",
+   "datasets",
+   "detectors",
+   "engine",
+   "faults",
+   "fingerprint",
+   "kernel",
    "statistics"
   ],
   "observability": [
-   "kernel",
-   "fingerprint"
+   "contracts",
+   "fingerprint",
+   "kernel"
   ],
   "industrial": [
-   "kernel",
+   "contracts",
    "fingerprint",
+   "kernel",
    "observability"
   ],
   "aiops": [
-   "kernel",
+   "contracts",
    "fingerprint",
+   "kernel",
    "observability"
   ],
   "publication": [
-   "kernel",
-   "fingerprint",
+   "aiops",
+   "contracts",
    "datasets",
-   "faults",
    "detectors",
    "engine",
-   "statistics",
-   "verification",
-   "observability",
+   "faults",
+   "fingerprint",
    "industrial",
-   "aiops"
+   "kernel",
+   "observability",
+   "statistics",
+   "verification"
   ]
  },
  "baseline": [

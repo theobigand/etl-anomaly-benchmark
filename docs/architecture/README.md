@@ -60,7 +60,7 @@ Cross-cutting decisions of the modular-monorepo rebuild, separate from the compo
 
 | Record | Decision |
 |---|---|
-| [DR-0001](decisions/DR-0001-modular-monorepo-domains.md) | Twelve domains, allowed dependency direction, ratchet checker |
+| [DR-0001](decisions/DR-0001-modular-monorepo-domains.md) | Thirteen domains, allowed dependency direction, ratchet checker |
 | [DR-0002](decisions/DR-0002-additive-migration-and-fingerprint-safety.md) | Additive migration that keeps the scientific fingerprint and evidence bindings valid |
 | [DR-0003](decisions/DR-0003-technology-evaluation-criteria.md) | Technology evaluation criteria, standing stack, open evaluations |
 
