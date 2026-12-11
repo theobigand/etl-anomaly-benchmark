@@ -126,7 +126,9 @@ def main(argv: list[str] | None = None) -> int:
                 }
             )
     with (args.out / "candidates_round3.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]) if rows else ["direction"])
+        writer = csv.DictWriter(
+            handle, fieldnames=list(rows[0]) if rows else ["direction"], lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps({"seeds": len(seeds), "candidates": len(rows)}))
