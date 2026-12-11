@@ -32,8 +32,8 @@ instrument share the namespace although they are separate systems by design. Mov
    observability < industrial, aiops; publication may read everything and nothing may read publication.
    Scientific and platform domains are separate except for the engine, which may use observability (run events and traces); a few historical crossings in both directions sit in the baseline.
 3. Ratchet: existing violations are listed in `baseline` (55 edges on 2026-12-11, mostly datasets/detectors/faults/engine mutual use).
-   A new violation, an unassigned module, a double assignment or a baseline entry that no longer occurs fails `make lint`.
-   The baseline is meant to shrink: `tests/test_boundaries.py` pins its size at 55, so adding an entry is a visible edit that review must justify. Each entry is a candidate for a facade or a move (DR-0002).
+   A new violation, an unassigned module, a double assignment, a baseline entry that no longer occurs or an entry without a reason and a ticket fails `make lint`.
+   The baseline is meant to shrink and every entry names its ticket. Each entry is a candidate for a facade or a move (DR-0002).
 4. `tools/` holds repository tooling outside the governed mutation roots (the roots test pins the four governed roots).
    `contracts/` is also outside the governed roots (type definitions only, covered by contract tests).
    Justification: no scientific output, deterministic, stdlib only, covered by behavioural tests; the GitHub write path of `tools/github_plan.py` is network code with unit-tested planning and rendering but no network test. Anything that produces scientific
@@ -54,6 +54,7 @@ the baseline records exactly where. Changing a pattern is a reviewed change to `
 
 `python -m tools.boundaries` (also in `make lint`) and `tests/test_boundaries.py`. Rollback: remove the `python -m tools.boundaries` line from the Makefile.
 
-## Known limits of the checker (independent review, 2026-12-11)
+## Known limits of the checker
 
-Not resolved: relative imports, dynamic imports (`importlib`, a module name read from configuration), bare imports that rely on `sys.path.insert` across scanned roots, and imports of a package through its `__init__.py` (these files are not scanned). Folders outside the scanned roots (`platform/`, `slides/`, `site/`) are not governed, although `platform/` imports research modules. Each is tracked in issue A-02 as follow-up work.
+Resolved on 2026-12-11 after the independent review: relative imports, imports of a package through its `__init__.py` (the files are scanned and assigned), literal dynamic imports, bare imports across folders when the importer inserts a folder in `sys.path`, and the `platform/` and `slides/` folders. Baseline entries are individual importer/imported pairs with a reason and a ticket; the check fails on an entry without them, on one that no longer occurs, and on any new pair, so exchanging one violation for another is caught.
+Not resolved: computed dynamic imports (`src/etl_benchmark/quality/deep.py`, `ml.py`, `research/unit_executor.py` read a module name from configuration; the check prints them as notes), conditional installation of optional packages, and folders outside the scanned roots (`site/`, `tools/`). A reviewer can still edit the baseline together with the code; the entry must then carry a reason and a ticket, which makes the exception visible in the diff.

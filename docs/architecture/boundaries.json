@@ -31,7 +31,8 @@
   {
    "name": "publication",
    "patterns": [
-    "^research/(paper_|publication_facts|coverage_paper|pool_extension_paper|site_export|dashboard|kpi_catalog|case_study|portfolio|typed_figures|operational_figures|roadmap_tasks)"
+    "^research/(paper_|publication_facts|coverage_paper|pool_extension_paper|site_export|dashboard|kpi_catalog|case_study|portfolio|typed_figures|operational_figures|roadmap_tasks)",
+    "^slides/"
    ]
   },
   {
@@ -49,7 +50,8 @@
   {
    "name": "industrial",
    "patterns": [
-    "^research/(elt_|dbt_runner|spark_elt|pg_relational|backend_benchmark|ge_validation|parquet_reader)"
+    "^research/(elt_|dbt_runner|spark_elt|pg_relational|backend_benchmark|ge_validation|parquet_reader)",
+    "^platform/"
    ]
   },
   {
@@ -170,225 +172,341 @@
   ]
  },
  "baseline": [
-  [
-   "research/campaign_runner.py",
-   "research/pilot_analysis.py"
-  ],
-  [
-   "research/chrono_injected.py",
-   "research/deep_support.py"
-  ],
-  [
-   "research/chrono_train_only.py",
-   "research/temporal_pilot.py"
-  ],
-  [
-   "research/compatibility_model.py",
-   "research/pipeline_batch.py"
-  ],
-  [
-   "research/compatibility_model.py",
-   "research/registry_units.py"
-  ],
-  [
-   "research/compatibility_model.py",
-   "research/utilization_ledger.py"
-  ],
-  [
-   "research/detector_applicability.py",
-   "research/pilot_panel_design.py"
-  ],
-  [
-   "research/experimental_views.py",
-   "research/parquet_reader.py"
-  ],
-  [
-   "research/flat_readiness.py",
-   "research/provenance_audit.py"
-  ],
-  [
-   "research/full_registry_summary.py",
-   "research/typed_figures.py"
-  ],
-  [
-   "research/incident_catalog.py",
-   "research/elt_duckdb.py"
-  ],
-  [
-   "research/lstm_pilot.py",
-   "research/paired_bootstrap.py"
-  ],
-  [
-   "research/lstm_pilot.py",
-   "research/temporal_pilot.py"
-  ],
-  [
-   "research/multi_schema.py",
-   "research/deep_support.py"
-  ],
-  [
-   "research/natural_temporal.py",
-   "research/temporal_decision.py"
-  ],
-  [
-   "research/neural_budget_probe.py",
-   "research/labelled_benchmark.py"
-  ],
-  [
-   "research/neural_budget_probe.py",
-   "research/pool_preprocessing.py"
-  ],
-  [
-   "research/neural_budget_probe.py",
-   "research/pool_train_only_replay.py"
-  ],
-  [
-   "research/operational_corpus.py",
-   "research/elt_duckdb.py"
-  ],
-  [
-   "research/operational_performance.py",
-   "research/pilot_analysis.py"
-  ],
-  [
-   "research/pg_relational.py",
-   "research/fault_protocols.py"
-  ],
-  [
-   "research/pilot_panel_design.py",
-   "research/target_framework.py"
-  ],
-  [
-   "research/pilot_runner.py",
-   "research/pilot_analysis.py"
-  ],
-  [
-   "research/pipeline_batch.py",
-   "research/deep_support.py"
-  ],
-  [
-   "research/pipeline_faults.py",
-   "research/dbt_runner.py"
-  ],
-  [
-   "research/pipeline_faults.py",
-   "research/elt_duckdb.py"
-  ],
-  [
-   "research/pipeline_faults.py",
-   "research/obs_events.py"
-  ],
-  [
-   "research/pipeline_faults.py",
-   "research/obs_failures.py"
-  ],
-  [
-   "research/pool_chrono.py",
-   "research/temporal_decision.py"
-  ],
-  [
-   "research/pool_full.py",
-   "research/deep_support.py"
-  ],
-  [
-   "research/pool_full.py",
-   "research/labelled_benchmark.py"
-  ],
-  [
-   "research/pool_train_only.py",
-   "research/deep_support.py"
-  ],
-  [
-   "research/pool_typed.py",
-   "research/injection.py"
-  ],
-  [
-   "research/pool_typed.py",
-   "research/typed_benchmark.py"
-  ],
-  [
-   "research/pool_typed.py",
-   "research/typed_run.py"
-  ],
-  [
-   "research/recover_partitions.py",
-   "research/labelled_benchmark.py"
-  ],
-  [
-   "research/registry_units.py",
-   "research/batch_panel.py"
-  ],
-  [
-   "research/registry_units.py",
-   "research/pipeline_batch.py"
-  ],
-  [
-   "research/rule_baselines.py",
-   "research/unit_runner.py"
-  ],
-  [
-   "research/rule_baselines.py",
-   "research/unit_scoring.py"
-  ],
-  [
-   "research/schema_rules.py",
-   "research/injection_mixed.py"
-  ],
-  [
-   "research/schema_rules.py",
-   "research/typed_benchmark.py"
-  ],
-  [
-   "research/schema_rules.py",
-   "research/typed_mixed.py"
-  ],
-  [
-   "research/small_source_panel.py",
-   "research/protocol_engine.py"
-  ],
-  [
-   "research/study_coverage.py",
-   "research/batch_statistics.py"
-  ],
-  [
-   "research/study_panel.py",
-   "research/protocol_engine.py"
-  ],
-  [
-   "research/telemetry_alignment.py",
-   "research/operational_features.py"
-  ],
-  [
-   "research/telemetry_archive.py",
-   "research/elt_duckdb.py"
-  ],
-  [
-   "research/typed_benchmark.py",
-   "research/deep_support.py"
-  ],
-  [
-   "research/typed_masking.py",
-   "research/typed_run.py"
-  ],
-  [
-   "research/typed_mixed.py",
-   "research/deep_support.py"
-  ],
-  [
-   "research/typed_train_only.py",
-   "research/typed_run.py"
-  ],
-  [
-   "research/unit_dry_run.py",
-   "research/utilization_ledger.py"
-  ],
-  [
-   "research/unit_executor.py",
-   "research/utilization_ledger.py"
-  ],
-  [
-   "research/unit_pilot_plan.py",
-   "research/batch_statistics.py"
-  ]
+  {
+   "from": "platform/e2e_check.py",
+   "to": "research/operational_features.py",
+   "reason": "platform check script reads an AIOps feature module through a sys.path insertion; move the shared function behind a contract (A-03)",
+   "ticket": "#317"
+  },
+  {
+   "from": "research/campaign_runner.py",
+   "to": "research/pilot_analysis.py",
+   "reason": "flat research layout: engine module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/chrono_injected.py",
+   "to": "research/deep_support.py",
+   "reason": "flat research layout: faults module imports a detectors module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/chrono_train_only.py",
+   "to": "research/temporal_pilot.py",
+   "reason": "flat research layout: faults module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/compatibility_model.py",
+   "to": "research/pipeline_batch.py",
+   "reason": "flat research layout: detectors module imports a faults module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/compatibility_model.py",
+   "to": "research/registry_units.py",
+   "reason": "flat research layout: detectors module imports a datasets module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/compatibility_model.py",
+   "to": "research/utilization_ledger.py",
+   "reason": "detectors module reuses a verification helper; move the helper to its own domain module (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/detector_applicability.py",
+   "to": "research/pilot_panel_design.py",
+   "reason": "flat research layout: detectors module imports a datasets module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/experimental_views.py",
+   "to": "research/parquet_reader.py",
+   "reason": "cross-domain reuse between datasets and industrial in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/flat_readiness.py",
+   "to": "research/provenance_audit.py",
+   "reason": "datasets module reuses a verification helper; move the helper to its own domain module (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/full_registry_summary.py",
+   "to": "research/typed_figures.py",
+   "reason": "statistics module imports shared publication facts; move the facts to the kernel or contracts (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/incident_catalog.py",
+   "to": "research/elt_duckdb.py",
+   "reason": "cross-domain reuse between aiops and industrial in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/lstm_pilot.py",
+   "to": "research/paired_bootstrap.py",
+   "reason": "flat research layout: detectors module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/lstm_pilot.py",
+   "to": "research/temporal_pilot.py",
+   "reason": "flat research layout: detectors module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/multi_schema.py",
+   "to": "research/deep_support.py",
+   "reason": "flat research layout: datasets module imports a detectors module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/natural_temporal.py",
+   "to": "research/temporal_decision.py",
+   "reason": "flat research layout: datasets module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/neural_budget_probe.py",
+   "to": "research/labelled_benchmark.py",
+   "reason": "flat research layout: detectors module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/neural_budget_probe.py",
+   "to": "research/pool_preprocessing.py",
+   "reason": "flat research layout: detectors module imports a datasets module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/neural_budget_probe.py",
+   "to": "research/pool_train_only_replay.py",
+   "reason": "flat research layout: detectors module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/operational_corpus.py",
+   "to": "research/elt_duckdb.py",
+   "reason": "cross-domain reuse between aiops and industrial in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/operational_performance.py",
+   "to": "research/pilot_analysis.py",
+   "reason": "cross-domain reuse between aiops and statistics in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pg_relational.py",
+   "to": "research/fault_protocols.py",
+   "reason": "cross-domain reuse between industrial and faults in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pilot_panel_design.py",
+   "to": "research/target_framework.py",
+   "reason": "flat research layout: datasets module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pilot_runner.py",
+   "to": "research/pilot_analysis.py",
+   "reason": "flat research layout: engine module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pipeline_batch.py",
+   "to": "research/deep_support.py",
+   "reason": "flat research layout: faults module imports a detectors module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pipeline_faults.py",
+   "to": "research/dbt_runner.py",
+   "reason": "cross-domain reuse between faults and industrial in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pipeline_faults.py",
+   "to": "research/elt_duckdb.py",
+   "reason": "cross-domain reuse between faults and industrial in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pipeline_faults.py",
+   "to": "research/obs_events.py",
+   "reason": "cross-domain reuse between faults and observability in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pipeline_faults.py",
+   "to": "research/obs_failures.py",
+   "reason": "cross-domain reuse between faults and observability in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pool_chrono.py",
+   "to": "research/temporal_decision.py",
+   "reason": "flat research layout: datasets module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pool_full.py",
+   "to": "research/deep_support.py",
+   "reason": "flat research layout: datasets module imports a detectors module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pool_full.py",
+   "to": "research/labelled_benchmark.py",
+   "reason": "flat research layout: datasets module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pool_train_only.py",
+   "to": "research/deep_support.py",
+   "reason": "flat research layout: datasets module imports a detectors module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pool_typed.py",
+   "to": "research/injection.py",
+   "reason": "flat research layout: datasets module imports a faults module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pool_typed.py",
+   "to": "research/typed_benchmark.py",
+   "reason": "flat research layout: datasets module imports a faults module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/pool_typed.py",
+   "to": "research/typed_run.py",
+   "reason": "flat research layout: datasets module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/recover_partitions.py",
+   "to": "research/labelled_benchmark.py",
+   "reason": "flat research layout: datasets module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/registry_units.py",
+   "to": "research/batch_panel.py",
+   "reason": "flat research layout: datasets module imports a faults module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/registry_units.py",
+   "to": "research/pipeline_batch.py",
+   "reason": "flat research layout: datasets module imports a faults module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/rule_baselines.py",
+   "to": "research/unit_runner.py",
+   "reason": "flat research layout: detectors module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/rule_baselines.py",
+   "to": "research/unit_scoring.py",
+   "reason": "flat research layout: detectors module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/schema_rules.py",
+   "to": "research/injection_mixed.py",
+   "reason": "flat research layout: detectors module imports a faults module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/schema_rules.py",
+   "to": "research/typed_benchmark.py",
+   "reason": "flat research layout: detectors module imports a faults module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/schema_rules.py",
+   "to": "research/typed_mixed.py",
+   "reason": "flat research layout: detectors module imports a faults module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/small_source_panel.py",
+   "to": "research/protocol_engine.py",
+   "reason": "flat research layout: datasets module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/study_coverage.py",
+   "to": "research/batch_statistics.py",
+   "reason": "flat research layout: datasets module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/study_panel.py",
+   "to": "research/protocol_engine.py",
+   "reason": "flat research layout: datasets module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/telemetry_alignment.py",
+   "to": "research/operational_features.py",
+   "reason": "cross-domain reuse between observability and aiops in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/telemetry_archive.py",
+   "to": "research/elt_duckdb.py",
+   "reason": "cross-domain reuse between observability and industrial in the flat research layout; decide the owning domain in the migration (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/typed_benchmark.py",
+   "to": "research/deep_support.py",
+   "reason": "flat research layout: faults module imports a detectors module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/typed_masking.py",
+   "to": "research/typed_run.py",
+   "reason": "flat research layout: faults module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/typed_mixed.py",
+   "to": "research/deep_support.py",
+   "reason": "flat research layout: faults module imports a detectors module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/typed_train_only.py",
+   "to": "research/typed_run.py",
+   "reason": "flat research layout: faults module imports a engine module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/unit_dry_run.py",
+   "to": "research/utilization_ledger.py",
+   "reason": "engine module reuses a verification helper; move the helper to its own domain module (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/unit_executor.py",
+   "to": "research/utilization_ledger.py",
+   "reason": "engine module reuses a verification helper; move the helper to its own domain module (DR-0002)",
+   "ticket": "#327"
+  },
+  {
+   "from": "research/unit_pilot_plan.py",
+   "to": "research/batch_statistics.py",
+   "reason": "flat research layout: engine module imports a statistics module directly; replace with a contract or a facade (DR-0002)",
+   "ticket": "#327"
+  }
  ]
 }
