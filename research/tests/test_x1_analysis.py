@@ -1035,3 +1035,63 @@ def test_main_analyse_prints_the_arm_counts_and_the_output_path(tmp_path, capsys
     assert x1.main(["--root", str(root), "analyse", "--output", str(out)]) == 0
     printed = capsys.readouterr().out.strip()
     assert printed == f"3 arms, 1 modelled -> {out}"
+
+
+def test_selector_cv_pins_the_registered_learner_settings_on_a_noisy_corpus():
+    import numpy as np
+
+    rng = np.random.default_rng(7)
+    keys = [f"c{i}" for i in range(60)]
+    feats = {k: {n: float(rng.normal()) for n in ("a", "b", "c")} for k in keys}
+    contrasts = {
+        k: float((0.3 if feats[k]["a"] * feats[k]["b"] > 0 else -0.2) + rng.normal(0, 0.25))
+        for k in keys
+    }
+    curators = {k: f"u{i % 9}" for i, k in enumerate(keys)}
+    res = x1.selector_cv(contrasts, feats, curators)
+    golden = {
+        "leave_one_cluster_out": dict(
+            tree=0.122561, logistic=0.278703, always_rules=0.147572,
+            always_ml=0.131637, train_majority=0.279209,
+        ),
+        "leave_one_curator_out": dict(
+            tree=0.079389, logistic=0.170944, always_rules=0.147572,
+            always_ml=0.131637, train_majority=0.173988,
+        ),
+    }  # fmt: skip
+    for scheme, expected in golden.items():
+        for policy, value in expected.items():
+            assert res[scheme]["mean_regret"][policy] == pytest.approx(value, abs=2e-6)
+
+
+def test_main_hands_typed_paths_and_the_repository_root_to_each_step(tmp_path, monkeypatch, capsys):
+    import json
+
+    seen = {}
+    (tmp_path / x1.STUDIES).mkdir(parents=True)
+    (tmp_path / x1.INPUTS).write_text(json.dumps({"groups": {}}))
+    monkeypatch.setattr(
+        x1,
+        "extract_descriptors",
+        lambda root, views, groups: (
+            seen.update(views=views)
+            or {"groups": {"a": {"failure": "x"}, "b": {}, "c": {"failure": "y"}}}
+        ),
+    )
+    assert x1.main(["--root", str(tmp_path), "descriptors", "--views", "v"]) == 0
+    assert seen["views"] == Path("v") and isinstance(seen["views"], Path)
+    assert capsys.readouterr().out.startswith("3 groups, 2 failed")
+
+    def fake_analyse(root, curators):
+        seen["root"] = root
+        return {"arms": {"x": {"status": "modelled"}, "y": {"status": "described only"}}}
+
+    monkeypatch.setattr(x1, "analyse", fake_analyse)
+    monkeypatch.setattr(x1, "curators_of", lambda root: {})
+    monkeypatch.setattr(x1, "_write", lambda path, body: seen.update(path=path))
+    assert x1.main(["analyse"]) == 0
+    assert seen["root"] == ROOT
+    assert seen["path"] == ROOT / x1.STUDIES / "exploratory_x1_report_a1_2026-12-11.json"
+    assert capsys.readouterr().out.startswith("2 arms, 1 modelled")
+    x1.main(["--root", str(tmp_path), "analyse", "--output", "o.json"])
+    assert seen["path"] == tmp_path / "o.json" and isinstance(seen["path"], Path)
