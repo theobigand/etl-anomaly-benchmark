@@ -177,7 +177,7 @@ def test_the_command_line_forwards_its_names_and_prints_the_report_with_sorted_k
     assert capsys.readouterr().out == '{"a": 2, "b": 1, "native_exit_code": 0}\n'
     assert seen == {"root": tmp_path, "max_children": 4, "names": ("x*", "y*")}
     api.main(["--root", str(tmp_path)])
-    assert seen["names"] == () and seen["max_children"] is None  # None: sized from the host
+    assert seen["names"] == () and seen["max_children"] == 2  # fixed default; "auto" is opt-in
     monkeypatch.setattr(api, "run", lambda *a, **k: {"native_exit_code": 3})
     assert api.main([]) == 1
 

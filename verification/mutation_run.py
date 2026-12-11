@@ -233,8 +233,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--max-children",
         type=lambda v: v if v == "auto" else int(v),
-        default="auto",
-        help="native workers: a number, or 'auto' from the resource budget",
+        default=2,
+        help="native workers: a number (default 2, so cached verdicts keep one runtime), "
+        "or 'auto' from the resource budget (the count enters the runtime binding)",
     )
     parser.add_argument("--names", nargs="*", default=[], help="native mutant-name patterns")
     args = parser.parse_args(argv)

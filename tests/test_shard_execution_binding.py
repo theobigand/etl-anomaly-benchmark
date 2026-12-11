@@ -427,3 +427,20 @@ def test_the_command_line_carries_the_attempt_record_into_the_manifest(tmp_path)
         hashlib.sha256(attempt.read_bytes()).hexdigest()
         == json.loads(output.read_text())["execution"]["attempt_sha256"]
     )
+
+
+def test_the_scratch_account_of_the_controller_does_not_invalidate_the_attempt(tmp_path):
+    policy, document, attempt = _setup(tmp_path)
+    record = json.loads(attempt.read_text())
+    record["scratch"] = {"peak_bytes": 0, "over_budget": False, "kept": None}
+    attempt.write_text(json.dumps(record))
+    _build(tmp_path, policy, document, attempt)  # the controller writes this key since #335
+
+
+def test_an_unknown_key_in_the_attempt_record_is_still_refused(tmp_path):
+    policy, document, attempt = _setup(tmp_path)
+    record = json.loads(attempt.read_text())
+    record["unexpected"] = 1
+    attempt.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="invalid attempt record"):
+        _build(tmp_path, policy, document, attempt)

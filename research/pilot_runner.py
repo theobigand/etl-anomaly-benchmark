@@ -230,6 +230,7 @@ def run_one(
             stdout=subprocess.DEVNULL,
             stderr=errors,
             timeout_seconds=timeout,
+            stop_on_interrupt=True,
         )
         errors.seek(0)
         stderr = errors.read()
@@ -254,7 +255,7 @@ def run_rows(
 ) -> Counter[str]:
     """Run the schedule rows with bounded concurrency; return the count of each status.
 
-    An interrupt stops submitting new runs, lets the running ones finish and re-raises.
+    An interrupt or an error stops submitting new runs, lets the running ones finish and re-raises.
     """
     counts: Counter[str] = Counter()
     pool = ThreadPoolExecutor(max_workers=workers)
@@ -262,7 +263,7 @@ def run_rows(
     try:
         for future in futures:
             counts[future.result()["status"]] += 1
-    except KeyboardInterrupt:
+    except BaseException:
         for future in futures:
             future.cancel()
         raise

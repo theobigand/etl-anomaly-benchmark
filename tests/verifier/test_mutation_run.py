@@ -582,7 +582,7 @@ def test_the_command_line_accepts_auto_and_a_number_for_the_children(tmp_path, m
     monkeypatch.setattr(api, "resources", lambda: _resources(api, tmp_path, max_workers=3))
     monkeypatch.setattr(api.os, "cpu_count", lambda: 8)
     _script_engine(monkeypatch, api, "sys.exit(0)")
-    assert api.main(["--root", str(tmp_path)]) == 0
+    assert api.main(["--root", str(tmp_path), "--max-children", "auto"]) == 0
     assert (tmp_path / "seen.txt").read_text().split("|")[1] == "3"
     assert api.main(["--root", str(tmp_path), "--max-children", "1"]) == 0
     assert (tmp_path / "seen.txt").read_text().split("|")[1] == "1"
@@ -695,9 +695,7 @@ def test_the_scratch_is_named_for_the_mutation_job_and_follows_the_retention_fla
     assert not gone.exists()  # failed scratch removed on request
 
 
-def test_the_command_line_defaults_to_the_resource_budget_and_documents_its_option(
-    monkeypatch, capsys
-):
+def test_the_command_line_defaults_to_two_children_and_documents_its_option(monkeypatch, capsys):
     api = _api()
     seen = {}
 
@@ -707,10 +705,11 @@ def test_the_command_line_defaults_to_the_resource_budget_and_documents_its_opti
 
     monkeypatch.setattr(api, "run", fake_run)
     assert api.main([]) == 0
-    assert seen == {"max_children": None, "names": ()}
+    assert seen == {"max_children": 2, "names": ()}  # a fixed default keeps cached verdicts valid
     assert api.main(["--max-children", "3"]) == 0 and seen["max_children"] == 3
+    assert api.main(["--max-children", "auto"]) == 0 and seen["max_children"] is None
     with pytest.raises(SystemExit):
         api.main(["--help"])
     text = " ".join(capsys.readouterr().out.split())
-    assert " native workers: a number, or 'auto' from the resource budget" in text
-    assert "resource budget " in text + " "
+    assert " native workers: a number (default 2, so cached verdicts keep one runtime)" in text
+    assert "enters the runtime binding) " in text + " "

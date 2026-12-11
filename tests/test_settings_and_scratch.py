@@ -159,3 +159,81 @@ def test_run_bounded_without_a_timeout_never_reports_one(tmp_path):
     area = scratch.create(tmp_path, "fast")
     out = scratch.run_bounded([sys.executable, "-c", "pass"], area, GIB, poll_seconds=0.05)
     assert out.timed_out is False and out.returncode == 0
+
+
+def _alive(pid: int) -> bool:
+    import os
+
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+def test_a_descendant_that_ignores_sigterm_does_not_survive_a_timeout(tmp_path):
+    area = scratch.create(tmp_path, "stubborn")
+    pidfile = tmp_path / "child.pid"
+    code = (
+        "import os, signal, subprocess, sys, time\n"
+        "child = subprocess.Popen([sys.executable, '-c', \"import signal, time; "
+        'signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(60)"])\n'
+        f"open({str(pidfile)!r}, 'w').write(str(child.pid))\n"
+        "time.sleep(60)\n"
+    )
+    out = scratch.run_bounded(
+        [sys.executable, "-c", code], area, GIB, poll_seconds=0.05, timeout_seconds=1.5
+    )
+    assert out.timed_out
+    import time
+
+    deadline = time.monotonic() + 5
+    pid = int(pidfile.read_text())
+    while _alive(pid) and time.monotonic() < deadline:
+        time.sleep(0.1)
+    assert not _alive(pid)
+
+
+def test_an_interrupt_stops_the_command_when_asked_and_leaves_it_running_otherwise(
+    tmp_path, monkeypatch
+):
+    import os
+    import time
+
+    def interrupted(_seconds):
+        raise KeyboardInterrupt
+
+    pids = {}
+    for name, stop in (("stopped", True), ("left", False)):
+        area = scratch.create(tmp_path, name)
+        monkeypatch.setattr(scratch.time, "sleep", interrupted)
+        with pytest.raises(KeyboardInterrupt):
+            scratch.run_bounded(
+                [sys.executable, "-c", "import time; time.sleep(30)"],
+                area,
+                GIB,
+                on_start=lambda pid, name=name: pids.__setitem__(name, pid),
+                stop_on_interrupt=stop,
+            )
+        monkeypatch.undo()
+    time.sleep(0.5)
+    assert not _alive(pids["stopped"])
+    assert _alive(pids["left"])
+    os.killpg(pids["left"], 9)
+
+
+def test_a_failing_start_hook_does_not_leave_an_unrecorded_process(tmp_path):
+    import time
+
+    area = scratch.create(tmp_path, "hook")
+    pids = []
+
+    def hook(pid):
+        pids.append(pid)
+        raise RuntimeError("record failed")
+
+    with pytest.raises(RuntimeError):
+        scratch.run_bounded([sys.executable, "-c", "import time; time.sleep(30)"], area, GIB,
+                            on_start=hook)  # fmt: skip
+    time.sleep(0.5)
+    assert not _alive(pids[0])

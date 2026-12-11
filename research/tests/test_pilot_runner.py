@@ -260,10 +260,9 @@ def test_main_prints_sorted_counts_creates_nested_output_and_stops_at_the_limit(
 
 
 def test_attempt_log_lines_have_sorted_keys(tmp_path, monkeypatch):
-    config = pr.config_for(pr.schedule(["a"], LEDGER, seed=5)[0], study="s")
-    monkeypatch.setattr(pr.subprocess, "run", lambda cmd, **kw: _Done(0))
+    _fake_executor(tmp_path, monkeypatch, "exit 0\n")
     log = tmp_path / "l.jsonl"
-    pr.run_one(config, tmp_path, tmp_path, tmp_path, log)
+    pr.run_one(_config(), tmp_path / "o", tmp_path, tmp_path, log, limits=_limits(tmp_path))
     keys = list(json.loads(log.read_text()))
     assert keys == sorted(keys)
 
@@ -487,7 +486,7 @@ def test_operator_profile_and_default_timeout_flags(tmp_path, monkeypatch):
         / "auth"
         / f"{dataclasses.replace(base, profile='small_source').digest()[:16]}.json"
     ).is_file()
-    assert not (tmp_path / "authorizations").exists() or True
+    assert len(list((tmp_path / "auth").glob("*.json"))) == 1  # only this run used the given one
 
 
 def test_worker_count_follows_the_budget_and_refuses_when_no_worker_fits():
@@ -716,3 +715,20 @@ def test_main_passes_the_environment_and_the_host_cpu_count(tmp_path, monkeypatc
     monkeypatch.setattr(pr.os, "cpu_count", lambda: None)
     assert pr.main([*argv, "--output", str(tmp_path / "o2")]) == 0
     assert seen["env"] == "ci" and cpus == [8, 1]
+
+
+def test_an_error_in_one_run_cancels_the_pending_ones_and_is_raised():
+    started = []
+
+    def run(row):
+        started.append(row["n"])
+        if row["n"] == 0:
+            raise RuntimeError("boom")
+        import time
+
+        time.sleep(0.2)
+        return {"status": "completed"}
+
+    with pytest.raises(RuntimeError, match="boom"):
+        pr.run_rows([{"n": n} for n in range(8)], run, workers=1)
+    assert started == [0]
