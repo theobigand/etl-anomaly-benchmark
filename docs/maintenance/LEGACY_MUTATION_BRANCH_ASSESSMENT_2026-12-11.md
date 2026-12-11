@@ -25,9 +25,8 @@ In all 38 differing files the branch side is older: `git diff main <branch>` sho
 
 The 20 absent files are:
 
-- 18 files of an alternative defence deck (`slides/deck_*.py`, `deck.css`, `deck_motion.*`, `layout_probe.js`, `check_layout.py`, `build_deck.py`, three plate images, `art/PROVENANCE.md`, `thesis_progress.html` and `.pdf`). The owner chose the cobalt deck (`slides/slides_*.py`, in `main`) on 2026-12-04, so this design is superseded.
+- 19 files of an alternative defence deck: `slides/deck_*.py`, `deck.css`, `deck_motion.*`, `layout_probe.js`, `check_layout.py`, `build_deck.py`, `thesis_progress.html` and `.pdf`, `art/PROVENANCE.md` and five plate images. The owner chose the cobalt deck (`slides/slides_*.py`, in `main`) on 2026-12-04, so this design is superseded.
 - `paper/compact_view.py`, a generator of a per-type best-detector view for the replaced manuscript, which the reconstruction no longer uses.
-- `slides/art/assets/...` images of the superseded deck.
 
 Mutation and risk-tier work is entirely in `main`: `verification/mutation_risk_policy.json` (version 2, thresholds L1 80, L2 90, L3 95, L4 98, 209 governed units, roots `src/etl_benchmark`, `experiments`, `research`, `verification`), `mutation_scope.json`, `mutation_equivalence.json` and the campaign, cache and shard modules are present with identical or later content.
 
