@@ -1,0 +1,106 @@
+"""Layered settings (tools/settings.py) and bounded scratch (tools/scratch.py)."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+
+from contracts.resources import GIB
+from tools import scratch, settings
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def tree(tmp_path: Path, defaults: str, local: str = "") -> Path:
+    (tmp_path / "config/environments").mkdir(parents=True)
+    (tmp_path / "config/defaults.toml").write_text(defaults)
+    (tmp_path / "config/environments/local.toml").write_text(local)
+    return tmp_path
+
+
+BASE = (
+    "[resources]\nmax_workers = 2\n"
+    '[scratch]\ndir = ""\nkeep_on_success = false\nkeep_on_failure = true\n'
+    '[platform]\ncompose_profiles = ["core"]\n'
+    '[logging]\nlevel = "INFO"\n'
+)
+
+
+def test_environment_file_overrides_defaults_and_the_process_environment_wins(tmp_path):
+    root = tree(tmp_path, BASE, "[resources]\nmax_workers = 3\n")
+    assert settings.load(root, "local", {}).resources.max_workers == 3
+    loaded = settings.load(root, "local", {"ETLB_RESOURCES__MAX_WORKERS": "1"})
+    assert loaded.resources.max_workers == 1
+
+
+def test_a_secret_like_key_an_unknown_key_and_a_bad_value_are_refused(tmp_path):
+    with pytest.raises(ValueError, match="looks like a secret"):
+        settings.load(tree(tmp_path / "a", BASE + "api_token = 'x'\n"), "local", {})
+    with pytest.raises(ValueError, match="unknown key"):
+        settings.load(tree(tmp_path / "b", BASE, "[resources]\nmax_worker = 2\n"), "local", {})
+    with pytest.raises(ValueError, match="unknown section"):
+        settings.load(tree(tmp_path / "c", BASE + "[seed]\nvalue = 1\n"), "local", {})
+    with pytest.raises(ValueError, match="not int"):
+        settings.load(tree(tmp_path / "d", BASE), "local", {"ETLB_RESOURCES__MAX_WORKERS": "many"})
+
+
+def test_the_committed_environments_load_and_keep_to_the_schema():
+    for name in ("local", "ci", "platform"):
+        loaded = settings.load(ROOT, name, {})
+        assert loaded.environment == name and loaded.resources.max_workers >= 1
+    assert "core" in settings.load(ROOT, "ci", {}).compose_profiles
+
+
+def test_compose_profiles_named_by_the_environments_exist_in_the_compose_file():
+    compose = (ROOT / "platform/compose.yaml").read_text()
+    for name in ("local", "ci", "platform"):
+        for profile in settings.load(ROOT, name, {}).compose_profiles:
+            assert f"profiles: [{profile}]" in compose, (name, profile)
+
+
+def test_scratch_is_removed_after_success_and_kept_after_failure(tmp_path):
+    ok = scratch.create(tmp_path, "ok")
+    out = scratch.run_bounded([sys.executable, "-c", "pass"], ok, GIB, poll_seconds=0.05)
+    assert (out.returncode, out.kept) == (0, False) and not ok.exists()
+    bad = scratch.create(tmp_path, "bad")
+    out = scratch.run_bounded(
+        [sys.executable, "-c", "raise SystemExit(3)"], bad, GIB, poll_seconds=0.05
+    )
+    assert (out.returncode, out.kept) == (3, True) and bad.exists()
+
+
+def test_a_command_that_exceeds_the_scratch_budget_is_stopped_and_its_scratch_kept(tmp_path):
+    area = scratch.create(tmp_path, "big")
+    code = (
+        "import os, time\n"
+        "d = os.environ['TMPDIR']\n"
+        "open(d + '/blob', 'wb').write(b'x' * 3_000_000)\n"
+        "time.sleep(30)\n"
+    )
+    out = scratch.run_bounded([sys.executable, "-c", code], area, 1_000_000, poll_seconds=0.05)
+    assert out.over_budget and out.returncode == 1 and out.kept and out.peak_bytes >= 3_000_000
+
+
+def test_only_directories_created_by_the_module_are_removed(tmp_path):
+    foreign = tmp_path / "results"
+    foreign.mkdir()
+    (foreign / "a.json").write_text("{}")
+    with pytest.raises(scratch.ScratchError):
+        scratch.remove(foreign)
+    assert (foreign / "a.json").exists()
+
+
+def test_protected_evidence_and_oversized_trees_are_not_copied(tmp_path):
+    evidence = tmp_path / "verification" / "evidence"
+    evidence.mkdir(parents=True)
+    with pytest.raises(scratch.ScratchError, match="protected"):
+        scratch.bounded_copytree(evidence, tmp_path / "copy", GIB)
+    small = tmp_path / "small"
+    small.mkdir()
+    (small / "f").write_bytes(b"x" * 2000)
+    with pytest.raises(scratch.ScratchError, match="limit"):
+        scratch.bounded_copytree(small, tmp_path / "copy2", 1000)
+    scratch.bounded_copytree(small, tmp_path / "copy3", 10_000)
+    assert (tmp_path / "copy3" / "f").exists()

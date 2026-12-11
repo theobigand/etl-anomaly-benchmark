@@ -1,0 +1,22 @@
+# Platform and tooling settings. Scientific protocol parameters (seeds, budgets, severities, splits)
+# do not live here: they are versioned with their protocol and bound by a run digest.
+# No secret lives here either: credentials come from the process environment (see config/README.md).
+
+[resources]
+min_free_disk_gb = 20.0
+min_available_ram_gb = 2.0
+max_workers = 2
+worker_memory_gb = 2.0
+scratch_budget_gb = 10.0
+
+[scratch]
+# Empty: a job directory below the system temporary directory (or TMPDIR).
+dir = ""
+keep_on_success = false
+keep_on_failure = true
+
+[platform]
+compose_profiles = ["core"]
+
+[logging]
+level = "INFO"

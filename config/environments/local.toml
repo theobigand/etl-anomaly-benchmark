@@ -1,0 +1,7 @@
+# MacBook Air M4, 16 GB: one worker beside the desktop, a conservative scratch budget.
+[resources]
+max_workers = 2
+scratch_budget_gb = 10.0
+
+[platform]
+compose_profiles = ["core", "observability"]

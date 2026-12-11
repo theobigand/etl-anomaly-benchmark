@@ -1,6 +1,8 @@
 """Pre-run resource guard: refuse an expensive run when free disk or memory is below the budget.
 
-Usage: python -m tools.resource_guard [--path .] [--min-free-gb 20] [--min-ram-gb 2]
+Budgets default to config/ (python -m tools.settings); flags override them.
+
+Usage: python -m tools.resource_guard [--path .] [--env NAME] [--min-free-gb N] [--min-ram-gb N]
 Exit status 0 when the budget is met, 1 when the run should not start.
 """
 
@@ -13,6 +15,8 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from tools.settings import load
 
 GIB = 1024**3
 
@@ -72,11 +76,16 @@ def available_ram() -> int | None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--path", type=Path, default=Path("."))
-    parser.add_argument("--min-free-gb", type=float, default=20.0)
-    parser.add_argument("--min-ram-gb", type=float, default=2.0)
+    parser.add_argument("--env", help="settings environment (config/environments)")
+    parser.add_argument("--min-free-gb", type=float, help="default: the settings value")
+    parser.add_argument("--min-ram-gb", type=float, help="default: the settings value")
     args = parser.parse_args(argv)
+    budget = load(Path(__file__).resolve().parents[1], args.env).resources
     verdict = evaluate(
-        shutil.disk_usage(args.path).free, available_ram(), args.min_free_gb, args.min_ram_gb
+        shutil.disk_usage(args.path).free,
+        available_ram(),
+        args.min_free_gb or budget.min_free_disk_gb,
+        args.min_ram_gb or budget.min_available_ram_gb,
     )
     for note in verdict.notes:
         print(f"note: {note}")

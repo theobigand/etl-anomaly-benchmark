@@ -1,0 +1,155 @@
+"""Bounded scratch space and a bounded command runner.
+
+A job gets its own scratch directory (``TMPDIR`` for the command), a size budget that is polled
+while the command runs, and a retention rule: a successful job's scratch is removed, a failed or
+over-budget job's scratch is kept for diagnosis. Only directories this module created are removed,
+recognised by a marker file. Nothing else is ever deleted.
+
+Usage: python -m tools.scratch [--env NAME] -- COMMAND [ARGS...]
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+from contracts.resources import GIB
+from tools import resource_guard
+from tools.settings import load
+
+MARKER = ".etlb-scratch"
+PROTECTED = ("experiments/results", "verification/evidence", "data", "scientific-artifacts")
+
+
+class ScratchError(Exception):
+    pass
+
+
+def size_of(path: Path) -> int:
+    """Total bytes below ``path`` (symbolic links are not followed)."""
+    total = 0
+    for base, _dirs, files in os.walk(path):
+        for name in files:
+            try:
+                total += (Path(base) / name).lstat().st_size
+            except OSError:
+                continue
+    return total
+
+
+def create(base: Path | None, job: str) -> Path:
+    """A fresh scratch directory below ``base`` (default: the system temporary directory)."""
+    parent = base or Path(tempfile.gettempdir())
+    parent.mkdir(parents=True, exist_ok=True)
+    path = Path(tempfile.mkdtemp(prefix=f"etlb-{job}-", dir=parent))
+    (path / MARKER).write_text(job + "\n")
+    return path
+
+
+def remove(path: Path) -> None:
+    """Delete a scratch directory this module created; refuse anything else."""
+    if not (path / MARKER).is_file():
+        raise ScratchError(f"{path} was not created by tools.scratch; not removed")
+    shutil.rmtree(path)
+
+
+def bounded_copytree(src: Path, dst: Path, limit_bytes: int) -> None:
+    """Copy a tree only if it fits the limit; refuse protected evidence directories wholesale."""
+    resolved = src.resolve().as_posix()
+    if any(resolved.endswith(p) or f"/{p}/" in resolved + "/" for p in PROTECTED):
+        raise ScratchError(f"{src} holds protected evidence and is not copied into a workspace")
+    size = size_of(src)
+    if size > limit_bytes:
+        raise ScratchError(
+            f"{src} is {size / GIB:.2f} GiB, above the {limit_bytes / GIB:.2f} GiB limit"
+        )
+    shutil.copytree(src, dst)
+
+
+@dataclass
+class Outcome:
+    returncode: int
+    scratch: Path
+    peak_bytes: int
+    over_budget: bool
+    kept: bool
+
+
+def run_bounded(
+    command: list[str],
+    scratch: Path,
+    budget_bytes: int,
+    keep_on_success: bool = False,
+    keep_on_failure: bool = True,
+    poll_seconds: float = 1.0,
+) -> Outcome:
+    """Run ``command`` with ``TMPDIR`` set to ``scratch``; stop it when the budget is exceeded."""
+    env = {**os.environ, "TMPDIR": str(scratch)}
+    process = subprocess.Popen(command, env=env)
+    peak, over = 0, False
+    while process.poll() is None:
+        peak = max(peak, size_of(scratch))
+        if peak > budget_bytes:
+            over = True
+            process.terminate()
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+            break
+        time.sleep(poll_seconds)
+    code = process.wait()
+    peak = max(peak, size_of(scratch))
+    failed = over or code != 0
+    keep = keep_on_failure if failed else keep_on_success
+    if not keep:
+        remove(scratch)
+    return Outcome(1 if over else code, scratch, peak, over, keep)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--env")
+    parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("command", nargs=argparse.REMAINDER)
+    args = parser.parse_args(argv)
+    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if not command:
+        parser.error("a command is required after --")
+    settings = load(args.root, args.env)
+    budget = settings.resources
+    verdict = resource_guard.evaluate(
+        shutil.disk_usage(args.root).free,
+        resource_guard.available_ram(),
+        budget.min_free_disk_gb,
+        budget.min_available_ram_gb,
+    )
+    for reason in verdict.reasons:
+        print(f"refuse: {reason}", file=sys.stderr)
+    if not verdict.ok:
+        return 1
+    scratch = create(
+        Path(settings.scratch_dir) if settings.scratch_dir else None, Path(command[0]).name
+    )
+    outcome = run_bounded(
+        command,
+        scratch,
+        int(budget.scratch_budget_gb * GIB),
+        settings.keep_scratch_on_success,
+        settings.keep_scratch_on_failure,
+    )
+    state = "over budget" if outcome.over_budget else ("failed" if outcome.returncode else "ok")
+    where = f", scratch kept at {outcome.scratch}" if outcome.kept else ""
+    print(f"bounded run: {state}, peak {outcome.peak_bytes / GIB:.3f} GiB{where}", file=sys.stderr)
+    return outcome.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
