@@ -503,3 +503,216 @@ def test_plan_literal_holm_covers_numeric_and_categorical_descriptors_together(t
     for entry in (*big["moderators"].values(), *big["levels"].values()):
         if "holm_p" in entry:
             assert entry["holm_p"] >= entry["holm_p_within_kind"] - 1e-12
+
+
+# ---- export from a durable store and descriptor extraction (synthetic store) -------------------
+
+
+def _write_run(directory, digest, group, detector, recall, *, protocol="P-TAB", operator="scale"):
+    import json
+
+    run = directory / digest
+    run.mkdir(parents=True)
+    config = {
+        "protocol": protocol,
+        "detector": detector,
+        "groups": [group],
+        "category": "C1",
+        "seed": 1,
+        "operator": operator,
+        "severity": 3.0,
+        "preprocessing": "pooled",
+        "mode": "real",
+    }
+    (run / "config.json").write_text(json.dumps(config))
+    (run / "result.json").write_text(
+        json.dumps(
+            {
+                "status": "completed",
+                "config": config,
+                "recall_at_k": recall,
+                "k": 5,
+                "positives": 5,
+                "units_scored": 100,
+            }
+        )
+    )
+    (run / "ground_truth.json").write_text(json.dumps({"alerts": [1], "truth": [1]}))
+    return config
+
+
+def _synthetic_store(tmp_path):
+    import json
+
+    store = tmp_path / "store"
+    mapping = {
+        "clusters": {"ga": "ca", "gb": "cb", "gc": "cc"},
+        "curators": {"ca": "uci", "cb": "uci", "cc": "zenodo"},
+    }
+    root = tmp_path / "repo"
+    for label, (store_dir, evidence_dir) in x1.STUDY_DIRS.items():
+        (store / store_dir).mkdir(parents=True)
+        (store / store_dir / "attempts.jsonl").write_text("")
+        folder = root / x1.EVIDENCE / evidence_dir
+        folder.mkdir(parents=True, exist_ok=True)
+        if label != "E1b":
+            (folder / "group_cluster_mapping.json").write_text(json.dumps(mapping))
+    (store / "MANIFEST.sha256").write_text("abc  file\n")
+    n = 0
+    e1 = store / x1.STUDY_DIRS["E1"][0]
+    for group, rule, ml in (("ga", 0.9, 0.5), ("gb", 0.4, 0.5)):
+        for detector, recall in (("zscore", rule), ("iforest", ml)):
+            n += 1
+            _write_run(e1, f"{n:016x}", group, detector, recall)
+    e4 = store / x1.STUDY_DIRS["E4"][0]
+    for detector, recall in (("zscore", 0.8), ("iforest", 0.6)):
+        n += 1
+        _write_run(e4, f"{n:016x}", "gc", detector, recall)
+    attempt = {
+        "digest": "dead",
+        "status": "failed",
+        "stderr": "refused: below_floor",
+        "config": {
+            "protocol": "P-TAB",
+            "groups": ["gb"],
+            "operator": "shift",
+            "severity": 2.0,
+            "preprocessing": "pooled",
+        },
+    }
+    (e1 / "attempts.jsonl").write_text(json.dumps(attempt) + "\n")
+    cov = root / x1.EVIDENCE / "coverage"
+    cov.mkdir(parents=True)
+    (cov / "group_coverage_matrix_2026-12-06.json").write_text(
+        json.dumps({"rows": [{"group": "gz", "cluster": "cz", "disposition": "reserved_holdout"}]})
+    )
+    return root, store
+
+
+def test_export_inputs_computes_contrasts_weights_attempts_and_provenance(tmp_path, monkeypatch):
+    import hashlib
+    import json
+
+    root, store = _synthetic_store(tmp_path)
+    monkeypatch.setattr(x1, "check_exports", lambda *_: None)
+    body = x1.export_inputs(root, store)
+    assert body["version"] == x1.INPUTS_VERSION
+    assert body["store"]["manifest_sha256"] == hashlib.sha256(b"abc  file\n").hexdigest()
+    assert body["store"]["runs"] == {"E1": 4, "E1b": 0, "E3": 0, "E4": 2}
+    assert set(body["store"]["result_sha256"]) == {"E1", "E1b", "E3", "E4"}
+    arm = "P-TAB|scale|3.0|pooled"
+    e1 = body["studies"]["E1"]["arms"][arm]
+    assert e1["differences"] == pytest.approx({"ca": 0.4, "cb": -0.1})
+    assert e1["participations"] == {"ca": 1, "cb": 1}
+    assert body["studies"]["E4"]["arms"][arm]["differences"] == pytest.approx({"cc": 0.2})
+    assert body["groups"]["ga"] == {
+        "category": "C1",
+        "cluster": "ca",
+        "curator": "uci",
+        "studies": ["E1"],
+    }
+    assert body["groups"]["gc"]["studies"] == ["E4"] and body["groups"]["gc"]["curator"] == "zenodo"
+    shift = "P-TAB|shift|2.0|pooled"
+    assert body["studies"]["E1"]["attempted_clusters"] == {shift: ["cb"]}
+    assert body["studies"]["E1"]["attempts"]["by_protocol"] == {"P-TAB": {"refused_below_floor": 1}}
+    assert json.dumps(body)
+
+
+def test_export_inputs_refuses_a_reserved_cluster(tmp_path, monkeypatch):
+    import json
+
+    root, store = _synthetic_store(tmp_path)
+    monkeypatch.setattr(x1, "check_exports", lambda *_: None)
+    cov = root / x1.EVIDENCE / "coverage/group_coverage_matrix_2026-12-06.json"
+    cov.write_text(
+        json.dumps({"rows": [{"group": "gb", "cluster": "cb", "disposition": "reserved_holdout"}]})
+    )
+    with pytest.raises(ValueError, match="reserved clusters in an X1 input: cb"):
+        x1.export_inputs(root, store)
+
+
+def test_main_export_writes_the_inputs_file(tmp_path, monkeypatch, capsys):
+    import json
+
+    root, store = _synthetic_store(tmp_path)
+    monkeypatch.setattr(x1, "check_exports", lambda *_: None)
+    (root / x1.STUDIES).mkdir(parents=True)
+    assert x1.main(["--root", str(root), "export", "--store", str(store)]) == 0
+    assert capsys.readouterr().out.strip() == f"3 P-TAB groups -> {x1.INPUTS}"
+    written = json.loads((root / x1.INPUTS).read_text())
+    assert set(written["groups"]) == {"ga", "gb", "gc"}
+    assert (root / x1.INPUTS).read_text().endswith("}\n")
+
+
+def _descriptor_root(tmp_path):
+    import json
+
+    root, _ = _synthetic_store(tmp_path)
+    registry = root / x1.EVIDENCE / "dataset_registry_v2"
+    registry.mkdir(parents=True)
+    (registry / "readiness_facts.json").write_text(
+        json.dumps({"facts": {"fa": {"units": 1000}, "fb": {"units": 0}}})
+    )
+    (registry / "experimental_views.json").write_text(
+        json.dumps({"va": {"files": {"a.csv": {"sha256": "ff"}}}})
+    )
+    return root
+
+
+def test_extract_descriptors_uses_registry_units_records_digests_and_failures(
+    tmp_path, monkeypatch
+):
+    import pandas as pd
+    import unit_executor as ue
+
+    root = _descriptor_root(tmp_path)
+    frame = pd.DataFrame({"v": [1.0, 2.0, 3.0, 4.0], "w": ["a", "a", "b", "b"]})
+
+    def fake(protocol, group, category, evidence, views):
+        assert protocol == "P-TAB" and category == "C1" and views == Path("views")
+        assert evidence == root / x1.EVIDENCE / "dataset_registry_v2"
+        if group == "gb":
+            raise RuntimeError("view is not built locally " + "x" * 300)
+        return frame, {"fact": "fa" if group == "ga" else "fb", "view": "va", "files": ["a.csv"]}
+
+    monkeypatch.setattr(ue, "load_real", fake)
+    groups = {
+        g: {"category": "C1", "cluster": c} for g, c in (("ga", "ca"), ("gb", "cb"), ("gc", "cc"))
+    }
+    body = x1.extract_descriptors(root, Path("views"), groups)
+    assert body["version"] == x1.DESCRIPTORS_VERSION
+    assert set(body["environment"]) == {"pandas", "numpy"}
+    ga = body["groups"]["ga"]
+    assert ga["log10_units"] == pytest.approx(3.0) and ga["columns"] == 2.0
+    assert ga["_view"] == "va" and ga["_sha256"] == {"a.csv": "ff"}
+    assert body["groups"]["gb"]["failure"].startswith("RuntimeError: view is not built")
+    assert len(body["groups"]["gb"]["failure"]) == 200
+    assert body["groups"]["gc"] == {"failure": "registry units missing"}
+
+
+def test_extract_descriptors_refuses_a_reserved_cluster(tmp_path):
+    root = _descriptor_root(tmp_path)
+    with pytest.raises(ValueError, match="reserved clusters"):
+        x1.extract_descriptors(root, Path("views"), {"gz": {"category": "C1", "cluster": "cz"}})
+
+
+def test_main_descriptors_writes_the_file_and_reports_failures(tmp_path, monkeypatch, capsys):
+    import json
+
+    import pandas as pd
+    import unit_executor as ue
+
+    root = _descriptor_root(tmp_path)
+    (root / x1.STUDIES).mkdir(parents=True)
+    (root / x1.INPUTS).write_text(
+        json.dumps({"groups": {"ga": {"category": "C1", "cluster": "ca"}}})
+    )
+    frame = pd.DataFrame({"v": [1.0, 2.0]})
+    monkeypatch.setattr(
+        ue,
+        "load_real",
+        lambda *a: (frame, {"fact": "fa", "view": "va", "files": ["a.csv"]}),
+    )
+    assert x1.main(["--root", str(root), "descriptors", "--views", "v"]) == 0
+    assert capsys.readouterr().out.strip() == f"1 groups, 0 failed -> {x1.DESCRIPTORS}"
+    assert "ga" in json.loads((root / x1.DESCRIPTORS).read_text())["groups"]
