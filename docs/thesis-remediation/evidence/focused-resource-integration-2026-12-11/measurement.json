@@ -6,7 +6,7 @@
   "platform": "macOS arm64 (case-insensitive default volume)",
   "python": "3.13"
  },
- "kind": "local focused re-measurement of pilot_runner.py after the resource integration (bounded scratch, admission guard, host-sized workers); does not replace or relabel earlier records; not the controller campaign, not attested",
+ "kind": "local focused re-measurements of governed modules changed by the resource integration; do not replace or relabel earlier records; not the controller campaign, not attested",
  "modules": {
   "research/pilot_runner.py": {
    "eligible": 641,
@@ -17,9 +17,19 @@
    "status": "PASS_RAW",
    "survived": 10,
    "threshold": 95
+  },
+  "verification/mutation_run.py": {
+   "eligible": 439,
+   "killed": 433,
+   "level": "L4",
+   "raw_score": 98.63,
+   "source_sha256": "c2aeeaa61b123d267e849de817f0ad5314ccfeb40e486fd22663634298c22acd",
+   "status": "PASS_RAW",
+   "survived": 6,
+   "threshold": 98
   }
  },
- "note": "A first run gave 598 killed and 43 survived (93.3 percent, below L3); tests were added for the settings pass-through, the exact refusal message, the registered protocol order, nested output creation, the memory admission check, the command line, the logged configuration, a short stderr, the help text and the environment and CPU count wiring, and the run was repeated. The ten remaining survivors were not marked equivalent or reviewed: two are the case of result.json and utilization_ledger.json, which a case-insensitive volume cannot tell apart; four wrap a help string in XX, which the help test accepts because it checks for the phrase as a substring; two are in pool.shutdown(wait); two are the --limit default, whose effect the tests do not reach. The measurement was run on a case-insensitive volume, unlike the earlier case-sensitive records.",
+ "note": "A first run gave 598 killed and 43 survived (93.3 percent, below L3); tests were added for the settings pass-through, the exact refusal message, the registered protocol order, nested output creation, the memory admission check, the command line, the logged configuration, a short stderr, the help text and the environment and CPU count wiring, and the run was repeated. The ten remaining survivors were not marked equivalent or reviewed: two are the case of result.json and utilization_ledger.json, which a case-insensitive volume cannot tell apart; four wrap a help string in XX, which the help test accepts because it checks for the phrase as a substring; two are in pool.shutdown(wait); two are the --limit default, whose effect the tests do not reach. The measurement was run on a case-insensitive volume, unlike the earlier case-sensitive records. verification/mutation_run.py (L4): measured with conda python 3.11, mutmut 3.8.0, on a case-sensitive APFS volume (a 3 GB sparse image created for the run, TMPDIR on it), tests tests/verifier/test_mutation_run.py and test_mutation_run_contracts.py. The mutation venv (python 3.13) cannot run its native-verdict test: the function hash the test pins depends on the Python version, which is an environment incompatibility, not a defect. A first run on the default volume gave 414 of 439; tests were added for the settings pass-through, the guard, the worker fallback, the scratch name and retention flags and the command line, giving 430 of 439 (97.95 percent, below L4) because three mutants only change the case of a path; on the case-sensitive volume 433 of 439 (98.63 percent) were killed. The six survivors are not marked equivalent or reviewed: the CPU fallback (max(1, cpus - 1) gives the same value for 1 and 2 cores), three cache.mkdir parents flags (the cache path has no missing parent) and two argparse defaults that the following line maps to the same value.",
  "survivors": {
   "research/pilot_runner.py": [
    "x_main__mutmut_109",
@@ -32,6 +42,14 @@
    "x_run_one__mutmut_6",
    "x_run_rows__mutmut_14",
    "x_run_rows__mutmut_15"
+  ],
+  "verification/mutation_run.py": [
+   "x_main__mutmut_13",
+   "x_main__mutmut_17",
+   "x_run__mutmut_39",
+   "x_run__mutmut_52",
+   "x_run__mutmut_54",
+   "x_run__mutmut_56"
   ]
  }
 }
