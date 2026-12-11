@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -73,6 +74,20 @@ def bounded_copytree(src: Path, dst: Path, limit_bytes: int) -> None:
     shutil.copytree(src, dst)
 
 
+def _stop(process: subprocess.Popen) -> None:
+    """Terminate the command and every process it started (its own session), then force."""
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(process.pid, sig)
+        except ProcessLookupError:
+            return
+        try:
+            process.wait(timeout=10)
+            return
+        except subprocess.TimeoutExpired:
+            continue
+
+
 @dataclass
 class Outcome:
     returncode: int
@@ -92,17 +107,13 @@ def run_bounded(
 ) -> Outcome:
     """Run ``command`` with ``TMPDIR`` set to ``scratch``; stop it when the budget is exceeded."""
     env = {**os.environ, "TMPDIR": str(scratch)}
-    process = subprocess.Popen(command, env=env)
+    process = subprocess.Popen(command, env=env, start_new_session=True)
     peak, over = 0, False
     while process.poll() is None:
         peak = max(peak, size_of(scratch))
         if peak > budget_bytes:
             over = True
-            process.terminate()
-            try:
-                process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                process.kill()
+            _stop(process)
             break
         time.sleep(poll_seconds)
     code = process.wait()
