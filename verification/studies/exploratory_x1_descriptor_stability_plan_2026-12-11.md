@@ -82,3 +82,13 @@ No per-cluster outcome was consulted to choose them.
    is added as a third comparator and labelled unregistered.
 6. Missingness: per study and protocol, the attempt logs give attempted, completed and failed participations with the recorded reason. Descriptors exist only for P-TAB, so association with descriptors is estimable
    only for P-TAB; where every attempted group completes, that is reported and no association is fitted.
+
+## Erratum to A1, 2026-12-11 (after the first descriptor extraction, before any association was read)
+
+1. A1 says it was written before any descriptor was extracted. A shape probe (rows and columns of every registered P-TAB view through the executor's loader, no association with any contrast) ran before A1 was committed.
+   It printed table shapes only. No contrast was read next to a descriptor before A1 and no definition was chosen from it.
+2. A1 item 3 split the Holm correction into a numeric and a categorical family. The plan's family is every descriptor of an arm together. The report carries the plan-literal value as `holm_p` (the value to read) and the
+   split value as `holm_p_within_kind`, labelled secondary.
+3. The curator random-intercept sensitivity model of the plan is implemented as a one-way REML fit (no new dependency; checked against the closed-form ANOVA estimator on balanced data).
+4. Leave-one-curator-out selector intervals are reported twice: the registered cluster bootstrap and a bootstrap that resamples the held-out curators, which respects the dependence.
+5. The 30-cluster gate for a descriptor and for an arm is an implementation rule fixed before the first run; it is not in the registered text above and is reported as such.

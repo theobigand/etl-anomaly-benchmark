@@ -1,0 +1,1389 @@
+{
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6"
+  },
+  "groups": {
+    "ademe_dpe": {
+      "_sha256": {
+        "dpe.csv": "cb71f5c003233d1ee818d9cc91cc6c2c3e8518266d0d739fbd85c5e07ea7bffe"
+      },
+      "_view": "ademe_dpe_existant",
+      "columns": 21.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.698978690139,
+      "log10_card_median": 0.954242509439,
+      "log10_units": 4.698970004336,
+      "missing_share": 0.037364761905,
+      "rows_read": 50000.0,
+      "share_categorical": 0.714285714286,
+      "share_numeric": 0.238095238095,
+      "share_text": 0.047619047619
+    },
+    "cftc_cot_disaggregated": {
+      "_sha256": {
+        "cot_positions.csv": "9735743b4ece5f56814ae0fd622b0d524a2239794e1c23d9d7fb8e224f78890b"
+      },
+      "_view": "cftc_cot_disaggregated",
+      "columns": 20.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.368825930959,
+      "log10_card_median": 3.96879542669,
+      "log10_units": 4.435063590165,
+      "missing_share": 0.0,
+      "rows_read": 27231.0,
+      "share_categorical": 0.3,
+      "share_numeric": 0.7,
+      "share_text": 0.0
+    },
+    "city_of_austin_campaign_finance": {
+      "_sha256": {
+        "transactions.csv": "a713b15157f333e839d26a680adca37dc0cdc4f6c52898cbac4b777bceefa892"
+      },
+      "_view": "austin_campaign_finance",
+      "columns": 27.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 3.562887381294,
+      "log10_card_median": 0.602059991328,
+      "log10_units": 3.562768543017,
+      "missing_share": 0.404802448864,
+      "rows_read": 3654.0,
+      "share_categorical": 0.740740740741,
+      "share_numeric": 0.222222222222,
+      "share_text": 0.037037037037
+    },
+    "coatings_multinational": {
+      "_sha256": {
+        "events.csv": "2d5cdb21e80f1294cfcee8f887bbee97c6fe513e6c4bf1e2df1d9365248fdcc1"
+      },
+      "_view": "4tu_bpic19",
+      "columns": 7.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.478624205312,
+      "log10_card_median": 2.96567197122,
+      "log10_units": 5.161128325362,
+      "missing_share": 0.142857142857,
+      "rows_read": 144920.0,
+      "share_categorical": 0.571428571429,
+      "share_numeric": 0.428571428571,
+      "share_text": 0.0
+    },
+    "colorado_dam_safety_registry": {
+      "_sha256": {
+        "dams.csv": "f3cd5776d651b68477ccee46dac9709be0f6e04dff8077246f89e67f4dc0e911"
+      },
+      "_view": "colorado_dam_safety",
+      "columns": 34.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.437433443798,
+      "log10_card_median": 1.835586421358,
+      "log10_units": 3.43727479741,
+      "missing_share": 0.078746588149,
+      "rows_read": 2737.0,
+      "share_categorical": 0.588235294118,
+      "share_numeric": 0.382352941176,
+      "share_text": 0.029411764706
+    },
+    "dft_stats19": {
+      "_sha256": {
+        "casualty.csv": "84d86241d545597af3458ff55b3842e2ac912cc8bfc3cc2e6791364dcf61b1df",
+        "collision.csv": "d624778535f40c3270e0e19dfeb76a00601230ee2533dc625a2c38bba0cf5402",
+        "vehicle.csv": "948bb6bf2622b15de4e41b97b560ec60a0b8166ea7c6a1d5cf7d2c075382afd5"
+      },
+      "_view": "dft_stats19_2023",
+      "columns": 22.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 5.018113555076,
+      "log10_card_median": 0.99113561652,
+      "log10_units": 5.018109389522,
+      "missing_share": 0.0,
+      "rows_read": 132977.0,
+      "share_categorical": 0.0,
+      "share_numeric": 0.954545454545,
+      "share_text": 0.045454545455
+    },
+    "dgal_alimconfiance": {
+      "_sha256": {
+        "inspections.csv": "cc691781fdc1a437f0bf31ec0824dfa6b434464db40f42d02a8257032128cf9f"
+      },
+      "_view": "dgal_alimconfiance",
+      "columns": 16.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.852656847229,
+      "log10_card_median": 0.928666248216,
+      "log10_units": 4.852650750028,
+      "missing_share": 0.029166900657,
+      "rows_read": 71228.0,
+      "share_categorical": 0.75,
+      "share_numeric": 0.1875,
+      "share_text": 0.0625
+    },
+    "fta_national_transit_database": {
+      "_sha256": {
+        "ridership.csv": "2967bbad2d15448994f9685377f0132d2e76f614ae62a3d0ec028029bc1541dc"
+      },
+      "_view": "fta_ntd_monthly_ridership",
+      "columns": 16.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.789538408694,
+      "log10_card_median": 2.12528318452,
+      "log10_units": 4.870245844835,
+      "missing_share": 0.000480296065,
+      "rows_read": 74173.0,
+      "share_categorical": 0.5625,
+      "share_numeric": 0.4375,
+      "share_text": 0.0
+    },
+    "hm_land_registry": {
+      "_sha256": {
+        "sales.csv": "11dd66aa38e514ec7efda4c244e0d0c98e6c65631f407f68a442a8bb5068b1a7"
+      },
+      "_view": "hmlr_price_paid",
+      "columns": 10.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 5.255827082703,
+      "log10_card_median": 1.41752805086,
+      "log10_units": 5.255824673028,
+      "missing_share": 0.000301283367,
+      "rows_read": 180229.0,
+      "share_categorical": 0.8,
+      "share_numeric": 0.1,
+      "share_text": 0.1
+    },
+    "inpi_bce_ratios": {
+      "_sha256": {
+        "ratios.csv": "2f92bbcc21280eb66057bb0cc5511350c3ec5fb3d3386b16dfd33bde62565fe9"
+      },
+      "_view": "inpi_bce_ratios",
+      "columns": 22.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.354012345667,
+      "log10_card_median": 4.247360159949,
+      "log10_units": 4.361954365353,
+      "missing_share": 0.023394908585,
+      "rows_read": 23012.0,
+      "share_categorical": 0.136363636364,
+      "share_numeric": 0.863636363636,
+      "share_text": 0.0
+    },
+    "italian_road_fines": {
+      "_sha256": {
+        "events.csv": "a689ebad28bc4f970b704b1677b7eb7f84e244da72c5e21a12d4159dc7d2e1f1"
+      },
+      "_view": "4tu_road_fines",
+      "columns": 9.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.719546723169,
+      "log10_card_median": 2.113943352307,
+      "log10_units": 5.749326556354,
+      "missing_share": 0.334958888889,
+      "rows_read": 200000.0,
+      "share_categorical": 0.555555555556,
+      "share_numeric": 0.444444444444,
+      "share_text": 0.0
+    },
+    "kanto_landslides": {
+      "_sha256": {
+        "landslides.csv": "14a742284bde99ca90aa814cc83b0e9cbe7018ade477dabe781572fd4c807c65"
+      },
+      "_view": "zen_kanto_landslides",
+      "columns": 8.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 4.338755217323,
+      "log10_card_median": 2.979894535576,
+      "log10_units": 4.3387353088,
+      "missing_share": 0.008750114605,
+      "rows_read": 21814.0,
+      "share_categorical": 0.5,
+      "share_numeric": 0.5,
+      "share_text": 0.0
+    },
+    "nhif_hospital_cases": {
+      "_sha256": {
+        "hospital_cases.csv": "c428e15bccf0ddadb6461941e5fbd411e3040df427e22fd8f4822c95bbd2d78d"
+      },
+      "_view": "zen_nhif_hospital_cases",
+      "columns": 13.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 3.454387467147,
+      "log10_card_median": 1.50514997832,
+      "log10_units": 4.638519207265,
+      "missing_share": 0.01732683334,
+      "rows_read": 43503.0,
+      "share_categorical": 0.615384615385,
+      "share_numeric": 0.384615384615,
+      "share_text": 0.0
+    },
+    "ntnu_ev_charging": {
+      "_sha256": {
+        "sessions.csv": "67fc46e22d1de7cabe53e59536eebac13d2524f6835b77508ef3afb814e35923"
+      },
+      "_view": "zen_ev_charging",
+      "columns": 7.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.548733277598,
+      "log10_card_median": 3.985965078305,
+      "log10_units": 4.54872100159,
+      "missing_share": 0.000306898348,
+      "rows_read": 35377.0,
+      "share_categorical": 0.285714285714,
+      "share_numeric": 0.285714285714,
+      "share_text": 0.428571428571
+    },
+    "nyc_tlc": {
+      "_sha256": {
+        "trips.csv": "ff7a1e846662b914a24b90420730211873c7bf77a2fedfcc987947bdc72040fd"
+      },
+      "_view": "nyc_tlc_yellow",
+      "columns": 19.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.997988910291,
+      "log10_card_median": 1.431363764159,
+      "log10_units": 5.505584055799,
+      "missing_share": 0.006785526316,
+      "rows_read": 200000.0,
+      "share_categorical": 0.157894736842,
+      "share_numeric": 0.842105263158,
+      "share_text": 0.0
+    },
+    "paleobiology_database": {
+      "_sha256": {
+        "occurrences.csv": "cd3b11ceda7195c5c640d8e49ce4c93b74517508e88bf317183f659e3ac25791"
+      },
+      "_view": "zen_pbdb",
+      "columns": 31.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 5.301032167131,
+      "log10_card_median": 2.371067862272,
+      "log10_units": 5.303427187496,
+      "missing_share": 0.213458548387,
+      "rows_read": 200000.0,
+      "share_categorical": 0.709677419355,
+      "share_numeric": 0.290322580645,
+      "share_text": 0.0
+    },
+    "paris_urban_trees": {
+      "_sha256": {
+        "trees.csv": "7d4b0a1d2f7eb176400763420844112c9c7337888e0f905312d83bfb8e75669e"
+      },
+      "_view": "paris_urban_trees",
+      "columns": 10.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 4.397957380104,
+      "log10_card_median": 1.87358933568,
+      "log10_units": 4.397940008672,
+      "missing_share": 0.034212,
+      "rows_read": 25000.0,
+      "share_categorical": 0.7,
+      "share_numeric": 0.3,
+      "share_text": 0.0
+    },
+    "port_noumea_stopovers": {
+      "_sha256": {
+        "stopovers.csv": "a99eae902c9e08395d6f552a4655168181cb3e88dc85b4aa04df801f1c88217d"
+      },
+      "_view": "zen_port_noumea",
+      "columns": 26.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.865459322662,
+      "log10_card_median": 1.88487323359,
+      "log10_units": 3.865400118179,
+      "missing_share": 0.031225420796,
+      "rows_read": 7335.0,
+      "share_categorical": 0.653846153846,
+      "share_numeric": 0.346153846154,
+      "share_text": 0.0
+    },
+    "queensland_petroleum_production": {
+      "_sha256": {
+        "production.csv": "0eb64cd047decd8c708dda83bf6370bea855ea62fde5afcc7fcd7a2b42c06e72"
+      },
+      "_view": "zen_queensland_petrol",
+      "columns": 21.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 2.802773725292,
+      "log10_card_median": 2.346352974451,
+      "log10_units": 3.011993114659,
+      "missing_share": 0.0,
+      "rows_read": 1028.0,
+      "share_categorical": 0.333333333333,
+      "share_numeric": 0.666666666667,
+      "share_text": 0.0
+    },
+    "seattle_sdci_building_permits": {
+      "_sha256": {
+        "permits.csv": "810e8b521a9d6f0a80a3d7fa1fe6e28162124da44ab08d20e59186211fd23220"
+      },
+      "_view": "seattle_building_permits",
+      "columns": 27.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 3.748498126614,
+      "log10_card_median": 1.845098040014,
+      "log10_units": 3.748420622468,
+      "missing_share": 0.13516568505,
+      "rows_read": 5603.0,
+      "share_categorical": 0.555555555556,
+      "share_numeric": 0.407407407407,
+      "share_text": 0.037037037037
+    },
+    "sffd_fire_incidents": {
+      "_sha256": {
+        "incidents.csv": "923e364e927e95457f8b177ef7645b4447805a642844371f372a1f5e6ca6ba03"
+      },
+      "_view": "sffd_fire_incidents",
+      "columns": 29.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.577882259508,
+      "log10_card_median": 1.176091259056,
+      "log10_units": 4.57870795827,
+      "missing_share": 0.034669245338,
+      "rows_read": 37906.0,
+      "share_categorical": 0.379310344828,
+      "share_numeric": 0.48275862069,
+      "share_text": 0.137931034483
+    },
+    "sncf_tgv_regularite": {
+      "_sha256": {
+        "tgv_regularity.csv": "d024377aa78e3bc97eaf3748e8bb79fe7455342dc3f913502d119dca883fea9b"
+      },
+      "_view": "sncf_tgv_regularite",
+      "columns": 23.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.103735322738,
+      "log10_card_median": 2.958563883222,
+      "log10_units": 4.110825310055,
+      "missing_share": 0.0,
+      "rows_read": 12907.0,
+      "share_categorical": 0.173913043478,
+      "share_numeric": 0.826086956522,
+      "share_text": 0.0
+    },
+    "tx_hhsc_child_care_operations": {
+      "_sha256": {
+        "operations.csv": "0d07ce63f24bb289eb8d38f068106d024ff97004eb8dbb2fac579e6a95aa4d36"
+      },
+      "_view": "tx_hhsc_child_care",
+      "columns": 29.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 4.175134758659,
+      "log10_card_median": 1.623249290398,
+      "log10_units": 4.175105740887,
+      "missing_share": 0.017034012728,
+      "rows_read": 14966.0,
+      "share_categorical": 0.551724137931,
+      "share_numeric": 0.413793103448,
+      "share_text": 0.034482758621
+    },
+    "tx_hotel_occupancy_tax_revenue": {
+      "_sha256": {
+        "revenue.csv": "ab42812797b83e5ab9417a9108eb4b71cae9b003d8e5303bd63f6f8768ec7f89"
+      },
+      "_view": "tx_hotel_occupancy_tax",
+      "columns": 19.0,
+      "duplicate_share": 0.000417536534,
+      "has_time": 0.0,
+      "log10_card_max": 3.296884475539,
+      "log10_card_median": 2.064457989227,
+      "log10_units": 3.379305517751,
+      "missing_share": 0.368596857488,
+      "rows_read": 2395.0,
+      "share_categorical": 0.105263157895,
+      "share_numeric": 0.894736842105,
+      "share_text": 0.0
+    },
+    "uci:101": {
+      "_sha256": {
+        "flat_uci_101_C2a.csv": "0b2ceb1c8cb0b062bc273e91f3130ba13dd8a7813b9728fc883e166ba4fbafb5"
+      },
+      "_view": "flat_uci_101_C2a",
+      "columns": 10.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 0.602059991328,
+      "log10_card_median": 0.602059991328,
+      "log10_units": 2.981365509079,
+      "missing_share": 0.0,
+      "rows_read": 958.0,
+      "share_categorical": 1.0,
+      "share_numeric": 0.0,
+      "share_text": 0.0
+    },
+    "uci:110": {
+      "_sha256": {
+        "flat_uci_110_C1.csv": "895f58e418581e22a22c76ad9f31703e62e9d02f4411f00224375ca1162cd8f0"
+      },
+      "_view": "flat_uci_110_C1",
+      "columns": 10.0,
+      "duplicate_share": 0.014824797844,
+      "has_time": 0.0,
+      "log10_card_max": 3.165244326125,
+      "log10_card_median": 1.78562142528,
+      "log10_units": 3.171433900943,
+      "missing_share": 0.0,
+      "rows_read": 1484.0,
+      "share_categorical": 0.1,
+      "share_numeric": 0.8,
+      "share_text": 0.1
+    },
+    "uci:143": {
+      "_sha256": {
+        "flat_uci_143_C1.csv": "d152aa9749ad4deed06c92a6ade0f1ec2184124230d779f0e7aeb3ccc452b80f"
+      },
+      "_view": "flat_uci_143_C1",
+      "columns": 15.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.545307116466,
+      "log10_card_median": 0.954242509439,
+      "log10_units": 2.838849090737,
+      "missing_share": 0.0,
+      "rows_read": 690.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:146": {
+      "_sha256": {
+        "flat_uci_146_C1.csv": "149d65ae7f517f5d594e8eb1c6ed5f159aae3d4ea217ecbca348bfc730f0c92c"
+      },
+      "_view": "flat_uci_146_C1",
+      "columns": 37.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.02118929907,
+      "log10_card_median": 1.89762709129,
+      "log10_units": 3.80854855124,
+      "missing_share": 0.0,
+      "rows_read": 6435.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:148": {
+      "_sha256": {
+        "flat_uci_148_C1.csv": "b13d8626a6b3dafba26115dfcb0c989b485fcab161d068281c5480bc48312ccc"
+      },
+      "_view": "flat_uci_148_C1",
+      "columns": 8.0,
+      "duplicate_share": 0.19624137931,
+      "has_time": 0.0,
+      "log10_card_max": 2.269512944218,
+      "log10_card_median": 1.896755502896,
+      "log10_units": 4.763427993563,
+      "missing_share": 0.0,
+      "rows_read": 29000.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:149": {
+      "_sha256": {
+        "flat_uci_149_C1.csv": "55783d84a392ad263fe7fa50300798934b0416106ec8b1f045f81390cadb3798"
+      },
+      "_view": "flat_uci_149_C1",
+      "columns": 19.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.62838893005,
+      "log10_card_median": 1.61278385672,
+      "log10_units": 2.927370363039,
+      "missing_share": 6.2212268e-05,
+      "rows_read": 846.0,
+      "share_categorical": 0.052631578947,
+      "share_numeric": 0.947368421053,
+      "share_text": 0.0
+    },
+    "uci:15": {
+      "_sha256": {
+        "flat_uci_15_C1.csv": "451cff890a564c71453afb2348e51f2707279955bf13fdb56422bd0472337fa1"
+      },
+      "_view": "flat_uci_15_C1",
+      "columns": 11.0,
+      "duplicate_share": 0.011444921316,
+      "has_time": 0.0,
+      "log10_card_max": 2.810232517995,
+      "log10_card_median": 1.041392685158,
+      "log10_units": 2.844477175746,
+      "missing_share": 0.002080894785,
+      "rows_read": 699.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:159": {
+      "_sha256": {
+        "flat_uci_159_C1.csv": "0d762a483f7a616d9d773c6b2f9bb487505bf852dc2c48df8773f63600ece94a"
+      },
+      "_view": "flat_uci_159_C1",
+      "columns": 11.0,
+      "duplicate_share": 0.006046267087,
+      "has_time": 0.0,
+      "log10_card_max": 4.271957712534,
+      "log10_card_median": 4.260095249664,
+      "log10_units": 4.279210512601,
+      "missing_share": 0.0,
+      "rows_read": 19020.0,
+      "share_categorical": 0.090909090909,
+      "share_numeric": 0.909090909091,
+      "share_text": 0.0
+    },
+    "uci:165": {
+      "_sha256": {
+        "flat_uci_165_C1.csv": "2f6e632031e655e2344153e4d84bbebcfc7d53f91cad3ab8130076a8e1d4e1be"
+      },
+      "_view": "flat_uci_165_C1",
+      "columns": 9.0,
+      "duplicate_share": 0.02427184466,
+      "has_time": 0.0,
+      "log10_card_max": 2.927370363039,
+      "log10_card_median": 2.292256071356,
+      "log10_units": 3.012837224705,
+      "missing_share": 0.0,
+      "rows_read": 1030.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:189": {
+      "_sha256": {
+        "flat_uci_189_C1.csv": "0f062b786033cf3f9c9f30ee935b97e8b3066f9f6bf6a3ca38df69e948754ad6"
+      },
+      "_view": "flat_uci_189_C1",
+      "columns": 10.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.804139432335,
+      "log10_card_median": 0.874094013503,
+      "log10_units": 2.885361220032,
+      "missing_share": 0.0,
+      "rows_read": 768.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:19": {
+      "_sha256": {
+        "flat_uci_19_C2a.csv": "0023b86e0dd3502aaa0e4a610ef4d8aebbba7ff40f53fa7c2f0543c68bee5114"
+      },
+      "_view": "flat_uci_19_C2a",
+      "columns": 7.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 0.698970004336,
+      "log10_card_median": 0.698970004336,
+      "log10_units": 3.237543738143,
+      "missing_share": 0.0,
+      "rows_read": 1728.0,
+      "share_categorical": 1.0,
+      "share_numeric": 0.0,
+      "share_text": 0.0
+    },
+    "uci:193": {
+      "_sha256": {
+        "flat_uci_193_C1.csv": "12d8c36e0070dbbb555a4c8d9897d6a1799286ede5e2a95d92ef9d73925e997b"
+      },
+      "_view": "flat_uci_193_C1",
+      "columns": 23.0,
+      "duplicate_share": 0.005174035748,
+      "has_time": 0.0,
+      "log10_card_max": 2.397940008672,
+      "log10_card_median": 1.763427993563,
+      "log10_units": 3.327563260187,
+      "missing_share": 0.0,
+      "rows_read": 2126.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:198": {
+      "_sha256": {
+        "flat_uci_198_C1.csv": "63f960aae25d897d0832e72fc83fb57a5616439950aba1716d400c374a75619c"
+      },
+      "_view": "flat_uci_198_C1",
+      "columns": 34.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.288025535388,
+      "log10_card_median": 2.546188360655,
+      "log10_units": 3.288025535388,
+      "missing_share": 0.0,
+      "rows_read": 1941.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:212": {
+      "_sha256": {
+        "flat_uci_212_C1.csv": "648335343fa5e44ea32efbaca7ac2d05f7c3fcbec6b8e716396ddd0b3093657c"
+      },
+      "_view": "flat_uci_212_C1",
+      "columns": 7.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.492760389027,
+      "log10_card_median": 2.492760389027,
+      "log10_units": 2.491361693834,
+      "missing_share": 0.0,
+      "rows_read": 310.0,
+      "share_categorical": 0.142857142857,
+      "share_numeric": 0.857142857143,
+      "share_text": 0.0
+    },
+    "uci:22": {
+      "_sha256": {
+        "flat_uci_22_C2a.csv": "4e771d74e1253c9352ce1002d245bb2bf5ee1b11a0e06b6bcf89d6c25c2dd522"
+      },
+      "_view": "flat_uci_22_C2a",
+      "columns": 36.0,
+      "duplicate_share": 0.015018773467,
+      "has_time": 0.0,
+      "log10_card_max": 0.602059991328,
+      "log10_card_median": 0.47712125472,
+      "log10_units": 3.504606770642,
+      "missing_share": 0.0,
+      "rows_read": 3196.0,
+      "share_categorical": 1.0,
+      "share_numeric": 0.0,
+      "share_text": 0.0
+    },
+    "uci:247": {
+      "_sha256": {
+        "flat_uci_247_C1.csv": "14d035f6ff783216bd3e32f05e73192ed74b89e98f5d73cd340c4262fedf9c54"
+      },
+      "_view": "flat_uci_247_C1",
+      "columns": 10.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 2.7299742857,
+      "log10_card_median": 2.72468056578,
+      "log10_units": 2.729164789693,
+      "missing_share": 0.0,
+      "rows_read": 536.0,
+      "share_categorical": 0.0,
+      "share_numeric": 0.9,
+      "share_text": 0.1
+    },
+    "uci:257": {
+      "_sha256": {
+        "flat_uci_257_C1.csv": "55ff679f1772d26fadc210cfe5be40ccc309f0d9630fd1603c9da5528e6062e4"
+      },
+      "_view": "flat_uci_257_C1",
+      "columns": 6.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.053078443483,
+      "log10_card_median": 1.975425729444,
+      "log10_units": 2.605305046141,
+      "missing_share": 0.0,
+      "rows_read": 403.0,
+      "share_categorical": 0.166666666667,
+      "share_numeric": 0.833333333333,
+      "share_text": 0.0
+    },
+    "uci:26": {
+      "_sha256": {
+        "flat_uci_26_C2a.csv": "4079f9c6cde44013b79a469fd82df511f43fadd808b0ab68c1ccf6b69812a5c9"
+      },
+      "_view": "flat_uci_26_C2a",
+      "columns": 43.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 0.602059991328,
+      "log10_card_median": 0.602059991328,
+      "log10_units": 4.829670355636,
+      "missing_share": 0.0,
+      "rows_read": 33779.0,
+      "share_categorical": 1.0,
+      "share_numeric": 0.0,
+      "share_text": 0.0
+    },
+    "uci:267": {
+      "_sha256": {
+        "flat_uci_267_C1.csv": "6da87da586c6089307c59824a5127df375fe14301ac628acc5d7b3b4a32db9a5"
+      },
+      "_view": "flat_uci_267_C1",
+      "columns": 5.0,
+      "duplicate_share": 0.01749271137,
+      "has_time": 0.0,
+      "log10_card_max": 3.126780577012,
+      "log10_card_median": 3.099335277686,
+      "log10_units": 3.137354111371,
+      "missing_share": 0.0,
+      "rows_read": 1372.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:27": {
+      "_sha256": {
+        "flat_uci_27_C2a.csv": "182c7a4e07f6e6b704af55b19bf1211c8e3d4413af391ab1da4ba1d91d07cfa2"
+      },
+      "_view": "flat_uci_27_C2a",
+      "columns": 16.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.54406804435,
+      "log10_card_median": 0.801029995664,
+      "log10_units": 2.838849090737,
+      "missing_share": 0.00606884058,
+      "rows_read": 690.0,
+      "share_categorical": 0.625,
+      "share_numeric": 0.375,
+      "share_text": 0.0
+    },
+    "uci:270": {
+      "_sha256": {
+        "flat_uci_270_C1.csv": "b7aeb6dbbe1e9d44c5fbac8a52a87ea85b502ab82413c74df655e031cc42a9ae"
+      },
+      "_view": "flat_uci_270_C1",
+      "columns": 128.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 4.143358350615,
+      "log10_card_median": 4.143061663756,
+      "log10_units": 4.143327129992,
+      "missing_share": 0.0,
+      "rows_read": 13910.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:291": {
+      "_sha256": {
+        "flat_uci_291_C1.csv": "3c03e49000be11157fa04e6613a1329a4b764f1bf0ccae270c69fad019a3d60d"
+      },
+      "_view": "flat_uci_291_C1",
+      "columns": 6.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.16345955177,
+      "log10_card_median": 1.394790356082,
+      "log10_units": 3.176958980587,
+      "missing_share": 0.0,
+      "rows_read": 1503.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:292": {
+      "_sha256": {
+        "flat_uci_292_C1.csv": "d0213b7d856bc7f98f2f52a86bedb5cb57d5b8e19959605e75bd4532d4ee0896"
+      },
+      "_view": "flat_uci_292_C1",
+      "columns": 8.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.637489729513,
+      "log10_card_median": 2.623244366368,
+      "log10_units": 2.643452676486,
+      "missing_share": 0.0,
+      "rows_read": 440.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:294": {
+      "_sha256": {
+        "flat_uci_294_C1.csv": "51848da3c8b8c29f709f159fad95443eaa8ff2e95c721a00bba582048cd207e4"
+      },
+      "_view": "flat_uci_294_C1",
+      "columns": 5.0,
+      "duplicate_share": 0.004285117057,
+      "has_time": 0.0,
+      "log10_card_max": 3.684576087388,
+      "log10_card_median": 3.443106456737,
+      "log10_units": 3.980821166644,
+      "missing_share": 0.0,
+      "rows_read": 9568.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:296": {
+      "_sha256": {
+        "flat_uci_296_C1.csv": "eb572e25bafaebcec6e5bd3d109b807818b29bdbb0cd62f07b4ef1544225bbaf"
+      },
+      "_view": "flat_uci_296_C1",
+      "columns": 82.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.033825693953,
+      "log10_card_median": 3.032618760851,
+      "log10_units": 3.033423755487,
+      "missing_share": 0.0157633243,
+      "rows_read": 1080.0,
+      "share_categorical": 0.048780487805,
+      "share_numeric": 0.939024390244,
+      "share_text": 0.012195121951
+    },
+    "uci:31": {
+      "_sha256": {
+        "flat_uci_31_C1.csv": "09bc3776891829e5ca25a43a324aeb845a2f5b867cc8d50cdd1d361a67b117da"
+      },
+      "_view": "flat_uci_31_C1",
+      "columns": 55.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.705007959333,
+      "log10_card_median": 0.47712125472,
+      "log10_units": 5.764185102235,
+      "missing_share": 0.0,
+      "rows_read": 48418.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:312": {
+      "_sha256": {
+        "flat_uci_312_C1.csv": "5e9d6d23b18f4fabbf445239ef4405c6fa0a06a4e3f314d85e4b4912a33e6d1d"
+      },
+      "_view": "flat_uci_312_C1",
+      "columns": 16.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 2.875639937004,
+      "log10_card_median": 2.856424143514,
+      "log10_units": 2.875061263392,
+      "missing_share": 0.005,
+      "rows_read": 750.0,
+      "share_categorical": 0.125,
+      "share_numeric": 0.5,
+      "share_text": 0.375
+    },
+    "uci:32": {
+      "_sha256": {
+        "flat_uci_32_C2a.csv": "7dd2e311b88d67de59c3da1a76acd3a1cc9d65509bea2c89dacb242eb6404b13"
+      },
+      "_view": "flat_uci_32_C2a",
+      "columns": 40.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.638489256955,
+      "log10_card_median": 1.034092930873,
+      "log10_units": 2.733197265107,
+      "missing_share": 0.048105360444,
+      "rows_read": 541.0,
+      "share_categorical": 0.375,
+      "share_numeric": 0.6,
+      "share_text": 0.025
+    },
+    "uci:329": {
+      "_sha256": {
+        "flat_uci_329_C1.csv": "df524e5b2637e4d254e782514f62cb7d11fdfdddbbe45291229787c1139ad32c"
+      },
+      "_view": "flat_uci_329_C1",
+      "columns": 20.0,
+      "duplicate_share": 0.004344048653,
+      "has_time": 0.0,
+      "log10_card_max": 3.05766610391,
+      "log10_card_median": 2.295932821132,
+      "log10_units": 3.06107532363,
+      "missing_share": 0.0,
+      "rows_read": 1151.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:352": {
+      "_sha256": {
+        "lines.csv": "1cf15ba5316392e05c6785ff6e7bb9c00d38841c31a8a21fe304dfbd645fa1c5"
+      },
+      "_view": "uci_online_retail",
+      "columns": 9.0,
+      "duplicate_share": 0.008445,
+      "has_time": 1.0,
+      "log10_card_max": 4.008813009052,
+      "log10_card_median": 3.432648660013,
+      "log10_units": 5.733926363815,
+      "missing_share": 0.03223,
+      "rows_read": 200000.0,
+      "share_categorical": 0.666666666667,
+      "share_numeric": 0.333333333333,
+      "share_text": 0.0
+    },
+    "uci:368": {
+      "_sha256": {
+        "flat_uci_368_C1.csv": "e890b7f75eef958ce82b8d57eea252c8267b45d5682417fd34bb716be96ce43c"
+      },
+      "_view": "flat_uci_368_C1",
+      "columns": 19.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.694605198934,
+      "log10_card_median": 2.411619705963,
+      "log10_units": 2.698970004336,
+      "missing_share": 0.000631578947,
+      "rows_read": 500.0,
+      "share_categorical": 0.052631578947,
+      "share_numeric": 0.947368421053,
+      "share_text": 0.0
+    },
+    "uci:372": {
+      "_sha256": {
+        "flat_uci_372_C1.csv": "3c2e6c139d9b52e40690fdacee2e05f04d1a8ebebca7a560f36d5f5e3d396145"
+      },
+      "_view": "flat_uci_372_C1",
+      "columns": 9.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 4.252828768041,
+      "log10_card_median": 4.252731702726,
+      "log10_units": 4.252804503746,
+      "missing_share": 0.0,
+      "rows_read": 17898.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:379": {
+      "_sha256": {
+        "flat_uci_379_C1.csv": "54012e6218bed2487e8e341d884f9433ced1299ab7dc1632590339ff72fc67ae"
+      },
+      "_view": "flat_uci_379_C1",
+      "columns": 10.0,
+      "duplicate_share": 0.464892830746,
+      "has_time": 0.0,
+      "log10_card_max": 0.602059991328,
+      "log10_card_median": 0.602059991328,
+      "log10_units": 3.131297796598,
+      "missing_share": 0.0,
+      "rows_read": 1353.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:396": {
+      "_sha256": {
+        "flat_uci_396_C1.csv": "ca6e2ce9af94d69973dda5d1812b347058154e3408abcbcf7aaa27b58138c0e4"
+      },
+      "_view": "flat_uci_396_C1",
+      "columns": 107.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.909556029241,
+      "log10_card_median": 1.799340549454,
+      "log10_units": 2.909020854211,
+      "missing_share": 0.0,
+      "rows_read": 811.0,
+      "share_categorical": 0.0,
+      "share_numeric": 0.990654205607,
+      "share_text": 0.009345794393
+    },
+    "uci:464": {
+      "_sha256": {
+        "flat_uci_464_C1.csv": "5f08c2b55e30a0b05dfdb0007435cecadb6b1945f36ca53819bd305301de0540"
+      },
+      "_view": "flat_uci_464_C1",
+      "columns": 82.0,
+      "duplicate_share": 0.003103983445,
+      "has_time": 0.0,
+      "log10_card_max": 4.180871051651,
+      "log10_card_median": 3.52711411164,
+      "log10_units": 4.327624539187,
+      "missing_share": 0.0,
+      "rows_read": 21263.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:52": {
+      "_sha256": {
+        "flat_uci_52_C1.csv": "371983b074f5fbd06e7ff638635612f614b88de725647357e2255d97ce89b276"
+      },
+      "_view": "flat_uci_52_C1",
+      "columns": 34.0,
+      "duplicate_share": 0.002849002849,
+      "has_time": 0.0,
+      "log10_card_max": 2.450249108319,
+      "log10_card_median": 2.409933123331,
+      "log10_units": 2.545307116466,
+      "missing_share": 0.0,
+      "rows_read": 351.0,
+      "share_categorical": 0.029411764706,
+      "share_numeric": 0.970588235294,
+      "share_text": 0.0
+    },
+    "uci:536": {
+      "_sha256": {
+        "flat_uci_536_C1.csv": "fb110dd6ae3c94d9f8e714ab29dd7c0a486e058fd20b36038c3c50b48f9f91c1"
+      },
+      "_view": "flat_uci_536_C1",
+      "columns": 8.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.676144680356,
+      "log10_card_median": 3.615198720829,
+      "log10_units": 3.677515704799,
+      "missing_share": 0.0,
+      "rows_read": 4759.0,
+      "share_categorical": 0.125,
+      "share_numeric": 0.5,
+      "share_text": 0.375
+    },
+    "uci:545": {
+      "_sha256": {
+        "flat_uci_545_C1.csv": "4c8c6d315d071ca9d78ca32cde0b5072d37b2f9f06fa9acc1fd6540ab738f3c3"
+      },
+      "_view": "flat_uci_545_C1",
+      "columns": 8.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.580810972661,
+      "log10_card_median": 3.57649798671,
+      "log10_units": 3.580924975676,
+      "missing_share": 0.0,
+      "rows_read": 3810.0,
+      "share_categorical": 0.125,
+      "share_numeric": 0.875,
+      "share_text": 0.0
+    },
+    "uci:551": {
+      "_sha256": {
+        "flat_uci_551_C1.csv": "50ca9753fed1d106364213f7b32e9dee02b45cbcbf406b98f4ab301fbbe06ba5"
+      },
+      "_view": "flat_uci_551_C1",
+      "columns": 12.0,
+      "duplicate_share": 0.000190564343,
+      "has_time": 0.0,
+      "log10_card_max": 4.418069163542,
+      "log10_card_median": 3.953924372946,
+      "log10_units": 4.565056398812,
+      "missing_share": 0.0,
+      "rows_read": 36733.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:597": {
+      "_sha256": {
+        "flat_uci_597_C1.csv": "addc338f82c759b4ec0273d8f33b21071e29e83cf1338fa2dd2958ab9ae76dda"
+      },
+      "_view": "flat_uci_597_C1",
+      "columns": 15.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 2.94448267215,
+      "log10_card_median": 1.113943352307,
+      "log10_units": 3.078094150406,
+      "missing_share": 0.028181565024,
+      "rows_read": 1197.0,
+      "share_categorical": 0.266666666667,
+      "share_numeric": 0.733333333333,
+      "share_text": 0.0
+    },
+    "uci:601": {
+      "_sha256": {
+        "flat_uci_601_C1.csv": "9724b2eb4479a21bf4c3266bcc68ac60a96de4453a5642dc8f4304362728c966"
+      },
+      "_view": "flat_uci_601_C1",
+      "columns": 14.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 4.000043427277,
+      "log10_card_median": 1.260569041852,
+      "log10_units": 4.0,
+      "missing_share": 0.0,
+      "rows_read": 10000.0,
+      "share_categorical": 0.071428571429,
+      "share_numeric": 0.857142857143,
+      "share_text": 0.071428571429
+    },
+    "uci:602": {
+      "_sha256": {
+        "flat_uci_602_C1.csv": "1330e4ccc5c54a925e43daf60d1409ac62dad2a21de9a25213765bee4b655787"
+      },
+      "_view": "flat_uci_602_C1",
+      "columns": 17.0,
+      "duplicate_share": 0.004995959151,
+      "has_time": 0.0,
+      "log10_card_max": 4.131746945101,
+      "log10_card_median": 4.131394081817,
+      "log10_units": 4.133890033986,
+      "missing_share": 0.0,
+      "rows_read": 13611.0,
+      "share_categorical": 0.058823529412,
+      "share_numeric": 0.941176470588,
+      "share_text": 0.0
+    },
+    "uci:69": {
+      "_sha256": {
+        "flat_uci_69_C2a.csv": "622814014217649d07941f7a03a740eacd2795dc2e8590f1e981cfcca60e6b2f"
+      },
+      "_view": "flat_uci_69_C2a",
+      "columns": 62.0,
+      "duplicate_share": 0.003761755486,
+      "has_time": 0.0,
+      "log10_card_max": 3.502290527915,
+      "log10_card_median": 0.778151250384,
+      "log10_units": 3.503790683057,
+      "missing_share": 0.0,
+      "rows_read": 3190.0,
+      "share_categorical": 0.983870967742,
+      "share_numeric": 0.0,
+      "share_text": 0.016129032258
+    },
+    "uci:73": {
+      "_sha256": {
+        "flat_uci_73_C2a.csv": "a2c75b906fb26a95f195b479f2342b6eb6435e80f173ab0db4249079da304b35"
+      },
+      "_view": "flat_uci_73_C2a",
+      "columns": 22.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 1.113943352307,
+      "log10_card_median": 0.698970004336,
+      "log10_units": 3.909769914733,
+      "missing_share": 0.013875833669,
+      "rows_read": 8124.0,
+      "share_categorical": 1.0,
+      "share_numeric": 0.0,
+      "share_text": 0.0
+    },
+    "uci:75": {
+      "_sha256": {
+        "flat_uci_75_C1.csv": "c81be96e4360988621fe76317ab5bb829cc01905adb30d54653caba7bf6668c1"
+      },
+      "_view": "flat_uci_75_C1",
+      "columns": 169.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.819478128362,
+      "log10_card_median": 2.518513939878,
+      "log10_units": 3.819412311209,
+      "missing_share": 0.0,
+      "rows_read": 6598.0,
+      "share_categorical": 0.005917159763,
+      "share_numeric": 0.988165680473,
+      "share_text": 0.005917159763
+    },
+    "uci:76": {
+      "_sha256": {
+        "flat_uci_76_C2a.csv": "cfd50f92b8b65b8d398670ce13f1e78fbc0d452ff26906de8b4497f909716951"
+      },
+      "_view": "flat_uci_76_C2a",
+      "columns": 9.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 0.778151250384,
+      "log10_card_median": 0.602059991328,
+      "log10_units": 4.112605001535,
+      "missing_share": 0.0,
+      "rows_read": 12960.0,
+      "share_categorical": 1.0,
+      "share_numeric": 0.0,
+      "share_text": 0.0
+    },
+    "uci:78": {
+      "_sha256": {
+        "flat_uci_78_C1.csv": "63fc3776b17786462c02924e27faa0106f2fbc57c9001e6da8018958dabe87ad"
+      },
+      "_view": "flat_uci_78_C1",
+      "columns": 11.0,
+      "duplicate_share": 0.012241914855,
+      "has_time": 0.0,
+      "log10_card_max": 3.235275876687,
+      "log10_card_median": 2.852479993637,
+      "log10_units": 3.738225448143,
+      "missing_share": 0.0,
+      "rows_read": 5473.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:80": {
+      "_sha256": {
+        "flat_uci_80_C1.csv": "3a3043879657816e18af4bc0822cb89aff03b30988511590e2c05454ce092656"
+      },
+      "_view": "flat_uci_80_C1",
+      "columns": 17.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.008600171762,
+      "log10_card_median": 2.008600171762,
+      "log10_units": 4.041076719715,
+      "missing_share": 0.0,
+      "rows_read": 10992.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:850": {
+      "_sha256": {
+        "flat_uci_850_C1.csv": "47d7b6ae8b3b89d2349f3794a446e0196b3f9f140917920280273ded3f44dc83"
+      },
+      "_view": "flat_uci_850_C1",
+      "columns": 8.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 2.954724790979,
+      "log10_card_median": 2.954724790979,
+      "log10_units": 2.954242509439,
+      "missing_share": 0.0,
+      "rows_read": 900.0,
+      "share_categorical": 0.125,
+      "share_numeric": 0.875,
+      "share_text": 0.0
+    },
+    "uci:864": {
+      "_sha256": {
+        "flat_uci_864_C1.csv": "ecfef9dd4761dccd7153095bdadcae4783e77288e7a3474794ea3d46221422d6"
+      },
+      "_view": "flat_uci_864_C1",
+      "columns": 19.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 4.00560944536,
+      "log10_card_median": 1.880813592281,
+      "log10_units": 4.005566571133,
+      "missing_share": 0.0,
+      "rows_read": 10129.0,
+      "share_categorical": 0.052631578947,
+      "share_numeric": 0.894736842105,
+      "share_text": 0.052631578947
+    },
+    "uci:94": {
+      "_sha256": {
+        "flat_uci_94_C1.csv": "68df02d322b0a20140f7aeaa8b8094ce94b7b6c5ff17ab6900a6252ebe0cf72b"
+      },
+      "_view": "flat_uci_94_C1",
+      "columns": 58.0,
+      "duplicate_share": 0.084981525755,
+      "has_time": 0.0,
+      "log10_card_max": 3.334855689617,
+      "log10_card_median": 2.245484625296,
+      "log10_units": 3.662852233265,
+      "missing_share": 0.0,
+      "rows_read": 4601.0,
+      "share_categorical": 0.0,
+      "share_numeric": 1.0,
+      "share_text": 0.0
+    },
+    "uci:967": {
+      "_sha256": {
+        "flat_uci_967_C2a.csv": "13a398138ce44efa36edb5954a7d7840b2e7e0bcd1a0d7f106a8b0bbf561dd8d"
+      },
+      "_view": "flat_uci_967_C2a",
+      "columns": 55.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 4.673573796423,
+      "log10_card_median": 1.785329835011,
+      "log10_units": 5.372534591703,
+      "missing_share": 0.0,
+      "rows_read": 47159.0,
+      "share_categorical": 0.018181818182,
+      "share_numeric": 0.909090909091,
+      "share_text": 0.072727272727
+    },
+    "uk_ledger_mhra": {
+      "_sha256": {
+        "mhra.csv": "28ebf6f1a97e272e9e41db01af433e0d34c4345ca52da28723fc2c4532f3910b"
+      },
+      "_view": "ukspend",
+      "columns": 7.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 3.095518042323,
+      "log10_card_median": 2.28780172993,
+      "log10_units": 3.123851640967,
+      "missing_share": 0.0,
+      "rows_read": 1330.0,
+      "share_categorical": 0.714285714286,
+      "share_numeric": 0.142857142857,
+      "share_text": 0.142857142857
+    },
+    "uk_ledger_nhsbsa": {
+      "_sha256": {
+        "nhsbsa.csv": "4a39834f034805aea917445d1688b0e85687ee55d01423a55db91cdb8bf576a6"
+      },
+      "_view": "ukspend",
+      "columns": 7.0,
+      "duplicate_share": 0.001150417026,
+      "has_time": 1.0,
+      "log10_card_max": 3.50799072482,
+      "log10_card_median": 2.19033169817,
+      "log10_units": 3.541204690683,
+      "missing_share": 0.021200542339,
+      "rows_read": 3477.0,
+      "share_categorical": 0.714285714286,
+      "share_numeric": 0.285714285714,
+      "share_text": 0.0
+    },
+    "wa_ecology_ghg_reports": {
+      "_sha256": {
+        "emissions.csv": "1ea90e44bd5f2741471041fd873327de7b6864e697af8c6945baea472c334825"
+      },
+      "_view": "wa_ghg_reporting",
+      "columns": 22.0,
+      "duplicate_share": 0.0,
+      "has_time": 0.0,
+      "log10_card_max": 3.391464411839,
+      "log10_card_median": 1.910953188676,
+      "log10_units": 3.401572845676,
+      "missing_share": 0.115304172226,
+      "rows_read": 2521.0,
+      "share_categorical": 0.454545454545,
+      "share_numeric": 0.545454545455,
+      "share_text": 0.0
+    },
+    "world_bank_projects": {
+      "_sha256": {
+        "projects.csv": "31f0d296db10c3f058b524bd795502eaf0f85379aa49e9daaffa047207c4f2c3"
+      },
+      "_view": "wb_lending_projects",
+      "columns": 17.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 3.699056854548,
+      "log10_card_median": 2.198657086954,
+      "log10_units": 3.698970004336,
+      "missing_share": 0.065564705882,
+      "rows_read": 5000.0,
+      "share_categorical": 0.529411764706,
+      "share_numeric": 0.411764705882,
+      "share_text": 0.058823529412
+    },
+    "zambia_procurement": {
+      "_sha256": {
+        "awards.csv": "e317f7706b19d5b901271c6fd229b9e2dcf170f1185995e9bb2bcc36c09efab2",
+        "contracts.csv": "35417978820c487160c714370713a34f0c93605cef3c929d9a9ae145f734c895"
+      },
+      "_view": "ocds_zambia",
+      "columns": 8.0,
+      "duplicate_share": 0.0,
+      "has_time": 1.0,
+      "log10_card_max": 3.47712125472,
+      "log10_card_median": 3.321963047727,
+      "log10_units": 3.47697646576,
+      "missing_share": 0.0,
+      "rows_read": 2999.0,
+      "share_categorical": 0.375,
+      "share_numeric": 0.25,
+      "share_text": 0.375
+    }
+  },
+  "version": "x1-descriptors-v1"
+}

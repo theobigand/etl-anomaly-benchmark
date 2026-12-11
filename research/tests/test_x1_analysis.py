@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import pytest
@@ -37,33 +38,6 @@ def test_influence_flags_a_sign_that_depends_on_one_curator():
     assert res["sign_survives_every_removal"] is False
 
 
-def test_selector_beats_constants_when_the_descriptor_separates_the_families():
-    keys = [f"c{i}" for i in range(40)]
-    feature = {k: float(i) for i, k in enumerate(keys)}
-    contrasts = {k: (0.4 if i >= 20 else -0.4) for i, k in enumerate(keys)}
-    curator = {k: k for k in keys}
-    res = x1.selector_regret(contrasts, feature, curator)
-    assert res["evaluated"] and res["mean_regret_selector"] < 0.05
-    assert res["mean_regret_always_rules"] == pytest.approx(0.2)
-    assert res["mean_regret_always_ml"] == pytest.approx(0.2)
-
-
-def test_selector_does_not_beat_constants_on_a_noise_descriptor():
-    keys = [f"c{i}" for i in range(40)]
-    feature = {k: float((i * 7) % 40) for i, k in enumerate(keys)}
-    contrasts = {k: (0.4 if i % 2 else -0.4) for i, k in enumerate(keys)}
-    res = x1.selector_regret(contrasts, feature, {k: k for k in keys})
-    assert (
-        res["mean_regret_selector"]
-        >= min(res["mean_regret_always_rules"], res["mean_regret_always_ml"]) - 1e-9
-    )
-
-
-def test_a_small_arm_is_not_modelled():
-    res = x1.selector_regret({"a": 0.1}, {"a": 1.0}, {"a": "a"})
-    assert res["evaluated"] is False
-
-
 def test_committed_inputs_load_and_overlap_is_refused():
     arms = x1.load_arms(ROOT)
     assert any(name.startswith("E1+E3|P-TAB") for name in arms)
@@ -95,20 +69,6 @@ def test_spearman_bootstrap_is_reproducible_and_pinned():
     assert res["ci95"] == pytest.approx([0.5949367088607596, 1.0])
 
 
-def test_selector_regret_hand_checked_constants_and_pinned_selector():
-    keys = [f"c{i}" for i in range(36)]
-    feature = {k: float(i) for i, k in enumerate(keys)}
-    contrasts = {k: (0.3 if i >= 18 else -0.2) for i, k in enumerate(keys)}
-    for i in (3, 20, 30):
-        contrasts[keys[i]] *= -1
-    curator = {k: f"u{i // 4}" for i, k in enumerate(keys)}
-    res = x1.selector_regret(contrasts, feature, curator)
-    assert res["n"] == 36
-    assert res["mean_regret_always_rules"] == pytest.approx(4.0 / 36)
-    assert res["mean_regret_always_ml"] == pytest.approx(5.0 / 36)
-    assert res["mean_regret_selector"] == pytest.approx(1.4 / 36)
-
-
 def test_holm_and_effective_numbers_on_ties_and_three_labels():
     adjusted = x1.holm({"a": 0.5, "b": 0.001, "c": 0.2, "d": 0.2})
     assert adjusted == pytest.approx({"b": 0.004, "c": 0.6, "d": 0.6, "a": 0.6})
@@ -117,102 +77,429 @@ def test_holm_and_effective_numbers_on_ties_and_three_labels():
     assert x1.inverse_simpson([]) == 0.0 and x1.kish_effective_n([]) == 0.0
 
 
+def test_frame_descriptors_are_exact_on_a_small_table():
+    import pandas as pd
+
+    frame = pd.DataFrame(
+        {
+            "a": [1.0, 2.0, None, 4.0],
+            "b": ["x", "x", "y", "y"],
+            "c": ["p", "q", "r", "s"],
+            "d": [True, False, True, False],
+        }
+    )
+    frame = pd.concat([frame, frame.iloc[[0]]], ignore_index=True)
+    out = x1.frame_descriptors(frame)
+    assert out["columns"] == 4.0
+    assert out["share_numeric"] == pytest.approx(0.25)
+    assert out["share_categorical"] == pytest.approx(0.5)
+    assert out["share_text"] == pytest.approx(0.25)
+    assert out["missing_share"] == pytest.approx(1 / 20)
+    assert out["duplicate_share"] == pytest.approx(1 / 5)
+    assert out["log10_card_max"] == pytest.approx(math.log10(5))
+    assert out["log10_card_median"] == pytest.approx((math.log10(3) + math.log10(4)) / 2)
+    assert out["has_time"] == 0.0 and out["rows_read"] == 5.0
+
+
+def test_frame_descriptors_detect_a_time_column():
+    import pandas as pd
+
+    frame = pd.DataFrame({"timestamp": pd.date_range("2020-01-01", periods=5), "v": range(5)})
+    assert x1.frame_descriptors(frame)["has_time"] == 1.0
+
+
+def test_cluster_descriptors_take_the_median_over_groups_and_skip_failures():
+    groups = {
+        "g1": {"columns": 4.0},
+        "g2": {"columns": 10.0},
+        "g3": {"columns": 6.0},
+        "bad": {"failure": "view missing"},
+    }
+    out = x1.cluster_descriptors(groups, {"g1": "c", "g2": "c", "g3": "d", "bad": "e"})
+    assert out == {"c": {"columns": 7.0}, "d": {"columns": 6.0}}
+
+
+def test_level_difference_reports_medians_of_levels_with_enough_clusters_only():
+    contrasts = {f"a{i}": 0.1 * i for i in range(6)} | {f"b{i}": 1.0 + i for i in range(5)}
+    contrasts["lone"] = 99.0
+    level = {
+        k: ("A" if k.startswith("a") else "B" if k.startswith("b") else "C") for k in contrasts
+    }
+    res = x1.level_difference(contrasts, level)
+    assert res["levels"] == {
+        "A": {"n": 6, "median": pytest.approx(0.25)},
+        "B": {"n": 5, "median": 3.0},
+    }
+    assert res["difference"] == pytest.approx(2.75)
+    assert 0.0 < res["p"] <= 0.05
+    assert x1.level_difference({"a": 1.0}, {"a": "A"})["difference"] is None
+
+
+def test_level_difference_is_not_significant_for_interleaved_levels():
+    contrasts = {f"k{i}": float(i) for i in range(12)}
+    level = {f"k{i}": ("A" if i % 2 else "B") for i in range(12)}
+    res = x1.level_difference(contrasts, level)
+    assert res["difference"] == pytest.approx(1.0) and res["p"] > 0.5
+
+
+def _selector_inputs(n=40, informative=True):
+    keys = [f"c{i}" for i in range(n)]
+    features = {k: {"x": float(i), "noise": float((i * 7) % 11)} for i, k in enumerate(keys)}
+    contrasts = {
+        k: (0.4 if (i >= n // 2) == informative or (i % 2) else -0.4) for i, k in enumerate(keys)
+    }
+    if informative:
+        contrasts = {k: (0.4 if i >= n // 2 else -0.4) for i, k in enumerate(keys)}
+    return contrasts, features, {k: f"u{i // 4}" for i, k in enumerate(keys)}
+
+
+def test_selector_cv_beats_both_constants_when_a_descriptor_separates_families():
+    contrasts, features, curator = _selector_inputs()
+    res = x1.selector_cv(contrasts, features, curator)
+    loco = res["leave_one_cluster_out"]
+    assert loco["n"] == 40
+    assert loco["mean_regret"]["always_rules"] == pytest.approx(0.2)
+    assert loco["mean_regret"]["always_ml"] == pytest.approx(0.2)
+    assert loco["mean_regret"]["tree"] < 0.05
+    assert loco["mean_regret"]["logistic"] < 0.1
+    diff = loco["regret_difference_vs"]["always_rules"]["tree"]
+    assert diff["mean"] < 0 and diff["ci95"][1] < 0
+
+
+def test_selector_cv_leave_one_curator_out_holds_out_whole_curators():
+    contrasts, features, curator = _selector_inputs()
+    res = x1.selector_cv(contrasts, features, curator)
+    assert res["leave_one_curator_out"]["n"] == 40
+    assert res["descriptors"] == ["noise", "x"]
+    assert res["seed"] == x1.SEED
+
+
+def test_selector_cv_needs_enough_clusters_and_complete_descriptors():
+    contrasts, features, curator = _selector_inputs(n=12)
+    assert x1.selector_cv(contrasts, features, curator)["evaluated"] is False
+    contrasts, features, curator = _selector_inputs()
+    del features["c3"]["noise"]
+    res = x1.selector_cv(contrasts, features, curator)
+    assert res["evaluated"] is True and res["descriptors"] == ["x"] and res["n_clusters"] == 40
+
+
+def test_kish_over_participations_differs_from_kish_over_clusters():
+    weights = {"a": 4, "b": 1, "c": 1}
+    assert x1.kish_effective_n(list(weights.values())) == pytest.approx(36 / 18)
+
+
 def synthetic_root(tmp_path: Path, n: int = 32) -> Path:
-    """A minimal evidence tree: n clusters in one arm, units known for all, columns for some."""
-    import csv
+    """A minimal evidence tree: n P-TAB clusters in the E1+E3 arm, descriptors for all of them."""
     import json
 
     ev = tmp_path / x1.EVIDENCE
+    (tmp_path / x1.STUDIES).mkdir(parents=True)
     names = [f"g{i}" for i in range(n)]
-    old = {k: 0.1 + 0.01 * i for i, k in enumerate(names[:20])}
-    new = {k: 0.1 + 0.01 * i for i, k in enumerate(names[20:], start=20)}
-    (ev / "exploratory-e3-new-clusters-2026-12-05/analysis").mkdir(parents=True)
-    (
-        ev / "exploratory-e3-new-clusters-2026-12-05/analysis/extension_report_e3_2026-12-05.json"
-    ).write_text(
-        json.dumps(
-            {
-                "arms": {
-                    "P-TAB|registered|0.0|pooled": {
-                        "old": {"differences": old},
-                        "new": {"differences": new},
-                    }
-                }
+    arm = "P-TAB|registered|0.0|pooled"
+    diffs = {k: 0.1 + 0.01 * i for i, k in enumerate(names)}
+    inputs = {
+        "version": x1.INPUTS_VERSION,
+        "groups": {
+            k: {
+                "category": "C1" if i % 2 else "C2a",
+                "cluster": k,
+                "curator": "A" if i < 16 else "B",
+                "studies": ["E1" if i < 20 else "E3"],
             }
-        )
+            for i, k in enumerate(names)
+        },
+        "studies": {
+            "E1": {
+                "arms": {
+                    arm: {
+                        "differences": {k: diffs[k] for k in names[:20]},
+                        "participations": {k: 2 for k in names[:20]},
+                    }
+                },
+                "attempts": {"attempted": 20},
+                "attempted_clusters": {arm: names[:20]},
+            },
+            "E1b": {"arms": {}, "attempts": {}, "attempted_clusters": {}},
+            "E3": {
+                "arms": {
+                    arm: {
+                        "differences": {k: diffs[k] for k in names[20:]},
+                        "participations": {k: 1 for k in names[20:]},
+                    }
+                },
+                "attempts": {"attempted": 12},
+                "attempted_clusters": {arm: names[20:]},
+            },
+            "E4": {
+                "arms": {arm: {"differences": {"x": 1.0}, "participations": {"x": 1}}},
+                "attempts": {},
+                "attempted_clusters": {arm: ["x"]},
+            },
+        },
+    }
+    (ev / "coverage").mkdir(parents=True)
+    (ev / "coverage/group_coverage_matrix_2026-12-06.json").write_text(
+        json.dumps({"rows": [{"group": "z", "cluster": "z", "disposition": "reserved_holdout"}]})
+    )
+    (tmp_path / x1.INPUTS).write_text(json.dumps(inputs))
+    groups = {}
+    for i, k in enumerate(names):
+        groups[k] = {
+            name: float((i * (j + 3)) % 17) for j, name in enumerate(x1.NUMERIC_DESCRIPTORS)
+        }
+        groups[k]["log10_units"] = 2.0 + i / 10
+        groups[k]["_view"] = k
+    (tmp_path / x1.DESCRIPTORS).write_text(json.dumps({"version": "v", "groups": groups}))
+    (ev / "dataset_registry_v2").mkdir(parents=True)
+    (tmp_path / x1.SOURCE_ATTRIBUTES).write_text(
+        json.dumps({k: {"domain": "d1" if i < 12 else "d2"} for i, k in enumerate(names)})
     )
     (ev / "exploratory-e2-structural-2026-12-04/analysis").mkdir(parents=True)
-    (ev / "exploratory-e2-structural-2026-12-04/analysis/report.json").write_text(
+    (tmp_path / x1.E2_REPORT).write_text(
         json.dumps(
             {"arms": {"P-REL|registered|0.0|pooled": {"differences": {"r1": 0.5, "r2": 0.7}}}}
         )
     )
-    (ev / "coverage").mkdir()
-    with (ev / "coverage/dataset_inventory.csv").open("w", newline="") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(["id", "rows", "features", "has_missing"])
-        for i, k in enumerate(names):
-            writer.writerow([k, 100 * (i + 1), 5 + i % 3, "True" if i % 2 else "False"])
-    (ev / "dataset_registry_v2").mkdir()
-    (ev / "dataset_registry_v2/readiness_facts.json").write_text(
-        json.dumps({"facts": {"r1": {"units": 1000}, "g0": {"units": 5}, "r2": {}}})
-    )
-    (ev / "exploratory-e3-new-clusters-2026-12-05/group_cluster_mapping.json").write_text(
-        json.dumps({"curators": {k: ("A" if i < 16 else "B") for i, k in enumerate(names)}})
-    )
     return tmp_path
 
 
-def test_descriptors_prefer_the_inventory_and_fall_back_to_registry_units(tmp_path):
-    root = synthetic_root(tmp_path)
-    desc = x1.descriptors(root, {"g0", "g1", "r1", "r2", "absent"})
-    assert desc["g0"] == {"log10_units": 2.0, "columns": 5.0, "has_missing": 0.0}
-    assert desc["g1"]["has_missing"] == 1.0 and desc["g1"]["columns"] == 6.0
-    assert desc["r1"] == {"log10_units": 3.0}
-    assert "r2" not in desc and "absent" not in desc
-
-
 def test_curators_come_from_the_mapping_files(tmp_path):
+    import json
+
     root = synthetic_root(tmp_path)
-    mapping = x1.curators_of(root)
-    assert mapping["g0"] == "A" and mapping["g20"] == "B" and len(mapping) == 32
+    mapping_dir = root / x1.EVIDENCE / "exploratory-e3-new-clusters-2026-12-05"
+    mapping_dir.mkdir(parents=True)
+    (mapping_dir / "group_cluster_mapping.json").write_text(
+        json.dumps({"clusters": {"g0": "c0"}, "curators": {"g0": "A", "g20": "B"}})
+    )
+    assert x1.curators_of(root) == {"g0": "A", "g20": "B"}
+    assert x1.cluster_mapping(root) == {
+        "clusters": {"g0": "c0"},
+        "curators": {"g0": "A", "g20": "B"},
+    }
+
+
+def test_load_arms_combines_e1_and_e3_and_keeps_e4_and_e2_separate(tmp_path):
+    root = synthetic_root(tmp_path)
+    arms = x1.load_arms(root)
+    assert len(arms["E1+E3|P-TAB|registered|0.0|pooled"]) == 32
+    assert arms["E4|P-TAB|registered|0.0|pooled"] == {"x": 1.0}
+    assert set(arms["E2|P-REL|registered|0.0|pooled"]) == {"r1", "r2"}
+    weights = x1.arm_weights(root)
+    assert weights["E1+E3|P-TAB|registered|0.0|pooled"]["g0"] == 2
+    assert weights["E1+E3|P-TAB|registered|0.0|pooled"]["g25"] == 1
+
+
+def test_overlapping_clusters_between_registered_studies_are_refused(tmp_path):
+    import json
+
+    root = synthetic_root(tmp_path)
+    body = json.loads((root / x1.INPUTS).read_text())
+    arm = "P-TAB|registered|0.0|pooled"
+    body["studies"]["E3"]["arms"][arm]["differences"]["g0"] = 0.0
+    (root / x1.INPUTS).write_text(json.dumps(body))
+    with pytest.raises(ValueError, match="overlap"):
+        x1.load_arms(root)
 
 
 def test_analyse_and_main_on_a_synthetic_tree(tmp_path):
     import json
 
     root = synthetic_root(tmp_path)
-    report = x1.analyse(root, x1.curators_of(root))
+    report = x1.analyse(root, {})
     assert report["seed"] == x1.SEED and report["min_clusters"] == 30
-    assert report["plan"].endswith("exploratory_x1_descriptor_stability_plan_2026-12-11.md")
     big = report["arms"]["E1+E3|P-TAB|registered|0.0|pooled"]
     assert big["status"] == "modelled" and big["n_clusters"] == 32
     assert big["mean"] == pytest.approx(0.1 + 0.01 * 15.5)
-    assert big["diversity"]["effective_curators"] == pytest.approx(1 / (0.25 + 0.25))
+    assert big["diversity"]["effective_curators"] == pytest.approx(2.0)
+    assert big["diversity"]["effective_domains"] == pytest.approx(
+        1 / ((12 / 32) ** 2 + (20 / 32) ** 2)
+    )
+    assert big["diversity"]["kish_clusters"] == pytest.approx(32.0)
+    assert big["diversity"]["kish_participations"] == pytest.approx(52**2 / (20 * 4 + 12))
     assert big["descriptor_coverage"] == 32
-    mod = big["moderators"]["log10_units"]
-    assert mod["rho"] == pytest.approx(1.0)
-    assert mod["p"] <= mod["holm_p"] <= 1.0
-    assert set(big["moderators"]) == {"log10_units", "columns", "has_missing"}
-    assert big["selector"]["log10_units"]["evaluated"] is True
-    small = report["arms"]["E2|P-REL|registered|0.0|pooled"]
-    assert small["status"] == "described only: 2 clusters, fewer than 30"
-    assert small["n_clusters"] == 2 and small["mean"] == pytest.approx(0.6)
-    out = Path("verification/studies/x1_test.json")
-    (tmp_path / "verification/studies").mkdir(parents=True)
-    assert x1.main(["--root", str(tmp_path), "--output", str(out)]) == 0
-    written = json.loads((tmp_path / out).read_text())
-    assert written["arms"].keys() == report["arms"].keys()
+    assert set(big["moderators"]) == set(x1.NUMERIC_DESCRIPTORS)
+    assert big["moderators"]["log10_units"]["rho"] == pytest.approx(1.0)
+    assert big["moderators"]["log10_units"]["holm_p"] >= big["moderators"]["log10_units"]["p"]
+    assert set(big["levels"]) == set(x1.CATEGORICAL_DESCRIPTORS)
+    assert big["levels"]["domain"]["levels"]["d1"]["n"] == 12
+    assert big["selector"]["evaluated"] is True
+    assert (
+        big["missingness"]["absent"] == [] and "not estimable" in big["missingness"]["association"]
+    )
+    assert big["influence_domain"]["largest_curator_share"] == pytest.approx(20 / 32)
+    assert report["arms"]["E2|P-REL|registered|0.0|pooled"]["status"].startswith(
+        "described only: 2"
+    )
+    assert report["arms"]["E4|P-TAB|registered|0.0|pooled"]["n_clusters"] == 1
+    assert "missingness" not in report["arms"]["E4|P-TAB|registered|0.0|pooled"]
+    out = Path(x1.STUDIES) / "x1_test.json"
+    assert x1.main(["--root", str(root), "analyse", "--output", str(out)]) == 0
+    assert json.loads((root / out).read_text())["arms"].keys() == report["arms"].keys()
 
 
-def test_overlapping_e1_and_e3_clusters_are_refused(tmp_path):
+def test_missingness_estimates_an_association_only_with_enough_absent_clusters():
+    features = {f"k{i}": {"columns": float(i)} for i in range(20)}
+    few = x1.missingness({f"k{i}" for i in range(18)}, set(features), features)
+    assert few["absent"] == ["k18", "k19"] and "not estimable" in few["association"]
+    many = x1.missingness({f"k{i}" for i in range(12)}, set(features), features)
+    assert many["in_arm"] == 12 and many["association"]["columns"]["rho"] > 0.5
+
+
+def test_committed_inputs_cover_every_registered_study_and_agree_with_the_reports():
     import json
 
+    inputs = json.loads((ROOT / x1.INPUTS).read_text())
+    assert set(inputs["studies"]) == {"E1", "E1b", "E3", "E4"}
+    x1.check_exports(ROOT, inputs)
+    arms = x1.load_arms(ROOT)
+    assert len(arms["E4|P-TAB|registered|0.0|pooled"]) == 45
+    descriptors = json.loads((ROOT / x1.DESCRIPTORS).read_text())["groups"]
+    assert set(descriptors) == set(inputs["groups"])
+    assert not [g for g, d in descriptors.items() if "failure" in d]
+
+
+def test_check_exports_refuses_a_contrast_that_differs_from_the_committed_report():
+    import copy
+    import json
+
+    inputs = json.loads((ROOT / x1.INPUTS).read_text())
+    bad = copy.deepcopy(inputs)
+    arm = bad["studies"]["E3"]["arms"]["P-TAB|registered|0.0|pooled"]["differences"]
+    arm[sorted(arm)[0]] += 0.01
+    with pytest.raises(ValueError, match="differ"):
+        x1.check_exports(ROOT, bad)
+    bad = copy.deepcopy(inputs)
+    arm = bad["studies"]["E4"]["arms"]["P-TAB|registered|0.0|pooled"]["differences"]
+    arm[sorted(arm)[0]] += 0.01
+    with pytest.raises(ValueError, match="E4 mean"):
+        x1.check_exports(ROOT, bad)
+
+
+# ---- review gaps: reserve guard, REML intercept, attempt-based missingness, block intervals ----
+
+
+def test_random_intercept_matches_the_anova_estimator_on_balanced_groups():
+    # three curators, four clusters each: group means 0, 1, 2 around which the spread is +-0.5
+    contrasts, curator = {}, {}
+    for j, centre in enumerate((0.0, 1.0, 2.0)):
+        for i, d in enumerate((-0.5, -0.5, 0.5, 0.5)):
+            contrasts[f"c{j}{i}"] = centre + d
+            curator[f"c{j}{i}"] = f"u{j}"
+    res = x1.random_intercept(contrasts, curator)
+    msw = 3 * 1.0 / 9  # within sum of squares 4 * 0.25 per group, 9 degrees of freedom
+    msb = 4 * 1.0  # n times the sample variance of the group means (0, 1, 2)
+    assert res["sigma2"] == pytest.approx(msw)
+    assert res["tau2"] == pytest.approx((msb - msw) / 4, rel=1e-4)
+    assert res["mean"] == pytest.approx(1.0)
+    assert res["se"] == pytest.approx(math.sqrt((res["tau2"] + res["sigma2"] / 4) / 3), rel=1e-4)
+    assert res["icc"] == pytest.approx(res["tau2"] / (res["tau2"] + res["sigma2"]))
+    assert res["boundary"] is False and res["n_groups"] == 3
+    assert res["ci95"][0] < 1.0 < res["ci95"][1]
+
+
+def test_random_intercept_reports_a_boundary_when_curators_do_not_differ():
+    contrasts = {f"c{i}": (0.2 if i % 2 else -0.2) for i in range(12)}
+    curator = {f"c{i}": f"u{i % 3}" for i in range(12)}
+    res = x1.random_intercept(contrasts, curator)
+    assert res["tau2"] == 0.0 and res["boundary"] is True and res["icc"] == 0.0
+    assert res["mean"] == pytest.approx(0.0, abs=1e-12)
+    assert res["sigma2"] == pytest.approx(12 * 0.04 / 11)
+
+
+def test_random_intercept_needs_two_groups_and_two_more_observations_than_groups():
+    assert x1.random_intercept({"a": 1.0, "b": 2.0}, {"a": "u", "b": "u"})["status"].startswith(
+        "not estimated"
+    )
+    assert x1.random_intercept({"a": 1.0, "b": 2.0}, {"a": "u", "b": "v"})["status"].startswith(
+        "not estimated"
+    )
+
+
+def test_unbalanced_random_intercept_gives_the_ml_style_shrinkage():
+    contrasts = {"a1": 1.0, "a2": 1.2, "a3": 0.8, "a4": 1.0, "b1": 3.0, "c1": 0.0, "c2": 0.2}
+    curator = {k: k[0] for k in contrasts}
+    res = x1.random_intercept(contrasts, curator)
+    assert res["status"] == "estimated" and res["tau2"] > 0
+    pooled = sum(contrasts.values()) / 7
+    assert min(contrasts.values()) < res["mean"] < max(contrasts.values())
+    assert res["mean"] != pytest.approx(pooled, abs=1e-6)
+
+
+def _store(tmp_path):
+    import json
+
+    ev = tmp_path / x1.EVIDENCE / "coverage"
+    ev.mkdir(parents=True)
+    rows = [
+        {"group": "g1", "cluster": "c1", "disposition": "exploratory_evaluation_e1"},
+        {"group": "g2", "cluster": "c2", "disposition": "reserved_holdout"},
+        {"group": "g3", "cluster": "c3", "disposition": "reserved_outcome_exposed"},
+        {"group": "g4", "cluster": "c2", "disposition": "exploratory_evaluation_e3"},
+    ]
+    (ev / "group_coverage_matrix_2026-12-06.json").write_text(json.dumps({"rows": rows}))
+    return tmp_path
+
+
+def test_reserved_clusters_include_every_cluster_that_holds_a_reserved_group(tmp_path):
+    root = _store(tmp_path)
+    assert x1.reserved_clusters(root) == {"c2", "c3"}
+
+
+def test_the_reserve_guard_refuses_a_reserved_cluster_and_passes_a_clean_input(tmp_path):
+    root = _store(tmp_path)
+    x1.refuse_reserved(root, {"c1": 0.1})
+    with pytest.raises(ValueError, match="reserved.*c2"):
+        x1.refuse_reserved(root, {"c1": 0.1, "c2": 0.2})
+
+
+def test_committed_inputs_contain_no_reserved_cluster():
+    import json
+
+    inputs = json.loads((ROOT / x1.INPUTS).read_text())
+    reserved = x1.reserved_clusters(ROOT)
+    assert len(reserved) == 31
+    clusters = {e["cluster"] for e in inputs["groups"].values()}
+    for study in inputs["studies"].values():
+        for arm in study["arms"].values():
+            clusters |= set(arm["differences"])
+    assert not clusters & reserved
+
+
+def test_attempted_clusters_are_recorded_per_arm_from_the_attempt_logs():
+    import json
+
+    inputs = json.loads((ROOT / x1.INPUTS).read_text())
+    for label in ("E1", "E3", "E4"):
+        attempted = inputs["studies"][label]["attempted_clusters"]
+        arm = "P-TAB|registered|0.0|pooled"
+        done = set(inputs["studies"][label]["arms"][arm]["differences"])
+        assert done <= set(attempted[arm])
+    assert inputs["store"]["manifest_sha256"] and inputs["store"]["runs"]["E4"] > 3000
+
+
+def test_missingness_uses_attempted_clusters_as_the_population():
+    features = {f"k{i}": {"columns": float(i)} for i in range(20)}
+    out = x1.missingness({f"k{i}" for i in range(18)}, {f"k{i}" for i in range(20)}, features)
+    assert out["population"] == 20 and out["in_arm"] == 18 and out["absent"] == ["k18", "k19"]
+
+
+def test_unit_block_interval_resamples_curators_not_clusters():
+    contrasts, features, curator = _selector_inputs()
+    res = x1.selector_cv(contrasts, features, curator)
+    loco = res["leave_one_cluster_out"]["regret_difference_vs"]["always_rules"]["tree"]
+    loc = res["leave_one_curator_out"]["regret_difference_vs"]["always_rules"]["tree"]
+    assert loco["ci95_unit_block"] == pytest.approx(loco["ci95"])
+    assert loc["ci95_unit_block"][0] <= loc["mean"] <= loc["ci95_unit_block"][1]
+
+
+def test_plan_literal_holm_covers_numeric_and_categorical_descriptors_together(tmp_path):
     root = synthetic_root(tmp_path)
-    path = root / x1.E3_REPORT
-    body = json.loads(path.read_text())
-    arm = body["arms"]["P-TAB|registered|0.0|pooled"]
-    arm["new"]["differences"]["g0"] = 0.0
-    path.write_text(json.dumps(body))
-    with pytest.raises(ValueError, match="overlap"):
-        x1.load_arms(root)
+    big = x1.analyse(root, {})["arms"]["E1+E3|P-TAB|registered|0.0|pooled"]
+    literal = {
+        f: v["holm_p"] for f, v in {**big["moderators"], **big["levels"]}.items() if "holm_p" in v
+    }
+    assert len(literal) >= 10
+    for entry in (*big["moderators"].values(), *big["levels"].values()):
+        if "holm_p" in entry:
+            assert entry["holm_p"] >= entry["holm_p_within_kind"] - 1e-12
