@@ -1095,3 +1095,70 @@ def test_main_hands_typed_paths_and_the_repository_root_to_each_step(tmp_path, m
     assert capsys.readouterr().out.startswith("2 arms, 1 modelled")
     x1.main(["--root", str(tmp_path), "analyse", "--output", "o.json"])
     assert seen["path"] == tmp_path / "o.json" and isinstance(seen["path"], Path)
+
+
+def test_selector_cv_reports_why_it_did_not_run_and_runs_at_exactly_the_gate():
+    contrasts, features, curators = _selector_inputs(n=29)
+    res = x1.selector_cv(contrasts, features, curators)
+    assert res == {
+        "evaluated": False,
+        "reason": "fewer than 30 clusters with a complete descriptor set",
+    }
+    assert x1.selector_cv({"a": 1.0}, {"b": {"x": 1.0}}, {})["evaluated"] is False
+    contrasts, features, curators = _selector_inputs(n=30)
+    assert x1.selector_cv(contrasts, features, curators)["evaluated"] is True
+
+
+def test_selector_cv_counts_a_zero_contrast_as_rules_and_breaks_a_tie_towards_rules():
+    keys = [f"c{i}" for i in range(40)]
+    features = {k: {"x": float(i)} for i, k in enumerate(keys)}
+    zero_or_ml = {k: (0.0 if i < 20 else -0.2) for i, k in enumerate(keys)}
+    res = x1.selector_cv(zero_or_ml, features, {})
+    assert res["leave_one_cluster_out"]["mean_regret"]["train_majority"] == pytest.approx(0.1)
+    keys = [f"c{i}" for i in range(41)]
+    features = {k: {"x": float(i)} for i, k in enumerate(keys)}
+    split = {k: (0.4 if i < 20 else -0.4) for i, k in enumerate(keys)}
+    res = x1.selector_cv(split, features, {})
+    assert res["leave_one_cluster_out"]["mean_regret"]["train_majority"] == pytest.approx(
+        (21 * 0.4 + 20 * 0.4) / 41
+    )
+
+
+def test_analyse_refuses_a_reserved_cluster_in_any_arm(tmp_path):
+    root = synthetic_root(tmp_path)
+
+    def change(body):
+        body["studies"]["E4"]["arms"]["P-TAB|registered|0.0|pooled"]["differences"] = {"z": 1.0}
+
+    _edit_json(root / x1.INPUTS, change)
+    with pytest.raises(ValueError, match="reserved clusters in an X1 input: z"):
+        x1.analyse(root, {})
+
+
+def test_analyse_keeps_every_moderator_after_one_that_cannot_be_estimated(tmp_path):
+    root = synthetic_root(tmp_path)
+
+    def change(body):
+        for g in ("g0", "g1", "g2"):
+            del body["groups"][g]["columns"]
+
+    _edit_json(root / x1.DESCRIPTORS, change)
+    moderators = x1.analyse(root, {})["arms"]["E1+E3|P-TAB|registered|0.0|pooled"]["moderators"]
+    assert set(moderators) == set(x1.NUMERIC_DESCRIPTORS)
+    assert "status" in moderators["columns"] and "rho" in moderators["has_time"]
+
+
+def test_analyse_takes_the_population_of_a_later_study_from_that_study_only(tmp_path):
+    root = synthetic_root(tmp_path)
+    key = "P-TAB|registered|0.0|pooled"
+
+    def change(body):
+        body["studies"]["E4"]["arms"][key] = {
+            "differences": {f"g{i}": 0.1 * i for i in range(30)},
+            "participations": {f"g{i}": 1 for i in range(30)},
+        }
+        body["studies"]["E4"]["attempted_clusters"][key] = [f"g{i}" for i in range(30)] + ["gx1"]
+
+    _edit_json(root / x1.INPUTS, change)
+    arm = x1.analyse(root, {})["arms"]["E4|" + key]
+    assert arm["status"] == "modelled" and arm["missingness"]["absent"] == ["gx1"]
