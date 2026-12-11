@@ -19,7 +19,7 @@ from typing import Any
 from contracts.resources import ResourceBudget
 
 SECRET_NAME = re.compile(r"pass(word)?|secret|token|api_?key|credential", re.IGNORECASE)
-SCHEMA = {
+SCHEMA: dict[str, dict[str, type]] = {
     "resources": {
         "min_free_disk_gb": float,
         "min_available_ram_gb": float,
