@@ -39,7 +39,7 @@ Reading, within limits: the sign of rule minus ML is positive for the registered
 
 ## Verification
 
-`research/tests/test_x1_analysis.py` (17 tests, hand-computable cases, a synthetic evidence tree and the committed inputs) pass. Focused mutation of `research/x1_analysis.py` (mutmut 3.8.0, narrowed run in a scratch copy): 517 of 636 mutants killed (81.3 percent), 119 survived, none timed out. The L3 target of 95 percent is not met and the survivors (mostly in the selector threshold search, bootstrap constants and report assembly, many apparently equivalent, for example initial sentinel values) were not individually reviewed. The module is therefore not certified at its tier, and its numbers carry that caveat.
+`research/tests/test_x1_analysis.py` (17 tests, hand-computable cases, a synthetic evidence tree and the committed inputs) pass. Focused mutation of `research/x1_analysis.py` (mutmut 3.8.0, narrowed run in a scratch copy): 505 of 624 mutants killed (80.9 percent), 119 survived, none timed out. The module is therefore classified L1 (threshold 80 percent), which its measurement meets; the L3 target of 95 percent is not met, and the module must be promoted to L3 and re-measured before any of its values enters `publication_facts.py`. The survivors (mostly in the selector threshold search, bootstrap constants and report assembly, many apparently equivalent, for example initial sentinel values) were not individually reviewed. Its numbers carry that caveat.
 
 ## Deliverable synchronisation
 

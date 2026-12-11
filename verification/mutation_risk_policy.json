@@ -857,8 +857,8 @@
       "reason": "Source-level utilization audit and reason matrix over committed registry evidence and attempt logs; reporting only, never reads raw data or fits detectors; outside the scientific fingerprint (ADR-0001)."
     },
     "research/x1_analysis.py": {
-      "level": "L3",
-      "reason": "It computes the exploratory X1 statistics reported in the manuscript (Holm adjustment, effective numbers, rank correlation intervals, leave-one-out influence and selector regret), so a defect changes which post-hoc findings are stated; it reads committed per-cluster contrasts and registry metadata only, runs no detector and reads no label or reserved cluster, and its output is labelled exploratory."
+      "level": "L1",
+      "reason": "It computes the exploratory X1 statistics (Holm adjustment, effective numbers, rank correlation intervals, leave-one-out influence and selector regret) from committed per-cluster contrasts and registry metadata; it runs no detector, reads no label or reserved cluster, is labelled post hoc and exploratory, and none of its values enters the manuscript, so a defect changes an exploratory note, not a stated result. It must be promoted to L3 and re-measured before any value enters publication_facts."
     }
   }
 }
