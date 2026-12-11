@@ -1,9 +1,10 @@
 {
   "evidence_state": {
-    "evidence-path-missing": 34,
-    "no-evidence-pointer": 133,
-    "not-applicable-unticked": 167,
-    "section-evidence-exists": 103
+    "absence-recorded": 38,
+    "not-applicable-unticked": 131,
+    "section-evidence-exists": 101,
+    "superseded-recorded": 5,
+    "verified-2026-12-11": 162
   },
   "milestone": {
     "M03": 125,
@@ -31,11 +32,10 @@
   },
   "status": {
     "BLOCKED": 4,
-    "COMPLETED": 103,
-    "IMPLEMENTED_UNVERIFIED": 167,
-    "INCOMPLETE": 114,
-    "OWNER_DEPENDENT": 45,
-    "SUPERSEDED": 4
+    "COMPLETED": 263,
+    "INCOMPLETE": 152,
+    "OWNER_DEPENDENT": 9,
+    "SUPERSEDED": 9
   },
   "tasks": 437
 }
