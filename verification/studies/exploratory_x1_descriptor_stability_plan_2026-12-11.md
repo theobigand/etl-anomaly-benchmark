@@ -55,3 +55,30 @@ Stop and record the reason if: any reserved cluster appears in an input; fewer t
 
 The exclusion paragraph counts the confirmatory reserve as "23 unexposed, 9 outcome-exposed" clusters. In `group_coverage_matrix_2026-12-06.json` the reserve is 23 groups
 (`reserved_holdout`) in 22 clusters plus 9 outcome-exposed groups in 9 clusters. The exclusion rule is unchanged: every cluster that holds a reserved group is excluded. Only the count was wrong.
+
+## Amendment A1, 2026-12-11 (before any association of a descriptor with a contrast)
+
+Written after the first X1 run (which used only committed registry metadata and showed that descriptor coverage, not the method, blocked questions 1, 4 and 5) and before any
+descriptor was extracted from a view. The plan, the 30-cluster gate, the exclusions and the multiplicity rule are unchanged. This amendment only fixes definitions the plan left open.
+No per-cluster outcome was consulted to choose them.
+
+1. E4 enters as its own study. Its per-cluster contrasts are exported from the durable store (the stored run results, no detector is run) and analysed within the `small_source` profile (budget 10 percent).
+   E4 is never pooled with E1 and E3 (budget 1 percent); cross-study statements use sign and rank only. The export is checked against the committed E4 report (identical aggregate) and, for E1 and E3, against
+   the committed per-cluster differences of the E3 extension report.
+2. Descriptors are computed for P-TAB groups only, by the registered loader of the executor (`load_real`), which verifies the view digests and never reads a column whose name matches the ground-truth vocabulary.
+   They are label-free and use only the table prefix the loader reads (rows read are recorded next to registry units).
+   - `log10_units`: log10 of the registry units of the group. `columns`: columns after the ground-truth filter.
+   - `share_numeric`, `share_categorical`, `share_text`: numeric dtype; non-numeric (or boolean) with at most half of its values distinct; other non-numeric.
+   - `missing_share`: share of null cells. `duplicate_share`: share of fully duplicated rows.
+   - `log10_card_median`, `log10_card_max`: log10(1 + distinct values) per column, median and maximum.
+   - `has_time`: whether the registered time-column rule finds a timestamp column.
+   - A cluster takes the median of its groups. Categorical descriptors are `category` (registry stratum), `domain` and `curator` (registry source attributes). A level is analysed when it holds at least five clusters of the arm.
+3. Moderators: Spearman with the registered bootstrap and Holm over the numeric descriptors of an arm. Categorical: for the levels with at least five clusters, the difference between the largest and
+   the smallest level median, with a label-permutation p-value (2,000 permutations, seed 20261211) and Holm over the categorical descriptors of the arm.
+4. Kish effective sample size: weights are the number of complete participations of each cluster in the arm (the registered analyses weight clusters equally, so over clusters Kish equals n and says nothing;
+   over participations it measures how unequal the evidence per cluster is). Both are reported.
+5. Selector: label-free numeric descriptors only; models fixed to a decision tree (depth 2, at least 3 clusters per leaf) and an L2 logistic regression (C = 1, standardised inputs); target "rules at least as good as ML";
+   evaluation by leave-one-cluster-out and leave-one-curator-out; regret as defined above against always-rules and always-ML; paired cluster bootstrap interval of the regret difference. A training-majority policy
+   is added as a third comparator and labelled unregistered.
+6. Missingness: per study and protocol, the attempt logs give attempted, completed and failed participations with the recorded reason. Descriptors exist only for P-TAB, so association with descriptors is estimable
+   only for P-TAB; where every attempted group completes, that is reported and no association is fitted.
