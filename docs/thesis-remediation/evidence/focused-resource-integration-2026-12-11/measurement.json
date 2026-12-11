@@ -1,55 +1,74 @@
 {
- "command": "python -m mutmut run \"research.pilot_runner.*\" in a scratch copy (research/, src, tools, contracts, config, verification) with a narrowed pyproject (only_mutate = research/pilot_runner.py; tests = research/tests/test_pilot_runner.py and test_small_source_profile.py), default APFS volume (case-insensitive), generated mutants rebuilt from scratch",
+ "command": "python -m mutmut run \"<module>.*\" in a scratch copy on a case-sensitive APFS volume (4 GB sparse image, TMPDIR on it), conda env etl-benchmark (python 3.11, mutmut 3.8.0), global git configuration ignored in the run (tests commit in temporary repositories), a narrowed pyproject per module (only_mutate = the module; tests = pilot_runner: research/tests/test_pilot_runner.py; mutation_run: tests/verifier/test_mutation_run.py and test_mutation_run_contracts.py; mutation_shards: tests/test_mutation_shards.py, test_mutation_shards_contracts.py, test_shard_diagnostic_contract.py, test_shard_execution_binding.py, test_shard_execution_messages.py, test_shard_installed_versions.py), generated mutants rebuilt from scratch, run one after the other; the whole set was run twice (the first copy of the survivor lists was lost with a scratch directory) and gave identical counts",
  "date": "2026-12-11",
  "environment": {
-  "mutmut": "3.8.0 (etl-mutation-venv)",
-  "platform": "macOS arm64 (case-insensitive default volume)",
-  "python": "3.13"
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64, case-sensitive volume",
+  "python": "3.11 (conda etl-benchmark)"
  },
- "kind": "local focused re-measurements of governed modules changed by the resource integration; do not replace or relabel earlier records; not the controller campaign, not attested",
+ "kind": "local focused re-measurements of the governed modules changed by the resource integration and its independent review; do not replace or relabel earlier records; not the controller campaign, not attested",
  "modules": {
   "research/pilot_runner.py": {
-   "eligible": 641,
-   "killed": 631,
+   "eligible": 644,
+   "killed": 632,
    "level": "L3",
-   "raw_score": 98.44,
-   "source_sha256": "8d7b08a661c5c73db450fa78eb613e2b96ed7c2283a58cb91c0f8736a50297a8",
+   "raw_score": 98.14,
+   "source_sha256": "8436a2c9ad996c9f89a7a9a6fc033ea4fb8cd679cbed0007875a3b38ff58642d",
    "status": "PASS_RAW",
-   "survived": 10,
+   "survived": 12,
    "threshold": 95
   },
   "verification/mutation_run.py": {
-   "eligible": 439,
-   "killed": 433,
+   "eligible": 440,
+   "killed": 436,
    "level": "L4",
-   "raw_score": 98.63,
-   "source_sha256": "c2aeeaa61b123d267e849de817f0ad5314ccfeb40e486fd22663634298c22acd",
+   "raw_score": 99.09,
+   "source_sha256": "730c1380051641d290c07d7d1dd921afd07e67917060e31cd3b8ce15439a77ff",
    "status": "PASS_RAW",
-   "survived": 6,
+   "survived": 4,
+   "threshold": 98
+  },
+  "verification/mutation_shards.py": {
+   "eligible": 1560,
+   "killed": 1553,
+   "level": "L4",
+   "raw_score": 99.55,
+   "source_sha256": "1b3a0df0c413e3ad2f98c57881c7f13e55eb8e14d75f9317f11e8fe02565880d",
+   "status": "PASS_RAW",
+   "survived": 7,
    "threshold": 98
   }
  },
- "note": "A first run gave 598 killed and 43 survived (93.3 percent, below L3); tests were added for the settings pass-through, the exact refusal message, the registered protocol order, nested output creation, the memory admission check, the command line, the logged configuration, a short stderr, the help text and the environment and CPU count wiring, and the run was repeated. The ten remaining survivors were not marked equivalent or reviewed: two are the case of result.json and utilization_ledger.json, which a case-insensitive volume cannot tell apart; four wrap a help string in XX, which the help test accepts because it checks for the phrase as a substring; two are in pool.shutdown(wait); two are the --limit default, whose effect the tests do not reach. The measurement was run on a case-insensitive volume, unlike the earlier case-sensitive records. verification/mutation_run.py (L4): measured with conda python 3.11, mutmut 3.8.0, on a case-sensitive APFS volume (a 3 GB sparse image created for the run, TMPDIR on it), tests tests/verifier/test_mutation_run.py and test_mutation_run_contracts.py. The mutation venv (python 3.13) cannot run its native-verdict test: the function hash the test pins depends on the Python version, which is an environment incompatibility, not a defect. A first run on the default volume gave 414 of 439; tests were added for the settings pass-through, the guard, the worker fallback, the scratch name and retention flags and the command line, giving 430 of 439 (97.95 percent, below L4) because three mutants only change the case of a path; on the case-sensitive volume 433 of 439 (98.63 percent) were killed. The six survivors are not marked equivalent or reviewed: the CPU fallback (max(1, cpus - 1) gives the same value for 1 and 2 cores), three cache.mkdir parents flags (the cache path has no missing parent) and two argparse defaults that the following line maps to the same value.",
+ "note": "Measured after the independent model-assisted review of the branch (it found that the controller's new scratch key made shard attempt records invalid, a default of automatic workers that would invalidate cached verdicts, subprocesses outliving an interrupted pilot runner and descendants ignoring SIGTERM; all fixed with tests first). None of the survivors is marked equivalent or reviewed. mutation_run.py: the CPU fallback (max(1, cpus - 1) is the same for 1 and 2 cores), cache.mkdir parents flags (no missing parent) and an argparse default are probably equivalent. The mutation venv (python 3.13) cannot run the native-verdict test of mutation_run because a function hash it pins depends on the Python version; the measurements use the conda environment. On the default case-insensitive volume the same module scored 430 of 439 (97.95 percent) before the final tests, because three mutants only change the case of a path. tools/scratch.py, which holds the stop and delete logic, is outside the mutation roots (DR-0001 item 4); its behaviour is covered by tests/test_settings_and_scratch.py including a descendant that ignores SIGTERM, an interrupt and a failing start hook. tests/test_sharded_release.py was left out of the shard selection because it needs git history.",
  "survivors": {
   "research/pilot_runner.py": [
-   "x_main__mutmut_109",
+   "x_main__mutmut_161",
    "x_main__mutmut_65",
    "x_main__mutmut_70",
    "x_main__mutmut_74",
    "x_main__mutmut_79",
    "x_main__mutmut_91",
    "x_main__mutmut_99",
-   "x_run_one__mutmut_6",
+   "x_run_one__mutmut_140",
+   "x_run_one__mutmut_149",
+   "x_run_one__mutmut_152",
    "x_run_rows__mutmut_14",
    "x_run_rows__mutmut_15"
   ],
   "verification/mutation_run.py": [
-   "x_main__mutmut_13",
-   "x_main__mutmut_17",
    "x_run__mutmut_39",
    "x_run__mutmut_52",
    "x_run__mutmut_54",
    "x_run__mutmut_56"
+  ],
+  "verification/mutation_shards.py": [
+   "x__digest__mutmut_5",
+   "x__execution_summary__mutmut_78",
+   "x__execution_summary__mutmut_79",
+   "x__tracked_inputs__mutmut_11",
+   "x_aggregate__mutmut_52",
+   "x_current_context__mutmut_13",
+   "x_main__mutmut_258"
   ]
  }
 }
