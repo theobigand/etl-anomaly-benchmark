@@ -1,5 +1,7 @@
 # Study X1 results and review (2026-12-11), post hoc and exploratory
 
+Superseded by `exploratory_x1_results_a1_2026-12-11.md` (amendment A1, full descriptors, E4, REML, selector). Kept unchanged as the record of the first, partial run.
+
 Plan: `exploratory_x1_descriptor_stability_plan_2026-12-11.md` (unchanged). Code: `research/x1_analysis.py`; command `PYTHONPATH=research python -m x1_analysis`; machine-readable result `exploratory_x1_report_2026-12-11.json` (seed 20261211). Inputs are committed per-cluster contrasts (rule minus ML recall at the registered alert budget) of E1, E3 and E2, plus committed registry metadata. No detector was run, no label read, no reserved cluster opened. Nothing here is confirmatory.
 
 ## What was and was not feasible

@@ -1,0 +1,2689 @@
+{
+  "groups": {
+    "ademe_dpe": {
+      "category": "C2a",
+      "cluster": "ademe_dpe",
+      "curator": "data.ademe.fr",
+      "studies": [
+        "E1"
+      ]
+    },
+    "cftc_cot_disaggregated": {
+      "category": "C2b",
+      "cluster": "cftc_cot_disaggregated",
+      "curator": "publicreporting.cftc.gov",
+      "studies": [
+        "E1"
+      ]
+    },
+    "city_of_austin_campaign_finance": {
+      "category": "C2b",
+      "cluster": "city_of_austin_campaign_finance",
+      "curator": "datahub.austintexas.gov",
+      "studies": [
+        "E4"
+      ]
+    },
+    "coatings_multinational": {
+      "category": "C2b",
+      "cluster": "coatings_multinational",
+      "curator": "4tu",
+      "studies": [
+        "E1"
+      ]
+    },
+    "colorado_dam_safety_registry": {
+      "category": "C2a",
+      "cluster": "colorado_dam_safety_registry",
+      "curator": "data.colorado.gov",
+      "studies": [
+        "E4"
+      ]
+    },
+    "dft_stats19": {
+      "category": "C2a",
+      "cluster": "dft_stats19",
+      "curator": "gov.uk",
+      "studies": [
+        "E1"
+      ]
+    },
+    "dgal_alimconfiance": {
+      "category": "C2a",
+      "cluster": "dgal_alimconfiance",
+      "curator": "dgal.opendatasoft.com",
+      "studies": [
+        "E1"
+      ]
+    },
+    "fta_national_transit_database": {
+      "category": "C2b",
+      "cluster": "fta_national_transit_database",
+      "curator": "datahub.transportation.gov",
+      "studies": [
+        "E1"
+      ]
+    },
+    "hm_land_registry": {
+      "category": "C2b",
+      "cluster": "hm_land_registry",
+      "curator": "gov.uk",
+      "studies": [
+        "E1"
+      ]
+    },
+    "inpi_bce_ratios": {
+      "category": "C2b",
+      "cluster": "inpi_bce_ratios",
+      "curator": "data economie gouv fr",
+      "studies": [
+        "E1"
+      ]
+    },
+    "italian_road_fines": {
+      "category": "C2b",
+      "cluster": "italian_road_fines",
+      "curator": "4tu",
+      "studies": [
+        "E1"
+      ]
+    },
+    "kanto_landslides": {
+      "category": "C2a",
+      "cluster": "kanto_landslides",
+      "curator": "zenodo",
+      "studies": [
+        "E1"
+      ]
+    },
+    "nhif_hospital_cases": {
+      "category": "C2a",
+      "cluster": "nhif_hospital_cases",
+      "curator": "zenodo",
+      "studies": [
+        "E1"
+      ]
+    },
+    "ntnu_ev_charging": {
+      "category": "C2b",
+      "cluster": "ntnu_ev_charging",
+      "curator": "zenodo",
+      "studies": [
+        "E1"
+      ]
+    },
+    "nyc_tlc": {
+      "category": "C2b",
+      "cluster": "nyc_tlc",
+      "curator": "nyc open data",
+      "studies": [
+        "E1"
+      ]
+    },
+    "paleobiology_database": {
+      "category": "C2a",
+      "cluster": "paleobiology_database",
+      "curator": "zenodo",
+      "studies": [
+        "E1"
+      ]
+    },
+    "paris_urban_trees": {
+      "category": "C2a",
+      "cluster": "paris_urban_trees",
+      "curator": "opendata.paris.fr",
+      "studies": [
+        "E1"
+      ]
+    },
+    "port_noumea_stopovers": {
+      "category": "C2a",
+      "cluster": "port_noumea_stopovers",
+      "curator": "zenodo",
+      "studies": [
+        "E1"
+      ]
+    },
+    "queensland_petroleum_production": {
+      "category": "C2b",
+      "cluster": "queensland_petroleum_production",
+      "curator": "zenodo",
+      "studies": [
+        "E4"
+      ]
+    },
+    "seattle_sdci_building_permits": {
+      "category": "C2a",
+      "cluster": "seattle_sdci_building_permits",
+      "curator": "data.seattle.gov",
+      "studies": [
+        "E4"
+      ]
+    },
+    "sffd_fire_incidents": {
+      "category": "C2a",
+      "cluster": "sffd_fire_incidents",
+      "curator": "datasf",
+      "studies": [
+        "E1"
+      ]
+    },
+    "sncf_tgv_regularite": {
+      "category": "C2b",
+      "cluster": "sncf_tgv_regularite",
+      "curator": "ressources.data.sncf.com",
+      "studies": [
+        "E1"
+      ]
+    },
+    "tx_hhsc_child_care_operations": {
+      "category": "C2a",
+      "cluster": "tx_hhsc_child_care_operations",
+      "curator": "data.texas.gov",
+      "studies": [
+        "E1"
+      ]
+    },
+    "tx_hotel_occupancy_tax_revenue": {
+      "category": "C2b",
+      "cluster": "tx_hotel_occupancy_tax_revenue",
+      "curator": "data.texas.gov",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:101": {
+      "category": "C2a",
+      "cluster": "uci:101",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:110": {
+      "category": "C1",
+      "cluster": "uci:110",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:143": {
+      "category": "C1",
+      "cluster": "uci:143",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:146": {
+      "category": "C1",
+      "cluster": "uci:146",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:148": {
+      "category": "C1",
+      "cluster": "uci:148",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:149": {
+      "category": "C1",
+      "cluster": "uci:149",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:15": {
+      "category": "C1",
+      "cluster": "uci:15",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:159": {
+      "category": "C1",
+      "cluster": "uci:159",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:165": {
+      "category": "C1",
+      "cluster": "uci:165",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:189": {
+      "category": "C1",
+      "cluster": "uci:189",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:19": {
+      "category": "C2a",
+      "cluster": "uci:19",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:193": {
+      "category": "C1",
+      "cluster": "uci:193",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:198": {
+      "category": "C1",
+      "cluster": "uci:198",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:212": {
+      "category": "C1",
+      "cluster": "uci:212",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:22": {
+      "category": "C2a",
+      "cluster": "uci:22",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:247": {
+      "category": "C1",
+      "cluster": "uci:247",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:257": {
+      "category": "C1",
+      "cluster": "uci:257",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:26": {
+      "category": "C2a",
+      "cluster": "uci:26",
+      "curator": "uci",
+      "studies": [
+        "E1"
+      ]
+    },
+    "uci:267": {
+      "category": "C1",
+      "cluster": "uci:267",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:27": {
+      "category": "C2a",
+      "cluster": "uci:27",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:270": {
+      "category": "C1",
+      "cluster": "uci:270",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:291": {
+      "category": "C1",
+      "cluster": "uci:291",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:292": {
+      "category": "C1",
+      "cluster": "uci:292",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:294": {
+      "category": "C1",
+      "cluster": "uci:294",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:296": {
+      "category": "C1",
+      "cluster": "uci:296",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:31": {
+      "category": "C1",
+      "cluster": "uci:31",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:312": {
+      "category": "C1",
+      "cluster": "uci:312",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:32": {
+      "category": "C2a",
+      "cluster": "uci:32",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:329": {
+      "category": "C1",
+      "cluster": "uci:329",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:352": {
+      "category": "C2b",
+      "cluster": "uci:352",
+      "curator": "uci",
+      "studies": [
+        "E1"
+      ]
+    },
+    "uci:368": {
+      "category": "C1",
+      "cluster": "uci:368",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:372": {
+      "category": "C1",
+      "cluster": "uci:372",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:379": {
+      "category": "C1",
+      "cluster": "uci:379",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:396": {
+      "category": "C1",
+      "cluster": "uci:396",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:464": {
+      "category": "C1",
+      "cluster": "uci:464",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:52": {
+      "category": "C1",
+      "cluster": "uci:52",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:536": {
+      "category": "C1",
+      "cluster": "uci:536",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:545": {
+      "category": "C1",
+      "cluster": "uci:545",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:551": {
+      "category": "C1",
+      "cluster": "uci:551",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:597": {
+      "category": "C1",
+      "cluster": "uci:597",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:601": {
+      "category": "C1",
+      "cluster": "uci:601",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:602": {
+      "category": "C1",
+      "cluster": "uci:602",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:69": {
+      "category": "C2a",
+      "cluster": "uci:69",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:73": {
+      "category": "C2a",
+      "cluster": "uci:73",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:75": {
+      "category": "C1",
+      "cluster": "uci:75",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:76": {
+      "category": "C2a",
+      "cluster": "uci:76",
+      "curator": "uci",
+      "studies": [
+        "E1"
+      ]
+    },
+    "uci:78": {
+      "category": "C1",
+      "cluster": "uci:78",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:80": {
+      "category": "C1",
+      "cluster": "uci:80",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:850": {
+      "category": "C1",
+      "cluster": "uci:850",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:864": {
+      "category": "C1",
+      "cluster": "uci:864",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uci:94": {
+      "category": "C1",
+      "cluster": "uci:94",
+      "curator": "uci",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uci:967": {
+      "category": "C2a",
+      "cluster": "uci:967",
+      "curator": "uci",
+      "studies": [
+        "E3"
+      ]
+    },
+    "uk_ledger_mhra": {
+      "category": "C2b",
+      "cluster": "uk_ledger_mhra",
+      "curator": "data.gov.uk",
+      "studies": [
+        "E4"
+      ]
+    },
+    "uk_ledger_nhsbsa": {
+      "category": "C2b",
+      "cluster": "uk_ledger_nhsbsa",
+      "curator": "data.gov.uk",
+      "studies": [
+        "E4"
+      ]
+    },
+    "wa_ecology_ghg_reports": {
+      "category": "C2b",
+      "cluster": "wa_ecology_ghg_reports",
+      "curator": "data.wa.gov",
+      "studies": [
+        "E4"
+      ]
+    },
+    "world_bank_projects": {
+      "category": "C2b",
+      "cluster": "world_bank_projects",
+      "curator": "world bank",
+      "studies": [
+        "E4"
+      ]
+    },
+    "zambia_procurement": {
+      "category": "C2b",
+      "cluster": "zambia_procurement",
+      "curator": "ocds registry",
+      "studies": [
+        "E4"
+      ]
+    }
+  },
+  "store": {
+    "manifest_sha256": "a3a74932557eb876957cf2b2efd89a809e69481a5a2eb587d8987b431c02562a",
+    "result_sha256": {
+      "E1": "dcd89711b90111899a152e7f5f9fd95d63354d3e59f36c82c164c9e2b0cb5cc1",
+      "E1b": "7b20e25f6710d9f46b005bc958af6fb6f52e6f5c37a864234b5c187fcc59be7b",
+      "E3": "75a7fccd21746fe52a46e871f333d4b4e592f5f729728aa78bd64a488918974a",
+      "E4": "6facce7da62bde6ad84561a70c6e879e30ce6508275af822fc7c00a8e9da055c"
+    },
+    "runs": {
+      "E1": 1098,
+      "E1b": 405,
+      "E3": 675,
+      "E4": 3243
+    }
+  },
+  "studies": {
+    "E1": {
+      "arms": {
+        "P-TAB|registered|0.0|pooled": {
+          "differences": {
+            "ademe_dpe": 0.6914285714285714,
+            "cftc_cot_disaggregated": -0.11607142857142852,
+            "coatings_multinational": 0.012837393021724819,
+            "dft_stats19": 0.048456568557071034,
+            "dgal_alimconfiance": 0.12683578104138854,
+            "fta_national_transit_database": -0.040540540540540515,
+            "hm_land_registry": 0.13148148148148148,
+            "inpi_bce_ratios": 0.0042016806722689065,
+            "italian_road_fines": 0.001911132345915001,
+            "kanto_landslides": 0.16294642857142855,
+            "nhif_hospital_cases": 0.05714285714285716,
+            "ntnu_ev_charging": 0.03159340659340659,
+            "nyc_tlc": 0.5191113234591496,
+            "paleobiology_database": 0.0754897276636407,
+            "paris_urban_trees": 0.5598455598455598,
+            "port_noumea_stopovers": 0.2714285714285714,
+            "sncf_tgv_regularite": -0.010714285714285732,
+            "tx_hhsc_child_care_operations": 0.061688311688311695,
+            "uci:26": -0.2014285714285715,
+            "uci:352": 0.03368370759675107,
+            "uci:76": 0.19999999999999996
+          },
+          "participations": {
+            "ademe_dpe": 1,
+            "cftc_cot_disaggregated": 1,
+            "coatings_multinational": 1,
+            "dft_stats19": 1,
+            "dgal_alimconfiance": 1,
+            "fta_national_transit_database": 1,
+            "hm_land_registry": 1,
+            "inpi_bce_ratios": 1,
+            "italian_road_fines": 1,
+            "kanto_landslides": 1,
+            "nhif_hospital_cases": 1,
+            "ntnu_ev_charging": 1,
+            "nyc_tlc": 1,
+            "paleobiology_database": 1,
+            "paris_urban_trees": 1,
+            "port_noumea_stopovers": 1,
+            "sncf_tgv_regularite": 1,
+            "tx_hhsc_child_care_operations": 1,
+            "uci:26": 1,
+            "uci:352": 1,
+            "uci:76": 1
+          }
+        },
+        "P-TAB|scale|3.0|pooled": {
+          "differences": {
+            "ademe_dpe": 0.6914285714285714,
+            "cftc_cot_disaggregated": 3.469446951953614e-18,
+            "coatings_multinational": -0.015141540487162607,
+            "dft_stats19": -0.011486001435750176,
+            "dgal_alimconfiance": 0.12149532710280375,
+            "fta_national_transit_database": -0.22908622908622905,
+            "hm_land_registry": 0.0171957671957672,
+            "inpi_bce_ratios": 0.0042016806722689065,
+            "italian_road_fines": -0.09340659340659341,
+            "kanto_landslides": 0.0,
+            "nhif_hospital_cases": -0.027472527472527486,
+            "ntnu_ev_charging": -0.008241758241758247,
+            "nyc_tlc": -0.19923554706163402,
+            "paleobiology_database": -0.041567128523650264,
+            "paris_urban_trees": 0.6061776061776061,
+            "port_noumea_stopovers": 0.0035714285714285587,
+            "sncf_tgv_regularite": -0.07857142857142858,
+            "tx_hhsc_child_care_operations": 0.032467532467532464,
+            "uci:26": -0.2014285714285714,
+            "uci:352": 0.015527950310559004,
+            "uci:76": 0.19999999999999996
+          },
+          "participations": {
+            "ademe_dpe": 1,
+            "cftc_cot_disaggregated": 1,
+            "coatings_multinational": 1,
+            "dft_stats19": 1,
+            "dgal_alimconfiance": 1,
+            "fta_national_transit_database": 1,
+            "hm_land_registry": 1,
+            "inpi_bce_ratios": 1,
+            "italian_road_fines": 1,
+            "kanto_landslides": 1,
+            "nhif_hospital_cases": 1,
+            "ntnu_ev_charging": 1,
+            "nyc_tlc": 1,
+            "paleobiology_database": 1,
+            "paris_urban_trees": 1,
+            "port_noumea_stopovers": 1,
+            "sncf_tgv_regularite": 1,
+            "tx_hhsc_child_care_operations": 1,
+            "uci:26": 1,
+            "uci:352": 1,
+            "uci:76": 1
+          }
+        },
+        "P-TAB|scale|30.0|pooled": {
+          "differences": {
+            "ademe_dpe": 0.6914285714285714,
+            "cftc_cot_disaggregated": -0.13214285714285712,
+            "coatings_multinational": 0.03851217906517443,
+            "dft_stats19": 0.45441493180186643,
+            "dgal_alimconfiance": 0.06408544726301735,
+            "fta_national_transit_database": 0.102960102960103,
+            "hm_land_registry": 0.1965608465608465,
+            "inpi_bce_ratios": 0.0042016806722689065,
+            "italian_road_fines": 0.13234591495461057,
+            "kanto_landslides": 0.44419642857142855,
+            "nhif_hospital_cases": 0.21318681318681326,
+            "ntnu_ev_charging": 0.04807692307692302,
+            "nyc_tlc": 0.5688007644529385,
+            "paleobiology_database": 0.16531294792164358,
+            "paris_urban_trees": 0.5173745173745173,
+            "port_noumea_stopovers": 0.2714285714285714,
+            "sncf_tgv_regularite": 0.3321428571428572,
+            "tx_hhsc_child_care_operations": 0.17207792207792208,
+            "uci:26": -0.2014285714285715,
+            "uci:352": 0.11227902532250361,
+            "uci:76": 0.19999999999999996
+          },
+          "participations": {
+            "ademe_dpe": 1,
+            "cftc_cot_disaggregated": 1,
+            "coatings_multinational": 1,
+            "dft_stats19": 1,
+            "dgal_alimconfiance": 1,
+            "fta_national_transit_database": 1,
+            "hm_land_registry": 1,
+            "inpi_bce_ratios": 1,
+            "italian_road_fines": 1,
+            "kanto_landslides": 1,
+            "nhif_hospital_cases": 1,
+            "ntnu_ev_charging": 1,
+            "nyc_tlc": 1,
+            "paleobiology_database": 1,
+            "paris_urban_trees": 1,
+            "port_noumea_stopovers": 1,
+            "sncf_tgv_regularite": 1,
+            "tx_hhsc_child_care_operations": 1,
+            "uci:26": 1,
+            "uci:352": 1,
+            "uci:76": 1
+          }
+        },
+        "P-TAB|shift|2.0|pooled": {
+          "differences": {
+            "ademe_dpe": -0.022857142857142857,
+            "cftc_cot_disaggregated": -0.11964285714285715,
+            "coatings_multinational": -0.07406188281764318,
+            "dft_stats19": -0.007896625987078248,
+            "dgal_alimconfiance": -0.08411214953271029,
+            "fta_national_transit_database": -0.21879021879021882,
+            "hm_land_registry": 0.1354497354497355,
+            "inpi_bce_ratios": -0.012605042016806726,
+            "italian_road_fines": -0.19899665551839466,
+            "kanto_landslides": -0.14285714285714285,
+            "nhif_hospital_cases": -0.04175824175824176,
+            "ntnu_ev_charging": -0.04945054945054945,
+            "nyc_tlc": -0.010989010989010988,
+            "paleobiology_database": -0.01505016722408027,
+            "paris_urban_trees": -0.1196911196911197,
+            "port_noumea_stopovers": -0.021428571428571432,
+            "sffd_fire_incidents": -0.04887218045112782,
+            "sncf_tgv_regularite": 0.010714285714285714,
+            "tx_hhsc_child_care_operations": 0.012987012987012984,
+            "uci:26": -0.2014285714285714,
+            "uci:352": 0.010750119445771618,
+            "uci:76": 0.19999999999999996
+          },
+          "participations": {
+            "ademe_dpe": 1,
+            "cftc_cot_disaggregated": 1,
+            "coatings_multinational": 1,
+            "dft_stats19": 1,
+            "dgal_alimconfiance": 1,
+            "fta_national_transit_database": 1,
+            "hm_land_registry": 1,
+            "inpi_bce_ratios": 1,
+            "italian_road_fines": 1,
+            "kanto_landslides": 1,
+            "nhif_hospital_cases": 1,
+            "ntnu_ev_charging": 1,
+            "nyc_tlc": 1,
+            "paleobiology_database": 1,
+            "paris_urban_trees": 1,
+            "port_noumea_stopovers": 1,
+            "sffd_fire_incidents": 1,
+            "sncf_tgv_regularite": 1,
+            "tx_hhsc_child_care_operations": 1,
+            "uci:26": 1,
+            "uci:352": 1,
+            "uci:76": 1
+          }
+        },
+        "P-TAB|shift|8.0|pooled": {
+          "differences": {
+            "ademe_dpe": 0.3152380952380952,
+            "cftc_cot_disaggregated": -0.375,
+            "coatings_multinational": -0.20013166556945358,
+            "dft_stats19": -0.027279253409906667,
+            "dgal_alimconfiance": 0.14285714285714285,
+            "fta_national_transit_database": -0.3088803088803089,
+            "hm_land_registry": 0.23068783068783066,
+            "inpi_bce_ratios": -0.07563025210084034,
+            "italian_road_fines": -0.08313425704730049,
+            "kanto_landslides": 0.10044642857142855,
+            "nhif_hospital_cases": 0.0010989010989011505,
+            "ntnu_ev_charging": 0.1456043956043956,
+            "nyc_tlc": -0.22408026755852845,
+            "paleobiology_database": -0.12326803631151459,
+            "paris_urban_trees": 0.48262548262548266,
+            "port_noumea_stopovers": -0.021428571428571436,
+            "sffd_fire_incidents": -0.2167919799498747,
+            "sncf_tgv_regularite": -0.19642857142857145,
+            "tx_hhsc_child_care_operations": 0.025974025974025976,
+            "uci:26": -0.2014285714285715,
+            "uci:352": 0.27257525083612044,
+            "uci:76": 0.19999999999999996
+          },
+          "participations": {
+            "ademe_dpe": 1,
+            "cftc_cot_disaggregated": 1,
+            "coatings_multinational": 1,
+            "dft_stats19": 1,
+            "dgal_alimconfiance": 1,
+            "fta_national_transit_database": 1,
+            "hm_land_registry": 1,
+            "inpi_bce_ratios": 1,
+            "italian_road_fines": 1,
+            "kanto_landslides": 1,
+            "nhif_hospital_cases": 1,
+            "ntnu_ev_charging": 1,
+            "nyc_tlc": 1,
+            "paleobiology_database": 1,
+            "paris_urban_trees": 1,
+            "port_noumea_stopovers": 1,
+            "sffd_fire_incidents": 1,
+            "sncf_tgv_regularite": 1,
+            "tx_hhsc_child_care_operations": 1,
+            "uci:26": 1,
+            "uci:352": 1,
+            "uci:76": 1
+          }
+        },
+        "P-TS|level_shift|12.0|series_scaled": {
+          "differences": {
+            "ecb_euro_fx_reference_rates": 0.026578073089700997,
+            "metropt_porto": -0.1522321428571427,
+            "usgs_water": 0.08095238095238089
+          },
+          "participations": {
+            "ecb_euro_fx_reference_rates": 1,
+            "metropt_porto": 1,
+            "usgs_water": 1
+          }
+        },
+        "P-TS|level_shift|2.0|series_scaled": {
+          "differences": {
+            "ecb_euro_fx_reference_rates": 0.026578073089700997,
+            "metropt_porto": -0.029017857142857137,
+            "usgs_water": 0.44285714285714284
+          },
+          "participations": {
+            "ecb_euro_fx_reference_rates": 1,
+            "metropt_porto": 1,
+            "usgs_water": 1
+          }
+        },
+        "P-TS|registered|0.0|series_scaled": {
+          "differences": {
+            "ecb_euro_fx_reference_rates": 0.026578073089700997,
+            "metropt_porto": -0.2069940476190476,
+            "usgs_water": 0.18095238095238086
+          },
+          "participations": {
+            "ecb_euro_fx_reference_rates": 1,
+            "metropt_porto": 1,
+            "usgs_water": 1
+          }
+        },
+        "P-TS|spike|16.0|series_scaled": {
+          "differences": {
+            "ecb_euro_fx_reference_rates": 0.19933554817275745,
+            "metropt_porto": -0.05535714285714288,
+            "usgs_water": 0.18571428571428572
+          },
+          "participations": {
+            "ecb_euro_fx_reference_rates": 1,
+            "metropt_porto": 1,
+            "usgs_water": 1
+          }
+        },
+        "P-TS|spike|4.0|series_scaled": {
+          "differences": {
+            "ecb_euro_fx_reference_rates": -0.09800664451827246,
+            "metropt_porto": -0.21979166666666666,
+            "usgs_water": -0.03333333333333333
+          },
+          "participations": {
+            "ecb_euro_fx_reference_rates": 1,
+            "metropt_porto": 1,
+            "usgs_water": 1
+          }
+        }
+      },
+      "attempted_clusters": {
+        "P-TAB|registered|0.0|pooled": [
+          "ademe_dpe",
+          "cftc_cot_disaggregated",
+          "coatings_multinational",
+          "dft_stats19",
+          "dgal_alimconfiance",
+          "fta_national_transit_database",
+          "hm_land_registry",
+          "inpi_bce_ratios",
+          "italian_road_fines",
+          "kanto_landslides",
+          "nhif_hospital_cases",
+          "ntnu_ev_charging",
+          "nyc_tlc",
+          "paleobiology_database",
+          "paris_urban_trees",
+          "port_noumea_stopovers",
+          "sffd_fire_incidents",
+          "sncf_tgv_regularite",
+          "tx_hhsc_child_care_operations",
+          "uci:26",
+          "uci:352",
+          "uci:76"
+        ],
+        "P-TAB|scale|3.0|pooled": [
+          "ademe_dpe",
+          "cftc_cot_disaggregated",
+          "coatings_multinational",
+          "dft_stats19",
+          "dgal_alimconfiance",
+          "fta_national_transit_database",
+          "hm_land_registry",
+          "inpi_bce_ratios",
+          "italian_road_fines",
+          "kanto_landslides",
+          "nhif_hospital_cases",
+          "ntnu_ev_charging",
+          "nyc_tlc",
+          "paleobiology_database",
+          "paris_urban_trees",
+          "port_noumea_stopovers",
+          "sffd_fire_incidents",
+          "sncf_tgv_regularite",
+          "tx_hhsc_child_care_operations",
+          "uci:26",
+          "uci:352",
+          "uci:76"
+        ],
+        "P-TAB|scale|30.0|pooled": [
+          "ademe_dpe",
+          "cftc_cot_disaggregated",
+          "coatings_multinational",
+          "dft_stats19",
+          "dgal_alimconfiance",
+          "fta_national_transit_database",
+          "hm_land_registry",
+          "inpi_bce_ratios",
+          "italian_road_fines",
+          "kanto_landslides",
+          "nhif_hospital_cases",
+          "ntnu_ev_charging",
+          "nyc_tlc",
+          "paleobiology_database",
+          "paris_urban_trees",
+          "port_noumea_stopovers",
+          "sffd_fire_incidents",
+          "sncf_tgv_regularite",
+          "tx_hhsc_child_care_operations",
+          "uci:26",
+          "uci:352",
+          "uci:76"
+        ],
+        "P-TAB|shift|2.0|pooled": [
+          "ademe_dpe",
+          "cftc_cot_disaggregated",
+          "coatings_multinational",
+          "dft_stats19",
+          "dgal_alimconfiance",
+          "fta_national_transit_database",
+          "hm_land_registry",
+          "inpi_bce_ratios",
+          "italian_road_fines",
+          "kanto_landslides",
+          "nhif_hospital_cases",
+          "ntnu_ev_charging",
+          "nyc_tlc",
+          "paleobiology_database",
+          "paris_urban_trees",
+          "port_noumea_stopovers",
+          "sffd_fire_incidents",
+          "sncf_tgv_regularite",
+          "tx_hhsc_child_care_operations",
+          "uci:26",
+          "uci:352",
+          "uci:76"
+        ],
+        "P-TAB|shift|8.0|pooled": [
+          "ademe_dpe",
+          "cftc_cot_disaggregated",
+          "coatings_multinational",
+          "dft_stats19",
+          "dgal_alimconfiance",
+          "fta_national_transit_database",
+          "hm_land_registry",
+          "inpi_bce_ratios",
+          "italian_road_fines",
+          "kanto_landslides",
+          "nhif_hospital_cases",
+          "ntnu_ev_charging",
+          "nyc_tlc",
+          "paleobiology_database",
+          "paris_urban_trees",
+          "port_noumea_stopovers",
+          "sffd_fire_incidents",
+          "sncf_tgv_regularite",
+          "tx_hhsc_child_care_operations",
+          "uci:26",
+          "uci:352",
+          "uci:76"
+        ]
+      },
+      "attempts": {
+        "attempted": 1530,
+        "by_protocol": {
+          "P-TAB": {
+            "completed": 963,
+            "injection_not_possible": 27
+          },
+          "P-TS": {
+            "completed": 135,
+            "other_failure": 405
+          }
+        },
+        "groups_without_completed_run": [
+          "cnc_five_axis_milling",
+          "danish_district_heating",
+          "dwd_germany",
+          "german_water_demand",
+          "ndbc_moored_buoys",
+          "noaa_coops",
+          "rki_surveillance",
+          "rte_france_grid",
+          "vif_aegis"
+        ]
+      }
+    },
+    "E1b": {
+      "arms": {
+        "P-TS|level_shift|12.0|series_scaled": {
+          "differences": {
+            "cnc_five_axis_milling": -0.16729654824892903,
+            "danish_district_heating": 0.09677419354838712,
+            "dwd_germany": 0.4380952380952381,
+            "german_water_demand": 0.5608465608465608,
+            "ndbc_moored_buoys": 0.13214285714285717,
+            "noaa_coops": 0.08350100603621724,
+            "rki_surveillance": 0.022222222222222143,
+            "rte_france_grid": 0.09141156462585032,
+            "vif_aegis": 0.09876543209876543
+          },
+          "participations": {
+            "cnc_five_axis_milling": 1,
+            "danish_district_heating": 1,
+            "dwd_germany": 1,
+            "german_water_demand": 1,
+            "ndbc_moored_buoys": 1,
+            "noaa_coops": 1,
+            "rki_surveillance": 1,
+            "rte_france_grid": 1,
+            "vif_aegis": 1
+          }
+        },
+        "P-TS|level_shift|2.0|series_scaled": {
+          "differences": {
+            "cnc_five_axis_milling": -0.09385235575711769,
+            "danish_district_heating": 0.2027649769585254,
+            "dwd_germany": 0.04642857142857143,
+            "german_water_demand": 0.042328042328042326,
+            "ndbc_moored_buoys": 0.09027777777777778,
+            "noaa_coops": 0.42555331991951717,
+            "rki_surveillance": -0.12301587301587297,
+            "rte_france_grid": -0.01870748299319728,
+            "vif_aegis": -0.025573192239858905
+          },
+          "participations": {
+            "cnc_five_axis_milling": 1,
+            "danish_district_heating": 1,
+            "dwd_germany": 1,
+            "german_water_demand": 1,
+            "ndbc_moored_buoys": 1,
+            "noaa_coops": 1,
+            "rki_surveillance": 1,
+            "rte_france_grid": 1,
+            "vif_aegis": 1
+          }
+        },
+        "P-TS|registered|0.0|series_scaled": {
+          "differences": {
+            "cnc_five_axis_milling": -0.14915595867976822,
+            "danish_district_heating": 0.1981566820276497,
+            "dwd_germany": 0.4375,
+            "german_water_demand": 0.3835978835978836,
+            "ndbc_moored_buoys": 0.10396825396825399,
+            "noaa_coops": 0.13179074446680072,
+            "rki_surveillance": -0.18095238095238086,
+            "rte_france_grid": -0.04124149659863943,
+            "vif_aegis": -0.09435626102292768
+          },
+          "participations": {
+            "cnc_five_axis_milling": 1,
+            "danish_district_heating": 1,
+            "dwd_germany": 1,
+            "german_water_demand": 1,
+            "ndbc_moored_buoys": 1,
+            "noaa_coops": 1,
+            "rki_surveillance": 1,
+            "rte_france_grid": 1,
+            "vif_aegis": 1
+          }
+        },
+        "P-TS|spike|16.0|series_scaled": {
+          "differences": {
+            "cnc_five_axis_milling": 0.06827916351725893,
+            "danish_district_heating": 0.10599078341013823,
+            "dwd_germany": 0.09999999999999987,
+            "german_water_demand": 0.32804232804232797,
+            "ndbc_moored_buoys": 0.05059523809523814,
+            "noaa_coops": 0.16498993963782704,
+            "rki_surveillance": 0.023809523809523836,
+            "rte_france_grid": 0.22363945578231292,
+            "vif_aegis": -0.05908289241622566
+          },
+          "participations": {
+            "cnc_five_axis_milling": 1,
+            "danish_district_heating": 1,
+            "dwd_germany": 1,
+            "german_water_demand": 1,
+            "ndbc_moored_buoys": 1,
+            "noaa_coops": 1,
+            "rki_surveillance": 1,
+            "rte_france_grid": 1,
+            "vif_aegis": 1
+          }
+        },
+        "P-TS|spike|4.0|series_scaled": {
+          "differences": {
+            "cnc_five_axis_milling": -0.018392542202065987,
+            "danish_district_heating": -0.12211981566820274,
+            "dwd_germany": -0.18928571428571422,
+            "german_water_demand": -0.05291005291005289,
+            "ndbc_moored_buoys": -0.07996031746031745,
+            "noaa_coops": 0.03319919517102615,
+            "rki_surveillance": -0.10079365079365078,
+            "rte_france_grid": 0.11033163265306123,
+            "vif_aegis": -0.10758377425044091
+          },
+          "participations": {
+            "cnc_five_axis_milling": 1,
+            "danish_district_heating": 1,
+            "dwd_germany": 1,
+            "german_water_demand": 1,
+            "ndbc_moored_buoys": 1,
+            "noaa_coops": 1,
+            "rki_surveillance": 1,
+            "rte_france_grid": 1,
+            "vif_aegis": 1
+          }
+        }
+      },
+      "attempted_clusters": {},
+      "attempts": {
+        "attempted": 405,
+        "by_protocol": {
+          "P-TS": {
+            "completed": 405
+          }
+        },
+        "groups_without_completed_run": []
+      }
+    },
+    "E3": {
+      "arms": {
+        "P-TAB|registered|0.0|pooled": {
+          "differences": {
+            "uci:148": 0.4568106312292359,
+            "uci:159": 0.07653061224489793,
+            "uci:270": 0.024999999999999994,
+            "uci:294": 0.3,
+            "uci:31": 0.5567514677103718,
+            "uci:372": 0.12362637362637369,
+            "uci:464": 0.555299539170507,
+            "uci:551": 0.5532467532467532,
+            "uci:601": 0.09999999999999998,
+            "uci:602": 0.33214285714285713,
+            "uci:73": 0.19642857142857145,
+            "uci:80": 0.37142857142857144,
+            "uci:864": 0.035714285714285754,
+            "uci:967": -0.033199195171026145
+          },
+          "participations": {
+            "uci:148": 1,
+            "uci:159": 1,
+            "uci:270": 1,
+            "uci:294": 1,
+            "uci:31": 1,
+            "uci:372": 1,
+            "uci:464": 1,
+            "uci:551": 1,
+            "uci:601": 1,
+            "uci:602": 1,
+            "uci:73": 1,
+            "uci:80": 1,
+            "uci:864": 1,
+            "uci:967": 1
+          }
+        },
+        "P-TAB|scale|3.0|pooled": {
+          "differences": {
+            "uci:148": 0.43853820598006643,
+            "uci:159": -0.04081632653061226,
+            "uci:270": -0.014285714285714287,
+            "uci:294": 0.2178571428571428,
+            "uci:31": 0.159491193737769,
+            "uci:372": -0.11538461538461542,
+            "uci:464": 0.06912442396313362,
+            "uci:551": 0.5532467532467532,
+            "uci:601": -0.021428571428571436,
+            "uci:602": -0.10000000000000003,
+            "uci:73": 0.19642857142857145,
+            "uci:80": 0.1464285714285714,
+            "uci:864": -0.31428571428571433,
+            "uci:967": 0.008048289738430584
+          },
+          "participations": {
+            "uci:148": 1,
+            "uci:159": 1,
+            "uci:270": 1,
+            "uci:294": 1,
+            "uci:31": 1,
+            "uci:372": 1,
+            "uci:464": 1,
+            "uci:551": 1,
+            "uci:601": 1,
+            "uci:602": 1,
+            "uci:73": 1,
+            "uci:80": 1,
+            "uci:864": 1,
+            "uci:967": 1
+          }
+        },
+        "P-TAB|scale|30.0|pooled": {
+          "differences": {
+            "uci:148": 0.5083056478405316,
+            "uci:159": 0.5433673469387755,
+            "uci:270": 0.2678571428571429,
+            "uci:294": 0.30000000000000004,
+            "uci:31": 0.5538160469667318,
+            "uci:372": 0.5467032967032968,
+            "uci:464": 0.5944700460829493,
+            "uci:551": 0.5532467532467532,
+            "uci:601": 0.050000000000000044,
+            "uci:602": 0.5571428571428572,
+            "uci:73": 0.19642857142857145,
+            "uci:80": 0.4071428571428572,
+            "uci:864": 0.035714285714285754,
+            "uci:967": -0.03018108651911469
+          },
+          "participations": {
+            "uci:148": 1,
+            "uci:159": 1,
+            "uci:270": 1,
+            "uci:294": 1,
+            "uci:31": 1,
+            "uci:372": 1,
+            "uci:464": 1,
+            "uci:551": 1,
+            "uci:601": 1,
+            "uci:602": 1,
+            "uci:73": 1,
+            "uci:80": 1,
+            "uci:864": 1,
+            "uci:967": 1
+          }
+        },
+        "P-TAB|shift|2.0|pooled": {
+          "differences": {
+            "uci:148": -0.20431893687707642,
+            "uci:159": -0.11224489795918366,
+            "uci:270": -0.03571428571428571,
+            "uci:294": -0.25357142857142856,
+            "uci:31": -0.03816046966731898,
+            "uci:372": -0.07967032967032966,
+            "uci:464": -0.018433179723502304,
+            "uci:551": -0.1675324675324675,
+            "uci:601": -0.028571428571428574,
+            "uci:602": -0.125,
+            "uci:73": 0.19642857142857145,
+            "uci:80": -0.07857142857142858,
+            "uci:864": -0.014285714285714287,
+            "uci:967": 0.01006036217303823
+          },
+          "participations": {
+            "uci:148": 1,
+            "uci:159": 1,
+            "uci:270": 1,
+            "uci:294": 1,
+            "uci:31": 1,
+            "uci:372": 1,
+            "uci:464": 1,
+            "uci:551": 1,
+            "uci:601": 1,
+            "uci:602": 1,
+            "uci:73": 1,
+            "uci:80": 1,
+            "uci:864": 1,
+            "uci:967": 1
+          }
+        },
+        "P-TAB|shift|8.0|pooled": {
+          "differences": {
+            "uci:148": 0.04651162790697683,
+            "uci:159": 0.11989795918367352,
+            "uci:270": -0.06428571428571431,
+            "uci:294": 0.25,
+            "uci:31": -0.020547945205479534,
+            "uci:372": -0.06868131868131866,
+            "uci:464": 0.004608294930875556,
+            "uci:551": 0.28701298701298694,
+            "uci:601": 0.057142857142857134,
+            "uci:602": 0.20714285714285713,
+            "uci:73": 0.19642857142857145,
+            "uci:80": 0.39285714285714296,
+            "uci:864": -0.17857142857142858,
+            "uci:967": -0.1720321931589537
+          },
+          "participations": {
+            "uci:148": 1,
+            "uci:159": 1,
+            "uci:270": 1,
+            "uci:294": 1,
+            "uci:31": 1,
+            "uci:372": 1,
+            "uci:464": 1,
+            "uci:551": 1,
+            "uci:601": 1,
+            "uci:602": 1,
+            "uci:73": 1,
+            "uci:80": 1,
+            "uci:864": 1,
+            "uci:967": 1
+          }
+        },
+        "P-TS|level_shift|12.0|series_scaled": {
+          "differences": {
+            "elder_home": 0.21058201058201054
+          },
+          "participations": {
+            "elder_home": 1
+          }
+        },
+        "P-TS|level_shift|2.0|series_scaled": {
+          "differences": {
+            "elder_home": -0.05634920634920634
+          },
+          "participations": {
+            "elder_home": 1
+          }
+        },
+        "P-TS|registered|0.0|series_scaled": {
+          "differences": {
+            "elder_home": 0.0044973544973545
+          },
+          "participations": {
+            "elder_home": 1
+          }
+        },
+        "P-TS|spike|16.0|series_scaled": {
+          "differences": {
+            "elder_home": 0.17354497354497345
+          },
+          "participations": {
+            "elder_home": 1
+          }
+        },
+        "P-TS|spike|4.0|series_scaled": {
+          "differences": {
+            "elder_home": 0.31507936507936507
+          },
+          "participations": {
+            "elder_home": 1
+          }
+        }
+      },
+      "attempted_clusters": {
+        "P-TAB|registered|0.0|pooled": [
+          "uci:148",
+          "uci:159",
+          "uci:270",
+          "uci:294",
+          "uci:31",
+          "uci:372",
+          "uci:464",
+          "uci:551",
+          "uci:601",
+          "uci:602",
+          "uci:73",
+          "uci:80",
+          "uci:864",
+          "uci:967"
+        ],
+        "P-TAB|scale|3.0|pooled": [
+          "uci:148",
+          "uci:159",
+          "uci:270",
+          "uci:294",
+          "uci:31",
+          "uci:372",
+          "uci:464",
+          "uci:551",
+          "uci:601",
+          "uci:602",
+          "uci:73",
+          "uci:80",
+          "uci:864",
+          "uci:967"
+        ],
+        "P-TAB|scale|30.0|pooled": [
+          "uci:148",
+          "uci:159",
+          "uci:270",
+          "uci:294",
+          "uci:31",
+          "uci:372",
+          "uci:464",
+          "uci:551",
+          "uci:601",
+          "uci:602",
+          "uci:73",
+          "uci:80",
+          "uci:864",
+          "uci:967"
+        ],
+        "P-TAB|shift|2.0|pooled": [
+          "uci:148",
+          "uci:159",
+          "uci:270",
+          "uci:294",
+          "uci:31",
+          "uci:372",
+          "uci:464",
+          "uci:551",
+          "uci:601",
+          "uci:602",
+          "uci:73",
+          "uci:80",
+          "uci:864",
+          "uci:967"
+        ],
+        "P-TAB|shift|8.0|pooled": [
+          "uci:148",
+          "uci:159",
+          "uci:270",
+          "uci:294",
+          "uci:31",
+          "uci:372",
+          "uci:464",
+          "uci:551",
+          "uci:601",
+          "uci:602",
+          "uci:73",
+          "uci:80",
+          "uci:864",
+          "uci:967"
+        ]
+      },
+      "attempts": {
+        "attempted": 675,
+        "by_protocol": {
+          "P-TAB": {
+            "completed": 630
+          },
+          "P-TS": {
+            "completed": 45
+          }
+        },
+        "groups_without_completed_run": []
+      }
+    },
+    "E4": {
+      "arms": {
+        "P-NEST|registered|0.0|path_scoped": {
+          "differences": {
+            "apis_guru_openapi_directory": 0.0,
+            "chembl_molecules": 0.0714285714285714,
+            "crossref": 0.25482625482625487,
+            "datacite_dois": 0.11111111111111105,
+            "doaj_directory_of_open_access_journals": 0.2857142857142857,
+            "gbif_occurrences": 0.020408163265306145,
+            "github_advisory_database": -0.7406832298136647,
+            "nasa_common_metadata_repository": 0.2678571428571429,
+            "ncbi_pubchem_compound_records": 0.14682539682539686,
+            "nws_alerts": 0.25482625482625487,
+            "openfda_faers": 0.27142857142857146,
+            "rcsb_pdb": 0.261904761904762,
+            "uniprot_kb": 0.061224489795918435,
+            "wikimedia_wikidata": -0.44285714285714284,
+            "zambia_procurement": 0.2559774964838256,
+            "zenodo_repository_records": 0.2595704948646126
+          },
+          "participations": {
+            "apis_guru_openapi_directory": 1,
+            "chembl_molecules": 1,
+            "crossref": 1,
+            "datacite_dois": 1,
+            "doaj_directory_of_open_access_journals": 1,
+            "gbif_occurrences": 1,
+            "github_advisory_database": 1,
+            "nasa_common_metadata_repository": 1,
+            "ncbi_pubchem_compound_records": 1,
+            "nws_alerts": 1,
+            "openfda_faers": 1,
+            "rcsb_pdb": 1,
+            "uniprot_kb": 1,
+            "wikimedia_wikidata": 1,
+            "zambia_procurement": 1,
+            "zenodo_repository_records": 1
+          }
+        },
+        "P-NEST|registered|0.0|pooled": {
+          "differences": {
+            "apis_guru_openapi_directory": 0.0,
+            "chembl_molecules": 0.2698412698412699,
+            "crossref": 0.0,
+            "datacite_dois": 0.031746031746031744,
+            "doaj_directory_of_open_access_journals": 0.39682539682539697,
+            "gbif_occurrences": 0.25,
+            "github_advisory_database": -0.6172360248447206,
+            "nasa_common_metadata_repository": 0.8392857142857143,
+            "ncbi_pubchem_compound_records": 0.4285714285714286,
+            "nws_alerts": 0.25482625482625487,
+            "openfda_faers": 0.7980952380952381,
+            "rcsb_pdb": 0.26190476190476186,
+            "uniprot_kb": 0.9948979591836735,
+            "wikimedia_wikidata": 0.16666666666666666,
+            "zambia_procurement": 0.2559774964838256,
+            "zenodo_repository_records": 0.9738562091503268
+          },
+          "participations": {
+            "apis_guru_openapi_directory": 1,
+            "chembl_molecules": 1,
+            "crossref": 1,
+            "datacite_dois": 1,
+            "doaj_directory_of_open_access_journals": 1,
+            "gbif_occurrences": 1,
+            "github_advisory_database": 1,
+            "nasa_common_metadata_repository": 1,
+            "ncbi_pubchem_compound_records": 1,
+            "nws_alerts": 1,
+            "openfda_faers": 1,
+            "rcsb_pdb": 1,
+            "uniprot_kb": 1,
+            "wikimedia_wikidata": 1,
+            "zambia_procurement": 1,
+            "zenodo_repository_records": 1
+          }
+        },
+        "P-NEST|type_change|1.0|path_scoped": {
+          "differences": {
+            "apis_guru_openapi_directory": 0.05837173579109056,
+            "chembl_molecules": 0.11507936507936511,
+            "crossref": 0.25482625482625487,
+            "datacite_dois": 0.11111111111111105,
+            "doaj_directory_of_open_access_journals": 0.2857142857142857,
+            "gbif_occurrences": 0.020408163265306145,
+            "github_advisory_database": 0.009316770186335366,
+            "nasa_common_metadata_repository": 0.2678571428571429,
+            "ncbi_pubchem_compound_records": 0.14682539682539686,
+            "nws_alerts": 0.25482625482625487,
+            "openfda_faers": 0.014285714285714235,
+            "rcsb_pdb": 0.261904761904762,
+            "uniprot_kb": 0.06887755102040816,
+            "wikimedia_wikidata": 0.059523809523809534,
+            "zambia_procurement": 0.2559774964838256,
+            "zenodo_repository_records": 0.2595704948646126
+          },
+          "participations": {
+            "apis_guru_openapi_directory": 1,
+            "chembl_molecules": 1,
+            "crossref": 1,
+            "datacite_dois": 1,
+            "doaj_directory_of_open_access_journals": 1,
+            "gbif_occurrences": 1,
+            "github_advisory_database": 1,
+            "nasa_common_metadata_repository": 1,
+            "ncbi_pubchem_compound_records": 1,
+            "nws_alerts": 1,
+            "openfda_faers": 1,
+            "rcsb_pdb": 1,
+            "uniprot_kb": 1,
+            "wikimedia_wikidata": 1,
+            "zambia_procurement": 1,
+            "zenodo_repository_records": 1
+          }
+        },
+        "P-NEST|type_change|1.0|pooled": {
+          "differences": {
+            "apis_guru_openapi_directory": 0.06451612903225801,
+            "chembl_molecules": 0.7103174603174602,
+            "crossref": 0.2857142857142857,
+            "datacite_dois": 0.4285714285714286,
+            "doaj_directory_of_open_access_journals": 0.8492063492063492,
+            "gbif_occurrences": 0.06377551020408156,
+            "github_advisory_database": 0.009316770186335366,
+            "nasa_common_metadata_repository": 0.5535714285714286,
+            "ncbi_pubchem_compound_records": 0.4285714285714286,
+            "nws_alerts": 0.2857142857142857,
+            "openfda_faers": 0.1561904761904761,
+            "rcsb_pdb": 0.8333333333333333,
+            "uniprot_kb": 0.8647959183673469,
+            "wikimedia_wikidata": 0.0,
+            "zambia_procurement": 0.2559774964838255,
+            "zenodo_repository_records": 0.27264239028944914
+          },
+          "participations": {
+            "apis_guru_openapi_directory": 1,
+            "chembl_molecules": 1,
+            "crossref": 1,
+            "datacite_dois": 1,
+            "doaj_directory_of_open_access_journals": 1,
+            "gbif_occurrences": 1,
+            "github_advisory_database": 1,
+            "nasa_common_metadata_repository": 1,
+            "ncbi_pubchem_compound_records": 1,
+            "nws_alerts": 1,
+            "openfda_faers": 1,
+            "rcsb_pdb": 1,
+            "uniprot_kb": 1,
+            "wikimedia_wikidata": 1,
+            "zambia_procurement": 1,
+            "zenodo_repository_records": 1
+          }
+        },
+        "P-REL|registered|0.0|pooled": {
+          "differences": {
+            "3pfl": 0.9557344064386318,
+            "eicu_philips": 0.4746543778801843,
+            "gtfs_fr_kiceo": 0.7518796992481203,
+            "japan_reconstructed_buildings": 0.8928571428571429,
+            "jolpica_f1": 0.45578231292517,
+            "nces_ipeds_postsecondary_surveys": 0.8349753694581281,
+            "wals_cldf": 0.8369483919222139,
+            "wind_fragility_power_db": 0.7983193277310925
+          },
+          "participations": {
+            "3pfl": 1,
+            "eicu_philips": 1,
+            "gtfs_fr_kiceo": 1,
+            "japan_reconstructed_buildings": 1,
+            "jolpica_f1": 1,
+            "nces_ipeds_postsecondary_surveys": 1,
+            "wals_cldf": 1,
+            "wind_fragility_power_db": 1
+          }
+        },
+        "P-SEQ|drop_event|1.0|pooled": {
+          "differences": {
+            "aoe_gameplay": 0.0035714285714285587,
+            "cincinnati_emergency_communications_calls": -0.3774316465004345,
+            "dutch_municipalities": -0.04126984126984127,
+            "fermi_blazar_flares": 0.19387755102040816,
+            "github_actions_workflows": 0.049450549450549414,
+            "hospital_sepsis_nl": 0.003401360544217691,
+            "ingv_seismic": -0.016233766233766225,
+            "microsoft_azure_compute": 0.26710684273709484,
+            "naoj_norp_solar_bursts": 0.15584415584415584,
+            "noaa_nhc_hurdat2_best_track": -0.0705009276437848,
+            "wikimedia_simplewiki": 0.23851368315340193
+          },
+          "participations": {
+            "aoe_gameplay": 1,
+            "cincinnati_emergency_communications_calls": 1,
+            "dutch_municipalities": 1,
+            "fermi_blazar_flares": 1,
+            "github_actions_workflows": 1,
+            "hospital_sepsis_nl": 1,
+            "ingv_seismic": 1,
+            "microsoft_azure_compute": 1,
+            "naoj_norp_solar_bursts": 1,
+            "noaa_nhc_hurdat2_best_track": 1,
+            "wikimedia_simplewiki": 1
+          }
+        },
+        "P-SEQ|drop_event|3.0|pooled": {
+          "differences": {
+            "aoe_gameplay": 0.007142857142857131,
+            "cincinnati_emergency_communications_calls": 0.19774049067451016,
+            "dutch_municipalities": -0.044444444444444446,
+            "fermi_blazar_flares": 0.06122448979591838,
+            "github_actions_workflows": -0.0013736263736263965,
+            "hospital_sepsis_nl": 0.04421768707482994,
+            "ingv_seismic": 0.012987012987012991,
+            "microsoft_azure_compute": 0.01440576230492191,
+            "naoj_norp_solar_bursts": 0.19480519480519476,
+            "noaa_nhc_hurdat2_best_track": -0.01669758812615954,
+            "wikimedia_simplewiki": 0.009038413256339417
+          },
+          "participations": {
+            "aoe_gameplay": 1,
+            "cincinnati_emergency_communications_calls": 1,
+            "dutch_municipalities": 1,
+            "fermi_blazar_flares": 1,
+            "github_actions_workflows": 1,
+            "hospital_sepsis_nl": 1,
+            "ingv_seismic": 1,
+            "microsoft_azure_compute": 1,
+            "naoj_norp_solar_bursts": 1,
+            "noaa_nhc_hurdat2_best_track": 1,
+            "wikimedia_simplewiki": 1
+          }
+        },
+        "P-SEQ|registered|0.0|pooled": {
+          "differences": {
+            "cincinnati_emergency_communications_calls": -0.48445751721371755,
+            "hospital_sepsis_nl": -0.0816326530612245,
+            "naoj_norp_solar_bursts": 0.2987012987012987
+          },
+          "participations": {
+            "cincinnati_emergency_communications_calls": 1,
+            "hospital_sepsis_nl": 1,
+            "naoj_norp_solar_bursts": 1
+          }
+        },
+        "P-TAB|registered|0.0|pooled": {
+          "differences": {
+            "city_of_austin_campaign_finance": 0.16840458811261733,
+            "colorado_dam_safety_registry": -0.37745098039215685,
+            "queensland_petroleum_production": 0.011583011583011588,
+            "seattle_sdci_building_permits": -0.08471760797342193,
+            "tx_hotel_occupancy_tax_revenue": 0.4879614767255217,
+            "uci:101": 0.16386554621848748,
+            "uci:110": 0.4675324675324676,
+            "uci:143": 0.3779761904761904,
+            "uci:146": 0.5043377674956623,
+            "uci:149": 0.5095238095238095,
+            "uci:15": 0.5029761904761905,
+            "uci:165": 0.38223938223938225,
+            "uci:189": 0.3386243386243386,
+            "uci:19": 0.1361607142857143,
+            "uci:193": 0.413003663003663,
+            "uci:198": 0.06547619047619047,
+            "uci:212": 0.4,
+            "uci:22": -0.4255952380952381,
+            "uci:247": 0.3015873015873017,
+            "uci:257": 0.2976190476190478,
+            "uci:267": 0.2042857142857143,
+            "uci:27": 0.22619047619047628,
+            "uci:291": 0.06760204081632648,
+            "uci:292": 0.3724489795918367,
+            "uci:296": 0.025641025641025716,
+            "uci:312": 0.3542857142857142,
+            "uci:32": 0.5238095238095238,
+            "uci:329": 0.03658536585365835,
+            "uci:368": 0.48214285714285715,
+            "uci:379": 0.2157434402332361,
+            "uci:396": 0.20918367346938777,
+            "uci:52": 0.038961038961038974,
+            "uci:536": 0.45996860282574575,
+            "uci:545": 0.3953722334004024,
+            "uci:597": 0.2619047619047619,
+            "uci:69": -0.36726190476190484,
+            "uci:75": -0.2944664031620554,
+            "uci:78": 0.13608666215301296,
+            "uci:850": 0.46875,
+            "uci:94": -0.005336617405582944,
+            "uk_ledger_mhra": 0.35119047619047605,
+            "uk_ledger_nhsbsa": 0.43456924754634685,
+            "wa_ecology_ghg_reports": 0.46390168970814144,
+            "world_bank_projects": 0.4813988095238094,
+            "zambia_procurement": 0.19405815423514533
+          },
+          "participations": {
+            "city_of_austin_campaign_finance": 1,
+            "colorado_dam_safety_registry": 1,
+            "queensland_petroleum_production": 1,
+            "seattle_sdci_building_permits": 1,
+            "tx_hotel_occupancy_tax_revenue": 1,
+            "uci:101": 1,
+            "uci:110": 1,
+            "uci:143": 1,
+            "uci:146": 1,
+            "uci:149": 1,
+            "uci:15": 1,
+            "uci:165": 1,
+            "uci:189": 1,
+            "uci:19": 1,
+            "uci:193": 1,
+            "uci:198": 1,
+            "uci:212": 1,
+            "uci:22": 1,
+            "uci:247": 1,
+            "uci:257": 1,
+            "uci:267": 1,
+            "uci:27": 1,
+            "uci:291": 1,
+            "uci:292": 1,
+            "uci:296": 1,
+            "uci:312": 1,
+            "uci:32": 1,
+            "uci:329": 1,
+            "uci:368": 1,
+            "uci:379": 1,
+            "uci:396": 1,
+            "uci:52": 1,
+            "uci:536": 1,
+            "uci:545": 1,
+            "uci:597": 1,
+            "uci:69": 1,
+            "uci:75": 1,
+            "uci:78": 1,
+            "uci:850": 1,
+            "uci:94": 1,
+            "uk_ledger_mhra": 1,
+            "uk_ledger_nhsbsa": 1,
+            "wa_ecology_ghg_reports": 1,
+            "world_bank_projects": 1,
+            "zambia_procurement": 1
+          }
+        },
+        "P-TAB|scale|3.0|pooled": {
+          "differences": {
+            "city_of_austin_campaign_finance": 0.012513034410844628,
+            "colorado_dam_safety_registry": -0.19397759103641457,
+            "queensland_petroleum_production": 0.01158301158301156,
+            "seattle_sdci_building_permits": -0.060797342192691034,
+            "tx_hotel_occupancy_tax_revenue": 0.4430176565008026,
+            "uci:101": 0.16386554621848737,
+            "uci:110": 0.15714285714285708,
+            "uci:143": 0.0714285714285714,
+            "uci:146": 0.4973973395026026,
+            "uci:149": 0.4928571428571429,
+            "uci:15": 0.5238095238095237,
+            "uci:165": 0.07528957528957525,
+            "uci:189": 0.3386243386243386,
+            "uci:19": 0.1361607142857143,
+            "uci:193": 0.29578754578754574,
+            "uci:198": -0.058531746031746046,
+            "uci:212": 0.30000000000000004,
+            "uci:22": -0.4255952380952381,
+            "uci:247": 0.0952380952380952,
+            "uci:257": -0.07738095238095227,
+            "uci:267": 0.04857142857142854,
+            "uci:27": 0.01785714285714285,
+            "uci:291": 0.042091836734693855,
+            "uci:292": 0.0714285714285714,
+            "uci:296": 0.005494505494505503,
+            "uci:312": 0.022857142857142854,
+            "uci:32": 0.5238095238095238,
+            "uci:329": 0.10975609756097549,
+            "uci:368": 0.3080357142857143,
+            "uci:379": -0.11078717201166188,
+            "uci:396": 0.04846938775510207,
+            "uci:52": 0.3376623376623376,
+            "uci:536": 0.015306122448979664,
+            "uci:545": 0.3953722334004024,
+            "uci:597": -0.0034013605442177186,
+            "uci:69": -0.36726190476190484,
+            "uci:75": -0.06352343308865048,
+            "uci:78": -0.07684495599187538,
+            "uci:850": 0.16294642857142855,
+            "uci:94": -0.06444991789819382,
+            "uk_ledger_mhra": 0.10416666666666663,
+            "uk_ledger_nhsbsa": 0.3707742639040349,
+            "wa_ecology_ghg_reports": 0.3456221198156682,
+            "world_bank_projects": 0.4787946428571428,
+            "zambia_procurement": -0.06573957016434895
+          },
+          "participations": {
+            "city_of_austin_campaign_finance": 1,
+            "colorado_dam_safety_registry": 1,
+            "queensland_petroleum_production": 1,
+            "seattle_sdci_building_permits": 1,
+            "tx_hotel_occupancy_tax_revenue": 1,
+            "uci:101": 1,
+            "uci:110": 1,
+            "uci:143": 1,
+            "uci:146": 1,
+            "uci:149": 1,
+            "uci:15": 1,
+            "uci:165": 1,
+            "uci:189": 1,
+            "uci:19": 1,
+            "uci:193": 1,
+            "uci:198": 1,
+            "uci:212": 1,
+            "uci:22": 1,
+            "uci:247": 1,
+            "uci:257": 1,
+            "uci:267": 1,
+            "uci:27": 1,
+            "uci:291": 1,
+            "uci:292": 1,
+            "uci:296": 1,
+            "uci:312": 1,
+            "uci:32": 1,
+            "uci:329": 1,
+            "uci:368": 1,
+            "uci:379": 1,
+            "uci:396": 1,
+            "uci:52": 1,
+            "uci:536": 1,
+            "uci:545": 1,
+            "uci:597": 1,
+            "uci:69": 1,
+            "uci:75": 1,
+            "uci:78": 1,
+            "uci:850": 1,
+            "uci:94": 1,
+            "uk_ledger_mhra": 1,
+            "uk_ledger_nhsbsa": 1,
+            "wa_ecology_ghg_reports": 1,
+            "world_bank_projects": 1,
+            "zambia_procurement": 1
+          }
+        },
+        "P-TAB|scale|30.0|pooled": {
+          "differences": {
+            "city_of_austin_campaign_finance": 0.21011470281543274,
+            "colorado_dam_safety_registry": -0.3508403361344537,
+            "queensland_petroleum_production": -0.007722007722007707,
+            "seattle_sdci_building_permits": -0.17043189368770764,
+            "tx_hotel_occupancy_tax_revenue": 0.4879614767255217,
+            "uci:101": 0.16386554621848748,
+            "uci:110": 0.4415584415584416,
+            "uci:143": 0.4285714285714286,
+            "uci:146": 0.5043377674956623,
+            "uci:149": 0.5095238095238095,
+            "uci:15": 0.5059523809523809,
+            "uci:165": 0.4092664092664092,
+            "uci:189": 0.3386243386243386,
+            "uci:19": 0.1361607142857143,
+            "uci:193": 0.4706959706959707,
+            "uci:198": 0.1507936507936508,
+            "uci:212": 0.4,
+            "uci:22": -0.4255952380952381,
+            "uci:247": 0.3492063492063492,
+            "uci:257": 0.36904761904761896,
+            "uci:267": 0.2957142857142857,
+            "uci:27": 0.31547619047619035,
+            "uci:291": 0.15306122448979598,
+            "uci:292": 0.423469387755102,
+            "uci:296": 0.03479853479853484,
+            "uci:312": 0.39428571428571424,
+            "uci:32": 0.5238095238095238,
+            "uci:329": 0.0331010452961672,
+            "uci:368": 0.5357142857142857,
+            "uci:379": 0.21574344023323622,
+            "uci:396": 0.38520408163265313,
+            "uci:52": 0.012987012987012991,
+            "uci:536": 0.4897959183673469,
+            "uci:545": 0.3953722334004024,
+            "uci:597": 0.39115646258503406,
+            "uci:69": -0.36726190476190484,
+            "uci:75": -0.30604178430265394,
+            "uci:78": 0.47020988490182797,
+            "uci:850": 0.46875,
+            "uci:94": -0.004105090311986914,
+            "uk_ledger_mhra": 0.45386904761904767,
+            "uk_ledger_nhsbsa": 0.43511450381679384,
+            "wa_ecology_ghg_reports": 0.5176651305683564,
+            "world_bank_projects": 0.48139880952380953,
+            "zambia_procurement": 0.3223767383059418
+          },
+          "participations": {
+            "city_of_austin_campaign_finance": 1,
+            "colorado_dam_safety_registry": 1,
+            "queensland_petroleum_production": 1,
+            "seattle_sdci_building_permits": 1,
+            "tx_hotel_occupancy_tax_revenue": 1,
+            "uci:101": 1,
+            "uci:110": 1,
+            "uci:143": 1,
+            "uci:146": 1,
+            "uci:149": 1,
+            "uci:15": 1,
+            "uci:165": 1,
+            "uci:189": 1,
+            "uci:19": 1,
+            "uci:193": 1,
+            "uci:198": 1,
+            "uci:212": 1,
+            "uci:22": 1,
+            "uci:247": 1,
+            "uci:257": 1,
+            "uci:267": 1,
+            "uci:27": 1,
+            "uci:291": 1,
+            "uci:292": 1,
+            "uci:296": 1,
+            "uci:312": 1,
+            "uci:32": 1,
+            "uci:329": 1,
+            "uci:368": 1,
+            "uci:379": 1,
+            "uci:396": 1,
+            "uci:52": 1,
+            "uci:536": 1,
+            "uci:545": 1,
+            "uci:597": 1,
+            "uci:69": 1,
+            "uci:75": 1,
+            "uci:78": 1,
+            "uci:850": 1,
+            "uci:94": 1,
+            "uk_ledger_mhra": 1,
+            "uk_ledger_nhsbsa": 1,
+            "wa_ecology_ghg_reports": 1,
+            "world_bank_projects": 1,
+            "zambia_procurement": 1
+          }
+        },
+        "P-TAB|shift|2.0|pooled": {
+          "differences": {
+            "city_of_austin_campaign_finance": 0.30239833159541185,
+            "colorado_dam_safety_registry": -0.10574229691876749,
+            "queensland_petroleum_production": -0.11196911196911197,
+            "seattle_sdci_building_permits": -0.13222591362126246,
+            "tx_hotel_occupancy_tax_revenue": -0.05457463884430175,
+            "uci:101": 0.16386554621848737,
+            "uci:110": 0.0025974025974025983,
+            "uci:143": -0.04464285714285714,
+            "uci:146": 0.05783689994216315,
+            "uci:149": -0.06190476190476191,
+            "uci:15": -0.020833333333333343,
+            "uci:165": -0.04440154440154437,
+            "uci:189": -0.2857142857142856,
+            "uci:19": 0.1361607142857143,
+            "uci:193": -0.061355311355311304,
+            "uci:198": -0.07837301587301587,
+            "uci:212": -0.10714285714285715,
+            "uci:22": -0.4255952380952381,
+            "uci:247": 0.01190476190476189,
+            "uci:257": -0.1904761904761905,
+            "uci:267": -0.19,
+            "uci:27": -0.07142857142857142,
+            "uci:291": -0.14413265306122452,
+            "uci:292": -0.015306122448979581,
+            "uci:296": -0.025641025641025605,
+            "uci:312": -0.22285714285714284,
+            "uci:32": -0.027777777777777762,
+            "uci:329": 0.08188153310104535,
+            "uci:368": -0.053571428571428575,
+            "uci:379": -0.03935860058309032,
+            "uci:396": -0.06377551020408162,
+            "uci:52": -1.3877787807814457e-17,
+            "uci:536": -0.22213500784929358,
+            "uci:545": -0.23189134808853124,
+            "uci:597": 0.011904761904761904,
+            "uci:69": -0.36726190476190484,
+            "uci:75": -0.04771315640880856,
+            "uci:78": -0.032498307379823954,
+            "uci:850": -0.171875,
+            "uci:94": 0.003284072249589501,
+            "uk_ledger_mhra": 0.15773809523809523,
+            "uk_ledger_nhsbsa": -0.38222464558342417,
+            "wa_ecology_ghg_reports": -0.03686635944700459,
+            "world_bank_projects": -0.10937499999999997,
+            "zambia_procurement": -0.18394437420986093
+          },
+          "participations": {
+            "city_of_austin_campaign_finance": 1,
+            "colorado_dam_safety_registry": 1,
+            "queensland_petroleum_production": 1,
+            "seattle_sdci_building_permits": 1,
+            "tx_hotel_occupancy_tax_revenue": 1,
+            "uci:101": 1,
+            "uci:110": 1,
+            "uci:143": 1,
+            "uci:146": 1,
+            "uci:149": 1,
+            "uci:15": 1,
+            "uci:165": 1,
+            "uci:189": 1,
+            "uci:19": 1,
+            "uci:193": 1,
+            "uci:198": 1,
+            "uci:212": 1,
+            "uci:22": 1,
+            "uci:247": 1,
+            "uci:257": 1,
+            "uci:267": 1,
+            "uci:27": 1,
+            "uci:291": 1,
+            "uci:292": 1,
+            "uci:296": 1,
+            "uci:312": 1,
+            "uci:32": 1,
+            "uci:329": 1,
+            "uci:368": 1,
+            "uci:379": 1,
+            "uci:396": 1,
+            "uci:52": 1,
+            "uci:536": 1,
+            "uci:545": 1,
+            "uci:597": 1,
+            "uci:69": 1,
+            "uci:75": 1,
+            "uci:78": 1,
+            "uci:850": 1,
+            "uci:94": 1,
+            "uk_ledger_mhra": 1,
+            "uk_ledger_nhsbsa": 1,
+            "wa_ecology_ghg_reports": 1,
+            "world_bank_projects": 1,
+            "zambia_procurement": 1
+          }
+        },
+        "P-TAB|shift|8.0|pooled": {
+          "differences": {
+            "city_of_austin_campaign_finance": 0.5969760166840459,
+            "colorado_dam_safety_registry": -0.44047619047619047,
+            "queensland_petroleum_production": 0.06756756756756754,
+            "seattle_sdci_building_permits": -0.4159468438538206,
+            "tx_hotel_occupancy_tax_revenue": 0.0674157303370786,
+            "uci:101": 0.16386554621848737,
+            "uci:110": 0.2506493506493507,
+            "uci:143": 0.09226190476190477,
+            "uci:146": 0.5049161364950838,
+            "uci:149": 0.41190476190476183,
+            "uci:15": 0.6041666666666666,
+            "uci:165": 0.2876447876447876,
+            "uci:189": 0.3386243386243387,
+            "uci:19": 0.1361607142857143,
+            "uci:193": 0.010073260073259926,
+            "uci:198": 0.04166666666666674,
+            "uci:212": 0.40000000000000013,
+            "uci:22": -0.4255952380952382,
+            "uci:247": 0.5396825396825397,
+            "uci:257": -0.005952380952381042,
+            "uci:267": 0.4257142857142858,
+            "uci:27": 0.04166666666666663,
+            "uci:291": 0.20918367346938782,
+            "uci:292": 0.07653061224489793,
+            "uci:296": 0.08974358974358981,
+            "uci:312": 0.13428571428571434,
+            "uci:32": 0.0753968253968254,
+            "uci:329": 0.12369337979094075,
+            "uci:368": 0.24107142857142855,
+            "uci:379": 0.2857142857142857,
+            "uci:396": 0.5688775510204083,
+            "uci:52": 0.3246753246753247,
+            "uci:536": 0.3390894819466248,
+            "uci:545": 0.3953722334004024,
+            "uci:597": 0.06632653061224492,
+            "uci:69": -0.36726190476190484,
+            "uci:75": -0.3633540372670808,
+            "uci:78": 0.4614082599864591,
+            "uci:850": 0.46875,
+            "uci:94": -0.0012315270935960576,
+            "uk_ledger_mhra": 0.5654761904761905,
+            "uk_ledger_nhsbsa": 0.3882224645583423,
+            "wa_ecology_ghg_reports": -0.029953917050691226,
+            "world_bank_projects": -0.020833333333333315,
+            "zambia_procurement": 0.02338811630847032
+          },
+          "participations": {
+            "city_of_austin_campaign_finance": 1,
+            "colorado_dam_safety_registry": 1,
+            "queensland_petroleum_production": 1,
+            "seattle_sdci_building_permits": 1,
+            "tx_hotel_occupancy_tax_revenue": 1,
+            "uci:101": 1,
+            "uci:110": 1,
+            "uci:143": 1,
+            "uci:146": 1,
+            "uci:149": 1,
+            "uci:15": 1,
+            "uci:165": 1,
+            "uci:189": 1,
+            "uci:19": 1,
+            "uci:193": 1,
+            "uci:198": 1,
+            "uci:212": 1,
+            "uci:22": 1,
+            "uci:247": 1,
+            "uci:257": 1,
+            "uci:267": 1,
+            "uci:27": 1,
+            "uci:291": 1,
+            "uci:292": 1,
+            "uci:296": 1,
+            "uci:312": 1,
+            "uci:32": 1,
+            "uci:329": 1,
+            "uci:368": 1,
+            "uci:379": 1,
+            "uci:396": 1,
+            "uci:52": 1,
+            "uci:536": 1,
+            "uci:545": 1,
+            "uci:597": 1,
+            "uci:69": 1,
+            "uci:75": 1,
+            "uci:78": 1,
+            "uci:850": 1,
+            "uci:94": 1,
+            "uk_ledger_mhra": 1,
+            "uk_ledger_nhsbsa": 1,
+            "wa_ecology_ghg_reports": 1,
+            "world_bank_projects": 1,
+            "zambia_procurement": 1
+          }
+        },
+        "P-TS|level_shift|12.0|series_scaled": {
+          "differences": {
+            "airquality_italy": 0.29530696576151116,
+            "bts_umd_daily_mobility_statistics": 0.10401002506265666,
+            "candanedo_umons": -0.08509316770186337,
+            "cdc_covid_vaccination_reporting": 0.04476190476190478,
+            "noaa_cpc_arctic_oscillation_index": 0.27040816326530603,
+            "noaa_gml_co2": 0.12527472527472533,
+            "nsidc_sea_ice_index": 0.20078740157480313,
+            "seoul_bike": 0.21224489795918366,
+            "steel_korea": 0.05036443148688041,
+            "tetouan_power": 0.17929594272076355
+          },
+          "participations": {
+            "airquality_italy": 1,
+            "bts_umd_daily_mobility_statistics": 1,
+            "candanedo_umons": 1,
+            "cdc_covid_vaccination_reporting": 1,
+            "noaa_cpc_arctic_oscillation_index": 1,
+            "noaa_gml_co2": 1,
+            "nsidc_sea_ice_index": 1,
+            "seoul_bike": 1,
+            "steel_korea": 1,
+            "tetouan_power": 1
+          }
+        },
+        "P-TS|level_shift|2.0|series_scaled": {
+          "differences": {
+            "airquality_italy": -0.08146399055489967,
+            "bts_umd_daily_mobility_statistics": -0.03571428571428564,
+            "candanedo_umons": -0.08173913043478254,
+            "cdc_covid_vaccination_reporting": 0.029047619047619072,
+            "noaa_cpc_arctic_oscillation_index": 0.08099489795918369,
+            "noaa_gml_co2": -0.003296703296703285,
+            "nsidc_sea_ice_index": 0.13920134983127103,
+            "seoul_bike": -0.021768707482993255,
+            "steel_korea": -0.12871720116618074,
+            "tetouan_power": -0.004133992499147587
+          },
+          "participations": {
+            "airquality_italy": 1,
+            "bts_umd_daily_mobility_statistics": 1,
+            "candanedo_umons": 1,
+            "cdc_covid_vaccination_reporting": 1,
+            "noaa_cpc_arctic_oscillation_index": 1,
+            "noaa_gml_co2": 1,
+            "nsidc_sea_ice_index": 1,
+            "seoul_bike": 1,
+            "steel_korea": 1,
+            "tetouan_power": 1
+          }
+        },
+        "P-TS|registered|0.0|series_scaled": {
+          "differences": {
+            "airquality_italy": 0.1849173553719009,
+            "bts_umd_daily_mobility_statistics": 0.06265664160401008,
+            "candanedo_umons": -0.22211180124223584,
+            "cdc_covid_vaccination_reporting": 0.049523809523809526,
+            "noaa_cpc_arctic_oscillation_index": 0.2812499999999999,
+            "noaa_gml_co2": 0.06813186813186806,
+            "nsidc_sea_ice_index": 0.22722159730033742,
+            "seoul_bike": 0.19024943310657605,
+            "steel_korea": -0.148469387755102,
+            "tetouan_power": 0.12794067507671325
+          },
+          "participations": {
+            "airquality_italy": 1,
+            "bts_umd_daily_mobility_statistics": 1,
+            "candanedo_umons": 1,
+            "cdc_covid_vaccination_reporting": 1,
+            "noaa_cpc_arctic_oscillation_index": 1,
+            "noaa_gml_co2": 1,
+            "nsidc_sea_ice_index": 1,
+            "seoul_bike": 1,
+            "steel_korea": 1,
+            "tetouan_power": 1
+          }
+        },
+        "P-TS|spike|16.0|series_scaled": {
+          "differences": {
+            "airquality_italy": 0.0795454545454547,
+            "bts_umd_daily_mobility_statistics": 0.03759398496240607,
+            "candanedo_umons": 0.007204968944099388,
+            "cdc_covid_vaccination_reporting": 0.020952380952380945,
+            "noaa_cpc_arctic_oscillation_index": 0.05102040816326536,
+            "noaa_gml_co2": 0.12967032967032965,
+            "nsidc_sea_ice_index": 0.011811023622047112,
+            "seoul_bike": 0.04943310657596367,
+            "steel_korea": 0.02128279883381934,
+            "tetouan_power": 0.026167746334810782
+          },
+          "participations": {
+            "airquality_italy": 1,
+            "bts_umd_daily_mobility_statistics": 1,
+            "candanedo_umons": 1,
+            "cdc_covid_vaccination_reporting": 1,
+            "noaa_cpc_arctic_oscillation_index": 1,
+            "noaa_gml_co2": 1,
+            "nsidc_sea_ice_index": 1,
+            "seoul_bike": 1,
+            "steel_korea": 1,
+            "tetouan_power": 1
+          }
+        },
+        "P-TS|spike|4.0|series_scaled": {
+          "differences": {
+            "airquality_italy": -0.017119244391971655,
+            "bts_umd_daily_mobility_statistics": -0.018170426065162892,
+            "candanedo_umons": 0.0975155279503106,
+            "cdc_covid_vaccination_reporting": 0.017142857142857154,
+            "noaa_cpc_arctic_oscillation_index": 0.14540816326530603,
+            "noaa_gml_co2": -0.04175824175824172,
+            "nsidc_sea_ice_index": 0.03374578177727783,
+            "seoul_bike": -0.17664399092970529,
+            "steel_korea": -0.25976676384839653,
+            "tetouan_power": 0.15133822025230137
+          },
+          "participations": {
+            "airquality_italy": 1,
+            "bts_umd_daily_mobility_statistics": 1,
+            "candanedo_umons": 1,
+            "cdc_covid_vaccination_reporting": 1,
+            "noaa_cpc_arctic_oscillation_index": 1,
+            "noaa_gml_co2": 1,
+            "nsidc_sea_ice_index": 1,
+            "seoul_bike": 1,
+            "steel_korea": 1,
+            "tetouan_power": 1
+          }
+        }
+      },
+      "attempted_clusters": {
+        "P-TAB|registered|0.0|pooled": [
+          "city_of_austin_campaign_finance",
+          "colorado_dam_safety_registry",
+          "queensland_petroleum_production",
+          "seattle_sdci_building_permits",
+          "tx_hotel_occupancy_tax_revenue",
+          "uci:101",
+          "uci:110",
+          "uci:143",
+          "uci:146",
+          "uci:149",
+          "uci:15",
+          "uci:165",
+          "uci:189",
+          "uci:19",
+          "uci:193",
+          "uci:198",
+          "uci:212",
+          "uci:22",
+          "uci:247",
+          "uci:257",
+          "uci:267",
+          "uci:27",
+          "uci:291",
+          "uci:292",
+          "uci:296",
+          "uci:312",
+          "uci:32",
+          "uci:329",
+          "uci:368",
+          "uci:379",
+          "uci:396",
+          "uci:52",
+          "uci:536",
+          "uci:545",
+          "uci:597",
+          "uci:69",
+          "uci:75",
+          "uci:78",
+          "uci:850",
+          "uci:94",
+          "uk_ledger_mhra",
+          "uk_ledger_nhsbsa",
+          "wa_ecology_ghg_reports",
+          "world_bank_projects",
+          "zambia_procurement"
+        ],
+        "P-TAB|scale|3.0|pooled": [
+          "city_of_austin_campaign_finance",
+          "colorado_dam_safety_registry",
+          "queensland_petroleum_production",
+          "seattle_sdci_building_permits",
+          "tx_hotel_occupancy_tax_revenue",
+          "uci:101",
+          "uci:110",
+          "uci:143",
+          "uci:146",
+          "uci:149",
+          "uci:15",
+          "uci:165",
+          "uci:189",
+          "uci:19",
+          "uci:193",
+          "uci:198",
+          "uci:212",
+          "uci:22",
+          "uci:247",
+          "uci:257",
+          "uci:267",
+          "uci:27",
+          "uci:291",
+          "uci:292",
+          "uci:296",
+          "uci:312",
+          "uci:32",
+          "uci:329",
+          "uci:368",
+          "uci:379",
+          "uci:396",
+          "uci:52",
+          "uci:536",
+          "uci:545",
+          "uci:597",
+          "uci:69",
+          "uci:75",
+          "uci:78",
+          "uci:850",
+          "uci:94",
+          "uk_ledger_mhra",
+          "uk_ledger_nhsbsa",
+          "wa_ecology_ghg_reports",
+          "world_bank_projects",
+          "zambia_procurement"
+        ],
+        "P-TAB|scale|30.0|pooled": [
+          "city_of_austin_campaign_finance",
+          "colorado_dam_safety_registry",
+          "queensland_petroleum_production",
+          "seattle_sdci_building_permits",
+          "tx_hotel_occupancy_tax_revenue",
+          "uci:101",
+          "uci:110",
+          "uci:143",
+          "uci:146",
+          "uci:149",
+          "uci:15",
+          "uci:165",
+          "uci:189",
+          "uci:19",
+          "uci:193",
+          "uci:198",
+          "uci:212",
+          "uci:22",
+          "uci:247",
+          "uci:257",
+          "uci:267",
+          "uci:27",
+          "uci:291",
+          "uci:292",
+          "uci:296",
+          "uci:312",
+          "uci:32",
+          "uci:329",
+          "uci:368",
+          "uci:379",
+          "uci:396",
+          "uci:52",
+          "uci:536",
+          "uci:545",
+          "uci:597",
+          "uci:69",
+          "uci:75",
+          "uci:78",
+          "uci:850",
+          "uci:94",
+          "uk_ledger_mhra",
+          "uk_ledger_nhsbsa",
+          "wa_ecology_ghg_reports",
+          "world_bank_projects",
+          "zambia_procurement"
+        ],
+        "P-TAB|shift|2.0|pooled": [
+          "city_of_austin_campaign_finance",
+          "colorado_dam_safety_registry",
+          "queensland_petroleum_production",
+          "seattle_sdci_building_permits",
+          "tx_hotel_occupancy_tax_revenue",
+          "uci:101",
+          "uci:110",
+          "uci:143",
+          "uci:146",
+          "uci:149",
+          "uci:15",
+          "uci:165",
+          "uci:189",
+          "uci:19",
+          "uci:193",
+          "uci:198",
+          "uci:212",
+          "uci:22",
+          "uci:247",
+          "uci:257",
+          "uci:267",
+          "uci:27",
+          "uci:291",
+          "uci:292",
+          "uci:296",
+          "uci:312",
+          "uci:32",
+          "uci:329",
+          "uci:368",
+          "uci:379",
+          "uci:396",
+          "uci:52",
+          "uci:536",
+          "uci:545",
+          "uci:597",
+          "uci:69",
+          "uci:75",
+          "uci:78",
+          "uci:850",
+          "uci:94",
+          "uk_ledger_mhra",
+          "uk_ledger_nhsbsa",
+          "wa_ecology_ghg_reports",
+          "world_bank_projects",
+          "zambia_procurement"
+        ],
+        "P-TAB|shift|8.0|pooled": [
+          "city_of_austin_campaign_finance",
+          "colorado_dam_safety_registry",
+          "queensland_petroleum_production",
+          "seattle_sdci_building_permits",
+          "tx_hotel_occupancy_tax_revenue",
+          "uci:101",
+          "uci:110",
+          "uci:143",
+          "uci:146",
+          "uci:149",
+          "uci:15",
+          "uci:165",
+          "uci:189",
+          "uci:19",
+          "uci:193",
+          "uci:198",
+          "uci:212",
+          "uci:22",
+          "uci:247",
+          "uci:257",
+          "uci:267",
+          "uci:27",
+          "uci:291",
+          "uci:292",
+          "uci:296",
+          "uci:312",
+          "uci:32",
+          "uci:329",
+          "uci:368",
+          "uci:379",
+          "uci:396",
+          "uci:52",
+          "uci:536",
+          "uci:545",
+          "uci:597",
+          "uci:69",
+          "uci:75",
+          "uci:78",
+          "uci:850",
+          "uci:94",
+          "uk_ledger_mhra",
+          "uk_ledger_nhsbsa",
+          "wa_ecology_ghg_reports",
+          "world_bank_projects",
+          "zambia_procurement"
+        ]
+      },
+      "attempts": {
+        "attempted": 3363,
+        "by_protocol": {
+          "P-NEST": {
+            "completed": 504,
+            "injection_not_possible": 32,
+            "timeout": 8
+          },
+          "P-REL": {
+            "completed": 64,
+            "injection_not_possible": 8,
+            "refused_below_floor": 8
+          },
+          "P-SEQ": {
+            "completed": 200,
+            "injection_not_possible": 64
+          },
+          "P-TAB": {
+            "completed": 2025
+          },
+          "P-TS": {
+            "completed": 450
+          }
+        },
+        "groups_without_completed_run": [
+          "federal_register",
+          "gtfs_fr_optymo",
+          "mimic_iv_bidmc"
+        ]
+      }
+    }
+  },
+  "version": "x1-inputs-v1"
+}
