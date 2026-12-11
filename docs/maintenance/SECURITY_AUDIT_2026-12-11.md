@@ -28,8 +28,7 @@ Not scanned: ignored and untracked files, the durable stores, `private/`.
 | `.postgres.lock.txt` | 3 | 0 |
 | `.extras.lock.txt` (tooling) | 13 | 30 on `filelock 4.2.11` |
 
-The 30 advisories on one tooling package carry an unusual run of identifiers; they are not triaged and not claimed as real. Triage belongs to A-07: read the advisory
-text, decide whether the package is reachable in a scientific run (the lock is tooling), and plan a pin change as its own change. The scientific lock is clean at this date.
+The 30 advisories on `filelock 4.2.11` were triaged on the same day (`SECURITY_TRIAGE_2026-12-11.md`): real advisories, fixed in 4.3.0, not reachable in this project's threat model, lock upgraded. The scientific lock is clean at this date.
 The macOS conda lock (`conda-darwin-arm64.explicit.txt`) was not audited (pip-audit reads Python requirement files).
 
 ## Service isolation (parsed `platform/compose.yaml`, anchors resolved)
