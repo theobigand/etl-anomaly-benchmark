@@ -397,6 +397,7 @@ class Row:
     revised_objective: str
     authorization: str
     depends: str
+    carried_by: str = ""
 
 
 def _paths(line: str) -> list[str]:
@@ -493,7 +494,7 @@ def _apply_verdict(row: Row, verdict: dict[str, str]) -> Row:
         status=status,
         evidence_state=state,
         evidence=verdict["evidence"],
-        issue=verdict["issue"] or row.issue,
+        carried_by=verdict["issue"],
         revised_objective=verdict["note"] if status != "COMPLETED" else row.revised_objective,
     )
 

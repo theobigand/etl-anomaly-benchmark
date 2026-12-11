@@ -146,6 +146,38 @@ def label_changes(have: set[str], status: str) -> tuple[list[str], list[str]]:
     return add, drop
 
 
+BOX = re.compile(r"^(\s*- \[)([ xX])(\] )(T\d{3})\b(.*)$")
+
+
+def sync_boxes(body: str, rows: dict[str, dict]) -> tuple[str, list[tuple[str, str]]]:
+    """Tick or untick task checkboxes from the matrix; return the body and (task, change) pairs.
+
+    A COMPLETED task is ticked, an INCOMPLETE, BLOCKED or OWNER_DEPENDENT task is not; a task that
+    loses its tick gets a dated note naming the issue that now carries it. Other lines are kept.
+    """
+    out, changes = [], []
+    for line in body.split("\n"):
+        m = BOX.match(line)
+        row = rows.get(m.group(4)) if m else None
+        if not m or not row or row["status"] == "SUPERSEDED":
+            out.append(line)
+            continue
+        ticked = m.group(2) in "xX"
+        want = row["status"] == "COMPLETED"
+        if ticked == want:
+            out.append(line)
+        elif want:
+            note = "_(2026-12-11: verified, see the traceability matrix)_"
+            out.append(f"{m.group(1)}x{m.group(3)}{m.group(4)}{m.group(5)} {note}")
+            changes.append((m.group(4), "ticked"))
+        else:
+            where = row.get("carried_by") or row.get("issue", "")
+            note = f"_(2026-12-11: {row['status']}, carried by {where})_"
+            out.append(f"{m.group(1)} {m.group(3)}{m.group(4)}{m.group(5)} {note}")
+            changes.append((m.group(4), "unticked"))
+    return "\n".join(out), changes
+
+
 def gh(*args: str, stdin: str | None = None, tries: int = 5) -> str:
     if args[:2] == ("issue", "create"):
         tries = 1  # a lost reply must not create a duplicate; the title match adopts it on re-run
@@ -321,15 +353,44 @@ def cmd_existing(root: Path, apply: bool) -> None:
         time.sleep(1)
 
 
+def cmd_sync(root: Path, apply: bool) -> None:
+    rows = {
+        r["task"]: r for r in csv.DictReader((root / TRACE / "TASK_MATRIX_2026-12-11.csv").open())
+    }
+    spec = json.loads((root / TRACE / "issue_plan_existing.json").read_text())
+    numbers = sorted(
+        {int(n) for n in spec["issues"]} | {int(r["issue"][1:]) for r in rows.values()}
+    )
+    for number in numbers:
+        view = json.loads(gh("issue", "view", str(number), "--repo", REPO, "--json", "body,state"))
+        body, changes = sync_boxes(view["body"] or "", rows)
+        if not changes:
+            continue
+        unticked = [t for t, c in changes if c == "unticked"]
+        reopen = view["state"] == "CLOSED" and bool(unticked)
+        print(
+            "issue",
+            number,
+            view["state"],
+            f"{len(changes) - len(unticked)} ticked, {len(unticked)} unticked",
+            "REOPEN" if reopen else "",
+        )
+        if apply:
+            gh("issue", "edit", str(number), "--repo", REPO, "--body-file", "-", stdin=body)
+            if reopen:
+                gh("issue", "reopen", str(number), "--repo", REPO)
+            time.sleep(1)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("milestones", "new", "existing"))
+    parser.add_argument("command", choices=("milestones", "new", "existing", "sync"))
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args(argv)
-    {"milestones": cmd_milestones, "new": cmd_new, "existing": cmd_existing}[args.command](
-        args.root, args.apply
-    )
+    {"milestones": cmd_milestones, "new": cmd_new, "existing": cmd_existing, "sync": cmd_sync}[
+        args.command
+    ](args.root, args.apply)
     return 0
 
 

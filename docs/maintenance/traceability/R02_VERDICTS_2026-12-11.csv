@@ -188,7 +188,7 @@ T384,INCOMPLETE,,"collective, conditional and cross-table anomalies: executable 
 T385,INCOMPLETE,,"collective, conditional and cross-table anomalies: executable engineering and synthetic work",#340
 T386,INCOMPLETE,,schema evolution tests: executable engineering work,#333
 T387,INCOMPLETE,,seasonal false-alarm study: executable synthetic or archived-data work,#343
-T403,INCOMPLETE,,issue #79: 14 failed end-to-end measurements on seven datasets not investigated,#79
+T403,COMPLETED,verification/evidence/pool_extension_v2/etl_repair; issue #79 progress record (PR #130),all 304 end-to-end measures succeed after reader repairs with regression tests; found when the issue was reviewed,
 T417,COMPLETED,research/pipeline_batch.py; research/tests/test_pipeline_batch.py; verification/evidence/pipeline_batch,"batch unit, eight operators with three severities, constraint baseline built without labels, label-free budget, contaminated-reference arm",
 T418,COMPLETED,research/pipeline_batch.py; research/tests/test_pipeline_batch.py; verification/evidence/pipeline_batch,"batch unit, eight operators with three severities, constraint baseline built without labels, label-free budget, contaminated-reference arm",
 T419,COMPLETED,research/pipeline_batch.py; research/tests/test_pipeline_batch.py; verification/evidence/pipeline_batch,"batch unit, eight operators with three severities, constraint baseline built without labels, label-free budget, contaminated-reference arm",

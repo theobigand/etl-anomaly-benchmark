@@ -236,9 +236,47 @@
     "PU-02"
    ],
    "status": "status:awaiting-owner"
+  },
+  "88": {
+   "milestone": "M03 Scientific Foundations",
+   "note": "Reopened after the task-level review of 2026-12-11: five original tasks (scope statement, deployability definition, title review, full-text verification of two references) are not met.",
+   "links": [
+    "F-01",
+    "PU-01"
+   ],
+   "priority": "p2"
+  },
+  "89": {
+   "milestone": "M06 Detector Ecosystem",
+   "note": "Reopened after the task-level review of 2026-12-11: convergence and stopping checks are kept for one neural case only.",
+   "links": [
+    "DE-01"
+   ],
+   "priority": "p2"
+  },
+  "91": {
+   "milestone": "M18 Scientific Publication",
+   "note": "Reopened after the task-level review of 2026-12-11: the prevalence is not shown beside AP in the pool table.",
+   "links": [
+    "PU-01"
+   ],
+   "priority": "p2"
+  },
+  "92": {
+   "milestone": "M18 Scientific Publication",
+   "note": "Reopened after the task-level review of 2026-12-11: eight figure and table tasks are open (font setting, colour-blind check, injection diagram, drift results, table re-audit).",
+   "links": [
+    "PU-01",
+    "EX-01"
+   ],
+   "priority": "p2"
   }
  },
  "reopen": [
+  88,
+  89,
+  91,
+  92,
   259
  ]
 }

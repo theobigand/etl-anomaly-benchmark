@@ -169,7 +169,7 @@ def test_a_verdict_overrides_the_status_and_evidence_of_a_ticked_task(tmp_path):
         "T411,COMPLETED,paper/a.tex:3,,\n"
     )
     rows = {r.task: r for r in tm.build(tmp_path)}
-    assert (rows["T407"].status, rows["T407"].issue, rows["T407"].evidence_state) == (
+    assert (rows["T407"].status, rows["T407"].carried_by, rows["T407"].evidence_state) == (
         "INCOMPLETE",
         "#315",
         "absence-recorded",

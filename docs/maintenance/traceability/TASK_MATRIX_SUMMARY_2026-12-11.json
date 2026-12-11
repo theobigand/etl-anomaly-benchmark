@@ -1,10 +1,10 @@
 {
   "evidence_state": {
-    "absence-recorded": 38,
+    "absence-recorded": 37,
     "not-applicable-unticked": 131,
     "section-evidence-exists": 101,
     "superseded-recorded": 5,
-    "verified-2026-12-11": 162
+    "verified-2026-12-11": 163
   },
   "milestone": {
     "M03": 125,
@@ -32,8 +32,8 @@
   },
   "status": {
     "BLOCKED": 4,
-    "COMPLETED": 263,
-    "INCOMPLETE": 152,
+    "COMPLETED": 264,
+    "INCOMPLETE": 151,
     "OWNER_DEPENDENT": 9,
     "SUPERSEDED": 9
   },
