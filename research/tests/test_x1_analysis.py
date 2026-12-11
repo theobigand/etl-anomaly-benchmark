@@ -929,3 +929,109 @@ def test_selector_cv_intervals_are_reproducible_and_bracket_the_mean_difference(
     assert diff["ci95"] == [pytest.approx(v, abs=1e-9) for v in GOLDEN_SELECTOR_CI]
     assert diff["ci95_unit_block"] == [pytest.approx(v, abs=1e-9) for v in GOLDEN_SELECTOR_BLOCK_CI]
     assert diff["ci95"][0] <= diff["mean"] <= diff["ci95"][1]
+
+
+def _edit_json(path, change):
+    import json
+
+    body = json.loads(path.read_text())
+    change(body)
+    path.write_text(json.dumps(body))
+
+
+def test_analyse_report_carries_provenance_sections_and_attempt_tables(tmp_path):
+    root = synthetic_root(tmp_path)
+    _edit_json(root / x1.DESCRIPTORS, lambda b: b["groups"].__setitem__("g3", {"failure": "x"}))
+    report = x1.analyse(root, {})
+    assert report["plan"] == (
+        "verification/studies/exploratory_x1_descriptor_stability_plan_2026-12-11.md"
+    )
+    assert report["descriptor_version"] == x1.DESCRIPTORS_VERSION
+    assert report["descriptor_failures"] == ["g3"]
+    assert report["evidence_class"] == "exploratory_post_hoc_not_confirmatory"
+    assert report["attempts"]["E1"] == {"attempted": 20}
+    assert report["attempts"]["E3"] == {"attempted": 12}
+    assert set(report["attempts"]) == {"E1", "E1b", "E3", "E4"}
+    big = report["arms"]["E1+E3|P-TAB|registered|0.0|pooled"]
+    assert big["descriptor_coverage"] == 31
+    assert big["influence"]["mean"] == pytest.approx(big["mean"])
+    assert big["curator_random_intercept"]["status"] == "estimated"
+    assert big["levels"]["category"]["levels"]["C1"]["n"] == 16
+    assert report["arms"]["E4|P-TAB|registered|0.0|pooled"]["status"] == (
+        "described only: 1 clusters, fewer than 30"
+    )
+
+
+def test_analyse_uses_the_gate_inclusively_for_arms_and_for_each_moderator(tmp_path):
+    root = synthetic_root(tmp_path, n=30)
+    arm = x1.analyse(root, {})["arms"]["E1+E3|P-TAB|registered|0.0|pooled"]
+    assert arm["status"] == "modelled" and arm["n_clusters"] == 30
+    root = synthetic_root(tmp_path / "b", n=32)
+
+    def drop(count):
+        def change(body):
+            for g in [f"g{i}" for i in range(count)]:
+                del body["groups"][g]["columns"]
+
+        return change
+
+    _edit_json(root / x1.DESCRIPTORS, drop(3))
+    moderators = x1.analyse(root, {})["arms"]["E1+E3|P-TAB|registered|0.0|pooled"]["moderators"]
+    assert moderators["columns"] == {
+        "status": "not estimated: descriptor known for 29 of 32 clusters"
+    }
+    assert "rho" in moderators["log10_units"]
+    root = synthetic_root(tmp_path / "c", n=32)
+    _edit_json(root / x1.DESCRIPTORS, drop(2))
+    moderators = x1.analyse(root, {})["arms"]["E1+E3|P-TAB|registered|0.0|pooled"]["moderators"]
+    assert "rho" in moderators["columns"]
+
+
+def test_analyse_names_a_source_without_attributes_unknown(tmp_path):
+    import json
+
+    root = synthetic_root(tmp_path)
+    (root / x1.SOURCE_ATTRIBUTES).write_text(
+        json.dumps({f"g{i}": {"domain": "d1"} for i in range(12)})
+    )
+    arm = x1.analyse(root, {})["arms"]["E1+E3|P-TAB|registered|0.0|pooled"]
+    assert {k: v["n"] for k, v in arm["levels"]["domain"]["levels"].items()} == {
+        "d1": 12,
+        "unknown": 20,
+    }
+    assert arm["diversity"]["effective_domains"] == pytest.approx(
+        1 / ((12 / 32) ** 2 + (20 / 32) ** 2)
+    )
+
+
+def test_analyse_takes_the_attempted_population_over_every_registered_study(tmp_path):
+    root = synthetic_root(tmp_path)
+    key = "P-TAB|registered|0.0|pooled"
+
+    def change(body):
+        body["studies"]["E1"]["attempted_clusters"][key] += ["ghost1", "ghost2", "ghost3"]
+        body["studies"]["E3"]["attempted_clusters"][key] += ["ghost4", "ghost5", "ghost6"]
+        body["studies"]["E4"]["arms"][key]["differences"] = {"g1": 0.5, "g0": 0.4}
+
+    _edit_json(root / x1.INPUTS, change)
+    report = x1.analyse(root, {})
+    miss = report["arms"]["E1+E3|" + key]["missingness"]
+    assert miss["population"] == 38 and miss["in_arm"] == 32
+    assert miss["absent"] == [f"ghost{i}" for i in range(1, 7)]
+    assert report["cross_study_overlap"] == {"E4|" + key: ["g0", "g1"]}
+
+
+def test_write_is_sorted_two_space_json_with_a_final_newline(tmp_path):
+    import json
+
+    target = tmp_path / "out.json"
+    x1._write(target, {"b": 1, "a": {"d": 1, "c": 2}})
+    assert target.read_text() == json.dumps({"a": {"c": 2, "d": 1}, "b": 1}, indent=2) + "\n"
+
+
+def test_main_analyse_prints_the_arm_counts_and_the_output_path(tmp_path, capsys):
+    root = synthetic_root(tmp_path)
+    out = Path(x1.STUDIES) / "x1_count.json"
+    assert x1.main(["--root", str(root), "analyse", "--output", str(out)]) == 0
+    printed = capsys.readouterr().out.strip()
+    assert printed == f"3 arms, 1 modelled -> {out}"
