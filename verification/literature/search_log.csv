@@ -1,0 +1,34 @@
+date,index,axis,query,total_matches,returned
+2026-12-11,OpenAlex,A1,anomaly detection ETL data pipeline,4287,25
+2026-12-11,OpenAlex,A1,data pipeline failure detection data quality monitoring,111276,25
+2026-12-11,OpenAlex,A1,ELT data warehouse anomaly detection machine learning,488,25
+2026-12-11,OpenAlex,A2,automating large-scale data quality verification,464766,25
+2026-12-11,OpenAlex,A2,data validation machine learning pipelines constraints,249342,25
+2026-12-11,OpenAlex,A2,declarative data quality rules unit tests for data,446899,25
+2026-12-11,OpenAlex,A3,tabular anomaly detection benchmark deep learning,10661,25
+2026-12-11,OpenAlex,A3,unsupervised anomaly detection algorithms comparative evaluation,43151,25
+2026-12-11,OpenAlex,A3,anomaly detection library PyOD,412,25
+2026-12-11,OpenAlex,A4,synthetic anomaly injection benchmark realism,1617,25
+2026-12-11,OpenAlex,A4,data error injection benchmark data cleaning,32958,25
+2026-12-11,OpenAlex,A4,time series anomaly benchmark flaws evaluation,8915,25
+2026-12-11,OpenAlex,A5,taxonomy of data quality problems,410316,25
+2026-12-11,OpenAlex,A5,taxonomy of data errors dirty data,5574,25
+2026-12-11,OpenAlex,A5,data pipeline quality issues empirical study,226111,25
+2026-12-11,OpenAlex,A6,statistical comparison of classifiers multiple datasets,581390,25
+2026-12-11,OpenAlex,A6,Bayesian comparison of classifiers region of practical equivalence,3706,25
+2026-12-11,OpenAlex,A6,cluster bootstrap dependent datasets benchmark inference,19987,25
+2026-12-11,OpenAlex,A7,algorithm selection anomaly detection meta-learning,38574,25
+2026-12-11,OpenAlex,A7,model selection unsupervised outlier detection,57288,25
+2026-12-11,OpenAlex,A7,automated machine learning anomaly detection,165519,25
+2026-12-11,OpenAlex,A8,concept drift detection data streams survey,28537,25
+2026-12-11,OpenAlex,A8,anomaly detection streaming data evaluation,119673,25
+2026-12-11,OpenAlex,A8,dataset shift tabular data benchmark temporal,14877,25
+2026-12-11,OpenAlex,A9,data observability data pipelines,128527,25
+2026-12-11,OpenAlex,A9,MLOps monitoring machine learning model lifecycle,3340,25
+2026-12-11,OpenAlex,A9,service level objectives error budget reliability,119168,25
+2026-12-11,OpenAlex,A10,AIOps incident management survey,1228,25
+2026-12-11,OpenAlex,A10,multimodal log metric trace anomaly detection microservices,1112,25
+2026-12-11,OpenAlex,A10,root cause analysis microservices benchmark dataset,2890,25
+2026-12-11,OpenAlex,A11,LLM agents incident remediation operations,2687,25
+2026-12-11,OpenAlex,A11,agentic AI safe tool use evaluation,145225,25
+2026-12-11,OpenAlex,A11,LLM agents for data engineering pipelines,48723,25
