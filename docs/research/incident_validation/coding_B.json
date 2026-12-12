@@ -1,0 +1,47 @@
+{
+ "coder": "B (a separate model instance given only the incident text and the taxonomy leaves; model-assisted, not a human)",
+ "coding": {
+  "I1": {
+   "primary": "NONE",
+   "nearest": "B1",
+   "confidence": "medium"
+  },
+  "I2": {
+   "primary": "T3",
+   "nearest": "T3",
+   "confidence": "medium"
+  },
+  "I3": {
+   "primary": "T4",
+   "nearest": "T4",
+   "confidence": "medium"
+  },
+  "I4": {
+   "primary": "NONE",
+   "nearest": "X3",
+   "confidence": "medium"
+  },
+  "I5": {
+   "primary": "S5",
+   "nearest": "S5",
+   "confidence": "high"
+  },
+  "I6": {
+   "primary": "B1",
+   "nearest": "T4",
+   "confidence": "medium"
+  },
+  "I7": {
+   "primary": "NONE",
+   "nearest": "B1",
+   "confidence": "low"
+  }
+ },
+ "proposals": [
+  "leaf for loss or corruption of data at rest (I1)",
+  "observable flag for a pipeline that reports success on empty or wrong data (I5, I6, I7)",
+  "control-plane failure such as a fail-open configuration causing undelivered data, distinct from X3 (I4)",
+  "transformation-induced record drop (I7)",
+  "late-then-caught-up versus permanently stale (I2, I3)"
+ ]
+}

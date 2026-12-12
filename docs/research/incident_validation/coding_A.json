@@ -1,0 +1,49 @@
+{
+ "coder": "A (the implementing model, which wrote the taxonomy mapping; not independent of it)",
+ "coding": {
+  "I1": {
+   "cause": "infrastructure data loss (host reimaging); no leaf",
+   "confidence": "medium",
+   "nearest": "B1",
+   "primary": "NONE"
+  },
+  "I2": {
+   "cause": "operator error deleting metadata tables; no leaf",
+   "confidence": "medium",
+   "nearest": "T3",
+   "primary": "NONE"
+  },
+  "I3": {
+   "cause": "facility power loss and hidden single-site dependency; no leaf",
+   "confidence": "medium",
+   "nearest": "T4",
+   "primary": "NONE"
+  },
+  "I4": {
+   "cause": "blank configuration with fail-open overload (X3-like job behaviour)",
+   "confidence": "medium",
+   "nearest": null,
+   "primary": "B1"
+  },
+  "I5": {
+   "cause": "upstream field rename",
+   "confidence": "high",
+   "nearest": null,
+   "primary": "S5"
+  },
+  "I6": {
+   "cause": "upstream feed dropped; empty partition processed as success",
+   "confidence": "medium",
+   "nearest": "T4",
+   "primary": "B1"
+  },
+  "I7": {
+   "cause": "D6 timestamp representation bug dropped records",
+   "confidence": "low",
+   "nearest": null,
+   "primary": "B1"
+  }
+ },
+ "date": "2026-12-12",
+ "rule": "primary = the taxonomy leaf that best matches the observable data anomaly; NONE when no leaf fits; nearest = closest leaf when NONE; cause = mechanism leaf if different"
+}
