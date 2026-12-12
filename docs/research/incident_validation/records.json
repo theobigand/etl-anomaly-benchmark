@@ -1,0 +1,97 @@
+{
+ "kind": "real incidents (public reports); not synthetic scenarios and not injected faults",
+ "note": "Records were extracted from the pages by a delegated fetch reader (model-assisted) with no taxonomy fields; pages were read once in full by that reader. Dates and figures are as stated by the source. I3 and I4: analytics and logging part only.",
+ "records": [
+  {
+   "id": "I1",
+   "organisation": "LinkedIn",
+   "url": "https://engineering.linkedin.com/blog/2020/learnings-from-a-recent-hadoop-incident",
+   "source_type": "primary engineering report",
+   "evidence_quality": "high",
+   "what_happened": "About 2% of machines across a handful of racks in a production Hadoop cluster were inadvertently reimaged, attributed to procedural gaps in host life cycle management. About 0.05% of possible files were permanently lost where all three HDFS replicas sat on affected racks. About 10% of workflows failed, many revenue-impacting. Recovery from the other cluster needed more copying than planned because the clusters laid data out differently, and a network routing configuration error during accelerated copying caused compounding failures.",
+   "symptoms": "workflow failures from corrupted or missing files; permanently lost blocks; slow large-scale recovery",
+   "component": "HDFS storage; Azkaban-triggered Spark workflows",
+   "stage": "storage",
+   "root_cause": "procedural gaps in host life cycle management (reimaging)",
+   "data_state": "missing"
+  },
+  {
+   "id": "I2",
+   "organisation": "Amplitude",
+   "url": "https://amplitude.com/en-us/blog/amplitude-post-mortem",
+   "source_type": "primary engineering report",
+   "evidence_quality": "high",
+   "what_happened": "On 2016-01-04 an engineer ran a development script in production and deleted four DynamoDB metadata tables. Dashboards became inaccessible and processing halted while client events queued. Configuration and file metadata were restored from backups within hours; two ID tables had no backups and were rebuilt with MapReduce jobs from historical events by 2016-01-07. Backlog processing finished 2016-01-11.",
+   "symptoms": "dashboards inaccessible; real-time and cohort features unavailable; data stale until 2016-01-11",
+   "component": "DynamoDB metadata tables; processing pipeline",
+   "stage": "storage and processing",
+   "root_cause": "a development script run against production with insufficient protection; some tables lacked usable backups",
+   "data_state": "late; ID metadata missing until rebuilt; events queued, not lost"
+  },
+  {
+   "id": "I3",
+   "organisation": "Cloudflare",
+   "url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+   "source_type": "primary engineering report",
+   "evidence_quality": "high",
+   "what_happened": "On 2023-11-02 a utility feed into a third-party data centre failed, the facility moved to generators, a ground fault shut them down and UPS batteries ran out. The facility housed the largest analytics cluster, including Kafka and ClickHouse that some high-availability services depended on. Logging was designed to queue at the edge during an outage. Services were fully restored on 2023-11-04.",
+   "symptoms": "raw logs and Log Push unavailable for most of the event; dashboard and API intermittent errors; analytics datasets unavailable for hours",
+   "component": "analytics and logging cluster (Kafka, ClickHouse), Log Push",
+   "stage": "not stated",
+   "root_cause": "power loss at the facility; hidden dependency of high-availability services on single-site Kafka and ClickHouse; full-facility failure never tested",
+   "data_state": "mostly late for analytics; Log Push logs not recovered; some datasets not replicated have persistent gaps"
+  },
+  {
+   "id": "I4",
+   "organisation": "Cloudflare",
+   "url": "https://blog.cloudflare.com/cloudflare-incident-on-november-14-2024-resulting-in-lost-logs/",
+   "source_type": "primary engineering report",
+   "evidence_quality": "high",
+   "what_happened": "On 2024-11-14 a change adding a Logpush dataset required a new Logfwdr configuration; a bug in the configuration generator produced a blank configuration that told Logfwdr no customers had Logpush jobs. The change was reverted in under five minutes, but a fail-open failsafe then forwarded events for all customers, the Buftee buffer count rose sharply, and Buftee became unresponsive and needed a full reset. Impact lasted about 3.5 hours.",
+   "symptoms": "about 55% of logs normally sent to customers were not sent during about 3.5 hours",
+   "component": "Logpush configuration generation, Logfwdr, Buftee",
+   "stage": "not stated",
+   "root_cause": "configuration bug producing a blank config, triggering a latent fail-open behaviour; overload safeguards not configured and overload behaviour untested",
+   "data_state": "missing (lost)"
+  },
+  {
+   "id": "I5",
+   "organisation": "InMarket (as named by the author)",
+   "url": "https://venturebeat.com/orchestration/most-pipeline-monitoring-checks-if-the-job-ran-this-one-didnt-check-if-the-numbers-were-right",
+   "source_type": "secondary first-person retelling",
+   "evidence_quality": "medium",
+   "what_happened": "An upstream ad network silently renamed a field in its event payload and added a new one. The Spark join key stopped matching and audience segment counts fell. The pipeline ran about eleven days with zero errors and clean warehouse loads while counts were about 40% wrong; a client noticed campaign underperformance and traced it to the rename.",
+   "symptoms": "green DAGs; clean loads; segment counts about 40% low",
+   "component": "Spark join and segment counts; warehouse output",
+   "stage": "not stated",
+   "root_cause": "upstream field rename in the event payload",
+   "data_state": "wrong"
+  },
+  {
+   "id": "I6",
+   "organisation": "InMarket (as named by the author)",
+   "url": "https://venturebeat.com/orchestration/most-pipeline-monitoring-checks-if-the-job-ran-this-one-didnt-check-if-the-numbers-were-right",
+   "source_type": "secondary first-person retelling",
+   "evidence_quality": "medium",
+   "what_happened": "A daily Airflow DAG completed successfully and the object-store partition for the date existed, but the data files never landed. The Spark job processed the empty partition, wrote an empty result and marked the task green. Three days of audience data were missing before a client saw zeroes on a dashboard.",
+   "symptoms": "successful run; partition present; zero values on a client dashboard",
+   "component": "daily Airflow-orchestrated Spark job; object-store partition",
+   "stage": "not stated",
+   "root_cause": "the upstream SDK feed had dropped silently",
+   "data_state": "missing"
+  },
+  {
+   "id": "I7",
+   "organisation": "unnamed fintech",
+   "url": "https://dev.to/stone_vell_6d4e932c750288/the-real-cost-of-data-pipeline-failures-a-case-study-in-production-debugging-423e",
+   "source_type": "vendor marketing anecdote",
+   "evidence_quality": "low",
+   "what_happened": "A pipeline silently failed for six hours and served stale dashboards. The page says 12% of transaction records were dropped because of a daylight-saving timestamp conversion bug in the ETL layer, with large stated costs; the organisation is unnamed and no sources are cited.",
+   "symptoms": "stale executive dashboard; 12% of transaction records missing; no errors logged",
+   "component": "ETL timestamp conversion; transaction table",
+   "stage": "transform (stated as the ETL layer)",
+   "root_cause": "daylight-saving edge case in timestamp conversion",
+   "data_state": "missing and stale"
+  }
+ ]
+}
