@@ -6,7 +6,7 @@ imports. A change to shared configuration, tooling or an unassigned file selects
 the selection is conservative: it can run too much, not too little. The full gate still runs at
 milestones; this is a development and hosted-job accelerator, not evidence of coverage.
 
-Usage: python -m tools.affected [--base origin/main] [--run] [--list]
+Usage: python -m tools.affected [--base origin/main] [--head HEAD] [--run] [--list]
 """
 
 from __future__ import annotations
@@ -59,6 +59,12 @@ def name_map(root: Path, config: dict) -> dict[str, set[str]]:
     return mapping
 
 
+def names_file(test: Path, data: list[str]) -> bool:
+    """Whether the test text spells a changed data file: its path or its last two components."""
+    text = test.read_text()
+    return any("/".join(Path(rel).parts[-2:]) in text for rel in data)
+
+
 def select(root: Path, config: dict, changed: list[str]) -> tuple[bool, list[str], set[str]]:
     """(everything, tests, affected domains) for the changed repository-relative paths."""
     marked: set[str] = set()
@@ -70,6 +76,11 @@ def select(root: Path, config: dict, changed: list[str]) -> tuple[bool, list[str
             if domain is None:
                 return True, [], set()
             marked.add(domain)
+    data = [rel for rel in changed if not rel.endswith(".py")]
+    for module in boundaries.modules(root):  # a source module that reads the file is changed too
+        domain = boundaries.domain_of(module, config)
+        if domain and names_file(root / module, data):
+            marked.add(domain)
     affected = dependents(config, marked)
     names = name_map(root, config)
     tests = []
@@ -77,14 +88,14 @@ def select(root: Path, config: dict, changed: list[str]) -> tuple[bool, list[str
         for path in sorted((root / top).rglob("test_*.py")) if (root / top).is_dir() else []:
             rel = path.relative_to(root).as_posix()
             domains = imported_domains(path, names)
-            if rel in changed or not domains or domains & affected:
+            if rel in changed or not domains or domains & affected or names_file(path, data):
                 tests.append(rel)
     return False, tests, affected
 
 
-def changed_files(root: Path, base: str) -> list[str]:
+def changed_files(root: Path, base: str, head: str = "HEAD") -> list[str]:
     out = subprocess.run(
-        ["git", "diff", "--name-only", f"{base}...HEAD"],
+        ["git", "diff", "--name-only", f"{base}...{head}"],
         cwd=root, capture_output=True, text=True, check=True,
     )  # fmt: skip
     return [line for line in out.stdout.splitlines() if line]
@@ -93,12 +104,13 @@ def changed_files(root: Path, base: str) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--base", default="origin/main")
+    parser.add_argument("--head", default="HEAD", help="revision holding the change")
     parser.add_argument("--run", action="store_true", help="run the selected tests with pytest")
     parser.add_argument("--list", action="store_true", help="print the selected tests")
     args = parser.parse_args(argv)
     root = Path.cwd()
     config = json.loads((root / "docs/architecture/boundaries.json").read_text())
-    everything, tests, affected = select(root, config, changed_files(root, args.base))
+    everything, tests, affected = select(root, config, changed_files(root, args.base, args.head))
     if everything:
         print("affected: everything (shared configuration, tooling or an unassigned file changed)")
         command = [sys.executable, "-m", "pytest", "-q"]
