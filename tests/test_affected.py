@@ -1,4 +1,5 @@
 import json
+import subprocess
 from pathlib import Path
 
 from tools import affected
@@ -54,3 +55,51 @@ def test_a_dynamic_import_by_string_literal_is_resolved(tmp_path):
         'import importlib\napi = importlib.import_module("verification.mutation_run")\n'
     )
     assert affected.imported_domains(path, names) == {"verification"}
+
+
+def test_a_changed_data_file_selects_the_tests_that_name_it(tmp_path):
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "research").mkdir()
+    (tmp_path / "research" / "mod.py").write_text("X = 1\n")
+    (tmp_path / "tests" / "test_reads.py").write_text('import mod\nP = "docs/x/alpha.json"\n')
+    (tmp_path / "tests" / "test_other.py").write_text("import mod\n")
+    config = {"domains": [{"name": "d", "patterns": ["^research/"]}], "allow": {"d": []}}
+    everything, tests, domains = affected.select(tmp_path, config, ["docs/x/alpha.json"])
+    assert not everything and domains == set()
+    assert tests == ["tests/test_reads.py"]
+    _, tests, _ = affected.select(tmp_path, config, ["docs/y/beta.json"])
+    assert tests == []
+
+
+def test_a_changed_data_file_read_by_a_source_module_marks_that_domain(tmp_path):
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "research").mkdir()
+    (tmp_path / "research" / "mod.py").write_text('PATH = "docs/x/alpha.json"\n')
+    (tmp_path / "tests" / "test_mod.py").write_text("import mod\n")
+    config = {"domains": [{"name": "d", "patterns": ["^research/"]}], "allow": {"d": []}}
+    _, tests, domains = affected.select(tmp_path, config, ["docs/x/alpha.json"])
+    assert domains == {"d"} and tests == ["tests/test_mod.py"]
+
+
+def test_changed_files_are_read_between_two_revisions(tmp_path, monkeypatch):
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+    monkeypatch.setenv("GIT_CONFIG_SYSTEM", "/dev/null")
+
+    def git(*args):
+        subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+            cwd=tmp_path, check=True, capture_output=True,
+        )  # fmt: skip
+
+    git("init", "-q")
+    (tmp_path / "a.txt").write_text("1")
+    git("add", "a.txt")
+    git("commit", "-q", "-m", "first")
+    (tmp_path / "b.txt").write_text("2")
+    git("add", "b.txt")
+    git("commit", "-q", "-m", "second")
+    (tmp_path / "c.txt").write_text("3")
+    git("add", "c.txt")
+    git("commit", "-q", "-m", "third")
+    assert affected.changed_files(tmp_path, "HEAD~2", "HEAD~1") == ["b.txt"]
+    assert affected.changed_files(tmp_path, "HEAD~2", "HEAD") == ["b.txt", "c.txt"]
