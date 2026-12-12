@@ -185,6 +185,8 @@ def test_mutation_sandbox_holds_every_directory_the_selected_tests_read():
     selection, copied = config["pytest_add_cli_args_test_selection"], config["also_copy"]
     assert {"tests", "research/tests"} <= set(selection)
     assert {"docs", "paper", "slides", ".github", ".gitignore", "Makefile"} <= set(copied)
+    # packages the governed modules and their tests import; without them the stats run fails
+    assert {"contracts", "tools", "config"} <= set(copied)
     assert "--ignore=tests/verifier" not in selection
     assert config["do_not_mutate"] == ["research/tests/*"]
 

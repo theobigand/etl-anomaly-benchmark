@@ -98,6 +98,9 @@ process_isolation = "forkserver"
 also_copy = [
     "verification",
     "research",
+    "contracts",
+    "tools",
+    "config",
     "environment.yml",
     "docs",
     "paper",
