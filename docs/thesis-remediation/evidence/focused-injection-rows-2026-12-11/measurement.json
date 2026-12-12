@@ -1,0 +1,31 @@
+{
+ "command": "python -m mutmut run \"research.injection_rows.*\" in a scratch copy (research/injection_rows.py, research/tests/test_injection_rows.py, src, contracts) with a narrowed pyproject, conda env etl-benchmark (python 3.11, mutmut 3.8.0), default APFS volume",
+ "date": "2026-12-11",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64",
+  "python": "3.11"
+ },
+ "kind": "local focused measurement of a new governed module; not the controller campaign, not attested",
+ "modules": {
+  "research/injection_rows.py": {
+   "eligible": 86,
+   "killed": 82,
+   "level": "L3",
+   "raw_score": 95.35,
+   "source_sha256": "e2643d828e248b795a60b5d479bee7a3a7c6d4f19d6704f10d0c0392ebd3e283",
+   "status": "PASS_RAW",
+   "survived": 4,
+   "threshold": 95
+  }
+ },
+ "note": "A first run gave 76 killed and 10 survived (88.4 percent); tests were added for the inclusive count bound and the exact error messages and the run repeated. The four remaining survivors were not marked equivalent or reviewed: the copy flag of to_numpy (the values array is only read), replace=None of two rng.choice calls (None is falsy, the same as False). The margin over the L3 threshold is zero (82 of 86 needed).",
+ "survivors": {
+  "research/injection_rows.py": [
+   "x_disguised_missing__mutmut_26",
+   "x_misaligned_fields__mutmut_14",
+   "x_misaligned_fields__mutmut_15",
+   "x_misaligned_fields__mutmut_21"
+  ]
+ }
+}

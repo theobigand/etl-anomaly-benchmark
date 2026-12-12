@@ -444,6 +444,10 @@
       "level": "L4",
       "reason": "Mixed-schema fault labels, train-only statistics and the encoder determine evaluation ground truth."
     },
+    "research/injection_rows.py": {
+      "level": "L3",
+      "reason": "Fault operators produce the ground truth of injected extraction faults; a wrong truth set or a modified untouched row would corrupt every score computed on their output."
+    },
     "research/typed_mixed.py": {
       "level": "L4",
       "reason": "Carrier eligibility, partitions, train-only encoding and per-type denominators govern the evaluated population."

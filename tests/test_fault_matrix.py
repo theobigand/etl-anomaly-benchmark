@@ -27,6 +27,9 @@ COPIED = (
     "experiments",
     "research",
     "verification",
+    "contracts",  # imported by the mutation controller since the resource integration
+    "tools",
+    "config",
     "tests",
     "pyproject.toml",
     "environment.yml",

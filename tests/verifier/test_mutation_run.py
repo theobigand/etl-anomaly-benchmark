@@ -46,6 +46,10 @@ def _repository(root):
 def _engine(monkeypatch, root, *, exit_code=0, change_test=False, worker=False):
     api = _api()
     monkeypatch.setattr(api, "collect_runtime", lambda env: copy.deepcopy(RUNTIME))
+    # host-independent resources: a roomy host whose budget allows the previous default of two
+    monkeypatch.setattr(api.resource_guard, "available_ram", lambda: 64 * 1024**3)
+    monkeypatch.setattr(api.os, "cpu_count", lambda: 8)
+    monkeypatch.setattr(api, "resources", lambda: _resources(api, root, worker_memory_gb=1.0))
     metadata = {
         "exit_code_by_key": {"pkg.a.x_compute__mutmut_1": 1},
         "hash_by_function_name": {"x_compute": "5d6e4cd023bc"},
@@ -338,7 +342,10 @@ def test_an_interrupted_wait_retains_ownership_information_without_claiming_term
             process = original([sys.executable, "-c", "import time;time.sleep(30)"], **kwargs)
             self.pid = process.pid
 
-        def wait(self):
+        def poll(self):
+            raise KeyboardInterrupt
+
+        def wait(self, timeout=None):
             raise KeyboardInterrupt
 
     monkeypatch.setattr(subprocess, "Popen", Interrupted)
@@ -431,3 +438,278 @@ def test_cli_defaults_use_the_current_repository_and_two_children(tmp_path, monk
     assert api.main([]) == 0
     result = json.loads(capsys.readouterr().out)
     assert _observation(tmp_path / result["native_log"])["children"] == "2"
+
+
+# ---- resource controls: admission guard, worker selection, bounded scratch ----------------------
+
+
+def _resources(api, tmp_path, **budget):
+    from contracts.resources import ResourceBudget
+
+    values = {
+        "min_free_disk_gb": 0.001,
+        "min_available_ram_gb": 0.001,
+        "max_workers": 2,
+        "worker_memory_gb": 0.001,
+        "scratch_budget_gb": 0.001,
+    } | budget
+    keep = {"keep_success": False, "keep_failure": True} | {
+        k: v for k, v in budget.items() if k.startswith("keep_")
+    }
+    values = {k: v for k, v in values.items() if not k.startswith("keep_")}
+    return api.Resources(
+        ResourceBudget(**values),
+        tmp_path / "scratch-base",
+        keep["keep_success"],
+        keep["keep_failure"],
+    )
+
+
+def _script_engine(monkeypatch, api, body):
+    """A native process that records its TMPDIR and its argv, then runs ``body``."""
+    script = (
+        "import os, sys, pathlib; "
+        "pathlib.Path(os.environ['SEEN']).write_text(os.environ['TMPDIR'] + '|' + sys.argv[1]); "
+        + body
+    )
+    monkeypatch.setattr(
+        api, "_command", lambda max_children: [sys.executable, "-c", script, str(max_children)]
+    )
+
+
+def test_the_admission_guard_refuses_before_any_state_is_created(tmp_path, monkeypatch):
+    cache = _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(api, "resources", lambda: _resources(api, tmp_path, min_free_disk_gb=10**9))
+    with pytest.raises(ValueError, match="resource guard refused: free disk"):
+        api.run(tmp_path, max_children=2)
+    assert not cache.exists() and not (tmp_path / "scratch-base").exists()
+
+
+def test_a_native_run_gets_a_bounded_scratch_tmpdir_that_is_removed_after_success(
+    tmp_path, monkeypatch
+):
+    _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(api, "resources", lambda: _resources(api, tmp_path))
+    seen = tmp_path / "seen.txt"
+    monkeypatch.setenv("SEEN", str(seen))
+    _script_engine(monkeypatch, api, "sys.exit(0)")
+    result = api.run(tmp_path, max_children=2)
+    area, children = seen.read_text().split("|")
+    assert Path(area).parent == tmp_path / "scratch-base" and Path(area).name.startswith("etlb-")
+    assert children == "2" and not Path(area).exists()
+    record = json.loads((tmp_path / result["attempt_record"]).read_text())
+    assert record["scratch"] == {
+        "peak_bytes": record["scratch"]["peak_bytes"],
+        "over_budget": False,
+        "kept": None,
+    }
+    assert result["scratch"] == record["scratch"]
+
+
+def test_a_failed_native_run_keeps_its_scratch_and_records_where(tmp_path, monkeypatch):
+    _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(api, "resources", lambda: _resources(api, tmp_path))
+    monkeypatch.setenv("SEEN", str(tmp_path / "seen.txt"))
+    _script_engine(monkeypatch, api, "sys.exit(3)")
+    result = api.run(tmp_path, max_children=1)
+    assert result["native_exit_code"] == 3
+    kept = Path(result["scratch"]["kept"])
+    assert kept.is_dir() and kept.parent == tmp_path / "scratch-base"
+    assert result["scratch"]["over_budget"] is False
+
+
+def test_a_native_run_that_overflows_its_scratch_budget_is_stopped(tmp_path, monkeypatch):
+    _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(api, "resources", lambda: _resources(api, tmp_path))
+    monkeypatch.setenv("SEEN", str(tmp_path / "seen.txt"))
+    body = (
+        "pathlib.Path(os.environ['TMPDIR'], 'big').write_bytes(b'0' * 4_000_000); "
+        "import time; time.sleep(60)"
+    )
+    _script_engine(monkeypatch, api, body)
+    result = api.run(tmp_path, max_children=1)
+    assert result["native_exit_code"] == 1
+    assert result["scratch"]["over_budget"] is True and result["scratch"]["peak_bytes"] > 1_000_000
+    assert Path(result["scratch"]["kept"]).is_dir()
+
+
+def test_automatic_parallelism_follows_the_resource_budget(tmp_path, monkeypatch):
+    _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setenv("SEEN", str(tmp_path / "seen.txt"))
+    monkeypatch.setattr(api.os, "cpu_count", lambda: 8)
+    _script_engine(monkeypatch, api, "sys.exit(0)")
+    gib = 1024**3
+    cases = [(64 * gib, 3, "3"), (64 * gib, 1, "1"), (3 * gib, 3, "2"), (None, 3, "1")]
+    for ram, workers, expected in cases:
+        monkeypatch.setattr(api.resource_guard, "available_ram", lambda ram=ram: ram)
+        monkeypatch.setattr(
+            api,
+            "resources",
+            lambda w=workers: _resources(
+                api, tmp_path, max_workers=w, min_available_ram_gb=1, worker_memory_gb=1
+            ),
+        )
+        api.run(tmp_path)
+        assert (tmp_path / "seen.txt").read_text().split("|")[1] == expected
+
+
+def test_automatic_parallelism_refuses_when_no_worker_fits_and_creates_nothing(
+    tmp_path, monkeypatch
+):
+    cache = _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(api.resource_guard, "available_ram", lambda: 2 * 1024**3)
+    monkeypatch.setattr(
+        api,
+        "resources",
+        lambda: _resources(api, tmp_path, min_available_ram_gb=1.5, worker_memory_gb=1.0),
+    )
+    with pytest.raises(ValueError, match="not enough available memory for one native worker"):
+        api.run(tmp_path)
+    assert not cache.exists()
+
+
+def test_the_command_line_accepts_auto_and_a_number_for_the_children(tmp_path, monkeypatch, capsys):
+    _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setenv("SEEN", str(tmp_path / "seen.txt"))
+    monkeypatch.setattr(api.resource_guard, "available_ram", lambda: 64 * 1024**3)
+    monkeypatch.setattr(api, "resources", lambda: _resources(api, tmp_path, max_workers=3))
+    monkeypatch.setattr(api.os, "cpu_count", lambda: 8)
+    _script_engine(monkeypatch, api, "sys.exit(0)")
+    assert api.main(["--root", str(tmp_path), "--max-children", "auto"]) == 0
+    assert (tmp_path / "seen.txt").read_text().split("|")[1] == "3"
+    assert api.main(["--root", str(tmp_path), "--max-children", "1"]) == 0
+    assert (tmp_path / "seen.txt").read_text().split("|")[1] == "1"
+    with pytest.raises(SystemExit):
+        api.main(["--root", str(tmp_path), "--max-children", "many"])
+
+
+def test_the_committed_settings_give_the_default_resources():
+    api = _api()
+    res = api.resources()
+    assert res.budget.max_workers == 2 and res.budget.min_free_disk_gb > 0
+    assert res.keep_on_failure is True and res.keep_on_success is False
+
+
+# ---- pinned resource wiring (survivors of the focused mutation run) ---------------------------
+
+
+def test_resources_come_from_the_layered_settings_of_this_repository(tmp_path, monkeypatch):
+    import types
+
+    api = _api()
+    seen = []
+
+    def fake_load(root):
+        seen.append(root)
+        return types.SimpleNamespace(
+            resources="budget",
+            scratch_dir=str(tmp_path / "s"),
+            keep_scratch_on_success=True,
+            keep_scratch_on_failure=False,
+        )
+
+    monkeypatch.setattr(api, "load", fake_load)
+    result = api.resources()
+    assert seen == [Path(api.__file__).resolve().parents[1]]
+    assert (seen[0] / "config" / "defaults.toml").is_file()
+    assert result == api.Resources("budget", tmp_path / "s", True, False)
+    monkeypatch.setattr(
+        api,
+        "load",
+        lambda root: types.SimpleNamespace(
+            resources="b",
+            scratch_dir="",
+            keep_scratch_on_success=False,
+            keep_scratch_on_failure=True,
+        ),
+    )
+    assert api.resources().scratch_base is None
+
+
+def test_the_guard_sees_the_available_memory_and_reports_every_reason(tmp_path, monkeypatch):
+    _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(api.resource_guard, "available_ram", lambda: 1)
+    monkeypatch.setattr(
+        api,
+        "resources",
+        lambda: _resources(api, tmp_path, min_free_disk_gb=10**9, min_available_ram_gb=1.0),
+    )
+    with pytest.raises(ValueError, match=r"resource guard refused: free disk .*; available memory"):
+        api.run(tmp_path, max_children=1)
+
+
+def test_no_worker_that_fits_is_refused_with_its_own_message(tmp_path, monkeypatch):
+    cache = _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(api.resource_guard, "available_ram", lambda: 1024**3)
+    monkeypatch.setattr(api, "resources", lambda: _resources(api, tmp_path, worker_memory_gb=8.0))
+    with pytest.raises(ValueError) as error:
+        api.run(tmp_path)
+    assert str(error.value) == "not enough available memory for one native worker"
+    assert not cache.exists()
+
+
+def test_unknown_cpu_count_falls_back_to_one_worker(tmp_path, monkeypatch):
+    _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    monkeypatch.setattr(api.os, "cpu_count", lambda: None)
+    monkeypatch.setattr(
+        api, "resources", lambda: _resources(api, tmp_path, max_workers=8, worker_memory_gb=0.001)
+    )
+    seen = tmp_path / "seen.txt"
+    monkeypatch.setenv("SEEN", str(seen))
+    _script_engine(monkeypatch, api, "sys.exit(0)")
+    api.run(tmp_path)
+    assert seen.read_text().split("|")[1] == "1"
+
+
+def test_the_scratch_is_named_for_the_mutation_job_and_follows_the_retention_flags(
+    tmp_path, monkeypatch
+):
+    _repository(tmp_path)
+    api = _engine(monkeypatch, tmp_path)
+    seen = tmp_path / "seen.txt"
+    monkeypatch.setenv("SEEN", str(seen))
+    _script_engine(monkeypatch, api, "sys.exit(0)")
+    monkeypatch.setattr(api, "resources", lambda: _resources(api, tmp_path, keep_success=True))
+    api.run(tmp_path, max_children=1)
+    kept = Path(seen.read_text().split("|")[0])
+    assert (
+        kept.name.startswith("etlb-mutation-") and kept.is_dir()
+    )  # success scratch kept on request
+    for leftover in (tmp_path / "scratch-base").iterdir():
+        api.scratch.remove(leftover)
+    (tmp_path / "mutants").rename(tmp_path / "mutants-first")
+    _script_engine(monkeypatch, api, "sys.exit(3)")
+    monkeypatch.setattr(api, "resources", lambda: _resources(api, tmp_path, keep_failure=False))
+    api.run(tmp_path, max_children=1)
+    gone = Path(seen.read_text().split("|")[0])
+    assert not gone.exists()  # failed scratch removed on request
+
+
+def test_the_command_line_defaults_to_two_children_and_documents_its_option(monkeypatch, capsys):
+    api = _api()
+    seen = {}
+
+    def fake_run(root, *, max_children, names):
+        seen.update(max_children=max_children, names=names)
+        return {"native_exit_code": 0}
+
+    monkeypatch.setattr(api, "run", fake_run)
+    assert api.main([]) == 0
+    assert seen == {"max_children": 2, "names": ()}  # a fixed default keeps cached verdicts valid
+    assert api.main(["--max-children", "3"]) == 0 and seen["max_children"] == 3
+    assert api.main(["--max-children", "auto"]) == 0 and seen["max_children"] is None
+    with pytest.raises(SystemExit):
+        api.main(["--help"])
+    text = " ".join(capsys.readouterr().out.split())
+    assert " native workers: a number (default 2, so cached verdicts keep one runtime)" in text
+    assert "enters the runtime binding) " in text + " "
