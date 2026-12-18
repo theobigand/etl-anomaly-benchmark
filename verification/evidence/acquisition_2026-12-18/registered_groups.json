@@ -2,7 +2,7 @@
  "groups": [
   {
    "columns": 15,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43386",
    "licence": "CC0: Public Domain",
@@ -16,7 +16,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46164",
    "licence": "Publicly available",
@@ -44,7 +44,7 @@
   },
   {
    "columns": 30,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43610",
    "licence": "CC0: Public Domain",
@@ -58,7 +58,7 @@
   },
   {
    "columns": 12,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:41815",
    "licence": "Public",
@@ -72,7 +72,7 @@
   },
   {
    "columns": 8,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:42259",
    "licence": "CC0",
@@ -86,7 +86,7 @@
   },
   {
    "columns": 13,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46507",
    "licence": "CC BY 4.0",
@@ -100,7 +100,7 @@
   },
   {
    "columns": 14,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43670",
    "licence": "CC0: Public Domain",
@@ -114,7 +114,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43840",
    "licence": "CC0: Public Domain",
@@ -142,7 +142,7 @@
   },
   {
    "columns": 6,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43509",
    "licence": "CC0: Public Domain",
@@ -156,7 +156,7 @@
   },
   {
    "columns": 125,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:45527",
    "licence": "Open Database License (ODbL)",
@@ -170,7 +170,7 @@
   },
   {
    "columns": 309,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:41145",
    "licence": "Public",
@@ -184,7 +184,7 @@
   },
   {
    "columns": 10,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43598",
    "licence": "CC0: Public Domain",
@@ -212,7 +212,7 @@
   },
   {
    "columns": 13,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43462",
    "licence": "CC0: Public Domain",
@@ -226,7 +226,7 @@
   },
   {
    "columns": 27,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43157",
    "licence": "Public",
@@ -240,7 +240,7 @@
   },
   {
    "columns": 12,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43603",
    "licence": "CC0: Public Domain",
@@ -254,7 +254,7 @@
   },
   {
    "columns": 5,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43597",
    "licence": "CC BY-SA 4.0",
@@ -282,7 +282,7 @@
   },
   {
    "columns": 13,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43714",
    "licence": "CC BY-SA 3.0",
@@ -310,7 +310,7 @@
   },
   {
    "columns": 36,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:42565",
    "licence": "CC0",
@@ -324,7 +324,7 @@
   },
   {
    "columns": 101,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46561",
    "licence": "Public",
@@ -338,7 +338,7 @@
   },
   {
    "columns": 69,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:45049",
    "licence": "CC BY-NC 4.0",
@@ -352,7 +352,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43460",
    "licence": "CC0: Public Domain",
@@ -366,7 +366,7 @@
   },
   {
    "columns": 53,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:44270",
    "licence": "Public",
@@ -380,7 +380,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46511",
    "licence": "CC BY 4.0",
@@ -394,7 +394,7 @@
   },
   {
    "columns": 31,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:45536",
    "licence": "CC BY-SA",
@@ -408,7 +408,7 @@
   },
   {
    "columns": 6,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46147",
    "licence": "Publicly available",
@@ -422,7 +422,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43735",
    "licence": "CC0: Public Domain",
@@ -436,7 +436,7 @@
   },
   {
    "columns": 65,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:47108",
    "licence": "Public Domain",
@@ -450,7 +450,7 @@
   },
   {
    "columns": 37,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43150",
    "licence": "Public",
@@ -464,7 +464,7 @@
   },
   {
    "columns": 45,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43653",
    "licence": "CC0: Public Domain",
@@ -478,7 +478,7 @@
   },
   {
    "columns": 6,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46158",
    "licence": "Publicly available",
@@ -492,7 +492,7 @@
   },
   {
    "columns": 15,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:42107",
    "licence": "CC0",
@@ -520,7 +520,7 @@
   },
   {
    "columns": 46,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46267",
    "licence": "CC-BY",
@@ -548,7 +548,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43736",
    "licence": "CC0: Public Domain",
@@ -562,7 +562,7 @@
   },
   {
    "columns": 65,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:42984",
    "licence": "CC0",
@@ -576,7 +576,7 @@
   },
   {
    "columns": 17,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43369",
    "licence": "CC0: Public Domain",
@@ -590,7 +590,7 @@
   },
   {
    "columns": 22,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43780",
    "licence": "CC0: Public Domain",
@@ -604,7 +604,7 @@
   },
   {
    "columns": 28,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:45938",
    "licence": "CC0",
@@ -618,7 +618,7 @@
   },
   {
    "columns": 22,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46515",
    "licence": "Public",
@@ -632,7 +632,7 @@
   },
   {
    "columns": 20,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43599",
    "licence": "CC0: Public Domain",
@@ -646,7 +646,7 @@
   },
   {
    "columns": 33,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:41199",
    "licence": "CC0",
@@ -660,7 +660,7 @@
   },
   {
    "columns": 20,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:42636",
    "licence": "CC0",
@@ -688,7 +688,7 @@
   },
   {
    "columns": 10,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:42800",
    "licence": "CC0",
@@ -702,7 +702,7 @@
   },
   {
    "columns": 14,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43725",
    "licence": "CC0: Public Domain",
@@ -716,7 +716,7 @@
   },
   {
    "columns": 17,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43767",
    "licence": "CC0: Public Domain",
@@ -744,7 +744,7 @@
   },
   {
    "columns": 127,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:41968",
    "licence": "CC0",
@@ -758,7 +758,7 @@
   },
   {
    "columns": 70,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:45071",
    "licence": "Public",
@@ -772,7 +772,7 @@
   },
   {
    "columns": 8,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46372",
    "licence": "CC BY 4.0",
@@ -786,7 +786,7 @@
   },
   {
    "columns": 15,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43600",
    "licence": "CC0: Public Domain",
@@ -800,7 +800,7 @@
   },
   {
    "columns": 97,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43430",
    "licence": "CC0: Public Domain",
@@ -814,7 +814,7 @@
   },
   {
    "columns": 47,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:40997",
    "licence": "Public",
@@ -828,7 +828,7 @@
   },
   {
    "columns": 10,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:4135",
    "licence": "Public",
@@ -856,7 +856,7 @@
   },
   {
    "columns": 8,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43498",
    "licence": "CC0: Public Domain",
@@ -870,7 +870,7 @@
   },
   {
    "columns": 20,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43508",
    "licence": "CC BY-NC-SA 4.0",
@@ -884,7 +884,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43491",
    "licence": "CC0: Public Domain",
@@ -898,7 +898,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43513",
    "licence": "CC0: Public Domain",
@@ -912,7 +912,7 @@
   },
   {
    "columns": 9,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:44152",
    "licence": "Public",
@@ -926,7 +926,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43835",
    "licence": "CC BY-NC-SA 4.0",
@@ -940,7 +940,7 @@
   },
   {
    "columns": 9,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43402",
    "licence": "CC0: Public Domain",
@@ -954,7 +954,7 @@
   },
   {
    "columns": 14,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43651",
    "licence": "CC0: Public Domain",
@@ -968,7 +968,7 @@
   },
   {
    "columns": 62,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:41542",
    "licence": "CC0",
@@ -982,7 +982,7 @@
   },
   {
    "columns": 27,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43689",
    "licence": "CC0: Public Domain",
@@ -996,7 +996,7 @@
   },
   {
    "columns": 17,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:47031",
    "licence": "Publicly available",
@@ -1010,7 +1010,7 @@
   },
   {
    "columns": 12,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46174",
    "licence": "Public",
@@ -1024,7 +1024,7 @@
   },
   {
    "columns": 49,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:201",
    "licence": "Public",
@@ -1038,7 +1038,7 @@
   },
   {
    "columns": 46,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46301",
    "licence": "Public",
@@ -1066,7 +1066,7 @@
   },
   {
    "columns": 26,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43770",
    "licence": "CC0: Public Domain",
@@ -1094,7 +1094,7 @@
   },
   {
    "columns": 10,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:48267",
    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
@@ -1108,7 +1108,7 @@
   },
   {
    "columns": 38,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:1453",
    "licence": "Public",
@@ -1122,7 +1122,7 @@
   },
   {
    "columns": 5,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43358",
    "licence": "CC0: Public Domain",
@@ -1136,7 +1136,7 @@
   },
   {
    "columns": 27,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43664",
    "licence": "CC BY-SA 4.0",
@@ -1150,7 +1150,7 @@
   },
   {
    "columns": 22,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43393",
    "licence": "CC0: Public Domain",
@@ -1164,7 +1164,7 @@
   },
   {
    "columns": 82,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:47284",
    "licence": "CC0",
@@ -1178,7 +1178,7 @@
   },
   {
    "columns": 23,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43596",
    "licence": "CC0: Public Domain",
@@ -1192,7 +1192,7 @@
   },
   {
    "columns": 42,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46525",
    "licence": "CC BY 4.0",
@@ -1206,7 +1206,7 @@
   },
   {
    "columns": 12,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43724",
    "licence": "CC0: Public Domain",
@@ -1220,7 +1220,7 @@
   },
   {
    "columns": 16,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43449",
    "licence": "CC0: Public Domain",
@@ -1248,7 +1248,7 @@
   },
   {
    "columns": 17,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43703",
    "licence": "CC BY-SA 4.0",
@@ -1262,7 +1262,7 @@
   },
   {
    "columns": 123,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:40536",
    "licence": "Public",
@@ -1276,7 +1276,7 @@
   },
   {
    "columns": 12,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43572",
    "licence": "CC0: Public Domain",
@@ -1290,7 +1290,7 @@
   },
   {
    "columns": 12,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43672",
    "licence": "CC0: Public Domain",
@@ -1304,7 +1304,7 @@
   },
   {
    "columns": 17,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46340",
    "licence": "Public",
@@ -1318,7 +1318,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:507",
    "licence": "Public",
@@ -1332,7 +1332,7 @@
   },
   {
    "columns": 15,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:42183",
    "licence": "CC0",
@@ -1346,7 +1346,7 @@
   },
   {
    "columns": 77,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:41486",
    "licence": "Public",
@@ -1360,7 +1360,7 @@
   },
   {
    "columns": 14,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:42192",
    "licence": "Public",
@@ -1374,7 +1374,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46355",
    "licence": "Publicly available",
@@ -1388,7 +1388,7 @@
   },
   {
    "columns": 69,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:981",
    "licence": "Public",
@@ -1402,7 +1402,7 @@
   },
   {
    "columns": 75,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:279",
    "licence": "Public",
@@ -1416,7 +1416,7 @@
   },
   {
    "columns": 41,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46430",
    "licence": "Public",
@@ -1430,7 +1430,7 @@
   },
   {
    "columns": 28,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43873",
    "licence": "Public",
@@ -1444,7 +1444,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:47017",
    "licence": "Publicly available",
@@ -1472,7 +1472,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:991",
    "licence": "Public",
@@ -1486,7 +1486,7 @@
   },
   {
    "columns": 40,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43066",
    "licence": "CC0",
@@ -1500,7 +1500,7 @@
   },
   {
    "columns": 8,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:47059",
    "licence": "Public",
@@ -1514,7 +1514,7 @@
   },
   {
    "columns": 17,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:45969",
    "licence": "Public Domain (CC0)",
@@ -1528,7 +1528,7 @@
   },
   {
    "columns": 180,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:45580",
    "licence": "CC BY-NC-ND",
@@ -1556,7 +1556,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:47247",
    "licence": "CC BY",
@@ -1570,7 +1570,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43636",
    "licence": "CC0: Public Domain",
@@ -1584,7 +1584,7 @@
   },
   {
    "columns": 38,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43814",
    "licence": "CC0: Public Domain",
@@ -1598,7 +1598,7 @@
   },
   {
    "columns": 5,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43791",
    "licence": "CC0: Public Domain",
@@ -1612,7 +1612,7 @@
   },
   {
    "columns": 7,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:47058",
    "licence": "Public",
@@ -1654,7 +1654,7 @@
   },
   {
    "columns": 30,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:40713",
    "licence": "public",
@@ -1668,7 +1668,7 @@
   },
   {
    "columns": 13,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43549",
    "licence": "CC0: Public Domain",
@@ -1696,7 +1696,7 @@
   },
   {
    "columns": 31,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:44311",
    "licence": "Public",
@@ -1710,7 +1710,7 @@
   },
   {
    "columns": 29,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:44212",
    "licence": "Public",
@@ -1724,7 +1724,7 @@
   },
   {
    "columns": 12,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:45929",
    "licence": "Public",
@@ -1738,7 +1738,7 @@
   },
   {
    "columns": 31,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43564",
    "licence": "CC BY-NC-SA 4.0",
@@ -1752,7 +1752,7 @@
   },
   {
    "columns": 12,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46763",
    "licence": "CC0",
@@ -1766,7 +1766,7 @@
   },
   {
    "columns": 5,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43404",
    "licence": "CC0: Public Domain",
@@ -1780,7 +1780,7 @@
   },
   {
    "columns": 21,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46574",
    "licence": "Public",
@@ -1794,7 +1794,7 @@
   },
   {
    "columns": 47,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43577",
    "licence": "CC0: Public Domain",
@@ -1822,7 +1822,7 @@
   },
   {
    "columns": 253,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:45918",
    "licence": "Open Database License (ODbL)",
@@ -1836,7 +1836,7 @@
   },
   {
    "columns": 19,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:41506",
    "licence": "CC0",
@@ -1850,7 +1850,7 @@
   },
   {
    "columns": 17,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:44150",
    "licence": "Public",
@@ -1864,7 +1864,7 @@
   },
   {
    "columns": 22,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:43642",
    "licence": "CC0: Public Domain",
@@ -1878,7 +1878,7 @@
   },
   {
    "columns": 8,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:46467",
    "licence": "CC BY 4.0",
@@ -1906,7 +1906,7 @@
   },
   {
    "columns": 22,
-   "curator": "openml-upload",
+   "curator": "unstated",
    "exposure": "none: no label, score or detector result has been read",
    "id": "openml:197",
    "licence": "Public",

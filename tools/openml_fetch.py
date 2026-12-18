@@ -139,7 +139,7 @@ def register(selection: Path, structure: Path, out: Path) -> dict[str, int]:
             continue
         part, entry = meta[row["did"]]
         origin = entry.get("origin_url") or ""
-        host = urllib.parse.urlparse(origin).netloc or "openml-upload"
+        host = urllib.parse.urlparse(origin).netloc or "unstated"
         groups.append(
             {
                 "id": f"openml:{row['did']}",
