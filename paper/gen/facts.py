@@ -367,6 +367,15 @@ assert _e4r["attempts"]["attempted"] == sum(_e4n.values())
 put("eFourClusters", _e4r["clusters_with_a_completed_run"]); put("eFourSelected", 92)
 put("eFourSignSame", sum(v["same_sign"] for v in _e4r["sign_agreement_with_e1_e3"].values()))
 put("eFourSignTotal", len(_e4r["sign_agreement_with_e1_e3"]))
+# ---- X1 (descriptor, diversity and influence analysis, post hoc and exploratory, 2026-12-11)
+_x1 = j(ROOT / "verification/studies/exploratory_x1_report_a1_2026-12-11.json")["arms"]
+for _key, _nm in (("E1+E3|P-TAB|registered|0.0|pooled", "xOneA"), ("E4|P-TAB|registered|0.0|pooled", "xOneB")):
+    _a = _x1[_key]
+    put(_nm + "Clusters", _a["n_clusters"]); put(_nm + "Mean", _a["mean"], ".3f")
+    put(_nm + "EffCur", _a["diversity"]["effective_curators"], ".1f")
+    put(_nm + "TopCur", round(100 * _a["influence"]["largest_curator_share"]), "d")
+    put(_nm + "MinHolm", min(m["holm_p"] for m in _a["moderators"].values()), ".2f")
+    assert _a["influence"]["sign_survives_every_removal"] and _a["influence_domain"]["sign_survives_every_removal"]
 _e3x = j(EVID / "exploratory-e3-new-clusters-2026-12-05/analysis/extension_report_e3_2026-12-05.json")["arms"]
 for _tag, _name in (("old", "EOne"), ("new", "EThree")):
     _sd = [a[_tag]["analysis"]["sd"] for k, a in _e3x.items() if k.startswith("P-TAB")]
