@@ -10,8 +10,8 @@ column, a score or an anomaly is read.
 
     python -m tools.openml_fetch fetch --selection <selection.json> --root <dir> --part reserve
     python -m tools.openml_fetch check --root <dir> --out <structure.jsonl>
-    python -m tools.openml_fetch register --selection <selection.json> --structure <structure.jsonl> \\
-        --out <registered_groups.json>
+    python -m tools.openml_fetch register --selection <selection.json> \\
+        --structure <structure.jsonl> --out <registered_groups.json>
 """
 
 from __future__ import annotations
