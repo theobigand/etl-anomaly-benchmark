@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shlex
 import sys
 import threading
 import time
@@ -72,7 +73,7 @@ def test_concurrency_never_exceeds_the_worker_count(tmp_path):
 
     jobs.scratch.run_bounded = counting
     try:
-        batch = [jobs.Job(str(i), py("pass")) for i in range(8)]
+        batch = [jobs.Job(str(i), py(f"pass  # {i}")) for i in range(8)]
         # 3.5 GB available, 1 GB floor, 1 GB per worker -> 2 workers although the cap is 3
         jobs.run_jobs(
             batch, tmp_path / "l", BUDGET, tmp_path / "s", ram=ram(3.5), cpus=8, poll_seconds=0.05
@@ -141,3 +142,96 @@ def test_a_command_that_cannot_start_is_recorded_and_does_not_stop_the_others(tm
     assert out == {"missing": "failed", "fine": "ok"}
     rows = {e["id"]: e for e in entries(tmp_path / "l")}
     assert "No such file" in rows["missing"]["error"] and rows["fine"]["status"] == "ok"
+
+
+def test_a_duplicate_command_runs_once_and_is_recorded_as_duplicate(tmp_path):
+    ledger = tmp_path / "ledger.jsonl"
+    batch = [jobs.Job("a", py("pass")), jobs.Job("b", py("pass")), jobs.Job("c", py("print(1)"))]
+    result = jobs.run_jobs(
+        batch, ledger, BUDGET, tmp_path / "s", ram=ram(8), cpus=4, poll_seconds=0.05
+    )
+    assert result == {"a": "ok", "b": "duplicate", "c": "ok"}
+    dup = [e for e in entries(ledger) if e["status"] == "duplicate"]
+    assert dup == [{"id": "b", "status": "duplicate", "of": "a", "attempt": 1}]
+    assert jobs.finished(ledger) == {"a", "c"}
+
+
+def test_duplicate_job_ids_are_refused(tmp_path):
+    batch = [jobs.Job("a", py("pass")), jobs.Job("a", py("print(1)"))]
+    with pytest.raises(ValueError, match="duplicate job id"):
+        jobs.run_jobs(batch, tmp_path / "l.jsonl", BUDGET, tmp_path / "s", ram=ram(8), cpus=4)
+
+
+def test_attempts_are_numbered_and_a_job_stops_after_max_attempts(tmp_path):
+    ledger = tmp_path / "ledger.jsonl"
+    batch = [jobs.Job("bad", py("import sys; sys.exit(3)"))]
+    for expected in ("failed", "failed", "gave_up"):
+        got = jobs.run_jobs(
+            batch,
+            ledger,
+            BUDGET,
+            tmp_path / "s",
+            ram=ram(8),
+            cpus=4,
+            poll_seconds=0.05,
+            max_attempts=2,
+        )
+        assert got == {"bad": expected}
+    assert [e["attempt"] for e in entries(ledger) if e["status"] == "failed"] == [1, 2]
+    assert jobs.finished(ledger) == set()
+
+
+def test_deferred_runs_do_not_use_up_attempts(tmp_path):
+    ledger = tmp_path / "ledger.jsonl"
+    full_disk = ResourceBudget(10**9, 1, 3, 1, 0.001)
+    got = jobs.run_jobs(
+        [jobs.Job("a", py("pass"))],
+        ledger,
+        full_disk,
+        tmp_path / "s",
+        ram=ram(8),
+        cpus=4,
+        max_attempts=1,
+    )
+    assert got == {"a": "deferred"}
+    assert jobs.attempts(ledger, "a") == 0
+
+
+def test_kill_and_resume_gives_one_ok_attempt_per_job(tmp_path):
+    import os
+    import signal
+    import subprocess
+
+    ledger = tmp_path / "ledger.jsonl"
+    commands = tmp_path / "commands.txt"
+    commands.write_text(
+        "\n".join(
+            f"{shlex.quote(sys.executable)} -c 'import time; time.sleep({0.3 + i / 10})'"
+            for i in range(6)
+        )
+    )
+    (tmp_path / "config").mkdir()
+    root = Path(__file__).resolve().parents[1]
+    cmd = [
+        sys.executable,
+        "-m",
+        "tools.jobs",
+        "--root",
+        str(root),
+        "--ledger",
+        str(ledger),
+        str(commands),
+    ]
+    env = {**os.environ, "TMPDIR": str(tmp_path)}
+    proc = subprocess.Popen(cmd, cwd=root, env=env, start_new_session=True)
+    deadline = time.time() + 30
+    while time.time() < deadline and not (ledger.is_file() and ledger.read_text().strip()):
+        time.sleep(0.05)
+    os.killpg(proc.pid, signal.SIGKILL)
+    proc.wait()
+    partial = {e["id"] for e in entries(ledger)}
+    assert 0 < len(partial) < 6
+    assert subprocess.run(cmd, cwd=root, env=env).returncode == 0
+    ok = [e["id"] for e in entries(ledger) if e["status"] == "ok"]
+    assert sorted(ok) == [f"{i:04d}" for i in range(6)]
+    assert len(ok) == len(set(ok))

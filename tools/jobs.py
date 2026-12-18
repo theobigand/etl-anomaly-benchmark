@@ -5,7 +5,9 @@ Each job runs through ``tools.scratch.run_bounded`` in its own scratch directory
 job is appended to a JSON-lines ledger; a job whose last ledger entry is ``ok`` is skipped on the
 next call, so an interrupted campaign resumes without redoing finished work. A job refused for
 lack of disk or memory is recorded as ``deferred`` and runs on a later call. Ctrl-C stops
-submitting new jobs, lets running ones finish and leaves the ledger consistent.
+submitting new jobs, lets running ones finish and leaves the ledger consistent. A command repeated
+in the batch runs once (the repeat is recorded as ``duplicate``); a job that ran ``max_attempts``
+times without success is reported ``gave_up`` and not run again. Attempts are numbered per job.
 
 Usage: python -m tools.jobs [--env NAME] --ledger FILE -- COMMAND_FILE   (one command per line)
 """
@@ -13,6 +15,7 @@ Usage: python -m tools.jobs [--env NAME] --ledger FILE -- COMMAND_FILE   (one co
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shlex
@@ -46,6 +49,21 @@ def finished(ledger: Path) -> set[str]:
     return {job for job, status in state.items() if status == "ok"}
 
 
+def _read(ledger: Path) -> list[dict]:
+    if not ledger.is_file():
+        return []
+    return [json.loads(line) for line in ledger.read_text().splitlines() if line.strip()]
+
+
+def attempts(ledger: Path, job_id: str) -> int:
+    """Attempts that ran (ok, failed, over budget); deferred and duplicate entries do not count."""
+    if not ledger.is_file():
+        return 0
+    ran = ("ok", "failed", "over_budget")
+    entries = (json.loads(line) for line in ledger.read_text().splitlines() if line.strip())
+    return sum(1 for e in entries if e["id"] == job_id and e["status"] in ran)
+
+
 def _append(ledger: Path, entry: dict) -> None:
     ledger.parent.mkdir(parents=True, exist_ok=True)
     with ledger.open("a") as handle:
@@ -64,13 +82,39 @@ def run_jobs(
     ram: Callable[[], int | None] = resource_guard.available_ram,
     cpus: int | None = None,
     poll_seconds: float = 1.0,
+    max_attempts: int = 3,
 ) -> dict[str, str]:
-    """Run the jobs not yet finished; return the status of each job of this call."""
-    todo = [job for job in jobs if job.id not in finished(ledger)]
+    """Run the jobs not yet finished; return the status of each job of this call.
+
+    A job whose command equals an earlier job's is recorded as ``duplicate`` and not run. A job
+    that already used ``max_attempts`` attempts is reported ``gave_up`` and not run again.
+    """
+    ids = [job.id for job in jobs]
+    if len(set(ids)) != len(ids):
+        raise ValueError("duplicate job id in the batch")
+    status: dict[str, str] = {}
+    first_with: dict[str, str] = {}
+    todo = []
+    for job in jobs:
+        key = hashlib.sha256("\0".join(job.command).encode()).hexdigest()
+        if key in first_with:
+            status[job.id] = "duplicate"
+            if not any(e.get("id") == job.id and e["status"] == "duplicate" for e in _read(ledger)):
+                _append(
+                    ledger,
+                    {"id": job.id, "status": "duplicate", "of": first_with[key], "attempt": 1},
+                )
+            continue
+        first_with[key] = job.id
+        if job.id in finished(ledger):
+            continue
+        if attempts(ledger, job.id) >= max_attempts:
+            status[job.id] = "gave_up"
+            continue
+        todo.append(job)
     workers = budget.workers_for(ram(), cpus or os.cpu_count() or 1)
     if todo and workers == 0:
         raise RuntimeError("not enough available memory to start a worker; nothing was run")
-    status: dict[str, str] = {}
     base = scratch_base or Path(tempfile.gettempdir())
     base.mkdir(parents=True, exist_ok=True)
 
@@ -99,7 +143,13 @@ def run_jobs(
             status[job.id] = "failed"
             _append(
                 ledger,
-                {"id": job.id, "status": "failed", "error": str(error), "scratch_kept": str(area)},
+                {
+                    "id": job.id,
+                    "status": "failed",
+                    "attempt": attempts(ledger, job.id) + 1,
+                    "error": str(error),
+                    "scratch_kept": str(area),
+                },
             )
             return
         result = (
@@ -113,6 +163,7 @@ def run_jobs(
             {
                 "id": job.id,
                 "status": result,
+                "attempt": attempts(ledger, job.id) + 1,
                 "returncode": outcome.returncode,
                 "peak_bytes": outcome.peak_bytes,
                 "scratch_kept": str(outcome.scratch) if outcome.kept else None,
