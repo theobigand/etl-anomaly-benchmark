@@ -10,7 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import dbt_runner as dr  # noqa: E402
 
-FAKE = """#!{python}
+FAKE = """# stand-in for the dbt executable, started through a shell wrapper
 import json, os, sys
 args = sys.argv[1:]
 mode = os.environ["FAKE_MODE"]
@@ -47,8 +47,11 @@ json.dump({{"nodes": {{}}}}, open(target + "/catalog.json", "w"))
 
 @pytest.fixture
 def fake(tmp_path, monkeypatch):
+    script = tmp_path / "fake_dbt.py"
+    script.write_text(FAKE.format())
+    # a shebang cannot hold an interpreter path with a space (a project under such a folder)
     path = tmp_path / "dbt"
-    path.write_text(FAKE.format(python=sys.executable))
+    path.write_text(f"#!/bin/sh\nexec '{sys.executable}' '{script}' \"$@\"\n")
     path.chmod(path.stat().st_mode | stat.S_IEXEC)
     out = tmp_path / "elt"
     out.mkdir()
