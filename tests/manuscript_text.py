@@ -21,10 +21,19 @@ PAPER = ROOT / "paper"
 _NEW = re.compile(r"\\newcommand\{\\(\w+)\}\{(.*?)\}\n", re.S)
 
 
+def _generator_env(build: str) -> dict[str, str]:
+    """Environment of the generators. They are not the unit under test: under the mutation
+    engine's statistics run the trampolines of the imported modules would look for the engine
+    configuration in the generators' working directory, which has none."""
+    env = {**os.environ, "PAPER_BUILD": build, "PYTHONHASHSEED": "0"}
+    env.pop("MUTANT_UNDER_TEST", None)
+    return env
+
+
 @lru_cache(maxsize=1)
 def _generated() -> dict[str, str]:
     with tempfile.TemporaryDirectory() as build:
-        env = {**os.environ, "PAPER_BUILD": build, "PYTHONHASHSEED": "0"}
+        env = _generator_env(build)
         for script in ("facts.py", "tables.py"):
             subprocess.run(
                 [sys.executable, script], cwd=PAPER / "gen", env=env, check=True,
