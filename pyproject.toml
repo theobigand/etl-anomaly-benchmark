@@ -101,6 +101,7 @@ also_copy = [
     "contracts",
     "tools",
     "config",
+    "platform",
     "environment.yml",
     "docs",
     "paper",
