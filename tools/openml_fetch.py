@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -124,7 +125,32 @@ def check(root: Path, out: Path) -> dict[str, int]:
     return counts
 
 
-def register(selection: Path, structure: Path, out: Path) -> dict[str, int]:
+KNOWN_COLLECTION = re.compile(
+    r"\buci\b|machine learning repository|adbench|statlog|\bkdd|libsvm|openml-cc18|delve"
+    r"|r package|datasets package|scikit|sklearn|\bogb\b|mnist",
+    re.I,
+)
+
+
+def provenance_flag(cache: Path | None, did: str) -> str | None:
+    """A fixed text rule: the catalogue description or tags name a known benchmark collection.
+
+    Such a table was probably used in earlier benchmark studies, so it cannot stay in the protected
+    reserve; it remains registered for exploratory use. A table whose description is silent is not
+    thereby shown to be unexposed (see the limits in the record).
+    """
+    if cache is None or not (cache / f"data_{did}.json").exists():
+        return None
+    d = json.loads((cache / f"data_{did}.json").read_text())["data_set_description"]
+    tags = d.get("tag") or []
+    tags = [tags] if isinstance(tags, str) else tags
+    found = KNOWN_COLLECTION.search(f"{d.get('description') or ''} {' '.join(tags)}")
+    return f"description or tags mention {found.group(0)!r}" if found else None
+
+
+def register(
+    selection: Path, structure: Path, out: Path, cache: Path | None = None
+) -> dict[str, int]:
     """Registry records for the structurally usable candidates, never opened for outcomes."""
     chosen = json.loads(selection.read_text())
     meta = {
@@ -139,13 +165,15 @@ def register(selection: Path, structure: Path, out: Path) -> dict[str, int]:
             continue
         part, entry = meta[row["did"]]
         origin = entry.get("origin_url") or ""
+        flag = provenance_flag(cache, row["did"])
         host = urllib.parse.urlparse(origin).netloc or "unstated"
         groups.append(
             {
                 "id": f"openml:{row['did']}",
                 "name": row["name"],
                 "partition": part,
-                "protected_reserve": part == "reserve",
+                "protected_reserve": part == "reserve" and flag is None,
+                "provenance_flag": flag,
                 "curator": host,
                 "origin_url": origin or None,
                 "licence": entry["licence"],
@@ -160,6 +188,7 @@ def register(selection: Path, structure: Path, out: Path) -> dict[str, int]:
     return {
         "registered": len(groups),
         "protected_reserve": sum(g["protected_reserve"] for g in groups),
+        "flagged_for_known_collection": sum(g["provenance_flag"] is not None for g in groups),
     }
 
 
@@ -177,9 +206,10 @@ def main() -> None:
     r.add_argument("--selection", type=Path, required=True)
     r.add_argument("--structure", type=Path, required=True)
     r.add_argument("--out", type=Path, required=True)
+    r.add_argument("--catalogue-cache", type=Path)
     args = parser.parse_args()
     if args.command == "register":
-        print(json.dumps(register(args.selection, args.structure, args.out)))
+        print(json.dumps(register(args.selection, args.structure, args.out, args.catalogue_cache)))
     elif args.command == "fetch":
         print(json.dumps(fetch(args.selection, args.root, args.part)))
     else:

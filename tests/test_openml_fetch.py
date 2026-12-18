@@ -91,6 +91,7 @@ def test_register_keeps_only_usable_candidates_and_flags_the_reserve(tmp_path):
     assert of.register(tmp_path / "sel.json", tmp_path / "st.jsonl", out) == {
         "registered": 2,
         "protected_reserve": 1,
+        "flagged_for_known_collection": 0,
     }
     groups = {g["id"]: g for g in json.loads(out.read_text())["groups"]}
     assert (
@@ -99,3 +100,33 @@ def test_register_keeps_only_usable_candidates_and_flags_the_reserve(tmp_path):
     assert (
         groups["openml:3"]["curator"] == "unstated" and not groups["openml:3"]["protected_reserve"]
     )
+
+
+def test_a_candidate_naming_a_known_collection_leaves_the_protected_reserve(tmp_path):
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    for did, text in (("1", "Data from the UCI repository"), ("2", "Scraped from a city portal")):
+        (cache / f"data_{did}.json").write_text(
+            json.dumps({"data_set_description": {"description": text, "tag": []}})
+        )
+    sel = {
+        "reserve_candidates": [
+            {"did": "1", "name": "a", "licence": "CC0", "origin_url": None},
+            {"did": "2", "name": "b", "licence": "CC0", "origin_url": None},
+        ],
+        "exploratory_candidates": [],
+    }
+    (tmp_path / "sel.json").write_text(json.dumps(sel))
+    rows = [
+        {"did": d, "name": n, "usable": True, "rows": 2000, "columns": 6, "sha256": "x"}
+        for d, n in (("1", "a"), ("2", "b"))
+    ]
+    (tmp_path / "st.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    out = tmp_path / "g.json"
+    result = of.register(tmp_path / "sel.json", tmp_path / "st.jsonl", out, cache)
+    assert result == {"registered": 2, "protected_reserve": 1, "flagged_for_known_collection": 1}
+    groups = {g["id"]: g for g in json.loads(out.read_text())["groups"]}
+    assert (
+        groups["openml:1"]["protected_reserve"] is False and groups["openml:1"]["provenance_flag"]
+    )
+    assert groups["openml:2"]["protected_reserve"] is True

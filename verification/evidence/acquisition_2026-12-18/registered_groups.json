@@ -11,6 +11,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1994,
    "sha256": "7117530ffd19014c458115217f03b5cb53fc1081d7bb985bd382172c819e22e1"
   },
@@ -24,7 +25,8 @@
    "name": "nafld1",
    "origin_url": null,
    "partition": "reserve",
-   "protected_reserve": true,
+   "protected_reserve": false,
+   "provenance_flag": "description or tags mention 'R package'",
    "rows": 12588,
    "sha256": "9099bf7922146f7ce19644ab3e83af3b2ead100829d4a64b1a5c6ef8f563a460"
   },
@@ -39,6 +41,7 @@
    "origin_url": "https://prowrestlinggoats.com",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1445,
    "sha256": "248709041716a1aa8a575ee639504513c1efa9fe67dbb162bc708fe8eedaf43b"
   },
@@ -53,6 +56,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 28831,
    "sha256": "6bdc25345b22f51a59b7d0b01eb64593b30b985cda3d76d30b06f6813166eb17"
   },
@@ -67,6 +71,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1832,
    "sha256": "d7d90fae2cd2608fd3ca310ca8ebbecf0ba183f4d93b5062e81b9c8a3edfc69b"
   },
@@ -81,6 +86,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 6330,
    "sha256": "724afe3df2b873914e9b34fa4404758563a0fa30883d4a98a04f7239e83739a8"
   },
@@ -95,6 +101,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 32862,
    "sha256": "1a3784fa92630339d090f3a61b684a59ee613ea35b963aaf4850e2dc42d1a1f3"
   },
@@ -109,6 +116,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 23358,
    "sha256": "3b88f153394fb1772ab424ba6cb9ff1d9e24244af1b5a0a5d3b0b2b707fe3155"
   },
@@ -123,6 +131,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 2766,
    "sha256": "d99a37510173a24544ce55ca5203287d320783375873a698023570b13e546c20"
   },
@@ -136,7 +145,8 @@
    "name": "house_16H",
    "origin_url": "https://www.dcc.fc.up.pt/~ltorgo/Regression/DataSets.html",
    "partition": "reserve",
-   "protected_reserve": true,
+   "protected_reserve": false,
+   "provenance_flag": "description or tags mention 'DELVE'",
    "rows": 22784,
    "sha256": "777ed53ab24d5a5d2e0c5a7779207218529f1a24f95a988c53b4423c5c88b9c3"
   },
@@ -151,6 +161,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 37272,
    "sha256": "4e6a26e3659fa8b4d38cfe33cf54c8be12ec6f1918119594179159229ccbd492"
   },
@@ -165,6 +176,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 19989,
    "sha256": "0d89abeae1bef0f67be86de224923e097bb9bb00024f30b33e54d96ce5ff1070"
   },
@@ -179,6 +191,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 5832,
    "sha256": "d68178a4e2945df609d24099986871b019fbd03faa63ec746272d4728b3531f5"
   },
@@ -193,6 +206,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 36860,
    "sha256": "b0a76e572e6ebe9bde5f0fb41b904ee561b6102c1ba15b5d283de8847e3fa489"
   },
@@ -207,6 +221,7 @@
    "origin_url": "https://doi.org/10.5281/zenodo.23898449",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 2500,
    "sha256": "843ccaa2e8a44b4a03eaa1d45ef5b560d1aa150fa4fec322a9e6582b3fa28386"
   },
@@ -221,6 +236,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 4689,
    "sha256": "c80af5e30a3dfb0d028908e43e013bc51b8ef341e917e237a350afb91cabab5c"
   },
@@ -235,6 +251,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 20000,
    "sha256": "2b7d9b0c82e388f5c42d6bb34ac34b525efac0cde9693594c350c880a391c5cd"
   },
@@ -249,6 +266,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 5834,
    "sha256": "aab9a4985cdf3f77c45962978140370bcd4a92714e8be1b53b0b5bf6ed8c69b7"
   },
@@ -263,6 +281,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 158353,
    "sha256": "e4148eb15f05fa8501a1eaccfa113ac181b552b653a7ef36dc77e9e7a80356ff"
   },
@@ -277,6 +296,7 @@
    "origin_url": "https://zenodo.org/record/6637599#.Y9vAii8w35g",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 307014,
    "sha256": "36e4aa88ac2f4f051f301008b138a40e8b643f848291edc2a44b3afcd35f59ea"
   },
@@ -291,6 +311,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1038,
    "sha256": "7e24523ba9d03ea45a45e3666946b1072b19c1d636ee27dfa3cb1fb6673341e8"
   },
@@ -305,6 +326,7 @@
    "origin_url": "https://huggingface.co/datasets/aptologia/bench-atribucion-fuentes-vivienda",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 6179,
    "sha256": "99ef78bb6dd00432b163273776d26a8bc9929b6bc393866d52a8dad5854f3be1"
   },
@@ -319,6 +341,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 3892,
    "sha256": "5d571858f5f75dd53d0df8fd68e1e121c49a54b609f1f945eab52b2a66044e7e"
   },
@@ -333,6 +356,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 43965,
    "sha256": "8645b3dd5a408488cb0bfcedc01c7cb88ec5fa101f6f1e25da3b1d9d10a37e8e"
   },
@@ -347,6 +371,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 28240,
    "sha256": "2ce1a8afc7359b7b025fdf6b3fa2682362857ddf630d045b5092fe8b31393131"
   },
@@ -361,6 +386,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 9823,
    "sha256": "c9e9a9836f62c28315b341eb11ce4694a50a74045be88c91284192559ff1c133"
   },
@@ -375,6 +401,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 10000,
    "sha256": "f13f6b61e41a5b617803647bfc9495436358fa598561c1fe15686d0c0f9ea83a"
   },
@@ -389,6 +416,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 9217,
    "sha256": "4f7bff786dcb23c9bffa23548cc162b73a4c4499c8df37b584382c0918b90f52"
   },
@@ -403,6 +431,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 2400,
    "sha256": "6f169b851092ca9c2f3b63f8ca87c1ed8595560745830afb20731a7a50ac1f6c"
   },
@@ -416,7 +445,8 @@
    "name": "child",
    "origin_url": null,
    "partition": "reserve",
-   "protected_reserve": true,
+   "protected_reserve": false,
+   "provenance_flag": "description or tags mention 'R package'",
    "rows": 26574,
    "sha256": "2ee17d645b9508bde9beb29f3e37f088e63fe892e4f4e8d751b964796f5d1508"
   },
@@ -431,6 +461,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 5141,
    "sha256": "6496f91a1a5124381fbeef8d4f4970e5ef99b73b03479a3f999a2c2b79a0ebec"
   },
@@ -445,6 +476,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1797,
    "sha256": "b7172edd4a49c9db1f7d278e44fe0f458265a399a779a67e7bfd9c19ccd466fd"
   },
@@ -459,6 +491,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 20000,
    "sha256": "bffb6aeb8fb877e124eff36d200abadfd79ca659a83d32e564425f5ae667cfb0"
   },
@@ -473,6 +506,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1408,
    "sha256": "516fcb200a293cfd690fdafe9e02b4e82240965e5ed18bcdab5063dacbd1f82f"
   },
@@ -486,7 +520,8 @@
    "name": "aids2",
    "origin_url": null,
    "partition": "reserve",
-   "protected_reserve": true,
+   "protected_reserve": false,
+   "provenance_flag": "description or tags mention 'R package'",
    "rows": 2814,
    "sha256": "6e75a7f6f035f725c3f741aa8fd8205a0db8fe0433fb4acab1d0cd07ae85ea4a"
   },
@@ -501,6 +536,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 5960,
    "sha256": "b250075c961d598704b33b8e02787515bb35f879149f5b92f1180a8a11ce095e"
   },
@@ -514,7 +550,8 @@
    "name": "CPS1988",
    "origin_url": "http://www.personal.psu.edu/hxb11/MEDIAN.HTM",
    "partition": "reserve",
-   "protected_reserve": true,
+   "protected_reserve": false,
+   "provenance_flag": "description or tags mention 'R package'",
    "rows": 28155,
    "sha256": "823c50b089016402b8133f9f53ce391e129ec0f2a92328efdb86d701db17fd4a"
   },
@@ -529,6 +566,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1120,
    "sha256": "e4417384072f5c5f9a847457a06fd89f9a12318fb102f58f9feda51362506aac"
   },
@@ -543,6 +581,7 @@
    "origin_url": "https://snowbelly.app/data/most-searched-foods-calories/",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 3230,
    "sha256": "2408f62652d694048800dbd77360b56e5dba2da53a98ad7220dabdc30be01d3b"
   },
@@ -557,6 +596,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 6126,
    "sha256": "f660b0c6d6d35356fd7ff28b74b3c527e5e12cf359d935daf2f76c060ca53891"
   },
@@ -571,6 +611,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 10173,
    "sha256": "7dc92b83f9f2dc9a81918f5900732fef2fd198fb854ccc2140c03794b8fe12cb"
   },
@@ -585,6 +626,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 226030,
    "sha256": "a9061af7febe237a9ecfd2b8dab474956053a7c00edf7fe538c8d9adbcedbef3"
   },
@@ -599,6 +641,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 11385,
    "sha256": "0a2a751361c29dd524df9d852cd2d9441ea146f7516d2f9f0f3574618eb37dec"
   },
@@ -613,6 +656,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 100000,
    "sha256": "301a2ffb6f38e37e230611bf9fbfe1dfcd20295c920c7134a6494cee599e3a1b"
   },
@@ -627,6 +671,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 15000,
    "sha256": "cdbb00d86771e99dbc1e9a8ae9fd0aecc659bdb67508cabb7fb3fd05f0bcf649"
   },
@@ -641,6 +686,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 13578,
    "sha256": "a1f7ce5090f7170edf1cea8d955d334ba701384b7c2b7bd8a90a1f278bce84f2"
   },
@@ -655,6 +701,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 5820,
    "sha256": "befece6107b91a124dedc4710529c82a61349401d9036c1f1bd2fef99b870ab2"
   },
@@ -669,6 +716,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 4477,
    "sha256": "2b209a361cd3bf3f28d38b371731013bf0703491a2b88611ca897104053f285f"
   },
@@ -683,6 +731,7 @@
    "origin_url": "https://bitinfocharts.com./comparison/bitcoin-transactions.html#alltime",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 3262,
    "sha256": "674cc82d2994471c382a8f7252b8435c2146a286f7b93f95d599946522f6832c"
   },
@@ -697,6 +746,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 43800,
    "sha256": "067b672e0dcd8e5290c076ea2551a61f39821a3e6cb3175399bc2143cda818d0"
   },
@@ -711,6 +761,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 8787,
    "sha256": "567ac7827c63264530a5062cd99116fe6e928a5e019481a46df912d17877e940"
   },
@@ -725,6 +776,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 9932,
    "sha256": "eb246479270c7953617442b0d758c903e8730622acbd13958f3dc574caf427ef"
   },
@@ -738,7 +790,8 @@
    "name": "kddcup09_appetency",
    "origin_url": "https://kdd.org/kdd-cup/view/kdd-cup-2009/Intro",
    "partition": "reserve",
-   "protected_reserve": true,
+   "protected_reserve": false,
+   "provenance_flag": "description or tags mention 'kdd'",
    "rows": 50000,
    "sha256": "a09221ace7ce4cff48b0c795ca46ce6a13dece2c2c62bf2337b4628ab3ab7e0e"
   },
@@ -753,6 +806,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1994,
    "sha256": "189ec937e72ce008eb3ff63ff451ca285b8239343ca905f264f319cd8050978d"
   },
@@ -767,6 +821,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 244280,
    "sha256": "227995edf8a7701f71f6f6b9f2b3f9eb615c798c26a03d9d0655700cb7052dbc"
   },
@@ -781,6 +836,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 5000,
    "sha256": "788abe8fd9a142607bbeda5d7698c56a2147d15496497581e0313d48e9711483"
   },
@@ -795,6 +851,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 81115,
    "sha256": "32df1f8681378689d573b9b0acf85e5cbec486498dcc69665567fad162eb424d"
   },
@@ -809,6 +866,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 122410,
    "sha256": "a83315f7eae77642367a318e0a79fae3842c598517fb31d660b3b1319bca999c"
   },
@@ -823,6 +881,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 4704,
    "sha256": "1ed3db3c7267d64cbbc5aca727234fa9148c024a51dbe6f726419e1e4ba28b49"
   },
@@ -837,6 +896,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 32769,
    "sha256": "ae08d2d1e14ef63f4d0924f0bdfd0dbaca9594613456969c01b0e66076ae1cd6"
   },
@@ -851,6 +911,7 @@
    "origin_url": "https://www.kaggle.com/salilchitnis/carvana",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 72983,
    "sha256": "0cc49df3b51fbf8ad91f99d554304c3e50b82e03ce2e5d929094894a6fd9e310"
   },
@@ -865,6 +926,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 2951,
    "sha256": "5d65f2176f15f2e1bc15236964c1f8804e77841443052b9be0df7157da14e9e8"
   },
@@ -879,6 +941,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1563,
    "sha256": "6a655a802ca176ed835886de9556ed74e80d10edcbddfb64489735018350d7cb"
   },
@@ -893,6 +956,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 6814,
    "sha256": "e332ffe5a3e94f2f11d12c7675dfa3eb31c8813c34b87e87b51e64e1d58aef97"
   },
@@ -907,6 +971,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 4041,
    "sha256": "2447ff767d0bba267f32c574e18573ecd2d24e4bf385fa1c45ac9c260eff1953"
   },
@@ -921,6 +986,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 10692,
    "sha256": "b8ae0a99298b64ff83980f73639c1aa40007ee4c81aaa0b65cfe701527cdf6a8"
   },
@@ -935,6 +1001,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 10000,
    "sha256": "5baaa4d658807be78ded52fca10b8b97c5485ab54fa505b13179919a27332993"
   },
@@ -949,6 +1016,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 3509,
    "sha256": "81d3f38cd83556799a2d2ba43ca40c4c0aa3342a67df3b9fd935fd9bfdb822d9"
   },
@@ -963,6 +1031,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 129971,
    "sha256": "c315f05e214b299cf91ea8ec40591c4ff63fd2c57a3c0f13e298a0a047232728"
   },
@@ -977,6 +1046,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 16484,
    "sha256": "b76ba51fd0f5c82167b161c1b1c7d606e8ef32cfc789758529f3e4c56cd2418f"
   },
@@ -991,6 +1061,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 30250,
    "sha256": "dba2f2a896d23a17b4526eccf4125e21e8c57af153de59ec4ad94f01be6a5e14"
   },
@@ -1005,6 +1076,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 4500,
    "sha256": "bb0352bf7bc5a641ffce83548ed69f357f7d7f786a2805fb0435ddf109f2d48c"
   },
@@ -1019,6 +1091,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1066,
    "sha256": "ec35ff756397b7f4d86bf34fd115b0d5cc764c6a8ac7684411e33a570f806f0d"
   },
@@ -1033,6 +1106,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 15000,
    "sha256": "5d323b7fcb5f310c59334daca8b7ccbc7596523bc2b9e35871bf9ed84085468c"
   },
@@ -1047,6 +1121,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 54296,
    "sha256": "58b7e17df21c3391fad24a3d84157302232360e75ce72632fb8e6d347ed85a32"
   },
@@ -1061,6 +1136,7 @@
    "origin_url": "https://data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-safety-data",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 363243,
    "sha256": "2e3024b5dcfd7231d74e97f09210ce2e9b0e52608e6d82cd6812beea1e6b4e13"
   },
@@ -1075,6 +1151,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 13654,
    "sha256": "c7c420b97086f9489a7fe2230875478105fbf3842fa7a1216a70bc397bf34403"
   },
@@ -1089,6 +1166,7 @@
    "origin_url": "https://doi.org/10.5281/zenodo.25019316",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 11324,
    "sha256": "e7447f3ae34bd290d3d73d4523fb71425a9f2666a5810d566fc9ac7eddaf0c1a"
   },
@@ -1103,6 +1181,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 4202,
    "sha256": "aca939a3debcfc44bfc76f3fddd4af17f6b7616454540f0e90af56a1886d8cec"
   },
@@ -1117,6 +1196,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1077,
    "sha256": "eee332b40bc078a51b5ba97b49092a13f5f326de8c5c8b08794b89910a31d26e"
   },
@@ -1131,6 +1211,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 20648,
    "sha256": "78e1e64ecc3acb8a11f90acd8f58070121e657d3e8c0e5d36c8dbf99468ea36a"
   },
@@ -1145,6 +1226,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1259,
    "sha256": "52e135eec1f57c43c75e24f93e7ba7db7e18feef3b3938fd4e2cbd9fea41a772"
   },
@@ -1159,6 +1241,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 384977,
    "sha256": "caeef8a002998c36ce227d7dddd9c8e141990320b0645102af2f5fa119870476"
   },
@@ -1173,6 +1256,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 2930,
    "sha256": "c682ea39e824a28e00976df964c86c0249f4e6bb01d2d986e262c7ef2ddfb424"
   },
@@ -1187,6 +1271,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 6854,
    "sha256": "32bdd5d9dbc9ba24bfeb4bff04a2299a3a554a78d961ca7eb75921eb2a8086ab"
   },
@@ -1201,6 +1286,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 2029,
    "sha256": "5ec20502a5134f79662046e309b45917cb7b4ec49ee3b24261672257d3cec2a7"
   },
@@ -1215,6 +1301,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 3896,
    "sha256": "adb168221da16d7166a02cef8bdfbf1b217928ca7ced495019cf545753aa61aa"
   },
@@ -1229,6 +1316,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 1984,
    "sha256": "782201a0d755e95c4d0c0c24b6f04aa95594a91161b182840cbe5dc15169c798"
   },
@@ -1243,6 +1331,7 @@
    "origin_url": "https://www.kaggle.com/datasets/arashnic/hr-analytics-job-change-of-data-scientists",
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 19158,
    "sha256": "78a3794c05892d9af21223e83d3ee797a2feae80a4bd0c1bd501a6c8b504e998"
   },
@@ -1257,6 +1346,7 @@
    "origin_url": null,
    "partition": "reserve",
    "protected_reserve": true,
+   "provenance_flag": null,
    "rows": 11341,
    "sha256": "0db9a53d0beb56d828a8be64d7a37f6b47647fc1ad9ead15168172a76f3ed293"
   },
@@ -1271,6 +1361,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 8378,
    "sha256": "de32f4eb8b448ebdb2b765c362c5073fbdf3c34f64bf5a6bc3058857b7776df0"
   },
@@ -1285,6 +1376,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1003,
    "sha256": "958f1b19cef3f428e0cfa63e60012ba2a42f1d10b84baf55d99af4575c596cbf"
   },
@@ -1299,6 +1391,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1190,
    "sha256": "0470bb6e78399933892d4334fd6bb0e9af2b8f67278e3c46cae0b87134d6267c"
   },
@@ -1313,6 +1406,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 105168,
    "sha256": "1d69591a8799d291a17661ca22e96e592b4e0f2f935a319a87a8caed2edc25a5"
   },
@@ -1327,6 +1421,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 3107,
    "sha256": "3375f033658ea1fc234e78af7352720d5dd7bd4af6cd114e9c7ff49125503a19"
   },
@@ -1341,6 +1436,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 10738,
    "sha256": "537ebf3671dd0dc84e98039027b0b244c7dc5f8706e1392c25090cea49e89490"
   },
@@ -1355,6 +1451,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 8966,
    "sha256": "7cccc69a7fe35929835ea4f9c49288663b408d83dee5ded4b451279a23814e65"
   },
@@ -1369,6 +1466,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 5278,
    "sha256": "4acd3e6178d363beaa9a9a37bbadf463397aeb8214bd0285059643eea4c569c4"
   },
@@ -1383,6 +1481,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 217733,
    "sha256": "b5588d807c0e2ed0b3c75dcfce911464f0f626fff8acc32cbced5aee0b67cb9b"
   },
@@ -1397,6 +1496,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 10108,
    "sha256": "248f71bdb6aafb5348725a44f3d06bc6ab0daf9bc035b6a6f372764ab722135d"
   },
@@ -1411,6 +1511,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 45164,
    "sha256": "e9101ae022094731713569d197a23c0a2eeee1f1989de1b4287264f8864969db"
   },
@@ -1425,6 +1526,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 233154,
    "sha256": "1dad3380dc50116236c2237934bbf77ab28ab2f567672cf7f19d043d8a4b98c2"
   },
@@ -1439,6 +1541,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 44484,
    "sha256": "1fb4fdf4754532ebd71517e6e284f571a1e1f2136e99076e793a80ec45b50d17"
   },
@@ -1453,6 +1556,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1000,
    "sha256": "30c4cd7d817b17b5f3c1d2d0abf76c1f108801b442a0df016b9496dfe0ac60ff"
   },
@@ -1467,6 +1571,7 @@
    "origin_url": "http://www.dcc.fc.up.pt/~ltorgo/Regression/DataSets.html",
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 9517,
    "sha256": "22fabb96bd49d35b58c0eab737e7c8ce7b21c61e3e42cf1a60e3d889c3e14abc"
   },
@@ -1481,6 +1586,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1728,
    "sha256": "b567463a9b9398f723bbb28d815d4a85c7fa66b32a2cc7287c311ddcf85eaf37"
   },
@@ -1495,6 +1601,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 177640,
    "sha256": "930de9bf534eb143fad13c65c20e38d3245d3ff938d0e302f9e27f936c3770bf"
   },
@@ -1509,6 +1616,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 11211,
    "sha256": "9f79dad091e09c4c7a3accdcaa9ddd2d18722a9959f5ffe1703c58c1b21ad909"
   },
@@ -1523,6 +1631,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 2111,
    "sha256": "be595eb256df659971db290beecdae128aa3001d857d66447321017cd9c06cc0"
   },
@@ -1537,6 +1646,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 11896,
    "sha256": "dd8b8b84405eadf8f85672b197ef8b0b17b4dd7e118e80e13fc9bf6eb3b577d6"
   },
@@ -1551,6 +1661,7 @@
    "origin_url": "https://www.kaggle.com/datasets/iabhishekofficial/mobile-price-classification",
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 2000,
    "sha256": "383f824dcd6a8f850bf954fe164833c393e99d85d33fea80869dbb287bd97473"
   },
@@ -1565,6 +1676,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1337,
    "sha256": "623e86b1a36ca64a1efd4597627e6d2c4c742b19e68fbf553de563d05346cdf1"
   },
@@ -1579,6 +1691,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 2076,
    "sha256": "9be73bf517aafc9780aaeed1c5c41d7f867d27b419078885fbae6cc97526bc16"
   },
@@ -1593,6 +1706,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1905,
    "sha256": "578894a7654284d5dc009d0a45d6ccf49b10e2d64a6f10b29edc3d3a7d49a51c"
   },
@@ -1607,6 +1721,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1101,
    "sha256": "7925de47fd4327f8563c8dee08aa810022a155c3b658ecc06e2de3ee77dd95cc"
   },
@@ -1621,6 +1736,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1239,
    "sha256": "138a433376ca0111e8c870f6571f06feb33be2fed76c066480dffa9209f927f9"
   },
@@ -1635,6 +1751,7 @@
    "origin_url": "http://www.stern.nyu.edu/~jsimonof/AnalCatData",
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 4052,
    "sha256": "04e34840c492a955177924bda14d18b262050cdbfbc9cc5b0942b175a961a7a0"
   },
@@ -1649,6 +1766,7 @@
    "origin_url": "https://www.kaggle.com/datasets/yakhyojon/customer-satisfaction-in-airline",
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 129880,
    "sha256": "fe1e17384dba5214792d92b2a32786374730726f9fcf384cfd55b37f7912990b"
   },
@@ -1663,6 +1781,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 3772,
    "sha256": "b68efc322af03fd8f6f8d0bddf61558c8e2e42fe326eb3df59c9a78302318c59"
   },
@@ -1677,6 +1796,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1045,
    "sha256": "3889d37d911409f878551dcc57b698562d8cb7dfa506b2f6099072349837a315"
   },
@@ -1691,6 +1811,7 @@
    "origin_url": "https://doi.org/10.5281/zenodo.23871511",
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1684,
    "sha256": "9ef463fc2beb667aaac9774e0ad88ddc1f04b165698c118558f4ebd6bc8e8065"
   },
@@ -1705,6 +1826,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 14480,
    "sha256": "ac1f7caad14b51317a4f17a8a553b96f195c166c4fda0ae26ae48650b375044e"
   },
@@ -1719,6 +1841,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1000,
    "sha256": "98bdb6080e1caf17cfa73f1a20c82d43a703712d43018fff41ca53c2ffcfe017"
   },
@@ -1733,6 +1856,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 2000,
    "sha256": "bc2f1ec18c306c9ef04714f283c76dc15a42bc8b04fece72f43e6a91269e1e01"
   },
@@ -1747,6 +1871,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 4750,
    "sha256": "a11b3955795a9db47b3120c8bf8f8ee5b0124b5bc7853a4f4551c151440277a0"
   },
@@ -1761,6 +1886,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 3611,
    "sha256": "4caa42052e5764009326b9736367829a0f5a11cc91ce07c0a65f7787f1db1443"
   },
@@ -1775,6 +1901,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 3667,
    "sha256": "c56e5913537b9919bde699c5bbca305a80103dff10fd77c5ab165d1151aa15e4"
   },
@@ -1789,6 +1916,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 1000,
    "sha256": "8401fca276914baf338c129059ca85eb5720c7a13729099a24e215cfaa40ecd1"
   },
@@ -1803,6 +1931,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 3299,
    "sha256": "a9fe21e9b34ea67626e1f330c7ffcbf1279eaf824dd85386fc65a6a2af4d53c2"
   },
@@ -1817,6 +1946,7 @@
    "origin_url": "https://www.springer.com/gb/book/9781846284793",
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 2394,
    "sha256": "166e5587625f469ff47734d179854388cb8c0985fa8a26ea139286a54c79386b"
   },
@@ -1831,6 +1961,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 7714,
    "sha256": "1d37a8f21d09a6e1990836e11d714e45417de0721e6f1b1fc7bf3b49a603f844"
   },
@@ -1845,6 +1976,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 36203,
    "sha256": "2b177b0e8bd7160b8c9123f645ebbb8fe3dbe40c5938eb61545bc9b752c90c0c"
   },
@@ -1859,6 +1991,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 5692,
    "sha256": "e7079e3a8df714d6137efccc6ac9b604fc1e200d6ecbeec1e250ecbba85e368e"
   },
@@ -1873,6 +2006,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 13729,
    "sha256": "b03ef7811f5a195f4325ea6d050ef6fa365ec3c47cd0ace6ab15fb47be23b43e"
   },
@@ -1887,6 +2021,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 9217,
    "sha256": "65f927200d138ab1958f105ca4e25bf6ac7d130f69167e3e38bebc6c865c8d28"
   },
@@ -1901,6 +2036,7 @@
    "origin_url": "https://www.openml.org/d/38",
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": null,
    "rows": 3772,
    "sha256": "a986e8ef4f9fc555239ddf096816cc0de5c7b8604802ec22efcf006e6d90b3c8"
   },
@@ -1915,6 +2051,7 @@
    "origin_url": null,
    "partition": "exploratory",
    "protected_reserve": false,
+   "provenance_flag": "description or tags mention 'DELVE'",
    "rows": 8192,
    "sha256": "c5c039e21376bd6745c78f393cda20963e4d01af4f3c7f5a81f00ca6d4b89637"
   }
