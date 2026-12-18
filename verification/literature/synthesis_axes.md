@@ -1,4 +1,4 @@
-# Per-axis synthesis (partial, 2026-12-12)
+# Per-axis synthesis (partial, updated 2026-12-18)
 
 Scope: only the axes for which a work was read beyond its abstract (`extraction.csv`, depth `full text opened` or `partial full text`). Statements are limited to what those readings support. Absence of a matching work is not evidence of novelty; no novelty claim is made here. Axes without a read work are listed at the end as open.
 
@@ -20,5 +20,21 @@ Scope: only the axes for which a work was read beyond its abstract (`extraction.
 - Read: dataset-level quality metrics for software defect prediction (Dapaah and Grabowski 2025) are statistical properties of prepared data, not ETL faults; the Catalog of Data Errors (earlier round) is the closest read source for fault leaves.
 - Open: no read work characterises ETL pipeline faults from incident reports; see `docs/research/etl_anomaly_taxonomy_incident_coverage.md`.
 
+## A2: validation systems
+- Read (partial): PrismaDV defines a data unit test as a constraint set that rejects a batch if a constraint fails and asks for the test to reject a batch exactly when the consuming task would fail; it reports benchmarks of 63 and 60 cases and F1 scores, and builds on Deequ or Great Expectations syntax (verbatim abstract and introduction; results via summary only).
+- Implication: validation rules in this project should be judged against the consumer's failure, not only against the data; report per fault leaf which rule family catches it. The read part has no significance test.
+
+## A9: MLOps lifecycle and tools
+- Read (full text, a 2022 survey): eight tool groups compared on a feature table without a stated selection method; monitoring and retraining without human intervention are named, drift and rollback are not.
+- Implication for #355 and #359: tool choice here rests on local, free and open-source operation (MLflow, DVC are described as open source and non-cloud); drift monitoring and rollback have no support in this source and need other evidence.
+
+## A10: observability and AIOps
+- Read (partial): an incident-management taxonomy and guidelines paper defines incidents and a four-phase workflow and lists data-management challenges (noise, missing values, scarce labels, disparate formats); datasets, benchmarks and open challenges were not read.
+- Open: no read work characterises ETL or data-pipeline incidents.
+
+## A11: agents
+- Read (partial): AgentOps maps 17 observability tools and proposes a span taxonomy; guardrails are traced for audit and risky cases fall back to human operators; no experiments.
+- Implication for #362: operational agents need policy gates and auditable traces; the read source offers a vocabulary, not evidence of effectiveness.
+
 ## Axes with no read work beyond abstracts
-A2 (validation systems other than Deequ), A8 (streaming and drift), A9 (MLOps), A10 (observability and AIOps beyond the dataset paper), A11 (agents). Their entries in `extraction.csv` stay abstract-only and are pointers, not evidence.
+A8 (streaming and drift; the one attempted reading was blocked by a login redirect) and any axis not named above. Their entries in `extraction.csv` stay abstract-only and are pointers, not evidence.
