@@ -1,0 +1,22 @@
+{
+ "kind": "hosted controller diagnostic corroboration; not a formal certification",
+ "date": "2026-12-18",
+ "workflow": ".github/workflows/mutation-shards.yml (workflow_dispatch, shards 6, one diagnostic module per run)",
+ "tested_commit": "9faa922450626c98a8015bf0f325e785111ac558",
+ "runs": [
+  {"run_id": 50286929610, "diagnostic_module": "verification/mutation_shards.py", "native_exit_code": 0},
+  {"run_id": 50298533303, "diagnostic_module": "verification/mutation_run.py", "native_exit_code": 0}
+ ],
+ "modules": {
+  "verification/mutation_shards.py": {"level": "L4", "threshold": 98, "killed": 1555, "survived": 5, "raw_score": 99.68, "run_id": 50286929610},
+  "verification/lock_environment.py": {"level": "L3", "threshold": 95, "killed": 342, "survived": 4, "raw_score": 98.84, "run_id": 50286929610},
+  "research/pilot_panel_design.py": {"level": "L3", "threshold": 95, "killed": 690, "survived": 11, "raw_score": 98.43, "run_id": 50286929610},
+  "research/compatibility_model.py": {"level": "L2", "threshold": 90, "killed": 217, "survived": 1, "raw_score": 99.54, "run_id": 50286929610},
+  "research/coverage_paper.py": {"level": "L3", "threshold": 95, "killed": 369, "survived": 0, "raw_score": 100.0, "run_id": 50286929610},
+  "verification/mutation_run.py": {"level": "L4", "threshold": 98, "killed": 436, "survived": 4, "raw_score": 99.09, "run_id": 50298533303},
+  "verification/reproduce.py": {"level": "L4", "threshold": 98, "killed": 827, "survived": 5, "raw_score": 99.4, "run_id": 50298533303},
+  "research/relational_units.py": {"level": "L3", "threshold": 95, "killed": 449, "survived": 21, "raw_score": 95.53, "run_id": 50298533303},
+  "research/operational_figures.py": {"level": "L2", "threshold": 90, "killed": 320, "survived": 27, "raw_score": 92.22, "run_id": 50298533303},
+  "research/obs_tracing.py": {"level": "L2", "threshold": 90, "killed": 86, "survived": 0, "raw_score": 100.0, "run_id": 50298533303}
+ }
+}
