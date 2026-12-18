@@ -97,6 +97,5 @@ def test_register_keeps_only_usable_candidates_and_flags_the_reserve(tmp_path):
         groups["openml:1"]["curator"] == "example.org" and groups["openml:1"]["protected_reserve"]
     )
     assert (
-        groups["openml:3"]["curator"] == "openml-upload"
-        and not groups["openml:3"]["protected_reserve"]
+        groups["openml:3"]["curator"] == "unstated" and not groups["openml:3"]["protected_reserve"]
     )

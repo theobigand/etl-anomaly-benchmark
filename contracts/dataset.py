@@ -16,6 +16,10 @@ class DatasetRecord:
     sha256: str
     licence: str
     url: str = ""
+    curator: str = ""
+    rows: int | None = None
+    columns: int | None = None
+    time_ordered: bool | None = None
 
     def __post_init__(self) -> None:
         if not self.id:
@@ -24,6 +28,10 @@ class DatasetRecord:
             raise ValueError(f"{self.id}: sha256 must be 64 lower-case hexadecimal digits")
         if not self.licence.strip():
             raise ValueError(f"{self.id}: the licence must be recorded")
+        for name in ("rows", "columns"):
+            value = getattr(self, name)
+            if value is not None and value < 0:
+                raise ValueError(f"{self.id}: {name} cannot be negative")
 
     @classmethod
     def from_mapping(cls, entry: Mapping[str, Any]) -> DatasetRecord:
@@ -32,4 +40,8 @@ class DatasetRecord:
             sha256=str(entry.get("sha256", "")),
             licence=str(entry.get("licence", "")),
             url=str(entry.get("url", "")),
+            curator=str(entry.get("curator", "")),
+            rows=entry.get("rows"),
+            columns=entry.get("columns"),
+            time_ordered=entry.get("time_ordered"),
         )

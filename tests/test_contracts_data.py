@@ -50,6 +50,33 @@ def test_every_entry_of_the_committed_pool_manifest_is_a_valid_dataset_record():
     assert len(records) == len(manifest) == len({r.id for r in records})
 
 
+def test_every_registered_candidate_of_the_confirmatory_acquisition_is_a_valid_record():
+    groups = json.loads(
+        (ROOT / "verification/evidence/acquisition_2026-12-18/registered_groups.json").read_text()
+    )["groups"]
+    records = [DatasetRecord.from_mapping(g) for g in groups]
+    assert len(records) == len({r.id for r in records}) > 0
+    assert all(r.rows >= 1000 and r.columns >= 4 and r.curator for r in records)
+
+
+def test_the_new_descriptive_fields_are_optional_and_rows_cannot_be_negative():
+    base = {"id": "a", "sha256": "0" * 64, "licence": "x"}
+    record = DatasetRecord.from_mapping(base)
+    assert (record.curator, record.rows, record.columns, record.time_ordered) == (
+        "",
+        None,
+        None,
+        None,
+    )
+    assert (
+        DatasetRecord.from_mapping({**base, "rows": 5, "time_ordered": True}).time_ordered is True
+    )
+    with pytest.raises(ValueError, match="rows cannot be negative"):
+        DatasetRecord.from_mapping({**base, "rows": -1})
+    with pytest.raises(ValueError, match="columns cannot be negative"):
+        DatasetRecord.from_mapping({**base, "columns": -2})
+
+
 @pytest.mark.parametrize(
     "entry",
     [
