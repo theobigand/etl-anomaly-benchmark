@@ -11,7 +11,8 @@ Amendment 2 (same day, still before any file was acquired): the logged candidate
 resampled copies of known benchmarks (names with ``_seed_<n>_nrows_``) and families of
 near-identical series uploaded together (for example one currency pair per file). Resampled
 copies are removed, and only the first member of a family (the name up to its first separator)
-stays in the shuffled order, so one provenance cluster is never counted many times. Nothing but catalogue metadata is read.
+stays in the shuffled order, so one provenance cluster is never counted many times. Nothing
+but catalogue metadata is read.
 
     python -m tools.openml_select --disc <dir> --seed 20261218 --reserve 100 --exploratory 50
 """
