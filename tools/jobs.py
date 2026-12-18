@@ -8,6 +8,8 @@ lack of disk or memory is recorded as ``deferred`` and runs on a later call. Ctr
 submitting new jobs, lets running ones finish and leaves the ledger consistent. A command repeated
 in the batch runs once (the repeat is recorded as ``duplicate``); a job that ran ``max_attempts``
 times without success is reported ``gave_up`` and not run again. Attempts are numbered per job.
+A job with a ``run_dir`` gets a fresh ``run_dir/attempt-N`` (passed as ``ETLB_RUN_DIR``) that is
+sealed with ``tools.run_seal`` when the attempt ends, so failed attempts keep their evidence.
 
 Usage: python -m tools.jobs [--env NAME] --ledger FILE -- COMMAND_FILE   (one command per line)
 """
@@ -28,7 +30,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from contracts.resources import GIB, ResourceBudget
-from tools import resource_guard, scratch
+from tools import resource_guard, run_seal, scratch
 from tools.settings import load
 
 
@@ -36,6 +38,7 @@ from tools.settings import load
 class Job:
     id: str
     command: tuple[str, ...]
+    run_dir: Path | None = None
 
 
 def finished(ledger: Path) -> set[str]:
@@ -130,6 +133,11 @@ def run_jobs(
             _append(ledger, {"id": job.id, "status": "deferred", "reasons": list(verdict.reasons)})
             return
         area = scratch.create(scratch_base, job.id)
+        attempt = attempts(ledger, job.id) + 1
+        run = None
+        if job.run_dir is not None:
+            run = job.run_dir / f"attempt-{attempt}"
+            run.mkdir(parents=True)
         try:
             outcome = scratch.run_bounded(
                 list(job.command),
@@ -138,17 +146,21 @@ def run_jobs(
                 keep_on_success,
                 keep_on_failure,
                 poll_seconds,
+                environment={"ETLB_RUN_DIR": str(run)} if run else None,
             )
         except OSError as error:  # the command could not even be started
             status[job.id] = "failed"
+            if run:
+                run_seal.seal(run, "failed", str(error))
             _append(
                 ledger,
                 {
                     "id": job.id,
                     "status": "failed",
-                    "attempt": attempts(ledger, job.id) + 1,
+                    "attempt": attempt,
                     "error": str(error),
                     "scratch_kept": str(area),
+                    "run_dir": str(run) if run else None,
                 },
             )
             return
@@ -158,12 +170,17 @@ def run_jobs(
             else ("over_budget" if outcome.over_budget else "failed")
         )
         status[job.id] = result
+        if run:
+            run_seal.seal(
+                run, "ok" if result == "ok" else "failed", "" if result == "ok" else result
+            )
         _append(
             ledger,
             {
                 "id": job.id,
                 "status": result,
-                "attempt": attempts(ledger, job.id) + 1,
+                "attempt": attempt,
+                "run_dir": str(run) if run else None,
                 "returncode": outcome.returncode,
                 "peak_bytes": outcome.peak_bytes,
                 "scratch_kept": str(outcome.scratch) if outcome.kept else None,
@@ -189,11 +206,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--env")
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--ledger", type=Path, required=True)
+    parser.add_argument("--runs-dir", type=Path, help="seal each job under RUNS_DIR/<id>/attempt-N")
     parser.add_argument("command_file", type=Path)
     args = parser.parse_args(argv)
     settings = load(args.root, args.env)
     lines = [ln for ln in args.command_file.read_text().splitlines() if ln.strip()]
-    jobs = [Job(f"{i:04d}", tuple(shlex.split(line))) for i, line in enumerate(lines)]
+    jobs = [
+        Job(
+            f"{i:04d}",
+            tuple(shlex.split(line)),
+            args.runs_dir / f"{i:04d}" if args.runs_dir else None,
+        )
+        for i, line in enumerate(lines)
+    ]
     result = run_jobs(
         jobs,
         args.ledger,

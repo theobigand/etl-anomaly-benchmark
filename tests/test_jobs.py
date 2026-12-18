@@ -235,3 +235,52 @@ def test_kill_and_resume_gives_one_ok_attempt_per_job(tmp_path):
     ok = [e["id"] for e in entries(ledger) if e["status"] == "ok"]
     assert sorted(ok) == [f"{i:04d}" for i in range(6)]
     assert len(ok) == len(set(ok))
+
+
+def test_a_job_with_a_run_dir_ends_sealed_and_every_attempt_keeps_its_own_directory(tmp_path):
+    from tools import run_seal
+
+    ledger = tmp_path / "ledger.jsonl"
+    marker = tmp_path / "attempt"
+    write = (
+        "import os,pathlib,sys; d=pathlib.Path(os.environ['ETLB_RUN_DIR']); "
+        "(d/'out.txt').write_text('x'); "
+        f"p=pathlib.Path({str(marker)!r}); "
+        "sys.exit(0 if p.exists() else (p.write_text('x'), 1)[1])"
+    )
+    batch = [jobs.Job("r", py(write), run_dir=tmp_path / "runs" / "r")]
+    first = jobs.run_jobs(
+        batch, ledger, BUDGET, tmp_path / "s", ram=ram(8), cpus=4, poll_seconds=0.05
+    )
+    second = jobs.run_jobs(
+        batch, ledger, BUDGET, tmp_path / "s", ram=ram(8), cpus=4, poll_seconds=0.05
+    )
+    assert (first, second) == ({"r": "failed"}, {"r": "ok"})
+    one, two = tmp_path / "runs" / "r" / "attempt-1", tmp_path / "runs" / "r" / "attempt-2"
+    assert json.loads((one / run_seal.STATUS).read_text())["status"] == "failed"
+    assert json.loads((two / run_seal.STATUS).read_text())["status"] == "ok"
+    assert run_seal.verify(one) == [] and run_seal.verify(two) == []
+    assert [e["run_dir"] for e in entries(ledger)] == [str(one), str(two)]
+
+
+def test_a_job_that_cannot_start_still_ends_sealed_failed(tmp_path):
+    from tools import run_seal
+
+    batch = [jobs.Job("m", ("/nonexistent/binary",), run_dir=tmp_path / "runs" / "m")]
+    got = jobs.run_jobs(
+        batch, tmp_path / "l", BUDGET, tmp_path / "s", ram=ram(8), cpus=4, poll_seconds=0.05
+    )
+    assert got == {"m": "failed"}
+    status = json.loads((tmp_path / "runs" / "m" / "attempt-1" / run_seal.STATUS).read_text())
+    assert status["status"] == "failed"
+
+
+def test_the_command_line_seals_runs_under_runs_dir(tmp_path):
+    from tools import run_seal
+
+    commands = tmp_path / "c.txt"
+    commands.write_text(f"{shlex.quote(sys.executable)} -c pass\n")
+    root = Path(__file__).resolve().parents[1]
+    argv = ["--root", str(root), "--ledger", str(tmp_path / "l"), "--runs-dir", str(tmp_path / "r")]
+    assert jobs.main([*argv, str(commands)]) == 0
+    assert run_seal.verify(tmp_path / "r" / "0000" / "attempt-1") == []
