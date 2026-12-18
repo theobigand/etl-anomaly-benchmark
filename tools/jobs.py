@@ -10,6 +10,8 @@ in the batch runs once (the repeat is recorded as ``duplicate``); a job that ran
 times without success is reported ``gave_up`` and not run again. Attempts are numbered per job.
 A job with a ``run_dir`` gets a fresh ``run_dir/attempt-N`` (passed as ``ETLB_RUN_DIR``) that is
 sealed with ``tools.run_seal`` when the attempt ends, so failed attempts keep their evidence.
+The literal ``{run_dir}`` in a command token is replaced by that directory, for tools that take an
+output path (``research.unit_executor --output {run_dir}``).
 
 Usage: python -m tools.jobs [--env NAME] --ledger FILE -- COMMAND_FILE   (one command per line)
 """
@@ -140,7 +142,9 @@ def run_jobs(
             run.mkdir(parents=True)
         try:
             outcome = scratch.run_bounded(
-                list(job.command),
+                [token.replace("{run_dir}", str(run)) for token in job.command]
+                if run
+                else list(job.command),
                 area,
                 int(budget.scratch_budget_gb * GIB),
                 keep_on_success,
