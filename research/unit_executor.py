@@ -30,6 +30,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+import detector_registry as dr
 import obs_failures as of
 import pandas as pd
 import protocol_engine as pe
@@ -43,17 +44,6 @@ RULE_BASELINE = "rule_baseline"
 RULE_PROTOCOLS = frozenset({"P-TAB", "P-SEQ", "P-REL", "P-NEST"})
 PREPROCESSING = {"P-TS": "series_scaled", "P-NEST": "path_scoped"}  # non-default, per protocol
 
-DETECTORS: dict[str, tuple[str, str]] = {
-    "zscore": ("etl_benchmark.quality.rules", "ZScoreDetector"),
-    "iqr": ("etl_benchmark.quality.rules", "IQRDetector"),
-    "iforest": ("etl_benchmark.quality.ml", "IsolationForestDetector"),
-    "hbos": ("etl_benchmark.quality.ml", "HBOSDetector"),
-    "ecod": ("etl_benchmark.quality.ml", "ECODDetector"),
-    "copod": ("etl_benchmark.quality.ml", "COPODDetector"),
-    "pca": ("etl_benchmark.quality.ml", "PCADetector"),
-    "knn": ("etl_benchmark.quality.ml", "KNNDetector"),
-    "lof": ("etl_benchmark.quality.ml", "LOFDetector"),
-}
 DEFAULT_OUTPUT = Path("experiments/results/engine_runs")
 
 
@@ -117,7 +107,7 @@ def validate_config(config: ExecutionConfig) -> None:
     if config.detector == RULE_BASELINE:
         if config.protocol not in RULE_PROTOCOLS:
             raise of.InapplicableFailure(f"no rule baseline for {config.protocol}")
-    elif config.detector not in DETECTORS:
+    elif config.detector not in dr.executor_table():
         raise of.InapplicableFailure(f"unknown detector {config.detector!r}")
     if config.mode == "real" and not config.groups:
         raise ValueError("a real run names the groups it evaluates")
@@ -148,7 +138,7 @@ def validate_config(config: ExecutionConfig) -> None:
 
 
 def make_detector(name: str) -> Any:
-    module, cls = DETECTORS[name]
+    module, cls = dr.executor_table()[name]
     return getattr(importlib.import_module(module), cls)
 
 

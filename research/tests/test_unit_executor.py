@@ -356,7 +356,7 @@ def test_validate_config_messages_are_exact(config, message):
 
 def test_validate_config_accepts_budget_one_and_every_registered_detector():
     ex.validate_config(cfg("P-TAB", budget=1.0))
-    for name in ex.DETECTORS:
+    for name in ex.dr.executor_table():
         ex.validate_config(cfg("P-TAB", name))
         assert callable(ex.make_detector(name))
     assert {"P-TAB", "P-SEQ", "P-REL", "P-NEST"} == ex.RULE_PROTOCOLS

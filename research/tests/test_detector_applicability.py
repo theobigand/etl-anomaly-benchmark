@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import detector_applicability as da  # noqa: E402
+import detector_registry as dr  # noqa: E402
 import unit_runner as ur  # noqa: E402
 
 import etl_benchmark.quality as quality  # noqa: E402
@@ -17,12 +18,12 @@ def test_the_existing_detector_names_are_the_exports_of_the_quality_package():
         for name in quality.__all__
         if hasattr(getattr(quality, name), "name") and name != "Detector"
     }
-    existing = {*da.RULES, *da.CLASSICAL, *da.NEURAL}
+    existing = {n for f in ("rule", "classical", "neural") for n in dr.names(f)}
     assert exported - existing == {
         "drift"
     }  # the temporal-drift detector is opt-in, not a unit detector
     assert existing <= exported and len(existing) == 17
-    assert set(da.FAMILY) == existing | set(da.CONSTRAINT_RULES)
+    assert set(dr.names()) == existing | set(dr.constraint_rules())
 
 
 def test_the_protocols_and_units_are_those_of_the_synthetic_runners():

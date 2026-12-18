@@ -36,7 +36,7 @@ SUPPLEMENTS = (
     / "docs/thesis-remediation/evidence/focused-statistical-remediation-2026-11-27"
     / "measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-elt-duckdb-2026-11-27" / "measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-row-operators-2026-12-12/measurement.json",
+    ROOT / "docs/thesis-remediation/evidence/focused-detector-registry-2026-12-18/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-scientific-execution-2026-12-04"
     / "measurement.json",
@@ -72,9 +72,6 @@ SUPPLEMENTS = (
     ROOT / "docs/thesis-remediation/evidence/focused-elt-pipeline-2026-11-28/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-exposure-inventory-2026-11-27"
-    / "measurement.json",
-    ROOT
-    / "docs/thesis-remediation/evidence/focused-detector-applicability-2026-11-27"
     / "measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-obs-logging-2026-11-26/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-obs-events-2026-11-26/measurement.json",

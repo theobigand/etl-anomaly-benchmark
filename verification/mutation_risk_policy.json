@@ -584,6 +584,10 @@
       "level": "L3",
       "reason": "It states which detector can be run on which unit and how many provenance clusters could take part in each contrast, so a defect changes which comparisons are called feasible; it reads registry metadata only and runs no detector."
     },
+    "research/detector_registry.py": {
+      "level": "L3",
+      "reason": "It decides which detectors exist, which family and kind each belongs to, which unit a constraint rule is defined for and how the executor constructs each one, so a defect changes which detector-unit comparisons are called feasible and which detector a run builds; it reads no data and runs no detector."
+    },
     "research/rule_baselines.py": {
       "level": "L3",
       "reason": "It scores the deterministic constraint baselines of the sequence, relationship and nested-path units, so a defect changes which units a rule baseline alerts on and the recall computed from them; it is validated on synthetic fixtures only, reads no benchmark view and never reads an injection log or truth."
