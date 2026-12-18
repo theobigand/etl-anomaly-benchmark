@@ -23,6 +23,14 @@ BUDGET = ResourceBudget(
 )
 
 
+SMALL = {
+    "ETLB_RESOURCES__MIN_FREE_DISK_GB": "0.001",
+    "ETLB_RESOURCES__MIN_AVAILABLE_RAM_GB": "0.05",
+    "ETLB_RESOURCES__WORKER_MEMORY_GB": "0.05",
+    "ETLB_RESOURCES__SCRATCH_BUDGET_GB": "1",
+}
+
+
 def py(code: str) -> tuple[str, ...]:
     return (sys.executable, "-c", code)
 
@@ -222,7 +230,7 @@ def test_kill_and_resume_gives_one_ok_attempt_per_job(tmp_path):
         str(ledger),
         str(commands),
     ]
-    env = {**os.environ, "TMPDIR": str(tmp_path)}
+    env = {**os.environ, **SMALL, "TMPDIR": str(tmp_path)}
     proc = subprocess.Popen(cmd, cwd=root, env=env, start_new_session=True)
     deadline = time.time() + 30
     while time.time() < deadline and not (ledger.is_file() and ledger.read_text().strip()):
@@ -275,7 +283,9 @@ def test_a_job_that_cannot_start_still_ends_sealed_failed(tmp_path):
     assert status["status"] == "failed"
 
 
-def test_the_command_line_seals_runs_under_runs_dir(tmp_path):
+def test_the_command_line_seals_runs_under_runs_dir(tmp_path, monkeypatch):
+    for key, value in SMALL.items():
+        monkeypatch.setenv(key, value)
     from tools import run_seal
 
     commands = tmp_path / "c.txt"
@@ -284,3 +294,18 @@ def test_the_command_line_seals_runs_under_runs_dir(tmp_path):
     argv = ["--root", str(root), "--ledger", str(tmp_path / "l"), "--runs-dir", str(tmp_path / "r")]
     assert jobs.main([*argv, str(commands)]) == 0
     assert run_seal.verify(tmp_path / "r" / "0000" / "attempt-1") == []
+
+
+def test_run_dir_placeholder_in_the_command_is_replaced_by_the_attempt_directory(tmp_path):
+    from tools import run_seal
+
+    code = "import sys, pathlib; pathlib.Path(sys.argv[1], 'out.txt').write_text('x')"
+    batch = [
+        jobs.Job("p", (sys.executable, "-c", code, "{run_dir}"), run_dir=tmp_path / "runs" / "p")
+    ]
+    got = jobs.run_jobs(
+        batch, tmp_path / "l", BUDGET, tmp_path / "s", ram=ram(8), cpus=4, poll_seconds=0.05
+    )
+    attempt = tmp_path / "runs" / "p" / "attempt-1"
+    assert got == {"p": "ok"} and (attempt / "out.txt").read_text() == "x"
+    assert run_seal.verify(attempt) == []
