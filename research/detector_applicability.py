@@ -25,6 +25,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import detector_registry as dr
 import pilot_panel_design as ppd
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,32 +37,7 @@ UNITS = {
     "P-REL": "relationship",
     "P-NEST": "nested_path",
 }
-RULES = ("zscore", "iqr", "great_expectations")
-CLASSICAL = ("isolation_forest", "lof", "ocsvm", "ecod", "copod", "hbos", "knn", "pca")
-NEURAL = ("autoencoder", "vae", "deep_svdd", "dif", "ae1svm", "lunar")
-#: unit-specific deterministic rule baselines (``rule_baselines``, synthetic validation only)
-CONSTRAINT_RULES = {
-    "sequence_constraints": "P-SEQ",
-    "fk_integrity": "P-REL",
-    "schema_path_rules": "P-NEST",
-}
-RULE_CLASS = {
-    "sequence_constraints": "SequenceConstraints",
-    "fk_integrity": "ForeignKeyIntegrity",
-    "schema_path_rules": "SchemaPathRules",
-}
-FAMILY = {
-    **{d: "rule" for d in (*RULES, *CONSTRAINT_RULES)},
-    **{d: "classical" for d in CLASSICAL},
-    **{d: "neural" for d in NEURAL},
-}
-KIND = {
-    "zscore": "statistical_rule",
-    "iqr": "statistical_rule",
-    "great_expectations": "declarative_rule",
-    **{d: "constraint_rule_deterministic" for d in CONSTRAINT_RULES},
-    **{d: "learned" for d in (*CLASSICAL, *NEURAL)},
-}
+# Detector names, families and kinds come from ``detector_registry``.
 FEATURIZER = {
     "P-TAB": "numeric columns of the row",
     "P-TS": "unit_scoring.window_features (mean, std, min, max, slope, mean absolute difference)",
@@ -151,10 +127,11 @@ MECHANISMS: dict[str, dict[str, tuple[str, str]]] = {
 
 def cell(detector: str, protocol: str) -> dict[str, Any]:
     unit = UNITS[protocol]
-    base = {"detector": detector, "protocol": protocol, "unit": unit, "family": FAMILY[detector]}
-    base["kind"] = KIND[detector]
-    if detector in CONSTRAINT_RULES:
-        if CONSTRAINT_RULES[detector] != protocol:
+    spec = dr.spec(detector)
+    base = {"detector": detector, "protocol": protocol, "unit": unit, "family": spec.family}
+    base["kind"] = spec.kind
+    if spec.unit_protocol:
+        if spec.unit_protocol != protocol:
             return {
                 **base,
                 "technical": "not_applicable",
@@ -167,7 +144,7 @@ def cell(detector: str, protocol: str) -> dict[str, Any]:
             "technical": "adapter_implemented",
             "scientific": "pending_unit_approval",
             "status": "adapter_implemented_pending_approval",
-            "representation": f"rule_baselines.{RULE_CLASS[detector]}",
+            "representation": f"{spec.module}.{spec.cls}",
             "note": "deterministic baseline from the declared schema, keys or order",
         }
     if (detector, protocol) in INAPPROPRIATE:
@@ -196,7 +173,7 @@ def cell(detector: str, protocol: str) -> dict[str, Any]:
 
 def matrix() -> list[dict[str, Any]]:
     """Every detector-unit cell that is defined (constraint rules exist for one unit only)."""
-    cells = [cell(d, p) for p in UNITS for d in FAMILY]
+    cells = [cell(d, p) for p in UNITS for d in dr.names()]
     return [c for c in cells if c["status"] != "not_applicable"]
 
 
