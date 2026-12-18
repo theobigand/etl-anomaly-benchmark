@@ -47,7 +47,9 @@ def test_an_operator_of_another_protocol_is_refused_with_its_name():
     ("operator", "severity"), [("registered", 1.0), ("scale", 0.0), ("scale", -1.0)]
 )
 def test_severity_must_match_the_operator_kind(operator, severity):
-    message = "^a registered operator has severity 0; any other needs a positive severity$"
+    message = (
+        "^an operator without a severity has severity 0 .*; any other needs a positive severity$"
+    )
     with pytest.raises(ValueError, match=message):
         ex.validate_config(cfg("P-TAB", operator=operator, severity=severity))
 

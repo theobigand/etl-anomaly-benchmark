@@ -20,14 +20,14 @@ Not found in this round and therefore not mapped: a taxonomy of temporal data de
 
 | Relation | Catalogue types |
 |---|---:|
-| exact | 6 |
-| partial | 13 |
+| exact | 7 |
+| partial | 14 |
 | related | 1 |
 | broader | 1 |
-| gap | 10 |
+| gap | 8 |
 | out_of_scope | 4 |
 
-35 catalogue types in total. 21 (exact, partial, related and broader) map to leaves that exist in v0.1 (D1 to D6, T2, T3, S1, S2, S5, B1, B3, X1, M1, M2, D3, D5); the 10 gaps led to five candidate leaves of taxonomy v0.2 (D7 disguised missing value, D8 text-level corruption, D9 inconsistent representation, D10 misaligned or swapped fields, M3 dependency violation); four types are out of scope with a stated reason (biased data, semantically ambiguous data, legal rule violation, irrelevant data).
+35 catalogue types in total (relations as of 2026-12-12, after D7 and D10 gained operators; the comparison of 2026-12-11 found 6 exact, 13 partial and 10 gaps). 23 (exact, partial, related and broader) map to leaves that exist in v0.1 (D1 to D6, T2, T3, S1, S2, S5, B1, B3, X1, M1, M2, D3, D5); the 10 gaps led to five candidate leaves of taxonomy v0.2 (D7 disguised missing value, D8 text-level corruption, D9 inconsistent representation, D10 misaligned or swapped fields, M3 dependency violation); four types are out of scope with a stated reason (biased data, semantically ambiguous data, legal rule violation, irrelevant data).
 
 In the other direction, 11 leaves of the project have no counterpart in the Catalog: 11 leaves of the project (T1, T4, T5, S3, S4, B2, X2, X3, O1, O2, W1) are listed in the mapping file as project-only with the reason. The reason is structural: the Catalog is limited to tabular data in relational databases and excludes metadata errors (its section 6.1), so sequences, nested records, series, batches, orchestration, operations and streaming are not covered by it. That is a scope difference, not evidence that these classes are unimportant.
 
