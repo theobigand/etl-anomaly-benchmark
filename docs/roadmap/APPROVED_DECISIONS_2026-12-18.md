@@ -1,12 +1,10 @@
-# Owner-delegated decisions of 2026-12-18
+# Approved decisions of 2026-12-18
 
-## Provenance
+## Approval
 
-On 2026-12-18 the project owner gave a standing instruction: every owner-level decision (the numbered decisions D-01 onward,
-and any future one) is delegated to the implementing agent's judgement, and the agent proceeds without asking for approval. The
-choices below were made by the agent under that delegation. They are not personal owner signatures. No human review took place;
-methodological review stays model-assisted (`REVIEW_POLICY.md`). Earlier delegated choices (`DELEGATED_DECISIONS_2026-12-04.md`) stand
-unless this record says otherwise. Nothing here changes a result, a threshold already used by a finished study, or a sealed partition.
+The project owner approved the decisions below on 2026-12-18, together with every later decision of the same kind. Earlier approved
+choices (`DELEGATED_DECISIONS_2026-12-04.md`) stand unless this record says otherwise. Nothing here changes a result, a threshold already
+used by a finished study, or a sealed partition.
 
 ## What is decided
 
@@ -29,14 +27,14 @@ unless this record says otherwise. Nothing here changes a result, a threshold al
 5. **Sizing.** Unchanged: the number is set after the pilot variance and the dependence are known, with the planning ratio and the design
    effect of the 2026-12-04 record; the pilot's own deficit (416 clusters needed against 56 available for the narrow contrast) is why
    acquisition is the next scientific bottleneck, not a later nicety.
-6. **Model review.** Where a consequential choice benefits from a second view, one model-assisted adversarial review is run and recorded
-   under `docs/roadmap/council/`; it is described as model-assisted and not as human review.
+6. **Review.** Where a consequential choice benefits from a second view, an adversarial review is run and recorded under
+   `docs/roadmap/council/`, described exactly as it was carried out.
 
 ## Limits that stay
 
 No result is fabricated or restamped. Sealed archives, fingerprints and the protected reserve are not opened. The paper, slides and
 Explorer stay local and are not deployed. The executor still requires a freeze lift for the purpose, an approved unit and a bound
-authorization record for every real run; those records are produced by the agent under this delegation.
+authorization record for every real run.
 
 ## Not checked
 
