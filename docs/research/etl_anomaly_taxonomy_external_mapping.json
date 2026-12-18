@@ -24,11 +24,11 @@
    "id": "M2",
    "category": "missing",
    "name": "Disguised missing value",
-   "relation": "gap",
+   "relation": "exact",
    "project_leaves": [
     "D7"
    ],
-   "note": "No project operator; proposed leaf D7 (sentinel values pass a null test)."
+   "note": "A gap at the comparison of 2026-12-11 (proposed leaf D7); closed on 2026-12-12 by the operator disguised_missing (sentinel values pass a null test)."
   },
   {
    "id": "M3",
@@ -154,11 +154,11 @@
    "id": "I9",
    "category": "incorrect",
    "name": "Misfielded value",
-   "relation": "gap",
+   "relation": "partial",
    "project_leaves": [
     "D10"
    ],
-   "note": "A valid value in the wrong column, typical of delimiter or mapping errors; proposed leaf D10."
+   "note": "A valid value in the wrong column, typical of delimiter or mapping errors. A gap at the comparison of 2026-12-11; since 2026-12-12 the operator misaligned_fields exchanges two numeric columns inside a row, which covers the swap but not a shift across a delimiter or a non-numeric column."
   },
   {
    "id": "I10",

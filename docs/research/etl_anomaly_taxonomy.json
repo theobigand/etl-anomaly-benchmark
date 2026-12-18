@@ -505,9 +505,11 @@
    "stage": "extract",
    "unit": "cell",
    "ground_truth": "cells replaced by the placeholder",
-   "operators": [],
-   "status": "candidate",
-   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "operators": [
+    "P-X:P-TAB:disguised_missing"
+   ],
+   "status": "implemented",
+   "support": "external catalogue (Bhadauria et al. 2026); operator disguised_missing (research/injection_rows.py), engine operator of P-TAB; row labels, the cell is recoverable from the diff",
    "example": "amount stored as -1 when the source had no value"
   },
   {
@@ -550,9 +552,11 @@
    "stage": "extract",
    "unit": "row",
    "ground_truth": "rows with shifted or swapped fields",
-   "operators": [],
-   "status": "candidate",
-   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "operators": [
+    "P-X:P-TAB:misaligned_fields"
+   ],
+   "status": "implemented",
+   "support": "external catalogue (Bhadauria et al. 2026); operator misaligned_fields (research/injection_rows.py), engine operator of P-TAB; swaps two numeric columns inside a row",
    "example": "street name in the postcode column"
   },
   {

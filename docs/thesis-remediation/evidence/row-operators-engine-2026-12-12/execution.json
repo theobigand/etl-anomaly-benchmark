@@ -1,0 +1,236 @@
+{
+ "status": "synthetic engine execution; a contract and plumbing check, not a scientific result",
+ "base_commit": "fbab072ab9fb2f6041270697729f409aaf1294ce",
+ "protocol": "P-TAB",
+ "fixture": "seeded normal columns amount and quantity plus a categorical column, 400 rows",
+ "runs": [
+  {
+   "operator": "disguised_missing",
+   "detector": "rule_baseline",
+   "seed": 0,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "disguised_missing",
+   "detector": "rule_baseline",
+   "seed": 1,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "disguised_missing",
+   "detector": "rule_baseline",
+   "seed": 2,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "disguised_missing",
+   "detector": "zscore",
+   "seed": 0,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "disguised_missing",
+   "detector": "zscore",
+   "seed": 1,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "disguised_missing",
+   "detector": "zscore",
+   "seed": 2,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "misaligned_fields",
+   "detector": "rule_baseline",
+   "seed": 0,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "misaligned_fields",
+   "detector": "rule_baseline",
+   "seed": 1,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "misaligned_fields",
+   "detector": "rule_baseline",
+   "seed": 2,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "misaligned_fields",
+   "detector": "zscore",
+   "seed": 0,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "misaligned_fields",
+   "detector": "zscore",
+   "seed": 1,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  },
+  {
+   "operator": "misaligned_fields",
+   "detector": "zscore",
+   "seed": 2,
+   "faults": 20,
+   "units_scored": 45,
+   "positives": 20,
+   "k": 6,
+   "recall_at_k": 0.3,
+   "max_recall": 0.3,
+   "checks": {
+    "input_unmodified": true,
+    "deterministic": true,
+    "truth_inside_test_units": true,
+    "fault_count": true,
+    "injection_effective": true,
+    "non_empty_partitions": true
+   }
+  }
+ ]
+}

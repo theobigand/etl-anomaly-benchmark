@@ -126,9 +126,10 @@ def validate_config(config: ExecutionConfig) -> None:
         raise of.InapplicableFailure(
             f"operator {config.operator!r} not defined for {config.protocol}"
         )
-    if (config.operator == "registered") != (config.severity == 0.0) or config.severity < 0:
+    if (config.operator in pe.SEVERITYLESS) != (config.severity == 0.0) or config.severity < 0:
         raise ValueError(
-            "a registered operator has severity 0; any other needs a positive severity"
+            "an operator without a severity has severity 0 (registered, disguised_missing, "
+            "misaligned_fields); any other needs a positive severity"
         )
     if (
         config.preprocessing != "pooled"

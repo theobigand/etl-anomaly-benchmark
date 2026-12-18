@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 import fault_protocols as fp
+import injection_rows as ir
 import numpy as np
 import obs_failures as of
 import pandas as pd
@@ -584,11 +585,40 @@ def _featurize_protocol(
 
 
 OPERATORS: dict[str, tuple[str, ...]] = {
-    "P-TAB": ("registered", "scale", "shift"),
+    "P-TAB": ("registered", "scale", "shift", "disguised_missing", "misaligned_fields"),
     "P-TS": ("registered", "level_shift", "spike"),
     "P-SEQ": ("registered", "drop_event"),
     "P-NEST": ("registered", "type_change"),
 }
+
+# Operators that take no severity: the fault is a replacement or an exchange, not a magnitude.
+SEVERITYLESS = frozenset({"registered", "disguised_missing", "misaligned_fields"})
+ROW_OPERATORS = {
+    "disguised_missing": (ir.disguised_missing, 1),
+    "misaligned_fields": (ir.misaligned_fields, 2),
+}
+
+
+def _inject_rows(test_data: pd.DataFrame, faults: int, seed: int, operator: str):
+    """D7 and D10 on the numeric columns; the label is the row id of each changed row."""
+    function, needed = ROW_OPERATORS[operator]
+    numeric = [
+        c
+        for c in test_data.columns
+        if pd.api.types.is_numeric_dtype(test_data[c])
+        and not pd.api.types.is_bool_dtype(test_data[c])
+    ]
+    if len(numeric) < needed:
+        raise of.InapplicableFailure(
+            f"{operator} needs {needed} numeric column(s), found {len(numeric)}"
+        )
+    try:
+        changed, rows = function(test_data[numeric].astype(float), seed, faults)
+    except ValueError as error:
+        raise of.InapplicableFailure(f"{operator}: {error}") from None
+    out = test_data.copy()
+    out[numeric] = changed.astype({c: test_data[c].dtype for c in numeric}, errors="ignore")
+    return out, sorted(str(r) for r in rows)
 
 
 def _inject_test(
@@ -602,6 +632,8 @@ def _inject_test(
 ) -> tuple[Any, list[str]]:
     if operator not in OPERATORS.get(protocol, ("registered",)):
         raise of.InapplicableFailure(f"operator {operator!r} not defined for {protocol}")
+    if protocol == "P-TAB" and operator in ROW_OPERATORS:
+        return _inject_rows(test_data, faults, seed, operator)
     if protocol == "P-TAB":
         numeric = [
             c
