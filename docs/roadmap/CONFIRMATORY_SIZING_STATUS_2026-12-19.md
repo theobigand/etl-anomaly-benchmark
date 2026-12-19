@@ -34,6 +34,12 @@ The Zenodo acquisition (`docs/roadmap/ACQUISITION_ZENODO_2026-12-19.md`) added 7
 reading and missed by 13 on the cautious one; the target of section 3, item 3 (130, which includes a margin) is met on neither. Time order and upstream terms of the new tables are
 not read.
 
+## 2c. After the second Zenodo draw (same day)
+
+`docs/roadmap/ACQUISITION_ZENODO_DRAW2_2026-12-19.md` reads the same seeded shuffle 220 records further and adds 55 clusters on the best reading and 52 on the cautious one after the origin reading.
+Availability becomes 22 + 8 + 64 + 52 = 146 (cautious) and 22 + 34 + 66 + 55 = 177 (best case). The effective numbers are 112 and 136 and the smallest detectable differences about 0.085 and
+0.077. Both readings now pass the 107 clusters needed at an effect of 0.10 and the target of 130, and both are far from the 416 needed at 0.05.
+
 ## 3. Approved decisions
 
 1. The registered smallest effect of interest stays 0.05. It is not relaxed by this note.

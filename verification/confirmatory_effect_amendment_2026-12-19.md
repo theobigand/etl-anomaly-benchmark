@@ -10,8 +10,8 @@ family (at most three comparisons, Holm) and the pilot standard deviation 0.181 
 
 ## 2. Why, and what the choice does not rest on
 
-- Feasibility only: at 0.05 the registered rule needs 416 independent clusters at design effect 1.3, and the corpus offers 94 to 122 (`docs/roadmap/CONFIRMATORY_SIZING_STATUS_2026-12-19.md`).
-  At 0.10 it needs 107, which the corpus meets on the best reading of independence (122) and misses on the cautious one (94).
+- Feasibility only: at 0.05 the registered rule needs 416 independent clusters at design effect 1.3, and the corpus offers 146 to 177 (`docs/roadmap/CONFIRMATORY_SIZING_STATUS_2026-12-19.md`).
+  At 0.10 it needs 107, which the corpus meets on both readings of independence (146 and 177, after the second Zenodo draw).
 - The choice does not use any outcome of an exposed study, and no confirmatory data exist. It is a concession to what the corpus can support, stated as such, not a claim that
   0.10 is the effect that matters.
 - Consequence for interpretation: a confirmatory result that is inconclusive at 0.10 does not show that differences between 0.05 and 0.10 are absent; the equivalence analysis
@@ -24,7 +24,7 @@ family (at most three comparisons, Holm) and the pilot standard deviation 0.181 
 2. The time order and the upstream licence terms of the clusters in the list were read, or their absence is recorded for each cluster.
 3. The freeze is lifted and an authorization record binds the study, groups, detectors and configuration digest.
 
-Condition 1 does not hold today on the cautious reading. Until conditions 1 and 3 hold, the registered effect remains 0.05 and no confirmatory claim is supported.
+On counts alone condition 1 holds today on both readings; what is missing is the dated freeze record, condition 2 and condition 3. Until they hold, the registered effect remains 0.05 and no confirmatory claim is supported.
 
 ## 4. Not changed
 
