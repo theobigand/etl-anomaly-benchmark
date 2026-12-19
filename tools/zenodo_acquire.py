@@ -17,6 +17,7 @@ fetch step, and the fetch step reads structure only (rows, columns), never a lab
 from __future__ import annotations
 
 import argparse
+import calendar
 import gzip
 import hashlib
 import io
@@ -43,7 +44,7 @@ SIZE = (50_000, 80_000_000)
 ROWS = (1000, 500_000)
 MIN_COLUMNS = 4
 MONTHS = [(y, m) for y in range(2012, 2027) for m in range(1, 13) if (y, m) <= (2026, 11)]
-PAGES, PAGE_SIZE = 2, 100
+PAGES, PAGE_SIZE = 8, 25  # the anonymous API caps a page at 25 records
 
 
 def _open(url: str) -> bytes:
@@ -120,7 +121,7 @@ def discover(out: Path) -> dict[str, int]:
     counts = {"candidate": 0, "removed": 0}
     with log.open("a") as handle:
         for year, month in MONTHS:
-            last = f"{year}-{month:02d}-31"
+            last = f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"
             query = (
                 f"resource_type.type:dataset AND filetype:csv AND "
                 f"publication_date:[{year}-{month:02d}-01 TO {last}]"

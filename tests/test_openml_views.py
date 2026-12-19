@@ -69,3 +69,16 @@ def test_build_writes_the_three_registry_files_and_the_view(tmp_path):
     assert (tmp_path / "views" / "flat" / "openml_1.csv").exists()
     ready = json.loads((out / "readiness.json").read_text())["ready_groups"]
     assert ready["C1"] == ["openml_1"] and ready["C2a"] == []
+
+
+def test_a_zenodo_record_gets_its_own_view_name_and_snapshot(tmp_path):
+    raw = tmp_path / "raw"
+    (raw / "77" / "raw").mkdir(parents=True)
+    _table().to_parquet(raw / "77" / "raw" / "dataset.pq")
+    record = {"id": "zenodo:77", "partition": "reserve", "protected_reserve": True, "sha256": "s"}
+    (tmp_path / "g.json").write_text(json.dumps({"groups": [record]}))
+    ov.build(tmp_path / "g.json", raw, tmp_path / "views", tmp_path / "out")
+    manifest = json.loads((tmp_path / "out" / "experimental_views.json").read_text())
+    assert list(manifest) == ["zenodo_77"]
+    assert manifest["zenodo_77"]["source_snapshot"] == "zenodo/77"
+    assert (tmp_path / "views" / "flat" / "zenodo_77.csv").exists()
