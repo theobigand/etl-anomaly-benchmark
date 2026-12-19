@@ -36,6 +36,11 @@ Counting only tables that meet the floor, the independent clusters available for
 the origin reading, and 66 from Zenodo after its origin reading (64 on the cautious reading): 128 on the cautious reading and 156 on the best case. That passes the 107 clusters the registered rule needs at an effect of
 0.10 and design effect 1.3, and falls far short of the 416 needed at 0.05.
 
+## Paper, slides and Explorer
+
+No change: the acquired tables are not evaluated, the published corpus counts describe the evaluated corpus, and the confirmatory availability is a planning figure that none of the
+three artifacts reports. The amendment note for the confirmatory effect (`verification/confirmatory_effect_amendment_2026-12-19.md`) changes nothing they state either.
+
 ## Not done
 
 - Time order of the 66 tables was not read, and the origin reading used descriptions only; an author list can hide a shared laboratory, and a title can hide a shared project. Independence is a metadata
