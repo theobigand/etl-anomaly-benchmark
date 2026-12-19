@@ -32,9 +32,9 @@ on the best reading and 64 on the cautious one. Time order and upstream licence 
 
 ## Meaning for the confirmatory design
 
-Counting only tables that meet the floor, the independent clusters available for a tabular confirmatory contrast are now 56 earlier, between 8 and 34 from OpenML after
-the origin reading, and 66 from Zenodo after its origin reading (64 on the cautious reading): 128 on the cautious reading and 156 on the best case. That passes the 107 clusters the registered rule needs at an effect of
-0.10 and design effect 1.3, and falls far short of the 416 needed at 0.05.
+Counting only tables that meet the floor, the independent clusters available for a tabular confirmatory contrast are now 22 earlier (the 56 available at the pilot minus the 34 used by the first exploratory study), between 8 and 34 from OpenML after
+the origin reading, and 66 from Zenodo after its origin reading (64 on the cautious reading): 94 on the cautious reading and 122 on the best case. The best reading passes the 107 clusters the registered rule needs at an effect of
+0.10 and design effect 1.3 (122), the cautious reading does not (94), and both fall far short of the 416 needed at 0.05.
 
 ## Paper, slides and Explorer
 
