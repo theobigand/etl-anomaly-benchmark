@@ -27,7 +27,8 @@ cluster was opened.
 A model-assisted reading of each record's title, description and related identifiers (`verification/evidence/acquisition_zenodo_2026-12-19/origin_reading.json`; no data row,
 label or score was read). Four tables leave the reserve: a teaching dataset that ships with a plotting package, annotations of a credentialed clinical database, a course
 exercise test file, and a record whose creator field is withheld. Three web-scraping exercises from one course family are read as one block. That leaves 66 tables: 66 clusters
-on the best reading and 64 on the cautious one. Time order and upstream licence terms were still not read.
+on the best reading and 64 on the cautious one. Time order and upstream licence terms were still not read. All 70 tables load through the executor's table loader (`tools/registry_loadability.py`,
+`loadability_floor_meeting.json` in the evidence directory); no label or score was read.
 
 ## Meaning for the confirmatory design
 
