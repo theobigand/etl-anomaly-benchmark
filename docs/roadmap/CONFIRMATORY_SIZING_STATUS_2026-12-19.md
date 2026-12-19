@@ -10,8 +10,8 @@ confirmatory run and uses no outcome of any confirmatory unit (none exists).
 - Registered requirement at the smallest effect of interest 0.05, one contrast, alpha 0.05, power 0.80, design effect 1.3: 416 independent clusters.
 - Availability then: 56 unexposed floor-meeting clusters with a tabular or time-series participation.
 - Availability after the acquisition of 2026-12-18: 44 further protected-reserve candidates meet the registered size floor
-  (`verification/evidence/confirmatory_registry_2026-12-19/dispositions.json`), counted as 44 clusters only under the best-case reading of independence (each
-  table its own cluster; origin is unstated for most). Best case 100 clusters; the worst case is far lower.
+  (`verification/evidence/confirmatory_registry_2026-12-19/dispositions.json`), after the description-based origin reading (`verification/studies/origin_reading_2026-12-19.md`), 9 of them leave the reserve and the rest give between 8 and 34
+  independent clusters (the cautious reading treats all Kaggle mirrors as one block). Best case 56 + 34 = 90 clusters; cautious case 56 + 8 = 64.
 
 ## 2. What the rule gives
 
@@ -21,9 +21,8 @@ confirmatory run and uses no outcome of any confirmatory unit (none exists).
 | 0.10 | 82 / 107 / 132 |
 | 0.15 | 38 / 50 / 61 |
 
-With 100 clusters (best case) at design effect 1.3 the effective number is 76 and the smallest detectable difference at 80 percent power is 0.103; at design effect
-1.6 it is 0.115. With the 56 earlier clusters alone it is 0.139. Under the registered selection rule (section 3 of the protocol draft) the answer today is
-therefore: **no confirmatory claim is supported at 0.05, and none at 0.10 either, even in the best case.**
+With 90 clusters (best case) at design effect 1.3 the effective number is 69, so the smallest detectable difference is about 0.109 (0.130 for the cautious 64 clusters, effective number 49). With the 56 earlier clusters alone it is 0.139. Under the registered selection rule (section 3 of the protocol draft) the answer today is
+therefore: **no confirmatory claim is supported at 0.05, and none at 0.10 either, even in the best case (90 clusters against 107 for 0.10).**
 
 ## 3. Approved decisions
 
