@@ -22,15 +22,28 @@ cluster was opened.
 - Views: 169 tables experiment-ready after cleaning (71 mostly numeric, 98 mixed), each its own cluster. Of these, 70 meet the registered size floor for the tabular protocol.
 - Licences recorded: 110 CC BY 4.0, 65 CC0, and 10 others (four non-commercial, which is acceptable for local academic use; the views are never redistributed).
 
+## Origin reading of the 70 floor-meeting tables
+
+A model-assisted reading of each record's title, description and related identifiers (`verification/evidence/acquisition_zenodo_2026-12-19/origin_reading.json`; no data row,
+label or score was read). Four tables leave the reserve: a teaching dataset that ships with a plotting package, annotations of a credentialed clinical database, a course
+exercise test file, and a record whose creator field is withheld. Three web-scraping exercises from one course family are read as one block. That leaves 66 tables: 66 clusters
+on the best reading and 64 on the cautious one. Time order and upstream licence terms were still not read. All 70 tables load through the executor's table loader (`tools/registry_loadability.py`,
+`loadability_floor_meeting.json` in the evidence directory); no label or score was read.
+
 ## Meaning for the confirmatory design
 
-Counting only tables that meet the floor, the independent clusters available for a tabular confirmatory contrast are now 56 earlier, between 8 and 34 from OpenML after
-the origin reading, and 70 from Zenodo: 134 on the cautious reading and 160 on the best case. That passes the 107 clusters the registered rule needs at an effect of
-0.10 and design effect 1.3, and falls far short of the 416 needed at 0.05.
+Counting only tables that meet the floor, the independent clusters available for a tabular confirmatory contrast are now 22 earlier (the 56 available at the pilot minus the 34 used by the first exploratory study), between 8 and 34 from OpenML after
+the origin reading, and 66 from Zenodo after its origin reading (64 on the cautious reading): 94 on the cautious reading and 122 on the best case. The best reading passes the 107 clusters the registered rule needs at an effect of
+0.10 and design effect 1.3 (122), the cautious reading does not (94), and both fall far short of the 416 needed at 0.05.
+
+## Paper, slides and Explorer
+
+No change: the acquired tables are not evaluated, the published corpus counts describe the evaluated corpus, and the confirmatory availability is a planning figure that none of the
+three artifacts reports. The amendment note for the confirmatory effect (`verification/confirmatory_effect_amendment_2026-12-19.md`) changes nothing they state either.
 
 ## Not done
 
-- Origin and time order of the 70 tables were not read; an author list can hide a shared laboratory, and a title can hide a shared project. Independence is a metadata
+- Time order of the 66 tables was not read, and the origin reading used descriptions only; an author list can hide a shared laboratory, and a title can hide a shared project. Independence is a metadata
   reading, not a finding.
 - Upstream licence terms beyond the record statement were not read.
 - The 99 tables below the floor and the 7 failures have no evaluation pathway yet; the 38 reserve tables from the first catalogue that are below the floor are in the same case.
