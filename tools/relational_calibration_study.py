@@ -15,7 +15,10 @@ Procedures (alert when the share is strictly above the threshold):
                    assumes loads are alike)
 Scenarios: natural orphan rate 0 (none), 0.03 (constant), and 0.03 on average with a rate that
 varies from load to load (beta-distributed, concentration 40). Loads: 40, 100, 200. Faulty loads
-(30 percent of the test loads) carry the registered severity of level 1 or 2. 200 seeds per cell.
+(30 percent of the test loads) carry the registered severity of level 0, 1 or 2. 200 seeds per cell.
+Amendment after the first run (its record is kept): recall was 1.00 in nearly every cell at levels 1
+and 2, which cannot separate procedures, so the weakest registered level 0 was added; no procedure,
+scenario or load count changed.
 Reported per cell: mean and 90th percentile of the clean false-alert rate, the share of seeds whose
 rate exceeds 0.10, and the mean recall. It is software evidence on synthetic tables only.
 
@@ -39,7 +42,7 @@ import relational_faults as rf  # noqa: E402
 
 BUDGET, FAULT_SHARE, SEEDS, ROWS_PER_LOAD, PARENTS = 0.05, 0.3, 200, 100, 300
 LOADS = (40, 100, 200)
-LEVELS = (1, 2)
+LEVELS = (0, 1, 2)
 SCENARIOS = ("none", "constant", "varying")
 PROCEDURES = ("registered", "pooled_quantile", "conformal", "binomial_bound")
 FK = rf.ForeignKey(child="orders", columns=("cid",), parent="customers", parent_columns=("cid",))
