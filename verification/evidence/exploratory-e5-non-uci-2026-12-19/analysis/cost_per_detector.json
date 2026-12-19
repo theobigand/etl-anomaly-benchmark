@@ -1,0 +1,78 @@
+{
+ "note": "seconds and peak resident memory of one run (one subprocess per run); descriptive",
+ "per_detector": {
+  "copod": {
+   "peak_rss_mb_max": 1156.31,
+   "peak_rss_mb_median": 256.78,
+   "runs": 125,
+   "seconds_max": 5.096,
+   "seconds_median": 0.368,
+   "seconds_p95": 4.064
+  },
+  "ecod": {
+   "peak_rss_mb_max": 1157.95,
+   "peak_rss_mb_median": 257.03,
+   "runs": 125,
+   "seconds_max": 5.313,
+   "seconds_median": 0.369,
+   "seconds_p95": 4.004
+  },
+  "hbos": {
+   "peak_rss_mb_max": 941.31,
+   "peak_rss_mb_median": 341.23,
+   "runs": 125,
+   "seconds_max": 5.58,
+   "seconds_median": 1.602,
+   "seconds_p95": 4.985
+  },
+  "iforest": {
+   "peak_rss_mb_max": 908.91,
+   "peak_rss_mb_median": 282.58,
+   "runs": 125,
+   "seconds_max": 5.335,
+   "seconds_median": 0.684,
+   "seconds_p95": 4.501
+  },
+  "iqr": {
+   "peak_rss_mb_max": 700.03,
+   "peak_rss_mb_median": 222.17,
+   "runs": 125,
+   "seconds_max": 4.066,
+   "seconds_median": 0.311,
+   "seconds_p95": 3.306
+  },
+  "knn": {
+   "peak_rss_mb_max": 842.19,
+   "peak_rss_mb_median": 275.67,
+   "runs": 125,
+   "seconds_max": 60.605,
+   "seconds_median": 0.83,
+   "seconds_p95": 43.169
+  },
+  "lof": {
+   "peak_rss_mb_max": 887.17,
+   "peak_rss_mb_median": 278.2,
+   "runs": 125,
+   "seconds_max": 61.458,
+   "seconds_median": 0.909,
+   "seconds_p95": 44.002
+  },
+  "pca": {
+   "peak_rss_mb_max": 845.28,
+   "peak_rss_mb_median": 235.48,
+   "runs": 125,
+   "seconds_max": 4.28,
+   "seconds_median": 0.328,
+   "seconds_p95": 3.598
+  },
+  "zscore": {
+   "peak_rss_mb_max": 729.56,
+   "peak_rss_mb_median": 226.02,
+   "runs": 125,
+   "seconds_max": 3.654,
+   "seconds_median": 0.316,
+   "seconds_p95": 3.273
+  }
+ },
+ "study": "exploratory-e5-non-uci-2026-12-19"
+}
