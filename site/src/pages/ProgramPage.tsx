@@ -22,7 +22,8 @@ function armLabel(arm: string): string {
 }
 
 export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
-  const { matrix, e3_recurrence: arms, other_sources_recurrence: otherArms } = bundle.program;
+  const { matrix, e3_recurrence: arms, other_sources_recurrence: otherArms, batch_pilot: pilot } =
+    bundle.program;
   const [filter, setFilter] = useState("ALL");
   const rows = useMemo(
     () => matrix.rows.filter((r) => filter === "ALL" || r.disposition === filter),
@@ -127,6 +128,26 @@ export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
           Unadjusted bootstrap intervals; most new tables have no stated origin, so clusters are
           distinct tables, not shown to be independent curation processes. Every difference from the
           first panel has an interval that includes zero: no replication is claimed.
+        </p>
+      </section>
+
+      <section aria-labelledby="program-batch-pilot">
+        <h2 id="program-batch-pilot">Batch-level variance pilot (sizing)</h2>
+        <p>
+          {pilot.clusters} clusters; mean recall contrast {pilot.mean.toFixed(3)} (constraint rules
+          minus isolation forest, 5% budget); between-cluster SD {pilot.sigma.toFixed(3)} (95%
+          interval {pilot.sigma_interval[0].toFixed(3)} to {pilot.sigma_interval[1].toFixed(3)}).
+          A confirmatory contrast of 0.05 would need {pilot.required_at_estimate} clusters at the
+          estimate and {pilot.required_at_upper} at the upper end, against {pilot.clusters_left}{" "}
+          left.{" "}
+          {pilot.confirmatory_supported
+            ? "The rule supports a confirmatory batch study."
+            : "The registered rule records that a confirmatory batch contrast is not supported in this stratum; the batch study stays exploratory."}
+        </p>
+        <p className="muted">
+          Achieved false-alert rates differ between detectors (constraint rules{" "}
+          {pilot.false_alert_rate.constraint_rules.toFixed(2)}, isolation forest{" "}
+          {pilot.false_alert_rate.isolation_forest.toFixed(2)}), so the contrast is not a ranking.
         </p>
       </section>
 

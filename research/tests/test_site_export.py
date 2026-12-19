@@ -210,6 +210,13 @@ def test_export_all_on_committed_evidence_is_public_safe_and_complete(tmp_path, 
         "P-TAB|shift|8.0|pooled",
     ]
     assert sum(a["same_sign"] for a in arms) == 4
+    pilot = program["batch_pilot"]
+    assert pilot["clusters"] == 12 and pilot["clusters_left"] == 34
+    assert 0.5 < pilot["mean"] < 0.7
+    assert pilot["confirmatory_supported"] is False
+    assert pilot["required_at_upper"] > pilot["required_at_estimate"] > pilot["clusters_left"]
+    assert pilot["sigma_interval"][0] < pilot["sigma"] < pilot["sigma_interval"][1]
+    assert set(pilot["false_alert_rate"]) >= {"constraint_rules", "isolation_forest"}
     other = program["other_sources_recurrence"]
     assert [a["arm"] for a in other] == [a["arm"] for a in arms]
     assert {a["n_new"] for a in other} == {25}

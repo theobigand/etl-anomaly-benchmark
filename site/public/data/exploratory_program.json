@@ -1,4 +1,23 @@
 {
+ "batch_pilot": {
+  "clusters": 12,
+  "clusters_left": 34,
+  "confirmatory_supported": false,
+  "false_alert_rate": {
+   "constraint_rules": 0.22523005610290092,
+   "distribution_distance": 0.2945770046524357,
+   "isolation_forest": 0.13645747810618503,
+   "volume_freshness": 0.06283353858784893
+  },
+  "mean": 0.6124999999999999,
+  "required_at_estimate": 54,
+  "required_at_upper": 152,
+  "sigma": 0.1285065133051264,
+  "sigma_interval": [
+   0.0910333908795688,
+   0.21818838407513164
+  ]
+ },
  "e3_recurrence": [
   {
    "arm": "P-TAB|registered|0.0|pooled",

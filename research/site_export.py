@@ -348,6 +348,7 @@ OTHER_SOURCES_REL = (
     "verification/evidence/exploratory-e5-non-uci-2026-12-19/analysis/"
     "extension_report_best_case.json"
 )
+BATCH_PILOT_REL = "verification/evidence/batch_pilot_2026-12-19/estimation.json"
 SCREENSHOTS_REL = "docs/thesis-remediation/evidence/observability-e2e-2026-11-29/screenshots"
 PUBLICATION_FILES = (
     "paper/main.pdf",
@@ -500,6 +501,22 @@ def _program_payload(root: Path) -> dict[str, Any]:
         "matrix": _read_json(root / MATRIX_REL),
         "e3_recurrence": _recurrence(_read_json(root / E3_REL)["arms"]),
         "other_sources_recurrence": _recurrence(_read_json(root / OTHER_SOURCES_REL)["arms"]),
+        "batch_pilot": _batch_pilot(_read_json(root / BATCH_PILOT_REL)),
+    }
+
+
+def _batch_pilot(estimation: dict[str, Any]) -> dict[str, Any]:
+    primary = estimation["primary"]
+    return {
+        "clusters": primary["sources"],
+        "mean": primary["bootstrap"]["mean"],
+        "sigma": primary["sigma_hat"],
+        "sigma_interval": primary["sigma_interval"],
+        "required_at_estimate": primary["required_sources_at_sigma_hat"],
+        "required_at_upper": primary["required_sources_at_sigma_upper"],
+        "clusters_left": estimation["clusters_left_for_confirmation"],
+        "confirmatory_supported": estimation["decision"]["confirmatory_supported"],
+        "false_alert_rate": estimation["achieved_false_alert_rate"],
     }
 
 

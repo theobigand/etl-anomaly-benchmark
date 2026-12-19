@@ -7,20 +7,20 @@
   "platform": "macOS arm64 (case-sensitive volume)",
   "python": "3.11.17 (uv .venv)"
  },
- "kind": "local focused re-measurement of research/site_export.py against its current source after the payload for the newly acquired tables was added; supersedes nothing in the earlier records, which stay bound to their older source hashes; not the controller campaign, not attested",
+ "kind": "local focused re-measurement of research/site_export.py against its current source after the payloads for the newly acquired tables and the batch-level variance pilot were added; supersedes nothing in the earlier records, which stay bound to their older source hashes; not the controller campaign, not attested",
  "modules": {
   "research/site_export.py": {
-   "eligible": 587,
-   "killed": 556,
+   "eligible": 635,
+   "killed": 604,
    "level": "L2",
-   "raw_score": 94.72,
-   "source_sha256": "bd36ee16af4742e1b0a0b652f6aa18fa88ed027760291e9682bee15ad313fb98",
+   "raw_score": 95.12,
+   "source_sha256": "8cc5696bb72d7e7a4921f7240303acd46a107d11ab0196f3862e3f3e5fffdff6",
    "status": "PASS_RAW",
    "survived": 31,
    "threshold": 90
   }
  },
- "note": "No survivor was marked equivalent and none was owner-reviewed. 587 eligible mutants, 556 killed, 31 survived, 0 timeouts, 0 without tests. No test beyond the new recurrence assertions was added: the measurement passes the L2 threshold.",
+ "note": "No survivor was marked equivalent and none was owner-reviewed. 635 eligible mutants, 604 killed, 31 survived, 0 timeouts, 0 without tests. No test beyond the new payload assertions was added: the measurement passes the L2 threshold.",
  "survivors": {
   "research/site_export.py": [
    "    x__copy_glob__mutmut_2",

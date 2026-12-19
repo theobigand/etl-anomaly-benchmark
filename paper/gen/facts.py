@@ -367,6 +367,17 @@ assert _e4r["attempts"]["attempted"] == sum(_e4n.values())
 put("eFourClusters", _e4r["clusters_with_a_completed_run"]); put("eFourSelected", 92)
 put("eFourSignSame", sum(v["same_sign"] for v in _e4r["sign_agreement_with_e1_e3"].values()))
 put("eFourSignTotal", len(_e4r["sign_agreement_with_e1_e3"]))
+# ---- Batch-level variance pilot (exploratory pilot, 2026-12-19): every figure comes from the committed estimation
+_bp = j(ROOT / "verification/evidence/batch_pilot_2026-12-19/estimation.json")
+_bpp = _bp["primary"]
+put("bPilotClusters", _bpp["sources"]); put("bPilotMean", _bpp["bootstrap"]["mean"], ".2f")
+put("bPilotSigma", _bpp["sigma_hat"], ".2f"); put("bPilotSigmaLo", _bpp["sigma_interval"][0], ".2f")
+put("bPilotSigmaHi", _bpp["sigma_interval"][1], ".2f")
+put("bPilotNeedPoint", _bpp["required_sources_at_sigma_hat"]); put("bPilotNeedUpper", _bpp["required_sources_at_sigma_upper"])
+put("bPilotLeft", _bp["clusters_left_for_confirmation"])
+put("bPilotFarRules", _bp["achieved_false_alert_rate"]["constraint_rules"], ".2f")
+put("bPilotFarForest", _bp["achieved_false_alert_rate"]["isolation_forest"], ".2f")
+assert _bp["decision"]["confirmatory_supported"] is False
 # ---- E5 (newly acquired non-UCI tables, exploratory, 2026-12-19): every figure comes from the committed evidence
 _e5 = ROOT / "verification/evidence/exploratory-e5-non-uci-2026-12-19"
 _e5x, _e5c = j(_e5 / "analysis/extension_report_best_case.json"), j(_e5 / "analysis/campaign_report_best_case.json")
