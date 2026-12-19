@@ -24,6 +24,13 @@ confirmatory run and uses no outcome of any confirmatory unit (none exists).
 With 90 clusters (best case) at design effect 1.3 the effective number is 69, so the smallest detectable difference is about 0.109 (0.130 for the cautious 64 clusters, effective number 49). With the 56 earlier clusters alone it is 0.139. Under the registered selection rule (section 3 of the protocol draft) the answer today is
 therefore: **no confirmatory claim is supported at 0.05, and none at 0.10 either, even in the best case (90 clusters against 107 for 0.10).**
 
+## 2b. After the second acquisition (same day)
+
+The Zenodo acquisition (`docs/roadmap/ACQUISITION_ZENODO_2026-12-19.md`) added 70 floor-meeting tables whose independence is read from stated authors. Availability becomes 56 + 8 +
+70 = 134 on the cautious reading and 56 + 34 + 70 = 160 on the best case, against 107 required at an effect of 0.10 (design effect 1.3) and 416 at 0.05. At 134 clusters the effective
+number is 103 and the smallest detectable difference is about 0.09. The target of section 3, item 3 (130 clusters) is reached on both readings, subject to the origin
+reading of the new tables, which is not done.
+
 ## 3. Approved decisions
 
 1. The registered smallest effect of interest stays 0.05. It is not relaxed by this note.
