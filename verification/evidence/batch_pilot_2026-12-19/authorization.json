@@ -1,0 +1,19 @@
+{
+ "approved": "2026-12-19",
+ "decision_record": "verification/pipeline_batch_pilot_addendum_2026-12-19.md",
+ "groups": [
+  "airquality_italy",
+  "candanedo_umons",
+  "cubico_kelmarsh",
+  "fta_national_transit_database",
+  "naoj_norp_solar_bursts",
+  "nhif_hospital_cases",
+  "rki_surveillance",
+  "seoul_bike",
+  "steel_korea",
+  "tetouan_power",
+  "uci:864",
+  "uk_charity_commission"
+ ],
+ "step": "T424-pilot"
+}
