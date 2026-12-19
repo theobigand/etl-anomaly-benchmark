@@ -38,7 +38,24 @@ The two arms with large multiplicative faults are practically different, not equ
 exclude a difference larger than five recall points; the intervals are too wide for the margin. The tests on clusters and on curator means agree with
 the Bayesian decisions (no equivalence anywhere). Equivalence cannot be claimed for any arm.
 
+## Sensitivity to the margin (post hoc, added after the main result)
+
+The same differences, one curator per table, with two other margins. The margin changes the conclusion, which is why it must be registered before a
+confirmatory use; these rows describe sensitivity only and are not an alternative registration.
+
+| Arm | Margin 0.02 | Margin 0.05 (main) | Margin 0.10 |
+|---|---|---|---|
+| registered, pooled | different | different | different |
+| scale x3 | undecided | undecided | equivalent (mass 0.99) |
+| scale x30 | different | different | different |
+| shift 2 SD | different | undecided | equivalent (mass 1.00) |
+| shift 8 SD | undecided | undecided | equivalent (mass 0.99) |
+
+At 0.10 recall (ten points) the three small-fault arms are equivalent under all three readings (tests on clusters, on curator means, and the
+hierarchical model); at 0.02 none is. Whether ten recall points is a practically negligible difference between detector families is a domain judgement
+that this note does not make.
+
 ## Not done
 
-Sensitivity to other margins and to the prior scale, the structural protocols, the confirmatory contrast (no confirmatory data exists), and the update of
+Sensitivity to the prior scale, the structural protocols, the confirmatory contrast (no confirmatory data exists), and the update of
 the paper, slides and Explorer with this analysis (the manuscript currently makes no equivalence claim, so it does not change).
