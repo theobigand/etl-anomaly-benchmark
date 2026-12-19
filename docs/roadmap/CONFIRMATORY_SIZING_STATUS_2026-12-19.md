@@ -40,6 +40,27 @@ not read.
 Availability becomes 22 + 8 + 64 + 52 = 146 (cautious) and 22 + 34 + 66 + 55 = 177 (best case). The effective numbers are 112 and 136 and the smallest detectable differences about 0.085 and
 0.077. Both readings now pass the 107 clusters needed at an effect of 0.10 and the target of 130, and both are far from the 416 needed at 0.05.
 
+## 2d. The candidate list (not frozen)
+
+`tools/confirmatory_candidates.py` composes the list from the existing evidence (`verification/evidence/confirmatory_candidates_2026-12-19/candidate_list.json`), with the view digest of each table and a
+cluster under both readings. It uses the strict rule for the earlier reserve: 21 groups are strictly eligible and unexposed (the paper's 22 counts the reserve before the strict rule; one cluster fails it).
+The list has 177 records: 21 earlier, 35 from OpenML and 121 from Zenodo, in 176 clusters on the best reading and 145 on the cautious one. These replace the 177 and 146 of section 2c by one cluster.
+It is not frozen.
+
+## 2e. The family of three at an effect of 0.10
+
+The selection rule of the protocol draft carries the family of three contrasts when its required clusters fit. With the same planning sigma (0.318), one-sided Holm over three comparisons and an effect of 0.10,
+the registered rule needs 109, 142 and 175 clusters at design effects 1.0, 1.3 and 1.6. The candidate list has 145 clusters on the cautious reading and 176 on the best reading, so the family fits at the
+registered design effect 1.3 on both readings (by 3 clusters on the cautious one) and at 1.6 only on the best reading. The margin on the cautious reading is thin: a design effect above about 1.33 breaks it.
+
+## 2f. Status of the amendment conditions
+
+| Condition (`verification/confirmatory_effect_amendment_2026-12-19.md`, section 3) | Status on 2026-12-19 |
+|---|---|
+| 1. Dated freeze record with view digests, at least 107 clusters after the origin reading, all unopened | counts hold on both readings; the list exists unfrozen with digests; the freeze record is not written |
+| 2. Time order and upstream licence terms read, or their absence recorded per cluster | time order is not used by the tabular unit (rows are split by a hash of the row index), and is recorded in the protocol; upstream terms are read for none of the new tables (the record or catalogue statement only) |
+| 3. Freeze lifted and an authorization record binding study, groups, detectors and configuration | not done; the confirmatory run is not authorized |
+
 ## 3. Approved decisions
 
 1. The registered smallest effect of interest stays 0.05. It is not relaxed by this note.
