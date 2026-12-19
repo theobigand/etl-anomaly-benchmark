@@ -856,6 +856,17 @@ def meets_floor(protocol: str, total_units: int, profile: str = "registered") ->
     return test >= rule.min_test_units and us.alert_count(test, rule.budget) >= rule.min_alerts
 
 
+def _detector_audit(detector: Any, scores: pd.Series) -> dict[str, Any]:
+    """Settings (with the convergence flag, when there is one) and the count of non-finite scores.
+
+    A non-finite score is reported, never dropped."""
+    settings = detector.settings() if hasattr(detector, "settings") else None
+    return {
+        "non_finite_scores": int((~np.isfinite(scores.to_numpy(dtype=float))).sum()),
+        "settings": None if settings is None else json.loads(json.dumps(settings, default=str)),
+    }
+
+
 def evaluate_data(
     protocol: str,
     raw: Any,
@@ -880,6 +891,7 @@ def evaluate_data(
     parts, summary = partition_units(protocol, raw, get_profile(profile).fractions)
     if faults == 0:
         faults = registered_positives(summary.test_units, budget, profile)
+    audit: dict[str, Any] = {}
     train_before = copy.deepcopy(parts["train"])
     test_before = copy.deepcopy(parts["test"])
     injected, truth = _inject_test(protocol, parts["test"], faults, seed, path, operator, severity)
@@ -913,6 +925,7 @@ def evaluate_data(
         )
         detector = make_detector().fit(train_x)
         scores = detector.score(test_x)
+        audit = _detector_audit(detector, scores)
     if protocol == "P-NEST":
         target_ids = [str((i, path)) for i in range(len(injected))]
         scores = scores.loc[target_ids]
@@ -932,6 +945,7 @@ def evaluate_data(
         failed = [name for name, ok in checks.items() if not ok]
         raise of.ProcessingFailure(f"{protocol} evaluation failed: {', '.join(failed)}")
     return {
+        **({"detector_audit": audit} if audit else {}),
         "protocol": protocol,
         "unit": PROTOCOL_UNITS[protocol],
         "partitions": asdict(summary),
