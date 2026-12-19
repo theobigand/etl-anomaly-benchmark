@@ -472,6 +472,7 @@ def test_tabular_constraints_lower_bound_missing_columns_and_evaluate_failure_pa
         "recall_at_k",
         "max_recall",
         "checks",
+        "detector_audit",
     }
     assert res["protocol"] == "P-TAB" and res["unit"] == "row" and res["variant"] == "default"
     assert res["recall_at_k"] == 0.5 and res["positives"] == 2
