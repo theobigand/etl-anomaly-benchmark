@@ -442,7 +442,7 @@ Two things are supported and two are not.
 
 [step 2] RQ2. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.
 
-[step 3] RQ3. The operating point alone moves precision and recall by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot.
+[step 3] RQ3. The operating point alone moves precision and recall by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
 
 [step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 

@@ -279,6 +279,18 @@ export interface RecurrenceArm {
   same_sign: boolean;
 }
 
+export interface BatchPilot {
+  clusters: number;
+  mean: number;
+  sigma: number;
+  sigma_interval: [number, number];
+  required_at_estimate: number;
+  required_at_upper: number;
+  clusters_left: number;
+  confirmatory_supported: boolean;
+  false_alert_rate: Record<string, number>;
+}
+
 export interface ExploratoryProgramPayload {
   matrix: {
     groups: number;
@@ -289,6 +301,7 @@ export interface ExploratoryProgramPayload {
   };
   e3_recurrence: RecurrenceArm[];
   other_sources_recurrence: RecurrenceArm[];
+  batch_pilot: BatchPilot;
 }
 
 export interface SiteBundle {
