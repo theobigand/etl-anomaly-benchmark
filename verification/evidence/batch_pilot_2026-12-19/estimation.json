@@ -109,6 +109,42 @@
   "uci:864",
   "uk_charity_commission"
  ],
+ "threshold_free_post_hoc": {
+  "ap": {
+   "bootstrap": {
+    "clusters": 12,
+    "high": 0.43907459506069063,
+    "low": 0.3893356151937792,
+    "mean": 0.4160909341239394
+   },
+   "p_t": 4.925028148643354e-12,
+   "required_sources_at_sigma_hat": 9,
+   "required_sources_at_sigma_upper": 22,
+   "sigma_hat": 0.046727269898722425,
+   "sigma_interval": [
+    0.03310137140928729,
+    0.07933720438929745
+   ],
+   "sources": 12
+  },
+  "roc_auc": {
+   "bootstrap": {
+    "clusters": 12,
+    "high": 0.348355612891409,
+    "low": 0.30423010314039406,
+    "mean": 0.3274495130906769
+   },
+   "p_t": 1.524802231123277e-11,
+   "required_sources_at_sigma_hat": 8,
+   "required_sources_at_sigma_upper": 18,
+   "sigma_hat": 0.04080128988905234,
+   "sigma_interval": [
+    0.02890343590633028,
+    0.06927561319740673
+   ],
+   "sources": 12
+  }
+ },
  "variance_components": {
   "detector": 0.08126855639243515,
   "residual": 0.06253858024691357,
