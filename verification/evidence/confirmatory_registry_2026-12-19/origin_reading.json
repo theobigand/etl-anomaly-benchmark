@@ -1,0 +1,330 @@
+{
+ "reader": "model-assisted reading of the catalogue descriptions in the local metadata cache; no data row, label or score was read",
+ "rows": [
+  {
+   "basis": "description cites the Torgo collection of regression datasets",
+   "did": "201",
+   "leaves_reserve": true,
+   "name": "pol",
+   "origin_class": "known_benchmark_collection"
+  },
+  {
+   "basis": "description links a Kaggle competition",
+   "did": "4135",
+   "leaves_reserve": false,
+   "name": "Amazon_employee_access",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "original data url is a Kaggle dataset",
+   "did": "41162",
+   "leaves_reserve": false,
+   "name": "kick",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "one-line description, no origin",
+   "did": "41542",
+   "leaves_reserve": false,
+   "name": "CD4",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "one-line description, no origin",
+   "did": "42800",
+   "leaves_reserve": false,
+   "name": "pm25dataset",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "creators are the authors of a benchmark of dirty tables; underlying source is a public agency (data.gov.uk)",
+   "did": "42803",
+   "leaves_reserve": true,
+   "name": "road-safety",
+   "origin_class": "known_benchmark_collection"
+  },
+  {
+   "basis": "name matches a registered UCI table of Polish company bankruptcy; description is only 'test'",
+   "did": "42984",
+   "leaves_reserve": true,
+   "name": "polish-bankruptcy-2year",
+   "origin_class": "probable_duplicate_of_registered_table"
+  },
+  {
+   "basis": "describes the ALARM Bayesian network; rows are sampled, not observed",
+   "did": "43150",
+   "leaves_reserve": true,
+   "name": "ALARM_dataset",
+   "origin_class": "generated_from_network"
+  },
+  {
+   "basis": "describes the insurance Bayesian network; rows are sampled, not observed",
+   "did": "43157",
+   "leaves_reserve": true,
+   "name": "insurance_dataset",
+   "origin_class": "generated_from_network"
+  },
+  {
+   "basis": "Kaggle-style Context/Content/Acknowledgements text, data from a public agency",
+   "did": "43358",
+   "leaves_reserve": false,
+   "name": "Earthquakes-Data-NZ",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text",
+   "did": "43369",
+   "leaves_reserve": false,
+   "name": "U.S.-Airbnb-Open-Data",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text, scraped listings",
+   "did": "43393",
+   "leaves_reserve": false,
+   "name": "USA-Housing-Listings",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text",
+   "did": "43430",
+   "leaves_reserve": false,
+   "name": "CSGO-Round-Winner-Classification",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "asks readers to upvote, a Kaggle convention",
+   "did": "43460",
+   "leaves_reserve": false,
+   "name": "Apple-Historical-Dataset",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text",
+   "did": "43491",
+   "leaves_reserve": false,
+   "name": "Arcade-Game-Stats",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text",
+   "did": "43509",
+   "leaves_reserve": false,
+   "name": "COVID-19-Rio-de-Janeiro-(City)",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text",
+   "did": "43596",
+   "leaves_reserve": false,
+   "name": "Human-Memory-and-Cognition",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text, burden-of-disease project data",
+   "did": "43598",
+   "leaves_reserve": false,
+   "name": "Global-Cause-of-the-Deaths-other-than-diseases",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "names a scraper site; uploaded in the same batch as the Kaggle mirrors",
+   "did": "43599",
+   "leaves_reserve": false,
+   "name": "AirBNB-analysis-Lisbon",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text, scraper of a magazine site",
+   "did": "43600",
+   "leaves_reserve": false,
+   "name": "Updated-Wine-Enthusiast-Reviews",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "cleaned copy of a dataset from a paper; Kaggle-style text",
+   "did": "43610",
+   "leaves_reserve": false,
+   "name": "Risk-of-being-drawn-into-online-sex-work-(cleaned)",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text",
+   "did": "43651",
+   "leaves_reserve": false,
+   "name": "Winedata",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text, tweets",
+   "did": "43670",
+   "leaves_reserve": false,
+   "name": "Texas-Winter-Storm-2021-Tweets",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text",
+   "did": "43689",
+   "leaves_reserve": false,
+   "name": "PC-Games-2020",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text, project data",
+   "did": "43703",
+   "leaves_reserve": false,
+   "name": "Pantheon-Project-Historical-Popularity-Index",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text, weather reports",
+   "did": "43725",
+   "leaves_reserve": false,
+   "name": "KNYC-Metars-2016",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text, scraped site",
+   "did": "43767",
+   "leaves_reserve": false,
+   "name": "Development-Category-(10k-courses)-from-Udemy",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "links a Kaggle competition",
+   "did": "43770",
+   "leaves_reserve": false,
+   "name": "Xeno-Canto-Birds-from-India",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text",
+   "did": "43780",
+   "leaves_reserve": false,
+   "name": "product-relevance",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "Kaggle-style text, scraped site",
+   "did": "43835",
+   "leaves_reserve": false,
+   "name": "Indeed-Software-Engineer-Job-Dataset",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "states it is a dataset of a published tabular benchmark, transformed the same way",
+   "did": "44152",
+   "leaves_reserve": true,
+   "name": "Brazilian_houses_reproduced",
+   "origin_class": "known_benchmark_collection"
+  },
+  {
+   "basis": "course dataset, no origin",
+   "did": "44270",
+   "leaves_reserve": false,
+   "name": "turing_course_binary_data",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "copy of a mini set of the Meta-Album collection",
+   "did": "45049",
+   "leaves_reserve": true,
+   "name": "MD_MIX_Mini_Copy",
+   "origin_class": "known_benchmark_collection"
+  },
+  {
+   "basis": "Home Credit competition data republished by paper authors",
+   "did": "45071",
+   "leaves_reserve": false,
+   "name": "hcdr",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "original data url is a Zenodo record of a published database",
+   "did": "45081",
+   "leaves_reserve": false,
+   "name": "Tallo",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "same authors as another table already used in the exploratory study",
+   "did": "45527",
+   "leaves_reserve": false,
+   "name": "timing-attack-dataset-35-micro-seconds-delay-2022-09-08",
+   "origin_class": "academic_group:drees_funke"
+  },
+  {
+   "basis": "person credit table with a user name only",
+   "did": "45938",
+   "leaves_reserve": false,
+   "name": "credit-score-classification-Hzl",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "a widely used public intrusion-detection benchmark",
+   "did": "46301",
+   "leaves_reserve": true,
+   "name": "UNSW_NB15",
+   "origin_class": "known_benchmark_collection"
+  },
+  {
+   "basis": "one of two tables from the same World Bank loan source and uploader",
+   "did": "46507",
+   "leaves_reserve": false,
+   "name": "Interest_Rate",
+   "origin_class": "world_bank_ibrd"
+  },
+  {
+   "basis": "one of two tables from the same World Bank loan source and uploader",
+   "did": "46511",
+   "leaves_reserve": false,
+   "name": "Loan_Type",
+   "origin_class": "world_bank_ibrd"
+  },
+  {
+   "basis": "states it was uploaded from Kaggle",
+   "did": "46515",
+   "leaves_reserve": false,
+   "name": "Financial-Risk-Assessment-Preprocessed",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "states it was uploaded from Kaggle",
+   "did": "46561",
+   "leaves_reserve": false,
+   "name": "EDA-Home-Mortgage-NY-Sampled-Dataset",
+   "origin_class": "kaggle_mirror"
+  },
+  {
+   "basis": "states it was curated for a published tabular benchmark",
+   "did": "46935",
+   "leaves_reserve": true,
+   "name": "HR_Analytics_Job_Change_of_Data_Scientists",
+   "origin_class": "known_benchmark_collection"
+  },
+  {
+   "basis": "original data url is a Zenodo record; tide-gauge data",
+   "did": "48347",
+   "leaves_reserve": false,
+   "name": "fox-point-barrier-closures",
+   "origin_class": "public_scientific_database"
+  }
+ ],
+ "summary": {
+  "candidates_read": 44,
+  "clusters_best_case": 34,
+  "clusters_worst_case": 8,
+  "counts_by_origin_class": {
+   "academic_group:drees_funke": 1,
+   "generated_from_network": 2,
+   "kaggle_mirror": 27,
+   "known_benchmark_collection": 6,
+   "probable_duplicate_of_registered_table": 1,
+   "public_scientific_database": 2,
+   "unstated": 3,
+   "world_bank_ibrd": 2
+  },
+  "leave_reserve": 9,
+  "remain": 35
+ }
+}
