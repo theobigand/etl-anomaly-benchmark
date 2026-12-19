@@ -1,0 +1,119 @@
+{
+ "achieved_false_alert_rate": {
+  "constraint_rules": 0.22523005610290092,
+  "distribution_distance": 0.2945770046524357,
+  "isolation_forest": 0.13645747810618503,
+  "volume_freshness": 0.06283353858784893
+ },
+ "clusters_left_for_confirmation": 34,
+ "decision": {
+  "confirmatory_supported": false,
+  "required_sources_at_sigma_upper": 152,
+  "rule": "required size at the upper end of the sigma interval <= clusters left"
+ },
+ "icc_within_source_primary_cells": 0.08499646383503603,
+ "primary": {
+  "bootstrap": {
+   "clusters": 12,
+   "high": 0.6810243055555556,
+   "low": 0.5439163773148147,
+   "mean": 0.6124999999999999
+  },
+  "p_t": 4.133533434819411e-09,
+  "required_sources_at_sigma_hat": 54,
+  "required_sources_at_sigma_upper": 152,
+  "sigma_hat": 0.1285065133051264,
+  "sigma_interval": [
+   0.0910333908795688,
+   0.21818838407513164
+  ],
+  "sources": 12
+ },
+ "primary_without_exposed_groups": {
+  "bootstrap": {
+   "clusters": 7,
+   "high": 0.6687500000000001,
+   "low": 0.4758829365079365,
+   "mean": 0.5624007936507937
+  },
+  "p_t": 5.0343168172367276e-05,
+  "required_sources_at_sigma_hat": 69,
+  "required_sources_at_sigma_upper": 323,
+  "sigma_hat": 0.1451878509095519,
+  "sigma_interval": [
+   0.09355809403798329,
+   0.31971324648131283
+  ],
+  "sources": 7
+ },
+ "secondary": {
+  "constraint_rules|distribution_distance": {
+   "bootstrap": {
+    "clusters": 12,
+    "high": 0.4777314814814815,
+    "low": 0.2969314236111111,
+    "mean": 0.3866898148148148
+   },
+   "p_holm": 9.582691e-06,
+   "p_t": 9.582690901983784e-06,
+   "required_sources_at_sigma_hat": 98,
+   "required_sources_at_sigma_upper": 278,
+   "sigma_hat": 0.17436699924455837,
+   "sigma_interval": [
+    0.12352073673524953,
+    0.296053895033834
+   ],
+   "sources": 12
+  },
+  "constraint_rules|volume_freshness": {
+   "bootstrap": {
+    "clusters": 12,
+    "high": 0.7052112268518517,
+    "low": 0.508214699074074,
+    "mean": 0.6100694444444444
+   },
+   "p_holm": 3.7637e-07,
+   "p_t": 1.8818495840364208e-07,
+   "required_sources_at_sigma_hat": 109,
+   "required_sources_at_sigma_upper": 311,
+   "sigma_hat": 0.18457632177667335,
+   "sigma_interval": [
+    0.13075297131058866,
+    0.31338807933696644
+   ],
+   "sources": 12
+  }
+ },
+ "sensitivity": {
+  "category_balanced_mean": 0.5506944444444445,
+  "leave_one_category_out": {
+   "C1": 0.12120443999231058,
+   "C2a": 0.13414316355193678,
+   "C2b": 0.12543303219957214,
+   "C3": 0.09074877137555545,
+   "C4": 0.12962109158991342,
+   "C5": 0.13389978580074716
+  }
+ },
+ "sources": [
+  "airquality_italy",
+  "candanedo_umons",
+  "cubico_kelmarsh",
+  "fta_national_transit_database",
+  "naoj_norp_solar_bursts",
+  "nhif_hospital_cases",
+  "rki_surveillance",
+  "seoul_bike",
+  "steel_korea",
+  "tetouan_power",
+  "uci:864",
+  "uk_charity_commission"
+ ],
+ "variance_components": {
+  "detector": 0.08126855639243515,
+  "residual": 0.06253858024691357,
+  "source": 0.0038569871165357295,
+  "source_by_detector": 0.01993614530723906,
+  "truncated": []
+ }
+}
