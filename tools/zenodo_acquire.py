@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Any
 
 API = "https://zenodo.org/api/records"
-LICENCE_OK = re.compile(r"^(cc0|cc-by|odbl|pddl|odc)", re.I)
+LICENCE_OK = re.compile(r"^(cc0|cc-zero|cc-by|odbl|pddl|odc)", re.I)  # cc-zero is the id of CC0
 TABLE = re.compile(r"\.(csv|csv\.gz|tsv)$", re.I)
 EXCLUDED = re.compile(
     r"synthetic|simulated|artificial|generated|benchmark|openml|\buci\b|kaggle|mirror of|"

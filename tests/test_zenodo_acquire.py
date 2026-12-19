@@ -56,6 +56,10 @@ def test_each_fixed_rule_removes_a_record_with_its_reason(hit, reason):
     assert json.dumps(row)  # the logged row is serialisable
 
 
+def test_the_zero_licence_id_is_open():
+    assert za.admission(_hit(licence="cc-zero"))["decision"] == "candidate"
+
+
 def test_size_window_includes_its_limits():
     low = [{"key": "a.csv", "size": za.SIZE[0]}]
     high = [{"key": "a.csv.gz", "size": za.SIZE[1]}]
