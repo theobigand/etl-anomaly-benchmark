@@ -104,20 +104,25 @@ def check_feed(path: Path) -> dict:
             return out | {"reason": f"missing tables: {', '.join(missing)}"}
         for name, columns in REQUIRED.items():
             with archive.open(members[name]) as raw:
-                header = io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace").readline()
-            absent = [c for c in columns if c not in header.strip().split(",")]
+                text = io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace")
+                header = next(csv.reader(text), [])
+            absent = [c for c in columns if c not in [h.strip() for h in header]]
             if absent:
                 return out | {"reason": f"{name} lacks columns: {', '.join(absent)}"}
         trips = set(_column(archive, members["trips"], "trip_id"))
         routes = set(_column(archive, members["routes"], "route_id"))
-        trip_routes = list(_column(archive, members["trips"], "route_id"))
-        stop_trips = list(_column(archive, members["stop_times"], "trip_id"))
-        n_trips, n_times = len(trip_routes), len(stop_trips)
+        n_trips = n_times = no_route = no_trip = 0
+        for route in _column(archive, members["trips"], "route_id"):
+            n_trips += 1
+            no_route += route not in routes
+        for trip in _column(archive, members["stop_times"], "trip_id"):
+            n_times += 1
+            no_trip += trip not in trips
         out |= {
             "trips": n_trips,
             "stop_times": n_times,
-            "stop_times_without_trip": sum(t not in trips for t in stop_trips) / max(1, n_times),
-            "trips_without_route": sum(r not in routes for r in trip_routes) / max(1, n_trips),
+            "stop_times_without_trip": no_trip / max(1, n_times),
+            "trips_without_route": no_route / max(1, n_trips),
         }
         out["usable"] = out["trips"] >= MIN_TRIPS and out["stop_times"] >= MIN_STOP_TIMES
         if not out["usable"]:

@@ -29,6 +29,13 @@ def test_a_feed_at_the_floor_is_usable_and_orphans_are_measured(tmp_path):
     assert out["stop_times_without_trip"] == 0.01 and out["trips_without_route"] == 0.0
 
 
+def test_a_quoted_header_is_read_as_columns(tmp_path):
+    path = feed(tmp_path / "q.zip", drop="stops.txt")
+    with zipfile.ZipFile(path, "a") as z:
+        z.writestr("gtfs/stops.txt", '"stop_id","stop_name"\ns1,x\n')
+    assert gf.check_feed(path)["usable"] is True
+
+
 def test_each_structural_failure_has_its_reason(tmp_path):
     assert gf.check_feed(feed(tmp_path / "b.zip", trips=999))["reason"].startswith("below")
     assert gf.check_feed(feed(tmp_path / "c.zip", drop="stops.txt"))["reason"] == (
