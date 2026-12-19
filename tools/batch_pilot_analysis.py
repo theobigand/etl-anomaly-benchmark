@@ -83,6 +83,14 @@ def analyse(
     for i, g in enumerate(groups):
         by_category.setdefault(category_of.get(g, "unknown"), []).append(i)
     secondary = {f"{a}|{b}": _contrast(y, clusters, a, b, seed) for a, b in SECONDARY}
+    # post hoc: the same primary contrast on threshold-free scores, so it does not depend on the
+    # alert threshold each detector ends up with
+    threshold_free = {
+        metric: _contrast(
+            np.stack([cells(arm[g], metric) for g in groups]), clusters, *PRIMARY, seed
+        )
+        for metric in ("roc_auc", "ap")
+    }
     adjusted = tf.holm_adjust([v["p_t"] for v in secondary.values()])
     for value, p in zip(secondary.values(), adjusted, strict=True):
         value["p_holm"] = p
@@ -116,6 +124,7 @@ def analyse(
             },
         },
         "sources": groups,
+        "threshold_free_post_hoc": threshold_free,
         "variance_components": bs.variance_components(y),
     }
 

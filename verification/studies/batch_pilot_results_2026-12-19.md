@@ -46,3 +46,20 @@ almost none is between sources.
 
 Paper, slides and Explorer still describe the batch pilot as not run (to be updated from this note); the proposed units for event windows, relational loads and
 document batches; a sensitivity analysis at matched false-alert rate.
+
+## Post hoc: the contrast without an alert threshold (added after the main result)
+
+The registered contrast compares recall at each detector's own alert threshold, and the false-alert rates differ widely (0.225 for the rule, 0.136 for isolation forest),
+so a recall gap could be partly a threshold effect. The stored files hold no per-batch scores, so recall at a matched false-alert rate cannot be recomputed. They do hold two
+threshold-free summaries per cell, which give the same contrast without any threshold (`threshold_free_post_hoc` in `estimation.json`, same sources, same averaging):
+
+| Summary | Rule minus isolation forest | Between-source SD | Sources positive | Clusters required at the upper SD bound (delta 0.05) |
+|---|---:|---:|---:|---:|
+| Area under the ROC curve | 0.327 | 0.041 | 12 of 12 | 18 |
+| Average precision | 0.416 | 0.047 | 12 of 12 | 22 |
+
+The rule ranks injected batches above clean ones better than isolation forest in every source, so the recall gap is not an artefact of the thresholds. The spread across
+sources is also much smaller on these summaries, so a threshold-free contrast would be affordable (18 to 22 clusters against 34 left). That does not change the registered
+decision, which names recall at the budget; using a threshold-free metric for a confirmatory batch contrast would be a new, dated amendment before any reserve cluster is opened, and
+it would answer a different question (ranking quality, not the recall of a deployed rule). The contrast remains a comparison of two particular detectors on injected faults, not a
+ranking of rule-based against machine-learning detection.

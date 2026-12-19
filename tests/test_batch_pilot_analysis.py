@@ -19,7 +19,12 @@ def _arm(rule: float, others: float, noise: np.ndarray) -> dict:
         base = rule if i == 0 else others
         results[detector] = {
             m: {
-                lv: {"recall": float(base + noise[i]), "false_alert_rate": 0.1 * (i + 1)}
+                lv: {
+                    "recall": float(base + noise[i]),
+                    "false_alert_rate": 0.1 * (i + 1),
+                    "roc_auc": float(0.5 + base / 2),
+                    "ap": float(base),
+                }
                 for lv in LEVELS
             }
             for m in MECHANISMS
@@ -50,4 +55,11 @@ def test_the_pilot_is_estimated_per_source_and_decided_by_the_registered_rule(tm
         "constraint_rules|distribution_distance",
     }
     assert all(0 <= v["p_holm"] <= 1 for v in out["secondary"].values())
+    assert set(out["threshold_free_post_hoc"]) == {"roc_auc", "ap"}
+    assert out["threshold_free_post_hoc"]["ap"]["bootstrap"]["mean"] == pytest.approx(
+        out["primary"]["bootstrap"]["mean"], abs=0.02
+    )
+    assert out["threshold_free_post_hoc"]["roc_auc"]["bootstrap"]["mean"] == pytest.approx(
+        out["primary"]["bootstrap"]["mean"] / 2, abs=0.02
+    )
     assert set(out["sensitivity"]["leave_one_category_out"]) == {"A", "B"}
