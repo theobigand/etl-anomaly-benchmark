@@ -22,7 +22,7 @@ function armLabel(arm: string): string {
 }
 
 export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
-  const { matrix, e3_recurrence: arms } = bundle.program;
+  const { matrix, e3_recurrence: arms, other_sources_recurrence: otherArms } = bundle.program;
   const [filter, setFilter] = useState("ALL");
   const rows = useMemo(
     () => matrix.rows.filter((r) => filter === "ALL" || r.disposition === filter),
@@ -92,6 +92,41 @@ export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
         <p className="muted">
           Unadjusted bootstrap intervals; E3 comes from one curator. After Holm correction over the
           five arms only the registered fault and scale x30 are distinguishable from zero.
+        </p>
+      </section>
+
+      <section aria-labelledby="program-other-sources">
+        <h2 id="program-other-sources">Rule minus ML recall on newly acquired tables from other sources, E1 against the new tables (1% budget)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Arm</th>
+              <th>E1 mean [95% interval]</th>
+              <th>New tables mean [95% interval]</th>
+              <th>Same sign</th>
+            </tr>
+          </thead>
+          <tbody>
+            {otherArms.map((a) => (
+              <tr key={a.arm}>
+                <td>{armLabel(a.arm)}</td>
+                <td>
+                  {a.mean_old.toFixed(3)} [{a.ci_old[0].toFixed(3)}, {a.ci_old[1].toFixed(3)}] (n=
+                  {a.n_old})
+                </td>
+                <td>
+                  {a.mean_new.toFixed(3)} [{a.ci_new[0].toFixed(3)}, {a.ci_new[1].toFixed(3)}] (n=
+                  {a.n_new})
+                </td>
+                <td>{a.same_sign ? "yes" : "no"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="muted">
+          Unadjusted bootstrap intervals; most new tables have no stated origin, so clusters are
+          distinct tables, not shown to be independent curation processes. Every difference from the
+          first panel has an interval that includes zero: no replication is claimed.
         </p>
       </section>
 

@@ -367,6 +367,13 @@ assert _e4r["attempts"]["attempted"] == sum(_e4n.values())
 put("eFourClusters", _e4r["clusters_with_a_completed_run"]); put("eFourSelected", 92)
 put("eFourSignSame", sum(v["same_sign"] for v in _e4r["sign_agreement_with_e1_e3"].values()))
 put("eFourSignTotal", len(_e4r["sign_agreement_with_e1_e3"]))
+# ---- E5 (newly acquired non-UCI tables, exploratory, 2026-12-19): every figure comes from the committed evidence
+_e5 = ROOT / "verification/evidence/exploratory-e5-non-uci-2026-12-19"
+_e5x, _e5c = j(_e5 / "analysis/extension_report_best_case.json"), j(_e5 / "analysis/campaign_report_best_case.json")
+put("eFiveRuns", _e5c["completed_runs"]); put("eFivePanel", len(j(_e5 / "panel.json")["groups"]))
+assert _e5c["completed_runs"] == len(j(_e5 / "panel.json")["groups"]) * len(j(_e5 / "study_spec.json")["arms"]) * 9
+put("eFiveReserved", len(j(_e5 / "reserved_holdout.json")["clusters"]))
+put("eFiveSignSame", sum(a["recurrence"]["same_sign"] for a in _e5x["arms"].values())); put("eFiveSignTotal", len(_e5x["arms"]))
 # ---- X1 (descriptor, diversity and influence analysis, post hoc and exploratory, 2026-12-11)
 _x1 = j(ROOT / "verification/studies/exploratory_x1_report_a1_2026-12-11.json")["arms"]
 for _key, _nm in (("E1+E3|P-TAB|registered|0.0|pooled", "xOneA"), ("E4|P-TAB|registered|0.0|pooled", "xOneB")):

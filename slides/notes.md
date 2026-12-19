@@ -402,6 +402,8 @@ This is the one figure I would keep from the exploratory program. Each row is a 
 
 [step 3] The sign matches in 4 of 5 arms. After Holm correction over the five arms only the registered fault and scale times thirty are distinguishable from zero. Exploratory; an interval that contains zero is not equivalence.
 
+Later check on other sources (exploratory): the same arms and detectors, unchanged, on 25 newly acquired tables from other catalogues give the same sign in 4 of 5 arms; every difference from the first panel has an interval that includes zero, so no replication is claimed. The 81 protected-reserve tables were not opened.
+
 Post hoc robustness note (X1, exploratory): for the registered arm the mean contrast is 0.179 over 35 clusters in E1 and E3 and 0.231 over 45 in E4, and the sign survives removing any cluster, curator or domain. No label-free descriptor survives Holm correction, so no moderator is claimed. Curators are concentrated: 3.7 effective curators in E1 and E3 and 1.6 in E4, so the intervals understate uncertainty about new sources.
 
 ## 36  Rule and ML detectors miss different units, and plain rank fusion does not recover the difference  (numerals, blue, 4 steps)
