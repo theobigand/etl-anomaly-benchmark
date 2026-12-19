@@ -1,0 +1,27 @@
+{
+ "base_head": "f5898c2f39dcb656e0d2ef69d9fc5ad34722e118",
+ "command": "python -m mutmut run \"research.equivalence_comparison.*\", in a scratch copy on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the module, test selection = research/tests/test_equivalence_comparison.py), at most four children, single-threaded numerical libraries, mutants rebuilt from scratch",
+ "date": "2026-12-19",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.11.17 (uv .venv)"
+ },
+ "kind": "local focused development measurement of the new equivalence comparison module (issue 347); not the controller campaign, not attested",
+ "modules": {
+  "research/equivalence_comparison.py": {
+   "eligible": 276,
+   "killed": 276,
+   "level": "L4",
+   "raw_score": 100.0,
+   "source_sha256": "a11778aa3fec913b4f4c2591f15368c3bc04ffc1a8fdf3a6d7286f3af09a61ff",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 98
+  }
+ },
+ "note": "An earlier version of the module scored 254 of 278 (91.4 percent); the survivors were error-message wording, unused dtype arguments, a dead initial value, strict zip and exact-boundary comparisons. The dead and redundant code was removed, the boundary logic moved into two small pure helpers, and tests were added; nothing was marked equivalent and nothing was owner-reviewed.",
+ "survivors": {
+  "research/equivalence_comparison.py": []
+ }
+}
