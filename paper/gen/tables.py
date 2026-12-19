@@ -193,6 +193,17 @@ for proto, body in e4["by_protocol"].items():
         L.append(f"{esc(label)} & {x['n_clusters']} & {_signed(an['mean'])} & [{_s2(ci[0])}, {_s2(ci[1])}] & "
                  f"{_pv(body['holm']['arms'][arm]['adjusted_p'])} & {mark} \\\\")
 (BUILD / "tab_efour.tex").write_text("\n".join(L) + "\n")
+# ---- E5: rule minus ML per arm on newly acquired non-UCI tables (exploratory; sign compared with E1 only)
+e5 = json.loads((V2.parent / "exploratory-e5-non-uci-2026-12-19" / "analysis" / "extension_report_best_case.json").read_text())
+L = []
+for arm, x in e5["arms"].items():
+    an, rec = x["new"]["analysis"], x["recurrence"]
+    p = arm.split("|")
+    label = f"P-TAB {p[1].replace('_', ' ')}" + ("" if p[2] == "0.0" else f" {float(p[2]):g}")
+    ci = an["bootstrap_ci95"]
+    L.append(f"{esc(label)} & {an['n']} & {_signed(an['mean'])} & [{_s2(ci[0])}, {_s2(ci[1])}] & "
+             f"{_pv(e5['holm']['new_study']['arms'][arm]['adjusted_p'])} & {'same' if rec['same_sign'] else 'opposite'} \\\\")
+(BUILD / "tab_efive.tex").write_text("\n".join(L) + "\n")
 # ---- F1: fusion minus the rule member, the ML member and the member chosen without the cluster's labels
 f1 = json.loads((V2.parent / "exploratory-fusion-f1-2026-12-05" / "fusion_report.json").read_text())
 

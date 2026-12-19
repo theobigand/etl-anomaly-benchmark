@@ -288,6 +288,7 @@ export interface ExploratoryProgramPayload {
     rows: ProgramRow[];
   };
   e3_recurrence: RecurrenceArm[];
+  other_sources_recurrence: RecurrenceArm[];
 }
 
 export interface SiteBundle {

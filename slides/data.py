@@ -96,6 +96,11 @@ snapshot.write_text(json.dumps(F, indent=2, sort_keys=True) + "\n")
 # Exploratory program (pilot, E1, E3, F1): group matrix and E1 against E3 recurrence, from committed evidence
 X1 = json.loads((ROOT / "verification/studies/exploratory_x1_report_a1_2026-12-11.json").read_text())["arms"]
 X1_E13, X1_E4 = (X1[k] for k in ("E1+E3|P-TAB|registered|0.0|pooled", "E4|P-TAB|registered|0.0|pooled"))
+_E5 = ROOT / "verification/evidence/exploratory-e5-non-uci-2026-12-19"
+_E5X = json.loads((_E5 / "analysis/extension_report_best_case.json").read_text())["arms"]
+E5_PANEL = len(json.loads((_E5 / "panel.json").read_text())["groups"])
+E5_RESERVED = len(json.loads((_E5 / "reserved_holdout.json").read_text())["clusters"])
+E5_SAME, E5_ARMS = sum(a["recurrence"]["same_sign"] for a in _E5X.values()), len(_E5X)
 MATRIX = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json").read_text())
 E3_REPORT = json.loads((ROOT / "verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/"
                         "extension_report_e3_2026-12-05.json").read_text())

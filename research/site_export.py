@@ -344,6 +344,10 @@ E3_REL = (
     "verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/"
     "extension_report_e3_2026-12-05.json"
 )
+OTHER_SOURCES_REL = (
+    "verification/evidence/exploratory-e5-non-uci-2026-12-19/analysis/"
+    "extension_report_best_case.json"
+)
 SCREENSHOTS_REL = "docs/thesis-remediation/evidence/observability-e2e-2026-11-29/screenshots"
 PUBLICATION_FILES = (
     "paper/main.pdf",
@@ -492,24 +496,28 @@ def _benchmark_payload(root: Path) -> dict[str, Any]:
 
 def _program_payload(root: Path) -> dict[str, Any]:
     """Group-level coverage matrix and the E1 against E3 recurrence of the tabular arms."""
-    arms = _read_json(root / E3_REL)["arms"]
     return {
         "matrix": _read_json(root / MATRIX_REL),
-        "e3_recurrence": [
-            {
-                "arm": arm,
-                "mean_old": body["old"]["analysis"]["mean"],
-                "mean_new": body["new"]["analysis"]["mean"],
-                "ci_old": body["old"]["analysis"]["bootstrap_ci95"],
-                "ci_new": body["new"]["analysis"]["bootstrap_ci95"],
-                "n_old": body["old"]["analysis"]["n"],
-                "n_new": body["new"]["analysis"]["n"],
-                "same_sign": body["recurrence"]["same_sign"],
-            }
-            for arm, body in arms.items()
-            if arm.startswith("P-TAB|")
-        ],
+        "e3_recurrence": _recurrence(_read_json(root / E3_REL)["arms"]),
+        "other_sources_recurrence": _recurrence(_read_json(root / OTHER_SOURCES_REL)["arms"]),
     }
+
+
+def _recurrence(arms: dict[str, Any]) -> list[dict[str, Any]]:
+    return [
+        {
+            "arm": arm,
+            "mean_old": body["old"]["analysis"]["mean"],
+            "mean_new": body["new"]["analysis"]["mean"],
+            "ci_old": body["old"]["analysis"]["bootstrap_ci95"],
+            "ci_new": body["new"]["analysis"]["bootstrap_ci95"],
+            "n_old": body["old"]["analysis"]["n"],
+            "n_new": body["new"]["analysis"]["n"],
+            "same_sign": body["recurrence"]["same_sign"],
+        }
+        for arm, body in arms.items()
+        if arm.startswith("P-TAB|")
+    ]
 
 
 def _copy_glob(src_dir: Path, dst_dir: Path, pattern: str) -> None:

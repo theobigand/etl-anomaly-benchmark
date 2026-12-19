@@ -210,6 +210,10 @@ def test_export_all_on_committed_evidence_is_public_safe_and_complete(tmp_path, 
         "P-TAB|shift|8.0|pooled",
     ]
     assert sum(a["same_sign"] for a in arms) == 4
+    other = program["other_sources_recurrence"]
+    assert [a["arm"] for a in other] == [a["arm"] for a in arms]
+    assert {a["n_new"] for a in other} == {25}
+    assert sum(a["same_sign"] for a in other) == 4
     assert arms[0]["n_new"] == 14 and arms[0]["n_old"] == 21
     assert set(arms[0]) == {
         "arm",

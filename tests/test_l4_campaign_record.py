@@ -37,6 +37,7 @@ SUPPLEMENTS = (
     / "measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-elt-duckdb-2026-11-27" / "measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-detector-registry-2026-12-18/measurement.json",
+    ROOT / "docs/thesis-remediation/evidence/focused-site-export-2026-12-19/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-scientific-execution-2026-12-04"
     / "measurement.json",
@@ -93,7 +94,6 @@ SUPPLEMENTS = (
     ROOT / "docs/thesis-remediation/evidence/focused-publication-facts-2026-11-29/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-corpus-utilization-2026-11-30/measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-site-export-2026-12-05/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-openalex-nested-2026-12-02/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-operational-performance-2026-12-05"
