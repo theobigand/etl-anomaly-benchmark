@@ -40,6 +40,13 @@ not read.
 Availability becomes 22 + 8 + 64 + 52 = 146 (cautious) and 22 + 34 + 66 + 55 = 177 (best case). The effective numbers are 112 and 136 and the smallest detectable differences about 0.085 and
 0.077. Both readings now pass the 107 clusters needed at an effect of 0.10 and the target of 130, and both are far from the 416 needed at 0.05.
 
+## 2d. The candidate list (not frozen)
+
+`tools/confirmatory_candidates.py` composes the list from the existing evidence (`verification/evidence/confirmatory_candidates_2026-12-19/candidate_list.json`), with the view digest of each table and a
+cluster under both readings. It uses the strict rule for the earlier reserve: 21 groups are strictly eligible and unexposed (the paper's 22 counts the reserve before the strict rule; one cluster fails it).
+The list has 177 records: 21 earlier, 35 from OpenML and 121 from Zenodo, in 176 clusters on the best reading and 145 on the cautious one. These replace the 177 and 146 of section 2c by one cluster.
+It is not frozen.
+
 ## 3. Approved decisions
 
 1. The registered smallest effect of interest stays 0.05. It is not relaxed by this note.
