@@ -27,7 +27,7 @@ copy that was checked.
 - Of the 50: 29 structurally usable (all five tables, key columns, at least 1,000 trips and 10,000 stop times); 20 below the
   floor; 1 not a zip archive. Median usable feed: 8,300 trips and 160,611 stop times. No usable feed has more than 1 percent
   of stop times without a trip or of trips without a route.
-- The 29 usable feeds come from 29 providers in 16 countries and from 17 download hosts. The provider count is the best
+- The 29 usable feeds come from 29 providers in 16 countries and from 16 download hosts. The provider count is the best
   reading of independence, the host count a cautious one (feeds on one portal may share a curator); neither is settled
   by this step.
 
