@@ -1,0 +1,33 @@
+{
+ "exposed_groups": [
+  "openml_197",
+  "openml_198",
+  "openml_279",
+  "openml_40536",
+  "openml_41486",
+  "openml_41506",
+  "openml_42183",
+  "openml_43066",
+  "openml_43642",
+  "openml_43873",
+  "openml_43963",
+  "openml_44311",
+  "openml_45580",
+  "openml_45918",
+  "openml_46147",
+  "openml_46164",
+  "openml_46340",
+  "openml_46355",
+  "openml_46430",
+  "openml_46467",
+  "openml_46920",
+  "openml_46939",
+  "openml_47059",
+  "openml_574",
+  "openml_981"
+ ],
+ "panel_sha256": "89ece4dc49b62612c58cd5a8e7b9a8f3b60087be11a9a3fc547626d9ad6b9172",
+ "purpose": "exploratory",
+ "rule": "exposed at launch regardless of run outcome",
+ "study": "exploratory-e5-non-uci-2026-12-19"
+}
