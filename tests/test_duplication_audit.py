@@ -31,9 +31,14 @@ def test_low_cardinality_and_label_columns_are_not_sketched():
     assert set(da.table_sketches(f)) == {"x"}
 
 
+def test_a_dense_integer_range_is_an_index_and_is_not_sketched():
+    f = pd.DataFrame({"id": np.arange(500), "wide": np.arange(500) * 7})
+    assert set(da.table_sketches(f)) == {"wide"}
+
+
 def test_jaccard_of_identical_and_disjoint_sketches():
-    s = da.sketch(pd.Series(np.arange(500)))
-    t = da.sketch(pd.Series(np.arange(10_000, 10_500)))
+    s = da.sketch(pd.Series(np.arange(500) * 7))
+    t = da.sketch(pd.Series(np.arange(10_000, 10_500) * 7))
     assert da.jaccard(s, s) == 1.0 and da.jaccard(s, t) == 0.0
 
 

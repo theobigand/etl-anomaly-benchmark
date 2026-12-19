@@ -42,6 +42,10 @@ def sketch(values: pd.Series) -> np.ndarray | None:
     distinct = pd.unique(values.dropna())
     if len(distinct) < MIN_DISTINCT:
         return None
+    if pd.api.types.is_integer_dtype(values) and int(distinct.max()) - int(
+        distinct.min()
+    ) < 2 * len(distinct):
+        return None  # a dense integer range is an index or counter, shared by unrelated tables
     if pd.api.types.is_float_dtype(values):
         distinct = np.round(distinct.astype(float), 6)
     hashed = pd.util.hash_array(np.asarray(distinct).astype(str).astype(object))
@@ -91,12 +95,15 @@ def related(tables: dict[str, dict[str, np.ndarray]]) -> list[dict]:
     out = []
     for (a, b), cols in sorted(pairs.items()):
         smaller = min(len(tables[a]), len(tables[b]))
-        if len(cols) >= MIN_COLUMNS or (smaller >= 2 and len(cols) == smaller):
+        cols = min(
+            len({x for x, _ in cols}), len({y for _, y in cols})
+        )  # distinct columns, one match each
+        if cols >= MIN_COLUMNS or (smaller >= 2 and cols == smaller):
             out.append(
                 {
                     "a": a,
                     "b": b,
-                    "matching_columns": len(cols),
+                    "matching_columns": cols,
                     "sketched_columns": [len(tables[a]), len(tables[b])],
                 }
             )
