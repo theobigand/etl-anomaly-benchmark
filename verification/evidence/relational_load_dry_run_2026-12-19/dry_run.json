@@ -48,5 +48,27 @@
   2,
   3,
   4
- ]
+ ],
+ "validation_sweep_24000_rows_3_percent_natural": {
+  "100": {
+   "false_alert_rate_mean": 0.06428571428571428,
+   "test_loads": 40,
+   "validation_loads": 20
+  },
+  "200": {
+   "false_alert_rate_mean": 0.06785714285714287,
+   "test_loads": 80,
+   "validation_loads": 40
+  },
+  "40": {
+   "false_alert_rate_mean": 0.2545454545454546,
+   "test_loads": 16,
+   "validation_loads": 8
+  },
+  "400": {
+   "false_alert_rate_mean": 0.012499999999999999,
+   "test_loads": 160,
+   "validation_loads": 80
+  }
+ }
 }

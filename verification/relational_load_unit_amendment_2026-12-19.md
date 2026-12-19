@@ -24,7 +24,10 @@ share the mean threshold is 0.044, recall stays 1.0, but the false-alert rate on
 The label-free threshold does not hold the 5 percent budget when natural orphans exist: with loads of a few dozen rows and a handful of validation loads, the
 95th percentile of a noisy share is unstable, so a clean test load exceeds it far more often than 5 percent of the time. Recall values from this unit must
 therefore never be read without the achieved false-alert rate beside them, and no real-source result may be called a detection result at the 5 percent budget.
-Possible repairs (larger loads, more validation loads, a threshold from a binomial model of the natural share) are separate decisions and are not made here.
+A sweep on one 24,000-row table with a 3 percent natural orphan share (same file, `validation_sweep_24000_rows_3_percent_natural`) shows the cause is the
+number of validation loads: with 8 validation loads (40 loads) the clean false-alert rate is 0.25, with 20 it is 0.06, with 40 it is 0.07 and with 80 it is 0.01. The registered
+design for any real-source run therefore needs at least 20 to 40 validation loads (100 to 200 loads of a source, loads of at least 60 rows) and must report the achieved rate; a source too small for that
+stays out of the unit. One table, five fault seeds: this is a pointer to the design requirement, not an estimate of the rate.
 
 ## Authorization
 

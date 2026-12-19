@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
 import relational_faults as rf  # noqa: E402
 import relational_units as ru  # noqa: E402
 
+DEFAULT_LOADS = ru.LOADS
 SEEDS = (42, 1, 2, 3, 4)
 LEVELS = (0, 1, 2)
 FK = rf.ForeignKey(child="orders", columns=("cid",), parent="customers", parent_columns=("cid",))
@@ -51,12 +52,29 @@ def scenario(natural: float) -> dict:
     }
 
 
+def validation_sweep() -> dict:
+    """Clean false-alert rate against the number of loads (so of validation loads) on one table."""
+    data = tables(rows=24000, natural=0.03)
+    out = {}
+    for loads in (40, 100, 200, 400):
+        ru.LOADS = loads
+        runs = [ru.relational_cells(data, FK, 0, seed) for seed in SEEDS]
+        out[str(loads)] = {
+            "false_alert_rate_mean": float(np.mean([r["false_alert_rate"] for r in runs])),
+            "test_loads": runs[0]["loads"]["test"],
+            "validation_loads": runs[0]["loads"]["validation"],
+        }
+    ru.LOADS = DEFAULT_LOADS
+    return out
+
+
 def dry_run() -> dict:
     return {
         "scenarios": {
             "no_natural_orphans": scenario(0.0),
             "three_percent_natural_orphans": scenario(0.03),
         },
+        "validation_sweep_24000_rows_3_percent_natural": validation_sweep(),
         "scope": "seeded synthetic tables; no real source, no detector",
         "seeds": list(SEEDS),
     }
