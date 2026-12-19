@@ -26,10 +26,10 @@ therefore: **no confirmatory claim is supported at 0.05, and none at 0.10 either
 
 ## 2b. After the second acquisition (same day)
 
-The Zenodo acquisition (`docs/roadmap/ACQUISITION_ZENODO_2026-12-19.md`) added 70 floor-meeting tables whose independence is read from stated authors. Availability becomes 56 + 8 +
-70 = 134 on the cautious reading and 56 + 34 + 70 = 160 on the best case, against 107 required at an effect of 0.10 (design effect 1.3) and 416 at 0.05. At 134 clusters the effective
-number is 103 and the smallest detectable difference is about 0.09. The target of section 3, item 3 (130 clusters) is reached on both readings, subject to the origin
-reading of the new tables, which is not done.
+The Zenodo acquisition (`docs/roadmap/ACQUISITION_ZENODO_2026-12-19.md`) added 70 floor-meeting tables whose independence is read from stated authors; after their origin reading 66 remain (64 clusters on the cautious reading). Availability becomes 56 + 8 +
+64 = 128 on the cautious reading and 56 + 34 + 66 = 156 on the best case, against 107 required at an effect of 0.10 (design effect 1.3) and 416 at 0.05. At 128 clusters the effective
+number is 98 and the smallest detectable difference is about 0.09. The requirement of 107 is met on both readings; the target of section 3, item 3 (130, which includes a margin) is met on the
+best reading and missed by two on the cautious one. Time order and upstream terms of the new tables are not read.
 
 ## 3. Approved decisions
 
