@@ -11,8 +11,8 @@ The sizing note shows that 0.10 is what the corpus can support (107 effective cl
 That is a feasibility reason. Three reasons that do not depend on feasibility, none of which uses an outcome:
 
 1. Measurement resolution of the registered unit. The registered rule sets the number of injected positives per cluster to
-   at least 20 (`registered_positives`, `research/tests/test_registered_fault_rule.py`), so recall at the 1 percent budget
-   moves in steps of 0.05 or larger inside one cluster. An effect of 0.05 is one additional detected fault out of twenty;
+   at least 20 (`registered_positives`, `research/tests/test_registered_fault_rule.py`), so at that floor one detection
+   moves recall at the 1 percent budget by 0.05. An effect of 0.05 is one additional detected fault out of twenty;
    with 20 positives the binomial standard deviation of one recall figure is already about 0.11 at recall 0.5. Averaging
    over clusters recovers it statistically, but the effect is then smaller than what any single cluster can show. 0.10 is
    two detections out of twenty.
