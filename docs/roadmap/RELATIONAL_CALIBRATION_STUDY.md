@@ -33,7 +33,7 @@ The first-pass record is kept.
 | varying, mean 3% | 200 | binomial bound | 0.113 | 60% | 0.54 |
 
 With no natural orphans every procedure has false-alert rate 0 and recall 1.00 at every load count. At the two stronger
-severities recall is 1.00 in all cells where the rule alerts at all.
+severities recall is at least 0.98 in every cell.
 
 ## What it shows
 
@@ -41,8 +41,8 @@ severities recall is 1.00 in all cells where the rule alerts at all.
   four of ten seeds above 0.10. The cause is the small validation sample: the 95th percentile of eight loads is close to their
   maximum and varies a lot between seeds. Moving to 200 loads brings the mean to the budget (0.050) but not the spread (14% of
   seeds still above 0.10).
-- Pooling the reference loads into the calibration (the first 60 percent instead of the 20 percent now used) halves the excess
-  at 40 loads (0.078) at almost no cost in recall (0.90).
+- Pooling the reference loads into the calibration (the first 60 percent instead of the 20 percent now used) cuts the excess over
+  the budget by about two thirds at 40 loads (0.078) at almost no cost in recall (0.90).
 - The conformal threshold controls the false-alert rate at every size (0.026 to 0.042), but needs at least 19 clean loads to
   produce any finite threshold at all, and it buys that control with recall at the weakest severity (0.60 against 0.92 at 40
   loads). Part of the registered rule's recall is the price of its excess false alerts; recall at a matched false-alert rate
@@ -56,7 +56,7 @@ No change is made to the registered rule by this note. A dated amendment before 
 100 clean loads for calibration and pool the reference loads, and (b) report the false-alert rate on clean loads beside
 recall in every relational result, because the budget is not guaranteed at the registered size. The conformal threshold is the
 conservative option when a guarantee matters more than sensitivity. Real tables decide the load size: the 29 transit feeds
-registered today have between 188 and several thousand test trips, so a requirement of 100 loads of a fixed size would exclude
+registered today have at least 188 test units each, so a requirement of 100 loads of a fixed size would exclude
 many of them (the loads would have to shrink instead, which this study did not vary).
 
 ## Not done
