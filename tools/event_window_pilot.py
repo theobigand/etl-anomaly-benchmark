@@ -144,18 +144,40 @@ def run_one(seed: int, vocabulary: int, mode: str = "events") -> dict:
             delivered.append(w)
             truth.append(None)
     table = pd.DataFrame([profile(w, vocab) for w in delivered])
+    return detect(
+        table, delivered, truth, a, b, MECHANISMS, ["resource_missing", "activity_missing"]
+    )
+
+
+def detect(
+    table: pd.DataFrame,
+    delivered: list[pd.DataFrame],
+    truth: list,
+    a: int,
+    b: int,
+    mechanisms: tuple[str, ...],
+    completeness: list[str],
+) -> dict:
+    """Score profiled windows with the four detectors, thresholded on the clean validation part.
+
+    ``table`` has one profile row per window with a ``rows`` column and ``share_*`` columns;
+    ``truth`` holds ``None`` or ``(mechanism, level)`` per window; windows ``[:a]`` are the
+    reference,
+    ``[a:b]`` the clean validation and ``[b:]`` the test.
+    """
     ref, val, test = table.iloc[:a], table.iloc[a:b], table.iloc[b:]
     mean, sd = ref.mean(), ref.std(ddof=0).replace(0, 1.0)
     z = lambda frame: ((frame - mean) / sd).fillna(0.0)  # noqa: E731
     shares = [c for c in table if c.startswith("share_")]
     keys = [pd.util.hash_pandas_object(w, index=False).sum() if len(w) else 0 for w in delivered]
+    n = len(delivered)
     repeated = np.array([keys[i] in set(keys[:i]) and len(delivered[i]) > 0 for i in range(n)])
     lo, hi = ref["rows"].min(), ref["rows"].max()
-    missing_max = ref[["resource_missing", "activity_missing"]].max()
+    missing_max = ref[completeness].max()
 
     def volume(frame, offset):
         outside = ((frame["rows"] < lo) | (frame["rows"] > hi)).to_numpy()
-        incomplete = (frame[["resource_missing", "activity_missing"]] > missing_max).any(axis=1)
+        incomplete = (frame[completeness] > missing_max).any(axis=1)
         return (outside | repeated[offset : offset + len(frame)] | incomplete.to_numpy()).astype(
             float
         )
@@ -178,7 +200,7 @@ def run_one(seed: int, vocabulary: int, mode: str = "events") -> dict:
         labels = truth[b:]
         clean = [not alerts[j] for j, t in enumerate(labels) if t is None]
         cell: dict = {"false_alert_rate": float(1 - np.mean(clean))}
-        for mech in MECHANISMS:
+        for mech in mechanisms:
             for level in range(3):
                 hit = [alerts[j] for j, t in enumerate(labels) if t == (mech, level)]
                 cell[f"{mech}_{level}"] = (float(np.mean(hit)), len(hit)) if hit else None
