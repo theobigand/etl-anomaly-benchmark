@@ -31,8 +31,12 @@ not acted on.
 
 ## Effect on the counts and what is not done
 
-Registry changes are not made here: the candidate list is unfrozen and the freeze procedure decides. Recommended before the freeze:
-treat the four tables above as exposed or merged into their cluster. Remaining effect on the cautious and best-case cluster counts is
-at most four of 424 candidate tables. The audit finds exact value-set overlap only: a rescaled, shuffled-column or re-encoded
-copy is not detected, nor a table that is a subset sampled below the 128-value sketch resolution. Only the first 500,000 rows of each
-file were read.
+Checked against `verification/evidence/confirmatory_candidates_2026-12-19/candidate_list.json` (177 records, 145 cautious and 176 best-case clusters):
+none of the strong findings is a record of that list, except `openml_46511`, whose partner `openml_46467` is not on it. The four tables that
+copy exposed or sibling content were already outside the list, so the cluster counts do not change and no double counting among listed records
+was found. Of the weak overlaps, `openml_43600`, `openml_42800` and `zenodo_13838687` are listed (three to seven shared columns with
+reference tables) and are left to the freeze review. Registry changes are not made here: the candidate list is unfrozen and the freeze
+procedure decides.
+
+The audit finds exact value-set overlap only: a rescaled, shuffled-column or re-encoded copy is not detected, nor a subset sampled below the
+128-value sketch resolution. Only the first 500,000 rows of each file were read.
