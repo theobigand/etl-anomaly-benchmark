@@ -1,0 +1,182 @@
+{
+ "arms": {
+  "P-TAB|registered|0.0|pooled": {
+   "bayesian": {
+    "credible_interval95": [
+     0.09952234626404519,
+     0.21977647655965163
+    ],
+    "curators": 37,
+    "decision": "different",
+    "draws": 20000,
+    "margin": 0.05,
+    "mean": 0.1611537630146215,
+    "rope_mass": 0.0001,
+    "seed": 207645263
+   },
+   "frequentist_clusters": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": 0.15902226680414844,
+    "n": 46,
+    "p_lower": 4.488858412090574e-09,
+    "p_tost": 0.9996802816329838,
+    "p_upper": 0.9996802816329838,
+    "se": 0.029702892242118518
+   },
+   "frequentist_curator_means": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": 0.176605908562032,
+    "n": 37,
+    "p_lower": 6.156630896686675e-08,
+    "p_tost": 0.9996074091314419,
+    "p_upper": 0.9996074091314419,
+    "se": 0.03451925491741335
+   }
+  },
+  "P-TAB|scale|3.0|pooled": {
+   "bayesian": {
+    "credible_interval95": [
+     -0.037146234085886756,
+     0.08188564919667331
+    ],
+    "curators": 37,
+    "decision": "undecided",
+    "draws": 20000,
+    "margin": 0.05,
+    "mean": 0.02313777350985182,
+    "rope_mass": 0.8158,
+    "seed": 207645263
+   },
+   "frequentist_clusters": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": 0.022787035492126996,
+    "n": 46,
+    "p_lower": 0.007572875676860655,
+    "p_tost": 0.17505556606923733,
+    "p_upper": 0.17505556606923733,
+    "se": 0.02882127756003031
+   },
+   "frequentist_curator_means": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": 0.02936719398107529,
+    "n": 37,
+    "p_lower": 0.014342886463150198,
+    "p_tost": 0.27860397206430454,
+    "p_upper": 0.27860397206430454,
+    "se": 0.034822283010430985
+   }
+  },
+  "P-TAB|scale|30.0|pooled": {
+   "bayesian": {
+    "credible_interval95": [
+     0.1734603641573485,
+     0.29983009855668064
+    ],
+    "curators": 37,
+    "decision": "different",
+    "draws": 20000,
+    "margin": 0.05,
+    "mean": 0.23823766285333528,
+    "rope_mass": 0.0,
+    "seed": 207645263
+   },
+   "frequentist_clusters": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": 0.2382429097996937,
+    "n": 46,
+    "p_lower": 4.390299959307622e-12,
+    "p_tost": 0.9999998157052944,
+    "p_upper": 0.9999998157052944,
+    "se": 0.031629782715832375
+   },
+   "frequentist_curator_means": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": 0.25127999920358796,
+    "n": 37,
+    "p_lower": 2.847136224194598e-10,
+    "p_tost": 0.9999987862921669,
+    "p_upper": 0.9999987862921669,
+    "se": 0.035983436320388716
+   }
+  },
+  "P-TAB|shift|2.0|pooled": {
+   "bayesian": {
+    "credible_interval95": [
+     -0.08205525311894021,
+     -0.02792994929784132
+    ],
+    "curators": 38,
+    "decision": "undecided",
+    "draws": 20000,
+    "margin": 0.05,
+    "mean": -0.05490764924942675,
+    "rope_mass": 0.3598,
+    "seed": 207645263
+   },
+   "frequentist_clusters": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": -0.05247883589503467,
+    "n": 47,
+    "p_lower": 0.5738271985389576,
+    "p_tost": 0.5738271985389576,
+    "p_upper": 3.6061465240009845e-10,
+    "se": 0.013243325844361317
+   },
+   "frequentist_curator_means": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": -0.057712895350770586,
+    "n": 38,
+    "p_lower": 0.7214882751443259,
+    "p_tost": 0.7214882751443259,
+    "p_upper": 3.04360916255216e-10,
+    "se": 0.013014349641227246
+   }
+  },
+  "P-TAB|shift|8.0|pooled": {
+   "bayesian": {
+    "credible_interval95": [
+     -0.047291452620503355,
+     0.08035412517104121
+    ],
+    "curators": 38,
+    "decision": "undecided",
+    "draws": 20000,
+    "margin": 0.05,
+    "mean": 0.016967728778940344,
+    "rope_mass": 0.82465,
+    "seed": 207645263
+   },
+   "frequentist_clusters": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": 0.021979678852863158,
+    "n": 47,
+    "p_lower": 0.01803536957528162,
+    "p_tost": 0.20246014088946732,
+    "p_upper": 0.20246014088946732,
+    "se": 0.03333370932549785
+   },
+   "frequentist_curator_means": {
+    "equivalent": false,
+    "margin": 0.05,
+    "mean": 0.01283046200414878,
+    "n": 38,
+    "p_lower": 0.05418835352536354,
+    "p_tost": 0.1683528133452696,
+    "p_upper": 0.1683528133452696,
+    "se": 0.03818766269418754
+   }
+  }
+ },
+ "margin": 0.05,
+ "seed": 207645263,
+ "units": "provenance cluster"
+}

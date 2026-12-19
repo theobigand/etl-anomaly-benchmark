@@ -91,6 +91,7 @@
   "research/operational_performance.py": 330,
   "research/paired_bootstrap.py": 100,
   "research/paired_inference.py": 252,
+  "research/equivalence_comparison.py": 276,
   "research/paper_appendix.py": 171,
   "research/paper_tables.py": 511,
   "research/parquet_reader.py": 154,

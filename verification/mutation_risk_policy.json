@@ -492,6 +492,10 @@
       "level": "L4",
       "reason": "Holm correction, paired effects, bootstrap intervals and rank statistics are critical statistical calculations."
     },
+    "research/equivalence_comparison.py": {
+      "level": "L4",
+      "reason": "Equivalence tests and a hierarchical posterior against a prespecified margin decide whether two approaches are practically equal; wrong arithmetic or a lost curator grouping changes scientific conclusions; outside the scientific fingerprint (ADR-0001)."
+    },
     "research/schema_rules.py": {
       "level": "L4",
       "reason": "Constraints learned from the training partition define the rule baseline; a leak or a wrong rule changes the rules-versus-models conclusion."
