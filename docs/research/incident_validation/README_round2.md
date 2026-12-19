@@ -21,7 +21,7 @@ independent evidence in the way two human coders would be. Agreement computed by
 - NONE (no leaf matches the symptom): 3 of 23 for C, 2 of 23 for D. Both coders use NONE for the GitHub two-data-centre
   divergence (I10) and for the Astronomer scheduler crash loop (I16, no data effect stated by the source).
 - The eight disagreements: stale data against a gap (T3 against T4: I3, I23, and I9 where D chose a resource leaf), job failure
-  or partial publication (X3) against a symptom leaf (I1, I12, I18), a partial load against a partial gap (I4), and silent
+  or partial publication (X3) against a symptom leaf (I1, I12, I18), a gap against a partial load (I4), and silent
   value corruption against a partial load (I5).
 - Mechanism categories (C): software defect 8, operator error 3, capacity or overload 3, infrastructure 2, configuration 2,
   upstream change 2, migration 2, other 1. The coders disagree on whether a job succeeded silently in two incidents (one says
