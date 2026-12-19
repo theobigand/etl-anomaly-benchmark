@@ -438,8 +438,8 @@ def test_run_directory_and_artifact_contents_are_pinned(tmp_path):
     assert result["unit"] == "row" and result["protocol"] == "P-TAB"
     assert set(result) == {
         "protocol", "unit", "partitions", "units_scored", "positives", "k", "recall_at_k",
-        "max_recall", "checks", "status", "scientific", "evidence_class", "config",
-        "config_sha256", "source", "runtime",
+        "max_recall", "checks", "detector_audit", "status", "scientific", "evidence_class",
+        "config", "config_sha256", "source", "runtime",
     }  # fmt: skip
     assert json.loads((run_dir / "result.json").read_text()) == json.loads(json.dumps(result))
     scores = (run_dir / "scores.csv").read_text().splitlines()
