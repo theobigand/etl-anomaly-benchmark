@@ -39,4 +39,5 @@ to meet the per-row inductive contract. The adaptation audit in
 `docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md` distinguishes those
 fixes from changes to the reference algorithms. The table records protocol and
 implementation facts; it does not claim comparable measured performance or
-convergence for every detector. Those remain separate experimental tasks.
+convergence for every detector. A synthetic convergence and reproducibility check of the six learned
+detectors is in `verification/detector_convergence_2026-12-19.md`; the rest remain separate experimental tasks.
