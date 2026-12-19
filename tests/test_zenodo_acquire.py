@@ -78,8 +78,29 @@ def test_records_that_share_an_author_form_one_cluster_even_through_a_chain():
     assert c["1"] == c["2"] == c["3"] != c["4"]
 
 
+def test_records_with_the_same_title_opening_are_one_cluster():
+    rows = [
+        {"id": "1", "creators": ["A"], "title": "Natural history specimens collected by Smith"},
+        {"id": "2", "creators": ["B"], "title": "Natural history specimens collected by Jones"},
+        {
+            "id": "3",
+            "creators": ["C"],
+            "title": "Data from: Natural history specimens collected by X",
+        },
+        {"id": "4", "creators": ["D"], "title": "River flow records"},
+    ]
+    c = za.clusters(rows)
+    assert c["1"] == c["2"] == c["3"] != c["4"]
+
+
 def test_selection_keeps_one_record_per_cluster_and_is_seeded(tmp_path):
-    rows = [{**za.admission(_hit(i, creators=(f"P{i // 2}",))), "id": str(i)} for i in range(10)]
+    rows = [
+        {
+            **za.admission(_hit(i, title=f"Series {i} of a site", creators=(f"P{i // 2}",))),
+            "id": str(i),
+        }
+        for i in range(10)
+    ]
     (tmp_path / "discovery_log.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
     out = za.select(tmp_path, 7, 3)
     assert out == {"candidates": 10, "clusters": 5, "selected": 3}

@@ -96,7 +96,11 @@ def admission(hit: dict[str, Any]) -> dict[str, Any]:
 
 
 def clusters(rows: list[dict[str, Any]]) -> dict[str, str]:
-    """Provenance cluster per record id: records sharing a normalised author are one cluster."""
+    """Provenance cluster per record id.
+
+    Records sharing a normalised author are one cluster, and so are records whose titles open with
+    the same five words (an institution uploading one record per collector, for example).
+    """
     parent: dict[str, str] = {}
 
     def find(x: str) -> str:
@@ -108,8 +112,11 @@ def clusters(rows: list[dict[str, Any]]) -> dict[str, str]:
 
     for row in rows:
         names = [re.sub(r"\W+", " ", n).strip().lower() for n in row["creators"]]
-        for name in filter(None, names):
-            parent[find(f"a:{name}")] = find(f"r:{row['id']}")
+        title = re.sub(r"^data from:?\s*", "", (row.get("title") or "").lower())
+        family = " ".join(re.findall(r"\w+", title)[:5])
+        keys = [f"a:{n}" for n in names if n] + ([f"t:{family}"] if family else [])
+        for key in keys:
+            parent[find(key)] = find(f"r:{row['id']}")
         find(f"r:{row['id']}")
     return {r["id"]: find(f"r:{r['id']}") for r in rows}
 
