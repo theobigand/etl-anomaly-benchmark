@@ -61,8 +61,8 @@ def build(groups: Path, raw: Path, views: Path, out: Path) -> dict[str, int]:
     ready: dict[str, list[str]] = {"C1": [], "C2a": []}
     skipped = 0
     for record in sorted(records, key=lambda r: r["id"]):
-        did = record["id"].split(":")[1]
-        view = f"openml_{did}"
+        source, did = record["id"].split(":")  # "openml" or "zenodo"
+        view = f"{source}_{did}"
         frame = pd.read_parquet(raw / did / "raw" / "dataset.pq")
         frame, dropped = clean(frame)
         if len(frame) < MIN_ROWS or frame.shape[1] < MIN_COLUMNS:
@@ -104,7 +104,7 @@ def build(groups: Path, raw: Path, views: Path, out: Path) -> dict[str, int]:
             "dropped": dropped,
             "pseudonymised": [],
             "source_sha256": record["sha256"],
-            "source_snapshot": f"openml/{did}",
+            "source_snapshot": f"{source}/{did}",
         }
     summary = {"experiment_ready": len(datasets), "skipped_after_cleaning": skipped}
     (out / "readiness.json").write_text(

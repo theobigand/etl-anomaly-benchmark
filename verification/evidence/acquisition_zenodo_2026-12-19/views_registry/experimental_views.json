@@ -1,0 +1,4311 @@
+{
+ "zenodo_10086123": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "NCT"
+   ],
+   "mostly_missing": [
+    "contact"
+   ]
+  },
+  "files": {
+   "zenodo_10086123.csv": {
+    "rows": 3178,
+    "sha256": "936d4ad89054592c6ac5f7aa55ae2c2897f47fd967ce9ac3fe75cdb17f2e89b3"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "c0588a3ee5e76af65d5a2a9c26b86a2c5ae6bdbc5e7c76ec9c0eb50fef79b5ab",
+  "source_snapshot": "zenodo/10086123"
+ },
+ "zenodo_10359217": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_10359217.csv": {
+    "rows": 4253,
+    "sha256": "ff3f546fc56269dfb1c1a2f63120dd7c1fa85d93ad4248b4c89a048a56a8a96d"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "45559fc605d3db8a538c679c067d4e1219c7094eb4cec8ade5d867387d3090c1",
+  "source_snapshot": "zenodo/10359217"
+ },
+ "zenodo_10369097": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_10369097.csv": {
+    "rows": 3277,
+    "sha256": "4333cc6755fb8b54ff56b58dd77a55cddd2c9b9e2495564395aa18c4d05a62e7"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "c09ec66efbd731c03be3302362f513ad4cddeb0c1828a907b919c991c2c4490e",
+  "source_snapshot": "zenodo/10369097"
+ },
+ "zenodo_10468508": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Elevation",
+    "Aridity Change",
+    "HLI",
+    "Late-successional WDensity",
+    "Early-successional WDensity",
+    "Total WDensity",
+    "WDensity_Sp1"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_10468508.csv": {
+    "rows": 1475,
+    "sha256": "910e79401b447e607216a82515d9dbf5a38d810570d1038e32fc700bb7f23a11"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "9615a8b58ffb110dac4f00e3b98671d78be58d4391c67e2a20663aa14711d925",
+  "source_snapshot": "zenodo/10468508"
+ },
+ "zenodo_10619536": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Unnamed: 0"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_10619536.csv": {
+    "rows": 2000,
+    "sha256": "7eaa898a7dc8baa923f27852f71995877e07d1d9c44840eacd680ae7962eca22"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "208b44f0ee8788792c937a625b4ed7ae16078804a4841f484aa1443b737d7f92",
+  "source_snapshot": "zenodo/10619536"
+ },
+ "zenodo_10650252": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_10650252.csv": {
+    "rows": 20384,
+    "sha256": "7d09692feb28b63e59fe671cde460846615e2d6ec37f7e0dd707bd5b68076b89"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "5b548c75d7a3a8238ff252b556c98524d97b446da908df5a4906831e74fd28ff",
+  "source_snapshot": "zenodo/10650252"
+ },
+ "zenodo_10828167": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_10828167.csv": {
+    "rows": 1766,
+    "sha256": "7e9062bdefb7b73264d9da380463562e2dea960e4f545605c29b548356ccc0d5"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "eb4a87b3e94b79a859f8403c993fb2573ef9c4b3ca3a6dfa4be1de5cb3b20952",
+  "source_snapshot": "zenodo/10828167"
+ },
+ "zenodo_10836420": {
+  "dropped": {
+   "constant": [
+    "MileageFeePilot"
+   ],
+   "identifier_or_text": [
+    "Comments"
+   ],
+   "mostly_missing": [
+    "PerElectric",
+    "Odo_PlugIn",
+    "Odo_PlugInGPS",
+    "PlugIn_Odo",
+    "PlugIn_PlugInGPS",
+    "PlugInGPS_Odo",
+    "PlugInGPS_PlugIn"
+   ]
+  },
+  "files": {
+   "zenodo_10836420.csv": {
+    "rows": 2114,
+    "sha256": "e958b8a92e369ce663a7e813571dc2f66e0d5bb7c8165fc3755abdb057854ac8"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "163fc9fc7d7a616bcf7fabaa6dd9897290754ef2a6074d7aa8565a7f91425bef",
+  "source_snapshot": "zenodo/10836420"
+ },
+ "zenodo_10892292": {
+  "dropped": {
+   "constant": [
+    "product"
+   ],
+   "identifier_or_text": [
+    "summary"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_10892292.csv": {
+    "rows": 41940,
+    "sha256": "2b0e27ef5ce4a646f254c4be9d5c0967418199c36d642cbdf6cc593b2fff4bb0"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "b0f6eddabfe5ec0bba544bdb2892d621eddfa1a9f820f30a302eb9c96de8c6de",
+  "source_snapshot": "zenodo/10892292"
+ },
+ "zenodo_10971263": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "titulo",
+    "url",
+    "director",
+    "casting",
+    "portada",
+    "sinopsis"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_10971263.csv": {
+    "rows": 5178,
+    "sha256": "3c5735f063629434b7e354284e4c958f4c0adac215e40ec86e0aa5c3193c6427"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "278dd3c0f1a92bb446e157f147626f285b0f5f8d7db5c13be8deaacb63e32d74",
+  "source_snapshot": "zenodo/10971263"
+ },
+ "zenodo_11225": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "Notes"
+   ]
+  },
+  "files": {
+   "zenodo_11225.csv": {
+    "rows": 2792,
+    "sha256": "43ba3a4459ce3f5c9726a61ca3b0e656eb5439db9a8d79b3e493c24b43272b7f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "e916daa68d40e710af916fa9867aa4f03afeb0f98591d813bab1cd91e8e0cf7f",
+  "source_snapshot": "zenodo/11225"
+ },
+ "zenodo_1137321": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "Reference_notes"
+   ]
+  },
+  "files": {
+   "zenodo_1137321.csv": {
+    "rows": 12986,
+    "sha256": "845706cb320f242e6217d0d2a3224ec515050a2bbc250566337fe48c41f7c180"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "1b44b937a9e235237e100d5ed2fe3d1f1e0bd6d20d7ea70d24eda14ad4a5e0e9",
+  "source_snapshot": "zenodo/1137321"
+ },
+ "zenodo_1313603": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_1313603.csv": {
+    "rows": 4108,
+    "sha256": "2c2ef7bf1d944f7b5bc822c81e412882a124fd37aa35b5a922aa97c4a218ad81"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "858e2dca2b3e1910d609d4ce8ff909058cde03f138048fc592c37d13971b96b5",
+  "source_snapshot": "zenodo/1313603"
+ },
+ "zenodo_13144849": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_13144849.csv": {
+    "rows": 159610,
+    "sha256": "935f58b1f54635e1e56969ccb179fc6cfad618845809ebef931640e27d19463a"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "35245f5cef3d0c6f89b34ccab88b996e5b914a6f9160cbbf69dc76230e0966b3",
+  "source_snapshot": "zenodo/13144849"
+ },
+ "zenodo_13838687": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "gci_inchi"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_13838687.csv": {
+    "rows": 178199,
+    "sha256": "515385d1df24074c53feefa0ec72c14a549215386569f96a03408e4d7850db62"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "2856537a4a1b068083d2b6392f6093c06943895ec3a17526ec2dbd11d43f2c5f",
+  "source_snapshot": "zenodo/13838687"
+ },
+ "zenodo_13888390": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "animal"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_13888390.csv": {
+    "rows": 1696,
+    "sha256": "cedd29dd31973f6f7a2c61ebf44cdd9628226b5e4cfb78b95cc992b81ddbbf77"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "59f15e0d8540571b2f6bb852baea73feca3ea7b213aa1cb22ff5f429e9b4fc0d",
+  "source_snapshot": "zenodo/13888390"
+ },
+ "zenodo_13986321": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Site Name",
+    "Description",
+    "Locality",
+    "Address",
+    "Postcode",
+    "Website",
+    "Permit number"
+   ],
+   "mostly_missing": [
+    "Phone number",
+    "Reuse stream run by...",
+    "In what state are items accepted?"
+   ]
+  },
+  "files": {
+   "zenodo_13986321.csv": {
+    "rows": 1026,
+    "sha256": "bfe1de9f522afc69c8a76ae038127aa387de87de2fe88b1b7e22cd674af1369f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "e77a21c5ab26964fa5683c022104b4f626697ed4927c590efe37733bf49fdd1e",
+  "source_snapshot": "zenodo/13986321"
+ },
+ "zenodo_14181725": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Accession",
+    "ID",
+    "Peptides",
+    "Record",
+    "Scans"
+   ],
+   "mostly_missing": [
+    "MSMS_Percent"
+   ]
+  },
+  "files": {
+   "zenodo_14181725.csv": {
+    "rows": 1909,
+    "sha256": "d9623aff124e69f3445fedf6606b0cac7ef47a6ea715b7674d5fd12321ede811"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "3fff38b61b9cc1884deeafb5683800923651592d5e7f4e12e7a659bac3f8dafc",
+  "source_snapshot": "zenodo/14181725"
+ },
+ "zenodo_1438233": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "2017-10-18 09:45:57"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_1438233.csv": {
+    "rows": 390484,
+    "sha256": "c1187e7f808672edcc64aa977576750959fd8aa67983e7bf247e23d4603ac2ac"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "73e8e8e59b28e3d52595f62fe099ef9837b657bc2921a2b405238600d5616b80",
+  "source_snapshot": "zenodo/1438233"
+ },
+ "zenodo_14728509": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_14728509.csv": {
+    "rows": 135891,
+    "sha256": "1c2259f871773e64f201015e3ffb3c10228570b0e5227d210ebbc06c527ef97d"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "9a102e8d65636c8b60ce60e1eb69d75a661f0617eeea00df753bd407aa772d90",
+  "source_snapshot": "zenodo/14728509"
+ },
+ "zenodo_1477073": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "ADM1_NAME",
+    "ADM1_NAME_filename"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_1477073.csv": {
+    "rows": 3422,
+    "sha256": "fb6f4ed0af7ed6c283826d87894d72e57e4c22e26e702926d324fcbd91fef83a"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "1d5a13ee1bf4cdd34828daaa47b566b15f6d0361c095439a596489ca7f2386b2",
+  "source_snapshot": "zenodo/1477073"
+ },
+ "zenodo_14771706": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_14771706.csv": {
+    "rows": 7826,
+    "sha256": "33131df2d2edd5d9a5ebabc55ecc14213a213f0ef9175b137ae0b4d9995f7250"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "eaad6b6f22c8bbccc3ebfd7e0bf3bf9c727ee934237f620985f4ba612c526174",
+  "source_snapshot": "zenodo/14771706"
+ },
+ "zenodo_14776153": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_14776153.csv": {
+    "rows": 2063,
+    "sha256": "6cd28e851f7f5cc625ba37b716a1e22933a50a46c8d3048bd203015d864c3170"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "8734efc1c1b6c91bfd57b10439d65d26e899fd6472d9d907d3ac975bccbfcf98",
+  "source_snapshot": "zenodo/14776153"
+ },
+ "zenodo_14813420": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Player"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_14813420.csv": {
+    "rows": 2689,
+    "sha256": "deca539b20fc163ee1f9d228eb10ae4be45c0e979fc21cd6f5a57d1d062f8538"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "86f6c0cca8d3ff6918c786df26b4a8c6a50fdbd5146aef8eca42bdb50d273f0f",
+  "source_snapshot": "zenodo/14813420"
+ },
+ "zenodo_14828115": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_14828115.csv": {
+    "rows": 17946,
+    "sha256": "2fdb9abb509a7d73ca5d1bc5f9219a7697baa94dec5df36e25fbedc57427a0bf"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "9dece5dd065b9eb44badacb10340593e1bc443cf91abddef9206b2843a6907b3",
+  "source_snapshot": "zenodo/14828115"
+ },
+ "zenodo_14845777": {
+  "dropped": {
+   "constant": [
+    "Country",
+    "Country_ZhT"
+   ],
+   "identifier_or_text": [
+    "School_Name"
+   ],
+   "mostly_missing": [
+    "\ufeffSchool_Name_ZhT",
+    "Univ_Py",
+    "Notes",
+    "Unnamed: 10"
+   ]
+  },
+  "files": {
+   "zenodo_14845777.csv": {
+    "rows": 2267,
+    "sha256": "9d44436e5300e585a05e3148546ded3f26bb7fc9a8794ec735ee6c5576366ad1"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "9629f78c782f3374385c45ca008ab75e6a2409357494666b3a8733b9a385dcf9",
+  "source_snapshot": "zenodo/14845777"
+ },
+ "zenodo_14867909": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_14867909.csv": {
+    "rows": 4201,
+    "sha256": "ce77fd6e10b84dce38eae4404bb428b504417377e8cd7885e710fcf0ffd904ad"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "e7418b27b5d5bfd7d3e0e0b6ac12c8e96e3fe0a8a7ee8ac77701a0192c610f61",
+  "source_snapshot": "zenodo/14867909"
+ },
+ "zenodo_14869355": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "tweet_text",
+    "link_perma",
+    "date"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_14869355.csv": {
+    "rows": 42908,
+    "sha256": "2441de2678d0286c4e92c51fa55e394ac85c791fd1b3b08e0ba4dc6699f4c5c3"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "ff51f44baed9beee2b35ad07ba7d6536a06d0b4229678a4c6c25471d51401cc7",
+  "source_snapshot": "zenodo/14869355"
+ },
+ "zenodo_15131385": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "False positive"
+   ]
+  },
+  "files": {
+   "zenodo_15131385.csv": {
+    "rows": 5900,
+    "sha256": "08f94dc8feda8fb702eddcef611b8d5912a5b0feff2fb9d2b6a9a1290424108f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "6b7cd8d9c1250205bc7405d2dbb25503297c18af38097347e734ea15e4866996",
+  "source_snapshot": "zenodo/15131385"
+ },
+ "zenodo_15186100": {
+  "dropped": {
+   "constant": [
+    "State",
+    "County"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "Roll",
+    "District",
+    "Birth (place)",
+    "Immigration date"
+   ]
+  },
+  "files": {
+   "zenodo_15186100.csv": {
+    "rows": 5607,
+    "sha256": "93c3877ab2fb25ed7106026e313344a68d950ec9656f7780cc936826da59db11"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "eaabf5125c7725bb199bbeffd733932eaafb28bfd778d1bfad1ec2eec79bd157",
+  "source_snapshot": "zenodo/15186100"
+ },
+ "zenodo_15320057": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Date submitted"
+   ],
+   "mostly_missing": [
+    "MalePr",
+    "FamilyPr",
+    "OtherPr",
+    "FinPr",
+    "OtherCircPr",
+    "Grief",
+    "Depression",
+    "Anxiety",
+    "Guilt",
+    "Relief",
+    "Emptiness",
+    "Anger",
+    "Empowerment",
+    "Regret",
+    "Shame",
+    "Unforgiveness",
+    "MatConflict",
+    "MoralConfl",
+    "EmAttachment",
+    "MoreSupport",
+    "MoreMoney",
+    "SleepProbs",
+    "Weeping",
+    "IntrusiveThgts",
+    "DrugUse",
+    "AlchUse",
+    "EatingDisords",
+    "SuicidalThghts",
+    "RiskTaking",
+    "FreqBabyThoughts",
+    "FearSex",
+    "SexDysfunction",
+    "DifficultGrieving",
+    "WorstTime",
+    "ReliefProm",
+    "R_Over",
+    "R_Survived",
+    "R_Pressure",
+    "R_Child",
+    "R_NotPg",
+    "R_NotRuined",
+    "R_other",
+    "InterferedwLife",
+    "PositiveEm",
+    "NegEm",
+    "Illegal",
+    "Counseling",
+    "DecisionType",
+    "MentalHealth",
+    "PhysicalHealth",
+    "LifePath",
+    "SatisfiedThen",
+    "SatisfiedNow",
+    "Age{g",
+    "Unplanned",
+    "Timely1",
+    "Wanted1",
+    "Accepted1",
+    "Desirable1",
+    "Welcome1",
+    "Timely3",
+    "Wanted3",
+    "Accepted3",
+    "Desirable3",
+    "Welcome3",
+    "MateralConflict",
+    "MoralConflict",
+    "Attachment",
+    "Income",
+    "LifeBetter",
+    "PgOutcome",
+    "LifeBetter.1",
+    "SupportRisk",
+    "ConsideredAB",
+    "InvestigatedAB",
+    "MalePr2",
+    "FamilyPr2",
+    "OtherPr2",
+    "FinPr2",
+    "CircPr2",
+    "PCHelpful"
+   ]
+  },
+  "files": {
+   "zenodo_15320057.csv": {
+    "rows": 1292,
+    "sha256": "671a7efcb0bbb5faa32849b0a5227e0850763d95ead7d91222863b7770543748"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "d8b08ddb80babd7cd8089c8d906c6d8aa97cb817c9535c2a5b42726b2b200c44",
+  "source_snapshot": "zenodo/15320057"
+ },
+ "zenodo_15921387": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "F200W_residuals"
+   ],
+   "mostly_missing": [
+    "F150W_X",
+    "F150W_Y",
+    "F410M_X",
+    "F410M_Y",
+    "F430M_X",
+    "F430M_Y",
+    "F182M_flux_err",
+    "F140M_flux_err",
+    "F140M_chi2",
+    "F140M_snr",
+    "F140M_residuals",
+    "F140M_psfx_fwhm",
+    "F140M_psfy_fwhm",
+    "F140M_G_major",
+    "F140M_G_minor",
+    "F140M_G_flux",
+    "F140M_ellipticity",
+    "F140M_PA",
+    "F140M_Vega",
+    "F140M_Vega_err",
+    "F182M_Vega",
+    "F182M_Vega_err",
+    "H2O_N",
+    "H2O_N_err_lower",
+    "H2O_N_err_upper",
+    "CO2_N",
+    "CO2_N_err_lower",
+    "CO2_N_err_upper",
+    "CO_N",
+    "CO_N_err_lower",
+    "CO_N_err_upper",
+    "interesting_source",
+    "H2O_Notes",
+    "CO2_Notes",
+    "CO_Notes"
+   ]
+  },
+  "files": {
+   "zenodo_15921387.csv": {
+    "rows": 3433,
+    "sha256": "29454db51f2fa7fb285614ad498a0903d24ad74e873234a4ad4799dd84088e49"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "7da1ce87d5b3b29ceadb29ef5dfb1909798f28955af8c2c6ef69f57fcfe1fbaf",
+  "source_snapshot": "zenodo/15921387"
+ },
+ "zenodo_16859490": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_16859490.csv": {
+    "rows": 110303,
+    "sha256": "51f1836e392b02a64b21afd30c5d0762fb3f341107cb8682d9bf0c2687118e75"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "51f1836e392b02a64b21afd30c5d0762fb3f341107cb8682d9bf0c2687118e75",
+  "source_snapshot": "zenodo/16859490"
+ },
+ "zenodo_16902867": {
+  "dropped": {
+   "constant": [
+    "status_code"
+   ],
+   "identifier_or_text": [
+    "geometry"
+   ],
+   "mostly_missing": [
+    "condicion especial"
+   ]
+  },
+  "files": {
+   "zenodo_16902867.csv": {
+    "rows": 115665,
+    "sha256": "193b6886841f0be5a30edc62bd8f515650c549f15e0c9dc4392fef4f6488b92b"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "f6eb2492add2548e2dfc97b1cfe5cfc71a512c4f5294f322f3d14d4765f0d567",
+  "source_snapshot": "zenodo/16902867"
+ },
+ "zenodo_16925468": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "filename"
+   ],
+   "mostly_missing": [
+    "invalid"
+   ]
+  },
+  "files": {
+   "zenodo_16925468.csv": {
+    "rows": 5050,
+    "sha256": "dd206bf3d8ad2f2532231f2cdb0f31fa255d2b9cc3df054a738711f8c8829d48"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "45d5eb1dcdd37877b44102f1dc72fc70893c17b0f9366507e2db1c22e8d47c07",
+  "source_snapshot": "zenodo/16925468"
+ },
+ "zenodo_16928013": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_16928013.csv": {
+    "rows": 10000,
+    "sha256": "d9efba63a32835e3d3105fef61aba64f0d6324fa21ab1c741b68260ccedeaa81"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "4562d25959a3fd9695439cd68d7faa5a131a0ad109242819499ded5113750f93",
+  "source_snapshot": "zenodo/16928013"
+ },
+ "zenodo_16942089": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_16942089.csv": {
+    "rows": 5277,
+    "sha256": "46dfa2d0a24bd044ce8156cbde8de1f981d822dfdf351b7935ff095ea837aba4"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "889de49cefcff31158c3d688e9ac3d83d7676d23af79adf42ecfd6db2a3defdc",
+  "source_snapshot": "zenodo/16942089"
+ },
+ "zenodo_17143240": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "ID_Code",
+    "Name",
+    "End_target_text",
+    "End_target_source_url",
+    "Targets_notes",
+    "Governance_notes"
+   ],
+   "mostly_missing": [
+    "ISIN_ID",
+    "Private_company",
+    "End_target_percentage_reduction",
+    "End_target_baseline_year",
+    "Interim_target_year",
+    "Interim_target_percentage_reduction",
+    "Interim_target_baseline_year",
+    "Interim_target_text",
+    "Scope_1_coverage",
+    "Scope_2_coverage",
+    "Scope_3_coverage",
+    "Coverage_notes",
+    "Published_plan_measures",
+    "Carbon_credits_conditions",
+    "Max_emission_offset",
+    "Carbon_credits_conditions_other",
+    "Removals_and_credits_notes",
+    "Territorial_emissions",
+    "Consumption_emissions",
+    "International_aviation",
+    "International_shipping",
+    "GDP",
+    "GDP_year",
+    "Population_year",
+    "Company_annual_revenue",
+    "Company_annual_revenue_source",
+    "Industry",
+    "Employees",
+    "GHG_emissions",
+    "GHG_emissions_year",
+    "GHG_emissions_source",
+    "End_target_intensity_unit",
+    "end_target_baseyear_emissions",
+    "End_target_target_emissions",
+    "End_target_bau_emissions",
+    "End_target_other",
+    "Interim_target_intensity_unit",
+    "Interim_target_baseyear_emissions",
+    "Interim_target_target_emissions",
+    "Interim_target_bau_emissions",
+    "Interim_target_other",
+    "GHG_Country_2019",
+    "Pop (2021 for countries)"
+   ]
+  },
+  "files": {
+   "zenodo_17143240.csv": {
+    "rows": 4083,
+    "sha256": "4e4a438d55b45ccbee51b05407082869dfb9d769d5cb4d0ae0488ab82da6f06e"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "fd2471cfb041c02e24f09291edaa2d77c5367edcb16f2123994d1be0b31bd54b",
+  "source_snapshot": "zenodo/17143240"
+ },
+ "zenodo_17451024": {
+  "dropped": {
+   "constant": [
+    "op_id",
+    "flow flush / L/min",
+    "duration flush / s",
+    "flow expansion / L/min",
+    "end pressure / mbar",
+    "filter",
+    "WARNING: flush: Outlier in Fe",
+    "WARNING: refill: Outlier in Fe",
+    "WARNING: refill: Outlier in Fm",
+    "WARNING: flush: Particle concentration out of range",
+    "ERROR: Ice threshold out of range",
+    "WARNING: run flag: Ti4 is higher than Ti3 at end of expansion",
+    "WARNING: Ti4 is higher than Ti3",
+    "WARNING: Outlier in Tw1-Tw2",
+    "WARNING: Outlier in Tw2-Tw3",
+    "WARNING: Mean Fe out of range",
+    "WARNING: Mean Fm out of range",
+    "ERROR: Timestamps for modes not valid",
+    "ERROR: Pressure out of range",
+    "WARNING: flush: Fe out of range",
+    "WARNING: refill: Fe out of range",
+    "WARNING: expansion: Fe is unequal to zero",
+    "WARNING: refill: Fe is unequal to zero",
+    "WARNING: flush: Flatline in pressure data",
+    "WARNING: expansion: Flatline in pressure data",
+    "WARNING: refill: Flatline in pressure data",
+    "WARNING: flush: Flatline in Ti1 data",
+    "WARNING: flush: Flatline in Ti2 data",
+    "WARNING: flush: Flatline in Ti3 data",
+    "WARNING: flush: Flatline in Ti4 data",
+    "ERROR: flush: Flatline in Ti5 data",
+    "WARNING: flush: Flatline in Tw1 data",
+    "WARNING: flush: Flatline in Tw2 data",
+    "WARNING: flush: Flatline in Tw3 data",
+    "WARNING: expansion: Flatline in Tw1 data",
+    "WARNING: expansion: Flatline in Tw2 data",
+    "WARNING: expansion: Flatline in Tw3 data",
+    "WARNING: refill: Flatline in Ti1 data",
+    "WARNING: refill: Flatline in Ti2 data",
+    "WARNING: refill: Flatline in Ti3 data",
+    "WARNING: refill: Flatline in Ti4 data",
+    "ERROR: refill: Flatline in Ti5 data",
+    "WARNING: refill: Flatline in Tw1 data",
+    "WARNING: refill: Flatline in Tw2 data",
+    "WARNING: refill: Flatline in Tw3 data",
+    "ERROR: Duration of expansion out of range",
+    "WARNING: Minimum pressure out of range",
+    "ERROR: expansion: Gaps in instrument data",
+    "ERROR: refill: Gaps in instrument data"
+   ],
+   "identifier_or_text": [
+    "datetime_UTC",
+    "time start",
+    "time expansion",
+    "time refill",
+    "time end"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_17451024.csv": {
+    "rows": 29675,
+    "sha256": "fec2a198eead016be6c43a4df5920e430de898652e6b3d2e6eaa720f547ad3d3"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "b1ed7ee8fa3f0c072b20b5628bad119d664dbb3bf2d0f5a10c6efd63c29fefe5",
+  "source_snapshot": "zenodo/17451024"
+ },
+ "zenodo_17687977": {
+  "dropped": {
+   "constant": [
+    "epsg",
+    "sensor",
+    "resolution_m",
+    "seed"
+   ],
+   "identifier_or_text": [
+    "id"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_17687977.csv": {
+    "rows": 40000,
+    "sha256": "6440133096540d1ee0ecd5ff244acc30e18943a50eb4b4b19c5b7c8d23e714ae"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "d4efb55a92b5af7efb95c78035a670a3a311bedf1bfec8144031c7123d9cb117",
+  "source_snapshot": "zenodo/17687977"
+ },
+ "zenodo_17751647": {
+  "dropped": {
+   "constant": [
+    "Model"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_17751647.csv": {
+    "rows": 49850,
+    "sha256": "74a4966274512184e664a4d1231db373defebe66f3e996d38faacde8decdfc22"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "371a3a3ecaf232df19cdb7fcfb34a93a0495ad14735f872bf524a18ecb59a519",
+  "source_snapshot": "zenodo/17751647"
+ },
+ "zenodo_17789618": {
+  "dropped": {
+   "constant": [
+    "Location"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "Input_layer_key"
+   ]
+  },
+  "files": {
+   "zenodo_17789618.csv": {
+    "rows": 13538,
+    "sha256": "c83ec4fbb95d4568bec3096ed545c56393de6a2484cac4136e31f7ded6d85c7f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "02ee20cccba376c2fa7ddb87f0b4fb7c48f620103f2e9b1d8b06ab639f3ac746",
+  "source_snapshot": "zenodo/17789618"
+ },
+ "zenodo_18086079": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_18086079.csv": {
+    "rows": 14999,
+    "sha256": "8a30025743c283bb6396f61820c2bb7e2e8bbe5e0483995731a79686ab0cef87"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "0d64cbe1c40190971af966ba50853aa5cf11af87ad1f3887c562313dd06efb49",
+  "source_snapshot": "zenodo/18086079"
+ },
+ "zenodo_18167949": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_18167949.csv": {
+    "rows": 7516,
+    "sha256": "bbc863a571667b37ae4aa0ae54f469eb2d424e9b7f68086b2acf9f833133fb0f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "bbc863a571667b37ae4aa0ae54f469eb2d424e9b7f68086b2acf9f833133fb0f",
+  "source_snapshot": "zenodo/18167949"
+ },
+ "zenodo_18195369": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_18195369.csv": {
+    "rows": 1200,
+    "sha256": "992ba58fcc54e39841114f3c08b1f6e906b0c71f4378db42e3f8613cac84b74c"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "992ba58fcc54e39841114f3c08b1f6e906b0c71f4378db42e3f8613cac84b74c",
+  "source_snapshot": "zenodo/18195369"
+ },
+ "zenodo_18480416": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_18480416.csv": {
+    "rows": 11786,
+    "sha256": "e92a70391cf5f6ba6b3fae48fbbefadc3db51e8be066bc103f9f4dffeac1677a"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "47ff9d47b3c590404f574bf54d871bfd3aef8e2ab754ae0c4994080eeda512b4",
+  "source_snapshot": "zenodo/18480416"
+ },
+ "zenodo_18624099": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "id",
+    "Compound",
+    "smiles"
+   ],
+   "mostly_missing": [
+    "CAS_RN"
+   ]
+  },
+  "files": {
+   "zenodo_18624099.csv": {
+    "rows": 2740,
+    "sha256": "950a9a44f978358784e50c4536e0531c385dbaaaa205c690d0168724638d7638"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "e47aa2bd523182f40d14c8827e7255b242842bda7b9b133249939ba8107c5a97",
+  "source_snapshot": "zenodo/18624099"
+ },
+ "zenodo_1885549": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_1885549.csv": {
+    "rows": 1200,
+    "sha256": "a92603ece698326100178f60ece5d92a6e4893f74d139837ff06444046e2246f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "739024526060f17a6365ff23bd8e3ad1de440ad1564583e7f4c8b3568cdad92d",
+  "source_snapshot": "zenodo/1885549"
+ },
+ "zenodo_18889347": {
+  "dropped": {
+   "constant": [
+    " final_planet_status"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_18889347.csv": {
+    "rows": 5000,
+    "sha256": "c0dd1dccea5e82da2de2158cac6e20912fa703d74fdf8825e8a9412aea8f52da"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "af1bb1d2f253d13d43493a107074fef8f35516cca966f3fcd1fc344429ea44fe",
+  "source_snapshot": "zenodo/18889347"
+ },
+ "zenodo_20728928": {
+  "dropped": {
+   "constant": [
+    "technology"
+   ],
+   "identifier_or_text": [
+    "plant_id",
+    "name",
+    "latitude",
+    "longitude",
+    "owner",
+    "nearest_place"
+   ],
+   "mostly_missing": [
+    "gas_steam_turbine_models",
+    "turbine_class",
+    "co2_tonnes_per_year",
+    "co2_source",
+    "co2_basis",
+    "generation_gwh",
+    "gas_turbine_count",
+    "duct_burners",
+    "hrsg_bypass_capability",
+    "carbon_capture",
+    "planned_retirement_year",
+    "us_eia_plant_code",
+    "measured_thermal_efficiency_pct",
+    "measured_heat_rate_btu_per_kwh",
+    "measured_co2_intensity_kg_per_mwh",
+    "measured_capacity_factor",
+    "measured_net_generation_gwh"
+   ]
+  },
+  "files": {
+   "zenodo_20728928.csv": {
+    "rows": 2813,
+    "sha256": "84c2893b397c2142f17d57d57f0316200877e640616a0e65743d99ddd55da7a7"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "a689c73b6658a294da68089570e6a2452c0fe2e280055f6a28680f3dad8bfeb9",
+  "source_snapshot": "zenodo/20728928"
+ },
+ "zenodo_20737995": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Date"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_20737995.csv": {
+    "rows": 10278,
+    "sha256": "42ad1f61128bf9da92512ae84b9711634e441bd3cbc4a98aa5eb70604053eb0f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "dd7c1eed782dd8f1e5c398f3817e18378ed1250ce3fd51dfe6efc0868191e595",
+  "source_snapshot": "zenodo/20737995"
+ },
+ "zenodo_21011827": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "full_name_member"
+   ],
+   "mostly_missing": [
+    "Years_active_guest",
+    "Nationality_2",
+    "Guest_Notes"
+   ]
+  },
+  "files": {
+   "zenodo_21011827.csv": {
+    "rows": 3976,
+    "sha256": "4046c2498a7bce4ea005dcedcd0e51bd8470b570d9ba7cead1d74c928d062f2f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "ea176bc9bf9ee11add502922be53f4b341711230a8ecf325c39c3e966d402d00",
+  "source_snapshot": "zenodo/21011827"
+ },
+ "zenodo_22010190": {
+  "dropped": {
+   "constant": [
+    "created by"
+   ],
+   "identifier_or_text": [
+    "created at",
+    "selection"
+   ],
+   "mostly_missing": [
+    "last update"
+   ]
+  },
+  "files": {
+   "zenodo_22010190.csv": {
+    "rows": 1091,
+    "sha256": "9265e0fcc3ab4af9f2e6d07f8875438e0e7d429b904cd1f9dc5e1c8a3f68edfe"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "24e987e8dcb8a7b61b9c7fc10fadecb0644ef24a6ec5a1c03a77e78b345e9d68",
+  "source_snapshot": "zenodo/22010190"
+ },
+ "zenodo_22262584": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_22262584.csv": {
+    "rows": 1013,
+    "sha256": "9ce014f4125de4b63ca73520258bc7ba1535af5b6cb30657c0a59e7cd94787fa"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "282447b258ce74ed82b9a976c34085ec9e4fd89aadc8223ff47cc8900e9e9213",
+  "source_snapshot": "zenodo/22262584"
+ },
+ "zenodo_23123576": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "row_id"
+   ],
+   "mostly_missing": [
+    "algae_result",
+    "final_compliance",
+    "comments",
+    "zip_codes",
+    "suburb"
+   ]
+  },
+  "files": {
+   "zenodo_23123576.csv": {
+    "rows": 1734,
+    "sha256": "46c217f8184288454e884ed72419e03eaf7032a4fa015472a930048ee9ba2549"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "0396d871c89f586a63efccdeb35b33efdcfce125143bea3a1a43898fe92e9b2d",
+  "source_snapshot": "zenodo/23123576"
+ },
+ "zenodo_23416790": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_23416790.csv": {
+    "rows": 159225,
+    "sha256": "841775ce2958aecc563d58c0d29d756e9a107bd27bead5ab4286657b3eb1e880"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "5a4d9f6e697766850e10e7ae1c3cd646505d6a98a7dde524eaf883cd6658932b",
+  "source_snapshot": "zenodo/23416790"
+ },
+ "zenodo_24149057": {
+  "dropped": {
+   "constant": [
+    "Newspaper_Name",
+    "Role"
+   ],
+   "identifier_or_text": [
+    "Subscription_UUID",
+    "People_UUID",
+    "Subscriber Name",
+    "Subscriber name edited"
+   ],
+   "mostly_missing": [
+    "location inferred",
+    "From_Location",
+    "Date_Written",
+    "Terms",
+    "Subscriber Cost",
+    "Verified",
+    "subscriber coord",
+    "located in the administrative territorial entity",
+    "coordinate location 1",
+    "coordinate location 3",
+    "Notes",
+    "Agent_UUID",
+    "Subscriber Agent",
+    "Agent Location",
+    "agent coord",
+    "agent lat",
+    "agent lng",
+    "Location",
+    "Subscriber Title",
+    "Subscriber Suffix",
+    "House Street",
+    "Occupation",
+    "Non-Jew",
+    "Business Name",
+    "Business Street",
+    "Source",
+    "OG place"
+   ]
+  },
+  "files": {
+   "zenodo_24149057.csv": {
+    "rows": 3559,
+    "sha256": "bbfae3dec084a3dbddf03394cf9580a8fb6f87c93be1e1845a0c95eb66a4017c"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "9d175cdf292964a5d4c0468389352a1135fbe11febb936307c56cf53f6e24666",
+  "source_snapshot": "zenodo/24149057"
+ },
+ "zenodo_2533383": {
+  "dropped": {
+   "constant": [
+    "type",
+    "id_etude",
+    "nom_etude"
+   ],
+   "identifier_or_text": [
+    "date_heure"
+   ],
+   "mostly_missing": [
+    "sexe",
+    "direction",
+    "duree_estimee_min",
+    "rem_obs",
+    "rem_session"
+   ]
+  },
+  "files": {
+   "zenodo_2533383.csv": {
+    "rows": 2275,
+    "sha256": "446913eece9b83afb0d6376c6a5cf4db3adac63b6432556acd25efc3cd47e6a3"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "0b761df8225fe6064c5ac8229db66e841b4d2f69a27705e556276160c61a2b5c",
+  "source_snapshot": "zenodo/2533383"
+ },
+ "zenodo_2578171": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_2578171.csv": {
+    "rows": 17337,
+    "sha256": "782a4e3b20e0c2638c39cd2c93468d6ba5051c7099fd51a79b33345a455090fb"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "d1dceea8b77af67e8ca13f32edf1e685734e565fddd4d3c7fa55e78a9e50cc9a",
+  "source_snapshot": "zenodo/2578171"
+ },
+ "zenodo_3337622": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "SE406",
+    "SE605",
+    "SE610",
+    "SE613",
+    "SE615",
+    "SE616",
+    "SE617",
+    "SE618",
+    "SE619",
+    "SE621",
+    "SE622",
+    "SE623",
+    "SE624",
+    "SE625",
+    "SE630",
+    "SE631",
+    "SE699"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3337622.csv": {
+    "rows": 1728,
+    "sha256": "ceda8b6491f570336b88939d108ca45b3279999f2ff0429ee5b626487df78e5e"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "2299fdb1e6caf7dd51ffe378c8a75c93af30501ea567e1f8303dd48cc7d8ea86",
+  "source_snapshot": "zenodo/3337622"
+ },
+ "zenodo_3384883": {
+  "dropped": {
+   "constant": [
+    "Appartenance actuelle",
+    "Collection",
+    "Continent",
+    "Pays",
+    "D\u00e9partement",
+    "Ville"
+   ],
+   "identifier_or_text": [
+    "Identifiant Fakir",
+    "Num\u00e9ro d'inventaire",
+    "L\u00e9gende d'origine",
+    "L\u00e9gende",
+    "Photo"
+   ],
+   "mostly_missing": [
+    "Mission",
+    "Personnes",
+    "Libre de droits",
+    "R\u00e9gion",
+    "Quartier",
+    "Site"
+   ]
+  },
+  "files": {
+   "zenodo_3384883.csv": {
+    "rows": 4302,
+    "sha256": "5cd4730479b5af190d8108fb60066a508239514d8794eb5156a62d9b9ea88948"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "f640b27ede33e5237d7e1516a94f1739fe9be11da1252c1bd285ac183469d999",
+  "source_snapshot": "zenodo/3384883"
+ },
+ "zenodo_3468654": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Clock"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3468654.csv": {
+    "rows": 92609,
+    "sha256": "9c590195a8ca8287d9ada98dd0bc9a4690fb2713d0fe74d48eff21c430b2234d"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "a64471509b8368a4aef17ed78ad7275d63da54687e8b8131c2b3193d4853dacb",
+  "source_snapshot": "zenodo/3468654"
+ },
+ "zenodo_3522106": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3522106.csv": {
+    "rows": 53940,
+    "sha256": "0e7164799468299f8dc09b006cf396c43717c3dc71f947f0a32cc6e199895b46"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+  "source_snapshot": "zenodo/3522106"
+ },
+ "zenodo_3530273": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Gene"
+   ],
+   "mostly_missing": [
+    "Non-unique Gene name",
+    "QC",
+    "A1_123013_yvelines",
+    "A1_123052_puydedome",
+    "A1_124797_ileetvilaine",
+    "A1_124805_manche",
+    "A1_125476_manche",
+    "A1_125480_manche",
+    "A1_125572_maineetloire",
+    "A1_129742_yvelines",
+    "A1_133496_paris",
+    "A1_133498_basrhin",
+    "A1_133534_calvados",
+    "A1_133584_sarthe",
+    "A1_133638_seineetmarne",
+    "A1_134082_basrhin",
+    "A1_134092_hautesavoie",
+    "A1_134167_calvados",
+    "A1_134798_vienne",
+    "A1_134814_seineetmarne",
+    "A1_134984_gironde",
+    "A1_135082_cantal",
+    "A1_135769_eureetloire",
+    "A1_135830_sarthe",
+    "A1_136927_corse",
+    "A1_136964_tarnetgaronne",
+    "A1_136966_tarnetgaronne",
+    "A1_136991_hautegaronne",
+    "A1_137080_tarnetgaronne",
+    "A1_138322_sarthe",
+    "A1_138853_landes",
+    "A1_138920_nord",
+    "A1_138968_morbihan",
+    "A1_138969_isere",
+    "A1_139355_puydedome",
+    "A1_139371_hautevienne",
+    "A1_140059_calvados",
+    "A1_142635_corse",
+    "A1_152879_calvados",
+    "A1_156610_calvados",
+    "A1_157696_hautevienne",
+    "A1_157698_orne",
+    "A1_157715_orne",
+    "A1_157724_orne",
+    "A1_158813_rhone",
+    "A1_159168_manche",
+    "A1_161394_nord",
+    "A1_162734_manche",
+    "A1_171655_calvados",
+    "A1_171767_calvados",
+    "A1_174568_loiret",
+    "A1_174598_oise",
+    "A1_175746_seinemaritime",
+    "A1_175792_seinemaritime",
+    "A1_179847_maineetloire",
+    "A1_179881_eure",
+    "A1_179945_loireatlantique",
+    "A1_179962_valdoise",
+    "A1_181813_charentemaritime",
+    "A1_182181_hautsdeseine",
+    "A1_182238_calvados",
+    "A1_183521_eure",
+    "A1_183743_ileetvilaine",
+    "A1_183758_eure",
+    "A1_183848_loiret",
+    "A1_184882_hautegaronne",
+    "A1_184884_loireatlantique",
+    "A1_184917_gironde",
+    "A1_184926_mayenne",
+    "A1_184935_orne",
+    "A1_184949_savoie",
+    "A1_184950_drome",
+    "A1_184992_calvados",
+    "A1_185015_oise",
+    "A1_185017_seineetmarne",
+    "A1_185059_hautesavoie",
+    "A1_185070_calvados",
+    "A1_185107_calvados",
+    "A1_186526_vienne",
+    "A1_186555_calvados",
+    "A1_186564_eureetloire",
+    "A2_1393-2_valdemarne",
+    "A2_147025_isere",
+    "A2_150278_herault",
+    "A2_158590_calvados",
+    "A2_167339_valdoise",
+    "A2_169179_martinique",
+    "A2_183112_seineetmarne",
+    "A3_150290_herault",
+    "A3_174768_paris",
+    "A3_187528_paris",
+    "A4_181007_paris",
+    "A6_150013_bouchesdurhone",
+    "A7_161579_calvados",
+    "A8_162024_morbihan",
+    "GCF_000020665.1",
+    "GCF_000072485.1",
+    "GCF_000223885.1",
+    "GCF_000284595.1",
+    "GCF_000287935.1",
+    "GCF_000344215.1",
+    "GCF_000346445.1",
+    "GCF_000355725.1",
+    "GCF_000382065.1",
+    "GCF_000455625.1",
+    "GCF_000455685.1",
+    "GCF_000499565.1",
+    "GCF_000543365.1",
+    "GCF_000597745.1",
+    "GCF_000611735.1",
+    "GCF_000613205.1",
+    "GCF_000742995.1",
+    "GCF_000758465.1",
+    "GCF_000788095.1",
+    "GCF_000877275.1",
+    "GCF_000978875.1",
+    "GCF_001051925.1",
+    "GCF_001068535.1",
+    "GCF_001068765.1",
+    "GCF_001068915.1",
+    "GCF_001068965.1",
+    "GCF_001069005.1",
+    "GCF_001069105.1",
+    "GCF_001069235.1",
+    "GCF_001069295.1",
+    "GCF_001069435.1",
+    "GCF_001069555.1",
+    "GCF_001069565.1",
+    "GCF_001069645.1",
+    "GCF_001069685.1",
+    "GCF_001070325.1",
+    "GCF_001070785.1",
+    "GCF_001071045.1",
+    "GCF_001071115.1",
+    "GCF_001071175.1",
+    "GCF_001071195.1",
+    "GCF_001071285.1",
+    "GCF_001071655.1",
+    "GCF_001071815.1",
+    "GCF_001072155.1",
+    "GCF_001072195.1",
+    "GCF_001072355.1",
+    "GCF_001072635.1",
+    "GCF_001072655.1",
+    "GCF_001073225.1",
+    "GCF_001074595.1",
+    "GCF_001074685.1",
+    "GCF_001074705.1",
+    "GCF_001075145.1",
+    "GCF_001075445.1",
+    "GCF_001075475.1",
+    "GCF_001274595.1",
+    "GCF_001274655.1",
+    "GCF_001274675.1",
+    "GCF_001275075.1",
+    "GCF_001275085.1",
+    "GCF_001275095.1",
+    "GCF_001276185.1",
+    "GCF_001276305.1",
+    "GCF_001276345.1",
+    "GCF_001276355.1",
+    "GCF_001276385.1",
+    "GCF_001286925.1",
+    "GCF_001297005.1",
+    "GCF_001431665.1",
+    "GCF_001431675.1",
+    "GCF_001499695.1",
+    "GCF_001499715.1",
+    "GCF_001499755.1",
+    "GCF_001591205.1",
+    "GCF_001595975.1",
+    "GCF_001619675.1",
+    "GCF_001651505.1",
+    "GCF_001676295.1",
+    "GCF_001676315.1",
+    "GCF_001676375.1",
+    "GCF_001676385.1",
+    "GCF_001676395.1",
+    "GCF_001676435.1",
+    "GCF_001676445.1",
+    "GCF_001693455.1",
+    "GCF_001858265.1",
+    "GCF_001866065.1",
+    "GCF_001997185.1",
+    "GCF_002025605.1",
+    "GCF_002138415.1",
+    "GCF_002189545.2",
+    "GCF_002189565.1",
+    "GCF_002205155.1",
+    "GCF_002205175.1",
+    "GCF_002205225.1",
+    "GCF_002205245.1",
+    "GCF_002205275.1",
+    "GCF_002205295.1",
+    "GCF_002208885.2",
+    "GCF_002738625.1",
+    "GCF_002738635.1",
+    "GCF_002738675.1",
+    "GCF_002738725.1",
+    "GCF_002738765.1",
+    "GCF_002738885.1",
+    "GCF_002738905.1",
+    "GCF_002739015.1",
+    "GCF_002739155.1",
+    "GCF_002739235.1",
+    "GCF_002739255.1",
+    "GCF_002739275.1",
+    "GCF_002739305.1",
+    "GCF_002739315.1",
+    "GCF_002739365.1",
+    "GCF_002739405.1",
+    "GCF_002739455.1",
+    "GCF_002739505.1",
+    "GCF_002739525.1",
+    "GCF_002739555.1",
+    "GCF_002739585.1",
+    "GCF_002739595.1",
+    "GCF_002739605.1",
+    "GCF_002739625.1",
+    "GCF_002739665.1",
+    "GCF_002739675.1",
+    "GCF_002739715.1",
+    "GCF_002739745.1",
+    "GCF_002739755.1",
+    "GCF_002739775.1",
+    "GCF_002739875.1",
+    "GCF_002739915.1",
+    "GCF_002740025.1",
+    "GCF_002740035.1",
+    "GCF_002740165.1",
+    "GCF_002740175.1",
+    "GCF_002740185.1",
+    "GCF_002740265.1",
+    "GCF_002740345.1",
+    "GCF_002740355.1",
+    "GCF_002740365.1",
+    "GCF_002740395.1",
+    "GCF_002740425.1",
+    "GCF_002750935.1",
+    "GCF_002798885.1",
+    "GCF_002798925.1",
+    "GCF_002798945.1",
+    "GCF_002798995.1",
+    "GCF_002799015.1",
+    "GCF_002799025.1",
+    "GCF_002799065.1",
+    "GCF_002799095.1",
+    "GCF_002799105.1",
+    "GCF_002799135.1",
+    "GCF_002799155.1",
+    "GCF_002799165.1",
+    "GCF_002799215.1",
+    "GCF_002799225.1",
+    "GCF_002799235.1",
+    "GCF_002799245.1",
+    "GCF_002799295.1",
+    "GCF_002847385.1",
+    "GCF_002951115.1",
+    "GCF_003006435.1",
+    "GCF_003015035.1",
+    "GCF_003030985.1",
+    "GCF_003057835.1",
+    "GCF_003062325.1",
+    "GCF_003143835.1",
+    "GCF_003172845.1",
+    "GCF_003205835.1",
+    "GCF_003244375.1",
+    "GCF_003244415.1",
+    "GCF_003244425.1",
+    "GCF_003244435.1",
+    "GCF_003244465.1",
+    "GCF_003244495.1",
+    "GCF_003244505.1",
+    "GCF_003244535.1",
+    "GCF_003244545.1",
+    "GCF_003244555.1",
+    "GCF_003244595.1",
+    "GCF_003244615.1",
+    "GCF_003244625.1",
+    "GCF_003244635.1",
+    "GCF_003244645.1",
+    "GCF_003244695.1",
+    "GCF_003244715.1",
+    "GCF_003244725.1",
+    "GCF_003244735.1",
+    "GCF_003244775.1",
+    "GCF_003244785.1",
+    "GCF_003244795.1",
+    "GCF_003244805.1",
+    "GCF_003244855.1",
+    "GCF_003244865.1",
+    "GCF_003244875.1",
+    "GCF_003244885.1",
+    "GCF_900113425.1",
+    "GCF_900475405.1",
+    "GCF_900475685.1",
+    "H_101_beauvais",
+    "H_102_saintnazaire",
+    "H_103_bayonne",
+    "H_104_bayonne",
+    "H_105_bayonne",
+    "H_107_bayonne",
+    "H_108_bayonne",
+    "H_109_cholet",
+    "H_110_cholet",
+    "H_111_cholet",
+    "H_113_st_nazaire",
+    "H_115_stdenis",
+    "H_116_stdenis",
+    "H_117_stdenis",
+    "H_118_stdenis",
+    "H_119_stdenis",
+    "H_120_stdenis",
+    "H_122_stdenis",
+    "H_123_saintdenis",
+    "H_124_stdenis",
+    "H_127_stdenis",
+    "H_128_saintdeneis",
+    "H_133_saintdenis",
+    "H_134_saintdenis",
+    "H_135_saintdenis",
+    "H_138_saintdenis",
+    "H_142_saintdenis",
+    "H_144_saintdenis",
+    "H_145_saintdenis",
+    "H_146_roubaix",
+    "H_149_versailles",
+    "H_150_versailles",
+    "H_151_versailles",
+    "H_152_versailles",
+    "H_153_versailles",
+    "H_154_fougeres",
+    "H_155_fougeres",
+    "H_156_fougeres",
+    "H_160_stpierre",
+    "H_161_stpierre",
+    "H_163_stpierre",
+    "H_165_stpierre",
+    "H_166_stpierre",
+    "H_167_stpierre",
+    "H_16_creteil",
+    "H_184_caen",
+    "H_185_caen",
+    "H_18_creteil",
+    "H_190_caen",
+    "H_196_caen",
+    "H_197_caen",
+    "H_202_aixenprovence",
+    "H_210_mulhouse",
+    "H_211_bastia",
+    "H_219_tourcoing",
+    "H_223_tourcoing",
+    "H_225_tourcoing",
+    "H_226_tourcoing",
+    "H_22_creteil",
+    "H_25_creteil",
+    "H_26_creteil",
+    "H_28_tunis",
+    "H_29_tunis",
+    "H_30_tunis",
+    "H_31_tunis",
+    "H_32_tunis",
+    "H_35_tunis",
+    "H_3_creteil",
+    "H_49_creteil",
+    "H_59_creteil",
+    "H_5_creteil",
+    "H_60_creteil",
+    "H_69_creteil",
+    "H_72_versailles",
+    "H_74_versailles",
+    "H_75_beauvais",
+    "H_76_beauvais",
+    "H_7_creteil",
+    "H_86_creteil",
+    "H_91_creteil",
+    "H_97_creteil"
+   ]
+  },
+  "files": {
+   "zenodo_3530273.csv": {
+    "rows": 22936,
+    "sha256": "964fd82868d13a26a868477a794c7572fdb915ec5c61744bc2d2e74d35233c11"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "6843b43346778927ad6cb993d7e870ec7360bcf568540545c33711ad9b8ec629",
+  "source_snapshot": "zenodo/3530273"
+ },
+ "zenodo_3548902": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "Unnamed: 8",
+    "Unnamed: 9",
+    "Unnamed: 10",
+    "Unnamed: 11",
+    "Unnamed: 12",
+    "Unnamed: 13",
+    "Unnamed: 14",
+    "Unnamed: 15",
+    "Unnamed: 16",
+    "Unnamed: 17"
+   ]
+  },
+  "files": {
+   "zenodo_3548902.csv": {
+    "rows": 1084,
+    "sha256": "9eb19cce1870e568406b4ebb982a5dfc06b645870781191c7eefe78a314ed3a8"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "1c27b274cb512d71383c825ec8a5bf6f4a74e42e2447de6b1e60be29d6c05f02",
+  "source_snapshot": "zenodo/3548902"
+ },
+ "zenodo_3572061": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3572061.csv": {
+    "rows": 47365,
+    "sha256": "d7c7983cc2a5f0403cd67bd3099c53438df238161ab524b105cc51c0e4fbcb08"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "46bbf5daee0fdf773a2f943a73e1731299c7cca56cfd80ce559b7e52fcf3379d",
+  "source_snapshot": "zenodo/3572061"
+ },
+ "zenodo_3609996": {
+  "dropped": {
+   "constant": [
+    "geometry/type",
+    "type"
+   ],
+   "identifier_or_text": [
+    "properties/last_measure"
+   ],
+   "mostly_missing": [
+    "properties/co_F_level",
+    "properties/pm1_F_level",
+    "properties/pm1_level",
+    "properties/no2_F",
+    "properties/no2",
+    "properties/co_level",
+    "properties/pm1_F",
+    "properties/co",
+    "properties/o3_F",
+    "properties/count_SMAQ",
+    "properties/o3_level",
+    "properties/pm25",
+    "properties/pm1",
+    "properties/pm10_F_level",
+    "properties/iuca.level_F_global",
+    "properties/pm25_F_level",
+    "properties/count_F",
+    "properties/pm25_F",
+    "properties/no2_F_level",
+    "properties/pm10_level",
+    "properties/co_F",
+    "properties/pm10",
+    "properties/o3",
+    "properties/pm10_F",
+    "properties/o3_F_level",
+    "properties/no2_level",
+    "properties/pm25_level",
+    "properties/no2_M_level",
+    "properties/no2_M",
+    "properties/pm25_M_level",
+    "properties/o3_M_level",
+    "properties/co_M_level",
+    "properties/pm1_M",
+    "properties/pm10_M",
+    "properties/iuca.level_M_global",
+    "properties/o3_M",
+    "properties/pm25_M",
+    "properties/count_M",
+    "properties/pm10_M_level",
+    "properties/pm1_M_level",
+    "properties/co_M"
+   ]
+  },
+  "files": {
+   "zenodo_3609996.csv": {
+    "rows": 1233,
+    "sha256": "d4f11c959df100c65505350d36740b51f8793971e987dd53df14a8e2ef938f19"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "af2ca05f8eeefc88e991224cf56a94d60671c97b0d12407ecb0d0bb0739c1a60",
+  "source_snapshot": "zenodo/3609996"
+ },
+ "zenodo_3648287": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3648287.csv": {
+    "rows": 49929,
+    "sha256": "f80250953d1f86a9f14fb337b896cb2fd85b4126d394f70e11b9f72c4476d848"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "f80250953d1f86a9f14fb337b896cb2fd85b4126d394f70e11b9f72c4476d848",
+  "source_snapshot": "zenodo/3648287"
+ },
+ "zenodo_3711760": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3711760.csv": {
+    "rows": 15951,
+    "sha256": "fc990bd9c0cd19fe59c5242c21b4627814ebcbfcda2e8c00d2b491f4ea651ebf"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "128347739448b269a3fdbca871bf7c2800537a05d826ee8024953bcd21e5d060",
+  "source_snapshot": "zenodo/3711760"
+ },
+ "zenodo_3747888": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3747888.csv": {
+    "rows": 4740,
+    "sha256": "bf2c3408e7598d729a9ffcea07d92fb6e6869d6d0d13903ba00e4d0edfabd551"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "18804d61897f805b750b292f6ba4bcb3dfb6f66c114298da1db94e81cb7039db",
+  "source_snapshot": "zenodo/3747888"
+ },
+ "zenodo_3820610": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "\ufeffgene"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3820610.csv": {
+    "rows": 37830,
+    "sha256": "9028a30eed16f44b8f6c9678619791ab00db23b4c952877c8fb7c3e57987ee25"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "4d8700272746dd528b1de08b0311ebc27e091c4bf61e1d26497612e26f2728c8",
+  "source_snapshot": "zenodo/3820610"
+ },
+ "zenodo_3871796": {
+  "dropped": {
+   "constant": [
+    "protected",
+    "account_lang"
+   ],
+   "identifier_or_text": [
+    "status_id",
+    "created_at",
+    "text",
+    "mentions_user_id",
+    "mentions_screen_name",
+    "status_url"
+   ],
+   "mostly_missing": [
+    "biodiversity threat",
+    "reply_to_status_id",
+    "reply_to_user_id",
+    "reply_to_screen_name",
+    "hashtags",
+    "symbols",
+    "urls_url",
+    "urls_t.co",
+    "urls_expanded_url",
+    "media_url",
+    "media_t.co",
+    "media_expanded_url",
+    "media_type",
+    "ext_media_url",
+    "ext_media_t.co",
+    "ext_media_expanded_url",
+    "ext_media_type",
+    "quoted_status_id",
+    "quoted_text",
+    "quoted_created_at",
+    "quoted_source",
+    "quoted_favorite_count",
+    "quoted_retweet_count",
+    "quoted_user_id",
+    "quoted_screen_name",
+    "quoted_name",
+    "quoted_followers_count",
+    "quoted_friends_count",
+    "quoted_statuses_count",
+    "quoted_location",
+    "quoted_description",
+    "quoted_verified",
+    "retweet_status_id",
+    "retweet_text",
+    "retweet_created_at",
+    "retweet_source",
+    "retweet_favorite_count",
+    "retweet_retweet_count",
+    "retweet_user_id",
+    "retweet_screen_name",
+    "retweet_name",
+    "retweet_followers_count",
+    "retweet_friends_count",
+    "retweet_statuses_count",
+    "retweet_location",
+    "retweet_description",
+    "retweet_verified",
+    "place_url",
+    "place_name",
+    "place_full_name",
+    "place_type",
+    "country",
+    "country_code"
+   ]
+  },
+  "files": {
+   "zenodo_3871796.csv": {
+    "rows": 9990,
+    "sha256": "dfda82cc389c7ecf794a6e335d1063b417d11b94452c37934fce526c2f4947b4"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "fbd61db8ed91becb2eef236697ed791d974a94fd8b5dfd2171902784087d363c",
+  "source_snapshot": "zenodo/3871796"
+ },
+ "zenodo_3875729": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "*",
+    "*.1",
+    "*.2"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3875729.csv": {
+    "rows": 4733,
+    "sha256": "eb93dc7105040cda1e143a2c15e77ab928b66db86f373d3848e9bdee07794d1d"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "5f3b91720fce950d3a1f31700477024550d8f1a1bc3309c8e3bf59044ef6499e",
+  "source_snapshot": "zenodo/3875729"
+ },
+ "zenodo_3962825": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Species"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3962825.csv": {
+    "rows": 3344,
+    "sha256": "3ff759748b33850dde7cb7ba166f2ce56b1dc4f54c97ce76b55359222b7d3ebd"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "e578614f5140f84cb40deaacdf13b9c7ba2049967374d91c1ea6442e6b9526c9",
+  "source_snapshot": "zenodo/3962825"
+ },
+ "zenodo_3967913": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_3967913.csv": {
+    "rows": 55895,
+    "sha256": "ffb846b26e2302179ba9eacd2af8bef36f33ab4dc8fd201472530058c661a8e3"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "295ef30d8dff67ffa92c2d5b657ef6d33d04ab943143d276b3e95b45450f33d8",
+  "source_snapshot": "zenodo/3967913"
+ },
+ "zenodo_4060232": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "scientificNameAuthorship"
+   ]
+  },
+  "files": {
+   "zenodo_4060232.csv": {
+    "rows": 118760,
+    "sha256": "59aa276143e7389b45576e72df8f937b5723b7c94abf05012d37a5d0697d3fec"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "7fb9fb37b2047722194115d563a15cf4bad1ad3bdc9e0f3e0bde0c382d4f2f76",
+  "source_snapshot": "zenodo/4060232"
+ },
+ "zenodo_4069016": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4069016.csv": {
+    "rows": 6185,
+    "sha256": "0e8a4e06fc6ffa33ec950e2eda8008855e8acc16ae90e3c5c29a9362473d6d27"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "bd70287ef915aa31d828607028e72910481b975fd0383d6c6798e29700f54abc",
+  "source_snapshot": "zenodo/4069016"
+ },
+ "zenodo_4244093": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Fecha_larga",
+    "Recaudaci\u00f3n",
+    "PC1",
+    "PC2",
+    "PC3"
+   ],
+   "mostly_missing": [
+    "AC5",
+    "PC5",
+    "ACR",
+    "PCR"
+   ]
+  },
+  "files": {
+   "zenodo_4244093.csv": {
+    "rows": 3048,
+    "sha256": "98b0d15ef5d9b7635d4b1b94ebbd91f7e570034c80cb21e00682b3e26c53ce64"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "41d1c1ec9f1b42de8457d8055f7baeb1465ba68a6e1822da7d60062c5b858772",
+  "source_snapshot": "zenodo/4244093"
+ },
+ "zenodo_4246805": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Url"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4246805.csv": {
+    "rows": 60057,
+    "sha256": "82343979aebc92e8ae072b54d2b3c41d2622ed1aee6bb2f7e5a783d9c7184f0d"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "2b74218295533da9a5a5c022594d27cb1d777f229b3cddfff0e1612d2378f6fc",
+  "source_snapshot": "zenodo/4246805"
+ },
+ "zenodo_4261145": {
+  "dropped": {
+   "constant": [
+    "building_type",
+    "date"
+   ],
+   "identifier_or_text": [
+    "link"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4261145.csv": {
+    "rows": 10928,
+    "sha256": "202c1c9306c61eaefa8c6a5aef27c234c5ca0b3d4cc856bf4cc9176c9f60379c"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "679e95bde21b3a3fdeaa52adfe3240d793c0c1271b50adc7954550ab27ab37aa",
+  "source_snapshot": "zenodo/4261145"
+ },
+ "zenodo_4318615": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4318615.csv": {
+    "rows": 86494,
+    "sha256": "62be21389b78d756f1298960171dfe469f4cabc1cb1005d9bfb6ff2830c21b2b"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "b2924482b8f053ff69fc5edaf60a59882483c691f2cb8dc23882663eb04111f8",
+  "source_snapshot": "zenodo/4318615"
+ },
+ "zenodo_4390446": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "ResponseID"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4390446.csv": {
+    "rows": 1902,
+    "sha256": "4c4c52806157371b9715bd12bd5b71b6ec295e58e16b0ea1822eee7316e968bd"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "9c9a515811b25acce7dfecae34212b865327ed3d3886afa0aa502710813ebf9b",
+  "source_snapshot": "zenodo/4390446"
+ },
+ "zenodo_4474292": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4474292.csv": {
+    "rows": 7650,
+    "sha256": "c96390c5608ff0818e9b96c9e5bff3ed4e58c69f463d392144be56c7a95044f6"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "a901d15c246d27fb8cd6670d0ed56c382a6a36f0f90d29cdcde04620957991f2",
+  "source_snapshot": "zenodo/4474292"
+ },
+ "zenodo_4514765": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Scientific name [IUCN Redlist]",
+    "Scientific name [BirdTree]",
+    "Scientific name [Phylogeny]",
+    "Common name(s) [IUCN Redlist]"
+   ],
+   "mostly_missing": [
+    "Subspecies",
+    "Altitudinal migration [Barcante et al. 2017]"
+   ]
+  },
+  "files": {
+   "zenodo_4514765.csv": {
+    "rows": 6579,
+    "sha256": "0a949c73b6d0d3060ed71b5cee446a9acfd79a32ef706579ba2d9cf63cbee1a6"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "432b5d07e806189de07790c9de894f273522a11c01c702711708d079ddb4e676",
+  "source_snapshot": "zenodo/4514765"
+ },
+ "zenodo_4515604": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4515604.csv": {
+    "rows": 8551,
+    "sha256": "337f41fd1735ea2bb2131532f93d2251102c419bce2a0d623e18b7305a7d86c1"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "1c9575c48d802bc6ca9714d5126989a42afb05a15529549cb75f55f2bc97c9de",
+  "source_snapshot": "zenodo/4515604"
+ },
+ "zenodo_4599655": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Vote_time"
+   ],
+   "mostly_missing": [
+    "mean.act_5",
+    "grad.act_5",
+    "sd.act_5",
+    "grad.act_15",
+    "sd.act_15"
+   ]
+  },
+  "files": {
+   "zenodo_4599655.csv": {
+    "rows": 3843,
+    "sha256": "6e072909450cca31a189f1addf8ae8b59c673f86ae3c29d7a918bdf44b0e2742"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "5cf458abe9bcf3dc607f8807f8e2502bcdde69c78a4affa9fbbca238233471c2",
+  "source_snapshot": "zenodo/4599655"
+ },
+ "zenodo_4660007": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "link",
+    "Dimensions",
+    "name",
+    "image"
+   ],
+   "mostly_missing": [
+    "Maximum shutter speed (electronic)",
+    "Build quality",
+    "Number of cross-type focus points",
+    "Microphone port",
+    "Number of lenses",
+    "Performance",
+    "review_link",
+    "Viewfinder magnification",
+    "Image stabilization notes",
+    "Screen Quality",
+    "GPS notes",
+    "Boosted ISO (minimum)",
+    "Viewfinder / screen rating",
+    "Speed and Responsiveness",
+    "Focal length multiplier",
+    "Video Quality",
+    "Boosted ISO (maximum)",
+    "Screen type",
+    "Still Image Quality",
+    "Viewfinder coverage",
+    "Value",
+    "Metering modes",
+    "Wireless notes",
+    "Viewfinder resolution",
+    "Movie / video mode",
+    "Image quality (raw)",
+    "Connectivity",
+    "review_award",
+    "Lens mount",
+    "Manual exposure mode",
+    "Metering & focus accuracy",
+    "Durability",
+    "Speaker",
+    "Image quality (jpeg)",
+    "Optics",
+    "MSRP",
+    "Ergonomics and Handling",
+    "Flash performance",
+    "GPS",
+    "Performance (speed)",
+    "Features",
+    "Wireless",
+    "Exposure and focus accuracy",
+    "Ergonomics & handling",
+    "AE Bracketing",
+    "Battery Life (CIPA)",
+    "USB charging",
+    "Modes",
+    "review_value",
+    "Subject / scene modes",
+    "CIPA image stabilization rating",
+    "Videography notes",
+    "Low light / high ISO performance",
+    "Field of view",
+    "WB Bracketing",
+    "Camera and Photo Features",
+    "Processor",
+    "Headphone port",
+    "Number of focus points"
+   ]
+  },
+  "files": {
+   "zenodo_4660007.csv": {
+    "rows": 2490,
+    "sha256": "ddfb20d21ad24f4ac8a3298dc76dddae9ce27cb64e7898152ce4b28b3ad6403f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "8072b6d811fdbdac59a3f04113b631b178365d28f8cfe22481a3fbe599f9101e",
+  "source_snapshot": "zenodo/4660007"
+ },
+ "zenodo_4671018": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Name",
+    "Link",
+    "nom"
+   ],
+   "mostly_missing": [
+    "challenge",
+    "championnat",
+    "pays_arrivee",
+    "pays_depart"
+   ]
+  },
+  "files": {
+   "zenodo_4671018.csv": {
+    "rows": 8139,
+    "sha256": "397484d159009486c50765e9d357131f5f70b4f3c0e6bf6bab922e8cb37b25cc"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "4f8f94958189da7b5359dc6957f49e18feec8c47920a63cc5118668c4b128be4",
+  "source_snapshot": "zenodo/4671018"
+ },
+ "zenodo_4709394": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "ID_N",
+    "Author(s)",
+    "Title"
+   ],
+   "mostly_missing": [
+    "Journal/Anthology title",
+    "Publisher(s)",
+    "Editor(s)",
+    "Volume",
+    "Issue/no",
+    "Original language",
+    "DOI",
+    "Subjects/categories",
+    "URL",
+    "Unnamed: 18",
+    "Unnamed: 19",
+    "Unnamed: 20",
+    " "
+   ]
+  },
+  "files": {
+   "zenodo_4709394.csv": {
+    "rows": 10929,
+    "sha256": "c4f18e8c2a5cfeaab5d7974cbd75800b750343e511eec76ad719f50735a0f16c"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "fb50fe8886aaddc7ecc4a23f7a1fa4a7e2a9100d1c65ebbe26dd1da7e6ec2e90",
+  "source_snapshot": "zenodo/4709394"
+ },
+ "zenodo_4757731": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Protein_ID",
+    "Trembl_Hit",
+    "NCBI_hit",
+    "Symbio_DB_hit"
+   ],
+   "mostly_missing": [
+    "Swiss-Prot_Hit",
+    "SP_E-value",
+    "Swiss-Prot_Description",
+    "Symbio_DB_Description"
+   ]
+  },
+  "files": {
+   "zenodo_4757731.csv": {
+    "rows": 37621,
+    "sha256": "c049ddcf8bc520c4c949111cb9b395c50c4264e2bcc31e63fec8ac9065c11fb0"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "f74dfb3685f397abace2a8f5e9e4fa385cb92830c8b5629c667e604a43dd4ef4",
+  "source_snapshot": "zenodo/4757731"
+ },
+ "zenodo_4782892": {
+  "dropped": {
+   "constant": [
+    "species"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "locality",
+    "occurrenceStatus"
+   ]
+  },
+  "files": {
+   "zenodo_4782892.csv": {
+    "rows": 1771,
+    "sha256": "7cc39a18ae9115621a403c15508be433d2e27ff9da96c0360f0471bdfe405c85"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "ba2b28a63de611013be6a86a47ecb04e9c202e1a3c72ea77ccd59c54c2eecef7",
+  "source_snapshot": "zenodo/4782892"
+ },
+ "zenodo_4815499": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "inaccessible_nest_rlha"
+   ]
+  },
+  "files": {
+   "zenodo_4815499.csv": {
+    "rows": 5918,
+    "sha256": "4bc14defdb8d2e98594c747c84d86c443914df44a3f1a358c167b77fffdb17be"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "0688990fd3b6a2ff9cc3fcf8651f106dff3b7eb40ddcab2b3f1a62aa99a18d4e",
+  "source_snapshot": "zenodo/4815499"
+ },
+ "zenodo_4931949": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4931949.csv": {
+    "rows": 40764,
+    "sha256": "5985ee54ec15e65e43711f82378d896c9493c03652645b3c2120b7b61c042216"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "df362ad22180d8931179bd29ebae7ff3586b7bf0fb62543b1960596f308b7296",
+  "source_snapshot": "zenodo/4931949"
+ },
+ "zenodo_4935417": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4935417.csv": {
+    "rows": 1350,
+    "sha256": "93d71b7390ac89da862b9e5c171c01d289f27f9496ba784201d145e77dbf5048"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "ee3b737194d6372cfe033e48e2d676aa188804eb0c38fe40c26cc7e9c40bf142",
+  "source_snapshot": "zenodo/4935417"
+ },
+ "zenodo_4939369": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "query"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4939369.csv": {
+    "rows": 97927,
+    "sha256": "192884994d636e7c1b3687a28ec311649158b40d2bfee47b687a91c70d5b1865"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "81933b42ebc21a52c45bfe76202b0a5302a6301b4e626fac9fa05163df3bbe82",
+  "source_snapshot": "zenodo/4939369"
+ },
+ "zenodo_4939518": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "inventorstate",
+    "v18"
+   ]
+  },
+  "files": {
+   "zenodo_4939518.csv": {
+    "rows": 22397,
+    "sha256": "ee84bdce0c7de9e7dbb657122984ccfdedfeb9a3dde37baa212be00168da8851"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "49252fe062ae4e75fcfc6b8342095d3b25a11622b07b933e211bb4926444b079",
+  "source_snapshot": "zenodo/4939518"
+ },
+ "zenodo_4944771": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "*",
+    "*.1",
+    "*.2",
+    "*.17",
+    "*.18",
+    "*.19"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4944771.csv": {
+    "rows": 42793,
+    "sha256": "df257aa73a7707c2730fdcb4df1ca435386cb2305f3570c3019a737a0d5eb728"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "235fd57c6c7dde1f87d9fe87859b791cf271b1c69d31bf10566177d33cb3a9bd",
+  "source_snapshot": "zenodo/4944771"
+ },
+ "zenodo_4945479": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "Size2012",
+    "Survival2012_2013"
+   ]
+  },
+  "files": {
+   "zenodo_4945479.csv": {
+    "rows": 1147,
+    "sha256": "2fc90af0550e6f92178696837d942c84830409efe2ffc723c04a29e6fb707479"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "10478b6d77cbbdf025fa5e4bf872010994d441a24f20ec6a935e067eb9df3f5b",
+  "source_snapshot": "zenodo/4945479"
+ },
+ "zenodo_4946671": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4946671.csv": {
+    "rows": 1452,
+    "sha256": "0d3617435da8c5a6c31b453c3a1ad88050e87748e4774a154c1369b757c2d37d"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "3f31d4a69a2c589998c018ff06dffc9ce7a9749783390d52ce5735b0a2635d1f",
+  "source_snapshot": "zenodo/4946671"
+ },
+ "zenodo_4947590": {
+  "dropped": {
+   "constant": [
+    "\ufeffSUBJECT"
+   ],
+   "identifier_or_text": [
+    "Exams_percent",
+    "Course_percent",
+    "NonExam_percent",
+    "ZExams_percent",
+    "ZCourse_percent",
+    "ZNonExam_percent"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4947590.csv": {
+    "rows": 1561,
+    "sha256": "eb10ad91c31b5fbcfe83c3aa801ac8f7ddca864940f60e1fd45f928f9f020e81"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "6e3110679ff00f82e9ff0b4b2aed2f8c160e22a3cbec2a887b4a517e6360a892",
+  "source_snapshot": "zenodo/4947590"
+ },
+ "zenodo_4950003": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "File"
+   ],
+   "mostly_missing": [
+    "box",
+    "parentg"
+   ]
+  },
+  "files": {
+   "zenodo_4950003.csv": {
+    "rows": 12075,
+    "sha256": "ca5dcce55313028ad9c6bce73f7cff1fc2887ea23e2a8dd129331fe33358f6af"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "7894ef19a270e46a8c0a5149c302523370ed28364f40054bb368878f488d6185",
+  "source_snapshot": "zenodo/4950003"
+ },
+ "zenodo_4952805": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "id",
+    "pop"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4952805.csv": {
+    "rows": 1035,
+    "sha256": "0d8cdcc8a437995e78993d95c536d6ad6b75915a82bceef18516ab4be2a0f447"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "221efcbc18de247abf324fee49607d244273a052498fecd1b31ee3d24dd32a2c",
+  "source_snapshot": "zenodo/4952805"
+ },
+ "zenodo_4954330": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "Data do Parecer",
+    "Hora do Parecer"
+   ]
+  },
+  "files": {
+   "zenodo_4954330.csv": {
+    "rows": 371401,
+    "sha256": "b0cbd196bd49d41f1100179a43f071fb45ebcff5fb3a8a7046a55bb8aa3cbde2"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "7ae7d3d66cf9e59349742a79d44e2861ad5f2d0bf8a3bb196b1c43dd8c12e394",
+  "source_snapshot": "zenodo/4954330"
+ },
+ "zenodo_4954909": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "PositionID",
+    "DistPopCore_km_2006",
+    "SolarRad_kWh",
+    "DistMainRoad_km"
+   ],
+   "mostly_missing": [
+    "Year",
+    "BirthYear",
+    "Sex"
+   ]
+  },
+  "files": {
+   "zenodo_4954909.csv": {
+    "rows": 1120,
+    "sha256": "64b9afe103621d80069276963d3d6d5ae40a1ff805bd3a5700695a2a02914d95"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "26bd2957287ad267ffbd27d527634ce254077439272f825d12df0f76bc6024ec",
+  "source_snapshot": "zenodo/4954909"
+ },
+ "zenodo_4960408": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "ind"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4960408.csv": {
+    "rows": 1793,
+    "sha256": "133002a8ab5927f6c10a7d2b2f71dafeae9ed75189349286d8112046a36c4355"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "66f50c2c23ad966739c32c16423c09b875567a71f228af7c2cce6f53e895ab40",
+  "source_snapshot": "zenodo/4960408"
+ },
+ "zenodo_4961781": {
+  "dropped": {
+   "constant": [
+    "site",
+    "ref.x",
+    "dead",
+    "decay"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4961781.csv": {
+    "rows": 1923,
+    "sha256": "1fe904b6aa7e6ffed58ba3fa090bfc7c3d3652720624d734d91a75af6403a8ee"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "6b205051ab59b66e18d431409bab202afb9b5815b8e4d6d7d249732f4d919d1d",
+  "source_snapshot": "zenodo/4961781"
+ },
+ "zenodo_4961979": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4961979.csv": {
+    "rows": 30951,
+    "sha256": "0ac5cb7dee850b5f9a20cd237e634ea6ca80cef74905e540f9139e2abe99055e"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "dd97e46678f02b6982b237cfe3492d44cf21fb25c0ec7bb5c22a901258073d47",
+  "source_snapshot": "zenodo/4961979"
+ },
+ "zenodo_4963705": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4963705.csv": {
+    "rows": 8619,
+    "sha256": "be99edf3e40343e170bfc38cfdb094f046933dcc013b7005e75d6f1416c87112"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "6444dc932a7d3fd456e540cff1668b855f97291a8d06b2ff32dcbc89d02a3ccb",
+  "source_snapshot": "zenodo/4963705"
+ },
+ "zenodo_4972148": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4972148.csv": {
+    "rows": 2974,
+    "sha256": "bd5ebd67c6560c487e1b07325252e24cd33f3572640f291c98bc659323225e53"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "213521448c07c15ad0b005d2cc5967982eec3841c02701bffd93a21a5efb07c2",
+  "source_snapshot": "zenodo/4972148"
+ },
+ "zenodo_4973312": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4973312.csv": {
+    "rows": 3460,
+    "sha256": "3eb344daabeccb2d04a2b5543ac3d9e50dab27f520a958ba75f32d5b1a6c43d5"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "1c3c80d81672fc717edd5c29658d4efb2d62d3f9b666072b95f6398e996156c3",
+  "source_snapshot": "zenodo/4973312"
+ },
+ "zenodo_4988729": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4988729.csv": {
+    "rows": 1338,
+    "sha256": "394819f12de5a7760d76ac5b452ac6e2412297c8831a7d5c185e164b6535caf6"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "6994304ac377540c87b57560ecec50f72e8514494f9edd034eae2b5ed18f61c1",
+  "source_snapshot": "zenodo/4988729"
+ },
+ "zenodo_4989552": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "title"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4989552.csv": {
+    "rows": 140000,
+    "sha256": "7970fbf6f9d6e0a50e3d2787bbb03a0184feb675c4fa38ae7179a25eafcd4c8a"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "d1cddcda60ef7415a09af33f0e9f7f9b403af2ed25a59d89396059a69f21ee06",
+  "source_snapshot": "zenodo/4989552"
+ },
+ "zenodo_4992307": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4992307.csv": {
+    "rows": 3360,
+    "sha256": "61c987a455db6aa04ee92eda0ad1f3d7dab7c298a4734bb8442052d087806328"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "a3e60b72d54fd4b048012c2cf2c38979dc1e5f5229812f586bb2836bf9a93df4",
+  "source_snapshot": "zenodo/4992307"
+ },
+ "zenodo_4995397": {
+  "dropped": {
+   "constant": [
+    "AS",
+    "CG",
+    "HP"
+   ],
+   "identifier_or_text": [
+    "DateTime"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4995397.csv": {
+    "rows": 1561,
+    "sha256": "54e7662308731c411ee53385c3cc929aaf814b0fc412e6c3d7b793b8be3ca5ff"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "8b2fb6078adf44e5c1df599e4af7a46d900da6a425c55947a88533e1ba4218a8",
+  "source_snapshot": "zenodo/4995397"
+ },
+ "zenodo_4996478": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "NAME"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_4996478.csv": {
+    "rows": 1240,
+    "sha256": "81ad3627142a95a318ec5f9f7184f32a19eb972773bb35507a953620c2538648"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "2ab5086633d4b7ecb2645db8ad670bc2dcf32cd2e05e55da5a5fab42586e9dbc",
+  "source_snapshot": "zenodo/4996478"
+ },
+ "zenodo_5000328": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5000328.csv": {
+    "rows": 7764,
+    "sha256": "8d67ea54d08a9e359ac8b8a049b218abfaec8665a98d66d05980bd1e6c6d86b3"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "4df7e050e86df39ae08e5956d515a015efcd3855b83c8c74228a32c620091803",
+  "source_snapshot": "zenodo/5000328"
+ },
+ "zenodo_5001114": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "datetime"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5001114.csv": {
+    "rows": 115194,
+    "sha256": "5a41572b4ce8e2ee131e09211532316204269259269dcc81e67b8fadc8df7834"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "461c272c0bc7680dd348590a5b60995c1bbc2c2e3310f8ff00b7f0803028acd5",
+  "source_snapshot": "zenodo/5001114"
+ },
+ "zenodo_5001448": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5001448.csv": {
+    "rows": 66600,
+    "sha256": "cf4747f81551757b900274ef4fb4ad465276dfd0c58202199517254f4f0b3af3"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "ba580ce50f0651fc4d49a3a53ac8d5761c1853d1923cae51d8e012d3518d13a4",
+  "source_snapshot": "zenodo/5001448"
+ },
+ "zenodo_5005298": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5005298.csv": {
+    "rows": 2556,
+    "sha256": "c7df2be30d1e44af16d8d7bdd4e7946b99067e14649daac069d83e3431343f62"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "cd0cf0e6bfbfc8bf8dae84ef890feffdc76865285a76a8824e8adaa2fb5a5b42",
+  "source_snapshot": "zenodo/5005298"
+ },
+ "zenodo_5007373": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5007373.csv": {
+    "rows": 1329,
+    "sha256": "a5a93d837f4154b96c812be60d5a668874363e4024361461d6c7f2fa2e752410"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "148f1da04f11b009432d973cbf8dc143f94ddaaa2b23ed13f6ee14a035887580",
+  "source_snapshot": "zenodo/5007373"
+ },
+ "zenodo_5008969": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "JW_mass",
+    "JWRitland_resid_eye"
+   ]
+  },
+  "files": {
+   "zenodo_5008969.csv": {
+    "rows": 3600,
+    "sha256": "2be38073e77975c7a192d1647e24e6ce2454bbc786b5c9469c056d42e0762f27"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "4c9649ec025497c23fc08ee01c74a62a38e0b1455e57e16c6638a764ca90d1d9",
+  "source_snapshot": "zenodo/5008969"
+ },
+ "zenodo_5009938": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5009938.csv": {
+    "rows": 6300,
+    "sha256": "50583246af0c4b05b1769728077d92e73a1113edfa04c7d05fde9afbccbb0bb1"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "9dd628017369be8ea081abfcebf9daba7734cafc6ff20df9eaadda3281b17ca9",
+  "source_snapshot": "zenodo/5009938"
+ },
+ "zenodo_5015765": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5015765.csv": {
+    "rows": 8361,
+    "sha256": "dffdd7db13d5beee666bce3df5b417895840d1cf8e39dc480fd975665b44e268"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "e84533c6cbcc6575c1c2dd93a9da56e173433c346292e9eadc87ba5712fa828e",
+  "source_snapshot": "zenodo/5015765"
+ },
+ "zenodo_5017153": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5017153.csv": {
+    "rows": 6388,
+    "sha256": "19e1555d9615f8691c093a369be81eb69fd0e05f1f8b1e4ca741b21caf0c0873"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "c2f2d3f9ea93e8f90aca21ace43b51f77a5d261bfde6ee259f0e6c2cfe8ef592",
+  "source_snapshot": "zenodo/5017153"
+ },
+ "zenodo_5017601": {
+  "dropped": {
+   "constant": [
+    "MS_BS"
+   ],
+   "identifier_or_text": [
+    "Age_baseline"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5017601.csv": {
+    "rows": 1132,
+    "sha256": "3fe50946250c6ac3cc67e90b3cf45766ccb3eb4b829f9be675dbefe220724e52"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "d1b252af54299f0a6476fe30dff5615116dbcafea19ec7cf0aceffa2b5e6632c",
+  "source_snapshot": "zenodo/5017601"
+ },
+ "zenodo_5018654": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Ref_ID"
+   ],
+   "mostly_missing": [
+    "Device_2",
+    "Device_3",
+    "Device_4",
+    "D2_AC1",
+    "D3_AC1",
+    "D4_AC1",
+    "Study_Category_2",
+    "Study_Category_3",
+    "Number_Treatment",
+    "Number_Control",
+    "Min_Mass_pc",
+    "Max_Mass_pc"
+   ]
+  },
+  "files": {
+   "zenodo_5018654.csv": {
+    "rows": 5743,
+    "sha256": "cee5da6f8e5324b62c206cc15a1214daddaac4a84df0be9f61aa6c0e95734035"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "f7442f3f8b834022bd2438c6e7a4f1ab4f37fab86ab2c662943e8544e788a969",
+  "source_snapshot": "zenodo/5018654"
+ },
+ "zenodo_5025004": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5025004.csv": {
+    "rows": 8774,
+    "sha256": "d555326ac2b4de076507cc00495efcc289a30cc521fdcadb2a43cca52f93fcc8"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "b8994edc5bf456e91c2a14159814f69a86831618a795492f0eb47799ab3a5292",
+  "source_snapshot": "zenodo/5025004"
+ },
+ "zenodo_5064041": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "sample-ID"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5064041.csv": {
+    "rows": 1331,
+    "sha256": "14d06dabc20f9de44ee103202cff2d9843243acf42a2cf68ea2330e131422fc1"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "4ec6110211a8d89700241609d0d2244c0b80508b25617b3890342c3885ec8f97",
+  "source_snapshot": "zenodo/5064041"
+ },
+ "zenodo_5190533": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "UTMCode",
+    "Grid"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5190533.csv": {
+    "rows": 5324,
+    "sha256": "98bac48785c43d07c88698cb070d87b15c4f18225c1b3a52a5381fc184838e5b"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "5bb1e6db43c4ac36154d5ed2259d25e6125e438f4695482c206e1fcdad784b36",
+  "source_snapshot": "zenodo/5190533"
+ },
+ "zenodo_5525413": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5525413.csv": {
+    "rows": 2027,
+    "sha256": "768cab9184972c17ce3a89ce80c0ec6f56905b96df16e4539e487b47358209ea"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "37ac2d336891b55e9826dfaf4f73ab719af096e8e6295941078a37706ee04f32",
+  "source_snapshot": "zenodo/5525413"
+ },
+ "zenodo_5549758": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5549758.csv": {
+    "rows": 184190,
+    "sha256": "eb866348cc50aa75f6e95f86ded2f65585cb5f9cc3531c5238d286fedf70adc1"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "8bc5f5d9586c9c537bd8dffc2391d3cf8af4a619a7a62ab551eb30ca18e54523",
+  "source_snapshot": "zenodo/5549758"
+ },
+ "zenodo_5559659": {
+  "dropped": {
+   "constant": [
+    "Y95"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5559659.csv": {
+    "rows": 9314,
+    "sha256": "c4e271de70e999d5f83cae501da53eb5489b9f28424143f59d386db2b88c8a05"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "72a9dd4be32cf2a2fb1077e16a72dbeeda2f5399b852d175bb982f57458722f6",
+  "source_snapshot": "zenodo/5559659"
+ },
+ "zenodo_5575189": {
+  "dropped": {
+   "constant": [
+    "type"
+   ],
+   "identifier_or_text": [
+    "date"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5575189.csv": {
+    "rows": 19278,
+    "sha256": "32148154673723bf9c14dd66038a99ff30ad8de8dfea22b3e1c63ca59fbe3d7c"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "156b1ee2d72b20244ad378020abd7da30e8c006fc58c7e72e6864f1f23a0029d",
+  "source_snapshot": "zenodo/5575189"
+ },
+ "zenodo_5594938": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "titulo"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5594938.csv": {
+    "rows": 1000,
+    "sha256": "2a4516af8d0c531ec2e5b501ff20aa837e80709df6e63896c6201aab1750890c"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "7059cf834eb8df0298196924bf9e01be1ca974dae40180ff6a9670faa6527c62",
+  "source_snapshot": "zenodo/5594938"
+ },
+ "zenodo_5706039": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5706039.csv": {
+    "rows": 6925,
+    "sha256": "8c36b7860c287443ff731e8d7dda488a3cc0cb6773ce7b1028b7ce2860d848e9"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "85486872e4600887c75f51e8164d9c52866350457b95e650bad0b2fcce3e2429",
+  "source_snapshot": "zenodo/5706039"
+ },
+ "zenodo_570921": {
+  "dropped": {
+   "constant": [
+    "AssessmentYear"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "Low_Recruitment",
+    "High_Recruitment",
+    "Low_TBiomass",
+    "High_TBiomass",
+    "Low_SSB",
+    "High_SSB",
+    "OfficialLandings",
+    "Catches",
+    "Discards",
+    "IBC",
+    "Unallocated_Removals",
+    "YieldSSB",
+    "Low_F",
+    "High_F",
+    "F_Landings",
+    "F_Discards",
+    "F_IBC",
+    "F_Unallocated",
+    "Fmanagement",
+    "Bmanagement",
+    "RecruitmentLength"
+   ]
+  },
+  "files": {
+   "zenodo_570921.csv": {
+    "rows": 3071,
+    "sha256": "76e9820f7770614a35727010e6fa56e29c8e2429246c8ce18ea0c570ee62acdd"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "7f9bccdb049385f3b771f0a872f28941f000a0942b7cf1b4dbbd0324fe21dbe5",
+  "source_snapshot": "zenodo/570921"
+ },
+ "zenodo_5716340": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5716340.csv": {
+    "rows": 178476,
+    "sha256": "2b00655db3be3ca1aa7af52be1804305d5459b14eec07788f781b313dddafc67"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "ceda7913fa41755a03db2a61882c94444dae6b9918d0dd95ae9de4bb06d87eed",
+  "source_snapshot": "zenodo/5716340"
+ },
+ "zenodo_5785711": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_5785711.csv": {
+    "rows": 52384,
+    "sha256": "67c81c48776e953de3fb6a9ef77a739f9ce883f70ed0bab5a3278237a5647366"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "3ca869327373de0023d3225f17db17dcd1be3e96358be8e477be7499121ba64c",
+  "source_snapshot": "zenodo/5785711"
+ },
+ "zenodo_5914956": {
+  "dropped": {
+   "constant": [
+    "cf_status_thunderbird_esr60",
+    "cf_status_thunderbird_esr68",
+    "cf_tracking_firefox_esr60",
+    "cf_tracking_firefox_esr68",
+    "cf_tracking_thunderbird_esr60",
+    "cf_tracking_thunderbird_esr68",
+    "groups",
+    "is_cc_accessible",
+    "is_creator_accessible",
+    "regressed_by"
+   ],
+   "identifier_or_text": [
+    "blocks",
+    "cc",
+    "cc_detail",
+    "creation_time",
+    "depends_on",
+    "last_change_time",
+    "summary"
+   ],
+   "mostly_missing": [
+    "alias",
+    "cf_backlog",
+    "cf_blocking_20",
+    "cf_blocking_fennec",
+    "cf_blocking_seamonkey21",
+    "cf_blocking_thunderbird31",
+    "cf_blocking_webextensions",
+    "cf_bmo_component_move",
+    "cf_cab_review",
+    "cf_colo_site",
+    "cf_crash_signature",
+    "cf_data_science_status",
+    "cf_due_date",
+    "cf_firefox_messaging_system",
+    "cf_last_resolved",
+    "cf_locale",
+    "cf_platform_rel",
+    "cf_qa_whiteboard",
+    "cf_rank",
+    "cf_status_conduit_push",
+    "cf_status_firefox25",
+    "cf_status_firefox26",
+    "cf_status_firefox27",
+    "cf_status_firefox28",
+    "cf_status_firefox29",
+    "cf_status_firefox33",
+    "cf_status_firefox34",
+    "cf_status_firefox40",
+    "cf_status_firefox41",
+    "cf_status_firefox42",
+    "cf_status_firefox43",
+    "cf_status_firefox44",
+    "cf_status_firefox45",
+    "cf_status_firefox46",
+    "cf_status_firefox47",
+    "cf_status_firefox48",
+    "cf_status_firefox49",
+    "cf_status_firefox50",
+    "cf_status_firefox51",
+    "cf_status_firefox52",
+    "cf_status_firefox53",
+    "cf_status_firefox54",
+    "cf_status_firefox55",
+    "cf_status_firefox56",
+    "cf_status_firefox57",
+    "cf_status_firefox58",
+    "cf_status_firefox59",
+    "cf_status_firefox60",
+    "cf_status_firefox61",
+    "cf_status_firefox62",
+    "cf_status_firefox63",
+    "cf_status_firefox64",
+    "cf_status_firefox65",
+    "cf_status_firefox66",
+    "cf_status_firefox67",
+    "cf_status_firefox67_0_1",
+    "cf_status_firefox_esr52",
+    "cf_status_fxios_v11_0",
+    "cf_status_fxios_v11_1",
+    "cf_status_fxios_v12_0",
+    "cf_status_fxios_v12_1",
+    "cf_status_fxios_v12_2",
+    "cf_status_fxios_v13_0",
+    "cf_status_fxios_v13_1",
+    "cf_status_fxios_v13_2",
+    "cf_status_fxios_v13_3",
+    "cf_status_fxios_v14_0",
+    "cf_status_fxios_v14_1",
+    "cf_status_fxios_v14_2",
+    "cf_status_fxios_v14_3",
+    "cf_status_fxios_v15_0",
+    "cf_status_fxios_v15_1",
+    "cf_status_fxios_v16_0",
+    "cf_status_geckoview62",
+    "cf_status_geckoview66",
+    "cf_status_seamonkey21",
+    "cf_status_seamonkey210",
+    "cf_status_seamonkey211",
+    "cf_status_seamonkey249",
+    "cf_status_seamonkey253",
+    "cf_status_seamonkey256",
+    "cf_status_seamonkey257esr",
+    "cf_status_seamonkey258",
+    "cf_status_seamonkey259",
+    "cf_status_seamonkey263",
+    "cf_status_thunderbird_59",
+    "cf_status_thunderbird_60",
+    "cf_status_thunderbird_61",
+    "cf_status_thunderbird_62",
+    "cf_status_thunderbird_63",
+    "cf_status_thunderbird_64",
+    "cf_status_thunderbird_65",
+    "cf_status_thunderbird_66",
+    "cf_status_thunderbird_67",
+    "cf_status_thunderbird_68",
+    "cf_status_thunderbird_69",
+    "cf_status_thunderbird_70",
+    "cf_tracking_bmo_push",
+    "cf_tracking_conduit_push",
+    "cf_tracking_e10s",
+    "cf_tracking_firefox30",
+    "cf_tracking_firefox31",
+    "cf_tracking_firefox45",
+    "cf_tracking_firefox46",
+    "cf_tracking_firefox47",
+    "cf_tracking_firefox50",
+    "cf_tracking_firefox51",
+    "cf_tracking_firefox52",
+    "cf_tracking_firefox53",
+    "cf_tracking_firefox61",
+    "cf_tracking_firefox63",
+    "cf_tracking_firefox64",
+    "cf_tracking_firefox65",
+    "cf_tracking_firefox66",
+    "cf_tracking_firefox67",
+    "cf_tracking_fxios",
+    "cf_tracking_geckoview62",
+    "cf_tracking_seamonkey249",
+    "cf_tracking_seamonkey253",
+    "cf_tracking_seamonkey257esr",
+    "cf_tracking_seamonkey263",
+    "cf_tracking_thunderbird_59",
+    "cf_tracking_thunderbird_60",
+    "cf_tracking_thunderbird_61",
+    "cf_tracking_thunderbird_62",
+    "cf_tracking_thunderbird_63",
+    "cf_tracking_thunderbird_64",
+    "cf_tracking_thunderbird_65",
+    "cf_tracking_thunderbird_66",
+    "cf_tracking_thunderbird_67",
+    "cf_tracking_thunderbird_68",
+    "cf_tracking_thunderbird_69",
+    "cf_tracking_thunderbird_70",
+    "cf_user_story",
+    "dupe_of",
+    "duplicates",
+    "qa_contact",
+    "qa_contact_detail",
+    "resolution",
+    "url",
+    "whiteboard"
+   ]
+  },
+  "files": {
+   "zenodo_5914956.csv": {
+    "rows": 4215,
+    "sha256": "a80b69cd14378b0f3b1b83a9b50ba02bc30b641c90694e0a8e579c342807794f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "9002603908d4ef324de2096f039cf3d0e557ece2e20858b769a2f1f6a344de85",
+  "source_snapshot": "zenodo/5914956"
+ },
+ "zenodo_61684": {
+  "dropped": {
+   "constant": [
+    "."
+   ],
+   "identifier_or_text": [
+    "Familienname",
+    "Geburtsdatum",
+    "Wohnung"
+   ],
+   "mostly_missing": [
+    "Anmerkung",
+    "WohnortLon",
+    "WohnortLat",
+    "WohnortStadtteil"
+   ]
+  },
+  "files": {
+   "zenodo_61684.csv": {
+    "rows": 2635,
+    "sha256": "b189abad8dbb6481d9cea8c42ed8b3388c51db16ea7879474f8e52c5106b71a9"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "1e10429a70c6e042ce2c20963c97180c0f2211f64d0f123f0c698a58bc2dd13e",
+  "source_snapshot": "zenodo/61684"
+ },
+ "zenodo_6242975": {
+  "dropped": {
+   "constant": [
+    "Shape *",
+    "Country"
+   ],
+   "identifier_or_text": [
+    "LAB_REF"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_6242975.csv": {
+    "rows": 6186,
+    "sha256": "caeacd9e94f851f76421e9783f964bc8232563ef06833338b6dde6b5b171f823"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "ec1758e0a272bd41a37ead56b51bd206c56e64333961c70c783cf2a0ac9a430f",
+  "source_snapshot": "zenodo/6242975"
+ },
+ "zenodo_6360747": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "DAM_NAME"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_6360747.csv": {
+    "rows": 2447,
+    "sha256": "ef8ea4f59e6e28fb4af37e434b14cee115095349d0f1e805ad5c33915ead33d2"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "8803e9b3fe2ee4b428519f9b563e6738ebb265633c60ffbfd11792f1d05de10a",
+  "source_snapshot": "zenodo/6360747"
+ },
+ "zenodo_6392175": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "feature_id",
+    "location",
+    "function",
+    "plfam",
+    "pgfam",
+    "nucleotide_sequence",
+    "aa_sequence"
+   ],
+   "mostly_missing": [
+    "aliases",
+    "figfam",
+    "evidence_codes"
+   ]
+  },
+  "files": {
+   "zenodo_6392175.csv": {
+    "rows": 6566,
+    "sha256": "738f675ed14c58c6d249b462c5bc7320ea57f3a4b824d16cbdc27326e79609b4"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "fae3c4e9f9cdbe93e69c53c30591265e09f565c38c3199781933f223df1ec428",
+  "source_snapshot": "zenodo/6392175"
+ },
+ "zenodo_6413405": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_6413405.csv": {
+    "rows": 31274,
+    "sha256": "06a26dc3b349828613041044712e62fc9b4ea8913757c94ddcffa5ac36b82d04"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "06a26dc3b349828613041044712e62fc9b4ea8913757c94ddcffa5ac36b82d04",
+  "source_snapshot": "zenodo/6413405"
+ },
+ "zenodo_6537349": {
+  "dropped": {
+   "constant": [
+    "study_name",
+    "country",
+    "sequencing_platform",
+    "DNA_extraction_kit",
+    "PMID",
+    "curator",
+    "type",
+    "Country"
+   ],
+   "identifier_or_text": [
+    "X.SampleID",
+    "sample_id"
+   ],
+   "mostly_missing": [
+    "antibiotics_current_use",
+    "study_condition",
+    "disease",
+    "duration",
+    "antibiotic_day",
+    "age",
+    "age_category",
+    "non_westernized",
+    "number_reads",
+    "number_bases",
+    "minimum_read_length",
+    "median_read_length",
+    "NCBI_accession",
+    "pregnant",
+    "lactating"
+   ]
+  },
+  "files": {
+   "zenodo_6537349.csv": {
+    "rows": 1136,
+    "sha256": "88dd14e7074a6669849eae049963c9e86d18130bb996fe7ff76d7d5eaf7f479b"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "509a40bca051375487e4300aec4f54804285e731e84228be8be1fd5eb67f3ef3",
+  "source_snapshot": "zenodo/6537349"
+ },
+ "zenodo_6604551": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "QSI1__9",
+    "QSI1__10",
+    "QSI1__11",
+    "QSI2__9",
+    "QSI2__10",
+    "QSI2__11",
+    "QSI3__9",
+    "QSI3__10",
+    "QSI3__11",
+    "Q20_1",
+    "Q20_2",
+    "Q20_3",
+    "Q20_4",
+    "Q20_5",
+    "Q20_6",
+    "Q29"
+   ]
+  },
+  "files": {
+   "zenodo_6604551.csv": {
+    "rows": 1034,
+    "sha256": "690cff9de8595c1a913eff91c8da10365ce829c75fc1bb4aa0e0dd02391c3dbb"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "0a30dc134dab6808ec9257890db8d68ae239b31be6203d83e7a0e92834384fa7",
+  "source_snapshot": "zenodo/6604551"
+ },
+ "zenodo_6779374": {
+  "dropped": {
+   "constant": [
+    "solution_id",
+    "ref_epoch",
+    "ipd_frac_multi_peak",
+    "phot_proc_mode",
+    "rv_method_used",
+    "in_qso_candidates",
+    "in_galaxy_candidates",
+    "has_mcmc_msc"
+   ],
+   "identifier_or_text": [
+    "designation"
+   ],
+   "mostly_missing": [
+    "pseudocolour",
+    "pseudocolour_error",
+    "ra_pseudocolour_corr",
+    "dec_pseudocolour_corr",
+    "parallax_pseudocolour_corr",
+    "pmra_pseudocolour_corr",
+    "pmdec_pseudocolour_corr",
+    "scan_direction_strength_k1",
+    "scan_direction_strength_k2",
+    "scan_direction_strength_k3",
+    "scan_direction_strength_k4",
+    "scan_direction_mean_k1",
+    "scan_direction_mean_k2",
+    "scan_direction_mean_k3",
+    "scan_direction_mean_k4",
+    "vbroad",
+    "vbroad_error",
+    "rvs_spec_sig_to_noise"
+   ]
+  },
+  "files": {
+   "zenodo_6779374.csv": {
+    "rows": 4641,
+    "sha256": "16475d3c0eb539533232e563d02c5e88f01642c0625c97dbba4284e64af3b7af"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "29b4948a9f68bc66f4c912adea307165d4dcd2c3531fede51361032d17f8c04b",
+  "source_snapshot": "zenodo/6779374"
+ },
+ "zenodo_6956647": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Debtor"
+   ],
+   "mostly_missing": [
+    "Annuity_in_pounds_payment",
+    "Annuity_in_'mud'",
+    "Annuity_other_currency",
+    "Principal_in_Peters_guilders",
+    "Principal_in_golden_guilders",
+    "Principal_estimated",
+    "Wife",
+    "Other debtors",
+    "Transaction_at_the_benefit_of(inDutch)",
+    "Terminated"
+   ]
+  },
+  "files": {
+   "zenodo_6956647.csv": {
+    "rows": 2584,
+    "sha256": "56f3e39a9d9796ae83ec1d33117ae2c88576e0ca361becaf4e237bc87b130635"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "727c1540f2a2ea05b7656319e11b3d6b7fa8facd3ffe7b557f34999984bc8179",
+  "source_snapshot": "zenodo/6956647"
+ },
+ "zenodo_7055713": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7055713.csv": {
+    "rows": 3005,
+    "sha256": "4c0776e89ca8d420cd9dfb53f5b2f48a7c7d3f000c169a20d52fd90037a0d3b1"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "0a67d5c129e321eaa00ffed33405041f9637eb819c59f5c9f051f46a1e3bc228",
+  "source_snapshot": "zenodo/7055713"
+ },
+ "zenodo_7089386": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Record ID",
+    "Locality"
+   ],
+   "mostly_missing": [
+    "Agency"
+   ]
+  },
+  "files": {
+   "zenodo_7089386.csv": {
+    "rows": 1768,
+    "sha256": "0356f0c5418cb664126f39fc7c0a2711dcefc5b0964f5b13d386ae2f84c362df"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "0f86de1f3c91ad4114a76770f90ead7cc698695dfbf5f32ed231aad6458bb9d7",
+  "source_snapshot": "zenodo/7089386"
+ },
+ "zenodo_7214473": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7214473.csv": {
+    "rows": 5861,
+    "sha256": "36fae1651d0bbaa064b646bb11590b1620286447346ae60679802888143af56b"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "6ee53995e5484b87dcfd03f51cc6e15642b11bf395ad7af02b7368f51f855f65",
+  "source_snapshot": "zenodo/7214473"
+ },
+ "zenodo_7315304": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "URL",
+    "Imagen",
+    "Titulo",
+    "Descripcion",
+    "Propiedades"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7315304.csv": {
+    "rows": 2921,
+    "sha256": "4ebbef33ccbb0ea5a70b7e58c8de1fbda5c6cc464811d689536ee2de9be39672"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "4f40837bf9b329ee96253cbc8660466362732665eb72ef6a075a55e02536aab1",
+  "source_snapshot": "zenodo/7315304"
+ },
+ "zenodo_7348662": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "T\u00edtulos",
+    "Enlace"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7348662.csv": {
+    "rows": 2168,
+    "sha256": "0c302b7ba8e391ed8b1d239d15ef7926ceaa7a140aef16b4979e3787ea28e563"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "3625efd447026ddc0dcabf369acc72671f291c0ff9861ae8ea9dd8a6709f848f",
+  "source_snapshot": "zenodo/7348662"
+ },
+ "zenodo_7402337": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7402337.csv": {
+    "rows": 15566,
+    "sha256": "726ce14e2553c9e7df6aa0fcd27ec5c4c074b88cd206fe9d6b091f74cf181528"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "cf412dbd2ee246ac3fb93d2f96ed4ee959ebc7db8c76182037535158aa14398d",
+  "source_snapshot": "zenodo/7402337"
+ },
+ "zenodo_7434574": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7434574.csv": {
+    "rows": 42844,
+    "sha256": "c6e3f5e75ffe290fdcd398089fa1204bfc4b7004a670dada331c0dab2fcabf80"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "1447e83e8c7d37a206309feba7219b601dd39bc8f2640d7af3a804d4f54356aa",
+  "source_snapshot": "zenodo/7434574"
+ },
+ "zenodo_7550835": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Link",
+    "Latitude"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7550835.csv": {
+    "rows": 4202,
+    "sha256": "1e941f167b4d40ad2403a85d80160ef0f0fddd12514ef22a28ccd05c5cd0e464"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "114e3783779a7b1b442adac78d96436ebdbc95d6362d9f78447b3f420c0097aa",
+  "source_snapshot": "zenodo/7550835"
+ },
+ "zenodo_7559462": {
+  "dropped": {
+   "constant": [
+    "\ufeffState ",
+    "Location"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7559462.csv": {
+    "rows": 1398,
+    "sha256": "d747c46ca510125a8f3dbe972b8de8b9f3f1349c52f3ba0f3cf0ff72e89e3bc6"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "1cd8367106809f51f1facf6ae77b6af005b8ccf46291ecef3213e28bed3dd501",
+  "source_snapshot": "zenodo/7559462"
+ },
+ "zenodo_7672177": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7672177.csv": {
+    "rows": 1090,
+    "sha256": "3aea4b27d4105b6349dab0cd13608465f00e45526534c081d93ece50d13a68e5"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "5af041fb8a6294941023baff964fa0a7b04b600d83a1e02e7f3eb26a565cf72e",
+  "source_snapshot": "zenodo/7672177"
+ },
+ "zenodo_7742785": {
+  "dropped": {
+   "constant": [
+    "CenterEdge",
+    "count",
+    "J_DryEpiphyteMass__eel",
+    "M_NDryEpiphyteMass__eel"
+   ],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "ReferenceType",
+    "time_of_high_tide",
+    "Comment_start",
+    "Comment_stop"
+   ]
+  },
+  "files": {
+   "zenodo_7742785.csv": {
+    "rows": 2680,
+    "sha256": "8c220bc6a88af532a945415097c3dd78d83eb87751adc316665691bc51334d25"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "f183f0756b5b14abb149f92b6a04ef96677340603576bfd2ffb2ec736b136772",
+  "source_snapshot": "zenodo/7742785"
+ },
+ "zenodo_7828124": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7828124.csv": {
+    "rows": 7154,
+    "sha256": "04b70beabdd67e38b0b865144338d437a9663e8fa8f9a982f42518f62ffd630f"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "4f430d92fa47cce11e3d749281771cfc78dc37946fda7a77c7d58056e04d32f2",
+  "source_snapshot": "zenodo/7828124"
+ },
+ "zenodo_7927275": {
+  "dropped": {
+   "constant": [
+    "PI$",
+    "SWidthM",
+    "Vessel"
+   ],
+   "identifier_or_text": [
+    "ObsID$"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7927275.csv": {
+    "rows": 1453,
+    "sha256": "ccb5c97c2523cc4ea738e2b7db42997ad0274317d19baf18d757a2ceb2f25b70"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "3a4367ef0c13255ec05e320779259f133c99d09f3d551360d10f3a0c7fb5a892",
+  "source_snapshot": "zenodo/7927275"
+ },
+ "zenodo_7928672": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7928672.csv": {
+    "rows": 194272,
+    "sha256": "4f63d7f8720562cc997e1fe21a4414ac1cc93645e69d8d92e0b6a354d8d17bda"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "8e8092817437e000cf1be4d65ac4bcce0eae8fd570ef4e867d1aeb2baa50c81a",
+  "source_snapshot": "zenodo/7928672"
+ },
+ "zenodo_7938692": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Survey_ID",
+    "Location_ID"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7938692.csv": {
+    "rows": 5126,
+    "sha256": "98b66bbd864a356ba1a906ab23af402410937b29576f0648bd210d7bc2c4f6a1"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "a54f34a12b4efe81abfef4c643d44e75f575da10e0e9e54067524aadd4f12af2",
+  "source_snapshot": "zenodo/7938692"
+ },
+ "zenodo_7976208": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "published_at",
+    "title",
+    "url",
+    "text"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_7976208.csv": {
+    "rows": 2291,
+    "sha256": "6dd90038be5926fbb5b9793b02b41a31d582644fa3c962c2dca0851c0c4c5ad6"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "4d5233377f309d6584a0d319f233a82875e3dfbfa6240175b9139575e612e4b2",
+  "source_snapshot": "zenodo/7976208"
+ },
+ "zenodo_8039051": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "plot_id"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_8039051.csv": {
+    "rows": 6780,
+    "sha256": "ff122000dcf4c3a0f887f97e401586e46975a1dafed3845df3915e714f3da632"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "91623f47e8a4bf4cf9172892d5b7f5c169ff35556789722775de6e14db32c2b4",
+  "source_snapshot": "zenodo/8039051"
+ },
+ "zenodo_8151612": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": [
+    "Area"
+   ]
+  },
+  "files": {
+   "zenodo_8151612.csv": {
+    "rows": 11589,
+    "sha256": "23910ffb097e1f4fb8cd91876a7aa4d2d430ad9871a8074b43726bde5f1adfaf"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "58546581771f9a17bf69bfa8084bae5a1699c2cd22df603c3b01da9fcd37c1d7",
+  "source_snapshot": "zenodo/8151612"
+ },
+ "zenodo_8263436": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "Event"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_8263436.csv": {
+    "rows": 1846,
+    "sha256": "cadbde38a0cb0e89615ee2c583d0de1a5fc87981a4613c030d5af78bbf22176a"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "8e2d65dbd84634bf2bc37dced20435720d22d2d811385608ca5fa0cb7ba7d1b7",
+  "source_snapshot": "zenodo/8263436"
+ },
+ "zenodo_833051": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [
+    "pic_name",
+    "tags"
+   ],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_833051.csv": {
+    "rows": 293105,
+    "sha256": "ad7475a435fd622db97e6976e5a7ca45087155fb92baca453d95af076f28e3a0"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "a524913a4c525a9f57d6c3cb2a89f951087de2ddfa1228da48c7342bb393e9ca",
+  "source_snapshot": "zenodo/833051"
+ },
+ "zenodo_8370478": {
+  "dropped": {
+   "constant": [],
+   "identifier_or_text": [],
+   "mostly_missing": []
+  },
+  "files": {
+   "zenodo_8370478.csv": {
+    "rows": 293589,
+    "sha256": "8802c4719e788044f6b5dadcb5c295b2b3fe7cff486c42db72bebf6fbfd917d2"
+   }
+  },
+  "pseudonymised": [],
+  "source_sha256": "8802c4719e788044f6b5dadcb5c295b2b3fe7cff486c42db72bebf6fbfd917d2",
+  "source_snapshot": "zenodo/8370478"
+ }
+}

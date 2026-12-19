@@ -1,0 +1,1366 @@
+{
+ "datasets": [
+  {
+   "failed": null,
+   "group": "zenodo_10086123",
+   "id": "zenodo:10086123:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_10359217",
+   "id": "zenodo:10359217:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_10369097",
+   "id": "zenodo:10369097:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_10468508",
+   "id": "zenodo:10468508:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_10619536",
+   "id": "zenodo:10619536:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_10650252",
+   "id": "zenodo:10650252:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_10828167",
+   "id": "zenodo:10828167:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_10836420",
+   "id": "zenodo:10836420:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_10892292",
+   "id": "zenodo:10892292:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_10971263",
+   "id": "zenodo:10971263:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_11225",
+   "id": "zenodo:11225:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_1137321",
+   "id": "zenodo:1137321:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_1313603",
+   "id": "zenodo:1313603:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_13144849",
+   "id": "zenodo:13144849:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_13838687",
+   "id": "zenodo:13838687:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_13888390",
+   "id": "zenodo:13888390:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_13986321",
+   "id": "zenodo:13986321:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_14181725",
+   "id": "zenodo:14181725:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_1438233",
+   "id": "zenodo:1438233:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_14728509",
+   "id": "zenodo:14728509:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_1477073",
+   "id": "zenodo:1477073:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_14771706",
+   "id": "zenodo:14771706:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_14776153",
+   "id": "zenodo:14776153:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_14813420",
+   "id": "zenodo:14813420:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_14828115",
+   "id": "zenodo:14828115:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_14845777",
+   "id": "zenodo:14845777:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_14867909",
+   "id": "zenodo:14867909:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_14869355",
+   "id": "zenodo:14869355:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_15131385",
+   "id": "zenodo:15131385:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_15186100",
+   "id": "zenodo:15186100:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_15320057",
+   "id": "zenodo:15320057:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_15921387",
+   "id": "zenodo:15921387:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_16859490",
+   "id": "zenodo:16859490:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_16902867",
+   "id": "zenodo:16902867:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_16925468",
+   "id": "zenodo:16925468:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_16928013",
+   "id": "zenodo:16928013:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_16942089",
+   "id": "zenodo:16942089:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_17143240",
+   "id": "zenodo:17143240:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_17451024",
+   "id": "zenodo:17451024:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_17687977",
+   "id": "zenodo:17687977:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_17751647",
+   "id": "zenodo:17751647:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_17789618",
+   "id": "zenodo:17789618:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_18086079",
+   "id": "zenodo:18086079:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_18167949",
+   "id": "zenodo:18167949:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_18195369",
+   "id": "zenodo:18195369:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_18480416",
+   "id": "zenodo:18480416:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_18624099",
+   "id": "zenodo:18624099:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_1885549",
+   "id": "zenodo:1885549:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_18889347",
+   "id": "zenodo:18889347:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_20728928",
+   "id": "zenodo:20728928:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_20737995",
+   "id": "zenodo:20737995:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_21011827",
+   "id": "zenodo:21011827:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_22010190",
+   "id": "zenodo:22010190:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_22262584",
+   "id": "zenodo:22262584:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_23123576",
+   "id": "zenodo:23123576:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_23416790",
+   "id": "zenodo:23416790:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_24149057",
+   "id": "zenodo:24149057:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_2533383",
+   "id": "zenodo:2533383:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_2578171",
+   "id": "zenodo:2578171:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3337622",
+   "id": "zenodo:3337622:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3384883",
+   "id": "zenodo:3384883:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3468654",
+   "id": "zenodo:3468654:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3522106",
+   "id": "zenodo:3522106:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3530273",
+   "id": "zenodo:3530273:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3548902",
+   "id": "zenodo:3548902:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3572061",
+   "id": "zenodo:3572061:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3609996",
+   "id": "zenodo:3609996:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3648287",
+   "id": "zenodo:3648287:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3711760",
+   "id": "zenodo:3711760:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3747888",
+   "id": "zenodo:3747888:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3820610",
+   "id": "zenodo:3820610:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3871796",
+   "id": "zenodo:3871796:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3875729",
+   "id": "zenodo:3875729:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3962825",
+   "id": "zenodo:3962825:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_3967913",
+   "id": "zenodo:3967913:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4060232",
+   "id": "zenodo:4060232:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4069016",
+   "id": "zenodo:4069016:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4244093",
+   "id": "zenodo:4244093:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4246805",
+   "id": "zenodo:4246805:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4261145",
+   "id": "zenodo:4261145:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4318615",
+   "id": "zenodo:4318615:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4390446",
+   "id": "zenodo:4390446:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4474292",
+   "id": "zenodo:4474292:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4514765",
+   "id": "zenodo:4514765:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4515604",
+   "id": "zenodo:4515604:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4599655",
+   "id": "zenodo:4599655:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4660007",
+   "id": "zenodo:4660007:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4671018",
+   "id": "zenodo:4671018:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4709394",
+   "id": "zenodo:4709394:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4757731",
+   "id": "zenodo:4757731:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4782892",
+   "id": "zenodo:4782892:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4815499",
+   "id": "zenodo:4815499:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4931949",
+   "id": "zenodo:4931949:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4935417",
+   "id": "zenodo:4935417:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4939369",
+   "id": "zenodo:4939369:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4939518",
+   "id": "zenodo:4939518:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4944771",
+   "id": "zenodo:4944771:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4945479",
+   "id": "zenodo:4945479:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4946671",
+   "id": "zenodo:4946671:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4947590",
+   "id": "zenodo:4947590:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4950003",
+   "id": "zenodo:4950003:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4952805",
+   "id": "zenodo:4952805:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4954330",
+   "id": "zenodo:4954330:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4954909",
+   "id": "zenodo:4954909:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4960408",
+   "id": "zenodo:4960408:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4961781",
+   "id": "zenodo:4961781:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4961979",
+   "id": "zenodo:4961979:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4963705",
+   "id": "zenodo:4963705:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4972148",
+   "id": "zenodo:4972148:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4973312",
+   "id": "zenodo:4973312:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4988729",
+   "id": "zenodo:4988729:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4989552",
+   "id": "zenodo:4989552:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4992307",
+   "id": "zenodo:4992307:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4995397",
+   "id": "zenodo:4995397:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_4996478",
+   "id": "zenodo:4996478:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5000328",
+   "id": "zenodo:5000328:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5001114",
+   "id": "zenodo:5001114:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5001448",
+   "id": "zenodo:5001448:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5005298",
+   "id": "zenodo:5005298:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5007373",
+   "id": "zenodo:5007373:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5008969",
+   "id": "zenodo:5008969:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5009938",
+   "id": "zenodo:5009938:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5015765",
+   "id": "zenodo:5015765:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5017153",
+   "id": "zenodo:5017153:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5017601",
+   "id": "zenodo:5017601:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5018654",
+   "id": "zenodo:5018654:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5025004",
+   "id": "zenodo:5025004:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5064041",
+   "id": "zenodo:5064041:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5190533",
+   "id": "zenodo:5190533:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5525413",
+   "id": "zenodo:5525413:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5549758",
+   "id": "zenodo:5549758:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5559659",
+   "id": "zenodo:5559659:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5575189",
+   "id": "zenodo:5575189:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5594938",
+   "id": "zenodo:5594938:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5706039",
+   "id": "zenodo:5706039:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_570921",
+   "id": "zenodo:570921:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5716340",
+   "id": "zenodo:5716340:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5785711",
+   "id": "zenodo:5785711:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_5914956",
+   "id": "zenodo:5914956:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_61684",
+   "id": "zenodo:61684:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_6242975",
+   "id": "zenodo:6242975:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_6360747",
+   "id": "zenodo:6360747:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_6392175",
+   "id": "zenodo:6392175:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_6413405",
+   "id": "zenodo:6413405:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_6537349",
+   "id": "zenodo:6537349:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_6604551",
+   "id": "zenodo:6604551:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_6779374",
+   "id": "zenodo:6779374:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_6956647",
+   "id": "zenodo:6956647:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7055713",
+   "id": "zenodo:7055713:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7089386",
+   "id": "zenodo:7089386:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7214473",
+   "id": "zenodo:7214473:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7315304",
+   "id": "zenodo:7315304:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7348662",
+   "id": "zenodo:7348662:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7402337",
+   "id": "zenodo:7402337:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7434574",
+   "id": "zenodo:7434574:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7550835",
+   "id": "zenodo:7550835:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7559462",
+   "id": "zenodo:7559462:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7672177",
+   "id": "zenodo:7672177:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7742785",
+   "id": "zenodo:7742785:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7828124",
+   "id": "zenodo:7828124:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7927275",
+   "id": "zenodo:7927275:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7928672",
+   "id": "zenodo:7928672:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7938692",
+   "id": "zenodo:7938692:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_7976208",
+   "id": "zenodo:7976208:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_8039051",
+   "id": "zenodo:8039051:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_8151612",
+   "id": "zenodo:8151612:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_8263436",
+   "id": "zenodo:8263436:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_833051",
+   "id": "zenodo:833051:table",
+   "status": "experiment_ready",
+   "stratum": "C2a"
+  },
+  {
+   "failed": null,
+   "group": "zenodo_8370478",
+   "id": "zenodo:8370478:table",
+   "status": "experiment_ready",
+   "stratum": "C1"
+  }
+ ],
+ "ready_groups": {
+  "C1": [
+   "zenodo_10359217",
+   "zenodo_10619536",
+   "zenodo_10650252",
+   "zenodo_1313603",
+   "zenodo_13144849",
+   "zenodo_13838687",
+   "zenodo_13888390",
+   "zenodo_14181725",
+   "zenodo_1438233",
+   "zenodo_14776153",
+   "zenodo_14813420",
+   "zenodo_14867909",
+   "zenodo_14869355",
+   "zenodo_15921387",
+   "zenodo_16902867",
+   "zenodo_16925468",
+   "zenodo_16928013",
+   "zenodo_16942089",
+   "zenodo_17451024",
+   "zenodo_17687977",
+   "zenodo_18086079",
+   "zenodo_18195369",
+   "zenodo_18480416",
+   "zenodo_1885549",
+   "zenodo_18889347",
+   "zenodo_20737995",
+   "zenodo_22262584",
+   "zenodo_23416790",
+   "zenodo_3468654",
+   "zenodo_3522106",
+   "zenodo_3530273",
+   "zenodo_3572061",
+   "zenodo_3648287",
+   "zenodo_3711760",
+   "zenodo_3820610",
+   "zenodo_3962825",
+   "zenodo_3967913",
+   "zenodo_4069016",
+   "zenodo_4244093",
+   "zenodo_4261145",
+   "zenodo_4318615",
+   "zenodo_4390446",
+   "zenodo_4515604",
+   "zenodo_4599655",
+   "zenodo_4935417",
+   "zenodo_4939369",
+   "zenodo_4946671",
+   "zenodo_4950003",
+   "zenodo_4960408",
+   "zenodo_4961781",
+   "zenodo_4972148",
+   "zenodo_4973312",
+   "zenodo_4989552",
+   "zenodo_4995397",
+   "zenodo_4996478",
+   "zenodo_5001448",
+   "zenodo_5015765",
+   "zenodo_5190533",
+   "zenodo_5549758",
+   "zenodo_5594938",
+   "zenodo_6360747",
+   "zenodo_6604551",
+   "zenodo_6779374",
+   "zenodo_6956647",
+   "zenodo_7434574",
+   "zenodo_7559462",
+   "zenodo_7672177",
+   "zenodo_7927275",
+   "zenodo_8039051",
+   "zenodo_8263436",
+   "zenodo_8370478"
+  ],
+  "C2a": [
+   "zenodo_10086123",
+   "zenodo_10369097",
+   "zenodo_10468508",
+   "zenodo_10828167",
+   "zenodo_10836420",
+   "zenodo_10892292",
+   "zenodo_10971263",
+   "zenodo_11225",
+   "zenodo_1137321",
+   "zenodo_13986321",
+   "zenodo_14728509",
+   "zenodo_1477073",
+   "zenodo_14771706",
+   "zenodo_14828115",
+   "zenodo_14845777",
+   "zenodo_15131385",
+   "zenodo_15186100",
+   "zenodo_15320057",
+   "zenodo_16859490",
+   "zenodo_17143240",
+   "zenodo_17751647",
+   "zenodo_17789618",
+   "zenodo_18167949",
+   "zenodo_18624099",
+   "zenodo_20728928",
+   "zenodo_21011827",
+   "zenodo_22010190",
+   "zenodo_23123576",
+   "zenodo_24149057",
+   "zenodo_2533383",
+   "zenodo_2578171",
+   "zenodo_3337622",
+   "zenodo_3384883",
+   "zenodo_3548902",
+   "zenodo_3609996",
+   "zenodo_3747888",
+   "zenodo_3871796",
+   "zenodo_3875729",
+   "zenodo_4060232",
+   "zenodo_4246805",
+   "zenodo_4474292",
+   "zenodo_4514765",
+   "zenodo_4660007",
+   "zenodo_4671018",
+   "zenodo_4709394",
+   "zenodo_4757731",
+   "zenodo_4782892",
+   "zenodo_4815499",
+   "zenodo_4931949",
+   "zenodo_4939518",
+   "zenodo_4944771",
+   "zenodo_4945479",
+   "zenodo_4947590",
+   "zenodo_4952805",
+   "zenodo_4954330",
+   "zenodo_4954909",
+   "zenodo_4961979",
+   "zenodo_4963705",
+   "zenodo_4988729",
+   "zenodo_4992307",
+   "zenodo_5000328",
+   "zenodo_5001114",
+   "zenodo_5005298",
+   "zenodo_5007373",
+   "zenodo_5008969",
+   "zenodo_5009938",
+   "zenodo_5017153",
+   "zenodo_5017601",
+   "zenodo_5018654",
+   "zenodo_5025004",
+   "zenodo_5064041",
+   "zenodo_5525413",
+   "zenodo_5559659",
+   "zenodo_5575189",
+   "zenodo_5706039",
+   "zenodo_570921",
+   "zenodo_5716340",
+   "zenodo_5785711",
+   "zenodo_5914956",
+   "zenodo_61684",
+   "zenodo_6242975",
+   "zenodo_6392175",
+   "zenodo_6413405",
+   "zenodo_6537349",
+   "zenodo_7055713",
+   "zenodo_7089386",
+   "zenodo_7214473",
+   "zenodo_7315304",
+   "zenodo_7348662",
+   "zenodo_7402337",
+   "zenodo_7550835",
+   "zenodo_7742785",
+   "zenodo_7828124",
+   "zenodo_7928672",
+   "zenodo_7938692",
+   "zenodo_7976208",
+   "zenodo_8151612",
+   "zenodo_833051"
+  ]
+ },
+ "summary": {
+  "experiment_ready": 169,
+  "skipped_after_cleaning": 16
+ }
+}
