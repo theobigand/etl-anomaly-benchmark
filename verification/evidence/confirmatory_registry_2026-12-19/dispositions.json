@@ -1,0 +1,1064 @@
+{
+ "counts": {
+  "excluded_after_cleaning": 4,
+  "excluded_structure": 12,
+  "exploratory_evaluation": 25,
+  "exploratory_not_evaluated": 27,
+  "not_stored": 1,
+  "protected_reserve_below_floor": 37,
+  "protected_reserve_floor_met": 44
+ },
+ "rows": [
+  {
+   "did": "197",
+   "disposition": "exploratory_evaluation",
+   "name": "cpu_act",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "198",
+   "disposition": "exploratory_evaluation",
+   "name": "delta_elevators",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "201",
+   "disposition": "protected_reserve_floor_met",
+   "name": "pol",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "279",
+   "disposition": "exploratory_evaluation",
+   "name": "meta_stream_intervals.arff",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "357",
+   "disposition": "excluded_structure",
+   "name": "vehicle_sensIT",
+   "partition": "exploratory",
+   "reason": "unreadable: ArrowInvalid"
+  },
+  {
+   "did": "504",
+   "disposition": "exploratory_not_evaluated",
+   "name": "analcatdata_supreme",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "507",
+   "disposition": "exploratory_not_evaluated",
+   "name": "space_ga",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "574",
+   "disposition": "exploratory_evaluation",
+   "name": "house_16H",
+   "partition": "reserve",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "981",
+   "disposition": "exploratory_evaluation",
+   "name": "kdd_internet_usage",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "991",
+   "disposition": "exploratory_not_evaluated",
+   "name": "car",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "1424",
+   "disposition": "excluded_structure",
+   "name": "a3a",
+   "partition": "reserve",
+   "reason": "unreadable: ArrowInvalid"
+  },
+  {
+   "did": "1433",
+   "disposition": "excluded_structure",
+   "name": "svmguide1",
+   "partition": "reserve",
+   "reason": "unreadable: ArrowInvalid"
+  },
+  {
+   "did": "1436",
+   "disposition": "excluded_structure",
+   "name": "german.numer",
+   "partition": "reserve",
+   "reason": "unreadable: ArrowInvalid"
+  },
+  {
+   "did": "1453",
+   "disposition": "protected_reserve_below_floor",
+   "name": "PieChart3",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "1581",
+   "disposition": "excluded_structure",
+   "name": "w1a",
+   "partition": "reserve",
+   "reason": "unreadable: ArrowInvalid"
+  },
+  {
+   "did": "1582",
+   "disposition": "excluded_structure",
+   "name": "w2a",
+   "partition": "exploratory",
+   "reason": "unreadable: ArrowInvalid"
+  },
+  {
+   "did": "1586",
+   "disposition": "excluded_structure",
+   "name": "w6a",
+   "partition": "reserve",
+   "reason": "unreadable: ArrowInvalid"
+  },
+  {
+   "did": "4135",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Amazon_employee_access",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "23516",
+   "disposition": "exploratory_not_evaluated",
+   "name": "debutanizer",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "40536",
+   "disposition": "exploratory_evaluation",
+   "name": "SpeedDating",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "40713",
+   "disposition": "exploratory_not_evaluated",
+   "name": "dis",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "40997",
+   "disposition": "protected_reserve_below_floor",
+   "name": "jungle_chess_2pcs_endgame_panther_lion",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "41145",
+   "disposition": "protected_reserve_below_floor",
+   "name": "philippine",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "41162",
+   "disposition": "protected_reserve_floor_met",
+   "name": "kick",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "41199",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Students",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "41486",
+   "disposition": "exploratory_evaluation",
+   "name": "scm20d",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "41506",
+   "disposition": "exploratory_evaluation",
+   "name": "NewFuelCar",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "41542",
+   "disposition": "protected_reserve_floor_met",
+   "name": "CD4",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "41815",
+   "disposition": "protected_reserve_below_floor",
+   "name": "FOREX_eurrub-day-Close",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "41944",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Sick_numeric",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "41968",
+   "disposition": "protected_reserve_below_floor",
+   "name": "crimecommunitynums",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "42107",
+   "disposition": "protected_reserve_below_floor",
+   "name": "hmeq_p",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "42183",
+   "disposition": "exploratory_evaluation",
+   "name": "dataset_sales",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "42192",
+   "disposition": "exploratory_not_evaluated",
+   "name": "compas-two-years",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "42259",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Test",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "42565",
+   "disposition": "protected_reserve_below_floor",
+   "name": "1m",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "42636",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Long",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "42800",
+   "disposition": "protected_reserve_floor_met",
+   "name": "pm25dataset",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "42803",
+   "disposition": "protected_reserve_floor_met",
+   "name": "road-safety",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "42984",
+   "disposition": "protected_reserve_floor_met",
+   "name": "polish-bankruptcy-2year",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43066",
+   "disposition": "exploratory_evaluation",
+   "name": "BMC_TrainingData",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "43150",
+   "disposition": "protected_reserve_floor_met",
+   "name": "ALARM_dataset",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43157",
+   "disposition": "protected_reserve_floor_met",
+   "name": "insurance_dataset",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43305",
+   "disposition": "excluded_structure",
+   "name": "Used-Cars-Dataset",
+   "partition": "reserve",
+   "reason": "unreadable: ArrowInvalid"
+  },
+  {
+   "did": "43358",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Earthquakes-Data-NZ",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43369",
+   "disposition": "protected_reserve_floor_met",
+   "name": "U.S.-Airbnb-Open-Data",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43386",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Spotify---All-Time-Top-2000s-Mega-Dataset",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43393",
+   "disposition": "protected_reserve_floor_met",
+   "name": "USA-Housing-Listings",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43402",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Stock-Market-NIFTY50-Index-Data",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43404",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Three-Gorges-Dam-Water-Data",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "43430",
+   "disposition": "protected_reserve_floor_met",
+   "name": "CSGO-Round-Winner-Classification",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43449",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Trump-Tweets",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43460",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Apple-Historical-Dataset",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43462",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Riga-real-estate-dataset",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43478",
+   "disposition": "excluded_structure",
+   "name": "Gold-Rate-History-in-TamilNadu-(2006-2020)",
+   "partition": "reserve",
+   "reason": "too few rows or usable columns"
+  },
+  {
+   "did": "43491",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Arcade-Game-Stats",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43498",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Land-Market-in-Saudi-Arabia",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43508",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Anime-Data",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43509",
+   "disposition": "protected_reserve_floor_met",
+   "name": "COVID-19-Rio-de-Janeiro-(City)",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43513",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Google-Stock-10Year-data2004-2020",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43549",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Pokemon-(Generation-1---Generation-8)",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "43564",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Parking-Statistics-in-North-America",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "43572",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Internet-Movie-Database",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "43577",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Overwatch-competitions-data-7-seasons",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "43596",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Human-Memory-and-Cognition",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43597",
+   "disposition": "excluded_after_cleaning",
+   "name": "150K-Lyrics-Labeled-with-Spotify-Valence",
+   "partition": "reserve",
+   "reason": "too few usable rows or columns after cleaning"
+  },
+  {
+   "did": "43598",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Global-Cause-of-the-Deaths-other-than-diseases",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43599",
+   "disposition": "protected_reserve_floor_met",
+   "name": "AirBNB-analysis-Lisbon",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43600",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Updated-Wine-Enthusiast-Reviews",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43603",
+   "disposition": "protected_reserve_below_floor",
+   "name": "IMDB_movie_1972-2019",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43610",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Risk-of-being-drawn-into-online-sex-work-(cleaned)",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43636",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Facebook-Complete-Stock-Data2012---2020Latest",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "43642",
+   "disposition": "exploratory_evaluation",
+   "name": "Plz-predict-these-disasters-to-save-lives-around.",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "43651",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Winedata",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43653",
+   "disposition": "protected_reserve_below_floor",
+   "name": "NBA-PLAYERS--2016-2019",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43664",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Mental-Health-in-Tech-Survey",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43670",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Texas-Winter-Storm-2021-Tweets",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43672",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Heart-Disease-Dataset-(Comprehensive)",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "43689",
+   "disposition": "protected_reserve_floor_met",
+   "name": "PC-Games-2020",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43703",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Pantheon-Project-Historical-Popularity-Index",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43714",
+   "disposition": "protected_reserve_below_floor",
+   "name": "1000-Cameras-Dataset",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43724",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Weather-Istanbul-Data-2009-2019",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43725",
+   "disposition": "protected_reserve_floor_met",
+   "name": "KNYC-Metars-2016",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43735",
+   "disposition": "protected_reserve_below_floor",
+   "name": "NYC-Hourly-Temperature",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43736",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Technical-Indicator-Backtest",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "43738",
+   "disposition": "excluded_structure",
+   "name": "Masters-Degrees--Programs-(mastersportal.eu)",
+   "partition": "reserve",
+   "reason": "unreadable: ArrowInvalid"
+  },
+  {
+   "did": "43767",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Development-Category-(10k-courses)-from-Udemy",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43770",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Xeno-Canto-Birds-from-India",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43780",
+   "disposition": "protected_reserve_floor_met",
+   "name": "product-relevance",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43791",
+   "disposition": "excluded_after_cleaning",
+   "name": "Best-Books-of-the-19th-Century",
+   "partition": "exploratory",
+   "reason": "too few usable rows or columns after cleaning"
+  },
+  {
+   "did": "43814",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Dubai-Properties---Apartments",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "43835",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Indeed-Software-Engineer-Job-Dataset",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "43840",
+   "disposition": "excluded_after_cleaning",
+   "name": "Dow-Jones-Industrial-Average-Dataset",
+   "partition": "reserve",
+   "reason": "too few usable rows or columns after cleaning"
+  },
+  {
+   "did": "43873",
+   "disposition": "exploratory_evaluation",
+   "name": "sarcos",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "43963",
+   "disposition": "exploratory_evaluation",
+   "name": "CPS1988",
+   "partition": "reserve",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "44150",
+   "disposition": "exploratory_not_evaluated",
+   "name": "VulNoneVul",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "44152",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Brazilian_houses_reproduced",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "44212",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Reading_Hydro",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "44270",
+   "disposition": "protected_reserve_floor_met",
+   "name": "turing_course_binary_data",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "44311",
+   "disposition": "exploratory_evaluation",
+   "name": "Job_Profitability",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "45049",
+   "disposition": "protected_reserve_floor_met",
+   "name": "MD_MIX_Mini_Copy",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "45071",
+   "disposition": "protected_reserve_floor_met",
+   "name": "hcdr",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "45081",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Tallo",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "45527",
+   "disposition": "protected_reserve_floor_met",
+   "name": "timing-attack-dataset-35-micro-seconds-delay-2022-09-08",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "45536",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Contaminant-detection-in-packaged-cocoa-hazelnut-spread-jars-using-Microwaves-Sensing-and-Machine-Learning-9.0GHz(Urbinati)",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "45580",
+   "disposition": "exploratory_evaluation",
+   "name": "churn-uplift-mlg",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "45918",
+   "disposition": "exploratory_evaluation",
+   "name": "padding-attack-dataset-cisco-2023-12-04",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "45929",
+   "disposition": "exploratory_not_evaluated",
+   "name": "DATASETBANK",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "45932",
+   "disposition": "excluded_structure",
+   "name": "RCM",
+   "partition": "reserve",
+   "reason": "too few rows or usable columns"
+  },
+  {
+   "did": "45938",
+   "disposition": "protected_reserve_floor_met",
+   "name": "credit-score-classification-Hzl",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "45969",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Obesity",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "46120",
+   "disposition": "protected_reserve_below_floor",
+   "name": "BitInfoCharts-clean",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "46147",
+   "disposition": "exploratory_evaluation",
+   "name": "child",
+   "partition": "reserve",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "46158",
+   "disposition": "exploratory_not_evaluated",
+   "name": "aids2",
+   "partition": "reserve",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "46164",
+   "disposition": "exploratory_evaluation",
+   "name": "nafld1",
+   "partition": "reserve",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "46174",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Flare",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "46267",
+   "disposition": "protected_reserve_below_floor",
+   "name": "mabbob_ela_as_2d_regression_modcma",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "46284",
+   "disposition": "not_stored",
+   "name": "bengaluru_real_estate_price",
+   "partition": "exploratory",
+   "reason": "the file could not be fetched"
+  },
+  {
+   "did": "46301",
+   "disposition": "protected_reserve_floor_met",
+   "name": "UNSW_NB15",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "46340",
+   "disposition": "exploratory_evaluation",
+   "name": "french_load_consumption",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "46355",
+   "disposition": "exploratory_evaluation",
+   "name": "SITE-Seq_offTarget_wholeDataset",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "46372",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Multiclass_Classification_for_Corporate_Credit_Ratings",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "46430",
+   "disposition": "exploratory_evaluation",
+   "name": "LT-Vehicle-Loan-Default-Prediction",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "46467",
+   "disposition": "exploratory_evaluation",
+   "name": "IBRD_Loans_Classification",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "46507",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Interest_Rate",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "46511",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Loan_Type",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "46515",
+   "disposition": "protected_reserve_floor_met",
+   "name": "Financial-Risk-Assessment-Preprocessed",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "46525",
+   "disposition": "protected_reserve_below_floor",
+   "name": "Corporate_Credit_Rating_Classification",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "46561",
+   "disposition": "protected_reserve_floor_met",
+   "name": "EDA-Home-Mortgage-NY-Sampled-Dataset",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "46574",
+   "disposition": "exploratory_not_evaluated",
+   "name": "COPD",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "46763",
+   "disposition": "exploratory_not_evaluated",
+   "name": "football-player-position",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "46920",
+   "disposition": "exploratory_evaluation",
+   "name": "customer_satisfaction_in_airline",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "46935",
+   "disposition": "protected_reserve_floor_met",
+   "name": "HR_Analytics_Job_Change_of_Data_Scientists",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  },
+  {
+   "did": "46939",
+   "disposition": "exploratory_evaluation",
+   "name": "kddcup09_appetency",
+   "partition": "reserve",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "46944",
+   "disposition": "exploratory_not_evaluated",
+   "name": "Mobile_Price",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "47017",
+   "disposition": "exploratory_not_evaluated",
+   "name": "sustainable_materials_dataset",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "47031",
+   "disposition": "protected_reserve_below_floor",
+   "name": "enhanced_health_insurance_claims.",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "47058",
+   "disposition": "exploratory_not_evaluated",
+   "name": "sail",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "47059",
+   "disposition": "exploratory_evaluation",
+   "name": "Division_Non_Restoring",
+   "partition": "exploratory",
+   "reason": "evaluated in exploratory-e5-non-uci-2026-12-19"
+  },
+  {
+   "did": "47108",
+   "disposition": "protected_reserve_below_floor",
+   "name": "bkd1kmc1Dataset5",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "47247",
+   "disposition": "exploratory_not_evaluated",
+   "name": "basildon-house-prices-2025",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "47284",
+   "disposition": "protected_reserve_below_floor",
+   "name": "AmesHousing_Analitica_Kag",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "47724",
+   "disposition": "excluded_structure",
+   "name": "tope-busqueda-arriendo-medellin-2026",
+   "partition": "reserve",
+   "reason": "too few rows or usable columns"
+  },
+  {
+   "did": "47870",
+   "disposition": "exploratory_not_evaluated",
+   "name": "arriendo-amoblado-demanda-oferta-2026",
+   "partition": "exploratory",
+   "reason": "below the registered size floor"
+  },
+  {
+   "did": "48108",
+   "disposition": "protected_reserve_below_floor",
+   "name": "estudios-buscadores-mosquera-lote7-2026",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "48248",
+   "disposition": "protected_reserve_below_floor",
+   "name": "food_calorie_searches_36_languages",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "48267",
+   "disposition": "protected_reserve_below_floor",
+   "name": "pak_crops",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "48275",
+   "disposition": "protected_reserve_below_floor",
+   "name": "ProWrestlingGOATs_best_of_the_1990s_(2026-11-25,_v2.0.103)",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read; below the registered size floor"
+  },
+  {
+   "did": "48288",
+   "disposition": "excluded_after_cleaning",
+   "name": "bench-atribucion-fuentes-vivienda",
+   "partition": "reserve",
+   "reason": "too few usable rows or columns after cleaning"
+  },
+  {
+   "did": "48347",
+   "disposition": "protected_reserve_floor_met",
+   "name": "fox-point-barrier-closures",
+   "partition": "reserve",
+   "reason": "sealed; no label, score or detector result read"
+  }
+ ],
+ "study": "exploratory-e5-non-uci-2026-12-19"
+}
