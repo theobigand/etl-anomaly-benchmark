@@ -171,14 +171,21 @@ def _read(body: bytes, name: str):
 
     raw = gzip.decompress(body) if name.lower().endswith(".gz") else body
     sep = "\t" if name.lower().replace(".gz", "").endswith(".tsv") else None
-    return pd.read_csv(io.BytesIO(raw), sep=sep, engine="python" if sep is None else "c")
+    engine = "python" if sep is None else "c"
+    try:
+        return pd.read_csv(io.BytesIO(raw), sep=sep, engine=engine)
+    except (
+        UnicodeDecodeError
+    ):  # shortcut: latin-1 reads any byte, so a wrong guess garbles text only
+        return pd.read_csv(io.BytesIO(raw), sep=sep, engine=engine, encoding="latin-1")
 
 
 def fetch(out: Path, root: Path) -> dict[str, int]:
     chosen = json.loads((out / "selection.json").read_text())["candidates"]
     root.mkdir(parents=True, exist_ok=True)
     log = root / "fetch_log.jsonl"
-    done = {json.loads(x)["id"] for x in log.read_text().splitlines()} if log.exists() else set()
+    rows = [json.loads(x) for x in log.read_text().splitlines()] if log.exists() else []
+    done = {r["id"] for r in rows if r["status"] != "failed"}  # a failed record is tried again
     counts: dict[str, int] = {}
     with log.open("a") as handle:
         for entry in chosen:

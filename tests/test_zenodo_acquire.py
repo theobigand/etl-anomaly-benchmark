@@ -108,3 +108,9 @@ def test_selection_keeps_one_record_per_cluster_and_is_seeded(tmp_path):
     za.select(tmp_path, 7, 3)
     assert first == json.loads((tmp_path / "selection.json").read_text())["candidates"]
     assert len({r["creators"][0] for r in first}) == 3
+
+
+def test_a_latin1_file_is_read(tmp_path):
+    body = "a,b,c,d\n1,caf\xe9,3,4\n".encode("latin-1")
+    frame = za._read(body, "d.csv")
+    assert frame.shape == (1, 4) and frame["b"][0] == "caf\xe9"
