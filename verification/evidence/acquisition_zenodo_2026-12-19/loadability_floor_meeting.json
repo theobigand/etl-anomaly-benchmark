@@ -1,0 +1,282 @@
+{
+ "zenodo_10650252": {
+  "loadable": true,
+  "rows": 20384
+ },
+ "zenodo_10892292": {
+  "loadable": true,
+  "rows": 41940
+ },
+ "zenodo_1137321": {
+  "loadable": true,
+  "rows": 12986
+ },
+ "zenodo_13144849": {
+  "loadable": true,
+  "rows": 159610
+ },
+ "zenodo_13838687": {
+  "loadable": true,
+  "rows": 178199
+ },
+ "zenodo_1438233": {
+  "loadable": true,
+  "rows": 200000
+ },
+ "zenodo_14728509": {
+  "loadable": true,
+  "rows": 135891
+ },
+ "zenodo_14771706": {
+  "loadable": true,
+  "rows": 7826
+ },
+ "zenodo_14828115": {
+  "loadable": true,
+  "rows": 17946
+ },
+ "zenodo_14869355": {
+  "loadable": true,
+  "rows": 42908
+ },
+ "zenodo_16859490": {
+  "loadable": true,
+  "rows": 110303
+ },
+ "zenodo_16902867": {
+  "loadable": true,
+  "rows": 115665
+ },
+ "zenodo_16928013": {
+  "loadable": true,
+  "rows": 10000
+ },
+ "zenodo_17451024": {
+  "loadable": true,
+  "rows": 29675
+ },
+ "zenodo_17687977": {
+  "loadable": true,
+  "rows": 40000
+ },
+ "zenodo_17751647": {
+  "loadable": true,
+  "rows": 49850
+ },
+ "zenodo_17789618": {
+  "loadable": true,
+  "rows": 13538
+ },
+ "zenodo_18086079": {
+  "loadable": true,
+  "rows": 14999
+ },
+ "zenodo_18167949": {
+  "loadable": true,
+  "rows": 7516
+ },
+ "zenodo_18480416": {
+  "loadable": true,
+  "rows": 11786
+ },
+ "zenodo_20737995": {
+  "loadable": true,
+  "rows": 10278
+ },
+ "zenodo_23416790": {
+  "loadable": true,
+  "rows": 159225
+ },
+ "zenodo_2578171": {
+  "loadable": true,
+  "rows": 17337
+ },
+ "zenodo_3468654": {
+  "loadable": true,
+  "rows": 92609
+ },
+ "zenodo_3522106": {
+  "loadable": true,
+  "rows": 53940
+ },
+ "zenodo_3530273": {
+  "loadable": true,
+  "rows": 22936
+ },
+ "zenodo_3572061": {
+  "loadable": true,
+  "rows": 47365
+ },
+ "zenodo_3648287": {
+  "loadable": true,
+  "rows": 49929
+ },
+ "zenodo_3711760": {
+  "loadable": true,
+  "rows": 15951
+ },
+ "zenodo_3820610": {
+  "loadable": true,
+  "rows": 37830
+ },
+ "zenodo_3871796": {
+  "loadable": true,
+  "rows": 9990
+ },
+ "zenodo_3967913": {
+  "loadable": true,
+  "rows": 55895
+ },
+ "zenodo_4060232": {
+  "loadable": true,
+  "rows": 118760
+ },
+ "zenodo_4246805": {
+  "loadable": true,
+  "rows": 60057
+ },
+ "zenodo_4261145": {
+  "loadable": true,
+  "rows": 10928
+ },
+ "zenodo_4318615": {
+  "loadable": true,
+  "rows": 86494
+ },
+ "zenodo_4474292": {
+  "loadable": true,
+  "rows": 7650
+ },
+ "zenodo_4515604": {
+  "loadable": true,
+  "rows": 8551
+ },
+ "zenodo_4671018": {
+  "loadable": true,
+  "rows": 8139
+ },
+ "zenodo_4709394": {
+  "loadable": true,
+  "rows": 10929
+ },
+ "zenodo_4757731": {
+  "loadable": true,
+  "rows": 37621
+ },
+ "zenodo_4931949": {
+  "loadable": true,
+  "rows": 40764
+ },
+ "zenodo_4939369": {
+  "loadable": true,
+  "rows": 97927
+ },
+ "zenodo_4939518": {
+  "loadable": true,
+  "rows": 22397
+ },
+ "zenodo_4944771": {
+  "loadable": true,
+  "rows": 42793
+ },
+ "zenodo_4950003": {
+  "loadable": true,
+  "rows": 12075
+ },
+ "zenodo_4954330": {
+  "loadable": true,
+  "rows": 200000
+ },
+ "zenodo_4961979": {
+  "loadable": true,
+  "rows": 30951
+ },
+ "zenodo_4963705": {
+  "loadable": true,
+  "rows": 8619
+ },
+ "zenodo_4989552": {
+  "loadable": true,
+  "rows": 140000
+ },
+ "zenodo_5000328": {
+  "loadable": true,
+  "rows": 7764
+ },
+ "zenodo_5001114": {
+  "loadable": true,
+  "rows": 115194
+ },
+ "zenodo_5001448": {
+  "loadable": true,
+  "rows": 66600
+ },
+ "zenodo_5015765": {
+  "loadable": true,
+  "rows": 8361
+ },
+ "zenodo_5025004": {
+  "loadable": true,
+  "rows": 8774
+ },
+ "zenodo_5549758": {
+  "loadable": true,
+  "rows": 184190
+ },
+ "zenodo_5559659": {
+  "loadable": true,
+  "rows": 9314
+ },
+ "zenodo_5575189": {
+  "loadable": true,
+  "rows": 19278
+ },
+ "zenodo_5706039": {
+  "loadable": true,
+  "rows": 6925
+ },
+ "zenodo_5716340": {
+  "loadable": true,
+  "rows": 178476
+ },
+ "zenodo_5785711": {
+  "loadable": true,
+  "rows": 52384
+ },
+ "zenodo_6413405": {
+  "loadable": true,
+  "rows": 31274
+ },
+ "zenodo_7402337": {
+  "loadable": true,
+  "rows": 15566
+ },
+ "zenodo_7434574": {
+  "loadable": true,
+  "rows": 42844
+ },
+ "zenodo_7828124": {
+  "loadable": true,
+  "rows": 7154
+ },
+ "zenodo_7928672": {
+  "loadable": true,
+  "rows": 194272
+ },
+ "zenodo_8039051": {
+  "loadable": true,
+  "rows": 6780
+ },
+ "zenodo_8151612": {
+  "loadable": true,
+  "rows": 11589
+ },
+ "zenodo_833051": {
+  "loadable": true,
+  "rows": 200000
+ },
+ "zenodo_8370478": {
+  "loadable": true,
+  "rows": 200000
+ }
+}

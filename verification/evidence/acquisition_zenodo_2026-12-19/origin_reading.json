@@ -1,0 +1,510 @@
+{
+ "reader": "model-assisted reading of the record titles, descriptions and related identifiers fetched from the Zenodo API for the 70 floor-meeting tables; no data row, label or score was read",
+ "rows": [
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "10650252",
+   "leaves_reserve": false,
+   "name": "USV, buoy, modelled MLD and meteorological data from Fragoso et al 2024 JGR Oceans",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "10892292",
+   "leaves_reserve": false,
+   "name": "Graph Neural Network vs. Large Language Model: A Comparative Analysis for Bug Report Priority and Severity Prediction",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "1137321",
+   "leaves_reserve": false,
+   "name": "Supplementary material 2 from: Faulwetter S, Simboura N, Katsiaras N, Chatzigeorgiou G, Arvanitidis C (2017) Polychaetes of Greece: an updated and annotated checklist. Biodiversity Data Journal 5: e20997. https://doi.org/10.3897/BDJ.5.e20997",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "13144849",
+   "leaves_reserve": false,
+   "name": "A Database of In-Game Player Movements (Actions and Events) in Gaelic Football",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "13838687",
+   "leaves_reserve": false,
+   "name": "Deliverable 5.1 Supplementary Data - PM Assessments",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "1438233",
+   "leaves_reserve": false,
+   "name": "Raw Data of Pilot Plant Runs for CONSENS Project (Case Study 1)",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "14728509",
+   "leaves_reserve": false,
+   "name": "Identifying Double-cropped Fields with Remote Sensing in Areas with High Crop Diversity",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "14771706",
+   "leaves_reserve": false,
+   "name": "Counts hourly pay Adzuna jobs",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "14828115",
+   "leaves_reserve": false,
+   "name": "Data supporting \"Changing Climate, Changing Fire: Understanding Ecosystem-Specific Fire-Climate Dynamics in Arizona and New Mexico\"",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "14869355",
+   "leaves_reserve": false,
+   "name": "FFF Strikes 2019",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "16859490",
+   "leaves_reserve": false,
+   "name": "Editorial and peer review dynamics at elite general science journals",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "16902867",
+   "leaves_reserve": false,
+   "name": "National Exposure Model for Industrial Structures in Chile",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "16928013",
+   "leaves_reserve": false,
+   "name": "Machine learning-driven rational design of exosome-mimetic lipid nanoparticles for cancer therapy",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "17451024",
+   "leaves_reserve": false,
+   "name": "Data from the Portable Ice Nucleation Experiment (PINE) during the CountIce (part 2) 2023 campaign",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "17687977",
+   "leaves_reserve": false,
+   "name": "mexico_satellite_data_railway_maitenance prediction",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "17751647",
+   "leaves_reserve": false,
+   "name": "D6.3 E3ME Model Dataset",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "17789618",
+   "leaves_reserve": false,
+   "name": "FutuRaM - Transfer Coefficients - WEEE",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "18086079",
+   "leaves_reserve": false,
+   "name": "From Pages per Day to Books per Year: A Dataset of Reading Behavior from StoryGraph",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "18167949",
+   "leaves_reserve": false,
+   "name": "SCRum-9: Multilingual Stance Classification over Rumours on Social Media",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "18480416",
+   "leaves_reserve": false,
+   "name": "Dataset for \"Novel ideas to further expand the applicability of rhythm analysis\"",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "20737995",
+   "leaves_reserve": false,
+   "name": "Tololo data 1995-2023",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "23416790",
+   "leaves_reserve": false,
+   "name": "Turbulent kinetic energy dissipation rate estimated by CTD-attached thermistor FP07 onboard R/V Ryofu-maru R/V Keifu-maru on 137E meridian",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "2578171",
+   "leaves_reserve": false,
+   "name": "Testing Smart City environmental monitoring technology using small scale temporary cities",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "3468654",
+   "leaves_reserve": false,
+   "name": "01OCT2019 5 MHz  WWV",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "ships with a widely used plotting package and is a standard teaching dataset",
+   "did": "3522106",
+   "leaves_reserve": true,
+   "name": "Dataset: Diamonds from Hadley's  ggplot2",
+   "origin_class": "known_example_dataset"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "3530273",
+   "leaves_reserve": false,
+   "name": "Comparative whole genome phylogeny of animal, environmental and human strains confirms the genogroups organization and the diversity of Stenotrophomonas maltophilia",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "3572061",
+   "leaves_reserve": false,
+   "name": "Field-lab data and analyses results West Kalimantan, Indonesia",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "3648287",
+   "leaves_reserve": false,
+   "name": "Contextual Tags for music auto-tagging",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "3711760",
+   "leaves_reserve": false,
+   "name": "Reproduction data set and code for the results in Reichl et al., 2020",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "3820610",
+   "leaves_reserve": false,
+   "name": "alendronate_CRISPRa",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "3871796",
+   "leaves_reserve": false,
+   "name": "eNGO_tweets",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "3967913",
+   "leaves_reserve": false,
+   "name": "Data from: Exogenous testosterone increases the audience effect in healthy males: evidence for the social status hypothesis",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "a test file for a course exercise list, not a collected source",
+   "did": "4060232",
+   "leaves_reserve": true,
+   "name": "Dataset GoAmazonTeste",
+   "origin_class": "course_exercise_file"
+  },
+  {
+   "basis": "one of three web-scraping exercises from the same course family (Catalan university course datasets); read as one block",
+   "did": "4246805",
+   "leaves_reserve": false,
+   "name": "Outdoor trails at Catalunya",
+   "origin_class": "course_scraping_project"
+  },
+  {
+   "basis": "one of three web-scraping exercises from the same course family (Catalan university course datasets); read as one block",
+   "did": "4261145",
+   "leaves_reserve": false,
+   "name": "Dades d'immobles en lloguer a la ciutat de Barcelona al web Fotocasa.es al octubre del 2020",
+   "origin_class": "course_scraping_project"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4318615",
+   "leaves_reserve": false,
+   "name": "MFS-M-00001 Air temperature at +2 m, raised bog-ridge, Thermochron (DS1921G-F5)",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4474292",
+   "leaves_reserve": false,
+   "name": "Data from: Seedling recruitment correlates with seed input across seed sizes: implications for coexistence",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4515604",
+   "leaves_reserve": false,
+   "name": "Climatization and Luminosity Optimization of Buildings using Genetic Algorithm, Random Forest and Regression Models - Genetic Algorithm",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "one of three web-scraping exercises from the same course family (Catalan university course datasets); read as one block",
+   "did": "4671018",
+   "leaves_reserve": false,
+   "name": "Trail Running Races 2020-2029",
+   "origin_class": "course_scraping_project"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4709394",
+   "leaves_reserve": false,
+   "name": "LIS - referencelist in master's theses",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4757731",
+   "leaves_reserve": false,
+   "name": "Genomic variation of an endosymbiotic dinoflagellate (Symbiodinium fitti) among closely related coral hosts",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4931949",
+   "leaves_reserve": false,
+   "name": "Data from: Loss of avian phylogenetic diversity in neotropical agricultural systems",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4939369",
+   "leaves_reserve": false,
+   "name": "Data from: \"Transcriptome sequencing of the Antarctic Colobanthus quitensis (Kunth) Bartl (Caryophillaceae)\" in Genomic Resources Notes Accepted 1 February 2015 \u2013 31 March 2015",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4939518",
+   "leaves_reserve": false,
+   "name": "Data from: International collaboration and spatial dynamics of US patenting in Central and Eastern Europe 1981-2010",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4944771",
+   "leaves_reserve": false,
+   "name": "Data from: Managing the risk of genetic swamping of a rare and restricted tree",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4950003",
+   "leaves_reserve": false,
+   "name": "Data from: Properties of spontaneous mutational variance and covariance for wing size and shape in Drosophila melanogaster",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4954330",
+   "leaves_reserve": false,
+   "name": "Portal 156 - Sao Paulo City population requests",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4961979",
+   "leaves_reserve": false,
+   "name": "Data from: An empirical comparison of models for the phenology of bird migration",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4963705",
+   "leaves_reserve": false,
+   "name": "Reclama\u00e7\u00f5es do consumidor - Jan2015",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "4989552",
+   "leaves_reserve": false,
+   "name": "Data from: The advantage of short paper titles",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5000328",
+   "leaves_reserve": false,
+   "name": "Data from: Territory surveillance and prey management: wolves keep track of space and time",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5001114",
+   "leaves_reserve": false,
+   "name": "Data from: Evaluation of acoustic telemetry grids for determining aquatic animal movement and survival",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5001448",
+   "leaves_reserve": false,
+   "name": "Data from: Persistent chaos of measles epidemics in the prevaccination United States caused by a small change in seasonal transmission patterns",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5015765",
+   "leaves_reserve": false,
+   "name": "Data from: Limited consequences of infestation with a blood-feeding ectoparasite for the nestlings of two North Pacific seabirds",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5025004",
+   "leaves_reserve": false,
+   "name": "Data from: Metabolic theory predicts animal self-thinning",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5549758",
+   "leaves_reserve": false,
+   "name": "Glacier evolution projections in the French Alps (2015-2100)",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5559659",
+   "leaves_reserve": false,
+   "name": "Twenty-five years of tree demography in a frequently burned oak woodland",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5575189",
+   "leaves_reserve": false,
+   "name": "Satellite tracking data of white sharks in the southwest Indian Ocean (2012-2014)",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5706039",
+   "leaves_reserve": false,
+   "name": "Optimising flower fields as an effective farmland eco-scheme also during non-breeding",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5716340",
+   "leaves_reserve": false,
+   "name": "Extreme rainfall events and cooling of sea turtle clutches: implications in the face of climate warming",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "5785711",
+   "leaves_reserve": false,
+   "name": "Scale growth data for analysis in Vollset et al. 2021",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "annotations of a credentialed clinical database; the original terms are not an open licence",
+   "did": "6413405",
+   "leaves_reserve": true,
+   "name": "Structure Annotations of Assessment and Plan Sections from MIMIC-III",
+   "origin_class": "derived_from_credentialed_database"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "7402337",
+   "leaves_reserve": false,
+   "name": "Restricted language access during childhood affects adult brain structure in selective language regions",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "7434574",
+   "leaves_reserve": false,
+   "name": "Mediterranean underwater fish visual census surveys data",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "7828124",
+   "leaves_reserve": false,
+   "name": "Raw data of microcosm assay - impact of herbicides to aquatic microbiome",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "the creator field reads \"anonymized for review\", so no author can be stated",
+   "did": "7928672",
+   "leaves_reserve": true,
+   "name": "Identifying the environmental drivers of corridors and predicting connectivity between seasonal ranges in multiple populations of Alpine ibex (Capra ibex) as tools for conserving migration",
+   "origin_class": "authors_withheld"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "8039051",
+   "leaves_reserve": false,
+   "name": "Data for: Precipitation gradients drive high tree species turnover in the woodlands of eastern and southern Africa",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "8151612",
+   "leaves_reserve": false,
+   "name": "Colombia. Justicia. Drogas. Municipal. Erradicacion Manual 1994 2022",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "833051",
+   "leaves_reserve": false,
+   "name": "Street Fashion Style (SFS) dataset",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",
+   "did": "8370478",
+   "leaves_reserve": false,
+   "name": "Identification of high-wind features within extratropical cyclones using a probabilistic random forest - Part 2: Climatology - Dataset",
+   "origin_class": "independent_record"
+  }
+ ],
+ "summary": {
+  "candidates_read": 70,
+  "clusters_best_case": 66,
+  "clusters_cautious": 64,
+  "counts_by_origin_class": {
+   "authors_withheld": 1,
+   "course_exercise_file": 1,
+   "course_scraping_project": 3,
+   "derived_from_credentialed_database": 1,
+   "independent_record": 63,
+   "known_example_dataset": 1
+  },
+  "leave_reserve": 4,
+  "remain": 66
+ }
+}
