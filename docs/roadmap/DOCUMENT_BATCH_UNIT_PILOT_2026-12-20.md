@@ -16,14 +16,14 @@ and isolation forest, the last three at the 0.95 quantile of clean validation sc
 ## Findings
 
 1. The rules detector finds partial loads, null spikes and removed fields at every level (recall 1.00) and a duplicated batch at the two higher levels, but its clean false-alert rate is
-   0.155. The rule has one range check on size and two checks (absent, null) per field, each against the reference maximum of only 40 batches, so a window of clean batches trips at
+   0.155. The rule has one range check on size and two checks (absent, null) per field, each against the reference maximum of only 40 batches, so a clean batch often trips at
    least one of many independent checks. A rule that checks many fields needs a per-check allowance, or its false alerts grow with the number of fields.
 2. The three profile detectors have clean false-alert rates of 0.077 to 0.100 on 20 validation batches, again above the nominal 0.05 and near the 0.093 expected from the quantile at that size.
 3. The k-nearest-neighbour detector finds a field removal at every level (1.00), a null spike at the higher two levels (1.00; 0.33 at the lowest) and a partial load from the lowest level (0.88),
    while distribution distance and isolation forest do not see field removals (recall 0.00 to 0.21): the shares of the category carry no information about absent fields, so detector
    success depends on the profile carrying absence and null shares.
 4. Stale batches are found only by the exact-repeat rule (0.73 to 0.83); the profile detectors stay at 0.00 to 0.08.
-5. The second shape (four more optional fields) is pooled with the first here; the cells are 17 to 25 batches each, so single recalls are noisy.
+5. The second shape (four more optional fields) is pooled with the first here; the cells hold 11 to 22 batches each, so single recalls are noisy.
 
 ## Not done
 
