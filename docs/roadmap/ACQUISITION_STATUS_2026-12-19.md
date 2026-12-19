@@ -14,12 +14,12 @@ The owner approved confirmatory acquisition on 2026-12-18 under outcome-blind ru
 
 - The earlier pilot found that the narrow primary contrast had 56 eligible protected clusters against a requirement that depends on the pilot spread; the corpus was short of the requirement (`DELEGATED_DECISIONS_2026-12-04.md`).
 - The 84 new reserve candidates are not yet clusters that count. Independence is the binding constraint: for 117 of the 137 the catalogue states no origin, so the number of independent curators is unknown. Two readings bracket it: each table its own curator (best case, 84 added clusters) and all unstated-origin tables as one block (worst case, almost nothing added). The confirmatory analysis already reports the curator-block resampling next to the cluster resampling, so both readings will be shown.
-- The structural rule is weaker than the executor's: a candidate counts only after the executor builds its units and finds enough of them. That check is the next step and may remove more.
+- The executor's size rule was applied by building a separate registry of the new tables (`verification/evidence/confirmatory_registry_2026-12-19/`): 133 tables survive cleaning (81 protected-reserve candidates after the provenance rule, 46 exploratory, 6 flagged by the provenance rule), and 44 of the 81 reserve candidates meet the registered size floor. Under the best-case reading of independence (each table its own cluster) that is 44 clusters added to the 56 eligible earlier, still short of the requirement of the earlier pilot; under the worst-case reading it is far fewer. Nothing here changes the sizing, which stays post-pilot.
+- The 25 tables outside the reserve that meet the floor were used in an exploratory study (`verification/studies/exploratory_e5_results_2026-12-19.md`); the 81 reserve candidates were not opened.
 
 ## What is open
 
 - Wiring the new records into the corpus coverage table and the utilization ledger, so that every acquired table has an explicit disposition.
-- Building executor views for the 84 and checking unit counts.
 - Reading each source's upstream licence terms (the licence here is the catalogue statement) and its stated origin when one exists.
 - Time order and domain fields are not recorded for the new tables.
 - Relational sources (the other priority category) are not touched by this step.
