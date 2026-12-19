@@ -7,7 +7,7 @@ every table and the measured orphan share of each declared relation. The registr
 counts feed published numbers.
 
 - 29 groups in the relational stratum, one per provider (best reading of independence; 16 download hosts is the cautious
-  reading). Every feed has all three declared relations with a share of orphans of at most 1 percent (none above).
+  reading). No feed has an orphan on any of its three declared relations.
 - All 29 load through the executor's relational loader (the key relation is trips to routes). 15 meet the registered floor
   for a relational unit and all 29 meet the small-source floor; the floors are `meets_floor` of the protocol engine.
 - The feeds are coverage, not reserve: `protected_reserve` is false in every fact, because the confirmatory contrasts are
