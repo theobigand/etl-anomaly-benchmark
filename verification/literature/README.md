@@ -63,3 +63,16 @@ Anomaly Detection of Tabular Data Using LLMs (W4400023714; arXiv 2406.16308) was
 ## Round 8: one round-3 candidate read in part (2026-12-18)
 
 A Unifying Review of Deep and Shallow Anomaly Detection (W3089028909), the candidate linked from eight included works, was read through the delegated model-assisted reader from its arXiv HTML page: about 40 percent verbatim (sections I to IV and V-C to VII-C), the remainder only as summaries that were not used. It is recorded as a partial full text, not as a review of the whole paper, and not repeated by the project. Its evaluation guidance (report AUC together with AUPRC under imbalance; k-classes-out benchmarks are weak simulacra of real anomalies; contamination of training data is a stated modelling issue) supports choices the protocols already make. 79 round-3 candidates remain unread, with the forward chasing and the ACM and IEEE access path unchanged.
+
+## Round 9: four round-3 candidates read in part (2026-12-19)
+
+Four `include_candidate` works from `screening_round3.csv` were read through the delegated model-assisted reader (fetch tool). They were chosen by number of links from the seeds, favouring axes with the weakest coverage (A3, A4 and A7); the A8 candidates were not attempted in this round. Each work is recorded in `extraction.csv` as `partial full text` with its verbatim passages listed; only the quoted passages and the section structure may be cited, and every other statement is a model summary that the project did not check. No human read these works, and nothing in this round is an independent review.
+
+- Few Anomaly Labels Are Better Spent on Training Than on Detector Selection (arXiv 2612.01629, 2026 preprint; A7): abstract sentences, the section structure and one heading quoted verbatim. About the first 100,000 of 133,456 characters were covered, and the rest of the text was not read. Its 328-task benchmark and scores are summary-only.
+- The Precision-Recall Plot Is More Informative than the ROC Plot (PLoS ONE 2015; A3): four quoted sentences and the section structure. The simulations and literature analysis are summary-only.
+- TSB-UAD (VLDB 2022; A4): the full abstract verbatim and the contributions of the introduction. The counts are as printed in the abstract and were not checked; the twelve-method results were not read.
+- Deep Anomaly Detection with Deviation Networks (arXiv 1911.08623, KDD 2019; A7): the complete section structure, one abstract fragment and the first contribution verbatim. Method and experiment content is summary-only.
+
+Attempted and not readable: the Springer article on the 2016 unsupervised outlier evaluation study redirects to a login page, and the ACM page for systematic construction of anomaly benchmarks returns HTTP 403. The Deep SVDD PMLR page gave only its abstract and no full text; it was not recorded as a reading. No login or access restriction was bypassed.
+
+Counts from `extraction.csv` after this round: 84 rows, of which 51 remain `abstract only` (unchanged, since all four new rows are partial). The round-3 candidates still unread are 75 of 80. The forward chasing and the ACM and IEEE access path are unchanged. `synthesis_axes.md` gains one bullet each under A3, A4 and A7, stating only what the quoted or structural passages support.
