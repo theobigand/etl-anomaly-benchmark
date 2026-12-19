@@ -34,7 +34,14 @@ run failed, timed out or was dropped. No protected-reserve table was loaded.
 - Injected anomalies only, 25 clusters, origin mostly unstated, some tables may derive from benchmark collections the provenance rule could not see.
   Hypothesis-generating; nothing here changes the confirmatory protocol, sizing or reserve.
 
+## Cost per detector (descriptive)
+
+Seconds and peak resident memory of one run, 125 runs per detector (`analysis/cost_per_detector.json`). The runs shared the host with two other shards, so
+these are not isolated latency measurements. Median time was between 0.31 s (IQR rule, z-score) and 1.6 s (histogram-based); the nearest-neighbour and
+local-outlier detectors had a 95th percentile near 43 to 44 s and a maximum near 61 s on the largest tables, against about 3 to 5 s for the others. Median peak
+memory was 222 to 341 MB; the maximum was 1.16 GB. No run approached the 900 s timeout.
+
 ## Not done
 
-Failure and timeout tables by detector (none occurred), a cost analysis per detector, fusion analysis, and the update of the paper, slides and Thesis Explorer
+Fusion analysis, and the update of the paper, slides and Thesis Explorer
 from these numbers (tracked as the next step, from shared facts).
