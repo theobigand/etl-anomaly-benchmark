@@ -857,7 +857,7 @@ def meets_floor(protocol: str, total_units: int, profile: str = "registered") ->
 
 
 def _detector_audit(detector: Any, scores: pd.Series) -> dict[str, Any]:
-    """Settings (with the convergence flag when the detector has one) and the count of non-finite scores.
+    """Settings (with the convergence flag, when there is one) and the count of non-finite scores.
 
     A non-finite score is reported, never dropped."""
     settings = detector.settings() if hasattr(detector, "settings") else None
