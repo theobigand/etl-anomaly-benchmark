@@ -7,13 +7,13 @@
  "window_events": 200,
  "summary": {
   "volume_freshness": {
-   "false_alert_rate": 0.04464285714285714,
+   "false_alert_rate": 0.04821428571428571,
    "partial_load_0": {
-    "recall": 0.34615384615384615,
+    "recall": 0.38461538461538464,
     "windows": 26
    },
    "partial_load_1": {
-    "recall": 0.9285714285714286,
+    "recall": 1.0,
     "windows": 14
    },
    "partial_load_2": {
@@ -21,7 +21,7 @@
     "windows": 20
    },
    "duplicate_load_0": {
-    "recall": 0.375,
+    "recall": 0.4166666666666667,
     "windows": 24
    },
    "duplicate_load_1": {
@@ -41,7 +41,7 @@
     "windows": 22
    },
    "stale_batch_2": {
-    "recall": 0.7727272727272727,
+    "recall": 0.8181818181818182,
     "windows": 22
    },
    "schema_drop_0": {
@@ -49,11 +49,11 @@
     "windows": 20
    },
    "schema_drop_1": {
-    "recall": 0.8888888888888888,
+    "recall": 1.0,
     "windows": 18
    },
    "schema_drop_2": {
-    "recall": 0.9545454545454546,
+    "recall": 1.0,
     "windows": 22
    }
   },
@@ -1872,18 +1872,18 @@
    "shape": "small_vocabulary",
    "seed": 9,
    "detector": "volume_freshness",
-   "false_alert_rate": 0.0,
+   "false_alert_rate": 0.0714285714285714,
    "partial_load_0": [
-    0.0,
+    0.5,
     2
    ],
    "partial_load_1": [
-    0.0,
+    1.0,
     1
    ],
    "partial_load_2": null,
    "duplicate_load_0": [
-    0.0,
+    0.3333333333333333,
     3
    ],
    "duplicate_load_1": null,
@@ -1894,16 +1894,16 @@
    ],
    "stale_batch_1": null,
    "stale_batch_2": [
-    0.0,
+    0.5,
     2
    ],
    "schema_drop_0": null,
    "schema_drop_1": [
-    0.0,
+    1.0,
     2
    ],
    "schema_drop_2": [
-    0.0,
+    1.0,
     1
    ]
   },

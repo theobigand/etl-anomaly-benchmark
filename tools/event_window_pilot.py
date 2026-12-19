@@ -195,7 +195,11 @@ def detect(
     }
     out = {}
     for name in DETECTORS:
-        threshold = np.quantile(scorers[name](val, a), QUANTILE)
+        # a rule alerts when violated: a binary score has no quantile to calibrate, and the quantile
+        # of such scores becomes 1 (no alert possible) once two validation windows violate it
+        threshold = (
+            0.5 if name == "volume_freshness" else np.quantile(scorers[name](val, a), QUANTILE)
+        )
         alerts = scorers[name](test, b) > threshold
         labels = truth[b:]
         clean = [not alerts[j] for j, t in enumerate(labels) if t is None]
