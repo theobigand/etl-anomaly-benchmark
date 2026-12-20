@@ -1,0 +1,24 @@
+{
+ "approved": "2026-12-20",
+ "decision_record": "verification/studies/event_window_real_2026-12-20.md",
+ "groups": [
+  "4tu_bpic12",
+  "4tu_bpic13_incidents",
+  "4tu_bpic14",
+  "4tu_bpic15_m5",
+  "4tu_bpic18",
+  "4tu_bpic19",
+  "4tu_bpic20_domestic",
+  "4tu_bpic20_international",
+  "4tu_road_fines",
+  "4tu_sepsis",
+  "austin_apd_cad",
+  "cincinnati_ecc_calls",
+  "cincinnati_fire_cad"
+ ],
+ "protocol": "P-SEQ",
+ "purpose": "descriptive",
+ "step": "event-window-real",
+ "study": "event-window-real-2026-12-20",
+ "unit": "event_sequence"
+}
