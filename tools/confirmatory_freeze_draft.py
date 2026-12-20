@@ -17,9 +17,11 @@ import hashlib
 import json
 from pathlib import Path
 
-#: clusters needed at design effect 1.3 (sizing status note, sections 2 and 2e): the single narrowed
-#: contrast at effect 0.10 and 0.05, and the family of three at 0.10
-REQUIRED = {"0.10": 107, "0.05": 416, "family_of_three_0.10": 142}
+#: clusters needed at design effect 1.3: the single narrowed contrast at effect 0.10 and 0.05, and
+#: the upper end of the joint requirement of the family of three at effect 0.10 with the neural
+#: variability ratio 1.62 measured in the neural exploratory study (220 effective clusters; planning
+#: sd 0.318; see docs/roadmap/CONFIRMATORY_DESIGN_ASSESSMENT_2026-12-20.md). The earlier 142 is out.
+REQUIRED = {"0.10": 107, "0.05": 416, "family_joint_0.10_k1.62": 286}
 STATUS = "draft_unsigned_not_in_force"
 CONDITIONS = {
     "freeze_record_dated_with_digests": "not met: this draft is unsigned",
@@ -53,9 +55,9 @@ def draft(candidates: dict, raw: bytes) -> dict:
             "cautious": cautious - REQUIRED["0.10"],
             "best": best - REQUIRED["0.10"],
         },
-        "margin_family_of_three_at_effect_0.10": {
-            "cautious": cautious - REQUIRED["family_of_three_0.10"],
-            "best": best - REQUIRED["family_of_three_0.10"],
+        "margin_family_joint_at_effect_0.10": {
+            "cautious": cautious - REQUIRED["family_joint_0.10_k1.62"],
+            "best": best - REQUIRED["family_joint_0.10_k1.62"],
         },
         "margin_at_effect_0.05": {
             "cautious": cautious - REQUIRED["0.05"],
