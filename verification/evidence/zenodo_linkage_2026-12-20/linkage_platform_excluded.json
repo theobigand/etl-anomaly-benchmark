@@ -1,0 +1,56 @@
+{
+ "clusters_after_cumulative_tier": {
+  "1": {
+   "best": 259,
+   "cautious": 225
+  },
+  "2": {
+   "best": 259,
+   "cautious": 225
+  },
+  "3": {
+   "best": 258,
+   "cautious": 225
+  }
+ },
+ "clusters_before": {
+  "best": 259,
+  "cautious": 225
+ },
+ "links": {
+  "1": [],
+  "2": [],
+  "3": [
+   {
+    "groups": [
+     "zenodo_3468654",
+     "zenodo_3470100"
+    ],
+    "key": "community:hamsci"
+   }
+  ]
+ },
+ "max_group": 10,
+ "platform_keys_not_linked": {
+  "1": [],
+  "2": [
+   {
+    "key": "owner:90070",
+    "records": 61
+   }
+  ],
+  "3": [
+   {
+    "key": "community:dryad",
+    "records": 61
+   },
+   {
+    "key": "community:eu",
+    "records": 14
+   }
+  ]
+ },
+ "records": 260,
+ "with_metadata": 204,
+ "zenodo_records": 204
+}
