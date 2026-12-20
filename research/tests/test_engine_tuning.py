@@ -385,7 +385,10 @@ def test_the_extended_budget_is_four_times_the_tuned_budget_and_names_match_the_
         assert found.takes_run_seed is True
 
 
-def test_a_total_time_limit_stops_starting_configurations_but_always_runs_the_default(tmp_path):
+def test_a_total_time_limit_stops_starting_configurations_but_always_runs_the_default(
+    tmp_path, monkeypatch
+):
+    with_class(monkeypatch, Fixed)
     log = tmp_path / "log.jsonl"
     out = et.select("hbos", frame(), budget=4, total_time_limit=-1.0, checkpoint=log)
     statuses = [t["status"] for t in out["trials"]]
