@@ -1,0 +1,138 @@
+{
+ "cluster": {
+  "dominated": 7,
+  "front": [
+   {
+    "arm": "tuned",
+    "auc": 0.9999883040935671,
+    "detector": "knn",
+    "peak_mb": 0.5774679183959961,
+    "seconds": 0.01374627478653565
+   },
+   {
+    "arm": "tuned",
+    "auc": 0.9999532163742689,
+    "detector": "ocsvm",
+    "peak_mb": 0.47216033935546875,
+    "seconds": 0.03589240838773548
+   },
+   {
+    "arm": "tuned",
+    "auc": 0.9992514619883041,
+    "detector": "hbos",
+    "peak_mb": 0.4722578048706055,
+    "seconds": 0.006608925212640315
+   }
+  ],
+  "points": 10
+ },
+ "correlation": {
+  "dominated": 5,
+  "front": [
+   {
+    "arm": "tuned",
+    "auc": 0.8687836257309943,
+    "detector": "ocsvm",
+    "peak_mb": 0.472149658203125,
+    "seconds": 0.03274799139471725
+   },
+   {
+    "arm": "tuned",
+    "auc": 0.8513099415204678,
+    "detector": "lof",
+    "peak_mb": 0.7051637649536133,
+    "seconds": 0.018031908408738674
+   },
+   {
+    "arm": "tuned",
+    "auc": 0.8172514619883042,
+    "detector": "knn",
+    "peak_mb": 0.49337406158447267,
+    "seconds": 0.012690291600301861
+   },
+   {
+    "arm": "default",
+    "auc": 0.5228771929824563,
+    "detector": "hbos",
+    "peak_mb": 0.47495346069335936,
+    "seconds": 0.006706324790138751
+   },
+   {
+    "arm": "tuned",
+    "auc": 0.5156198830409358,
+    "detector": "hbos",
+    "peak_mb": 0.47224769592285154,
+    "seconds": 0.006535216595511884
+   }
+  ],
+  "points": 10
+ },
+ "scale": {
+  "dominated": 7,
+  "front": [
+   {
+    "arm": "tuned",
+    "auc": 0.9428888888888889,
+    "detector": "ocsvm",
+    "peak_mb": 0.47218074798583987,
+    "seconds": 0.024200533400289714
+   },
+   {
+    "arm": "default",
+    "auc": 0.9359649122807017,
+    "detector": "knn",
+    "peak_mb": 0.6361970901489258,
+    "seconds": 0.014466657990124077
+   },
+   {
+    "arm": "tuned",
+    "auc": 0.8467602339181287,
+    "detector": "hbos",
+    "peak_mb": 0.4722150802612305,
+    "seconds": 0.006561383185908198
+   }
+  ],
+  "points": 10
+ },
+ "shift": {
+  "dominated": 5,
+  "front": [
+   {
+    "arm": "tuned",
+    "auc": 0.9219649122807017,
+    "detector": "ocsvm",
+    "peak_mb": 0.4721630096435547,
+    "seconds": 0.03592944180127233
+   },
+   {
+    "arm": "default",
+    "auc": 0.9100467836257309,
+    "detector": "lof",
+    "peak_mb": 1.697474479675293,
+    "seconds": 0.02063694179523736
+   },
+   {
+    "arm": "tuned",
+    "auc": 0.8965730994152047,
+    "detector": "lof",
+    "peak_mb": 1.405837059020996,
+    "seconds": 0.019846108590718357
+   },
+   {
+    "arm": "default",
+    "auc": 0.8959298245614035,
+    "detector": "knn",
+    "peak_mb": 0.6408044815063476,
+    "seconds": 0.014906533213797956
+   },
+   {
+    "arm": "tuned",
+    "auc": 0.7567953216374269,
+    "detector": "hbos",
+    "peak_mb": 0.4723001480102539,
+    "seconds": 0.006639208400156349
+   }
+  ],
+  "points": 10
+ }
+}
