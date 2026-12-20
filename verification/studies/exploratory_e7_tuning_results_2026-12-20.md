@@ -25,7 +25,7 @@ that overlap the earlier study reproduce its recall exactly.
 By the registered reading rule, every one of these is "no detectable change". Per detector on the registered arm: tuning raises isolation forest by +0.060 and nearest neighbours by +0.006 (both read "improves"),
 and changes the local outlier factor by -0.035 (timeouts counted as zero) and HBOS by -0.001. With the 35 failures left out instead (sensitivity), the registered-arm gain from tuning is +0.016 (+0.001, +0.035),
 read "improves", and diminishing returns are declared; in no arm is an extended-budget gain detectable. The extended tier is the full grid of every space (10 to 12 configurations), so it cannot say anything about larger budgets.
-The gain is not larger on the best detector of each table (family best, -0.033 to +0.004). Area under the ROC curve and average precision show the same flat picture (+0.003 and +0.005 for tuning on the registered arm).
+The gain is not larger on the best detector of each table (family best, -0.033 to 0.000 over the five arms). Area under the ROC curve and average precision show the same flat picture (+0.003 and +0.005 for tuning on the registered arm).
 
 ## Seed sensitivity
 
@@ -40,7 +40,7 @@ between inner and outer gain over about 490 runs: selection on synthetic faults 
 ## Cost
 
 Median run time rises from 2.2 seconds (isolation forest) to 45 seconds (tuned) and 66 seconds (extended); nearest neighbours 2.8 to 9.9 and 12.2; HBOS 4.8 to 14.2 and 14.6; local outlier factor 2.9 to 18.5 and 23.2 (completed
-runs only). Peak memory rises by about 90 to 100 MB. A cost-aware rule (cheapest configuration within 0.01 inner area of the best) chooses another configuration in 74 percent of runs, saves 31 percent of the time and gives
+runs only). Median peak memory rises by about 35 MB (HBOS) to 100 MB (isolation forest). A cost-aware rule (cheapest configuration within 0.01 inner area of the best) chooses another configuration in 74 percent of runs, saves 31 percent of the time and gives
 up 0.003 inner area. All timings were measured on a shared, loaded machine and are comparative only.
 
 ## Effect on the confirmatory design
@@ -50,8 +50,9 @@ classical family does not change the sign, size or spread of the planning contra
 
 ## Against the earlier synthetic budget study
 
-The synthetic study found diminishing returns after a few configurations; here the first step (default to tuned) is already flat on real tables, except for isolation forest, and the extended step adds nothing detectable. The
-real-table result is weaker than the synthetic one; the label-free inner selection is the likely limit.
+The synthetic budget study (labels used for selection, a best-achievable bound) found that the budget matters only where the default is poor (isolation forest +0.026 and the one-class SVM, not studied here),
+and that LOF, kNN and HBOS gain 0.001 to 0.007 at most. This study agrees for those three and for the extended step; for isolation forest the real-table gain from label-free selection (+0.060 on the registered arm) is larger than
+the synthetic best-achievable gain, a difference this study cannot explain (different tables, a different metric, the fault arms).
 
 ## Disclosures
 
