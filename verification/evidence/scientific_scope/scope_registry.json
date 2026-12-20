@@ -17,6 +17,21 @@
    "stackexchange:health/Votes.post_id->health/Posts.post_id",
    "zen_3pfl:05_grant_information.duns_no->07_grantee_information.dunsnumber"
   ],
+  "descriptive": [
+   "4tu_bpic12",
+   "4tu_bpic13_incidents",
+   "4tu_bpic14",
+   "4tu_bpic15_m5",
+   "4tu_bpic18",
+   "4tu_bpic19",
+   "4tu_bpic20_domestic",
+   "4tu_bpic20_international",
+   "4tu_road_fines",
+   "4tu_sepsis",
+   "austin_apd_cad",
+   "cincinnati_ecc_calls",
+   "cincinnati_fire_cad"
+  ],
   "exploratory": [
    "openml_197",
    "openml_198",
@@ -91,6 +106,11 @@
    "panel": "verification/evidence/relational-real-calibration-2026-12-20/panel.json",
    "panel_sha256": "36cbd9dbc0a432f157a9f07e849a1f98859be24822042fa6489918e4919a3ca2"
   },
+  "descriptive": {
+   "exposure_ledger": "verification/evidence/event-window-real-2026-12-20/exposure_ledger.json",
+   "panel": "verification/evidence/event-window-real-2026-12-20/panel.json",
+   "panel_sha256": "45b78c5b45f55ca530e8101bf0fd3e4c586a9539c21a84836c00fa217a0d8e2d"
+  },
   "exploratory": {
    "exposure_ledger": "verification/evidence/exploratory-e5-non-uci-2026-12-19/exposure_ledger.json",
    "panel": "verification/evidence/exploratory-e5-non-uci-2026-12-19/panel.json",
@@ -110,7 +130,8 @@
   "exploratory",
   "pilot",
   "sensitivity",
-  "calibration"
+  "calibration",
+  "descriptive"
  ],
  "note": "Pilot scope only. Confirmatory is never scopable here (D-15); other purposes need their own allowlist.",
  "panel_sha256": "7d84e87325c64eb2ba7d46bb0264e3096f0ba5bc2311644d5aca6ba6ff8e160c",

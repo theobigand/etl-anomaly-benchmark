@@ -10,22 +10,30 @@ stale batch, schema drop) are injected into 30 percent of the test windows exact
 The same procedure is repeated with the windows in random order, which removes any trend along the
 log. Nothing about the real logs' own faults is read; the real data supply natural variation only.
 
-    python -m tools.event_window_real_study --views <views dir> --out <file> [--seeds 5]
+The run is gated by ``protocol_engine.check_unit_authorization`` for the purpose ``descriptive``
+(frozen panel, exposure ledger, authorization record).
+
+    python -m tools.event_window_real_study --views <views dir> --authorization <file> --out <file>
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
 
-from tools import event_window_pilot as ewp
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
+import protocol_engine as pe  # noqa: E402
+
+from tools import event_window_pilot as ewp  # noqa: E402
 
 DEFINITIONS = ("count_200", "count_500", "count_1000", "count_2000", "time_1000", "adaptive_1000")
+PURPOSE = "descriptive"
 MAX_WINDOWS = 400
 MIN_WINDOWS = 30
 GROUPS = (
@@ -160,10 +168,12 @@ def summarise(result: dict[str, Any]) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--views", type=Path, required=True)
+    parser.add_argument("--authorization", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seeds", type=int, default=5)
     parser.add_argument("--groups", nargs="*", default=list(GROUPS))
     args = parser.parse_args()
+    pe.check_unit_authorization(args.authorization, "P-SEQ", list(args.groups), purpose=PURPOSE)
     result = study(args.views, args.seeds, tuple(args.groups))
     args.out.write_text(json.dumps(result, indent=1, default=float) + "\n")
     summary = summarise(result)

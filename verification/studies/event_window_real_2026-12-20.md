@@ -37,6 +37,6 @@ the validation part is small at 400 windows, which limits any quantile threshold
 
 ## Authorization
 
-The run goes through the same gate as every real run: a scope entry for a new purpose (`calibration_windows`), bound to a frozen panel of the thirteen logs and an exposure ledger, and a bound
+The run goes through the same gate as every real run: a scope entry for the purpose `descriptive` (scopable and not lifted before), bound to a frozen panel of the thirteen logs and an exposure ledger, and a bound
 authorization record checked by `check_unit_authorization`. The amendment of the proposed event-window unit (windows of a fixed count of events, replayed in time order) is registered for exploratory
 use only with this study; it does not enter the confirmatory protocol.

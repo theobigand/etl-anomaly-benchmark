@@ -70,3 +70,24 @@ def test_load_log_reads_both_schemas(tmp_path):
     ).to_csv(tmp_path / "b" / "events.csv", index=False)
     assert ew.load_log(tmp_path, "a")["time"].tolist() == [0.0, 60.0]
     assert ew.load_log(tmp_path, "b")["resource"].tolist() == ["t", "u"]
+
+
+def test_the_run_is_refused_without_an_authorization_covering_the_logs(tmp_path, monkeypatch):
+    auth = tmp_path / "authorization.json"
+    auth.write_text('{"protocol": "P-SEQ", "unit": "event_sequence", "groups": ["other"]}')
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "x",
+            "--views",
+            str(tmp_path),
+            "--authorization",
+            str(auth),
+            "--out",
+            str(tmp_path / "o"),
+            "--groups",
+            "4tu_sepsis",
+        ],
+    )
+    with pytest.raises(PermissionError):
+        ew.main()
