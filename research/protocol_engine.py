@@ -909,7 +909,10 @@ def evaluate_data(
     )
     if use_rule_baseline:
         if protocol == "P-TAB":
-            scores = TabularConstraints().fit(parts["train"]).score(injected)
+            fit_part = parts["train"]
+            if 0 < fit_cap < len(fit_part):
+                fit_part = fit_part.sample(n=fit_cap, random_state=seed)
+            scores = TabularConstraints().fit(fit_part).score(injected)
         elif protocol == "P-SEQ":
             scores = rb.SequenceConstraints().fit(parts["train"]).score(injected)
         elif protocol == "P-REL":

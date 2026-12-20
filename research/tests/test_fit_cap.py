@@ -60,13 +60,28 @@ def test_a_cap_below_one_hundred_rows_is_refused(bad):
         ex.validate_config(cfg(fit_cap=bad))
 
 
-def test_a_cap_is_refused_outside_p_tab_and_for_the_rule_baseline():
+def test_a_cap_is_refused_outside_p_tab_and_accepted_for_the_rule_baseline_on_p_tab():
     with pytest.raises(of.InapplicableFailure):
         ex.validate_config(cfg(protocol="P-TS", fit_cap=1000))
-    with pytest.raises(of.InapplicableFailure):
-        ex.validate_config(
-            ex.ExecutionConfig(protocol="P-TAB", detector=ex.RULE_BASELINE, fit_cap=1000)
-        )
+    ex.validate_config(
+        ex.ExecutionConfig(protocol="P-TAB", detector=ex.RULE_BASELINE, fit_cap=1000)
+    )
+
+
+def test_the_rule_baseline_is_fitted_on_the_capped_sample_too(monkeypatch):
+    seen = []
+
+    class Spy(pe.TabularConstraints):
+        def fit(self, df):
+            seen.append(len(df))
+            return super().fit(df)
+
+    monkeypatch.setattr(pe, "TabularConstraints", Spy)
+    pe.evaluate_data("P-TAB", _frame(), None, faults=2, budget=0.15, use_rule_baseline=True)
+    pe.evaluate_data(
+        "P-TAB", _frame(), None, faults=2, budget=0.15, use_rule_baseline=True, fit_cap=300
+    )
+    assert seen[1] == 300 and seen[0] > 300
 
 
 def test_the_detector_is_fitted_on_the_capped_sample_and_the_cap_is_recorded():

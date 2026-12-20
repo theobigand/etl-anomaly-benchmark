@@ -133,8 +133,8 @@ def validate_config(config: ExecutionConfig) -> None:
         )
     if config.fit_cap < 0 or (config.fit_cap and config.fit_cap < 100):
         raise ValueError("fit_cap is 0 (no cap) or at least 100 rows")
-    if config.fit_cap and (config.protocol != "P-TAB" or config.detector == RULE_BASELINE):
-        raise of.InapplicableFailure("a fit cap applies to a learned detector on P-TAB only")
+    if config.fit_cap and config.protocol != "P-TAB":
+        raise of.InapplicableFailure("a fit cap applies to P-TAB only")
     rule = pe.get_profile(config.profile)  # raises ValueError for an unknown profile
     budget = REAL_BUDGET if config.profile == "registered" else rule.budget
     if config.mode == "real" and (config.faults != 0 or config.budget != budget):
