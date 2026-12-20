@@ -468,7 +468,7 @@ None of these is hidden in an appendix. They are the reason the claims on the ne
 
 [step 2] Three: platform evidence is synthetic, one fixture and one synthetic corpus. Four: the effective sample is the source group, and groups cluster by creator.
 
-[step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
+[step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. A second synthetic study tuned five classical detectors and moved the one-class SVM from third to first, so defaults can reorder detectors. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
 
 ## 42  Conclusion  (closing, sun, 3 steps)
 
