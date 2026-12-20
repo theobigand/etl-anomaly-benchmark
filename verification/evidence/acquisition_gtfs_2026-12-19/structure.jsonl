@@ -1,0 +1,50 @@
+{"id": "jbda-higashiuratown-communitybus", "reason": "below the trips or stop-time floor", "stop_times": 1656, "stop_times_without_trip": 0.0, "trips": 75, "trips_without_route": 0.0, "usable": false}
+{"id": "jbda-kochi-suzakicity-GTFS-Susakicity_Bus", "reason": "below the trips or stop-time floor", "stop_times": 406, "stop_times_without_trip": 0.0, "trips": 14, "trips_without_route": 0.0, "usable": false}
+{"id": "jbda-nisshincity-communitybus", "reason": "below the trips or stop-time floor", "stop_times": 4266, "stop_times_without_trip": 0.0, "trips": 180, "trips_without_route": 0.0, "usable": false}
+{"id": "jbda-sagaecity-SagaeCity", "reason": "below the trips or stop-time floor", "stop_times": 232, "stop_times_without_trip": 0.0, "trips": 8, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-1047", "reason": "below the trips or stop-time floor", "stop_times": 776, "stop_times_without_trip": 0.0, "trips": 388, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-1085", "stop_times": 440852, "stop_times_without_trip": 0.0, "trips": 18697, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-1127", "stop_times": 56151, "stop_times_without_trip": 0.0, "trips": 1493, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-1130", "reason": "below the trips or stop-time floor", "stop_times": 17832, "stop_times_without_trip": 0.0, "trips": 597, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-1288", "reason": "below the trips or stop-time floor", "stop_times": 18429, "stop_times_without_trip": 0.0, "trips": 795, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-1831", "stop_times": 158081, "stop_times_without_trip": 0.0, "trips": 4620, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-1928", "stop_times": 455027, "stop_times_without_trip": 0.0, "trips": 10127, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-1940", "stop_times": 37188, "stop_times_without_trip": 0.0, "trips": 1265, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-1947", "stop_times": 458344, "stop_times_without_trip": 0.0, "trips": 13792, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-1953", "stop_times": 517137, "stop_times_without_trip": 0.0, "trips": 10315, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-2086", "stop_times": 67164, "stop_times_without_trip": 0.0, "trips": 3059, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-2089", "stop_times": 271864, "stop_times_without_trip": 0.0, "trips": 11713, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-2091", "reason": "below the trips or stop-time floor", "stop_times": 15556, "stop_times_without_trip": 0.0, "trips": 628, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-2231", "stop_times": 4051300, "stop_times_without_trip": 0.0, "trips": 196071, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-2374", "stop_times": 419331, "stop_times_without_trip": 0.0, "trips": 15467, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-2433", "reason": "below the trips or stop-time floor", "stop_times": 2200, "stop_times_without_trip": 0.0, "trips": 191, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-2457", "reason": "not a zip archive", "usable": false}
+{"id": "mdb-2462", "stop_times": 39973, "stop_times_without_trip": 0.0, "trips": 1610, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-2470", "reason": "below the trips or stop-time floor", "stop_times": 420, "stop_times_without_trip": 0.0, "trips": 27, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-2839", "stop_times": 64028, "stop_times_without_trip": 0.0, "trips": 2131, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-2883", "reason": "below the trips or stop-time floor", "stop_times": 1913, "stop_times_without_trip": 0.0, "trips": 58, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-2933", "stop_times": 104481, "stop_times_without_trip": 0.0, "trips": 4887, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-3046", "reason": "below the trips or stop-time floor", "stop_times": 22000, "stop_times_without_trip": 0.0, "trips": 981, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-3081", "reason": "below the trips or stop-time floor", "stop_times": 8, "stop_times_without_trip": 0.0, "trips": 4, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-3230", "stop_times": 118859, "stop_times_without_trip": 0.0, "trips": 27983, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-3360", "stop_times": 1389081, "stop_times_without_trip": 0.0, "trips": 48435, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-3522", "reason": "below the trips or stop-time floor", "stop_times": 200, "stop_times_without_trip": 0.0, "trips": 82, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-3651", "reason": "below the trips or stop-time floor", "stop_times": 7001, "stop_times_without_trip": 0.0, "trips": 286, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-3659", "reason": "below the trips or stop-time floor", "stop_times": 1778, "stop_times_without_trip": 0.0, "trips": 156, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-373", "reason": "below the trips or stop-time floor", "stop_times": 2834, "stop_times_without_trip": 0.0, "trips": 337, "trips_without_route": 0.0, "usable": false}
+{"id": "mdb-737", "stop_times": 167859, "stop_times_without_trip": 0.0, "trips": 5460, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-767", "stop_times": 2181428, "stop_times_without_trip": 0.0, "trips": 100314, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-772", "stop_times": 160611, "stop_times_without_trip": 0.0, "trips": 10138, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-867", "stop_times": 206484, "stop_times_without_trip": 0.0, "trips": 5369, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-983", "stop_times": 87573, "stop_times_without_trip": 0.0, "trips": 2660, "trips_without_route": 0.0, "usable": true}
+{"id": "mdb-991", "reason": "below the trips or stop-time floor", "stop_times": 18717, "stop_times_without_trip": 0.0, "trips": 364, "trips_without_route": 0.0, "usable": false}
+{"id": "tdg-76779", "stop_times": 29782, "stop_times_without_trip": 0.0, "trips": 1357, "trips_without_route": 0.0, "usable": true}
+{"id": "tdg-80437", "stop_times": 28868, "stop_times_without_trip": 0.0, "trips": 1615, "trips_without_route": 0.0, "usable": true}
+{"id": "tdg-81023", "stop_times": 905533, "stop_times_without_trip": 0.0, "trips": 36801, "trips_without_route": 0.0, "usable": true}
+{"id": "tdg-81026", "stop_times": 138876, "stop_times_without_trip": 0.0, "trips": 8300, "trips_without_route": 0.0, "usable": true}
+{"id": "tdg-82199", "stop_times": 38419, "stop_times_without_trip": 0.0, "trips": 9882, "trips_without_route": 0.0, "usable": true}
+{"id": "tdg-82386", "reason": "below the trips or stop-time floor", "stop_times": 407, "stop_times_without_trip": 0.0, "trips": 45, "trips_without_route": 0.0, "usable": false}
+{"id": "tdg-82683", "stop_times": 206006, "stop_times_without_trip": 0.0, "trips": 6550, "trips_without_route": 0.0, "usable": true}
+{"id": "tdg-83510", "reason": "below the trips or stop-time floor", "stop_times": 2856, "stop_times_without_trip": 0.0, "trips": 1428, "trips_without_route": 0.0, "usable": false}
+{"id": "tdg-83756", "stop_times": 68255, "stop_times_without_trip": 0.0, "trips": 4898, "trips_without_route": 0.0, "usable": true}
+{"id": "tdg-84121", "stop_times": 325127, "stop_times_without_trip": 0.0, "trips": 13416, "trips_without_route": 0.0, "usable": true}
