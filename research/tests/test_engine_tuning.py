@@ -64,6 +64,13 @@ def test_the_configuration_spaces_are_pinned():
         "lof": ("LOFDetector", ["n_neighbors", "metric"]),
         "knn": ("KNNDetector", ["n_neighbors", "method"]),
         "hbos": ("HBOSDetector", ["n_bins", "alpha"]),
+        "autoencoder": (
+            "AutoencoderDetector",
+            ["max_iter", "learning_rate_init", "bottleneck"],
+        ),
+        "vae": ("VAEDetector", ["epoch_num", "lr", "latent_dim"]),
+        "deep_svdd": ("DeepSVDDDetector", ["epochs", "learning_rate", "hidden_neurons"]),
+        "lunar": ("LUNARDetector", ["n_neighbours", "n_epochs", "lr"]),
     }
     assert (et.SEED, et.BUDGET, et.MIN_ROWS) == (20261220, 8, 60)
     assert (et.INNER_VALIDATION_SHARE, et.FAULT_SHARE) == (0.3, 0.1)
@@ -298,6 +305,10 @@ def test_a_checkpoint_entry_for_another_configuration_is_not_reused(tmp_path):
         (et.TunedLof, "lof"),
         (et.TunedKnn, "knn"),
         (et.TunedHbos, "hbos"),
+        (et.TunedAutoencoder, "autoencoder"),
+        (et.TunedVae, "vae"),
+        (et.TunedDeepSvdd, "deep_svdd"),
+        (et.TunedLunar, "lunar"),
     ],
 )
 def test_every_tuned_detector_fits_scores_and_reports_its_selection(cls, base):
@@ -384,11 +395,16 @@ def test_the_extended_budget_is_four_times_the_tuned_budget_and_names_match_the_
     import detector_registry as dr
 
     assert et.EXTENDED_BUDGET == 4 * et.BUDGET
+    expected = {"extended": et.EXTENDED_BUDGET, "lean": et.LEAN_BUDGET, "tuned": et.BUDGET}
+    assert et.LEAN_BUDGET == et.BUDGET // 2
     for name, (module, cls) in dr.tuned_table().items():
         found = getattr(et, cls)
-        assert module == "engine_tuning" and found.base == name.split("_")[0]
-        assert found().budget == (et.EXTENDED_BUDGET if name.endswith("extended") else et.BUDGET)
+        base, kind = name.rsplit("_", 1)
+        assert module == "engine_tuning" and found.base == base
+        assert found().budget == expected[kind]
         assert found.takes_run_seed is True
+        limit = et.NEURAL_TIME_LIMIT if base in et.NEURAL else et.TOTAL_TIME_LIMIT
+        assert found().total_time_limit == limit
 
 
 def test_a_total_time_limit_stops_starting_configurations_but_always_runs_the_default(
@@ -487,3 +503,62 @@ def test_the_heavy_tail_fault_clips_the_draw_at_thirty_and_hits_a_third_of_the_c
     heavy = out[counts == 4]
     assert labels.sum() == 4 and len(heavy) == 1
     assert sorted(heavy[0][heavy[0] != 0]) == [-60.0, -60.0, 60.0, 60.0]
+
+
+def test_the_default_grid_point_of_a_neural_detector_is_never_drawn_again():
+    for name in et.NEURAL:
+        space = et.SPACES[name][1]
+        default = et.DEFAULT_POINTS[name]
+        assert set(default) == set(space) and all(default[k] in space[k] for k in space)
+        drawn = et.configurations(name, 10**6, 3)
+        assert drawn[0] == {} and default not in drawn
+        size = 1
+        for values in space.values():
+            size *= len(values)
+        assert len(drawn) == size  # the whole grid but its default point, plus the default first
+    assert (
+        {} in et.configurations("hbos", 10**6, 3) and len(et.configurations("hbos", 10**6, 3)) == 13
+    )
+
+
+def test_a_neural_trial_is_not_memory_traced_and_reports_convergence(monkeypatch):
+    class Net(Fixed):
+        def settings(self):
+            return {"converged": True}
+
+    x = frame()
+    labels = np.array([0, 1] * (len(x) // 2))
+    traced = et.run_trial(Net, {}, x, x, labels, trace_memory=False)
+    assert (traced["peak_bytes"], traced["memory_traced"], traced["converged"]) == (0, False, True)
+    plain = et.run_trial(Net, {}, x, x, labels)
+    assert "converged" not in plain and "memory_traced" not in plain and plain["peak_bytes"] > 0
+
+
+def test_a_neural_selection_does_not_trace_memory_and_a_classical_one_does(monkeypatch):
+    seen = []
+
+    def spy(cls, params, fit_x, val_x, labels, trace_memory=True):
+        seen.append(trace_memory)
+        return {"params": params, "status": "ok", "auc": 0.5, "seconds": 0.1, "peak_bytes": 1,
+                "error": None}  # fmt: skip
+
+    monkeypatch.setattr(et, "run_trial", spy)
+    et.select("vae", frame(), budget=2)
+    et.select("hbos", frame(), budget=2)
+    assert seen == [False, False, True, True]
+
+
+def test_the_environment_checkpoint_is_keyed_by_detector_budget_seed_and_data(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setenv(et.CHECKPOINT_ENV, str(tmp_path))
+    a, b = et.TunedHbos(budget=2, seed=1), et.TunedHbos(budget=2, seed=2)
+    df = frame()
+    path = a._checkpoint_path(df)
+    assert path.parent == tmp_path and path.name.startswith("hbos-2-1-120x4-")
+    assert path != b._checkpoint_path(df) and path != a._checkpoint_path(frame(seed=1))
+    assert path == a._checkpoint_path(df)
+    given = tmp_path / "mine.jsonl"
+    assert et.TunedHbos(checkpoint=given)._checkpoint_path(df) == given
+    monkeypatch.delenv(et.CHECKPOINT_ENV)
+    assert a._checkpoint_path(df) is None

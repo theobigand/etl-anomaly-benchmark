@@ -6,7 +6,7 @@ import pytest
 
 from etl_benchmark import config
 from etl_benchmark.pipeline import detect
-from etl_benchmark.quality.autoencoder import AutoencoderDetector
+from etl_benchmark.quality.autoencoder import AutoencoderDetector, ReconstructionModel
 
 pytestmark = pytest.mark.protocol
 
@@ -131,6 +131,8 @@ def test_default_training_budget_and_reported_settings_keys():
         "contamination",
         "hidden_layer_sizes",
         "max_iter",
+        "learning_rate_init",
+        "bottleneck",
         "n_iter",
         "converged",
         "random_state",
@@ -138,6 +140,22 @@ def test_default_training_budget_and_reported_settings_keys():
         "versions",
     }
     assert settings["contamination"] == 0.2
+    assert (settings["learning_rate_init"], settings["bottleneck"]) == (0.001, 0.5)
+
+
+def test_the_bottleneck_and_the_learning_rate_reach_the_network_and_the_defaults_change_nothing():
+    wide = pd.DataFrame(np.random.default_rng(0).normal(size=(200, 8)), columns=list("abcdefgh"))
+    narrow = AutoencoderDetector(max_iter=5, bottleneck=0.25, learning_rate_init=0.01).fit(wide)
+    assert narrow.settings()["hidden_layer_sizes"] == [8, 2, 8]
+    assert narrow._fitted_model().network_.learning_rate_init == 0.01
+    default = AutoencoderDetector(max_iter=5).fit(wide)
+    assert default.settings()["hidden_layer_sizes"] == [8, 4, 8]
+    assert default._fitted_model().network_.learning_rate_init == 0.001
+    assert ReconstructionModel.layers(7) == [7, 3, 7] and ReconstructionModel.layers(1, 0.1) == [
+        2,
+        1,
+        2,
+    ]
 
 
 def test_a_run_that_stops_before_the_budget_is_reported_as_converged():

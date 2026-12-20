@@ -1,0 +1,137 @@
+{
+ "arms": [
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "operator": "scale",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 3.0
+  },
+  {
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 2.0
+  }
+ ],
+ "detectors": [
+  "autoencoder",
+  "autoencoder_lean",
+  "autoencoder_tuned",
+  "vae",
+  "vae_lean",
+  "vae_tuned",
+  "deep_svdd",
+  "deep_svdd_lean",
+  "deep_svdd_tuned",
+  "lunar",
+  "lunar_lean",
+  "lunar_tuned"
+ ],
+ "owner_seed": 207645263,
+ "participations": [
+  {
+   "category": "C1",
+   "group": "openml_45918",
+   "protocol": "P-TAB",
+   "train_rows": 5510
+  },
+  {
+   "category": "C1",
+   "group": "openml_197",
+   "protocol": "P-TAB",
+   "train_rows": 5839
+  },
+  {
+   "category": "C2a",
+   "group": "openml_40536",
+   "protocol": "P-TAB",
+   "train_rows": 5981
+  },
+  {
+   "category": "C1",
+   "group": "openml_41486",
+   "protocol": "P-TAB",
+   "train_rows": 6378
+  },
+  {
+   "category": "C1",
+   "group": "openml_46467",
+   "protocol": "P-TAB",
+   "train_rows": 6529
+  },
+  {
+   "category": "C1",
+   "group": "openml_198",
+   "protocol": "P-TAB",
+   "train_rows": 6744
+  },
+  {
+   "category": "C2a",
+   "group": "openml_981",
+   "protocol": "P-TAB",
+   "train_rows": 7170
+  },
+  {
+   "category": "C1",
+   "group": "openml_42183",
+   "protocol": "P-TAB",
+   "train_rows": 7616
+  },
+  {
+   "category": "C1",
+   "group": "openml_47059",
+   "protocol": "P-TAB",
+   "train_rows": 7945
+  },
+  {
+   "category": "C1",
+   "group": "openml_45580",
+   "protocol": "P-TAB",
+   "train_rows": 8462
+  },
+  {
+   "category": "C1",
+   "group": "openml_46164",
+   "protocol": "P-TAB",
+   "train_rows": 8921
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43642",
+   "protocol": "P-TAB",
+   "train_rows": 9710
+  },
+  {
+   "category": "C1",
+   "group": "openml_44311",
+   "protocol": "P-TAB",
+   "train_rows": 10227
+  },
+  {
+   "category": "C1",
+   "group": "openml_574",
+   "protocol": "P-TAB",
+   "train_rows": 16014
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46147",
+   "protocol": "P-TAB",
+   "train_rows": 18633
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43963",
+   "protocol": "P-TAB",
+   "train_rows": 19764
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e9-tuned-neural-2026-12-20"
+}

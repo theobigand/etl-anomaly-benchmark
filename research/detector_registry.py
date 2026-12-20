@@ -123,14 +123,28 @@ def constraint_rules() -> dict[str, str]:
 #: detectors, so they are not in the applicability matrix.
 TUNED_BUDGETS = {"tuned": "", "extended": "Extended"}
 TUNED_BASES = {"iforest": "Iforest", "lof": "Lof", "knn": "Knn", "hbos": "Hbos"}
+#: and four neural detectors, tuned (8 configurations) or lean (4), under a selection time limit
+NEURAL_TUNED_BUDGETS = {"tuned": "", "lean": "Lean"}
+NEURAL_TUNED_BASES = {
+    "autoencoder": "Autoencoder",
+    "vae": "Vae",
+    "deep_svdd": "DeepSvdd",
+    "lunar": "Lunar",
+}
 
 
 def tuned_table() -> dict[str, tuple[str, str]]:
-    return {
+    classical = {
         f"{base}_{kind}": ("engine_tuning", f"Tuned{cls}{suffix}")
         for base, cls in TUNED_BASES.items()
         for kind, suffix in TUNED_BUDGETS.items()
     }
+    neural = {
+        f"{base}_{kind}": ("engine_tuning", f"Tuned{cls}{suffix}")
+        for base, cls in NEURAL_TUNED_BASES.items()
+        for kind, suffix in NEURAL_TUNED_BUDGETS.items()
+    }
+    return {**classical, **neural}
 
 
 def executor_table() -> dict[str, tuple[str, str]]:

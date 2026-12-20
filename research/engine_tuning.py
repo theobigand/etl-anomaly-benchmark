@@ -1,4 +1,4 @@
-"""Engine-level hyperparameter selection for the classical detectors, without labels.
+"""Engine-level hyperparameter selection for classical and neural detectors, without labels.
 
 A tuned detector is a normal detector whose ``fit`` first chooses its own configuration on the
 training rows alone. The rows are split (seeded) into a fit part and an inner validation part.
@@ -18,12 +18,23 @@ the earlier configuration, so the choice does not depend on timings. Time and pe
 configuration are recorded, and the Pareto front over (area, seconds, memory) is reported next to
 the choice. An optional JSONL checkpoint makes the selection resumable: a configuration already in
 the file is read, not run again.
+
+The neural detectors use the same procedure with three differences, all recorded: their training
+seed is the library default (the one of the untuned detector, so a selected default configuration
+reproduces it exactly) while the selection seed varies with the run; the per-configuration memory
+is not traced (``tracemalloc`` does not see PyTorch tensors, and tracing slows the fit), so only the
+run-level peak of the executor is a memory measure and the trial memory is reported as zero; and
+the total selection time is limited to 300 seconds, so the number of configurations actually
+evaluated can be smaller than the budget and is part of the record. The checkpoint directory of the
+environment variable ``ETL_TUNING_CHECKPOINT_DIR`` makes a selection resumable across runs.
 """
 
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
+import os
 import time
 import tracemalloc
 from pathlib import Path
@@ -33,7 +44,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from etl_benchmark.quality import ml
+from etl_benchmark.quality import autoencoder, deep, ml
 
 SEED = 20261220
 BUDGET = 8
@@ -41,6 +52,10 @@ EXTENDED_BUDGET = 32
 #: seconds after which no further configuration is started (the default is always run): half of
 #: the 900 second subprocess timeout of the campaign runner, so the refit and the scoring still fit
 TOTAL_TIME_LIMIT = 450.0
+#: the neural detectors fit slowly: stop starting configurations after 300 seconds
+NEURAL_TIME_LIMIT = 300.0
+LEAN_BUDGET = 4
+CHECKPOINT_ENV = "ETL_TUNING_CHECKPOINT_DIR"
 INNER_VALIDATION_SHARE = 0.3
 FAULT_SHARE = 0.1
 MIN_ROWS = 60
@@ -59,6 +74,40 @@ SPACES: dict[str, tuple[type, dict[str, list[Any]]]] = {
     ),
     "knn": (ml.KNNDetector, {"n_neighbors": [3, 5, 10, 20, 40], "method": ["largest", "mean"]}),
     "hbos": (ml.HBOSDetector, {"n_bins": [5, 10, 20, 40], "alpha": [0.05, 0.1, 0.3]}),
+    "autoencoder": (
+        autoencoder.AutoencoderDetector,
+        {
+            "max_iter": [100, 300, 600],
+            "learning_rate_init": [0.0003, 0.001, 0.003],
+            "bottleneck": [0.25, 0.5, 0.75],
+        },
+    ),
+    "vae": (
+        deep.VAEDetector,
+        {"epoch_num": [15, 30, 60, 100], "lr": [0.0003, 0.001, 0.003], "latent_dim": [2, 4, 8]},
+    ),
+    "deep_svdd": (
+        deep.DeepSVDDDetector,
+        {
+            "epochs": [50, 100, 200, 400],
+            "learning_rate": [0.0001, 0.0003, 0.001, 0.003],
+            "hidden_neurons": [[32, 16], [64, 32], [128, 64]],
+        },
+    ),
+    "lunar": (
+        deep.LUNARDetector,
+        {"n_neighbours": [3, 5, 10, 20], "n_epochs": [100, 200, 400], "lr": [0.0003, 0.001, 0.003]},
+    ),
+}
+#: the detectors whose trials are neither memory-traced nor seeded by the selection
+NEURAL = ("autoencoder", "vae", "deep_svdd", "lunar")
+#: the grid point equal to the library default of a neural detector; the default configuration is
+#: always run first, so the draws skip that point and no budget is spent on it twice
+DEFAULT_POINTS: dict[str, dict[str, Any]] = {
+    "autoencoder": {"max_iter": 300, "learning_rate_init": 0.001, "bottleneck": 0.5},
+    "vae": {"epoch_num": 30, "lr": 0.001, "latent_dim": 2},
+    "deep_svdd": {"epochs": 100, "learning_rate": 0.0001, "hidden_neurons": [64, 32]},
+    "lunar": {"n_neighbours": 5, "n_epochs": 200, "lr": 0.001},
 }
 
 
@@ -70,6 +119,7 @@ def configurations(name: str, budget: int, seed: int) -> list[dict[str, Any]]:
         {name: values[i] for i, name in enumerate(names)}
         for values in itertools.product(*space.values())
     ]
+    grid = [point for point in grid if point != DEFAULT_POINTS.get(name)]
     rng = np.random.default_rng(seed)
     order = rng.permutation(len(grid))
     return [{}] + [grid[i] for i in order[: max(budget - 1, 0)]]
@@ -114,21 +164,33 @@ def pareto(trials: list[dict[str, Any]]) -> list[int]:
 
 
 def run_trial(
-    cls: type, params: dict[str, Any], fit_x: pd.DataFrame, val_x: pd.DataFrame, labels: np.ndarray
+    cls: type,
+    params: dict[str, Any],
+    fit_x: pd.DataFrame,
+    val_x: pd.DataFrame,
+    labels: np.ndarray,
+    trace_memory: bool = True,
 ) -> dict[str, Any]:
-    tracemalloc.start()
+    if trace_memory:
+        tracemalloc.start()
     started = time.perf_counter()
+    converged = None
     try:
-        scores = cls(**params).fit(fit_x).score(val_x).to_numpy(dtype=float)
+        detector = cls(**params).fit(fit_x)
+        scores = detector.score(val_x).to_numpy(dtype=float)
         auc = float(roc_auc_score(labels, scores)) if np.isfinite(scores).all() else None
         status = "ok" if auc is not None else "non_finite_scores"
         error = None
+        if not trace_memory and hasattr(detector, "settings"):
+            converged = detector.settings().get("converged")
     except Exception as exc:  # a failed configuration is reported, not hidden
         auc, status, error = None, "failed", f"{type(exc).__name__}: {exc}"[:200]
     seconds = time.perf_counter() - started
-    peak_bytes = tracemalloc.get_traced_memory()[1]
-    tracemalloc.stop()
-    return {
+    peak_bytes = 0
+    if trace_memory:
+        peak_bytes = tracemalloc.get_traced_memory()[1]
+        tracemalloc.stop()
+    trial = {
         "params": params,
         "status": status,
         "auc": auc,
@@ -136,6 +198,9 @@ def run_trial(
         "peak_bytes": peak_bytes,
         "error": error,
     }
+    if not trace_memory:  # neural: memory is not traced; the convergence flag, when there is one
+        trial |= {"memory_traced": False, "converged": converged}
+    return trial
 
 
 def select(
@@ -193,7 +258,11 @@ def select(
                 }
             )
             continue
-        trial = stored if resumed else run_trial(cls, params, fit_x, val_corrupted, labels)
+        trial = (
+            stored
+            if resumed
+            else run_trial(cls, params, fit_x, val_corrupted, labels, name not in NEURAL)
+        )
         if trial["status"] == "ok" and time_limit is not None and trial["seconds"] > time_limit:
             trial = {**trial, "status": "over_time"}
         trial = {**trial, "index": index}
@@ -225,6 +294,7 @@ class Tuned:
 
     base: ClassVar[str]
     default_budget: ClassVar[int] = BUDGET
+    default_total_time_limit: ClassVar[float | None] = TOTAL_TIME_LIMIT
     #: the unit executor passes the seed of the run, so the selection varies with it
     takes_run_seed: ClassVar[bool] = True
 
@@ -235,14 +305,25 @@ class Tuned:
         time_limit: float | None = None,
         tolerance: float = 0.0,
         checkpoint: Path | None = None,
-        total_time_limit: float | None = TOTAL_TIME_LIMIT,
+        total_time_limit: float | None | str = "default",
     ) -> None:
-        self.total_time_limit = total_time_limit
+        self.total_time_limit = (
+            self.default_total_time_limit if total_time_limit == "default" else total_time_limit
+        )
         self.budget = self.default_budget if budget is None else budget
         self.seed, self.time_limit = seed, time_limit
         self.tolerance, self.checkpoint = tolerance, checkpoint
         self.selection: dict[str, Any] | None = None
         self._detector: Any = None
+
+    def _checkpoint_path(self, df: pd.DataFrame) -> Path | None:
+        """The given checkpoint, else one keyed by detector, budget, seed and the data itself."""
+        folder = os.environ.get(CHECKPOINT_ENV)
+        if self.checkpoint is not None or not folder:
+            return self.checkpoint
+        digest = hashlib.sha256(pd.util.hash_pandas_object(df, index=False).to_numpy().tobytes())
+        key = f"{self.base}-{self.budget}-{self.seed}-{df.shape[0]}x{df.shape[1]}"
+        return Path(folder) / f"{key}-{digest.hexdigest()[:16]}.jsonl"
 
     def fit(self, df: pd.DataFrame) -> Tuned:
         self.selection = select(
@@ -251,7 +332,7 @@ class Tuned:
             budget=self.budget,
             seed=self.seed,
             time_limit=self.time_limit,
-            checkpoint=self.checkpoint,
+            checkpoint=self._checkpoint_path(df),
             tolerance=self.tolerance,
             total_time_limit=self.total_time_limit,
         )
@@ -306,3 +387,39 @@ class TunedKnnExtended(TunedKnn):
 
 class TunedHbosExtended(TunedHbos):
     default_budget = EXTENDED_BUDGET
+
+
+class _Neural(Tuned):
+    default_total_time_limit = NEURAL_TIME_LIMIT
+
+
+class TunedAutoencoder(_Neural):
+    base = "autoencoder"
+
+
+class TunedVae(_Neural):
+    base = "vae"
+
+
+class TunedDeepSvdd(_Neural):
+    base = "deep_svdd"
+
+
+class TunedLunar(_Neural):
+    base = "lunar"
+
+
+class TunedAutoencoderLean(TunedAutoencoder):
+    default_budget = LEAN_BUDGET
+
+
+class TunedVaeLean(TunedVae):
+    default_budget = LEAN_BUDGET
+
+
+class TunedDeepSvddLean(TunedDeepSvdd):
+    default_budget = LEAN_BUDGET
+
+
+class TunedLunarLean(TunedLunar):
+    default_budget = LEAN_BUDGET

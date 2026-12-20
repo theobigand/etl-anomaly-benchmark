@@ -30,21 +30,31 @@ from etl_benchmark.quality.ml import PyODDetector
 class ReconstructionModel:
     """PyOD-style estimator (``fit``, ``decision_function``, ``predict``)."""
 
-    def __init__(self, contamination: float, random_state: int, max_iter: int) -> None:
+    def __init__(
+        self,
+        contamination: float,
+        random_state: int,
+        max_iter: int,
+        learning_rate_init: float = 0.001,
+        bottleneck: float = 0.5,
+    ) -> None:
         self.contamination = contamination
         self.random_state = random_state
         self.max_iter = max_iter
+        self.learning_rate_init = learning_rate_init
+        self.bottleneck = bottleneck
         self.threshold_: float | None = None
         self.network_: MLPRegressor | None = None
 
     @staticmethod
-    def layers(width: int) -> list[int]:
-        return [max(width, 2), max(width // 2, 1), max(width, 2)]
+    def layers(width: int, bottleneck: float = 0.5) -> list[int]:
+        return [max(width, 2), max(int(width * bottleneck), 1), max(width, 2)]
 
     def fit(self, x: np.ndarray) -> Self:
         network = MLPRegressor(
-            hidden_layer_sizes=tuple(self.layers(x.shape[1])),
+            hidden_layer_sizes=tuple(self.layers(x.shape[1], self.bottleneck)),
             max_iter=self.max_iter,
+            learning_rate_init=self.learning_rate_init,
             random_state=self.random_state,
         )
         with warnings.catch_warnings():
@@ -73,13 +83,23 @@ class AutoencoderDetector(PyODDetector):
         columns: list[str] | None = None,
         max_iter: int = 300,
         random_state: int = config.RANDOM_SEED,
+        learning_rate_init: float = 0.001,
+        bottleneck: float = 0.5,
     ) -> None:
         super().__init__(contamination=contamination, columns=columns)
         self.max_iter = max_iter
         self.random_state = random_state
+        self.learning_rate_init = learning_rate_init
+        self.bottleneck = bottleneck
 
     def _build_estimator(self) -> ReconstructionModel:
-        return ReconstructionModel(self.contamination, self.random_state, self.max_iter)
+        return ReconstructionModel(
+            self.contamination,
+            self.random_state,
+            self.max_iter,
+            self.learning_rate_init,
+            self.bottleneck,
+        )
 
     def settings(self) -> dict[str, object]:
         """Hyper-parameters, seed, budget and versions to store with a run."""
@@ -88,6 +108,8 @@ class AutoencoderDetector(PyODDetector):
             "contamination": self.contamination,
             "hidden_layer_sizes": list(network.hidden_layer_sizes),
             "max_iter": self.max_iter,
+            "learning_rate_init": self.learning_rate_init,
+            "bottleneck": self.bottleneck,
             "n_iter": int(network.n_iter_),
             "converged": bool(network.n_iter_ < self.max_iter),
             "random_state": self.random_state,
