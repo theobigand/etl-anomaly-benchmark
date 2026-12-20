@@ -22,6 +22,12 @@ effective at design effect 1.3), which every one of the 36 rules still meets on 
 every rule: `openml_41968`, `openml_45969` (derived copies of tables of the development pool), `openml_46467` with `openml_46511`, and `zenodo_3522106` with `zenodo_7247003` (shared content), and
 `zenodo_4777367` (which shares seven columns with `openml_279`).
 
+## Check against the recorded first audit
+
+Restricted to the 424 candidates of the first audit (`replication_original_424.json`), the same sketches give: original rule 716 related pairs and 123 candidates flagged (the figure recorded on
+2026-12-19 was 123 of 424), kept rule 25 pairs and 11 candidates (recorded: 25 and 11). The reference set has 246 readable tables today against 250 then, and the figures coincide, so the original-rule
+result is reproduced, not only reconstructed.
+
 ## Reading
 
 - The first corrections mattered mostly for how many candidates are flagged (165 against 14), much less for the cluster count (189 against 224 cautious): most original flags are sequence columns and repeated
