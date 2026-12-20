@@ -881,8 +881,13 @@ def evaluate_data(
     severity: float = 0.0,
     preprocessing: str = "pooled",
     profile: str = "registered",
+    fit_cap: int = 0,
 ) -> dict[str, Any]:
     """Partition -> post-split inject -> fit -> score -> budget evaluation on protocol-shaped data.
+
+    ``fit_cap`` > 0 fits the detector on a seeded sample of at most that many featurized training
+    rows (the sample of a smaller cap is a subset of that of a larger one for the same seed); the
+    scored rows are untouched.
 
     Returns the metrics plus ``detail`` (scores, truth, alerts) for artifact persistence.
     """
@@ -923,9 +928,14 @@ def evaluate_data(
         train_x, test_x = _featurize_protocol(
             protocol, parts["train"], injected, preprocessing, path
         )
-        detector = make_detector().fit(train_x)
+        fit_x = (
+            train_x.sample(n=fit_cap, random_state=seed) if 0 < fit_cap < len(train_x) else train_x
+        )
+        detector = make_detector().fit(fit_x)
         scores = detector.score(test_x)
         audit = _detector_audit(detector, scores)
+        if fit_cap:
+            audit["fit"] = {"cap": fit_cap, "train_rows": len(train_x), "fit_rows": len(fit_x)}
     if protocol == "P-NEST":
         target_ids = [str((i, path)) for i in range(len(injected))]
         scores = scores.loc[target_ids]

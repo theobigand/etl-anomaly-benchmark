@@ -66,6 +66,8 @@ class ExecutionConfig:
     severity: float = 0.0
     preprocessing: str = "pooled"
     profile: str = "registered"
+    #: fit the detector on at most this many training rows (0: all of them; P-TAB only)
+    fit_cap: int = 0
 
     def digest(self) -> str:
         record = asdict(self)
@@ -74,6 +76,7 @@ class ExecutionConfig:
             ("severity", 0.0),
             ("preprocessing", "pooled"),
             ("profile", "registered"),
+            ("fit_cap", 0),
         ):
             if record[key] == default:
                 del record[key]  # keeps the digests of runs made before these fields existed
@@ -128,6 +131,10 @@ def validate_config(config: ExecutionConfig) -> None:
         raise of.InapplicableFailure(
             f"preprocessing {config.preprocessing!r} for {config.protocol}"
         )
+    if config.fit_cap < 0 or (config.fit_cap and config.fit_cap < 100):
+        raise ValueError("fit_cap is 0 (no cap) or at least 100 rows")
+    if config.fit_cap and (config.protocol != "P-TAB" or config.detector == RULE_BASELINE):
+        raise of.InapplicableFailure("a fit cap applies to a learned detector on P-TAB only")
     rule = pe.get_profile(config.profile)  # raises ValueError for an unknown profile
     budget = REAL_BUDGET if config.profile == "registered" else rule.budget
     if config.mode == "real" and (config.faults != 0 or config.budget != budget):
@@ -362,6 +369,7 @@ def _evaluate(config: ExecutionConfig, raw: Any, path: str) -> dict[str, Any]:
         severity=config.severity,
         preprocessing=config.preprocessing,
         profile=config.profile,
+        fit_cap=config.fit_cap,
     )
 
 
@@ -370,6 +378,8 @@ def _config_record(config: ExecutionConfig) -> dict[str, Any]:
     record = asdict(config)
     if record["profile"] == "registered":
         del record["profile"]
+    if record["fit_cap"] == 0:
+        del record["fit_cap"]
     return record
 
 
@@ -487,6 +497,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--severity", type=float, default=0.0)
     parser.add_argument("--preprocessing", default="pooled")
     parser.add_argument("--profile", default="registered")
+    parser.add_argument("--fit-cap", type=int, default=0)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--authorization", type=Path)
     parser.add_argument("--evidence", type=Path)
@@ -512,6 +523,7 @@ def main(argv: list[str] | None = None) -> int:
         severity=args.severity,
         preprocessing=args.preprocessing,
         profile=args.profile,
+        fit_cap=args.fit_cap,
     )
     try:
         result = execute(

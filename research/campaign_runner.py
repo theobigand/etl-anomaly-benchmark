@@ -46,7 +46,11 @@ def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
             raise ValueError(f"no arm for {part['protocol']}")
         seed = pr.derive_seed(spec["owner_seed"], part["group"], part["protocol"])
         for arm in arms:
+            if arm.get("fit_cap") and arm["fit_cap"] >= part.get("train_rows", float("inf")):
+                continue  # the cap does not bind on this table: the run would equal the uncapped one
             for detector in detectors(spec, part["protocol"]):
+                if detector not in arm.get("detectors", (detector,)):
+                    continue  # an arm may restrict itself to some of the spec's detectors
                 rows.append(
                     {
                         **part,
@@ -55,6 +59,7 @@ def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
                         "operator": arm["operator"],
                         "severity": float(arm["severity"]),
                         "preprocessing": arm.get("preprocessing", "pooled"),
+                        **({"fit_cap": int(arm["fit_cap"])} if arm.get("fit_cap") else {}),
                     }
                 )
     return rows
@@ -76,6 +81,7 @@ def config_for(row: dict[str, Any], spec: dict[str, Any]) -> ex.ExecutionConfig:
         severity=row["severity"],
         preprocessing=row["preprocessing"],
         profile=spec.get("profile", "registered"),
+        fit_cap=row.get("fit_cap", 0),
     )
 
 

@@ -215,6 +215,8 @@ def run_one(
         ]  # fmt: skip
     if config.profile != "registered":
         cmd += ["--profile", config.profile]
+    if config.fit_cap:
+        cmd += ["--fit-cap", str(config.fit_cap)]
     entry: dict[str, Any] = {
         "digest": config.digest(),
         "config": json.loads(json.dumps(config.__dict__)),

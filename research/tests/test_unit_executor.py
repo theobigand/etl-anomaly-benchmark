@@ -282,7 +282,7 @@ def test_config_digest_is_sha256_of_sorted_json_and_covers_every_field():
     legacy = {
         k: v
         for k, v in asdict(config).items()
-        if k not in ("operator", "severity", "preprocessing", "profile")
+        if k not in ("operator", "severity", "preprocessing", "profile", "fit_cap")
     }
     expected = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()
     assert config.digest() == expected  # defaults are omitted so earlier digests stay valid
@@ -530,7 +530,7 @@ def test_build_parser_defaults_choices_and_required():
         "budget": 0.15, "variant": "default", "groups": [], "category": "",
         "output": ex.DEFAULT_OUTPUT, "authorization": None, "evidence": None, "views": None,
         "operator": "registered", "severity": 0.0, "preprocessing": "pooled",
-        "profile": "registered",
+        "profile": "registered", "fit_cap": 0,
     }  # fmt: skip
     with pytest.raises(SystemExit):
         parser.parse_args([])
