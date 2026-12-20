@@ -17,4 +17,8 @@ Design (fixed here, not tuned afterwards):
   test loads (a drift check). Nothing is excluded after the run; a key that cannot be run is reported as failed with the error.
 - No threshold, load size or procedure is changed after seeing the results; any further variant is a new registration.
 
+Amendment before any result was produced (2026-12-20): the first launch stopped on a test load in which no reference resolves, so no orphan can be injected into it (`ValueError` of the
+injection operator). Faulty loads are drawn from the test loads with at least one resolvable reference; the number of other test loads is reported, and a key whose run raises is recorded as failed. No
+result existed when this was written.
+
 Out of scope: learned detectors, the 29 transit feeds (no natural orphans), the confirmatory study, the reserve.

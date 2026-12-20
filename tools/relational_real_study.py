@@ -55,12 +55,14 @@ def study_key(fk: rf.ForeignKey, tables: dict, loads_n: int, seeds: int) -> dict
     shares = np.array([rf.orphan_share(fk, tables, load) for load in loads])
     ref, val, test = shares[:ref_end], shares[ref_end:val_end], loads[val_end:]
     clean = shares[val_end:]
+    breakable = np.array(
+        [i for i, load in enumerate(test) if rf.reference_state(fk, tables, load)["resolved"].any()]
+    )
     out = {name: {"far": [], **{f"recall_{lv}": [] for lv in LEVELS}} for name in cal.PROCEDURES}
     for seed in range(seeds):
         rng = np.random.default_rng([seed, loads_n])
-        faulty = sorted(
-            int(i) for i in rng.permutation(len(test))[: max(1, round(0.3 * len(test)))]
-        )
+        count = max(1, round(0.3 * len(test)))
+        faulty = sorted(int(i) for i in rng.permutation(breakable)[:count])
         mask = np.isin(np.arange(len(test)), faulty)
         for level in LEVELS:
             injected = clean.copy()
@@ -87,6 +89,7 @@ def study_key(fk: rf.ForeignKey, tables: dict, loads_n: int, seeds: int) -> dict
         "loads": n,
         "rows_per_load": size,
         "test_loads": len(test),
+        "test_loads_without_resolvable_reference": len(test) - len(breakable),
         "orphan_share": {
             "reference": float(ref.mean()),
             "validation": float(val.mean()),
