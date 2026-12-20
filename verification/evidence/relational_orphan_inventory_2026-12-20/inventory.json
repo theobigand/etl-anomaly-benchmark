@@ -1,0 +1,164 @@
+{
+ "keys": 190,
+ "regimes": {
+  "high": 2,
+  "low": 8,
+  "none": 163,
+  "usable": 17
+ },
+ "usable": [
+  {
+   "checked": 703181,
+   "child": "pas2.OTHER_ID",
+   "family": "fec_federal_campaign_finance_2024",
+   "orphans": 84215,
+   "parent": "cm.CMTE_ID",
+   "share": 0.11976290599433147,
+   "view": "fec_federal_campaign_finance_2024"
+  },
+  {
+   "checked": 701557,
+   "child": "pas2.CAND_ID",
+   "family": "fec_federal_campaign_finance_2024",
+   "orphans": 8903,
+   "parent": "cn.CAND_ID",
+   "share": 0.012690344476642667,
+   "view": "fec_federal_campaign_finance_2024"
+  },
+  {
+   "checked": 237730,
+   "child": "astronomy/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 34194,
+   "parent": "astronomy/Posts.post_id",
+   "share": 0.14383544357043704,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 181160,
+   "child": "gardening/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 10173,
+   "parent": "gardening/Posts.post_id",
+   "share": 0.05615478030470303,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 116840,
+   "child": "fitness/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 17476,
+   "parent": "fitness/Posts.post_id",
+   "share": 0.14957206436152004,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 113168,
+   "child": "economics/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 16726,
+   "parent": "economics/Posts.post_id",
+   "share": 0.14779796408878834,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 105723,
+   "child": "earthscience/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 13723,
+   "parent": "earthscience/Posts.post_id",
+   "share": 0.12980146231189052,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 80414,
+   "child": "health/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 23217,
+   "parent": "health/Posts.post_id",
+   "share": 0.2887183823712289,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 58889,
+   "child": "ham/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 8124,
+   "parent": "ham/Posts.post_id",
+   "share": 0.13795445668970435,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 56355,
+   "child": "3dprinting/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 9145,
+   "parent": "3dprinting/Posts.post_id",
+   "share": 0.16227486469701002,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 22128,
+   "child": "coffee/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 2219,
+   "parent": "coffee/Posts.post_id",
+   "share": 0.10028018799710774,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 20765,
+   "child": "beer/Votes.post_id",
+   "family": "stackexchange",
+   "orphans": 1906,
+   "parent": "beer/Posts.post_id",
+   "share": 0.09178906814351072,
+   "view": "stackexchange"
+  },
+  {
+   "checked": 11457,
+   "child": "05_grant_information.duns_no",
+   "family": "zen_3pfl",
+   "orphans": 143,
+   "parent": "07_grantee_information.dunsnumber",
+   "share": 0.012481452387186873,
+   "view": "zen_3pfl"
+  },
+  {
+   "checked": 8619,
+   "child": "ccl.CAND_ID",
+   "family": "fec_federal_campaign_finance_2024",
+   "orphans": 154,
+   "parent": "cn.CAND_ID",
+   "share": 0.01786750203039796,
+   "view": "fec_federal_campaign_finance_2024"
+  },
+  {
+   "checked": 8619,
+   "child": "ccl.CMTE_ID",
+   "family": "fec_federal_campaign_finance_2024",
+   "orphans": 160,
+   "parent": "cm.CMTE_ID",
+   "share": 0.018563638473140735,
+   "view": "fec_federal_campaign_finance_2024"
+  },
+  {
+   "checked": 8218,
+   "child": "cm.CAND_ID",
+   "family": "fec_federal_campaign_finance_2024",
+   "orphans": 23,
+   "parent": "cn.CAND_ID",
+   "share": 0.002798734485276223,
+   "view": "fec_federal_campaign_finance_2024"
+  }
+ ],
+ "usable_families": [
+  "fec_federal_campaign_finance_2024",
+  "stackexchange",
+  "zen_3pfl"
+ ],
+ "usable_keys": 16,
+ "usable_views": 3,
+ "views": 37,
+ "zero_orphan_keys": 163
+}
