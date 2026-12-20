@@ -1,6 +1,6 @@
 # Registration: the event-window unit on real event logs (2026-12-20)
 
-Registered before any run of `tools/event_window_real_study.py` on real logs; the tool was smoke-tested on one small log (sepsis, one seed) for run time only, and its output was not read. The owner
+Registered before any run of `tools/event_window_real_study.py` on real logs; the tool was smoke-tested once on one real view (sepsis, one seed, outside the authorization gate, written to a scratch file that is not kept) to measure run time; the output was not read, and the log is among those listed below as already exposed. The owner
 approved the study on 2026-12-20. Purpose of the study: exploratory calibration of the proposed event-window unit; it is not a detection result and not confirmatory.
 
 ## Question
@@ -34,3 +34,9 @@ is reported per mechanism at the mildest level (level 0), as the strictest case;
 
 Thirteen logs, ten from one repository; logs without enough events for 30 windows are skipped by definition; times of the dispatch logs are call times; the first 400 windows only; faults are synthetic;
 the validation part is small at 400 windows, which limits any quantile threshold; exploratory.
+
+## Authorization
+
+The run goes through the same gate as every real run: a scope entry for a new purpose (`calibration_windows`), bound to a frozen panel of the thirteen logs and an exposure ledger, and a bound
+authorization record checked by `check_unit_authorization`. The amendment of the proposed event-window unit (windows of a fixed count of events, replayed in time order) is registered for exploratory
+use only with this study; it does not enter the confirmatory protocol.
