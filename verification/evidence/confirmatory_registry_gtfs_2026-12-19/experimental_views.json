@@ -1,0 +1,1684 @@
+{
+ "gtfs_mdb_1085": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 32838,
+    "sha256": "648080c1e5e81912c1a9891caf26c8edcc0663bb3356adfa09953aa4ab7772cd"
+   },
+   "routes.csv": {
+    "rows": 192,
+    "sha256": "c738ff7f8bdaeb4f49b716af704983c97b0fcfcb8371fe99c7c17c823f2b5fad"
+   },
+   "stop_times.csv": {
+    "rows": 440852,
+    "sha256": "52df815d499a16b37959f31adc6bdb1e14165dca70e6c7c24fa40e48a64ee695"
+   },
+   "stops.csv": {
+    "rows": 2636,
+    "sha256": "187275b4bb5de5a5fa18683943a7395f3a638d2049d5fde2d1d69cdcfab0a368"
+   },
+   "trips.csv": {
+    "rows": 18697,
+    "sha256": "3e06b3b1f52deaebe0948f055741a064be78a55e0c7a13d97d0c67207ced7fe7"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 18697,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 440852,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 440852,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "f1e70a8b46bcdc7ca13960d2df2f483cf5b1681c88049b12f4ac42539b14cc51",
+  "source_snapshot": "mobilitydatabase/mdb-1085"
+ },
+ "gtfs_mdb_1127": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 158,
+    "sha256": "ec9f411131eedfd54cabc72785a6e5e45c8edf0d6c82869579e2794ea5b5860f"
+   },
+   "routes.csv": {
+    "rows": 114,
+    "sha256": "7b981ac0d50fc73fdb7aa13a485e5b53c49d510572d05ce46126dec1fd3f2a3b"
+   },
+   "stop_times.csv": {
+    "rows": 56151,
+    "sha256": "ebc87a75228dec95b2382904e13400caa422068f2015421a3818a667cec79f68"
+   },
+   "stops.csv": {
+    "rows": 1036,
+    "sha256": "c862fa97e8ea099dcee1dd29cd4678a09c39c7732d9810fa79c2a0759d8f81a9"
+   },
+   "trips.csv": {
+    "rows": 1493,
+    "sha256": "c3a74328d7cd678a23f17db727077901b543dd65e8bc73a9810f35d1c0dd3009"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 1493,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 56151,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 56151,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "527affe7bdba3d4a9787a628de9bc3666e12a292a3d44c5ed248c60fa0cca6d5",
+  "source_snapshot": "mobilitydatabase/mdb-1127"
+ },
+ "gtfs_mdb_1831": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 105,
+    "sha256": "caa35ab78cc8b1eb823b4e36472d8bcff78e95286d1d38abd54670bd33e5a24d"
+   },
+   "routes.csv": {
+    "rows": 2063,
+    "sha256": "74a41f3efd00d8cef2a8b87b9d3070bbb13dc2d13e8e2f9d4f68e71da88cc935"
+   },
+   "stop_times.csv": {
+    "rows": 158081,
+    "sha256": "b2f05c548046e843993b0cbb6f7adad400b97b51e3f7f6b7af517e3d8f2cb92d"
+   },
+   "stops.csv": {
+    "rows": 17136,
+    "sha256": "d3897ce2b1382113cec841cfff597b4375a3bacb331edbaeac5ae5c0154e24b3"
+   },
+   "trips.csv": {
+    "rows": 4620,
+    "sha256": "a1bd4c360f4440e9e3b7bdcd94a31172407f72bc0f5c5746c727fa81398fe29e"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 4620,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 158081,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 158081,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "4ec4783c4497b1ac05801daa6854bbc6cf9ce6d0c2b8959dc3b5e62a578e7b1c",
+  "source_snapshot": "mobilitydatabase/mdb-1831"
+ },
+ "gtfs_mdb_1928": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 22885,
+    "sha256": "bc174aca70cc54a7a9c6d8a1dde9e632afee7c7b5b4424122461ccd290f3477e"
+   },
+   "routes.csv": {
+    "rows": 80,
+    "sha256": "3d38719432926dbf6b3b417f47a786c87e4756199a54a8a928963101291305d5"
+   },
+   "stop_times.csv": {
+    "rows": 455027,
+    "sha256": "d0aba50261da8a0ee2997226b52597d439cdcc400b95a1993f195f51f4d975fb"
+   },
+   "stops.csv": {
+    "rows": 2236,
+    "sha256": "a61f6c8bbc7623808f98d334565037ccbe5ccf9b6915431c70d1b07ec27712c9"
+   },
+   "trips.csv": {
+    "rows": 10127,
+    "sha256": "edb2c92b86d27770e6f05bc2e9135604a970a132877b9374d5dbfe9a4a056abb"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 10127,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 455027,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 455027,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "cc94cb7c328adbbf7529eb3322476ed1d9024652d79475d4072669c258435fcb",
+  "source_snapshot": "mobilitydatabase/mdb-1928"
+ },
+ "gtfs_mdb_1940": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 25702,
+    "sha256": "ca8307f3c03f2082459333d616048166e275d73d73be0b14521625c8c0424682"
+   },
+   "routes.csv": {
+    "rows": 47,
+    "sha256": "b933e730acfcb4b018a622dfdb9ba66e2b78a3ddf1d5caf9a2aa3798f1edaf29"
+   },
+   "stop_times.csv": {
+    "rows": 37188,
+    "sha256": "97b48067288d2b66917491317f04019173ce60c0680ad5dec7c6c5a5e6366035"
+   },
+   "stops.csv": {
+    "rows": 1425,
+    "sha256": "7c6e6bcae01afae16787d2e9b72492745f7582e1bb54ad683232d42b3030205a"
+   },
+   "trips.csv": {
+    "rows": 1265,
+    "sha256": "53f781c47a7934ae13b3f35edfa3f965eaf2bc529ab2524f18e1d6c1947a948f"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 1265,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 37188,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 37188,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "f6e772666eab7f1b5706b745a3bb11df7cb72949fb38b433250105605f36c750",
+  "source_snapshot": "mobilitydatabase/mdb-1940"
+ },
+ "gtfs_mdb_1947": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 1094072,
+    "sha256": "3a84c52bb7bdcac483d12f24344e90358f0b54d7a16e93d1d069819c9e4937c6"
+   },
+   "routes.csv": {
+    "rows": 140,
+    "sha256": "09d450bef594bfc2951ab9bbd0b5e42573c60f28580a2dab00234d2143d19b29"
+   },
+   "stop_times.csv": {
+    "rows": 458344,
+    "sha256": "2f892b53b99516d82cf2e093e62cbe0dfc902a9da1487cdb36444333cfb648ab"
+   },
+   "stops.csv": {
+    "rows": 3891,
+    "sha256": "e791ee912e9457fdcfb1c6bc2d413aba43d9739f766eb5ee20a46ad5258e178b"
+   },
+   "trips.csv": {
+    "rows": 13792,
+    "sha256": "d8267a3625638e13b4831095dd9f8e1cd6da8ac080e260e234ba2630838ff6ef"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 13792,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 458344,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 458344,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "c869a566a3c2734a8740a3c5980ddc167ad2bf7224663e1ad9acf15b4dddb8d6",
+  "source_snapshot": "mobilitydatabase/mdb-1947"
+ },
+ "gtfs_mdb_1953": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 294702,
+    "sha256": "f876de318c56dfcfc90978884453f7ff218ba3eb93d0b41f52de88c3bee09b28"
+   },
+   "routes.csv": {
+    "rows": 215,
+    "sha256": "09e0c0cee4069cc1bb92fac07317094516684360f610254bfbd7bd62bad66474"
+   },
+   "stop_times.csv": {
+    "rows": 517137,
+    "sha256": "d854b2a08974e49dd111fada4669f02fe9a39d9d051d921dae2233a7b2f229b2"
+   },
+   "stops.csv": {
+    "rows": 8226,
+    "sha256": "4484d357b0c6a551d50065be56b27a21420e7048e6519960b88e7e43b3df6004"
+   },
+   "trips.csv": {
+    "rows": 10315,
+    "sha256": "6c203ccdbbf013e13992a21be42f6a539b79ee2a111367f2a1d56a8356888871"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 10315,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 517137,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 517137,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "a80f7e54e06865fa7c964c56b2f2a745039d0449f4ede8b87836b69f6e111ffa",
+  "source_snapshot": "mobilitydatabase/mdb-1953"
+ },
+ "gtfs_mdb_2086": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 88,
+    "sha256": "bb35feb55829b1ec9c3df029979aeb70dd289a18079636d1b32305096864e22e"
+   },
+   "routes.csv": {
+    "rows": 16,
+    "sha256": "6d5331ca81aa5a292edd453588162bd283ca1161791eec2bc9f89c1b3856b5e3"
+   },
+   "stop_times.csv": {
+    "rows": 67164,
+    "sha256": "f22f4cd64a5a650efcf80c7f23bca968d8e6f108ca469dad888fb014bff94e75"
+   },
+   "stops.csv": {
+    "rows": 295,
+    "sha256": "56670d68ebf20e29aec9b9392032b03b3742c7f75183202538643d1ecaf860ea"
+   },
+   "trips.csv": {
+    "rows": 3059,
+    "sha256": "c09deafa490a80160debbedc201f4102206d437a4bc11a0db27200acb00d4abe"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 3059,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 67164,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 67164,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "a1d385ca6e33a4c417b89ae1dc9ce9ece67432c9cc5a16173a9ebde765d11902",
+  "source_snapshot": "mobilitydatabase/mdb-2086"
+ },
+ "gtfs_mdb_2089": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 853,
+    "sha256": "3c14da5c0adeaf9189c9a732dfe15f18fbc309b4d5328314fe56990db5c6ed90"
+   },
+   "routes.csv": {
+    "rows": 64,
+    "sha256": "00648769e260660ac42ddcbb1ea2ed2363fb682f45671c7d894d5fd2ef9e0109"
+   },
+   "stop_times.csv": {
+    "rows": 271864,
+    "sha256": "41ede97a273eb454f16428bedd4c27fef77dfacef1a391632c11210cab395085"
+   },
+   "stops.csv": {
+    "rows": 909,
+    "sha256": "cb9fe9b78d6984999ca21638e684fd418d5b4b29706278622a0d32cda7936c67"
+   },
+   "trips.csv": {
+    "rows": 11713,
+    "sha256": "1af06d4c84a66d6ef5399bd1cd0e099fda4b17ee7e0bfc35a00ab1f1d9319955"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 11713,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 271864,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 271864,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "676bc72edcaddb8c004784fb8efd0dbaf8b410d3df0157f2144f0e09f9e6cfa8",
+  "source_snapshot": "mobilitydatabase/mdb-2089"
+ },
+ "gtfs_mdb_2231": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 33506,
+    "sha256": "738beb0cb1014aff29dac9425af35170e2af986b13e01ae523c84635150c8fd5"
+   },
+   "routes.csv": {
+    "rows": 374,
+    "sha256": "1475ecd87ff32f17f82abd46fb24cfebd0dee9dcd09974f7fdcb1acb53b94f47"
+   },
+   "stop_times.csv": {
+    "rows": 4051300,
+    "sha256": "9f648433d370eff9b5a7f00fa6afdc656b2c241b42ee789986e314039d09572a"
+   },
+   "stops.csv": {
+    "rows": 8117,
+    "sha256": "bec426b9f5bfdb240c926dc873a2931980d11fb7a6b1b3916ed44d5808751079"
+   },
+   "trips.csv": {
+    "rows": 196071,
+    "sha256": "19b888f1b8b4bc4dfe98a62809d17dd61b42b29ccdcb9348d94809e7ec90970c"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 196071,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 4051300,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 4051300,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "e3a685bf9daf5964294a2595cc8708da586b23996db067c25bba19bab75bb00f",
+  "source_snapshot": "mobilitydatabase/mdb-2231"
+ },
+ "gtfs_mdb_2374": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 0,
+    "sha256": "aaa66bee57e81ca0cd63d4afe576f993aba0441428a79cf6fe5c58721e39421f"
+   },
+   "routes.csv": {
+    "rows": 71,
+    "sha256": "b264c760584dcefba9e1e74eb1f096dadcbef8176aff1618dfc95a3e8afe4302"
+   },
+   "stop_times.csv": {
+    "rows": 419331,
+    "sha256": "d69585d067d84003a5d43d10af6fe027abe4ab3e700e98749d55792fcc2f7d54"
+   },
+   "stops.csv": {
+    "rows": 1054,
+    "sha256": "f6e48b8a69a068b4dce5b304ca4cd4e9da6012cd2a6803892778d5013e5e5781"
+   },
+   "trips.csv": {
+    "rows": 15467,
+    "sha256": "1c0634ab514d17a3bb0bddaa7557fc898322f41a5274d4fa21203b5b728c36e3"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 15467,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 419331,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 419331,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "d2a1e2d9423eff2754dae93c755df770ee9ad46ca66dbba3504d45b2a23893c1",
+  "source_snapshot": "mobilitydatabase/mdb-2374"
+ },
+ "gtfs_mdb_2462": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 296,
+    "sha256": "0d818ca80113850f3a092ada2e397081f2909fc1b03ea75c1e0dc2bff9735be7"
+   },
+   "routes.csv": {
+    "rows": 20,
+    "sha256": "766949ccb43f6794953d2e135eaa50ea27df836336d3d5ffa64bf303c76e50ec"
+   },
+   "stop_times.csv": {
+    "rows": 39973,
+    "sha256": "f4b8c0a0e78bed235f8412f3034cce0e95be458fd052822d2ddfe3a7ed5679c9"
+   },
+   "stops.csv": {
+    "rows": 296,
+    "sha256": "3e32e2c62c940c2de6d5225c61528d0c5cf19ebbb6bad10a683d9ae336563b28"
+   },
+   "trips.csv": {
+    "rows": 1610,
+    "sha256": "43bfcc39fb1af3a6c2943aa9b0252f5816a97a6dabb78598d2f32b6e85ae5c01"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 1610,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 39973,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 39973,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "ffb48ca699117269723e099d618deef0a20dc52fc8d94525cd4fcdfe0fb40da8",
+  "source_snapshot": "mobilitydatabase/mdb-2462"
+ },
+ "gtfs_mdb_2839": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 83,
+    "sha256": "366ea357a24572fe1bcfcac86d3e7430b2edf89d9096408af83c68e4b5c40737"
+   },
+   "routes.csv": {
+    "rows": 52,
+    "sha256": "ed0d2c49b613dec888f0b0e2044e6cda487056af25591a5d4aedbf8c8dae5965"
+   },
+   "stop_times.csv": {
+    "rows": 64028,
+    "sha256": "76f1bee303dee1a1f913d16366cb1ecb0da5e109b609ffd3e6bcb1cb1d20876f"
+   },
+   "stops.csv": {
+    "rows": 1082,
+    "sha256": "cc9533d3bb2a6e296182aff4dbf17d95be0bd20da95c7ebefc26f45271c701e7"
+   },
+   "trips.csv": {
+    "rows": 2131,
+    "sha256": "d4c0bf46865051ee0f99d1e3ea70e1ad9ae8f1b6fcfbfe3d6afd393820979abc"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 2131,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 64028,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 64028,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "c0420bcc1b2d10db99821579a2d181edc731356fd994244bb2843102c706d0ae",
+  "source_snapshot": "mobilitydatabase/mdb-2839"
+ },
+ "gtfs_mdb_2933": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 233,
+    "sha256": "160f004121ff968913b70f01a242538197d4e6813846c574cefe64ceaf152b81"
+   },
+   "routes.csv": {
+    "rows": 1614,
+    "sha256": "242dbd75ba355458cd2f06e782f00988cb9225e2dc8d6b5044bb5533c504bd6c"
+   },
+   "stop_times.csv": {
+    "rows": 104481,
+    "sha256": "efbc065acb1ae3ca5739126a4422f81b6a1f9c4adda6edc800a94a2e67dc7264"
+   },
+   "stops.csv": {
+    "rows": 14841,
+    "sha256": "170262c7d4e101a6e149e84bd7b7b137dc4b3e327eb8a1d98434ef6e9852d6ea"
+   },
+   "trips.csv": {
+    "rows": 4887,
+    "sha256": "34e52711d8da098846c4abaa0b88c61af52e9af4a1ceb898485f63daaafb120f"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 4887,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 104481,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 104481,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "39b2e75f5fd63f3a8323ac74066deb3f9ec494363861d1edd3f92d09622241c5",
+  "source_snapshot": "mobilitydatabase/mdb-2933"
+ },
+ "gtfs_mdb_3230": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 0,
+    "sha256": "aaa66bee57e81ca0cd63d4afe576f993aba0441428a79cf6fe5c58721e39421f"
+   },
+   "routes.csv": {
+    "rows": 211,
+    "sha256": "db6a4cef12fd7c735d2841abd5bb7e14d95db0a2799bc763edb49a5f1f293afe"
+   },
+   "stop_times.csv": {
+    "rows": 118859,
+    "sha256": "d7d6c038039144891320d01a04ca9f44e43a1a22eef1893089204c9d835a34ce"
+   },
+   "stops.csv": {
+    "rows": 1811,
+    "sha256": "77598a156418d6e7b5a55ba66b56a5ee55c45993b178ee57cbc4266e1baf64e3"
+   },
+   "trips.csv": {
+    "rows": 27983,
+    "sha256": "2196f276226dbe92447d66bad030ee3cef0fa41cc171ec2ebf357a55dfe6fb7e"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 27983,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 118859,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 118859,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "3e0956dcc3a4e55fc15ce1a3d840766fe83435b41da10d5b360ab28ad9c81aa7",
+  "source_snapshot": "mobilitydatabase/mdb-3230"
+ },
+ "gtfs_mdb_3360": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 4,
+    "sha256": "4acbf1c879a804025340958f2ca160928144d72a1b3687d42b51720a97106775"
+   },
+   "routes.csv": {
+    "rows": 5402,
+    "sha256": "1b871ec6ad6a65dd5a479a9693edb03350a13f0c95f07239e5c58792655554b2"
+   },
+   "stop_times.csv": {
+    "rows": 1389081,
+    "sha256": "48041c2ef3d9b302e7ea7b384fec4e9488645389040dc1043ccd5075dd9698de"
+   },
+   "stops.csv": {
+    "rows": 6542,
+    "sha256": "40bfc8ee5dd40a3bc22ce0ef5b1c3ea55885a87776fcd5ba10aaf36f1b42eafd"
+   },
+   "trips.csv": {
+    "rows": 48435,
+    "sha256": "f8cd66418433d1a069a941e4120669b5bb2a19e71191eda5f7c0a8fce9e38fb1"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 48435,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 1389081,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 1389081,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "140300f401a236106fbc4094ca73c757c391bc9c731c2605b1df5f30b2260bd9",
+  "source_snapshot": "mobilitydatabase/mdb-3360"
+ },
+ "gtfs_mdb_737": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 151875,
+    "sha256": "88513dc3f8b17bbfed5db1589630222f427470aec1d7b387bfabfe14d1c199a5"
+   },
+   "routes.csv": {
+    "rows": 25,
+    "sha256": "c989cf30189b857994e2ca76956ed1eda1a8704397f52e77ac3d923c7062d984"
+   },
+   "stop_times.csv": {
+    "rows": 167859,
+    "sha256": "d4bc6cc38917c69fac0547717f1c68df209e0beb5f04e3e46da0c4fa880d15b2"
+   },
+   "stops.csv": {
+    "rows": 1122,
+    "sha256": "37d2ebde07624f2ba15795143709937df7c8aaf00f211acea5d21196a120912e"
+   },
+   "trips.csv": {
+    "rows": 5460,
+    "sha256": "9059be91a622c5fd7a28c1affb50a892b05c7eddd2e92af17657f4d4155ada1b"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 5460,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 167859,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 167859,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "c92618a836dd80169df8f4606905d02c02d1e7c39cfaa972338eb37731fb7220",
+  "source_snapshot": "mobilitydatabase/mdb-737"
+ },
+ "gtfs_mdb_767": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 10859,
+    "sha256": "90f50d728ae829f84e4feb4bbf0385ee135553b1cbb9f7dc885ea134e6d388f9"
+   },
+   "routes.csv": {
+    "rows": 864,
+    "sha256": "989683daab972be320fc4a15cce33e0d471097a1c97aee050ece81eab7c1e560"
+   },
+   "stop_times.csv": {
+    "rows": 2181428,
+    "sha256": "d75736fb3c967298742cc749c52c63488a5ee62ed655a2625360983158416e20"
+   },
+   "stops.csv": {
+    "rows": 19894,
+    "sha256": "431e72598ae3f849755123826ffbd9f8992aacdab80239ac214ec5c4a7ec40d9"
+   },
+   "trips.csv": {
+    "rows": 100314,
+    "sha256": "a202386b3be61670c116e1acdef5a552bb2184b963c4121dadafcdf569e48e86"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 100314,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 2181428,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 2181428,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "3382206c550a05fa6e81f00a3fe1e00df7b456f8511221568c17008ee5b58c31",
+  "source_snapshot": "mobilitydatabase/mdb-767"
+ },
+ "gtfs_mdb_772": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 24140,
+    "sha256": "f873e3a15df86679050388bffa45080fb135a5d0d63ee400c91ede80cb524831"
+   },
+   "routes.csv": {
+    "rows": 192,
+    "sha256": "9f8715ea87cb4005a3d4290a8bed4ba1d2119a6f0f06ce6130b0a8abdd797634"
+   },
+   "stop_times.csv": {
+    "rows": 160611,
+    "sha256": "bb32264adb624650651a47e34781b6bf6652b46214770ec402f0447d7fedc9e8"
+   },
+   "stops.csv": {
+    "rows": 3428,
+    "sha256": "5c5bd7b4e91afe98455e48a0bd99195e99f6ba8ec5b28d6dfe8dcd939a462c64"
+   },
+   "trips.csv": {
+    "rows": 10138,
+    "sha256": "6335ef6bfb822762f5028b9b189a57dd6e06b25afa94d61cf2495f02732293d2"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 10138,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 160611,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 160611,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "961c1619fd4fde6edb45b958cec47db996818419e743cdd1e4cc461f30d6d154",
+  "source_snapshot": "mobilitydatabase/mdb-772"
+ },
+ "gtfs_mdb_867": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 118,
+    "sha256": "5f1ddde92e02d51e5a235a9f74d72e17d15aa8330127e34079d8848b678096b4"
+   },
+   "routes.csv": {
+    "rows": 86,
+    "sha256": "579fefde49b35ddd531425c2dd1fe2168a4da870ae1372f7dfd3ad423b2456ad"
+   },
+   "stop_times.csv": {
+    "rows": 206484,
+    "sha256": "7eb018bc448f2af91d4ad5573827ffb2be7a4c3d730b0f1fe6c5cbfff3d77508"
+   },
+   "stops.csv": {
+    "rows": 2207,
+    "sha256": "954bdecafe182e13a0812d174eea1d9268344eb8fff665b3789061a47224c1b9"
+   },
+   "trips.csv": {
+    "rows": 5369,
+    "sha256": "0996c4a9d1ea58a97805d05d57e6c3a6fb7f802fd0fdf76f070e31b7a65eaab2"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 5369,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 206484,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 206484,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "524fc99b49e77211f07268d016b08c829d8cbe79dbf2f7e27a414a4d3cf4808f",
+  "source_snapshot": "mobilitydatabase/mdb-867"
+ },
+ "gtfs_mdb_983": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 569,
+    "sha256": "5066e70059abd36d032cef8397093cd50988a2dde272bc84c2eb20d2f508cf3b"
+   },
+   "routes.csv": {
+    "rows": 83,
+    "sha256": "c3ac5ed2088ce2d78ca6ecfc997e7093e5f30f8690b789468766884428f8e4cc"
+   },
+   "stop_times.csv": {
+    "rows": 87573,
+    "sha256": "7767190839ab8591664c40c6c3bf82822b171145ce90b6d832f92735802d6709"
+   },
+   "stops.csv": {
+    "rows": 923,
+    "sha256": "16b500b6442dece38de9dd644ce63e042bd4504689b74c5bb2d263114b63ba1a"
+   },
+   "trips.csv": {
+    "rows": 2660,
+    "sha256": "dc3226c358dfa42b0edc285ee6fb47ada8fe833d9bda4304207adebeaf3bce3b"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 2660,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 87573,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 87573,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "81e57e3c564c3dabe5e14f6b4320e30289a58b8563087dc0483385a4fe19d6f7",
+  "source_snapshot": "mobilitydatabase/mdb-983"
+ },
+ "gtfs_tdg_76779": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 3584,
+    "sha256": "644fa2ab3ad5655e5fa0ea98f59afdb666724dcb333700759b655154447dac44"
+   },
+   "routes.csv": {
+    "rows": 8,
+    "sha256": "2a9f7d837e1df07064c972295c25ba2dbcb608dba28323f6eb9d89361b20aad3"
+   },
+   "stop_times.csv": {
+    "rows": 29782,
+    "sha256": "eff4c99cd5ba76663e89d46f20d04b9baf575f04146f25772b26210e44b8deb3"
+   },
+   "stops.csv": {
+    "rows": 280,
+    "sha256": "20951876d5c6964047bc66a537e9228c5e8867f0d422fef7e2655955810cfd25"
+   },
+   "trips.csv": {
+    "rows": 1357,
+    "sha256": "9ecf65ff6227b589b454b26132242268f1a7e3570f031de8eb7625e509a28872"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 1357,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 29782,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 29782,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "6d0d79006fabde01a710dacbcf4b9c5a3cf0f0706af816f6d46aca3cebe05171",
+  "source_snapshot": "mobilitydatabase/tdg-76779"
+ },
+ "gtfs_tdg_80437": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 4282,
+    "sha256": "c566de313ec0f51d4861f044ed7e137ea5732451d687eaa37c36fd9066b9e935"
+   },
+   "routes.csv": {
+    "rows": 44,
+    "sha256": "a25b3de92cc620e63db6713123451f1fe01382debf210378031467e5fb4833d8"
+   },
+   "stop_times.csv": {
+    "rows": 28868,
+    "sha256": "4c85c26996f8a2bcc6469bcb0cdb0b9aec0f9ea1d0680c571374d3b02fb323fa"
+   },
+   "stops.csv": {
+    "rows": 626,
+    "sha256": "434abb6979abdf2a7ce48715e673137569c0a370836a17ac2f7123d113104217"
+   },
+   "trips.csv": {
+    "rows": 1615,
+    "sha256": "629b58a9ab3a63428a58b17ba56e2149c84da303e36106e53b4821c2e7fd3679"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 1615,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 28868,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 28868,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "2f4b9be50fa73bb549010025865c56b4b82da09d406ef9fcd6d53a56a8363513",
+  "source_snapshot": "mobilitydatabase/tdg-80437"
+ },
+ "gtfs_tdg_81023": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 173,
+    "sha256": "55b3168db48864e7a0d89ac1e1a8d6d901e91fe9f6a56b4e7f249b3c1825c2b4"
+   },
+   "routes.csv": {
+    "rows": 82,
+    "sha256": "0d0106261bdc4b1aa5e67e9e5853e8a37df11c31ce06b97e5339884d7b693860"
+   },
+   "stop_times.csv": {
+    "rows": 905533,
+    "sha256": "c5d22f637754b71950568e46c27c3aa2afda1b6103252dba7952d574fa310803"
+   },
+   "stops.csv": {
+    "rows": 2254,
+    "sha256": "ecec32dd8be04e1dafdda8b7006a66258c264e90296b1499e0c2ce087441c5f3"
+   },
+   "trips.csv": {
+    "rows": 36801,
+    "sha256": "c6d9bfdc56651afd9590dfabf3083ab498202a28cec4defbeddd797ee0d6862b"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 36801,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 905533,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 905533,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "8d8592114cbe1b39544eaad6a5bdf768d3f865639697ad10a9937c3889112c3d",
+  "source_snapshot": "mobilitydatabase/tdg-81023"
+ },
+ "gtfs_tdg_81026": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 8728,
+    "sha256": "3217084a4f718f926be8c1aa066fa55d5e5e196c04070522397ee2a76f392a8e"
+   },
+   "routes.csv": {
+    "rows": 313,
+    "sha256": "b61ac193ecadd73e6dd9dc8cd3513e342b1f3760596d427b6b3b55a7912cd247"
+   },
+   "stop_times.csv": {
+    "rows": 138876,
+    "sha256": "c0a52ab934f5f3f54f15a8d8ebc3e941a927b92fcf145296cc204b116fcf2ea0"
+   },
+   "stops.csv": {
+    "rows": 12152,
+    "sha256": "b32fb565e684fc7ae097af09424239cc88f20ac052247d93c6165278ead65ddd"
+   },
+   "trips.csv": {
+    "rows": 8300,
+    "sha256": "7d337de9a974c98c5e84cb8ab507b402e9007d2af63a3e21e304ffb505fdd32c"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 8300,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 138876,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 138876,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "2af1d6a229c747aa25c11b39b0c5ccd583d15efc42521ecb3f5d4f15712e1653",
+  "source_snapshot": "mobilitydatabase/tdg-81026"
+ },
+ "gtfs_tdg_82199": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 9882,
+    "sha256": "ca0f2fc816be3676d920b6e8615c3be3d1cfbe7b27e14669de134f1776ea4a72"
+   },
+   "routes.csv": {
+    "rows": 27,
+    "sha256": "7c642b209bd4e2147fb22cd3001374de944006136069f9eea8158ab23aee91bd"
+   },
+   "stop_times.csv": {
+    "rows": 38419,
+    "sha256": "851000b3ff219f54530d0614e9007dee0802566ca58e0f2cb780f1c116fa85fb"
+   },
+   "stops.csv": {
+    "rows": 173,
+    "sha256": "668d288710f026b40776fcd666e1a402ac4988f1e37c9df180c0ee1157118d56"
+   },
+   "trips.csv": {
+    "rows": 9882,
+    "sha256": "875241d050078e87d4e6bb88ce2cd2068fff4e913efeaeb6cf2d175b74714d8d"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 9882,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 38419,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 38419,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "a632f10ca0da3eaf40f5a85df6e5102f9f65934fcbf974a59535200821ed42e2",
+  "source_snapshot": "mobilitydatabase/tdg-82199"
+ },
+ "gtfs_tdg_82683": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 7272,
+    "sha256": "4fd70489bcb438441cad7c35997beae650e069f940405f81041dd95b41b163e8"
+   },
+   "routes.csv": {
+    "rows": 20,
+    "sha256": "ebe8ee19e2b980983dc113be9d78d95e11c316a97dee1924424056d287b626f7"
+   },
+   "stop_times.csv": {
+    "rows": 206006,
+    "sha256": "eeedefb9d169500098fc97c4614a4475e330f2ce9f8c2a0021b3d95aa8e07186"
+   },
+   "stops.csv": {
+    "rows": 792,
+    "sha256": "a21ef7beeb4ceadf53517d477186cf22199b6a7449924c114e2193a621a54e33"
+   },
+   "trips.csv": {
+    "rows": 6550,
+    "sha256": "c846d8f86403a9f9a1a93da1e4460d45dec99b64e3295f35d6e4f863ec85b6d3"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 6550,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 206006,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 206006,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "a764e97c69971ac2989425e3594d3046f6493057ed5a97941725fa55e8f90655",
+  "source_snapshot": "mobilitydatabase/tdg-82683"
+ },
+ "gtfs_tdg_83756": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 118,
+    "sha256": "363e7cd1eaa2600ff9d5e8a73afdd11839463501dea0be58dbf09f0746bded45"
+   },
+   "routes.csv": {
+    "rows": 13,
+    "sha256": "297589cee851fa9dd538f2441fda5b4bdad4c6b61029fdcbc4e9a4f0e1d9e066"
+   },
+   "stop_times.csv": {
+    "rows": 68255,
+    "sha256": "d507c2ae52bdcffbf6296b94677aee30eb2cfc3e5efde4f43cc028dc9822d0b7"
+   },
+   "stops.csv": {
+    "rows": 95,
+    "sha256": "0e82fb869782c3f85ded301eed20abeac7f0e26433f30b54ce94fc48b3eaa84d"
+   },
+   "trips.csv": {
+    "rows": 4898,
+    "sha256": "53bca0c542f6602d54f973f6d03b783e73cfda26d77f044303d6177713035ff8"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 4898,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 68255,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 68255,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "90a88734571a19791b65ea61911a58682604b3be39dff5f35e620cd28e033cce",
+  "source_snapshot": "mobilitydatabase/tdg-83756"
+ },
+ "gtfs_tdg_84121": {
+  "dropped": [
+   "stop and route names",
+   "coordinates",
+   "shapes",
+   "fares",
+   "free text"
+  ],
+  "files": {
+   "calendar_dates.csv": {
+    "rows": 676,
+    "sha256": "7ae5f5c64d20249c434282e930c2032eb8808c796600b81c78dec34646b291f5"
+   },
+   "routes.csv": {
+    "rows": 118,
+    "sha256": "dd3eb119422c28fc7cfae24509c87dd01aa69d0f035e9f2559d63d2839c65ed3"
+   },
+   "stop_times.csv": {
+    "rows": 325127,
+    "sha256": "a0b31d8299f8a818c9448ac9deb3a4158999b22c72107815f03d87216a97f252"
+   },
+   "stops.csv": {
+    "rows": 1912,
+    "sha256": "846cf361676b295b1d7bb3dc8402ce1170af5ab7d4cbc3eeb33a99ea3da5d15d"
+   },
+   "trips.csv": {
+    "rows": 13416,
+    "sha256": "148a0682b53547598c5f8c42d802113182357b8b1ce77cc36d8e746012811ced"
+   }
+  },
+  "notes": "relations are the source's own keys; orphans are natural incompleteness",
+  "pseudonymised": [],
+  "relations": [
+   {
+    "checked": 13416,
+    "child": "trips.route_id",
+    "orphans": 0,
+    "parent": "routes.route_id",
+    "share": 0.0
+   },
+   {
+    "checked": 325127,
+    "child": "stop_times.trip_id",
+    "orphans": 0,
+    "parent": "trips.trip_id",
+    "share": 0.0
+   },
+   {
+    "checked": 325127,
+    "child": "stop_times.stop_id",
+    "orphans": 0,
+    "parent": "stops.stop_id",
+    "share": 0.0
+   }
+  ],
+  "source_sha256": "2099b0ca9d526438cd3a0414343b72a36c9eabd7586d128816fd403d473c190d",
+  "source_snapshot": "mobilitydatabase/tdg-84121"
+ }
+}

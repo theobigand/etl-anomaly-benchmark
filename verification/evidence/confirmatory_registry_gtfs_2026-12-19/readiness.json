@@ -1,0 +1,243 @@
+{
+ "datasets": [
+  {
+   "failed": null,
+   "group": "gtfs_mdb_1085",
+   "id": "gtfs_mdb_1085",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_1127",
+   "id": "gtfs_mdb_1127",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_1831",
+   "id": "gtfs_mdb_1831",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_1928",
+   "id": "gtfs_mdb_1928",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_1940",
+   "id": "gtfs_mdb_1940",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_1947",
+   "id": "gtfs_mdb_1947",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_1953",
+   "id": "gtfs_mdb_1953",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_2086",
+   "id": "gtfs_mdb_2086",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_2089",
+   "id": "gtfs_mdb_2089",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_2231",
+   "id": "gtfs_mdb_2231",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_2374",
+   "id": "gtfs_mdb_2374",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_2462",
+   "id": "gtfs_mdb_2462",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_2839",
+   "id": "gtfs_mdb_2839",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_2933",
+   "id": "gtfs_mdb_2933",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_3230",
+   "id": "gtfs_mdb_3230",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_3360",
+   "id": "gtfs_mdb_3360",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_737",
+   "id": "gtfs_mdb_737",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_767",
+   "id": "gtfs_mdb_767",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_772",
+   "id": "gtfs_mdb_772",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_867",
+   "id": "gtfs_mdb_867",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_mdb_983",
+   "id": "gtfs_mdb_983",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_tdg_76779",
+   "id": "gtfs_tdg_76779",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_tdg_80437",
+   "id": "gtfs_tdg_80437",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_tdg_81023",
+   "id": "gtfs_tdg_81023",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_tdg_81026",
+   "id": "gtfs_tdg_81026",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_tdg_82199",
+   "id": "gtfs_tdg_82199",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_tdg_82683",
+   "id": "gtfs_tdg_82683",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_tdg_83756",
+   "id": "gtfs_tdg_83756",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  },
+  {
+   "failed": null,
+   "group": "gtfs_tdg_84121",
+   "id": "gtfs_tdg_84121",
+   "status": "experiment_ready",
+   "stratum": "C5"
+  }
+ ],
+ "ready_groups": {
+  "C5": [
+   "gtfs_mdb_1085",
+   "gtfs_mdb_1127",
+   "gtfs_mdb_1831",
+   "gtfs_mdb_1928",
+   "gtfs_mdb_1940",
+   "gtfs_mdb_1947",
+   "gtfs_mdb_1953",
+   "gtfs_mdb_2086",
+   "gtfs_mdb_2089",
+   "gtfs_mdb_2231",
+   "gtfs_mdb_2374",
+   "gtfs_mdb_2462",
+   "gtfs_mdb_2839",
+   "gtfs_mdb_2933",
+   "gtfs_mdb_3230",
+   "gtfs_mdb_3360",
+   "gtfs_mdb_737",
+   "gtfs_mdb_767",
+   "gtfs_mdb_772",
+   "gtfs_mdb_867",
+   "gtfs_mdb_983",
+   "gtfs_tdg_76779",
+   "gtfs_tdg_80437",
+   "gtfs_tdg_81023",
+   "gtfs_tdg_81026",
+   "gtfs_tdg_82199",
+   "gtfs_tdg_82683",
+   "gtfs_tdg_83756",
+   "gtfs_tdg_84121"
+  ]
+ },
+ "summary": {
+  "experiment_ready": 29
+ }
+}
