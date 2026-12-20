@@ -49,6 +49,7 @@ What exists now, from `OWNER_DECISIONS.md` and the coverage table, and what it d
 
 - Design-only requirements at delta 0.05 and a hypothetical sigma of 0.10 (no DE, no r): 34 clusters for k = 1, 45 for Holm k = 3, 52 for k = 6; they fit
   the 95-cluster protected reserve. With r = 1.55 and sigma 0.10 the requirement is 78 (k = 1) and 104 (k = 3).
+- (Superseded by `CONFIRMATORY_SIZING_STATUS_2026-12-19.md`: the figures of the next line use a planning ratio near 1.4; at the stated 1.55 the single contrast needs 102 and does not fit 95.)
 - With DE 1.3: one primary contrast fits (84 of 95), a family of three does not (111 of 95) unless the 52 earlier-study groups are kept as a mandatory
   unexposed-only sensitivity (111 of 119).
 - sigma-hat is not known for the protocol-defined units: it must come from the authorized pilot (D-14), not from the exposed studies. Until then the
