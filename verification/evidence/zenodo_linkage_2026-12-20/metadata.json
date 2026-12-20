@@ -1,0 +1,7629 @@
+{
+ "10018553": {
+  "communities": [
+   "eu"
+  ],
+  "conceptrecid": "10018552",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Askins, Stephen",
+    "orcid": "0000-0002-9988-2917"
+   },
+   {
+    "affiliation": null,
+    "name": "Vallerotto, Guido",
+    "orcid": "0000-0002-5266-6491"
+   },
+   {
+    "affiliation": null,
+    "name": "San Jose Gallego, Luis Javier",
+    "orcid": "0000-0002-6869-0613"
+   },
+   {
+    "affiliation": null,
+    "name": "Dom\u00ednguez, C\u00e9sar",
+    "orcid": "0000-0002-2751-7208"
+   },
+   {
+    "affiliation": null,
+    "name": "Ant\u00f3n, Ignacio",
+    "orcid": "0000-0002-6890-5477"
+   }
+  ],
+  "doi": "10.5281/zenodo.10018553",
+  "grants": [
+   "857775"
+  ],
+  "id": "10018553",
+  "owners": [
+   "72703"
+  ],
+  "publication_date": "2023-10-18",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1002909": {
+  "communities": [],
+  "conceptrecid": "1002908",
+  "creators": [
+   {
+    "affiliation": "USP",
+    "name": "Diogenes Justo",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.1002909",
+  "grants": [],
+  "id": "1002909",
+  "owners": [
+   "36875"
+  ],
+  "publication_date": "2017-10-06",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10400961": {
+  "communities": [],
+  "conceptrecid": "10400960",
+  "creators": [
+   {
+    "affiliation": "Freie Universit\u00e4t Berlin",
+    "name": "Folesky, Jonas Torben",
+    "orcid": "0000-0002-7729-9624"
+   }
+  ],
+  "doi": "10.5281/zenodo.10400961",
+  "grants": [],
+  "id": "10400961",
+  "owners": [
+   "1043222"
+  ],
+  "publication_date": "2023-12-18",
+  "related": [
+   {
+    "identifier": "10.1029/2023JB027549",
+    "relation": "isSupplementTo"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10491800": {
+  "communities": [],
+  "conceptrecid": "10491799",
+  "creators": [
+   {
+    "affiliation": "Universit\u00e0 degli Studi di Pavia",
+    "name": "Rocca, Marica Teresa",
+    "orcid": "0000-0003-3031-5874"
+   }
+  ],
+  "doi": "10.5281/zenodo.10491800",
+  "grants": [],
+  "id": "10491800",
+  "owners": [
+   "153899"
+  ],
+  "publication_date": "2024-01-11",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10528398": {
+  "communities": [],
+  "conceptrecid": "10528397",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Brichet, Salom\u00e9",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.10528398",
+  "grants": [],
+  "id": "10528398",
+  "owners": [
+   "1055345"
+  ],
+  "publication_date": "2024-01-18",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1052871": {
+  "communities": [],
+  "conceptrecid": "1052870",
+  "creators": [
+   {
+    "affiliation": "Walter and Eliza Hall Institute of Medical Research",
+    "name": "Chen, Yunshun",
+    "orcid": null
+   },
+   {
+    "affiliation": "Walter and Eliza Hall Institute of Medical Research",
+    "name": "Pal, Bhupinder",
+    "orcid": null
+   },
+   {
+    "affiliation": "Walter and Eliza Hall Institute of Medical Research",
+    "name": "Visvader, Jane E",
+    "orcid": null
+   },
+   {
+    "affiliation": "Walter and Eliza Hall Institute of Medical Research",
+    "name": "Smyth, Gordon K",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.1052871",
+  "grants": [],
+  "id": "1052871",
+  "owners": [
+   "38443"
+  ],
+  "publication_date": "2017-11-17",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10650252": {
+  "communities": [],
+  "conceptrecid": "10650251",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Glaucia, Fragoso",
+    "orcid": "0000-0002-4497-2536"
+   },
+   {
+    "affiliation": null,
+    "name": "Johansen, Tor Arne",
+    "orcid": "0000-0001-9440-5989"
+   },
+   {
+    "affiliation": null,
+    "name": "Johnsen, Geir",
+    "orcid": "0000-0002-2463-5903"
+   },
+   {
+    "affiliation": null,
+    "name": "Ellingsen, Ingrid",
+    "orcid": "0000-0003-2340-1037"
+   },
+   {
+    "affiliation": null,
+    "name": "Grant, Stephen",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Garrett, Joseph",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Dallolio, Alberto",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.10650252",
+  "grants": [],
+  "id": "10650252",
+  "owners": [
+   "602070"
+  ],
+  "publication_date": "2024-02-12",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10688557": {
+  "communities": [
+   "eu"
+  ],
+  "conceptrecid": "10688556",
+  "creators": [
+   {
+    "affiliation": "Universidad Polit\u00e9cnica de Madrid",
+    "name": "Gonz\u00e1lez, Esteban",
+    "orcid": "0000-0002-4205-4133"
+   }
+  ],
+  "doi": "10.5281/zenodo.10688557",
+  "grants": [
+   "688135"
+  ],
+  "id": "10688557",
+  "owners": [
+   "60569"
+  ],
+  "publication_date": "2024-02-21",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10782580": {
+  "communities": [
+   "alamedaproject"
+  ],
+  "conceptrecid": "10782579",
+  "creators": [
+   {
+    "affiliation": "University POLITEHNICA of Bucharest",
+    "name": "Sorici, Alexandru",
+    "orcid": "0000-0002-6850-0912"
+   }
+  ],
+  "doi": "10.5281/zenodo.10782580",
+  "grants": [],
+  "id": "10782580",
+  "owners": [
+   "1075542"
+  ],
+  "publication_date": "2024-03-05",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10792712": {
+  "communities": [],
+  "conceptrecid": "10792711",
+  "creators": [
+   {
+    "affiliation": "University of Oklahoma",
+    "name": "Niu, Qing",
+    "orcid": "0000-0003-3145-0453"
+   }
+  ],
+  "doi": "10.5281/zenodo.10792712",
+  "grants": [],
+  "id": "10792712",
+  "owners": [
+   "1009159"
+  ],
+  "publication_date": "2024-01-07",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10819588": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "10819587",
+  "creators": [
+   {
+    "affiliation": "University at Buffalo, State University of New York",
+    "name": "DiNino, Mishaela",
+    "orcid": "0000-0001-5623-3020"
+   }
+  ],
+  "doi": "10.5061/dryad.brv15dvh0",
+  "grants": [],
+  "id": "10819588",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2024-03-14",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10875067": {
+  "communities": [],
+  "conceptrecid": "10875066",
+  "creators": [
+   {
+    "affiliation": "Shenzhen Children's Hospital",
+    "name": "Chen, Xiaowen",
+    "orcid": null
+   },
+   {
+    "affiliation": "Intelliphecy",
+    "name": "Huang, Xiaoyun",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.10875067",
+  "grants": [],
+  "id": "10875067",
+  "owners": [
+   "341434"
+  ],
+  "publication_date": "2024-03-26",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10892292": {
+  "communities": [],
+  "conceptrecid": "10892291",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Acharya, Jagrit",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Ginde, Gouri",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.10892292",
+  "grants": [],
+  "id": "10892292",
+  "owners": [
+   "1089886"
+  ],
+  "publication_date": "2024-03-28",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "10981346": {
+  "communities": [],
+  "conceptrecid": "10981345",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Open University of Catalonia",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.10981346",
+  "grants": [],
+  "id": "10981346",
+  "owners": [
+   "1099247"
+  ],
+  "publication_date": "2024-04-16",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "11189599": {
+  "communities": [],
+  "conceptrecid": "11189598",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Skupina Free, Arnes HackathON 2024",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.11189599",
+  "grants": [],
+  "id": "11189599",
+  "owners": [
+   "1109494"
+  ],
+  "publication_date": "2024-05-14",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "11216882": {
+  "communities": [],
+  "conceptrecid": "11216881",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Nascimento, Luciana",
+    "orcid": "0000-0002-0129-4042"
+   },
+   {
+    "affiliation": null,
+    "name": "de Lima, Yuri",
+    "orcid": "0000-0002-6662-9771"
+   },
+   {
+    "affiliation": null,
+    "name": "Barbosa, Carlos Eduardo",
+    "orcid": "0000-0001-8067-7123"
+   },
+   {
+    "affiliation": null,
+    "name": "Coimbra Costa, Luis Felipe",
+    "orcid": "0000-0002-0633-3290"
+   },
+   {
+    "affiliation": null,
+    "name": "Santos, Ana",
+    "orcid": "0000-0001-5252-2861"
+   },
+   {
+    "affiliation": null,
+    "name": "Galeno, Larissa",
+    "orcid": "0009-0001-9025-552X"
+   },
+   {
+    "affiliation": null,
+    "name": "Xex\u00e9o, Geraldo",
+    "orcid": "0000-0003-3975-9076"
+   },
+   {
+    "affiliation": null,
+    "name": "Souza, Jano",
+    "orcid": "0000-0001-5080-1955"
+   }
+  ],
+  "doi": "10.5281/zenodo.11216882",
+  "grants": [],
+  "id": "11216882",
+  "owners": [
+   "1111882"
+  ],
+  "publication_date": "2024-05-19",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1137321": {
+  "communities": [
+   "biosyslit"
+  ],
+  "conceptrecid": "1137320",
+  "creators": [
+   {
+    "affiliation": "University of Patras, Department of Zoology, Section of Marine Biology, Patras, Greece",
+    "name": "Faulwetter, Sarah",
+    "orcid": null
+   },
+   {
+    "affiliation": "Institute of Oceanography, Hellenic Centre for Marine Research, Anavyssos, Greece",
+    "name": "Simboura, Nomiki",
+    "orcid": null
+   },
+   {
+    "affiliation": "Institute of Oceanography, Hellenic Centre for Marine Research, Anavyssos, Greece|Department of Marine Sciences, University of the Aegean, Mytilini, Greece",
+    "name": "Katsiaras, Nikolaos",
+    "orcid": null
+   },
+   {
+    "affiliation": "Institute of Marine Biology, Biotechnology and Aquaculture, Hellenic Centre for Marine Research, Heraklion Crete, Greece",
+    "name": "Chatzigeorgiou, Giorgos",
+    "orcid": null
+   },
+   {
+    "affiliation": "Institute of Marine Biology, Biotechnology and Aquaculture, Hellenic Centre for Marine Research, Heraklion Crete, Greece|Hellenic Center for Marine Recearch (HCMR), Heraklion Crete, Greece|Hellenic Centre for Marine Research, Heraklion, Greece",
+    "name": "Arvanitidis, Christos",
+    "orcid": null
+   }
+  ],
+  "doi": "10.3897/BDJ.5.e20997.suppl2",
+  "grants": [],
+  "id": "1137321",
+  "owners": [
+   "1161"
+  ],
+  "publication_date": "2018-01-08",
+  "related": [
+   {
+    "identifier": "10.3897/BDJ.5.e20997",
+    "relation": "isSupplementTo"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1165992": {
+  "communities": [
+   "umr-marbec",
+   "fisheries"
+  ],
+  "conceptrecid": "1165991",
+  "creators": [
+   {
+    "affiliation": "Institut de Recherche pour le D\u00e9veloppement",
+    "name": "Paul Taconet",
+    "orcid": "0000-0001-7429-7204"
+   },
+   {
+    "affiliation": "Institut de Recherche pour le D\u00e9veloppement",
+    "name": "Emmanuel Chassot",
+    "orcid": "0000-0002-6779-4955"
+   },
+   {
+    "affiliation": "Institut de Recherche pour le D\u00e9veloppement",
+    "name": "Julien Barde",
+    "orcid": "0000-0002-3519-6141"
+   }
+  ],
+  "doi": "10.5281/zenodo.1165992",
+  "grants": [],
+  "id": "1165992",
+  "owners": [
+   "41484"
+  ],
+  "publication_date": "2018-02-05",
+  "related": [
+   {
+    "identifier": "https://tunaatlas.d4science.org/geonetwork/srv/eng/catalog.search#/metadata/global_nominal_catch_tunaatlasIRD_level0",
+    "relation": "isIdenticalTo"
+   },
+   {
+    "identifier": "https://tunaatlas.d4science.org/tunaatlas/index.html?dataset=global_nominal_catch_tunaatlasIRD_level0",
+    "relation": "isIdenticalTo"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1168832": {
+  "communities": [],
+  "conceptrecid": "1168831",
+  "creators": [
+   {
+    "affiliation": "IFREMER",
+    "name": "Laurent Dubroca",
+    "orcid": "0000-0002-1861-0507"
+   }
+  ],
+  "doi": "10.5281/zenodo.1168832",
+  "grants": [],
+  "id": "1168832",
+  "owners": [
+   "41886"
+  ],
+  "publication_date": "2018-02-08",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1194780": {
+  "communities": [],
+  "conceptrecid": "1194779",
+  "creators": [
+   {
+    "affiliation": "Technical University of Denmark, Kgs. Lyngby, Denmark",
+    "name": "Andrea Burattin",
+    "orcid": "0000-0002-0837-0183"
+   },
+   {
+    "affiliation": "University of Haifa, Haifa, Israel",
+    "name": "Pnina Soffer",
+    "orcid": null
+   },
+   {
+    "affiliation": "Eindhoven University of Technology, Eindhoven, The Netherlands",
+    "name": "Dirk Fahland",
+    "orcid": null
+   },
+   {
+    "affiliation": "Vienna University of Economics and Business, Vienna, Austria",
+    "name": "Jan Mendling",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Innsbruck, Innsbruck, Austria",
+    "name": "Jakob Pinggera",
+    "orcid": null
+   },
+   {
+    "affiliation": "VU University Amsterdam, Amsterdam, The Netherlands",
+    "name": "Hajo A. Reijers",
+    "orcid": null
+   },
+   {
+    "affiliation": "Eindhoven University of Technology, Eindhoven, The Netherlands",
+    "name": "Irene Vanderfeesten",
+    "orcid": null
+   },
+   {
+    "affiliation": "Humboldt-University, Berlin, German",
+    "name": "Matthias Weidlich",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Innsbruck, Innsbruck, Austria",
+    "name": "Stefan Zugal",
+    "orcid": null
+   },
+   {
+    "affiliation": "Technical University of Denmark, Kgs. Lyngby, Denmark",
+    "name": "Barbara Weber",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.1194780",
+  "grants": [],
+  "id": "1194780",
+  "owners": [
+   "11872"
+  ],
+  "publication_date": "2018-03-09",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1197156": {
+  "communities": [],
+  "conceptrecid": "1197155",
+  "creators": [
+   {
+    "affiliation": "University of Freiburg",
+    "name": "Hardadi, Gilang",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.1197156",
+  "grants": [],
+  "id": "1197156",
+  "owners": [
+   "43399"
+  ],
+  "publication_date": "2018-03-13",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "12801459": {
+  "communities": [],
+  "conceptrecid": "12801458",
+  "creators": [
+   {
+    "affiliation": "European Molecular Biology Laboratory",
+    "name": "Wadie, Bishoy",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.12801459",
+  "grants": [],
+  "id": "12801459",
+  "owners": [
+   "328076"
+  ],
+  "publication_date": "2024-07-23",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1307495": {
+  "communities": [
+   "highpids"
+  ],
+  "conceptrecid": "1307494",
+  "creators": [
+   {
+    "affiliation": "School of Technology, University of Campinas, Brazil",
+    "name": "Cinto, Tiago",
+    "orcid": "0000-0003-0724-780X"
+   },
+   {
+    "affiliation": "School of Technology, University of Campinas, Brazil",
+    "name": "Gradvohl, Andr\u00e9 Leon Sampaio",
+    "orcid": "0000-0002-6520-9740"
+   },
+   {
+    "affiliation": "School of Technology, University of Campinas, Brazil",
+    "name": "Coelho, Guilherme Palermo",
+    "orcid": "0000-0002-4641-0684"
+   },
+   {
+    "affiliation": "School of Technology, University of Campinas, Brazil",
+    "name": "Silva, Ana Estela Antunes da",
+    "orcid": "0000-0001-9886-3506"
+   }
+  ],
+  "doi": "10.5281/zenodo.1307495",
+  "grants": [],
+  "id": "1307495",
+  "owners": [
+   "49125"
+  ],
+  "publication_date": "2018-07-08",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "13142562": {
+  "communities": [
+   "eu",
+   "ninfa"
+  ],
+  "conceptrecid": "13142561",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "WETSUS",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "VITENS",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.13142562",
+  "grants": [
+   "101081865"
+  ],
+  "id": "13142562",
+  "owners": [
+   "1169171"
+  ],
+  "publication_date": "2024-07-31",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "13144849": {
+  "communities": [],
+  "conceptrecid": "13144848",
+  "creators": [
+   {
+    "affiliation": "Dublin City University",
+    "name": "Antonini, Valerio",
+    "orcid": "0009-0004-2607-9623"
+   },
+   {
+    "affiliation": "Dublin City University",
+    "name": "Sheridan, Dermot",
+    "orcid": "0000-0003-3687-1943"
+   },
+   {
+    "affiliation": "Dublin City University",
+    "name": "Roantree, Mark",
+    "orcid": "0000-0002-1329-2570"
+   }
+  ],
+  "doi": "10.5281/zenodo.13144849",
+  "grants": [],
+  "id": "13144849",
+  "owners": [
+   "1169453"
+  ],
+  "publication_date": "2024-07-31",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "13163460": {
+  "communities": [],
+  "conceptrecid": "13163459",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Timucin, Emel",
+    "orcid": "0000-0003-0048-0668"
+   }
+  ],
+  "doi": "10.5281/zenodo.13163460",
+  "grants": [],
+  "id": "13163460",
+  "owners": [
+   "1008190"
+  ],
+  "publication_date": "2024-08-02",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "13375257": {
+  "communities": [],
+  "conceptrecid": "13375256",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "OLLIVIER, Gabriel",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.13375257",
+  "grants": [],
+  "id": "13375257",
+  "owners": [
+   "1179815"
+  ],
+  "publication_date": "2024-08-26",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "13692039": {
+  "communities": [
+   "itis_uma"
+  ],
+  "conceptrecid": "13692038",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Universidad de M\u00e1laga",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.13692039",
+  "grants": [
+   "101096146"
+  ],
+  "id": "13692039",
+  "owners": [
+   "1180686"
+  ],
+  "publication_date": "2024-09-05",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "13747131": {
+  "communities": [],
+  "conceptrecid": "13747130",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Plantperson",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.13747131",
+  "grants": [],
+  "id": "13747131",
+  "owners": [
+   "1187307"
+  ],
+  "publication_date": "2024-09-11",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "13838687": {
+  "communities": [
+   "zeropm-h2020",
+   "eu"
+  ],
+  "conceptrecid": "13838686",
+  "creators": [
+   {
+    "affiliation": "Norwegian Geotechnical Institute",
+    "name": "Baskaran, Sivani",
+    "orcid": "0000-0001-6192-5072"
+   }
+  ],
+  "doi": "10.5281/zenodo.13838687",
+  "grants": [
+   "101036756"
+  ],
+  "id": "13838687",
+  "owners": [
+   "233830"
+  ],
+  "publication_date": "2024-09-25",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "13871110": {
+  "communities": [],
+  "conceptrecid": "13871109",
+  "creators": [
+   {
+    "affiliation": "University of Bristol",
+    "name": "Jucker, Tommaso",
+    "orcid": "0000-0002-0751-6312"
+   }
+  ],
+  "doi": "10.5281/zenodo.13871110",
+  "grants": [],
+  "id": "13871110",
+  "owners": [
+   "348446"
+  ],
+  "publication_date": "2024-10-01",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "13987780": {
+  "communities": [],
+  "conceptrecid": "13987474",
+  "creators": [
+   {
+    "affiliation": "Universitat de Barcelona",
+    "name": "Vallb\u00e9, Joan-Josep",
+    "orcid": "0000-0001-8327-7774"
+   },
+   {
+    "affiliation": "Universitat de Barcelona",
+    "name": "Lozano-Mart\u00edn, Luis Mario",
+    "orcid": "0000-0002-7896-7735"
+   }
+  ],
+  "doi": "10.5281/zenodo.13987780",
+  "grants": [
+   "PID-2020-113871RB-I00"
+  ],
+  "id": "13987780",
+  "owners": [
+   "1208310"
+  ],
+  "publication_date": "2024-07-29",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "14165639": {
+  "communities": [],
+  "conceptrecid": "14165638",
+  "creators": [
+   {
+    "affiliation": "Universidad del Rosario",
+    "name": "Venegas-Sanabria, Luis Carlos",
+    "orcid": "0000-0001-8260-9108"
+   }
+  ],
+  "doi": "10.5281/zenodo.14165639",
+  "grants": [],
+  "id": "14165639",
+  "owners": [
+   "512442"
+  ],
+  "publication_date": "2024-11-14",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1438233": {
+  "communities": [
+   "eu",
+   "bam"
+  ],
+  "conceptrecid": "1438232",
+  "creators": [
+   {
+    "affiliation": "Bundesanstalt f\u00fcr Materialforschung und \u2013pr\u00fcfung (BAM)",
+    "name": "Simon Kern",
+    "orcid": "0000-0002-5092-1591"
+   },
+   {
+    "affiliation": "Bundesanstalt f\u00fcr Materialforschung und \u2013pr\u00fcfung (BAM)",
+    "name": "Lukas Wander",
+    "orcid": "0000-0003-4558-6140"
+   },
+   {
+    "affiliation": "Bundesanstalt f\u00fcr Materialforschung und \u2013pr\u00fcfung (BAM)",
+    "name": "Klas Meyer",
+    "orcid": "0000-0003-1837-3801"
+   },
+   {
+    "affiliation": "Bundesanstalt f\u00fcr Materialforschung und \u2013pr\u00fcfung (BAM)",
+    "name": "Svetlana Guhl",
+    "orcid": null
+   },
+   {
+    "affiliation": "Dortmund University of Technology",
+    "name": "Anwesh Reddy Gottu Mukkula",
+    "orcid": "0000-0002-1769-6214"
+   },
+   {
+    "affiliation": "INVITE GmbH",
+    "name": "Manuel Holtkamp",
+    "orcid": null
+   },
+   {
+    "affiliation": "INVITE GmbH",
+    "name": "Malte Salge",
+    "orcid": null
+   },
+   {
+    "affiliation": "INVITE GmbH",
+    "name": "Christoph Fleischer",
+    "orcid": null
+   },
+   {
+    "affiliation": "Bayer AG",
+    "name": "Nils Weber",
+    "orcid": null
+   },
+   {
+    "affiliation": "Berlin University of Technology",
+    "name": "Rudibert King",
+    "orcid": "0000-0002-0997-0498"
+   },
+   {
+    "affiliation": "Dortmund University of Technology",
+    "name": "Sebastian Engell",
+    "orcid": null
+   },
+   {
+    "affiliation": "Bundesanstalt f\u00fcr Materialforschung und \u2013pr\u00fcfung (BAM)",
+    "name": "Andrea Paul",
+    "orcid": "0000-0003-2849-4754"
+   },
+   {
+    "affiliation": "Bayer AG",
+    "name": "Manuel Pereira Remelhe",
+    "orcid": null
+   },
+   {
+    "affiliation": "Bundesanstalt f\u00fcr Materialforschung und \u2013pr\u00fcfung (BAM)",
+    "name": "Michael Maiwald",
+    "orcid": "0000-0003-4309-728X"
+   }
+  ],
+  "doi": "10.5281/zenodo.1438233",
+  "grants": [
+   "636942"
+  ],
+  "id": "1438233",
+  "owners": [
+   "53069"
+  ],
+  "publication_date": "2018-09-28",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1458976": {
+  "communities": [],
+  "conceptrecid": "1458975",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Fukumori Kayoko",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.1458976",
+  "grants": [],
+  "id": "1458976",
+  "owners": [
+   "53807"
+  ],
+  "publication_date": "2018-11-12",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "14728509": {
+  "communities": [],
+  "conceptrecid": "14728508",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Noorazar, Hossein",
+    "orcid": "0000-0001-5807-0720"
+   }
+  ],
+  "doi": "10.20944/preprints202309.1040.v2",
+  "grants": [],
+  "id": "14728509",
+  "owners": [
+   "1253451"
+  ],
+  "publication_date": "2025-01-23",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "14771706": {
+  "communities": [
+   "ubdc-technical-and-working-papers"
+  ],
+  "conceptrecid": "14771705",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Urban Big Data Centre",
+    "orcid": null
+   }
+  ],
+  "doi": "10.20394/OOEOSK67cc",
+  "grants": [
+   "ES/L011921/1",
+   "ES/S007105/1"
+  ],
+  "id": "14771706",
+  "owners": [
+   "1256992"
+  ],
+  "publication_date": "2025-01-30",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "14828115": {
+  "communities": [],
+  "conceptrecid": "14828114",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Crimmins, Michael",
+    "orcid": "0000-0002-5248-6212"
+   },
+   {
+    "affiliation": "New Mexico State University",
+    "name": "Geli, Hatim M. E.",
+    "orcid": "0000-0002-2079-4579"
+   },
+   {
+    "affiliation": "New Mexico State University",
+    "name": "Prihodko, Lara",
+    "orcid": "0009-0004-4677-2839"
+   },
+   {
+    "affiliation": "University of Arizona",
+    "name": "Meko, Matthew",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Arizona",
+    "name": "Greene, Christina",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.14828115",
+  "grants": [],
+  "id": "14828115",
+  "owners": [
+   "1087974"
+  ],
+  "publication_date": "2025-02-06",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "14860587": {
+  "communities": [],
+  "conceptrecid": "14860586",
+  "creators": [
+   {
+    "affiliation": "University of Cambridge",
+    "name": "Debus, Amandine",
+    "orcid": "0009-0007-9018-9853"
+   },
+   {
+    "affiliation": "International Institute for Sustainable Development",
+    "name": "Beauchamp, Emilie",
+    "orcid": "0000-0001-9546-987X"
+   },
+   {
+    "affiliation": "University of Cambridge",
+    "name": "Lines, Emily",
+    "orcid": "0000-0002-5357-8741"
+   }
+  ],
+  "doi": "10.5281/zenodo.14860587",
+  "grants": [
+   "NE/S007164/1"
+  ],
+  "id": "14860587",
+  "owners": [
+   "605655"
+  ],
+  "publication_date": "2025-02-12",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "14869355": {
+  "communities": [],
+  "conceptrecid": "14869354",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Pant, Lokesh",
+    "orcid": "0009-0008-3428-9873"
+   }
+  ],
+  "doi": "10.5281/zenodo.14869355",
+  "grants": [],
+  "id": "14869355",
+  "owners": [
+   "1266090"
+  ],
+  "publication_date": "2025-02-14",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "14942141": {
+  "communities": [],
+  "conceptrecid": "14942140",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Zhang, Chi",
+    "orcid": "0000-0001-9154-596X"
+   }
+  ],
+  "doi": "10.5281/zenodo.14942141",
+  "grants": [],
+  "id": "14942141",
+  "owners": [
+   "229575"
+  ],
+  "publication_date": "2025-02-28",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "1494858": {
+  "communities": [
+   "ir"
+  ],
+  "conceptrecid": "1494857",
+  "creators": [
+   {
+    "affiliation": "Technische Hochschule K\u00f6ln",
+    "name": "Bonart, Malte",
+    "orcid": "0000-0001-9548-9918"
+   },
+   {
+    "affiliation": "Technische Hochschule K\u00f6ln",
+    "name": "Schaer, Philipp",
+    "orcid": "0000-0002-8817-4632"
+   }
+  ],
+  "doi": "10.5281/zenodo.1494858",
+  "grants": [],
+  "id": "1494858",
+  "owners": [
+   "55991"
+  ],
+  "publication_date": "2018-12-05",
+  "related": [
+   {
+    "identifier": "http://arxiv.org/abs/1812.08585",
+    "relation": "isSupplementedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "15069267": {
+  "communities": [],
+  "conceptrecid": "15029235",
+  "creators": [
+   {
+    "affiliation": "Dr. Konstantinos Kotis",
+    "name": "University of the Aegean, Dept. of Cultural Technology and Communications (on behalf of the FAIR-PReSONS EU project)",
+    "orcid": null
+   },
+   {
+    "affiliation": "Univesity of the aegean",
+    "name": "Angelis, Sotiris",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.15069267",
+  "grants": [
+   "101160473"
+  ],
+  "id": "15069267",
+  "owners": [
+   "1282867"
+  ],
+  "publication_date": "2025-03-22",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "15079079": {
+  "communities": [],
+  "conceptrecid": "15079078",
+  "creators": [
+   {
+    "affiliation": "Simon Fraser University",
+    "name": "Price, Michael H.H.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.15079079",
+  "grants": [],
+  "id": "15079079",
+  "owners": [
+   "1289159"
+  ],
+  "publication_date": "2025-03-24",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "15268706": {
+  "communities": [],
+  "conceptrecid": "14809757",
+  "creators": [
+   {
+    "affiliation": "University of Oslo",
+    "name": "Mahlangu, Sibusiso",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Ewers, Isabelle",
+    "orcid": "0000-0002-9135-225X"
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Carvalho, Cintia Oliveira",
+    "orcid": "0000-0002-8117-5755"
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Schr\u00f8der-Nielsen, Audun",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Dunthorn, Micah",
+    "orcid": "0000-0003-1376-4109"
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Karlsen, Hans Erik",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "S\u00f8rnes, Grete",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian University of Life Sciences",
+    "name": "Chavarie, Louise",
+    "orcid": "0000-0002-1327-7872"
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Endressen, Dag",
+    "orcid": "0000-0002-2352-5497"
+   },
+   {
+    "affiliation": "Universidade Federal do Par\u00e1",
+    "name": "Ready, Jonathan Stuart",
+    "orcid": "0000-0002-9374-8661"
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "de Boer, Hugo J",
+    "orcid": "0000-0003-1985-7859"
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Mauvisseau, Quentin",
+    "orcid": "0000-0003-1215-2987"
+   }
+  ],
+  "doi": "10.5281/zenodo.15268706",
+  "grants": [],
+  "id": "15268706",
+  "owners": [
+   "549190"
+  ],
+  "publication_date": "2025-04-23",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "15541582": {
+  "communities": [],
+  "conceptrecid": "15541581",
+  "creators": [
+   {
+    "affiliation": "The Affiliated Mindong Hospital of Fujian Medical University",
+    "name": "Wu, Wangchun",
+    "orcid": "0009-0003-4401-4340"
+   }
+  ],
+  "doi": "10.5281/zenodo.15541582",
+  "grants": [],
+  "id": "15541582",
+  "owners": [
+   "1330941"
+  ],
+  "publication_date": "2025-05-29",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "15609836": {
+  "communities": [],
+  "conceptrecid": "15609835",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Chen, Shijuan",
+    "orcid": "0000-0003-0018-4471"
+   },
+   {
+    "affiliation": null,
+    "name": "Shives, Erin",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Lund, Katie",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Murphy-Dunning, Colleen",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Seto, Karen",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.15609836",
+  "grants": [],
+  "id": "15609836",
+  "owners": [
+   "82618"
+  ],
+  "publication_date": "2025-06-06",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "15750222": {
+  "communities": [],
+  "conceptrecid": "15750221",
+  "creators": [
+   {
+    "affiliation": "University of California, San Diego",
+    "name": "Overton, Michael",
+    "orcid": "0000-0002-6637-6962"
+   }
+  ],
+  "doi": "10.5281/zenodo.15750222",
+  "grants": [],
+  "id": "15750222",
+  "owners": [
+   "1351211"
+  ],
+  "publication_date": "2025-06-26",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "15784240": {
+  "communities": [],
+  "conceptrecid": "15784239",
+  "creators": [
+   {
+    "affiliation": "Department of Geography, Masaryk University, Brno, Czech Republic",
+    "name": "Tichop\u00e1d, David",
+    "orcid": null
+   },
+   {
+    "affiliation": "Masaryk University",
+    "name": "\u0158eho\u0159, Jan",
+    "orcid": "0000-0003-1290-2186"
+   },
+   {
+    "affiliation": "Global Change Research Institute CAS",
+    "name": "Dolak, Lukas",
+    "orcid": "0000-0003-1325-298X"
+   },
+   {
+    "affiliation": "Masaryk University, Faculty of Science",
+    "name": "L\u00e1ska, Kamil",
+    "orcid": "0000-0002-5199-9737"
+   },
+   {
+    "affiliation": null,
+    "name": "Zahradn\u00ed\u010dek, Pavel",
+    "orcid": "0000-0003-3978-5653"
+   },
+   {
+    "affiliation": null,
+    "name": "Stepanek, Petr",
+    "orcid": "0000-0001-8956-5590"
+   }
+  ],
+  "doi": "10.5281/zenodo.15784240",
+  "grants": [
+   "CZ.02.01.01/00/22_008/0004605",
+   "24\u201314581 L",
+   "SQ01010248",
+   "MUNI/A/1648/2024"
+  ],
+  "id": "15784240",
+  "owners": [
+   "1355226"
+  ],
+  "publication_date": "2025-07-01",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "15849521": {
+  "communities": [],
+  "conceptrecid": "15178746",
+  "creators": [
+   {
+    "affiliation": "Indian Institute of Science Education and Research, Bhopal",
+    "name": "Singh, Abhilash",
+    "orcid": "0000-0001-6270-9355"
+   },
+   {
+    "affiliation": "Indian Institute of Science Education and Research, Bhopal",
+    "name": "Singh, Vidhi",
+    "orcid": null
+   },
+   {
+    "affiliation": "Indian Institute of Science Education and Research, Bhopal",
+    "name": "Gaurav, Kumar",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.15849521",
+  "grants": [],
+  "id": "15849521",
+  "owners": [
+   "88408"
+  ],
+  "publication_date": "2025-07-09",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "163405": {
+  "communities": [],
+  "conceptrecid": "656875",
+  "creators": [
+   {
+    "affiliation": "University of Washington",
+    "name": "Daniel Foreman-Mackey",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.163405",
+  "grants": [],
+  "id": "163405",
+  "owners": [
+   "4729"
+  ],
+  "publication_date": "2016-10-26",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "16568710": {
+  "communities": [],
+  "conceptrecid": "16568709",
+  "creators": [
+   {
+    "affiliation": "Department of Animal Health, Faculty of Veterinary Medicine, University of Le\u00f3n Spain",
+    "name": "Barroso, Patricia",
+    "orcid": "0000-0002-2431-5029"
+   }
+  ],
+  "doi": "10.5281/zenodo.16568710",
+  "grants": [],
+  "id": "16568710",
+  "owners": [
+   "373818"
+  ],
+  "publication_date": "2025-07-29",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "16842422": {
+  "communities": [],
+  "conceptrecid": "16842421",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Vlachou, Vasileios",
+    "orcid": "0009-0001-5891-3393"
+   },
+   {
+    "affiliation": null,
+    "name": "KARAKATSANIS, THEOKLITOS",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Vologiannidis, Stavros",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Efstathiou, Dimitrios",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Elisavet, Karapalidou",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Antoniou, Efstathios",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Efraimidis, Agisilaos",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Balaska, Vassiliki",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Vlachou, Eftychios",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.16842422",
+  "grants": [],
+  "id": "16842422",
+  "owners": [
+   "66117"
+  ],
+  "publication_date": "2025-08-13",
+  "related": [
+   {
+    "identifier": "10.5281/zenodo.7589903",
+    "relation": "isVariantFormOf"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "16859490": {
+  "communities": [],
+  "conceptrecid": "16859489",
+  "creators": [
+   {
+    "affiliation": "Santa Fe Institute",
+    "name": "Zhang, Sam",
+    "orcid": "0000-0002-0371-9526"
+   },
+   {
+    "affiliation": "University of Colorado Boulder",
+    "name": "LaBerge, Nicholas",
+    "orcid": "0000-0002-4922-3358"
+   },
+   {
+    "affiliation": "University of Colorado Boulder",
+    "name": "McElhiney, Quinten",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Colorado Boulder",
+    "name": "Larremore, Daniel",
+    "orcid": "0000-0001-5273-5234"
+   },
+   {
+    "affiliation": "University of Colorado Boulder",
+    "name": "CLAUSET, AARON",
+    "orcid": "0000-0002-3529-8746"
+   }
+  ],
+  "doi": "10.5281/zenodo.16859490",
+  "grants": [],
+  "id": "16859490",
+  "owners": [
+   "416935"
+  ],
+  "publication_date": "2025-08-13",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "16873528": {
+  "communities": [
+   "nautilos-h2020",
+   "eu"
+  ],
+  "conceptrecid": "16873527",
+  "creators": [
+   {
+    "affiliation": "The Norwegian Institute for Water Research",
+    "name": "Marty, Sabine",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.16873528",
+  "grants": [
+   "101000825"
+  ],
+  "id": "16873528",
+  "owners": [
+   "102518"
+  ],
+  "publication_date": "2025-08-14",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "16902867": {
+  "communities": [],
+  "conceptrecid": "16902866",
+  "creators": [
+   {
+    "affiliation": "Pontificia Universidad Cat\u00f3lica de Chile",
+    "name": "Sanchez, Felipe",
+    "orcid": "0009-0002-5972-425X"
+   }
+  ],
+  "doi": "10.5281/zenodo.16902867",
+  "grants": [],
+  "id": "16902867",
+  "owners": [
+   "1389838"
+  ],
+  "publication_date": "2025-08-19",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "16925787": {
+  "communities": [],
+  "conceptrecid": "16925786",
+  "creators": [
+   {
+    "affiliation": "Universidad de Granada",
+    "name": "del \u00c1guila, Ana",
+    "orcid": "0000-0001-9006-9631"
+   },
+   {
+    "affiliation": "University of Warsaw",
+    "name": "Ortiz-Amezcua, Pablo",
+    "orcid": "0000-0001-7842-2260"
+   },
+   {
+    "affiliation": "Universidad de Granada",
+    "name": "Alados-Arboledas, Lucas",
+    "orcid": "0000-0003-3576-7167"
+   }
+  ],
+  "doi": "10.5281/zenodo.16925787",
+  "grants": [
+   "PID2023-151817OA-I00",
+   "PID2022-142708NA-I00",
+   "JDC2022-048231-I"
+  ],
+  "id": "16925787",
+  "owners": [
+   "1245578"
+  ],
+  "publication_date": "2025-08-22",
+  "related": [
+   {
+    "identifier": "10.5194/acp-25-12549-2025",
+    "relation": "isDescribedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "16928013": {
+  "communities": [],
+  "conceptrecid": "16928012",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "HA, Seongmin",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Shin, Joonchul",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.16928013",
+  "grants": [],
+  "id": "16928013",
+  "owners": [
+   "1216294"
+  ],
+  "publication_date": "2025-08-22",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "17137266": {
+  "communities": [],
+  "conceptrecid": "12620524",
+  "creators": [
+   {
+    "affiliation": "University of California, Los Angeles",
+    "name": "Kuhasubpasin, Boontigan",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California Los Angeles",
+    "name": "Moon, Seulgi",
+    "orcid": "0000-0001-5207-1781"
+   },
+   {
+    "affiliation": "UCLA Division of Physical Sciences",
+    "name": "Lithgow-Bertelloni, Carolina",
+    "orcid": "0000-0003-0924-6587"
+   }
+  ],
+  "doi": "10.5281/zenodo.17137266",
+  "grants": [],
+  "id": "17137266",
+  "owners": [
+   "1153438"
+  ],
+  "publication_date": "2025-09-17",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "17451024": {
+  "communities": [
+   "eu"
+  ],
+  "conceptrecid": "17451023",
+  "creators": [
+   {
+    "affiliation": "University of Leeds Faculty of Environment",
+    "name": "Tarn, Mark",
+    "orcid": "0000-0001-5827-4125"
+   },
+   {
+    "affiliation": "University of Leeds",
+    "name": "Murray, Benjamin",
+    "orcid": "0000-0002-8198-8131"
+   }
+  ],
+  "doi": "10.5281/zenodo.17451024",
+  "grants": [
+   "862565"
+  ],
+  "id": "17451024",
+  "owners": [
+   "22993"
+  ],
+  "publication_date": "2025-10-26",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "17572621": {
+  "communities": [],
+  "conceptrecid": "17572620",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Joan, Carb\u00f3 Soler",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Jordi, Fontan SIver",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.17572621",
+  "grants": [],
+  "id": "17572621",
+  "owners": [
+   "1458433"
+  ],
+  "publication_date": "2025-11-10",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "17657947": {
+  "communities": [
+   "emeralds"
+  ],
+  "conceptrecid": "17657946",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Argaleo B.V.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.17657947",
+  "grants": [],
+  "id": "17657947",
+  "owners": [
+   "583274"
+  ],
+  "publication_date": "2025-11-20",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "17687610": {
+  "communities": [],
+  "conceptrecid": "17576844",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Chen, Xingrui",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.17687610",
+  "grants": [],
+  "id": "17687610",
+  "owners": [
+   "1219347"
+  ],
+  "publication_date": "2025-11-24",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "17687977": {
+  "communities": [],
+  "conceptrecid": "17687976",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "D\u00edaz Torres, Laura Alma",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.17687977",
+  "grants": [],
+  "id": "17687977",
+  "owners": [
+   "1471264"
+  ],
+  "publication_date": "2025-11-23",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "17751647": {
+  "communities": [
+   "decipher-project",
+   "eu"
+  ],
+  "conceptrecid": "17751646",
+  "creators": [
+   {
+    "affiliation": "Cambridge Econometrics (United Kingdom)",
+    "name": "Pirie, Jamie",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.17751647",
+  "grants": [
+   "101056898"
+  ],
+  "id": "17751647",
+  "owners": [
+   "1264675"
+  ],
+  "publication_date": "2025-11-28",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "17789618": {
+  "communities": [
+   "futuram",
+   "eu"
+  ],
+  "conceptrecid": "17789617",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Bottausci, Sara",
+    "orcid": "0000-0002-2224-8643"
+   },
+   {
+    "affiliation": null,
+    "name": "Burton, John",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Yamamoto, Tales",
+    "orcid": "0000-0002-1345-8251"
+   }
+  ],
+  "doi": "10.5281/zenodo.17789618",
+  "grants": [
+   "101058522",
+   "10040166",
+   "22.00129"
+  ],
+  "id": "17789618",
+  "owners": [
+   "1346920"
+  ],
+  "publication_date": "2025-12-02",
+  "related": [
+   {
+    "identifier": "10.5281/zenodo.15692077",
+    "relation": "isVariantFormOf"
+   },
+   {
+    "identifier": "10.5281/zenodo.15681408",
+    "relation": "requires"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "18086079": {
+  "communities": [],
+  "conceptrecid": "18086078",
+  "creators": [
+   {
+    "affiliation": "Rensselaer Polytechnic Institute",
+    "name": "Yorulmazlar, Meliksah",
+    "orcid": "0009-0001-4498-3358"
+   }
+  ],
+  "doi": "10.5281/zenodo.18086079",
+  "grants": [],
+  "id": "18086079",
+  "owners": [
+   "1502637"
+  ],
+  "publication_date": "2025-12-29",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "18167949": {
+  "communities": [],
+  "conceptrecid": "18167948",
+  "creators": [
+   {
+    "affiliation": "University of Sheffield",
+    "name": "Li, Yue",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Vasilakes, Jake",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Sheffield",
+    "name": "Zhixue, Zhao",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Sheffield",
+    "name": "Scarton, Carolina",
+    "orcid": "0000-0002-0103-4072"
+   }
+  ],
+  "doi": "10.5281/zenodo.18167949",
+  "grants": [],
+  "id": "18167949",
+  "owners": [
+   "589360"
+  ],
+  "publication_date": "2026-01-07",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "18480416": {
+  "communities": [],
+  "conceptrecid": "18480415",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Burchardt, Lara Sophie",
+    "orcid": "0000-0002-9210-7934"
+   },
+   {
+    "affiliation": null,
+    "name": "Mandel-Briefer, Elodie",
+    "orcid": "0000-0003-4147-0319"
+   },
+   {
+    "affiliation": null,
+    "name": "Kn\u00f6rnschild, Mirjam",
+    "orcid": "0000-0003-0448-9600"
+   }
+  ],
+  "doi": "10.7479/m0ge-6a51",
+  "grants": [],
+  "id": "18480416",
+  "owners": [
+   "246222"
+  ],
+  "publication_date": "2026-02-04",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "18975972": {
+  "communities": [],
+  "conceptrecid": "18975971",
+  "creators": [
+   {
+    "affiliation": "Translational-Transdisciplinary Research Center, Clinical Research Institute, Kyung Hee University Hospital at Gangdong",
+    "name": "Yu, Sanghyeon",
+    "orcid": null
+   },
+   {
+    "affiliation": "Translational-Transdisciplinary Research Center, Clinical Research Institute, Kyung Hee University Hospital at Gangdong",
+    "name": "Myung, Seokho",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Rheumatology, Kyung Hee University College of Medicine, Kyung Hee University Hospital at Gangdong",
+    "name": "Kim, Se Hee",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Rheumatology, Kyung Hee University College of Medicine, Kyung Hee University Hospital at Gangdong",
+    "name": "Lee, Sang-Hoon",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Pathology, Inje University Sanggye Paik Hospital",
+    "name": "Kim, Jung Yeon",
+    "orcid": null
+   },
+   {
+    "affiliation": "Translational-Transdisciplinary Research Center, Clinical Research Institute, Kyung Hee University Hospital at Gangdong",
+    "name": "Kim, Taeyoon",
+    "orcid": null
+   },
+   {
+    "affiliation": "Translational-Transdisciplinary Research Center, Clinical Research Institute, Kyung Hee University Hospital at Gangdong",
+    "name": "Kim, Hojung",
+    "orcid": null
+   },
+   {
+    "affiliation": "Translational-Transdisciplinary Research Center, Clinical Research Institute, Kyung Hee University Hospital at Gangdong",
+    "name": "Song, Chaerim",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Rheumatology, Kyung Hee University College of Medicine, Kyung Hee University Hospital at Gangdong",
+    "name": "Yang, Hyung-In",
+    "orcid": null
+   },
+   {
+    "affiliation": "Division of Tourism & Wellness, Hankuk University of Foreign Studies",
+    "name": "Kim, Junghyun",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Pediatrics, Perelman School of Medicine, University of Pennsylvania",
+    "name": "Taylor, Deanne",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Biomedical & Health Informatics, The Children's Hospital of Philadelphia",
+    "name": "Zhang, Yuanchao",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Preventive Medicine, Yonsei University College of Medicine",
+    "name": "Shin, Jaeyong",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Lee, Yoonsung",
+    "orcid": null
+   },
+   {
+    "affiliation": "Translational-Transdisciplinary Research Center, Clinical Research Institute, Kyung Hee University Hospital at Gangdong",
+    "name": "Kim, Man S.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Clinical Pharmacology & Therapeutics, College of Medicine, Kyung Hee University",
+    "name": "Kim, Kyoung Soo",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.18975972",
+  "grants": [],
+  "id": "18975972",
+  "owners": [
+   "1572438"
+  ],
+  "publication_date": "2026-03-12",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "19601277": {
+  "communities": [],
+  "conceptrecid": "19601276",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Li, Bo",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.19601277",
+  "grants": [],
+  "id": "19601277",
+  "owners": [
+   "358619"
+  ],
+  "publication_date": "2026-04-16",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "19823731": {
+  "communities": [
+   "ccg"
+  ],
+  "conceptrecid": "19823730",
+  "creators": [
+   {
+    "affiliation": "Climate Compatible Growth project",
+    "name": "Collier, William A I",
+    "orcid": "0009-0008-4584-7471"
+   }
+  ],
+  "doi": "10.5281/zenodo.19823731",
+  "grants": [],
+  "id": "19823731",
+  "owners": [
+   "1266446"
+  ],
+  "publication_date": "2026-04-27",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "20737995": {
+  "communities": [],
+  "conceptrecid": "20737994",
+  "creators": [
+   {
+    "affiliation": "University of Chile, Geophysics, Center for Climate and Resilience Research",
+    "name": "Opazo, Charlie",
+    "orcid": "0009-0002-9178-2222"
+   },
+   {
+    "affiliation": "University of Chile, Geophysics, Center for Climate and Resilience Research",
+    "name": "Gallardo, Laura",
+    "orcid": "0000-0001-7605-3721"
+   }
+  ],
+  "doi": "10.5281/zenodo.20737995",
+  "grants": [],
+  "id": "20737995",
+  "owners": [
+   "1692956"
+  ],
+  "publication_date": "2026-06-17",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "21587775": {
+  "communities": [],
+  "conceptrecid": "21587774",
+  "creators": [
+   {
+    "affiliation": "Nigerian Society of Engineers",
+    "name": "PUF Industrial Company",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.21587775",
+  "grants": [],
+  "id": "21587775",
+  "owners": [
+   "1650700"
+  ],
+  "publication_date": "2026-07-26",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "22727557": {
+  "communities": [],
+  "conceptrecid": "22727556",
+  "creators": [
+   {
+    "affiliation": "Mahasarakham University",
+    "name": "Littidej, Patiwat",
+    "orcid": "0000-0002-0157-8803"
+   }
+  ],
+  "doi": "10.5281/zenodo.22727557",
+  "grants": [],
+  "id": "22727557",
+  "owners": [
+   "1041592"
+  ],
+  "publication_date": "2026-09-12",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "22980654": {
+  "communities": [],
+  "conceptrecid": "22980653",
+  "creators": [
+   {
+    "affiliation": "Universidad Aut\u00f3noma del Per\u00fa",
+    "name": "LON KAN PEREZ, ITALO BRYAN KIYOSHI",
+    "orcid": "0009-0003-9826-3158"
+   }
+  ],
+  "doi": "10.5281/zenodo.22980654",
+  "grants": [],
+  "id": "22980654",
+  "owners": [
+   "1849036"
+  ],
+  "publication_date": "2026-09-26",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "23123030": {
+  "communities": [],
+  "conceptrecid": "23123029",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "NSW Registry of Births Deaths and Marriages",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.23123030",
+  "grants": [],
+  "id": "23123030",
+  "owners": [
+   "1913688"
+  ],
+  "publication_date": "2026-03-26",
+  "related": [
+   {
+    "identifier": "https://publicdata.au/d/nsw-popular-baby-names/v/2026-03-26/",
+    "relation": "isIdenticalTo"
+   },
+   {
+    "identifier": "https://publicdata.au/d/nsw-popular-baby-names/",
+    "relation": "isVersionOf"
+   },
+   {
+    "identifier": "https://data.nsw.gov.au/data/dataset/popular-baby-names-from-1952",
+    "relation": "isDerivedFrom"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "23416790": {
+  "communities": [],
+  "conceptrecid": "23416789",
+  "creators": [
+   {
+    "affiliation": "The University of Tokyo",
+    "name": "Katsumata, Katsuro",
+    "orcid": "0000-0002-4683-7610"
+   },
+   {
+    "affiliation": "Japan Agency for Marine-Earth Science and Technology",
+    "name": "Yasuda, Ichiro",
+    "orcid": "0000-0002-4742-6880"
+   },
+   {
+    "affiliation": "Japan Agency for Marine-Earth Science and Technology",
+    "name": "Kouketsu, Shinya",
+    "orcid": "0000-0002-8217-5888"
+   }
+  ],
+  "doi": "10.5281/zenodo.23416790",
+  "grants": [],
+  "id": "23416790",
+  "owners": [
+   "111949"
+  ],
+  "publication_date": "2026-10-17",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "2578171": {
+  "communities": [
+   "air-quality"
+  ],
+  "conceptrecid": "2267379",
+  "creators": [
+   {
+    "affiliation": "University of Southampton",
+    "name": "Steven J Johnston",
+    "orcid": "0000-0003-3864-7072"
+   },
+   {
+    "affiliation": "University of Southampton",
+    "name": "Philip J Basford",
+    "orcid": "0000-0001-6058-8270"
+   },
+   {
+    "affiliation": "University of Southampton",
+    "name": "Florentin M J Bulot",
+    "orcid": "0000-0003-3337-4650"
+   },
+   {
+    "affiliation": "University of Southampton",
+    "name": "Natasha H C Easton",
+    "orcid": "0000-0002-9168-3294"
+   },
+   {
+    "affiliation": "University of Southampton",
+    "name": "Gavin L Foster",
+    "orcid": "0000-0003-3688-9668"
+   },
+   {
+    "affiliation": "University of Southampton",
+    "name": "Matthew Loxham",
+    "orcid": "0000-0001-6459-538X"
+   },
+   {
+    "affiliation": "University of Southampton",
+    "name": "Mihaela Apetroia-Cristea",
+    "orcid": "0000-0003-1562-5137"
+   },
+   {
+    "affiliation": "National Oceanography Centre Southampton",
+    "name": "Andrew K R Morris",
+    "orcid": "0000-0002-5465-411X"
+   },
+   {
+    "affiliation": "University of Southampton",
+    "name": "Simon J Cox",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.2578171",
+  "grants": [
+   "NE/N012070/1",
+   "EP/P004024/1"
+  ],
+  "id": "2578171",
+  "owners": [
+   "57397"
+  ],
+  "publication_date": "2019-02-26",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "2590686": {
+  "communities": [
+   "eu"
+  ],
+  "conceptrecid": "2590685",
+  "creators": [
+   {
+    "affiliation": "Universidad Polit\u00e9cnica de Madrid",
+    "name": "Pereda, Mar\u00eda",
+    "orcid": "0000-0002-6151-1176"
+   },
+   {
+    "affiliation": "Universidad Carlos III de Madrid",
+    "name": "Tamarit, Ignacio",
+    "orcid": "0000-0002-5467-4284"
+   },
+   {
+    "affiliation": "Universidad Carlos III de Madrid",
+    "name": "Antonioni, Alberto",
+    "orcid": "0000-0002-5788-3348"
+   },
+   {
+    "affiliation": "Universidad Carlos III de Madrid",
+    "name": "Cuesta, Jose A.",
+    "orcid": "0000-0001-9890-9367"
+   },
+   {
+    "affiliation": "Universidad de Valencia",
+    "name": "Hern\u00e1ndez, Pen\u00e9lope",
+    "orcid": "0000-0002-4630-7214"
+   },
+   {
+    "affiliation": "Universidad Carlos III de Madrid",
+    "name": "S\u00e1nchez, Angel",
+    "orcid": "0000-0003-1874-2881"
+   }
+  ],
+  "doi": "10.5281/zenodo.2590686",
+  "grants": [
+   "662725"
+  ],
+  "id": "2590686",
+  "owners": [
+   "60782"
+  ],
+  "publication_date": "2019-03-11",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "2592509": {
+  "communities": [],
+  "conceptrecid": "2592508",
+  "creators": [
+   {
+    "affiliation": "Swiss National Science Foundation, University of Bern",
+    "name": "Anna Severin",
+    "orcid": null
+   },
+   {
+    "affiliation": "Swiss National Science Foundation, European Research Council Executive Agency",
+    "name": "Jo\u00e3o Martins",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.2592509",
+  "grants": [],
+  "id": "2592509",
+  "owners": [
+   "52530"
+  ],
+  "publication_date": "2019-03-13",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3365663": {
+  "communities": [],
+  "conceptrecid": "3365662",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Qi",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3365663",
+  "grants": [],
+  "id": "3365663",
+  "owners": [
+   "74318"
+  ],
+  "publication_date": "2019-08-11",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3468654": {
+  "communities": [
+   "hamsci"
+  ],
+  "conceptrecid": "3468653",
+  "creators": [
+   {
+    "affiliation": "Amateur Radio",
+    "name": "W6MSU",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3468654",
+  "grants": [],
+  "id": "3468654",
+  "owners": [
+   "78360"
+  ],
+  "publication_date": "2019-10-02",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3470100": {
+  "communities": [
+   "hamsci"
+  ],
+  "conceptrecid": "3470099",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Drummond, Ian",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3470100",
+  "grants": [],
+  "id": "3470100",
+  "owners": [
+   "78907"
+  ],
+  "publication_date": "2019-10-02",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3530273": {
+  "communities": [],
+  "conceptrecid": "3252089",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Royer Guilhem",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3530273",
+  "grants": [],
+  "id": "3530273",
+  "owners": [
+   "46264"
+  ],
+  "publication_date": "2019-06-21",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3531475": {
+  "communities": [
+   "respidis-chumontpellier"
+  ],
+  "conceptrecid": "3531474",
+  "creators": [
+   {
+    "affiliation": "Montpellier University Hospitals",
+    "name": "Suehs, Carey",
+    "orcid": "0000-0002-2175-3496"
+   }
+  ],
+  "doi": "10.5281/zenodo.3531475",
+  "grants": [],
+  "id": "3531475",
+  "owners": [
+   "29892"
+  ],
+  "publication_date": "2019-11-07",
+  "related": [
+   {
+    "identifier": "10.17605/OSF.IO/8F3AJ",
+    "relation": "isReferencedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3572061": {
+  "communities": [
+   "eu"
+  ],
+  "conceptrecid": "3572060",
+  "creators": [
+   {
+    "affiliation": "University of Bologna",
+    "name": "Silvestri Sonia",
+    "orcid": "0000-0002-5114-8633"
+   },
+   {
+    "affiliation": "Stanford University",
+    "name": "Knight Rosemary",
+    "orcid": null
+   },
+   {
+    "affiliation": "Aarhus Geophysics",
+    "name": "Viezzoli Andrea",
+    "orcid": null
+   },
+   {
+    "affiliation": "Duke University",
+    "name": "Richardson Curtis",
+    "orcid": null
+   },
+   {
+    "affiliation": "Tanjungpura University",
+    "name": "Anshari Gusti",
+    "orcid": null
+   },
+   {
+    "affiliation": "Stanford University",
+    "name": "Dewar Noah",
+    "orcid": null
+   },
+   {
+    "affiliation": "Duke University",
+    "name": "Flanagan Neal",
+    "orcid": null
+   },
+   {
+    "affiliation": "Florida Atlantic University",
+    "name": "Comas Xavier",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3572061",
+  "grants": [
+   "747809"
+  ],
+  "id": "3572061",
+  "owners": [
+   "67898"
+  ],
+  "publication_date": "2019-12-12",
+  "related": [
+   {
+    "identifier": "10.1029/2019JF005273",
+    "relation": "isSourceOf"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3608957": {
+  "communities": [
+   "wavesforthefuture"
+  ],
+  "conceptrecid": "3608956",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Javier Tausia",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3608957",
+  "grants": [],
+  "id": "3608957",
+  "owners": [
+   "88117"
+  ],
+  "publication_date": "2020-01-15",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3648287": {
+  "communities": [
+   "ismir",
+   "eu"
+  ],
+  "conceptrecid": "3648286",
+  "creators": [
+   {
+    "affiliation": "Telecom Paris",
+    "name": "Karim M. Ibrahim",
+    "orcid": "0000-0003-3315-9539"
+   },
+   {
+    "affiliation": "Deezer",
+    "name": "Jimena Royo-Letelier",
+    "orcid": null
+   },
+   {
+    "affiliation": "Deezer",
+    "name": "Elena V. Epure",
+    "orcid": null
+   },
+   {
+    "affiliation": "Telecom Paris",
+    "name": "Geoffroy Peeters",
+    "orcid": null
+   },
+   {
+    "affiliation": "Telecom Paris",
+    "name": "Ga\u00ebl Richard",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3648287",
+  "grants": [
+   "765068"
+  ],
+  "id": "3648287",
+  "owners": [
+   "89955"
+  ],
+  "publication_date": "2020-02-06",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3711760": {
+  "communities": [
+   "eu"
+  ],
+  "conceptrecid": "3711759",
+  "creators": [
+   {
+    "affiliation": "Energy Institute at Johannes Kepler University",
+    "name": "Reichl, Johannes",
+    "orcid": "0000-0003-1054-9454"
+   },
+   {
+    "affiliation": "Energy Institute at Johannes Kepler University",
+    "name": "Cohen, Jed",
+    "orcid": "0000-0001-6727-7838"
+   },
+   {
+    "affiliation": "Norwegian University of Science and Technology: Trondheim, NO",
+    "name": "Kl\u00f6ckner, Christian A.",
+    "orcid": "0000-0003-4510-1748"
+   },
+   {
+    "affiliation": "Energy Institute at Johannes Kepler University",
+    "name": "Kollmann, Andrea",
+    "orcid": "0000-0001-9979-4709"
+   },
+   {
+    "affiliation": "Energy Institute at Johannes Kepler University",
+    "name": "Azarova, Valeriya",
+    "orcid": "0000-0003-2603-819X"
+   }
+  ],
+  "doi": "10.5281/zenodo.3711760",
+  "grants": [
+   "763912",
+   "727470"
+  ],
+  "id": "3711760",
+  "owners": [
+   "63141"
+  ],
+  "publication_date": "2020-03-16",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3738129": {
+  "communities": [],
+  "conceptrecid": "3738021",
+  "creators": [
+   {
+    "affiliation": "Victoria University of Wellington, New Zealand",
+    "name": "Kenny Graham",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3738129",
+  "grants": [],
+  "id": "3738129",
+  "owners": [
+   "93995"
+  ],
+  "publication_date": "2020-04-02",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3757669": {
+  "communities": [
+   "eu",
+   "embimos"
+  ],
+  "conceptrecid": "3757668",
+  "creators": [
+   {
+    "affiliation": "ICM-CSIC",
+    "name": "Rodero, Carlos",
+    "orcid": "0000-0002-9331-6519"
+   },
+   {
+    "affiliation": "ICM-CSIC",
+    "name": "Bardaj\u00ed, Raul",
+    "orcid": null
+   },
+   {
+    "affiliation": "ICM-CSIC",
+    "name": "Piera, Jaume",
+    "orcid": "0000-0001-5818-9836"
+   }
+  ],
+  "doi": "10.5281/zenodo.3757669",
+  "grants": [
+   "776480"
+  ],
+  "id": "3757669",
+  "owners": [
+   "80858"
+  ],
+  "publication_date": "2020-04-20",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3820610": {
+  "communities": [],
+  "conceptrecid": "3820609",
+  "creators": [
+   {
+    "affiliation": "Washington University School of Medicine",
+    "name": "Peterson, Tim",
+    "orcid": "0000-0002-7749-7129"
+   }
+  ],
+  "doi": "10.5281/zenodo.3820610",
+  "grants": [],
+  "id": "3820610",
+  "owners": [
+   "96690"
+  ],
+  "publication_date": "2020-05-11",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3871796": {
+  "communities": [],
+  "conceptrecid": "3871795",
+  "creators": [
+   {
+    "affiliation": "University of Exeter",
+    "name": "Daniel Barrios-O'Neill",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3871796",
+  "grants": [],
+  "id": "3871796",
+  "owners": [
+   "73676"
+  ],
+  "publication_date": "2020-06-01",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3892521": {
+  "communities": [],
+  "conceptrecid": "3892520",
+  "creators": [
+   {
+    "affiliation": "Polytechnic University of Marche",
+    "name": "Luca Antognoli",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.3892521",
+  "grants": [],
+  "id": "3892521",
+  "owners": [
+   "106982"
+  ],
+  "publication_date": "2020-06-12",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3964689": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "3964688",
+  "creators": [
+   {
+    "affiliation": "Vrije Universiteit Brussel",
+    "name": "Grujic, Jelena",
+    "orcid": null
+   },
+   {
+    "affiliation": "Universit\u00e9 Libre de Bruxelles",
+    "name": "Lenaerts, Tom",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.7fq25s8",
+  "grants": [],
+  "id": "3964689",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-07-27",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3967913": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "3967912",
+  "creators": [
+   {
+    "affiliation": "Shenzhen University",
+    "name": "Wu, Yin",
+    "orcid": "0000-0002-6364-4597"
+   }
+  ],
+  "doi": "10.5061/dryad.9s4mw6md1",
+  "grants": [],
+  "id": "3967913",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-07-27",
+  "related": [
+   {
+    "identifier": "10.1098/rspb.2020.0976",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3970182": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "3970181",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Panda, Bhuputra",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Mohapatra, Mrinal Kar",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.443s9p4",
+  "grants": [],
+  "id": "3970182",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-08-02",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3987315": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "3987314",
+  "creators": [
+   {
+    "affiliation": "Lakehead University",
+    "name": "Messaoud, Yassine",
+    "orcid": "0000-0002-8535-6684"
+   }
+  ],
+  "doi": "10.5061/dryad.w9ghx3fms",
+  "grants": [],
+  "id": "3987315",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-08-16",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3997750": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "3997749",
+  "creators": [
+   {
+    "affiliation": "University of Vermont",
+    "name": "Holm\u00e9n, Britt",
+    "orcid": "0000-0003-3020-4293"
+   },
+   {
+    "affiliation": "University of Vermont",
+    "name": "Robinson, Mitchell K.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.2bvq83bnj",
+  "grants": [],
+  "id": "3997750",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-08-19",
+  "related": [
+   {
+    "identifier": "10.1016/j.scitotenv.2020.139692",
+    "relation": "isCitedBy"
+   },
+   {
+    "identifier": "https://rosap.ntl.bts.gov/view/dot/37029",
+    "relation": "isSourceOf"
+   },
+   {
+    "identifier": "https://rosap.ntl.bts.gov/view/dot/37029",
+    "relation": "isSourceOf"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "3998059": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "3998058",
+  "creators": [
+   {
+    "affiliation": "Louisiana State University",
+    "name": "Rutt, Cameron",
+    "orcid": "0000-0003-4689-1294"
+   },
+   {
+    "affiliation": "Louisiana State University",
+    "name": "Stouffer, Philip",
+    "orcid": "0000-0002-0052-0423"
+   }
+  ],
+  "doi": "10.5061/dryad.15dv41nvv",
+  "grants": [],
+  "id": "3998059",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-08-20",
+  "related": [
+   {
+    "identifier": "10.1016/j.biocon.2020.108415",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4004195": {
+  "communities": [],
+  "conceptrecid": "4004194",
+  "creators": [
+   {
+    "affiliation": "1Institute of Physics and Meteorology, University of Hohenheim, 70593 Stuttgart, Germany",
+    "name": "Branch, Oliver",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Civil, Environmental, and Ocean Engineering (CEOE), Stevens Institute of Technology, New Jersey, USA",
+    "name": "Temimi, Marouane",
+    "orcid": null
+   },
+   {
+    "affiliation": "1Institute of Physics and Meteorology, University of Hohenheim, 70593 Stuttgart, Germany",
+    "name": "Schwitalla, Thomas",
+    "orcid": null
+   },
+   {
+    "affiliation": "Khalifa University of Science and Technology, Abu Dhabi, United Arab Emirates",
+    "name": "Fonseca, Ricardo",
+    "orcid": null
+   },
+   {
+    "affiliation": "Khalifa University of Science and Technology, Abu Dhabi, United Arab Emirates",
+    "name": "Nelli, Narendra",
+    "orcid": null
+   },
+   {
+    "affiliation": "Khalifa University of Science and Technology, Abu Dhabi, United Arab Emirates",
+    "name": "Weston, Michael",
+    "orcid": null
+   },
+   {
+    "affiliation": "Meteorology Group. Instituto de F\u00edsica de Cantabria, CSIC-University of Cantabria, Santander, Spain",
+    "name": "Milovac, Josipa",
+    "orcid": null
+   },
+   {
+    "affiliation": "1Institute of Physics and Meteorology, University of Hohenheim, 70593 Stuttgart, Germany",
+    "name": "Wulfmeyer, Volker",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4004195",
+  "grants": [],
+  "id": "4004195",
+  "owners": [
+   "107629"
+  ],
+  "publication_date": "2020-08-27",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4032635": {
+  "communities": [],
+  "conceptrecid": "4032634",
+  "creators": [
+   {
+    "affiliation": "ANSES",
+    "name": "Desvignes, Virginie",
+    "orcid": "0000-0002-7429-1862"
+   },
+   {
+    "affiliation": "ANSES",
+    "name": "Sirot, V\u00e9ronique",
+    "orcid": "0000-0002-1885-6013"
+   }
+  ],
+  "doi": "10.5281/zenodo.4032635",
+  "grants": [],
+  "id": "4032635",
+  "owners": [
+   "257821"
+  ],
+  "publication_date": "2020-09-16",
+  "related": [
+   {
+    "identifier": "https://www.data.gouv.fr/fr/datasets/r/06797551-c1ad-40c5-8527-b3515d28fecd",
+    "relation": "isDerivedFrom"
+   },
+   {
+    "identifier": "10.5281/zenodo.4041048",
+    "relation": "isSupplementedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4086308": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4086307",
+  "creators": [
+   {
+    "affiliation": "Queen's University",
+    "name": "Collard, Allison",
+    "orcid": null
+   },
+   {
+    "affiliation": "Queen's University",
+    "name": "Wettlaufer, Jillian",
+    "orcid": null
+   },
+   {
+    "affiliation": "Queen's University",
+    "name": "Burke, Kevin",
+    "orcid": "0000-0001-5941-6412"
+   },
+   {
+    "affiliation": "Trent University",
+    "name": "Beresford, David",
+    "orcid": null
+   },
+   {
+    "affiliation": "Queen's University",
+    "name": "Martin, Paul",
+    "orcid": "0000-0003-2611-1211"
+   }
+  ],
+  "doi": "10.5061/dryad.hdr7sqvg7",
+  "grants": [],
+  "id": "4086308",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-09-25",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4086416": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4086415",
+  "creators": [
+   {
+    "affiliation": "University of Alaska Fairbanks",
+    "name": "Eisaguirre, Joseph",
+    "orcid": "0000-0002-0450-8472"
+   }
+  ],
+  "doi": "10.5061/dryad.brv15dv7p",
+  "grants": [],
+  "id": "4086416",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-09-29",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4143976": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4143975",
+  "creators": [
+   {
+    "affiliation": "The Ohio State University",
+    "name": "Murphy, Stephen",
+    "orcid": "0000-0001-8679-2851"
+   },
+   {
+    "affiliation": "Yale University",
+    "name": "Comita, Liza",
+    "orcid": "0000-0002-9169-1331"
+   }
+  ],
+  "doi": "10.5061/dryad.f4qrfj6tw",
+  "grants": [],
+  "id": "4143976",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-10-27",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4244682": {
+  "communities": [],
+  "conceptrecid": "4244681",
+  "creators": [
+   {
+    "affiliation": "UOC",
+    "name": "Silvia Galan Mart\u00ednez",
+    "orcid": "0000-0002-4795-8326"
+   },
+   {
+    "affiliation": "UOC",
+    "name": "David Roche Valles",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4244682",
+  "grants": [],
+  "id": "4244682",
+  "owners": [
+   "149108"
+  ],
+  "publication_date": "2020-11-04",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4246805": {
+  "communities": [],
+  "conceptrecid": "4246804",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Pol Moya Betriu",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Xavier Martin Bravo",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4246805",
+  "grants": [],
+  "id": "4246805",
+  "owners": [
+   "150757"
+  ],
+  "publication_date": "2020-11-05",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4261145": {
+  "communities": [],
+  "conceptrecid": "4261144",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Jordi Miquel Oliver Buades",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Pol Bieto Luengo",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4261145",
+  "grants": [],
+  "id": "4261145",
+  "owners": [
+   "154597"
+  ],
+  "publication_date": "2020-11-08",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4310179": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4310178",
+  "creators": [
+   {
+    "affiliation": "University of the South Pacific",
+    "name": "Glaus, Kerstin",
+    "orcid": "0000-0001-9985-2243"
+   }
+  ],
+  "doi": "10.5061/dryad.0vt4b8gwf",
+  "grants": [],
+  "id": "4310179",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-12-07",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4311383": {
+  "communities": [],
+  "conceptrecid": "4311382",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Dawei Li",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4311383",
+  "grants": [],
+  "id": "4311383",
+  "owners": [
+   "169559"
+  ],
+  "publication_date": "2020-12-08",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4318615": {
+  "communities": [],
+  "conceptrecid": "4318614",
+  "creators": [
+   {
+    "affiliation": "Yugra State University",
+    "name": "Filippova N.V.",
+    "orcid": "0000-0002-9506-0991"
+   },
+   {
+    "affiliation": "Yugra State University",
+    "name": "Dyukarev",
+    "orcid": "0000-0002-7019-4459"
+   }
+  ],
+  "doi": "10.5281/zenodo.4318615",
+  "grants": [],
+  "id": "4318615",
+  "owners": [
+   "143659"
+  ],
+  "publication_date": "2020-12-11",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4341622": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4341621",
+  "creators": [
+   {
+    "affiliation": "Johannes Gutenberg University of Mainz",
+    "name": "Hallmann, Konstantin",
+    "orcid": "0000-0003-2166-487X"
+   },
+   {
+    "affiliation": "Johannes Gutenberg University of Mainz",
+    "name": "Griebeler, Eva Maria",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.9cnp5hqdt",
+  "grants": [],
+  "id": "4341622",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2020-12-17",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4474292": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4474291",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Maron, John L.",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Hajek, Karyn L.",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Hahn, Philip G.",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Pearson, Dean E.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.0d0k824",
+  "grants": [],
+  "id": "4474292",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2021-01-27",
+  "related": [
+   {
+    "identifier": "10.1002/ecy.2848",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4515604": {
+  "communities": [],
+  "conceptrecid": "4515603",
+  "creators": [
+   {
+    "affiliation": "Polythecnic of Porto",
+    "name": "Bruno Mota",
+    "orcid": null
+   },
+   {
+    "affiliation": "Polythecnic of Porto",
+    "name": "Helder Pereira",
+    "orcid": null
+   },
+   {
+    "affiliation": "Polythecnic of Porto",
+    "name": "Jos\u00e9 Silva",
+    "orcid": null
+   },
+   {
+    "affiliation": "Polythecnic of Porto",
+    "name": "Miguel Albergaria",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4515604",
+  "grants": [],
+  "id": "4515604",
+  "owners": [
+   "143587"
+  ],
+  "publication_date": "2021-02-07",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4545019": {
+  "communities": [],
+  "conceptrecid": "4545018",
+  "creators": [
+   {
+    "affiliation": "Shanghai Jiao Tong University",
+    "name": "Vickers, John J",
+    "orcid": null
+   },
+   {
+    "affiliation": "Shanghai Jiao Tong University",
+    "name": "Li, Zhao-Yu",
+    "orcid": null
+   },
+   {
+    "affiliation": "Shanghai Astronomical Observatory",
+    "name": "Smith, Martin C",
+    "orcid": null
+   },
+   {
+    "affiliation": "Shanghai Jiao Tong University",
+    "name": "Shen, Juntai",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4545019",
+  "grants": [],
+  "id": "4545019",
+  "owners": [
+   "20795"
+  ],
+  "publication_date": "2021-02-17",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4671018": {
+  "communities": [],
+  "conceptrecid": "4653627",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Amurgo Pacheco, Albert",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Pel\u00e1ez Membrado, \u00c0lex",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4671018",
+  "grants": [],
+  "id": "4671018",
+  "owners": [
+   "208201"
+  ],
+  "publication_date": "2021-03-31",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4681539": {
+  "communities": [],
+  "conceptrecid": "4681538",
+  "creators": [
+   {
+    "affiliation": "UOC",
+    "name": "Sergio Garc\u00eda P\u00e9rez",
+    "orcid": null
+   },
+   {
+    "affiliation": "UOC",
+    "name": "Andreu Forn\u00f3s Bautista",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4681539",
+  "grants": [],
+  "id": "4681539",
+  "owners": [
+   "212609"
+  ],
+  "publication_date": "2021-04-12",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "46902": {
+  "communities": [],
+  "conceptrecid": "630387",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "The Museum of Modern Art (MoMA)",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.46902",
+  "grants": [],
+  "id": "46902",
+  "owners": [
+   "15218"
+  ],
+  "publication_date": "2016-03-03",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4709394": {
+  "communities": [],
+  "conceptrecid": "4709393",
+  "creators": [
+   {
+    "affiliation": "SDU Library",
+    "name": "Kamilla Jensen Husen",
+    "orcid": "0000-0002-7563-1582"
+   },
+   {
+    "affiliation": "SDU Library",
+    "name": "Jakob Povl Holck",
+    "orcid": "0000-0001-6388-2002"
+   },
+   {
+    "affiliation": "SDU Library",
+    "name": "Katrine Astrup Jacobsen",
+    "orcid": "0000-0003-0135-0988"
+   },
+   {
+    "affiliation": "SDU Library",
+    "name": "Lone Bredahl",
+    "orcid": "0000-0003-4633-9838"
+   },
+   {
+    "affiliation": "SDU Library",
+    "name": "Mogens Kragsig Jensen",
+    "orcid": "0000-0002-8345-9794"
+   },
+   {
+    "affiliation": "SDU Library",
+    "name": "Anita L. Thiesen",
+    "orcid": "0000-0001-9951-1350"
+   },
+   {
+    "affiliation": "SDU Library",
+    "name": "Dorte Drongstrup",
+    "orcid": "0000-0002-2541-3819"
+   }
+  ],
+  "doi": "10.5281/zenodo.4709394",
+  "grants": [],
+  "id": "4709394",
+  "owners": [
+   "56758"
+  ],
+  "publication_date": "2021-04-22",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4722564": {
+  "communities": [],
+  "conceptrecid": "4722563",
+  "creators": [
+   {
+    "affiliation": "Geoscience Australia",
+    "name": "Bodorkos, Simon",
+    "orcid": null
+   },
+   {
+    "affiliation": "University College London",
+    "name": "Vermeesch, Pieter",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4722564",
+  "grants": [],
+  "id": "4722564",
+  "owners": [
+   "172131"
+  ],
+  "publication_date": "2021-04-27",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4757731": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4757730",
+  "creators": [
+   {
+    "affiliation": "Pennsylvania State University",
+    "name": "Reich, Hannah",
+    "orcid": "0000-0002-8622-8801"
+   },
+   {
+    "affiliation": "Pennsylvania State University",
+    "name": "Kitchen, Sheila A.",
+    "orcid": "0000-0003-4402-8139"
+   },
+   {
+    "affiliation": "Pennsylvania State University",
+    "name": "Stankiewicz, Kathryn H.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Pennsylvania State University",
+    "name": "Devlin\u2010Durante, Meghann",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of North Carolina Wilmington",
+    "name": "Fogarty, Nicole D.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Pennsylvania State University",
+    "name": "Baums, Iliana B.",
+    "orcid": "0000-0001-6463-7308"
+   }
+  ],
+  "doi": "10.5061/dryad.xgxd254g8",
+  "grants": [],
+  "id": "4757731",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2021-11-30",
+  "related": [
+   {
+    "identifier": "10.1111/mec.15952",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4835834": {
+  "communities": [],
+  "conceptrecid": "4835833",
+  "creators": [
+   {
+    "affiliation": "University of Freiburg",
+    "name": "Baumbach, Lukas",
+    "orcid": "0000-0002-4719-2324"
+   },
+   {
+    "affiliation": "Okinawa Institute for Science and Technology",
+    "name": "Warren, Dan",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Freiburg",
+    "name": "Yousefpour, Rasoul",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Freiburg",
+    "name": "Hanewinkel, Marc",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.4835834",
+  "grants": [],
+  "id": "4835834",
+  "owners": [
+   "221928"
+  ],
+  "publication_date": "2021-05-28",
+  "related": [
+   {
+    "identifier": "10.1038/s42003-021-02359-9",
+    "relation": "isSupplementTo"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4931949": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4931948",
+  "creators": [
+   {
+    "affiliation": "Stanford University",
+    "name": "Frishkoff, Luke O.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California, Berkeley",
+    "name": "Karp, Daniel S.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California, Berkeley",
+    "name": "M'Gonigle, Leithen K.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Stanford University",
+    "name": "Mendenhall, Chase D.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Uni\u00f3n de Ornit\u00f3logos de Costa Rica, Apartado 182-4200, Naranjo de Alajuela, Costa Rica.*",
+    "name": "Zook, Jim",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California, Berkeley",
+    "name": "Kremen, Claire",
+    "orcid": null
+   },
+   {
+    "affiliation": "Stanford University",
+    "name": "Hadly, Elizabeth A.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Stanford University",
+    "name": "Daily, Gretchen C.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.fv921",
+  "grants": [],
+  "id": "4931949",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2015-07-29",
+  "related": [
+   {
+    "identifier": "10.1126/science.1254610",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4933961": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4933960",
+  "creators": [
+   {
+    "affiliation": "University of California, Irvine",
+    "name": "Martiny, Adam C.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California, Irvine",
+    "name": "Vrugt, Jasper A.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Bigelow Laboratory for Ocean Sciences",
+    "name": "Lomas, Michael W.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.d702p",
+  "grants": [],
+  "id": "4933961",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2015-12-05",
+  "related": [
+   {
+    "identifier": "10.1038/sdata.2014.48",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4937773": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4937772",
+  "creators": [
+   {
+    "affiliation": "Indiana State University",
+    "name": "Pettit, Joseph L.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Indiana State University",
+    "name": "O'Keefe, Joy M.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.cf273",
+  "grants": [],
+  "id": "4937773",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2017-02-22",
+  "related": [
+   {
+    "identifier": "10.3996/102016-jfwm-077",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4939369": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4939368",
+  "creators": [
+   {
+    "affiliation": "Indiana University Bloomington",
+    "name": "Bertini, Laura",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Innsbruck",
+    "name": "Proietti, Silvia",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Innsbruck",
+    "name": "Caruso, Carla",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.jp1mk",
+  "grants": [],
+  "id": "4939369",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2015-04-29",
+  "related": [
+   {
+    "identifier": "10.1111/1755-0998.12419",
+    "relation": "isCitedBy"
+   },
+   {
+    "identifier": "https://www.ncbi.nlm.nih.gov/nuccore/SRX814890",
+    "relation": "isSupplementedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4939518": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4939517",
+  "creators": [
+   {
+    "affiliation": "University of Amsterdam",
+    "name": "Lesk\u00f3, Mariann",
+    "orcid": null
+   },
+   {
+    "affiliation": "Hungarian Academy of Sciences",
+    "name": "Lengyel, Bal\u00e1zs",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.5c820",
+  "grants": [],
+  "id": "4939518",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2017-02-23",
+  "related": [
+   {
+    "identifier": "10.1371/journal.pone.0166034",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4940656": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4940655",
+  "creators": [
+   {
+    "affiliation": "University of London",
+    "name": "Gange, Alan C.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian Institute of Bioeconomy Research",
+    "name": "Heegaard, Einar",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Boddy, Lynne",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Andrew, Carrie",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California, Riverside",
+    "name": "Kirk, Paul",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Halvorsen, Rune",
+    "orcid": null
+   },
+   {
+    "affiliation": "Wageningen University & Research",
+    "name": "Kuyper, Thomas W.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "B\u00e4ssler, Claus",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Diez, Jeffrey",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Copenhagen",
+    "name": "Heilman-Clausen, Jacob",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "H\u00f8iland, Klaus",
+    "orcid": null
+   },
+   {
+    "affiliation": "Masaryk University",
+    "name": "B\u00fcntgen, Ulf",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Oslo",
+    "name": "Kauserud, H\u00e5vard",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.42k88",
+  "grants": [],
+  "id": "4940656",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2017-08-16",
+  "related": [
+   {
+    "identifier": "10.1111/ecog.03233",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4943692": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4943691",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Lyon, Jarod",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Bird, Tomas",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Kearns, Joanne",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Nicol, Simon",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Tonkin, Zeb",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Todd, Charles",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "O'Mahony, Justin",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Hackett, Graeme",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Raymond, Scott",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Lieschke, Jason",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Kitchingman, Adrian",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Bradshaw, Corey",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.7344f3r",
+  "grants": [],
+  "id": "4943692",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-02-28",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4944771": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4944770",
+  "creators": [
+   {
+    "affiliation": "Royal Botanic Garden Sydney",
+    "name": "Rutherford, Susan",
+    "orcid": null
+   },
+   {
+    "affiliation": "Royal Botanic Garden Sydney",
+    "name": "van der Merwe, Marlien",
+    "orcid": null
+   },
+   {
+    "affiliation": "Royal Botanic Garden Sydney",
+    "name": "Wilson, Peter G.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Royal Botanic Garden Sydney",
+    "name": "Kooyman, Robert M.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Royal Botanic Garden Sydney",
+    "name": "Rossetto, Maurizio",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.76t6j77",
+  "grants": [],
+  "id": "4944771",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-06-10",
+  "related": [
+   {
+    "identifier": "10.1007/s10592-019-01201-4",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4950003": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4950002",
+  "creators": [
+   {
+    "affiliation": "Florida State University",
+    "name": "Houle, David",
+    "orcid": null
+   },
+   {
+    "affiliation": "Florida State University",
+    "name": "Fierst, Janna",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.3b7g5",
+  "grants": [],
+  "id": "4950003",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2012-10-23",
+  "related": [
+   {
+    "identifier": "10.1111/j.1558-5646.2012.01838.x",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4954330": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4954329",
+  "creators": [
+   {
+    "affiliation": "University of Sao Paulo",
+    "name": "Ferreira, Vitor",
+    "orcid": null
+   }
+  ],
+  "doi": "10.15146/R30D46",
+  "grants": [],
+  "id": "4954330",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2017-10-05",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "49582": {
+  "communities": [],
+  "conceptrecid": "632183",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Gomes, Jorge",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Duarte, Miguel",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Mariano, Pedro",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Christensen, Anders Lyhne",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.49582",
+  "grants": [],
+  "id": "49582",
+  "owners": [
+   "20745"
+  ],
+  "publication_date": "2016-04-12",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4961564": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4961563",
+  "creators": [
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Geraldes, Armando",
+    "orcid": null
+   },
+   {
+    "affiliation": "West Virginia University",
+    "name": "DiFazio, Steve P.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Slavov, Gancho T.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Tennessee at Knoxville",
+    "name": "Ranjan, Priya",
+    "orcid": null
+   },
+   {
+    "affiliation": "Oak Ridge National Laboratory",
+    "name": "Muchero, Wellington",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Victoria",
+    "name": "Hannemann, Jan",
+    "orcid": null
+   },
+   {
+    "affiliation": "Oak Ridge National Laboratory",
+    "name": "Gunter, Lee E.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Monash University",
+    "name": "Wymore, Ann M.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Grassa, Christopher J.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Farzaneh, Nima",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Porth, Ilga",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Mckown, Athena D.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Skyba, Oleksandr",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Li, Eryang",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Fujita, Miki",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Kl\u00e1p\u0161t\u011b, Jaroslav",
+    "orcid": null
+   },
+   {
+    "affiliation": "Joint Genome Institute",
+    "name": "Martin, Joel",
+    "orcid": null
+   },
+   {
+    "affiliation": "Joint Genome Institute",
+    "name": "Schackwitz, Wendy",
+    "orcid": null
+   },
+   {
+    "affiliation": "Joint Genome Institute",
+    "name": "Pennacchio, Christa",
+    "orcid": null
+   },
+   {
+    "affiliation": "Joint Genome Institute",
+    "name": "Rokhsar, Daniel",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Friedmann, Michael C.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Wasteneys, Geoffrey O.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Guy, Robert D.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "El-Kassaby, Yousry A.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Mansfield, Shawn D.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Cronk, Quentin C. B.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Victoria",
+    "name": "Ehlting, Juergen",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of British Columbia",
+    "name": "Douglas, Carl J.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Victoria",
+    "name": "Tuskan, Gerald A.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.1051d",
+  "grants": [],
+  "id": "4961564",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2013-01-16",
+  "related": [
+   {
+    "identifier": "10.1111/1755-0998.12056",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4961623": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4961622",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Cristaudo, Antonia",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Catara, Stefania",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Mingo, Antonio",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Restuccia, Alessia",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Onofri, Andrea",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.m1b1k35",
+  "grants": [],
+  "id": "4961623",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-11-13",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4961979": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4961978",
+  "creators": [
+   {
+    "affiliation": "University of Oslo",
+    "name": "Lind\u00e9n, Andreas",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Helsinki",
+    "name": "Meller, Kalle",
+    "orcid": null
+   },
+   {
+    "affiliation": "Swedish University of Agricultural Sciences",
+    "name": "Knape, Jonas",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.7qj33",
+  "grants": [],
+  "id": "4961979",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2016-06-09",
+  "related": [
+   {
+    "identifier": "10.1111/jav.00994",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4963705": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4963704",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Rodrigues, Joao",
+    "orcid": null
+   }
+  ],
+  "doi": "10.15146/R38C7G",
+  "grants": [],
+  "id": "4963705",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2016-09-29",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4963755": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4963754",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Powell, Matthew G.",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Glazier, Douglas S.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.jh6h1",
+  "grants": [],
+  "id": "4963755",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2016-09-02",
+  "related": [
+   {
+    "identifier": "10.1017/pab.2016.38",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4972336": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4972335",
+  "creators": [
+   {
+    "affiliation": "Universit\u00e9 du Qu\u00e9bec \u00e0 Rimouski",
+    "name": "Laplante, Marie-Pier",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Windsor",
+    "name": "McKinnon, Emily A.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Windsor",
+    "name": "Love, Oliver P.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Universit\u00e9 du Qu\u00e9bec \u00e0 Rimouski",
+    "name": "V\u00e9zina, Fran\u00e7ois",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.f7h4614",
+  "grants": [],
+  "id": "4972336",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-01-29",
+  "related": [
+   {
+    "identifier": "10.1111/jav.01766",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4976797": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4976796",
+  "creators": [
+   {
+    "affiliation": "University of Maine",
+    "name": "Bose, Arun K.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Maine",
+    "name": "Weiskittel, Aaron",
+    "orcid": null
+   },
+   {
+    "affiliation": "Purdue University",
+    "name": "Wagner, Robert G.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.qj8gh",
+  "grants": [],
+  "id": "4976797",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2018-03-27",
+  "related": [
+   {
+    "identifier": "10.1111/1365-2664.12917",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4982084": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4982083",
+  "creators": [
+   {
+    "affiliation": "University of Florida",
+    "name": "Boucias, Drion G.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Purdue University",
+    "name": "Cai, Yunpeng",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Florida",
+    "name": "Sun, Yijun",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Florida",
+    "name": "Lietze, Verena-Ulrike",
+    "orcid": null
+   },
+   {
+    "affiliation": "Purdue University",
+    "name": "Sen, Ruchira",
+    "orcid": null
+   },
+   {
+    "affiliation": "Purdue University",
+    "name": "Raychoudhury, Rhitoban",
+    "orcid": null
+   },
+   {
+    "affiliation": "Purdue University",
+    "name": "Scharf, Michael E.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.b922k",
+  "grants": [],
+  "id": "4982084",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2013-01-03",
+  "related": [
+   {
+    "identifier": "10.1111/mec.12230",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4982376": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4982375",
+  "creators": [
+   {
+    "affiliation": "Princeton University",
+    "name": "Pinsky, Malin L.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Stanford University",
+    "name": "Palumbi, Stephen R.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.jt683",
+  "grants": [],
+  "id": "4982376",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2013-09-10",
+  "related": [
+   {
+    "identifier": "10.1111/mec.12509",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4984202": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4984201",
+  "creators": [
+   {
+    "affiliation": "King's College London",
+    "name": "Jones, Christine",
+    "orcid": "0000-0001-9539-7458"
+   },
+   {
+    "affiliation": "University of Cambridge",
+    "name": "Degasperi, Andrea",
+    "orcid": "0000-0001-6879-0596"
+   },
+   {
+    "affiliation": "King's College London",
+    "name": "Grandi, Vieri",
+    "orcid": "0000-0001-8201-346X"
+   },
+   {
+    "affiliation": "King's College London",
+    "name": "Mitchell, Tracey",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Cambridge",
+    "name": "Nik-Zainal, Serena",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.8cz8w9gkm",
+  "grants": [],
+  "id": "4984202",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-12-10",
+  "related": [
+   {
+    "identifier": "10.5061/dryad.97c7v3k",
+    "relation": "isSupplementedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4984585": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4984584",
+  "creators": [
+   {
+    "affiliation": "Washington University in St. Louis",
+    "name": "Douglas, Tracy E.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Washington University in St. Louis",
+    "name": "Strassmann, Joan E.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Washington University in St. Louis",
+    "name": "Queller, David C.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.8s6n7",
+  "grants": [],
+  "id": "4984585",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2016-03-30",
+  "related": [
+   {
+    "identifier": "10.1111/jeb.12871",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4989552": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4989551",
+  "creators": [
+   {
+    "affiliation": "University of Warwick",
+    "name": "Letchford, Adrian",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Warwick",
+    "name": "Moat, Helen Susannah",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Warwick",
+    "name": "Preis, Tobias",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.hg3j0",
+  "grants": [],
+  "id": "4989552",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2015-07-20",
+  "related": [
+   {
+    "identifier": "10.1098/rsos.150266",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4990200": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4990199",
+  "creators": [
+   {
+    "affiliation": "University of Sao Paulo",
+    "name": "Camacho, Agust\u00edn",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Sao Paulo",
+    "name": "Trefaut Rodrigues, Miguel",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Navas, Carlos Arturo",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Sao Paulo",
+    "name": "Navas, Carlos",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.42p4q",
+  "grants": [],
+  "id": "4990200",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2016-02-19",
+  "related": [
+   {
+    "identifier": "10.1016/j.jtherbio.2015.02.007",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4990885": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4990884",
+  "creators": [
+   {
+    "affiliation": "Estaci\u00f3n Biol\u00f3gica de Do\u00f1ana",
+    "name": "Herrera, Carlos M.",
+    "orcid": "0000-0003-2452-3888"
+   }
+  ],
+  "doi": "10.5061/dryad.wh70rxwj3",
+  "grants": [],
+  "id": "4990885",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-12-04",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4993655": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4993654",
+  "creators": [
+   {
+    "affiliation": "Western Washington University",
+    "name": "Maurer, Julie A.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Oregon State University",
+    "name": "Shepard, Jon H.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Washington State University",
+    "name": "Crabo, Lars G.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Oregon State University",
+    "name": "Hammond, Paul C.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Washington State University",
+    "name": "Zack, Richard S.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Western Washington University",
+    "name": "Peterson, Merrill A.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.5ft0368",
+  "grants": [],
+  "id": "4993655",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-08-15",
+  "related": [
+   {
+    "identifier": "10.1371/journal.pone.0202850",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "4993859": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "4993858",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Sigur\u00f0sson, Haraldur B",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Briem, Krist\u00edn",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.v8n3gv3",
+  "grants": [],
+  "id": "4993859",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-09-13",
+  "related": [
+   {
+    "identifier": "10.1186/s40634-019-0205-5",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5000070": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5000069",
+  "creators": [
+   {
+    "affiliation": "Stanford University",
+    "name": "Tepolt, Carolyn K.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Stanford University",
+    "name": "Palumbi, S. R.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.g8b96",
+  "grants": [],
+  "id": "5000070",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2015-06-29",
+  "related": [
+   {
+    "identifier": "10.1111/mec.13294",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5000328": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5000327",
+  "creators": [
+   {
+    "affiliation": "University of Potsdam",
+    "name": "Schl\u00e4gel, Ulrike E.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Alberta",
+    "name": "Merrill, Evelyn H.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Alberta",
+    "name": "Lewis, Mark A.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.2j125",
+  "grants": [],
+  "id": "5000328",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2018-05-30",
+  "related": [
+   {
+    "identifier": "10.1002/ece3.3176",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5001114": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5001113",
+  "creators": [
+   {
+    "affiliation": "Great Lakes Science Center",
+    "name": "Kraus, Richard T.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Great Lakes Science Center",
+    "name": "Holbrook, Christopher M.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Great Lakes Science Center",
+    "name": "Vandergoot, Christopher S.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Vermont",
+    "name": "Stewart, Taylor R.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Ohio Department of Natural Resources",
+    "name": "Faust, Matthew D.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Fisheries and Oceans Canada",
+    "name": "Watkinson, Douglas A.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Michigan State University",
+    "name": "Charles, Colin",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Nebraska - Lincoln",
+    "name": "Pegg, Mark",
+    "orcid": null
+   },
+   {
+    "affiliation": "Fisheries and Oceans Canada",
+    "name": "Enders, Eva C.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Michigan State University",
+    "name": "Krueger, Charles C.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.hm60m7n",
+  "grants": [],
+  "id": "5001114",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2018-03-05",
+  "related": [
+   {
+    "identifier": "10.1111/2041-210x.12996",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5001448": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5001447",
+  "creators": [
+   {
+    "affiliation": "Princeton University",
+    "name": "Dalziel, Benjamin D.",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Bjornstad, Ottar N.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Pittsburgh",
+    "name": "van Panhuis, Willem G.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Pittsburgh",
+    "name": "Burke, Donald S.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Princeton University",
+    "name": "Metcalf, C. Jessica E.",
+    "orcid": null
+   },
+   {
+    "affiliation": "National Institutes of Health",
+    "name": "Grenfell, Bryan T.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Pennsylvania State University",
+    "name": "Bj\u00f8rnstad, Ottar N.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.r4q34",
+  "grants": [],
+  "id": "5001448",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2016-12-14",
+  "related": [
+   {
+    "identifier": "10.1371/journal.pcbi.1004655",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5001583": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5001582",
+  "creators": [
+   {
+    "affiliation": "University of Cambridge",
+    "name": "V\u0151f\u00e9ly, R\u00f3za V.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Massachusetts Amherst",
+    "name": "Gallagher, Joseph",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Massachusetts Amherst",
+    "name": "Pisano, Grace D.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Massachusetts Amherst",
+    "name": "Bartlett, Madelaine",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California Los Angeles",
+    "name": "Braybrook, Siobhan A.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.g4q6pv3",
+  "grants": [],
+  "id": "5001583",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-08-24",
+  "related": [
+   {
+    "identifier": "10.1111/nph.15461",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5006460": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5006459",
+  "creators": [
+   {
+    "affiliation": "University of Sheffield",
+    "name": "Eyres, Isobel",
+    "orcid": null
+   },
+   {
+    "affiliation": "French National Centre for Scientific Research",
+    "name": "Jaqui\u00e9ry, Julie",
+    "orcid": null
+   },
+   {
+    "affiliation": "Institute for Genetics, Environment and Plant Protection",
+    "name": "Sugio, Akiko",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Sheffield",
+    "name": "Duvaux, Ludovic",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Edinburgh",
+    "name": "Gharbi, Karim",
+    "orcid": null
+   },
+   {
+    "affiliation": "Rothamsted Research",
+    "name": "Zhou, Jing-Jiang",
+    "orcid": null
+   },
+   {
+    "affiliation": "Institute for Genetics, Environment and Plant Protection",
+    "name": "Legeai, Fabrice",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of York",
+    "name": "Nelson, Michaela",
+    "orcid": null
+   },
+   {
+    "affiliation": "Institute for Genetics, Environment and Plant Protection",
+    "name": "Simon, Jean-Christophe",
+    "orcid": null
+   },
+   {
+    "affiliation": "French National Centre for Scientific Research",
+    "name": "Smadja, Carole M.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Sheffield",
+    "name": "Butlin, Roger",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of York",
+    "name": "Ferrari, Julia",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.j449c",
+  "grants": [],
+  "id": "5006460",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2016-07-28",
+  "related": [
+   {
+    "identifier": "10.1111/mec.13771",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5008242": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5008241",
+  "creators": [
+   {
+    "affiliation": "University of the Basque Country",
+    "name": "Abrego, Nerea",
+    "orcid": null
+   },
+   {
+    "affiliation": "Duke University",
+    "name": "Dunson, David",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Jyv\u00e4skyl\u00e4",
+    "name": "Halme, Panu",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of the Basque Country",
+    "name": "Salcedo, Isabel",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Helsinki",
+    "name": "Ovaskainen, Otso",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.48636",
+  "grants": [],
+  "id": "5008242",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2016-07-05",
+  "related": [
+   {
+    "identifier": "10.1111/oik.03674",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5015765": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5015764",
+  "creators": [
+   {
+    "affiliation": "Bird Studies Canada",
+    "name": "Hipfner, J. Mark",
+    "orcid": null
+   },
+   {
+    "affiliation": "Environment Canada",
+    "name": "Bertram, Douglas F.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Bird Studies Canada",
+    "name": "Drever, Mark C.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.cb76d28",
+  "grants": [],
+  "id": "5015765",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2018-11-19",
+  "related": [
+   {
+    "identifier": "10.1111/jav.01927",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5017296": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5017295",
+  "creators": [
+   {
+    "affiliation": "Center for Biodiversity Theory and Modelling Moulis 09200 France*",
+    "name": "Mellard, Jarad P.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Center for Biodiversity Theory and Modelling Moulis 09200 France*",
+    "name": "Audoye, Pauline",
+    "orcid": null
+   },
+   {
+    "affiliation": "Center for Biodiversity Theory and Modelling Moulis 09200 France*",
+    "name": "Loreau, Michel",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.r86c7f3",
+  "grants": [],
+  "id": "5017296",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2019-01-31",
+  "related": [
+   {
+    "identifier": "10.1002/ecy.2627",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5025004": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5025003",
+  "creators": [
+   {
+    "affiliation": "Swedish University of Agricultural Sciences",
+    "name": "Jonsson, Tomas",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.d8d7n",
+  "grants": [],
+  "id": "5025004",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2018-01-10",
+  "related": [
+   {
+    "identifier": "10.1111/1365-2656.12638",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5109009": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5109008",
+  "creators": [
+   {
+    "affiliation": "University of California, San Diego",
+    "name": "Neu, Alexander",
+    "orcid": "0000-0003-0833-1704"
+   }
+  ],
+  "doi": "10.6076/D1GW20",
+  "grants": [],
+  "id": "5109009",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2021-07-16",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5177201": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5177200",
+  "creators": [
+   {
+    "affiliation": "Cornell University",
+    "name": "Giri, Anju",
+    "orcid": "0000-0001-5441-2762"
+   },
+   {
+    "affiliation": "Cornell University",
+    "name": "Burch, Merritt",
+    "orcid": null
+   },
+   {
+    "affiliation": "Cornell University",
+    "name": "Buckler, Edward",
+    "orcid": null
+   },
+   {
+    "affiliation": "Aarhus University",
+    "name": "Ramstein, Guillaume",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.b2rbnzsf9",
+  "grants": [],
+  "id": "5177201",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2021-08-10",
+  "related": [
+   {
+    "identifier": "10.1101/2021.04.30.442099",
+    "relation": "isCitedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5549758": {
+  "communities": [],
+  "conceptrecid": "4555254",
+  "creators": [
+   {
+    "affiliation": "Univ. Grenoble Alpes, CNRS, IRD, G-INP, Institut des G\u00e9osciences de l'Environnement     (IGE, UMR 5001), Grenoble, France",
+    "name": "Bolibar, Jordi",
+    "orcid": "0000-0002-0791-0731"
+   },
+   {
+    "affiliation": "Univ. Grenoble Alpes, CNRS, IRD, G-INP, Institut des G\u00e9osciences de l'Environnement     (IGE, UMR 5001), Grenoble, France",
+    "name": "Rabatel, Antoine",
+    "orcid": "0000-0002-5304-1055"
+   },
+   {
+    "affiliation": "Univ. Grenoble Alpes, Universit\u00e9 de Toulouse, M\u00e9t\u00e9o-France, CNRS, CNRM, Centre          d'\u00c9tudes de la Neige, Grenoble, France",
+    "name": "Gouttevin, Isabelle",
+    "orcid": "0000-0002-1801-684X"
+   },
+   {
+    "affiliation": "Department of Geoscience and Remote Sensing, Delft University of Technology, Delft,  The Netherlands",
+    "name": "Zekollari, Harry",
+    "orcid": "0000-0002-7443-4034"
+   },
+   {
+    "affiliation": "Univ. Grenoble Alpes, CNRS, G-INP, Laboratoire Jean Kuntzmann, Grenoble, France",
+    "name": "Galiez, Clovis",
+    "orcid": "0000-0002-0560-6023"
+   }
+  ],
+  "doi": "10.5281/zenodo.5549758",
+  "grants": [],
+  "id": "5549758",
+  "owners": [
+   "71407"
+  ],
+  "publication_date": "2021-02-22",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5553309": {
+  "communities": [],
+  "conceptrecid": "5553308",
+  "creators": [
+   {
+    "affiliation": "INIBIOMA",
+    "name": "Sabrina Gavini",
+    "orcid": "0000-0001-8138-8155"
+   },
+   {
+    "affiliation": "INIBIOMA",
+    "name": "Agustin Saez",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Cristina Tur",
+    "orcid": null
+   },
+   {
+    "affiliation": "INIBIOMA",
+    "name": "Marcelo Aizen",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.5553309",
+  "grants": [],
+  "id": "5553309",
+  "owners": [
+   "92089"
+  ],
+  "publication_date": "2021-10-16",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5559659": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5559658",
+  "creators": [
+   {
+    "affiliation": "Macalester College",
+    "name": "Davis, Mark",
+    "orcid": "0000-0002-0745-4457"
+   }
+  ],
+  "doi": "10.5061/dryad.69p8cz92g",
+  "grants": [],
+  "id": "5559659",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2021-10-10",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5575189": {
+  "communities": [],
+  "conceptrecid": "5575188",
+  "creators": [
+   {
+    "affiliation": "South African National Parks",
+    "name": "Kock, Alison",
+    "orcid": null
+   },
+   {
+    "affiliation": "Nelson Mandela University",
+    "name": "Lombard, Amanda T",
+    "orcid": null
+   },
+   {
+    "affiliation": "Oceanographic Research Institute",
+    "name": "Daly, Ryan",
+    "orcid": null
+   },
+   {
+    "affiliation": "Nelson Mandela University",
+    "name": "Goodall, Victoria",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Environmental Affairs, South Africa",
+    "name": "Me\u00ffer, Michael",
+    "orcid": null
+   },
+   {
+    "affiliation": "Blue Wilderness Shark Research Unit",
+    "name": "Johnson, Ryan",
+    "orcid": null
+   },
+   {
+    "affiliation": "Ocearch",
+    "name": "Fischer, Chris",
+    "orcid": null
+   },
+   {
+    "affiliation": "Western Cape Department of Agriculture, South Africa",
+    "name": "Koen, Pieter",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Cape Town",
+    "name": "Irion, Dylan",
+    "orcid": null
+   },
+   {
+    "affiliation": "Oceans Research Institute",
+    "name": "Gennari, Enrico",
+    "orcid": null
+   },
+   {
+    "affiliation": "Dyer Island Conservation Trust, Rhodes University",
+    "name": "Towner, Alison",
+    "orcid": null
+   },
+   {
+    "affiliation": "Dyer Island Conservation Trust, Murdoch University",
+    "name": "Jewell, Oliver",
+    "orcid": null
+   },
+   {
+    "affiliation": "Department of Forestry, Fisheries and Environment, South Africa",
+    "name": "da Silva, Charlene",
+    "orcid": null
+   },
+   {
+    "affiliation": "KwaZulu-Natal Sharks Board",
+    "name": "Dicken, Matt",
+    "orcid": null
+   },
+   {
+    "affiliation": "Nelson Mandela University",
+    "name": "Smale, Malcolm",
+    "orcid": null
+   },
+   {
+    "affiliation": "Nelson Mandela University, University of St Andrews",
+    "name": "Photopoulou, Theoni",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.5575189",
+  "grants": [],
+  "id": "5575189",
+  "owners": [
+   "21060"
+  ],
+  "publication_date": "2021-10-18",
+  "related": [
+   {
+    "identifier": "10.3389/fmars.2022.811985",
+    "relation": "isReferencedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5652032": {
+  "communities": [],
+  "conceptrecid": "5652031",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Azar, Mohamed",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.5652032",
+  "grants": [],
+  "id": "5652032",
+  "owners": [
+   "262533"
+  ],
+  "publication_date": "2021-11-07",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5655212": {
+  "communities": [],
+  "conceptrecid": "5655211",
+  "creators": [
+   {
+    "affiliation": "UOC",
+    "name": "Sergio Beltr\u00e1n Nuez",
+    "orcid": null
+   },
+   {
+    "affiliation": "UOC",
+    "name": "Borja L\u00f3pez G\u00f3mez",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.5655212",
+  "grants": [],
+  "id": "5655212",
+  "owners": [
+   "263949"
+  ],
+  "publication_date": "2021-11-08",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5655519": {
+  "communities": [],
+  "conceptrecid": "5655518",
+  "creators": [
+   {
+    "affiliation": "Author",
+    "name": "Javier Alonso",
+    "orcid": null
+   },
+   {
+    "affiliation": "Author",
+    "name": "Arnau Herrera",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.5655519",
+  "grants": [],
+  "id": "5655519",
+  "owners": [
+   "264000"
+  ],
+  "publication_date": "2021-11-08",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5705698": {
+  "communities": [],
+  "conceptrecid": "4269714",
+  "creators": [
+   {
+    "affiliation": "Ernst Str\u00fcngmann Institute (ESI) for Neuroscience in Cooperation with Max Planck Society, 60528 Frankfurt, Germany",
+    "name": "Stauch, Benjamin J.",
+    "orcid": "0000-0002-4484-813X"
+   },
+   {
+    "affiliation": "Ernst Str\u00fcngmann Institute (ESI) for Neuroscience in Cooperation with Max Planck Society, 60528 Frankfurt, Germany",
+    "name": "Peter, Alina",
+    "orcid": null
+   },
+   {
+    "affiliation": "Ernst Str\u00fcngmann Institute (ESI) for Neuroscience in Cooperation with Max Planck Society, 60528 Frankfurt, Germany",
+    "name": "Schuler, Heike",
+    "orcid": null
+   },
+   {
+    "affiliation": "Ernst Str\u00fcngmann Institute (ESI) for Neuroscience in Cooperation with Max Planck Society, 60528 Frankfurt, Germany",
+    "name": "Fries, Pascal",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.5705698",
+  "grants": [],
+  "id": "5705698",
+  "owners": [
+   "94783"
+  ],
+  "publication_date": "2021-03-08",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5706039": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5706038",
+  "creators": [
+   {
+    "affiliation": "University of T\u00fcbingen",
+    "name": "Rieger, Mirjam R.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of T\u00fcbingen",
+    "name": "Mail\u00e4nder, Sarah",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of T\u00fcbingen",
+    "name": "Stier, Lea",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of T\u00fcbingen",
+    "name": "Santon, Matteo",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of T\u00fcbingen",
+    "name": "Staggenborg, Julia",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of T\u00fcbingen",
+    "name": "Anthes, Nils",
+    "orcid": "0000-0003-4189-7849"
+   }
+  ],
+  "doi": "10.5061/dryad.3ffbg79js",
+  "grants": [],
+  "id": "5706039",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2021-11-16",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5716340": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5716339",
+  "creators": [
+   {
+    "affiliation": "Deakin University",
+    "name": "Lalo\u00eb, Jacques-Olivier",
+    "orcid": "0000-0002-1437-1959"
+   },
+   {
+    "affiliation": "University of Queensland",
+    "name": "Tedeschi, Jamie N.",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Queensland",
+    "name": "Booth, David T.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Queensland Department of Environment and Science",
+    "name": "Bell, Ian Bell",
+    "orcid": null
+   },
+   {
+    "affiliation": "Queensland Parks and Wildlife Service and Partnerships*",
+    "name": "Dunstan, Andy",
+    "orcid": null
+   },
+   {
+    "affiliation": "Monash University",
+    "name": "Reina, Richard D.",
+    "orcid": null
+   },
+   {
+    "affiliation": "Deakin University",
+    "name": "Hays, Graeme C.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.0vt4b8gx9",
+  "grants": [],
+  "id": "5716340",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2021-11-20",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5759759": {
+  "communities": [],
+  "conceptrecid": "5759758",
+  "creators": [
+   {
+    "affiliation": "Natural History Museum, London",
+    "name": "Price, Benjamin W.",
+    "orcid": "0000-0001-5497-4087"
+   },
+   {
+    "affiliation": "University of Southampton",
+    "name": "Fenberg, Phillip B.",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.5759759",
+  "grants": [],
+  "id": "5759759",
+  "owners": [
+   "54664"
+  ],
+  "publication_date": "2021-12-05",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5785494": {
+  "communities": [],
+  "conceptrecid": "5785493",
+  "creators": [
+   {
+    "affiliation": "USP",
+    "name": "Adnei W. Donatti",
+    "orcid": "0000-0002-4085-9640"
+   }
+  ],
+  "doi": "10.5281/zenodo.5785494",
+  "grants": [],
+  "id": "5785494",
+  "owners": [
+   "272675"
+  ],
+  "publication_date": "2021-12-16",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5785711": {
+  "communities": [],
+  "conceptrecid": "5785710",
+  "creators": [
+   {
+    "affiliation": "R\u00e5dgivende Biologer",
+    "name": "Kurt Urdal",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian Institute for Nature Research",
+    "name": "Gunnel M. \u00d8stborg",
+    "orcid": null
+   },
+   {
+    "affiliation": "NORCE",
+    "name": "Knut Wiik Vollset",
+    "orcid": "0000-0003-0210-4316"
+   },
+   {
+    "affiliation": "Institute of Marine Research",
+    "name": "Kjell Utne",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian Institute for Nature Research",
+    "name": "Eva Thorstad",
+    "orcid": null
+   },
+   {
+    "affiliation": "R\u00e5dgivende biologer",
+    "name": "Harald S\u00e6grov",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian Institute for Nature Research",
+    "name": "Astrid Raunsg\u00e5rd",
+    "orcid": null
+   },
+   {
+    "affiliation": "Institute of Marine Research",
+    "name": "\u00d8ystein Sagseth",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian Institute for Nature Research /NORCE",
+    "name": "Rober James Lennox",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian Institute for Nature Research",
+    "name": "Ola Ugedal",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian Institute for Nature Research",
+    "name": "Arne J. Jensen",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian Institute for Nature Research",
+    "name": "Geir H. Bolstad",
+    "orcid": null
+   },
+   {
+    "affiliation": "Norwegian Institute for Nature Research",
+    "name": "Peder Fiske",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.5785711",
+  "grants": [],
+  "id": "5785711",
+  "owners": [
+   "267273"
+  ],
+  "publication_date": "2021-12-29",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "5790172": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "5790171",
+  "creators": [
+   {
+    "affiliation": "Brock University",
+    "name": "Gotanda, Kiyoko",
+    "orcid": "0000-0002-3666-0700"
+   }
+  ],
+  "doi": "10.5061/dryad.dz08kprxx",
+  "grants": [],
+  "id": "5790172",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2021-12-17",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "582285": {
+  "communities": [],
+  "conceptrecid": "787084",
+  "creators": [
+   {
+    "affiliation": "Friedrich-Alexander University Erlangen-Nuremberg",
+    "name": "Moritz Str\u00fcbe",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.582285",
+  "grants": [],
+  "id": "582285",
+  "owners": [
+   "18988"
+  ],
+  "publication_date": "2017-05-22",
+  "related": [
+   {
+    "identifier": "10.5281/zenodo.582277",
+    "relation": "isSupplementedBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "6397462": {
+  "communities": [],
+  "conceptrecid": "6397461",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Jakob von Eisenhart-Rothe",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.6397462",
+  "grants": [],
+  "id": "6397462",
+  "owners": [
+   "266152"
+  ],
+  "publication_date": "2022-03-30",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "6399778": {
+  "communities": [
+   "astronomy-general"
+  ],
+  "conceptrecid": "6399777",
+  "creators": [
+   {
+    "affiliation": "Hochschule RheinMain, Fachbereich Ingenieurwissenschaften, R\u00fcsselsheim, 65428, Deutschland",
+    "name": "Setzer, Martin",
+    "orcid": null
+   },
+   {
+    "affiliation": "Istituto Ricerche Solari, IRSOL, Universit\u00e0 della Svizzera italiana, Locarno, 6605, Switzerland",
+    "name": "Ramelli, Renzo",
+    "orcid": "0000-0002-1976-1024"
+   },
+   {
+    "affiliation": "Hochschule RheinMain, Fachbereich Ingenieurwissenschaften, R\u00fcsselsheim, 65428, Deutschland",
+    "name": "Engelhard, Mathis",
+    "orcid": null
+   },
+   {
+    "affiliation": "Istituto Ricerche Solari, IRSOL, Universit\u00e0 della Svizzera italiana, Locarno, 6605, Switzerland",
+    "name": "Bianda. Michele",
+    "orcid": null
+   },
+   {
+    "affiliation": "Istituto Ricerche Solari, IRSOL, Universit\u00e0 della Svizzera italiana, Locarno, 6605, Switzerland",
+    "name": "Paglia, Filippo",
+    "orcid": null
+   },
+   {
+    "affiliation": "Istituto Ricerche Solari, IRSOL, Universit\u00e0 della Svizzera italiana, Locarno, 6605, Switzerland",
+    "name": "Stenflo, Jan",
+    "orcid": null
+   },
+   {
+    "affiliation": "Hochschule RheinMain, Fachbereich Ingenieurwissenschaften, R\u00fcsselsheim, 65428, Deutschland",
+    "name": "K\u00fcveler, Gerd",
+    "orcid": null
+   },
+   {
+    "affiliation": "Hochschule RheinMain, Fachbereich Ingenieurwissenschaften, R\u00fcsselsheim, 65428, Deutschland",
+    "name": "Plewe, Rouven",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.6399778",
+  "grants": [],
+  "id": "6399778",
+  "owners": [
+   "241084"
+  ],
+  "publication_date": "2017-09-01",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "6421450": {
+  "communities": [],
+  "conceptrecid": "6421449",
+  "creators": [
+   {
+    "affiliation": "Heidelberg Institute of Global Health",
+    "name": "Deckert, Andreas",
+    "orcid": "0000-0003-0526-6249"
+   }
+  ],
+  "doi": "10.5281/zenodo.6421450",
+  "grants": [],
+  "id": "6421450",
+  "owners": [
+   "109151"
+  ],
+  "publication_date": "2022-04-07",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "6449297": {
+  "communities": [],
+  "conceptrecid": "6436942",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Y\u00e9sica Fern\u00e1ndez Ramos",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Carlos Ruiz Salvador",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.6449297",
+  "grants": [],
+  "id": "6449297",
+  "owners": [
+   "334367"
+  ],
+  "publication_date": "2022-04-10",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "6628501": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "6628500",
+  "creators": [
+   {
+    "affiliation": "University of Exeter",
+    "name": "Omeyer, Lucy",
+    "orcid": "0000-0002-1084-0578"
+   },
+   {
+    "affiliation": "University of Exeter",
+    "name": "McKinley, Trevelyan",
+    "orcid": null
+   },
+   {
+    "affiliation": "Renatura Congo*",
+    "name": "Br\u00e9heret, Nathalie",
+    "orcid": null
+   },
+   {
+    "affiliation": "Renatura Congo*",
+    "name": "Bal, Ga\u00eblle",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Sussex",
+    "name": "Petchell Balchin, George",
+    "orcid": null
+   },
+   {
+    "affiliation": "Wildlife Conservation Society Congo",
+    "name": "Bitsindou, Abdon",
+    "orcid": null
+   },
+   {
+    "affiliation": "Renatura Congo*",
+    "name": "Chauvet, Eva",
+    "orcid": null
+   },
+   {
+    "affiliation": "Wildlife Conservation Society",
+    "name": "Collins, Tim",
+    "orcid": null
+   },
+   {
+    "affiliation": "Wildlife Conservation Society Congo",
+    "name": "Curran, Bryan",
+    "orcid": null
+   },
+   {
+    "affiliation": "Wildlife Conservation Society",
+    "name": "Formia, Angela",
+    "orcid": null
+   },
+   {
+    "affiliation": "Rastoma*",
+    "name": "Girard, Alexandre",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Paris-Saclay",
+    "name": "Girondot, Marc",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Exeter",
+    "name": "Godley, Brendan",
+    "orcid": null
+   },
+   {
+    "affiliation": "Fondation Congolaise Pour La Recherche M\u00e9dicale",
+    "name": "Mavoungou, Jean-Gabriel",
+    "orcid": null
+   },
+   {
+    "affiliation": "Renatura Congo*",
+    "name": "Poli, Laur\u00e8ne",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Exeter",
+    "name": "Tilley, Dominic",
+    "orcid": null
+   },
+   {
+    "affiliation": "Wildlife Conservation Society Congo",
+    "name": "VanLeeuwe, Hilde",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of Exeter",
+    "name": "Metcalfe, Kristian",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.prr4xgxp3",
+  "grants": [],
+  "id": "6628501",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2022-06-09",
+  "related": [
+   {
+    "identifier": "10.5281/zenodo.6626951",
+    "relation": "isSourceOf"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "6885164": {
+  "communities": [],
+  "conceptrecid": "6885163",
+  "creators": [
+   {
+    "affiliation": "ETH Z\u00fcrich",
+    "name": "Giardina Francesco",
+    "orcid": "0000-0002-8359-809X"
+   },
+   {
+    "affiliation": "Columbia University",
+    "name": "Pierre Gentine",
+    "orcid": "0000-0002-0845-8345"
+   },
+   {
+    "affiliation": "Stanford University",
+    "name": "Alexandra Konings",
+    "orcid": "0000-0002-2810-1722"
+   },
+   {
+    "affiliation": "ETH Z\u00fcrich",
+    "name": "Benjamin Stocker",
+    "orcid": "0000-0003-2697-9096"
+   }
+  ],
+  "doi": "10.5281/zenodo.6885164",
+  "grants": [],
+  "id": "6885164",
+  "owners": [
+   "379226"
+  ],
+  "publication_date": "2022-10-27",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "6977534": {
+  "communities": [],
+  "conceptrecid": "6977533",
+  "creators": [
+   {
+    "affiliation": "University of Edinburgh and Royal Botanic Garden Edinburgh",
+    "name": "Anya Palm Courtenay",
+    "orcid": "0000-0002-3475-8106"
+   }
+  ],
+  "doi": "10.5281/zenodo.6977534",
+  "grants": [],
+  "id": "6977534",
+  "owners": [
+   "388746"
+  ],
+  "publication_date": "2022-08-09",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "6984601": {
+  "communities": [],
+  "conceptrecid": "6809668",
+  "creators": [
+   {
+    "affiliation": "Department of Chemistry, Lomonosov Moscow State University",
+    "name": "Lev Krasnov",
+    "orcid": "0000-0003-3563-3839"
+   },
+   {
+    "affiliation": "Department of Chemistry, Lomonosov Moscow State University",
+    "name": "Simon Mikhaylov",
+    "orcid": "0000-0002-1986-5480"
+   },
+   {
+    "affiliation": "Sirius University of Science and Technology",
+    "name": "Maxim V. Fedorov",
+    "orcid": "0000-0003-3901-3565"
+   },
+   {
+    "affiliation": "Department of Pharmaceutical Chemistry, Faculty of Life Sciences, University of Vienna",
+    "name": "Sergey Sosnin",
+    "orcid": "0000-0002-3042-7369"
+   }
+  ],
+  "doi": "10.5281/zenodo.6984601",
+  "grants": [],
+  "id": "6984601",
+  "owners": [
+   "159737"
+  ],
+  "publication_date": "2022-07-08",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "6992694": {
+  "communities": [],
+  "conceptrecid": "6992693",
+  "creators": [
+   {
+    "affiliation": "Hochschule Ruhr-West, Germany",
+    "name": "Sonnenschein, Bj\u00f6rn",
+    "orcid": "0000-0001-7992-3964"
+   },
+   {
+    "affiliation": "Universit\u00e4t Duisburg-Essen",
+    "name": "Ziel, Florian",
+    "orcid": "0000-0002-2974-2660"
+   }
+  ],
+  "doi": "10.5281/zenodo.6992694",
+  "grants": [],
+  "id": "6992694",
+  "owners": [
+   "392098"
+  ],
+  "publication_date": "2022-08-15",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7226290": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "7226289",
+  "creators": [
+   {
+    "affiliation": "The Institute for Bird Populations",
+    "name": "Schofield, Lynn",
+    "orcid": "0000-0001-5712-511X"
+   },
+   {
+    "affiliation": "The Institute for Bird Populations",
+    "name": "Siegel, Rodney",
+    "orcid": null
+   },
+   {
+    "affiliation": "The Institute for Bird Populations",
+    "name": "Loffland, Helen",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5061/dryad.1zcrjdfvw",
+  "grants": [],
+  "id": "7226290",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2022-10-19",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7311504": {
+  "communities": [],
+  "conceptrecid": "7311503",
+  "creators": [
+   {
+    "affiliation": "University of California Berkeley",
+    "name": "Carla Cicero",
+    "orcid": "0000-0002-6282-2339"
+   },
+   {
+    "affiliation": "Louisiana State University",
+    "name": "Nicholas A. Mason",
+    "orcid": "0000-0002-5266-463X"
+   },
+   {
+    "affiliation": "University of Minnesota",
+    "name": "Zheng Oong",
+    "orcid": null
+   },
+   {
+    "affiliation": "Stony Brook University",
+    "name": "Pascal O. Title",
+    "orcid": "0000-0002-6316-0736"
+   },
+   {
+    "affiliation": "University of California Berkeley",
+    "name": "Melissa E. Morales",
+    "orcid": null
+   },
+   {
+    "affiliation": "Field Museum of Natural History",
+    "name": "Kevin A. Feldheim",
+    "orcid": "0000-0002-5610-9262"
+   },
+   {
+    "affiliation": "University of California Berkeley",
+    "name": "Michelle S. Koo",
+    "orcid": "0000-0003-0410-722X"
+   },
+   {
+    "affiliation": "University of California Berkeley",
+    "name": "Rauri C. K. Bowie",
+    "orcid": "0000-0001-8328-6021"
+   }
+  ],
+  "doi": "10.5281/zenodo.7311504",
+  "grants": [],
+  "id": "7311504",
+  "owners": [
+   "436771"
+  ],
+  "publication_date": "2022-11-10",
+  "related": [
+   {
+    "identifier": "10.6078/D14Q5N",
+    "relation": "isCitedBy"
+   },
+   {
+    "identifier": "10.15468/dl.usewb5",
+    "relation": "isPartOf"
+   },
+   {
+    "identifier": "10.1002/ece3.9517",
+    "relation": "isCitedBy"
+   },
+   {
+    "identifier": "10.15468/dd.pvqz4h",
+    "relation": "compiles"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7391427": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "7391426",
+  "creators": [
+   {
+    "affiliation": "Stellenbosch University",
+    "name": "Geldenhuys, Dylan",
+    "orcid": "0000-0002-7702-4831"
+   }
+  ],
+  "doi": "10.5061/dryad.qz612jmh1",
+  "grants": [],
+  "id": "7391427",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2023-04-06",
+  "related": [
+   {
+    "identifier": "https://github.com/DylanGeldenhuys/Landmark-detection-for-tsetse-fly-wings",
+    "relation": "isDerivedFrom"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7394851": {
+  "communities": [],
+  "conceptrecid": "7394850",
+  "creators": [
+   {
+    "affiliation": "Lus\u00f3fona University, COPELABS",
+    "name": "Alina Petukhova",
+    "orcid": "0000-0002-0652-6068"
+   },
+   {
+    "affiliation": "Lus\u00f3fona University, COPELABS",
+    "name": "Nuno Fachada",
+    "orcid": "0000-0002-8487-5837"
+   }
+  ],
+  "doi": "10.5281/zenodo.7394851",
+  "grants": [],
+  "id": "7394851",
+  "owners": [
+   "304094"
+  ],
+  "publication_date": "2022-12-03",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7402337": {
+  "communities": [],
+  "conceptrecid": "7402336",
+  "creators": [
+   {
+    "affiliation": "University of Washington",
+    "name": "Qi Cheng",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California San Diego",
+    "name": "Austin Roth",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California San Diego",
+    "name": "Eric Halgren",
+    "orcid": null
+   },
+   {
+    "affiliation": "McGill University",
+    "name": "Denise Klein",
+    "orcid": null
+   },
+   {
+    "affiliation": "McGill University",
+    "name": "Jen-Kai Chen",
+    "orcid": null
+   },
+   {
+    "affiliation": "University of California San Diego",
+    "name": "Rachel I. Mayberry",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.7402337",
+  "grants": [],
+  "id": "7402337",
+  "owners": [
+   "450658"
+  ],
+  "publication_date": "2022-12-05",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7434574": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "7434573",
+  "creators": [
+   {
+    "affiliation": "Tel Aviv University",
+    "name": "Frid, Ori",
+    "orcid": "0000-0003-2901-4900"
+   }
+  ],
+  "doi": "10.5061/dryad.k6djh9wb4",
+  "grants": [],
+  "id": "7434574",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2022-12-13",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7536473": {
+  "communities": [],
+  "conceptrecid": "7536472",
+  "creators": [
+   {
+    "affiliation": "Korea Astronomy and Space Science Institute",
+    "name": "Hosub Song",
+    "orcid": "0000-0001-5371-7003"
+   }
+  ],
+  "doi": "10.5281/zenodo.7536473",
+  "grants": [],
+  "id": "7536473",
+  "owners": [
+   "479128"
+  ],
+  "publication_date": "2023-02-11",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7749092": {
+  "communities": [],
+  "conceptrecid": "7749091",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Ke Shen",
+    "orcid": "0000-0003-3600-0435"
+   },
+   {
+    "affiliation": null,
+    "name": "Mayank Kejriwal",
+    "orcid": "0000-0001-5988-8305"
+   }
+  ],
+  "doi": "10.34740/kaggle/dsv/5132611",
+  "grants": [],
+  "id": "7749092",
+  "owners": [
+   "518318"
+  ],
+  "publication_date": "2023-03-05",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7828124": {
+  "communities": [],
+  "conceptrecid": "7828123",
+  "creators": [
+   {
+    "affiliation": "University of Kiel",
+    "name": "Julia Anna Schwenker",
+    "orcid": "0000-0001-6591-1671"
+   }
+  ],
+  "doi": "10.5281/zenodo.7828124",
+  "grants": [],
+  "id": "7828124",
+  "owners": [
+   "258908"
+  ],
+  "publication_date": "2023-04-14",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7908165": {
+  "communities": [],
+  "conceptrecid": "7908164",
+  "creators": [
+   {
+    "affiliation": "Department of Computer and Information Sciences Covenant University Ota, Nigeria.",
+    "name": "Isewon Itunuoluwa",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.7908165",
+  "grants": [],
+  "id": "7908165",
+  "owners": [
+   "417323"
+  ],
+  "publication_date": "2023-05-08",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "7925050": {
+  "communities": [],
+  "conceptrecid": "7925049",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Sasha Cuerda",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.7925050",
+  "grants": [],
+  "id": "7925050",
+  "owners": [
+   "480401"
+  ],
+  "publication_date": "2023-05-28",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "8039051": {
+  "communities": [
+   "dryad"
+  ],
+  "conceptrecid": "8039050",
+  "creators": [
+   {
+    "affiliation": "University of Sheffield",
+    "name": "Davies, Rob",
+    "orcid": "0000-0002-7795-414X"
+   }
+  ],
+  "doi": "10.5061/dryad.k98sf7mcb",
+  "grants": [],
+  "id": "8039051",
+  "owners": [
+   "90070"
+  ],
+  "publication_date": "2023-06-14",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "8151612": {
+  "communities": [],
+  "conceptrecid": "8151611",
+  "creators": [
+   {
+    "affiliation": "Universidad Distrital \"Francisco Jos\u00e9 de Caldas",
+    "name": "Pinz\u00f3n Rueda, Wilson Alexander",
+    "orcid": "0000-0003-4847-2085"
+   }
+  ],
+  "doi": "10.5281/zenodo.8151612",
+  "grants": [],
+  "id": "8151612",
+  "owners": [
+   "583504"
+  ],
+  "publication_date": "2023-07-15",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "8185199": {
+  "communities": [],
+  "conceptrecid": "8185027",
+  "creators": [
+   {
+    "affiliation": "Joshua",
+    "name": "Konkol",
+    "orcid": "0000-0001-5743-1889"
+   }
+  ],
+  "doi": "10.5281/zenodo.8185199",
+  "grants": [],
+  "id": "8185199",
+  "owners": [
+   "588292"
+  ],
+  "publication_date": "2023-08-11",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "8269187": {
+  "communities": [],
+  "conceptrecid": "8269186",
+  "creators": [
+   {
+    "affiliation": "Department of Biodiversity Conservation and Attractions",
+    "name": "McGrath, Gavan",
+    "orcid": "0000-0002-5020-3813"
+   }
+  ],
+  "doi": "10.5281/zenodo.8269187",
+  "grants": [],
+  "id": "8269187",
+  "owners": [
+   "600211"
+  ],
+  "publication_date": "2023-08-22",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "833051": {
+  "communities": [],
+  "conceptrecid": "833050",
+  "creators": [
+   {
+    "affiliation": null,
+    "name": "Gu, Xiaoling",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Wong, Yongkang",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Peng, Pai",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Shou, Lidan",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Chen, Gang",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Kankanhalli, Mohan",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.833051",
+  "grants": [],
+  "id": "833051",
+  "owners": [
+   "33763"
+  ],
+  "publication_date": "2017-07-21",
+  "related": [
+   {
+    "identifier": "10.1145/3123266.3123441",
+    "relation": "isPartOf"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "8370478": {
+  "communities": [],
+  "conceptrecid": "8370477",
+  "creators": [
+   {
+    "affiliation": "Institute of Meteorology and Climate Research, Karlsruhe Institute of Technology, Karlsruhe, Germany",
+    "name": "Eisenstein, Lea",
+    "orcid": "0000-0001-9977-0176"
+   },
+   {
+    "affiliation": "Institute for Stochastics, Karlsruhe Institute of Technology, Karlsruhe, Germany",
+    "name": "Schulz, Benedikt",
+    "orcid": "0000-0003-1367-1543"
+   },
+   {
+    "affiliation": "Institute of Meteorology and Climate Research, Karlsruhe Institute of Technology, Karlsruhe, Germany",
+    "name": "Pinto, Joaquim G.",
+    "orcid": "0000-0002-8865-1769"
+   },
+   {
+    "affiliation": "Institute of Meteorology and Climate Research, Karlsruhe Institute of Technology, Karlsruhe, Germany",
+    "name": "Knippertz, Peter",
+    "orcid": "0000-0001-9856-619X"
+   }
+  ],
+  "doi": "10.5281/zenodo.8370478",
+  "grants": [],
+  "id": "8370478",
+  "owners": [
+   "347896"
+  ],
+  "publication_date": "2023-09-29",
+  "related": [
+   {
+    "identifier": "10.5194/wcd-2023-10",
+    "relation": "isSupplementTo"
+   },
+   {
+    "identifier": "10.5281/zenodo.6541303",
+    "relation": "requires"
+   },
+   {
+    "identifier": "10.5281/zenodo.7729357",
+    "relation": "isRequiredBy"
+   }
+  ],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ },
+ "8399487": {
+  "communities": [],
+  "conceptrecid": "8399486",
+  "creators": [
+   {
+    "affiliation": "CNR-ISMAR",
+    "name": "Matano, Fabio",
+    "orcid": "0000-0001-7021-9364"
+   },
+   {
+    "affiliation": "CNR-ISMAR",
+    "name": "Ebrahimi, Pooria",
+    "orcid": "0000-0002-2746-8637"
+   },
+   {
+    "affiliation": "CNR-ISMAR",
+    "name": "Angelino, Antimo",
+    "orcid": null
+   },
+   {
+    "affiliation": null,
+    "name": "Grimaldi, Giuseppe Maria",
+    "orcid": null
+   }
+  ],
+  "doi": "10.5281/zenodo.8399487",
+  "grants": [],
+  "id": "8399487",
+  "owners": [
+   "616842"
+  ],
+  "publication_date": "2023-10-02",
+  "related": [],
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  }
+ }
+}
