@@ -35,3 +35,13 @@ def test_conformal_alerts_less_than_registered_on_clean_loads():
 def test_group_id_names_view_and_key():
     entry = {"view": "v", "child": "a.x", "parent": "b.x"}
     assert rs.group_id(entry) == "v:a.x->b.x"
+
+
+def test_summarize_counts_keys_and_failures():
+    one = rs.study_key(FK, make(0.03), 40, 3)
+    two = rs.study_key(FK, make(0.05, seed=1), 40, 3)
+    key = lambda by: {"group": "g", "natural_share": 0.03, "by_loads": {"40": by, "100": by}}  # noqa: E731
+    results = {"keys": [key(one), key(two), {"group": "x", "failed": "boom"}]}
+    out = rs.summarize(results)
+    assert out["40"]["keys"] == 2 and out["40"]["failed_keys"] == 1
+    assert set(out["100"]["registered"]) >= {"far_median", "recall_level1_median"}

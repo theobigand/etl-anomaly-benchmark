@@ -123,8 +123,48 @@ def main() -> None:
             {"group": group_id(entry), "natural_share": entry["share"], "by_loads": per_count}
         )
         print(group_id(entry), flush=True)
-    args.out.write_text(json.dumps({"seeds": args.seeds, "keys": results}, indent=1) + "\n")
+    record = {"seeds": args.seeds, "keys": results}
+    args.out.write_text(json.dumps(record, indent=1) + "\n")
+    args.out.with_name("summary.json").write_text(json.dumps(summarize(record), indent=1) + "\n")
 
 
 if __name__ == "__main__":
     main()
+
+
+def summarize(results: dict) -> dict:
+    """Across keys: false-alert rate per procedure and load count, and its link to natural drift."""
+    out: dict = {}
+    for loads in (str(n) for n in LOAD_COUNTS):
+        rows = [k for k in results["keys"] if "failed" not in k]
+        per = {}
+        for name in cal.PROCEDURES:
+            far = np.array([k["by_loads"][loads]["procedures"][name]["far_mean"] for k in rows])
+            r1 = np.array([k["by_loads"][loads]["procedures"][name]["recall_1"] for k in rows])
+            per[name] = {
+                "far_median": float(np.median(far)),
+                "far_min": float(far.min()),
+                "far_max": float(far.max()),
+                "keys_with_far_at_most_0.10": int((far <= 0.10).sum()),
+                "recall_level1_median": float(np.median(r1)),
+            }
+        drift = np.array(
+            [
+                abs(
+                    k["by_loads"][loads]["orphan_share"]["test"]
+                    - k["by_loads"][loads]["orphan_share"]["validation"]
+                )
+                / max(k["by_loads"][loads]["orphan_share"]["validation"], 1e-9)
+                for k in rows
+            ]
+        )
+        far_reg = np.array(
+            [k["by_loads"][loads]["procedures"]["registered"]["far_mean"] for k in rows]
+        )
+        per["keys"] = len(rows)
+        per["failed_keys"] = len(results["keys"]) - len(rows)
+        per["relative_drift_vs_far_spearman"] = float(
+            __import__("scipy.stats").stats.spearmanr(drift, far_reg).statistic
+        )
+        out[loads] = per
+    return out
