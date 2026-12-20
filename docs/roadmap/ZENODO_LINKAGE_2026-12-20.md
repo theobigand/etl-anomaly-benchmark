@@ -23,8 +23,8 @@ related-identifier target, grant, community or normalized creator name.
 - No shared ORCID identifier, grant or related-identifier target links two candidates.
 
 The exclusion rule (a key shared by more than 10 records is a platform) was written after seeing that two keys carry 61 and 14 records, so it is a post-hoc choice; both readings are kept. The conservative
-reading (every key links) bounds the effect: 152 cautious clusters, which still covers the single contrast (139 raw at design effect 1.3) and not the family (156 raw or more in the
-lowest-variability scenario of `CONFIRMATORY_FAMILY_SIZING_2026-12-20.md`).
+reading (every key links) bounds the effect: 152 cautious clusters, which still covers the single contrast (107 raw clusters, 82 effective at design effect 1.3) and is borderline for the family in its
+lowest-variability scenario (about 130 to 156 raw) and short in the others (`CONFIRMATORY_FAMILY_SIZING_2026-12-20.md`).
 
 ## Reading and limits
 
