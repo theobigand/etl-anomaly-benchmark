@@ -1,0 +1,113 @@
+{
+ "e5": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 1125,
+  "attempts": 1125,
+  "attempts_by_status": {
+   "completed": 1125
+  },
+  "final_status": {
+   "completed": 1125
+  },
+  "planned_runs": 1125,
+  "runs_attempted_more_than_once": 0,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 0,
+  "runs_without_stored_result": 0,
+  "runs_without_stored_result_by_last_status": {},
+  "stored_results": 1125,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
+ "e6": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 750,
+  "attempts": 752,
+  "attempts_by_status": {
+   "completed": 749,
+   "timeout": 3
+  },
+  "final_status": {
+   "completed": 747,
+   "timeout": 3
+  },
+  "planned_runs": 750,
+  "runs_attempted_more_than_once": 2,
+  "runs_retried_after_a_timeout_and_stored": 1,
+  "runs_that_timed_out_at_least_once": 3,
+  "runs_without_stored_result": 2,
+  "runs_without_stored_result_by_last_status": {
+   "timeout": 2
+  },
+  "stored_results": 748,
+  "stored_results_whose_last_attempt_was_not_completed": 1
+ },
+ "e7_main": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 1500,
+  "attempts": 1510,
+  "attempts_by_status": {
+   "completed": 1484,
+   "timeout": 26
+  },
+  "final_status": {
+   "completed": 1481,
+   "timeout": 19
+  },
+  "planned_runs": 1500,
+  "runs_attempted_more_than_once": 10,
+  "runs_retried_after_a_timeout_and_stored": 3,
+  "runs_that_timed_out_at_least_once": 20,
+  "runs_without_stored_result": 17,
+  "runs_without_stored_result_by_last_status": {
+   "timeout": 17
+  },
+  "stored_results": 1483,
+  "stored_results_whose_last_attempt_was_not_completed": 2
+ },
+ "e7_seed2": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 600,
+  "attempts": 609,
+  "attempts_by_status": {
+   "completed": 593,
+   "timeout": 16
+  },
+  "final_status": {
+   "completed": 592,
+   "timeout": 8
+  },
+  "planned_runs": 600,
+  "runs_attempted_more_than_once": 9,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 8,
+  "runs_without_stored_result": 8,
+  "runs_without_stored_result_by_last_status": {
+   "timeout": 8
+  },
+  "stored_results": 592,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
+ "e7_seed3": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 600,
+  "attempts": 609,
+  "attempts_by_status": {
+   "completed": 593,
+   "timeout": 16
+  },
+  "final_status": {
+   "completed": 592,
+   "timeout": 8
+  },
+  "planned_runs": 600,
+  "runs_attempted_more_than_once": 9,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 8,
+  "runs_without_stored_result": 8,
+  "runs_without_stored_result_by_last_status": {
+   "timeout": 8
+  },
+  "stored_results": 592,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ }
+}

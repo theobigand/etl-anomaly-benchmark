@@ -5,7 +5,7 @@ Registration: `verification/studies/exploratory_e7_tuning_2026-12-20.md` (analys
 
 ## Completeness and failures
 
-Main series 1,500 planned runs, 1,481 completed, 19 timed out; two further seed series of 600 planned runs (registered and shift-2 arms), 592 completed and 8 timed out each. Every one of the 35 failures is the
+Main series 1,500 planned runs, 1,481 completed, 19 timed out; two further seed series of 600 planned runs (registered and shift-2 arms), 592 completed and 8 timed out each. (Counts are by the status of the last attempt; 33 of the 35 timed-out runs have no stored result, two left a late result file; 1,510 and 609 attempts were logged for 1,500 and 600 planned runs because resumed workers retried timed-out runs; see `verification/evidence/run_reconciliation_2026-12-20/`.) Every one of the 35 failures is the
 local-outlier-factor detector, tuned or extended, on one of two large tables (OpenML 43066 and 46430); the default variant completed on both. Failures count as recall 0 in the primary contrasts and are
 also shown with the incomplete pairs left out. They happened with ten to thirteen workers on ten cores, so contention is a plausible contributor; this cannot be separated from the cost of tuning
 on large tables. Ten digests of the main series and nine of each seed series have more than one logged attempt (a reverse-order helper worker and the registered shard worker reached the same run; the

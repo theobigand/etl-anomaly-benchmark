@@ -6,7 +6,7 @@ Registration: `verification/studies/exploratory_e6_neural_2026-12-20.md` (design
 
 ## Completeness and failures
 
-750 runs were planned (25 clusters, five arms, six neural detectors). 749 completed. Three timed out at 900 seconds, all the same detector (the local-outlier-based neural detector, LUNAR) on the same table
+750 runs were planned (25 clusters, five arms, six neural detectors). By the status of the last attempt 747 completed and three timed out at 900 seconds (752 attempts were logged because two runs were attempted twice by a reverse worker; 749 attempts completed; one of the three timed-out runs left a late result file, so 748 results are stored; see `verification/evidence/run_reconciliation_2026-12-20/`). The three timeouts are all the same detector (the local-outlier-based neural detector, LUNAR) on the same table
 (OpenML 46430) in three arms (scale 30, shift 2, shift 8). They are kept as failures: nothing was re-run with other settings. By the registered rule a cluster enters a contrast only if every detector of its
 families completed, so that table is excluded from the contrasts of those three arms (24 clusters) and stays in the registered and the scale 3 arms (25). The timeouts happened while the machine was heavily
 loaded by parallel studies and mutation runs (load average above 100 at times), so they may reflect contention rather than a property of the detector; this cannot be separated from the data and is disclosed.
