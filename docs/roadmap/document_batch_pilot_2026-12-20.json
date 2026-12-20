@@ -1,0 +1,4164 @@
+{
+ "seeds": 10,
+ "shapes": {
+  "narrow_fields": 0,
+  "extra_optional_fields": 4
+ },
+ "mean_batch_size": 200,
+ "summary": {
+  "volume_freshness": {
+   "false_alert_rate": 0.15535714285714283,
+   "partial_load_0": {
+    "recall": 1.0,
+    "batches": 17
+   },
+   "partial_load_1": {
+    "recall": 1.0,
+    "batches": 21
+   },
+   "partial_load_2": {
+    "recall": 1.0,
+    "batches": 22
+   },
+   "duplicate_load_0": {
+    "recall": 0.6190476190476191,
+    "batches": 21
+   },
+   "duplicate_load_1": {
+    "recall": 1.0,
+    "batches": 19
+   },
+   "duplicate_load_2": {
+    "recall": 1.0,
+    "batches": 20
+   },
+   "stale_batch_0": {
+    "recall": 0.8333333333333334,
+    "batches": 12
+   },
+   "stale_batch_1": {
+    "recall": 0.7692307692307693,
+    "batches": 13
+   },
+   "stale_batch_2": {
+    "recall": 0.7333333333333333,
+    "batches": 15
+   },
+   "null_spike_0": {
+    "recall": 1.0,
+    "batches": 15
+   },
+   "null_spike_1": {
+    "recall": 1.0,
+    "batches": 14
+   },
+   "null_spike_2": {
+    "recall": 1.0,
+    "batches": 11
+   },
+   "schema_drop_0": {
+    "recall": 1.0,
+    "batches": 14
+   },
+   "schema_drop_1": {
+    "recall": 1.0,
+    "batches": 12
+   },
+   "schema_drop_2": {
+    "recall": 1.0,
+    "batches": 14
+   }
+  },
+  "distribution_distance": {
+   "false_alert_rate": 0.09999999999999999,
+   "partial_load_0": {
+    "recall": 0.17647058823529413,
+    "batches": 17
+   },
+   "partial_load_1": {
+    "recall": 0.42857142857142855,
+    "batches": 21
+   },
+   "partial_load_2": {
+    "recall": 0.7727272727272727,
+    "batches": 22
+   },
+   "duplicate_load_0": {
+    "recall": 0.09523809523809523,
+    "batches": 21
+   },
+   "duplicate_load_1": {
+    "recall": 0.15789473684210525,
+    "batches": 19
+   },
+   "duplicate_load_2": {
+    "recall": 0.1,
+    "batches": 20
+   },
+   "stale_batch_0": {
+    "recall": 0.08333333333333333,
+    "batches": 12
+   },
+   "stale_batch_1": {
+    "recall": 0.07692307692307693,
+    "batches": 13
+   },
+   "stale_batch_2": {
+    "recall": 0.0,
+    "batches": 15
+   },
+   "null_spike_0": {
+    "recall": 0.2,
+    "batches": 15
+   },
+   "null_spike_1": {
+    "recall": 0.42857142857142855,
+    "batches": 14
+   },
+   "null_spike_2": {
+    "recall": 0.2727272727272727,
+    "batches": 11
+   },
+   "schema_drop_0": {
+    "recall": 0.07142857142857142,
+    "batches": 14
+   },
+   "schema_drop_1": {
+    "recall": 0.0,
+    "batches": 12
+   },
+   "schema_drop_2": {
+    "recall": 0.14285714285714285,
+    "batches": 14
+   }
+  },
+  "knn": {
+   "false_alert_rate": 0.0767857142857143,
+   "partial_load_0": {
+    "recall": 0.8823529411764706,
+    "batches": 17
+   },
+   "partial_load_1": {
+    "recall": 1.0,
+    "batches": 21
+   },
+   "partial_load_2": {
+    "recall": 1.0,
+    "batches": 22
+   },
+   "duplicate_load_0": {
+    "recall": 0.23809523809523808,
+    "batches": 21
+   },
+   "duplicate_load_1": {
+    "recall": 1.0,
+    "batches": 19
+   },
+   "duplicate_load_2": {
+    "recall": 1.0,
+    "batches": 20
+   },
+   "stale_batch_0": {
+    "recall": 0.0,
+    "batches": 12
+   },
+   "stale_batch_1": {
+    "recall": 0.0,
+    "batches": 13
+   },
+   "stale_batch_2": {
+    "recall": 0.06666666666666667,
+    "batches": 15
+   },
+   "null_spike_0": {
+    "recall": 0.3333333333333333,
+    "batches": 15
+   },
+   "null_spike_1": {
+    "recall": 1.0,
+    "batches": 14
+   },
+   "null_spike_2": {
+    "recall": 1.0,
+    "batches": 11
+   },
+   "schema_drop_0": {
+    "recall": 1.0,
+    "batches": 14
+   },
+   "schema_drop_1": {
+    "recall": 1.0,
+    "batches": 12
+   },
+   "schema_drop_2": {
+    "recall": 1.0,
+    "batches": 14
+   }
+  },
+  "isolation_forest": {
+   "false_alert_rate": 0.08571428571428572,
+   "partial_load_0": {
+    "recall": 0.4117647058823529,
+    "batches": 17
+   },
+   "partial_load_1": {
+    "recall": 0.7142857142857143,
+    "batches": 21
+   },
+   "partial_load_2": {
+    "recall": 0.9090909090909091,
+    "batches": 22
+   },
+   "duplicate_load_0": {
+    "recall": 0.09523809523809523,
+    "batches": 21
+   },
+   "duplicate_load_1": {
+    "recall": 0.21052631578947367,
+    "batches": 19
+   },
+   "duplicate_load_2": {
+    "recall": 0.15,
+    "batches": 20
+   },
+   "stale_batch_0": {
+    "recall": 0.0,
+    "batches": 12
+   },
+   "stale_batch_1": {
+    "recall": 0.0,
+    "batches": 13
+   },
+   "stale_batch_2": {
+    "recall": 0.06666666666666667,
+    "batches": 15
+   },
+   "null_spike_0": {
+    "recall": 0.3333333333333333,
+    "batches": 15
+   },
+   "null_spike_1": {
+    "recall": 0.42857142857142855,
+    "batches": 14
+   },
+   "null_spike_2": {
+    "recall": 0.45454545454545453,
+    "batches": 11
+   },
+   "schema_drop_0": {
+    "recall": 0.21428571428571427,
+    "batches": 14
+   },
+   "schema_drop_1": {
+    "recall": 0.08333333333333333,
+    "batches": 12
+   },
+   "schema_drop_2": {
+    "recall": 0.14285714285714285,
+    "batches": 14
+   }
+  }
+ },
+ "runs": [
+  {
+   "shape": "narrow_fields",
+   "seed": 0,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    1.0,
+    2
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 0,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.0,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    2
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 0,
+   "detector": "knn",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    2
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 0,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.5,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    2
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 1,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": [
+    1.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    1.0,
+    2
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": [
+    0.5,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    2
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 1,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    0.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    0.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": [
+    0.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.0,
+    2
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 1,
+   "detector": "knn",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    1.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.5,
+    2
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": [
+    0.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    2
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 1,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    0.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    0.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": [
+    0.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.0,
+    2
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 2,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.0,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    1.0,
+    1
+   ],
+   "stale_batch_2": [
+    1.0,
+    1
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": [
+    1.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 2,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": null,
+   "partial_load_1": [
+    0.0,
+    1
+   ],
+   "partial_load_2": [
+    0.5,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.0,
+    2
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": [
+    0.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 2,
+   "detector": "knn",
+   "false_alert_rate": 0.0,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": [
+    1.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 2,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.0,
+    2
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": [
+    0.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 3,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.1428571428571429,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.5,
+    2
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": [
+    1.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    1.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    2
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 3,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1428571428571429,
+   "partial_load_0": null,
+   "partial_load_1": [
+    0.0,
+    1
+   ],
+   "partial_load_2": [
+    0.5,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    0.5,
+    2
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.0,
+    1
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 3,
+   "detector": "knn",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    2
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 3,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    0.5,
+    2
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.0,
+    1
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 4,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    1.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.5,
+    2
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.5,
+    2
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 4,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": [
+    0.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    2
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 4,
+   "detector": "knn",
+   "false_alert_rate": 0.1785714285714286,
+   "partial_load_0": [
+    1.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.5,
+    2
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 4,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.2142857142857143,
+   "partial_load_0": [
+    1.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.5,
+    2
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.5,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 5,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.1428571428571429,
+   "partial_load_0": [
+    1.0,
+    2
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.5,
+    2
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    2
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 5,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": [
+    0.0,
+    2
+   ],
+   "partial_load_1": [
+    0.0,
+    1
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    2
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    2
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 5,
+   "detector": "knn",
+   "false_alert_rate": 0.0,
+   "partial_load_0": [
+    1.0,
+    2
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    2
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    2
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 5,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    0.0,
+    2
+   ],
+   "partial_load_1": [
+    0.0,
+    1
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    2
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    2
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 6,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    1.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    1.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    2
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 6,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    0.0,
+    2
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.0,
+    1
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 6,
+   "detector": "knn",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    2
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 6,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    0.0,
+    2
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.0,
+    1
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 7,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": [
+    1.0,
+    1
+   ],
+   "stale_batch_1": [
+    1.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    2
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 7,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    0.5,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.0,
+    2
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 7,
+   "detector": "knn",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    2
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 7,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    0.5,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.0,
+    2
+   ]
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 8,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    2
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    1.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": [
+    1.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 8,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    2
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.0,
+    2
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": [
+    0.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 8,
+   "detector": "knn",
+   "false_alert_rate": 0.1428571428571429,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    2
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": [
+    1.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 8,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    2
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.5,
+    2
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": [
+    0.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 9,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    1.0,
+    1
+   ],
+   "stale_batch_2": [
+    1.0,
+    1
+   ],
+   "null_spike_0": [
+    1.0,
+    2
+   ],
+   "null_spike_1": null,
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 9,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.5,
+    2
+   ],
+   "null_spike_1": null,
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.0,
+    1
+   ],
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 9,
+   "detector": "knn",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.5,
+    2
+   ],
+   "null_spike_1": null,
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "narrow_fields",
+   "seed": 9,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.5,
+    2
+   ],
+   "null_spike_1": null,
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.0,
+    1
+   ],
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 0,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.3214285714285714,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    3
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    1.0,
+    1
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 0,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.0,
+   "partial_load_0": null,
+   "partial_load_1": [
+    0.0,
+    3
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": [
+    0.0,
+    1
+   ],
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 0,
+   "detector": "knn",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    3
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 0,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": null,
+   "partial_load_1": [
+    0.0,
+    3
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 1,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.2142857142857143,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    1.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    1.0,
+    2
+   ],
+   "null_spike_1": null,
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 1,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1428571428571429,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    0.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.5,
+    2
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.0,
+    2
+   ],
+   "null_spike_1": null,
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 1,
+   "detector": "knn",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.0,
+    2
+   ],
+   "null_spike_1": null,
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 1,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.2857142857142857,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.5,
+    2
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.0,
+    2
+   ],
+   "null_spike_1": null,
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 2,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.2857142857142857,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.5,
+    2
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    1.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 2,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.0,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": null,
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": [
+    0.0,
+    1
+   ],
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 2,
+   "detector": "knn",
+   "false_alert_rate": 0.0,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.5,
+    2
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": [
+    1.0,
+    1
+   ],
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 2,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    2
+   ],
+   "duplicate_load_0": [
+    0.0,
+    2
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": null,
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": [
+    0.0,
+    1
+   ],
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 3,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.1785714285714286,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    3
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.5,
+    2
+   ],
+   "null_spike_0": null,
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    2
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    2
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 3,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1428571428571429,
+   "partial_load_0": null,
+   "partial_load_1": [
+    0.6666666666666666,
+    3
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.5,
+    2
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    2
+   ],
+   "null_spike_0": null,
+   "null_spike_1": null,
+   "null_spike_2": [
+    0.0,
+    2
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.5,
+    2
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 3,
+   "detector": "knn",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    3
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    2
+   ],
+   "null_spike_0": null,
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    2
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    1.0,
+    2
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 3,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    3
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.5,
+    2
+   ],
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": null,
+   "stale_batch_2": [
+    0.0,
+    2
+   ],
+   "null_spike_0": null,
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    2
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": null,
+   "schema_drop_2": [
+    0.0,
+    2
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 4,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.2857142857142857,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.6666666666666666,
+    3
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.5,
+    2
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 4,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    0.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    3
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    2
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 4,
+   "detector": "knn",
+   "false_alert_rate": 0.1785714285714286,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.3333333333333333,
+    3
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    2
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 4,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.1785714285714286,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    0.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.3333333333333333,
+    3
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": null,
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    2
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": null,
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 5,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    2
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    1.0,
+    1
+   ],
+   "stale_batch_1": [
+    1.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 5,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.3214285714285714,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    0.5,
+    2
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": [
+    1.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 5,
+   "detector": "knn",
+   "false_alert_rate": 0.1785714285714286,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    2
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 5,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.1785714285714286,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    2
+   ],
+   "partial_load_2": null,
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 6,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.25,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    2
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    1.0,
+    1
+   ],
+   "stale_batch_2": [
+    1.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 6,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1428571428571429,
+   "partial_load_0": null,
+   "partial_load_1": [
+    0.0,
+    2
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 6,
+   "detector": "knn",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": null,
+   "partial_load_1": [
+    1.0,
+    2
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": [
+    1.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 6,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": null,
+   "partial_load_1": [
+    0.5,
+    2
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": null,
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": [
+    0.0,
+    1
+   ],
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 7,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.3214285714285714,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    1.0,
+    1
+   ],
+   "stale_batch_1": [
+    1.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 7,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1785714285714286,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    1.0,
+    1
+   ],
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 7,
+   "detector": "knn",
+   "false_alert_rate": 0.1785714285714286,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    1.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 7,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.1071428571428571,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": [
+    1.0,
+    1
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    1
+   ],
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    0.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": [
+    0.0,
+    2
+   ],
+   "schema_drop_1": null,
+   "schema_drop_2": null
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 8,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.0357142857142857,
+   "partial_load_0": [
+    1.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    1.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    1.0,
+    1
+   ],
+   "stale_batch_2": [
+    1.0,
+    1
+   ],
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 8,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.1428571428571429,
+   "partial_load_0": [
+    0.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    0.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 8,
+   "detector": "knn",
+   "false_alert_rate": 0.1428571428571429,
+   "partial_load_0": [
+    1.0,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    1.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 8,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.1785714285714286,
+   "partial_load_0": [
+    0.5,
+    2
+   ],
+   "partial_load_1": null,
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": [
+    0.0,
+    1
+   ],
+   "duplicate_load_1": null,
+   "duplicate_load_2": [
+    0.0,
+    2
+   ],
+   "stale_batch_0": null,
+   "stale_batch_1": [
+    0.0,
+    1
+   ],
+   "stale_batch_2": [
+    0.0,
+    1
+   ],
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 9,
+   "detector": "volume_freshness",
+   "false_alert_rate": 0.3214285714285714,
+   "partial_load_0": [
+    1.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.5,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": [
+    1.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 9,
+   "detector": "distribution_distance",
+   "false_alert_rate": 0.0714285714285714,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.0,
+    2
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 9,
+   "detector": "knn",
+   "false_alert_rate": 0.0,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    1.0,
+    2
+   ],
+   "duplicate_load_2": [
+    1.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    1.0,
+    1
+   ],
+   "schema_drop_2": [
+    1.0,
+    1
+   ]
+  },
+  {
+   "shape": "extra_optional_fields",
+   "seed": 9,
+   "detector": "isolation_forest",
+   "false_alert_rate": 0.0,
+   "partial_load_0": [
+    0.0,
+    1
+   ],
+   "partial_load_1": [
+    1.0,
+    1
+   ],
+   "partial_load_2": [
+    1.0,
+    1
+   ],
+   "duplicate_load_0": null,
+   "duplicate_load_1": [
+    0.0,
+    2
+   ],
+   "duplicate_load_2": [
+    0.0,
+    1
+   ],
+   "stale_batch_0": [
+    0.0,
+    2
+   ],
+   "stale_batch_1": null,
+   "stale_batch_2": null,
+   "null_spike_0": [
+    0.0,
+    1
+   ],
+   "null_spike_1": [
+    1.0,
+    1
+   ],
+   "null_spike_2": null,
+   "schema_drop_0": null,
+   "schema_drop_1": [
+    0.0,
+    1
+   ],
+   "schema_drop_2": [
+    0.0,
+    1
+   ]
+  }
+ ]
+}
