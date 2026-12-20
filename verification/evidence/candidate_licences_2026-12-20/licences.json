@@ -1,0 +1,30 @@
+{
+ "classes": {
+  "n/a": 56,
+  "non_commercial": 6,
+  "open": 198
+ },
+ "effect": {
+  "all": {
+   "best_case_clusters": 259,
+   "cautious_clusters": 225,
+   "records": 260
+  },
+  "without_no_derivatives": {
+   "best_case_clusters": 259,
+   "cautious_clusters": 225,
+   "records": 260
+  },
+  "without_non_commercial_or_no_derivatives": {
+   "best_case_clusters": 253,
+   "cautious_clusters": 221,
+   "records": 254
+  }
+ },
+ "licences": {
+  "cc-by-4.0": 135,
+  "cc-by-nc-4.0": 4,
+  "cc-by-nc-sa-4.0": 2,
+  "cc-zero": 63
+ }
+}
