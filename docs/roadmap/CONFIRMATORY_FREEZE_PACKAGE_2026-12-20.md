@@ -43,6 +43,12 @@ exposure follows; they are content readings, though, and the freeze record shoul
 The 142 clusters used above for the family of three applied the recall-based planning values of contrast a to all three contrasts. They are withdrawn until an effect and a standard deviation are registered for the two neural
 contrasts; coherent-scenario requirements and the unresolved choice of design are in `CONFIRMATORY_FAMILY_SIZING_2026-12-20.md`.
 
+## Count sensitivity to the post-hoc choices (2026-12-20)
+
+The cautious cluster count of the extended list (225) is 189 under the original duplication rule and ranges from 109 to 225 over a grid of 36 rules (`DUPLICATION_RULE_SENSITIVITY_2026-12-20.md`); counting every shared
+uploader, community or creator name of the Zenodo records as a link gives 152 (`ZENODO_LINKAGE_2026-12-20.md`). The single-contrast requirement is 107 raw clusters, so the single contrast is covered under every
+reading; the family is not covered under the conservative readings. The freeze record should state which reading it adopts and carry the others as sensitivity.
+
 ## Review caveats (model-assisted methodological review, 2026-12-20)
 
 - The cautious margin for the family of three was 3 clusters on the first list (118 on the extended one); the duplication rule was changed twice after its first run, and counts under the original rule are not given.
