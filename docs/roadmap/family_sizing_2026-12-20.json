@@ -1,0 +1,1867 @@
+{
+ "seed": 20261220,
+ "reps": 1500,
+ "n_grid": [
+  40,
+  640,
+  20
+ ],
+ "cells": [
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 120,
+     "joint": 160,
+     "any": 40
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 160,
+     "joint": 160,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "only_a",
+   "true_effects": [
+    0.05,
+    0.0,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 140,
+     "joint": 160,
+     "any": 120
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 160,
+     "joint": 160,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.05,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 140,
+     "joint": 160,
+     "any": 120
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "opposed",
+   "true_effects": [
+    0.05,
+    -0.05,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 140,
+     "joint": 160,
+     "any": 120
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 160,
+     "joint": 160,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 120,
+     "joint": 140,
+     "any": 40
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 140,
+     "joint": 140,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "only_a",
+   "true_effects": [
+    0.05,
+    0.0,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 140,
+     "joint": 160,
+     "any": 120
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 160,
+     "joint": 160,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.05,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 140,
+     "joint": 160,
+     "any": 120
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "opposed",
+   "true_effects": [
+    0.05,
+    -0.05,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 140,
+     "joint": 160,
+     "any": 120
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 160,
+     "joint": 160,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 260,
+     "joint": 260,
+     "any": 80
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 260,
+     "joint": 260,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "only_a",
+   "true_effects": [
+    0.05,
+    0.0,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 320,
+     "joint": 340,
+     "any": 140
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 340,
+     "joint": 340,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.05,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 340,
+     "joint": 380,
+     "any": 280
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "opposed",
+   "true_effects": [
+    0.05,
+    -0.05,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 320,
+     "joint": 320,
+     "any": 140
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 320,
+     "joint": 320,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 320,
+     "joint": 320,
+     "any": 100
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 320,
+     "joint": 320,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "only_a",
+   "true_effects": [
+    0.05,
+    0.0,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 380,
+     "joint": 380,
+     "any": 140
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 380,
+     "joint": 380,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.05,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 420,
+     "joint": 460,
+     "any": 360
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "opposed",
+   "true_effects": [
+    0.05,
+    -0.05,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 400,
+     "joint": 400,
+     "any": 140
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 120
+    },
+    "gate": {
+     "marginal": 400,
+     "joint": 400,
+     "any": 120
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 340,
+     "joint": 440,
+     "any": 120
+    },
+    "single": {
+     "marginal": 320,
+     "joint": 320,
+     "any": 320
+    },
+    "gate": {
+     "marginal": 440,
+     "joint": 440,
+     "any": 320
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "only_a",
+   "true_effects": [
+    0.05,
+    0.0,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 420,
+     "joint": 460,
+     "any": 340
+    },
+    "single": {
+     "marginal": 340,
+     "joint": 340,
+     "any": 340
+    },
+    "gate": {
+     "marginal": 440,
+     "joint": 440,
+     "any": 340
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.05,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 420,
+     "joint": 480,
+     "any": 300
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "opposed",
+   "true_effects": [
+    0.05,
+    -0.05,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 400,
+     "joint": 480,
+     "any": 320
+    },
+    "single": {
+     "marginal": 340,
+     "joint": 340,
+     "any": 340
+    },
+    "gate": {
+     "marginal": 440,
+     "joint": 440,
+     "any": 340
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 340,
+     "joint": 440,
+     "any": 120
+    },
+    "single": {
+     "marginal": 340,
+     "joint": 340,
+     "any": 340
+    },
+    "gate": {
+     "marginal": 440,
+     "joint": 440,
+     "any": 340
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "only_a",
+   "true_effects": [
+    0.05,
+    0.0,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 420,
+     "joint": 500,
+     "any": 320
+    },
+    "single": {
+     "marginal": 320,
+     "joint": 320,
+     "any": 320
+    },
+    "gate": {
+     "marginal": 460,
+     "joint": 460,
+     "any": 320
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.05,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 400,
+     "joint": 480,
+     "any": 320
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "opposed",
+   "true_effects": [
+    0.05,
+    -0.05,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 420,
+     "joint": 460,
+     "any": 320
+    },
+    "single": {
+     "marginal": 320,
+     "joint": 320,
+     "any": 320
+    },
+    "gate": {
+     "marginal": 420,
+     "joint": 420,
+     "any": 320
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": null,
+     "joint": null,
+     "any": 220
+    },
+    "single": {
+     "marginal": 340,
+     "joint": 340,
+     "any": 340
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": 340
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "only_a",
+   "true_effects": [
+    0.05,
+    0.0,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": null,
+     "joint": null,
+     "any": 380
+    },
+    "single": {
+     "marginal": 340,
+     "joint": 340,
+     "any": 340
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": 340
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.05,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "opposed",
+   "true_effects": [
+    0.05,
+    -0.05,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": null,
+     "joint": null,
+     "any": 380
+    },
+    "single": {
+     "marginal": 320,
+     "joint": 320,
+     "any": 320
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": 320
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": null,
+     "joint": null,
+     "any": 260
+    },
+    "single": {
+     "marginal": 340,
+     "joint": 340,
+     "any": 340
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": 340
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "only_a",
+   "true_effects": [
+    0.05,
+    0.0,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": null,
+     "joint": null,
+     "any": 400
+    },
+    "single": {
+     "marginal": 340,
+     "joint": 340,
+     "any": 340
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": 340
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.05,
+    0.05
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "opposed",
+   "true_effects": [
+    0.05,
+    -0.05,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": null,
+     "joint": null,
+     "any": 400
+    },
+    "single": {
+     "marginal": 340,
+     "joint": 340,
+     "any": 340
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": 340
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "only_a",
+   "true_effects": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.1,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 40,
+     "joint": 60,
+     "any": 40
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "opposed",
+   "true_effects": [
+    0.1,
+    -0.1,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "only_a",
+   "true_effects": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 40,
+     "joint": 60,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.1,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 40,
+     "joint": 60,
+     "any": 40
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "opposed",
+   "true_effects": [
+    0.1,
+    -0.1,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 40,
+     "joint": 60,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 80,
+     "joint": 80,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 80,
+     "joint": 80,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "only_a",
+   "true_effects": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 80,
+     "joint": 80,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 80,
+     "joint": 80,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.1,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 80
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "opposed",
+   "true_effects": [
+    0.1,
+    -0.1,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 80,
+     "joint": 80,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 80,
+     "joint": 80,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "only_a",
+   "true_effects": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.1,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 100,
+     "joint": 120,
+     "any": 100
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "opposed",
+   "true_effects": [
+    0.1,
+    -0.1,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40,
+     "any": 40
+    },
+    "gate": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 40
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 100,
+     "joint": 120,
+     "any": 40
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 100
+    },
+    "gate": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 100
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "only_a",
+   "true_effects": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 80
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 100
+    },
+    "gate": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 100
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.1,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 100,
+     "joint": 140,
+     "any": 100
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.0,
+   "scenario": "opposed",
+   "true_effects": [
+    0.1,
+    -0.1,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 80
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 100
+    },
+    "gate": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 100
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 100,
+     "joint": 120,
+     "any": 40
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 100
+    },
+    "gate": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 100
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "only_a",
+   "true_effects": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 120,
+     "joint": 140,
+     "any": 100
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 100
+    },
+    "gate": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 100
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.1,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 100
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "rho": 0.5,
+   "scenario": "opposed",
+   "true_effects": [
+    0.1,
+    -0.1,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 120,
+     "joint": 140,
+     "any": 80
+    },
+    "single": {
+     "marginal": 80,
+     "joint": 80,
+     "any": 80
+    },
+    "gate": {
+     "marginal": 120,
+     "joint": 120,
+     "any": 80
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 220,
+     "joint": 220,
+     "any": 60
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 100
+    },
+    "gate": {
+     "marginal": 220,
+     "joint": 220,
+     "any": 100
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "only_a",
+   "true_effects": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 260,
+     "joint": 260,
+     "any": 100
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 100
+    },
+    "gate": {
+     "marginal": 260,
+     "joint": 260,
+     "any": 100
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.1,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 260,
+     "joint": 280,
+     "any": 220
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.0,
+   "scenario": "opposed",
+   "true_effects": [
+    0.1,
+    -0.1,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 240,
+     "joint": 240,
+     "any": 100
+    },
+    "single": {
+     "marginal": 80,
+     "joint": 80,
+     "any": 80
+    },
+    "gate": {
+     "marginal": 240,
+     "joint": 240,
+     "any": 80
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "equal_gaps",
+   "true_effects": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 240,
+     "joint": 240,
+     "any": 80
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 100
+    },
+    "gate": {
+     "marginal": 240,
+     "joint": 240,
+     "any": 100
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "only_a",
+   "true_effects": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 300,
+     "joint": 300,
+     "any": 120
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100,
+     "any": 100
+    },
+    "gate": {
+     "marginal": 300,
+     "joint": 300,
+     "any": 100
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "only_b",
+   "true_effects": [
+    0.0,
+    0.1,
+    0.1
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 320,
+     "joint": 340,
+     "any": 280
+    },
+    "single": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null,
+     "any": null
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.0,
+   "rho": 0.5,
+   "scenario": "opposed",
+   "true_effects": [
+    0.1,
+    -0.1,
+    0.0
+   ],
+   "min_clusters": {
+    "holm": {
+     "marginal": 300,
+     "joint": 300,
+     "any": 120
+    },
+    "single": {
+     "marginal": 80,
+     "joint": 80,
+     "any": 80
+    },
+    "gate": {
+     "marginal": 300,
+     "joint": 300,
+     "any": 80
+    }
+   }
+  }
+ ]
+}

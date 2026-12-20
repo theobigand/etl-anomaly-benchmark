@@ -38,6 +38,11 @@ so that the freeze record can accept or reject them: (1) structure loading throu
 (`tools/openml_views.py`), which drops constant, mostly missing and identifier-like columns. None reads a target, a label, a score or a detector result, and none gives a performance outcome, so no outcome
 exposure follows; they are content readings, though, and the freeze record should state that it accepts them.
 
+## Family requirement withdrawn (2026-12-20)
+
+The 142 clusters used above for the family of three applied the recall-based planning values of contrast a to all three contrasts. They are withdrawn until an effect and a standard deviation are registered for the two neural
+contrasts; coherent-scenario requirements and the unresolved choice of design are in `CONFIRMATORY_FAMILY_SIZING_2026-12-20.md`.
+
 ## Review caveats (model-assisted methodological review, 2026-12-20)
 
 - The cautious margin for the family of three was 3 clusters on the first list (118 on the extended one); the duplication rule was changed twice after its first run, and counts under the original rule are not given.
