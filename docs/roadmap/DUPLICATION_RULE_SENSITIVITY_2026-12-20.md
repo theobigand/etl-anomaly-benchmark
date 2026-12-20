@@ -20,7 +20,7 @@ The original rule is (dense counted, raw pairs, 3 columns, 0.8); the rule kept s
 Over all 36 rules, the cautious cluster count of the list ranges from 109 to 225 (median 216) and the best-case count from 121 to 259 (median 248). Under 34 of the 36 rules at least 130 cautious clusters remain, the
 single-contrast requirement at design effect 1.3 being 139 raw; it falls below only for the two loosest rules (Jaccard 0.6 with two matching columns, counting raw pairs). Seven candidate tables are flagged under
 every rule: `openml_41968`, `openml_45969` (derived copies of tables of the development pool), `openml_46467` with `openml_46511`, and `zenodo_3522106` with `zenodo_7247003` (shared content), and
-`zenodo_4777367`.
+`zenodo_4777367` (which shares seven columns with `openml_279`).
 
 ## Reading
 
