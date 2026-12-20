@@ -49,7 +49,7 @@ It is not frozen.
 
 ## 2e. The family of three at an effect of 0.10
 
-The selection rule of the protocol draft carries the family of three contrasts when its required clusters fit. With the same planning sigma (0.318), one-sided Holm over three comparisons and an effect of 0.10,
+The selection rule of the protocol draft carries the family of three contrasts when its required clusters fit. With the same planning sigma (0.318), tests of level 0.05/3 (two-sided, equal to one-sided at 0.025/3; Bonferroni sizing, which Holm can only improve) and an effect of 0.10,
 the registered rule needs 109, 142 and 175 clusters at design effects 1.0, 1.3 and 1.6. The candidate list has 145 clusters on the cautious reading and 176 on the best reading, so the family fits at the
 registered design effect 1.3 on both readings (by 3 clusters on the cautious one) and at 1.6 only on the best reading. The margin on the cautious reading is thin: a design effect above about 1.33 breaks it.
 

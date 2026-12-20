@@ -30,6 +30,12 @@ content-based duplication audit (`verification/evidence/duplication_audit_2026-1
 3. Register the 0.10 amendment as in force only after step 2, stating that it is a power-driven concession and that 0.05 stays exploratory.
 4. Lift the freeze for the confirmatory purpose and write the authorization record binding study, groups, detectors and configuration digest. Not done.
 
+## Review caveats (model-assisted methodological review, 2026-12-20)
+
+- The cautious margin for the family of three was 3 clusters on the first list (118 on the extended one); the duplication rule was changed twice after its first run, and counts under the original rule are not given.
+- Clusters are treated as independent for planning; the design effect 1.3 is not estimated for this list, and 121 of 177 earlier records are Zenodo records whose independence rests on stated authors.
+- The family-of-three sizing uses the planning standard deviation 0.318 and effect 0.10, neither registered for the family; the contrasts are linearly dependent.
+
 ## Limits
 
 The draft restates counts from the candidate list; it adds no evidence about independence or exposure. A cluster counted here may still be removed by step 1.
