@@ -1,21 +1,12 @@
 {
- "keys": 190,
+ "keys": 189,
  "regimes": {
   "high": 2,
   "low": 8,
   "none": 163,
-  "usable": 17
+  "usable": 16
  },
  "usable": [
-  {
-   "checked": 703181,
-   "child": "pas2.OTHER_ID",
-   "family": "fec_federal_campaign_finance_2024",
-   "orphans": 84215,
-   "parent": "cm.CMTE_ID",
-   "share": 0.11976290599433147,
-   "view": "fec_federal_campaign_finance_2024"
-  },
   {
    "checked": 701557,
    "child": "pas2.CAND_ID",
@@ -157,7 +148,7 @@
   "stackexchange",
   "zen_3pfl"
  ],
- "usable_keys": 16,
+ "usable_keys": 15,
  "usable_views": 3,
  "views": 37,
  "zero_orphan_keys": 163

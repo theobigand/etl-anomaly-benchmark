@@ -20,6 +20,8 @@ from pathlib import Path
 
 REGISTRY = "verification/evidence/dataset_registry_v2"
 MIN_CHECKED, LOW, HIGH = 2400, 0.001, 0.30
+#: the keys the unit does not model as a plain foreign key (research/relational_units.UNMODELLED)
+UNMODELLED = {("fec_federal_campaign_finance_2024", "pas2.OTHER_ID")}
 
 
 def family(view: str, child: str) -> str:
@@ -33,7 +35,7 @@ def build(root: Path) -> dict:
     keys = []
     for view, entry in sorted(manifest.items()):
         for r in entry.get("relations") or supplement.get(view, []):
-            if r["checked"] > 0:
+            if r["checked"] > 0 and (view, r["child"]) not in UNMODELLED:
                 keys.append(
                     {
                         "view": view,
