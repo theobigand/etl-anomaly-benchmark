@@ -31,8 +31,8 @@ to 0.47, ham 0.32 to 0.38 under the registered rule) and recovers at level 2.
 - The cause is drift of the natural orphan share in file order, which no calibration sample from earlier loads can anticipate. Examples (mean orphan share, validation loads against test loads): coffee 0.049
   against 0.204; gardening 0.047 against 0.086; the federal committee-to-candidate links 0.004 against 0.041 to 0.043. The rank correlation between the relative drift and the registered rule's false-alert
   rate across keys is 0.53 (40 loads) and 0.54 (100 loads), a descriptive figure over 15 keys that are not independent (ten are one family).
-- Sources with a stable natural rate (economics, earthscience, ham, 3dprinting) are where the conformal and registered rules come closest to the nominal rate (0.05 to 0.14 at 100 loads); the rule is usable only
-  where the natural orphan process is stationary, and nothing in the label-free data says which sources those are before the test loads arrive.
+- Sources whose natural rate is nearly constant between validation and test loads are where the registered rule comes closest to nominal (economics 0.07, ham 0.11, 3dprinting 0.11 at 100 loads), but stability
+  is not sufficient: earthscience (0.172 against 0.179) still has 0.30, because the share varies between individual loads. Nothing in label-free data says in advance which sources behave well.
 - More loads help modestly (the registered median falls from 0.20 to 0.12).
 - The load order is file order because these tables have no load time; whether time-ordered real loads drift less is not tested.
 
