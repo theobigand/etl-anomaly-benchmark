@@ -1,0 +1,252 @@
+{
+ "tables": 674,
+ "candidates": 424,
+ "reference": 250,
+ "unreadable": [],
+ "related_pairs": [
+  {
+   "a": "flat/flat_uci_110_C1.csv",
+   "b": "flat/openml_41968.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    7,
+    100
+   ]
+  },
+  {
+   "a": "flat/flat_uci_257_C1.csv",
+   "b": "flat/openml_41968.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    5,
+    100
+   ]
+  },
+  {
+   "a": "flat/flat_uci_257_C1.csv",
+   "b": "flat/zenodo_4777367.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    5,
+    40
+   ]
+  },
+  {
+   "a": "flat/flat_uci_381_C1.csv",
+   "b": "flat/openml_42800.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    4,
+    5
+   ]
+  },
+  {
+   "a": "flat/flat_uci_396_C1.csv",
+   "b": "flat/openml_41968.csv",
+   "matching_columns": 50,
+   "sketched_columns": [
+    53,
+    100
+   ]
+  },
+  {
+   "a": "flat/flat_uci_396_C1.csv",
+   "b": "flat/openml_44150.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    53,
+    14
+   ]
+  },
+  {
+   "a": "flat/flat_uci_396_C1.csv",
+   "b": "flat/zenodo_4777367.csv",
+   "matching_columns": 6,
+   "sketched_columns": [
+    53,
+    40
+   ]
+  },
+  {
+   "a": "flat/openml_279.csv",
+   "b": "flat/zenodo_4777367.csv",
+   "matching_columns": 7,
+   "sketched_columns": [
+    56,
+    40
+   ]
+  },
+  {
+   "a": "flat/openml_41968.csv",
+   "b": "flat/zenodo_4777367.csv",
+   "matching_columns": 6,
+   "sketched_columns": [
+    100,
+    40
+   ]
+  },
+  {
+   "a": "flat/openml_41968.csv",
+   "b": "pool/110.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    100,
+    7
+   ]
+  },
+  {
+   "a": "flat/openml_41968.csv",
+   "b": "pool/183.csv",
+   "matching_columns": 100,
+   "sketched_columns": [
+    100,
+    123
+   ]
+  },
+  {
+   "a": "flat/openml_41968.csv",
+   "b": "pool/257.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    100,
+    5
+   ]
+  },
+  {
+   "a": "flat/openml_41968.csv",
+   "b": "pool/39.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    100,
+    6
+   ]
+  },
+  {
+   "a": "flat/openml_41968.csv",
+   "b": "uci_wave2/172.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    100,
+    73
+   ]
+  },
+  {
+   "a": "flat/openml_41968.csv",
+   "b": "uci_wave2/396.csv",
+   "matching_columns": 50,
+   "sketched_columns": [
+    100,
+    53
+   ]
+  },
+  {
+   "a": "flat/openml_42800.csv",
+   "b": "pool/381.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    5,
+    4
+   ]
+  },
+  {
+   "a": "flat/openml_43653.csv",
+   "b": "uci_wave2/172.csv",
+   "matching_columns": 7,
+   "sketched_columns": [
+    31,
+    73
+   ]
+  },
+  {
+   "a": "flat/openml_44150.csv",
+   "b": "uci_wave2/396.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    14,
+    53
+   ]
+  },
+  {
+   "a": "flat/openml_45969.csv",
+   "b": "pool/544.csv",
+   "matching_columns": 8,
+   "sketched_columns": [
+    8,
+    8
+   ]
+  },
+  {
+   "a": "flat/openml_46467.csv",
+   "b": "flat/openml_46511.csv",
+   "matching_columns": 5,
+   "sketched_columns": [
+    5,
+    5
+   ]
+  },
+  {
+   "a": "flat/zenodo_3522106.csv",
+   "b": "flat/zenodo_7247003.csv",
+   "matching_columns": 5,
+   "sketched_columns": [
+    5,
+    5
+   ]
+  },
+  {
+   "a": "flat/zenodo_4777367.csv",
+   "b": "pool/183.csv",
+   "matching_columns": 6,
+   "sketched_columns": [
+    40,
+    123
+   ]
+  },
+  {
+   "a": "flat/zenodo_4777367.csv",
+   "b": "pool/257.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    40,
+    5
+   ]
+  },
+  {
+   "a": "flat/zenodo_4777367.csv",
+   "b": "uci_wave2/172.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    40,
+    73
+   ]
+  },
+  {
+   "a": "flat/zenodo_4777367.csv",
+   "b": "uci_wave2/396.csv",
+   "matching_columns": 6,
+   "sketched_columns": [
+    40,
+    53
+   ]
+  }
+ ],
+ "candidates_with_a_related_table": [
+  "flat/openml_279.csv",
+  "flat/openml_41968.csv",
+  "flat/openml_42800.csv",
+  "flat/openml_43653.csv",
+  "flat/openml_44150.csv",
+  "flat/openml_45969.csv",
+  "flat/openml_46467.csv",
+  "flat/openml_46511.csv",
+  "flat/zenodo_3522106.csv",
+  "flat/zenodo_4777367.csv",
+  "flat/zenodo_7247003.csv"
+ ],
+ "parameters": {
+  "k": 128,
+  "min_distinct": 30,
+  "match": 0.8,
+  "min_columns": 3
+ }
+}
