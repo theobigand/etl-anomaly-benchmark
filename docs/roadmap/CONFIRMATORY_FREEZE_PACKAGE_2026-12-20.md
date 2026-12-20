@@ -30,6 +30,14 @@ content-based duplication audit (`verification/evidence/duplication_audit_2026-1
 3. Register the 0.10 amendment as in force only after step 2, stating that it is a power-driven concession and that 0.05 stays exploratory.
 4. Lift the freeze for the confirmatory purpose and write the authorization record binding study, groups, detectors and configuration digest. Not done.
 
+## Content that has been read about the candidate tables (for the freeze review)
+
+The protocol draft (section 6) says no reserve cluster is read, profiled or loaded by outcome before the freeze lift. Three outcome-blind readings of candidate tables exist and are disclosed here
+so that the freeze record can accept or reject them: (1) structure loading through the executor's table loader (row and column counts, digests; `tools/registry_loadability.py`); (2) the content audit
+(`tools/duplication_audit.py`), which hashes the distinct values of each column of a candidate table into a sketch and compares them with other tables, never reading a label or a score; (3) cleaning
+(`tools/openml_views.py`), which drops constant, mostly missing and identifier-like columns. None reads a target, a label, a score or a detector result, and none gives a performance outcome, so no outcome
+exposure follows; they are content readings, though, and the freeze record should state that it accepts them.
+
 ## Limits
 
 The draft restates counts from the candidate list; it adds no evidence about independence or exposure. A cluster counted here may still be removed by step 1.

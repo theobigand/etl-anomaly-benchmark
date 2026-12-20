@@ -40,3 +40,6 @@ procedure decides.
 
 The audit finds exact value-set overlap only: a rescaled, shuffled-column or re-encoded copy is not detected, nor a subset sampled below the
 128-value sketch resolution. Only the first 500,000 rows of each file were read.
+
+Disclosure: the audit reads column values of candidate tables (hashed value sketches), never a label, a target or a score. It is a content reading in the sense of the reserve protection rule and is listed
+for the freeze review in `docs/roadmap/CONFIRMATORY_FREEZE_PACKAGE_2026-12-20.md`.
