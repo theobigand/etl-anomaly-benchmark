@@ -38,6 +38,12 @@ so that the freeze record can accept or reject them: (1) structure loading throu
 (`tools/openml_views.py`), which drops constant, mostly missing and identifier-like columns. None reads a target, a label, a score or a detector result, and none gives a performance outcome, so no outcome
 exposure follows; they are content readings, though, and the freeze record should state that it accepts them.
 
+## Review caveats (model-assisted methodological review, 2026-12-20)
+
+- The cautious margin for the family of three was 3 clusters on the first list (118 on the extended one); the duplication rule was changed twice after its first run, and counts under the original rule are not given.
+- Clusters are treated as independent for planning; the design effect 1.3 is not estimated for this list, and 121 of 177 earlier records are Zenodo records whose independence rests on stated authors.
+- The family-of-three sizing uses the planning standard deviation 0.318 and effect 0.10, neither registered for the family; the contrasts are linearly dependent.
+
 ## Limits
 
 The draft restates counts from the candidate list; it adds no evidence about independence or exposure. A cluster counted here may still be removed by step 1.

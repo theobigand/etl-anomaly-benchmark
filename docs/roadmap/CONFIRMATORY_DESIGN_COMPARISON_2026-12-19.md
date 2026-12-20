@@ -5,33 +5,32 @@ Tool: `tools/confirmatory_designs.py` (grid fixed in its docstring and committed
 deviation is the registered planning value 0.318, and the effect sizes, cluster counts and scenarios are the grid written in
 the tool. This note authorizes nothing; the reserve stays sealed and the confirmatory run is not authorized.
 
-## 1. Why 0.10 and not only "because it fits"
+## 1. Why 0.10: a feasibility concession, with disclosures (revised 2026-12-20 after a model-assisted methodological review)
 
-The sizing note shows that 0.10 is what the corpus can support (107 effective clusters at design effect 1.3; 416 at 0.05).
-That is a feasibility reason. Three reasons that do not depend on feasibility, none of which uses an outcome:
+The sizing note shows that 0.10 is what the corpus can support (107 effective clusters at design effect 1.3; 416 at 0.05). That is the only reason for registering 0.10. An earlier version of this section gave three
+further reasons (recall resolution at 20 positives, a standardised effect against 0.318, an operational reading). The review found them not to hold and they are withdrawn:
 
-1. Measurement resolution of the registered unit. The registered rule sets the number of injected positives per cluster to
-   at least 20 (`registered_positives`, `research/tests/test_registered_fault_rule.py`), so at that floor one detection
-   moves recall at the 1 percent budget by 0.05. An effect of 0.05 is one additional detected fault out of twenty;
-   with 20 positives the binomial standard deviation of one recall figure is already about 0.11 at recall 0.5. Averaging
-   over clusters recovers it statistically, but the effect is then smaller than what any single cluster can show. 0.10 is
-   two detections out of twenty.
-2. Standardised size. Against the planning standard deviation 0.318, 0.10 is a standardised difference of 0.31 and 0.05 is
-   0.16, below the conventional "small" benchmark of 0.2. Such benchmarks are a weak argument alone; they are a consistency
-   check that 0.10 is a small effect, not a trivial one.
-3. Operational reading. At a 1 percent alert budget a reviewer inspects a fixed small number of units; one more fault caught
-   in ten of the faults present is a difference that changes which detector an operator would choose, whereas one in twenty
-   is within what the choice of random seed or injection draw changes in a single run (not measured here: the repeat
-   variability of one cluster is not available and needs the authorized pilot repeats).
+- Resolution: positives per cluster are max(20, k) and the floor binds only on small tables; the estimand is a mean over clusters, so the step of one detection within one cluster does not limit what a mean over
+  clusters resolves. An effect of 0.05 is measurable in principle; it is unaffordable, not unresolvable.
+- Standardised size: 0.318 is an upper planning bound (0.181 times the planning ratio 1.755). Against the pilot estimate 0.181, 0.05 is 0.28 and 0.10 is 0.55, so the comparison with "small" does not support the choice.
+- Operational reading: it rested on seed variability that has not been measured.
 
-What 0.10 does not claim: a result at 0.10 says nothing about an effect of 0.05, and a failure to confirm at 0.10 is not
-evidence of equivalence. The registered 0.05 stays the exploratory target and is reported in every analysis. Registering
-0.10 is a power-driven concession to what the corpus supports, declared as such, and needs the dated amendment before any
-reserve cluster is opened.
+Disclosures that the earlier text did not make:
+
+- The pilot outcome was known when 0.10 was proposed. The pilot primary mean difference was 0.044 (median 0.013, t interval -0.056 to 0.145; `verification/evidence/pilot_2026-12-04/analysis/report_merged_with_rule_v2_rerun.json`).
+  The planning standard deviation is itself a pilot statistic, so the statement "uses no outcome" is wrong; what is true is that no confirmatory data exist and no reserve cluster was read. At a true difference of 0.044 and
+  about 111 effective clusters, power at 0.05 level is low (about 0.3 by hand calculation, not simulated here), so a confirmatory result may well be inconclusive.
+- A recorded prohibition on redefining the smallest effect after seeing outcomes (`verification/d15_application_2026-12-04.md`) is being reversed. The reversal is justified only as a feasibility concession, and the
+  amendment is registered, if at all, with that statement and not with a claim that 0.10 is the effect that matters.
+- The design effect 1.3 has not been estimated for this candidate list and the simulation does not model the curator-block bootstrap that the protocol uses for the interval (the protocol takes the more conservative
+  of the two intervals), so the quoted power is optimistic.
+
+What 0.10 does not claim: a result at 0.10 says nothing about an effect of 0.05, and a failure to confirm at 0.10 is not evidence of equivalence. The registered 0.05 stays the exploratory target and is reported in
+every analysis.
 
 ## 2. Designs compared (two-sided familywise level 0.05, standard deviation 0.318)
 
-Single primary contrast; Bonferroni and Holm over three; fixed-order sequence over three; conjunctive (all three must
+Single primary contrast; Bonferroni and Holm over three (two-sided tests at the stated level, equivalent to one-sided tests at half that level); fixed-order sequence over three; conjunctive (all three must
 reject at 0.05). Contrasts share clusters, so correlations of 0 and 0.5 were simulated; 4000 repetitions per cell. The
 cluster counts are effective clusters, that is the raw count divided by the design effect.
 
@@ -50,7 +49,7 @@ Effect 0.10, all three contrasts truly 0.10, correlation 0: probability that eve
 | 175 | 0.87 | 0.95 | 0.95 | 0.95 |
 
 With correlation 0.5 the corresponding Holm values are 0.61, 0.76, 0.90, 0.96. At an effect of 0.05 and 175 effective clusters
-no design confirms all three more than 13 percent of the time (Holm 0.13, correlation 0) and even 416 gives 0.69.
+Holm at correlation 0 confirms all three 0.13 of the time (the fixed-sequence and conjunctive designs 0.16 in the same cells; Holm at correlation 0.5, 0.26), and even 416 gives 0.69 for Holm at correlation 0.
 
 ## 3. What follows (design only, not a result)
 
@@ -62,7 +61,7 @@ no design confirms all three more than 13 percent of the time (Holm 0.13, correl
   so, so that a partial confirmation is not read as a failure of the study.
 - The conjunctive design answers a different question (all three contrasts positive) and is not an alternative to a family.
 - The candidate list (145 cautious, 176 best-case raw clusters) gives 111 and 135 effective clusters at design effect 1.3,
-  and 91 and 110 at 1.6. The study is therefore sized for one design-effect assumption; the amendment should state the
+  and 90 and 110 at 1.6 (rounded down). The study is therefore sized for one design-effect assumption; the amendment should state the
   design effect it assumes and treat 1.6 as a sensitivity result.
 - No design was selected by its performance on an outcome; the comparison would not change the registered rule unless a
   dated amendment says so before any reserve cluster is opened.
@@ -72,3 +71,6 @@ no design confirms all three more than 13 percent of the time (Holm 0.13, correl
 Unequal true effects across the three contrasts beyond the one mixed scenario; non-normal cluster differences; a
 curator-block resampling simulation (the design-effect planning value stands in for it); estimating the repeat variability
 of a cluster (needs the authorized pilot).
+
+The three contrasts of the family are linearly dependent (rules minus neural equals rules minus classical plus classical minus neural on the same clusters), so the scenario "all three true effects 0.10" is
+not attainable; the table reads as a bound for a family whose contrasts are only partly correlated.
