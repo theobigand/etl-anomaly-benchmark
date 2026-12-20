@@ -1,0 +1,23 @@
+{
+ "exposed_groups": [
+  "fec_federal_campaign_finance_2024:ccl.CAND_ID->cn.CAND_ID",
+  "fec_federal_campaign_finance_2024:ccl.CMTE_ID->cm.CMTE_ID",
+  "fec_federal_campaign_finance_2024:cm.CAND_ID->cn.CAND_ID",
+  "fec_federal_campaign_finance_2024:pas2.CAND_ID->cn.CAND_ID",
+  "stackexchange:3dprinting/Votes.post_id->3dprinting/Posts.post_id",
+  "stackexchange:astronomy/Votes.post_id->astronomy/Posts.post_id",
+  "stackexchange:beer/Votes.post_id->beer/Posts.post_id",
+  "stackexchange:coffee/Votes.post_id->coffee/Posts.post_id",
+  "stackexchange:earthscience/Votes.post_id->earthscience/Posts.post_id",
+  "stackexchange:economics/Votes.post_id->economics/Posts.post_id",
+  "stackexchange:fitness/Votes.post_id->fitness/Posts.post_id",
+  "stackexchange:gardening/Votes.post_id->gardening/Posts.post_id",
+  "stackexchange:ham/Votes.post_id->ham/Posts.post_id",
+  "stackexchange:health/Votes.post_id->health/Posts.post_id",
+  "zen_3pfl:05_grant_information.duns_no->07_grantee_information.dunsnumber"
+ ],
+ "panel_sha256": "36cbd9dbc0a432f157a9f07e849a1f98859be24822042fa6489918e4919a3ca2",
+ "purpose": "calibration",
+ "rule": "exposed at launch regardless of run outcome",
+ "study": "relational-real-calibration-2026-12-20"
+}

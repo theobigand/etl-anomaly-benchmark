@@ -1,5 +1,22 @@
 {
  "allowed_groups": {
+  "calibration": [
+   "fec_federal_campaign_finance_2024:ccl.CAND_ID->cn.CAND_ID",
+   "fec_federal_campaign_finance_2024:ccl.CMTE_ID->cm.CMTE_ID",
+   "fec_federal_campaign_finance_2024:cm.CAND_ID->cn.CAND_ID",
+   "fec_federal_campaign_finance_2024:pas2.CAND_ID->cn.CAND_ID",
+   "stackexchange:3dprinting/Votes.post_id->3dprinting/Posts.post_id",
+   "stackexchange:astronomy/Votes.post_id->astronomy/Posts.post_id",
+   "stackexchange:beer/Votes.post_id->beer/Posts.post_id",
+   "stackexchange:coffee/Votes.post_id->coffee/Posts.post_id",
+   "stackexchange:earthscience/Votes.post_id->earthscience/Posts.post_id",
+   "stackexchange:economics/Votes.post_id->economics/Posts.post_id",
+   "stackexchange:fitness/Votes.post_id->fitness/Posts.post_id",
+   "stackexchange:gardening/Votes.post_id->gardening/Posts.post_id",
+   "stackexchange:ham/Votes.post_id->ham/Posts.post_id",
+   "stackexchange:health/Votes.post_id->health/Posts.post_id",
+   "zen_3pfl:05_grant_information.duns_no->07_grantee_information.dunsnumber"
+  ],
   "exploratory": [
    "openml_197",
    "openml_198",
@@ -69,6 +86,11 @@
  ],
  "decision_record": "docs/roadmap/DELEGATED_DECISIONS_2026-12-04.md",
  "evidence": {
+  "calibration": {
+   "exposure_ledger": "verification/evidence/relational-real-calibration-2026-12-20/exposure_ledger.json",
+   "panel": "verification/evidence/relational-real-calibration-2026-12-20/panel.json",
+   "panel_sha256": "36cbd9dbc0a432f157a9f07e849a1f98859be24822042fa6489918e4919a3ca2"
+  },
   "exploratory": {
    "exposure_ledger": "verification/evidence/exploratory-e5-non-uci-2026-12-19/exposure_ledger.json",
    "panel": "verification/evidence/exploratory-e5-non-uci-2026-12-19/panel.json",
@@ -87,7 +109,8 @@
  "lifted_purposes": [
   "exploratory",
   "pilot",
-  "sensitivity"
+  "sensitivity",
+  "calibration"
  ],
  "note": "Pilot scope only. Confirmatory is never scopable here (D-15); other purposes need their own allowlist.",
  "panel_sha256": "7d84e87325c64eb2ba7d46bb0264e3096f0ba5bc2311644d5aca6ba6ff8e160c",
