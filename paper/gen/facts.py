@@ -394,6 +394,16 @@ put("eSixTimeouts", sum(_e6s["not_completed_attempts"].values()))
 put("eSixClusters", _e6p["clusters"]); put("eSixK", _e6p["ratio"]["k"], ".2f"); put("eSixKUp", _e6p["ratio"]["upper90"], ".2f")
 put("eSixAMean", _e6p["means"]["a"][0], ".3f"); put("eSixBMean", _e6p["means"]["b"][0], ".3f"); put("eSixRnMean", _e6p["means"]["rn"][0], ".3f")
 put("eSixArmsPassing", sum(a["ratio"]["upper90"] <= 1.5 for a in _e6c.values()))
+# ---- Tuned and extended-budget classical detectors (exploratory, 2026-12-20): figures come from the committed analysis report
+_e7 = ROOT / "verification/evidence/exploratory-e7-tuning-2026-12-20"
+_e7c = j(_e7 / "analysis/tuning_contrast_report.json")
+_e7r = _e7c["contrasts_recall"]["registered:0.0"]
+put("eSevenPlanned", len(j(_e7 / "study_spec.json")["participations"]) * len(j(_e7 / "study_spec.json")["arms"]) * len(j(_e7 / "study_spec.json")["detectors"]))
+put("eSevenTunedGain", _e7r["d1"]["pooled"]["mean"], "+.3f"); put("eSevenTunedLo", _e7r["d1"]["pooled"]["lo90"], "+.3f"); put("eSevenTunedHi", _e7r["d1"]["pooled"]["hi90"], "+.3f")
+put("eSevenExtGain", _e7r["d2"]["pooled"]["mean"], "+.3f"); put("eSevenIforestGain", _e7r["d1"]["iforest"]["mean"], "+.3f")
+put("eSevenSeedRatio", _e7c["seed_sensitivity"]["registered:0.0/d1"]["ratio"], ".2f"); put("eSevenTransfer", _e7c["transfer"]["_tuned"]["spearman"], ".2f")
+put("eSevenArmsFlat", sum(a[n]["pooled"]["reading"] == "no detectable change" for a in _e7c["contrasts_recall"].values() for n in ("d1", "d2")))
+put("eSevenArmsTotal", 2 * len(_e7c["contrasts_recall"]))
 # ---- Event-window unit on real event logs (exploratory, 2026-12-20)
 _ew = j(ROOT / "verification/evidence/event-window-real-2026-12-20/analysis/results.json")
 _ews = j(ROOT / "verification/evidence/event-window-real-2026-12-20/analysis/results_summary.json")
