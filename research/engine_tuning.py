@@ -1,20 +1,23 @@
 """Engine-level hyperparameter selection for the classical detectors, without labels.
 
 A tuned detector is a normal detector whose ``fit`` first chooses its own configuration on the
-training rows alone: the rows are split (seeded) into a fit part and an inner validation part,
-synthetic faults of three fixed kinds (shift, scale, broken correlation) are injected into a copy of
-the inner validation part, every configuration is fitted on the fit part and scored by the area
-under the ROC curve on the corrupted validation part, and the best configuration is refitted on all
-training rows. No test row, validation partition of the engine, label or ground truth is read.
+training rows alone. The rows are split (seeded) into a fit part and an inner validation part.
+Synthetic faults of three fixed kinds (broken correlation, displaced cluster, heavy-tailed noise)
+are injected into a copy of the inner validation part. Every configuration is fitted on the fit
+part and scored by the area under the ROC curve on the corrupted validation part, and the best one
+is refitted on all training rows. No test row, validation partition of the engine, label or ground
+truth is read.
 
 The first configuration is always the library default; the others are seeded random draws from the
 registered space, so the budget (number of configurations, default included) is the same for every
 detector and a budget of one is the default. A configuration that raises, or exceeds the optional
 per-configuration time limit, stays in the trial list as failed, is never selected, and is reported
-with the others. Ties in area go to the earlier configuration, so the choice does not depend on
-timings. Time and peak memory of every configuration are recorded, and the Pareto front over (area,
-seconds, memory) is reported next to the choice. An optional JSONL checkpoint makes the selection
-resumable: a configuration already in the file is read, not run again.
+with the others. The limit is checked after the configuration returns, so it cannot stop a hung
+one: the 900 second subprocess timeout of the campaign runner is the real bound. Ties in area go to
+the earlier configuration, so the choice does not depend on timings. Time and peak memory of every
+configuration are recorded, and the Pareto front over (area, seconds, memory) is reported next to
+the choice. An optional JSONL checkpoint makes the selection resumable: a configuration already in
+the file is read, not run again.
 """
 
 from __future__ import annotations
@@ -37,7 +40,9 @@ BUDGET = 8
 INNER_VALIDATION_SHARE = 0.3
 FAULT_SHARE = 0.1
 MIN_ROWS = 60
-FAULT_KINDS = ("shift", "scale", "correlation")
+#: deliberately not the shift and scale operators of the evaluation arms, so that the selection
+#: does not see the faults it is later scored on
+FAULT_KINDS = ("correlation", "cluster", "heavy_tail")
 #: detector -> (class, search space: argument -> candidate values)
 SPACES: dict[str, tuple[type, dict[str, list[Any]]]] = {
     "iforest": (
@@ -76,11 +81,11 @@ def inject(x: np.ndarray, seed: int) -> tuple[np.ndarray, np.ndarray]:
     for n, row in enumerate(hit):
         kind = FAULT_KINDS[n % len(FAULT_KINDS)]
         chosen = rng.permutation(cols)[:width]
-        if kind == "shift":
-            out[row, chosen] += 3.0 * spread[chosen]
-        elif kind == "scale":
-            out[row, chosen] = out[:, chosen].mean(axis=0) + 3.0 * (
-                out[row, chosen] - out[:, chosen].mean(axis=0)
+        if kind == "cluster":
+            out[row] = rng.normal(size=cols) * 0.3 + 2.5 * spread
+        elif kind == "heavy_tail":
+            out[row, chosen] += (
+                spread[chosen] * rng.standard_cauchy(len(chosen)).clip(-30, 30) * 2.0
             )
         else:
             out[row] = out[rng.integers(0, rows, cols), np.arange(cols)]
