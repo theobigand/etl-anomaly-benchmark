@@ -91,3 +91,14 @@ def test_the_run_is_refused_without_an_authorization_covering_the_logs(tmp_path,
     )
     with pytest.raises(PermissionError):
         ew.main()
+
+
+def test_a_definition_with_a_nearly_empty_window_is_skipped_and_listed(tmp_path, monkeypatch):
+    monkeypatch.setattr(ew, "load_log", lambda views, group: log(n=3000))
+    monkeypatch.setattr(ew, "DEFINITIONS", ("count_200",))
+    monkeypatch.setattr(ew, "cut", lambda frame, definition: [frame.iloc[:5]] * 40)
+    out = ew.study(tmp_path, 1, ("g",))
+    assert out["runs"] == []
+    assert out["skipped"] == [
+        {"group": "g", "definition": "count_200", "windows": 40, "smallest_window": 5}
+    ]

@@ -17,7 +17,7 @@ read for their timestamps, case, activity and resource columns only. No fault la
 ## Procedure
 
 Six window definitions per log: counts of 200, 500, 1,000 and 2,000 events; equal time spans with the average count of 1,000 events; adaptive windows (closed at an idle gap above the 0.9 quantile of the
-gaps once at least half the target count is reached, or at twice the target). The first 400 windows in time order are kept; a definition with fewer than 30 windows is skipped and listed. The first 40
+gaps once at least half the target count is reached, or at twice the target). The first 400 windows in time order are kept; a definition with fewer than 30 windows, or with any window of fewer than 20 events, is skipped and listed (the second condition was added after the first launch stopped with an error on a window of one event, before any result existed; the pilot's partial-load fault needs at least two events to drop). The first 40
 percent of windows are the reference, the next 20 percent the clean validation part, the last 40 percent the test windows, 30 percent of which carry one fault of the pilot's four mechanisms at one of
 three levels (partial load, duplicate load, stale batch, schema drop). Detectors and thresholds are those of the synthetic pilot (volume and freshness rule, distribution distance, nearest neighbours,
 isolation forest; 0.95 quantile of the clean validation scores). Five seeds place the faults. The whole procedure is repeated with the windows in random order (the control): any excess false-alert rate

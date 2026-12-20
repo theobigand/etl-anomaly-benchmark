@@ -36,6 +36,7 @@ DEFINITIONS = ("count_200", "count_500", "count_1000", "count_2000", "time_1000"
 PURPOSE = "descriptive"
 MAX_WINDOWS = 400
 MIN_WINDOWS = 30
+MIN_EVENTS = 20
 GROUPS = (
     "4tu_bpic12",
     "4tu_bpic13_incidents",
@@ -127,8 +128,16 @@ def study(views: Path, seeds: int, groups: tuple[str, ...] = GROUPS) -> dict[str
         log = load_log(views, group)
         for definition in DEFINITIONS:
             windows = cut(log, definition)
-            if len(windows) < MIN_WINDOWS:
-                skipped.append({"group": group, "definition": definition, "windows": len(windows)})
+            smallest = min((len(w) for w in windows), default=0)
+            if len(windows) < MIN_WINDOWS or smallest < MIN_EVENTS:
+                skipped.append(
+                    {
+                        "group": group,
+                        "definition": definition,
+                        "windows": len(windows),
+                        "smallest_window": smallest,
+                    }
+                )
                 continue
             for seed in range(seeds):
                 for shuffled in (False, True):
