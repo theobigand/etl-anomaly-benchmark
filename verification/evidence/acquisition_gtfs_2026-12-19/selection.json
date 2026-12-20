@@ -1,0 +1,412 @@
+{
+ "seed": 20261219,
+ "cap": 4,
+ "candidates": [
+  {
+   "id": "jbda-kochi-suzakicity-GTFS-Susakicity_Bus",
+   "provider": "\u9808\u5d0e\u5e02",
+   "location.country_code": "JP",
+   "urls.direct_download": "https://api.gtfs-data.jp/v2/organizations/kochi-suzakicity/feeds/GTFS-Susakicity_Bus/files/feed.zip?rid=current",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+  },
+  {
+   "id": "jbda-nisshincity-communitybus",
+   "provider": "\u65e5\u9032\u5e02",
+   "location.country_code": "JP",
+   "urls.direct_download": "https://api.gtfs-data.jp/v2/organizations/nisshincity/feeds/communitybus/files/feed.zip?rid=current",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+  },
+  {
+   "id": "jbda-higashiuratown-communitybus",
+   "provider": "\u6771\u6d66\u753a",
+   "location.country_code": "JP",
+   "urls.direct_download": "https://api.gtfs-data.jp/v2/organizations/higashiuratown/feeds/communitybus/files/feed.zip?rid=current",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+  },
+  {
+   "id": "jbda-sagaecity-SagaeCity",
+   "provider": "\u5bd2\u6cb3\u6c5f\u5e02",
+   "location.country_code": "JP",
+   "urls.direct_download": "https://api.gtfs-data.jp/v2/organizations/sagaecity/feeds/SagaeCity/files/feed.zip?rid=current",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/deed.ja"
+  },
+  {
+   "id": "mdb-2449",
+   "provider": "Transport for New South Wales",
+   "location.country_code": "AU",
+   "urls.direct_download": "https://opendata.transport.nsw.gov.au/data/dataset/d1f68d4f-b778-44df-9823-cf2fa922e47f/resource/67974f14-01bf-47b7-bfa5-c7f2f8a950ca/download/full_greater_sydney_gtfs_static_0.zip",
+   "urls.license": "https://opendata.transport.nsw.gov.au/dataset/timetables-complete-gtfs"
+  },
+  {
+   "id": "mdb-1111",
+   "provider": "Codiac Transport",
+   "location.country_code": "CA",
+   "urls.direct_download": "https://www7.moncton.ca/opendata/google_transit.zip",
+   "urls.license": "https://catalogue-moncton.opendata.arcgis.com/datasets/transit-files-gtfs"
+  },
+  {
+   "id": "mdb-2231",
+   "provider": "Karlsruher Verkehrsverbund",
+   "location.country_code": "DE",
+   "urls.direct_download": "https://projekte.kvv-efa.de/GTFS/google_transit.zip",
+   "urls.license": "https://www.kvv.de/fahrplan/fahrplaene/open-data.html"
+  },
+  {
+   "id": "mdb-2839",
+   "provider": "Waltti - Pori",
+   "location.country_code": "FI",
+   "urls.direct_download": "https://tvv.fra1.digitaloceanspaces.com/231.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "mdb-2433",
+   "provider": "Avon Transit",
+   "location.country_code": "US",
+   "urls.direct_download": "https://www.avon.org/DocumentCenter/View/25051/TownOfAvon_gtfs",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "mdb-737",
+   "provider": "Greater Sudbury Transit",
+   "location.country_code": "CA",
+   "urls.direct_download": "https://www.greatersudbury.ca/image/opendata/gtfs.zip",
+   "urls.license": "http://www.greatersudbury.ca/inside-city-hall/open-government/open-data/open-data-apps/"
+  },
+  {
+   "id": "mdb-1130",
+   "provider": "Mikkeli",
+   "location.country_code": "FI",
+   "urls.direct_download": "https://tvv.fra1.digitaloceanspaces.com/227.zip",
+   "urls.license": "https://opendata.waltti.fi/docs#gtfs-packages"
+  },
+  {
+   "id": "mdb-1940",
+   "provider": "konectbus",
+   "location.country_code": "GB",
+   "urls.direct_download": "https://data.discoverpassenger.com/operator/konectbus/dataset/current/download/gtfs",
+   "urls.license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+   "id": "mdb-991",
+   "provider": "ATP Nuoro",
+   "location.country_code": "IT",
+   "urls.direct_download": "https://www.atpnuoro.it/media/files/dati_atpnu.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/deed.it"
+  },
+  {
+   "id": "mdb-2470",
+   "provider": "BC Transit (Pemberton Valley)",
+   "location.country_code": "CA",
+   "urls.direct_download": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=50",
+   "urls.license": "https://www.bctransit.com/open-data/terms-of-use"
+  },
+  {
+   "id": "mdb-3361",
+   "provider": "Hyderabad TGSRTC Bus",
+   "location.country_code": "IN",
+   "urls.direct_download": "https://data.opencity.in/dataset/88e2d145-7ec6-4666-88dd-6cf18b18312e/resource/1b0d18bb-b2fb-4a79-8ed0-1e071da5790c/download/telangana_opendata_gtfs_tgsrtc_08_february_2026.zip",
+   "urls.license": "https://www.tgsrtc.telangana.gov.in/open-data"
+  },
+  {
+   "id": "mdb-1947",
+   "provider": "Oxford Bus",
+   "location.country_code": "GB",
+   "urls.direct_download": "https://data.discoverpassenger.com/operator/oxfordbus/dataset/current/download/gtfs",
+   "urls.license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+   "id": "mdb-1928",
+   "provider": "Brighton & Hove Bus",
+   "location.country_code": "GB",
+   "urls.direct_download": "https://data.discoverpassenger.com/operator/brightonhove/dataset/current/download/gtfs",
+   "urls.license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+   "id": "mdb-867",
+   "provider": "Waltti - Jyv\u00e4skyl\u00e4",
+   "location.country_code": "FI",
+   "urls.direct_download": "https://tvv.fra1.digitaloceanspaces.com/209.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "mdb-2462",
+   "provider": "BC Transit (Hazelton | Kitimat | Terrace)",
+   "location.country_code": "CA",
+   "urls.direct_download": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=26",
+   "urls.license": "https://www.bctransit.com/open-data/terms-of-use"
+  },
+  {
+   "id": "mdb-1953",
+   "provider": "Transdev Blazefield",
+   "location.country_code": "GB",
+   "urls.direct_download": "https://data.discoverpassenger.com/operator/transdevblazefield/dataset/current/download/gtfs",
+   "urls.license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+   "id": "mdb-2883",
+   "provider": "Mountain View Community Shuttle",
+   "location.country_code": "US",
+   "urls.direct_download": "https://gtfs.mvcommunityshuttle.com/gtfs.zip",
+   "urls.license": "https://opendatacommons.org/licenses/by/summary/"
+  },
+  {
+   "id": "tdg-84121",
+   "provider": "Syndicat Intercommunal de Mobilit\u00e9 et d'Organisation Urbaine du Valenciennois",
+   "location.country_code": "BE",
+   "urls.direct_download": "https://www.data.gouv.fr/api/1/datasets/r/982e0826-4118-42d9-9b73-c3d3b455cd4f",
+   "urls.license": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0"
+  },
+  {
+   "id": "mdb-1047",
+   "provider": "Delcomar",
+   "location.country_code": "IT",
+   "urls.direct_download": "https://www.sardegnamobilita.it/opendata/dati_mare.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/deed.it"
+  },
+  {
+   "id": "tdg-81023",
+   "provider": "Saint-Etienne M\u00e9tropole",
+   "location.country_code": "DZ",
+   "urls.direct_download": "https://www.data.gouv.fr/api/1/datasets/r/fc66b270-658c-4678-9794-229a1a8a4938",
+   "urls.license": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0"
+  },
+  {
+   "id": "mdb-1127",
+   "provider": "Waltti - Kotka",
+   "location.country_code": "FI",
+   "urls.direct_download": "https://tvv.fra1.digitaloceanspaces.com/217.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "mdb-2086",
+   "provider": "Miejski Zak\u0142ad Komunikacji w E\u0142ku (MZK E\u0142k)",
+   "location.country_code": "PL",
+   "urls.direct_download": "https://mkuran.pl/gtfs/elk.zip",
+   "urls.license": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "tdg-80437",
+   "provider": "Fluo Grand Est",
+   "location.country_code": "CH",
+   "urls.direct_download": "https://transport.data.gouv.fr/resources/80437/download?token=xdgqKBTAzhw4DSPz6zeGc4c5eW0LhwztcGv4-vpzP4U",
+   "urls.license": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0"
+  },
+  {
+   "id": "mdb-1085",
+   "provider": "Verkehrsverbund Pforzheim-Enzkreis (VPE)",
+   "location.country_code": "DE",
+   "urls.direct_download": "https://www.nvbw.de/fileadmin/user_upload/service/open_data/fahrplandaten_mit_liniennetz/vpe.zip",
+   "urls.license": "https://www.nvbw.de/open-data/fahrplandaten/fahrplandaten-mit-liniennetz"
+  },
+  {
+   "id": "mdb-3041",
+   "provider": "Trasporto Passeggeri Emilia-Romagna",
+   "location.country_code": "IT",
+   "urls.direct_download": "https://solweb.tper.it/web/tools/open-data/open-data-download.aspx?source=solweb.tper.it&filename=gtfsmex&version=20251223&format=zip",
+   "urls.license": "https://solweb.tper.it/web/tools/open-data/open-data.aspx"
+  },
+  {
+   "id": "tdg-76779",
+   "provider": "Communaut\u00e9 d'Agglom\u00e9ration Annemasse - les Voirons Agglom\u00e9ration",
+   "location.country_code": "CH",
+   "urls.direct_download": "https://www.data.gouv.fr/api/1/datasets/r/373e19e2-af0a-4939-9f33-3f1268d1e0bb",
+   "urls.license": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0"
+  },
+  {
+   "id": "mdb-2089",
+   "provider": "Urz\u0105d Miasta Torunia (MZK Toru\u0144)",
+   "location.country_code": "PL",
+   "urls.direct_download": "https://mkuran.pl/gtfs/torun.zip",
+   "urls.license": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "mdb-767",
+   "provider": "Prazska integrovana doprava (PID)",
+   "location.country_code": "CZ",
+   "urls.direct_download": "https://data.pid.cz/PID_GTFS.zip",
+   "urls.license": "https://pid.cz/o-systemu/opendata/"
+  },
+  {
+   "id": "mdb-1288",
+   "provider": "VINE Transit",
+   "location.country_code": "US",
+   "urls.direct_download": "https://data.trilliumtransit.com/gtfs/vinetransit-ca-us/vinetransit-ca-us.zip",
+   "urls.license": "https://vinetransit.com/open-data-portal/"
+  },
+  {
+   "id": "mdb-2091",
+   "provider": "Warszawska Kolej Dojazdowa (WKD)",
+   "location.country_code": "PL",
+   "urls.direct_download": "https://mkuran.pl/gtfs/wkd.zip",
+   "urls.license": "http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "id": "tdg-81026",
+   "provider": "R\u00e9gion Occitanie / Pyr\u00e9n\u00e9es M\u00e9diterran\u00e9e",
+   "location.country_code": "ES",
+   "urls.direct_download": "https://www.data.gouv.fr/api/1/datasets/r/d747fe79-2915-4cdd-8cc5-51a810baaca5",
+   "urls.license": "https://opendatacommons.org/licenses/odbl/1.0/"
+  },
+  {
+   "id": "mdb-2360",
+   "provider": "Mitteldeutscher Verkehrsverbund GmbH (MDV)",
+   "location.country_code": "DE",
+   "urls.direct_download": "https://www.mdv.de/site/uploads/gtfs_mdv.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/deed.de"
+  },
+  {
+   "id": "mdb-2933",
+   "provider": "Just Use Wheels",
+   "location.country_code": "CN",
+   "urls.direct_download": "https://feed.justusewheels.com/hk.gtfs.zip",
+   "urls.license": "https://opendatacommons.org/licenses/odbl/1.0/"
+  },
+  {
+   "id": "mdb-373",
+   "provider": "Piedmont Authority for Regional Transportation (PART)",
+   "location.country_code": "US",
+   "urls.direct_download": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/5137/gtfs.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "mdb-3522",
+   "provider": "Los Reginas",
+   "location.country_code": "ES",
+   "urls.direct_download": "https://github.com/juanmacuevas/ferrynorte-gtfs/releases/download/los-reginas/los-reginas_gtfs.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "tdg-83756",
+   "provider": "COMPAGNIE AUTOBUS DE MONACO",
+   "location.country_code": "MC",
+   "urls.direct_download": "https://www.data.gouv.fr/api/1/datasets/r/2f510784-2957-48e3-b01c-b0e4f9938da7",
+   "urls.license": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0"
+  },
+  {
+   "id": "mdb-772",
+   "provider": "OVA-Aalen, OVA-Bopfingen, Beck+Schubert",
+   "location.country_code": "DE",
+   "urls.direct_download": "https://www.nvbw.de/fileadmin/user_upload/service/open_data/fahrplandaten_mit_liniennetz/oam.zip",
+   "urls.license": "https://www.nvbw.de/open-data/fahrplandaten/fahrplandaten-mit-liniennetz"
+  },
+  {
+   "id": "mdb-2457",
+   "provider": "Hyderabad Metro Rail Ltd.",
+   "location.country_code": "IN",
+   "urls.direct_download": "https://drive.usercontent.google.com/u/0/uc?id=15yr-YE_7BerxTDXCyVOWWkw4nyQlVUpb&export=download",
+   "urls.license": "https://hmrl.co.in/open-data.html"
+  },
+  {
+   "id": "mdb-3659",
+   "provider": "STC Societ\u00e0 Trasporti Cerignola",
+   "location.country_code": "IT",
+   "urls.direct_download": "https://raw.githubusercontent.com/Comune-di-Cerignola/trasporti-gtfs/main/Cerignola_static_gtfs.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "mdb-935",
+   "provider": "Canberra Metro Operations",
+   "location.country_code": "AU",
+   "urls.direct_download": "https://www.transport.act.gov.au/googletransit/google_transit_lr.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  {
+   "id": "mdb-3651",
+   "provider": "\u017byrardowskie Przewozy Autobusowe",
+   "location.country_code": "PL",
+   "urls.direct_download": "https://github.com/minkowskimaciej/zyrardow/raw/main/zyrardow.zip",
+   "urls.license": "https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+  },
+  {
+   "id": "tdg-82386",
+   "provider": "RENFE VIAJEROS SOCIEDAD MERCANTIL ESTATAL SA",
+   "location.country_code": "ES",
+   "urls.direct_download": "https://www.data.gouv.fr/api/1/datasets/r/eae0fa46-087a-4018-ada9-d8add124e635",
+   "urls.license": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0"
+  },
+  {
+   "id": "mdb-3081",
+   "provider": "Reus Transport",
+   "location.country_code": "ES",
+   "urls.direct_download": "https://api.sparelabs.com/v1/gtfs/generate/organization/78112279-c065-4987-be69-bc18ab604142",
+   "urls.license": "https://nap.transportes.gob.es/licencia-datos"
+  },
+  {
+   "id": "mdb-3230",
+   "provider": "Kyiv",
+   "location.country_code": "UA",
+   "urls.direct_download": "http://193.23.225.211:8002/export-gtfs-static",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "mdb-3051",
+   "provider": "Land Transport Authority (Singapore)",
+   "location.country_code": "MY",
+   "urls.direct_download": "https://github.com/thecrapone/singapore-gtfs-2026/raw/main/singapore-gtfs.zip",
+   "urls.license": "https://data.gov.sg/open-data-licence"
+  },
+  {
+   "id": "mdb-3670",
+   "provider": "Public Transport Victoria (PTV)",
+   "location.country_code": "AU",
+   "urls.direct_download": "https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "mdb-1831",
+   "provider": "Office of Transport and Traffic Policy and Planning",
+   "location.country_code": "TH",
+   "urls.direct_download": "https://namtang-api.otp.go.th/download/namtang-gtfs.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "tdg-82683",
+   "provider": "Communaut\u00e9 Urbaine de Dunkerque / R\u00e9seau Dk Bus",
+   "location.country_code": "BE",
+   "urls.direct_download": "https://www.data.gouv.fr/api/1/datasets/r/f51fabfb-9d7a-44b7-bd03-d1032337fb80",
+   "urls.license": "https://opendatacommons.org/licenses/odbl/1.0/"
+  },
+  {
+   "id": "mdb-3046",
+   "provider": "Transport Public Ungheni",
+   "location.country_code": "MD",
+   "urls.direct_download": "https://github.com/UngheniTransport/gtfs/raw/refs/heads/main/ungheni_gtfs.zip",
+   "urls.license": "https://unghenitransport.md/index.php/retea-de-transport/open-data"
+  },
+  {
+   "id": "mdb-983",
+   "provider": "Otago Regional Council (ORC)",
+   "location.country_code": "NZ",
+   "urls.direct_download": "https://www.orc.govt.nz/transit/google_transit.zip",
+   "urls.license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "mdb-2374",
+   "provider": "Lvivavtodor",
+   "location.country_code": "UA",
+   "urls.direct_download": "https://track.ua-gis.com/gtfs/lviv/static.zip",
+   "urls.license": "https://opendata.city-adm.lviv.ua/ne/dataset/lviv-public-transport-gtfs-real-time/resource/eb31a65b-a22b-44b1-83ce-41add24ae652?inner_span=True"
+  },
+  {
+   "id": "tdg-83510",
+   "provider": "CORSICA LINEA",
+   "location.country_code": "DZ",
+   "urls.direct_download": "https://www.data.gouv.fr/api/1/datasets/r/13977931-86ae-4b7a-9598-d222333a5fbd",
+   "urls.license": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0"
+  },
+  {
+   "id": "tdg-82199",
+   "provider": "Eurostar",
+   "location.country_code": "BE",
+   "urls.direct_download": "https://www.data.gouv.fr/api/1/datasets/r/bfd97acd-63f3-4ea4-bfe8-70e4c7fd8d13",
+   "urls.license": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0"
+  },
+  {
+   "id": "mdb-3360",
+   "provider": "Chennai Transport Corporation",
+   "location.country_code": "IN",
+   "urls.direct_download": "https://raw.githubusercontent.com/ungalsoththu/ChennaiGTFS/main/data/chennai-unified-gtfs.zip",
+   "urls.license": "https://opendata.iiitd.edu.in/terms"
+  }
+ ]
+}
