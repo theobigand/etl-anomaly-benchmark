@@ -1,0 +1,359 @@
+{
+ "candidates": 58,
+ "counts": {
+  "not_downloaded": 8,
+  "not_usable": 21,
+  "relational_registered_floor_met": 15,
+  "relational_small_source_only": 14
+ },
+ "rows": [
+  {
+   "disposition": "not_usable",
+   "id": "jbda-kochi-suzakicity-GTFS-Susakicity_Bus",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_jbda_kochi_suzakicity_gtfs_susakicity_bus"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "jbda-nisshincity-communitybus",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_jbda_nisshincity_communitybus"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "jbda-higashiuratown-communitybus",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_jbda_higashiuratown_communitybus"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "jbda-sagaecity-SagaeCity",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_jbda_sagaecity_sagaecity"
+  },
+  {
+   "disposition": "not_downloaded",
+   "id": "mdb-2449",
+   "reason": "larger than the 150 MB limit",
+   "view": "gtfs_mdb_2449"
+  },
+  {
+   "disposition": "not_downloaded",
+   "id": "mdb-1111",
+   "reason": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1016)>",
+   "view": "gtfs_mdb_1111"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-2231",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_2231"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-2839",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_2839"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-2433",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_2433"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-737",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_737"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-1130",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_1130"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-1940",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_1940"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-991",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_991"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-2470",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_2470"
+  },
+  {
+   "disposition": "not_downloaded",
+   "id": "mdb-3361",
+   "reason": "HTTPError: HTTP Error 403: Forbidden",
+   "view": "gtfs_mdb_3361"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-1947",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_1947"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-1928",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_1928"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-867",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_867"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-2462",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_2462"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-1953",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_1953"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-2883",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_2883"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "tdg-84121",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_tdg_84121"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-1047",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_1047"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "tdg-81023",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_tdg_81023"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-1127",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_1127"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-2086",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_2086"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "tdg-80437",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_tdg_80437"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-1085",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_1085"
+  },
+  {
+   "disposition": "not_downloaded",
+   "id": "mdb-3041",
+   "reason": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1016)>",
+   "view": "gtfs_mdb_3041"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "tdg-76779",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_tdg_76779"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-2089",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_2089"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-767",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_767"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-1288",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_1288"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-2091",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_2091"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "tdg-81026",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_tdg_81026"
+  },
+  {
+   "disposition": "not_downloaded",
+   "id": "mdb-2360",
+   "reason": "HTTPError: HTTP Error 404: Not Found",
+   "view": "gtfs_mdb_2360"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-2933",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_2933"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-373",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_373"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-3522",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_3522"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "tdg-83756",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_tdg_83756"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-772",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_772"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-2457",
+   "reason": "not a zip archive",
+   "view": "gtfs_mdb_2457"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-3659",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_3659"
+  },
+  {
+   "disposition": "not_downloaded",
+   "id": "mdb-935",
+   "reason": "HTTPError: HTTP Error 403: Forbidden",
+   "view": "gtfs_mdb_935"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-3651",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_3651"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "tdg-82386",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_tdg_82386"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-3081",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_3081"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-3230",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_3230"
+  },
+  {
+   "disposition": "not_downloaded",
+   "id": "mdb-3051",
+   "reason": "larger than the 150 MB limit",
+   "view": "gtfs_mdb_3051"
+  },
+  {
+   "disposition": "not_downloaded",
+   "id": "mdb-3670",
+   "reason": "larger than the 150 MB limit",
+   "view": "gtfs_mdb_3670"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-1831",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_1831"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "tdg-82683",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_tdg_82683"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "mdb-3046",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_mdb_3046"
+  },
+  {
+   "disposition": "relational_small_source_only",
+   "id": "mdb-983",
+   "reason": "loaded; meets only the small-source floor",
+   "view": "gtfs_mdb_983"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-2374",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_2374"
+  },
+  {
+   "disposition": "not_usable",
+   "id": "tdg-83510",
+   "reason": "below the trips or stop-time floor",
+   "view": "gtfs_tdg_83510"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "tdg-82199",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_tdg_82199"
+  },
+  {
+   "disposition": "relational_registered_floor_met",
+   "id": "mdb-3360",
+   "reason": "loaded; trips and stop times meet the floor",
+   "view": "gtfs_mdb_3360"
+  }
+ ]
+}
