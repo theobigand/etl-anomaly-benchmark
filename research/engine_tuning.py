@@ -61,7 +61,11 @@ SPACES: dict[str, tuple[type, dict[str, list[Any]]]] = {
 def configurations(name: str, budget: int, seed: int) -> list[dict[str, Any]]:
     """The default (empty) configuration first, then distinct seeded draws from the space."""
     space = SPACES[name][1]
-    grid = [dict(zip(space, values, strict=True)) for values in itertools.product(*space.values())]
+    names = list(space)
+    grid = [
+        {name: values[i] for i, name in enumerate(names)}
+        for values in itertools.product(*space.values())
+    ]
     rng = np.random.default_rng(seed)
     order = rng.permutation(len(grid))
     return [{}] + [grid[i] for i in order[: max(budget - 1, 0)]]
@@ -93,8 +97,10 @@ def inject(x: np.ndarray, seed: int) -> tuple[np.ndarray, np.ndarray]:
 
 
 def dominates(a: dict[str, Any], b: dict[str, Any]) -> bool:
-    ge = a["auc"] >= b["auc"] and a["seconds"] <= b["seconds"] and a["peak_mb"] <= b["peak_mb"]
-    gt = a["auc"] > b["auc"] or a["seconds"] < b["seconds"] or a["peak_mb"] < b["peak_mb"]
+    ge = (
+        a["auc"] >= b["auc"] and a["seconds"] <= b["seconds"] and a["peak_bytes"] <= b["peak_bytes"]
+    )
+    gt = a["auc"] > b["auc"] or a["seconds"] < b["seconds"] or a["peak_bytes"] < b["peak_bytes"]
     return ge and gt
 
 
@@ -116,14 +122,14 @@ def run_trial(
     except Exception as exc:  # a failed configuration is reported, not hidden
         auc, status, error = None, "failed", f"{type(exc).__name__}: {exc}"[:200]
     seconds = time.perf_counter() - started
-    peak = tracemalloc.get_traced_memory()[1]
+    peak_bytes = tracemalloc.get_traced_memory()[1]
     tracemalloc.stop()
     return {
         "params": params,
         "status": status,
         "auc": auc,
-        "seconds": round(seconds, 4),
-        "peak_mb": round(peak / 2**20, 3),
+        "seconds": seconds,
+        "peak_bytes": peak_bytes,
         "error": error,
     }
 
@@ -155,17 +161,19 @@ def select(
     done = {}
     if checkpoint is not None and checkpoint.exists():
         for line in checkpoint.read_text().splitlines():
-            done[json.dumps(json.loads(line)["params"], sort_keys=True)] = json.loads(line)
+            record = json.loads(line)
+            done[record["index"]] = record
     trials = []
     for index, params in enumerate(configurations(name, budget, seed)):
-        key = json.dumps(params, sort_keys=True)
-        trial = done.get(key) or run_trial(cls, params, fit_x, val_corrupted, labels)
+        stored = done.get(index)
+        resumed = stored is not None and stored["params"] == params
+        trial = stored if resumed else run_trial(cls, params, fit_x, val_corrupted, labels)
         if trial["status"] == "ok" and time_limit is not None and trial["seconds"] > time_limit:
             trial = {**trial, "status": "over_time"}
         trial = {**trial, "index": index}
-        if key not in done and checkpoint is not None:
+        if not resumed and checkpoint is not None:
             with checkpoint.open("a") as handle:
-                handle.write(json.dumps(trial, sort_keys=True) + "\n")
+                handle.write(json.dumps(trial) + "\n")
         trials.append(trial)
     valid = [t for t in trials if t["status"] == "ok"]
     best = max(valid, key=lambda t: (t["auc"], -t["index"])) if valid else None
@@ -211,11 +219,17 @@ class Tuned:
         }
 
 
-def _make(name: str) -> type:
-    return type(f"Tuned{name.capitalize()}", (Tuned,), {"base": name})
+class TunedIforest(Tuned):
+    base = "iforest"
 
 
-TunedIforest = _make("iforest")
-TunedLof = _make("lof")
-TunedKnn = _make("knn")
-TunedHbos = _make("hbos")
+class TunedLof(Tuned):
+    base = "lof"
+
+
+class TunedKnn(Tuned):
+    base = "knn"
+
+
+class TunedHbos(Tuned):
+    base = "hbos"
