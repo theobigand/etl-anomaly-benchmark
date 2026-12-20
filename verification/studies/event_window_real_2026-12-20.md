@@ -11,7 +11,7 @@ size and the event rate of real logs, and does the clean false-alert rate follow
 ## Data
 
 Thirteen real event logs already acquired as registered views: ten process-mining logs of one repository (road fines, sepsis and eight business-process logs) and three emergency-dispatch logs (Austin,
-Cincinnati calls, Cincinnati fire). None is in a reserved partition, a candidate list or an earlier exposure ledger of this program (check recorded in the exposure ledger of the study). The views are
+Cincinnati calls, Cincinnati fire). All thirteen were already evaluated exploratorily in the pilot or in the first, second or fourth exploratory studies (disposition `evaluated` in `exploratory-e4-small-sources-2026-12-06/utilization/inventory.json`); none is in a reserved partition or in the confirmatory candidate list, so this study exposes nothing new. The views are
 read for their timestamps, case, activity and resource columns only. No fault label of the real logs exists or is read; faults are synthetic and injected by the tool.
 
 ## Procedure
