@@ -1,0 +1,2943 @@
+{
+ "counts": {
+  "gaps": {
+   "evaluated at library defaults only (no tuned variant on real tables)": 9,
+   "never run with a fit cap in the unit executor": 14,
+   "no registered tuning space": 6,
+   "not constructible in the unit executor": 2,
+   "not converged at its library default on the synthetic check": 4
+  },
+  "other_roles": {
+   "base_class": 3,
+   "component": 4,
+   "configuration_wrapper": 18,
+   "outside_registry": 5
+  },
+  "registered": 20
+ },
+ "other_classes": {
+  "Detector": {
+   "file": "src/etl_benchmark/quality/base.py",
+   "note": "abstract contract: fit, score, predict",
+   "role": "base_class",
+   "test_files": [
+    "tests/test_detector_protocol.py",
+    "tests/test_mutation_catalog.py",
+    "tests/test_pipeline_contracts.py",
+    "tests/test_registry.py",
+    "research/tests/test_alert_budget_summary.py",
+    "research/tests/test_detector_applicability.py",
+    "research/tests/test_lstm_pilot_contracts.py",
+    "research/tests/test_natural_temporal_summary.py",
+    "research/tests/test_operational_performance.py",
+    "research/tests/test_pipeline_batch.py",
+    "research/tests/test_pipeline_batch_summary.py",
+    "research/tests/test_score_shift.py",
+    "research/tests/test_temporal_decision_contracts.py",
+    "research/tests/test_validity_summary.py"
+   ]
+  },
+  "FailureCount": {
+   "file": "research/operational_baselines.py",
+   "note": "operational incident baseline (AIOps layer), not a table detector",
+   "role": "outside_registry",
+   "test_files": [
+    "research/tests/test_operational_baselines.py"
+   ]
+  },
+  "LSTMAutoencoder": {
+   "file": "research/lstm_detector.py",
+   "note": "sequence autoencoder of the time-series pilot and cost study; not in the registry",
+   "role": "outside_registry",
+   "test_files": [
+    "tests/test_detector_inventory_json.py",
+    "research/tests/test_cost_study_contracts.py",
+    "research/tests/test_deep_typed_contracts.py",
+    "research/tests/test_lstm_contracts.py",
+    "research/tests/test_lstm_detector.py",
+    "research/tests/test_lstm_pilot_contracts.py",
+    "research/tests/test_lstm_pilot_flow.py"
+   ]
+  },
+  "Logistic": {
+   "file": "research/operational_baselines.py",
+   "note": "operational incident baseline (AIOps layer), not a table detector",
+   "role": "outside_registry",
+   "test_files": [
+    "research/tests/test_operational_baselines.py"
+   ]
+  },
+  "PCAReconstruction": {
+   "file": "src/etl_benchmark/quality/ml.py",
+   "note": "reconstruction model of the PCA detector",
+   "role": "component",
+   "test_files": [
+    "tests/test_ml.py"
+   ]
+  },
+  "PaddedAE1SVM": {
+   "file": "src/etl_benchmark/quality/_torch_models.py",
+   "note": "estimator of the AE1SVM detector",
+   "role": "component",
+   "test_files": []
+  },
+  "PyODDetector": {
+   "file": "src/etl_benchmark/quality/ml.py",
+   "note": "shared preparation of the PyOD-based detectors",
+   "role": "base_class",
+   "test_files": [
+    "tests/test_deep_support_contracts.py"
+   ]
+  },
+  "ReconstructionModel": {
+   "file": "src/etl_benchmark/quality/autoencoder.py",
+   "note": "network of the autoencoder detector",
+   "role": "component",
+   "test_files": [
+    "tests/test_autoencoder.py",
+    "tests/test_detector_state_contracts.py"
+   ]
+  },
+  "RobustZ": {
+   "file": "research/operational_baselines.py",
+   "note": "operational incident baseline (AIOps layer), not a table detector",
+   "role": "outside_registry",
+   "test_files": [
+    "research/tests/test_operational_baselines.py"
+   ]
+  },
+  "TailProbabilityModel": {
+   "file": "src/etl_benchmark/quality/ml.py",
+   "note": "inductive tail scorer of ECOD and COPOD",
+   "role": "component",
+   "test_files": [
+    "tests/test_ml.py"
+   ]
+  },
+  "TemporalDriftDetector": {
+   "file": "src/etl_benchmark/quality/drift.py",
+   "note": "opt-in temporal drift detector; needs a time column; not in the registry or the executor",
+   "role": "outside_registry",
+   "test_files": [
+    "tests/test_detector_inventory_json.py",
+    "tests/test_detector_state_contracts.py",
+    "tests/test_drift.py",
+    "tests/test_drift_contracts.py",
+    "research/tests/test_multi_schema_command.py",
+    "research/tests/test_typed_benchmark_contracts.py",
+    "research/tests/test_typed_mixed.py"
+   ]
+  },
+  "TorchDetector": {
+   "file": "src/etl_benchmark/quality/deep.py",
+   "note": "PyOD estimators that need PyTorch and a seed",
+   "role": "base_class",
+   "test_files": []
+  },
+  "Tuned": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free engine tuning of a registered detector",
+   "role": "configuration_wrapper",
+   "test_files": []
+  },
+  "TunedAutoencoder": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ]
+  },
+  "TunedAutoencoderLean": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py"
+   ]
+  },
+  "TunedDeepSvdd": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ]
+  },
+  "TunedDeepSvddLean": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py"
+   ]
+  },
+  "TunedHbos": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ]
+  },
+  "TunedHbosExtended": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py"
+   ]
+  },
+  "TunedIforest": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py",
+    "research/tests/test_unit_executor.py"
+   ]
+  },
+  "TunedIforestExtended": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py"
+   ]
+  },
+  "TunedKnn": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ]
+  },
+  "TunedKnnExtended": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py"
+   ]
+  },
+  "TunedLof": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ]
+  },
+  "TunedLofExtended": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py"
+   ]
+  },
+  "TunedLunar": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ]
+  },
+  "TunedLunarLean": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py"
+   ]
+  },
+  "TunedVae": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ]
+  },
+  "TunedVaeLean": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free tuned variant",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_detector_registry.py"
+   ]
+  },
+  "_Neural": {
+   "file": "research/engine_tuning.py",
+   "note": "label-free engine tuning of a neural detector",
+   "role": "configuration_wrapper",
+   "test_files": []
+  }
+ },
+ "pool": {
+  "detectors": [
+   "ae1svm",
+   "autoencoder",
+   "copod",
+   "deep_svdd",
+   "dif",
+   "ecod",
+   "great_expectations",
+   "hbos",
+   "iqr",
+   "isolation_forest",
+   "knn",
+   "lof",
+   "lunar",
+   "ocsvm",
+   "pca",
+   "vae",
+   "zscore"
+  ],
+  "problems": 100
+ },
+ "registered": {
+  "ae1svm": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "AE1SVMDetector",
+   "constructor_defaults": {},
+   "executor_name": "ae1svm",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e6-neural-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    }
+   ],
+   "family": "neural",
+   "gaps": [
+    "evaluated at library defaults only (no tuned variant on real tables)",
+    "no registered tuning space",
+    "never run with a fit cap in the unit executor",
+    "not converged at its library default on the synthetic check"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.deep",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "20,000 train rows",
+    "family": "Neural",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7, padded batch wrapper",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "PyOD AE1SVM anomaly score; higher is anomalous",
+    "threshold": "train-prevalence contamination; singleton final batches are padded then trimmed"
+   },
+   "synthetic_convergence_check": {
+    "converged_at_default": false
+   },
+   "test_files": [
+    "tests/test_ae1svm_batches.py",
+    "tests/test_deep_detectors.py",
+    "research/tests/test_detector_registry.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": null
+  },
+  "autoencoder": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "AutoencoderDetector",
+   "constructor_defaults": {
+    "bottleneck": "0.5",
+    "columns": "None",
+    "contamination": "config.ML_CONTAMINATION",
+    "learning_rate_init": "0.001",
+    "max_iter": "300",
+    "random_state": "config.RANDOM_SEED"
+   },
+   "executor_name": "autoencoder",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e6-neural-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    }
+   ],
+   "family": "neural",
+   "gaps": [
+    "evaluated at library defaults only (no tuned variant on real tables)",
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.autoencoder",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "20,000 train rows",
+    "family": "Neural",
+    "input": "numeric frame",
+    "origin": "project PyTorch MLP autoencoder",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "reconstruction error; higher is anomalous",
+    "threshold": "train-prevalence contamination"
+   },
+   "synthetic_convergence_check": {
+    "converged_at_default": true
+   },
+   "test_files": [
+    "tests/test_autoencoder.py",
+    "tests/test_detector_failed_fit.py",
+    "tests/test_detector_inventory_json.py",
+    "research/tests/test_deep_typed_contracts.py",
+    "research/tests/test_detector_audit.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py",
+    "research/tests/test_lstm_pilot_contracts.py"
+   ],
+   "tuning_space": {
+    "bottleneck": [
+     0.25,
+     0.5,
+     0.75
+    ],
+    "learning_rate_init": [
+     0.0003,
+     0.001,
+     0.003
+    ],
+    "max_iter": [
+     100,
+     300,
+     600
+    ]
+   },
+   "unit_protocol": null
+  },
+  "copod": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "COPODDetector",
+   "constructor_defaults": {},
+   "executor_name": "copod",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 22,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1b-ts-dtype-2026-12-04",
+     "tables": 9,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 2,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 14,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 1,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 11,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 45,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e5-non-uci-2026-12-19",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "ts-scaling-sensitivity-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    }
+   ],
+   "family": "classical",
+   "gaps": [
+    "evaluated at library defaults only (no tuned variant on real tables)",
+    "no registered tuning space",
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.ml",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "none",
+    "family": "Classical ML",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7, inductive project scorer",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "train copula-tail score; higher is anomalous",
+    "threshold": "train-prevalence contamination; test batch does not alter tails"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_detector_failed_fit.py",
+    "tests/test_detector_state_contracts.py",
+    "tests/test_ml.py",
+    "research/tests/test_detector_registry.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": null
+  },
+  "deep_svdd": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "DeepSVDDDetector",
+   "constructor_defaults": {},
+   "executor_name": "deep_svdd",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e6-neural-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    }
+   ],
+   "family": "neural",
+   "gaps": [
+    "evaluated at library defaults only (no tuned variant on real tables)",
+    "never run with a fit cap in the unit executor",
+    "not converged at its library default on the synthetic check"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.deep",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "20,000 train rows",
+    "family": "Neural",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "distance from learned centre; higher is anomalous",
+    "threshold": "train-prevalence contamination"
+   },
+   "synthetic_convergence_check": {
+    "converged_at_default": false
+   },
+   "test_files": [
+    "tests/test_deep_detectors.py",
+    "tests/test_deep_support_contracts.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ],
+   "tuning_space": {
+    "epochs": [
+     50,
+     100,
+     200,
+     400
+    ],
+    "hidden_neurons": [
+     [
+      32,
+      16
+     ],
+     [
+      64,
+      32
+     ],
+     [
+      128,
+      64
+     ]
+    ],
+    "learning_rate": [
+     0.0001,
+     0.0003,
+     0.001,
+     0.003
+    ]
+   },
+   "unit_protocol": null
+  },
+  "dif": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "DIFDetector",
+   "constructor_defaults": {},
+   "executor_name": "dif",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e6-neural-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    }
+   ],
+   "family": "neural",
+   "gaps": [
+    "evaluated at library defaults only (no tuned variant on real tables)",
+    "no registered tuning space",
+    "never run with a fit cap in the unit executor",
+    "not converged at its library default on the synthetic check"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.deep",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "20,000 train rows",
+    "family": "Neural",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7, train-scaled representation scorer",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "isolation score in train-standardized representation; higher is anomalous",
+    "threshold": "train-prevalence contamination; no test-batch scaling"
+   },
+   "synthetic_convergence_check": {
+    "converged_at_default": false
+   },
+   "test_files": [
+    "tests/test_deep_detectors.py",
+    "research/tests/test_detector_registry.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": null
+  },
+  "ecod": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "ECODDetector",
+   "constructor_defaults": {},
+   "executor_name": "ecod",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 22,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1b-ts-dtype-2026-12-04",
+     "tables": 9,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 2,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 14,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 1,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 11,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 45,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e5-non-uci-2026-12-19",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "ts-scaling-sensitivity-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    }
+   ],
+   "family": "classical",
+   "gaps": [
+    "evaluated at library defaults only (no tuned variant on real tables)",
+    "no registered tuning space",
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.ml",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "none",
+    "family": "Classical ML",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7, inductive project scorer",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "train empirical-tail score; higher is anomalous",
+    "threshold": "train-prevalence contamination; test batch does not alter tails"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_detector_failed_fit.py",
+    "tests/test_detector_state_contracts.py",
+    "tests/test_ml.py",
+    "research/tests/test_detector_registry.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": null
+  },
+  "fk_integrity": {
+   "applicability": {
+    "P-REL": "adapter_implemented_pending_approval"
+   },
+   "class": "ForeignKeyIntegrity",
+   "constructor_defaults": {
+    "key": "'parent_id'"
+   },
+   "executor_name": null,
+   "executor_studies": [],
+   "family": "rule",
+   "gaps": [],
+   "kind": "constraint_rule_deterministic",
+   "module": "rule_baselines",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": false
+   },
+   "published_table": {},
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "research/tests/test_detector_applicability.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_rule_baselines.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": "P-REL"
+  },
+  "great_expectations": {
+   "applicability": {
+    "P-NEST": "scientifically_inappropriate",
+    "P-REL": "scientifically_inappropriate",
+    "P-SEQ": "scientifically_inappropriate",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "GreatExpectationsDetector",
+   "constructor_defaults": {
+    "bounds_quantiles": "(0.001, 0.999)",
+    "check_nulls": "True",
+    "columns": "None"
+   },
+   "executor_name": null,
+   "executor_studies": [],
+   "family": "rule",
+   "gaps": [
+    "not constructible in the unit executor"
+   ],
+   "kind": "declarative_rule",
+   "module": "etl_benchmark.quality.gx",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "none",
+    "family": "Rule suite",
+    "input": "numeric and nullable columns",
+    "origin": "Great Expectations 1.24.0 wrapper",
+    "preprocessing": "train missingness and 0.1%/99.9% numeric bounds",
+    "score": "fraction of active expectations violated; higher is anomalous",
+    "threshold": "any failed expectation flags a row"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_detector_contracts.py",
+    "tests/test_detector_state_contracts.py",
+    "tests/test_gx.py",
+    "research/tests/test_detector_registry.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": null
+  },
+  "hbos": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "HBOSDetector",
+   "constructor_defaults": {},
+   "executor_name": "hbos",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 22,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1b-ts-dtype-2026-12-04",
+     "tables": 9,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 2,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 14,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 1,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 11,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 45,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e5-non-uci-2026-12-19",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "ts-scaling-sensitivity-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    }
+   ],
+   "family": "classical",
+   "gaps": [
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.ml",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "none",
+    "family": "Classical ML",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "inverse histogram-density score; higher is anomalous",
+    "threshold": "train-prevalence contamination"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_detector_failed_fit.py",
+    "tests/test_ml.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ],
+   "tuning_space": {
+    "alpha": [
+     0.05,
+     0.1,
+     0.3
+    ],
+    "n_bins": [
+     5,
+     10,
+     20,
+     40
+    ]
+   },
+   "unit_protocol": null
+  },
+  "iqr": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "IQRDetector",
+   "constructor_defaults": {
+    "columns": "None",
+    "multiplier": "1.5"
+   },
+   "executor_name": "iqr",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 22,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1b-ts-dtype-2026-12-04",
+     "tables": 9,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 14,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 1,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 45,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e5-non-uci-2026-12-19",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "ts-scaling-sensitivity-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    }
+   ],
+   "family": "rule",
+   "gaps": [],
+   "kind": "statistical_rule",
+   "module": "etl_benchmark.quality.rules",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "none",
+    "family": "Rule",
+    "input": "numeric frame",
+    "origin": "project implementation",
+    "preprocessing": "train quartiles and IQR",
+    "score": "largest distance beyond a train IQR fence; higher is anomalous",
+    "threshold": "fixed 1.5-IQR fences"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_adverse_schemas.py",
+    "tests/test_detector_contracts.py",
+    "tests/test_detector_state_contracts.py",
+    "tests/test_iqr.py",
+    "research/tests/test_detector_registry.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": null
+  },
+  "isolation_forest": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "IsolationForestDetector",
+   "constructor_defaults": {},
+   "executor_name": "iforest",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 22,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1b-ts-dtype-2026-12-04",
+     "tables": 9,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 2,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 14,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 1,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 11,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 45,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e5-non-uci-2026-12-19",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "ts-scaling-sensitivity-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    }
+   ],
+   "family": "classical",
+   "gaps": [
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.ml",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "none",
+    "family": "Classical ML",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7 / scikit-learn backend",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "PyOD anomaly score; higher is anomalous",
+    "threshold": "train-prevalence contamination"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_adverse_schemas.py",
+    "tests/test_detector_contracts.py",
+    "tests/test_detector_failed_fit.py",
+    "tests/test_detector_protocol.py",
+    "tests/test_detector_state_contracts.py",
+    "tests/test_ml.py",
+    "tests/test_script_outputs_curves.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py",
+    "research/tests/test_protocol_engine.py"
+   ],
+   "tuning_space": {
+    "max_samples": [
+     0.25,
+     0.5,
+     1.0
+    ],
+    "n_estimators": [
+     50,
+     100,
+     300,
+     600
+    ]
+   },
+   "unit_protocol": null
+  },
+  "knn": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "KNNDetector",
+   "constructor_defaults": {},
+   "executor_name": "knn",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 22,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1b-ts-dtype-2026-12-04",
+     "tables": 9,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 2,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 14,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 1,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 11,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 45,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e5-non-uci-2026-12-19",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "ts-scaling-sensitivity-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    }
+   ],
+   "family": "classical",
+   "gaps": [
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.ml",
+   "pool_study": {
+    "datasets_skipped_by_size": 8,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "skipped above 50,000 train rows",
+    "family": "Classical ML",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "k-nearest-neighbour distance; higher is anomalous",
+    "threshold": "train-prevalence contamination"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_detector_failed_fit.py",
+    "tests/test_ml.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ],
+   "tuning_space": {
+    "method": [
+     "largest",
+     "mean"
+    ],
+    "n_neighbors": [
+     3,
+     5,
+     10,
+     20,
+     40
+    ]
+   },
+   "unit_protocol": null
+  },
+  "lof": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "LOFDetector",
+   "constructor_defaults": {},
+   "executor_name": "lof",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 22,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1b-ts-dtype-2026-12-04",
+     "tables": 9,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 2,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 14,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 1,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 11,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 45,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e5-non-uci-2026-12-19",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e7-tuning-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e7-tuning-seed2-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e7-tuning-seed3-2026-12-20",
+     "tables": 25,
+     "variant": "extended"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "ts-scaling-sensitivity-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    }
+   ],
+   "family": "classical",
+   "gaps": [
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.ml",
+   "pool_study": {
+    "datasets_skipped_by_size": 8,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "skipped above 50,000 train rows",
+    "family": "Classical ML",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "PyOD local-density anomaly score; higher is anomalous",
+    "threshold": "train-prevalence contamination"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_detector_contracts.py",
+    "tests/test_detector_failed_fit.py",
+    "tests/test_ml.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ],
+   "tuning_space": {
+    "metric": [
+     "euclidean",
+     "manhattan"
+    ],
+    "n_neighbors": [
+     5,
+     10,
+     20,
+     40,
+     80
+    ]
+   },
+   "unit_protocol": null
+  },
+  "lunar": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "LUNARDetector",
+   "constructor_defaults": {},
+   "executor_name": "lunar",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e6-neural-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    }
+   ],
+   "family": "neural",
+   "gaps": [
+    "evaluated at library defaults only (no tuned variant on real tables)",
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.deep",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "20,000 train rows",
+    "family": "Neural",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "learned neighbour-distance score; higher is anomalous",
+    "threshold": "train-prevalence contamination"
+   },
+   "synthetic_convergence_check": {
+    "converged_at_default": true
+   },
+   "test_files": [
+    "tests/test_deep_detectors.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ],
+   "tuning_space": {
+    "lr": [
+     0.0003,
+     0.001,
+     0.003
+    ],
+    "n_epochs": [
+     100,
+     200,
+     400
+    ],
+    "n_neighbours": [
+     3,
+     5,
+     10,
+     20
+    ]
+   },
+   "unit_protocol": null
+  },
+  "ocsvm": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "OneClassSVMDetector",
+   "constructor_defaults": {},
+   "executor_name": null,
+   "executor_studies": [],
+   "family": "classical",
+   "gaps": [
+    "not constructible in the unit executor",
+    "no registered tuning space",
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.ml",
+   "pool_study": {
+    "datasets_skipped_by_size": 16,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "skipped above 20,000 train rows",
+    "family": "Classical ML",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "PyOD signed anomaly score; higher is anomalous",
+    "threshold": "train-prevalence contamination"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_detector_contracts.py",
+    "tests/test_detector_failed_fit.py",
+    "tests/test_ml.py",
+    "research/tests/test_detector_registry.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": null
+  },
+  "pca": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "PCADetector",
+   "constructor_defaults": {},
+   "executor_name": "pca",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 22,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1b-ts-dtype-2026-12-04",
+     "tables": 9,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 2,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e2-structural-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 14,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 1,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-NEST",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 17,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-REL",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-SEQ",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 11,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 45,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e5-non-uci-2026-12-19",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "ts-scaling-sensitivity-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    }
+   ],
+   "family": "classical",
+   "gaps": [
+    "evaluated at library defaults only (no tuned variant on real tables)",
+    "no registered tuning space",
+    "never run with a fit cap in the unit executor"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.ml",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "none",
+    "family": "Classical ML",
+    "input": "numeric frame",
+    "origin": "scikit-learn 1.9.1 project implementation",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "mean reconstruction error; higher is anomalous",
+    "threshold": "train-prevalence contamination; retains 95% train variance"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_detector_failed_fit.py",
+    "tests/test_ml.py",
+    "research/tests/test_detector_registry.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": null
+  },
+  "schema_path_rules": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval"
+   },
+   "class": "SchemaPathRules",
+   "constructor_defaults": {},
+   "executor_name": null,
+   "executor_studies": [],
+   "family": "rule",
+   "gaps": [],
+   "kind": "constraint_rule_deterministic",
+   "module": "rule_baselines",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": false
+   },
+   "published_table": {},
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "research/tests/test_detector_applicability.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_rule_baselines.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": "P-NEST"
+  },
+  "sequence_constraints": {
+   "applicability": {
+    "P-SEQ": "adapter_implemented_pending_approval"
+   },
+   "class": "SequenceConstraints",
+   "constructor_defaults": {},
+   "executor_name": null,
+   "executor_studies": [],
+   "family": "rule",
+   "gaps": [],
+   "kind": "constraint_rule_deterministic",
+   "module": "rule_baselines",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": false
+   },
+   "published_table": {},
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "research/tests/test_detector_applicability.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_rule_baselines.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": "P-SEQ"
+  },
+  "vae": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "VAEDetector",
+   "constructor_defaults": {},
+   "executor_name": "vae",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e6-neural-2026-12-20",
+     "tables": 25,
+     "variant": "default"
+    }
+   ],
+   "family": "neural",
+   "gaps": [
+    "evaluated at library defaults only (no tuned variant on real tables)",
+    "never run with a fit cap in the unit executor",
+    "not converged at its library default on the synthetic check"
+   ],
+   "kind": "learned",
+   "module": "etl_benchmark.quality.deep",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "20,000 train rows",
+    "family": "Neural",
+    "input": "numeric frame",
+    "origin": "PyOD 3.6.7, deterministic latent scorer",
+    "preprocessing": "shared train-only imputation and scaling",
+    "score": "reconstruction error using latent mean; higher is anomalous",
+    "threshold": "train-prevalence contamination; no score-time sampling"
+   },
+   "synthetic_convergence_check": {
+    "converged_at_default": false
+   },
+   "test_files": [
+    "tests/test_deep_detectors.py",
+    "tests/test_deep_support_contracts.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_tuning.py"
+   ],
+   "tuning_space": {
+    "epoch_num": [
+     15,
+     30,
+     60,
+     100
+    ],
+    "latent_dim": [
+     2,
+     4,
+     8
+    ],
+    "lr": [
+     0.0003,
+     0.001,
+     0.003
+    ]
+   },
+   "unit_protocol": null
+  },
+  "zscore": {
+   "applicability": {
+    "P-NEST": "adapter_implemented_pending_approval",
+    "P-REL": "adapter_implemented_pending_approval",
+    "P-SEQ": "adapter_implemented_pending_approval",
+    "P-TAB": "supported_existing_adapter",
+    "P-TS": "adapter_implemented_pending_approval"
+   },
+   "class": "ZScoreDetector",
+   "constructor_defaults": {
+    "columns": "None",
+    "threshold": "3.0"
+   },
+   "executor_name": "zscore",
+   "executor_studies": [
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 22,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1-2026-12-04",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e1b-ts-dtype-2026-12-04",
+     "tables": 9,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 14,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e3-new-clusters-2026-12-05",
+     "tables": 1,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 45,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "exploratory-e4-small-sources-2026-12-06",
+     "tables": 10,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e5-non-uci-2026-12-19",
+     "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TS",
+     "spec": "study_spec.json",
+     "study": "ts-scaling-sensitivity-2026-12-04",
+     "tables": 4,
+     "variant": "default"
+    }
+   ],
+   "family": "rule",
+   "gaps": [],
+   "kind": "statistical_rule",
+   "module": "etl_benchmark.quality.rules",
+   "pool_study": {
+    "datasets_skipped_by_size": 0,
+    "evaluated": true
+   },
+   "published_table": {
+    "cap": "none",
+    "family": "Rule",
+    "input": "numeric frame",
+    "origin": "project implementation",
+    "preprocessing": "train mean and standard deviation",
+    "score": "maximum absolute standardized deviation; higher is anomalous",
+    "threshold": "fixed 3-sigma rule"
+   },
+   "synthetic_convergence_check": null,
+   "test_files": [
+    "tests/test_adverse_schemas.py",
+    "tests/test_detector_contracts.py",
+    "tests/test_detector_inventory_json.py",
+    "tests/test_detector_protocol.py",
+    "tests/test_detector_state_contracts.py",
+    "tests/test_pipeline.py",
+    "tests/test_pipeline_contracts.py",
+    "tests/test_pipeline_integration.py",
+    "tests/test_robustness.py",
+    "tests/test_zscore.py",
+    "research/tests/test_detector_audit.py",
+    "research/tests/test_detector_registry.py",
+    "research/tests/test_injection_coverage.py",
+    "research/tests/test_protocol_engine.py",
+    "research/tests/test_registered_fault_rule.py",
+    "research/tests/test_small_source_profile.py",
+    "research/tests/test_unit_scoring.py"
+   ],
+   "tuning_space": null,
+   "unit_protocol": null
+  }
+ }
+}
