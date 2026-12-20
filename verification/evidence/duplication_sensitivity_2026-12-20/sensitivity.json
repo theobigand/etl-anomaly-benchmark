@@ -1,0 +1,733 @@
+{
+ "candidates": 625,
+ "flagged_under_every_rule": [
+  "flat/openml_41968.csv",
+  "flat/openml_45969.csv",
+  "flat/openml_46467.csv",
+  "flat/openml_46511.csv",
+  "flat/zenodo_3522106.csv",
+  "flat/zenodo_4777367.csv",
+  "flat/zenodo_7247003.csv"
+ ],
+ "flagged_under_some_rule": 368,
+ "original_rule": {
+  "candidates_flagged": 165,
+  "pairs": 977,
+  "rule": {
+   "dense": true,
+   "match": 0.8,
+   "min_columns": 3,
+   "pairs": true
+  }
+ },
+ "original_rule_flagged": [
+  "flat/openml_1453.csv",
+  "flat/openml_201.csv",
+  "flat/openml_279.csv",
+  "flat/openml_40536.csv",
+  "flat/openml_40713.csv",
+  "flat/openml_41145.csv",
+  "flat/openml_41486.csv",
+  "flat/openml_41506.csv",
+  "flat/openml_41944.csv",
+  "flat/openml_41968.csv",
+  "flat/openml_42183.csv",
+  "flat/openml_42192.csv",
+  "flat/openml_42259.csv",
+  "flat/openml_42800.csv",
+  "flat/openml_42803.csv",
+  "flat/openml_43066.csv",
+  "flat/openml_43386.csv",
+  "flat/openml_43430.csv",
+  "flat/openml_43549.csv",
+  "flat/openml_43572.csv",
+  "flat/openml_43577.csv",
+  "flat/openml_43603.csv",
+  "flat/openml_43610.csv",
+  "flat/openml_43653.csv",
+  "flat/openml_43689.csv",
+  "flat/openml_43703.csv",
+  "flat/openml_43724.csv",
+  "flat/openml_43725.csv",
+  "flat/openml_43735.csv",
+  "flat/openml_44150.csv",
+  "flat/openml_45049.csv",
+  "flat/openml_45527.csv",
+  "flat/openml_45929.csv",
+  "flat/openml_45938.csv",
+  "flat/openml_45969.csv",
+  "flat/openml_46158.csv",
+  "flat/openml_46164.csv",
+  "flat/openml_46301.csv",
+  "flat/openml_46340.csv",
+  "flat/openml_46467.csv",
+  "flat/openml_46507.csv",
+  "flat/openml_46511.csv",
+  "flat/openml_46525.csv",
+  "flat/openml_46763.csv",
+  "flat/openml_46920.csv",
+  "flat/openml_46944.csv",
+  "flat/openml_47017.csv",
+  "flat/openml_47031.csv",
+  "flat/openml_48248.csv",
+  "flat/zenodo_10064867.csv",
+  "flat/zenodo_10114507.csv",
+  "flat/zenodo_10369097.csv",
+  "flat/zenodo_10491800.csv",
+  "flat/zenodo_10664378.csv",
+  "flat/zenodo_10673543.csv",
+  "flat/zenodo_10815706.csv",
+  "flat/zenodo_10819187.csv",
+  "flat/zenodo_10828167.csv",
+  "flat/zenodo_12667519.csv",
+  "flat/zenodo_1307495.csv",
+  "flat/zenodo_13144849.csv",
+  "flat/zenodo_13838687.csv",
+  "flat/zenodo_13987780.csv",
+  "flat/zenodo_14181725.csv",
+  "flat/zenodo_14261417.csv",
+  "flat/zenodo_1458976.csv",
+  "flat/zenodo_14613346.csv",
+  "flat/zenodo_1477073.csv",
+  "flat/zenodo_14813420.csv",
+  "flat/zenodo_15186100.csv",
+  "flat/zenodo_15320057.csv",
+  "flat/zenodo_15541582.csv",
+  "flat/zenodo_15808197.csv",
+  "flat/zenodo_15921387.csv",
+  "flat/zenodo_163405.csv",
+  "flat/zenodo_16859490.csv",
+  "flat/zenodo_16925787.csv",
+  "flat/zenodo_17137266.csv",
+  "flat/zenodo_17447571.csv",
+  "flat/zenodo_17451024.csv",
+  "flat/zenodo_17493143.csv",
+  "flat/zenodo_17687610.csv",
+  "flat/zenodo_18086079.csv",
+  "flat/zenodo_18154896.csv",
+  "flat/zenodo_18195369.csv",
+  "flat/zenodo_18922921.csv",
+  "flat/zenodo_20021867.csv",
+  "flat/zenodo_23076690.csv",
+  "flat/zenodo_23123030.csv",
+  "flat/zenodo_23986718.csv",
+  "flat/zenodo_2448469.csv",
+  "flat/zenodo_2533383.csv",
+  "flat/zenodo_2592509.csv",
+  "flat/zenodo_2648759.csv",
+  "flat/zenodo_3522106.csv",
+  "flat/zenodo_3530273.csv",
+  "flat/zenodo_3531475.csv",
+  "flat/zenodo_3738129.csv",
+  "flat/zenodo_3757329.csv",
+  "flat/zenodo_3757669.csv",
+  "flat/zenodo_3875729.csv",
+  "flat/zenodo_3962222.csv",
+  "flat/zenodo_3964689.csv",
+  "flat/zenodo_3997750.csv",
+  "flat/zenodo_4004195.csv",
+  "flat/zenodo_4069016.csv",
+  "flat/zenodo_4244093.csv",
+  "flat/zenodo_4246805.csv",
+  "flat/zenodo_4310179.csv",
+  "flat/zenodo_4318615.csv",
+  "flat/zenodo_4390446.csv",
+  "flat/zenodo_4419874.csv",
+  "flat/zenodo_4515604.csv",
+  "flat/zenodo_4671018.csv",
+  "flat/zenodo_4731159.csv",
+  "flat/zenodo_4757731.csv",
+  "flat/zenodo_4777367.csv",
+  "flat/zenodo_4937773.csv",
+  "flat/zenodo_4939369.csv",
+  "flat/zenodo_4940656.csv",
+  "flat/zenodo_4944771.csv",
+  "flat/zenodo_4953129.csv",
+  "flat/zenodo_4953321.csv",
+  "flat/zenodo_4954909.csv",
+  "flat/zenodo_4960398.csv",
+  "flat/zenodo_4960408.csv",
+  "flat/zenodo_4961623.csv",
+  "flat/zenodo_4961781.csv",
+  "flat/zenodo_4963755.csv",
+  "flat/zenodo_4972336.csv",
+  "flat/zenodo_4976785.csv",
+  "flat/zenodo_4986545.csv",
+  "flat/zenodo_4989552.csv",
+  "flat/zenodo_4990885.csv",
+  "flat/zenodo_4993859.csv",
+  "flat/zenodo_4995397.csv",
+  "flat/zenodo_5010182.csv",
+  "flat/zenodo_5017153.csv",
+  "flat/zenodo_5017296.csv",
+  "flat/zenodo_5021698.csv",
+  "flat/zenodo_5105734.csv",
+  "flat/zenodo_5190533.csv",
+  "flat/zenodo_5559659.csv",
+  "flat/zenodo_5705698.csv",
+  "flat/zenodo_5811072.csv",
+  "flat/zenodo_61684.csv",
+  "flat/zenodo_6242975.csv",
+  "flat/zenodo_6421450.csv",
+  "flat/zenodo_6423459.csv",
+  "flat/zenodo_6599566.csv",
+  "flat/zenodo_6779374.csv",
+  "flat/zenodo_6783403.csv",
+  "flat/zenodo_6892062.csv",
+  "flat/zenodo_6956647.csv",
+  "flat/zenodo_6977534.csv",
+  "flat/zenodo_7055713.csv",
+  "flat/zenodo_7247003.csv",
+  "flat/zenodo_7315304.csv",
+  "flat/zenodo_7657887.csv",
+  "flat/zenodo_7831873.csv",
+  "flat/zenodo_7927275.csv",
+  "flat/zenodo_802990.csv",
+  "flat/zenodo_8207736.csv",
+  "flat/zenodo_8370478.csv",
+  "flat/zenodo_8383729.csv"
+ ],
+ "reference": 246,
+ "runs": [
+  {
+   "candidates_flagged": 368,
+   "impact": {
+    "clusters_best": 121,
+    "clusters_cautious": 109,
+    "records_left_as_copies_of_exposed_tables": 115
+   },
+   "pairs": 8456,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 235,
+   "impact": {
+    "clusters_best": 192,
+    "clusters_cautious": 164,
+    "records_left_as_copies_of_exposed_tables": 53
+   },
+   "pairs": 1729,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 148,
+   "impact": {
+    "clusters_best": 224,
+    "clusters_cautious": 193,
+    "records_left_as_copies_of_exposed_tables": 23
+   },
+   "pairs": 484,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 323,
+   "impact": {
+    "clusters_best": 144,
+    "clusters_cautious": 124,
+    "records_left_as_copies_of_exposed_tables": 95
+   },
+   "pairs": 5432,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 165,
+   "impact": {
+    "clusters_best": 219,
+    "clusters_cautious": 189,
+    "records_left_as_copies_of_exposed_tables": 33
+   },
+   "pairs": 977,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 80,
+   "impact": {
+    "clusters_best": 243,
+    "clusters_cautious": 212,
+    "records_left_as_copies_of_exposed_tables": 16
+   },
+   "pairs": 242,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 285,
+   "impact": {
+    "clusters_best": 168,
+    "clusters_cautious": 143,
+    "records_left_as_copies_of_exposed_tables": 81
+   },
+   "pairs": 3408,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 135,
+   "impact": {
+    "clusters_best": 229,
+    "clusters_cautious": 199,
+    "records_left_as_copies_of_exposed_tables": 30
+   },
+   "pairs": 630,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 63,
+   "impact": {
+    "clusters_best": 248,
+    "clusters_cautious": 217,
+    "records_left_as_copies_of_exposed_tables": 12
+   },
+   "pairs": 147,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 207,
+   "impact": {
+    "clusters_best": 182,
+    "clusters_cautious": 157,
+    "records_left_as_copies_of_exposed_tables": 59
+   },
+   "pairs": 2649,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 87,
+   "impact": {
+    "clusters_best": 239,
+    "clusters_cautious": 205,
+    "records_left_as_copies_of_exposed_tables": 16
+   },
+   "pairs": 391,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 42,
+   "impact": {
+    "clusters_best": 253,
+    "clusters_cautious": 220,
+    "records_left_as_copies_of_exposed_tables": 5
+   },
+   "pairs": 106,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 126,
+   "impact": {
+    "clusters_best": 229,
+    "clusters_cautious": 199,
+    "records_left_as_copies_of_exposed_tables": 25
+   },
+   "pairs": 1063,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 45,
+   "impact": {
+    "clusters_best": 254,
+    "clusters_cautious": 222,
+    "records_left_as_copies_of_exposed_tables": 4
+   },
+   "pairs": 125,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 22,
+   "impact": {
+    "clusters_best": 258,
+    "clusters_cautious": 224,
+    "records_left_as_copies_of_exposed_tables": 1
+   },
+   "pairs": 33,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 87,
+   "impact": {
+    "clusters_best": 248,
+    "clusters_cautious": 214,
+    "records_left_as_copies_of_exposed_tables": 10
+   },
+   "pairs": 390,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 31,
+   "impact": {
+    "clusters_best": 258,
+    "clusters_cautious": 224,
+    "records_left_as_copies_of_exposed_tables": 0
+   },
+   "pairs": 53,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 14,
+   "impact": {
+    "clusters_best": 259,
+    "clusters_cautious": 225,
+    "records_left_as_copies_of_exposed_tables": 0
+   },
+   "pairs": 16,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 203,
+   "impact": {
+    "clusters_best": 186,
+    "clusters_cautious": 166,
+    "records_left_as_copies_of_exposed_tables": 51
+   },
+   "pairs": 1217,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 59,
+   "impact": {
+    "clusters_best": 248,
+    "clusters_cautious": 215,
+    "records_left_as_copies_of_exposed_tables": 6
+   },
+   "pairs": 169,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 30,
+   "impact": {
+    "clusters_best": 254,
+    "clusters_cautious": 221,
+    "records_left_as_copies_of_exposed_tables": 2
+   },
+   "pairs": 55,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 161,
+   "impact": {
+    "clusters_best": 204,
+    "clusters_cautious": 177,
+    "records_left_as_copies_of_exposed_tables": 36
+   },
+   "pairs": 778,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 40,
+   "impact": {
+    "clusters_best": 252,
+    "clusters_cautious": 219,
+    "records_left_as_copies_of_exposed_tables": 5
+   },
+   "pairs": 108,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 22,
+   "impact": {
+    "clusters_best": 256,
+    "clusters_cautious": 223,
+    "records_left_as_copies_of_exposed_tables": 2
+   },
+   "pairs": 45,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 113,
+   "impact": {
+    "clusters_best": 227,
+    "clusters_cautious": 194,
+    "records_left_as_copies_of_exposed_tables": 26
+   },
+   "pairs": 486,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 32,
+   "impact": {
+    "clusters_best": 256,
+    "clusters_cautious": 223,
+    "records_left_as_copies_of_exposed_tables": 3
+   },
+   "pairs": 80,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 17,
+   "impact": {
+    "clusters_best": 258,
+    "clusters_cautious": 225,
+    "records_left_as_copies_of_exposed_tables": 1
+   },
+   "pairs": 37,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 100,
+   "impact": {
+    "clusters_best": 231,
+    "clusters_cautious": 200,
+    "records_left_as_copies_of_exposed_tables": 23
+   },
+   "pairs": 419,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 25,
+   "impact": {
+    "clusters_best": 255,
+    "clusters_cautious": 221,
+    "records_left_as_copies_of_exposed_tables": 3
+   },
+   "pairs": 57,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 16,
+   "impact": {
+    "clusters_best": 258,
+    "clusters_cautious": 224,
+    "records_left_as_copies_of_exposed_tables": 1
+   },
+   "pairs": 31,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 55,
+   "impact": {
+    "clusters_best": 245,
+    "clusters_cautious": 212,
+    "records_left_as_copies_of_exposed_tables": 11
+   },
+   "pairs": 194,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 14,
+   "impact": {
+    "clusters_best": 258,
+    "clusters_cautious": 224,
+    "records_left_as_copies_of_exposed_tables": 1
+   },
+   "pairs": 27,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 10,
+   "impact": {
+    "clusters_best": 258,
+    "clusters_cautious": 224,
+    "records_left_as_copies_of_exposed_tables": 1
+   },
+   "pairs": 15,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 28,
+   "impact": {
+    "clusters_best": 255,
+    "clusters_cautious": 221,
+    "records_left_as_copies_of_exposed_tables": 4
+   },
+   "pairs": 75,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 11,
+   "impact": {
+    "clusters_best": 259,
+    "clusters_cautious": 225,
+    "records_left_as_copies_of_exposed_tables": 0
+   },
+   "pairs": 13,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 7,
+   "impact": {
+    "clusters_best": 259,
+    "clusters_cautious": 225,
+    "records_left_as_copies_of_exposed_tables": 0
+   },
+   "pairs": 8,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 5,
+    "pairs": false
+   }
+  }
+ ]
+}

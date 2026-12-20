@@ -1,0 +1,512 @@
+{
+ "candidates": 424,
+ "derivation": "the 424 candidate tables of the first audit (OpenML views and the Zenodo views of the first two draws) against the reference tables readable today (246; the first audit had 250); the same cached sketches; no rule changed",
+ "flagged_under_every_rule": [
+  "flat/openml_41968.csv",
+  "flat/openml_45969.csv",
+  "flat/openml_46467.csv",
+  "flat/openml_46511.csv",
+  "flat/zenodo_3522106.csv",
+  "flat/zenodo_4777367.csv",
+  "flat/zenodo_7247003.csv"
+ ],
+ "flagged_under_some_rule": 252,
+ "original_rule": {
+  "candidates_flagged": 123,
+  "pairs": 716,
+  "rule": {
+   "dense": true,
+   "match": 0.8,
+   "min_columns": 3,
+   "pairs": true
+  }
+ },
+ "original_rule_flagged": [
+  "flat/openml_1453.csv",
+  "flat/openml_201.csv",
+  "flat/openml_279.csv",
+  "flat/openml_40536.csv",
+  "flat/openml_40713.csv",
+  "flat/openml_41145.csv",
+  "flat/openml_41486.csv",
+  "flat/openml_41506.csv",
+  "flat/openml_41944.csv",
+  "flat/openml_41968.csv",
+  "flat/openml_42183.csv",
+  "flat/openml_42192.csv",
+  "flat/openml_42259.csv",
+  "flat/openml_42800.csv",
+  "flat/openml_42803.csv",
+  "flat/openml_43066.csv",
+  "flat/openml_43386.csv",
+  "flat/openml_43430.csv",
+  "flat/openml_43549.csv",
+  "flat/openml_43572.csv",
+  "flat/openml_43577.csv",
+  "flat/openml_43603.csv",
+  "flat/openml_43610.csv",
+  "flat/openml_43653.csv",
+  "flat/openml_43703.csv",
+  "flat/openml_43724.csv",
+  "flat/openml_43725.csv",
+  "flat/openml_43735.csv",
+  "flat/openml_44150.csv",
+  "flat/openml_45049.csv",
+  "flat/openml_45527.csv",
+  "flat/openml_45929.csv",
+  "flat/openml_45938.csv",
+  "flat/openml_45969.csv",
+  "flat/openml_46158.csv",
+  "flat/openml_46164.csv",
+  "flat/openml_46301.csv",
+  "flat/openml_46340.csv",
+  "flat/openml_46467.csv",
+  "flat/openml_46507.csv",
+  "flat/openml_46511.csv",
+  "flat/openml_46525.csv",
+  "flat/openml_46763.csv",
+  "flat/openml_46920.csv",
+  "flat/openml_46944.csv",
+  "flat/openml_47017.csv",
+  "flat/openml_47031.csv",
+  "flat/openml_48248.csv",
+  "flat/zenodo_10114507.csv",
+  "flat/zenodo_10369097.csv",
+  "flat/zenodo_10664378.csv",
+  "flat/zenodo_10673543.csv",
+  "flat/zenodo_10828167.csv",
+  "flat/zenodo_13144849.csv",
+  "flat/zenodo_13838687.csv",
+  "flat/zenodo_14181725.csv",
+  "flat/zenodo_14261417.csv",
+  "flat/zenodo_1458976.csv",
+  "flat/zenodo_14613346.csv",
+  "flat/zenodo_1477073.csv",
+  "flat/zenodo_14813420.csv",
+  "flat/zenodo_15186100.csv",
+  "flat/zenodo_15320057.csv",
+  "flat/zenodo_15541582.csv",
+  "flat/zenodo_15921387.csv",
+  "flat/zenodo_163405.csv",
+  "flat/zenodo_16859490.csv",
+  "flat/zenodo_17451024.csv",
+  "flat/zenodo_18086079.csv",
+  "flat/zenodo_18154896.csv",
+  "flat/zenodo_18195369.csv",
+  "flat/zenodo_20021867.csv",
+  "flat/zenodo_23123030.csv",
+  "flat/zenodo_23986718.csv",
+  "flat/zenodo_2533383.csv",
+  "flat/zenodo_3522106.csv",
+  "flat/zenodo_3530273.csv",
+  "flat/zenodo_3531475.csv",
+  "flat/zenodo_3738129.csv",
+  "flat/zenodo_3757329.csv",
+  "flat/zenodo_3875729.csv",
+  "flat/zenodo_4069016.csv",
+  "flat/zenodo_4244093.csv",
+  "flat/zenodo_4246805.csv",
+  "flat/zenodo_4318615.csv",
+  "flat/zenodo_4390446.csv",
+  "flat/zenodo_4515604.csv",
+  "flat/zenodo_4671018.csv",
+  "flat/zenodo_4757731.csv",
+  "flat/zenodo_4777367.csv",
+  "flat/zenodo_4939369.csv",
+  "flat/zenodo_4940656.csv",
+  "flat/zenodo_4944771.csv",
+  "flat/zenodo_4953321.csv",
+  "flat/zenodo_4954909.csv",
+  "flat/zenodo_4960398.csv",
+  "flat/zenodo_4960408.csv",
+  "flat/zenodo_4961623.csv",
+  "flat/zenodo_4961781.csv",
+  "flat/zenodo_4972336.csv",
+  "flat/zenodo_4976785.csv",
+  "flat/zenodo_4989552.csv",
+  "flat/zenodo_4995397.csv",
+  "flat/zenodo_5017153.csv",
+  "flat/zenodo_5017296.csv",
+  "flat/zenodo_5190533.csv",
+  "flat/zenodo_5559659.csv",
+  "flat/zenodo_5811072.csv",
+  "flat/zenodo_61684.csv",
+  "flat/zenodo_6242975.csv",
+  "flat/zenodo_6421450.csv",
+  "flat/zenodo_6779374.csv",
+  "flat/zenodo_6892062.csv",
+  "flat/zenodo_6956647.csv",
+  "flat/zenodo_6977534.csv",
+  "flat/zenodo_7055713.csv",
+  "flat/zenodo_7247003.csv",
+  "flat/zenodo_7315304.csv",
+  "flat/zenodo_7657887.csv",
+  "flat/zenodo_7927275.csv",
+  "flat/zenodo_802990.csv",
+  "flat/zenodo_8370478.csv",
+  "flat/zenodo_8383729.csv"
+ ],
+ "reference": 246,
+ "runs": [
+  {
+   "candidates_flagged": 252,
+   "pairs": 5149,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 170,
+   "pairs": 1241,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 105,
+   "pairs": 355,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 218,
+   "pairs": 3283,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 123,
+   "pairs": 716,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 62,
+   "pairs": 176,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 194,
+   "pairs": 2035,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 95,
+   "pairs": 453,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 43,
+   "pairs": 96,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 139,
+   "pairs": 1663,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 65,
+   "pairs": 309,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 33,
+   "pairs": 80,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 85,
+   "pairs": 663,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 33,
+   "pairs": 108,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 18,
+   "pairs": 28,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 52,
+   "pairs": 227,
+   "rule": {
+    "dense": true,
+    "match": 0.6,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 23,
+   "pairs": 42,
+   "rule": {
+    "dense": true,
+    "match": 0.8,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 12,
+   "pairs": 12,
+   "rule": {
+    "dense": true,
+    "match": 0.9,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 137,
+   "pairs": 698,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 44,
+   "pairs": 121,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 19,
+   "pairs": 37,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 2,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 109,
+   "pairs": 461,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 33,
+   "pairs": 86,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 18,
+   "pairs": 33,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 3,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 74,
+   "pairs": 294,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 26,
+   "pairs": 61,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 12,
+   "pairs": 27,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 5,
+    "pairs": true
+   }
+  },
+  {
+   "candidates_flagged": 63,
+   "pairs": 245,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 19,
+   "pairs": 41,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 12,
+   "pairs": 20,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 2,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 36,
+   "pairs": 134,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 11,
+   "pairs": 25,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 8,
+   "pairs": 14,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 3,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 19,
+   "pairs": 59,
+   "rule": {
+    "dense": false,
+    "match": 0.6,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 9,
+   "pairs": 12,
+   "rule": {
+    "dense": false,
+    "match": 0.8,
+    "min_columns": 5,
+    "pairs": false
+   }
+  },
+  {
+   "candidates_flagged": 7,
+   "pairs": 8,
+   "rule": {
+    "dense": false,
+    "match": 0.9,
+    "min_columns": 5,
+    "pairs": false
+   }
+  }
+ ]
+}
