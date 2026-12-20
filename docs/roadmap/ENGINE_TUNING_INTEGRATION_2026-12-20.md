@@ -18,6 +18,10 @@ A tuned detector is a normal detector whose `fit` first chooses its configuratio
 | Checkpointing, timeouts, failures | JSONL checkpoint resumes; per-configuration limit; total time limit (later configurations recorded as not run); a failed configuration stays in the record and is never chosen; the campaign runner's 900 second timeout is the hard bound and a timed-out run is a failure in the denominator | `test_the_checkpoint_writes_one_json_line_per_trial_and_resumes`, `test_a_total_time_limit_stops_starting_configurations_but_always_runs_the_default`, `test_a_tolerance_never_selects_a_failed_configuration` |
 | Provenance, manifests and campaign specs | The run's `result.json` carries the settings, the chosen configuration, every trial with its cost and the seed; the tuned names are executor-only and are not detectors of the applicability matrix; a study spec lists them in its own `detectors` | `test_a_synthetic_run_of_a_tuned_detector_records_every_configuration` |
 
+## Result on real tables
+
+`verification/studies/exploratory_e7_tuning_results_2026-12-20.md`: on 25 exposed tables tuning and the full grid change mean recall by no detectable amount on any arm (registered arm +0.008, interval -0.014 to +0.030); only isolation forest gains clearly; 35 local-outlier-factor runs on two large tables timed out and count as failures.
+
 ## Limits
 
 The spaces are small (10 to 12 configurations), so the extended tier is exhaustive search of the grid and says nothing about larger budgets; selection is label-free and synthetic, so it can
