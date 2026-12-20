@@ -126,6 +126,8 @@ def audit(candidates: list[Path], reference: list[Path]) -> dict:
         for path in paths:
             frame = load(path)
             table_id = f"{path.parent.name}/{path.name}"
+            if table_id in role:  # a table named as a candidate stays a candidate
+                continue
             if frame is None:
                 unreadable.append(table_id)
                 continue
