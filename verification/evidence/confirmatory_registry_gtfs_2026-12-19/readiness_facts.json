@@ -1,0 +1,584 @@
+{
+ "facts": {
+  "gtfs_mdb_1085": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Verkehrsverbund Pforzheim-Enzkreis (VPE)",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_1085",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 440852,
+   "view": "gtfs_mdb_1085"
+  },
+  "gtfs_mdb_1127": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Waltti - Kotka",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_1127",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 56151,
+   "view": "gtfs_mdb_1127"
+  },
+  "gtfs_mdb_1831": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Office of Transport and Traffic Policy and Planning",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_1831",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 158081,
+   "view": "gtfs_mdb_1831"
+  },
+  "gtfs_mdb_1928": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Brighton & Hove Bus",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_1928",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 455027,
+   "view": "gtfs_mdb_1928"
+  },
+  "gtfs_mdb_1940": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "konectbus",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_1940",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 37188,
+   "view": "gtfs_mdb_1940"
+  },
+  "gtfs_mdb_1947": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Oxford Bus",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_1947",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 458344,
+   "view": "gtfs_mdb_1947"
+  },
+  "gtfs_mdb_1953": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Transdev Blazefield",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_1953",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 517137,
+   "view": "gtfs_mdb_1953"
+  },
+  "gtfs_mdb_2086": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Miejski Zak\u0142ad Komunikacji w E\u0142ku (MZK E\u0142k)",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_2086",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 67164,
+   "view": "gtfs_mdb_2086"
+  },
+  "gtfs_mdb_2089": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Urz\u0105d Miasta Torunia (MZK Toru\u0144)",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_2089",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 271864,
+   "view": "gtfs_mdb_2089"
+  },
+  "gtfs_mdb_2231": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Karlsruher Verkehrsverbund",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_2231",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 4051300,
+   "view": "gtfs_mdb_2231"
+  },
+  "gtfs_mdb_2374": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Lvivavtodor",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_2374",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 419331,
+   "view": "gtfs_mdb_2374"
+  },
+  "gtfs_mdb_2462": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "BC Transit (Hazelton | Kitimat | Terrace)",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_2462",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 39973,
+   "view": "gtfs_mdb_2462"
+  },
+  "gtfs_mdb_2839": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Waltti - Pori",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_2839",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 64028,
+   "view": "gtfs_mdb_2839"
+  },
+  "gtfs_mdb_2933": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Just Use Wheels",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_2933",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 104481,
+   "view": "gtfs_mdb_2933"
+  },
+  "gtfs_mdb_3230": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Kyiv",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_3230",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 118859,
+   "view": "gtfs_mdb_3230"
+  },
+  "gtfs_mdb_3360": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Chennai Transport Corporation",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_3360",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 1389081,
+   "view": "gtfs_mdb_3360"
+  },
+  "gtfs_mdb_737": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Greater Sudbury Transit",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_737",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 167859,
+   "view": "gtfs_mdb_737"
+  },
+  "gtfs_mdb_767": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Prazska integrovana doprava (PID)",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_767",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 2181428,
+   "view": "gtfs_mdb_767"
+  },
+  "gtfs_mdb_772": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "OVA-Aalen, OVA-Bopfingen, Beck+Schubert",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_772",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 160611,
+   "view": "gtfs_mdb_772"
+  },
+  "gtfs_mdb_867": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Waltti - Jyv\u00e4skyl\u00e4",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_867",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 206484,
+   "view": "gtfs_mdb_867"
+  },
+  "gtfs_mdb_983": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Otago Regional Council (ORC)",
+   "first_party": false,
+   "independent_group": "gtfs_mdb_983",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 87573,
+   "view": "gtfs_mdb_983"
+  },
+  "gtfs_tdg_76779": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Communaut\u00e9 d'Agglom\u00e9ration Annemasse - les Voirons Agglom\u00e9ration",
+   "first_party": false,
+   "independent_group": "gtfs_tdg_76779",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 29782,
+   "view": "gtfs_tdg_76779"
+  },
+  "gtfs_tdg_80437": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Fluo Grand Est",
+   "first_party": false,
+   "independent_group": "gtfs_tdg_80437",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 28868,
+   "view": "gtfs_tdg_80437"
+  },
+  "gtfs_tdg_81023": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Saint-Etienne M\u00e9tropole",
+   "first_party": false,
+   "independent_group": "gtfs_tdg_81023",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 905533,
+   "view": "gtfs_tdg_81023"
+  },
+  "gtfs_tdg_81026": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "R\u00e9gion Occitanie / Pyr\u00e9n\u00e9es M\u00e9diterran\u00e9e",
+   "first_party": false,
+   "independent_group": "gtfs_tdg_81026",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 138876,
+   "view": "gtfs_tdg_81026"
+  },
+  "gtfs_tdg_82199": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Eurostar",
+   "first_party": false,
+   "independent_group": "gtfs_tdg_82199",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 38419,
+   "view": "gtfs_tdg_82199"
+  },
+  "gtfs_tdg_82683": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Communaut\u00e9 Urbaine de Dunkerque / R\u00e9seau Dk Bus",
+   "first_party": false,
+   "independent_group": "gtfs_tdg_82683",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 206006,
+   "view": "gtfs_tdg_82683"
+  },
+  "gtfs_tdg_83756": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "COMPAGNIE AUTOBUS DE MONACO",
+   "first_party": false,
+   "independent_group": "gtfs_tdg_83756",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 68255,
+   "view": "gtfs_tdg_83756"
+  },
+  "gtfs_tdg_84121": {
+   "anomaly_origin": "controlled_injection",
+   "baseline_properties": [
+    "0 orphans on 3 relations",
+    "one timetable snapshot at the download date",
+    "shared GTFS schema family and exporter conventions with the other feeds"
+   ],
+   "curator": "Syndicat Intercommunal de Mobilit\u00e9 et d'Organisation Urbaine du Valenciennois",
+   "first_party": false,
+   "independent_group": "gtfs_tdg_84121",
+   "min_units": 1000,
+   "partition": "coverage_relational",
+   "partitions": "hash of the trip id 70/15/15, stop times follow their trip",
+   "privacy": "not_needed",
+   "protected_reserve": false,
+   "protocol_id": "P-REL",
+   "schema_family": "gtfs",
+   "units": 325127,
+   "view": "gtfs_tdg_84121"
+  }
+ }
+}
