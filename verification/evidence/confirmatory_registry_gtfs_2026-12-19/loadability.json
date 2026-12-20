@@ -1,0 +1,240 @@
+{
+ "loadable": 29,
+ "failed": [],
+ "registered_floor": 15,
+ "small_source_floor": 29,
+ "groups": [
+  {
+   "view": "gtfs_mdb_1085",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 18697,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_1127",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 1493,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_1831",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 4620,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_1928",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 10127,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_1940",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 1265,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_1947",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 13792,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_1953",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 10315,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_2086",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 3059,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_2089",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 11713,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_2231",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 196071,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_2374",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 15467,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_2462",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 1610,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_2839",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 2131,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_2933",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 4887,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_3230",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 27983,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_3360",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 48435,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_737",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 5460,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_767",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 100314,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_772",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 10138,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_867",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 5369,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_mdb_983",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 2660,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_tdg_76779",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 1357,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_tdg_80437",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 1615,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_tdg_81023",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 36801,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_tdg_81026",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 8300,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_tdg_82199",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 9882,
+   "registered_floor": true,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_tdg_82683",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 6550,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_tdg_83756",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 4898,
+   "registered_floor": false,
+   "small_source_floor": true
+  },
+  {
+   "view": "gtfs_tdg_84121",
+   "child": "trips",
+   "parent": "routes",
+   "child_rows": 13416,
+   "registered_floor": true,
+   "small_source_floor": true
+  }
+ ]
+}
