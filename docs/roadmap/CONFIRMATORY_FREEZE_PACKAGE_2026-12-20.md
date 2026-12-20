@@ -1,0 +1,35 @@
+# Confirmatory package: draft freeze record and authorization template (2026-12-20)
+
+Status: draft, not in force. The owner approved the preparation of this package on 2026-12-18 (standing delegation); the freeze itself, the
+lift and the authorization are separate steps that this note does not take. The reserve stays sealed and no confirmatory study is run.
+
+## What exists
+
+- `tools/confirmatory_freeze_draft.py` turns the unfrozen candidate list into a draft freeze record
+  (`confirmatory_freeze_draft_2026-12-20.json`): digest of the list, per-record view digests, cluster counts under both readings of independence,
+  the margin over each registered requirement, the status of each amendment condition, and an authorization template whose fields are the
+  ones `research/unit_executor.py` binds (study, purpose, protocol, unit, groups, detectors, configuration digest).
+- The status field is `draft_unsigned_not_in_force`; no table, label or score is read.
+
+## Counts in the draft (candidate list of 177 records)
+
+| Requirement (design effect 1.3) | Needed | Cautious reading (145) | Best-case reading (176) |
+|---|---|---|---|
+| Single narrowed contrast, effect 0.10 | 107 | +38 | +69 |
+| Family of three, effect 0.10 | 142 | +3 | +34 |
+| Single narrowed contrast, effect 0.05 | 416 | -271 | -240 |
+
+At the registered 0.05 the corpus is short on both readings; at 0.10 it fits, with a thin margin for the family of three on the cautious reading. The
+content-based duplication audit (`verification/evidence/duplication_audit_2026-12-19/`) found no double counting among listed records.
+
+## Steps that remain, in order, and who takes them
+
+1. Read the origin and upstream licence terms of the listed tables, or record their absence (condition 2 of the effect amendment).
+2. Write the freeze record from this draft (date, digests, signature of the approval) before any reserve cluster is opened; amendments afterwards carry
+   their date, reason and the statement that no reserve outcome had been seen.
+3. Register the 0.10 amendment as in force only after step 2, stating that it is a power-driven concession and that 0.05 stays exploratory.
+4. Lift the freeze for the confirmatory purpose and write the authorization record binding study, groups, detectors and configuration digest. Not done.
+
+## Limits
+
+The draft restates counts from the candidate list; it adds no evidence about independence or exposure. A cluster counted here may still be removed by step 1.
