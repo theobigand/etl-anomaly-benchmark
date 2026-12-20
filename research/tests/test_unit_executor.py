@@ -946,3 +946,17 @@ def test_a_synthetic_run_of_a_tuned_detector_records_every_configuration(tmp_pat
     assert result["status"] == "completed" and len(selection["trials"]) == 8
     assert result["detector_audit"]["settings"]["seed"] == 5
     assert selection["trials"][0]["params"] == {}  # the library default is always the first
+
+
+def test_the_tuned_selection_sees_only_the_training_rows_of_the_run(tmp_path, monkeypatch):
+    import engine_tuning as et
+
+    seen = []
+    real = et.select
+    monkeypatch.setattr(
+        et, "select", lambda name, frame, **kw: seen.append(len(frame)) or real(name, frame, **kw)
+    )
+    result = ex.execute(cfg("P-TAB", "hbos_tuned", seed=5), output=tmp_path)
+    parts = result["partitions"]
+    assert seen == [parts["train_units"]]
+    assert parts["train_units"] < parts["total_units"]  # validation and test rows never reach it
