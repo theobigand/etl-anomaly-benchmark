@@ -100,6 +100,435 @@
    "same_sign": false
   }
  ],
+ "inventory": {
+  "gap_counts": {
+   "evaluated at library defaults only (no tuned variant on real tables)": 9,
+   "never run with a fit cap in the unit executor": 14,
+   "no registered tuning space": 6,
+   "not constructible in the unit executor": 2,
+   "not converged at its library default on the synthetic check": 4
+  },
+  "other_roles": {
+   "base_class": 3,
+   "component": 4,
+   "configuration_wrapper": 18,
+   "outside_registry": 5
+  },
+  "rows": [
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "ae1svm",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor",
+     "not converged at its library default on the synthetic check"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "autoencoder",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "copod",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "deep_svdd",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "never run with a fit cap in the unit executor",
+     "not converged at its library default on the synthetic check"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "dif",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor",
+     "not converged at its library default on the synthetic check"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "ecod",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-REL": "adapter_implemented_pending_approval"
+    },
+    "detector": "fk_integrity",
+    "executor_studies": [],
+    "family": "rule",
+    "gaps": [],
+    "kind": "constraint_rule_deterministic"
+   },
+   {
+    "applicability": {
+     "P-NEST": "scientifically_inappropriate",
+     "P-REL": "scientifically_inappropriate",
+     "P-SEQ": "scientifically_inappropriate",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "great_expectations",
+    "executor_studies": [],
+    "family": "rule",
+    "gaps": [
+     "not constructible in the unit executor"
+    ],
+    "kind": "declarative_rule"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "hbos",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e7-tuning-2026-12-20",
+     "exploratory-e7-tuning-seed2-2026-12-20",
+     "exploratory-e7-tuning-seed3-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "iqr",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "rule",
+    "gaps": [],
+    "kind": "statistical_rule"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "isolation_forest",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e7-tuning-2026-12-20",
+     "exploratory-e7-tuning-seed2-2026-12-20",
+     "exploratory-e7-tuning-seed3-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "knn",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e7-tuning-2026-12-20",
+     "exploratory-e7-tuning-seed2-2026-12-20",
+     "exploratory-e7-tuning-seed3-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "lof",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e7-tuning-2026-12-20",
+     "exploratory-e7-tuning-seed2-2026-12-20",
+     "exploratory-e7-tuning-seed3-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "lunar",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "ocsvm",
+    "executor_studies": [],
+    "family": "classical",
+    "gaps": [
+     "not constructible in the unit executor",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "pca",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval"
+    },
+    "detector": "schema_path_rules",
+    "executor_studies": [],
+    "family": "rule",
+    "gaps": [],
+    "kind": "constraint_rule_deterministic"
+   },
+   {
+    "applicability": {
+     "P-SEQ": "adapter_implemented_pending_approval"
+    },
+    "detector": "sequence_constraints",
+    "executor_studies": [],
+    "family": "rule",
+    "gaps": [],
+    "kind": "constraint_rule_deterministic"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "vae",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "never run with a fit cap in the unit executor",
+     "not converged at its library default on the synthetic check"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "zscore",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "rule",
+    "gaps": [],
+    "kind": "statistical_rule"
+   }
+  ]
+ },
  "matrix": {
   "clusters": 231,
   "clusters_by_disposition": {
@@ -2088,6 +2517,1350 @@
    "n_new": 25,
    "n_old": 22,
    "same_sign": false
+  }
+ ],
+ "reconciliation": {
+  "e5": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 1125,
+   "attempts": 1125,
+   "attempts_by_status": {
+    "completed": 1125
+   },
+   "final_status": {
+    "completed": 1125
+   },
+   "planned_runs": 1125,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 0,
+   "runs_without_stored_result": 0,
+   "runs_without_stored_result_by_last_status": {},
+   "stored_results": 1125,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e6": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 750,
+   "attempts": 752,
+   "attempts_by_status": {
+    "completed": 749,
+    "timeout": 3
+   },
+   "final_status": {
+    "completed": 747,
+    "timeout": 3
+   },
+   "planned_runs": 750,
+   "runs_attempted_more_than_once": 2,
+   "runs_retried_after_a_timeout_and_stored": 1,
+   "runs_that_timed_out_at_least_once": 3,
+   "runs_without_stored_result": 2,
+   "runs_without_stored_result_by_last_status": {
+    "timeout": 2
+   },
+   "stored_results": 748,
+   "stored_results_whose_last_attempt_was_not_completed": 1
+  },
+  "e7_main": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 1500,
+   "attempts": 1510,
+   "attempts_by_status": {
+    "completed": 1484,
+    "timeout": 26
+   },
+   "final_status": {
+    "completed": 1481,
+    "timeout": 19
+   },
+   "planned_runs": 1500,
+   "runs_attempted_more_than_once": 10,
+   "runs_retried_after_a_timeout_and_stored": 3,
+   "runs_that_timed_out_at_least_once": 20,
+   "runs_without_stored_result": 17,
+   "runs_without_stored_result_by_last_status": {
+    "timeout": 17
+   },
+   "stored_results": 1483,
+   "stored_results_whose_last_attempt_was_not_completed": 2
+  },
+  "e7_seed2": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 600,
+   "attempts": 609,
+   "attempts_by_status": {
+    "completed": 593,
+    "timeout": 16
+   },
+   "final_status": {
+    "completed": 592,
+    "timeout": 8
+   },
+   "planned_runs": 600,
+   "runs_attempted_more_than_once": 9,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 8,
+   "runs_without_stored_result": 8,
+   "runs_without_stored_result_by_last_status": {
+    "timeout": 8
+   },
+   "stored_results": 592,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e7_seed3": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 600,
+   "attempts": 609,
+   "attempts_by_status": {
+    "completed": 593,
+    "timeout": 16
+   },
+   "final_status": {
+    "completed": 592,
+    "timeout": 8
+   },
+   "planned_runs": 600,
+   "runs_attempted_more_than_once": 9,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 8,
+   "runs_without_stored_result": 8,
+   "runs_without_stored_result_by_last_status": {
+    "timeout": 8
+   },
+   "stored_results": 592,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  }
+ },
+ "studies": [
+  {
+   "contrasts": [
+    {
+     "arm": "registered fault",
+     "hi": 0.2631336093461178,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": 0.11236211839048664,
+     "mean": 0.18774786386830222,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.08036768204692192,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": -0.05942567449279314,
+     "mean": 0.010471003777064393,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.3473793533045293,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": 0.1776893534230517,
+     "mean": 0.2625343533637905,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.02325265180108732,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": -0.09242081305668615,
+     "mean": -0.057836732428886733,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.1441892544078858,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": -0.050635727391518816,
+     "mean": 0.04677676350818349,
+     "n": 25,
+     "reading": null
+    }
+   ],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "scale x30",
+     "shift 2 SD",
+     "shift 8 SD"
+    ],
+    "detectors": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "iqr",
+     "knn",
+     "lof",
+     "pca",
+     "zscore"
+    ],
+    "owner_seed": 207645263,
+    "tables": 25
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 1125,
+    "completed": 1125,
+    "planned": 1125,
+    "series": 1,
+    "stored_results": 1125,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "other_sources",
+   "limitations": [
+    "Injected anomalies only; 25 tables of mostly unstated origin.",
+    "Timings were measured with other jobs running and are not isolated.",
+    "No test, no multiplicity correction and no confirmatory claim."
+   ],
+   "per_detector": [
+    {
+     "detector": "copod",
+     "max_seconds": 5.096,
+     "median_rss_mb": 256.78,
+     "median_seconds": 0.368,
+     "runs": 125
+    },
+    {
+     "detector": "ecod",
+     "max_seconds": 5.313,
+     "median_rss_mb": 257.03,
+     "median_seconds": 0.369,
+     "runs": 125
+    },
+    {
+     "detector": "hbos",
+     "max_seconds": 5.58,
+     "median_rss_mb": 341.23,
+     "median_seconds": 1.602,
+     "runs": 125
+    },
+    {
+     "detector": "iforest",
+     "max_seconds": 5.335,
+     "median_rss_mb": 282.58,
+     "median_seconds": 0.684,
+     "runs": 125
+    },
+    {
+     "detector": "iqr",
+     "max_seconds": 4.066,
+     "median_rss_mb": 222.17,
+     "median_seconds": 0.311,
+     "runs": 125
+    },
+    {
+     "detector": "knn",
+     "max_seconds": 60.605,
+     "median_rss_mb": 275.67,
+     "median_seconds": 0.83,
+     "runs": 125
+    },
+    {
+     "detector": "lof",
+     "max_seconds": 61.458,
+     "median_rss_mb": 278.2,
+     "median_seconds": 0.909,
+     "runs": 125
+    },
+    {
+     "detector": "pca",
+     "max_seconds": 4.28,
+     "median_rss_mb": 235.48,
+     "median_seconds": 0.328,
+     "runs": 125
+    },
+    {
+     "detector": "zscore",
+     "max_seconds": 3.654,
+     "median_rss_mb": 226.02,
+     "median_seconds": 0.316,
+     "runs": 125
+    }
+   ],
+   "question": "Does the earlier rule-versus-classical pattern hold on tables that were not in the first panel?",
+   "registration": "verification/studies/exploratory_e5_non_uci_2026-12-19.md",
+   "results": "verification/studies/exploratory_e5_results_2026-12-19.md",
+   "spec_sha256": "10402a56caf5a0d6a67403d1a3751872f1f8ea6c37f7e671d108444bc704fd65",
+   "status": "analysed",
+   "title": "Tables from other sources: rules against classical detectors"
+  },
+  {
+   "contrasts": [
+    {
+     "arm": "registered fault",
+     "hi": -0.017447231687348585,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.07923265721557993,
+     "mean": -0.04716367141339996,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.013586272409066937,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.08201767641422714,
+     "mean": -0.027873280829950168,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.030347843995782317,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.12537704952873924,
+     "mean": -0.07503695224335012,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": -0.1334073154069745,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.2974932314850605,
+     "mean": -0.2115657771181152,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0018943777454653553,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.10549279735495258,
+     "mean": -0.05068549892887614,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": -0.1686829078601021,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.3636334607683972,
+     "mean": -0.26225127604699133,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x30",
+     "hi": -0.0014692823181570412,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.09046315692655293,
+     "mean": -0.043334771306314294,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.05007971214801708,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.026840800970820373,
+     "mean": 0.010035942761498419,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.009122438722198409,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.08682487152794043,
+     "mean": -0.03329882854481587,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.17283708218306781,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.35967808060726025,
+     "mean": -0.26323713121964326,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.015549376556820036,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.15179518368401737,
+     "mean": -0.06819970039539518,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.19755319769533639,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.4711869801213466,
+     "mean": -0.3314368316150384,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": -0.07865113645615361,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.33660409181103845,
+     "mean": -0.21115011270732278,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.05339606215293133,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.06257821826436379,
+     "mean": -0.002224693521133148,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": -0.06854472581384898,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.34874380903650676,
+     "mean": -0.21337480622845595,
+     "n": 24,
+     "reading": null
+    }
+   ],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "scale x30",
+     "shift 2 SD",
+     "shift 8 SD"
+    ],
+    "detectors": [
+     "autoencoder",
+     "vae",
+     "deep_svdd",
+     "dif",
+     "ae1svm",
+     "lunar"
+    ],
+    "owner_seed": 207645263,
+    "tables": 25
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 752,
+    "completed": 747,
+    "planned": 750,
+    "series": 1,
+    "stored_results": 748,
+    "timed_out": 3,
+    "without_result": 2
+   },
+   "key": "neural",
+   "limitations": [
+    "Library defaults only: nothing here says what a tuned neural detector could reach.",
+    "Three runs of one detector on one table timed out under heavy machine load and count as failures.",
+    "Best-of-family maxima are optimistic and the families have unequal sizes (2, 7 and 6 detectors)."
+   ],
+   "per_detector": [
+    {
+     "detector": "ae1svm",
+     "max_seconds": 829.1,
+     "median_seconds": 46.92,
+     "recall_by_arm": {
+      "registered fault": 0.5718,
+      "scale x3": 0.2139,
+      "scale x30": 0.6695,
+      "shift 2 SD": 0.0126,
+      "shift 8 SD": 0.3644
+     }
+    },
+    {
+     "detector": "autoencoder",
+     "max_seconds": 56.22,
+     "median_seconds": 3.47,
+     "recall_by_arm": {
+      "registered fault": 0.6064,
+      "scale x3": 0.3549,
+      "scale x30": 0.7016,
+      "shift 2 SD": 0.1888,
+      "shift 8 SD": 0.5659
+     }
+    },
+    {
+     "detector": "deep_svdd",
+     "max_seconds": 374.13,
+     "median_seconds": 24.8,
+     "recall_by_arm": {
+      "registered fault": 0.543,
+      "scale x3": 0.31,
+      "scale x30": 0.6742,
+      "shift 2 SD": 0.1825,
+      "shift 8 SD": 0.5025
+     }
+    },
+    {
+     "detector": "dif",
+     "max_seconds": 285.27,
+     "median_seconds": 22.46,
+     "recall_by_arm": {
+      "registered fault": 0.5189,
+      "scale x3": 0.2213,
+      "scale x30": 0.6388,
+      "shift 2 SD": 0.0344,
+      "shift 8 SD": 0.3618
+     }
+    },
+    {
+     "detector": "lunar",
+     "max_seconds": 857.38,
+     "median_seconds": 27.74,
+     "recall_by_arm": {
+      "registered fault": 0.6514,
+      "scale x3": 0.4556,
+      "scale x30": 0.6741,
+      "shift 2 SD": 0.3006,
+      "shift 8 SD": 0.6271
+     }
+    },
+    {
+     "detector": "vae",
+     "max_seconds": 493.33,
+     "median_seconds": 27.39,
+     "recall_by_arm": {
+      "registered fault": 0.5963,
+      "scale x3": 0.2848,
+      "scale x30": 0.6771,
+      "shift 2 SD": 0.0595,
+      "shift 8 SD": 0.4684
+     }
+    }
+   ],
+   "question": "How do neural detectors at library defaults compare with rules and classical detectors, and does their run-to-run variation change the sizing of a confirmatory contrast?",
+   "registration": "verification/studies/exploratory_e6_neural_2026-12-20.md",
+   "results": "verification/studies/exploratory_e6_neural_results_2026-12-20.md",
+   "sizing_ratio": {
+    "registered fault": {
+     "k": 1.6230640002668284,
+     "tables": 25,
+     "upper90": 2.5694695334457673
+    },
+    "scale x3": {
+     "k": 1.1750363281228002,
+     "tables": 25,
+     "upper90": 1.3384507044811622
+    },
+    "scale x30": {
+     "k": 1.1013057254527863,
+     "tables": 24,
+     "upper90": 1.3565120425978887
+    },
+    "shift 2 SD": {
+     "k": 1.483601397986939,
+     "tables": 24,
+     "upper90": 1.7690392030362911
+    },
+    "shift 8 SD": {
+     "k": 1.0989269033804379,
+     "tables": 24,
+     "upper90": 1.2160182383577556
+    }
+   },
+   "spec_sha256": "c2b6ffb7b00e5f7ae41a591a9c996fd39f1af4e76a87d90e175cf1d484dc38bb",
+   "status": "analysed",
+   "title": "Six neural detectors against rules and classical detectors"
+  },
+  {
+   "contrasts": [
+    {
+     "arm": "registered fault",
+     "hi": 0.030214568931928358,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.013821207469757395,
+     "mean": 0.007602297448173934,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.12847715915797758,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.004604003905538432,
+     "mean": 0.060422002171362774,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0019312401204678946,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.0056374572907084254,
+     "mean": -0.001420694901032344,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.012491781920733046,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": 0.00010275203057811554,
+     "mean": 0.005938380319090041,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.010579744245524292,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.09611063169432534,
+     "mean": -0.03453049779672475,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0002380952380952381,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.03233623648816031,
+     "mean": -0.012804161527444896,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": 0.0,
+     "mean": 0.0,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0019047619047619048,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.005732773109243698,
+     "mean": -0.0016358543417366949,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.00075949367088608,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": 0.0,
+     "mean": 0.0002531645569620267,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0017647058823529438,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": -0.12903128073972062,
+     "mean": -0.04983395632500492,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.015511866513959489,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.023908836549151533,
+     "mean": -0.0031529907349627613,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.08480489735059664,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.003381145170618855,
+     "mean": 0.034528740589314016,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0020060074210885366,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.005618476561292913,
+     "mean": -0.0013493459601181855,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.05400044441487997,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": 0.020835764499726742,
+     "mean": 0.036899276958111286,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "scale x3",
+     "hi": -0.018381454182451948,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.15836675097608627,
+     "mean": -0.08269063452715819,
+     "n": 25,
+     "reading": "reduces"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.029086213466712398,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.0028727395862544894,
+     "mean": 0.011283222902596006,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": -0.0008026755852842804,
+     "mean": -0.0002675585284280935,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.006588235294117648,
+     "mean": -0.0025882352941176473,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.030234958207133626,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": 0.0027771961549443247,
+     "mean": 0.015012490272591382,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.1011638795986622,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": -0.018041176470588234,
+     "mean": 0.03297619516033838,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.022207020132001615,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.03770110505053487,
+     "mean": -0.007212577593549632,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.1462548296167222,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.004604003905538432,
+     "mean": 0.0700477387536211,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.0019312401204678946,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.0056374572907084254,
+     "mean": -0.001420694901032344,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.017294860796212855,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": -0.006290649701176016,
+     "mean": 0.0049696705463259695,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": -0.022294623267028336,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.1914491320775735,
+     "mean": -0.10244702477311325,
+     "n": 25,
+     "reading": "reduces"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.009690927976541783,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.0008963850088530392,
+     "mean": 0.0036844851653035798,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": -0.004332087349990163,
+     "mean": -0.0019791461735195743,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.0019047619047619048,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.005732773109243698,
+     "mean": -0.0016358543417366949,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.001764705882352935,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": 0.0,
+     "mean": 0.000588235294117645,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.041294117647058835,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": 0.0,
+     "mean": 0.017764705882352946,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.018608968169104102,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.008521709497081876,
+     "mean": 0.004716330619763775,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.07605453476671599,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.004156831159504333,
+     "mean": 0.03112439574632125,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.004606465997770345,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.005369644847905717,
+     "mean": -0.0003459149546106066,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.05650487588888018,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": 0.013646246220886747,
+     "mean": 0.033593246861511446,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.012986131135307699,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.08235529017497384,
+     "mean": -0.045506405174166986,
+     "n": 25,
+     "reading": "reduces"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.010429483985466271,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.0007407407407407406,
+     "mean": 0.0043123471166540495,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": -0.0007594936708860762,
+     "mean": -0.00025316455696202533,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.006588235294117648,
+     "mean": -0.0025882352941176473,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.01974683544303797,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": 0.0,
+     "mean": 0.006582278481012658,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.03608301964060477,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": -0.002962962962962963,
+     "mean": 0.01350850983668321,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.023883734362733486,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.031287914137178754,
+     "mean": -0.0030622513738043228,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.12578147883351262,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.00950520240703801,
+     "mean": 0.05790147189622634,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.0049250084978832535,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.005089454780564448,
+     "mean": 4.597176563432281e-05,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.034943224122561865,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": 0.008835292479564938,
+     "mean": 0.021649797411972677,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.0019040226550427388,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.19056973666705215,
+     "mean": -0.09184624656905063,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.01638235294117647,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.014277186169897167,
+     "mean": 0.00047268933586069097,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.0020544672718585733,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": -0.0016053511705685609,
+     "mean": 0.00014970536709667083,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.0019047619047619048,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.005732773109243698,
+     "mean": -0.0016358543417366949,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.012588235294117652,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": -0.0020117647058823514,
+     "mean": 0.00458823529411765,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.06080457516339869,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": -0.05895468409586057,
+     "mean": -0.00121132897603486,
+     "n": 25,
+     "reading": "no detectable change"
+    }
+   ],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "scale x30",
+     "shift 2 SD",
+     "shift 8 SD"
+    ],
+    "detectors": [
+     "iforest",
+     "hbos",
+     "knn",
+     "lof"
+    ],
+    "owner_seed": 207645263,
+    "tables": 25
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 2728,
+    "completed": 2665,
+    "planned": 2700,
+    "series": 3,
+    "stored_results": 2667,
+    "timed_out": 35,
+    "without_result": 33
+   },
+   "key": "tuning",
+   "limitations": [
+    "Extended means the full grid of every space (10 to 12 configurations): it says nothing about larger budgets.",
+    "35 timed-out runs, all of the local outlier factor on two large tables, count as recall 0; the complete-pairs sensitivity is in the analysis file.",
+    "Selection on synthetic faults transfers only weakly to the benchmark's injected faults."
+   ],
+   "per_detector": [
+    {
+     "completed": 225,
+     "configurations_tried": null,
+     "detector": "hbos",
+     "median_rss_mb": 327.38,
+     "median_seconds": 4.79,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 2925,
+     "detector": "hbos_extended",
+     "median_rss_mb": 367.38,
+     "median_seconds": 14.602,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 1800,
+     "detector": "hbos_tuned",
+     "median_rss_mb": 361.88,
+     "median_seconds": 14.165,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": null,
+     "detector": "iforest",
+     "median_rss_mb": 283.41,
+     "median_seconds": 2.187,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 2925,
+     "detector": "iforest_extended",
+     "median_rss_mb": 386.34,
+     "median_seconds": 65.815,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 1800,
+     "detector": "iforest_tuned",
+     "median_rss_mb": 378.2,
+     "median_seconds": 45.346,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": null,
+     "detector": "knn",
+     "median_rss_mb": 270.2,
+     "median_seconds": 2.827,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 2475,
+     "detector": "knn_extended",
+     "median_rss_mb": 290.83,
+     "median_seconds": 12.15,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 1800,
+     "detector": "knn_tuned",
+     "median_rss_mb": 289.28,
+     "median_seconds": 9.901,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": null,
+     "detector": "lof",
+     "median_rss_mb": 274.75,
+     "median_seconds": 2.867,
+     "runs": 225
+    },
+    {
+     "completed": 209,
+     "configurations_tried": 2299,
+     "detector": "lof_extended",
+     "median_rss_mb": 302.17,
+     "median_seconds": 23.226,
+     "runs": 225
+    },
+    {
+     "completed": 208,
+     "configurations_tried": 1664,
+     "detector": "lof_tuned",
+     "median_rss_mb": 298.365,
+     "median_seconds": 18.4615,
+     "runs": 225
+    }
+   ],
+   "question": "Does selecting a configuration without labels change recall, and does a larger search budget help?",
+   "registration": "verification/studies/exploratory_e7_tuning_2026-12-20.md",
+   "results": "verification/studies/exploratory_e7_tuning_results_2026-12-20.md",
+   "spec_sha256": "436e00cbbee72abd6fbf0aa7e9a3b567310c6e93159d2ac50ed0eeadcf2d8e73",
+   "status": "analysed",
+   "title": "Label-free tuning of four classical detectors",
+   "transfer": {
+    "_extended": {
+     "mean_inner_gain": 0.027193908601479647,
+     "mean_outer_gain": 0.013640048179819527,
+     "runs": 492,
+     "spearman": 0.13629051544633045
+    },
+    "_tuned": {
+     "mean_inner_gain": 0.026177684713091353,
+     "mean_outer_gain": 0.012487407049708391,
+     "runs": 491,
+     "spearman": 0.1468830128391307
+    }
+   }
+  },
+  {
+   "contrasts": [],
+   "design": {
+    "arms": [
+     "registered fault",
+     "shift 2 SD"
+    ],
+    "detectors": [
+     "zscore",
+     "iqr",
+     "iforest",
+     "hbos",
+     "lof",
+     "knn",
+     "autoencoder",
+     "vae",
+     "deep_svdd",
+     "lunar"
+    ],
+    "owner_seed": 207645263,
+    "tables": 8
+   },
+   "evidence_class": "injected",
+   "execution": null,
+   "key": "fit_cap",
+   "limitations": [
+    "See the registration: limits are stated before any result."
+   ],
+   "per_detector": [],
+   "question": "How much of a detector's quality, cost and ranking depends on the number of training rows it sees?",
+   "registration": "verification/studies/exploratory_e8_fit_cap_2026-12-20.md",
+   "results": null,
+   "spec_sha256": "e2ac16b4b72583745d14523bb2dfa0866482ad1b5d03bb558936bd2076ea1270",
+   "status": "registered, not yet analysed",
+   "title": "Training-size limits on eight large tables"
+  },
+  {
+   "contrasts": [],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "shift 2 SD"
+    ],
+    "detectors": [
+     "autoencoder",
+     "autoencoder_lean",
+     "autoencoder_tuned",
+     "vae",
+     "vae_lean",
+     "vae_tuned",
+     "deep_svdd",
+     "deep_svdd_lean",
+     "deep_svdd_tuned",
+     "lunar",
+     "lunar_lean",
+     "lunar_tuned"
+    ],
+    "owner_seed": 207645263,
+    "tables": 16
+   },
+   "evidence_class": "injected",
+   "execution": null,
+   "key": "tuned_neural",
+   "limitations": [
+    "See the registration: limits are stated before any result."
+   ],
+   "per_detector": [],
+   "question": "Does a label-free search under a fixed budget change what neural detectors reach, and at what cost?",
+   "registration": "verification/studies/exploratory_e9_tuned_neural_2026-12-20.md",
+   "results": null,
+   "spec_sha256": "50c5609337e84bbca322939dde828f81c47f9721fe00fa76125027ddfd069a58",
+   "status": "registered, not yet analysed",
+   "title": "Label-free tuning of four neural detectors"
+  },
+  {
+   "contrasts": [],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "scale x30",
+     "shift 2 SD",
+     "shift 8 SD"
+    ],
+    "detectors": [
+     "rule_baseline",
+     "zscore",
+     "iqr",
+     "iforest",
+     "knn",
+     "autoencoder",
+     "vae",
+     "iforest_tuned",
+     "knn_tuned",
+     "autoencoder_tuned",
+     "vae_tuned"
+    ],
+    "owner_seed": 20261225,
+    "tables": 12
+   },
+   "evidence_class": "injected",
+   "execution": null,
+   "key": "factorial",
+   "limitations": [
+    "See the registration: limits are stated before any result."
+   ],
+   "per_detector": [],
+   "question": "Does the ranking of rules, classical and neural detectors change between an equal-resource and a best-achievable comparison?",
+   "registration": "verification/studies/exploratory_e10_factorial_2026-12-20.md",
+   "results": null,
+   "spec_sha256": "58ca3ce744257d502f7529563d20c88f77a26b4fbf4ff9b10a80ac5043891076",
+   "status": "registered, not yet analysed",
+   "title": "Factorial pilot: detector families under equal and best-achievable resources"
   }
  ]
 }

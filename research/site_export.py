@@ -20,6 +20,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import publication_facts as pf  # noqa: E402
+import site_studies  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PUBLIC = ROOT / "site" / "public"
@@ -502,6 +503,7 @@ def _program_payload(root: Path) -> dict[str, Any]:
         "e3_recurrence": _recurrence(_read_json(root / E3_REL)["arms"]),
         "other_sources_recurrence": _recurrence(_read_json(root / OTHER_SOURCES_REL)["arms"]),
         "batch_pilot": _batch_pilot(_read_json(root / BATCH_PILOT_REL)),
+        **site_studies.studies_payload(root),
     }
 
 

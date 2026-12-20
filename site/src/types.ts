@@ -291,7 +291,71 @@ export interface BatchPilot {
   false_alert_rate: Record<string, number>;
 }
 
+export interface StudyContrast {
+  label: string;
+  arm: string;
+  mean: number;
+  lo: number;
+  hi: number;
+  interval: string;
+  n: number | null;
+  reading: string | null;
+}
+
+export interface StudyDetectorRow {
+  detector: string;
+  median_seconds?: number;
+  max_seconds?: number;
+  median_rss_mb?: number | null;
+  runs?: number;
+  completed?: number;
+  configurations_tried?: number | null;
+  recall_by_arm?: Record<string, number>;
+}
+
+export interface StudyExecution {
+  series: number;
+  planned: number;
+  attempts: number;
+  completed: number;
+  timed_out: number;
+  stored_results: number;
+  without_result: number;
+}
+
+export interface StudyEntry {
+  key: string;
+  title: string;
+  evidence_class: string;
+  status: string;
+  question: string;
+  registration: string;
+  results: string | null;
+  spec_sha256: string | null;
+  design: { tables: number; arms: string[]; detectors: string[]; owner_seed: number };
+  execution: StudyExecution | null;
+  contrasts: StudyContrast[];
+  per_detector: StudyDetectorRow[];
+  limitations: string[];
+}
+
+export interface InventoryRow {
+  detector: string;
+  family: string;
+  kind: string;
+  applicability: Record<string, string>;
+  executor_studies: string[];
+  gaps: string[];
+}
+
 export interface ExploratoryProgramPayload {
+  studies: StudyEntry[];
+  inventory: {
+    rows: InventoryRow[];
+    gap_counts: Record<string, number>;
+    other_roles: Record<string, number>;
+  } | null;
+  reconciliation: Record<string, Record<string, unknown>> | null;
   matrix: {
     groups: number;
     clusters: number;

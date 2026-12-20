@@ -97,6 +97,7 @@ const NAV_ITEMS = [
   { to: "/observability", label: "Observability" },
   { to: "/aiops", label: "AIOps Lab" },
   { to: "/program", label: "Exploratory Program" },
+  { to: "/studies", label: "Exploratory Studies" },
   { to: "/results", label: "Results" },
   { to: "/reproducibility", label: "Verification" },
   { to: "/publications", label: "Paper & Slides" },
