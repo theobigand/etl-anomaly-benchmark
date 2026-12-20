@@ -253,3 +253,13 @@ def test_the_profile_of_the_spec_sets_the_config_and_defaults_to_registered():
     assert small.budget != registered.budget
     assert small.budget == pytest.approx(0.10)
     assert registered.budget == pytest.approx(0.01)
+
+
+def test_a_spec_may_name_its_detectors_and_an_unknown_one_is_refused():
+    spec = {**SPEC, "detectors": ["zscore", "vae", "deep_svdd"]}
+    rows = cr.expand(spec)
+    assert {r["detector"] for r in rows} == {"zscore", "vae", "deep_svdd"}
+    assert len(rows) == 3 * 3  # three detectors for each of the three arms
+    with pytest.raises(ValueError, match=r"^unknown detectors in the spec: \['nope'\]$"):
+        cr.expand({**SPEC, "detectors": ["zscore", "nope"]})
+    assert cr.detectors(SPEC, "P-TAB") == ("zscore", "iqr", *cr.pa.ML_FAMILY)

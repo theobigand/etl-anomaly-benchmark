@@ -50,13 +50,18 @@ def _builtin() -> tuple[DetectorSpec, ...]:
         DetectorSpec("knn", "classical", "learned", ml, "KNNDetector", "knn"),
         DetectorSpec("pca", "classical", "learned", ml, "PCADetector", "pca"),
         DetectorSpec(
-            "autoencoder", "neural", "learned", f"{quality}.autoencoder", "AutoencoderDetector"
+            "autoencoder",
+            "neural",
+            "learned",
+            f"{quality}.autoencoder",
+            "AutoencoderDetector",
+            "autoencoder",
         ),
-        DetectorSpec("vae", "neural", "learned", deep, "VAEDetector"),
-        DetectorSpec("deep_svdd", "neural", "learned", deep, "DeepSVDDDetector"),
-        DetectorSpec("dif", "neural", "learned", deep, "DIFDetector"),
-        DetectorSpec("ae1svm", "neural", "learned", deep, "AE1SVMDetector"),
-        DetectorSpec("lunar", "neural", "learned", deep, "LUNARDetector"),
+        DetectorSpec("vae", "neural", "learned", deep, "VAEDetector", "vae"),
+        DetectorSpec("deep_svdd", "neural", "learned", deep, "DeepSVDDDetector", "deep_svdd"),
+        DetectorSpec("dif", "neural", "learned", deep, "DIFDetector", "dif"),
+        DetectorSpec("ae1svm", "neural", "learned", deep, "AE1SVMDetector", "ae1svm"),
+        DetectorSpec("lunar", "neural", "learned", deep, "LUNARDetector", "lunar"),
         *(
             DetectorSpec(
                 name, "rule", "constraint_rule_deterministic", "rule_baselines", cls, None, protocol
@@ -113,5 +118,21 @@ def constraint_rules() -> dict[str, str]:
     return {s.name: s.unit_protocol for s in _all().values() if s.unit_protocol}
 
 
+#: Engine-tuned variants of four classical detectors (``engine_tuning``): the base name with the
+#: budget class, constructible in the executor only. They are configurations of a detector, not
+#: detectors, so they are not in the applicability matrix.
+TUNED_BUDGETS = {"tuned": "", "extended": "Extended"}
+TUNED_BASES = {"iforest": "Iforest", "lof": "Lof", "knn": "Knn", "hbos": "Hbos"}
+
+
+def tuned_table() -> dict[str, tuple[str, str]]:
+    return {
+        f"{base}_{kind}": ("engine_tuning", f"Tuned{cls}{suffix}")
+        for base, cls in TUNED_BASES.items()
+        for kind, suffix in TUNED_BUDGETS.items()
+    }
+
+
 def executor_table() -> dict[str, tuple[str, str]]:
-    return {s.executor_name: (s.module, s.cls) for s in _all().values() if s.executor_name}
+    table = {s.executor_name: (s.module, s.cls) for s in _all().values() if s.executor_name}
+    return {**table, **tuned_table()}

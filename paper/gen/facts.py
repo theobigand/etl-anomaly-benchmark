@@ -385,6 +385,21 @@ put("eFiveRuns", _e5c["completed_runs"]); put("eFivePanel", len(j(_e5 / "panel.j
 assert _e5c["completed_runs"] == len(j(_e5 / "panel.json")["groups"]) * len(j(_e5 / "study_spec.json")["arms"]) * 9
 put("eFiveReserved", len(j(_e5 / "reserved_holdout.json")["clusters"]))
 put("eFiveSignSame", sum(a["recurrence"]["same_sign"] for a in _e5x["arms"].values())); put("eFiveSignTotal", len(_e5x["arms"]))
+# ---- Neural detectors on the E5 panel (exploratory, 2026-12-20): figures come from the committed analysis reports
+_e6 = ROOT / "verification/evidence/exploratory-e6-neural-2026-12-20"
+_e6c, _e6s = j(_e6 / "analysis/neural_contrast_report.json"), j(_e6 / "analysis/neural_study_summary.json")
+_e6p = _e6c["registered:0.0"]
+put("eSixPlanned", len(j(_e6 / "study_spec.json")["participations"]) * len(j(_e6 / "study_spec.json")["arms"]) * len(j(_e6 / "study_spec.json")["detectors"]))
+put("eSixTimeouts", sum(_e6s["not_completed_attempts"].values()))
+put("eSixClusters", _e6p["clusters"]); put("eSixK", _e6p["ratio"]["k"], ".2f"); put("eSixKUp", _e6p["ratio"]["upper90"], ".2f")
+put("eSixAMean", _e6p["means"]["a"][0], ".3f"); put("eSixBMean", _e6p["means"]["b"][0], ".3f"); put("eSixRnMean", _e6p["means"]["rn"][0], ".3f")
+put("eSixArmsPassing", sum(a["ratio"]["upper90"] <= 1.5 for a in _e6c.values()))
+# ---- Event-window unit on real event logs (exploratory, 2026-12-20)
+_ew = j(ROOT / "verification/evidence/event-window-real-2026-12-20/analysis/results.json")
+_ews = j(ROOT / "verification/evidence/event-window-real-2026-12-20/analysis/results_summary.json")
+put("ewLogs", len(_ew["groups"])); put("ewRuns", len(_ew["runs"]))
+for _tag, _key in (("KnnSmall", "count_1000|{}|knn"), ("KnnLarge", "count_2000|{}|knn"), ("IfLarge", "count_2000|{}|isolation_forest")):
+    put("ew" + _tag + "Time", _ews[_key.format("time")]["median_false_alert"], ".3f"); put("ew" + _tag + "Random", _ews[_key.format("random")]["median_false_alert"], ".3f")
 # ---- X1 (descriptor, diversity and influence analysis, post hoc and exploratory, 2026-12-11)
 _x1 = j(ROOT / "verification/studies/exploratory_x1_report_a1_2026-12-11.json")["arms"]
 for _key, _nm in (("E1+E3|P-TAB|registered|0.0|pooled", "xOneA"), ("E4|P-TAB|registered|0.0|pooled", "xOneB")):

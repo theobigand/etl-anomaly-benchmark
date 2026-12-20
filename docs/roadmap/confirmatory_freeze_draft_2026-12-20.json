@@ -27,9 +27,9 @@
   "best": 69,
   "cautious": 38
  },
- "margin_family_of_three_at_effect_0.10": {
-  "best": 34,
-  "cautious": 3
+ "margin_family_joint_at_effect_0.10": {
+  "best": -110,
+  "cautious": -141
  },
  "records": 177,
  "records_by_source": {
@@ -40,7 +40,7 @@
  "required_clusters": {
   "0.05": 416,
   "0.10": 107,
-  "family_of_three_0.10": 142
+  "family_joint_0.10_k1.62": 286
  },
  "status": "draft_unsigned_not_in_force",
  "view_digests": {

@@ -404,6 +404,10 @@ This is the one figure I would keep from the exploratory program. Each row is a 
 
 Later check on other sources (exploratory): the same arms and detectors, unchanged, on 25 newly acquired tables from other catalogues give the same sign in 4 of 5 arms; every difference from the first panel has an interval that includes zero, so no replication is claimed. The 81 protected-reserve tables were not opened.
 
+Neural detectors on the same tables (exploratory, library defaults): six neural detectors were added to the 25 tables before any neural result existed. Three runs timed out (one detector, one table) and stay counted as failures, and that table is left out of the contrasts it is incomplete for (3 timeouts). The variability ratio of the neural contrasts to the rule-minus-classical contrast is 1.62 with an upper limit of 2.57, above the registered threshold of 1.5, so the single rule-versus-classical contrast stays the planning basis of any confirmatory design and the neural contrasts are secondary (3 of five arms would have passed the rule).
+
+Event windows on real logs (exploratory): the proposed event-window unit was calibrated on 13 real event logs with injected faults. At 1,000 events the nearest-neighbour detector's median clean false-alert rate is 0.146 in time order against 0.071 when the windows are shuffled, so the excess belongs to the order of the windows (drift). The unit stays proposed; nothing is said about real faults.
+
 Post hoc robustness note (X1, exploratory): for the registered arm the mean contrast is 0.179 over 35 clusters in E1 and E3 and 0.231 over 45 in E4, and the sign survives removing any cluster, curator or domain. No label-free descriptor survives Holm correction, so no moderator is claimed. Curators are concentrated: 3.7 effective curators in E1 and E3 and 1.6 in E4, so the intervals understate uncertainty about new sources.
 
 ## 36  Rule and ML detectors miss different units, and plain rank fusion does not recover the difference  (numerals, blue, 4 steps)

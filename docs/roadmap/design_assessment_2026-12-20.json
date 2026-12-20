@@ -1,0 +1,1015 @@
+{
+ "seed": 20261221,
+ "reps": 1500,
+ "rho": 0.5,
+ "cells": [
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 120,
+     "joint": 160
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120
+    },
+    "gate": {
+     "marginal": 160,
+     "joint": 160
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 160,
+     "single": 120,
+     "gate": 160
+    },
+    "1.3": {
+     "holm": 208,
+     "single": 156,
+     "gate": 208
+    },
+    "1.7": {
+     "holm": 272,
+     "single": 204,
+     "gate": 272
+    },
+    "2.0": {
+     "holm": 320,
+     "single": 240,
+     "gate": 320
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 140,
+     "joint": 160
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120
+    },
+    "gate": {
+     "marginal": 160,
+     "joint": 160
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 160,
+     "single": 120,
+     "gate": 160
+    },
+    "1.3": {
+     "holm": 208,
+     "single": 156,
+     "gate": 208
+    },
+    "1.7": {
+     "holm": 272,
+     "single": 204,
+     "gate": 272
+    },
+    "2.0": {
+     "holm": 320,
+     "single": 240,
+     "gate": 320
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.62,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 220,
+     "joint": 220
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120
+    },
+    "gate": {
+     "marginal": 220,
+     "joint": 220
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 220,
+     "single": 120,
+     "gate": 220
+    },
+    "1.3": {
+     "holm": 286,
+     "single": 156,
+     "gate": 286
+    },
+    "1.7": {
+     "holm": 374,
+     "single": 204,
+     "gate": 374
+    },
+    "2.0": {
+     "holm": 440,
+     "single": 240,
+     "gate": 440
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 1.62,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 260,
+     "joint": 260
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120
+    },
+    "gate": {
+     "marginal": 260,
+     "joint": 260
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 260,
+     "single": 120,
+     "gate": 260
+    },
+    "1.3": {
+     "holm": 338,
+     "single": 156,
+     "gate": 338
+    },
+    "1.7": {
+     "holm": 442,
+     "single": 204,
+     "gate": 442
+    },
+    "2.0": {
+     "holm": 520,
+     "single": 240,
+     "gate": 520
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.57,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 540,
+     "joint": 540
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120
+    },
+    "gate": {
+     "marginal": 540,
+     "joint": 540
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 540,
+     "single": 120,
+     "gate": 540
+    },
+    "1.3": {
+     "holm": 702,
+     "single": 156,
+     "gate": 702
+    },
+    "1.7": {
+     "holm": 918,
+     "single": 204,
+     "gate": 918
+    },
+    "2.0": {
+     "holm": 1080,
+     "single": 240,
+     "gate": 1080
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.181,
+   "k_neural": 2.57,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 620,
+     "joint": 620
+    },
+    "single": {
+     "marginal": 120,
+     "joint": 120
+    },
+    "gate": {
+     "marginal": 620,
+     "joint": 620
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 620,
+     "single": 120,
+     "gate": 620
+    },
+    "1.3": {
+     "holm": 806,
+     "single": 156,
+     "gate": 806
+    },
+    "1.7": {
+     "holm": 1054,
+     "single": 204,
+     "gate": 1054
+    },
+    "2.0": {
+     "holm": 1240,
+     "single": 240,
+     "gate": 1240
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 340,
+     "joint": 420
+    },
+    "single": {
+     "marginal": 340,
+     "joint": 340
+    },
+    "gate": {
+     "marginal": 420,
+     "joint": 420
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 420,
+     "single": 340,
+     "gate": 420
+    },
+    "1.3": {
+     "holm": 546,
+     "single": 442,
+     "gate": 546
+    },
+    "1.7": {
+     "holm": 714,
+     "single": 578,
+     "gate": 714
+    },
+    "2.0": {
+     "holm": 840,
+     "single": 680,
+     "gate": 840
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 420,
+     "joint": 480
+    },
+    "single": {
+     "marginal": 320,
+     "joint": 320
+    },
+    "gate": {
+     "marginal": 440,
+     "joint": 440
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 480,
+     "single": 320,
+     "gate": 440
+    },
+    "1.3": {
+     "holm": 624,
+     "single": 416,
+     "gate": 572
+    },
+    "1.7": {
+     "holm": 816,
+     "single": 544,
+     "gate": 748
+    },
+    "2.0": {
+     "holm": 960,
+     "single": 640,
+     "gate": 880
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.62,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": null,
+     "joint": null
+    },
+    "single": {
+     "marginal": 320,
+     "joint": 320
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": null,
+     "single": 320,
+     "gate": null
+    },
+    "1.3": {
+     "holm": null,
+     "single": 416,
+     "gate": null
+    },
+    "1.7": {
+     "holm": null,
+     "single": 544,
+     "gate": null
+    },
+    "2.0": {
+     "holm": null,
+     "single": 640,
+     "gate": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 1.62,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": null,
+     "joint": null
+    },
+    "single": {
+     "marginal": 320,
+     "joint": 320
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": null,
+     "single": 320,
+     "gate": null
+    },
+    "1.3": {
+     "holm": null,
+     "single": 416,
+     "gate": null
+    },
+    "1.7": {
+     "holm": null,
+     "single": 544,
+     "gate": null
+    },
+    "2.0": {
+     "holm": null,
+     "single": 640,
+     "gate": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.57,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": null,
+     "joint": null
+    },
+    "single": {
+     "marginal": 320,
+     "joint": 320
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": null,
+     "single": 320,
+     "gate": null
+    },
+    "1.3": {
+     "holm": null,
+     "single": 416,
+     "gate": null
+    },
+    "1.7": {
+     "holm": null,
+     "single": 544,
+     "gate": null
+    },
+    "2.0": {
+     "holm": null,
+     "single": 640,
+     "gate": null
+    }
+   }
+  },
+  {
+   "delta": 0.05,
+   "sigma_a": 0.318,
+   "k_neural": 2.57,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": null,
+     "joint": null
+    },
+    "single": {
+     "marginal": 320,
+     "joint": 320
+    },
+    "gate": {
+     "marginal": null,
+     "joint": null
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": null,
+     "single": 320,
+     "gate": null
+    },
+    "1.3": {
+     "holm": null,
+     "single": 416,
+     "gate": null
+    },
+    "1.7": {
+     "holm": null,
+     "single": 544,
+     "gate": null
+    },
+    "2.0": {
+     "holm": null,
+     "single": 640,
+     "gate": null
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 40,
+     "joint": 40
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40
+    },
+    "gate": {
+     "marginal": 40,
+     "joint": 40
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 40,
+     "single": 40,
+     "gate": 40
+    },
+    "1.3": {
+     "holm": 52,
+     "single": 52,
+     "gate": 52
+    },
+    "1.7": {
+     "holm": 68,
+     "single": 68,
+     "gate": 68
+    },
+    "2.0": {
+     "holm": 80,
+     "single": 80,
+     "gate": 80
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.0,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 40,
+     "joint": 60
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40
+    },
+    "gate": {
+     "marginal": 40,
+     "joint": 40
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 60,
+     "single": 40,
+     "gate": 40
+    },
+    "1.3": {
+     "holm": 78,
+     "single": 52,
+     "gate": 52
+    },
+    "1.7": {
+     "holm": 102,
+     "single": 68,
+     "gate": 68
+    },
+    "2.0": {
+     "holm": 120,
+     "single": 80,
+     "gate": 80
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.62,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 60,
+     "joint": 60
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40
+    },
+    "gate": {
+     "marginal": 60,
+     "joint": 60
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 60,
+     "single": 40,
+     "gate": 60
+    },
+    "1.3": {
+     "holm": 78,
+     "single": 52,
+     "gate": 78
+    },
+    "1.7": {
+     "holm": 102,
+     "single": 68,
+     "gate": 102
+    },
+    "2.0": {
+     "holm": 120,
+     "single": 80,
+     "gate": 120
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 1.62,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 80,
+     "joint": 80
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40
+    },
+    "gate": {
+     "marginal": 80,
+     "joint": 80
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 80,
+     "single": 40,
+     "gate": 80
+    },
+    "1.3": {
+     "holm": 104,
+     "single": 52,
+     "gate": 104
+    },
+    "1.7": {
+     "holm": 136,
+     "single": 68,
+     "gate": 136
+    },
+    "2.0": {
+     "holm": 160,
+     "single": 80,
+     "gate": 160
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.57,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 140,
+     "joint": 140
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40
+    },
+    "gate": {
+     "marginal": 140,
+     "joint": 140
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 140,
+     "single": 40,
+     "gate": 140
+    },
+    "1.3": {
+     "holm": 182,
+     "single": 52,
+     "gate": 182
+    },
+    "1.7": {
+     "holm": 238,
+     "single": 68,
+     "gate": 238
+    },
+    "2.0": {
+     "holm": 280,
+     "single": 80,
+     "gate": 280
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.181,
+   "k_neural": 2.57,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 160,
+     "joint": 160
+    },
+    "single": {
+     "marginal": 40,
+     "joint": 40
+    },
+    "gate": {
+     "marginal": 160,
+     "joint": 160
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 160,
+     "single": 40,
+     "gate": 160
+    },
+    "1.3": {
+     "holm": 208,
+     "single": 52,
+     "gate": 208
+    },
+    "1.7": {
+     "holm": 272,
+     "single": 68,
+     "gate": 272
+    },
+    "2.0": {
+     "holm": 320,
+     "single": 80,
+     "gate": 320
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 100,
+     "joint": 120
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100
+    },
+    "gate": {
+     "marginal": 120,
+     "joint": 120
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 120,
+     "single": 100,
+     "gate": 120
+    },
+    "1.3": {
+     "holm": 156,
+     "single": 130,
+     "gate": 156
+    },
+    "1.7": {
+     "holm": 204,
+     "single": 170,
+     "gate": 204
+    },
+    "2.0": {
+     "holm": 240,
+     "single": 200,
+     "gate": 240
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.0,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 120,
+     "joint": 140
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100
+    },
+    "gate": {
+     "marginal": 120,
+     "joint": 120
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 140,
+     "single": 100,
+     "gate": 120
+    },
+    "1.3": {
+     "holm": 182,
+     "single": 130,
+     "gate": 156
+    },
+    "1.7": {
+     "holm": 238,
+     "single": 170,
+     "gate": 204
+    },
+    "2.0": {
+     "holm": 280,
+     "single": 200,
+     "gate": 240
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.62,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 180,
+     "joint": 180
+    },
+    "single": {
+     "marginal": 80,
+     "joint": 80
+    },
+    "gate": {
+     "marginal": 180,
+     "joint": 180
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 180,
+     "single": 80,
+     "gate": 180
+    },
+    "1.3": {
+     "holm": 234,
+     "single": 104,
+     "gate": 234
+    },
+    "1.7": {
+     "holm": 306,
+     "single": 136,
+     "gate": 306
+    },
+    "2.0": {
+     "holm": 360,
+     "single": 160,
+     "gate": 360
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 1.62,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 200,
+     "joint": 220
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100
+    },
+    "gate": {
+     "marginal": 220,
+     "joint": 220
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 220,
+     "single": 100,
+     "gate": 220
+    },
+    "1.3": {
+     "holm": 286,
+     "single": 130,
+     "gate": 286
+    },
+    "1.7": {
+     "holm": 374,
+     "single": 170,
+     "gate": 374
+    },
+    "2.0": {
+     "holm": 440,
+     "single": 200,
+     "gate": 440
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.57,
+   "scenario": "equal_gaps",
+   "min_effective": {
+    "holm": {
+     "marginal": 420,
+     "joint": 420
+    },
+    "single": {
+     "marginal": 100,
+     "joint": 100
+    },
+    "gate": {
+     "marginal": 420,
+     "joint": 420
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 420,
+     "single": 100,
+     "gate": 420
+    },
+    "1.3": {
+     "holm": 546,
+     "single": 130,
+     "gate": 546
+    },
+    "1.7": {
+     "holm": 714,
+     "single": 170,
+     "gate": 714
+    },
+    "2.0": {
+     "holm": 840,
+     "single": 200,
+     "gate": 840
+    }
+   }
+  },
+  {
+   "delta": 0.1,
+   "sigma_a": 0.318,
+   "k_neural": 2.57,
+   "scenario": "only_a",
+   "min_effective": {
+    "holm": {
+     "marginal": 500,
+     "joint": 500
+    },
+    "single": {
+     "marginal": 80,
+     "joint": 80
+    },
+    "gate": {
+     "marginal": 500,
+     "joint": 500
+    }
+   },
+   "raw_at_design_effect": {
+    "1.0": {
+     "holm": 500,
+     "single": 80,
+     "gate": 500
+    },
+    "1.3": {
+     "holm": 650,
+     "single": 104,
+     "gate": 650
+    },
+    "1.7": {
+     "holm": 850,
+     "single": 136,
+     "gate": 850
+    },
+    "2.0": {
+     "holm": 1000,
+     "single": 160,
+     "gate": 1000
+    }
+   }
+  }
+ ]
+}

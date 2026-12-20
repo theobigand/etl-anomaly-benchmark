@@ -1,0 +1,178 @@
+{
+ "arms": [
+  {
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "operator": "scale",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 3.0
+  },
+  {
+   "operator": "scale",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 30.0
+  },
+  {
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 2.0
+  },
+  {
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 8.0
+  }
+ ],
+ "detectors": [
+  "iforest",
+  "iforest_tuned",
+  "iforest_extended",
+  "lof",
+  "lof_tuned",
+  "lof_extended",
+  "knn",
+  "knn_tuned",
+  "knn_extended",
+  "hbos",
+  "hbos_tuned",
+  "hbos_extended"
+ ],
+ "owner_seed": 207645263,
+ "participations": [
+  {
+   "category": "C1",
+   "group": "openml_197",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_198",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_279",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "openml_40536",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_41486",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_41506",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_42183",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_43066",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43642",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_43873",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43963",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_44311",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_45580",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_45918",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46147",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_46164",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_46340",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46355",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_46430",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_46467",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46920",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46939",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_47059",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C1",
+   "group": "openml_574",
+   "protocol": "P-TAB"
+  },
+  {
+   "category": "C2a",
+   "group": "openml_981",
+   "protocol": "P-TAB"
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e7-tuning-2026-12-20"
+}

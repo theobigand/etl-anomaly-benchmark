@@ -104,6 +104,15 @@ _E5X = json.loads((_E5 / "analysis/extension_report_best_case.json").read_text()
 E5_PANEL = len(json.loads((_E5 / "panel.json").read_text())["groups"])
 E5_RESERVED = len(json.loads((_E5 / "reserved_holdout.json").read_text())["clusters"])
 E5_SAME, E5_ARMS = sum(a["recurrence"]["same_sign"] for a in _E5X.values()), len(_E5X)
+_E6 = ROOT / "verification/evidence/exploratory-e6-neural-2026-12-20/analysis"
+_E6C = json.loads((_E6 / "neural_contrast_report.json").read_text())
+E6_K, E6_KUP, E6_N = _E6C["registered:0.0"]["ratio"]["k"], _E6C["registered:0.0"]["ratio"]["upper90"], _E6C["registered:0.0"]["clusters"]
+E6_TIMEOUTS = sum(json.loads((_E6 / "neural_study_summary.json").read_text())["not_completed_attempts"].values())
+E6_PASSING = sum(a["ratio"]["upper90"] <= 1.5 for a in _E6C.values())
+_EW = ROOT / "verification/evidence/event-window-real-2026-12-20/analysis"
+_EWS = json.loads((_EW / "results_summary.json").read_text())
+EW_LOGS = len(json.loads((_EW / "results.json").read_text())["groups"])
+EW_KNN_TIME, EW_KNN_RANDOM = _EWS["count_1000|time|knn"]["median_false_alert"], _EWS["count_1000|random|knn"]["median_false_alert"]
 MATRIX = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json").read_text())
 E3_REPORT = json.loads((ROOT / "verification/evidence/exploratory-e3-new-clusters-2026-12-05/analysis/"
                         "extension_report_e3_2026-12-05.json").read_text())
