@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 import engine_tuning as et
 import numpy as np
@@ -285,6 +286,11 @@ def test_a_checkpoint_entry_for_another_configuration_is_not_reused(tmp_path):
     assert len(log.read_text().splitlines()) == 3  # the stale line and the two new ones
 
 
+# The native detectors (numba, OpenMP) do not survive the forked workers of the mutation runner,
+# which then reports every mutant they touch as a crash; the test runs normally everywhere else.
+@pytest.mark.skipif(
+    "MUTANT_UNDER_TEST" in os.environ, reason="native detectors crash in forked mutation workers"
+)
 @pytest.mark.parametrize(
     ("cls", "base"),
     [
