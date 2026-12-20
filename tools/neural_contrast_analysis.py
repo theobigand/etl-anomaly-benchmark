@@ -41,11 +41,15 @@ def arm_of(run: dict[str, Any]) -> str:
 
 
 def cells(runs: list[dict[str, Any]]) -> dict[str, dict[str, dict[str, float]]]:
-    """arm -> group -> detector -> recall at the budget."""
-    out: dict[str, dict[str, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
+    """arm -> group -> detector -> recall at the budget (an ``identity`` entry for pairing)."""
+    out: dict[str, dict[str, dict[str, Any]]] = defaultdict(lambda: defaultdict(dict))
     for run in runs:
         c = run["config"]
-        out[arm_of(run)][c["groups"][0]][c["detector"]] = float(run["recall_at_k"])
+        cell = out[arm_of(run)][c["groups"][0]]
+        cell[c["detector"]] = float(run["recall_at_k"])
+        cell.setdefault("identity", set()).add(
+            (c.get("seed"), run.get("k"), run.get("positives"), run.get("units_scored"))
+        )
     return out
 
 
@@ -54,7 +58,7 @@ def contrasts(by_group: dict[str, dict[str, float]]) -> tuple[dict[str, list[flo
     cols: dict[str, list[float]] = {"a": [], "b": [], "rn": []}
     missing = []
     for group, found in sorted(by_group.items()):
-        if needed - set(found):
+        if needed - set(found) or len(found["identity"]) != 1:  # incomplete or not paired
             missing.append(group)
             continue
         rule = max(found[d] for d in RULES)

@@ -44,3 +44,10 @@ def test_ratio_and_design_rule():
     assert (
         nc.bootstrap_ratio({"a": [0.0, 1.0], "b": [0.0, 1.0], "rn": [0.0, 1.0]})["upper90"] is None
     )
+
+
+def test_a_cell_whose_detectors_saw_different_injections_is_not_paired():
+    runs = full("g1", 0.9, 0.5, 0.2)
+    runs[-1] = {**runs[-1], "k": 5}
+    cols, missing = nc.contrasts(nc.cells(runs)["registered:0.0"])
+    assert missing == ["g1"] and cols["a"] == []

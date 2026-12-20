@@ -22,3 +22,14 @@ Pre-registered analysis (fixed here, before any neural result exists):
 
 Limits stated in advance: the contrasts of the confirmatory family are F1 contrasts at equal budget, whereas this study measures recall at the 1 percent budget, so the standard deviations are a proxy; 25
 clusters, exposed, from OpenML tables that are mostly small; library defaults; best-of-family maxima are optimistic and unequal in size (2, 7 and 6 detectors).
+
+## Disclosures during execution (2026-12-20)
+
+- Pairing check. The pairing with the stored earlier study rests on identical injections. For 58 (group, arm) cells with runs in both studies, the seed, the alert count, the positive count, the scored-unit
+  count and the set of injected units were identical between an earlier-study run and a neural run; the analysis tool now also requires a single identity per cell and counts a cell with differing identities
+  as incomplete.
+- Interim reading. The analysis tool was run once on the partial results (204 of 750 runs logged, six complete clusters per arm) to check that it works, and its variability ratios were seen. No decision
+  was based on them; the design rule above is applied only to the final results, and the tool is not re-run before every attempt is logged.
+- Working tree. While the runs were in progress the clone that serves the runs had the main branch checked out for a few minutes; each run starts a fresh executor from that tree, where the neural names
+  are not in the executor table. No attempt failed in or after that window (the attempt logs contain only completed runs at the time of this note), so no run was affected.
+- Smoke runs of the executor on synthetic frames only preceded the registration; no real view was read before the study.
