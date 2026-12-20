@@ -109,6 +109,9 @@ _E6C = json.loads((_E6 / "neural_contrast_report.json").read_text())
 E6_K, E6_KUP, E6_N = _E6C["registered:0.0"]["ratio"]["k"], _E6C["registered:0.0"]["ratio"]["upper90"], _E6C["registered:0.0"]["clusters"]
 E6_TIMEOUTS = sum(json.loads((_E6 / "neural_study_summary.json").read_text())["not_completed_attempts"].values())
 E6_PASSING = sum(a["ratio"]["upper90"] <= 1.5 for a in _E6C.values())
+_E7R = json.loads((ROOT / "verification/evidence/exploratory-e7-tuning-2026-12-20/analysis/tuning_contrast_report.json").read_text())["contrasts_recall"]["registered:0.0"]
+E7_TUNED, E7_EXT = _E7R["d1"]["pooled"]["mean"], _E7R["d2"]["pooled"]["mean"]
+E7_IFOREST = _E7R["d1"]["iforest"]["mean"]
 _EW = ROOT / "verification/evidence/event-window-real-2026-12-20/analysis"
 _EWS = json.loads((_EW / "results_summary.json").read_text())
 EW_LOGS = len(json.loads((_EW / "results.json").read_text())["groups"])
