@@ -50,13 +50,18 @@ def _builtin() -> tuple[DetectorSpec, ...]:
         DetectorSpec("knn", "classical", "learned", ml, "KNNDetector", "knn"),
         DetectorSpec("pca", "classical", "learned", ml, "PCADetector", "pca"),
         DetectorSpec(
-            "autoencoder", "neural", "learned", f"{quality}.autoencoder", "AutoencoderDetector"
+            "autoencoder",
+            "neural",
+            "learned",
+            f"{quality}.autoencoder",
+            "AutoencoderDetector",
+            "autoencoder",
         ),
-        DetectorSpec("vae", "neural", "learned", deep, "VAEDetector"),
-        DetectorSpec("deep_svdd", "neural", "learned", deep, "DeepSVDDDetector"),
-        DetectorSpec("dif", "neural", "learned", deep, "DIFDetector"),
-        DetectorSpec("ae1svm", "neural", "learned", deep, "AE1SVMDetector"),
-        DetectorSpec("lunar", "neural", "learned", deep, "LUNARDetector"),
+        DetectorSpec("vae", "neural", "learned", deep, "VAEDetector", "vae"),
+        DetectorSpec("deep_svdd", "neural", "learned", deep, "DeepSVDDDetector", "deep_svdd"),
+        DetectorSpec("dif", "neural", "learned", deep, "DIFDetector", "dif"),
+        DetectorSpec("ae1svm", "neural", "learned", deep, "AE1SVMDetector", "ae1svm"),
+        DetectorSpec("lunar", "neural", "learned", deep, "LUNARDetector", "lunar"),
         *(
             DetectorSpec(
                 name, "rule", "constraint_rule_deterministic", "rule_baselines", cls, None, protocol
