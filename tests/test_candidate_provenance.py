@@ -13,7 +13,7 @@ def write(path, obj):
 def test_join_names_the_gaps(tmp_path):
     ev = tmp_path / cp.EV
     write(
-        ev / "confirmatory_candidates_2026-12-19/candidate_list.json",
+        ev / "confirmatory_candidates_2026-12-20/candidate_list.json",
         {
             "records": [
                 {"group": "openml_1", "source": "openml"},

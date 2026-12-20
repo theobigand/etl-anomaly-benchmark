@@ -1,0 +1,1600 @@
+{
+ "licence_counts": {
+  "CC BY 4.0": 4,
+  "CC BY-NC-SA 4.0": 1,
+  "CC BY-SA 4.0": 1,
+  "CC0": 4,
+  "CC0: Public Domain": 19,
+  "None": 5,
+  "Open Database License (ODbL)": 1,
+  "Public": 5,
+  "cc-by-4.0": 135,
+  "cc-by-nc-4.0": 4,
+  "cc-by-nc-sa-4.0": 2,
+  "cc-zero": 63,
+  "open": 15,
+  "research_only": 1
+ },
+ "licence_missing": [
+  "cubico_kelmarsh",
+  "fugaku_riken",
+  "montreal_contracts",
+  "pnnl_epri_bess",
+  "uci:760"
+ ],
+ "origin_counts": {
+  "academic_group:drees_funke": 1,
+  "course_scraping_project": 8,
+  "earlier registry (origin read at its acquisition)": 21,
+  "independent_record": 178,
+  "kaggle_mirror": 27,
+  "public_scientific_database": 9,
+  "same_event_family": 1,
+  "unstated": 13,
+  "world_bank_ibrd": 2
+ },
+ "origin_missing": [],
+ "records": 260,
+ "rows": [
+  {
+   "group": "austin_surface_water_quality",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "backblaze",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "colorado_regulated_storage_tanks",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "cubico_kelmarsh",
+   "licence": null,
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "delaware_state_purchasing_cards",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "dmsp_ssj_auroral",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "fdic_bank_financials",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "florida_bridge_inspections",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "fugaku_riken",
+   "licence": null,
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "german_paying_agency",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "gfz_potsdam_kp",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "lyft_bikeshare",
+   "licence": "research_only",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "montgomery_county_liquor_control_sales",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "montreal_contracts",
+   "licence": null,
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "pnnl_epri_bess",
+   "licence": null,
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "seattle_fremont_bridge_counter",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "sfo_passenger_statistics",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "surf_lisa_slurm",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "telecom_operator_kpis",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "uci:760",
+   "licence": null,
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "wa_ev_population",
+   "licence": "open",
+   "origin_class": "earlier registry (origin read at its acquisition)",
+   "source": "earlier"
+  },
+  {
+   "group": "openml_4135",
+   "licence": "Public",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_41162",
+   "licence": "CC0",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_41542",
+   "licence": "CC0",
+   "origin_class": "unstated",
+   "source": "openml"
+  },
+  {
+   "group": "openml_42800",
+   "licence": "CC0",
+   "origin_class": "unstated",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43358",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43369",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43393",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43430",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43460",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43491",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43509",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43596",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43598",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43599",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43600",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43610",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43651",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43670",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43689",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43703",
+   "licence": "CC BY-SA 4.0",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43725",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43767",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43770",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43780",
+   "licence": "CC0: Public Domain",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_43835",
+   "licence": "CC BY-NC-SA 4.0",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_44270",
+   "licence": "Public",
+   "origin_class": "unstated",
+   "source": "openml"
+  },
+  {
+   "group": "openml_45071",
+   "licence": "Public",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_45081",
+   "licence": "CC BY 4.0",
+   "origin_class": "public_scientific_database",
+   "source": "openml"
+  },
+  {
+   "group": "openml_45527",
+   "licence": "Open Database License (ODbL)",
+   "origin_class": "academic_group:drees_funke",
+   "source": "openml"
+  },
+  {
+   "group": "openml_45938",
+   "licence": "CC0",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_46507",
+   "licence": "CC BY 4.0",
+   "origin_class": "world_bank_ibrd",
+   "source": "openml"
+  },
+  {
+   "group": "openml_46511",
+   "licence": "CC BY 4.0",
+   "origin_class": "world_bank_ibrd",
+   "source": "openml"
+  },
+  {
+   "group": "openml_46515",
+   "licence": "Public",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_46561",
+   "licence": "Public",
+   "origin_class": "kaggle_mirror",
+   "source": "openml"
+  },
+  {
+   "group": "openml_48347",
+   "licence": "CC BY 4.0",
+   "origin_class": "public_scientific_database",
+   "source": "openml"
+  },
+  {
+   "group": "zenodo_10018553",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1002909",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10400961",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10491800",
+   "licence": "cc-by-4.0",
+   "origin_class": "public_scientific_database",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10528398",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1052871",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10650252",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10688557",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10782580",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10792712",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10819588",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10875067",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10892292",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_10981346",
+   "licence": "cc-by-4.0",
+   "origin_class": "course_scraping_project",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_11189599",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_11216882",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1137321",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1165992",
+   "licence": "cc-by-nc-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1168832",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1194780",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1197156",
+   "licence": "cc-by-4.0",
+   "origin_class": "public_scientific_database",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_12801459",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1307495",
+   "licence": "cc-by-4.0",
+   "origin_class": "public_scientific_database",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_13142562",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_13144849",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_13163460",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_13375257",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_13692039",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_13747131",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_13838687",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_13871110",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_13987780",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_14165639",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1438233",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1458976",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_14728509",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_14771706",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_14828115",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_14860587",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_14869355",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_14942141",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_1494858",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_15069267",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_15079079",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_15268706",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_15541582",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_15609836",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_15750222",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_15784240",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_15849521",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_163405",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_16568710",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_16842422",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_16859490",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_16873528",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_16902867",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_16925787",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_16928013",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_17137266",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_17451024",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_17572621",
+   "licence": "cc-by-nc-sa-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_17657947",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_17687610",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_17687977",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_17751647",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_17789618",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_18086079",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_18167949",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_18480416",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_18975972",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_19601277",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_19823731",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_20737995",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_21587775",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_22727557",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_22980654",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_23123030",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_23416790",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_2578171",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_2590686",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_2592509",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3365663",
+   "licence": "cc-by-4.0",
+   "origin_class": "unstated",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3468654",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3470100",
+   "licence": "cc-by-4.0",
+   "origin_class": "same_event_family",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3530273",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3531475",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3572061",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3608957",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3648287",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3711760",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3738129",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3757669",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3820610",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3871796",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3892521",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3964689",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3967913",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3970182",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3987315",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3997750",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_3998059",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4004195",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4032635",
+   "licence": "cc-by-4.0",
+   "origin_class": "public_scientific_database",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4086308",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4086416",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4143976",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4244682",
+   "licence": "cc-by-4.0",
+   "origin_class": "public_scientific_database",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4246805",
+   "licence": "cc-by-nc-sa-4.0",
+   "origin_class": "course_scraping_project",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4261145",
+   "licence": "cc-by-4.0",
+   "origin_class": "course_scraping_project",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4310179",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4311383",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4318615",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4341622",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4474292",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4515604",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4545019",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4671018",
+   "licence": "cc-by-nc-4.0",
+   "origin_class": "course_scraping_project",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4681539",
+   "licence": "cc-by-4.0",
+   "origin_class": "course_scraping_project",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_46902",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4709394",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4722564",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4757731",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4835834",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4931949",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4933961",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4937773",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4939369",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4939518",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4940656",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4943692",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4944771",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4950003",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4954330",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_49582",
+   "licence": "cc-by-nc-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4961564",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4961623",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4961979",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4963705",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4963755",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4972336",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4976797",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4982084",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4982376",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4984202",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4984585",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4989552",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4990200",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4990885",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4993655",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_4993859",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5000070",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5000328",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5001114",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5001448",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5001583",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5006460",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5008242",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5015765",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5017296",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5025004",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5109009",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5177201",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5549758",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5553309",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5559659",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5575189",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5652032",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5655212",
+   "licence": "cc-by-4.0",
+   "origin_class": "course_scraping_project",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5655519",
+   "licence": "cc-by-4.0",
+   "origin_class": "course_scraping_project",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5705698",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5706039",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5716340",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5759759",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5785494",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5785711",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_5790172",
+   "licence": "cc-zero",
+   "origin_class": "public_scientific_database",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_582285",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_6397462",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_6399778",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_6421450",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_6449297",
+   "licence": "cc-by-4.0",
+   "origin_class": "course_scraping_project",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_6628501",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_6885164",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_6977534",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_6984601",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_6992694",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7226290",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7311504",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7391427",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7394851",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7402337",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7434574",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7536473",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7749092",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7828124",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7908165",
+   "licence": "cc-by-4.0",
+   "origin_class": "public_scientific_database",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_7925050",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_8039051",
+   "licence": "cc-zero",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_8151612",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_8185199",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_8269187",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_833051",
+   "licence": "cc-by-nc-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_8370478",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  },
+  {
+   "group": "zenodo_8399487",
+   "licence": "cc-by-4.0",
+   "origin_class": "independent_record",
+   "source": "zenodo"
+  }
+ ]
+}

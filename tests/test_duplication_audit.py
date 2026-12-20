@@ -56,3 +56,11 @@ def test_audit_reports_only_pairs_that_involve_a_candidate(tmp_path):
     assert out["candidates_with_a_related_table"] == [f"{tmp_path.name}/cand1.csv"]
     assert len(out["related_pairs"]) == 1 and out["candidates"] == 2
     assert out["unreadable"] == [f"{tmp_path.name}/bad.csv"]
+
+
+def test_a_table_listed_as_candidate_and_reference_stays_a_candidate(tmp_path):
+    frame(1).to_csv(tmp_path / "a.csv", index=False)
+    frame(1).to_csv(tmp_path / "b.csv", index=False)
+    both = [tmp_path / "a.csv", tmp_path / "b.csv"]
+    out = da.audit([tmp_path / "a.csv"], both)
+    assert out["candidates"] == 1 and out["reference"] == 1 and len(out["related_pairs"]) == 1
