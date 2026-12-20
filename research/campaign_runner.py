@@ -19,6 +19,20 @@ import protocol_engine as pe
 import unit_executor as ex
 
 
+def detectors(spec: dict[str, Any], protocol: str) -> tuple[str, ...]:
+    """The detectors of a participation: the rule family and the learned family, or the spec's list.
+
+    A spec may name its own ``detectors`` (executor names or the rule baseline); an unknown name is
+    refused before anything runs."""
+    if "detectors" not in spec:
+        return (*pa.RULE_FAMILY[protocol], *pa.ML_FAMILY)
+    known = {*ex.dr.executor_table(), ex.RULE_BASELINE}
+    unknown = sorted(set(spec["detectors"]) - known)
+    if unknown:
+        raise ValueError(f"unknown detectors in the spec: {unknown}")
+    return tuple(spec["detectors"])
+
+
 def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
     seen = set()
     rows = []
@@ -32,7 +46,7 @@ def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
             raise ValueError(f"no arm for {part['protocol']}")
         seed = pr.derive_seed(spec["owner_seed"], part["group"], part["protocol"])
         for arm in arms:
-            for detector in (*pa.RULE_FAMILY[part["protocol"]], *pa.ML_FAMILY):
+            for detector in detectors(spec, part["protocol"]):
                 rows.append(
                     {
                         **part,

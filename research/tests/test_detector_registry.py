@@ -84,22 +84,22 @@ BUILTIN = (
         "learned",
         "etl_benchmark.quality.autoencoder",
         "AutoencoderDetector",
-        None,
+        "autoencoder",
         None,
     ),
-    ("vae", "neural", "learned", "etl_benchmark.quality.deep", "VAEDetector", None, None),
+    ("vae", "neural", "learned", "etl_benchmark.quality.deep", "VAEDetector", "vae", None),
     (
         "deep_svdd",
         "neural",
         "learned",
         "etl_benchmark.quality.deep",
         "DeepSVDDDetector",
-        None,
+        "deep_svdd",
         None,
     ),
-    ("dif", "neural", "learned", "etl_benchmark.quality.deep", "DIFDetector", None, None),
-    ("ae1svm", "neural", "learned", "etl_benchmark.quality.deep", "AE1SVMDetector", None, None),
-    ("lunar", "neural", "learned", "etl_benchmark.quality.deep", "LUNARDetector", None, None),
+    ("dif", "neural", "learned", "etl_benchmark.quality.deep", "DIFDetector", "dif", None),
+    ("ae1svm", "neural", "learned", "etl_benchmark.quality.deep", "AE1SVMDetector", "ae1svm", None),
+    ("lunar", "neural", "learned", "etl_benchmark.quality.deep", "LUNARDetector", "lunar", None),
 )
 
 
@@ -128,7 +128,8 @@ def test_the_builtin_registry_matches_the_committed_tables():
         "schema_path_rules": "P-NEST",
     }
     assert set(dr.executor_table()) - set(dr.tuned_table()) == {
-        "zscore", "iqr", "iforest", "hbos", "ecod", "copod", "pca", "knn", "lof"
+        "zscore", "iqr", "iforest", "hbos", "ecod", "copod", "pca", "knn", "lof",
+        "autoencoder", "vae", "deep_svdd", "dif", "ae1svm", "lunar",
     }  # fmt: skip
     assert not set(dr.tuned_table()) & {dr.spec(n).executor_name for n in dr.names()}
 
@@ -209,4 +210,10 @@ def test_the_executor_table_is_exactly_the_registered_executor_names():
         "knn_extended": ("engine_tuning", "TunedKnnExtended"),
         "hbos_tuned": ("engine_tuning", "TunedHbos"),
         "hbos_extended": ("engine_tuning", "TunedHbosExtended"),
+        "autoencoder": ("etl_benchmark.quality.autoencoder", "AutoencoderDetector"),
+        "vae": ("etl_benchmark.quality.deep", "VAEDetector"),
+        "deep_svdd": ("etl_benchmark.quality.deep", "DeepSVDDDetector"),
+        "dif": ("etl_benchmark.quality.deep", "DIFDetector"),
+        "ae1svm": ("etl_benchmark.quality.deep", "AE1SVMDetector"),
+        "lunar": ("etl_benchmark.quality.deep", "LUNARDetector"),
     }
