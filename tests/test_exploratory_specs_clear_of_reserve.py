@@ -1,0 +1,31 @@
+"""No exploratory study spec of the fifth study onward names a table of the protected reserve."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EV = ROOT / "verification/evidence"
+
+
+def reserved() -> set[str]:
+    matrix = json.loads((EV / "coverage/group_coverage_matrix_2026-12-06.json").read_text())
+    rows = {r["group"] for r in matrix["rows"] if "reserved" in r["disposition"]}
+    holdout = json.loads(
+        (EV / "exploratory-e5-non-uci-2026-12-19/reserved_holdout.json").read_text()
+    )
+    return rows | set(holdout["clusters"])
+
+
+def test_every_spec_of_the_later_studies_is_clear_of_the_reserve():
+    protected = reserved()
+    specs = [
+        p
+        for pattern in ("exploratory-e[5-9]*", "exploratory-e10*")
+        for p in EV.glob(f"{pattern}/study_spec*.json")
+    ]
+    assert len(specs) >= 13 and len(protected) >= 81
+    for spec in specs:
+        groups = {p["group"] for p in json.loads(spec.read_text())["participations"]}
+        assert not groups & protected, spec.name
