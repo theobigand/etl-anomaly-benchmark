@@ -179,8 +179,14 @@ def paired(by_group: dict[str, dict[str, float]], bases=BASES, steps=("_tuned", 
 
 
 def diminishing(by_group: dict[str, dict[str, float]]) -> dict[str, Any]:
-    first = paired(by_group, steps=("_tuned", ""))
-    second = paired(by_group, steps=("_extended", "_tuned"))
+    # Only tables with every step of every base enter, so the two gains are paired table by table.
+    both = {
+        g: f
+        for g, f in by_group.items()
+        if all(f"{b}{s}" in f for b in BASES for s in ("", "_tuned", "_extended"))
+    }
+    first = paired(both, steps=("_tuned", ""))
+    second = paired(both, steps=("_extended", "_tuned"))
     gap = [b / SECOND_STEP - a / FIRST_STEP for a, b in zip(first, second, strict=True)]
     ci = interval(gap)
     return {**ci, "declared": ci["hi90"] is not None and ci["hi90"] < 0}

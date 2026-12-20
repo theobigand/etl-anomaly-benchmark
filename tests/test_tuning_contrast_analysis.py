@@ -177,3 +177,12 @@ def test_transfer_correlates_the_inner_gain_with_the_outer_gain():
     out = tc.transfer(rows)["_tuned"]
     assert out["runs"] == 4 and out["spearman"] == pytest.approx(-1.0)
     assert out["mean_inner_gain"] == pytest.approx(0.1625)
+
+
+def test_diminishing_returns_skip_a_table_missing_a_step_instead_of_failing():
+    records = panel(list("abcd"), 0.2, 0.3, 0.31)
+    records = [
+        r for r in records if not (r["group"] == "a" and r["detector"].endswith("_extended"))
+    ]
+    out = tc.contrasts(records, complete_only=True)[ARM]["diminishing_returns"]
+    assert out["n"] == 3
