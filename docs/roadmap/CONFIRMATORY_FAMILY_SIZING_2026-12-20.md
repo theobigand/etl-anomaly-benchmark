@@ -36,7 +36,7 @@ a + b = 2 delta; "only a": a = delta, b = 0.
 |---|---|---|---:|---:|---:|---:|
 | 0.10 | 0.181 | 1 | 40 | 40 | 40 | 40 to 60 |
 | 0.10 | 0.181 | 2 | 40 | 80 to 100 | 80 to 100 | 80 to 100 |
-| 0.10 | 0.318 | 1 | 100 | 100 | 120 | 120 to 140 |
+| 0.10 | 0.318 | 1 | 100 (analytic 82) | 100 | 120 | 120 to 140 |
 | 0.10 | 0.318 | 2 | 100 | 220 to 240 | 220 to 240 | 260 to 300 |
 | 0.05 | 0.181 | 1 | 120 | 120 | 140 to 160 | 160 |
 | 0.05 | 0.181 | 2 | 120 | 260 to 320 | 260 to 320 | 340 to 380 |
@@ -45,8 +45,8 @@ a + b = 2 delta; "only a": a = delta, b = 0.
 
 Reading, without choosing a design from any observed outcome:
 
-- Contrast a alone, at the registered planning value 0.318 and effect 0.10, needs about 100 effective clusters (130 raw at design effect 1.3), which the supply of 225 (cautious) to 259 (best case) raw
-  clusters covers. At the pilot estimate 0.181 it needs about 40.
+- Contrast a alone, at the registered planning value 0.318 and effect 0.10, needs 82 effective clusters analytically (107 raw at design effect 1.3); the simulation, on a grid of steps of 20, agrees within one
+  step (80 fails, 100 passes). The supply of 225 (cautious) to 259 (best case) raw clusters covers it. At the pilot estimate 0.181 it needs about 40 effective.
 - The family needs 100 to 140 effective clusters only if the neural contrast has the same variability as contrast a and the registered 0.318 holds for all three. If neural scores are twice as variable
   it needs 220 to 300 effective clusters (290 to 390 raw at 1.3), which the supply does not cover. Whether the family fits therefore depends on a quantity (the variability of the neural contrasts) that
   nothing in the project measures.
@@ -74,7 +74,7 @@ essentially no power. The candidate list has 225 cautious clusters (two blocks o
 laboratory, platform, collection date, schema family) has no outcome-blind estimate.
 
 Consequence: 1.3 stays a stated assumption, and a table of the largest design effect the supply tolerates is the honest summary. With 225 cautious raw clusters and requirement R effective: design effect
-225 / R. For a alone at 100 effective, the tolerated design effect is 2.2 (2.6 on the 259 best case); for the family at 120, 1.9 (2.2); for the family at 240 (neural twice as variable), 0.9 (1.1), so
+225 / R. For a alone at 82 effective, the tolerated design effect is 2.7 (3.2 on the 259 best case); for the family at 120, 1.9 (2.2); for the family at 240 (neural twice as variable), 0.9 (1.1), so
 it does not fit even with independent clusters. An estimate of the design effect would need outcomes on exposed datasets grouped by lab or platform, which can be obtained from exploratory studies without
 the reserve; it is listed as the next step, not done here.
 
