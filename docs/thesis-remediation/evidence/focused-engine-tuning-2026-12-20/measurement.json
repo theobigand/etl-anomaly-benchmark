@@ -11,14 +11,14 @@
  "modules": {
   "research/engine_tuning.py": {
    "eligible": 393,
-   "killed": 393,
+   "killed": 383,
    "level": "L3",
-   "raw_score": 100.0,
+   "raw_score": 97.46,
    "source_sha256": "f747040fd90cf74b82488f6bd1423f96b7a08d4030497461b22bbd51f495e518",
    "status": "PASS_RAW",
-   "survived": 0,
+   "survived": 10,
    "threshold": 95
   }
  },
- "notes": "393 mutants: 383 killed by a failed assertion and 10 crashed the test process (reported by mutmut as segfault, reproduced on a second run of those ten); a mutant that crashes the tests is counted as killed, as timeouts were in earlier records. No survivor; an earlier run of the first version of the tests had 104 survivors of 427 (selection and injection outputs were not pinned), after which the module was simplified and its outputs pinned."
+ "notes": "393 mutants: 383 killed by a failed assertion and 10 crashed the test process (reported by mutmut as segfault, reproduced on a second run of those ten). The ten are counted conservatively as survivors, because only a failed assertion is counted as a kill; with the crashes counted as detections the score is 100. An earlier run of the first version of the tests had 104 survivors of 427 (selection and injection outputs were not pinned), after which the module was simplified and its outputs pinned."
 }
