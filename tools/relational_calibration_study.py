@@ -62,7 +62,7 @@ def tables(loads: int, scenario: str, rng: np.random.Generator) -> dict[str, pd.
     return {"customers": pd.DataFrame({"cid": ids}), "orders": orders}
 
 
-def threshold(procedure: str, ref: np.ndarray, val: np.ndarray) -> float:
+def threshold(procedure: str, ref: np.ndarray, val: np.ndarray, rows: int = ROWS_PER_LOAD) -> float:
     pooled = np.concatenate([ref, val])
     if procedure == "registered":
         return float(np.quantile(val, 1 - BUDGET))
@@ -72,10 +72,10 @@ def threshold(procedure: str, ref: np.ndarray, val: np.ndarray) -> float:
         k = math.ceil((len(pooled) + 1) * (1 - BUDGET))
         return float(np.sort(pooled)[k - 1]) if k <= len(pooled) else math.inf
     if procedure == "binomial_bound":
-        hits = int(round(pooled.sum() * ROWS_PER_LOAD))
-        total = len(pooled) * ROWS_PER_LOAD
+        hits = int(round(pooled.sum() * rows))
+        total = len(pooled) * rows
         upper = float(stats.beta.ppf(1 - BUDGET, hits + 1, total - hits)) if hits < total else 1.0
-        return float(stats.binom.ppf(1 - BUDGET, ROWS_PER_LOAD, upper) / ROWS_PER_LOAD)
+        return float(stats.binom.ppf(1 - BUDGET, rows, upper) / rows)
     raise ValueError(procedure)
 
 
