@@ -1,0 +1,22 @@
+{
+ "groups": [
+  "4tu_bpic12",
+  "4tu_bpic13_incidents",
+  "4tu_bpic14",
+  "4tu_bpic15_m5",
+  "4tu_bpic18",
+  "4tu_bpic19",
+  "4tu_bpic20_domestic",
+  "4tu_bpic20_international",
+  "4tu_road_fines",
+  "4tu_sepsis",
+  "austin_apd_cad",
+  "cincinnati_ecc_calls",
+  "cincinnati_fire_cad"
+ ],
+ "panel_sha256": "45b78c5b45f55ca530e8101bf0fd3e4c586a9539c21a84836c00fa217a0d8e2d",
+ "purpose": "descriptive",
+ "seed": 20261220,
+ "selection_rule": "the thirteen registered event-log views with a time column, a case or incident identifier and an activity or event-type column, taken as listed; all were evaluated in earlier exploratory studies; protected reserve not accessed",
+ "study": "event-window-real-2026-12-20"
+}
