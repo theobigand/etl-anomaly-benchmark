@@ -1,0 +1,24 @@
+{
+ "base_head": "84dbc70710297f8591d4f92f087b47f98c003519",
+ "command": "python -m mutmut run \"research.engine_tuning.*\" --max-children 4 in a scratch clone on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the module, test selection = research/tests/test_engine_tuning.py), forkserver isolation, single-threaded numerical libraries, mutants rebuilt",
+ "date": "2026-12-20",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.13 (etl-mutation-venv)"
+ },
+ "kind": "local focused development measurement of one new unit (engine-level tuning selection); not the controller campaign, not attested",
+ "modules": {
+  "research/engine_tuning.py": {
+   "eligible": 393,
+   "killed": 383,
+   "level": "L3",
+   "raw_score": 97.46,
+   "source_sha256": "f747040fd90cf74b82488f6bd1423f96b7a08d4030497461b22bbd51f495e518",
+   "status": "PASS_RAW",
+   "survived": 10,
+   "threshold": 95
+  }
+ },
+ "notes": "393 mutants: 383 killed by a failed assertion and 10 crashed the test process (reported by mutmut as segfault, reproduced on a second run of those ten). The ten are counted conservatively as survivors, because only a failed assertion is counted as a kill; with the crashes counted as detections the score is 100. An earlier run of the first version of the tests had 104 survivors of 427 (selection and injection outputs were not pinned), after which the module was simplified and its outputs pinned."
+}

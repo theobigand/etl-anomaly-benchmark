@@ -1,876 +1,880 @@
 {
-  "version": 2,
-  "thresholds": {
-    "L1": 80,
-    "L2": 90,
-    "L3": 95,
-    "L4": 98
+ "version": 2,
+ "thresholds": {
+  "L1": 80,
+  "L2": 90,
+  "L3": 95,
+  "L4": 98
+ },
+ "governance": {
+  "review_mode": "sole_author_owner_review",
+  "owner": "theobigand"
+ },
+ "roots": [
+  "src/etl_benchmark",
+  "experiments",
+  "research",
+  "verification"
+ ],
+ "units": {
+  "experiments/check_mutation.py": {
+   "level": "L4",
+   "reason": "Fail-closed outcome classification determines whether mutation evidence is accepted."
   },
-  "governance": {
-    "review_mode": "sole_author_owner_review",
-    "owner": "theobigand"
+  "experiments/fetch_cardio.py": {
+   "level": "L4",
+   "reason": "Source download, target extraction and dataset publication determine research-data identity."
   },
-  "roots": [
-    "src/etl_benchmark",
-    "experiments",
-    "research",
-    "verification"
-  ],
-  "units": {
-    "src/etl_benchmark/__init__.py": {
-      "level": "L2",
-      "reason": "Package marker/re-exports contain no first-party function implementation.",
-      "no_mutants": "No function bodies are present for mutmut to mutate; imported implementations are governed in their source modules."
-    },
-    "src/etl_benchmark/__main__.py": {
-      "level": "L3",
-      "reason": "The CLI dispatches ordinary pipeline configuration; experimental integrity is checked downstream."
-    },
-    "src/etl_benchmark/atomic.py": {
-      "level": "L3",
-      "reason": "Atomic publication protects completeness of persisted scientific result files. Reclassified from L4 to L3 by the owner on 2026-11-13: file publication helper; an incomplete write is caught by later hash checks."
-    },
-    "src/etl_benchmark/config.py": {
-      "level": "L4",
-      "reason": "Seeds, target names and threshold constants govern experimental identity and label access.",
-      "no_mutants": "Constants-only module; mutmut generates function-body mutants, while source/config changes still invalidate evidence."
-    },
-    "src/etl_benchmark/datasets.py": {
-      "level": "L4",
-      "reason": "DatasetSpec controls target meaning, feature exclusion and source-population identity."
-    },
-    "src/etl_benchmark/extract.py": {
-      "level": "L4",
-      "reason": "CSV parsing determines the row and field representation used with scientific labels."
-    },
-    "src/etl_benchmark/load.py": {
-      "level": "L4",
-      "reason": "CSV persistence controls the row/index representation of published detector outputs."
-    },
-    "src/etl_benchmark/logging_setup.py": {
-      "level": "L2",
-      "reason": "Logging-handler setup supports execution and has no numerical or certification role."
-    },
-    "src/etl_benchmark/metrics.py": {
-      "level": "L4",
-      "reason": "Positive-class semantics and AP/ROC/threshold metrics directly determine reported findings."
-    },
-    "src/etl_benchmark/pipeline.py": {
-      "level": "L4",
-      "reason": "Feature selection, training-frame use and score/index alignment prevent leakage."
-    },
-    "src/etl_benchmark/quality/__init__.py": {
-      "level": "L2",
-      "reason": "Package marker/re-exports contain no first-party function implementation.",
-      "no_mutants": "No function bodies are present for mutmut to mutate; imported implementations are governed in their source modules."
-    },
-    "src/etl_benchmark/quality/_torch_models.py": {
-      "level": "L4",
-      "reason": "Frozen representation transforms and latent scoring prevent evaluation-batch leakage."
-    },
-    "src/etl_benchmark/quality/autoencoder.py": {
-      "level": "L4",
-      "reason": "Training scaling, reconstruction-score orientation and thresholds affect valid comparisons."
-    },
-    "src/etl_benchmark/quality/base.py": {
-      "level": "L4",
-      "reason": "Numeric feature selection excludes labels and defines the detector input contract."
-    },
-    "src/etl_benchmark/quality/deep.py": {
-      "level": "L4",
-      "reason": "Training-frame isolation, score direction and thresholds govern neural comparisons."
-    },
-    "src/etl_benchmark/quality/drift.py": {
-      "level": "L4",
-      "reason": "The detector uses time and reference populations; future information must remain isolated."
-    },
-    "src/etl_benchmark/quality/gx.py": {
-      "level": "L4",
-      "reason": "Train-derived expectations, missingness and score direction define the scientific rule baseline."
-    },
-    "src/etl_benchmark/quality/ml.py": {
-      "level": "L4",
-      "reason": "Training-only transformations, score direction and calibrated thresholds govern scientific validity."
-    },
-    "src/etl_benchmark/quality/rules.py": {
-      "level": "L4",
-      "reason": "Training-derived fences and standardized deviations define decision thresholds and score direction."
-    },
-    "src/etl_benchmark/quality/window_drift.py": {
-      "level": "L4",
-      "reason": "Causal reference windows and event metrics govern temporal leakage and evaluation alignment."
-    },
-    "src/etl_benchmark/quality/windows.py": {
-      "level": "L4",
-      "reason": "Window construction and event alignment enforce past-only access and correct ground truth."
-    },
-    "src/etl_benchmark/registry.py": {
-      "level": "L4",
-      "reason": "Contamination calibration and method selection enforce label access and valid thresholds."
-    },
-    "src/etl_benchmark/split.py": {
-      "level": "L4",
-      "reason": "Stratified/chronological memberships and duplicate groups enforce partition isolation."
-    },
-    "src/etl_benchmark/synthetic.py": {
-      "level": "L4",
-      "reason": "Generated anomaly labels and duplicate-group identities determine evaluation ground truth."
-    },
-    "src/etl_benchmark/transform.py": {
-      "level": "L4",
-      "reason": "Cleaning and deduplication must preserve target alignment and the evaluated population."
-    },
-    "experiments/check_mutation.py": {
-      "level": "L4",
-      "reason": "Fail-closed outcome classification determines whether mutation evidence is accepted."
-    },
-    "experiments/fetch_cardio.py": {
-      "level": "L4",
-      "reason": "Source download, target extraction and dataset publication determine research-data identity."
-    },
-    "experiments/generate_synthetic.py": {
-      "level": "L4",
-      "reason": "The dataset entrypoint publishes controlled labels, seeds and the evaluated population."
-    },
-    "experiments/provenance.py": {
-      "level": "L4",
-      "reason": "Scientific fingerprints, partition IDs and artifact hashes bind results to their inputs."
-    },
-    "experiments/run_benchmark.py": {
-      "level": "L4",
-      "reason": "Splits, thresholds, metrics, seed aggregation and omissions determine scientific comparisons."
-    },
-    "experiments/run_curves.py": {
-      "level": "L4",
-      "reason": "Ranking-score inputs, held-out isolation and contamination comparisons determine reported curves."
-    },
-    "experiments/run_severity.py": {
-      "level": "L4",
-      "reason": "Fault labels, evaluation partitions and per-type denominators govern severity results."
-    },
-    "experiments/run_synthetic_benchmark.py": {
-      "level": "L4",
-      "reason": "Group-preserving splits, typed labels and detection denominators govern validity."
-    },
-    "experiments/verification_report.py": {
-      "level": "L4",
-      "reason": "Coverage/test evidence must fail closed rather than certify incomplete verification."
-    },
-    "experiments/verify_real.py": {
-      "level": "L4",
-      "reason": "Required dataset hashes, dimensions and labels enforce source integrity."
-    },
-    "research/alert_budget.py": {
-      "level": "L4",
-      "reason": "Label-free alert-budget thresholds, score direction, tie and infeasible-budget handling and per-cell counts govern the reported operating points."
-    },
-    "research/alert_budget_summary.py": {
-      "level": "L4",
-      "reason": "Denominators, failed and skipped accounting and cell medians of the alert-budget study govern its conclusions."
-    },
-    "research/build_pool.py": {
-      "level": "L4",
-      "reason": "Download manifests, rights records and source digests determine pool identity."
-    },
-    "research/cost_study.py": {
-      "level": "L3",
-      "reason": "Measured fit/scoring/ETL cost, process resources and aggregation determine cost estimates."
-    },
-    "research/dataset_registry.py": {
-      "level": "L4",
-      "reason": "Pinned source downloads, integrity hashes, label diagnostics and rights bind datasets."
-    },
-    "research/deep_support.py": {
-      "level": "L3",
-      "reason": "Training caps and seeded builders define the neural experimental settings."
-    },
-    "research/deep_typed.py": {
-      "level": "L4",
-      "reason": "Typed-label alignment, causal ordering and per-type aggregation determine comparison validity."
-    },
-    "research/full_registry.py": {
-      "level": "L4",
-      "reason": "Dataset splits, label-informed thresholds, metrics and failed-run handling govern findings."
-    },
-    "research/full_registry_summary.py": {
-      "level": "L4",
-      "reason": "Published matrices, result denominators and hypothesis summaries must match raw runs."
-    },
-    "research/injection.py": {
-      "level": "L4",
-      "reason": "Anomaly labels, copied-row identities and injected fields determine evaluation ground truth."
-    },
-    "research/labelled_benchmark.py": {
-      "level": "L4",
-      "reason": "Target derivation, historical preparation, split isolation and metrics determine pool results."
-    },
-    "research/labelled_summary.py": {
-      "level": "L4",
-      "reason": "Source problems, paired result cells, prevalence and hypothesis summaries govern inference."
-    },
-    "research/lstm_detector.py": {
-      "level": "L4",
-      "reason": "Causal windows, training-only scaling and event alignment prevent temporal leakage."
-    },
-    "research/lstm_pilot.py": {
-      "level": "L4",
-      "reason": "Chronological partitions, label alignment and reported bootstrap comparisons govern findings."
-    },
-    "research/matched_alert.py": {
-      "level": "L4",
-      "reason": "Matched-alert pairing, tolerance, seed and source denominators and bootstrap inputs govern the rule versus learned detector conclusions."
-    },
-    "research/multi_schema.py": {
-      "level": "L4",
-      "reason": "Ground-truth anomaly labels, duplicate groups and evaluation splits govern schema comparisons."
-    },
-    "research/normalise.py": {
-      "level": "L4",
-      "reason": "Schema fitting and label-dependent row filtering cross partition boundaries in the historical protocol."
-    },
-    "research/paired_bootstrap.py": {
-      "level": "L4",
-      "reason": "Paired block sampling and confidence intervals are critical statistical calculations."
-    },
-    "research/paper_appendix.py": {
-      "level": "L3",
-      "reason": "Generated appendix cells must preserve method/type/value alignment from the archived matrices. Reclassified from L4 to L3 by the owner on 2026-11-13: renders archived matrices into text; the values are computed and bound elsewhere."
-    },
-    "research/paper_tables.py": {
-      "level": "L3",
-      "reason": "Table extraction and manuscript replacement enforce result-to-paper consistency. Reclassified from L4 to L3 by the owner on 2026-11-13: renders archived results into manuscript tables; the values are computed and bound elsewhere."
-    },
-    "research/pool_check.py": {
-      "level": "L4",
-      "reason": "Pinned pool hashes and download verification enforce dataset integrity."
-    },
-    "research/prevalence_shift.py": {
-      "level": "L4",
-      "reason": "Label-shift formulas, positive and negative denominators and fixed-threshold alert, precision and recall under simulated prevalence govern the T169 conclusions."
-    },
-    "research/recover_partitions.py": {
-      "level": "L4",
-      "reason": "Recovered train/validation/test memberships and their replay check establish which rows each historical result was trained and evaluated on."
-    },
-    "research/score_shift.py": {
-      "level": "L4",
-      "reason": "Fixed-threshold alerts under controlled score shifts, shift definitions and monitor trigger conditions govern the T170 and T171 conclusions."
-    },
-    "research/source_clustered.py": {
-      "level": "L4",
-      "reason": "Source grouping, seed averaging and cluster resampling determine the reported uncertainty and which comparisons are claimed."
-    },
-    "research/pool_chrono.py": {
-      "level": "L4",
-      "reason": "Real-time variables, time ordering and held-out partitions govern causal validity."
-    },
-    "research/pool_etl.py": {
-      "level": "L4",
-      "reason": "Prepared labels, selected rows and failure accounting govern end-to-end pool comparisons."
-    },
-    "research/pool_extension_paper.py": {
-      "level": "L3",
-      "reason": "Hypothesis values and generated manuscript blocks must agree with archived results. Reclassified from L4 to L3 by the owner on 2026-11-13: renders archived results into manuscript blocks; the values are computed and bound elsewhere."
-    },
-    "research/pool_extension_summary.py": {
-      "level": "L4",
-      "reason": "Failed-run accounting, denominators and hypothesis aggregates govern pool conclusions."
-    },
-    "research/pool_full.py": {
-      "level": "L4",
-      "reason": "Thresholds, continuous scores, train-only fitting and split membership govern pool outcomes."
-    },
-    "research/pool_preprocessing.py": {
-      "level": "L4",
-      "reason": "Training-only schema/statistics and cross-fold validation prevent evaluation leakage."
-    },
-    "research/pool_train_only_compare.py": {
-      "level": "L3",
-      "reason": "Paired differences, bootstrap intervals and denominators summarize the train-only replay against the archive; the numbers feed thesis statements but no fitted state."
-    },
-    "research/typed_train_only.py": {
-      "level": "L3",
-      "reason": "Derives the injection reference from training rows and asserts the partitions are unchanged; defines which statistics the train-only typed replay may read. Exploratory protocol, classified by the implementer and open to owner reclassification."
-    },
-    "research/chrono_train_only.py": {
-      "level": "L3",
-      "reason": "Fits the feature schema on the oldest 70% of rows and applies it unchanged to later rows; it defines the train-only chronological replay. Exploratory protocol, classified by the implementer and open to owner reclassification."
-    },
-    "research/neural_budget_probe.py": {
-      "level": "L2",
-      "reason": "Bounded diagnostic probe for the neural budget-sufficiency note; reports paired score agreement and does not feed model selection. Classified by the implementer and open to owner reclassification."
-    },
-    "research/pool_train_only_replay.py": {
-      "level": "L3",
-      "reason": "The group-preserving split defines which rows are evaluated in the train-only replay; leakage guarantees themselves are enforced by the L4 preparation it calls. Exploratory protocol, classified by the implementer and open to owner reclassification."
-    },
-    "research/pool_train_only.py": {
-      "level": "L4",
-      "reason": "Target exclusion, source-bound partitions and training-prevalence calibration enforce label isolation."
-    },
-    "research/pool_typed.py": {
-      "level": "L4",
-      "reason": "Carrier eligibility, typed ground truth and severity runs determine evaluated populations."
-    },
-    "research/temporal_decision.py": {
-      "level": "L4",
-      "reason": "Threshold policies, prevalence controls and time-block uncertainty govern temporal inference."
-    },
-    "research/temporal_pilot.py": {
-      "level": "L4",
-      "reason": "Chronological/stratified memberships, labels and causal controls govern time-shift results."
-    },
-    "research/time_scan.py": {
-      "level": "L3",
-      "reason": "Candidate time-column discovery screens datasets; downstream protocols validate chronological use."
-    },
-    "research/typed_benchmark.py": {
-      "level": "L4",
-      "reason": "Grouped splits, typed-label indexing and per-type denominators govern validity."
-    },
-    "research/typed_figures.py": {
-      "level": "L3",
-      "reason": "Heatmap method/type orientation and numerical cells must match the recorded typed results. Reclassified from L4 to L3 by the owner on 2026-11-13: plots recorded results; a transposed figure is a visible, checkable error."
-    },
-    "research/typed_masking.py": {
-      "level": "L3",
-      "reason": "Training-contamination diagnostics and per-type outcomes support the reported masking explanation. Reclassified from L4 to L3 by the owner on 2026-11-13: contamination diagnostics that support an explanation, not a primary result."
-    },
-    "research/typed_run.py": {
-      "level": "L4",
-      "reason": "Carrier extraction, anomaly labels and seed-level outcomes govern typed-pool evaluation."
-    },
-    "research/typed_summary.py": {
-      "level": "L4",
-      "reason": "Pooled typed metrics, rank correlations and hypothesis decisions govern reported findings."
-    },
-    "research/uci_loader.py": {
-      "level": "L4",
-      "reason": "Target exclusion and minority-class mapping define scientific ground truth and input access."
-    },
-    "research/uci_pool.py": {
-      "level": "L3",
-      "reason": "Catalogue filtering and balancing select the scientific dataset population; source hashes are enforced separately."
-    },
-    "verification/archive_evidence.py": {
-      "level": "L3",
-      "reason": "Artifact-copy completeness and hash refresh govern archived evidence integrity. Reclassified from L4 to L3 by the owner on 2026-11-13: copies and hashes files; integrity is re-checked by lineage and claims."
-    },
-    "verification/bundles.py": {
-      "level": "L3",
-      "reason": "Archive allowlists, traversal prevention and artifact selection protect evidence transport. Reclassified from L4 to L3 by the owner on 2026-11-13: evidence transport; path traversal prevention is a security property and stays covered by its tests."
-    },
-    "verification/check_types.py": {
-      "level": "L4",
-      "reason": "Checker status, baseline freshness and pinned versions control a mandatory release gate."
-    },
-    "verification/claims.py": {
-      "level": "L4",
-      "reason": "Published claims are matched to archived counts, fingerprints and source revisions."
-    },
-    "verification/evidence_schema.py": {
-      "level": "L4",
-      "reason": "Raw outcomes, evidence validation and pass-status derivation govern certification."
-    },
-    "verification/lineage.py": {
-      "level": "L4",
-      "reason": "Scientific and measurement fingerprints prevent reuse of incompatible historical records."
-    },
-    "verification/lock_environment.py": {
-      "level": "L3",
-      "reason": "Dependency locks bind scientific execution and reproduction to recorded environments. Reclassified from L4 to L3 by the owner on 2026-11-13: tooling around dependency locks; reproducibility is also checked by the reproduce gate."
-    },
-    "verification/mutation_cache.py": {
-      "level": "L4",
-      "reason": "Cache invalidation controls whether stale verdicts can enter acceptance evidence."
-    },
-    "verification/mutation_policy.py": {
-      "level": "L4",
-      "reason": "Risk classification, denominators and independent thresholds govern scientific verification."
-    },
-    "verification/mutation_scope.py": {
-      "level": "L4",
-      "reason": "Independent source inventory prevents high scores obtained by silently dropping files."
-    },
-    "verification/pool_contract.py": {
-      "level": "L4",
-      "reason": "Dataset-source hashes and required inventory enforce the pool integrity contract."
-    },
-    "verification/protection.py": {
-      "level": "L3",
-      "reason": "Read-only protection-policy checks describe whether required verification can be bypassed. Reclassified from L4 to L3 by the owner on 2026-11-13: describes protection state and does not itself block anything."
-    },
-    "verification/real_acquire.py": {
-      "level": "L4",
-      "reason": "Source allowlists, redirects and content hashes enforce acquired dataset identity."
-    },
-    "verification/real_preflight.py": {
-      "level": "L3",
-      "reason": "Revision, dataset, environment and transfer checks determine admissible REAL execution. Reclassified from L4 to L3 by the owner on 2026-11-13: pre-flight before a REAL run; the run is re-verified by hashes and dimensions afterwards."
-    },
-    "verification/refresh_profile.py": {
-      "level": "L3",
-      "reason": "Measured coverage and current source revision determine the reported verification profile. Reclassified from L4 to L3 by the owner on 2026-11-13: reports a measured verification profile; a wrong profile is visible in the report."
-    },
-    "verification/release.py": {
-      "level": "L4",
-      "reason": "Required evidence, lineage and policy decisions determine release certification."
-    },
-    "verification/reproduce.py": {
-      "level": "L4",
-      "reason": "Input identity, split comparisons and outcome classification enforce reproducibility evidence."
-    },
-    "verification/scaling.py": {
-      "level": "L3",
-      "reason": "Timing/scaling measurements affect reported experimental cost, not acceptance decisions."
-    },
-    "verification/mutation_catalog.py": {
-      "level": "L4",
-      "reason": "Independent native generation indexes, verdict identities and raw-count reconciliation prevent denominator forgery and false kills."
-    },
-    "verification/mutation_run.py": {
-      "level": "L4",
-      "reason": "Exclusive native execution and source/runtime bindings govern admissibility of mutation evidence."
-    },
-    "verification/mutation_shards.py": {
-      "level": "L4",
-      "reason": "Shard planning and aggregation decide whether a mutation campaign is complete, current and compliant, so an error would accept invalid certification evidence."
-    },
-    "verification/mutation_campaign.py": {
-      "level": "L4",
-      "reason": "Campaign assembly and current-root validation determine whether mutation evidence can support certification."
-    },
-    "research/injection_mixed.py": {
-      "level": "L4",
-      "reason": "Mixed-schema fault labels, train-only statistics and the encoder determine evaluation ground truth."
-    },
-    "research/injection_rows.py": {
-      "level": "L3",
-      "reason": "Fault operators produce the ground truth of injected extraction faults; a wrong truth set or a modified untouched row would corrupt every score computed on their output."
-    },
-    "research/typed_mixed.py": {
-      "level": "L4",
-      "reason": "Carrier eligibility, partitions, train-only encoding and per-type denominators govern the evaluated population."
-    },
-    "research/typed_mixed_summary.py": {
-      "level": "L4",
-      "reason": "Source-level aggregation, rank agreement and hypothesis decisions govern reported findings."
-    },
-    "research/chrono_injected.py": {
-      "level": "L4",
-      "reason": "Timestamp parsing, chronological ordering and fit-on-past partitions govern causal validity."
-    },
-    "research/chrono_injected_summary.py": {
-      "level": "L4",
-      "reason": "Paired chronological-minus-random differences and hypothesis decisions govern reported findings."
-    },
-    "research/coverage_matrix.py": {
-      "level": "L3",
-      "reason": "Coverage counts, independent-source grouping and dataset decisions are reported as the experimental denominators."
-    },
-    "research/coverage_paper.py": {
-      "level": "L3",
-      "reason": "Generated manuscript blocks must agree with the archived coverage and extension results."
-    },
-    "research/dataset_catalog.py": {
-      "level": "L3",
-      "reason": "Catalog identities, duplicate-representation checks and independent-source counts are reported as experimental denominators."
-    },
-    "research/label_sensitivity.py": {
-      "level": "L4",
-      "reason": "Alternative anomaly-class mapping and downsampling define the ground truth of the label-rule sensitivity study."
-    },
-    "research/natural_temporal.py": {
-      "level": "L4",
-      "reason": "Timestamp ordering, window-to-row labels, causal features and test-partition eligibility govern the validity of the natural chronological study."
-    },
-    "research/natural_temporal_summary.py": {
-      "level": "L4",
-      "reason": "Source-group aggregation, paired differences and hypothesis decisions govern reported chronological findings."
-    },
-    "research/paired_inference.py": {
-      "level": "L4",
-      "reason": "Holm correction, paired effects, bootstrap intervals and rank statistics are critical statistical calculations."
-    },
-    "research/equivalence_comparison.py": {
-      "level": "L4",
-      "reason": "Equivalence tests and a hierarchical posterior against a prespecified margin decide whether two approaches are practically equal; wrong arithmetic or a lost curator grouping changes scientific conclusions; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/schema_rules.py": {
-      "level": "L4",
-      "reason": "Constraints learned from the training partition define the rule baseline; a leak or a wrong rule changes the rules-versus-models conclusion."
-    },
-    "research/schema_rules_summary.py": {
-      "level": "L3",
-      "reason": "Per-type comparison of the rule baseline with archived detectors is reported but derives from archived results."
-    },
-    "research/validity_summary.py": {
-      "level": "L4",
-      "reason": "Source-grouped ranks, tests and label-rule rank agreement govern the restated claims about detector winners."
-    },
-    "research/pipeline_batch.py": {
-      "level": "L4",
-      "reason": "Batch ground truth from fault operators, reference-only profiles and the label-free alert budget define the validity of the pipeline-level study."
-    },
-    "research/pipeline_batch_summary.py": {
-      "level": "L4",
-      "reason": "Source-level aggregation and the decisions on hypotheses B1 to B4 govern the reported pipeline-level findings."
-    },
-    "research/batch_panel.py": {
-      "level": "L3",
-      "reason": "The audit applies the batch-unit definition to the registry and states how many independent groups the preregistered pipeline-level study can use, which constrains its sample size and panel; it selects no panel and reads no detector output."
-    },
-    "research/relational_units.py": {
-      "level": "L3",
-      "reason": "It verifies the declared foreign keys of the relational sources against the data and defines the provisional relational-load detection rule, so a defect changes which references count as natural orphans and the recall reported for that unit."
-    },
-    "research/study_coverage.py": {
-      "level": "L2",
-      "reason": "It joins existing evidence into the per-group coverage that states which population supports which claim; it reads no detector output and selects no panel."
-    },
-    "research/registry_units.py": {
-      "level": "L3",
-      "reason": "It resolves registry groups to the registered batch unit and gates detector runs behind an authorization record, so it decides which groups the pipeline-level study can run; it reads no detector output."
-    },
-    "research/relational_faults.py": {
-      "level": "L4",
-      "reason": "It defines the referential-integrity fault of T425 and its labels like the other pipeline-level fault operators, so a defect changes the injected population and the recall that is reported."
-    },
-    "research/batch_statistics.py": {
-      "level": "L3",
-      "reason": "Linked-group clustering, the clustered pilot draw, the cluster bootstrap and the variance components fix the pilot and confirmatory partitions and the sample size of the pipeline-level study."
-    },
-    "research/uci_wave2.py": {
-      "level": "L3",
-      "reason": "Licence verification, exclusion of already-pooled tables and checksum pinning define which sources enter the corpus."
-    },
-    "research/acquisition.py": {
-      "level": "L3",
-      "reason": "Licence-class gating, host allow-list, size bounds, snapshot immutability and checksums decide which external data enters the corpus."
-    },
-    "research/fault_protocols.py": {
-      "level": "L3",
-      "reason": "Injection preconditions, ground-truth generation and matching rules define the labels of every later fault experiment."
-    },
-    "research/readiness.py": {
-      "level": "L3",
-      "reason": "The status contract decides which acquired datasets may be reported as eligible or experiment-ready."
-    },
-    "research/experimental_views.py": {
-      "level": "L3",
-      "reason": "Minimisation and pseudonymisation of personal fields and the checksummed views define what experiments may read."
-    },
-    "research/acquisition_validate.py": {
-      "level": "L3",
-      "reason": "Structural checks (series content, nesting shape, referential integrity) decide the stratum eligibility of acquired sources."
-    },
-    "research/parquet_reader.py": {
-      "level": "L3",
-      "reason": "Bounded Parquet reading decides which rows of large sources enter experimental views and records the sampling boundaries."
-    },
-    "research/xes_stream.py": {
-      "level": "L3",
-      "reason": "Complete-trace extraction, limits and prefix labelling of event logs decide which sequences enter the process-mining views."
-    },
-    "research/target_framework.py": {
-      "level": "L3",
-      "reason": "Design-only sample-size and coverage calculations decide which dataset counts are proposed as scientifically sufficient."
-    },
-    "research/pilot_panel_design.py": {
-      "level": "L3",
-      "reason": "It proposes the seeded, balanced pilot panel and the planning-ratio coverage, and states how many floor-meeting clusters remain for the confirmatory holdout, so a defect changes which groups are proposed and which sample sizes are called feasible; it reads provenance metadata only, fits no detector and reads no detector output."
-    },
-    "research/unit_scoring.py": {
-      "level": "L3",
-      "reason": "It defines the alert budget, tie-breaking, recall and the unit featurizers of the five protocol-defined units, so a defect changes which units a detector alerts on and the recall computed from them; it is validated on synthetic fixtures only, reads no benchmark view and fits no detector on benchmark data."
-    },
-    "research/detector_applicability.py": {
-      "level": "L3",
-      "reason": "It states which detector can be run on which unit and how many provenance clusters could take part in each contrast, so a defect changes which comparisons are called feasible; it reads registry metadata only and runs no detector."
-    },
-    "research/detector_registry.py": {
-      "level": "L3",
-      "reason": "It decides which detectors exist, which family and kind each belongs to, which unit a constraint rule is defined for and how the executor constructs each one, so a defect changes which detector-unit comparisons are called feasible and which detector a run builds; it reads no data and runs no detector."
-    },
-    "research/rule_baselines.py": {
-      "level": "L3",
-      "reason": "It scores the deterministic constraint baselines of the sequence, relationship and nested-path units, so a defect changes which units a rule baseline alerts on and the recall computed from them; it is validated on synthetic fixtures only, reads no benchmark view and never reads an injection log or truth."
-    },
-    "research/elt_duckdb.py": {
-      "level": "L2",
-      "reason": "It runs a synthetic ELT through DuckDB and writes the provenance manifest of the platform tooling, so a defect changes which engineering artifacts are written or recorded, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths, and no scientific code imports it (ADR-0004)."
-    },
-    "research/obs_metrics.py": {
-      "level": "L2",
-      "reason": "It records the operational metrics of the platform tooling through OpenTelemetry with registered names and bounded attributes, so a defect changes which operational measurements are exported, never a scientific result; it never raises into the caller, carries no identifier, record value or score, and no scientific code imports it (ADR-0009)."
-    },
-    "research/elt_pipeline.py": {
-      "level": "L2",
-      "reason": "It runs the synthetic DuckDB ELT and the dbt project as one pipeline and ties them to the MLflow link table and the structured events of the platform tooling, so a defect changes which engineering runs, artifacts and failures are recorded, never a scientific result; it reads no benchmark view, fits no detector and no scientific code imports it (ADR-0004, ADR-0005, ADR-0008)."
-    },
-    "research/pg_relational.py": {
-      "level": "L3",
-      "reason": "It creates and drops databases and applies an integrity fault to a copy, so a defect could touch a database that is not a disposable one or change the source of the experiment; it reads no benchmark view, fits no detector, keeps SQL, values and connection strings out of reports and events, and no scientific code imports it (ADR-0006)."
-    },
-    "research/pipeline_faults.py": {
-      "level": "L3",
-      "reason": "It injects registered faults into a stage of the synthetic pipeline and writes the manifest that holds the ground truth of the injected rows, so a defect changes which rows are faulty, whether the original is kept apart and whether ground truth could leak; it reads no benchmark view, fits no detector, refuses archived evidence paths and no scientific code imports it."
-    },
-    "research/ge_validation.py": {
-      "level": "L2",
-      "reason": "It runs a declared Great Expectations contract over a stage of the synthetic pipeline and emits the validation outcomes as structured events and a report, so a defect changes which data quality outcomes are reported, never a scientific result; it reads no benchmark view, fits no detector, learns nothing from the data it checks and no scientific code imports it (ADR-0007)."
-    },
-    "research/backend_benchmark.py": {
-      "level": "L2",
-      "reason": "It measures wall time and peak memory of the synthetic ELT backends and records the hardware and the telemetry state of every run, so a defect changes which engineering numbers are reported, never a scientific result; it reads no benchmark view, fits no detector, keeps failed runs out of every statistic and no scientific code imports it."
-    },
-    "research/spark_elt.py": {
-      "level": "L2",
-      "reason": "It runs the synthetic mart on Spark in local mode and writes the manifest, the failure record and the cross-engine equivalence report of the platform tooling, so a defect changes which engineering artifacts are written or what is called equivalent, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths and no scientific code imports it (ADR-0003)."
-    },
-    "research/data_observability.py": {
-      "level": "L2",
-      "reason": "It computes the data observability measurements of a pipeline stage (rows, missing values, duplicate keys, freshness, volume change, schema drift) and records them as bounded operational metrics, so a defect changes which operational numbers are reported, never a scientific result; it reads no benchmark view, fits no detector, never uses an identifier or a row value as a label and no scientific code imports it."
-    },
-    "research/telemetry_archive.py": {
-      "level": "L2",
-      "reason": "It archives operational telemetry (logs, spans, metrics) with a manifest and verifies it offline, so a defect changes what operational evidence is stored or whether the archive verifies, never a scientific result; it drops ground-truth vocabulary and scrubs secrets, reads no benchmark view, fits no detector and no scientific code imports it."
-    },
-    "research/kpi_catalog.py": {
-      "level": "L2",
-      "reason": "It defines the KPIs of the platform and the project with their denominators and computes them from committed evidence, so a defect changes which operational and coverage figures are reported and how they are normalised, never a scientific result; it reads no benchmark view, fits no detector, never reports a ratio without its denominator and no scientific code imports it."
-    },
-    "research/incident_catalog.py": {
-      "level": "L2",
-      "reason": "It generates synthetic operational fault scenarios and the independent manifest that evaluates operational detectors, so a defect changes which synthetic incidents exist and how they are described, never a scientific result; it separates the detector's inputs from the ground truth, reads no benchmark view and no scientific code imports it."
-    },
-    "research/operational_models.py": {
-      "level": "L2",
-      "reason": "It loads archived operational telemetry into the analytical models and defines their grains, keys and counter aggregation, so a defect changes which operational counts and durations are reported, never a scientific result; it reads no benchmark view, fits no detector and no scientific code imports it."
-    },
-    "research/operational_features.py": {
-      "level": "L2",
-      "reason": "It builds point-in-time operational features from telemetry for the operational detectors and their leakage check, so a defect changes which operational information a model sees, never a scientific result; it reads no benchmark view, fits no detector and no scientific code imports it."
-    },
-    "research/leakage.py": {
-      "level": "L2",
-      "reason": "It builds incident-aware chronological and scenario-held-out splits and audits them for leakage between training and test in the operational evaluation, so a defect changes how an operational evaluation is split, never a scientific result; it reads no benchmark view and no scientific code imports it."
-    },
-    "research/operational_baselines.py": {
-      "level": "L2",
-      "reason": "It scores operational telemetry features with simple statistical and classical baselines and evaluates them per injected incident at a fixed alert budget, so a defect changes an operational detection figure, never a scientific result; it reads no benchmark view, fits nothing on benchmark data and no scientific code imports it."
-    },
-    "research/incident_correlation.py": {
-      "level": "L2",
-      "reason": "It groups operational failure events into incident records and scores the grouping against the injected-incident manifest, so a defect changes an operational incident count, never a scientific result; it is read-only, reads no benchmark view and no scientific code imports it."
-    },
-    "research/root_cause.py": {
-      "level": "L2",
-      "reason": "It ranks candidate causes of operational incidents with evidence and abstention and evaluates them against the injected-incident manifest, so a defect changes an operational diagnostic figure, never a scientific result; it reads no benchmark view and no scientific code imports it."
-    },
-    "research/dashboard.py": {
-      "level": "L2",
-      "reason": "It renders the KPI catalog into an offline page and assigns each indicator its result label, so a defect changes how an indicator is presented or labelled, never a scientific result; it refuses a pilot or confirmatory label while no such result exists, reads no benchmark view and no scientific code imports it."
-    },
-    "research/telemetry_alignment.py": {
-      "level": "L2",
-      "reason": "It aligns operational logs, traces and metrics into per-run rows and records duplicates, order, clock skew, delay and missing modalities, so a defect changes an operational dataset, never a scientific result; it reads no benchmark view and no scientific code imports it."
-    },
-    "research/aiops_feasibility.py": {
-      "level": "L2",
-      "reason": "It measures whether the synthetic operational collection supports failure prediction, deep models and a modality comparison and returns a verdict, so a defect changes an operational feasibility statement, never a scientific result; it reads no benchmark view and no scientific code imports it."
-    },
-    "research/aiops_replay.py": {
-      "level": "L2",
-      "reason": "It replays archived synthetic telemetry through the operational grouping and diagnosis, writes the replay and evaluation records and tracks the run by digest, so a defect changes an operational demonstration record, never a scientific result; it reads no benchmark view and no scientific code imports it."
-    },
-    "research/case_study.py": {
-      "level": "L2",
-      "reason": "It runs the scripted nine-step investigation on the synthetic operational collection and renders the walkthrough from the values it computed, so a defect changes a demonstration text, never a scientific result; steps the catalog cannot support are stated as such, it reads no benchmark view and no scientific code imports it."
-    },
-    "research/portfolio.py": {
-      "level": "L2",
-      "reason": "It builds the portfolio case study from a template whose figures are placeholders resolved from the KPI catalog and the scripted investigation, so a defect changes a presentation document, never a scientific result; an unresolved placeholder is an error, it reads no benchmark view and no scientific code imports it."
-    },
-    "research/log_templates.py": {
-      "level": "L2",
-      "reason": "It mines templates from unstructured operational logs with a train-only miner and parses structured events natively, so a defect changes which operational log lines are grouped or counted unknown, never a scientific result; it reads no benchmark view and no scientific code imports it."
-    },
-    "research/dbt_runner.py": {
-      "level": "L2",
-      "reason": "It runs the dbt project over the synthetic DuckDB ELT output through a separate dbt executable and writes the provenance record of the platform tooling, so a defect changes which engineering artifacts are written or recorded, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths, and no scientific code imports it (ADR-0005)."
-    },
-    "research/exposure_inventory.py": {
-      "level": "L3",
-      "reason": "It lists which registry groups and provenance clusters were the subject of earlier detector studies and states how many floor-meeting clusters remain unexposed, so a defect changes which clusters are proposed as available for confirmation; it reads file names only, opens no result and fits no detector."
-    },
-    "research/analysis_design_simulation.py": {
-      "level": "L2",
-      "reason": "It simulates the candidate cluster-level analysis on synthetic differences and derives the alert probability after the registered quantile threshold, so a defect changes a design recommendation, never a scientific result; it reads no dataset, fits no detector, and no scientific code imports it."
-    },
-    "research/provenance_audit.py": {
-      "level": "L3",
-      "reason": "The provenance grouping decides how many independent source groups the flat tabular and categorical strata are credited with."
-    },
-    "research/flat_readiness.py": {
-      "level": "L3",
-      "reason": "The eligibility rules and group representation decide which flat tabular and categorical sources are credited as experiment-ready."
-    },
-    "research/utilization_ledger.py": {
-      "level": "L2",
-      "reason": "It extends the per-group coverage with the seven utilization stages and a dry run of the registered batch adapter, so it states which groups can contribute to an evaluation; it fits no detector, injects no fault and reads no detector output."
-    },
-    "research/unit_pilot_plan.py": {
-      "level": "L3",
-      "reason": "It proposes the seeded split of the 235 groups into the unit-level pilot and the confirmatory holdout and states which holdout groups meet the eligibility floor, so a defect changes which groups can confirm; it fits no detector and reads no detector output."
-    },
-    "research/compatibility_model.py": {
-      "level": "L2",
-      "reason": "It reads the registry into the table of units, operators, detectors and metrics that apply to each category and protocol, so it states which units a group can be run on; it fits no detector and reads no detector output."
-    },
-    "research/roadmap_tasks.py": {
-      "level": "L2",
-      "reason": "It validates the roadmap task list that the synchronization workflow checks: a defect lets an inconsistent or incomplete roadmap pass or blocks a valid one, never a scientific result; no scientific code imports it."
-    },
-    "research/obs_events.py": {
-      "level": "L2",
-      "reason": "It defines the event schema and correlation identifiers of the platform tooling's operational logs: a defect changes which identifiers a log record carries, never a scientific result; the scientific code does not import it (ADR-0001)."
-    },
-    "research/obs_redaction.py": {
-      "level": "L3",
-      "reason": "It is the allowlist and redaction layer of the platform logs and the guard that keeps the injected-fault ground truth out of detector-accessible telemetry: a defect can leak a secret, a raw row or a held-out label, which would compromise the scientific protocol; the scientific code does not import it (ADR-0001)."
-    },
-    "research/obs_failures.py": {
-      "level": "L2",
-      "reason": "It classifies failures and decides which calls are retried and how often: a defect could retry a non-idempotent call, hide a failure or label an error as a data anomaly in operational telemetry, never change a scientific result; the scientific code does not import it (ADR-0001)."
-    },
-    "research/obs_lifecycle.py": {
-      "level": "L3",
-      "reason": "It deletes log backups by age and size and exports sanitized logs: a defect could delete scientific evidence or an export, or publish an unsanitized line; it refuses protected evidence paths, and the scientific code does not import it (ADR-0001)."
-    },
-    "research/obs_logging.py": {
-      "level": "L2",
-      "reason": "It is the single logging configuration of the platform tooling: a defect changes the format, level or destination of operational logs, never a scientific result; the scientific code does not import it (ADR-0001)."
-    },
-    "research/unit_dry_run.py": {
-      "level": "L2",
-      "reason": "It decides, per registry participation, whether the structure a protocol's unit needs is present and why not: a defect could report a source as structurally usable or unusable and misdirect engineering work or a ledger note, never change a scientific result; it never returns cell values, fits, scores or injects, and the scientific code does not import it (ADR-0001)."
-    },
-    "research/mlflow_link.py": {
-      "level": "L2",
-      "reason": "It links MLflow runs to the scientific record and audits what is sent to the tracking server: a defect could drop or mislink a correlation identifier or let a synthetic run look scientific, never change a scientific result; it reads no dataset, fits nothing, and the scientific code does not import it (ADR-0001)."
-    },
-    "research/unit_runner.py": {
-      "level": "L2",
-      "reason": "It injects controlled faults into seeded synthetic fixtures and checks the ground-truth contract of each unit-level protocol: a defect could let an operator or a truth mask go unnoticed in engineering tests, never change a scientific result; it accepts only synthetic fixtures, refuses a scientific run, fits and scores nothing, and the scientific code does not import it (ADR-0001)."
-    },
-    "research/obs_tracing.py": {
-      "level": "L2",
-      "reason": "It opens optional OpenTelemetry spans around platform work and must never change an outcome: a defect could drop or mislabel telemetry or let a telemetry error surface in the work, never change a scientific result; it reads no dataset, the scientific code does not import it, and without the optional package it does nothing (ADR-0001, ADR-0009)."
-    },
-    "research/operational_corpus.py": {
-      "level": "L2",
-      "reason": "Deterministic synthetic Corpus v2 generator and integrity/leakage verifier for exploratory AIOps evaluation; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/operational_nlp.py": {
-      "level": "L2",
-      "reason": "Classical local TF-IDF operational log classification, query-excluded retrieval, and clustering on synthetic Corpus v2; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/multimodal_fusion.py": {
-      "level": "L2",
-      "reason": "Five-configuration isolated multimodal fusion comparison and ablations on synthetic Corpus v2; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/publication_facts.py": {
-      "level": "L2",
-      "reason": "Shared authoritative loader binding committed evidence files into paper, slides, and portfolio counts; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/unit_executor.py": {
-      "level": "L4",
-      "reason": "Real-view execution lifecycle that enforces authorization binding (study, purpose, unit, groups, detectors, configuration digest) before any registered view is read, then persists result artifacts; refuses real runs while the freeze holds; synthetic mode is software validation only."
-    },
-    "research/protocol_engine.py": {
-      "level": "L2",
-      "reason": "Protocol-native partitioning, typed tabular and relational featurizers, fail-closed authorization checks, and synthetic unit-level execution engine across P-TAB, P-TS, P-SEQ, P-REL, and P-NEST; never executes on real benchmark data while the freeze is active; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/corpus_utilization.py": {
-      "level": "L2",
-      "reason": "Corpus-wide 235-group technical audit and prospective five-cohort scientific allocation report generator from committed registry evidence; never reads raw data views or fits detectors; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/site_export.py": {
-      "level": "L2",
-      "reason": "Public-safe static JSON and media exporter for the standalone interactive thesis explorer; enforces forbidden-token checks and never accesses raw dataset views or secrets; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/openalex_nested.py": {
-      "level": "L3",
-      "reason": "Nested OpenAlex works builder that pseudonymises author identifiers and drops display names, ORCID iDs and raw affiliation strings at every depth of a public raw snapshot; a privacy-handling failure would leak personal fields; never runs detectors; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/pilot_analysis.py": {
-      "level": "L4",
-      "reason": "Statistical analysis of the pilot: pairing validation, cluster-level contrasts, bootstrap, permutation, leave-one-curator-out, registered sizing and artifact integrity; wrong arithmetic or a lost pairing check changes scientific conclusions."
-    },
-    "research/campaign_analysis.py": {
-      "level": "L3",
-      "reason": "Exploratory arm-wise contrasts, severity curves and rule/ML complementarity from alert sets; reuses the pilot inference and feeds reported exploratory results."
-    },
-    "research/pilot_runner.py": {
-      "level": "L3",
-      "reason": "Schedules pilot participations with a derived seed shared by detectors, writes digest-bound authorizations and runs one subprocess per run with a registered timeout; wrong seeds or authorizations break pairing and governance."
-    },
-    "research/campaign_runner.py": {
-      "level": "L3",
-      "reason": "Expands a registered study spec into participations, arms and detectors with one seed per participation; a wrong expansion silently changes the experiment."
-    },
-    "research/pilot_panel_freeze.py": {
-      "level": "L3",
-      "reason": "Freezes the pilot panel from metadata with input digests and recorded exclusions; refuses to overwrite; the digest binds the scope registry."
-    },
-    "research/study_panel.py": {
-      "level": "L3",
-      "reason": "Freezes a scoped study panel and exposure ledger whose digest the scope registry must match; never for the confirmatory purpose."
-    },
-    "research/pilot_mapping.py": {
-      "level": "L2",
-      "reason": "Maps groups to provenance clusters and curators from registry metadata with explicit errors for unmapped or conflicting groups."
-    },
-    "research/corpus_disposition.py": {
-      "level": "L2",
-      "reason": "Assigns each provenance group one scientific disposition by a fixed priority; descriptive bookkeeping that feeds utilization reporting."
-    },
-    "research/operational_performance.py": {
-      "level": "L3",
-      "reason": "Computes the reported runtime and memory distributions, right-censoring at the registered timeout, rank correlations and Pareto sets from run artifacts; a wrong quantile, a zero assigned to a failed run or a lost censoring flag changes a reported operational finding."
-    },
-    "research/fusion_analysis.py": {
-      "level": "L3",
-      "reason": "Computes the reported fusion results: tie-averaged ranks, reciprocal-rank fusion, budget-matched recall, complementarity counts, leave-one-cluster-out member selection and the frozen-registration guard; a wrong tie rule, rank direction or budget changes a reported scientific finding."
-    },
-    "research/extension_analysis.py": {
-      "level": "L3",
-      "reason": "Computes the reported recurrence of an earlier study's contrasts on new clusters: the bootstrap interval of the difference of cluster means, the sign agreement, the pooled cluster-level inference over disjoint studies and the removal of curator checks that are undefined for a single curator; a wrong resampling, a lost sign or a curator check kept on one curator changes a reported finding."
-    },
-    "research/group_coverage_matrix.py": {
-      "level": "L2",
-      "reason": "Joins the frozen group table with the corpus disposition into the reported coverage matrix and refuses a group present on one side only; a wrong join or count changes the group and cluster totals quoted in the manuscript, the slides and the Explorer."
-    },
-    "research/operational_figures.py": {
-      "level": "L2",
-      "reason": "Plots the recorded operational results; a mislabelled axis or a dropped outline is a visible, checkable presentation error, not a computed scientific result."
-    },
-    "research/e4_analysis.py": {
-      "level": "L3",
-      "reason": "Registered analysis of the small-source exploratory study: cluster-level contrasts, Holm per protocol, sign agreement with the registered studies, size dependence and the attempt table that discloses failures; wrong arithmetic or a lost failure changes reported exploratory results."
-    },
-    "research/small_source_panel.py": {
-      "level": "L3",
-      "reason": "Outcome-blind selection of the small-source study population from load-only probe rows, with the confirmatory reserve excluded; a wrong selection silently changes which sources the study covers or touches the reserve."
-    },
-    "research/utilization_audit.py": {
-      "level": "L2",
-      "reason": "Source-level utilization audit and reason matrix over committed registry evidence and attempt logs; reporting only, never reads raw data or fits detectors; outside the scientific fingerprint (ADR-0001)."
-    },
-    "research/x1_analysis.py": {
-      "level": "L3",
-      "reason": "It computes the exploratory X1 statistics (descriptor moderators with Holm adjustment, REML curator random intercept, effective numbers, leave-one-out influence, missingness and the cross-validated selector regret) from per-cluster contrasts exported from the durable store and label-free descriptors extracted from local views, and it enforces the stop condition on reserved clusters; it runs no detector, reads no label, is post hoc and exploratory, and no value enters the manuscript yet, but a defect would change a statistic that could later be reported as a result, so it is classified at the level of the statistical analysis modules."
-    }
+  "experiments/generate_synthetic.py": {
+   "level": "L4",
+   "reason": "The dataset entrypoint publishes controlled labels, seeds and the evaluated population."
+  },
+  "experiments/provenance.py": {
+   "level": "L4",
+   "reason": "Scientific fingerprints, partition IDs and artifact hashes bind results to their inputs."
+  },
+  "experiments/run_benchmark.py": {
+   "level": "L4",
+   "reason": "Splits, thresholds, metrics, seed aggregation and omissions determine scientific comparisons."
+  },
+  "experiments/run_curves.py": {
+   "level": "L4",
+   "reason": "Ranking-score inputs, held-out isolation and contamination comparisons determine reported curves."
+  },
+  "experiments/run_severity.py": {
+   "level": "L4",
+   "reason": "Fault labels, evaluation partitions and per-type denominators govern severity results."
+  },
+  "experiments/run_synthetic_benchmark.py": {
+   "level": "L4",
+   "reason": "Group-preserving splits, typed labels and detection denominators govern validity."
+  },
+  "experiments/verification_report.py": {
+   "level": "L4",
+   "reason": "Coverage/test evidence must fail closed rather than certify incomplete verification."
+  },
+  "experiments/verify_real.py": {
+   "level": "L4",
+   "reason": "Required dataset hashes, dimensions and labels enforce source integrity."
+  },
+  "research/acquisition.py": {
+   "level": "L3",
+   "reason": "Licence-class gating, host allow-list, size bounds, snapshot immutability and checksums decide which external data enters the corpus."
+  },
+  "research/acquisition_validate.py": {
+   "level": "L3",
+   "reason": "Structural checks (series content, nesting shape, referential integrity) decide the stratum eligibility of acquired sources."
+  },
+  "research/aiops_feasibility.py": {
+   "level": "L2",
+   "reason": "It measures whether the synthetic operational collection supports failure prediction, deep models and a modality comparison and returns a verdict, so a defect changes an operational feasibility statement, never a scientific result; it reads no benchmark view and no scientific code imports it."
+  },
+  "research/aiops_replay.py": {
+   "level": "L2",
+   "reason": "It replays archived synthetic telemetry through the operational grouping and diagnosis, writes the replay and evaluation records and tracks the run by digest, so a defect changes an operational demonstration record, never a scientific result; it reads no benchmark view and no scientific code imports it."
+  },
+  "research/alert_budget.py": {
+   "level": "L4",
+   "reason": "Label-free alert-budget thresholds, score direction, tie and infeasible-budget handling and per-cell counts govern the reported operating points."
+  },
+  "research/alert_budget_summary.py": {
+   "level": "L4",
+   "reason": "Denominators, failed and skipped accounting and cell medians of the alert-budget study govern its conclusions."
+  },
+  "research/analysis_design_simulation.py": {
+   "level": "L2",
+   "reason": "It simulates the candidate cluster-level analysis on synthetic differences and derives the alert probability after the registered quantile threshold, so a defect changes a design recommendation, never a scientific result; it reads no dataset, fits no detector, and no scientific code imports it."
+  },
+  "research/backend_benchmark.py": {
+   "level": "L2",
+   "reason": "It measures wall time and peak memory of the synthetic ELT backends and records the hardware and the telemetry state of every run, so a defect changes which engineering numbers are reported, never a scientific result; it reads no benchmark view, fits no detector, keeps failed runs out of every statistic and no scientific code imports it."
+  },
+  "research/batch_panel.py": {
+   "level": "L3",
+   "reason": "The audit applies the batch-unit definition to the registry and states how many independent groups the preregistered pipeline-level study can use, which constrains its sample size and panel; it selects no panel and reads no detector output."
+  },
+  "research/batch_statistics.py": {
+   "level": "L3",
+   "reason": "Linked-group clustering, the clustered pilot draw, the cluster bootstrap and the variance components fix the pilot and confirmatory partitions and the sample size of the pipeline-level study."
+  },
+  "research/build_pool.py": {
+   "level": "L4",
+   "reason": "Download manifests, rights records and source digests determine pool identity."
+  },
+  "research/campaign_analysis.py": {
+   "level": "L3",
+   "reason": "Exploratory arm-wise contrasts, severity curves and rule/ML complementarity from alert sets; reuses the pilot inference and feeds reported exploratory results."
+  },
+  "research/campaign_runner.py": {
+   "level": "L3",
+   "reason": "Expands a registered study spec into participations, arms and detectors with one seed per participation; a wrong expansion silently changes the experiment."
+  },
+  "research/case_study.py": {
+   "level": "L2",
+   "reason": "It runs the scripted nine-step investigation on the synthetic operational collection and renders the walkthrough from the values it computed, so a defect changes a demonstration text, never a scientific result; steps the catalog cannot support are stated as such, it reads no benchmark view and no scientific code imports it."
+  },
+  "research/chrono_injected.py": {
+   "level": "L4",
+   "reason": "Timestamp parsing, chronological ordering and fit-on-past partitions govern causal validity."
+  },
+  "research/chrono_injected_summary.py": {
+   "level": "L4",
+   "reason": "Paired chronological-minus-random differences and hypothesis decisions govern reported findings."
+  },
+  "research/chrono_train_only.py": {
+   "level": "L3",
+   "reason": "Fits the feature schema on the oldest 70% of rows and applies it unchanged to later rows; it defines the train-only chronological replay. Exploratory protocol, classified by the implementer and open to owner reclassification."
+  },
+  "research/compatibility_model.py": {
+   "level": "L2",
+   "reason": "It reads the registry into the table of units, operators, detectors and metrics that apply to each category and protocol, so it states which units a group can be run on; it fits no detector and reads no detector output."
+  },
+  "research/corpus_disposition.py": {
+   "level": "L2",
+   "reason": "Assigns each provenance group one scientific disposition by a fixed priority; descriptive bookkeeping that feeds utilization reporting."
+  },
+  "research/corpus_utilization.py": {
+   "level": "L2",
+   "reason": "Corpus-wide 235-group technical audit and prospective five-cohort scientific allocation report generator from committed registry evidence; never reads raw data views or fits detectors; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/cost_study.py": {
+   "level": "L3",
+   "reason": "Measured fit/scoring/ETL cost, process resources and aggregation determine cost estimates."
+  },
+  "research/coverage_matrix.py": {
+   "level": "L3",
+   "reason": "Coverage counts, independent-source grouping and dataset decisions are reported as the experimental denominators."
+  },
+  "research/coverage_paper.py": {
+   "level": "L3",
+   "reason": "Generated manuscript blocks must agree with the archived coverage and extension results."
+  },
+  "research/dashboard.py": {
+   "level": "L2",
+   "reason": "It renders the KPI catalog into an offline page and assigns each indicator its result label, so a defect changes how an indicator is presented or labelled, never a scientific result; it refuses a pilot or confirmatory label while no such result exists, reads no benchmark view and no scientific code imports it."
+  },
+  "research/data_observability.py": {
+   "level": "L2",
+   "reason": "It computes the data observability measurements of a pipeline stage (rows, missing values, duplicate keys, freshness, volume change, schema drift) and records them as bounded operational metrics, so a defect changes which operational numbers are reported, never a scientific result; it reads no benchmark view, fits no detector, never uses an identifier or a row value as a label and no scientific code imports it."
+  },
+  "research/dataset_catalog.py": {
+   "level": "L3",
+   "reason": "Catalog identities, duplicate-representation checks and independent-source counts are reported as experimental denominators."
+  },
+  "research/dataset_registry.py": {
+   "level": "L4",
+   "reason": "Pinned source downloads, integrity hashes, label diagnostics and rights bind datasets."
+  },
+  "research/dbt_runner.py": {
+   "level": "L2",
+   "reason": "It runs the dbt project over the synthetic DuckDB ELT output through a separate dbt executable and writes the provenance record of the platform tooling, so a defect changes which engineering artifacts are written or recorded, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths, and no scientific code imports it (ADR-0005)."
+  },
+  "research/deep_support.py": {
+   "level": "L3",
+   "reason": "Training caps and seeded builders define the neural experimental settings."
+  },
+  "research/deep_typed.py": {
+   "level": "L4",
+   "reason": "Typed-label alignment, causal ordering and per-type aggregation determine comparison validity."
+  },
+  "research/detector_applicability.py": {
+   "level": "L3",
+   "reason": "It states which detector can be run on which unit and how many provenance clusters could take part in each contrast, so a defect changes which comparisons are called feasible; it reads registry metadata only and runs no detector."
+  },
+  "research/detector_registry.py": {
+   "level": "L3",
+   "reason": "It decides which detectors exist, which family and kind each belongs to, which unit a constraint rule is defined for and how the executor constructs each one, so a defect changes which detector-unit comparisons are called feasible and which detector a run builds; it reads no data and runs no detector."
+  },
+  "research/e4_analysis.py": {
+   "level": "L3",
+   "reason": "Registered analysis of the small-source exploratory study: cluster-level contrasts, Holm per protocol, sign agreement with the registered studies, size dependence and the attempt table that discloses failures; wrong arithmetic or a lost failure changes reported exploratory results."
+  },
+  "research/elt_duckdb.py": {
+   "level": "L2",
+   "reason": "It runs a synthetic ELT through DuckDB and writes the provenance manifest of the platform tooling, so a defect changes which engineering artifacts are written or recorded, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths, and no scientific code imports it (ADR-0004)."
+  },
+  "research/elt_pipeline.py": {
+   "level": "L2",
+   "reason": "It runs the synthetic DuckDB ELT and the dbt project as one pipeline and ties them to the MLflow link table and the structured events of the platform tooling, so a defect changes which engineering runs, artifacts and failures are recorded, never a scientific result; it reads no benchmark view, fits no detector and no scientific code imports it (ADR-0004, ADR-0005, ADR-0008)."
+  },
+  "research/engine_tuning.py": {
+   "level": "L3",
+   "reason": "Chooses the configuration a tuned detector runs with, by fitting each candidate and scoring it on injected faults, so a defect changes which configuration is reported, how failures and the budget are counted, and what leaves the nested selection; it reads no data of its own and runs no engine."
+  },
+  "research/equivalence_comparison.py": {
+   "level": "L4",
+   "reason": "Equivalence tests and a hierarchical posterior against a prespecified margin decide whether two approaches are practically equal; wrong arithmetic or a lost curator grouping changes scientific conclusions; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/experimental_views.py": {
+   "level": "L3",
+   "reason": "Minimisation and pseudonymisation of personal fields and the checksummed views define what experiments may read."
+  },
+  "research/exposure_inventory.py": {
+   "level": "L3",
+   "reason": "It lists which registry groups and provenance clusters were the subject of earlier detector studies and states how many floor-meeting clusters remain unexposed, so a defect changes which clusters are proposed as available for confirmation; it reads file names only, opens no result and fits no detector."
+  },
+  "research/extension_analysis.py": {
+   "level": "L3",
+   "reason": "Computes the reported recurrence of an earlier study's contrasts on new clusters: the bootstrap interval of the difference of cluster means, the sign agreement, the pooled cluster-level inference over disjoint studies and the removal of curator checks that are undefined for a single curator; a wrong resampling, a lost sign or a curator check kept on one curator changes a reported finding."
+  },
+  "research/fault_protocols.py": {
+   "level": "L3",
+   "reason": "Injection preconditions, ground-truth generation and matching rules define the labels of every later fault experiment."
+  },
+  "research/flat_readiness.py": {
+   "level": "L3",
+   "reason": "The eligibility rules and group representation decide which flat tabular and categorical sources are credited as experiment-ready."
+  },
+  "research/full_registry.py": {
+   "level": "L4",
+   "reason": "Dataset splits, label-informed thresholds, metrics and failed-run handling govern findings."
+  },
+  "research/full_registry_summary.py": {
+   "level": "L4",
+   "reason": "Published matrices, result denominators and hypothesis summaries must match raw runs."
+  },
+  "research/fusion_analysis.py": {
+   "level": "L3",
+   "reason": "Computes the reported fusion results: tie-averaged ranks, reciprocal-rank fusion, budget-matched recall, complementarity counts, leave-one-cluster-out member selection and the frozen-registration guard; a wrong tie rule, rank direction or budget changes a reported scientific finding."
+  },
+  "research/ge_validation.py": {
+   "level": "L2",
+   "reason": "It runs a declared Great Expectations contract over a stage of the synthetic pipeline and emits the validation outcomes as structured events and a report, so a defect changes which data quality outcomes are reported, never a scientific result; it reads no benchmark view, fits no detector, learns nothing from the data it checks and no scientific code imports it (ADR-0007)."
+  },
+  "research/group_coverage_matrix.py": {
+   "level": "L2",
+   "reason": "Joins the frozen group table with the corpus disposition into the reported coverage matrix and refuses a group present on one side only; a wrong join or count changes the group and cluster totals quoted in the manuscript, the slides and the Explorer."
+  },
+  "research/incident_catalog.py": {
+   "level": "L2",
+   "reason": "It generates synthetic operational fault scenarios and the independent manifest that evaluates operational detectors, so a defect changes which synthetic incidents exist and how they are described, never a scientific result; it separates the detector's inputs from the ground truth, reads no benchmark view and no scientific code imports it."
+  },
+  "research/incident_correlation.py": {
+   "level": "L2",
+   "reason": "It groups operational failure events into incident records and scores the grouping against the injected-incident manifest, so a defect changes an operational incident count, never a scientific result; it is read-only, reads no benchmark view and no scientific code imports it."
+  },
+  "research/injection.py": {
+   "level": "L4",
+   "reason": "Anomaly labels, copied-row identities and injected fields determine evaluation ground truth."
+  },
+  "research/injection_mixed.py": {
+   "level": "L4",
+   "reason": "Mixed-schema fault labels, train-only statistics and the encoder determine evaluation ground truth."
+  },
+  "research/injection_rows.py": {
+   "level": "L3",
+   "reason": "Fault operators produce the ground truth of injected extraction faults; a wrong truth set or a modified untouched row would corrupt every score computed on their output."
+  },
+  "research/kpi_catalog.py": {
+   "level": "L2",
+   "reason": "It defines the KPIs of the platform and the project with their denominators and computes them from committed evidence, so a defect changes which operational and coverage figures are reported and how they are normalised, never a scientific result; it reads no benchmark view, fits no detector, never reports a ratio without its denominator and no scientific code imports it."
+  },
+  "research/label_sensitivity.py": {
+   "level": "L4",
+   "reason": "Alternative anomaly-class mapping and downsampling define the ground truth of the label-rule sensitivity study."
+  },
+  "research/labelled_benchmark.py": {
+   "level": "L4",
+   "reason": "Target derivation, historical preparation, split isolation and metrics determine pool results."
+  },
+  "research/labelled_summary.py": {
+   "level": "L4",
+   "reason": "Source problems, paired result cells, prevalence and hypothesis summaries govern inference."
+  },
+  "research/leakage.py": {
+   "level": "L2",
+   "reason": "It builds incident-aware chronological and scenario-held-out splits and audits them for leakage between training and test in the operational evaluation, so a defect changes how an operational evaluation is split, never a scientific result; it reads no benchmark view and no scientific code imports it."
+  },
+  "research/log_templates.py": {
+   "level": "L2",
+   "reason": "It mines templates from unstructured operational logs with a train-only miner and parses structured events natively, so a defect changes which operational log lines are grouped or counted unknown, never a scientific result; it reads no benchmark view and no scientific code imports it."
+  },
+  "research/lstm_detector.py": {
+   "level": "L4",
+   "reason": "Causal windows, training-only scaling and event alignment prevent temporal leakage."
+  },
+  "research/lstm_pilot.py": {
+   "level": "L4",
+   "reason": "Chronological partitions, label alignment and reported bootstrap comparisons govern findings."
+  },
+  "research/matched_alert.py": {
+   "level": "L4",
+   "reason": "Matched-alert pairing, tolerance, seed and source denominators and bootstrap inputs govern the rule versus learned detector conclusions."
+  },
+  "research/mlflow_link.py": {
+   "level": "L2",
+   "reason": "It links MLflow runs to the scientific record and audits what is sent to the tracking server: a defect could drop or mislink a correlation identifier or let a synthetic run look scientific, never change a scientific result; it reads no dataset, fits nothing, and the scientific code does not import it (ADR-0001)."
+  },
+  "research/multi_schema.py": {
+   "level": "L4",
+   "reason": "Ground-truth anomaly labels, duplicate groups and evaluation splits govern schema comparisons."
+  },
+  "research/multimodal_fusion.py": {
+   "level": "L2",
+   "reason": "Five-configuration isolated multimodal fusion comparison and ablations on synthetic Corpus v2; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/natural_temporal.py": {
+   "level": "L4",
+   "reason": "Timestamp ordering, window-to-row labels, causal features and test-partition eligibility govern the validity of the natural chronological study."
+  },
+  "research/natural_temporal_summary.py": {
+   "level": "L4",
+   "reason": "Source-group aggregation, paired differences and hypothesis decisions govern reported chronological findings."
+  },
+  "research/neural_budget_probe.py": {
+   "level": "L2",
+   "reason": "Bounded diagnostic probe for the neural budget-sufficiency note; reports paired score agreement and does not feed model selection. Classified by the implementer and open to owner reclassification."
+  },
+  "research/normalise.py": {
+   "level": "L4",
+   "reason": "Schema fitting and label-dependent row filtering cross partition boundaries in the historical protocol."
+  },
+  "research/obs_events.py": {
+   "level": "L2",
+   "reason": "It defines the event schema and correlation identifiers of the platform tooling's operational logs: a defect changes which identifiers a log record carries, never a scientific result; the scientific code does not import it (ADR-0001)."
+  },
+  "research/obs_failures.py": {
+   "level": "L2",
+   "reason": "It classifies failures and decides which calls are retried and how often: a defect could retry a non-idempotent call, hide a failure or label an error as a data anomaly in operational telemetry, never change a scientific result; the scientific code does not import it (ADR-0001)."
+  },
+  "research/obs_lifecycle.py": {
+   "level": "L3",
+   "reason": "It deletes log backups by age and size and exports sanitized logs: a defect could delete scientific evidence or an export, or publish an unsanitized line; it refuses protected evidence paths, and the scientific code does not import it (ADR-0001)."
+  },
+  "research/obs_logging.py": {
+   "level": "L2",
+   "reason": "It is the single logging configuration of the platform tooling: a defect changes the format, level or destination of operational logs, never a scientific result; the scientific code does not import it (ADR-0001)."
+  },
+  "research/obs_metrics.py": {
+   "level": "L2",
+   "reason": "It records the operational metrics of the platform tooling through OpenTelemetry with registered names and bounded attributes, so a defect changes which operational measurements are exported, never a scientific result; it never raises into the caller, carries no identifier, record value or score, and no scientific code imports it (ADR-0009)."
+  },
+  "research/obs_redaction.py": {
+   "level": "L3",
+   "reason": "It is the allowlist and redaction layer of the platform logs and the guard that keeps the injected-fault ground truth out of detector-accessible telemetry: a defect can leak a secret, a raw row or a held-out label, which would compromise the scientific protocol; the scientific code does not import it (ADR-0001)."
+  },
+  "research/obs_tracing.py": {
+   "level": "L2",
+   "reason": "It opens optional OpenTelemetry spans around platform work and must never change an outcome: a defect could drop or mislabel telemetry or let a telemetry error surface in the work, never change a scientific result; it reads no dataset, the scientific code does not import it, and without the optional package it does nothing (ADR-0001, ADR-0009)."
+  },
+  "research/openalex_nested.py": {
+   "level": "L3",
+   "reason": "Nested OpenAlex works builder that pseudonymises author identifiers and drops display names, ORCID iDs and raw affiliation strings at every depth of a public raw snapshot; a privacy-handling failure would leak personal fields; never runs detectors; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/operational_baselines.py": {
+   "level": "L2",
+   "reason": "It scores operational telemetry features with simple statistical and classical baselines and evaluates them per injected incident at a fixed alert budget, so a defect changes an operational detection figure, never a scientific result; it reads no benchmark view, fits nothing on benchmark data and no scientific code imports it."
+  },
+  "research/operational_corpus.py": {
+   "level": "L2",
+   "reason": "Deterministic synthetic Corpus v2 generator and integrity/leakage verifier for exploratory AIOps evaluation; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/operational_features.py": {
+   "level": "L2",
+   "reason": "It builds point-in-time operational features from telemetry for the operational detectors and their leakage check, so a defect changes which operational information a model sees, never a scientific result; it reads no benchmark view, fits no detector and no scientific code imports it."
+  },
+  "research/operational_figures.py": {
+   "level": "L2",
+   "reason": "Plots the recorded operational results; a mislabelled axis or a dropped outline is a visible, checkable presentation error, not a computed scientific result."
+  },
+  "research/operational_models.py": {
+   "level": "L2",
+   "reason": "It loads archived operational telemetry into the analytical models and defines their grains, keys and counter aggregation, so a defect changes which operational counts and durations are reported, never a scientific result; it reads no benchmark view, fits no detector and no scientific code imports it."
+  },
+  "research/operational_nlp.py": {
+   "level": "L2",
+   "reason": "Classical local TF-IDF operational log classification, query-excluded retrieval, and clustering on synthetic Corpus v2; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/operational_performance.py": {
+   "level": "L3",
+   "reason": "Computes the reported runtime and memory distributions, right-censoring at the registered timeout, rank correlations and Pareto sets from run artifacts; a wrong quantile, a zero assigned to a failed run or a lost censoring flag changes a reported operational finding."
+  },
+  "research/paired_bootstrap.py": {
+   "level": "L4",
+   "reason": "Paired block sampling and confidence intervals are critical statistical calculations."
+  },
+  "research/paired_inference.py": {
+   "level": "L4",
+   "reason": "Holm correction, paired effects, bootstrap intervals and rank statistics are critical statistical calculations."
+  },
+  "research/paper_appendix.py": {
+   "level": "L3",
+   "reason": "Generated appendix cells must preserve method/type/value alignment from the archived matrices. Reclassified from L4 to L3 by the owner on 2026-11-13: renders archived matrices into text; the values are computed and bound elsewhere."
+  },
+  "research/paper_tables.py": {
+   "level": "L3",
+   "reason": "Table extraction and manuscript replacement enforce result-to-paper consistency. Reclassified from L4 to L3 by the owner on 2026-11-13: renders archived results into manuscript tables; the values are computed and bound elsewhere."
+  },
+  "research/parquet_reader.py": {
+   "level": "L3",
+   "reason": "Bounded Parquet reading decides which rows of large sources enter experimental views and records the sampling boundaries."
+  },
+  "research/pg_relational.py": {
+   "level": "L3",
+   "reason": "It creates and drops databases and applies an integrity fault to a copy, so a defect could touch a database that is not a disposable one or change the source of the experiment; it reads no benchmark view, fits no detector, keeps SQL, values and connection strings out of reports and events, and no scientific code imports it (ADR-0006)."
+  },
+  "research/pilot_analysis.py": {
+   "level": "L4",
+   "reason": "Statistical analysis of the pilot: pairing validation, cluster-level contrasts, bootstrap, permutation, leave-one-curator-out, registered sizing and artifact integrity; wrong arithmetic or a lost pairing check changes scientific conclusions."
+  },
+  "research/pilot_mapping.py": {
+   "level": "L2",
+   "reason": "Maps groups to provenance clusters and curators from registry metadata with explicit errors for unmapped or conflicting groups."
+  },
+  "research/pilot_panel_design.py": {
+   "level": "L3",
+   "reason": "It proposes the seeded, balanced pilot panel and the planning-ratio coverage, and states how many floor-meeting clusters remain for the confirmatory holdout, so a defect changes which groups are proposed and which sample sizes are called feasible; it reads provenance metadata only, fits no detector and reads no detector output."
+  },
+  "research/pilot_panel_freeze.py": {
+   "level": "L3",
+   "reason": "Freezes the pilot panel from metadata with input digests and recorded exclusions; refuses to overwrite; the digest binds the scope registry."
+  },
+  "research/pilot_runner.py": {
+   "level": "L3",
+   "reason": "Schedules pilot participations with a derived seed shared by detectors, writes digest-bound authorizations and runs one subprocess per run with a registered timeout; wrong seeds or authorizations break pairing and governance."
+  },
+  "research/pipeline_batch.py": {
+   "level": "L4",
+   "reason": "Batch ground truth from fault operators, reference-only profiles and the label-free alert budget define the validity of the pipeline-level study."
+  },
+  "research/pipeline_batch_summary.py": {
+   "level": "L4",
+   "reason": "Source-level aggregation and the decisions on hypotheses B1 to B4 govern the reported pipeline-level findings."
+  },
+  "research/pipeline_faults.py": {
+   "level": "L3",
+   "reason": "It injects registered faults into a stage of the synthetic pipeline and writes the manifest that holds the ground truth of the injected rows, so a defect changes which rows are faulty, whether the original is kept apart and whether ground truth could leak; it reads no benchmark view, fits no detector, refuses archived evidence paths and no scientific code imports it."
+  },
+  "research/pool_check.py": {
+   "level": "L4",
+   "reason": "Pinned pool hashes and download verification enforce dataset integrity."
+  },
+  "research/pool_chrono.py": {
+   "level": "L4",
+   "reason": "Real-time variables, time ordering and held-out partitions govern causal validity."
+  },
+  "research/pool_etl.py": {
+   "level": "L4",
+   "reason": "Prepared labels, selected rows and failure accounting govern end-to-end pool comparisons."
+  },
+  "research/pool_extension_paper.py": {
+   "level": "L3",
+   "reason": "Hypothesis values and generated manuscript blocks must agree with archived results. Reclassified from L4 to L3 by the owner on 2026-11-13: renders archived results into manuscript blocks; the values are computed and bound elsewhere."
+  },
+  "research/pool_extension_summary.py": {
+   "level": "L4",
+   "reason": "Failed-run accounting, denominators and hypothesis aggregates govern pool conclusions."
+  },
+  "research/pool_full.py": {
+   "level": "L4",
+   "reason": "Thresholds, continuous scores, train-only fitting and split membership govern pool outcomes."
+  },
+  "research/pool_preprocessing.py": {
+   "level": "L4",
+   "reason": "Training-only schema/statistics and cross-fold validation prevent evaluation leakage."
+  },
+  "research/pool_train_only.py": {
+   "level": "L4",
+   "reason": "Target exclusion, source-bound partitions and training-prevalence calibration enforce label isolation."
+  },
+  "research/pool_train_only_compare.py": {
+   "level": "L3",
+   "reason": "Paired differences, bootstrap intervals and denominators summarize the train-only replay against the archive; the numbers feed thesis statements but no fitted state."
+  },
+  "research/pool_train_only_replay.py": {
+   "level": "L3",
+   "reason": "The group-preserving split defines which rows are evaluated in the train-only replay; leakage guarantees themselves are enforced by the L4 preparation it calls. Exploratory protocol, classified by the implementer and open to owner reclassification."
+  },
+  "research/pool_typed.py": {
+   "level": "L4",
+   "reason": "Carrier eligibility, typed ground truth and severity runs determine evaluated populations."
+  },
+  "research/portfolio.py": {
+   "level": "L2",
+   "reason": "It builds the portfolio case study from a template whose figures are placeholders resolved from the KPI catalog and the scripted investigation, so a defect changes a presentation document, never a scientific result; an unresolved placeholder is an error, it reads no benchmark view and no scientific code imports it."
+  },
+  "research/prevalence_shift.py": {
+   "level": "L4",
+   "reason": "Label-shift formulas, positive and negative denominators and fixed-threshold alert, precision and recall under simulated prevalence govern the T169 conclusions."
+  },
+  "research/protocol_engine.py": {
+   "level": "L2",
+   "reason": "Protocol-native partitioning, typed tabular and relational featurizers, fail-closed authorization checks, and synthetic unit-level execution engine across P-TAB, P-TS, P-SEQ, P-REL, and P-NEST; never executes on real benchmark data while the freeze is active; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/provenance_audit.py": {
+   "level": "L3",
+   "reason": "The provenance grouping decides how many independent source groups the flat tabular and categorical strata are credited with."
+  },
+  "research/publication_facts.py": {
+   "level": "L2",
+   "reason": "Shared authoritative loader binding committed evidence files into paper, slides, and portfolio counts; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/readiness.py": {
+   "level": "L3",
+   "reason": "The status contract decides which acquired datasets may be reported as eligible or experiment-ready."
+  },
+  "research/recover_partitions.py": {
+   "level": "L4",
+   "reason": "Recovered train/validation/test memberships and their replay check establish which rows each historical result was trained and evaluated on."
+  },
+  "research/registry_units.py": {
+   "level": "L3",
+   "reason": "It resolves registry groups to the registered batch unit and gates detector runs behind an authorization record, so it decides which groups the pipeline-level study can run; it reads no detector output."
+  },
+  "research/relational_faults.py": {
+   "level": "L4",
+   "reason": "It defines the referential-integrity fault of T425 and its labels like the other pipeline-level fault operators, so a defect changes the injected population and the recall that is reported."
+  },
+  "research/relational_units.py": {
+   "level": "L3",
+   "reason": "It verifies the declared foreign keys of the relational sources against the data and defines the provisional relational-load detection rule, so a defect changes which references count as natural orphans and the recall reported for that unit."
+  },
+  "research/roadmap_tasks.py": {
+   "level": "L2",
+   "reason": "It validates the roadmap task list that the synchronization workflow checks: a defect lets an inconsistent or incomplete roadmap pass or blocks a valid one, never a scientific result; no scientific code imports it."
+  },
+  "research/root_cause.py": {
+   "level": "L2",
+   "reason": "It ranks candidate causes of operational incidents with evidence and abstention and evaluates them against the injected-incident manifest, so a defect changes an operational diagnostic figure, never a scientific result; it reads no benchmark view and no scientific code imports it."
+  },
+  "research/rule_baselines.py": {
+   "level": "L3",
+   "reason": "It scores the deterministic constraint baselines of the sequence, relationship and nested-path units, so a defect changes which units a rule baseline alerts on and the recall computed from them; it is validated on synthetic fixtures only, reads no benchmark view and never reads an injection log or truth."
+  },
+  "research/schema_rules.py": {
+   "level": "L4",
+   "reason": "Constraints learned from the training partition define the rule baseline; a leak or a wrong rule changes the rules-versus-models conclusion."
+  },
+  "research/schema_rules_summary.py": {
+   "level": "L3",
+   "reason": "Per-type comparison of the rule baseline with archived detectors is reported but derives from archived results."
+  },
+  "research/score_shift.py": {
+   "level": "L4",
+   "reason": "Fixed-threshold alerts under controlled score shifts, shift definitions and monitor trigger conditions govern the T170 and T171 conclusions."
+  },
+  "research/site_export.py": {
+   "level": "L2",
+   "reason": "Public-safe static JSON and media exporter for the standalone interactive thesis explorer; enforces forbidden-token checks and never accesses raw dataset views or secrets; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/small_source_panel.py": {
+   "level": "L3",
+   "reason": "Outcome-blind selection of the small-source study population from load-only probe rows, with the confirmatory reserve excluded; a wrong selection silently changes which sources the study covers or touches the reserve."
+  },
+  "research/source_clustered.py": {
+   "level": "L4",
+   "reason": "Source grouping, seed averaging and cluster resampling determine the reported uncertainty and which comparisons are claimed."
+  },
+  "research/spark_elt.py": {
+   "level": "L2",
+   "reason": "It runs the synthetic mart on Spark in local mode and writes the manifest, the failure record and the cross-engine equivalence report of the platform tooling, so a defect changes which engineering artifacts are written or what is called equivalent, never a scientific result; it reads no benchmark view, fits no detector, refuses archived evidence paths and no scientific code imports it (ADR-0003)."
+  },
+  "research/study_coverage.py": {
+   "level": "L2",
+   "reason": "It joins existing evidence into the per-group coverage that states which population supports which claim; it reads no detector output and selects no panel."
+  },
+  "research/study_panel.py": {
+   "level": "L3",
+   "reason": "Freezes a scoped study panel and exposure ledger whose digest the scope registry must match; never for the confirmatory purpose."
+  },
+  "research/target_framework.py": {
+   "level": "L3",
+   "reason": "Design-only sample-size and coverage calculations decide which dataset counts are proposed as scientifically sufficient."
+  },
+  "research/telemetry_alignment.py": {
+   "level": "L2",
+   "reason": "It aligns operational logs, traces and metrics into per-run rows and records duplicates, order, clock skew, delay and missing modalities, so a defect changes an operational dataset, never a scientific result; it reads no benchmark view and no scientific code imports it."
+  },
+  "research/telemetry_archive.py": {
+   "level": "L2",
+   "reason": "It archives operational telemetry (logs, spans, metrics) with a manifest and verifies it offline, so a defect changes what operational evidence is stored or whether the archive verifies, never a scientific result; it drops ground-truth vocabulary and scrubs secrets, reads no benchmark view, fits no detector and no scientific code imports it."
+  },
+  "research/temporal_decision.py": {
+   "level": "L4",
+   "reason": "Threshold policies, prevalence controls and time-block uncertainty govern temporal inference."
+  },
+  "research/temporal_pilot.py": {
+   "level": "L4",
+   "reason": "Chronological/stratified memberships, labels and causal controls govern time-shift results."
+  },
+  "research/time_scan.py": {
+   "level": "L3",
+   "reason": "Candidate time-column discovery screens datasets; downstream protocols validate chronological use."
+  },
+  "research/typed_benchmark.py": {
+   "level": "L4",
+   "reason": "Grouped splits, typed-label indexing and per-type denominators govern validity."
+  },
+  "research/typed_figures.py": {
+   "level": "L3",
+   "reason": "Heatmap method/type orientation and numerical cells must match the recorded typed results. Reclassified from L4 to L3 by the owner on 2026-11-13: plots recorded results; a transposed figure is a visible, checkable error."
+  },
+  "research/typed_masking.py": {
+   "level": "L3",
+   "reason": "Training-contamination diagnostics and per-type outcomes support the reported masking explanation. Reclassified from L4 to L3 by the owner on 2026-11-13: contamination diagnostics that support an explanation, not a primary result."
+  },
+  "research/typed_mixed.py": {
+   "level": "L4",
+   "reason": "Carrier eligibility, partitions, train-only encoding and per-type denominators govern the evaluated population."
+  },
+  "research/typed_mixed_summary.py": {
+   "level": "L4",
+   "reason": "Source-level aggregation, rank agreement and hypothesis decisions govern reported findings."
+  },
+  "research/typed_run.py": {
+   "level": "L4",
+   "reason": "Carrier extraction, anomaly labels and seed-level outcomes govern typed-pool evaluation."
+  },
+  "research/typed_summary.py": {
+   "level": "L4",
+   "reason": "Pooled typed metrics, rank correlations and hypothesis decisions govern reported findings."
+  },
+  "research/typed_train_only.py": {
+   "level": "L3",
+   "reason": "Derives the injection reference from training rows and asserts the partitions are unchanged; defines which statistics the train-only typed replay may read. Exploratory protocol, classified by the implementer and open to owner reclassification."
+  },
+  "research/uci_loader.py": {
+   "level": "L4",
+   "reason": "Target exclusion and minority-class mapping define scientific ground truth and input access."
+  },
+  "research/uci_pool.py": {
+   "level": "L3",
+   "reason": "Catalogue filtering and balancing select the scientific dataset population; source hashes are enforced separately."
+  },
+  "research/uci_wave2.py": {
+   "level": "L3",
+   "reason": "Licence verification, exclusion of already-pooled tables and checksum pinning define which sources enter the corpus."
+  },
+  "research/unit_dry_run.py": {
+   "level": "L2",
+   "reason": "It decides, per registry participation, whether the structure a protocol's unit needs is present and why not: a defect could report a source as structurally usable or unusable and misdirect engineering work or a ledger note, never change a scientific result; it never returns cell values, fits, scores or injects, and the scientific code does not import it (ADR-0001)."
+  },
+  "research/unit_executor.py": {
+   "level": "L4",
+   "reason": "Real-view execution lifecycle that enforces authorization binding (study, purpose, unit, groups, detectors, configuration digest) before any registered view is read, then persists result artifacts; refuses real runs while the freeze holds; synthetic mode is software validation only."
+  },
+  "research/unit_pilot_plan.py": {
+   "level": "L3",
+   "reason": "It proposes the seeded split of the 235 groups into the unit-level pilot and the confirmatory holdout and states which holdout groups meet the eligibility floor, so a defect changes which groups can confirm; it fits no detector and reads no detector output."
+  },
+  "research/unit_runner.py": {
+   "level": "L2",
+   "reason": "It injects controlled faults into seeded synthetic fixtures and checks the ground-truth contract of each unit-level protocol: a defect could let an operator or a truth mask go unnoticed in engineering tests, never change a scientific result; it accepts only synthetic fixtures, refuses a scientific run, fits and scores nothing, and the scientific code does not import it (ADR-0001)."
+  },
+  "research/unit_scoring.py": {
+   "level": "L3",
+   "reason": "It defines the alert budget, tie-breaking, recall and the unit featurizers of the five protocol-defined units, so a defect changes which units a detector alerts on and the recall computed from them; it is validated on synthetic fixtures only, reads no benchmark view and fits no detector on benchmark data."
+  },
+  "research/utilization_audit.py": {
+   "level": "L2",
+   "reason": "Source-level utilization audit and reason matrix over committed registry evidence and attempt logs; reporting only, never reads raw data or fits detectors; outside the scientific fingerprint (ADR-0001)."
+  },
+  "research/utilization_ledger.py": {
+   "level": "L2",
+   "reason": "It extends the per-group coverage with the seven utilization stages and a dry run of the registered batch adapter, so it states which groups can contribute to an evaluation; it fits no detector, injects no fault and reads no detector output."
+  },
+  "research/validity_summary.py": {
+   "level": "L4",
+   "reason": "Source-grouped ranks, tests and label-rule rank agreement govern the restated claims about detector winners."
+  },
+  "research/x1_analysis.py": {
+   "level": "L3",
+   "reason": "It computes the exploratory X1 statistics (descriptor moderators with Holm adjustment, REML curator random intercept, effective numbers, leave-one-out influence, missingness and the cross-validated selector regret) from per-cluster contrasts exported from the durable store and label-free descriptors extracted from local views, and it enforces the stop condition on reserved clusters; it runs no detector, reads no label, is post hoc and exploratory, and no value enters the manuscript yet, but a defect would change a statistic that could later be reported as a result, so it is classified at the level of the statistical analysis modules."
+  },
+  "research/xes_stream.py": {
+   "level": "L3",
+   "reason": "Complete-trace extraction, limits and prefix labelling of event logs decide which sequences enter the process-mining views."
+  },
+  "src/etl_benchmark/__init__.py": {
+   "level": "L2",
+   "reason": "Package marker/re-exports contain no first-party function implementation.",
+   "no_mutants": "No function bodies are present for mutmut to mutate; imported implementations are governed in their source modules."
+  },
+  "src/etl_benchmark/__main__.py": {
+   "level": "L3",
+   "reason": "The CLI dispatches ordinary pipeline configuration; experimental integrity is checked downstream."
+  },
+  "src/etl_benchmark/atomic.py": {
+   "level": "L3",
+   "reason": "Atomic publication protects completeness of persisted scientific result files. Reclassified from L4 to L3 by the owner on 2026-11-13: file publication helper; an incomplete write is caught by later hash checks."
+  },
+  "src/etl_benchmark/config.py": {
+   "level": "L4",
+   "reason": "Seeds, target names and threshold constants govern experimental identity and label access.",
+   "no_mutants": "Constants-only module; mutmut generates function-body mutants, while source/config changes still invalidate evidence."
+  },
+  "src/etl_benchmark/datasets.py": {
+   "level": "L4",
+   "reason": "DatasetSpec controls target meaning, feature exclusion and source-population identity."
+  },
+  "src/etl_benchmark/extract.py": {
+   "level": "L4",
+   "reason": "CSV parsing determines the row and field representation used with scientific labels."
+  },
+  "src/etl_benchmark/load.py": {
+   "level": "L4",
+   "reason": "CSV persistence controls the row/index representation of published detector outputs."
+  },
+  "src/etl_benchmark/logging_setup.py": {
+   "level": "L2",
+   "reason": "Logging-handler setup supports execution and has no numerical or certification role."
+  },
+  "src/etl_benchmark/metrics.py": {
+   "level": "L4",
+   "reason": "Positive-class semantics and AP/ROC/threshold metrics directly determine reported findings."
+  },
+  "src/etl_benchmark/pipeline.py": {
+   "level": "L4",
+   "reason": "Feature selection, training-frame use and score/index alignment prevent leakage."
+  },
+  "src/etl_benchmark/quality/__init__.py": {
+   "level": "L2",
+   "reason": "Package marker/re-exports contain no first-party function implementation.",
+   "no_mutants": "No function bodies are present for mutmut to mutate; imported implementations are governed in their source modules."
+  },
+  "src/etl_benchmark/quality/_torch_models.py": {
+   "level": "L4",
+   "reason": "Frozen representation transforms and latent scoring prevent evaluation-batch leakage."
+  },
+  "src/etl_benchmark/quality/autoencoder.py": {
+   "level": "L4",
+   "reason": "Training scaling, reconstruction-score orientation and thresholds affect valid comparisons."
+  },
+  "src/etl_benchmark/quality/base.py": {
+   "level": "L4",
+   "reason": "Numeric feature selection excludes labels and defines the detector input contract."
+  },
+  "src/etl_benchmark/quality/deep.py": {
+   "level": "L4",
+   "reason": "Training-frame isolation, score direction and thresholds govern neural comparisons."
+  },
+  "src/etl_benchmark/quality/drift.py": {
+   "level": "L4",
+   "reason": "The detector uses time and reference populations; future information must remain isolated."
+  },
+  "src/etl_benchmark/quality/gx.py": {
+   "level": "L4",
+   "reason": "Train-derived expectations, missingness and score direction define the scientific rule baseline."
+  },
+  "src/etl_benchmark/quality/ml.py": {
+   "level": "L4",
+   "reason": "Training-only transformations, score direction and calibrated thresholds govern scientific validity."
+  },
+  "src/etl_benchmark/quality/rules.py": {
+   "level": "L4",
+   "reason": "Training-derived fences and standardized deviations define decision thresholds and score direction."
+  },
+  "src/etl_benchmark/quality/window_drift.py": {
+   "level": "L4",
+   "reason": "Causal reference windows and event metrics govern temporal leakage and evaluation alignment."
+  },
+  "src/etl_benchmark/quality/windows.py": {
+   "level": "L4",
+   "reason": "Window construction and event alignment enforce past-only access and correct ground truth."
+  },
+  "src/etl_benchmark/registry.py": {
+   "level": "L4",
+   "reason": "Contamination calibration and method selection enforce label access and valid thresholds."
+  },
+  "src/etl_benchmark/split.py": {
+   "level": "L4",
+   "reason": "Stratified/chronological memberships and duplicate groups enforce partition isolation."
+  },
+  "src/etl_benchmark/synthetic.py": {
+   "level": "L4",
+   "reason": "Generated anomaly labels and duplicate-group identities determine evaluation ground truth."
+  },
+  "src/etl_benchmark/transform.py": {
+   "level": "L4",
+   "reason": "Cleaning and deduplication must preserve target alignment and the evaluated population."
+  },
+  "verification/archive_evidence.py": {
+   "level": "L3",
+   "reason": "Artifact-copy completeness and hash refresh govern archived evidence integrity. Reclassified from L4 to L3 by the owner on 2026-11-13: copies and hashes files; integrity is re-checked by lineage and claims."
+  },
+  "verification/bundles.py": {
+   "level": "L3",
+   "reason": "Archive allowlists, traversal prevention and artifact selection protect evidence transport. Reclassified from L4 to L3 by the owner on 2026-11-13: evidence transport; path traversal prevention is a security property and stays covered by its tests."
+  },
+  "verification/check_types.py": {
+   "level": "L4",
+   "reason": "Checker status, baseline freshness and pinned versions control a mandatory release gate."
+  },
+  "verification/claims.py": {
+   "level": "L4",
+   "reason": "Published claims are matched to archived counts, fingerprints and source revisions."
+  },
+  "verification/evidence_schema.py": {
+   "level": "L4",
+   "reason": "Raw outcomes, evidence validation and pass-status derivation govern certification."
+  },
+  "verification/lineage.py": {
+   "level": "L4",
+   "reason": "Scientific and measurement fingerprints prevent reuse of incompatible historical records."
+  },
+  "verification/lock_environment.py": {
+   "level": "L3",
+   "reason": "Dependency locks bind scientific execution and reproduction to recorded environments. Reclassified from L4 to L3 by the owner on 2026-11-13: tooling around dependency locks; reproducibility is also checked by the reproduce gate."
+  },
+  "verification/mutation_cache.py": {
+   "level": "L4",
+   "reason": "Cache invalidation controls whether stale verdicts can enter acceptance evidence."
+  },
+  "verification/mutation_campaign.py": {
+   "level": "L4",
+   "reason": "Campaign assembly and current-root validation determine whether mutation evidence can support certification."
+  },
+  "verification/mutation_catalog.py": {
+   "level": "L4",
+   "reason": "Independent native generation indexes, verdict identities and raw-count reconciliation prevent denominator forgery and false kills."
+  },
+  "verification/mutation_policy.py": {
+   "level": "L4",
+   "reason": "Risk classification, denominators and independent thresholds govern scientific verification."
+  },
+  "verification/mutation_run.py": {
+   "level": "L4",
+   "reason": "Exclusive native execution and source/runtime bindings govern admissibility of mutation evidence."
+  },
+  "verification/mutation_scope.py": {
+   "level": "L4",
+   "reason": "Independent source inventory prevents high scores obtained by silently dropping files."
+  },
+  "verification/mutation_shards.py": {
+   "level": "L4",
+   "reason": "Shard planning and aggregation decide whether a mutation campaign is complete, current and compliant, so an error would accept invalid certification evidence."
+  },
+  "verification/pool_contract.py": {
+   "level": "L4",
+   "reason": "Dataset-source hashes and required inventory enforce the pool integrity contract."
+  },
+  "verification/protection.py": {
+   "level": "L3",
+   "reason": "Read-only protection-policy checks describe whether required verification can be bypassed. Reclassified from L4 to L3 by the owner on 2026-11-13: describes protection state and does not itself block anything."
+  },
+  "verification/real_acquire.py": {
+   "level": "L4",
+   "reason": "Source allowlists, redirects and content hashes enforce acquired dataset identity."
+  },
+  "verification/real_preflight.py": {
+   "level": "L3",
+   "reason": "Revision, dataset, environment and transfer checks determine admissible REAL execution. Reclassified from L4 to L3 by the owner on 2026-11-13: pre-flight before a REAL run; the run is re-verified by hashes and dimensions afterwards."
+  },
+  "verification/refresh_profile.py": {
+   "level": "L3",
+   "reason": "Measured coverage and current source revision determine the reported verification profile. Reclassified from L4 to L3 by the owner on 2026-11-13: reports a measured verification profile; a wrong profile is visible in the report."
+  },
+  "verification/release.py": {
+   "level": "L4",
+   "reason": "Required evidence, lineage and policy decisions determine release certification."
+  },
+  "verification/reproduce.py": {
+   "level": "L4",
+   "reason": "Input identity, split comparisons and outcome classification enforce reproducibility evidence."
+  },
+  "verification/scaling.py": {
+   "level": "L3",
+   "reason": "Timing/scaling measurements affect reported experimental cost, not acceptance decisions."
   }
+ }
 }
