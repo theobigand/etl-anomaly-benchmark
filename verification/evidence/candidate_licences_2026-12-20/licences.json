@@ -1,8 +1,13 @@
 {
  "classes": {
-  "n/a": 56,
+  "earlier:not joined": 4,
+  "earlier:open/verified": 16,
+  "earlier:research_only/verified": 1,
   "non_commercial": 6,
-  "open": 198
+  "open": 198,
+  "openml:ambiguous_public": 5,
+  "openml:non_commercial": 1,
+  "openml:open": 29
  },
  "effect": {
   "all": {
@@ -10,21 +15,15 @@
    "cautious_clusters": 225,
    "records": 260
   },
-  "without_no_derivatives": {
-   "best_case_clusters": 259,
-   "cautious_clusters": 225,
-   "records": 260
+  "strict": {
+   "best_case_clusters": 242,
+   "cautious_clusters": 215,
+   "records": 243
   },
   "without_non_commercial_or_no_derivatives": {
-   "best_case_clusters": 253,
+   "best_case_clusters": 252,
    "cautious_clusters": 221,
-   "records": 254
+   "records": 253
   }
- },
- "licences": {
-  "cc-by-4.0": 135,
-  "cc-by-nc-4.0": 4,
-  "cc-by-nc-sa-4.0": 2,
-  "cc-zero": 63
  }
 }

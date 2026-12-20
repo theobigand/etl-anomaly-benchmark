@@ -30,4 +30,4 @@ def test_effect_drops_records_and_their_clusters():
         1,
         2,
     )
-    assert out["effect"]["without_no_derivatives"]["records"] == 3
+    assert out["effect"]["strict"]["records"] == 2
