@@ -317,12 +317,23 @@ def test_the_tuned_detector_passes_its_settings_to_the_selection(monkeypatch):
     detector = et.TunedHbos(budget=5, seed=9, time_limit=2.5)
     assert detector.selection is None
     detector.fit(frame())
-    assert seen == {"name": "hbos", "budget": 5, "seed": 9, "time_limit": 2.5}
+    assert seen == {
+        "name": "hbos",
+        "budget": 5,
+        "seed": 9,
+        "time_limit": 2.5,
+        "checkpoint": None,
+        "tolerance": 0.0,
+        "total_time_limit": et.TOTAL_TIME_LIMIT,
+    }
     assert detector.settings() == {
         "tuned": True,
         "base": "hbos",
         "budget": 5,
         "seed": 9,
+        "tolerance": 0.0,
+        "total_time_limit": et.TOTAL_TIME_LIMIT,
+        "space": et.SPACES["hbos"][1],
         "selection": detector.selection,
     }
 
@@ -335,3 +346,54 @@ def test_the_tuned_detector_defaults_and_refusal_before_fit():
     df = frame()
     one = et.TunedHbos(budget=1).fit(df)
     assert np.allclose(one.score(df), et.SPACES["hbos"][0]().fit(df).score(df))
+
+
+def trial(index, auc, seconds, peak, status="ok"):
+    return {
+        "index": index, "params": {"i": index}, "status": status, "auc": auc,
+        "seconds": seconds, "peak_bytes": peak, "error": None,
+    }  # fmt: skip
+
+
+def test_a_tolerance_picks_the_cheapest_configuration_within_it(monkeypatch):
+    trials = iter([trial(0, 0.80, 1.0, 100), trial(1, 0.84, 9.0, 900), trial(2, 0.835, 3.0, 300)])
+    monkeypatch.setattr(et, "run_trial", lambda *a: next(trials))
+    exact = et.select("hbos", frame(), budget=3, tolerance=0.0)
+    assert exact["chosen"] == {"i": 1} and exact["reason"] == "best inner-validation area"
+    trials = iter([trial(0, 0.80, 1.0, 100), trial(1, 0.84, 9.0, 900), trial(2, 0.835, 3.0, 300)])
+    cheap = et.select("hbos", frame(), budget=3, tolerance=0.01)
+    assert cheap["chosen"] == {"i": 2} and cheap["reason"] == "cheapest within the tolerance"
+    trials = iter([trial(0, 0.80, 1.0, 100), trial(1, 0.84, 9.0, 900), trial(2, 0.835, 3.0, 300)])
+    assert et.select("hbos", frame(), budget=3, tolerance=0.05)["chosen"] == {"i": 0}
+
+
+def test_a_tolerance_never_selects_a_failed_configuration(monkeypatch):
+    trials = iter([trial(0, None, 0.1, 10, "failed"), trial(1, 0.7, 5.0, 500)])
+    monkeypatch.setattr(et, "run_trial", lambda *a: next(trials))
+    out = et.select("hbos", frame(), budget=2, tolerance=0.5)
+    assert out["chosen"] == {"i": 1} and [t["status"] for t in out["trials"]] == ["failed", "ok"]
+
+
+def test_the_extended_budget_is_four_times_the_tuned_budget_and_names_match_the_registry():
+    import detector_registry as dr
+
+    assert et.EXTENDED_BUDGET == 4 * et.BUDGET
+    for name, (module, cls) in dr.tuned_table().items():
+        found = getattr(et, cls)
+        assert module == "engine_tuning" and found.base == name.split("_")[0]
+        assert found().budget == (et.EXTENDED_BUDGET if name.endswith("extended") else et.BUDGET)
+        assert found.takes_run_seed is True
+
+
+def test_a_total_time_limit_stops_starting_configurations_but_always_runs_the_default(tmp_path):
+    log = tmp_path / "log.jsonl"
+    out = et.select("hbos", frame(), budget=4, total_time_limit=-1.0, checkpoint=log)
+    statuses = [t["status"] for t in out["trials"]]
+    assert statuses == ["ok", "not_run", "not_run", "not_run"]
+    assert out["chosen"] == {} and out["pareto"] == [0]
+    assert (
+        out["trials"][2]["error"] == "total time limit reached" and out["trials"][2]["index"] == 2
+    )
+    assert len(log.read_text().splitlines()) == 1  # the skipped ones are not stored as run
+    again = et.select("hbos", frame(), budget=4, checkpoint=log)  # a resume runs them
+    assert [t["status"] for t in again["trials"]].count("not_run") == 0

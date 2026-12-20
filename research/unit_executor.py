@@ -137,9 +137,13 @@ def validate_config(config: ExecutionConfig) -> None:
         )
 
 
-def make_detector(name: str) -> Any:
+def make_detector(name: str, seed: int | None = None) -> Any:
+    """The detector class, or a constructor with the run seed for a detector that selects by it."""
     module, cls = dr.executor_table()[name]
-    return getattr(importlib.import_module(module), cls)
+    found = getattr(importlib.import_module(module), cls)
+    if seed is not None and getattr(found, "takes_run_seed", False):
+        return lambda: found(seed=seed)
+    return found
 
 
 def validate_authorization(
@@ -348,7 +352,7 @@ def _evaluate(config: ExecutionConfig, raw: Any, path: str) -> dict[str, Any]:
     return pe.evaluate_data(
         config.protocol,
         raw,
-        None if rule else make_detector(config.detector),
+        None if rule else make_detector(config.detector, config.seed),
         seed=config.seed,
         faults=config.faults,
         budget=config.budget,

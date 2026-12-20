@@ -113,5 +113,21 @@ def constraint_rules() -> dict[str, str]:
     return {s.name: s.unit_protocol for s in _all().values() if s.unit_protocol}
 
 
+#: Engine-tuned variants of four classical detectors (``engine_tuning``): the base name with the
+#: budget class, constructible in the executor only. They are configurations of a detector, not
+#: detectors, so they are not in the applicability matrix.
+TUNED_BUDGETS = {"tuned": "", "extended": "Extended"}
+TUNED_BASES = {"iforest": "Iforest", "lof": "Lof", "knn": "Knn", "hbos": "Hbos"}
+
+
+def tuned_table() -> dict[str, tuple[str, str]]:
+    return {
+        f"{base}_{kind}": ("engine_tuning", f"Tuned{cls}{suffix}")
+        for base, cls in TUNED_BASES.items()
+        for kind, suffix in TUNED_BUDGETS.items()
+    }
+
+
 def executor_table() -> dict[str, tuple[str, str]]:
-    return {s.executor_name: (s.module, s.cls) for s in _all().values() if s.executor_name}
+    table = {s.executor_name: (s.module, s.cls) for s in _all().values() if s.executor_name}
+    return {**table, **tuned_table()}

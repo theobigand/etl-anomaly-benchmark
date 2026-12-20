@@ -931,3 +931,18 @@ def test_ts_loader_drops_a_numeric_time_axis(tmp_path, monkeypatch):
     monkeypatch.setattr(bp, "parse_time", lambda col: col)
     wide, meta = ex._load_ts([path], {}, {}, tmp_path)
     assert list(wide.columns) == ["v"] and meta["series"] == ["v"]
+
+
+def test_a_tuned_detector_gets_the_run_seed_and_a_plain_one_stays_a_class():
+    tuned = ex.make_detector("iforest_extended", 7)()
+    assert (tuned.seed, tuned.budget) == (7, 32)
+    assert ex.make_detector("iforest", 7) is ex.make_detector("iforest")
+    assert ex.make_detector("iforest_tuned").__name__ == "TunedIforest"
+
+
+def test_a_synthetic_run_of_a_tuned_detector_records_every_configuration(tmp_path):
+    result = ex.execute(cfg("P-TAB", "hbos_tuned", seed=5), output=tmp_path)
+    selection = result["detector_audit"]["settings"]["selection"]
+    assert result["status"] == "completed" and len(selection["trials"]) == 8
+    assert result["detector_audit"]["settings"]["seed"] == 5
+    assert selection["trials"][0]["params"] == {}  # the library default is always the first

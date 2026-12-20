@@ -127,9 +127,10 @@ def test_the_builtin_registry_matches_the_committed_tables():
         "fk_integrity": "P-REL",
         "schema_path_rules": "P-NEST",
     }
-    assert set(dr.executor_table()) == {
+    assert set(dr.executor_table()) - set(dr.tuned_table()) == {
         "zscore", "iqr", "iforest", "hbos", "ecod", "copod", "pca", "knn", "lof"
     }  # fmt: skip
+    assert not set(dr.tuned_table()) & {dr.spec(n).executor_name for n in dr.names()}
 
 
 def test_registering_a_detector_adds_it_to_the_applicability_matrix_and_the_executor(toy):
@@ -200,4 +201,12 @@ def test_the_executor_table_is_exactly_the_registered_executor_names():
         "pca": ("etl_benchmark.quality.ml", "PCADetector"),
         "knn": ("etl_benchmark.quality.ml", "KNNDetector"),
         "lof": ("etl_benchmark.quality.ml", "LOFDetector"),
+        "iforest_tuned": ("engine_tuning", "TunedIforest"),
+        "iforest_extended": ("engine_tuning", "TunedIforestExtended"),
+        "lof_tuned": ("engine_tuning", "TunedLof"),
+        "lof_extended": ("engine_tuning", "TunedLofExtended"),
+        "knn_tuned": ("engine_tuning", "TunedKnn"),
+        "knn_extended": ("engine_tuning", "TunedKnnExtended"),
+        "hbos_tuned": ("engine_tuning", "TunedHbos"),
+        "hbos_extended": ("engine_tuning", "TunedHbosExtended"),
     }

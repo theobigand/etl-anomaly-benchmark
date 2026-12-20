@@ -37,6 +37,10 @@ from etl_benchmark.quality import ml
 
 SEED = 20261220
 BUDGET = 8
+EXTENDED_BUDGET = 32
+#: seconds after which no further configuration is started (the default is always run): half of
+#: the 900 second subprocess timeout of the campaign runner, so the refit and the scoring still fit
+TOTAL_TIME_LIMIT = 450.0
 INNER_VALIDATION_SHARE = 0.3
 FAULT_SHARE = 0.1
 MIN_ROWS = 60
@@ -142,8 +146,15 @@ def select(
     seed: int = SEED,
     time_limit: float | None = None,
     checkpoint: Path | None = None,
+    tolerance: float = 0.0,
+    total_time_limit: float | None = None,
 ) -> dict[str, Any]:
-    """Choose a configuration on ``train`` alone; returns the choice and every trial."""
+    """Choose a configuration on ``train`` alone; returns the choice and every trial.
+
+    With ``tolerance`` 0 the choice is the best inner-validation area. With a positive tolerance
+    it is the cheapest configuration (time and peak memory, each relative to the largest valid
+    trial) whose area is within ``tolerance`` of the best, so it then depends on the measured cost.
+    """
     cls = SPACES[name][0]
     numeric = train.select_dtypes(include=np.number)
     if len(train) < MIN_ROWS or numeric.shape[1] < 1 or budget <= 1:
@@ -164,9 +175,24 @@ def select(
             record = json.loads(line)
             done[record["index"]] = record
     trials = []
+    started = time.perf_counter()
     for index, params in enumerate(configurations(name, budget, seed)):
         stored = done.get(index)
         resumed = stored is not None and stored["params"] == params
+        late = total_time_limit is not None and time.perf_counter() - started > total_time_limit
+        if index > 0 and late and not resumed:  # reported and counted, not selected, not stored
+            trials.append(
+                {
+                    "params": params,
+                    "status": "not_run",
+                    "auc": None,
+                    "seconds": 0.0,
+                    "peak_bytes": 0,
+                    "error": "total time limit reached",
+                    "index": index,
+                }
+            )
+            continue
         trial = stored if resumed else run_trial(cls, params, fit_x, val_corrupted, labels)
         if trial["status"] == "ok" and time_limit is not None and trial["seconds"] > time_limit:
             trial = {**trial, "status": "over_time"}
@@ -177,9 +203,18 @@ def select(
         trials.append(trial)
     valid = [t for t in trials if t["status"] == "ok"]
     best = max(valid, key=lambda t: (t["auc"], -t["index"])) if valid else None
+    if best and tolerance > 0:
+        top_seconds = max(t["seconds"] for t in valid) or 1.0
+        top_bytes = max(t["peak_bytes"] for t in valid) or 1
+        near = [t for t in valid if t["auc"] >= best["auc"] - tolerance]
+        best = min(
+            near,
+            key=lambda t: (t["seconds"] / top_seconds + t["peak_bytes"] / top_bytes, t["index"]),
+        )
+    reason = "best inner-validation area" if tolerance <= 0 else "cheapest within the tolerance"
     return {
         "chosen": best["params"] if best else {},
-        "reason": "best inner-validation area" if best else "default: no configuration succeeded",
+        "reason": reason if best else "default: no configuration succeeded",
         "trials": trials,
         "pareto": pareto(trials),
     }
@@ -189,17 +224,36 @@ class Tuned:
     """A detector that selects its own configuration in ``fit``; subclasses set ``base``."""
 
     base: ClassVar[str]
+    default_budget: ClassVar[int] = BUDGET
+    #: the unit executor passes the seed of the run, so the selection varies with it
+    takes_run_seed: ClassVar[bool] = True
 
     def __init__(
-        self, budget: int = BUDGET, seed: int = SEED, time_limit: float | None = None
+        self,
+        budget: int | None = None,
+        seed: int = SEED,
+        time_limit: float | None = None,
+        tolerance: float = 0.0,
+        checkpoint: Path | None = None,
+        total_time_limit: float | None = TOTAL_TIME_LIMIT,
     ) -> None:
-        self.budget, self.seed, self.time_limit = budget, seed, time_limit
+        self.total_time_limit = total_time_limit
+        self.budget = self.default_budget if budget is None else budget
+        self.seed, self.time_limit = seed, time_limit
+        self.tolerance, self.checkpoint = tolerance, checkpoint
         self.selection: dict[str, Any] | None = None
         self._detector: Any = None
 
     def fit(self, df: pd.DataFrame) -> Tuned:
         self.selection = select(
-            self.base, df, budget=self.budget, seed=self.seed, time_limit=self.time_limit
+            self.base,
+            df,
+            budget=self.budget,
+            seed=self.seed,
+            time_limit=self.time_limit,
+            checkpoint=self.checkpoint,
+            tolerance=self.tolerance,
+            total_time_limit=self.total_time_limit,
         )
         self._detector = SPACES[self.base][0](**self.selection["chosen"]).fit(df)
         return self
@@ -215,6 +269,9 @@ class Tuned:
             "base": self.base,
             "budget": self.budget,
             "seed": self.seed,
+            "tolerance": self.tolerance,
+            "total_time_limit": self.total_time_limit,
+            "space": SPACES[self.base][1],
             "selection": self.selection,
         }
 
@@ -233,3 +290,19 @@ class TunedKnn(Tuned):
 
 class TunedHbos(Tuned):
     base = "hbos"
+
+
+class TunedIforestExtended(TunedIforest):
+    default_budget = EXTENDED_BUDGET
+
+
+class TunedLofExtended(TunedLof):
+    default_budget = EXTENDED_BUDGET
+
+
+class TunedKnnExtended(TunedKnn):
+    default_budget = EXTENDED_BUDGET
+
+
+class TunedHbosExtended(TunedHbos):
+    default_budget = EXTENDED_BUDGET
