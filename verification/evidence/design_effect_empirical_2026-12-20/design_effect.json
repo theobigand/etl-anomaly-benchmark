@@ -1,0 +1,71 @@
+{
+ "all": {
+  "design_effect_mean": 1.265856473837473,
+  "design_effect_median": 1.1651820564763808,
+  "intervals": 81,
+  "ratio_median": 1.0794359899856873,
+  "ratio_quartiles": [
+   0.957774368735385,
+   1.1526878004971493
+  ],
+  "share_above_1.3": 0.2716049382716049
+ },
+ "by_study": {
+  "exploratory-e1-2026-12-04": {
+   "design_effect_mean": 1.1054383392443987,
+   "design_effect_median": 1.2115672130904656,
+   "intervals": 15,
+   "ratio_median": 1.100712139067461,
+   "ratio_quartiles": [
+    0.935753296951886,
+    1.1063153042647444
+   ],
+   "share_above_1.3": 0.13333333333333333
+  },
+  "exploratory-e2-structural-2026-12-04": {
+   "design_effect_mean": 1.2577606696418073,
+   "design_effect_median": 0.6401495738975089,
+   "intervals": 3,
+   "ratio_median": 0.8000934782245815,
+   "ratio_quartiles": [
+    0.7764361843697145,
+    1.2010549127633385
+   ],
+   "share_above_1.3": 0.3333333333333333
+  },
+  "exploratory-e3-new-clusters-2026-12-05": {
+   "design_effect_mean": 1.1514167828354887,
+   "design_effect_median": 1.1883746347834232,
+   "intervals": 20,
+   "ratio_median": 1.0900740645265743,
+   "ratio_quartiles": [
+    0.8913655202250136,
+    1.1963543263615408
+   ],
+   "share_above_1.3": 0.35
+  },
+  "exploratory-e4-small-sources-2026-12-06": {
+   "design_effect_mean": 1.8386980980879954,
+   "design_effect_median": 1.4223740153795743,
+   "intervals": 13,
+   "ratio_median": 1.1926332275178209,
+   "ratio_quartiles": [
+    0.958203241201438,
+    1.531044217268771
+   ],
+   "share_above_1.3": 0.6923076923076923
+  },
+  "exploratory-e5-non-uci-2026-12-19": {
+   "design_effect_mean": 1.174936878379673,
+   "design_effect_median": 1.1042901460078332,
+   "intervals": 30,
+   "ratio_median": 1.0508423071389532,
+   "ratio_quartiles": [
+    0.9980360860234938,
+    1.1033300797265517
+   ],
+   "share_above_1.3": 0.1
+  }
+ },
+ "singleton_curator_intervals_set_apart": 50
+}
