@@ -1,0 +1,29 @@
+{
+ "classes": {
+  "earlier:not joined": 4,
+  "earlier:open/verified": 16,
+  "earlier:research_only/verified": 1,
+  "non_commercial": 6,
+  "open": 198,
+  "openml:ambiguous_public": 5,
+  "openml:non_commercial": 1,
+  "openml:open": 29
+ },
+ "effect": {
+  "all": {
+   "best_case_clusters": 259,
+   "cautious_clusters": 225,
+   "records": 260
+  },
+  "strict": {
+   "best_case_clusters": 242,
+   "cautious_clusters": 215,
+   "records": 243
+  },
+  "without_non_commercial_or_no_derivatives": {
+   "best_case_clusters": 252,
+   "cautious_clusters": 221,
+   "records": 253
+  }
+ }
+}
