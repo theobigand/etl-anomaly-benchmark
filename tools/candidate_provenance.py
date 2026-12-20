@@ -24,7 +24,7 @@ def _json(path):
 
 
 def build(root: Path) -> dict:
-    records = _json(root / EV / "confirmatory_candidates_2026-12-19/candidate_list.json")["records"]
+    records = _json(root / EV / "confirmatory_candidates_2026-12-20/candidate_list.json")["records"]
     licence, origin = {}, {}
     sel = _json(root / EV / "acquisition_2026-12-18/selection.json")
     for key in ("reserve_candidates", "exploratory_candidates"):

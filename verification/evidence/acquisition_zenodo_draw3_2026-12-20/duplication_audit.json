@@ -1,0 +1,26 @@
+{
+ "tables": 875,
+ "candidates": 90,
+ "reference": 785,
+ "unreadable": [],
+ "related_pairs": [
+  {
+   "a": "flat/zenodo_17447571.csv",
+   "b": "flat/zenodo_3757669.csv",
+   "matching_columns": 3,
+   "sketched_columns": [
+    35,
+    18
+   ]
+  }
+ ],
+ "candidates_with_a_related_table": [
+  "flat/zenodo_3757669.csv"
+ ],
+ "parameters": {
+  "k": 128,
+  "min_distinct": 30,
+  "match": 0.8,
+  "min_columns": 3
+ }
+}

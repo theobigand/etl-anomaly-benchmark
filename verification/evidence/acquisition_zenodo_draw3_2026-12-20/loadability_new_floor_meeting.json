@@ -1,0 +1,362 @@
+{
+ "zenodo_10018553": {
+  "loadable": true,
+  "rows": 12672
+ },
+ "zenodo_10491800": {
+  "loadable": true,
+  "rows": 38262
+ },
+ "zenodo_10528398": {
+  "loadable": true,
+  "rows": 14380
+ },
+ "zenodo_10782580": {
+  "loadable": true,
+  "rows": 200000
+ },
+ "zenodo_10792712": {
+  "loadable": true,
+  "rows": 7993
+ },
+ "zenodo_10875067": {
+  "loadable": true,
+  "rows": 50146
+ },
+ "zenodo_11216095": {
+  "loadable": true,
+  "rows": 12500
+ },
+ "zenodo_11216882": {
+  "loadable": true,
+  "rows": 40709
+ },
+ "zenodo_1168832": {
+  "loadable": true,
+  "rows": 9516
+ },
+ "zenodo_1194780": {
+  "loadable": true,
+  "rows": 81898
+ },
+ "zenodo_1197156": {
+  "loadable": true,
+  "rows": 167727
+ },
+ "zenodo_1307495": {
+  "loadable": true,
+  "rows": 7320
+ },
+ "zenodo_13142562": {
+  "loadable": true,
+  "rows": 12800
+ },
+ "zenodo_13692039": {
+  "loadable": true,
+  "rows": 29406
+ },
+ "zenodo_13871110": {
+  "loadable": true,
+  "rows": 42213
+ },
+ "zenodo_13987780": {
+  "loadable": true,
+  "rows": 58723
+ },
+ "zenodo_14497158": {
+  "loadable": true,
+  "rows": 50000
+ },
+ "zenodo_14942141": {
+  "loadable": true,
+  "rows": 86389
+ },
+ "zenodo_1494858": {
+  "loadable": true,
+  "rows": 65457
+ },
+ "zenodo_15069267": {
+  "loadable": true,
+  "rows": 76521
+ },
+ "zenodo_15079079": {
+  "loadable": true,
+  "rows": 7145
+ },
+ "zenodo_15609836": {
+  "loadable": true,
+  "rows": 31844
+ },
+ "zenodo_15750222": {
+  "loadable": true,
+  "rows": 18871
+ },
+ "zenodo_15784240": {
+  "loadable": true,
+  "rows": 22645
+ },
+ "zenodo_15808197": {
+  "loadable": true,
+  "rows": 124469
+ },
+ "zenodo_15849521": {
+  "loadable": true,
+  "rows": 96010
+ },
+ "zenodo_15856424": {
+  "loadable": true,
+  "rows": 7950
+ },
+ "zenodo_16568710": {
+  "loadable": true,
+  "rows": 15387
+ },
+ "zenodo_16873528": {
+  "loadable": true,
+  "rows": 107107
+ },
+ "zenodo_16925787": {
+  "loadable": true,
+  "rows": 31606
+ },
+ "zenodo_17137266": {
+  "loadable": true,
+  "rows": 64800
+ },
+ "zenodo_17493143": {
+  "loadable": true,
+  "rows": 30000
+ },
+ "zenodo_17657947": {
+  "loadable": true,
+  "rows": 99243
+ },
+ "zenodo_17687610": {
+  "loadable": true,
+  "rows": 137397
+ },
+ "zenodo_18243769": {
+  "loadable": true,
+  "rows": 8390
+ },
+ "zenodo_19601277": {
+  "loadable": true,
+  "rows": 16086
+ },
+ "zenodo_19823731": {
+  "loadable": true,
+  "rows": 43120
+ },
+ "zenodo_21587775": {
+  "loadable": true,
+  "rows": 20001
+ },
+ "zenodo_22727557": {
+  "loadable": true,
+  "rows": 7424
+ },
+ "zenodo_22980654": {
+  "loadable": true,
+  "rows": 26073
+ },
+ "zenodo_2590686": {
+  "loadable": true,
+  "rows": 21195
+ },
+ "zenodo_2592509": {
+  "loadable": true,
+  "rows": 37987
+ },
+ "zenodo_3365663": {
+  "loadable": true,
+  "rows": 15142
+ },
+ "zenodo_3608957": {
+  "loadable": true,
+  "rows": 10958
+ },
+ "zenodo_3757669": {
+  "loadable": true,
+  "rows": 11400
+ },
+ "zenodo_3892521": {
+  "loadable": true,
+  "rows": 55274
+ },
+ "zenodo_3964689": {
+  "loadable": true,
+  "rows": 7056
+ },
+ "zenodo_3970182": {
+  "loadable": true,
+  "rows": 13221
+ },
+ "zenodo_3987315": {
+  "loadable": true,
+  "rows": 48440
+ },
+ "zenodo_3997750": {
+  "loadable": true,
+  "rows": 156082
+ },
+ "zenodo_4004195": {
+  "loadable": true,
+  "rows": 128240
+ },
+ "zenodo_4032635": {
+  "loadable": true,
+  "rows": 18050
+ },
+ "zenodo_4086416": {
+  "loadable": true,
+  "rows": 104003
+ },
+ "zenodo_4143976": {
+  "loadable": true,
+  "rows": 15012
+ },
+ "zenodo_4244682": {
+  "loadable": true,
+  "rows": 12965
+ },
+ "zenodo_4310179": {
+  "loadable": true,
+  "rows": 21192
+ },
+ "zenodo_4341622": {
+  "loadable": true,
+  "rows": 6791
+ },
+ "zenodo_4603813": {
+  "loadable": true,
+  "rows": 35667
+ },
+ "zenodo_4681539": {
+  "loadable": true,
+  "rows": 17850
+ },
+ "zenodo_4937773": {
+  "loadable": true,
+  "rows": 10640
+ },
+ "zenodo_4943692": {
+  "loadable": true,
+  "rows": 22297
+ },
+ "zenodo_49582": {
+  "loadable": true,
+  "rows": 59161
+ },
+ "zenodo_4963755": {
+  "loadable": true,
+  "rows": 200000
+ },
+ "zenodo_4982084": {
+  "loadable": true,
+  "rows": 200000
+ },
+ "zenodo_4984202": {
+  "loadable": true,
+  "rows": 26434
+ },
+ "zenodo_4990200": {
+  "loadable": true,
+  "rows": 7831
+ },
+ "zenodo_4990885": {
+  "loadable": true,
+  "rows": 198928
+ },
+ "zenodo_4993655": {
+  "loadable": true,
+  "rows": 42784
+ },
+ "zenodo_4993859": {
+  "loadable": true,
+  "rows": 122644
+ },
+ "zenodo_5000070": {
+  "loadable": true,
+  "rows": 10809
+ },
+ "zenodo_5001583": {
+  "loadable": true,
+  "rows": 11381
+ },
+ "zenodo_5006460": {
+  "loadable": true,
+  "rows": 36401
+ },
+ "zenodo_5109009": {
+  "loadable": true,
+  "rows": 28739
+ },
+ "zenodo_5177201": {
+  "loadable": true,
+  "rows": 19056
+ },
+ "zenodo_5652032": {
+  "loadable": true,
+  "rows": 15608
+ },
+ "zenodo_5655212": {
+  "loadable": true,
+  "rows": 16941
+ },
+ "zenodo_5655519": {
+  "loadable": true,
+  "rows": 24284
+ },
+ "zenodo_5705698": {
+  "loadable": true,
+  "rows": 18000
+ },
+ "zenodo_5785494": {
+  "loadable": true,
+  "rows": 25268
+ },
+ "zenodo_5790172": {
+  "loadable": true,
+  "rows": 7425
+ },
+ "zenodo_582285": {
+  "loadable": true,
+  "rows": 176552
+ },
+ "zenodo_6397462": {
+  "loadable": true,
+  "rows": 200000
+ },
+ "zenodo_6628501": {
+  "loadable": true,
+  "rows": 13056
+ },
+ "zenodo_6984601": {
+  "loadable": true,
+  "rows": 54273
+ },
+ "zenodo_7391427": {
+  "loadable": true,
+  "rows": 14608
+ },
+ "zenodo_7394851": {
+  "loadable": true,
+  "rows": 10917
+ },
+ "zenodo_7749092": {
+  "loadable": true,
+  "rows": 9285
+ },
+ "zenodo_7908165": {
+  "loadable": true,
+  "rows": 19274
+ },
+ "zenodo_8269187": {
+  "loadable": true,
+  "rows": 11019
+ },
+ "zenodo_8399487": {
+  "loadable": true,
+  "rows": 6671
+ }
+}
