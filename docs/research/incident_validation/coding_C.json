@@ -1,0 +1,236 @@
+{
+  "coder": "C (model instance, did not write the taxonomy; coded alone)",
+  "rule": "coding_rule_v2.md",
+  "coding": {
+    "I1": {
+      "symptom": "Files and blocks were permanently lost and about 10% of workflows failed on missing or corrupted files.",
+      "primary": "NONE",
+      "mechanism_category": "operator_error",
+      "mechanism_text": "Production hosts reimaged without adequate host life-cycle procedure; all replicas on affected racks lost",
+      "nearest": "B1",
+      "silent": false,
+      "confidence": "low",
+      "note": "No leaf describes loss of stored files at the storage layer. B1 is the closest by the missing-data symptom."
+    },
+    "I2": {
+      "symptom": "Data were stale until backlog processing finished on 2016-01-11, with ID metadata missing until rebuilt and dashboards unavailable.",
+      "primary": "T3",
+      "mechanism_category": "operator_error",
+      "mechanism_text": "Development script run against production deleted metadata tables",
+      "nearest": null,
+      "silent": false,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I3": {
+      "symptom": "Analytics datasets were unavailable for hours and some datasets that were not replicated keep persistent gaps.",
+      "primary": "T4",
+      "mechanism_category": "infrastructure",
+      "mechanism_text": "Power loss at a single-site data centre hosting the analytics cluster",
+      "nearest": null,
+      "silent": false,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I4": {
+      "symptom": "About 55% of logs normally sent to customers were not sent for about 3.5 hours.",
+      "primary": "T4",
+      "mechanism_category": "configuration",
+      "mechanism_text": "Blank Logfwdr configuration told the forwarder no customers had jobs; fail-open failsafe then forwarded for all customers",
+      "nearest": null,
+      "silent": "unclear",
+      "confidence": "medium",
+      "note": ""
+    },
+    "I5": {
+      "symptom": "Segment counts were about 40% low for about eleven days while jobs and warehouse loads reported success.",
+      "primary": "B1",
+      "mechanism_category": "upstream_change",
+      "mechanism_text": "Upstream ad network renamed an event payload field, so the Spark join key stopped matching",
+      "nearest": null,
+      "silent": true,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I6": {
+      "symptom": "Three days of audience data were missing and a client dashboard showed zeroes, while the daily job was marked green.",
+      "primary": "B1",
+      "mechanism_category": "upstream_change",
+      "mechanism_text": "Upstream SDK feed dropped silently, so no data files landed in the partition",
+      "nearest": null,
+      "silent": true,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I7": {
+      "symptom": "About 12% of transaction records were dropped while the executive dashboard stayed stale and no errors were logged.",
+      "primary": "B1",
+      "mechanism_category": "software_defect",
+      "mechanism_text": "Daylight-saving timestamp conversion bug in the ETL layer",
+      "nearest": null,
+      "silent": true,
+      "confidence": "low",
+      "note": "Vendor marketing anecdote with an unnamed organisation and no cited sources; the 12% figure is the only quantified symptom."
+    },
+    "I8": {
+      "symptom": "Database rows written between 5:20pm and 11:25pm UTC on 2017-01-31 were lost, and the restore used a six-hour-old backup.",
+      "primary": "T4",
+      "mechanism_category": "operator_error",
+      "mechanism_text": "Cleanup command run on the wrong database host during replication lag; backup and replication procedures were not working",
+      "nearest": null,
+      "silent": false,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I9": {
+      "symptom": "CloudWatch metrics had gaps and alarms moved to INSUFFICIENT_DATA during the event, with put and get record errors on Kinesis.",
+      "primary": "T4",
+      "mechanism_category": "capacity_or_overload",
+      "mechanism_text": "A small capacity addition pushed server thread counts over an OS thread limit, so shard-map cache construction failed",
+      "nearest": null,
+      "silent": false,
+      "confidence": "low",
+      "note": "Request errors are the main stated symptom; the metric gaps are the only data-level gap in the record."
+    },
+    "I10": {
+      "symptom": "Each data centre held writes the other lacked, users saw out-of-date information, and about 200,000 webhook payloads expired and were dropped.",
+      "primary": "NONE",
+      "mechanism_category": "infrastructure",
+      "mechanism_text": "43-second network cut during optical equipment replacement, followed by cross-region leader promotion and failover",
+      "nearest": "X3",
+      "silent": false,
+      "confidence": "low",
+      "note": "No leaf describes divergent writes across sites; X3 is the closest by the missing-output symptom."
+    },
+    "I11": {
+      "symptom": "Global-table replicas in other Regions had prolonged replication lag while the regional endpoint returned errors.",
+      "primary": "T3",
+      "mechanism_category": "software_defect",
+      "mechanism_text": "Latent race condition in DynamoDB DNS management automation left an empty DNS record",
+      "nearest": null,
+      "silent": false,
+      "confidence": "low",
+      "note": "The record states no data loss; replication lag is the only data-level symptom and the match is weak."
+    },
+    "I12": {
+      "symptom": "Trace and run data were incomplete because late end events were rejected or placed in old partitions, and some events may be permanently lost.",
+      "primary": "S2",
+      "mechanism_category": "other",
+      "mechanism_text": "Table partitioned by span start time while end events arrive days or weeks later",
+      "nearest": null,
+      "silent": false,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I13": {
+      "symptom": "Writes reported success but destination tables held fewer records than expected with missing partitions, and DELETE left extra records.",
+      "primary": "B1",
+      "mechanism_category": "software_defect",
+      "mechanism_text": "Race condition in partition-write handling introduced by a release adding parallel partition writes",
+      "nearest": null,
+      "silent": true,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I14": {
+      "symptom": "Data collected more than three days before 2026-02-19 in the US region was deleted, and no application-level errors were raised.",
+      "primary": "T4",
+      "mechanism_category": "configuration",
+      "mechanism_text": "Experimental zero-copy replication setting persisted into production and triggered a replica deletion bug",
+      "nearest": null,
+      "silent": true,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I15": {
+      "symptom": "Event processing was delayed by 10 minutes to 2 days, and reports showed inaccurate values until the backlog cleared.",
+      "primary": "T3",
+      "mechanism_category": "migration",
+      "mechanism_text": "Table migration with trigger-based sync and backfill hit PostgreSQL TOAST OID exhaustion on a JSONB column",
+      "nearest": null,
+      "silent": false,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I16": {
+      "symptom": "Airflow schedulers in some deployments were unhealthy and crash-looping; no data effect is stated.",
+      "primary": "NONE",
+      "mechanism_category": "software_defect",
+      "mechanism_text": "Code change in a managed Airflow settings file used a function that requires Python 3.10 or later",
+      "nearest": "X3",
+      "silent": false,
+      "confidence": "low",
+      "note": "The record states no data-level symptom; X3 is the closest job-execution leaf."
+    },
+    "I17": {
+      "symptom": "Customers received partial results because data reached them before backlog processing finished, and some records had incorrect versions selected.",
+      "primary": "B1",
+      "mechanism_category": "software_defect",
+      "mechanism_text": "Workflow bug during a data lake migration and a compaction bug that selected incorrect record versions",
+      "nearest": null,
+      "silent": false,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I18": {
+      "symptom": "About 95% of API events were rejected at the incident peak and many events were delayed, with some webhooks dropped or duplicated.",
+      "primary": "B1",
+      "mechanism_category": "software_defect",
+      "mechanism_text": "New API feature created a Kafka producer per request through a connector library, exhausting broker heap",
+      "nearest": null,
+      "silent": false,
+      "confidence": "low",
+      "note": "Several symptoms are reported. The duplicate-message symptom also fits D3, but loss of events is the dominant effect."
+    },
+    "I19": {
+      "symptom": "Events stopped being transported to object storage destinations for about two weeks, and affected events stayed buffered until remediation.",
+      "primary": "B1",
+      "mechanism_category": "software_defect",
+      "mechanism_text": "Streaming-pipeline change had an unintended effect on batch-pipeline notifications that object storage destinations rely on",
+      "nearest": null,
+      "silent": true,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I20": {
+      "symptom": "Pre-calculated analytics tables double-counted metrics on dashboards, while raw data was not affected.",
+      "primary": "X2",
+      "mechanism_category": "software_defect",
+      "mechanism_text": "Transformation processes combined pre-processed and post-processed data during the move to ClickHouse",
+      "nearest": null,
+      "silent": "unclear",
+      "confidence": "medium",
+      "note": ""
+    },
+    "I21": {
+      "symptom": "Transaction ingestion in the US region was delayed, and the page reports no dropped data or backlog.",
+      "primary": "T3",
+      "mechanism_category": "capacity_or_overload",
+      "mechanism_text": "Caching layer could not autoscale to an unexpected load increase from a recent code change",
+      "nearest": null,
+      "silent": false,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I22": {
+      "symptom": "Ingestion of all event types in the US region was delayed for about 17 hours, and the backlog was backfilled for transactions.",
+      "primary": "T3",
+      "mechanism_category": "capacity_or_overload",
+      "mechanism_text": "Backlog could not be absorbed in real time after a debug-file processing change and restarts exposed a platform defect",
+      "nearest": null,
+      "silent": false,
+      "confidence": "medium",
+      "note": ""
+    },
+    "I23": {
+      "symptom": "Recent data was not queryable for about 25 minutes in the EU and about 1.5 hours in the US, leaving gaps in dashboards and queries.",
+      "primary": "T4",
+      "mechanism_category": "migration",
+      "mechanism_text": "Planned replacement of the Kafka event ingestion cluster with consumer offset resets",
+      "nearest": null,
+      "silent": false,
+      "confidence": "medium",
+      "note": ""
+    }
+  }
+}
