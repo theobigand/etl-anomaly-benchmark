@@ -16,7 +16,7 @@ lift and the authorization are separate steps that this note does not take. The 
 | Requirement (design effect 1.3) | Needed | Cautious reading (145) | Best-case reading (176) |
 |---|---|---|---|
 | Single narrowed contrast, effect 0.10 | 107 | +38 | +69 |
-| Family of three, effect 0.10 | 142 | +3 | +34 |
+| Family of three, effect 0.10 (142 withdrawn; 286 raw is the upper joint requirement at the measured neural variability, reference only) | 286 | -141 | -110 |
 | Single narrowed contrast, effect 0.05 | 416 | -271 | -240 |
 
 At the registered 0.05 the corpus is short on both readings; at 0.10 it fits, with a thin margin for the family of three on the cautious reading. The
@@ -37,6 +37,10 @@ so that the freeze record can accept or reject them: (1) structure loading throu
 (`tools/duplication_audit.py`), which hashes the distinct values of each column of a candidate table into a sketch and compares them with other tables, never reading a label or a score; (3) cleaning
 (`tools/openml_views.py`), which drops constant, mostly missing and identifier-like columns. None reads a target, a label, a score or a detector result, and none gives a performance outcome, so no outcome
 exposure follows; they are content readings, though, and the freeze record should state that it accepts them.
+
+## Design assessment (2026-12-20)
+
+`CONFIRMATORY_DESIGN_ASSESSMENT_2026-12-20.md` applies the registered design rule to the neural exploratory study (variability ratio 1.62, upper limit 2.57, above 1.5): contrast a alone is the planning basis and the family requirement in the draft record is the joint requirement at that ratio. Nothing in it opens, freezes or authorizes a confirmatory study.
 
 ## Family requirement withdrawn (2026-12-20)
 

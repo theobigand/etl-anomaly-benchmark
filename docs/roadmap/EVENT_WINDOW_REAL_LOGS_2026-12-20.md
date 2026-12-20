@@ -44,4 +44,4 @@ are contiguous in time order, so drift and window size are confounded; recall va
 
 ## Paper, deck, Explorer
 
-To be updated in the deliverables pull request that follows: the event-window limitation of the paper and the matching deck note state this result. The unit remains proposed, not confirmatory.
+Updated 2026-12-20: the results section of the paper (paragraph on event windows) and the matching deck note state this result from the committed analysis files. The unit remains proposed, not confirmatory.
