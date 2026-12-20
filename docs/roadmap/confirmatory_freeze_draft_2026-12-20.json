@@ -1,0 +1,938 @@
+{
+ "amendment_conditions": {
+  "freeze_lifted_and_authorization_bound": "not met: no authorization exists",
+  "freeze_record_dated_with_digests": "not met: this draft is unsigned",
+  "origin_and_licence_read": "partial: catalogue statements only for the new tables"
+ },
+ "authorization_template": {
+  "config_sha256": "<bound at authorization: config_sha256>",
+  "detectors": "<bound at authorization: detectors>",
+  "groups": "<bound at authorization: groups>",
+  "protocol": "<bound at authorization: protocol>",
+  "purpose": "<bound at authorization: purpose>",
+  "study": "<bound at authorization: study>",
+  "unit": "<bound at authorization: unit>"
+ },
+ "candidate_list_frozen_flag": false,
+ "candidate_list_sha256": "72e716cbf40a1b1245c974a801885aaa521f5545280a4ba2fa216ac0b8a3d4c9",
+ "clusters": {
+  "best": 176,
+  "cautious": 145
+ },
+ "margin_at_effect_0.05": {
+  "best": -240,
+  "cautious": -271
+ },
+ "margin_at_effect_0.10": {
+  "best": 69,
+  "cautious": 38
+ },
+ "margin_family_of_three_at_effect_0.10": {
+  "best": 34,
+  "cautious": 3
+ },
+ "records": 177,
+ "records_by_source": {
+  "earlier": 21,
+  "openml": 35,
+  "zenodo": 121
+ },
+ "required_clusters": {
+  "0.05": 416,
+  "0.10": 107,
+  "family_of_three_0.10": 142
+ },
+ "status": "draft_unsigned_not_in_force",
+ "view_digests": {
+  "austin_surface_water_quality": {
+   "austin_water_quality": {
+    "results.csv": "ddef9eddb8e80eebd51b99080bbeb6423f954754afd8b25e5e3a15deb5c98c9b"
+   }
+  },
+  "backblaze": {
+   "backblaze_drive_stats": {
+    "drive_days.csv": "4892d556ff017259ba3344b5dac9640425bd8763d15ab9a54fde4ed0fd753195"
+   }
+  },
+  "colorado_regulated_storage_tanks": {
+   "colorado_storage_tanks": {
+    "tanks.csv": "fa87bf0e4593e7b11e83cb782ddbb693728139cae4c93f017fc4e3955f315311"
+   }
+  },
+  "cubico_kelmarsh": {
+   "zen_kelmarsh": {
+    "series.csv": "52d1ee35121e82df5bdf66b85c63c3138bdacd4feb02932509652911ef161f79"
+   }
+  },
+  "delaware_state_purchasing_cards": {
+   "delaware_state_credit_cards": {
+    "transactions.csv": "7115b738cd1c49bacedeb7b3e3a0437908490df53c51b3717eae9b2bdc8ed215"
+   }
+  },
+  "dmsp_ssj_auroral": {
+   "zen_dmsp_auroral": {
+    "dmsp_auroral.csv": "4313b0cc3f701757940af7e93325404590ee2b9e22085d3ddca70af08224984d"
+   }
+  },
+  "fdic_bank_financials": {
+   "fdic_bank_financials": {
+    "bank_financials.csv": "aa11bea4880a39fdaeda28b3a233849f0ab6ec1ec38bdab97afa2875f74ef945"
+   }
+  },
+  "florida_bridge_inspections": {
+   "zen_florida_bridges": {
+    "bridges.csv": "4110530faca2729eae49fca46fa3da0d041e007a51b86d20fb296a4d610b3bcb"
+   }
+  },
+  "fugaku_riken": {
+   "zen_fdata_fugaku": {
+    "jobs.csv": "8b31bf276caa3f12f4386f2ec615bcd3dba0bbcd555349f72350381decf945b1"
+   }
+  },
+  "german_paying_agency": {
+   "4tu_bpic18": {
+    "events.csv": "325dc34116b870b53048048c48d3d0b14ff62c357c7b246ab90712fb700f1e29"
+   }
+  },
+  "gfz_potsdam_kp": {
+   "gfz_kp_index": {
+    "kp_ap.csv": "e95c4cc8f39345376e0a774b81104bfbc85c71dc462bee26f88831831a01d816"
+   }
+  },
+  "lyft_bikeshare": {
+   "bikeshare_capital": {
+    "trips.csv": "358672ab8cd50b3c6a2fa2b69100309f07d2249f927510005cdd2a7208c77e55"
+   },
+   "bikeshare_jc": {
+    "trips.csv": "deb7292ddfb4002b5e4f77730da38ab1099acb1053d67a20af2b2c6d0f93fa01"
+   }
+  },
+  "montgomery_county_liquor_control_sales": {
+   "montgomery_dlc_sales": {
+    "sales.csv": "4b530226f9b7d3520a1b8b2b033d582db1ec5ebbd3bd1ba54fa95378a3921292"
+   }
+  },
+  "montreal_contracts": {
+   "ocds_montreal": {
+    "awards.csv": "e3e42f754e28a20f9cb1a0ddfc636a28e62d3b32ca92884ae06bcf709e6f0581",
+    "contracts.csv": "3e66a2afb7c1b8725e1e3a6a667943f24d2d1840cda715e013ca5e84a929ad9a",
+    "releases.jsonl": "fe331e155f3b21e98c71524880f1fad121d1b23c63d111130aaa000c18417f0f"
+   }
+  },
+  "openml_41162": {
+   "openml_41162": {
+    "openml_41162.csv": "10c5e83e86ed9edd67ac8607550b01aeec3b83fb671e7d936fe87ac8ad887127"
+   }
+  },
+  "openml_4135": {
+   "openml_4135": {
+    "openml_4135.csv": "232d703e09642099b914be013d91a5d0e2eb0e1554be8806451625bfb5b4fd6b"
+   }
+  },
+  "openml_41542": {
+   "openml_41542": {
+    "openml_41542.csv": "f936457ac957ad9016b44003d55e0bd83249047253390f5ce23e209b97de2028"
+   }
+  },
+  "openml_42800": {
+   "openml_42800": {
+    "openml_42800.csv": "dc2afccefea2205e779589f2a5b1a46ba8144795b534bc5800b085f355d1434d"
+   }
+  },
+  "openml_43358": {
+   "openml_43358": {
+    "openml_43358.csv": "68df08da124d7861d1032734b538b7a91ad691de23274710fb0844347f4ebb01"
+   }
+  },
+  "openml_43369": {
+   "openml_43369": {
+    "openml_43369.csv": "7d50fa4c62e049d9fd94170c37cb053621f2ba2d55607bf70ad1717474c854cd"
+   }
+  },
+  "openml_43393": {
+   "openml_43393": {
+    "openml_43393.csv": "8ead84ba16cad945c4d37c31f6194b0827b9072616ae646291a74cdc7cf04d85"
+   }
+  },
+  "openml_43430": {
+   "openml_43430": {
+    "openml_43430.csv": "547d241a36ff3c26845a47784dc2c3496cd47e32ec04f6fb486323bebad1cc19"
+   }
+  },
+  "openml_43460": {
+   "openml_43460": {
+    "openml_43460.csv": "2b9ba5e20fb604b75a6b15006aa5ed2eddb449c4ed4173cc1ab6aeabf965ebfc"
+   }
+  },
+  "openml_43491": {
+   "openml_43491": {
+    "openml_43491.csv": "b763d01d516fe4453a43a5d0583540e2e0edf1d1d058a5203256ffc34238dcee"
+   }
+  },
+  "openml_43509": {
+   "openml_43509": {
+    "openml_43509.csv": "3144c027a6be36a5dd724c5b4f0444bd161ee43ce8005ebf232e4b8af37619ac"
+   }
+  },
+  "openml_43596": {
+   "openml_43596": {
+    "openml_43596.csv": "87c52685efebf48148a1105da4bea6daf63448e75fc16c8ae4711fcfbabddfa6"
+   }
+  },
+  "openml_43598": {
+   "openml_43598": {
+    "openml_43598.csv": "245b06fd73c4071f6bcc705cf952d0c4f2d7eeb7495a625296adfef8f3d39e3d"
+   }
+  },
+  "openml_43599": {
+   "openml_43599": {
+    "openml_43599.csv": "3f496b7973e4a29a2a9068288c5d460d8658ffb9a74649d70abba98225e51c34"
+   }
+  },
+  "openml_43600": {
+   "openml_43600": {
+    "openml_43600.csv": "7aefed698b146ea014b5bc3fd27949806537c84a4a6f107f769c2170bd52bcac"
+   }
+  },
+  "openml_43610": {
+   "openml_43610": {
+    "openml_43610.csv": "4dd0c5d9c0e28459e5ddd539c1a4092cf779abe229379674907f51f0bdd781d4"
+   }
+  },
+  "openml_43651": {
+   "openml_43651": {
+    "openml_43651.csv": "cf71fbaa16bb5370db89f667749fe905ee0493460c3ad9bf92a5da86c8529773"
+   }
+  },
+  "openml_43670": {
+   "openml_43670": {
+    "openml_43670.csv": "3801f473a1d6582f38eb815febdd37d2a7d62445f62c46e5735d4848425071af"
+   }
+  },
+  "openml_43689": {
+   "openml_43689": {
+    "openml_43689.csv": "3872f30f9ebda4793e46f116fca7ee448e34e5aee424d19b23669e3e22f5694c"
+   }
+  },
+  "openml_43703": {
+   "openml_43703": {
+    "openml_43703.csv": "633a7d33f7a4408b40b83007b8b6e7b532fb21c5d84e2171aacb3ff9af54949c"
+   }
+  },
+  "openml_43725": {
+   "openml_43725": {
+    "openml_43725.csv": "de272af41e250c32d851a31d9853b9e607e1b1e538b07f691184d1a8dadd43a3"
+   }
+  },
+  "openml_43767": {
+   "openml_43767": {
+    "openml_43767.csv": "0b90d223c4a61fb3a654a2bee0ca17a03b49436bfce4a1afa8dbb59fb655fa90"
+   }
+  },
+  "openml_43770": {
+   "openml_43770": {
+    "openml_43770.csv": "6aa79188d36a6a7a4993e546c15c8bb2dfe82466fbbd61d09a0389d18590e470"
+   }
+  },
+  "openml_43780": {
+   "openml_43780": {
+    "openml_43780.csv": "c927e384783a6a668985fe55b2ef512433b285c914ed29074940699b3d067761"
+   }
+  },
+  "openml_43835": {
+   "openml_43835": {
+    "openml_43835.csv": "edddbca257cdfbbedcecc65b076d978bf9c6f43bb4629e1e26c095b1ecb308cf"
+   }
+  },
+  "openml_44270": {
+   "openml_44270": {
+    "openml_44270.csv": "8a91d1b65584eac7e7da60be1aff5b953a872301bd1212b844e318ce087ad9eb"
+   }
+  },
+  "openml_45071": {
+   "openml_45071": {
+    "openml_45071.csv": "45bd19420d73ef6209250092e3e5920a5e63046458097db0544ac703fe0a525b"
+   }
+  },
+  "openml_45081": {
+   "openml_45081": {
+    "openml_45081.csv": "295f7848815d183559fa88852a0c055a75ce0134ee0791729a3f1f7565ee3533"
+   }
+  },
+  "openml_45527": {
+   "openml_45527": {
+    "openml_45527.csv": "cf45d47ad067281f75aed121d7481eee495b8f702328465f796ca3a55ead57b5"
+   }
+  },
+  "openml_45938": {
+   "openml_45938": {
+    "openml_45938.csv": "c686a57f6227381a697cb535bf0dde202b530df3224e3faf4ddd9c6291bcaa98"
+   }
+  },
+  "openml_46507": {
+   "openml_46507": {
+    "openml_46507.csv": "23a514216765ae2e48851246588ba1c06c5c88b59c3a327084fa05156819ebf8"
+   }
+  },
+  "openml_46511": {
+   "openml_46511": {
+    "openml_46511.csv": "3b28bd9bc66cc2b159b15d20f3e3f9029923daa524483d27a8f1bc7e6bdb81c2"
+   }
+  },
+  "openml_46515": {
+   "openml_46515": {
+    "openml_46515.csv": "e1cbba1fdc4b6b32aacecd427b56e4cc328d0e4c5ec247a747cdb337415f688f"
+   }
+  },
+  "openml_46561": {
+   "openml_46561": {
+    "openml_46561.csv": "a87256062c18b2378b84e5d962a3f0147192c68a3d7c1bd92a641607338393eb"
+   }
+  },
+  "openml_48347": {
+   "openml_48347": {
+    "openml_48347.csv": "417c820384566c9d2be5d5aeba19ee2ea1d66646faa7a3394d9ebfb4cfe774b3"
+   }
+  },
+  "pnnl_epri_bess": {
+   "zen_bess": {
+    "readings.csv": "7f9fa9be4811466d6d07958892a7eb51f2ba18d745d50790a02c3aadb3af4d0f"
+   }
+  },
+  "seattle_fremont_bridge_counter": {
+   "seattle_fremont_bridge": {
+    "counts.csv": "581a3fe945eba460de686d4e6cc1a196382ed6bbc1a85ae2b2a530e21111ab77"
+   }
+  },
+  "sfo_passenger_statistics": {
+   "sfo_air_traffic": {
+    "passengers.csv": "417e9c2b3cf83c2aee2860ec89b7b651509498a30afc51fbaf3dbb7c57560c38"
+   }
+  },
+  "surf_lisa_slurm": {
+   "zen_surf_lisa_slurm": {
+    "jobs.csv": "e6cde31995d1f4748c483a1804e70134713f289ffc26fa379243fefe9cd43588"
+   }
+  },
+  "telecom_operator_kpis": {
+   "zen_telecom_kpis": {
+    "telecom_kpis.csv": "10902ff18aedce9ce70b2dd2999c9be3f57d23343692cf19f596b956f870588f"
+   }
+  },
+  "uci:760": {
+   "flat_uci_760_C1": {
+    "flat_uci_760_C1.csv": "6b941494441c5de0f35e6e8087e6cf5e21d47ec13b575dc7e42c800db5ca4fee"
+   }
+  },
+  "wa_ev_population": {
+   "wa_ev_population": {
+    "vehicles.csv": "1c462adf68ed4218d9cafb886c76e702f0660ad5a165b4e341f9213c9900317a"
+   }
+  },
+  "zenodo_1002909": {
+   "zenodo_1002909": {
+    "zenodo_1002909.csv": "8681ba400448270dbfeec722a6a6a8f6475ffefcd67b7a53eb229951afda4b6f"
+   }
+  },
+  "zenodo_10400961": {
+   "zenodo_10400961": {
+    "zenodo_10400961.csv": "1fbcd66817646587b5adb25233f6db348984ccebf2bdc6bce1de638c1f8661b6"
+   }
+  },
+  "zenodo_1052871": {
+   "zenodo_1052871": {
+    "zenodo_1052871.csv": "f7384a31a1067194fcaa694f13f9f3dc558a443240541ceef3b3d9ecf15dc223"
+   }
+  },
+  "zenodo_10650252": {
+   "zenodo_10650252": {
+    "zenodo_10650252.csv": "7d09692feb28b63e59fe671cde460846615e2d6ec37f7e0dd707bd5b68076b89"
+   }
+  },
+  "zenodo_10688557": {
+   "zenodo_10688557": {
+    "zenodo_10688557.csv": "e4148532a16db46e0da7f0e69f3f37ee01ddbdc0fa832a3bc893c7e0809ed331"
+   }
+  },
+  "zenodo_10819588": {
+   "zenodo_10819588": {
+    "zenodo_10819588.csv": "e137757a59a4aedc888d418a787f45c74215af99b11b0e1e948b80047c01233b"
+   }
+  },
+  "zenodo_10892292": {
+   "zenodo_10892292": {
+    "zenodo_10892292.csv": "2b0e27ef5ce4a646f254c4be9d5c0967418199c36d642cbdf6cc593b2fff4bb0"
+   }
+  },
+  "zenodo_10981346": {
+   "zenodo_10981346": {
+    "zenodo_10981346.csv": "fc19e247202af3ad7a81bbf5a47be4dab963fd88a9adcd72ff08f7f143ef7e2f"
+   }
+  },
+  "zenodo_11189599": {
+   "zenodo_11189599": {
+    "zenodo_11189599.csv": "bc5338688df158629e8063cb174ad83a6a926600e95f8fbd73a182162d14316e"
+   }
+  },
+  "zenodo_1137321": {
+   "zenodo_1137321": {
+    "zenodo_1137321.csv": "845706cb320f242e6217d0d2a3224ec515050a2bbc250566337fe48c41f7c180"
+   }
+  },
+  "zenodo_1165992": {
+   "zenodo_1165992": {
+    "zenodo_1165992.csv": "b7aa4c2bee297536f72669b6059635ccd6025ac29e6048790577879145d34c3e"
+   }
+  },
+  "zenodo_12801459": {
+   "zenodo_12801459": {
+    "zenodo_12801459.csv": "bd7e7f7a50da66e5f29d44762668efcdae41b7db562216369a8739becf7c6250"
+   }
+  },
+  "zenodo_13144849": {
+   "zenodo_13144849": {
+    "zenodo_13144849.csv": "935f58b1f54635e1e56969ccb179fc6cfad618845809ebef931640e27d19463a"
+   }
+  },
+  "zenodo_13163460": {
+   "zenodo_13163460": {
+    "zenodo_13163460.csv": "2f148cb79a424a10f757935da6264abf5c4cd278e34e8f215994b14ac47bf9fe"
+   }
+  },
+  "zenodo_13375257": {
+   "zenodo_13375257": {
+    "zenodo_13375257.csv": "b9e69e0524431144d47807cc73a0140d3c95fb864642433ac2f33d0400b2eaec"
+   }
+  },
+  "zenodo_13747131": {
+   "zenodo_13747131": {
+    "zenodo_13747131.csv": "ba4e1e9cb4b7d3caad343be0c86d98cec234d883bb8c8fb229ebd113339e223c"
+   }
+  },
+  "zenodo_13838687": {
+   "zenodo_13838687": {
+    "zenodo_13838687.csv": "515385d1df24074c53feefa0ec72c14a549215386569f96a03408e4d7850db62"
+   }
+  },
+  "zenodo_14165639": {
+   "zenodo_14165639": {
+    "zenodo_14165639.csv": "bdc5cd5c5e25fb6adb78516c54636466dbdde65ea4e63edbe2c8d487a94dcf0e"
+   }
+  },
+  "zenodo_1438233": {
+   "zenodo_1438233": {
+    "zenodo_1438233.csv": "c1187e7f808672edcc64aa977576750959fd8aa67983e7bf247e23d4603ac2ac"
+   }
+  },
+  "zenodo_1458976": {
+   "zenodo_1458976": {
+    "zenodo_1458976.csv": "e3cf22d428a46faa94dd4da86a1d4ac0bc119a620cba92776e22247f7bb93e13"
+   }
+  },
+  "zenodo_14728509": {
+   "zenodo_14728509": {
+    "zenodo_14728509.csv": "1c2259f871773e64f201015e3ffb3c10228570b0e5227d210ebbc06c527ef97d"
+   }
+  },
+  "zenodo_14771706": {
+   "zenodo_14771706": {
+    "zenodo_14771706.csv": "33131df2d2edd5d9a5ebabc55ecc14213a213f0ef9175b137ae0b4d9995f7250"
+   }
+  },
+  "zenodo_14828115": {
+   "zenodo_14828115": {
+    "zenodo_14828115.csv": "2fdb9abb509a7d73ca5d1bc5f9219a7697baa94dec5df36e25fbedc57427a0bf"
+   }
+  },
+  "zenodo_14860587": {
+   "zenodo_14860587": {
+    "zenodo_14860587.csv": "a69700a943bb40e03eaeaab08043566ca67524d88ea45bc1f26a3a82deb3bcad"
+   }
+  },
+  "zenodo_14869355": {
+   "zenodo_14869355": {
+    "zenodo_14869355.csv": "2441de2678d0286c4e92c51fa55e394ac85c791fd1b3b08e0ba4dc6699f4c5c3"
+   }
+  },
+  "zenodo_15268706": {
+   "zenodo_15268706": {
+    "zenodo_15268706.csv": "817d8dc229199e3b18bd0ed70a2085c48b8466e7c909fd1b13750c36f380bcbb"
+   }
+  },
+  "zenodo_15541582": {
+   "zenodo_15541582": {
+    "zenodo_15541582.csv": "e7f9f3d39bfb15dfc3848b234a00b8b65708d586d7bddd2d1de2997fb5732fb2"
+   }
+  },
+  "zenodo_163405": {
+   "zenodo_163405": {
+    "zenodo_163405.csv": "486f3b0a6b64c47aa8c25eced02dd394d2cb6cecda6d500c8ca807c52c6680f8"
+   }
+  },
+  "zenodo_16842422": {
+   "zenodo_16842422": {
+    "zenodo_16842422.csv": "76144838fd6f1e4f7679cde1ddff0b9b57b7d21da5e8a39ab327e4cd1dcc2b45"
+   }
+  },
+  "zenodo_16859490": {
+   "zenodo_16859490": {
+    "zenodo_16859490.csv": "51f1836e392b02a64b21afd30c5d0762fb3f341107cb8682d9bf0c2687118e75"
+   }
+  },
+  "zenodo_16902867": {
+   "zenodo_16902867": {
+    "zenodo_16902867.csv": "193b6886841f0be5a30edc62bd8f515650c549f15e0c9dc4392fef4f6488b92b"
+   }
+  },
+  "zenodo_16928013": {
+   "zenodo_16928013": {
+    "zenodo_16928013.csv": "d9efba63a32835e3d3105fef61aba64f0d6324fa21ab1c741b68260ccedeaa81"
+   }
+  },
+  "zenodo_17451024": {
+   "zenodo_17451024": {
+    "zenodo_17451024.csv": "fec2a198eead016be6c43a4df5920e430de898652e6b3d2e6eaa720f547ad3d3"
+   }
+  },
+  "zenodo_17572621": {
+   "zenodo_17572621": {
+    "zenodo_17572621.csv": "7624818cf626ad0e4f5f31b0b152b16cfe95d27ffcfa95ff8fce0180f79ebdac"
+   }
+  },
+  "zenodo_17687977": {
+   "zenodo_17687977": {
+    "zenodo_17687977.csv": "6440133096540d1ee0ecd5ff244acc30e18943a50eb4b4b19c5b7c8d23e714ae"
+   }
+  },
+  "zenodo_17751647": {
+   "zenodo_17751647": {
+    "zenodo_17751647.csv": "74a4966274512184e664a4d1231db373defebe66f3e996d38faacde8decdfc22"
+   }
+  },
+  "zenodo_17789618": {
+   "zenodo_17789618": {
+    "zenodo_17789618.csv": "c83ec4fbb95d4568bec3096ed545c56393de6a2484cac4136e31f7ded6d85c7f"
+   }
+  },
+  "zenodo_18086079": {
+   "zenodo_18086079": {
+    "zenodo_18086079.csv": "8a30025743c283bb6396f61820c2bb7e2e8bbe5e0483995731a79686ab0cef87"
+   }
+  },
+  "zenodo_18167949": {
+   "zenodo_18167949": {
+    "zenodo_18167949.csv": "bbc863a571667b37ae4aa0ae54f469eb2d424e9b7f68086b2acf9f833133fb0f"
+   }
+  },
+  "zenodo_18480416": {
+   "zenodo_18480416": {
+    "zenodo_18480416.csv": "e92a70391cf5f6ba6b3fae48fbbefadc3db51e8be066bc103f9f4dffeac1677a"
+   }
+  },
+  "zenodo_18975972": {
+   "zenodo_18975972": {
+    "zenodo_18975972.csv": "b2d332bc06109ec99ffced61cbf8d1ca54e8f8dca77b50f8d4cd9b19a8acb163"
+   }
+  },
+  "zenodo_20737995": {
+   "zenodo_20737995": {
+    "zenodo_20737995.csv": "42ad1f61128bf9da92512ae84b9711634e441bd3cbc4a98aa5eb70604053eb0f"
+   }
+  },
+  "zenodo_23123030": {
+   "zenodo_23123030": {
+    "zenodo_23123030.csv": "e9ebab549e1c3aff0d0b55c2f07182567fb487227f1926f1888fab3ba16b38bb"
+   }
+  },
+  "zenodo_23416790": {
+   "zenodo_23416790": {
+    "zenodo_23416790.csv": "841775ce2958aecc563d58c0d29d756e9a107bd27bead5ab4286657b3eb1e880"
+   }
+  },
+  "zenodo_2578171": {
+   "zenodo_2578171": {
+    "zenodo_2578171.csv": "782a4e3b20e0c2638c39cd2c93468d6ba5051c7099fd51a79b33345a455090fb"
+   }
+  },
+  "zenodo_3468654": {
+   "zenodo_3468654": {
+    "zenodo_3468654.csv": "9c590195a8ca8287d9ada98dd0bc9a4690fb2713d0fe74d48eff21c430b2234d"
+   }
+  },
+  "zenodo_3470100": {
+   "zenodo_3470100": {
+    "zenodo_3470100.csv": "28ae65eb6e2968bd981928a60a69ba31becb508d7a8c07a8bd20eaf838196f96"
+   }
+  },
+  "zenodo_3530273": {
+   "zenodo_3530273": {
+    "zenodo_3530273.csv": "964fd82868d13a26a868477a794c7572fdb915ec5c61744bc2d2e74d35233c11"
+   }
+  },
+  "zenodo_3531475": {
+   "zenodo_3531475": {
+    "zenodo_3531475.csv": "b91fc8cbe9b1a66fe5fbaec01d07cb2e91cc1cac2ac56f87521c8c1124a99723"
+   }
+  },
+  "zenodo_3572061": {
+   "zenodo_3572061": {
+    "zenodo_3572061.csv": "d7c7983cc2a5f0403cd67bd3099c53438df238161ab524b105cc51c0e4fbcb08"
+   }
+  },
+  "zenodo_3648287": {
+   "zenodo_3648287": {
+    "zenodo_3648287.csv": "f80250953d1f86a9f14fb337b896cb2fd85b4126d394f70e11b9f72c4476d848"
+   }
+  },
+  "zenodo_3711760": {
+   "zenodo_3711760": {
+    "zenodo_3711760.csv": "fc990bd9c0cd19fe59c5242c21b4627814ebcbfcda2e8c00d2b491f4ea651ebf"
+   }
+  },
+  "zenodo_3738129": {
+   "zenodo_3738129": {
+    "zenodo_3738129.csv": "ee33b8df16b0ed21a17eee09e19f9f451b623267f9d7476a6200cc212c0f3429"
+   }
+  },
+  "zenodo_3820610": {
+   "zenodo_3820610": {
+    "zenodo_3820610.csv": "9028a30eed16f44b8f6c9678619791ab00db23b4c952877c8fb7c3e57987ee25"
+   }
+  },
+  "zenodo_3871796": {
+   "zenodo_3871796": {
+    "zenodo_3871796.csv": "dfda82cc389c7ecf794a6e335d1063b417d11b94452c37934fce526c2f4947b4"
+   }
+  },
+  "zenodo_3967913": {
+   "zenodo_3967913": {
+    "zenodo_3967913.csv": "ffb846b26e2302179ba9eacd2af8bef36f33ab4dc8fd201472530058c661a8e3"
+   }
+  },
+  "zenodo_3998059": {
+   "zenodo_3998059": {
+    "zenodo_3998059.csv": "481db6d97c2f71d2327b3ecbc05238b4a0f612622a7c52560bf24a6e7aadc3b2"
+   }
+  },
+  "zenodo_4086308": {
+   "zenodo_4086308": {
+    "zenodo_4086308.csv": "e40dc2da2da51f6e1f1e54664bc83bcb3e87a026bc6572516d8b217c1379794e"
+   }
+  },
+  "zenodo_4246805": {
+   "zenodo_4246805": {
+    "zenodo_4246805.csv": "82343979aebc92e8ae072b54d2b3c41d2622ed1aee6bb2f7e5a783d9c7184f0d"
+   }
+  },
+  "zenodo_4261145": {
+   "zenodo_4261145": {
+    "zenodo_4261145.csv": "202c1c9306c61eaefa8c6a5aef27c234c5ca0b3d4cc856bf4cc9176c9f60379c"
+   }
+  },
+  "zenodo_4311383": {
+   "zenodo_4311383": {
+    "zenodo_4311383.csv": "242701a33025506bd8fc72fe051107eb1b18b96c94eb94904a3503796db4b40e"
+   }
+  },
+  "zenodo_4318615": {
+   "zenodo_4318615": {
+    "zenodo_4318615.csv": "62be21389b78d756f1298960171dfe469f4cabc1cb1005d9bfb6ff2830c21b2b"
+   }
+  },
+  "zenodo_4474292": {
+   "zenodo_4474292": {
+    "zenodo_4474292.csv": "c96390c5608ff0818e9b96c9e5bff3ed4e58c69f463d392144be56c7a95044f6"
+   }
+  },
+  "zenodo_4515604": {
+   "zenodo_4515604": {
+    "zenodo_4515604.csv": "337f41fd1735ea2bb2131532f93d2251102c419bce2a0d623e18b7305a7d86c1"
+   }
+  },
+  "zenodo_4545019": {
+   "zenodo_4545019": {
+    "zenodo_4545019.csv": "a38624efcf06c7786a6d830fe65d5bf48d2d42a2f391fa70c84dc0ddf54fd3ec"
+   }
+  },
+  "zenodo_4671018": {
+   "zenodo_4671018": {
+    "zenodo_4671018.csv": "397484d159009486c50765e9d357131f5f70b4f3c0e6bf6bab922e8cb37b25cc"
+   }
+  },
+  "zenodo_46902": {
+   "zenodo_46902": {
+    "zenodo_46902.csv": "59e6c9ebd7c0f26ea83d7c5fe6eb133245469e826115a2d847c5f0882fd2d7f5"
+   }
+  },
+  "zenodo_4709394": {
+   "zenodo_4709394": {
+    "zenodo_4709394.csv": "c4f18e8c2a5cfeaab5d7974cbd75800b750343e511eec76ad719f50735a0f16c"
+   }
+  },
+  "zenodo_4722564": {
+   "zenodo_4722564": {
+    "zenodo_4722564.csv": "df7d816b38afb2cf354555e25e192feb3a1716da5d1933c3d84c5c2b7ffbce2a"
+   }
+  },
+  "zenodo_4757731": {
+   "zenodo_4757731": {
+    "zenodo_4757731.csv": "c049ddcf8bc520c4c949111cb9b395c50c4264e2bcc31e63fec8ac9065c11fb0"
+   }
+  },
+  "zenodo_4835834": {
+   "zenodo_4835834": {
+    "zenodo_4835834.csv": "0a32b6b4b2cdaa62064a2cdab1f7bd1a0a52721417aa250b3105240f9ec39b1d"
+   }
+  },
+  "zenodo_4931949": {
+   "zenodo_4931949": {
+    "zenodo_4931949.csv": "5985ee54ec15e65e43711f82378d896c9493c03652645b3c2120b7b61c042216"
+   }
+  },
+  "zenodo_4933961": {
+   "zenodo_4933961": {
+    "zenodo_4933961.csv": "25d4f3ecec71950ed45f55a02e2fd482239cfa6d09f75e7bb7cc2227cbccf9fc"
+   }
+  },
+  "zenodo_4939369": {
+   "zenodo_4939369": {
+    "zenodo_4939369.csv": "192884994d636e7c1b3687a28ec311649158b40d2bfee47b687a91c70d5b1865"
+   }
+  },
+  "zenodo_4939518": {
+   "zenodo_4939518": {
+    "zenodo_4939518.csv": "ee84bdce0c7de9e7dbb657122984ccfdedfeb9a3dde37baa212be00168da8851"
+   }
+  },
+  "zenodo_4940656": {
+   "zenodo_4940656": {
+    "zenodo_4940656.csv": "aed78789d386554d27a2dfd9804c0229f4b0d98882ddc09011af3255f28ef193"
+   }
+  },
+  "zenodo_4944771": {
+   "zenodo_4944771": {
+    "zenodo_4944771.csv": "df257aa73a7707c2730fdcb4df1ca435386cb2305f3570c3019a737a0d5eb728"
+   }
+  },
+  "zenodo_4950003": {
+   "zenodo_4950003": {
+    "zenodo_4950003.csv": "ca5dcce55313028ad9c6bce73f7cff1fc2887ea23e2a8dd129331fe33358f6af"
+   }
+  },
+  "zenodo_4954330": {
+   "zenodo_4954330": {
+    "zenodo_4954330.csv": "b0cbd196bd49d41f1100179a43f071fb45ebcff5fb3a8a7046a55bb8aa3cbde2"
+   }
+  },
+  "zenodo_4961564": {
+   "zenodo_4961564": {
+    "zenodo_4961564.csv": "7f1e88969349fef821a8aaf1c43db759ea918cbb6f9c6687bc040d4553c04d25"
+   }
+  },
+  "zenodo_4961623": {
+   "zenodo_4961623": {
+    "zenodo_4961623.csv": "c424ace9d6b4bebbde33bc3b9cea1af4cf577a47816017b7ee52990f6fc039f2"
+   }
+  },
+  "zenodo_4961979": {
+   "zenodo_4961979": {
+    "zenodo_4961979.csv": "0ac5cb7dee850b5f9a20cd237e634ea6ca80cef74905e540f9139e2abe99055e"
+   }
+  },
+  "zenodo_4963705": {
+   "zenodo_4963705": {
+    "zenodo_4963705.csv": "be99edf3e40343e170bfc38cfdb094f046933dcc013b7005e75d6f1416c87112"
+   }
+  },
+  "zenodo_4972336": {
+   "zenodo_4972336": {
+    "zenodo_4972336.csv": "6ee1c3b4fe808bd34d7fac2f584fe338daa45790cf716e2929fda1247d721edb"
+   }
+  },
+  "zenodo_4976797": {
+   "zenodo_4976797": {
+    "zenodo_4976797.csv": "c24b6d86bb93e63b66e3723239122b81bb3ddab95d515f9bc817035bf5893a5a"
+   }
+  },
+  "zenodo_4982376": {
+   "zenodo_4982376": {
+    "zenodo_4982376.csv": "130d3c19e3134ae46bd3815a101e138208378306d58b7b186b3139d6fe2f8dd7"
+   }
+  },
+  "zenodo_4984585": {
+   "zenodo_4984585": {
+    "zenodo_4984585.csv": "c2ed133277abaa328b3b8e0b412a30e9e664acf1f149cb66a70f5f35f56e4e70"
+   }
+  },
+  "zenodo_4989552": {
+   "zenodo_4989552": {
+    "zenodo_4989552.csv": "7970fbf6f9d6e0a50e3d2787bbb03a0184feb675c4fa38ae7179a25eafcd4c8a"
+   }
+  },
+  "zenodo_5000328": {
+   "zenodo_5000328": {
+    "zenodo_5000328.csv": "8d67ea54d08a9e359ac8b8a049b218abfaec8665a98d66d05980bd1e6c6d86b3"
+   }
+  },
+  "zenodo_5001114": {
+   "zenodo_5001114": {
+    "zenodo_5001114.csv": "5a41572b4ce8e2ee131e09211532316204269259269dcc81e67b8fadc8df7834"
+   }
+  },
+  "zenodo_5001448": {
+   "zenodo_5001448": {
+    "zenodo_5001448.csv": "cf4747f81551757b900274ef4fb4ad465276dfd0c58202199517254f4f0b3af3"
+   }
+  },
+  "zenodo_5008242": {
+   "zenodo_5008242": {
+    "zenodo_5008242.csv": "ed7e286be0565b6d56592e3954b60d021108371edb7e046bfb66b71f02d2af55"
+   }
+  },
+  "zenodo_5015765": {
+   "zenodo_5015765": {
+    "zenodo_5015765.csv": "dffdd7db13d5beee666bce3df5b417895840d1cf8e39dc480fd975665b44e268"
+   }
+  },
+  "zenodo_5017296": {
+   "zenodo_5017296": {
+    "zenodo_5017296.csv": "96556f6541597d5d063b9d64bd4b3b66850fdd562a3517b8bfc6524b29719064"
+   }
+  },
+  "zenodo_5025004": {
+   "zenodo_5025004": {
+    "zenodo_5025004.csv": "d555326ac2b4de076507cc00495efcc289a30cc521fdcadb2a43cca52f93fcc8"
+   }
+  },
+  "zenodo_5549758": {
+   "zenodo_5549758": {
+    "zenodo_5549758.csv": "eb866348cc50aa75f6e95f86ded2f65585cb5f9cc3531c5238d286fedf70adc1"
+   }
+  },
+  "zenodo_5553309": {
+   "zenodo_5553309": {
+    "zenodo_5553309.csv": "4eb62053e9463762de992fe004d2f4fa3ff5ffabf4064299fe7a4db75331b14a"
+   }
+  },
+  "zenodo_5559659": {
+   "zenodo_5559659": {
+    "zenodo_5559659.csv": "c4e271de70e999d5f83cae501da53eb5489b9f28424143f59d386db2b88c8a05"
+   }
+  },
+  "zenodo_5575189": {
+   "zenodo_5575189": {
+    "zenodo_5575189.csv": "32148154673723bf9c14dd66038a99ff30ad8de8dfea22b3e1c63ca59fbe3d7c"
+   }
+  },
+  "zenodo_5706039": {
+   "zenodo_5706039": {
+    "zenodo_5706039.csv": "8c36b7860c287443ff731e8d7dda488a3cc0cb6773ce7b1028b7ce2860d848e9"
+   }
+  },
+  "zenodo_5716340": {
+   "zenodo_5716340": {
+    "zenodo_5716340.csv": "2b00655db3be3ca1aa7af52be1804305d5459b14eec07788f781b313dddafc67"
+   }
+  },
+  "zenodo_5759759": {
+   "zenodo_5759759": {
+    "zenodo_5759759.csv": "7e998700d3f8cbe8fb0179dc6e416a9074cce8770d21d92a66abaf1318aa8b9c"
+   }
+  },
+  "zenodo_5785711": {
+   "zenodo_5785711": {
+    "zenodo_5785711.csv": "67c81c48776e953de3fb6a9ef77a739f9ce883f70ed0bab5a3278237a5647366"
+   }
+  },
+  "zenodo_6399778": {
+   "zenodo_6399778": {
+    "zenodo_6399778.csv": "16799dd874bcbf80b2cca21cb868370e43a9c61e992fe6224e2a51e8baeb3bd4"
+   }
+  },
+  "zenodo_6421450": {
+   "zenodo_6421450": {
+    "zenodo_6421450.csv": "0b166b46d3535014254a284b90b65509ae7e58a0a6cbaebff62b3e2d93997cef"
+   }
+  },
+  "zenodo_6449297": {
+   "zenodo_6449297": {
+    "zenodo_6449297.csv": "3af23c51d21016785ea3a74aa9f5d8d6ffd647272c6913e276724a115b3196c1"
+   }
+  },
+  "zenodo_6885164": {
+   "zenodo_6885164": {
+    "zenodo_6885164.csv": "c5ab3a890cbf559cdcc6e53bb6bff51b06354019b672cc756a28587158f43d63"
+   }
+  },
+  "zenodo_6977534": {
+   "zenodo_6977534": {
+    "zenodo_6977534.csv": "9a43830e8138b96911e6e3f628f773577fab925171024187579712ee19b42567"
+   }
+  },
+  "zenodo_6992694": {
+   "zenodo_6992694": {
+    "zenodo_6992694.csv": "1ca28b1d105fcc4372c4183831166239d181c8c962e96355a136823301c40f01"
+   }
+  },
+  "zenodo_7226290": {
+   "zenodo_7226290": {
+    "zenodo_7226290.csv": "e863bc523d164e1bda0bab7da07e70f7db80c17f8ad802f017d59691bbd87645"
+   }
+  },
+  "zenodo_7311504": {
+   "zenodo_7311504": {
+    "zenodo_7311504.csv": "45f419ea3ff0b288a49ab8e24c93f66f4c04f1187eec0b14ebd0be33d0609590"
+   }
+  },
+  "zenodo_7402337": {
+   "zenodo_7402337": {
+    "zenodo_7402337.csv": "726ce14e2553c9e7df6aa0fcd27ec5c4c074b88cd206fe9d6b091f74cf181528"
+   }
+  },
+  "zenodo_7434574": {
+   "zenodo_7434574": {
+    "zenodo_7434574.csv": "c6e3f5e75ffe290fdcd398089fa1204bfc4b7004a670dada331c0dab2fcabf80"
+   }
+  },
+  "zenodo_7536473": {
+   "zenodo_7536473": {
+    "zenodo_7536473.csv": "f03d77b3b8ef4a09012b6f31aeac55f2beb3e888120874b699425e21c9698cf2"
+   }
+  },
+  "zenodo_7828124": {
+   "zenodo_7828124": {
+    "zenodo_7828124.csv": "04b70beabdd67e38b0b865144338d437a9663e8fa8f9a982f42518f62ffd630f"
+   }
+  },
+  "zenodo_7925050": {
+   "zenodo_7925050": {
+    "zenodo_7925050.csv": "328052d118803fb69fb7d801fbbc42ab5e226c193ed4984acca6afa30b680e6e"
+   }
+  },
+  "zenodo_8039051": {
+   "zenodo_8039051": {
+    "zenodo_8039051.csv": "ff122000dcf4c3a0f887f97e401586e46975a1dafed3845df3915e714f3da632"
+   }
+  },
+  "zenodo_8151612": {
+   "zenodo_8151612": {
+    "zenodo_8151612.csv": "23910ffb097e1f4fb8cd91876a7aa4d2d430ad9871a8074b43726bde5f1adfaf"
+   }
+  },
+  "zenodo_8185199": {
+   "zenodo_8185199": {
+    "zenodo_8185199.csv": "0fe9faf1804ced80170ad3560bb38739955aa0739cbdceafc855fdddae736d5d"
+   }
+  },
+  "zenodo_833051": {
+   "zenodo_833051": {
+    "zenodo_833051.csv": "ad7475a435fd622db97e6976e5a7ca45087155fb92baca453d95af076f28e3a0"
+   }
+  },
+  "zenodo_8370478": {
+   "zenodo_8370478": {
+    "zenodo_8370478.csv": "8802c4719e788044f6b5dadcb5c295b2b3fe7cff486c42db72bebf6fbfd917d2"
+   }
+  }
+ }
+}
