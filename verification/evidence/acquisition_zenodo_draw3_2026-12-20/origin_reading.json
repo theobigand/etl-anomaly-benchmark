@@ -1,0 +1,650 @@
+{
+ "reader": "model-assisted reading of record titles, descriptions and related identifiers of the 90 new floor-meeting tables of the third draw; no data row, label or score was read",
+ "rows": [
+  {
+   "basis": "Supplement to a robotics paper with GPS and compass logs, videos and a source-code link for real-robot trials; distinct authors, no mirror or reuse stated.",
+   "did": "49582",
+   "leaves_reserve": false,
+   "name": "Supplemental Information: Cooperative Coevolution of Control for a Real Multirobot System",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Single-author note on a 24 h packet reception trace from a university WSN testbed; no mirror or reuse stated.",
+   "did": "582285",
+   "leaves_reserve": false,
+   "name": "Packet reception traces from the WSN-Testbed at the I4, Friedrich-Alexander University Erlangen-Nuremberg",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Pseudo-positions and observer-recorded activities of two fishing vessels supporting a published ecology paper; single author, no reuse stated.",
+   "did": "1168832",
+   "leaves_reserve": false,
+   "name": "Fishing activities and trajectories for 2 fishing vessels",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Pragmatic model features recorded in 2010 modelling sessions with students and practitioners, supporting a published study; distinct authors, no reuse stated.",
+   "did": "1194780",
+   "leaves_reserve": false,
+   "name": "Dataset for \"Who is behind the Model? Classifying Modelers based on Pragmatic Model Features\"",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Production-factor tables for 163 sectors and 49 countries, 1995-2015; the title names EXIOBASE, an open input-output database, and no access restriction is stated.",
+   "did": "1197156",
+   "leaves_reserve": false,
+   "name": "EXIOBASE_KLEMS Database",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "Daily solar and sunspot-region data assembled from the public NOAA SWPC archive, with the source named; open data.",
+   "did": "1307495",
+   "leaves_reserve": false,
+   "name": "Daily solar data and sunspot region summary of 23-24 solar cycle",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "Query-suggestion data for German party names from a search-engine study, supplementing an arXiv paper; no mirror stated.",
+   "did": "1494858",
+   "leaves_reserve": false,
+   "name": "btw17 query auto completion - query suggestions for German politicians and parties before the federal election 2017",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Participant decisions from public goods game experiments accompanying a Scientific Reports paper; distinct authors, no reuse stated.",
+   "did": "2590686",
+   "leaves_reserve": false,
+   "name": "Large scale and information effects on cooperation in public good games",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Analysis of potential bias in Swiss National Science Foundation grant peer review; two authors, no mirror stated.",
+   "did": "2592509",
+   "leaves_reserve": false,
+   "name": "Data Potential Bias in Peer Review of Grant Applications at the Swiss National Science Foundation",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Description reads only \"test0hr for test\"; the record gives no information on origin.",
+   "did": "3365663",
+   "leaves_reserve": false,
+   "name": "test0hr",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "Description reads only \"Dataset of rain in Lisboa\"; single author, no mirror or shared project stated.",
+   "did": "3608957",
+   "leaves_reserve": false,
+   "name": "Meteo-Lisboa Dataset",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Light-measurement time series from low-cost sensors at Loch Leven within an H2020 project; three authors, no sibling record in this draw.",
+   "did": "3757669",
+   "leaves_reserve": false,
+   "name": "Data from KdUINO. Loch Leven. H2020 MONOCLE project",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "One folder of 28 per-subject signal recordings in CSV plus a summary file; single author, no mirror stated.",
+   "did": "3892521",
+   "leaves_reserve": false,
+   "name": "LDV-beat dataset",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Decision data from a spatial iterated Prisoner's Dilemma experiment with human participants, deposited through the Dryad community; distinct authors, no reuse stated.",
+   "did": "3964689",
+   "leaves_reserve": false,
+   "name": "Data from: Do people imitate when making decisions? - evidence from a spatial prisoners dilemma experiment",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Malaria prevalence and risk-score study in Odisha, deposited through the Dryad community; no mirror stated.",
+   "did": "3970182",
+   "leaves_reserve": false,
+   "name": "Data from: Prevalence of afebrile malaria and development of risk-scores for gradation of villages: a study from a hot-spot in Odisha",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Forest inventory database for western North America used in a tree-growth climate study; single author, no mirror stated.",
+   "did": "3987315",
+   "leaves_reserve": false,
+   "name": "Database from forest inventory of the  different states and provinces of western North America",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Hybrid-electric car emissions and energy use on real-world drives with cited related work; two authors, no reuse stated.",
+   "did": "3997750",
+   "leaves_reserve": false,
+   "name": "Hybrid-electric passenger car energy utilization and emissions: Relationships for real-world driving conditions that account for road grade",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Output of model evaluation tools comparing WRF forecasts with UAE station observations for a published study; four authors, no mirror stated.",
+   "did": "4004195",
+   "leaves_reserve": false,
+   "name": "MET tools statistics dataset used for publication \"Seasonal and diurnal performance of daily forecasts with WRF-NOAHMP over the United Arab Emirates\"",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Chemical concentration data from the second French total diet study; the record states it derives from the public data.gouv.fr portal and has a Zenodo supplement, with no credentialed access.",
+   "did": "4032635",
+   "leaves_reserve": false,
+   "name": "Dataset of chemical concentration levels in food from the second French total diet study",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "Spatially anonymised golden-eagle movement and covariate data for a published step-selection study; single author, no mirror stated.",
+   "did": "4086416",
+   "leaves_reserve": false,
+   "name": "Spatially anonymized data from: Novel step selection analyses on energy landscapes reveal how  linear features alter migrations of soaring birds",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Herbivore exclusion and density-dependence data from a temperate forest; two authors, no mirror stated.",
+   "did": "4143976",
+   "leaves_reserve": false,
+   "name": "Large mammalian herbivores contribute to conspecific negative density dependence in a temperate forest",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Subset of the public TED (Tenders Electronic Daily) EU procurement notices for Spain in 2018, with NUTS3 codes added; open public source.",
+   "did": "4244682",
+   "leaves_reserve": false,
+   "name": "Data covering European public procurement in Spain (2018)",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "SNP genotype data on bull shark population structure; single author, no mirror stated.",
+   "did": "4310179",
+   "leaves_reserve": false,
+   "name": "SNP data: Population genetic structure in bull sharks (Carcharhinus leucas)",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Life-history trait data on amphibians and reptiles for an invariants study; two authors, no mirror stated.",
+   "did": "4341622",
+   "leaves_reserve": false,
+   "name": "Data from: An identification of invariants in life history traits of amphibians and reptiles",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Bird-song series provided by Eamonn Keogh and stored as a backup for the Stumpy motif-discovery library, i.e. a time-series archive used as a benchmark example.",
+   "did": "4603813",
+   "leaves_reserve": true,
+   "name": "Common Nightingale - Luscinia megarhynchos",
+   "origin_class": "known_benchmark_collection"
+  },
+  {
+   "basis": "Ibex 35 stock price series scraped from the web at 15-minute intervals, with a \"Web scrapping\" keyword and a Catalan title; the pattern matches a student scraping project.",
+   "did": "4681539",
+   "leaves_reserve": false,
+   "name": "Preus de les empreses de l'Ibex 35 amb lat\u00e8ncia de 15 minuts",
+   "origin_class": "course_scraping_project"
+  },
+  {
+   "basis": "Bat monitoring data from a long-term white-nose syndrome survey; two authors, no mirror stated.",
+   "did": "4937773",
+   "leaves_reserve": false,
+   "name": "Data from: Impacts of white-nose syndrome observed during long-term monitoring of a midwestern bat community",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Fish population data from a river restoration monitoring study; four authors, no mirror stated.",
+   "did": "4943692",
+   "leaves_reserve": false,
+   "name": "Data from: Increased population size of fish in a lowland river following restoration of structural habitat",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Marine plankton range-expansion data deposited through Dryad, with a citing article; two authors, no mirror stated.",
+   "did": "4963755",
+   "leaves_reserve": false,
+   "name": "Data from: Asymmetric geographic range expansion explains the latitudinal diversity gradients of four major taxa of marine plankton",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Termite gut microbiota data from a 2013 study; four authors, no mirror stated.",
+   "did": "4982084",
+   "leaves_reserve": false,
+   "name": "Data from: The hindgut-lumen prokaryotic microbiota of the lignocellulose-degrading termite Reticulitermes flavipes and its responses to dietary lignocellulose composition",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Mutational-signature catalogues from a meta-analysis of exome data for T-cell lymphoma, linked as supplement to a Dryad deposit by the same authors; no reuse of another table stated.",
+   "did": "4984202",
+   "leaves_reserve": false,
+   "name": "Spectrum of mutational signatures in T-cell lymphoma reveals a key role for UV radiation in mycosis fungoides and Sezary syndrome",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Operative-temperature data for a thermal-biology study; four authors, no mirror stated.",
+   "did": "4990200",
+   "leaves_reserve": false,
+   "name": "Data from: Extreme operative temperatures are better descriptors of the thermal environment than mean temperatures",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Pollinator-service data for plant communities in Mediterranean habitats; single author, no mirror stated.",
+   "did": "4990885",
+   "leaves_reserve": false,
+   "name": "Flower traits, habitat and phylogeny as predictors of pollinator service: a plant community perspective",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Moth phenology records from 1895 to 2013 drawn from natural history collections; four authors, no mirror stated.",
+   "did": "4993655",
+   "leaves_reserve": false,
+   "name": "Data from: Phenological responses of 215 moth species to interannual climate variation in the Pacific Northwest from 1895 through 2013",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Knee valgus moment curves from a cluster analysis of ACL-injury biomechanics; two authors, no mirror stated.",
+   "did": "4993859",
+   "leaves_reserve": false,
+   "name": "Data from: Cluster analysis successfully identifies clinically meaningful knee valgus moment patterns: frequency of early peaks reflects sex-specific ACL injury incidence",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Transcriptome sequencing data on a marine invader, deposited via Dryad; two authors, no mirror stated.",
+   "did": "5000070",
+   "leaves_reserve": false,
+   "name": "Data from: Transcriptome sequencing reveals both neutral and adaptive genome dynamics in a marine invader",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Leaf epidermal pavement-cell shape measurements for several plant species; four authors, no mirror stated.",
+   "did": "5001583",
+   "leaves_reserve": false,
+   "name": "Data from: Of puzzles and pavements: a quantitative exploration of leaf epidermal cell shape",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Gene expression data on pea aphid host races; four authors, no mirror stated.",
+   "did": "5006460",
+   "leaves_reserve": false,
+   "name": "Data from: Differential gene expression according to race and host plant in the pea aphid",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Mapfile and ASV table for geminate gastropod species on either side of the Isthmus of Panama; single author, no mirror stated.",
+   "did": "5109009",
+   "leaves_reserve": false,
+   "name": "Mapfile and ASV table of whole-body and shell-surface samples from geminate species of gastropods separated by the Isthmus of Panama",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Maize genomic-prediction data (HARE) with a cited preprint; four authors, no mirror stated.",
+   "did": "5177201",
+   "leaves_reserve": false,
+   "name": "Data from: Haplotype associated RNA expression (HARE) improves prediction of complex traits in maize",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Measures of Spanish sweet-water sources with coordinates and nearest weather station; single author, the description is one thin sentence and no mirror or course marker is stated.",
+   "did": "5652032",
+   "leaves_reserve": false,
+   "name": "Water_Estimation_Dataset",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Salaries of Spanish politicians dated 8 Nov 2021, published the same day as the web-scraping practical 5655519 with the same pattern; the dating and naming indicate a student scraping project.",
+   "did": "5655212",
+   "leaves_reserve": false,
+   "name": "Spanish politicians salaries",
+   "origin_class": "course_scraping_project"
+  },
+  {
+   "basis": "Titled \"Practica 1 Web Scraping\", oil price data scraped from the web with a UOC keyword; a course practical.",
+   "did": "5655519",
+   "leaves_reserve": false,
+   "name": "Practica 1 Web Scraping Oil Price Data",
+   "origin_class": "course_scraping_project"
+  },
+  {
+   "basis": "Per-trial data for a human visual gamma-band study accompanying a published paper; distinct authors, no mirror stated.",
+   "did": "5705698",
+   "leaves_reserve": false,
+   "name": "Dataset for Stimulus-specific plasticity in human visual gamma-band activity and functional connectivity",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Administrative OpenStack traffic volumes grouped by VM operation; single author, no mirror stated.",
+   "did": "5785494",
+   "leaves_reserve": false,
+   "name": "Administrative OpenStack Traffic",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Version 5.0 of the PROCEED compilation of phenotypic rates of change, an open scientific database; single compiler, no access restriction stated.",
+   "did": "5790172",
+   "leaves_reserve": false,
+   "name": "Phenotypic rates of change evolutionary and ecological dataset (PROCEED) version 5.0",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "Temperature, humidity and pressure data for a second lidar period in a turbulence round robin; single author, no mirror stated.",
+   "did": "6397462",
+   "leaves_reserve": false,
+   "name": "Round Robin on turbulence estimates from nacelle mounted Lidar systems",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Sea turtle monitoring data with a Bayesian missing-data framework; four authors, linked to a Zenodo record outside this draw.",
+   "did": "6628501",
+   "leaves_reserve": false,
+   "name": "Missing data in sea turtle population monitoring: a Bayesian statistical framework accounting for incomplete sampling",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Compiled solubility dataset accompanying a Scientific Data paper; four authors, no mirror in this record.",
+   "did": "6984601",
+   "leaves_reserve": false,
+   "name": "BigSolDB: solubility dataset of substances in organic solvents and water in a wide range of temperatures",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Wing landmark data from 14,354 field-collected tsetse wings, derived from a public landmark-detection repository; single author.",
+   "did": "7391427",
+   "leaves_reserve": false,
+   "name": "Tsetse fly wing landmark data for morphometrics (Vol 20, 21)",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Multilabelled news dataset of 10,917 articles from 2019 classified with a media taxonomy; two authors, no mirror stated.",
+   "did": "7394851",
+   "leaves_reserve": false,
+   "name": "MN-DS: A Multilabeled News Dataset for News Articles Hierarchical Classification",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Gallup and OxCGRT COVID-19 data combined into one file of 9,285 points; two authors, no mirror stated.",
+   "did": "7749092",
+   "leaves_reserve": false,
+   "name": "Data for: The impacts of COVID-19 policy on people's Subjective well-being",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "TCGA breast cancer gene expression with a DESeq2 differential expression result; derived from the open-access TCGA resource, no credentialed access stated.",
+   "did": "7908165",
+   "leaves_reserve": false,
+   "name": "Breast Cancer Differential expressed genes from TCGA",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "Water-level and salinity data for 159 lakes in southwest Australia from a monitoring programme; single author, no mirror stated.",
+   "did": "8269187",
+   "leaves_reserve": false,
+   "name": "Salinity - water level relationships in shallow lakes: Data",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Pyroclastic deposit thickness measurements in peri-volcanic Campania; four authors, no mirror stated.",
+   "did": "8399487",
+   "leaves_reserve": false,
+   "name": "Database of pyroclastic cover deposit thickness measurements (PT-Cam) in peri-volcanic areas of Campania (Italy)",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Power output of four micro-CPV modules at the Instituto de Energia Solar; four authors, no mirror stated.",
+   "did": "10018553",
+   "leaves_reserve": false,
+   "name": "Pilot output of a hybrid micro-CPV solar panels with integrated micro-tracking and diffuse capture",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Hospital and ICU admission data for COVID-19 by country, stated to be based on public ECDC data; no credentialed access stated.",
+   "did": "10491800",
+   "leaves_reserve": false,
+   "name": "Data on hospital and ICU admission rates and current occupancy for COVID-19",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "Description is empty; the title only says \"electricity production database 2\".",
+   "did": "10528398",
+   "leaves_reserve": false,
+   "name": "Base de donn\u00e9es production \u00e9lectrique 2",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "Accelerometer data and task labels from pilot stroke patients; single author, no mirror stated.",
+   "did": "10782580",
+   "leaves_reserve": false,
+   "name": "Stroke - Tasks Walking Total With Manual Annotation Bracelet Dataset",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Aerosol data supporting a JGR paper on the Southern Ocean; single author, no mirror stated.",
+   "did": "10792712",
+   "leaves_reserve": false,
+   "name": "Supporting Information of JGR-A Paper Supporting Information 2024",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Smart-seq3 transcriptomic data from CIC and CTC of tumour-bearing mice; two authors, no mirror stated.",
+   "did": "10875067",
+   "leaves_reserve": false,
+   "name": "Transcriptomic Analysis of CIC and CTC from Tumor Bearing Mice",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Run-to-failure sensor data generated from a mathematical model of an oscillating-water-column wave energy converter; simulated data.",
+   "did": "11216095",
+   "leaves_reserve": true,
+   "name": "Dataset from: \"Uncertainty-Aware Interpretable Prognosis for Wave Energy Converters with Recurrent Expansion\"",
+   "origin_class": "synthetic"
+  },
+  {
+   "basis": "Graduate records from Brazilian higher-education data for a STEM gender study; four authors, no mirror stated.",
+   "did": "11216882",
+   "leaves_reserve": false,
+   "name": "Supplementary Material of the research study \"Towards Gender Parity: Analyzing the Women Participation in STEM\"",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Groundwater quality data from Vitens monitoring wells, published in the NINFA project; no sibling record in this draw.",
+   "did": "13142562",
+   "leaves_reserve": false,
+   "name": "NINFA_CS1_Quality data_'t Klooster",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Measurements of a 5G network during a massive event; university authors, no mirror stated.",
+   "did": "13692039",
+   "leaves_reserve": false,
+   "name": "Noche Magna",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Data and R code for a New Phytologist remote-sensing forest study; single author, no mirror stated.",
+   "did": "13871110",
+   "leaves_reserve": false,
+   "name": "Data and R code supporting Battison et al. (2024) New Phytologist",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Members and destinations of Spain's judiciary 2005-2023 with a data documentation; two authors, no mirror stated.",
+   "did": "13987780",
+   "leaves_reserve": false,
+   "name": "Members and Destinations of Spain's Judiciary (2005-2023)",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "States it contains the same two files as a figshare deposit, in a more open CSV format; a copy of a table published elsewhere.",
+   "did": "14497158",
+   "leaves_reserve": true,
+   "name": "2023-JRFM-Accounting_Semi-Identity-Based_Models",
+   "origin_class": "probable_duplicate_of_registered_table"
+  },
+  {
+   "basis": "Source data for a Mars ion-escape paper with MAVEN and Tianwen-1 magnetic field measurements; single author, no mirror stated.",
+   "did": "14942141",
+   "leaves_reserve": false,
+   "name": "Source Data for \"Anomalous Transient Enhancement of Planetary Ion Escape at Mars\"",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Semantically annotated admissions records for Bulgarian correctional facilities, produced on behalf of an EU project; no sibling record in this draw.",
+   "did": "15069267",
+   "leaves_reserve": false,
+   "name": "Bulgarian admissions to correctional facilities Jan 2018 - Nov 2024",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Repository of Pacific salmon spawner escapement monitoring data for a policy analysis; single author, no mirror stated.",
+   "did": "15079079",
+   "leaves_reserve": false,
+   "name": "From policy to practice: the impact of monitoring declines on Pacific salmon conservation in Canada",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Tree-cover map, error matrix and planting data for a New Haven study; four authors, no mirror stated.",
+   "did": "15609836",
+   "leaves_reserve": false,
+   "name": "A Data-Driven Approach to Prioritize Urban Tree Planting to Mitigate Heat and Advance Equity: A case in New Haven",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Description is empty; the title refers to LOH events from a yeast genotype-inference manuscript.",
+   "did": "15750222",
+   "leaves_reserve": false,
+   "name": "LOH events identified with revised method from manuscript Improved Genotype Inference Reveals Cis- and Trans-Driven Variation in the Loss-of-Heterozygosity Rates in Yeast",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "Mean daily temperatures for individual mountain ranges, aggregated per range; four authors, no mirror stated.",
+   "did": "15784240",
+   "leaves_reserve": false,
+   "name": "Mean daily temperatures for individual mountains",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "About 124,000 MOF structures from the Cambridge Structural Database; the record says access to the structure files requires a valid CSD licence, i.e. credentialed access.",
+   "did": "15808197",
+   "leaves_reserve": true,
+   "name": "MOSAEC MOF Database (MOSAEC-DB)",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "Code and data for soil-moisture imputation, cited to related papers; the description does not state whether the values are measured or modelled.",
+   "did": "15849521",
+   "leaves_reserve": false,
+   "name": "FNO imputation datasets",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "Results of finite-element models for a micromechanics paper; simulated output.",
+   "did": "15856424",
+   "leaves_reserve": true,
+   "name": "Finite Element simulation results",
+   "origin_class": "synthetic"
+  },
+  {
+   "basis": "Description is empty; the title refers to metadata for a tuberculosis network study.",
+   "did": "16568710",
+   "leaves_reserve": false,
+   "name": "Metadata of study on tuberculosis networks",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "Carbonate pCO2 sensor data from the NAUTILOS project (NIVA); single organisation, no sibling record in this draw.",
+   "did": "16873528",
+   "leaves_reserve": false,
+   "name": "NAUTILOS - Carbonate pCO2 - NIVA",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Manually labelled aerosol types from a lidar station, supporting a published study; several authors, no mirror stated.",
+   "did": "16925787",
+   "leaves_reserve": false,
+   "name": "Manually Labelled Aerosol Typing from the Multiwavelength Raman Lidar MULHACEN at ACTRIS/EARLINET UGR Station for Machine Learning Applications",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Interpolated river azimuth and stress inputs for one manuscript, with its reproduction notebook; several authors, no mirror stated.",
+   "did": "17137266",
+   "leaves_reserve": false,
+   "name": "Unraveling the Connection between Subsurface Stress and Geomorphic Features: Dataset",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Numerical output of orbit-averaged evolution of precessing binary black holes behind the figures of a Phys. Rev. D paper; simulated data.",
+   "did": "17493143",
+   "leaves_reserve": true,
+   "name": "Data release: Evolution of precessing binary black holes  on eccentric orbits using orbit-averaged evolution equations",
+   "origin_class": "synthetic"
+  },
+  {
+   "basis": "Weather information used in an EMERALDS project use case; single organisation, no mirror stated.",
+   "did": "17657947",
+   "leaves_reserve": false,
+   "name": "DT04_UC1_ Weather Information_EMERALDS",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Description is empty; the title is \"park\".",
+   "did": "17687610",
+   "leaves_reserve": false,
+   "name": "park",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "Spanish Twitter misogyny corpus whose text version is restricted and available on request; the public part holds tweet IDs and labels only.",
+   "did": "18243769",
+   "leaves_reserve": true,
+   "name": "Spanish-MisoCorpus-2020: A Spanish Twitter Corpus for Misogyny Detection",
+   "origin_class": "public_scientific_database"
+  },
+  {
+   "basis": "Description is empty; the title refers to mergers and acquisitions data, version 0.",
+   "did": "19601277",
+   "leaves_reserve": false,
+   "name": "260415 Mergers and Acquisitions v0",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "Country and fund eligibility and access data for climate funds 2010-2023; single author, no mirror stated.",
+   "did": "19823731",
+   "leaves_reserve": false,
+   "name": "Climate Finance Tracking Dataset",
+   "origin_class": "independent_record"
+  },
+  {
+   "basis": "Description is empty; the title is \"PUF_dataset\" and the uploader is an industrial company.",
+   "did": "21587775",
+   "leaves_reserve": false,
+   "name": "PUF_dataset",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "Description is empty; the title reads like a paper title on population density around a planned high-speed rail station.",
+   "did": "22727557",
+   "leaves_reserve": false,
+   "name": "SPATIAL PATTERNS OF POPULATION DENSITY AROUND A PLANNED HSR STATION IN A THAI SECONDARY CITY: AN INTERPRETABLE MACHINE LEARNING APPROACH",
+   "origin_class": "unstated"
+  },
+  {
+   "basis": "Description is empty; the title names a plasma freezer dataset.",
+   "did": "22980654",
+   "leaves_reserve": false,
+   "name": "MHUTEMP - Plasma freezer dataset",
+   "origin_class": "unstated"
+  }
+ ],
+ "summary": {
+  "candidates_read": 90,
+  "counts_by_origin_class": {
+   "course_scraping_project": 3,
+   "independent_record": 63,
+   "known_benchmark_collection": 1,
+   "probable_duplicate_of_registered_table": 1,
+   "public_scientific_database": 9,
+   "synthetic": 3,
+   "unstated": 10
+  },
+  "leave_reserve": 7,
+  "note": "cautious count merges the three course records into the earlier course block",
+  "remain": 83
+ }
+}

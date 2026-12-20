@@ -97,7 +97,7 @@ def zenodo(draw_dirs: list[Path]) -> list[dict]:
             cls[r["did"]] = r["origin_class"]
             if r["leaves_reserve"]:
                 leave.add(r["did"])
-    reg = draw_dirs[-1]  # the second draw's registry holds every table of both draws
+    reg = draw_dirs[-1]  # the last draw's registry holds every table of all draws
     facts = _load(reg / "views_registry/readiness_facts.json")["facts"]
     views = _load(reg / "views_registry/experimental_views.json")
     out = []
@@ -123,7 +123,11 @@ def zenodo(draw_dirs: list[Path]) -> list[dict]:
 
 
 def build() -> dict:
-    zen = [EV / "acquisition_zenodo_2026-12-19", EV / "acquisition_zenodo_draw2_2026-12-19"]
+    zen = [
+        EV / "acquisition_zenodo_2026-12-19",
+        EV / "acquisition_zenodo_draw2_2026-12-19",
+        EV / "acquisition_zenodo_draw3_2026-12-20",
+    ]
     records = earlier() + openml() + zenodo(zen)
     by_source = {
         s: [r for r in records if r["source"] == s] for s in ("earlier", "openml", "zenodo")
