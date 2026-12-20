@@ -1,0 +1,170 @@
+{
+ "attempts_in_logs": 752,
+ "convergence_flag": {
+  "autoencoder": [
+   125,
+   125
+  ]
+ },
+ "max_seconds": {
+  "ae1svm": 829.1,
+  "autoencoder": 56.22,
+  "deep_svdd": 374.13,
+  "dif": 285.27,
+  "lunar": 857.38,
+  "vae": 493.33
+ },
+ "median_seconds": {
+  "ae1svm": 46.92,
+  "autoencoder": 3.47,
+  "deep_svdd": 24.8,
+  "dif": 22.46,
+  "lunar": 27.74,
+  "vae": 27.39
+ },
+ "non_finite_scores": {
+  "ae1svm": 0,
+  "autoencoder": 0,
+  "deep_svdd": 0,
+  "dif": 0,
+  "lunar": 0,
+  "vae": 0
+ },
+ "not_completed_attempts": {
+  "timeout": 3
+ },
+ "recall_mean_by_detector_and_arm": {
+  "ae1svm": {
+   "registered:0.0": [
+    0.5718,
+    25
+   ],
+   "scale:3.0": [
+    0.2139,
+    25
+   ],
+   "scale:30.0": [
+    0.6695,
+    25
+   ],
+   "shift:2.0": [
+    0.0126,
+    25
+   ],
+   "shift:8.0": [
+    0.3644,
+    25
+   ]
+  },
+  "autoencoder": {
+   "registered:0.0": [
+    0.6064,
+    25
+   ],
+   "scale:3.0": [
+    0.3549,
+    25
+   ],
+   "scale:30.0": [
+    0.7016,
+    25
+   ],
+   "shift:2.0": [
+    0.1888,
+    25
+   ],
+   "shift:8.0": [
+    0.5659,
+    25
+   ]
+  },
+  "deep_svdd": {
+   "registered:0.0": [
+    0.543,
+    25
+   ],
+   "scale:3.0": [
+    0.31,
+    25
+   ],
+   "scale:30.0": [
+    0.6742,
+    25
+   ],
+   "shift:2.0": [
+    0.1825,
+    25
+   ],
+   "shift:8.0": [
+    0.5025,
+    25
+   ]
+  },
+  "dif": {
+   "registered:0.0": [
+    0.5189,
+    25
+   ],
+   "scale:3.0": [
+    0.2213,
+    25
+   ],
+   "scale:30.0": [
+    0.6388,
+    25
+   ],
+   "shift:2.0": [
+    0.0344,
+    25
+   ],
+   "shift:8.0": [
+    0.3618,
+    25
+   ]
+  },
+  "lunar": {
+   "registered:0.0": [
+    0.6514,
+    25
+   ],
+   "scale:3.0": [
+    0.4556,
+    25
+   ],
+   "scale:30.0": [
+    0.6741,
+    24
+   ],
+   "shift:2.0": [
+    0.3006,
+    24
+   ],
+   "shift:8.0": [
+    0.6271,
+    24
+   ]
+  },
+  "vae": {
+   "registered:0.0": [
+    0.5963,
+    25
+   ],
+   "scale:3.0": [
+    0.2848,
+    25
+   ],
+   "scale:30.0": [
+    0.6771,
+    25
+   ],
+   "shift:2.0": [
+    0.0595,
+    25
+   ],
+   "shift:8.0": [
+    0.4684,
+    25
+   ]
+  }
+ }
+}
