@@ -1,0 +1,1086 @@
+{
+ "seeds": 200,
+ "budget": 0.05,
+ "rows": [
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "registered",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "conformal",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "registered",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "conformal",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "registered",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "conformal",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "registered",
+   "far_mean": 0.14045454545454544,
+   "far_p90": 0.36363636363636365,
+   "share_far_above_0.10": 0.42,
+   "recall_mean": 0.917
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.07772727272727273,
+   "far_p90": 0.2727272727272727,
+   "share_far_above_0.10": 0.215,
+   "recall_mean": 0.8960000000000001
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "conformal",
+   "far_mean": 0.025,
+   "far_p90": 0.09090909090909091,
+   "share_far_above_0.10": 0.035,
+   "recall_mean": 0.601
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "binomial_bound",
+   "far_mean": 0.016363636363636365,
+   "far_p90": 0.09090909090909091,
+   "share_far_above_0.10": 0.005,
+   "recall_mean": 0.601
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "registered",
+   "far_mean": 0.1368181818181818,
+   "far_p90": 0.36363636363636365,
+   "share_far_above_0.10": 0.39,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.08227272727272726,
+   "far_p90": 0.1909090909090904,
+   "share_far_above_0.10": 0.235,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "conformal",
+   "far_mean": 0.023636363636363636,
+   "far_p90": 0.09090909090909091,
+   "share_far_above_0.10": 0.045,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "binomial_bound",
+   "far_mean": 0.011363636363636362,
+   "far_p90": 0.09090909090909091,
+   "share_far_above_0.10": 0.01,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "registered",
+   "far_mean": 0.12727272727272726,
+   "far_p90": 0.36363636363636365,
+   "share_far_above_0.10": 0.355,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.07409090909090908,
+   "far_p90": 0.18181818181818182,
+   "share_far_above_0.10": 0.21,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "conformal",
+   "far_mean": 0.028636363636363633,
+   "far_p90": 0.09090909090909091,
+   "share_far_above_0.10": 0.07,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "binomial_bound",
+   "far_mean": 0.019545454545454546,
+   "far_p90": 0.09090909090909091,
+   "share_far_above_0.10": 0.025,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "registered",
+   "far_mean": 0.13454545454545452,
+   "far_p90": 0.36363636363636365,
+   "share_far_above_0.10": 0.38,
+   "recall_mean": 0.5640000000000001
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0840909090909091,
+   "far_p90": 0.18181818181818182,
+   "share_far_above_0.10": 0.23,
+   "recall_mean": 0.40399999999999997
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "conformal",
+   "far_mean": 0.035,
+   "far_p90": 0.09090909090909091,
+   "share_far_above_0.10": 0.06,
+   "recall_mean": 0.147
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "binomial_bound",
+   "far_mean": 0.10090909090909089,
+   "far_p90": 0.2727272727272727,
+   "share_far_above_0.10": 0.325,
+   "recall_mean": 0.47
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "registered",
+   "far_mean": 0.13818181818181816,
+   "far_p90": 0.36363636363636365,
+   "share_far_above_0.10": 0.375,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0840909090909091,
+   "far_p90": 0.18181818181818182,
+   "share_far_above_0.10": 0.235,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "conformal",
+   "far_mean": 0.03409090909090909,
+   "far_p90": 0.09090909090909091,
+   "share_far_above_0.10": 0.085,
+   "recall_mean": 0.985
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0959090909090909,
+   "far_p90": 0.1909090909090904,
+   "share_far_above_0.10": 0.285,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "registered",
+   "far_mean": 0.1318181818181818,
+   "far_p90": 0.36363636363636365,
+   "share_far_above_0.10": 0.385,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.08590909090909092,
+   "far_p90": 0.2727272727272727,
+   "share_far_above_0.10": 0.265,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "conformal",
+   "far_mean": 0.038181818181818185,
+   "far_p90": 0.09090909090909091,
+   "share_far_above_0.10": 0.08,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 40,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "binomial_bound",
+   "far_mean": 0.09863636363636363,
+   "far_p90": 0.1909090909090904,
+   "share_far_above_0.10": 0.335,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "registered",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "conformal",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "registered",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "conformal",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "registered",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "conformal",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "registered",
+   "far_mean": 0.061964285714285715,
+   "far_p90": 0.14285714285714285,
+   "share_far_above_0.10": 0.23,
+   "recall_mean": 0.85625
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.03910714285714285,
+   "far_p90": 0.10714285714285714,
+   "share_far_above_0.10": 0.12,
+   "recall_mean": 0.8229166666666665
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "conformal",
+   "far_mean": 0.03053571428571428,
+   "far_p90": 0.07142857142857142,
+   "share_far_above_0.10": 0.085,
+   "recall_mean": 0.7570833333333334
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "binomial_bound",
+   "far_mean": 0.01607142857142857,
+   "far_p90": 0.03571428571428571,
+   "share_far_above_0.10": 0.015,
+   "recall_mean": 0.6604166666666668
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "registered",
+   "far_mean": 0.058392857142857135,
+   "far_p90": 0.14285714285714285,
+   "share_far_above_0.10": 0.235,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.03964285714285713,
+   "far_p90": 0.10714285714285714,
+   "share_far_above_0.10": 0.13,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "conformal",
+   "far_mean": 0.03053571428571428,
+   "far_p90": 0.07142857142857142,
+   "share_far_above_0.10": 0.085,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "binomial_bound",
+   "far_mean": 0.015892857142857143,
+   "far_p90": 0.03571428571428571,
+   "share_far_above_0.10": 0.02,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "registered",
+   "far_mean": 0.06517857142857142,
+   "far_p90": 0.14285714285714285,
+   "share_far_above_0.10": 0.295,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.041071428571428564,
+   "far_p90": 0.10714285714285714,
+   "share_far_above_0.10": 0.15,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "conformal",
+   "far_mean": 0.03071428571428571,
+   "far_p90": 0.07142857142857142,
+   "share_far_above_0.10": 0.08,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "binomial_bound",
+   "far_mean": 0.018749999999999996,
+   "far_p90": 0.07142857142857142,
+   "share_far_above_0.10": 0.015,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "registered",
+   "far_mean": 0.08035714285714285,
+   "far_p90": 0.17857142857142858,
+   "share_far_above_0.10": 0.35,
+   "recall_mean": 0.3825
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.06107142857142856,
+   "far_p90": 0.14285714285714285,
+   "share_far_above_0.10": 0.255,
+   "recall_mean": 0.28041666666666665
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "conformal",
+   "far_mean": 0.04660714285714285,
+   "far_p90": 0.10714285714285714,
+   "share_far_above_0.10": 0.145,
+   "recall_mean": 0.21375
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "binomial_bound",
+   "far_mean": 0.10910714285714286,
+   "far_p90": 0.21428571428571427,
+   "share_far_above_0.10": 0.57,
+   "recall_mean": 0.5208333333333333
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "registered",
+   "far_mean": 0.0844642857142857,
+   "far_p90": 0.17857142857142858,
+   "share_far_above_0.10": 0.42,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.056428571428571425,
+   "far_p90": 0.10714285714285714,
+   "share_far_above_0.10": 0.235,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "conformal",
+   "far_mean": 0.045,
+   "far_p90": 0.10714285714285714,
+   "share_far_above_0.10": 0.165,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "binomial_bound",
+   "far_mean": 0.11035714285714285,
+   "far_p90": 0.17857142857142858,
+   "share_far_above_0.10": 0.61,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "registered",
+   "far_mean": 0.08517857142857142,
+   "far_p90": 0.17857142857142858,
+   "share_far_above_0.10": 0.375,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.05928571428571427,
+   "far_p90": 0.1107142857142855,
+   "share_far_above_0.10": 0.225,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "conformal",
+   "far_mean": 0.04303571428571429,
+   "far_p90": 0.10714285714285714,
+   "share_far_above_0.10": 0.13,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 100,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "binomial_bound",
+   "far_mean": 0.10732142857142858,
+   "far_p90": 0.17857142857142858,
+   "share_far_above_0.10": 0.57,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "registered",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "conformal",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 0,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "registered",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "conformal",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 1,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "registered",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "conformal",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "none",
+   "level": 2,
+   "procedure": "binomial_bound",
+   "far_mean": 0.0,
+   "far_p90": 0.0,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "registered",
+   "far_mean": 0.052142857142857144,
+   "far_p90": 0.10714285714285714,
+   "share_far_above_0.10": 0.15,
+   "recall_mean": 0.836875
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.03946428571428571,
+   "far_p90": 0.08928571428571429,
+   "share_far_above_0.10": 0.055,
+   "recall_mean": 0.8135416666666666
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "conformal",
+   "far_mean": 0.03339285714285714,
+   "far_p90": 0.07142857142857142,
+   "share_far_above_0.10": 0.03,
+   "recall_mean": 0.7833333333333333
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 0,
+   "procedure": "binomial_bound",
+   "far_mean": 0.025982142857142853,
+   "far_p90": 0.05357142857142857,
+   "share_far_above_0.10": 0.0,
+   "recall_mean": 0.7425
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "registered",
+   "far_mean": 0.047857142857142855,
+   "far_p90": 0.10714285714285714,
+   "share_far_above_0.10": 0.11,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.038928571428571423,
+   "far_p90": 0.07142857142857142,
+   "share_far_above_0.10": 0.05,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "conformal",
+   "far_mean": 0.032857142857142856,
+   "far_p90": 0.07142857142857142,
+   "share_far_above_0.10": 0.025,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 1,
+   "procedure": "binomial_bound",
+   "far_mean": 0.025803571428571422,
+   "far_p90": 0.05357142857142857,
+   "share_far_above_0.10": 0.005,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "registered",
+   "far_mean": 0.05142857142857142,
+   "far_p90": 0.125,
+   "share_far_above_0.10": 0.16,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.03982142857142857,
+   "far_p90": 0.08928571428571429,
+   "share_far_above_0.10": 0.09,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "conformal",
+   "far_mean": 0.034999999999999996,
+   "far_p90": 0.07142857142857142,
+   "share_far_above_0.10": 0.05,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "constant",
+   "level": 2,
+   "procedure": "binomial_bound",
+   "far_mean": 0.024821428571428567,
+   "far_p90": 0.05357142857142857,
+   "share_far_above_0.10": 0.01,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "registered",
+   "far_mean": 0.06312499999999999,
+   "far_p90": 0.125,
+   "share_far_above_0.10": 0.205,
+   "recall_mean": 0.3216666666666667
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.048035714285714286,
+   "far_p90": 0.09107142857142847,
+   "share_far_above_0.10": 0.1,
+   "recall_mean": 0.26
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "conformal",
+   "far_mean": 0.04133928571428571,
+   "far_p90": 0.08928571428571429,
+   "share_far_above_0.10": 0.07,
+   "recall_mean": 0.2197916666666667
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 0,
+   "procedure": "binomial_bound",
+   "far_mean": 0.1107142857142857,
+   "far_p90": 0.17857142857142858,
+   "share_far_above_0.10": 0.57,
+   "recall_mean": 0.539375
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "registered",
+   "far_mean": 0.06080357142857142,
+   "far_p90": 0.125,
+   "share_far_above_0.10": 0.175,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.048303571428571425,
+   "far_p90": 0.08928571428571429,
+   "share_far_above_0.10": 0.09,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "conformal",
+   "far_mean": 0.041517857142857134,
+   "far_p90": 0.08928571428571429,
+   "share_far_above_0.10": 0.06,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 1,
+   "procedure": "binomial_bound",
+   "far_mean": 0.11142857142857142,
+   "far_p90": 0.16071428571428573,
+   "share_far_above_0.10": 0.595,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "registered",
+   "far_mean": 0.06464285714285714,
+   "far_p90": 0.125,
+   "share_far_above_0.10": 0.215,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "pooled_quantile",
+   "far_mean": 0.05098214285714286,
+   "far_p90": 0.08928571428571429,
+   "share_far_above_0.10": 0.095,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "conformal",
+   "far_mean": 0.044017857142857136,
+   "far_p90": 0.08928571428571429,
+   "share_far_above_0.10": 0.08,
+   "recall_mean": 1.0
+  },
+  {
+   "loads": 200,
+   "scenario": "varying",
+   "level": 2,
+   "procedure": "binomial_bound",
+   "far_mean": 0.11607142857142858,
+   "far_p90": 0.18035714285714277,
+   "share_far_above_0.10": 0.62,
+   "recall_mean": 1.0
+  }
+ ]
+}
