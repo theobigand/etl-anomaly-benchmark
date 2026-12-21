@@ -67,3 +67,13 @@ oracle's constraints read the clean table, so range and allowed-value rules cann
 by construction; in practice, rules written by hand by a person do. A duplicate-multiplicity feature is
 computed inside each scored frame (label-free, transductive). Seed and replicate agree or they do not; both are
 reported.
+
+## Execution note (2026-12-21)
+
+The first launch, at the commit that registered this protocol, was stopped after about five minutes: the
+child process rebuilds its configuration from its command line, which did not yet carry the representation
+and rule-set fields, so every run with a non-default condition was refused by the authorization check (290
+refusals, 34 default-condition runs completed). No result was read or analysed. The command line was
+completed and a test now checks that the rebuilt configuration has the authorized digest; the study was
+rerun from the start at the fixing commit, which replaces the registering commit for execution. The
+specifications and every analysis choice are unchanged. The first attempt is kept apart in the durable store.

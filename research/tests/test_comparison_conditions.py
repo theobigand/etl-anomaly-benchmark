@@ -333,3 +333,44 @@ def test_the_campaign_expands_an_arm_with_its_condition():
     configs = [cr.config_for(r, {**spec, "purpose": "exploratory", "study": "s"}) for r in rows]
     assert configs[0].rule_set == "domain_oracle" and configs[1].representation == "encoded"
     assert configs[2].representation == "typed" and configs[2].rule_set == "train_constraints"
+
+
+def test_the_child_command_carries_every_condition_so_the_authorized_digest_matches(
+    tmp_path, monkeypatch
+):
+    """The subprocess rebuilds the config from its command line; the digest must not change."""
+    import pilot_runner as pr
+
+    seen = {}
+
+    class Outcome:
+        timed_out = False
+        returncode = 0
+        over_budget = False
+        peak_bytes = 0
+        kept = False
+
+    def fake(cmd, *args, **kwargs):
+        seen["cmd"] = cmd
+        return Outcome()
+
+    monkeypatch.setattr(pr.scratch, "run_bounded", fake)
+    monkeypatch.setattr(pr.scratch, "create", lambda *a, **k: tmp_path)
+    for kwargs in (
+        {"representation": "encoded"},
+        {"detector": "rule_baseline", "rule_set": "domain_oracle", "fit_cap": 5000},
+        {"representation": "numeric_only", "operator": "invalid_category"},
+    ):
+        original = config(mode="real", groups=("g",), category="C2a", faults=0, **kwargs)
+        out = tmp_path / str(len(seen))
+        pr.run_one(original, out, tmp_path, tmp_path, out / "log.jsonl", 10)
+        args = ue.build_parser().parse_args(seen["cmd"][2:])
+        rebuilt = ue.ExecutionConfig(
+            protocol=args.protocol, detector=args.detector, mode=args.mode, purpose=args.purpose,
+            study=args.study, seed=args.seed, faults=args.faults, budget=args.budget,
+            variant=args.variant, groups=tuple(args.groups), category=args.category,
+            operator=args.operator, severity=args.severity, preprocessing=args.preprocessing,
+            profile=args.profile, fit_cap=args.fit_cap, representation=args.representation,
+            rule_set=args.rule_set,
+        )  # fmt: skip
+        assert rebuilt.digest() == original.digest()

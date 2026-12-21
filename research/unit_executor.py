@@ -521,6 +521,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--preprocessing", default="pooled")
     parser.add_argument("--profile", default="registered")
     parser.add_argument("--fit-cap", type=int, default=0)
+    parser.add_argument("--representation", default="typed")
+    parser.add_argument("--rule-set", default="train_constraints")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--authorization", type=Path)
     parser.add_argument("--evidence", type=Path)
@@ -547,6 +549,8 @@ def main(argv: list[str] | None = None) -> int:
         preprocessing=args.preprocessing,
         profile=args.profile,
         fit_cap=args.fit_cap,
+        representation=args.representation,
+        rule_set=args.rule_set,
     )
     try:
         result = execute(

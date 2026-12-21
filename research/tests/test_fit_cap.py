@@ -43,7 +43,11 @@ class Recorder:
 
 def test_the_default_cap_leaves_the_digest_and_the_record_of_earlier_runs_unchanged():
     config = cfg(seed=3)
-    legacy = {k: v for k, v in config.__dict__.items() if k not in ("fit_cap", "profile")}
+    legacy = {
+        k: v
+        for k, v in config.__dict__.items()
+        if k not in ("fit_cap", "profile", "representation", "rule_set")
+    }
     for key in ("operator", "severity", "preprocessing"):
         legacy.pop(key)
     assert (
