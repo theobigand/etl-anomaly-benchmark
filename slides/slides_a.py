@@ -474,7 +474,7 @@ def build(deck, d):
                     mat += G(f'<rect x="{cx}" y="{y}" width="26" height="26" class="f-{role}"/>', 2, "pop", d=min(r * 40 + k * 12, 300))
             x += tot_ * 31 + 26
     mat += G(T(130, 380, "filled: a technical path exists", 21, "tx m") + T(130, 410, "crossed: judged inappropriate", 21, "t-fault"), 2, "fade")
-    appr = G(T(0, 540, "42", 110, "t-fault") + T(190, 506, f"of {R['detector_cells_total']} cells executed", 30) + T(190, 542, "implemented is not executed; neural runs are later, exploratory", 22, "tx m"), 4, "rise")
+    appr = G(T(0, 540, "42", 110, "t-fault") + T(190, 506, f"of {R['detector_cells_total']} cells executed", 30) + T(190, 542, "implemented is not executed", 22, "tx m"), 4, "rise")
     body = svg(700, 490, lists, "Three detector families and their members", 80, 240) + svg(820, 600, mat + appr, f"Matrix of {R['detector_cells_total']} detector cells over five protocols", 760, 240, extra="")
     deck.add("detectors", "paper", "Detection approaches", f"{len(d.detectors)} detectors, {R['detector_cells_total']} cells, {R['detector_cells_technical']} with a technical path", body, [
         "The detectors come in three families behind one interface.",
