@@ -1,0 +1,286 @@
+{
+ "arms": [
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 30.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 30.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "representation": "numeric_only",
+   "severity": 30.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 30.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "representation": "numeric_only",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "disguised_missing",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "disguised_missing",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "disguised_missing",
+   "protocol": "P-TAB",
+   "representation": "numeric_only",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "disguised_missing",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "misaligned_fields",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "misaligned_fields",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "misaligned_fields",
+   "protocol": "P-TAB",
+   "representation": "numeric_only",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "misaligned_fields",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "invalid_category",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "invalid_category",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "invalid_category",
+   "protocol": "P-TAB",
+   "representation": "numeric_only",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "invalid_category",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "malformed_format",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "operator": "malformed_format",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "malformed_format",
+   "protocol": "P-TAB",
+   "representation": "numeric_only",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_lean"
+   ],
+   "operator": "malformed_format",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  }
+ ],
+ "detectors": [
+  "rule_baseline",
+  "iforest_tuned",
+  "knn_tuned",
+  "autoencoder_lean"
+ ],
+ "evidence_class": "injected",
+ "owner_seed": 20261227,
+ "participations": [
+  {
+   "category": "C2a",
+   "group": "openml_40536",
+   "protocol": "P-TAB",
+   "train_rows": 5864
+  },
+  {
+   "category": "C2a",
+   "group": "openml_981",
+   "protocol": "P-TAB",
+   "train_rows": 7075
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43642",
+   "protocol": "P-TAB",
+   "train_rows": 9610
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43963",
+   "protocol": "P-TAB",
+   "train_rows": 19708
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46147",
+   "protocol": "P-TAB",
+   "train_rows": 18602
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e11-best-achievable-2026-12-21"
+}

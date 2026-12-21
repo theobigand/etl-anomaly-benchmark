@@ -34,3 +34,21 @@ def test_every_spec_of_the_later_studies_is_clear_of_the_reserve():
 def test_the_isolated_cost_campaign_names_no_protected_table():
     spec = json.loads((EV / "isolated-cost-2026-12-21/study_spec.json").read_text())
     assert not {t["group"] for t in spec["tables"]} & reserved()
+
+
+def test_the_rules_versus_models_specs_name_no_protected_table_and_match_the_generator():
+    import sys
+
+    sys.path.insert(0, str(ROOT))
+    from tools import comparison_spec as cs
+
+    folder = EV / "rules-versus-models-2026-12-21"
+    expected = {
+        "study_spec_equal_resource.json": cs.build("equal_resource"),
+        "study_spec_equal_resource_seed2.json": cs.build("equal_resource", cs.REPLICATE_SEED),
+        "study_spec_best_achievable.json": cs.build("best_achievable"),
+    }
+    for name, spec in expected.items():
+        stored = json.loads((folder / name).read_text())
+        assert stored == spec
+        assert not {p["group"] for p in stored["participations"]} & reserved()
