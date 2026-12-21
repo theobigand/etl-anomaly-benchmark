@@ -6173,6 +6173,201 @@
    "title": "Rules versus models: four conditions under two objectives"
   },
   {
+   "contrasts": [
+    {
+     "arm": "additive_vs_multiplicative",
+     "hi": 0.3351221001221001,
+     "interval": "90% cluster bootstrap",
+     "label": "shift[2.0] to scale[10.0]",
+     "lo": 0.1524871794871795,
+     "mean": 0.24547130647130652,
+     "n": 6,
+     "reading": "material"
+    },
+    {
+     "arm": "additive_vs_multiplicative",
+     "hi": 0.2987686202686202,
+     "interval": "90% cluster bootstrap",
+     "label": "shift[4.0] to scale[30.0]",
+     "lo": 0.11388333333333334,
+     "mean": 0.20787423687423687,
+     "n": 6,
+     "reading": "material"
+    },
+    {
+     "arm": "single_vs_joint_columns",
+     "hi": 0.0994932844932845,
+     "interval": "90% cluster bootstrap",
+     "label": "shift[2.0] to shift_correlated[2.0]",
+     "lo": 0.03626984126984128,
+     "mean": 0.06871184371184373,
+     "n": 6,
+     "reading": "material"
+    },
+    {
+     "arm": "single_vs_joint_columns",
+     "hi": 0.149047619047619,
+     "interval": "90% cluster bootstrap",
+     "label": "shift[4.0] to shift_correlated[4.0]",
+     "lo": 0.05626984126984127,
+     "mean": 0.10464590964590963,
+     "n": 6,
+     "reading": "material"
+    },
+    {
+     "arm": "independent_vs_collective_rows",
+     "hi": -0.01254285714285717,
+     "interval": "90% cluster bootstrap",
+     "label": "shift[2.0] to collective_shift[2.0]",
+     "lo": -0.0624102564102564,
+     "mean": -0.03726739926739926,
+     "n": 5,
+     "reading": "not material"
+    },
+    {
+     "arm": "independent_vs_collective_rows",
+     "hi": 0.03013919413919412,
+     "interval": "90% cluster bootstrap",
+     "label": "shift[4.0] to collective_shift[4.0]",
+     "lo": -0.05800000000000001,
+     "mean": -0.013956043956043976,
+     "n": 5,
+     "reading": "material"
+    },
+    {
+     "arm": "random_vs_conditional_missingness",
+     "hi": 0.11798412698412701,
+     "interval": "90% cluster bootstrap",
+     "label": "missing_random[0.0] to missing_conditional[0.0]",
+     "lo": 0.008566544566544584,
+     "mean": 0.05391575091575094,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "exact_vs_near_duplicate",
+     "hi": 0.007609401709401706,
+     "interval": "90% cluster bootstrap",
+     "label": "duplicate_row[0.0] to near_duplicate_row[0.05]",
+     "lo": -0.030964590964590966,
+     "mean": -0.01113919413919414,
+     "n": 6,
+     "reading": "material"
+    },
+    {
+     "arm": "exact_vs_near_duplicate",
+     "hi": 0.00804273504273504,
+     "interval": "90% cluster bootstrap",
+     "label": "duplicate_row[0.0] to near_duplicate_row[0.25]",
+     "lo": -0.022777777777777775,
+     "mean": -0.007170940170940172,
+     "n": 6,
+     "reading": "material"
+    },
+    {
+     "arm": "swap_vs_order_violation",
+     "hi": 0.28800000000000003,
+     "interval": "90% cluster bootstrap",
+     "label": "misaligned_fields[0.0] to order_violation[0.0]",
+     "lo": 0.12994871794871793,
+     "mean": 0.21354578754578757,
+     "n": 5,
+     "reading": "material"
+    },
+    {
+     "arm": "format_vs_representation",
+     "hi": 0.005777777777777784,
+     "interval": "90% cluster bootstrap",
+     "label": "malformed_format[0.0] to representation_variant[0.0]",
+     "lo": -0.02257753357753357,
+     "mean": -0.008312576312576305,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "format_vs_typo",
+     "hi": -0.0030833333333333424,
+     "interval": "90% cluster bootstrap",
+     "label": "malformed_format[0.0] to text_typo[0.0]",
+     "lo": -0.03586813186813186,
+     "mean": -0.01997924297924297,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "code_vs_typo",
+     "hi": -0.043809523809523826,
+     "interval": "90% cluster bootstrap",
+     "label": "invalid_category[0.0] to text_typo[0.0]",
+     "lo": -0.13293650793650794,
+     "mean": -0.0854920634920635,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "sentinel_vs_blank",
+     "hi": -0.09432478632478636,
+     "interval": "90% cluster bootstrap",
+     "label": "disguised_missing[0.0] to missing_random[0.0]",
+     "lo": -0.2318888888888889,
+     "mean": -0.16658974358974363,
+     "n": 6,
+     "reading": "material"
+    }
+   ],
+   "design": {
+    "arms": [
+     "collective_shift",
+     "disguised_missing",
+     "duplicate_row",
+     "invalid_category",
+     "malformed_format",
+     "misaligned_fields",
+     "missing_conditional",
+     "missing_random",
+     "near_duplicate_row",
+     "order_violation",
+     "representation_variant",
+     "scale",
+     "shift",
+     "shift_correlated",
+     "text_typo"
+    ],
+    "detectors": [
+     "isolation forest",
+     "k-nearest neighbours",
+     "autoencoder",
+     "generic rules",
+     "train-derived rules"
+    ],
+    "owner_seed": 20261229,
+    "tables": 6
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 600,
+    "completed": 585,
+    "planned": 600,
+    "series": 2,
+    "stored_results": 585,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "mechanism_sensitivity",
+   "limitations": [
+    "Injected faults on six real tables; says nothing about natural anomalies or incidents.",
+    "Prevalence, training contamination and ground-truth definition were not varied.",
+    "Intensities of different mechanisms are not commensurable; intervals are descriptive, with no tests."
+   ],
+   "per_detector": [],
+   "question": "Holding tables, detectors and positives fixed, how much does recall change when only the way the fault is generated changes?",
+   "registration": "docs/roadmap/MECHANISM_SENSITIVITY_PROTOCOL_2026-12-21.md",
+   "results": "verification/studies/mechanism_sensitivity_results_2026-12-21.md",
+   "spec_sha256": "cb684d2eb7d3d46aeb3bb3b49160b95738f8e6dc7c9a321a2f4893a6d8813513",
+   "status": "analysed",
+   "title": "Sensitivity to the fault-generation mechanism"
+  },
+  {
    "contrasts": [],
    "design": {
     "arms": [
