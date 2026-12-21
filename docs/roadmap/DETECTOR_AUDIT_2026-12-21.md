@@ -29,7 +29,7 @@ least about 6,700 rows in all. Reproducibility is from the probes of 2026-12-21 
 |---|---|---|---|---|---|
 | zscore, iqr | rule | none; about 0.03 to 2.4 s end to end | none (fixed 3 sigma, 1.5 IQR) | deterministic | univariate, numeric only; blind to categorical and format faults |
 | great_expectations | rule suite | none; slowest rule suite (median 5.7 s loaded) | none | deterministic; reached as `rule_set=ge_generic` of the rule baseline | non-null and 0.1 and 99.9 percent range per column only: zero recall on unseen categories and broken formats |
-| isolation_forest | classical | none; about 1 to 3.5 s | 4 trees x 3 sample sizes | stochastic with seed; deterministic rerun | near-zero recall on this study's row faults; encoded features lower it further |
+| isolation_forest | classical | none; about 0.3 to 3.5 s | 4 trees x 3 sample sizes | stochastic with seed; deterministic rerun | near-zero recall on this study's row faults; encoded features lower it further |
 | lof, knn | classical | skipped above 50,000 training rows in the pool study; knn 12.8 s uncapped at 73,617 rows | 5 x 2 each | deterministic | cost grows with rows; cap or sample large tables |
 | ocsvm | classical | skipped above 20,000 rows (cubic cost); evaluated in the labelled-pool study only | none | not run in the executor | not constructible there: a registry decision, not an oversight (cost, 16 pool datasets skipped); add only with a cap rule |
 | ecod, copod, pca | classical | none; pca 0.04 to 2.8 s | none | deterministic | no tuning space; run at defaults only |
@@ -38,7 +38,7 @@ least about 6,700 rows in all. Reproducibility is from the probes of 2026-12-21 
 | vae | neural | 20,000 rows; 6 to 12 s | epochs, latent size, rate | bit-identical reruns | not converged on the synthetic check; no flag exposed |
 | deep_svdd | neural | 20,000 rows; 5 to 10 s | epochs, layers, rate | reruns never bit-identical (unseeded Python and numpy generators); ranking and recall stable under reruns, not across seeds (0.36 to 0.70) | more epochs do not improve it on real tables; a seeded class exists (`SeededDeepSVDD`) |
 | dif | neural | 20,000 rows | none | bit-identical reruns | no tuning space; defaults only |
-| ae1svm | neural | 20,000 rows; slowest to fit (10 to 90 s) | none | bit-identical within a thread setting, not across thread settings | no tuning space; cost grows with epochs; no degradation with training length on real tables |
+| ae1svm | neural | 20,000 rows; slowest to fit (10 to 25 s per default fit in the probes) | none | bit-identical within a thread setting, not across thread settings | no tuning space; cost grows with epochs; no degradation with training length on real tables |
 | lunar | neural | 20,000 rows; 10 to 24 s uncapped; scoring 26 to 53 ms per 1,000 units | rate, epochs, neighbours | bit-identical within a thread setting; stable across seeds | largely mirrors its nearest-neighbour base: same floors and ceilings as knn in 134 of 161 matched runs |
 | sequence_constraints, fk_integrity, schema_path_rules | unit rule | deterministic; defined for one unit each (P-SEQ, P-REL, P-NEST) | none | deterministic | applicable to exactly one unit; pending unit approval for real data |
 
@@ -48,8 +48,9 @@ Preprocessing is shared and fitted on the training partition only (`TypedTabFeat
 in the rules-versus-models study). Thresholds: no detector selects a threshold from validation or test labels; the
 evaluation uses a top-k alert budget, so the contamination setting does not affect the reported recall. Training
 constraints: the engine's fit cap (executor option, P-TAB only) and the registered size skips above. Computational
-constraints are in `verification/studies/isolated_cost_results_2026-12-21.md`: all detectors fit one table of 73,617
-rows within seconds to minutes, uncapped neural detectors were measured only up to 25,000 rows.
+constraints are in `verification/studies/isolated_cost_results_2026-12-21.md`: every measured cell fit the largest table
+(73,617 rows) within seconds to a minute at its measured setting (neural detectors capped at 5,000 rows there);
+uncapped neural detectors were measured only up to 25,000 rows.
 
 ## Leakage verification through the integrated engine
 
