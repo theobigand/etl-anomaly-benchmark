@@ -1,0 +1,25 @@
+{
+  "session_code": "",
+  "date": "",
+  "participant_code": "",
+  "participant_experience_years_data_quality": null,
+  "table_group": "",
+  "condition_order_position": null,
+  "facilitator": "",
+  "phases": {
+    "initial_definition_minutes": null,
+    "sources_consulted": [],
+    "questions_asked": null,
+    "rules_needing_knowledge_outside_the_table": null,
+    "rules_written": null,
+    "review_minutes": null,
+    "rules_edited_or_removed": null,
+    "maintenance_minutes_after_schema_change": null,
+    "alert_investigation_minutes_per_alert": [],
+    "learned_detector_counterpart_minutes": null
+  },
+  "completed_within_time_box": null,
+  "rule_file": "",
+  "notes_by_facilitator": "",
+  "values_filled_by_a_model_or_estimated": false
+}
