@@ -1,0 +1,1172 @@
+{
+ "cross_config": {
+  "ae1svm|openml_45918": {
+   "identical": false,
+   "max_abs_diff": 22.167186737060547,
+   "recall_default_threads": 0.55,
+   "recall_one_thread": 0.5,
+   "spearman": 0.9896522356126457,
+   "threshold_diff": 10.205650329589844,
+   "top_k_overlap": 0.8181818181818182
+  },
+  "ae1svm|openml_47059": {
+   "identical": false,
+   "max_abs_diff": 0.9356689453125,
+   "recall_default_threads": 0.8,
+   "recall_one_thread": 0.8,
+   "spearman": 0.990967832872703,
+   "threshold_diff": 0.016600608825683594,
+   "top_k_overlap": 1.0
+  },
+  "ae1svm|openml_574": {
+   "identical": false,
+   "max_abs_diff": 10.697185039520264,
+   "recall_default_threads": 0.058823529411764705,
+   "recall_one_thread": 0.058823529411764705,
+   "spearman": 0.9857652114409325,
+   "threshold_diff": 0.31165647506713867,
+   "top_k_overlap": 0.9411764705882353
+  },
+  "autoencoder|openml_45918": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.55,
+   "recall_one_thread": 0.55,
+   "spearman": 0.9999999999999998,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  },
+  "autoencoder|openml_47059": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.8,
+   "recall_one_thread": 0.8,
+   "spearman": 0.9999999999999999,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  },
+  "autoencoder|openml_574": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.058823529411764705,
+   "recall_one_thread": 0.058823529411764705,
+   "spearman": 1.0,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  },
+  "deep_svdd|openml_45918": {
+   "identical": false,
+   "max_abs_diff": 6.866455078125e-05,
+   "recall_default_threads": 0.55,
+   "recall_one_thread": 0.55,
+   "spearman": 0.9999999938119596,
+   "threshold_diff": 2.288818359375e-05,
+   "top_k_overlap": 1.0
+  },
+  "deep_svdd|openml_47059": {
+   "identical": false,
+   "max_abs_diff": 9.5367431640625e-07,
+   "recall_default_threads": 0.75,
+   "recall_one_thread": 0.75,
+   "spearman": 0.9999999945189785,
+   "threshold_diff": 2.2351741790771484e-08,
+   "top_k_overlap": 1.0
+  },
+  "deep_svdd|openml_574": {
+   "identical": false,
+   "max_abs_diff": 0.06224417686462402,
+   "recall_default_threads": 0.029411764705882353,
+   "recall_one_thread": 0.029411764705882353,
+   "spearman": 0.9985374731909206,
+   "threshold_diff": 0.0029010772705078125,
+   "top_k_overlap": 0.9705882352941176
+  },
+  "dif|openml_45918": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.55,
+   "recall_one_thread": 0.55,
+   "spearman": 0.9999999999999998,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  },
+  "dif|openml_47059": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.7,
+   "recall_one_thread": 0.7,
+   "spearman": 0.9999999999999999,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  },
+  "dif|openml_574": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.029411764705882353,
+   "recall_one_thread": 0.029411764705882353,
+   "spearman": 1.0,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  },
+  "lunar|openml_45918": {
+   "identical": false,
+   "max_abs_diff": 1.202301025390625,
+   "recall_default_threads": 0.55,
+   "recall_one_thread": 0.55,
+   "spearman": 0.9792416667438106,
+   "threshold_diff": 0.6948318481445312,
+   "top_k_overlap": 1.0
+  },
+  "lunar|openml_47059": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.8,
+   "recall_one_thread": 0.8,
+   "spearman": 1.0,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  },
+  "lunar|openml_574": {
+   "identical": false,
+   "max_abs_diff": 0.037987470626831055,
+   "recall_default_threads": 0.029411764705882353,
+   "recall_one_thread": 0.029411764705882353,
+   "spearman": 0.9998788592838732,
+   "threshold_diff": 0.0018954277038574219,
+   "top_k_overlap": 1.0
+  },
+  "vae|openml_45918": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.55,
+   "recall_one_thread": 0.55,
+   "spearman": 0.9999999999999998,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  },
+  "vae|openml_47059": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.8,
+   "recall_one_thread": 0.8,
+   "spearman": 0.9999999999999999,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  },
+  "vae|openml_574": {
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "recall_default_threads": 0.029411764705882353,
+   "recall_one_thread": 0.029411764705882353,
+   "spearman": 0.9999999999999999,
+   "threshold_diff": 0.0,
+   "top_k_overlap": 1.0
+  }
+ },
+ "failed": 0,
+ "repro": {
+  "ae1svm|default_threads|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.8,
+      0.8
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.058823529411764705,
+      0.058823529411764705
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "ae1svm|threads1|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.5,
+      0.5
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.8,
+      0.8
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.058823529411764705,
+      0.058823529411764705
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "autoencoder|default_threads|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.8,
+      0.8
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.058823529411764705,
+      0.058823529411764705
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "autoencoder|threads1|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.8,
+      0.8
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.058823529411764705,
+      0.058823529411764705
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "deep_svdd|default_threads|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 0,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 0,
+     "max_abs_diff_max": 0.00018310546875,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999938119596,
+     "threshold_diff_max": 6.103515625e-05,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 0,
+     "max_abs_diff_max": 2.384185791015625e-06,
+     "pairs": 6,
+     "recall_range": [
+      0.75,
+      0.75
+     ],
+     "spearman_min": 0.9999999945189785,
+     "threshold_diff_max": 8.940696716308594e-08,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 0,
+     "max_abs_diff_max": 0.04862856864929199,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 0.9992513062273907,
+     "threshold_diff_max": 0.003014989197254181,
+     "top_k_overlap_min": 0.9705882352941176
+    }
+   }
+  },
+  "deep_svdd|default_threads|seeded_all": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.75,
+      0.75
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "deep_svdd|threads1|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 0,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 0,
+     "max_abs_diff_max": 0.0001373291015625,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999793731987,
+     "threshold_diff_max": 5.340576171875e-05,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 0,
+     "max_abs_diff_max": 0.010736227035522461,
+     "pairs": 6,
+     "recall_range": [
+      0.75,
+      0.75
+     ],
+     "spearman_min": 0.9999817564199237,
+     "threshold_diff_max": 1.6242265701293945e-05,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 0,
+     "max_abs_diff_max": 0.06971967220306396,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 0.9982428106795203,
+     "threshold_diff_max": 0.0033576935529708862,
+     "top_k_overlap_min": 0.9705882352941176
+    }
+   }
+  },
+  "deep_svdd|threads1|seeded_all": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.75,
+      0.75
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "dif|default_threads|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.7,
+      0.7
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "dif|threads1|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.7,
+      0.7
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "lunar|default_threads|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.8,
+      0.8
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "lunar|threads1|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.8,
+      0.8
+     ],
+     "spearman_min": 1.0,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "vae|default_threads|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.8,
+      0.8
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  },
+  "vae|threads1|library_seed": {
+   "_recalls": [],
+   "identical_pairs": 18,
+   "pairs": 18,
+   "tables": {
+    "openml_45918": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.55,
+      0.55
+     ],
+     "spearman_min": 0.9999999999999998,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_47059": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.8,
+      0.8
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    },
+    "openml_574": {
+     "identical_pairs": 6,
+     "max_abs_diff_max": 0.0,
+     "pairs": 6,
+     "recall_range": [
+      0.029411764705882353,
+      0.029411764705882353
+     ],
+     "spearman_min": 0.9999999999999999,
+     "threshold_diff_max": 0.0,
+     "top_k_overlap_min": 1.0
+    }
+   }
+  }
+ },
+ "runs": 168,
+ "seeds": {
+  "ae1svm|openml_45918": {
+   "auc": [
+    1.0,
+    0.9996,
+    0.9999,
+    0.9995,
+    0.9996
+   ],
+   "max_threshold_diff": 1.8855438232421875,
+   "median_pairwise_spearman": 0.9811611142703118,
+   "median_top_k_overlap": 0.9090909090909091,
+   "recall": [
+    0.55,
+    0.5,
+    0.55,
+    0.5,
+    0.5
+   ],
+   "seeds": 5
+  },
+  "ae1svm|openml_47059": {
+   "auc": [
+    0.922,
+    0.92,
+    0.9206,
+    0.9185,
+    0.9211
+   ],
+   "max_threshold_diff": 0.7253389358520508,
+   "median_pairwise_spearman": 0.9927817687302982,
+   "median_top_k_overlap": 1.0,
+   "recall": [
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "seeds": 5
+  },
+  "ae1svm|openml_574": {
+   "auc": [
+    0.5795,
+    0.5882,
+    0.567,
+    0.5833,
+    0.5836
+   ],
+   "max_threshold_diff": 0.692204475402832,
+   "median_pairwise_spearman": 0.9796685191724723,
+   "median_top_k_overlap": 0.8823529411764706,
+   "recall": [
+    0.0588,
+    0.0882,
+    0.0882,
+    0.0882,
+    0.0588
+   ],
+   "seeds": 5
+  },
+  "autoencoder|openml_45918": {
+   "auc": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "max_threshold_diff": 10.51077006340828,
+   "median_pairwise_spearman": 0.7450635322775019,
+   "median_top_k_overlap": 0.9090909090909091,
+   "recall": [
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55
+   ],
+   "seeds": 5
+  },
+  "autoencoder|openml_47059": {
+   "auc": [
+    0.9187,
+    0.935,
+    0.9802,
+    0.7297,
+    0.974
+   ],
+   "max_threshold_diff": 6.3322848918314305,
+   "median_pairwise_spearman": 0.4260012247068499,
+   "median_top_k_overlap": 1.0,
+   "recall": [
+    0.8,
+    0.8,
+    0.8,
+    0.0,
+    0.8
+   ],
+   "seeds": 5
+  },
+  "autoencoder|openml_574": {
+   "auc": [
+    0.5745,
+    0.5624,
+    0.5765,
+    0.5603,
+    0.6017
+   ],
+   "max_threshold_diff": 0.1244133632978357,
+   "median_pairwise_spearman": 0.7000933588964748,
+   "median_top_k_overlap": 0.5441176470588236,
+   "recall": [
+    0.0294,
+    0.0588,
+    0.0294,
+    0.0294,
+    0.0294
+   ],
+   "seeds": 5
+  },
+  "deep_svdd|openml_45918": {
+   "auc": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "max_threshold_diff": 26.15396499633789,
+   "median_pairwise_spearman": 0.6961362375384008,
+   "median_top_k_overlap": 1.0,
+   "recall": [
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55
+   ],
+   "seeds": 5
+  },
+  "deep_svdd|openml_47059": {
+   "auc": [
+    0.945,
+    0.9132,
+    0.9199,
+    0.9135,
+    0.9211
+   ],
+   "max_threshold_diff": 0.2219611406326294,
+   "median_pairwise_spearman": 0.36389603176372537,
+   "median_top_k_overlap": 0.9375,
+   "recall": [
+    0.75,
+    0.75,
+    0.8,
+    0.7,
+    0.75
+   ],
+   "seeds": 5
+  },
+  "deep_svdd|openml_574": {
+   "auc": [
+    0.515,
+    0.5233,
+    0.6086,
+    0.5732,
+    0.5045
+   ],
+   "max_threshold_diff": 0.04272186756134033,
+   "median_pairwise_spearman": 0.611320826124333,
+   "median_top_k_overlap": 0.5882352941176471,
+   "recall": [
+    0.0,
+    0.0,
+    0.0294,
+    0.0294,
+    0.0
+   ],
+   "seeds": 5
+  },
+  "lunar|openml_45918": {
+   "auc": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "max_threshold_diff": 10.977500915527344,
+   "median_pairwise_spearman": 0.8452287925511707,
+   "median_top_k_overlap": 1.0,
+   "recall": [
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55
+   ],
+   "seeds": 5
+  },
+  "lunar|openml_47059": {
+   "auc": [
+    0.9533,
+    0.955,
+    0.9473,
+    0.9318,
+    0.9299
+   ],
+   "max_threshold_diff": 30.631110191345215,
+   "median_pairwise_spearman": 0.7882515807159333,
+   "median_top_k_overlap": 1.0,
+   "recall": [
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "seeds": 5
+  },
+  "lunar|openml_574": {
+   "auc": [
+    0.5858,
+    0.5825,
+    0.582,
+    0.5757,
+    0.5864
+   ],
+   "max_threshold_diff": 0.061862826347351074,
+   "median_pairwise_spearman": 0.9766623107269763,
+   "median_top_k_overlap": 0.9411764705882353,
+   "recall": [
+    0.0294,
+    0.0294,
+    0.0294,
+    0.0294,
+    0.0294
+   ],
+   "seeds": 5
+  }
+ },
+ "sweep": {
+  "ae1svm|openml_45918": {
+   "0.5": {
+    "auc": 0.9995,
+    "fit_seconds": 5.283,
+    "recall": 0.5,
+    "spearman_to_default": 0.9855
+   },
+   "1.0": {
+    "auc": 0.9995,
+    "fit_seconds": 9.851,
+    "recall": 0.5,
+    "spearman_to_default": 1.0
+   },
+   "2.0": {
+    "auc": 0.9995,
+    "fit_seconds": 16.548,
+    "recall": 0.5,
+    "spearman_to_default": 0.9874
+   },
+   "4.0": {
+    "auc": 0.9995,
+    "fit_seconds": 30.41,
+    "recall": 0.5,
+    "spearman_to_default": 0.9846
+   }
+  },
+  "ae1svm|openml_47059": {
+   "0.5": {
+    "auc": 0.921,
+    "fit_seconds": 7.339,
+    "recall": 0.8,
+    "spearman_to_default": 0.9863
+   },
+   "1.0": {
+    "auc": 0.9185,
+    "fit_seconds": 12.486,
+    "recall": 0.8,
+    "spearman_to_default": 1.0
+   },
+   "2.0": {
+    "auc": 0.9207,
+    "fit_seconds": 25.287,
+    "recall": 0.8,
+    "spearman_to_default": 0.9861
+   },
+   "4.0": {
+    "auc": 0.9212,
+    "fit_seconds": 56.145,
+    "recall": 0.8,
+    "spearman_to_default": 0.9833
+   }
+  },
+  "ae1svm|openml_574": {
+   "0.5": {
+    "auc": 0.6045,
+    "fit_seconds": 16.116,
+    "recall": 0.0294,
+    "spearman_to_default": 0.967
+   },
+   "1.0": {
+    "auc": 0.5828,
+    "fit_seconds": 25.134,
+    "recall": 0.0588,
+    "spearman_to_default": 1.0
+   },
+   "2.0": {
+    "auc": 0.5744,
+    "fit_seconds": 47.112,
+    "recall": 0.0588,
+    "spearman_to_default": 0.9835
+   },
+   "4.0": {
+    "auc": 0.5741,
+    "fit_seconds": 88.297,
+    "recall": 0.0588,
+    "spearman_to_default": 0.9772
+   }
+  },
+  "deep_svdd|openml_45918": {
+   "0.5": {
+    "auc": 1.0,
+    "fit_seconds": 2.136,
+    "recall": 0.55,
+    "spearman_to_default": 0.9556
+   },
+   "1.0": {
+    "auc": 1.0,
+    "fit_seconds": 3.769,
+    "recall": 0.55,
+    "spearman_to_default": 1.0
+   },
+   "2.0": {
+    "auc": 1.0,
+    "fit_seconds": 7.103,
+    "recall": 0.55,
+    "spearman_to_default": 0.802
+   },
+   "4.0": {
+    "auc": 1.0,
+    "fit_seconds": 13.564,
+    "recall": 0.55,
+    "spearman_to_default": 0.8048
+   }
+  },
+  "deep_svdd|openml_47059": {
+   "0.5": {
+    "auc": 0.9377,
+    "fit_seconds": 3.7,
+    "recall": 0.8,
+    "spearman_to_default": 0.5567
+   },
+   "1.0": {
+    "auc": 0.9472,
+    "fit_seconds": 6.287,
+    "recall": 0.75,
+    "spearman_to_default": 1.0
+   },
+   "2.0": {
+    "auc": 0.8993,
+    "fit_seconds": 10.141,
+    "recall": 0.75,
+    "spearman_to_default": 0.542
+   },
+   "4.0": {
+    "auc": 0.928,
+    "fit_seconds": 26.964,
+    "recall": 0.65,
+    "spearman_to_default": 0.4722
+   }
+  },
+  "deep_svdd|openml_574": {
+   "0.5": {
+    "auc": 0.5545,
+    "fit_seconds": 6.268,
+    "recall": 0.0294,
+    "spearman_to_default": 0.7197
+   },
+   "1.0": {
+    "auc": 0.5791,
+    "fit_seconds": 11.799,
+    "recall": 0.0294,
+    "spearman_to_default": 1.0
+   },
+   "2.0": {
+    "auc": 0.6612,
+    "fit_seconds": 22.488,
+    "recall": 0.0294,
+    "spearman_to_default": 0.661
+   },
+   "4.0": {
+    "auc": 0.5937,
+    "fit_seconds": 41.817,
+    "recall": 0.0294,
+    "spearman_to_default": 0.5812
+   }
+  }
+ }
+}

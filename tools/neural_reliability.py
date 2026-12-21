@@ -223,6 +223,28 @@ def vectors(directory: Path, records: list[dict[str, Any]]) -> list[tuple[dict, 
     return out
 
 
+def cross_config(directory: Path, runs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Default threads against one thread, same seed: do scores, ranking and recall carry over?"""
+    out: dict[str, Any] = {}
+    firsts = {
+        (r["detector"], r["group"], r["threads"]): r
+        for r in runs
+        if r["probe"] == "repro" and not r.get("seed_all") and r["replicate"] == 0
+    }
+    for (detector, group, threads), many in sorted(firsts.items()):
+        if threads != 0 or (detector, group, 1) not in firsts:
+            continue
+        one = firsts[(detector, group, 1)]
+        a = np.load(directory / "scores" / f"{many['id']}.npz")["scores"][0]
+        b = np.load(directory / "scores" / f"{one['id']}.npz")["scores"][0]
+        out[f"{detector}|{group}"] = {
+            **compare(a, b, many["k"]),
+            "recall_default_threads": many["fits"][0]["recall_at_k"],
+            "recall_one_thread": one["fits"][0]["recall_at_k"],
+        }
+    return out
+
+
 def analyse(directory: Path) -> dict[str, Any]:
     runs = [r for r in load_runs(directory) if r["status"] == "ok"]
     report: dict[str, Any] = {"runs": len(runs), "failed": 0}
@@ -269,6 +291,7 @@ def analyse(directory: Path) -> dict[str, Any]:
             ],
         }
     report["repro"] = repro
+    report["cross_config"] = cross_config(directory, runs)
     seeds: dict[str, Any] = {}
     for detector, group in sorted(
         {(r["detector"], r["group"]) for r in runs if r["probe"] == "seeds"}
