@@ -51,7 +51,7 @@ def test_every_leaf_is_mapped_from_the_catalogue_or_listed_as_project_only_exact
 
 
 def test_the_mapping_is_written_for_the_current_taxonomy_version():
-    assert MAPPING["taxonomy_version"] == TAXONOMY["version"] == "0.2"
+    assert MAPPING["taxonomy_version"] == TAXONOMY["version"] == "0.3"
 
 
 def test_the_note_reports_the_counts_of_the_mapping():

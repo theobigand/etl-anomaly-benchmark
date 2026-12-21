@@ -1,0 +1,74 @@
+{
+ "base_head": "cdd8226ad8f14f7c4288d4da73a052b275202cfe",
+ "command": "python -m mutmut run \"research.injection_mechanisms.*\" and \"research.injection_validation.*\" --max-children 4 in a scratch clone on a case-sensitive APFS volume, narrowed pyproject (test selection = research/tests/test_injection_mechanisms.py, test_injection_mechanisms_exact.py and test_injection_validation_exact.py), single-threaded numerical libraries, mutants rebuilt",
+ "date": "2026-12-21",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.13 (etl-mutation-venv)"
+ },
+ "kind": "local focused development measurement of the two new units; not the controller campaign, not attested",
+ "modules": {
+  "research/injection_mechanisms.py": {
+   "eligible": 389,
+   "killed": 377,
+   "level": "L3",
+   "raw_score": 96.92,
+   "source_sha256": "37af045f8ec0a9ef1dbe374322a9e6a1178d89114816ebcce1ede69f5858e998",
+   "status": "PASS_RAW",
+   "survived": 12,
+   "threshold": 95
+  },
+  "research/injection_validation.py": {
+   "eligible": 836,
+   "killed": 814,
+   "level": "L3",
+   "raw_score": 97.37,
+   "source_sha256": "9a8e4904e9b1ca8ada30032de849364a4bb1686664d59caf42c6d4825d7e02ca",
+   "status": "PASS_RAW",
+   "survived": 22,
+   "threshold": 95
+  }
+ },
+ "notes": "Survivors were reviewed one by one: they are changes of an argument that the library treats as the default (replace, strict, axis, kind), of a sign that the random draw makes symmetric, of a branch that raises the same error either way, or of a random seed whose outcome does not change a well separated comparison. None is counted as killed. The first runs killed 71 percent of the mechanism mutants and 78 percent of the validator mutants; named-check pinning, negative controls per check and removal of dead code raised them.",
+ "survivors": {
+  "research/injection_mechanisms.py": [
+   "x__copy_rows__mutmut_38",
+   "x__copy_rows__mutmut_46",
+   "x__copy_rows__mutmut_47",
+   "x__copy_rows__mutmut_58",
+   "x__floats__mutmut_2",
+   "x__missing__mutmut_42",
+   "x__missing__mutmut_44",
+   "x__missing__mutmut_47",
+   "x_collective_shift__mutmut_17",
+   "x_missing_random__mutmut_4",
+   "x_order_violation__mutmut_24",
+   "x_order_violation__mutmut_27"
+  ],
+  "research/injection_validation.py": [
+   "x__check_collective_shift__mutmut_24",
+   "x__check_duplicate__mutmut_38",
+   "x__check_duplicate__mutmut_39",
+   "x__check_duplicate__mutmut_54",
+   "x__check_duplicate__mutmut_55",
+   "x__check_shift_correlated__mutmut_46",
+   "x__check_text__mutmut_106",
+   "x__check_text__mutmut_98",
+   "x__close__mutmut_11",
+   "x__close__mutmut_18",
+   "x__close__mutmut_19",
+   "x__close__mutmut_21",
+   "x__close__mutmut_3",
+   "x__close__mutmut_5",
+   "x__close__mutmut_9",
+   "x__keys__mutmut_5",
+   "x__locality__mutmut_16",
+   "x__locality__mutmut_2",
+   "x__locality__mutmut_21",
+   "x__locality__mutmut_27",
+   "x__locality__mutmut_7",
+   "x__locality__mutmut_8"
+  ]
+ }
+}

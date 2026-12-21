@@ -28,6 +28,7 @@ def test_every_study_names_an_existing_registration_and_a_spec_digest():
         "tuned_neural",
         "factorial",
         "rules_versus_models",
+        "mechanism_sensitivity",
         "isolated_cost",
     ]
     for study in by_key().values():

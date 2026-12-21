@@ -60,6 +60,8 @@
  "research/incident_catalog.py": 539,
  "research/incident_correlation.py": 341,
  "research/injection.py": 336,
+ "research/injection_mechanisms.py": 360,
+ "research/injection_validation.py": 360,
  "research/injection_mixed.py": 647,
  "research/injection_rows.py": 178,
  "research/kpi_catalog.py": 325,

@@ -52,3 +52,20 @@ def test_the_rules_versus_models_specs_name_no_protected_table_and_match_the_gen
         stored = json.loads((folder / name).read_text())
         assert stored == spec
         assert not {p["group"] for p in stored["participations"]} & reserved()
+
+
+def test_the_mechanism_sensitivity_specs_name_no_protected_table_and_match_the_generator():
+    import sys
+
+    sys.path.insert(0, str(ROOT))
+    from tools import mechanism_spec as ms
+
+    folder = EV / "mechanism-sensitivity-2026-12-21"
+    expected = {
+        "study_spec_primary.json": ms.build(),
+        "study_spec_replicate.json": ms.build(ms.REPLICATE_SEED),
+    }
+    for name, spec in expected.items():
+        stored = json.loads((folder / name).read_text())
+        assert stored == spec
+        assert not {p["group"] for p in stored["participations"]} & reserved()

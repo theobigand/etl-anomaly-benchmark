@@ -15,6 +15,8 @@ RESOLVED = ("killed", "survived")
 # measurement is not restamped.
 SUPPLEMENTS = (
     ROOT
+    / "docs/thesis-remediation/evidence/focused-injection-mechanisms-2026-12-21/measurement.json",
+    ROOT
     / "docs/thesis-remediation/evidence/focused-comparison-conditions-2026-12-21/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-injection-rows-2026-12-11/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-e4-modules-2026-12-06/measurement.json",
