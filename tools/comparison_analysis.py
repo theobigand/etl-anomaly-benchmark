@@ -43,6 +43,10 @@ CONTRASTS = {
 }
 
 
+#: an injection that changes no cell is the same for every condition: not a detector failure
+NOT_APPLICABLE = "injection_effective"
+
+
 def condition_of(row: dict[str, Any]) -> str:
     if row["detector"] == "rule_baseline":
         return {
@@ -71,7 +75,10 @@ def load(directory: Path, spec: dict[str, Any]) -> list[dict[str, Any]]:
     for log in sorted(directory.glob("attempts*.jsonl")):
         for line in log.read_text().splitlines():
             entry = json.loads(line)
-            last[entry["digest"][:16]] = entry["status"]
+            status = entry["status"]
+            if status == "failed" and NOT_APPLICABLE in entry.get("stderr", ""):
+                status = "not_applicable"  # the fault could not be injected on this table
+            last[entry["digest"][:16]] = status
     records = []
     for row in cr.expand(spec):
         key = cr.config_for(row, spec).digest()[:16]
@@ -104,6 +111,11 @@ def load(directory: Path, spec: dict[str, Any]) -> list[dict[str, Any]]:
             }
         records.append(record)
     return records
+
+
+def applicable(records):
+    """Records of runs whose fault could be injected; the others are reported, never scored 0."""
+    return [r for r in records if r["status"] != "not_applicable"]
 
 
 def cells(records, operators=None, complete_only=False):
@@ -190,9 +202,10 @@ def dimensionality(records) -> dict[str, Any]:
 
 
 def failures(records) -> dict[str, Any]:
-    bad = [r for r in records if not r["completed"]]
+    bad = [r for r in applicable(records) if not r["completed"]]
     return {
         "planned": len(records),
+        "not_applicable": sum(r["status"] == "not_applicable" for r in records),
         "not_completed": len(bad),
         "by_status": {
             s: sum(r["status"] == s for r in bad) for s in sorted({r["status"] for r in bad})
@@ -213,9 +226,12 @@ def replicate(main, other) -> dict[str, Any]:
 
 
 def analyse(equal, equal_seed2, tuned) -> dict[str, Any]:
+    fail = {"equal": failures(equal), "tuned": failures(tuned)}
+    equal, tuned = applicable(equal), applicable(tuned)
+    equal_seed2 = applicable(equal_seed2) if equal_seed2 is not None else None
     report: dict[str, Any] = {
         "equal_resource": {
-            "failures": failures(equal),
+            "failures": fail["equal"],
             "condition_means": condition_means(equal),
             "contrasts": contrasts(equal),
             "contrasts_complete_pairs": contrasts(equal, complete_only=True),
@@ -223,7 +239,7 @@ def analyse(equal, equal_seed2, tuned) -> dict[str, Any]:
             "dimensionality": dimensionality(equal),
         },
         "best_achievable": {
-            "failures": failures(tuned),
+            "failures": fail["tuned"],
             "condition_means": condition_means(tuned),
             "contrasts": contrasts(tuned),
             "by_operator": by_operator(tuned),
