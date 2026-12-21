@@ -462,6 +462,15 @@ put("costRuns", _cost["runs_recorded"]); put("costUnstableRuns", _cost["runs_fla
 _cf, _cc = _cost["comparisons"]["family"], _cost["comparisons"]["capped_over_uncapped"]
 put("costAeVsRule", _cf["autoencoder / zscore"]["end_to_end"]["median"], ".0f"); put("costLunarVsRule", _cf["lunar / zscore"]["end_to_end"]["median"], ".0f")
 put("costLunarCap", _cc["lunar_cap5000 / lunar"]["end_to_end"]["median"], ".2f"); put("costTunedForest", _cost["comparisons"]["tuned_over_default"]["iforest_tuned / iforest"]["end_to_end"]["median"], ".0f")
+_ms = j(_ev / "mechanism-sensitivity-2026-12-21/analysis/mechanism_report.json")
+_mc = {(c["contrast"], c["alternative"]): c for c in _ms["primary"]["contrasts"]}
+put("msContrasts", len(_ms["primary"]["contrasts"])); put("msSameSign", _ms["seed_agreement"]["same_sign"])
+put("msPlanned", sum(sum(x[k] for k in ("completed", "not_applicable", "failed", "missing")) for x in _ms["primary"]["coverage"]) * 2)
+put("msNotApplicable", sum(x["not_applicable"] for k in ("primary", "replicate") for x in _ms[k]["coverage"]))
+put("msScaleGain", _mc[("additive_vs_multiplicative", "scale[10.0]")]["main_effect"]["mean"], "+.2f")
+put("msOrderGain", _mc[("swap_vs_order_violation", "order_violation[0.0]")]["main_effect"]["mean"], "+.2f")
+put("msBlankLoss", _mc[("sentinel_vs_blank", "missing_random[0.0]")]["main_effect"]["mean"], "+.2f")
+put("msJointGap", _mc[("single_vs_joint_columns", "shift_correlated[4.0]")]["family_interaction"]["mean"], "+.2f")
 _nr = j(_ev / "neural-reliability-2026-12-21/reliability_report.json")
 _idn = lambda mode: sum(v["identical_pairs"] for k, v in _nr["repro"].items() if k.endswith(mode))  # noqa: E731
 _prs = lambda mode: sum(v["pairs"] for k, v in _nr["repro"].items() if k.endswith(mode))  # noqa: E731
