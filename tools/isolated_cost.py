@@ -60,9 +60,9 @@ def tasks(spec: dict) -> list[dict]:
     return rows
 
 
-def load_state() -> dict:
+def load_state(where: Path = ROOT) -> dict:
     one, five, fifteen = os.getloadavg()
-    free = shutil.disk_usage(ROOT).free / 2**30
+    free = shutil.disk_usage(where).free / 2**30
     memory = subprocess.run(["vm_stat"], capture_output=True, text=True, check=False).stdout
     pages = {
         line.split(":")[0]: int(line.split(":")[1].strip(" .\n"))
@@ -89,10 +89,10 @@ def quiet(
     )
 
 
-def wait_until_quiet(limits: dict, cores: int, wait_minutes: float) -> dict:
+def wait_until_quiet(limits: dict, cores: int, wait_minutes: float, where: Path = ROOT) -> dict:
     deadline = time.time() + 60 * wait_minutes
     while True:
-        state = load_state()
+        state = load_state(where)
         if quiet(
             state,
             cores,
@@ -209,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     cells = {c["id"]: c for c in spec["cells"]}
     cores = os.cpu_count() or 1
-    start_state = wait_until_quiet(spec["limits"], cores, args.wait_minutes)
+    start_state = wait_until_quiet(spec["limits"], cores, args.wait_minutes, args.output)
     (args.output / "pre_run_state.json").write_text(json.dumps(start_state, indent=1) + "\n")
     count = 0
     for task in tasks(spec):
@@ -217,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if args.limit and count >= args.limit:
             break
-        state = wait_until_quiet(spec["limits"], cores, args.wait_minutes)
+        state = wait_until_quiet(spec["limits"], cores, args.wait_minutes, args.output)
         before = probe()
         result = run_task(task, spec, cells[task["cell"]], spec["timeout_seconds"])
         after = probe()
@@ -232,7 +232,9 @@ def main(argv: list[str] | None = None) -> int:
         with log.open("a") as handle:
             handle.write(json.dumps(record, sort_keys=True) + "\n")
         count += 1
-    (args.output / "post_run_state.json").write_text(json.dumps(load_state(), indent=1) + "\n")
+    (args.output / "post_run_state.json").write_text(
+        json.dumps(load_state(args.output), indent=1) + "\n"
+    )
     print(json.dumps({"recorded": count}))
     return 0
 
