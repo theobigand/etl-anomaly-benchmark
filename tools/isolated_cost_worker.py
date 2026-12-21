@@ -36,6 +36,33 @@ def peak_rss_mb() -> float:
     return round(peak / (1024 * 1024 if sys.platform == "darwin" else 1024), 1)
 
 
+LATENCY_CALLS, BATCH_SIZES = 100, (1, 10, 100, 1000)
+
+
+def serving_profile(score, frame) -> dict:
+    """Single-row latency (median and 95th percentile) and rows per second by batch size."""
+    clock = time.perf_counter
+    out: dict = {"calls": LATENCY_CALLS, "batches": {}}
+    for size in BATCH_SIZES:
+        if size > len(frame):
+            continue
+        times = []
+        for i in range(LATENCY_CALLS):
+            start = (i * size) % (len(frame) - size + 1)
+            part = frame.iloc[start : start + size]
+            t = clock()
+            score(part)
+            times.append(clock() - t)
+        times.sort()
+        median = times[len(times) // 2]
+        out["batches"][str(size)] = {
+            "median_ms": round(1000 * median, 4),
+            "p95_ms": round(1000 * times[int(0.95 * len(times)) - 1], 4),
+            "rows_per_second": round(size / median, 1) if median else None,
+        }
+    return out
+
+
 def measure(args: argparse.Namespace) -> dict:
     import numpy as np
     import pandas as pd
@@ -82,9 +109,12 @@ def measure(args: argparse.Namespace) -> dict:
         t = clock()
         rule = pe.TabularConstraints().fit(parts["train"])
         stages["fit"] = clock() - t
+        rss_fitted = current_rss_mb()
         t = clock()
         scores = rule.score(injected)
         stages["score"] = clock() - t
+        rss_scored = current_rss_mb()
+        score_rows, scored_frame = rule.score, injected
         stages["preprocessing"] = 0.0
         record["fit_rows"] = int(len(parts["train"]))
     else:
@@ -102,9 +132,12 @@ def measure(args: argparse.Namespace) -> dict:
         t = clock()
         detector.fit(fit_x)
         stages["fit"] = clock() - t
+        rss_fitted = current_rss_mb()
         t = clock()
         scores = detector.score(test_x)
         stages["score"] = clock() - t
+        rss_scored = current_rss_mb()
+        score_rows, scored_frame = detector.score, test_x
         settings = detector.settings() if hasattr(detector, "settings") else {}
         selection = getattr(detector, "selection", None)
         if selection:
@@ -128,7 +161,16 @@ def measure(args: argparse.Namespace) -> dict:
     record["score_ms_per_1000_units"] = round(
         1000 * stages["score"] / max(len(scores), 1) * 1000, 3
     )
-    record["rss_mb"] = {"start": rss_start, "after_load": rss_loaded, "peak": peak_rss_mb()}
+    record["rss_mb"] = {
+        "start": rss_start,
+        "after_load": rss_loaded,
+        "after_fit": rss_fitted,
+        "after_score": rss_scored,
+        "peak": peak_rss_mb(),
+    }
+    if args.latency:
+        # scoring only: featurization of a single row is not part of this measurement
+        record["serving"] = serving_profile(score_rows, scored_frame)
     record["threads"] = {name: os.environ.get(name) for name in THREAD_VARIABLES}
     return record
 
@@ -150,6 +192,7 @@ def main() -> int:
         "--views", type=Path, default=Path(os.environ.get("ETL_VIEWS", ROOT / "data/experimental"))
     )
     parser.add_argument("--synthetic", action="store_true")
+    parser.add_argument("--latency", action="store_true", help="also profile single-row and batch")
     args = parser.parse_args()
     print(json.dumps(measure(args), sort_keys=True))
     return 0

@@ -116,3 +116,22 @@ def test_the_specification_is_self_consistent():
     assert len(ids) == len(set(ids))
     assert SPEC["limits"]["load5_per_core"] == 0.5 and SPEC["repetitions"] == 5
     assert all(t["train_rows"] > 5000 for t in SPEC["tables"])
+
+
+def test_the_serving_profile_reports_latency_and_throughput_by_batch_size():
+    import sys
+    from pathlib import Path
+
+    import pandas as pd
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from tools import isolated_cost_worker as worker
+
+    seen = []
+    out = worker.serving_profile(
+        lambda part: seen.append(len(part)), pd.DataFrame({"a": range(50)})
+    )
+    assert set(out["batches"]) == {"1", "10"} and out["calls"] == worker.LATENCY_CALLS
+    assert seen == [1] * worker.LATENCY_CALLS + [10] * worker.LATENCY_CALLS
+    for row in out["batches"].values():
+        assert 0 <= row["median_ms"] <= row["p95_ms"]

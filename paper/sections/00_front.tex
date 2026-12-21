@@ -38,7 +38,7 @@ Two features of real pipelines are poorly served by the tabular benchmark. First
 with the structure of the data. A flat table fails by row, a sensor series by window, a log by sequence, a
 relational extract by a broken reference, a document store by a missing path, and an ETL run by the load
 itself. A single row-level score cannot be compared across these without a rule for what is being scored.
-Second, a threshold is part of the method. The same scores yield a precision of a few percent or a few tens of
+Second, a threshold is part of the method. On one proxy-labelled table, the same scores yield a precision of a few percent or a few tens of
 percent depending on how many alerts are allowed, and the allowance is not a property of the detector.
 
 This paper describes a benchmark designed around those two points and the platform that supports it. Its
