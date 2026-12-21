@@ -52,7 +52,9 @@ def load(directory: Path, spec: dict[str, Any]) -> list[dict[str, Any]]:
             status = entry["status"]
             stderr = entry.get("stderr", "")
             if status == "failed" and (
-                ca.NOT_APPLICABLE in stderr or "InapplicableFailure" in stderr
+                ca.NOT_APPLICABLE in stderr
+                or "InapplicableFailure" in stderr
+                or "injection_validated" in stderr
             ):
                 status = "not_applicable"
             last[entry["digest"][:16]] = status
