@@ -173,6 +173,19 @@ Outputs: [unit-level pilot panel and authorization draft](../../verification/var
 | [#153](https://github.com/theobigand/etl-anomaly-benchmark/issues/153) | Pilot statistical design: estimands, budgets, identifiability and conservative sample size | thesis | approval | #152 |
 | [#154](https://github.com/theobigand/etl-anomaly-benchmark/issues/154) | Protocol amendments for new execution pathways and category-specific units | thesis | approval | #137, #138, #139 |
 
+## Platform direction of 2026-12-21
+
+Approved by the owner on 2026-12-21: [PLATFORM_DIRECTION_2026-12-21.md](PLATFORM_DIRECTION_2026-12-21.md) records the technology
+decisions, the adoption policy and the order of work. Recommended first: the technology register (#464). New issues:
+
+| Issue | Work |
+| --- | --- |
+| [#464](https://github.com/theobigand/etl-anomaly-benchmark/issues/464) | Technology register and documentation corrections |
+| [#465](https://github.com/theobigand/etl-anomaly-benchmark/issues/465) | Instrumentation of the real executor and job runner |
+| [#466](https://github.com/theobigand/etl-anomaly-benchmark/issues/466) | Project job telemetry as an operational data source |
+| [#467](https://github.com/theobigand/etl-anomaly-benchmark/issues/467) | Reference industrial scenario |
+| [#468](https://github.com/theobigand/etl-anomaly-benchmark/issues/468) | Airflow orchestration of real workflows |
+
 ## Existing coverage of the strategic requirements
 
 Reused rather than duplicated: statistics and inference #93, thresholds #94, fair comparisons #95, fault fidelity #96, ablations #97, temporal and cost #98, IMRaD #99, reproducibility and release #100, publication #101, quality gates #103, batch-level study with T423-T430 and the batch pilot T424 #131, typed injection on ineligible tables #77, chronological studies #78, isolated timings #81, governance G01-G05 #109-#112, #116.

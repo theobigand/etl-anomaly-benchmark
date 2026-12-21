@@ -8,6 +8,11 @@ A candidate is scored on: functional need named by an issue; correctness evidenc
 16 GB MacBook Air M4 (measured, not quoted); licence (free software, AGPL images only unmodified and local); maintainability; integration cost with the
 existing stack; operational value. A candidate with no measured need stays a record, not a dependency.
 
+## Adoption policy (approved by the owner, 2026-12-21)
+
+The criteria above rank candidates; no numeric score is computed. Whether a technology is integrated is judged by the policy and
+table in [PLATFORM_DIRECTION_2026-12-21.md](../../roadmap/PLATFORM_DIRECTION_2026-12-21.md).
+
 ## Standing stack (kept)
 
 DuckDB and Parquet (local ELT), dbt Core, Spark in local mode (comparison engine), PostgreSQL (relational integrity), Great Expectations (contracts and
@@ -24,7 +29,7 @@ Tempo, Prometheus and Grafana (observability), structlog, Docker Compose profile
 | Log template mining | in-repo miner, Drain3, embeddings | OB-03 |
 | Hyperparameter optimisation | Optuna, scikit-optimize, in-house nested search | E-04 |
 
-The existing records already show that adding a technology does not add maturity (Spark runs nine times slower than DuckDB on the benchmark mart).
+The existing records already show that adding a technology does not add maturity. The DuckDB and Spark timings recorded so far cover different scopes and environments and are not a comparison (#332).
 A candidate is adopted only when its issue shows a result the standing stack cannot give.
 
 ## Verification
