@@ -1,0 +1,56 @@
+{
+ "base_head": "4812455653192a1b4d8b5a8c5daa8afa710895b4",
+ "command": "python -m mutmut run \"research.site_studies.*\" in a scratch copy of the working tree on a case-sensitive APFS volume, narrowed pyproject (only_mutate = research/site_studies.py and research/engine_tuning.py; test selection = research/tests/test_site_studies.py and research/tests/test_engine_tuning.py; the committed explorer data and study evidence copied in), generated mutants and statistics rebuilt from scratch",
+ "date": "2026-12-21",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.11.17 (uv .venv)"
+ },
+ "kind": "local focused measurement of research/site_studies.py against its current source; not the controller campaign, not attested",
+ "modules": {
+  "research/site_studies.py": {
+   "eligible": 1162,
+   "killed": 1134,
+   "level": "L2",
+   "raw_score": 97.59,
+   "source_sha256": "469d27f70a4c920007ceebd056065bc861cd3a66e583a619536e59d66999c9fe",
+   "status": "PASS_RAW",
+   "survived": 28,
+   "threshold": 90
+  }
+ },
+ "note": "No survivor was marked equivalent and none was owner-reviewed. The module is a projection of committed analysis files; the decisive test compares the whole payload with the committed explorer data. The same run covered the TunableReconstruction and TunableAutoencoder classes of research/engine_tuning.py (the score here counts site_studies only).",
+ "survivors": {
+  "research/site_studies.py": [
+   "x__design__mutmut_10",
+   "x__design__mutmut_21",
+   "x__design__mutmut_23",
+   "x__design__mutmut_8",
+   "x__design__mutmut_9",
+   "x__execution__mutmut_24",
+   "x__execution__mutmut_26",
+   "x__execution__mutmut_31",
+   "x__json__mutmut_4",
+   "x__later__mutmut_102",
+   "x__later__mutmut_105",
+   "x__later__mutmut_106",
+   "x__later__mutmut_107",
+   "x__later__mutmut_14",
+   "x__later__mutmut_15",
+   "x__later__mutmut_25",
+   "x__later__mutmut_33",
+   "x__later__mutmut_34",
+   "x__later__mutmut_37",
+   "x__later__mutmut_57",
+   "x__later__mutmut_60",
+   "x__later__mutmut_61",
+   "x__later__mutmut_69",
+   "x__later__mutmut_83",
+   "x__later__mutmut_90",
+   "x__later__mutmut_96",
+   "x__sha__mutmut_4",
+   "x_studies_payload__mutmut_134"
+  ]
+ }
+}

@@ -37,12 +37,15 @@ import json
 import os
 import time
 import tracemalloc
+import warnings
 from pathlib import Path
 from typing import Any, ClassVar
 
 import numpy as np
 import pandas as pd
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.metrics import roc_auc_score
+from sklearn.neural_network import MLPRegressor
 
 from etl_benchmark.quality import autoencoder, deep, ml
 
@@ -63,6 +66,76 @@ MIN_ROWS = 60
 #: does not see the faults it is later scored on
 FAULT_KINDS = ("correlation", "cluster", "heavy_tail")
 #: detector -> (class, search space: argument -> candidate values)
+
+
+class TunableReconstruction(autoencoder.ReconstructionModel):
+    """The reconstruction network with a learning rate and a bottleneck width as options.
+
+    Kept here, outside the scientific fingerprint, so that the library detector and every archived
+    run stay byte-for-byte what they were: at the defaults (0.001 and 0.5) the network, its seed and
+    its scores are those of ``ReconstructionModel`` (checked by a test).
+    """
+
+    def __init__(
+        self,
+        contamination: float,
+        random_state: int,
+        max_iter: int,
+        learning_rate_init: float = 0.001,
+        bottleneck: float = 0.5,
+    ) -> None:
+        super().__init__(contamination, random_state, max_iter)
+        self.learning_rate_init = learning_rate_init
+        self.bottleneck = bottleneck
+
+    def fit(self, x: np.ndarray) -> TunableReconstruction:
+        width = x.shape[1]
+        network = MLPRegressor(
+            hidden_layer_sizes=(max(width, 2), max(int(width * self.bottleneck), 1), max(width, 2)),
+            max_iter=self.max_iter,
+            learning_rate_init=self.learning_rate_init,
+            random_state=self.random_state,
+        )
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", ConvergenceWarning)
+            network.fit(x, x.ravel() if width == 1 else x)
+        self.network_ = network
+        self.threshold_ = float(np.quantile(self.decision_function(x), 1.0 - self.contamination))
+        return self
+
+
+class TunableAutoencoder(autoencoder.AutoencoderDetector):
+    """``AutoencoderDetector`` whose learning rate and bottleneck width can be set."""
+
+    def __init__(
+        self,
+        columns: list[str] | None = None,
+        max_iter: int = 300,
+        learning_rate_init: float = 0.001,
+        bottleneck: float = 0.5,
+        **kwargs: Any,
+    ) -> None:
+        super().__init__(columns=columns, max_iter=max_iter, **kwargs)
+        self.learning_rate_init = learning_rate_init
+        self.bottleneck = bottleneck
+
+    def _build_estimator(self) -> TunableReconstruction:
+        return TunableReconstruction(
+            self.contamination,
+            self.random_state,
+            self.max_iter,
+            self.learning_rate_init,
+            self.bottleneck,
+        )
+
+    def settings(self) -> dict[str, object]:
+        return {
+            **super().settings(),
+            "learning_rate_init": self.learning_rate_init,
+            "bottleneck": self.bottleneck,
+        }
+
+
 SPACES: dict[str, tuple[type, dict[str, list[Any]]]] = {
     "iforest": (
         ml.IsolationForestDetector,
@@ -75,7 +148,7 @@ SPACES: dict[str, tuple[type, dict[str, list[Any]]]] = {
     "knn": (ml.KNNDetector, {"n_neighbors": [3, 5, 10, 20, 40], "method": ["largest", "mean"]}),
     "hbos": (ml.HBOSDetector, {"n_bins": [5, 10, 20, 40], "alpha": [0.05, 0.1, 0.3]}),
     "autoencoder": (
-        autoencoder.AutoencoderDetector,
+        TunableAutoencoder,
         {
             "max_iter": [100, 300, 600],
             "learning_rate_init": [0.0003, 0.001, 0.003],

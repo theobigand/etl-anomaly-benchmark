@@ -37,3 +37,7 @@ Area under the ROC curve reads "reduces" for the pooled tuned-minus-default cont
   defaults and epoch counts are searched only coarsely, one network seed per run, CPU, and the criterion is synthetic faults. Do not read the result as "neural detectors cannot be improved".
 - Selection between configurations is noisy (the same tuning run differs by seed as much as tables differ), so a single tuned run is not a stable improvement.
 - Sixteen small exposed tables, three arms, defaults of four neural detectors; ceiling and floor effects limit what some arms can show. Hypothesis-generating; nothing here changes the confirmatory protocol, sizing or reserve.
+
+## Note on the tunable autoencoder (2026-12-21)
+
+The tuned runs of this study were executed with a version of the library autoencoder that accepted the learning rate and the bottleneck width. That change has since been moved out of `src/` into `research/engine_tuning.py` (`TunableAutoencoder`), so the library detector and every archived run keep their original source fingerprint. At the defaults (0.001 and 0.5) the network, its seed and its scores are those of the library detector (checked by a test), and the hidden layer sizes are the same integers, so the registered search space and the recorded results are unchanged. The results were not re-run; a replay at the registering commit remains the reproduction check.

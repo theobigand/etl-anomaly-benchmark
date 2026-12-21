@@ -18,3 +18,7 @@ and killed the mutants of the neural tuning additions (time-limit default, check
 The 45 survivors are: 38 in `evaluate_data` outside this change (default arguments, error messages of earlier checks, deep-copy and keyword-argument forms, integrity-check comparisons; pre-existing and disclosed, not addressed here), and 7 equivalent mutants in the changed code (`float("INF")`
 for `float("inf")`, `dtype=None` on arrays that are already float, `index=None` for `index=False` in a hash, `or` for `and` in a branch whose result is only used when the other operand is true, and two zero-guards of the cost-aware rule that no test input reaches). They are reviewed as equivalent by reading, not by execution, and
 are not approved into the governed equivalence file.
+
+## Addendum 2026-12-21
+
+The learning-rate and bottleneck options of the autoencoder moved out of the library source into `research/engine_tuning.py`, so the mutants of `ReconstructionModel` listed above no longer exist; the equivalent classes (`TunableReconstruction`, `TunableAutoencoder`) were mutated again with the new explorer module `research/site_studies.py` (record `docs/thesis-remediation/evidence/focused-site-studies-2026-12-21/measurement.json`): 1,248 mutants, 1,210 killed, 38 survived; site_studies alone 1,162 eligible, 1,134 killed (97.59 percent, threshold 90 for level L2). Eight of the survivors are in the new tunable classes (default-argument and attribute-initialisation forms, not reviewed as equivalent).

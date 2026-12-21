@@ -65,7 +65,7 @@ def test_the_configuration_spaces_are_pinned():
         "knn": ("KNNDetector", ["n_neighbors", "method"]),
         "hbos": ("HBOSDetector", ["n_bins", "alpha"]),
         "autoencoder": (
-            "AutoencoderDetector",
+            "TunableAutoencoder",
             ["max_iter", "learning_rate_init", "bottleneck"],
         ),
         "vae": ("VAEDetector", ["epoch_num", "lr", "latent_dim"]),
@@ -597,3 +597,23 @@ def test_a_failed_neural_style_trial_reports_no_convergence_and_untraced_memory(
     assert trial["converged"] is None and trial["peak_bytes"] == 0
     traced = et.run_trial(Boom, {}, df, df, labels)
     assert "converged" not in traced and "memory_traced" not in traced
+
+
+def test_the_tunable_autoencoder_is_the_library_autoencoder_at_its_defaults():
+    from etl_benchmark.quality.autoencoder import AutoencoderDetector
+
+    wide = pd.DataFrame(np.random.default_rng(0).normal(size=(200, 8)), columns=list("abcdefgh"))
+    plain = AutoencoderDetector(max_iter=20).fit(wide)
+    tunable = et.TunableAutoencoder(max_iter=20).fit(wide)
+    assert np.array_equal(plain.score(wide).to_numpy(), tunable.score(wide).to_numpy())
+    assert tunable.settings()["hidden_layer_sizes"] == plain.settings()["hidden_layer_sizes"]
+    assert (tunable.settings()["learning_rate_init"], tunable.settings()["bottleneck"]) == (
+        0.001,
+        0.5,
+    )
+    narrow = et.TunableAutoencoder(max_iter=5, bottleneck=0.25, learning_rate_init=0.01).fit(wide)
+    assert narrow.settings()["hidden_layer_sizes"] == [8, 2, 8]
+    assert narrow._fitted_model().network_.learning_rate_init == 0.01
+    one = pd.DataFrame({"a": np.arange(50.0)})
+    assert et.TunableAutoencoder(max_iter=5).fit(one).settings()["hidden_layer_sizes"] == [2, 1, 2]
+    assert et.SPACES["autoencoder"][0] is et.TunableAutoencoder
