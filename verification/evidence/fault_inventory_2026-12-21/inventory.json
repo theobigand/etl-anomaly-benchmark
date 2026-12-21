@@ -1,0 +1,1271 @@
+{
+ "counts": {
+  "conceptual": 34,
+  "evaluated": 10,
+  "implemented": 26,
+  "incident_supported": 0,
+  "leaves": 34,
+  "operators": 29,
+  "p_tab_operators": 15,
+  "p_tab_validated": 15,
+  "verified": 24
+ },
+ "coverage": [
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D1",
+   "name": "Scaled values",
+   "operators": [
+    "P-X:P-TAB:scale"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D2",
+   "name": "Shifted values",
+   "operators": [
+    "P-X:P-TAB:shift",
+    "P-X:P-TAB:shift_correlated"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D3",
+   "name": "Duplicated records",
+   "operators": [
+    "B:duplicate_load",
+    "P-X:P-TAB:duplicate_row"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D4",
+   "name": "Missing-value spike",
+   "operators": [
+    "B:null_spike",
+    "P-X:P-TAB:missing_random",
+    "P-X:P-TAB:missing_conditional"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D5",
+   "name": "Silent value corruption",
+   "operators": [
+    "B:silent_corruption",
+    "P-X:P-TAB:invalid_category"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D6",
+   "name": "Format and type corruption",
+   "operators": [
+    "P-X:P-TAB:malformed_format"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "T1",
+   "name": "Level shift",
+   "operators": [
+    "P-X:P-TS:level_shift"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "T2",
+   "name": "Spike",
+   "operators": [
+    "P-X:P-TS:spike"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "T3",
+   "name": "Stale data",
+   "operators": [
+    "B:stale_batch"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": false,
+   "incident_supported": false,
+   "leaf": "T4",
+   "name": "Gap or missing window",
+   "operators": [],
+   "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": false,
+   "incident_supported": false,
+   "leaf": "T5",
+   "name": "Seasonality or trend break",
+   "operators": [],
+   "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "S1",
+   "name": "Broken reference",
+   "operators": [
+    "U:P-REL",
+    "R:inject_orphans"
+   ],
+   "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "S2",
+   "name": "Dropped event",
+   "operators": [
+    "P-X:P-SEQ:drop_event"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "S3",
+   "name": "Reordered events",
+   "operators": [
+    "U:P-SEQ"
+   ],
+   "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "S4",
+   "name": "Nested type change",
+   "operators": [
+    "P-X:P-NEST:type_change"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "S5",
+   "name": "Schema drop or drift",
+   "operators": [
+    "B:schema_drop"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "M1",
+   "name": "Cross-field invariant violation",
+   "operators": [
+    "P-X:P-TAB:order_violation"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": false,
+   "incident_supported": false,
+   "leaf": "M2",
+   "name": "Domain-rule violation",
+   "operators": [],
+   "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "B1",
+   "name": "Partial load",
+   "operators": [
+    "B:partial_load"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "B2",
+   "name": "Distribution shift of a batch",
+   "operators": [
+    "B:distribution_shift"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "B3",
+   "name": "Unit change of a batch",
+   "operators": [
+    "B:unit_change"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "X1",
+   "name": "Duplicate rows through a pipeline stage",
+   "operators": [
+    "F:duplicate_rows"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "X2",
+   "name": "Outlier through a pipeline stage",
+   "operators": [
+    "F:univariate_outlier"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": false,
+   "incident_supported": false,
+   "leaf": "X3",
+   "name": "Job failure, retry or partial publication",
+   "operators": [],
+   "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": false,
+   "incident_supported": false,
+   "leaf": "O1",
+   "name": "Resource or latency anomaly",
+   "operators": [],
+   "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": false,
+   "incident_supported": false,
+   "leaf": "O2",
+   "name": "Log pattern anomaly",
+   "operators": [],
+   "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": false,
+   "incident_supported": false,
+   "leaf": "W1",
+   "name": "Late or out-of-order events",
+   "operators": [],
+   "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D7",
+   "name": "Disguised missing value",
+   "operators": [
+    "P-X:P-TAB:disguised_missing"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D8",
+   "name": "Text-level corruption",
+   "operators": [
+    "P-X:P-TAB:text_typo"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D9",
+   "name": "Inconsistent representation",
+   "operators": [
+    "P-X:P-TAB:representation_variant"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": true,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D10",
+   "name": "Misaligned or swapped fields",
+   "operators": [
+    "P-X:P-TAB:misaligned_fields"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D11",
+   "name": "Near-duplicate records",
+   "operators": [
+    "P-X:P-TAB:near_duplicate_row"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D12",
+   "name": "Collective displacement",
+   "operators": [
+    "P-X:P-TAB:collective_shift"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": false,
+   "incident_supported": false,
+   "leaf": "M3",
+   "name": "Dependency violation",
+   "operators": [],
+   "verified": false
+  }
+ ],
+ "operators": [
+  {
+   "added": "before 2026-12-21",
+   "applicability": "a numeric column with two distinct values, else a legacy fallback",
+   "evaluated_in": [
+    "exploratory-e1-2026-12-04",
+    "exploratory-e10-factorial-2026-12-20",
+    "exploratory-e3-new-clusters-2026-12-05",
+    "exploratory-e4-small-sources-2026-12-06",
+    "exploratory-e5-non-uci-2026-12-19",
+    "exploratory-e6-neural-2026-12-20",
+    "exploratory-e7-tuning-2026-12-20",
+    "exploratory-e9-tuned-neural-2026-12-20",
+    "rules-versus-models-2026-12-21"
+   ],
+   "family": null,
+   "ground_truth": "row ids of the changed rows",
+   "identity": "H-P-TAB-SCALE",
+   "ineffective_injection_detected": true,
+   "limitation": "single column; zeros are excluded unless too few rows remain",
+   "operator": "scale",
+   "pair_of": null,
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:scale",
+   "severity": "multiplicative factor on the first numeric column",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "D1"
+   ],
+   "tests": [
+    "research/tests/test_aiops_feasibility.py",
+    "research/tests/test_campaign_analysis.py",
+    "research/tests/test_campaign_runner.py",
+    "research/tests/test_compatibility_model.py",
+    "research/tests/test_e4_analysis.py",
+    "research/tests/test_engine_leakage.py",
+    "research/tests/test_experimental_views.py",
+    "research/tests/test_extension_analysis.py",
+    "research/tests/test_fusion_analysis.py",
+    "research/tests/test_injection.py",
+    "research/tests/test_injection_contracts.py",
+    "research/tests/test_injection_coverage.py",
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mixed_contracts.py",
+    "research/tests/test_lstm_contracts.py",
+    "research/tests/test_multi_schema_command.py",
+    "research/tests/test_multimodal_fusion.py",
+    "research/tests/test_normalise.py",
+    "research/tests/test_operational_baselines.py",
+    "research/tests/test_operational_corpus.py",
+    "research/tests/test_operational_figures.py",
+    "research/tests/test_operational_nlp.py",
+    "research/tests/test_operators.py",
+    "research/tests/test_protocol_engine.py",
+    "research/tests/test_protocol_engine_amendments.py",
+    "research/tests/test_row_fault_operators_engine.py",
+    "research/tests/test_score_shift.py",
+    "research/tests/test_site_export.py",
+    "research/tests/test_small_source_profile.py",
+    "research/tests/test_target_framework.py",
+    "research/tests/test_typed_figures.py",
+    "research/tests/test_unit_executor_amendments.py",
+    "research/tests/test_x1_analysis.py",
+    "tests/test_comparison_analysis.py",
+    "tests/test_factorial_analysis.py",
+    "tests/test_pool_preprocessing_contract.py",
+    "tests/test_synthetic.py",
+    "tests/test_temporal_pilot.py",
+    "tests/test_temporal_pilot_contracts.py",
+    "tests/test_window_drift_contracts.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "applicability": "a numeric column with two distinct values, else the legacy fallback",
+   "evaluated_in": [
+    "exploratory-e1-2026-12-04",
+    "exploratory-e10-factorial-2026-12-20",
+    "exploratory-e3-new-clusters-2026-12-05",
+    "exploratory-e4-small-sources-2026-12-06",
+    "exploratory-e5-non-uci-2026-12-19",
+    "exploratory-e6-neural-2026-12-20",
+    "exploratory-e7-tuning-2026-12-20",
+    "exploratory-e8-fit-cap-2026-12-20",
+    "exploratory-e9-tuned-neural-2026-12-20",
+    "rules-versus-models-2026-12-21"
+   ],
+   "family": null,
+   "ground_truth": "row ids of the changed rows",
+   "identity": "H-P-TAB-SHIFT",
+   "ineffective_injection_detected": true,
+   "limitation": "single column; rows drawn at random",
+   "operator": "shift",
+   "pair_of": null,
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:shift",
+   "severity": "additive, in standard deviations of the first numeric column",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "D2"
+   ],
+   "tests": [
+    "research/tests/test_campaign_analysis.py",
+    "research/tests/test_campaign_runner.py",
+    "research/tests/test_e4_analysis.py",
+    "research/tests/test_engine_leakage.py",
+    "research/tests/test_fusion_analysis.py",
+    "research/tests/test_injection_coverage.py",
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_operational_figures.py",
+    "research/tests/test_operational_performance.py",
+    "research/tests/test_operators.py",
+    "research/tests/test_pilot_runner.py",
+    "research/tests/test_pipeline_batch_summary.py",
+    "research/tests/test_prevalence_shift.py",
+    "research/tests/test_protocol_engine.py",
+    "research/tests/test_protocol_engine_amendments.py",
+    "research/tests/test_score_shift.py",
+    "research/tests/test_site_export.py",
+    "research/tests/test_temporal_decision.py",
+    "research/tests/test_typed_summary.py",
+    "research/tests/test_unit_executor.py",
+    "research/tests/test_unit_runner.py",
+    "research/tests/test_x1_analysis.py",
+    "tests/test_detector_pareto.py",
+    "tests/test_detector_tuning_study.py",
+    "tests/test_drift_contracts.py",
+    "tests/test_factorial_analysis.py",
+    "tests/test_fit_cap_analysis.py",
+    "tests/test_ml.py",
+    "tests/test_neural_study_summary.py",
+    "tests/test_reproduce.py",
+    "tests/test_temporal_pilot.py",
+    "tests/test_tuned_neural_analysis.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "applicability": "numeric columns with a free sentinel",
+   "evaluated_in": [
+    "rules-versus-models-2026-12-21"
+   ],
+   "family": null,
+   "ground_truth": "row ids of the changed rows",
+   "identity": "H-P-TAB-DISGUISED_MISSING",
+   "ineffective_injection_detected": true,
+   "limitation": "numeric columns only; the cell is not missing in the table's own sense",
+   "operator": "disguised_missing",
+   "pair_of": null,
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:disguised_missing",
+   "severity": "none (placeholder)",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "D7"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_rows.py",
+    "research/tests/test_row_fault_operators_engine.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "applicability": "two numeric columns",
+   "evaluated_in": [
+    "rules-versus-models-2026-12-21"
+   ],
+   "family": null,
+   "ground_truth": "row ids of the changed rows",
+   "identity": "H-P-TAB-MISALIGNED_FIELDS",
+   "ineffective_injection_detected": true,
+   "limitation": "may label a row whose two values are both missing (no change, refused by the effectiveness check); an integer column receives only the integer part",
+   "operator": "misaligned_fields",
+   "pair_of": null,
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:misaligned_fields",
+   "severity": "none (exchange)",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "D10"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_rows.py",
+    "research/tests/test_row_fault_operators_engine.py",
+    "research/tests/test_text_operators_pinned.py",
+    "tests/test_comparison_analysis.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "applicability": "a text column with two distinct values",
+   "evaluated_in": [
+    "rules-versus-models-2026-12-21"
+   ],
+   "family": null,
+   "ground_truth": "row ids of the changed rows",
+   "identity": "H-P-TAB-INVALID_CATEGORY",
+   "ineffective_injection_detected": true,
+   "limitation": "version 1.0 may overwrite a missing cell",
+   "operator": "invalid_category",
+   "pair_of": null,
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:invalid_category",
+   "severity": "none (new code)",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "D5"
+   ],
+   "tests": [
+    "research/tests/test_comparison_conditions.py",
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_text_operators_pinned.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "applicability": "a text column with a cell of two or more characters",
+   "evaluated_in": [
+    "rules-versus-models-2026-12-21"
+   ],
+   "family": null,
+   "ground_truth": "row ids of the changed rows",
+   "identity": "H-P-TAB-MALFORMED_FORMAT",
+   "ineffective_injection_detected": true,
+   "limitation": "one character class break only",
+   "operator": "malformed_format",
+   "pair_of": null,
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:malformed_format",
+   "severity": "none (one character becomes #)",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "D6"
+   ],
+   "tests": [
+    "research/tests/test_comparison_conditions.py",
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_text_operators_pinned.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "two numeric columns",
+   "evaluated_in": [],
+   "family": "displacement",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-SHIFT-JOINT",
+   "ineffective_injection_detected": true,
+   "limitation": "joint additive shift along the correlation signs, Euclidean displacement = severity",
+   "operator": "shift_correlated",
+   "pair_of": "shift",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:shift_correlated",
+   "severity": "default 4.0, see description",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "D2"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "one numeric column",
+   "evaluated_in": [],
+   "family": "displacement",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-SHIFT-GROUP",
+   "ineffective_injection_detected": true,
+   "limitation": "the shift of the first numeric column on a group of mutual neighbours",
+   "operator": "collective_shift",
+   "pair_of": "shift",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:collective_shift",
+   "severity": "default 4.0, see description",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "D12"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "two columns, one numeric",
+   "evaluated_in": [],
+   "family": "missingness",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-MISSING-RANDOM",
+   "ineffective_injection_detected": true,
+   "limitation": "a cell of a randomly drawn row becomes missing",
+   "operator": "missing_random",
+   "pair_of": "missing_conditional",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:missing_random",
+   "severity": "none",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "D4"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "two columns, one numeric",
+   "evaluated_in": [],
+   "family": "missingness",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-MISSING-COND",
+   "ineffective_injection_detected": true,
+   "limitation": "a cell becomes missing in rows whose conditioning column is in its upper quartile",
+   "operator": "missing_conditional",
+   "pair_of": "missing_random",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:missing_conditional",
+   "severity": "none",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "D4"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "two rows that differ",
+   "evaluated_in": [],
+   "family": "duplication",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-DUP-EXACT",
+   "ineffective_injection_detected": true,
+   "limitation": "a row takes the exact values of another row",
+   "operator": "duplicate_row",
+   "pair_of": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:duplicate_row",
+   "severity": "none",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "D3"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "one numeric column",
+   "evaluated_in": [],
+   "family": "duplication",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-DUP-NEAR",
+   "ineffective_injection_detected": true,
+   "limitation": "a row takes the values of another row with one numeric cell perturbed slightly",
+   "operator": "near_duplicate_row",
+   "pair_of": "duplicate_row",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:near_duplicate_row",
+   "severity": "default 0.05, see description",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "D11"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "a numeric pair ordered in the partition",
+   "evaluated_in": [],
+   "family": "invariant",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-ORDER",
+   "ineffective_injection_detected": true,
+   "limitation": "the two ordered values of a row are exchanged",
+   "operator": "order_violation",
+   "pair_of": "misaligned_fields",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:order_violation",
+   "severity": "none",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "M1"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "a text column",
+   "evaluated_in": [],
+   "family": "text",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-REPR-VARIANT",
+   "ineffective_injection_detected": true,
+   "limitation": "a text value changes case, or gains a trailing space when it has no letter",
+   "operator": "representation_variant",
+   "pair_of": "malformed_format",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:representation_variant",
+   "severity": "none",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "D9"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "a text column",
+   "evaluated_in": [],
+   "family": "text",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-TYPO",
+   "ineffective_injection_detected": true,
+   "limitation": "two adjacent different characters of a text value are exchanged",
+   "operator": "text_typo",
+   "pair_of": "malformed_format",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:text_typo",
+   "severity": "none",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "D8"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "before 2026-12-21",
+   "applicability": "a numeric series with whole windows",
+   "evaluated_in": [
+    "exploratory-e1-2026-12-04",
+    "exploratory-e1b-ts-dtype-2026-12-04",
+    "exploratory-e3-new-clusters-2026-12-05",
+    "exploratory-e4-small-sources-2026-12-06"
+   ],
+   "family": null,
+   "ground_truth": "window ids",
+   "identity": "H-P-TS-LEVEL_SHIFT",
+   "ineffective_injection_detected": "injection_effective of the engine",
+   "limitation": "no per-operator validator in this milestone",
+   "operator": "level_shift",
+   "pair_of": null,
+   "protocol": "P-TS",
+   "reference": "P-X:P-TS:level_shift",
+   "severity": "multiple of the series spread",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "T1"
+   ],
+   "tests": [
+    "research/tests/test_compatibility_model.py",
+    "research/tests/test_detector_applicability.py",
+    "research/tests/test_engine_leakage.py",
+    "research/tests/test_operators.py",
+    "research/tests/test_protocol_engine_amendments.py",
+    "research/tests/test_structural_operators.py",
+    "research/tests/test_unit_executor_amendments.py"
+   ],
+   "unit": "time window",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "applicability": "a numeric series with whole windows",
+   "evaluated_in": [
+    "exploratory-e1-2026-12-04",
+    "exploratory-e1b-ts-dtype-2026-12-04",
+    "exploratory-e3-new-clusters-2026-12-05",
+    "exploratory-e4-small-sources-2026-12-06"
+   ],
+   "family": null,
+   "ground_truth": "window ids",
+   "identity": "H-P-TS-SPIKE",
+   "ineffective_injection_detected": "injection_effective of the engine",
+   "limitation": "no per-operator validator in this milestone",
+   "operator": "spike",
+   "pair_of": null,
+   "protocol": "P-TS",
+   "reference": "P-X:P-TS:spike",
+   "severity": "multiple of the series spread",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "T2"
+   ],
+   "tests": [
+    "research/tests/test_campaign_runner.py",
+    "research/tests/test_engine_leakage.py",
+    "research/tests/test_fusion_analysis.py",
+    "research/tests/test_natural_temporal.py",
+    "research/tests/test_operators.py",
+    "research/tests/test_protocol_engine_amendments.py",
+    "research/tests/test_unit_executor_amendments.py"
+   ],
+   "unit": "time window",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "applicability": "event logs with ordered sequences",
+   "evaluated_in": [
+    "exploratory-e2-structural-2026-12-04",
+    "exploratory-e4-small-sources-2026-12-06"
+   ],
+   "family": null,
+   "ground_truth": "sequence ids",
+   "identity": "H-P-SEQ-DROP_EVENT",
+   "ineffective_injection_detected": "injection_effective of the engine",
+   "limitation": "no per-operator validator in this milestone",
+   "operator": "drop_event",
+   "pair_of": null,
+   "protocol": "P-SEQ",
+   "reference": "P-X:P-SEQ:drop_event",
+   "severity": "whole number of events dropped",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "S2"
+   ],
+   "tests": [
+    "research/tests/test_fault_protocols.py",
+    "research/tests/test_protocol_engine_amendments.py",
+    "research/tests/test_structural_operators.py"
+   ],
+   "unit": "event sequence",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "applicability": "nested records with a target path present in the training records",
+   "evaluated_in": [
+    "exploratory-e2-structural-2026-12-04",
+    "exploratory-e4-small-sources-2026-12-06"
+   ],
+   "family": null,
+   "ground_truth": "record ids",
+   "identity": "H-P-NEST-TYPE_CHANGE",
+   "ineffective_injection_detected": "injection_effective of the engine",
+   "limitation": "no per-operator validator in this milestone",
+   "operator": "type_change",
+   "pair_of": null,
+   "protocol": "P-NEST",
+   "reference": "P-X:P-NEST:type_change",
+   "severity": "1 (single level)",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "S4"
+   ],
+   "tests": [
+    "research/tests/test_protocol_engine_amendments.py",
+    "research/tests/test_structural_operators.py"
+   ],
+   "unit": "nested record",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-BATCH-PARTIAL_LOAD",
+   "operator": "partial_load",
+   "protocol": "batch",
+   "reference": "B:partial_load",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "B1"
+   ],
+   "tests": [
+    "research/tests/test_pipeline_batch.py",
+    "research/tests/test_pipeline_batch_summary.py",
+    "research/tests/test_registry_units.py",
+    "tests/test_document_batch_pilot.py",
+    "tests/test_event_window_pilot.py"
+   ],
+   "unit": "load",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-BATCH-DUPLICATE_LOAD",
+   "operator": "duplicate_load",
+   "protocol": "batch",
+   "reference": "B:duplicate_load",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "D3"
+   ],
+   "tests": [
+    "research/tests/test_pipeline_batch.py",
+    "research/tests/test_pipeline_batch_summary.py",
+    "tests/test_document_batch_pilot.py",
+    "tests/test_event_window_pilot.py"
+   ],
+   "unit": "load",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-BATCH-STALE_BATCH",
+   "operator": "stale_batch",
+   "protocol": "batch",
+   "reference": "B:stale_batch",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "T3"
+   ],
+   "tests": [
+    "research/tests/test_pipeline_batch.py",
+    "research/tests/test_pipeline_batch_summary.py",
+    "tests/test_document_batch_pilot.py",
+    "tests/test_event_window_pilot.py"
+   ],
+   "unit": "load",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-BATCH-NULL_SPIKE",
+   "operator": "null_spike",
+   "protocol": "batch",
+   "reference": "B:null_spike",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "D4"
+   ],
+   "tests": [
+    "research/tests/test_pipeline_batch.py",
+    "research/tests/test_pipeline_batch_summary.py",
+    "tests/test_document_batch_pilot.py"
+   ],
+   "unit": "load",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-BATCH-SCHEMA_DROP",
+   "operator": "schema_drop",
+   "protocol": "batch",
+   "reference": "B:schema_drop",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "S5"
+   ],
+   "tests": [
+    "research/tests/test_pipeline_batch.py",
+    "research/tests/test_pipeline_batch_summary.py",
+    "tests/test_document_batch_pilot.py",
+    "tests/test_event_window_pilot.py"
+   ],
+   "unit": "load",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-BATCH-UNIT_CHANGE",
+   "operator": "unit_change",
+   "protocol": "batch",
+   "reference": "B:unit_change",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "B3"
+   ],
+   "tests": [
+    "research/tests/test_pipeline_batch.py",
+    "research/tests/test_pipeline_batch_summary.py"
+   ],
+   "unit": "load",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-BATCH-DISTRIBUTION_SHIFT",
+   "operator": "distribution_shift",
+   "protocol": "batch",
+   "reference": "B:distribution_shift",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "B2"
+   ],
+   "tests": [
+    "research/tests/test_injection_mixed.py",
+    "research/tests/test_injection_mixed_contracts.py",
+    "research/tests/test_injection_mixed_golden.py",
+    "research/tests/test_pipeline_batch.py",
+    "research/tests/test_pipeline_batch_summary.py",
+    "research/tests/test_typed_mixed_summary_run.py"
+   ],
+   "unit": "load",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-BATCH-SILENT_CORRUPTION",
+   "operator": "silent_corruption",
+   "protocol": "batch",
+   "reference": "B:silent_corruption",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "D5"
+   ],
+   "tests": [
+    "research/tests/test_pipeline_batch.py",
+    "research/tests/test_pipeline_batch_summary.py"
+   ],
+   "unit": "load",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-PIPELINE-DUPLICATE_ROWS",
+   "operator": "duplicate_rows",
+   "protocol": "pipeline",
+   "reference": "F:duplicate_rows",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "X1"
+   ],
+   "tests": [
+    "research/tests/test_compatibility_model.py",
+    "research/tests/test_dbt_integration.py",
+    "research/tests/test_pipeline_faults.py"
+   ],
+   "unit": "pipeline stage",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "identity": "H-PIPELINE-UNIVARIATE_OUTLIER",
+   "operator": "univariate_outlier",
+   "protocol": "pipeline",
+   "reference": "F:univariate_outlier",
+   "status": "implemented, not validated per operator",
+   "taxonomy_leaves": [
+    "X2"
+   ],
+   "tests": [
+    "research/tests/test_chrono_injected.py",
+    "research/tests/test_dbt_integration.py",
+    "research/tests/test_deep_typed.py",
+    "research/tests/test_full_registry_seeds.py",
+    "research/tests/test_injection.py",
+    "research/tests/test_injection_contracts.py",
+    "research/tests/test_injection_mixed.py",
+    "research/tests/test_injection_mixed_contracts.py",
+    "research/tests/test_injection_mixed_golden.py",
+    "research/tests/test_multi_schema.py",
+    "research/tests/test_multi_schema_command.py",
+    "research/tests/test_multi_schema_contracts.py",
+    "research/tests/test_pipeline_faults.py",
+    "research/tests/test_pool_extension_summary.py",
+    "research/tests/test_pool_typed.py",
+    "research/tests/test_schema_rules.py",
+    "research/tests/test_typed_benchmark.py",
+    "research/tests/test_typed_masking.py",
+    "research/tests/test_typed_mixed.py",
+    "research/tests/test_typed_mixed_summary_run.py",
+    "research/tests/test_typed_summary.py",
+    "research/tests/test_typed_summary_contracts.py",
+    "tests/test_cli_smoke.py",
+    "tests/test_script_outputs_synthetic.py",
+    "tests/test_synthetic.py",
+    "tests/test_synthetic_benchmark.py",
+    "tests/test_synthetic_contracts.py"
+   ],
+   "unit": "pipeline stage",
+   "validator": false,
+   "version": "1.0 (historical, behaviour preserved)"
+  }
+ ],
+ "pairs": {
+  "collective_shift": "shift",
+  "duplicate_row": "near_duplicate_row",
+  "missing_conditional": "missing_random",
+  "missing_random": "missing_conditional",
+  "near_duplicate_row": "duplicate_row",
+  "order_violation": "misaligned_fields",
+  "representation_variant": "malformed_format",
+  "shift_correlated": "shift",
+  "text_typo": "malformed_format"
+ }
+}
