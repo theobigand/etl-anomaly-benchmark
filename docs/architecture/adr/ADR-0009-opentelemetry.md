@@ -1,6 +1,6 @@
 # ADR-0009: OpenTelemetry Python
 
-Status: accepted for planning, 2026-11-26. Nothing is installed or imported by this record.
+Status: accepted; installed, demonstrated on synthetic data only. Current state: [technology register](../technology_register.json).
 
 | Field | Value |
 |---|---|

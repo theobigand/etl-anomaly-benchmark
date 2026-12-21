@@ -1,0 +1,676 @@
+{
+ "technologies": [
+  {
+   "name": "Python 3.11 and Conda",
+   "category": "development tool",
+   "status": "used",
+   "role": "Pinned scientific runtime; the environment file is part of the scientific fingerprint.",
+   "consumers": [
+    "experiments/provenance.py"
+   ],
+   "evidence": [
+    "environment.yml"
+   ],
+   "packages": [],
+   "last_live_check": null,
+   "decision_record": "ADR-0001",
+   "explorer_layer": "Scientific Core"
+  },
+  {
+   "name": "pandas and NumPy",
+   "category": "scientific library",
+   "status": "used",
+   "role": "Tables and arrays of the benchmark.",
+   "consumers": [
+    "src/etl_benchmark/registry.py"
+   ],
+   "evidence": [
+    "pyproject.toml"
+   ],
+   "packages": [
+    "pandas",
+    "numpy"
+   ],
+   "last_live_check": null
+  },
+  {
+   "name": "SciPy",
+   "category": "scientific library",
+   "status": "used",
+   "role": "Statistical tests and intervals.",
+   "consumers": [
+    "research/paired_inference.py"
+   ],
+   "evidence": [
+    "pyproject.toml"
+   ],
+   "packages": [
+    "scipy"
+   ],
+   "last_live_check": null
+  },
+  {
+   "name": "scikit-learn",
+   "category": "scientific library",
+   "status": "used",
+   "role": "Classical detectors, metrics and TF-IDF for the operational text study.",
+   "consumers": [
+    "research/operational_nlp.py"
+   ],
+   "evidence": [
+    "pyproject.toml"
+   ],
+   "packages": [
+    "scikit-learn"
+   ],
+   "last_live_check": null
+  },
+  {
+   "name": "PyOD and PyTorch",
+   "category": "scientific library",
+   "status": "used",
+   "role": "Classical and neural detectors of the benchmark.",
+   "consumers": [
+    "src/etl_benchmark/registry.py"
+   ],
+   "evidence": [
+    "pyproject.toml"
+   ],
+   "packages": [
+    "pyod",
+    "torch",
+    "pytorch"
+   ],
+   "last_live_check": null,
+   "decision_record": "ADR-0001",
+   "explorer_layer": "Scientific Core"
+  },
+  {
+   "name": "Faker",
+   "category": "scientific library",
+   "status": "used",
+   "role": "Synthetic values in the generated benchmark data.",
+   "consumers": [
+    "experiments/generate_synthetic.py"
+   ],
+   "evidence": [
+    "pyproject.toml"
+   ],
+   "packages": [
+    "faker"
+   ],
+   "last_live_check": null
+  },
+  {
+   "name": "Matplotlib",
+   "category": "scientific library",
+   "status": "used",
+   "role": "Figures of the paper.",
+   "consumers": [
+    "paper/gen/figs.py"
+   ],
+   "evidence": [
+    "pyproject.toml"
+   ],
+   "packages": [
+    "matplotlib"
+   ],
+   "last_live_check": null
+  },
+  {
+   "name": "pytest, Hypothesis, Ruff and mutmut",
+   "category": "development tool",
+   "status": "used",
+   "role": "Tests, lint and risk-tiered mutation checks that gate changes.",
+   "consumers": [
+    "experiments/check_mutation.py"
+   ],
+   "evidence": [
+    "verification/mutation_risk_policy.json"
+   ],
+   "packages": [
+    "pytest",
+    "pytest-cov",
+    "hypothesis",
+    "ruff",
+    "mutmut"
+   ],
+   "last_live_check": null,
+   "decision_record": "ADR-0001",
+   "explorer_layer": "Verification"
+  },
+  {
+   "name": "Job runner",
+   "category": "infrastructure service",
+   "status": "used",
+   "role": "Resumable local execution of long study jobs with ledgers and attempt logs.",
+   "consumers": [
+    "tools/jobs.py"
+   ],
+   "evidence": [
+    "tools/jobs.py"
+   ],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#466"
+  },
+  {
+   "name": "DuckDB, Arrow and Parquet",
+   "category": "scientific library",
+   "status": "used",
+   "role": "Embedded ELT engine and query store for the synthetic pipeline and the archived telemetry.",
+   "consumers": [
+    "research/elt_pipeline.py",
+    "research/operational_models.py"
+   ],
+   "evidence": [
+    "research/elt_duckdb.py",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "duckdb",
+    "pyarrow"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#341",
+   "limitation": "Synthetic data only.",
+   "decision_record": "ADR-0004",
+   "explorer_layer": "ELT Compute"
+  },
+  {
+   "name": "dbt Core (dbt-duckdb)",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "SQL staging and mart models with tests over the synthetic pipeline output.",
+   "consumers": [
+    "research/elt_pipeline.py"
+   ],
+   "evidence": [
+    "platform/dbt_orders",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "dbt-core",
+    "dbt-duckdb"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#341",
+   "limitation": "One small model family; no downstream decision reads it yet.",
+   "decision_record": "ADR-0005",
+   "explorer_layer": "Data Modeling"
+  },
+  {
+   "name": "Apache Spark (local mode)",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "Second engine for one mart, checked for equivalence with DuckDB on synthetic rows.",
+   "consumers": [
+    "research/spark_elt.py"
+   ],
+   "evidence": [
+    "docs/roadmap/SPARK.md",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "pyspark"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#332",
+   "limitation": "Run by hand, outside the Airflow DAG; recorded timings are not a comparison.",
+   "decision_record": "ADR-0003",
+   "explorer_layer": "ELT Compute"
+  },
+  {
+   "name": "PostgreSQL",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "Disposable store for a referential-integrity experiment on synthetic tables.",
+   "consumers": [
+    "research/pg_relational.py"
+   ],
+   "evidence": [
+    "research/tests/test_pg_relational_live.py",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "postgres",
+    "psycopg"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#467",
+   "limitation": "No pipeline loads it yet.",
+   "decision_record": "ADR-0006",
+   "explorer_layer": "Relational Store"
+  },
+  {
+   "name": "Great Expectations",
+   "category": "scientific library",
+   "status": "used",
+   "role": "Rule baseline in the benchmark, and a declared contract over one synthetic pipeline stage.",
+   "consumers": [
+    "src/etl_benchmark/registry.py",
+    "research/ge_validation.py"
+   ],
+   "evidence": [
+    "docs/roadmap/GX_QUALITY.md"
+   ],
+   "packages": [
+    "great_expectations",
+    "great-expectations"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#333",
+   "limitation": "The pipeline does not yet gate on the operational contract.",
+   "decision_record": "ADR-0007",
+   "explorer_layer": "Data Quality"
+  },
+  {
+   "name": "Apache Airflow",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "Runs the synthetic ELT and dbt pipeline and the orchestration drills.",
+   "consumers": [
+    "platform/dags/elt_pipeline.py"
+   ],
+   "evidence": [
+    "platform/orchestration_check.sh",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "apache-airflow"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#468",
+   "limitation": "No study job runs under Airflow.",
+   "decision_record": "ADR-0002",
+   "explorer_layer": "Orchestration"
+  },
+  {
+   "name": "MLflow",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "Records runs of the synthetic pipeline and links their identifiers and artifact digests.",
+   "consumers": [
+    "research/elt_pipeline.py"
+   ],
+   "evidence": [
+    "platform/mlflow_check.py",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#355",
+   "limitation": "No scientific run or model lifecycle uses it.",
+   "decision_record": "ADR-0008",
+   "explorer_layer": "MLOps Tracking"
+  },
+  {
+   "name": "OpenTelemetry and structlog",
+   "category": "scientific library",
+   "status": "demonstrated",
+   "role": "Events, traces and metrics of the synthetic pipeline and runner, with redaction.",
+   "consumers": [
+    "research/elt_pipeline.py",
+    "research/unit_runner.py"
+   ],
+   "evidence": [
+    "platform/e2e_check.py",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "opentelemetry",
+    "structlog",
+    "opentelemetry-sdk",
+    "opentelemetry-exporter-otlp-proto-http"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#465",
+   "limitation": "The real executor and job runner emit nothing.",
+   "decision_record": "ADR-0009",
+   "explorer_layer": "Instrumentation"
+  },
+  {
+   "name": "Grafana Alloy",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "One collection path from the producers to the stores.",
+   "consumers": [
+    "platform/e2e_check.py"
+   ],
+   "evidence": [
+    "platform/compose.yaml",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "alloy"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#465",
+   "limitation": "Holds telemetry of synthetic runs only.",
+   "decision_record": "ADR-0010",
+   "explorer_layer": "Telemetry Collector"
+  },
+  {
+   "name": "Grafana Loki",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "Log store searched by run and trace identifiers.",
+   "consumers": [
+    "platform/e2e_check.py"
+   ],
+   "evidence": [
+    "platform/compose.yaml",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "loki"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#465",
+   "limitation": "Holds telemetry of synthetic runs only.",
+   "decision_record": "ADR-0011",
+   "explorer_layer": "Observability"
+  },
+  {
+   "name": "Grafana Tempo",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "Trace store for the synthetic pipeline stages.",
+   "consumers": [
+    "platform/e2e_check.py"
+   ],
+   "evidence": [
+    "platform/compose.yaml",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "tempo"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#465",
+   "limitation": "Holds telemetry of synthetic runs only.",
+   "decision_record": "ADR-0012",
+   "explorer_layer": "Observability"
+  },
+  {
+   "name": "Prometheus",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "Metric store for stage durations, retries and data measurements.",
+   "consumers": [
+    "platform/e2e_check.py"
+   ],
+   "evidence": [
+    "platform/compose.yaml",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "prometheus"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#465",
+   "limitation": "Holds telemetry of synthetic runs only.",
+   "decision_record": "ADR-0013",
+   "explorer_layer": "Observability"
+  },
+  {
+   "name": "Grafana",
+   "category": "infrastructure service",
+   "status": "demonstrated",
+   "role": "Provisioned dashboards and alerts over the three stores.",
+   "consumers": [
+    "platform/e2e_check.py"
+   ],
+   "evidence": [
+    "platform/compose.yaml",
+    "docs/roadmap/COMPONENT_CHECKS.md"
+   ],
+   "packages": [
+    "grafana"
+   ],
+   "last_live_check": "2026-11-28",
+   "issue": "#465",
+   "limitation": "Holds telemetry of synthetic runs only.",
+   "decision_record": "ADR-0014",
+   "explorer_layer": "Observability"
+  },
+  {
+   "name": "In-repo log template miner",
+   "category": "scientific library",
+   "status": "used",
+   "role": "Templates for unstructured log lines in the operational text study.",
+   "consumers": [
+    "research/operational_nlp.py"
+   ],
+   "evidence": [
+    "research/log_templates.py"
+   ],
+   "packages": [],
+   "last_live_check": null,
+   "explorer_layer": "AIOps"
+  },
+  {
+   "name": "Drain3",
+   "category": "candidate",
+   "status": "installed",
+   "role": "Possible replacement for the in-repo template miner.",
+   "consumers": [],
+   "evidence": [
+    "platform/compose.yaml"
+   ],
+   "packages": [
+    "drain3"
+   ],
+   "last_live_check": null,
+   "issue": "#305",
+   "limitation": "Smoke-tested only; no code imports it.",
+   "decision_record": "ADR-0016"
+  },
+  {
+   "name": "Docker Compose",
+   "category": "development tool",
+   "status": "used",
+   "role": "Profiles that start each optional service with memory limits.",
+   "consumers": [
+    "platform/smoke.sh"
+   ],
+   "evidence": [
+    "platform/compose.yaml"
+   ],
+   "packages": [],
+   "last_live_check": "2026-11-28"
+  },
+  {
+   "name": "React, TypeScript and Vite",
+   "category": "analytical or presentation platform",
+   "status": "used",
+   "role": "Local static explorer of the committed results.",
+   "consumers": [
+    "site/src/main.tsx"
+   ],
+   "evidence": [
+    "site/package.json"
+   ],
+   "packages": [
+    "react",
+    "react-dom",
+    "react-router-dom",
+    "typescript",
+    "vite",
+    "vitest",
+    "jsdom"
+   ],
+   "last_live_check": null,
+   "limitation": "Kept local; not hosted.",
+   "explorer_layer": "Interactive Explorer"
+  },
+  {
+   "name": "Apache Kafka or Redpanda",
+   "category": "candidate",
+   "status": "candidate",
+   "role": "Under evaluation; not present in the code.",
+   "consumers": [],
+   "evidence": [],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#348"
+  },
+  {
+   "name": "Spark Structured Streaming",
+   "category": "candidate",
+   "status": "candidate",
+   "role": "Under evaluation; not present in the code.",
+   "consumers": [],
+   "evidence": [],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#348"
+  },
+  {
+   "name": "Change data capture",
+   "category": "candidate",
+   "status": "candidate",
+   "role": "Under evaluation; not present in the code.",
+   "consumers": [],
+   "evidence": [],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#348"
+  },
+  {
+   "name": "Apache Iceberg or Delta Lake",
+   "category": "candidate",
+   "status": "candidate",
+   "role": "Under evaluation; not present in the code.",
+   "consumers": [],
+   "evidence": [],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#341"
+  },
+  {
+   "name": "BI platform (Metabase, Superset, Tableau or other)",
+   "category": "candidate",
+   "status": "candidate",
+   "role": "Under evaluation; not present in the code.",
+   "consumers": [],
+   "evidence": [],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#350"
+  },
+  {
+   "name": "Optuna",
+   "category": "candidate",
+   "status": "candidate",
+   "role": "Under evaluation; not present in the code.",
+   "consumers": [],
+   "evidence": [],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#464"
+  },
+  {
+   "name": "LLM agents",
+   "category": "candidate",
+   "status": "candidate",
+   "role": "Under evaluation; not present in the code.",
+   "consumers": [],
+   "evidence": [],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#362"
+  },
+  {
+   "name": "Streamlit",
+   "category": "candidate",
+   "status": "removed",
+   "role": "A one-line page with no consumer; removed with its Compose profile.",
+   "consumers": [],
+   "evidence": [],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#464",
+   "decision_record": "ADR-0015"
+  },
+  {
+   "name": "Dash",
+   "category": "candidate",
+   "status": "removed",
+   "role": "Alternative named in the Streamlit record; never installed.",
+   "consumers": [],
+   "evidence": [],
+   "packages": [],
+   "last_live_check": null,
+   "issue": "#464",
+   "decision_record": "ADR-0015"
+  }
+ ],
+ "edges": [
+  {
+   "from": "airflow",
+   "to": "duckdb-dbt",
+   "label": "schedules",
+   "support": {
+    "path": "platform/dags/elt_pipeline.py",
+    "contains": "elt_pipeline.py"
+   }
+  },
+  {
+   "from": "duckdb-dbt",
+   "to": "spark",
+   "label": "reads the raw Parquet",
+   "support": {
+    "path": "research/spark_elt.py",
+    "contains": "elt_duckdb"
+   }
+  },
+  {
+   "from": "duckdb-dbt",
+   "to": "gx",
+   "label": "reads the raw stage",
+   "support": {
+    "path": "research/ge_validation.py",
+    "contains": "elt_duckdb"
+   }
+  },
+  {
+   "from": "duckdb-dbt",
+   "to": "mlflow",
+   "label": "logs run_id",
+   "support": {
+    "path": "research/elt_pipeline.py",
+    "contains": "mlflow_link.track"
+   }
+  },
+  {
+   "from": "airflow",
+   "to": "otel-alloy",
+   "label": "OTLP logs/traces/metrics",
+   "support": {
+    "path": "platform/dags/elt_pipeline.py",
+    "contains": "opentelemetry-instrument"
+   }
+  },
+  {
+   "from": "otel-alloy",
+   "to": "lgtm",
+   "label": "routes signals",
+   "support": {
+    "path": "platform/config/alloy.alloy",
+    "contains": "otelcol.exporter.loki"
+   }
+  },
+  {
+   "from": "src-detectors",
+   "to": "protocol-engine",
+   "label": "scoring contract",
+   "support": {
+    "path": "research/protocol_engine.py",
+    "contains": "etl_benchmark"
+   }
+  }
+ ]
+}

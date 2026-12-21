@@ -38,13 +38,6 @@ export function ArchitecturePage({ bundle }: { bundle: SiteBundle }) {
     );
   });
 
-  const duckdb100k = technologies.backend_benchmark.find(
-    (r) => r.backend === "duckdb" && r.rows === 100000 && r.telemetry === "off",
-  );
-  const spark100k = technologies.backend_benchmark.find(
-    (r) => r.backend === "spark" && r.rows === 100000 && r.telemetry === "off",
-  );
-
   return (
     <div>
       <header className="page-header">
@@ -129,53 +122,10 @@ export function ArchitecturePage({ bundle }: { bundle: SiteBundle }) {
 
       <section className="section">
         <div className="section-head">
-          <h2>Measured Compute &amp; Telemetry Overhead (Synthetic Fixtures)</h2>
+          <h2>Measured Telemetry Overhead (Synthetic Fixtures)</h2>
           <span className="scope-tag verified">Live synthetic measurements</span>
         </div>
-        <div className="grid-2">
-          <div className="panel">
-            <h3>DuckDB vs. Spark Mart Wall Time (100k rows)</h3>
-            <div className="svg-wrap" style={{ marginTop: "0.6rem" }}>
-              <svg
-                viewBox="0 0 520 130"
-                role="img"
-                aria-label="DuckDB versus PySpark 100k row synthetic mart wall time comparison"
-              >
-                <text x="10" y="38" fill="currentColor" fontSize="13" fontWeight="600">
-                  DuckDB (100k)
-                </text>
-                <rect
-                  x="130"
-                  y="22"
-                  width={Math.max(12, ((duckdb100k?.median_wall_s ?? 0.569) / 5.5) * 300)}
-                  height="24"
-                  fill="var(--teal)"
-                />
-                <text x="180" y="39" fill="currentColor" fontSize="13" fontFamily="monospace">
-                  {(duckdb100k?.median_wall_s ?? 0.569).toFixed(3)} s (8.7x faster)
-                </text>
-
-                <text x="10" y="92" fill="currentColor" fontSize="13" fontWeight="600">
-                  PySpark (100k)
-                </text>
-                <rect
-                  x="130"
-                  y="76"
-                  width={Math.max(12, ((spark100k?.median_wall_s ?? 4.974) / 5.5) * 300)}
-                  height="24"
-                  fill="var(--prussian)"
-                />
-                <text x="410" y="93" fill="currentColor" fontSize="13" fontFamily="monospace">
-                  {(spark100k?.median_wall_s ?? 4.974).toFixed(3)} s
-                </text>
-              </svg>
-            </div>
-            <p className="muted" style={{ marginTop: "0.6rem" }}>
-              Cross-engine mart output equivalence is verified on seeded synthetic streams; single-node
-              timings are host-specific.
-            </p>
-          </div>
-
+        <div>
           <div className="panel">
             <h3>OpenTelemetry Instrumentation Overhead</h3>
             <div className="table-wrap" style={{ marginTop: "0.6rem" }}>
@@ -229,6 +179,7 @@ export function ArchitecturePage({ bundle }: { bundle: SiteBundle }) {
                 <th>Technology</th>
                 <th>Layer</th>
                 <th>ADR</th>
+                <th>Status</th>
                 <th>Architectural Role</th>
               </tr>
             </thead>
@@ -238,6 +189,7 @@ export function ArchitecturePage({ bundle }: { bundle: SiteBundle }) {
                   <td style={{ fontWeight: 600 }}>{item.name}</td>
                   <td>{item.layer}</td>
                   <td className="mono">{item.adr}</td>
+                  <td>{item.status}</td>
                   <td>{item.role}</td>
                 </tr>
               ))}

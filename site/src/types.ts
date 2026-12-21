@@ -153,7 +153,7 @@ export interface ArchitecturePayload {
 }
 
 export interface TechnologiesPayload {
-  stack: Array<{ name: string; layer: string; adr: string; role: string }>;
+  stack: Array<{ name: string; layer: string; adr: string; status: string; role: string }>;
   backend_benchmark: Array<{
     backend: string;
     rows: number;

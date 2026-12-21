@@ -218,24 +218,6 @@ services:
     command: ["python", "-c", "import drain3; print('drain3')"]
     mem_limit: 512m
 
-  # analytics: Streamlit dashboards (ADR-0015)
-  analytics:
-    <<: *hardening
-    profiles: [analytics]
-    build:
-      context: .
-      dockerfile: tools.Dockerfile
-      args: {PACKAGES: "streamlit==1.67.0"}
-    command: ["streamlit", "run", "/work/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"]
-    ports: ["127.0.0.1:${STREAMLIT_PORT:-58501}:8501"]
-    volumes: ["./analytics_app.py:/work/app.py:ro"]
-    mem_limit: 512m
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
-      interval: 5s
-      timeout: 4s
-      retries: 30
-
 volumes:
   postgres-data:
   mlflow-data:
