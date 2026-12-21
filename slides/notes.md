@@ -76,11 +76,11 @@ Groups, clusters, participations. 235 provenance groups is the count of sources,
 
 [step 1] Nothing yet but the 235 groups, one square each.
 
-[step 2] 231 linked clusters is the count that matters for independence: groups that share a creator are linked, so statistical inference should treat them together. That is 4 fewer than the groups. The positions of the four links on the grid are schematic.
+[step 2] 231 linked clusters is the count that matters for independence: groups with declared shared lineage are linked; shared curators are not, so statistical inference should treat them together. That is 4 fewer than the groups. The positions of the four links on the grid are schematic.
 
 [step 3] 246 category participations is the count that matters for evaluation. A group can serve more than one category under different protocols: 226 groups take part once, 7 twice and 2 three times, which gives 246. The rings are the extra participations.
 
-Rows in a results table count participations, but the inference unit will be the source group, and independence is judged at the cluster. Mixing the three would inflate the apparent sample size, so I keep them apart on every slide.
+Rows in a results table count participations, but the inference unit is the source cluster, never a group, table, row or seed; independence is judged at the cluster. Mixing the three would inflate the apparent sample size, so I keep them apart on every slide.
 
 ## 9  246 category participations across seven categories  (dot field, blue, 3 steps)
 
@@ -184,17 +184,17 @@ How a detector turns scores into alerts, and why the comparison is fair. The sco
 
 [step 5] Without equal alert volume a detector can look better just by alerting more. So every detector is compared at the same budget.
 
-## 18  The unit of inference is the source group  (hierarchy, paper, 5 steps)
+## 18  The unit of inference is the source cluster  (hierarchy, paper, 5 steps)
 
 This is the evaluation design in one picture. A million rows from one source is one observation about that source, not a million observations about data in general.
 
-[step 1] Six source groups, each with many rows, windows or batches.
+[step 1] Six source clusters, each with many rows, windows or batches.
 
 [step 2] Those inner units are repeated measures. They tighten the estimate for the group and nothing more.
 
-[step 3] So the comparison is paired. For each source group I compute one metric difference between two detector families at a matched alert budget. The sample size is the number of groups within a stratum.
+[step 3] So the comparison is paired. For each source cluster I compute one metric difference between two detector families at a matched alert budget. The sample size is the number of groups within a stratum.
 
-[step 4] Groups that share a creator are linked into a cluster, so the effective sample is closer to the cluster count than the group count.
+[step 4] Groups with declared shared lineage form a cluster; clusters that share a curator remain dependent, so the effective sample is smaller than the group count.
 
 [step 5] Multiple comparisons are handled with Holm or Bonferroni. The backup slides give the formulae.
 
@@ -444,7 +444,7 @@ Cost is research question four. These figures come from a replay of the register
 
 Two things are supported and two are not.
 
-[step 1] Supported, exploratory: the family contrast depends on the fault mechanism and severity, and this recurs on new clusters. Complementarity exists, and plain rank fusion does not recover it.
+[step 1] Supported, exploratory: the family contrast depends on the fault mechanism and severity, and this recurs on new clusters from one curator. Complementarity exists, and plain rank fusion does not recover it.
 
 [step 2] Not supported: a universal ranking of detectors, equivalence from an interval that contains zero, and any confirmatory claim. Only 22 unexposed clusters remain unevaluated, and the sizing asks for 416.
 
@@ -452,11 +452,11 @@ Two things are supported and two are not.
 
 ## 39  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
-[step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. No neural detector ran at unit level, so the neural contrasts are open.
+[step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. Neural detectors ran only at library defaults or under a bounded search on exposed tables, so neural contrasts are exploratory and secondary.
 
 [step 2] RQ2. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.
 
-[step 3] RQ3. The operating point alone moves precision and recall by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
+[step 3] RQ3. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
 
 [step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 
