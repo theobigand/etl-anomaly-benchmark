@@ -52,3 +52,19 @@ the batch and event-window figures).
    result depends on the injector.
 4. Literature completion (#302, #310) and the wording audit by evidence class (#311).
 5. Confirmatory freeze preparation, unchanged: no reserve is opened and nothing from this milestone was used for selection.
+
+## Update after the fault-engineering milestone (2026-12-21)
+
+| Issue | Status after this milestone | Why it stays open or what changed |
+|---|---|---|
+| #339 independent injectors | open, mostly done | Nine second mechanisms with identities and versions, independent validators, a registered two-seed sensitivity study. Prevalence, training-contamination and label-definition axes need engine support and were not run. |
+| #340 operator coverage | open, mostly done | Fifteen tabular operators have a validator and negative controls; the inventory lists seven fault types where a second mechanism would be meaningless. Cross-column schema and chronological faults remain candidates. Historical operators are unchanged; one historical defect (ineffective labelled rows in the column exchange) is reported, not fixed. |
+| #302, #310 literature and taxonomy | open | Taxonomy 0.3 (34 leaves, 26 with operators), mapping 0.3 with no gap entry; reading log started but only one source was read at search-result depth. No incident support for any leaf. |
+| #311 evidence classes | open | Audit written; paper, deck and Explorer carry no unqualified real-world claim by term search; documented-incident and incident-inspired classes are empty. |
+| #343 isolated cost, latency, memory, throughput | open | Registered quiet condition not met during the runs; no single-unit latency, batch-size throughput or fit-versus-score memory yet. |
+| #321, #337, #308 | open | Unchanged. |
+| Statistical validity, performance maps, adaptive selection | unchanged | The new study adds mechanism as a measured source of variation that those items should treat as an axis, not noise. |
+| Explorer and publication readiness | open | New study card; no visual inspection of the card was done beyond a successful build. |
+| Confirmatory preparation | unchanged | Reserve sealed; nothing from this milestone was used to select or tune anything. |
+
+Next milestone, in order: (1) engine support for prevalence, contamination and label-definition axes with a registered extension of the mechanism study; (2) quiet-machine cost campaign plus latency and throughput infrastructure; (3) source-level literature completion and a first documented-incident search; (4) independent backup to a separate device (owner action).

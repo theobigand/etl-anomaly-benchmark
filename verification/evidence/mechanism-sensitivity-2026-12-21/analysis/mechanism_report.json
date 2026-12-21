@@ -1,0 +1,4582 @@
+{
+ "evidence_class": "controlled injected faults on real tables; not natural anomalies",
+ "primary": {
+  "contrasts": [
+   {
+    "alternative": "scale[10.0]",
+    "contrast": "additive_vs_multiplicative",
+    "family_interaction": {
+     "hi90": 0.3436304436304436,
+     "lo90": 0.09196377696377699,
+     "mean": 0.2086304436304436,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 5,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.3351221001221001,
+     "lo90": 0.1524871794871795,
+     "mean": 0.24547130647130652,
+     "n": 6,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.6676373626373625,
+      "lo90": 0.2708547008547008,
+      "mean": 0.46625152625152616,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.2508333333333326,
+      "lo90": 0.01709401709401709,
+      "mean": 0.11709401709401708,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0044444444444444444,
+      "lo90": -0.022777777777777775,
+      "mean": -0.006111111111111111,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.705006105006105,
+      "lo90": 0.3271428571428571,
+      "mean": 0.5266300366300366,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.20476190476190473,
+      "lo90": 0.04015873015873016,
+      "mean": 0.1234920634920635,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.674074074074074,
+     "lo90": 0.07407407407407408,
+     "mean": 0.37407407407407406,
+     "n": 6,
+     "tables_below_threshold": 4
+    },
+    "reference": "shift[2.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "scale[30.0]",
+    "contrast": "additive_vs_multiplicative",
+    "family_interaction": {
+     "hi90": 0.3701851851851852,
+     "lo90": 0.08365939153439154,
+     "mean": 0.22693630443630441,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.2987686202686202,
+     "lo90": 0.11388333333333334,
+     "mean": 0.20787423687423687,
+     "n": 6,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.5916666666666667,
+      "lo90": 0.22536630036630037,
+      "mean": 0.4163919413919414,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.2933455433455434,
+      "lo90": -0.004487179487179496,
+      "mean": 0.10326617826617829,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0044444444444444444,
+      "lo90": -0.022777777777777775,
+      "mean": -0.006111111111111111,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.6940476190476189,
+      "lo90": 0.2659679487179487,
+      "mean": 0.4856654456654456,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.0988095238095238,
+      "lo90": -0.012222222222222209,
+      "mean": 0.040158730158730165,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.888888888888889,
+     "lo90": 0.16666666666666666,
+     "mean": 0.5555555555555555,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "shift[4.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "shift_correlated[2.0]",
+    "contrast": "single_vs_joint_columns",
+    "family_interaction": {
+     "hi90": -0.13094246031746032,
+     "lo90": -0.28920940170940174,
+     "mean": -0.20746336996336998,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 2,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.0994932844932845,
+     "lo90": 0.03626984126984128,
+     "mean": 0.06871184371184373,
+     "n": 6,
+     "reading": "small increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.015,
+      "lo90": -0.05982295482295483,
+      "mean": -0.03606227106227107,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.14377289377289373,
+      "lo90": 0.025641025641025623,
+      "mean": 0.08147130647130646,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.025000000000000005,
+      "lo90": -0.016666666666666666,
+      "mean": 0.004273504273504275,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.005238095238095237,
+      "lo90": -0.03,
+      "mean": -0.011031746031746031,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.4597374847374847,
+      "lo90": 0.15666666666666665,
+      "mean": 0.3049084249084249,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.8010582010582011,
+     "lo90": 0.375,
+     "mean": 0.5927248677248677,
+     "n": 6,
+     "tables_below_threshold": 2
+    },
+    "reference": "shift[2.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "shift_correlated[4.0]",
+    "contrast": "single_vs_joint_columns",
+    "family_interaction": {
+     "hi90": -0.18051587301587305,
+     "lo90": -0.3988044363044363,
+     "mean": -0.29315221815221815,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.149047619047619,
+     "lo90": 0.05626984126984127,
+     "mean": 0.10464590964590963,
+     "n": 6,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.008547008547008536,
+      "lo90": -0.04757020757020756,
+      "mean": -0.027118437118437113,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.4234126984126984,
+      "lo90": 0.008333333333333331,
+      "mean": 0.21587301587301588,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.028968253968253966,
+      "lo90": -0.0126984126984127,
+      "mean": 0.008241758241758242,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.006666666666666667,
+      "lo90": -0.03333333333333333,
+      "mean": -0.018968253968253964,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.499017094017094,
+      "lo90": 0.20087301587301587,
+      "mean": 0.3452014652014652,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.9,
+     "lo90": 0.39999999999999997,
+     "mean": 0.6592592592592592,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "shift[4.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "collective_shift[2.0]",
+    "contrast": "independent_vs_collective_rows",
+    "family_interaction": {
+     "hi90": 0.05587301587301589,
+     "lo90": -0.07338217338217337,
+     "mean": -0.008357753357753338,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 5
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 5
+    },
+    "main_effect": {
+     "hi90": -0.01254285714285717,
+     "lo90": -0.0624102564102564,
+     "mean": -0.03726739926739926,
+     "n": 5,
+     "reading": "small decrease with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.010476190476190477,
+      "lo90": -0.21963369963369966,
+      "mean": -0.10219780219780221,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.005860805860805807,
+      "lo90": -0.09428571428571428,
+      "mean": -0.03963369963369966,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.030000000000000006,
+      "mean": -0.01,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.006080586080585881,
+      "lo90": -0.02965201465201466,
+      "mean": -0.009633699633699633,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.0051282051282051265,
+      "lo90": -0.06000000000000001,
+      "mean": -0.024871794871794875,
+      "n": 5,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.76,
+     "mean": 0.9199999999999999,
+     "n": 5,
+     "tables_below_threshold": 0
+    },
+    "reference": "shift[2.0]",
+    "tables": 5
+   },
+   {
+    "alternative": "collective_shift[4.0]",
+    "contrast": "independent_vs_collective_rows",
+    "family_interaction": {
+     "hi90": 0.10939682539682538,
+     "lo90": -0.08516483516483508,
+     "mean": 0.009065934065934084,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 5
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 5
+    },
+    "main_effect": {
+     "hi90": 0.03013919413919412,
+     "lo90": -0.05800000000000001,
+     "mean": -0.013956043956043976,
+     "n": 5,
+     "reading": "no detectable difference"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.04615384615384619,
+      "lo90": -0.019999999999999993,
+      "mean": 0.0153846153846154,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.15,
+      "lo90": -0.09333333333333335,
+      "mean": 0.01666666666666666,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.030000000000000006,
+      "mean": -0.01,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.01857142857142857,
+      "lo90": -0.09179487179487181,
+      "mean": -0.03637362637362638,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.02285714285714286,
+      "lo90": -0.15000000000000005,
+      "mean": -0.05545787545787546,
+      "n": 5,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.7511111111111111,
+     "mean": 0.8755555555555556,
+     "n": 5,
+     "tables_below_threshold": 0
+    },
+    "reference": "shift[4.0]",
+    "tables": 5
+   },
+   {
+    "alternative": "missing_conditional[0.0]",
+    "contrast": "random_vs_conditional_missingness",
+    "family_interaction": {
+     "hi90": 0.022658730158730146,
+     "lo90": -0.08984126984126983,
+     "mean": -0.034570614570614555,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.11798412698412701,
+     "lo90": 0.008566544566544584,
+     "mean": 0.05391575091575094,
+     "n": 6,
+     "reading": "small increase with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.12936507936507938,
+      "lo90": -0.014603174603174576,
+      "mean": 0.056031746031746044,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.25,
+      "lo90": 0.0,
+      "mean": 0.08730158730158728,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.03333333333333333,
+      "lo90": 0.0,
+      "mean": 0.016666666666666666,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.10811965811965812,
+      "lo90": -0.004871794871794848,
+      "mean": 0.047564102564102574,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.11366514041514038,
+      "lo90": 0.0009829059829059884,
+      "mean": 0.062014652014652026,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.8379629629629629,
+     "mean": 0.9212962962962963,
+     "n": 6,
+     "tables_below_threshold": 0
+    },
+    "reference": "missing_random[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "near_duplicate_row[0.05]",
+    "contrast": "exact_vs_near_duplicate",
+    "family_interaction": {
+     "hi90": 0.03361111111111111,
+     "lo90": -0.06083638583638584,
+     "mean": -0.01285205535205535,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.007609401709401706,
+     "lo90": -0.030964590964590966,
+     "mean": -0.01113919413919414,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.0,
+      "lo90": -0.08180708180708181,
+      "mean": -0.040903540903540904,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.13217338217338218,
+      "lo90": 0.003968253968253968,
+      "mean": 0.06336996336996337,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.011904761904761904,
+      "mean": -0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.011904761904761904,
+      "mean": -0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": -0.025598290598290593,
+      "lo90": -0.11895604395604394,
+      "mean": -0.07022588522588523,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.7999999999999999,
+     "lo90": -0.2333333333333333,
+     "mean": 0.3,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "duplicate_row[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "near_duplicate_row[0.25]",
+    "contrast": "exact_vs_near_duplicate",
+    "family_interaction": {
+     "hi90": 0.02944444444444445,
+     "lo90": -0.07485246235246235,
+     "mean": -0.02277269027269027,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.00804273504273504,
+     "lo90": -0.022777777777777775,
+     "mean": -0.007170940170940172,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.0,
+      "lo90": -0.08180708180708181,
+      "mean": -0.040903540903540904,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.14407814407814407,
+      "lo90": 0.015873015873015872,
+      "mean": 0.07527472527472527,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.011904761904761904,
+      "mean": -0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.011904761904761904,
+      "mean": -0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": -0.024725274725274724,
+      "lo90": -0.11260683760683761,
+      "mean": -0.0622893772893773,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.7999999999999999,
+     "lo90": -0.03809523809523809,
+     "mean": 0.3952380952380952,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "duplicate_row[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "order_violation[0.0]",
+    "contrast": "swap_vs_order_violation",
+    "family_interaction": {
+     "hi90": 0.1336691086691086,
+     "lo90": -0.0861538461538461,
+     "mean": 0.018669108669108654,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 5
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 5
+    },
+    "main_effect": {
+     "hi90": 0.28800000000000003,
+     "lo90": 0.12994871794871793,
+     "mean": 0.21354578754578757,
+     "n": 5,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.48999999999999994,
+      "lo90": 0.1832967032967033,
+      "mean": 0.3416483516483516,
+      "n": 5,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.18263736263736266,
+      "lo90": -0.009487179487179472,
+      "mean": 0.09263736263736264,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.02,
+      "lo90": -0.025531135531135528,
+      "mean": -0.005018315018315017,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.4666666666666667,
+      "lo90": 0.18282051282051281,
+      "mean": 0.3264102564102564,
+      "n": 5,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.40333333333333343,
+      "lo90": 0.21743589743589742,
+      "mean": 0.312051282051282,
+      "n": 5,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.6571428571428571,
+     "mean": 0.8412698412698413,
+     "n": 5,
+     "tables_below_threshold": 1
+    },
+    "reference": "misaligned_fields[0.0]",
+    "tables": 5
+   },
+   {
+    "alternative": "representation_variant[0.0]",
+    "contrast": "format_vs_representation",
+    "family_interaction": {
+     "hi90": 0.05042735042735042,
+     "lo90": -0.020220797720797715,
+     "mean": 0.015612535612535611,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.005777777777777784,
+     "lo90": -0.02257753357753357,
+     "mean": -0.008312576312576305,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.07533333333333303,
+      "lo90": -0.053333333333333344,
+      "mean": 0.01499999999999999,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.0,
+      "lo90": -0.01333333333333333,
+      "mean": -0.0044444444444444444,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.016483516483516484,
+      "lo90": 0.0,
+      "mean": 0.008241758241758242,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.0044444444444444444,
+      "lo90": -0.055,
+      "mean": -0.02944444444444445,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.017460317460317436,
+      "lo90": -0.06956654456654458,
+      "mean": -0.03091575091575093,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.8571428571428572,
+     "mean": 0.9523809523809524,
+     "n": 6,
+     "tables_below_threshold": 0
+    },
+    "reference": "malformed_format[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "text_typo[0.0]",
+    "contrast": "format_vs_typo",
+    "family_interaction": {
+     "hi90": 0.0443162393162393,
+     "lo90": -0.03685185185185184,
+     "mean": 0.003112535612535612,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.0030833333333333424,
+     "lo90": -0.03586813186813186,
+     "mean": -0.01997924297924297,
+     "n": 6,
+     "reading": "small decrease with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.041666666666666664,
+      "lo90": -0.08666666666666667,
+      "mean": -0.026666666666666672,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.0,
+      "lo90": -0.01333333333333333,
+      "mean": -0.0044444444444444444,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.016483516483516484,
+      "lo90": 0.0,
+      "mean": 0.008241758241758242,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.0044444444444444444,
+      "lo90": -0.07111111111111111,
+      "mean": -0.03777777777777778,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": -0.004487179487179502,
+      "lo90": -0.06956654456654458,
+      "mean": -0.039249084249084264,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.8571428571428572,
+     "mean": 0.9523809523809524,
+     "n": 6,
+     "tables_below_threshold": 0
+    },
+    "reference": "malformed_format[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "text_typo[0.0]",
+    "contrast": "code_vs_typo",
+    "family_interaction": {
+     "hi90": -0.02847578347578351,
+     "lo90": -0.1770868945868946,
+     "mean": -0.09930911680911685,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.043809523809523826,
+     "lo90": -0.13293650793650794,
+     "mean": -0.0854920634920635,
+     "n": 6,
+     "reading": "small decrease with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.07500000000000001,
+      "lo90": -0.2416666666666667,
+      "mean": -0.1577777777777778,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.025000000000000005,
+      "lo90": 0.0,
+      "mean": 0.010555555555555556,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.006153846153846153,
+      "lo90": -0.05405982905982907,
+      "mean": -0.023424908424908426,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.08333333333333333,
+      "lo90": -0.3277777777777778,
+      "mean": -0.19444444444444445,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": -0.03442735042735044,
+      "lo90": -0.08760683760683763,
+      "mean": -0.06236874236874238,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.6444444444444445,
+     "mean": 0.8222222222222223,
+     "n": 6,
+     "tables_below_threshold": 1
+    },
+    "reference": "invalid_category[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "missing_random[0.0]",
+    "contrast": "sentinel_vs_blank",
+    "family_interaction": {
+     "hi90": -0.07356023606023611,
+     "lo90": -0.38886243386243385,
+     "mean": -0.23444647944647942,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.09432478632478636,
+     "lo90": -0.2318888888888889,
+     "mean": -0.16658974358974363,
+     "n": 6,
+     "reading": "material decrease with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.09707051282051289,
+      "lo90": -0.5130769230769231,
+      "mean": -0.3077594627594628,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.05000000000000001,
+      "lo90": -0.015476190476190447,
+      "mean": 0.017063492063492076,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.02,
+      "mean": -0.006666666666666667,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.2608058608058608,
+      "lo90": -0.6579487179487179,
+      "mean": -0.4666788766788767,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": -0.03996031746031749,
+      "lo90": -0.0986080586080586,
+      "mean": -0.06890720390720391,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.7821428571428571,
+     "lo90": 0.4024007936507936,
+     "mean": 0.596957671957672,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "disguised_missing[0.0]",
+    "tables": 6
+   }
+  ],
+  "contrasts_complete_pairs": [
+   {
+    "alternative": "scale[10.0]",
+    "contrast": "additive_vs_multiplicative",
+    "family_interaction": {
+     "hi90": 0.3436304436304436,
+     "lo90": 0.09196377696377699,
+     "mean": 0.2086304436304436,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 5,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.3351221001221001,
+     "lo90": 0.1524871794871795,
+     "mean": 0.24547130647130652,
+     "n": 6,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.6676373626373625,
+      "lo90": 0.2708547008547008,
+      "mean": 0.46625152625152616,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.2508333333333326,
+      "lo90": 0.01709401709401709,
+      "mean": 0.11709401709401708,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0044444444444444444,
+      "lo90": -0.022777777777777775,
+      "mean": -0.006111111111111111,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.705006105006105,
+      "lo90": 0.3271428571428571,
+      "mean": 0.5266300366300366,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.20476190476190473,
+      "lo90": 0.04015873015873016,
+      "mean": 0.1234920634920635,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.674074074074074,
+     "lo90": 0.07407407407407408,
+     "mean": 0.37407407407407406,
+     "n": 6,
+     "tables_below_threshold": 4
+    },
+    "reference": "shift[2.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "scale[30.0]",
+    "contrast": "additive_vs_multiplicative",
+    "family_interaction": {
+     "hi90": 0.3701851851851852,
+     "lo90": 0.08365939153439154,
+     "mean": 0.22693630443630441,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.2987686202686202,
+     "lo90": 0.11388333333333334,
+     "mean": 0.20787423687423687,
+     "n": 6,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.5916666666666667,
+      "lo90": 0.22536630036630037,
+      "mean": 0.4163919413919414,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.2933455433455434,
+      "lo90": -0.004487179487179496,
+      "mean": 0.10326617826617829,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0044444444444444444,
+      "lo90": -0.022777777777777775,
+      "mean": -0.006111111111111111,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.6940476190476189,
+      "lo90": 0.2659679487179487,
+      "mean": 0.4856654456654456,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.0988095238095238,
+      "lo90": -0.012222222222222209,
+      "mean": 0.040158730158730165,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.888888888888889,
+     "lo90": 0.16666666666666666,
+     "mean": 0.5555555555555555,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "shift[4.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "shift_correlated[2.0]",
+    "contrast": "single_vs_joint_columns",
+    "family_interaction": {
+     "hi90": -0.13094246031746032,
+     "lo90": -0.28920940170940174,
+     "mean": -0.20746336996336998,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 2,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.0994932844932845,
+     "lo90": 0.03626984126984128,
+     "mean": 0.06871184371184373,
+     "n": 6,
+     "reading": "small increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.015,
+      "lo90": -0.05982295482295483,
+      "mean": -0.03606227106227107,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.14377289377289373,
+      "lo90": 0.025641025641025623,
+      "mean": 0.08147130647130646,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.025000000000000005,
+      "lo90": -0.016666666666666666,
+      "mean": 0.004273504273504275,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.005238095238095237,
+      "lo90": -0.03,
+      "mean": -0.011031746031746031,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.4597374847374847,
+      "lo90": 0.15666666666666665,
+      "mean": 0.3049084249084249,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.8010582010582011,
+     "lo90": 0.375,
+     "mean": 0.5927248677248677,
+     "n": 6,
+     "tables_below_threshold": 2
+    },
+    "reference": "shift[2.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "shift_correlated[4.0]",
+    "contrast": "single_vs_joint_columns",
+    "family_interaction": {
+     "hi90": -0.18051587301587305,
+     "lo90": -0.3988044363044363,
+     "mean": -0.29315221815221815,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.149047619047619,
+     "lo90": 0.05626984126984127,
+     "mean": 0.10464590964590963,
+     "n": 6,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.008547008547008536,
+      "lo90": -0.04757020757020756,
+      "mean": -0.027118437118437113,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.4234126984126984,
+      "lo90": 0.008333333333333331,
+      "mean": 0.21587301587301588,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.028968253968253966,
+      "lo90": -0.0126984126984127,
+      "mean": 0.008241758241758242,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.006666666666666667,
+      "lo90": -0.03333333333333333,
+      "mean": -0.018968253968253964,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.499017094017094,
+      "lo90": 0.20087301587301587,
+      "mean": 0.3452014652014652,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.9,
+     "lo90": 0.39999999999999997,
+     "mean": 0.6592592592592592,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "shift[4.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "collective_shift[2.0]",
+    "contrast": "independent_vs_collective_rows",
+    "family_interaction": {
+     "hi90": 0.05587301587301589,
+     "lo90": -0.07338217338217337,
+     "mean": -0.008357753357753338,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 5
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 5
+    },
+    "main_effect": {
+     "hi90": -0.01254285714285717,
+     "lo90": -0.0624102564102564,
+     "mean": -0.03726739926739926,
+     "n": 5,
+     "reading": "small decrease with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.010476190476190477,
+      "lo90": -0.21963369963369966,
+      "mean": -0.10219780219780221,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.005860805860805807,
+      "lo90": -0.09428571428571428,
+      "mean": -0.03963369963369966,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.030000000000000006,
+      "mean": -0.01,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.006080586080585881,
+      "lo90": -0.02965201465201466,
+      "mean": -0.009633699633699633,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.0051282051282051265,
+      "lo90": -0.06000000000000001,
+      "mean": -0.024871794871794875,
+      "n": 5,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.76,
+     "mean": 0.9199999999999999,
+     "n": 5,
+     "tables_below_threshold": 0
+    },
+    "reference": "shift[2.0]",
+    "tables": 5
+   },
+   {
+    "alternative": "collective_shift[4.0]",
+    "contrast": "independent_vs_collective_rows",
+    "family_interaction": {
+     "hi90": 0.10939682539682538,
+     "lo90": -0.08516483516483508,
+     "mean": 0.009065934065934084,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 5
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 5
+    },
+    "main_effect": {
+     "hi90": 0.03013919413919412,
+     "lo90": -0.05800000000000001,
+     "mean": -0.013956043956043976,
+     "n": 5,
+     "reading": "no detectable difference"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.04615384615384619,
+      "lo90": -0.019999999999999993,
+      "mean": 0.0153846153846154,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.15,
+      "lo90": -0.09333333333333335,
+      "mean": 0.01666666666666666,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.030000000000000006,
+      "mean": -0.01,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.01857142857142857,
+      "lo90": -0.09179487179487181,
+      "mean": -0.03637362637362638,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.02285714285714286,
+      "lo90": -0.15000000000000005,
+      "mean": -0.05545787545787546,
+      "n": 5,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.7511111111111111,
+     "mean": 0.8755555555555556,
+     "n": 5,
+     "tables_below_threshold": 0
+    },
+    "reference": "shift[4.0]",
+    "tables": 5
+   },
+   {
+    "alternative": "missing_conditional[0.0]",
+    "contrast": "random_vs_conditional_missingness",
+    "family_interaction": {
+     "hi90": 0.022658730158730146,
+     "lo90": -0.08984126984126983,
+     "mean": -0.034570614570614555,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.11798412698412701,
+     "lo90": 0.008566544566544584,
+     "mean": 0.05391575091575094,
+     "n": 6,
+     "reading": "small increase with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.12936507936507938,
+      "lo90": -0.014603174603174576,
+      "mean": 0.056031746031746044,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.25,
+      "lo90": 0.0,
+      "mean": 0.08730158730158728,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.03333333333333333,
+      "lo90": 0.0,
+      "mean": 0.016666666666666666,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.10811965811965812,
+      "lo90": -0.004871794871794848,
+      "mean": 0.047564102564102574,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.11366514041514038,
+      "lo90": 0.0009829059829059884,
+      "mean": 0.062014652014652026,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.8379629629629629,
+     "mean": 0.9212962962962963,
+     "n": 6,
+     "tables_below_threshold": 0
+    },
+    "reference": "missing_random[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "near_duplicate_row[0.05]",
+    "contrast": "exact_vs_near_duplicate",
+    "family_interaction": {
+     "hi90": 0.03361111111111111,
+     "lo90": -0.06083638583638584,
+     "mean": -0.01285205535205535,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.007609401709401706,
+     "lo90": -0.030964590964590966,
+     "mean": -0.01113919413919414,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.0,
+      "lo90": -0.08180708180708181,
+      "mean": -0.040903540903540904,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.13217338217338218,
+      "lo90": 0.003968253968253968,
+      "mean": 0.06336996336996337,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.011904761904761904,
+      "mean": -0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.011904761904761904,
+      "mean": -0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": -0.025598290598290593,
+      "lo90": -0.11895604395604394,
+      "mean": -0.07022588522588523,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.7999999999999999,
+     "lo90": -0.2333333333333333,
+     "mean": 0.3,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "duplicate_row[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "near_duplicate_row[0.25]",
+    "contrast": "exact_vs_near_duplicate",
+    "family_interaction": {
+     "hi90": 0.02944444444444445,
+     "lo90": -0.07485246235246235,
+     "mean": -0.02277269027269027,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.00804273504273504,
+     "lo90": -0.022777777777777775,
+     "mean": -0.007170940170940172,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.0,
+      "lo90": -0.08180708180708181,
+      "mean": -0.040903540903540904,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.14407814407814407,
+      "lo90": 0.015873015873015872,
+      "mean": 0.07527472527472527,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.011904761904761904,
+      "mean": -0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.011904761904761904,
+      "mean": -0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": -0.024725274725274724,
+      "lo90": -0.11260683760683761,
+      "mean": -0.0622893772893773,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.7999999999999999,
+     "lo90": -0.03809523809523809,
+     "mean": 0.3952380952380952,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "duplicate_row[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "order_violation[0.0]",
+    "contrast": "swap_vs_order_violation",
+    "family_interaction": {
+     "hi90": 0.1336691086691086,
+     "lo90": -0.0861538461538461,
+     "mean": 0.018669108669108654,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 5
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 5
+    },
+    "main_effect": {
+     "hi90": 0.28800000000000003,
+     "lo90": 0.12994871794871793,
+     "mean": 0.21354578754578757,
+     "n": 5,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.48999999999999994,
+      "lo90": 0.1832967032967033,
+      "mean": 0.3416483516483516,
+      "n": 5,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.18263736263736266,
+      "lo90": -0.009487179487179472,
+      "mean": 0.09263736263736264,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.02,
+      "lo90": -0.025531135531135528,
+      "mean": -0.005018315018315017,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.4666666666666667,
+      "lo90": 0.18282051282051281,
+      "mean": 0.3264102564102564,
+      "n": 5,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.40333333333333343,
+      "lo90": 0.21743589743589742,
+      "mean": 0.312051282051282,
+      "n": 5,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.6571428571428571,
+     "mean": 0.8412698412698413,
+     "n": 5,
+     "tables_below_threshold": 1
+    },
+    "reference": "misaligned_fields[0.0]",
+    "tables": 5
+   },
+   {
+    "alternative": "representation_variant[0.0]",
+    "contrast": "format_vs_representation",
+    "family_interaction": {
+     "hi90": 0.05042735042735042,
+     "lo90": -0.020220797720797715,
+     "mean": 0.015612535612535611,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.005777777777777784,
+     "lo90": -0.02257753357753357,
+     "mean": -0.008312576312576305,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.07533333333333303,
+      "lo90": -0.053333333333333344,
+      "mean": 0.01499999999999999,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.0,
+      "lo90": -0.01333333333333333,
+      "mean": -0.0044444444444444444,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.016483516483516484,
+      "lo90": 0.0,
+      "mean": 0.008241758241758242,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.0044444444444444444,
+      "lo90": -0.055,
+      "mean": -0.02944444444444445,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.017460317460317436,
+      "lo90": -0.06956654456654458,
+      "mean": -0.03091575091575093,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.8571428571428572,
+     "mean": 0.9523809523809524,
+     "n": 6,
+     "tables_below_threshold": 0
+    },
+    "reference": "malformed_format[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "text_typo[0.0]",
+    "contrast": "format_vs_typo",
+    "family_interaction": {
+     "hi90": 0.0443162393162393,
+     "lo90": -0.03685185185185184,
+     "mean": 0.003112535612535612,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.0030833333333333424,
+     "lo90": -0.03586813186813186,
+     "mean": -0.01997924297924297,
+     "n": 6,
+     "reading": "small decrease with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.041666666666666664,
+      "lo90": -0.08666666666666667,
+      "mean": -0.026666666666666672,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.0,
+      "lo90": -0.01333333333333333,
+      "mean": -0.0044444444444444444,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.016483516483516484,
+      "lo90": 0.0,
+      "mean": 0.008241758241758242,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.0044444444444444444,
+      "lo90": -0.07111111111111111,
+      "mean": -0.03777777777777778,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": -0.004487179487179502,
+      "lo90": -0.06956654456654458,
+      "mean": -0.039249084249084264,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.8571428571428572,
+     "mean": 0.9523809523809524,
+     "n": 6,
+     "tables_below_threshold": 0
+    },
+    "reference": "malformed_format[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "text_typo[0.0]",
+    "contrast": "code_vs_typo",
+    "family_interaction": {
+     "hi90": -0.02847578347578351,
+     "lo90": -0.1770868945868946,
+     "mean": -0.09930911680911685,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.043809523809523826,
+     "lo90": -0.13293650793650794,
+     "mean": -0.0854920634920635,
+     "n": 6,
+     "reading": "small decrease with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.07500000000000001,
+      "lo90": -0.2416666666666667,
+      "mean": -0.1577777777777778,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.025000000000000005,
+      "lo90": 0.0,
+      "mean": 0.010555555555555556,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.006153846153846153,
+      "lo90": -0.05405982905982907,
+      "mean": -0.023424908424908426,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.08333333333333333,
+      "lo90": -0.3277777777777778,
+      "mean": -0.19444444444444445,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": -0.03442735042735044,
+      "lo90": -0.08760683760683763,
+      "mean": -0.06236874236874238,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.6444444444444445,
+     "mean": 0.8222222222222223,
+     "n": 6,
+     "tables_below_threshold": 1
+    },
+    "reference": "invalid_category[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "missing_random[0.0]",
+    "contrast": "sentinel_vs_blank",
+    "family_interaction": {
+     "hi90": -0.07356023606023611,
+     "lo90": -0.38886243386243385,
+     "mean": -0.23444647944647942,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.09432478632478636,
+     "lo90": -0.2318888888888889,
+     "mean": -0.16658974358974363,
+     "n": 6,
+     "reading": "material decrease with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.09707051282051289,
+      "lo90": -0.5130769230769231,
+      "mean": -0.3077594627594628,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.05000000000000001,
+      "lo90": -0.015476190476190447,
+      "mean": 0.017063492063492076,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.02,
+      "mean": -0.006666666666666667,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.2608058608058608,
+      "lo90": -0.6579487179487179,
+      "mean": -0.4666788766788767,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": -0.03996031746031749,
+      "lo90": -0.0986080586080586,
+      "mean": -0.06890720390720391,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.7821428571428571,
+     "lo90": 0.4024007936507936,
+     "mean": 0.596957671957672,
+     "n": 6,
+     "tables_below_threshold": 3
+    },
+    "reference": "disguised_missing[0.0]",
+    "tables": 6
+   }
+  ],
+  "coverage": [
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 0,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 10,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 0,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 5,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   }
+  ],
+  "intensity": [
+   {
+    "detectors": {
+     "autoencoder": {
+      "hi90": 0.15177777777777776,
+      "lo90": 0.038376068376068405,
+      "mean": 0.09464590964590965,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.059523809523809534,
+      "lo90": 0.0,
+      "mean": 0.019841269841269844,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": 0.0,
+      "mean": 0.0,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.1996336996336996,
+      "lo90": 0.06239316239316237,
+      "mean": 0.13058608058608057,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.011904761904761904,
+      "lo90": 0.0,
+      "mean": 0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "levels": [
+     10.0,
+     30.0
+    ],
+    "operator": "scale"
+   },
+   {
+    "detectors": {
+     "autoencoder": {
+      "hi90": 0.24536019536019538,
+      "lo90": 0.043650793650793655,
+      "mean": 0.14450549450549452,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.06807081807081806,
+      "lo90": 0.003968253968253968,
+      "mean": 0.03366910866910867,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": 0.0,
+      "mean": 0.0,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.3717948717948718,
+      "lo90": 0.0,
+      "mean": 0.17155067155067152,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.15833333333333333,
+      "lo90": 0.020238095238095236,
+      "mean": 0.08730158730158731,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     }
+    },
+    "levels": [
+     2.0,
+     4.0
+    ],
+    "operator": "shift"
+   },
+   {
+    "detectors": {
+     "autoencoder": {
+      "hi90": 0.2677350427350427,
+      "lo90": 0.04273504273504274,
+      "mean": 0.15344932844932846,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.3275946275946276,
+      "lo90": 0.008547008547008553,
+      "mean": 0.16807081807081806,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.011904761904761904,
+      "lo90": 0.0,
+      "mean": 0.003968253968253968,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.3717948717948718,
+      "lo90": 0.0,
+      "mean": 0.16361416361416362,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.1964285714285714,
+      "lo90": 0.060927960927960906,
+      "mean": 0.12759462759462756,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "levels": [
+     2.0,
+     4.0
+    ],
+    "operator": "shift_correlated"
+   },
+   {
+    "detectors": {
+     "autoencoder": {
+      "hi90": 0.5186813186813187,
+      "lo90": 0.08,
+      "mean": 0.29098901098901103,
+      "n": 5,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.22857142857142856,
+      "lo90": 0.0,
+      "mean": 0.09670329670329672,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": 0.0,
+      "mean": 0.0,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.3582417582417582,
+      "lo90": 0.0,
+      "mean": 0.1791208791208791,
+      "n": 5,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.15512820512820513,
+      "lo90": 0.010256410256410253,
+      "mean": 0.07417582417582418,
+      "n": 5,
+      "reading": "small increase with the alternative"
+     }
+    },
+    "levels": [
+     2.0,
+     4.0
+    ],
+    "operator": "collective_shift"
+   },
+   {
+    "detectors": {
+     "autoencoder": {
+      "hi90": 0.0,
+      "lo90": 0.0,
+      "mean": 0.0,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.03571428571428571,
+      "lo90": 0.0,
+      "mean": 0.011904761904761904,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": 0.0,
+      "mean": 0.0,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": 0.0,
+      "mean": 0.0,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.023809523809523808,
+      "lo90": 0.0,
+      "mean": 0.007936507936507936,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "levels": [
+     0.05,
+     0.25
+    ],
+    "operator": "near_duplicate_row"
+   }
+  ]
+ },
+ "replicate": {
+  "contrasts": [
+   {
+    "alternative": "scale[10.0]",
+    "contrast": "additive_vs_multiplicative",
+    "family_interaction": {
+     "hi90": 0.36384818884818887,
+     "lo90": 0.13326719576719578,
+     "mean": 0.24376271876271874,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 3,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.32,
+     "lo90": 0.13166666666666665,
+     "mean": 0.2253785103785104,
+     "n": 6,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.6330891330891331,
+      "lo90": 0.20491452991452994,
+      "mean": 0.408089133089133,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.22729853479853462,
+      "lo90": 0.029273504273504277,
+      "mean": 0.11736874236874238,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": 0.0,
+      "mean": 0.0,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.7636752136752136,
+      "lo90": 0.35103785103785107,
+      "mean": 0.5605616605616606,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.09841269841269841,
+      "lo90": -0.01666666666666666,
+      "mean": 0.040873015873015874,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.6296296296296297,
+     "lo90": 0.19444444444444445,
+     "mean": 0.4166666666666667,
+     "n": 6,
+     "tables_below_threshold": 5
+    },
+    "reference": "shift[2.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "scale[30.0]",
+    "contrast": "additive_vs_multiplicative",
+    "family_interaction": {
+     "hi90": 0.39133597883597876,
+     "lo90": 0.1756410256410256,
+     "mean": 0.28748982498982495,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 4,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.28023809523809523,
+     "lo90": 0.11350427350427346,
+     "mean": 0.196990231990232,
+     "n": 6,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.5944444444444444,
+      "lo90": 0.24410256410256412,
+      "mean": 0.42482905982905983,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.09096459096459097,
+      "lo90": 0.008119658119658113,
+      "mean": 0.049297924297924296,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": 0.0,
+      "mean": 0.0,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.7122405372405373,
+      "lo90": 0.2955311355311356,
+      "mean": 0.511129426129426,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.04999999999999999,
+      "lo90": -0.054578754578754586,
+      "mean": -0.00030525030525031344,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.7175925925925926,
+     "lo90": 0.2175925925925926,
+     "mean": 0.47685185185185186,
+     "n": 6,
+     "tables_below_threshold": 4
+    },
+    "reference": "shift[4.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "shift_correlated[2.0]",
+    "contrast": "single_vs_joint_columns",
+    "family_interaction": {
+     "hi90": -0.08778205128205131,
+     "lo90": -0.23792735042735044,
+     "mean": -0.16192205942205942,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.07337606837606837,
+     "lo90": 0.017167277167277156,
+     "mean": 0.04193406593406593,
+     "n": 6,
+     "reading": "small increase with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.010952380952380955,
+      "lo90": -0.10713858363858364,
+      "mean": -0.0402075702075702,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.17863095238095236,
+      "lo90": -0.06474358974358975,
+      "mean": 0.055799755799755796,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.016666666666666666,
+      "lo90": -0.03235653235653235,
+      "mean": -0.007844932844932843,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.040903540903540904,
+      "mean": -0.020451770451770452,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.3328449328449329,
+      "lo90": 0.11190476190476191,
+      "mean": 0.22237484737484736,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.25,
+     "mean": 0.7129629629629629,
+     "n": 6,
+     "tables_below_threshold": 1
+    },
+    "reference": "shift[2.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "shift_correlated[4.0]",
+    "contrast": "single_vs_joint_columns",
+    "family_interaction": {
+     "hi90": -0.1507905982905983,
+     "lo90": -0.37959401709401713,
+     "mean": -0.26764245014245014,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.12790415140415134,
+     "lo90": 0.03997680097680097,
+     "mean": 0.08210378510378509,
+     "n": 6,
+     "reading": "small increase with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.04388888888888889,
+      "lo90": -0.12213675213675212,
+      "mean": -0.031691086691086695,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.3405250305250304,
+      "lo90": -0.020940170940170946,
+      "mean": 0.13977411477411478,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.01889743589743589,
+      "lo90": -0.022197802197802194,
+      "mean": -0.0016544566544566533,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.083028083028083,
+      "mean": -0.0415140415140415,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.4729548229548229,
+      "lo90": 0.2115079365079365,
+      "mean": 0.34560439560439554,
+      "n": 6,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.9259259259259259,
+     "lo90": 0.5925925925925927,
+     "mean": 0.7777777777777777,
+     "n": 6,
+     "tables_below_threshold": 2
+    },
+    "reference": "shift[4.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "collective_shift[2.0]",
+    "contrast": "independent_vs_collective_rows",
+    "family_interaction": {
+     "hi90": 0.1021439763939764,
+     "lo90": -0.016383801383801383,
+     "mean": 0.03430809930809931,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.0013760683760683909,
+     "lo90": -0.05995726495726495,
+     "mean": -0.02586202686202685,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.0297924297924298,
+      "lo90": -0.04126984126984127,
+      "mean": -0.003754578754578748,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.025824175824175833,
+      "lo90": -0.08333333333333333,
+      "mean": -0.024389499389499386,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.024420024420024417,
+      "mean": -0.012210012210012208,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.040903540903540904,
+      "mean": -0.020451770451770452,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": -0.0018376068376068347,
+      "lo90": -0.15183760683760683,
+      "mean": -0.0685042735042735,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 1.0,
+     "mean": 1.0,
+     "n": 5,
+     "tables_below_threshold": 0
+    },
+    "reference": "shift[2.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "collective_shift[4.0]",
+    "contrast": "independent_vs_collective_rows",
+    "family_interaction": {
+     "hi90": 0.04859116809116811,
+     "lo90": -0.05698005698005696,
+     "mean": -0.0034615384615384465,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.003325213675213684,
+     "lo90": -0.04383150183150183,
+     "mean": -0.020013431013431008,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.016880341880341886,
+      "lo90": -0.09255189255189256,
+      "mean": -0.03580586080586081,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.016666666666666666,
+      "lo90": -0.09166666666666667,
+      "mean": -0.025000000000000005,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.024420024420024417,
+      "mean": -0.012210012210012208,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.035714285714285726,
+      "mean": -0.016178266178266166,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 0.03436507936507936,
+      "lo90": -0.05611111111111113,
+      "mean": -0.010873015873015887,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.8888888888888888,
+     "mean": 0.9629629629629629,
+     "n": 6,
+     "tables_below_threshold": 0
+    },
+    "reference": "shift[4.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "missing_conditional[0.0]",
+    "contrast": "random_vs_conditional_missingness",
+    "family_interaction": {
+     "hi90": 0.07074074074074073,
+     "lo90": -0.16510861823361822,
+     "mean": -0.023062678062678057,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": 0.09633333333333331,
+     "lo90": -0.014797557997557997,
+     "mean": 0.030667887667887677,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.0203174603174603,
+      "lo90": -0.017063492063492097,
+      "mean": 0.0018253968253968088,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.34682539682539676,
+      "lo90": -0.0646825396825397,
+      "mean": 0.08849206349206347,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": 0.0,
+      "mean": 0.0,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.11254578754578758,
+      "lo90": 0.012820512820512836,
+      "mean": 0.06250305250305253,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.05949938949938948,
+      "lo90": -0.05781440781440781,
+      "mean": 0.000518925518925524,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.6000000000000001,
+     "mean": 0.8666666666666667,
+     "n": 6,
+     "tables_below_threshold": 1
+    },
+    "reference": "missing_random[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "near_duplicate_row[0.05]",
+    "contrast": "exact_vs_near_duplicate",
+    "family_interaction": {
+     "hi90": 0.05025132275132274,
+     "lo90": -0.04899267399267401,
+     "mean": 0.007002442002441998,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.0058888888888888906,
+     "lo90": -0.03619285714285715,
+     "mean": -0.02084126984126984,
+     "n": 6,
+     "reading": "small decrease with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.007936507936507936,
+      "lo90": -0.0808913308913309,
+      "mean": -0.03794261294261295,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.14324786324786323,
+      "lo90": 0.0044444444444444444,
+      "mean": 0.057564102564102555,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.023809523809523808,
+      "mean": -0.007936507936507936,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.016483516483516484,
+      "mean": -0.008241758241758242,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": -0.0587115384615385,
+      "lo90": -0.16166666666666665,
+      "mean": -0.10764957264957264,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.6944444444444445,
+     "lo90": -0.25,
+     "mean": 0.25,
+     "n": 6,
+     "tables_below_threshold": 4
+    },
+    "reference": "duplicate_row[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "near_duplicate_row[0.25]",
+    "contrast": "exact_vs_near_duplicate",
+    "family_interaction": {
+     "hi90": 0.04914021164021163,
+     "lo90": -0.0490359177859178,
+     "mean": 0.005891330891330887,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 0,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.005000000000000001,
+     "lo90": -0.035793650793650794,
+     "mean": -0.0203968253968254,
+     "n": 6,
+     "reading": "small decrease with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.007936507936507936,
+      "lo90": -0.0808913308913309,
+      "mean": -0.03794261294261295,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.14547008547008547,
+      "lo90": 0.008333333333333333,
+      "mean": 0.059786324786324785,
+      "n": 6,
+      "reading": "small increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.0,
+      "lo90": -0.023809523809523808,
+      "mean": -0.007936507936507936,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0,
+      "lo90": -0.016483516483516484,
+      "mean": -0.008241758241758242,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": -0.0587115384615385,
+      "lo90": -0.16166666666666665,
+      "mean": -0.10764957264957264,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.6944444444444445,
+     "lo90": -0.25,
+     "mean": 0.25,
+     "n": 6,
+     "tables_below_threshold": 4
+    },
+    "reference": "duplicate_row[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "order_violation[0.0]",
+    "contrast": "swap_vs_order_violation",
+    "family_interaction": {
+     "hi90": 0.08134920634920637,
+     "lo90": -0.14926739926739926,
+     "mean": -0.06213369963369963,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 4
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 4
+    },
+    "main_effect": {
+     "hi90": 0.27714285714285714,
+     "lo90": 0.15833333333333324,
+     "mean": 0.21821428571428567,
+     "n": 4,
+     "reading": "material increase with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.39999999999999997,
+      "lo90": 0.1923076923076923,
+      "mean": 0.2961538461538461,
+      "n": 4,
+      "reading": "material increase with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.25357142857142856,
+      "lo90": 0.0641025641025641,
+      "mean": 0.15883699633699633,
+      "n": 4,
+      "reading": "material increase with the alternative"
+     },
+     "iforest": {
+      "hi90": 0.037500000000000006,
+      "lo90": 0.0,
+      "mean": 0.0125,
+      "n": 4,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.39999999999999997,
+      "lo90": 0.14285714285714285,
+      "mean": 0.2714285714285714,
+      "n": 4,
+      "reading": "material increase with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.47738095238095235,
+      "lo90": 0.22692307692307695,
+      "mean": 0.3521520146520146,
+      "n": 4,
+      "reading": "material increase with the alternative"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.14285714285714285,
+     "mean": 0.5714285714285714,
+     "n": 4,
+     "tables_below_threshold": 2
+    },
+    "reference": "misaligned_fields[0.0]",
+    "tables": 4
+   },
+   {
+    "alternative": "representation_variant[0.0]",
+    "contrast": "format_vs_representation",
+    "family_interaction": {
+     "hi90": 0.025178062678062645,
+     "lo90": -0.07888888888888894,
+     "mean": -0.02623728123728124,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.004603174603174595,
+     "lo90": -0.05601904761904764,
+     "mean": -0.02913064713064714,
+     "n": 6,
+     "reading": "small decrease with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": 0.04166666666666666,
+      "lo90": -0.13336111111111115,
+      "mean": -0.04611111111111113,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "ge_generic": {
+      "hi90": 0.021111111111111112,
+      "lo90": -0.008547008547008546,
+      "mean": 0.006282051282051283,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0007264957264957253,
+      "lo90": -0.03376068376068376,
+      "mean": -0.0164957264957265,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": 0.0016666666666666646,
+      "lo90": -0.125,
+      "mean": -0.05626984126984127,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "train_constraints": {
+      "hi90": 9.25185853854297e-18,
+      "lo90": -0.061630036630036626,
+      "mean": -0.03305860805860805,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.6851851851851851,
+     "mean": 0.8425925925925926,
+     "n": 6,
+     "tables_below_threshold": 2
+    },
+    "reference": "malformed_format[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "text_typo[0.0]",
+    "contrast": "format_vs_typo",
+    "family_interaction": {
+     "hi90": -0.006171143671143603,
+     "lo90": -0.13166585266585265,
+     "mean": -0.06360500610500609,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 2,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.01927350427350429,
+     "lo90": -0.08555555555555559,
+     "mean": -0.04738461538461539,
+     "n": 6,
+     "reading": "small decrease with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.00833333333333334,
+      "lo90": -0.23388888888888892,
+      "mean": -0.12111111111111113,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.021111111111111112,
+      "lo90": -0.008547008547008546,
+      "mean": 0.006282051282051283,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.0007264957264957253,
+      "lo90": -0.03376068376068376,
+      "mean": -0.0164957264957265,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.02666666666666667,
+      "lo90": -0.1409126984126984,
+      "mean": -0.08087301587301587,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.008333333333333337,
+      "lo90": -0.05421245421245421,
+      "mean": -0.02472527472527472,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 1.0,
+     "lo90": 0.611111111111111,
+     "mean": 0.8055555555555555,
+     "n": 6,
+     "tables_below_threshold": 2
+    },
+    "reference": "malformed_format[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "text_typo[0.0]",
+    "contrast": "code_vs_typo",
+    "family_interaction": {
+     "hi90": -0.05586894586894583,
+     "lo90": -0.18543447293447293,
+     "mean": -0.11675722425722425,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 1,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.018430525030525075,
+     "lo90": -0.09089743589743592,
+     "mean": -0.05373870573870576,
+     "n": 6,
+     "reading": "small decrease with the alternative"
+    },
+    "material": false,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.07388888888888889,
+      "lo90": -0.30833333333333335,
+      "mean": -0.19055555555555556,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.03333333333333333,
+      "lo90": -0.014444444444444446,
+      "mean": 0.010555555555555556,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.007393162393162393,
+      "lo90": -0.03315018315018315,
+      "mean": -0.013876678876678877,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.015995115995115952,
+      "lo90": -0.17890811965811973,
+      "mean": -0.0968925518925519,
+      "n": 6,
+      "reading": "small decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.0742979242979243,
+      "lo90": -0.027435897435897454,
+      "mean": 0.022075702075702072,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.9666666666666667,
+     "lo90": 0.8101388888888889,
+     "mean": 0.887962962962963,
+     "n": 6,
+     "tables_below_threshold": 0
+    },
+    "reference": "invalid_category[0.0]",
+    "tables": 6
+   },
+   {
+    "alternative": "missing_random[0.0]",
+    "contrast": "sentinel_vs_blank",
+    "family_interaction": {
+     "hi90": -0.17255433455433458,
+     "lo90": -0.32427350427350426,
+     "mean": -0.24583435083435082,
+     "meaning": "change of the learned-minus-rules gap",
+     "n": 6
+    },
+    "gap_sign_flips": {
+     "flipped": 2,
+     "tables": 6
+    },
+    "main_effect": {
+     "hi90": -0.09302197802197804,
+     "lo90": -0.20865689865689865,
+     "mean": -0.15065689865689866,
+     "n": 6,
+     "reading": "material decrease with the alternative"
+    },
+    "material": true,
+    "per_detector": {
+     "autoencoder": {
+      "hi90": -0.14343101343101342,
+      "lo90": -0.4165079365079365,
+      "mean": -0.279969474969475,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "ge_generic": {
+      "hi90": 0.05531746031746033,
+      "lo90": -0.02771031746031745,
+      "mean": 0.014047619047619057,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "iforest": {
+      "hi90": 0.017063492063492065,
+      "lo90": -0.016178266178266176,
+      "mean": 9.15750915750924e-05,
+      "n": 6,
+      "reading": "no detectable difference"
+     },
+     "knn": {
+      "hi90": -0.31752136752136756,
+      "lo90": -0.6166666666666667,
+      "mean": -0.46709401709401704,
+      "n": 6,
+      "reading": "material decrease with the alternative"
+     },
+     "train_constraints": {
+      "hi90": 0.02103174603174603,
+      "lo90": -0.05902777777777779,
+      "mean": -0.020360195360195364,
+      "n": 6,
+      "reading": "no detectable difference"
+     }
+    },
+    "rank_agreement": {
+     "hi90": 0.9333333333333332,
+     "lo90": 0.4666666666666666,
+     "mean": 0.7259259259259259,
+     "n": 6,
+     "tables_below_threshold": 2
+    },
+    "reference": "disguised_missing[0.0]",
+    "tables": 6
+   }
+  ],
+  "coverage": [
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "collective_shift"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "disguised_missing"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "invalid_category"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "malformed_format"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 0,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 5,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 0,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 5,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "misaligned_fields"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_conditional"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "missing_random"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "near_duplicate_row"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "order_violation"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "representation_variant"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "scale"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 10,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "shift_correlated"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_40536",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43642",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_43963",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46147",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_46939",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   },
+   {
+    "completed": 5,
+    "failed": 0,
+    "group": "openml_981",
+    "missing": 0,
+    "not_applicable": 0,
+    "operator": "text_typo"
+   }
+  ]
+ },
+ "seed_agreement": {
+  "contrasts": 14,
+  "mean_absolute_change": 0.017465245072387926,
+  "same_sign": 14
+ }
+}

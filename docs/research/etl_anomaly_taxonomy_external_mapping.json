@@ -1,6 +1,6 @@
 {
  "source": "Bhadauria, Harmouch, Naumann, Srivastava, Ehrlinger: A Catalog of Data Errors (arXiv 2604.09277, 2026), Table 1",
- "taxonomy_version": "0.2",
+ "taxonomy_version": "0.3",
  "relations": [
   "exact",
   "partial",
@@ -84,71 +84,71 @@
    "id": "I2",
    "category": "incorrect",
    "name": "Out-of-vocabulary word",
-   "relation": "gap",
+   "relation": "partial",
    "project_leaves": [
     "D8"
    ],
-   "note": "Text level; proposed leaf D8."
+   "note": "Text level; proposed leaf D8. Since 2026-12-21 the leaf has an operator; this type is not covered by an operator: text_typo changes characters of a known value only."
   },
   {
    "id": "I3",
    "category": "incorrect",
    "name": "Misspelling",
-   "relation": "gap",
+   "relation": "partial",
    "project_leaves": [
     "D8"
    ],
-   "note": "Text level; proposed leaf D8."
+   "note": "Text level; proposed leaf D8. Since 2026-12-21 the leaf has an operator; this type is covered in part: text_typo exchanges two adjacent characters of a value."
   },
   {
    "id": "I4",
    "category": "incorrect",
    "name": "Typo",
-   "relation": "gap",
+   "relation": "partial",
    "project_leaves": [
     "D8"
    ],
-   "note": "Text level; proposed leaf D8."
+   "note": "Text level; proposed leaf D8. Since 2026-12-21 the leaf has an operator; this type is covered in part: text_typo exchanges two adjacent characters of a value."
   },
   {
    "id": "I5",
    "category": "incorrect",
    "name": "Misscan",
-   "relation": "gap",
+   "relation": "partial",
    "project_leaves": [
     "D8"
    ],
-   "note": "Optical-recognition errors; same family as D8."
+   "note": "Optical-recognition errors; same family as D8. Since 2026-12-21 the leaf has an operator; this type is not covered by an operator: no optical-recognition confusion is generated."
   },
   {
    "id": "I6",
    "category": "incorrect",
    "name": "Incorrect encoding",
-   "relation": "gap",
+   "relation": "partial",
    "project_leaves": [
     "D8"
    ],
-   "note": "Mojibake is a frequent extraction fault; proposed leaf D8."
+   "note": "Mojibake is a frequent extraction fault; proposed leaf D8. Since 2026-12-21 the leaf has an operator; this type is not covered by an operator: no encoding damage is generated."
   },
   {
    "id": "I7",
    "category": "incorrect",
    "name": "Synonym",
-   "relation": "gap",
+   "relation": "partial",
    "project_leaves": [
     "D9"
    ],
-   "note": "Several representations of one value; proposed leaf D9."
+   "note": "Several representations of one value; proposed leaf D9. Since 2026-12-21 the leaf has an operator; this type is not covered by an operator: representation_variant changes case or adds a space, it does not substitute synonyms."
   },
   {
    "id": "I8",
    "category": "incorrect",
    "name": "Word transposition",
-   "relation": "gap",
+   "relation": "partial",
    "project_leaves": [
     "D8"
    ],
-   "note": "Text level; proposed leaf D8."
+   "note": "Text level; proposed leaf D8. Since 2026-12-21 the leaf has an operator; this type is not covered by an operator: text_typo works on characters, not on words."
   },
   {
    "id": "I9",
@@ -204,11 +204,11 @@
    "id": "I14",
    "category": "incorrect",
    "name": "Heterogeneous formatting",
-   "relation": "gap",
+   "relation": "partial",
    "project_leaves": [
     "D9"
    ],
-   "note": "Proposed leaf D9."
+   "note": "Proposed leaf D9. Since 2026-12-21 the leaf has an operator; this type is covered in part: representation_variant changes case or adds a trailing space; date and unit formats have no operator."
   },
   {
    "id": "I15",
@@ -348,9 +348,10 @@
    "name": "Duplicate tuples",
    "relation": "exact",
    "project_leaves": [
-    "D3"
+    "D3",
+    "D11"
    ],
-   "note": "B:duplicate_load."
+   "note": "B:duplicate_load and, since 2026-12-21, P-TAB duplicate_row (exact copy) and near_duplicate_row (one numeric cell moved)."
   },
   {
    "id": "R2",
@@ -372,6 +373,7 @@
   "X3": "orchestration faults; outside the catalogue",
   "O1": "metrics; outside the catalogue",
   "O2": "logs; outside the catalogue",
-  "W1": "event-time streams; outside the catalogue"
+  "W1": "event-time streams; outside the catalogue",
+  "D12": "a group of mutual neighbours displaced together; the catalogue treats outliers as indicators of errors, not as a group anomaly type"
  }
 }

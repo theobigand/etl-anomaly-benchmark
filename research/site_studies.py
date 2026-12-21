@@ -475,6 +475,66 @@ def _comparison(root: Path) -> dict[str, Any] | None:
     }
 
 
+def _mechanism(root: Path) -> dict[str, Any] | None:
+    """Mechanism sensitivity: paired contrasts between independent injection mechanisms (exploratory)."""
+    folder = f"{EV}/mechanism-sensitivity-2026-12-21"
+    report = _json(root, f"{folder}/analysis/mechanism_report.json")
+    spec = _json(root, f"{folder}/study_spec_primary.json")
+    if not report or not spec:
+        return None
+    contrasts = [
+        _contrast(
+            f"{c['reference']} to {c['alternative']}",
+            c["contrast"],
+            c["main_effect"]["mean"], c["main_effect"]["lo90"], c["main_effect"]["hi90"],
+            "90% cluster bootstrap", c["tables"],
+            "material" if c["material"] else "not material",
+        )
+        for c in report["primary"]["contrasts"]
+    ]  # fmt: skip
+    cover = report["primary"]["coverage"]
+    skipped = sum(x["not_applicable"] for x in cover)
+    planned = sum(x[k] for x in cover for k in ("completed", "not_applicable", "failed", "missing"))
+    return {
+        "key": "mechanism_sensitivity",
+        "title": "Sensitivity to the fault-generation mechanism",
+        "evidence_class": "injected",
+        "status": "analysed",
+        "question": "Holding tables, detectors and positives fixed, how much does recall change when only the way the fault is generated changes?",
+        "registration": "docs/roadmap/MECHANISM_SENSITIVITY_PROTOCOL_2026-12-21.md",
+        "results": f"{ST}/mechanism_sensitivity_results_2026-12-21.md",
+        "spec_sha256": _sha(root, f"{folder}/study_spec_primary.json"),
+        "design": {
+            "tables": len({p["group"] for p in spec["participations"]}),
+            "arms": sorted({a["operator"] for a in spec["arms"]}),
+            "detectors": [
+                "isolation forest",
+                "k-nearest neighbours",
+                "autoencoder",
+                "generic rules",
+                "train-derived rules",
+            ],
+            "owner_seed": spec["owner_seed"],
+        },
+        "execution": {
+            "series": 2,
+            "planned": planned,
+            "attempts": planned,
+            "completed": planned - skipped,
+            "timed_out": 0,
+            "stored_results": planned - skipped,
+            "without_result": 0,
+        },
+        "contrasts": contrasts,
+        "per_detector": [],
+        "limitations": [
+            "Injected faults on six real tables; says nothing about natural anomalies or incidents.",
+            "Prevalence, training contamination and ground-truth definition were not varied.",
+            "Intensities of different mechanisms are not commensurable; intervals are descriptive, with no tests.",
+        ],
+    }
+
+
 def _isolated_cost(root: Path) -> dict[str, Any] | None:
     """Isolated computational cost measurements (2026-12-21)."""
     folder = f"{EV}/isolated-cost-2026-12-21"
@@ -571,6 +631,7 @@ def studies_payload(root: Path) -> dict[str, Any]:
             _factorial_extra,
         ),
         _comparison(root),
+        _mechanism(root),
         _isolated_cost(root),
     ]
     studies = [s for s in studies if s is not None]

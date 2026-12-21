@@ -1,6 +1,6 @@
 {
- "version": "0.2",
- "date": "2026-12-11",
+ "version": "0.3",
+ "date": "2026-12-21",
  "status": "working taxonomy, not validated; coverage test pending (F-02)",
  "dimensions": {
   "mechanism": "how the data were altered",
@@ -81,7 +81,8 @@
    "unit": "row",
    "ground_truth": "rows touched by the injector",
    "operators": [
-    "P-X:P-TAB:shift"
+    "P-X:P-TAB:shift",
+    "P-X:P-TAB:shift_correlated"
    ],
    "status": "implemented",
    "support": "project operator",
@@ -98,10 +99,11 @@
    "unit": "row",
    "ground_truth": "the repeated copies",
    "operators": [
-    "B:duplicate_load"
+    "B:duplicate_load",
+    "P-X:P-TAB:duplicate_row"
    ],
    "status": "implemented",
-   "support": "project operator",
+   "support": "project operator; row-level exact duplicate in the tabular engine (duplicate_row, 2026-12-21)",
    "example": "re-run of a load without idempotency"
   },
   {
@@ -115,10 +117,12 @@
    "unit": "row or cell",
    "ground_truth": "cells set to null",
    "operators": [
-    "B:null_spike"
+    "B:null_spike",
+    "P-X:P-TAB:missing_random",
+    "P-X:P-TAB:missing_conditional"
    ],
    "status": "implemented",
-   "support": "project operator",
+   "support": "project operator; row-level random and conditional missingness in the tabular engine (2026-12-21)",
    "example": ""
   },
   {
@@ -333,9 +337,11 @@
    "stage": "transform",
    "unit": "row",
    "ground_truth": "rows violating the rule",
-   "operators": [],
-   "status": "candidate",
-   "support": "literature, abstract level (rule-based data validation, declarative constraints)",
+   "operators": [
+    "P-X:P-TAB:order_violation"
+   ],
+   "status": "implemented",
+   "support": "literature, abstract level (rule-based data validation, declarative constraints); operator order_violation (research/injection_mechanisms.py) covers ordered numeric pairs only; sums and date rules have no operator",
    "example": ""
   },
   {
@@ -525,9 +531,11 @@
    "stage": "extract",
    "unit": "cell",
    "ground_truth": "cells whose text was altered",
-   "operators": [],
-   "status": "candidate",
-   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "operators": [
+    "P-X:P-TAB:text_typo"
+   ],
+   "status": "implemented",
+   "support": "external catalogue (Bhadauria et al. 2026); operator text_typo (research/injection_mechanisms.py) covers a transposed pair of characters only; encoding damage and truncation have no operator",
    "example": "'Zürich' loaded as 'ZÃ¼rich'"
   },
   {
@@ -540,9 +548,11 @@
    "stage": "transform",
    "unit": "cell",
    "ground_truth": "cells re-written in a second representation",
-   "operators": [],
-   "status": "candidate",
-   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "operators": [
+    "P-X:P-TAB:representation_variant"
+   ],
+   "status": "implemented",
+   "support": "external catalogue (Bhadauria et al. 2026); operator representation_variant (research/injection_mechanisms.py) covers case and trailing-space variants only; date and unit spellings have no operator",
    "example": "'2026-12-01' and '01/12/2026' in one date column"
   },
   {
@@ -561,6 +571,40 @@
    "status": "implemented",
    "support": "external catalogue (Bhadauria et al. 2026); operator misaligned_fields (research/injection_rows.py), engine operator of P-TAB; swaps two numeric columns inside a row",
    "example": "street name in the postcode column"
+  },
+  {
+   "id": "D11",
+   "family": "D",
+   "name": "Near-duplicate records",
+   "mechanism": "a row repeats another row with a small difference in one value (rounding, re-measurement, a late correction)",
+   "symptom": "rows that agree on all but one cell, so exact duplicate checks pass",
+   "structure": "flat table",
+   "stage": "load",
+   "unit": "row",
+   "ground_truth": "the near copies",
+   "operators": [
+    "P-X:P-TAB:near_duplicate_row"
+   ],
+   "status": "implemented",
+   "support": "literature, abstract level (record linkage and data cleaning); operator near_duplicate_row (research/injection_mechanisms.py), one numeric cell moved by a fraction of its spread",
+   "example": "a sensor reading re-sent with a rounding difference"
+  },
+  {
+   "id": "D12",
+   "family": "D",
+   "name": "Collective displacement",
+   "mechanism": "a group of mutually similar rows is displaced together, so each member stays plausible and the group is the anomaly",
+   "symptom": "a local cluster away from the bulk of the data, individually inside the marginal range",
+   "structure": "flat table",
+   "stage": "transform",
+   "unit": "row",
+   "ground_truth": "the members of the displaced group",
+   "operators": [
+    "P-X:P-TAB:collective_shift"
+   ],
+   "status": "implemented",
+   "support": "anomaly-detection literature on collective and group anomalies (abstract level); operator collective_shift (research/injection_mechanisms.py), the shift of the shift operator applied to a neighbourhood",
+   "example": "one source system loads a day of readings in the wrong unit for one customer segment"
   },
   {
    "id": "M3",
