@@ -1021,6 +1021,7 @@
     "research/tests/test_detector_applicability.py",
     "research/tests/test_engine_leakage.py",
     "research/tests/test_injection_validation_units.py",
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_operators.py",
     "research/tests/test_protocol_engine_amendments.py",
     "research/tests/test_structural_operators.py",
@@ -1058,6 +1059,7 @@
     "research/tests/test_engine_leakage.py",
     "research/tests/test_fusion_analysis.py",
     "research/tests/test_injection_validation_units.py",
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_natural_temporal.py",
     "research/tests/test_operators.py",
     "research/tests/test_protocol_engine_amendments.py",
@@ -1091,6 +1093,7 @@
    "tests": [
     "research/tests/test_fault_protocols.py",
     "research/tests/test_injection_validation_units.py",
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_protocol_engine_amendments.py",
     "research/tests/test_structural_operators.py"
    ],
@@ -1121,6 +1124,7 @@
    ],
    "tests": [
     "research/tests/test_injection_validation_units.py",
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_protocol_engine_amendments.py",
     "research/tests/test_structural_operators.py"
    ],
@@ -1140,6 +1144,7 @@
     "B1"
    ],
    "tests": [
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_pipeline_batch.py",
     "research/tests/test_pipeline_batch_summary.py",
     "research/tests/test_registry_units.py",
@@ -1162,6 +1167,7 @@
     "D3"
    ],
    "tests": [
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_pipeline_batch.py",
     "research/tests/test_pipeline_batch_summary.py",
     "tests/test_document_batch_pilot.py",
@@ -1183,6 +1189,7 @@
     "T3"
    ],
    "tests": [
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_pipeline_batch.py",
     "research/tests/test_pipeline_batch_summary.py",
     "tests/test_document_batch_pilot.py",
@@ -1204,6 +1211,7 @@
     "D4"
    ],
    "tests": [
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_pipeline_batch.py",
     "research/tests/test_pipeline_batch_summary.py",
     "tests/test_document_batch_pilot.py"
@@ -1224,6 +1232,7 @@
     "S5"
    ],
    "tests": [
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_pipeline_batch.py",
     "research/tests/test_pipeline_batch_summary.py",
     "tests/test_document_batch_pilot.py",
@@ -1246,6 +1255,7 @@
    ],
    "tests": [
     "research/tests/test_injection_validation_units.py",
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_pipeline_batch.py",
     "research/tests/test_pipeline_batch_summary.py"
    ],
@@ -1268,6 +1278,7 @@
     "research/tests/test_injection_mixed.py",
     "research/tests/test_injection_mixed_contracts.py",
     "research/tests/test_injection_mixed_golden.py",
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_pipeline_batch.py",
     "research/tests/test_pipeline_batch_summary.py",
     "research/tests/test_typed_mixed_summary_run.py"
@@ -1288,6 +1299,7 @@
     "D5"
    ],
    "tests": [
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_pipeline_batch.py",
     "research/tests/test_pipeline_batch_summary.py"
    ],
@@ -1309,6 +1321,7 @@
    "tests": [
     "research/tests/test_compatibility_model.py",
     "research/tests/test_dbt_integration.py",
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_pipeline_faults.py"
    ],
    "unit": "pipeline stage",
@@ -1336,6 +1349,7 @@
     "research/tests/test_injection_mixed.py",
     "research/tests/test_injection_mixed_contracts.py",
     "research/tests/test_injection_mixed_golden.py",
+    "research/tests/test_injection_validation_units_exact.py",
     "research/tests/test_multi_schema.py",
     "research/tests/test_multi_schema_command.py",
     "research/tests/test_multi_schema_contracts.py",
