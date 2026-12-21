@@ -1,8 +1,8 @@
 {
  "counts": {
   "gaps": {
-   "evaluated at library defaults only (no tuned variant on real tables)": 9,
-   "never run with a fit cap in the unit executor": 14,
+   "evaluated at library defaults only (no tuned variant on real tables)": 5,
+   "never run with a fit cap in the unit executor": 6,
    "no registered tuning space": 6,
    "not constructible in the unit executor": 2,
    "not converged at its library default on the synthetic check": 4
@@ -384,6 +384,50 @@
    "executor_studies": [
     {
      "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TAB",
@@ -391,13 +435,142 @@
      "study": "exploratory-e6-neural-2026-12-20",
      "tables": 25,
      "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "tuned"
     }
    ],
    "family": "neural",
-   "gaps": [
-    "evaluated at library defaults only (no tuned variant on real tables)",
-    "never run with a fit cap in the unit executor"
-   ],
+   "gaps": [],
    "kind": "learned",
    "module": "etl_benchmark.quality.autoencoder",
    "pool_study": {
@@ -660,12 +833,142 @@
      "study": "exploratory-e6-neural-2026-12-20",
      "tables": 25,
      "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "tuned"
     }
    ],
    "family": "neural",
    "gaps": [
-    "evaluated at library defaults only (no tuned variant on real tables)",
-    "never run with a fit cap in the unit executor",
     "not converged at its library default on the synthetic check"
    ],
    "kind": "learned",
@@ -1288,6 +1591,48 @@
     },
     {
      "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TS",
@@ -1298,9 +1643,7 @@
     }
    ],
    "family": "classical",
-   "gaps": [
-    "never run with a fit cap in the unit executor"
-   ],
+   "gaps": [],
    "kind": "learned",
    "module": "etl_benchmark.quality.ml",
    "pool_study": {
@@ -1375,6 +1718,28 @@
     },
     {
      "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TS",
@@ -1431,6 +1796,48 @@
      "spec": "study_spec.json",
      "study": "exploratory-e5-non-uci-2026-12-19",
      "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
      "variant": "default"
     },
     {
@@ -1503,6 +1910,50 @@
      "study": "exploratory-e1-2026-12-04",
      "tables": 12,
      "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "tuned"
     },
     {
      "fit_caps": [
@@ -1716,6 +2167,48 @@
     },
     {
      "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TS",
@@ -1726,9 +2219,7 @@
     }
    ],
    "family": "classical",
-   "gaps": [
-    "never run with a fit cap in the unit executor"
-   ],
+   "gaps": [],
    "kind": "learned",
    "module": "etl_benchmark.quality.ml",
    "pool_study": {
@@ -1806,6 +2297,50 @@
     },
     {
      "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TS",
@@ -2016,6 +2551,48 @@
     },
     {
      "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TS",
@@ -2026,9 +2603,7 @@
     }
    ],
    "family": "classical",
-   "gaps": [
-    "never run with a fit cap in the unit executor"
-   ],
+   "gaps": [],
    "kind": "learned",
    "module": "etl_benchmark.quality.ml",
    "pool_study": {
@@ -2310,6 +2885,48 @@
     },
     {
      "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TS",
@@ -2320,9 +2937,7 @@
     }
    ],
    "family": "classical",
-   "gaps": [
-    "never run with a fit cap in the unit executor"
-   ],
+   "gaps": [],
    "kind": "learned",
    "module": "etl_benchmark.quality.ml",
    "pool_study": {
@@ -2382,13 +2997,142 @@
      "study": "exploratory-e6-neural-2026-12-20",
      "tables": 25,
      "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "tuned"
     }
    ],
    "family": "neural",
-   "gaps": [
-    "evaluated at library defaults only (no tuned variant on real tables)",
-    "never run with a fit cap in the unit executor"
-   ],
+   "gaps": [],
    "kind": "learned",
    "module": "etl_benchmark.quality.deep",
    "pool_study": {
@@ -2734,6 +3478,50 @@
    "executor_studies": [
     {
      "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TAB",
@@ -2741,12 +3529,142 @@
      "study": "exploratory-e6-neural-2026-12-20",
      "tables": 25,
      "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 16,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e9-tuned-neural-2026-12-20",
+     "tables": 8,
+     "variant": "tuned"
     }
    ],
    "family": "neural",
    "gaps": [
-    "evaluated at library defaults only (no tuned variant on real tables)",
-    "never run with a fit cap in the unit executor",
     "not converged at its library default on the synthetic check"
    ],
    "kind": "learned",
@@ -2830,6 +3748,28 @@
     },
     {
      "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 12,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e10-factorial-2026-12-20",
+     "tables": 5,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TS",
@@ -2886,6 +3826,48 @@
      "spec": "study_spec.json",
      "study": "exploratory-e5-non-uci-2026-12-19",
      "tables": 25,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed2.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      2000,
+      5000,
+      20000,
+      50000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_seed3.json",
+     "study": "exploratory-e8-fit-cap-2026-12-20",
+     "tables": 8,
      "variant": "default"
     },
     {

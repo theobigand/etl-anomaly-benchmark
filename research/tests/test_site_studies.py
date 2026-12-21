@@ -61,14 +61,18 @@ def test_contrasts_equal_the_analysis_files_and_carry_their_interval_level():
     }
 
 
-def test_registered_studies_without_analysis_show_design_only():
+def test_the_later_studies_carry_their_analysis_counts_and_failures():
+    ex = {k: BY_KEY[k]["execution"] for k in ("fit_cap", "tuned_neural", "factorial")}
+    assert (ex["fit_cap"]["planned"], ex["fit_cap"]["timed_out"]) == (1248, 2)
+    assert (ex["tuned_neural"]["planned"], ex["tuned_neural"]["timed_out"]) == (960, 0)
+    assert (ex["factorial"]["planned"], ex["factorial"]["completed"]) == (1260, 1260)
     for key in ("fit_cap", "tuned_neural", "factorial"):
         study = BY_KEY[key]
-        analysed = (ROOT / "verification/evidence").glob("*/analysis")
-        assert study["status"] in {"analysed", "registered, not yet analysed"}
-        if study["status"] != "analysed":
-            assert study["contrasts"] == [] and study["execution"] is None
-        assert study["design"]["tables"] > 0 and analysed is not None
+        assert study["status"] == "analysed" and study["contrasts"] and study["per_detector"]
+        assert study["results"] and study["design"]["tables"] > 0
+    assert BY_KEY["fit_cap"]["limitations"] and "timed out" in " ".join(
+        BY_KEY["fit_cap"]["limitations"]
+    )
 
 
 def test_inventory_rows_match_the_registry_and_the_gap_counts():

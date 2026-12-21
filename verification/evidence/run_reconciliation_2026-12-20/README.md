@@ -10,6 +10,12 @@ line of an attempt log (resumed and reverse workers can attempt a run again); th
 | Seventh, main | 1,500 | 1,510 | 1,481 / 19 | 1,483 | 17 |
 | Seventh, replicate 1 | 600 | 609 | 592 / 8 | 592 | 8 |
 | Seventh, replicate 2 | 600 | 609 | 592 / 8 | 592 | 8 |
+| Fit-cap study, main | 624 | 624 | 622 / 2 | 622 | 2 |
+| Fit-cap study, replicates 1 and 2 | 312 each | 312 each | 312 / 0 each | 312 each | 0 |
+| Tuned-neural study, main | 576 | 576 | 576 / 0 | 576 | 0 |
+| Tuned-neural study, replicates 1 and 2 | 192 each | 192 each | 192 / 0 each | 192 each | 0 |
+| Factorial pilot, main | 1,080 | 1,080 | 1,080 / 0 | 1,080 | 0 |
+| Factorial pilot, replicate | 180 | 180 | 180 / 0 | 180 | 0 |
 
 Findings: no run is missing or attempted outside the plan. The earlier statement "749 completed" of the sixth study counted completed attempts (749 of 752), not runs; the corrected figures are 747 runs
 completed by last attempt and 748 stored. The seventh study's 35 timeouts are counted by last attempt; 33 have no stored result because two timed-out runs finished late and left a result file. The registered

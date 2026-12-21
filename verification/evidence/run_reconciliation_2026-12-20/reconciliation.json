@@ -1,4 +1,42 @@
 {
+ "e10_main": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 1080,
+  "attempts": 1080,
+  "attempts_by_status": {
+   "completed": 1080
+  },
+  "final_status": {
+   "completed": 1080
+  },
+  "planned_runs": 1080,
+  "runs_attempted_more_than_once": 0,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 0,
+  "runs_without_stored_result": 0,
+  "runs_without_stored_result_by_last_status": {},
+  "stored_results": 1080,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
+ "e10_seed2": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 180,
+  "attempts": 180,
+  "attempts_by_status": {
+   "completed": 180
+  },
+  "final_status": {
+   "completed": 180
+  },
+  "planned_runs": 180,
+  "runs_attempted_more_than_once": 0,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 0,
+  "runs_without_stored_result": 0,
+  "runs_without_stored_result_by_last_status": {},
+  "stored_results": 180,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
  "e5": {
   "attempted_digests_outside_the_plan": 0,
   "attempted_runs": 1125,
@@ -108,6 +146,124 @@
    "timeout": 8
   },
   "stored_results": 592,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
+ "e8_main": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 624,
+  "attempts": 624,
+  "attempts_by_status": {
+   "completed": 622,
+   "timeout": 2
+  },
+  "final_status": {
+   "completed": 622,
+   "timeout": 2
+  },
+  "planned_runs": 624,
+  "runs_attempted_more_than_once": 0,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 2,
+  "runs_without_stored_result": 2,
+  "runs_without_stored_result_by_last_status": {
+   "timeout": 2
+  },
+  "stored_results": 622,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
+ "e8_seed2": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 312,
+  "attempts": 312,
+  "attempts_by_status": {
+   "completed": 312
+  },
+  "final_status": {
+   "completed": 312
+  },
+  "planned_runs": 312,
+  "runs_attempted_more_than_once": 0,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 0,
+  "runs_without_stored_result": 0,
+  "runs_without_stored_result_by_last_status": {},
+  "stored_results": 312,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
+ "e8_seed3": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 312,
+  "attempts": 312,
+  "attempts_by_status": {
+   "completed": 312
+  },
+  "final_status": {
+   "completed": 312
+  },
+  "planned_runs": 312,
+  "runs_attempted_more_than_once": 0,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 0,
+  "runs_without_stored_result": 0,
+  "runs_without_stored_result_by_last_status": {},
+  "stored_results": 312,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
+ "e9_main": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 576,
+  "attempts": 576,
+  "attempts_by_status": {
+   "completed": 576
+  },
+  "final_status": {
+   "completed": 576
+  },
+  "planned_runs": 576,
+  "runs_attempted_more_than_once": 0,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 0,
+  "runs_without_stored_result": 0,
+  "runs_without_stored_result_by_last_status": {},
+  "stored_results": 576,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
+ "e9_seed2": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 192,
+  "attempts": 192,
+  "attempts_by_status": {
+   "completed": 192
+  },
+  "final_status": {
+   "completed": 192
+  },
+  "planned_runs": 192,
+  "runs_attempted_more_than_once": 0,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 0,
+  "runs_without_stored_result": 0,
+  "runs_without_stored_result_by_last_status": {},
+  "stored_results": 192,
+  "stored_results_whose_last_attempt_was_not_completed": 0
+ },
+ "e9_seed3": {
+  "attempted_digests_outside_the_plan": 0,
+  "attempted_runs": 192,
+  "attempts": 192,
+  "attempts_by_status": {
+   "completed": 192
+  },
+  "final_status": {
+   "completed": 192
+  },
+  "planned_runs": 192,
+  "runs_attempted_more_than_once": 0,
+  "runs_retried_after_a_timeout_and_stored": 0,
+  "runs_that_timed_out_at_least_once": 0,
+  "runs_without_stored_result": 0,
+  "runs_without_stored_result_by_last_status": {},
+  "stored_results": 192,
   "stored_results_whose_last_attempt_was_not_completed": 0
  }
 }

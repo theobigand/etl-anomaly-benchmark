@@ -237,25 +237,157 @@ def _seventh(root: Path, rec: dict[str, Any] | None) -> dict[str, Any]:
 
 
 def _later(
-    root: Path, key: str, title: str, question: str, rel: str, spec_dir: str
-) -> dict[str, Any]:
-    """Registered studies: the page shows the design; results appear when their analysis is committed."""
+    root: Path, key: str, title: str, question: str, rel: str, spec_dir: str, rec, series, build
+):
+    """Later studies: design always; contrasts and costs once their analysis is committed."""
     spec = _json(root, f"{EV}/{spec_dir}/study_spec.json")
-    analysis = root / EV / spec_dir / "analysis"
+    analysis_dir = root / EV / spec_dir / "analysis"
+    extra = build(root, analysis_dir) if analysis_dir.is_dir() else None
+    results = rel.replace(".md", "").replace("exploratory_", "exploratory_", 1)
+    results_rel = f"{ST}/{results.replace('_2026-12-20', '_results_2026-12-20')}.md"
     return {
         "key": key,
         "title": title,
         "evidence_class": "injected",
-        "status": "analysed" if analysis.is_dir() else "registered, not yet analysed",
+        "status": "analysed" if extra else "registered, not yet analysed",
         "question": question,
         "registration": f"{ST}/{rel}",
-        "results": None,
+        "results": results_rel if (root / results_rel).is_file() else None,
         "spec_sha256": _sha(root, f"{EV}/{spec_dir}/study_spec.json"),
         "design": _design(spec),
-        "execution": None,
-        "contrasts": [],
-        "per_detector": [],
-        "limitations": ["See the registration: limits are stated before any result."],
+        "execution": _execution(rec, *series) if extra else None,
+        "contrasts": extra["contrasts"] if extra else [],
+        "per_detector": extra["per_detector"] if extra else [],
+        "limitations": extra["limitations"]
+        if extra
+        else ["See the registration: limits are stated before any result."],
+    }
+
+
+def _fit_cap_extra(root: Path, analysis: Path) -> dict[str, Any]:
+    report = json.loads((analysis / "fit_cap_report.json").read_text())
+    contrasts = [
+        _contrast(
+            f"capped minus uncapped, {name.split('/')[0]} at {int(name.split('/')[1]):,} rows",
+            arm,
+            c["mean"],
+            c["lo90"],
+            c["hi90"],
+            "90% cluster bootstrap",
+            c["n"],
+            c.get("reading"),
+        )
+        for arm, body in report["contrasts_recall"].items()
+        for name, c in body.items()
+    ]
+    per = [
+        {
+            "detector": name,
+            "median_seconds": c["median_seconds"],
+            "median_rss_mb": c["median_rss_mb"],
+            "runs": c["planned"],
+            "completed": c["completed"],
+        }
+        for name, c in report["cost"]["cells"].items()
+    ]
+    return {
+        "contrasts": contrasts,
+        "per_detector": per,
+        "limitations": [
+            "Eight convenience tables with more than 20,000 training rows; five have 50,000 or more, so that cap level covers five tables.",
+            "Two uncapped runs of the largest neural detector timed out and count as recall 0.",
+            "Deep SVDD scores do not reproduce between identical reruns; its cap effects are weak evidence. Only the autoencoder reports convergence.",
+        ],
+    }
+
+
+def _tuned_neural_extra(root: Path, analysis: Path) -> dict[str, Any]:
+    report = json.loads((analysis / "tuned_neural_report.json").read_text())
+    names = {
+        "d1": "tuned (8) minus default",
+        "l1": "lean (4) minus default",
+        "d2": "tuned minus lean",
+    }
+    contrasts = []
+    for arm, body in report["contrasts_recall"].items():
+        for step, label in names.items():
+            for detector, c in {
+                "mean of four detectors": body[step]["pooled"],
+                **body[step]["by_detector"],
+            }.items():
+                contrasts.append(
+                    _contrast(
+                        f"{label}, {detector}",
+                        arm,
+                        c["mean"],
+                        c["lo90"],
+                        c["hi90"],
+                        "90% cluster bootstrap",
+                        c["n"],
+                        c.get("reading"),
+                    )
+                )
+    per = [
+        {
+            "detector": name,
+            "median_seconds": v["median_run_seconds"],
+            "median_rss_mb": v["median_peak_rss_mb"],
+            "runs": v["cells"],
+            "completed": v["completed"],
+            "configurations_tried": v["median_configurations_evaluated"],
+        }
+        for name, v in report["time_budget"].items()
+    ]
+    return {
+        "contrasts": contrasts,
+        "per_detector": per,
+        "limitations": [
+            "Sixteen small exposed tables; a search of four or eight configurations under a 300-second limit says nothing about the best achievable neural performance.",
+            "LUNAR sits at the recall ceiling or floor on most registered-arm tables, so that arm cannot show a LUNAR effect.",
+            "Only the autoencoder reports convergence; selection transfers weakly to the benchmark faults.",
+        ],
+    }
+
+
+def _factorial_extra(root: Path, analysis: Path) -> dict[str, Any]:
+    report = json.loads((analysis / "factorial_report.json").read_text())
+    contrasts = []
+    for source, label in (
+        ("comparison_pooled_injected_arms", "family means"),
+        ("comparison_pooled_injected_arms_best_of_family", "best detector of each family"),
+    ):
+        for comparison, body in report[source].items():
+            for pair, c in body.items():
+                contrasts.append(
+                    _contrast(
+                        f"{pair.replace('-', ' minus ')}, {label}, {comparison.replace('_', ' ')}",
+                        "all four injected arms",
+                        c["mean"],
+                        c["lo90"],
+                        c["hi90"],
+                        "90% cluster bootstrap",
+                        c["n"],
+                        c["reading"],
+                    )
+                )
+    per = [
+        {
+            "detector": name,
+            "median_seconds": c["median_seconds"],
+            "median_rss_mb": c["median_rss_mb"],
+            "runs": c["planned"],
+            "completed": c["completed"],
+        }
+        for name, c in report["denominators_and_cost"]["cells"].items()
+    ]
+    return {
+        "contrasts": contrasts,
+        "per_detector": per,
+        "limitations": [
+            "Twelve small exposed tables; a cap of 5,000 rows binds only mildly, so equal-resource and uncapped levels are close by construction.",
+            "Rules are train-derived: no domain-informed rule suite and no human cost is measured.",
+            "Two numeric fault operators; isolation forest is weak here, so the classical family mean depends on its detectors.",
+        ],
     }
 
 
@@ -273,6 +405,9 @@ def studies_payload(root: Path) -> dict[str, Any]:
             "How much of a detector's quality, cost and ranking depends on the number of training rows it sees?",
             "exploratory_e8_fit_cap_2026-12-20.md",
             "exploratory-e8-fit-cap-2026-12-20",
+            reconciliation,
+            ("e8_main", "e8_seed2", "e8_seed3"),
+            _fit_cap_extra,
         ),
         _later(
             root,
@@ -281,6 +416,9 @@ def studies_payload(root: Path) -> dict[str, Any]:
             "Does a label-free search under a fixed budget change what neural detectors reach, and at what cost?",
             "exploratory_e9_tuned_neural_2026-12-20.md",
             "exploratory-e9-tuned-neural-2026-12-20",
+            reconciliation,
+            ("e9_main", "e9_seed2", "e9_seed3"),
+            _tuned_neural_extra,
         ),
         _later(
             root,
@@ -289,6 +427,9 @@ def studies_payload(root: Path) -> dict[str, Any]:
             "Does the ranking of rules, classical and neural detectors change between an equal-resource and a best-achievable comparison?",
             "exploratory_e10_factorial_2026-12-20.md",
             "exploratory-e10-factorial-2026-12-20",
+            reconciliation,
+            ("e10_main", "e10_seed2"),
+            _factorial_extra,
         ),
     ]
     return {
