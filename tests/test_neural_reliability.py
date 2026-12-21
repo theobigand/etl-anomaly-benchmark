@@ -44,7 +44,8 @@ def test_analyse_summarises_a_run_directory(tmp_path):
         )
         fit = {"recall_at_k": 0.5, "auc": 0.9, "threshold": 1.0, "fit_seconds": 1.0}
         runs.append({"id": ident, "probe": "repro", "detector": "deep_svdd", "group": "g",
-                     "threads": 1, "status": "ok", "k": 6, "fits": [fit]})  # fmt: skip
+                     "threads": 1,
+                "replicate": i, "status": "ok", "k": 6, "fits": [fit]})  # fmt: skip
     (tmp_path / "runs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in runs))
     out = nr.analyse(tmp_path)
     entry = out["repro"]["deep_svdd|threads1|library_seed"]
