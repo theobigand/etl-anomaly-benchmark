@@ -9,8 +9,8 @@
   },
   "other_roles": {
    "base_class": 3,
-   "component": 4,
-   "configuration_wrapper": 18,
+   "component": 5,
+   "configuration_wrapper": 19,
    "outside_registry": 5
   },
   "registered": 20
@@ -94,7 +94,6 @@
    "note": "network of the autoencoder detector",
    "role": "component",
    "test_files": [
-    "tests/test_autoencoder.py",
     "tests/test_detector_state_contracts.py"
    ]
   },
@@ -132,6 +131,20 @@
    "file": "src/etl_benchmark/quality/deep.py",
    "note": "PyOD estimators that need PyTorch and a seed",
    "role": "base_class",
+   "test_files": []
+  },
+  "TunableAutoencoder": {
+   "file": "research/engine_tuning.py",
+   "note": "autoencoder with a learning rate and a bottleneck width as options, for the engine tuning",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_engine_tuning.py"
+   ]
+  },
+  "TunableReconstruction": {
+   "file": "research/engine_tuning.py",
+   "note": "network of the tunable autoencoder of the engine tuning",
+   "role": "component",
    "test_files": []
   },
   "Tuned": {
@@ -373,10 +386,8 @@
    },
    "class": "AutoencoderDetector",
    "constructor_defaults": {
-    "bottleneck": "0.5",
     "columns": "None",
     "contamination": "config.ML_CONTAMINATION",
-    "learning_rate_init": "0.001",
     "max_iter": "300",
     "random_state": "config.RANDOM_SEED"
    },

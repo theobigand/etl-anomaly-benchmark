@@ -39,6 +39,11 @@ CLASSIFIED: dict[str, tuple[str, str]] = {
     "PyODDetector": (BASE, "shared preparation of the PyOD-based detectors"),
     "TorchDetector": (BASE, "PyOD estimators that need PyTorch and a seed"),
     "ReconstructionModel": (COMPONENT, "network of the autoencoder detector"),
+    "TunableReconstruction": (COMPONENT, "network of the tunable autoencoder of the engine tuning"),
+    "TunableAutoencoder": (
+        WRAPPER,
+        "autoencoder with a learning rate and a bottleneck width as options, for the engine tuning",
+    ),
     "TailProbabilityModel": (COMPONENT, "inductive tail scorer of ECOD and COPOD"),
     "PCAReconstruction": (COMPONENT, "reconstruction model of the PCA detector"),
     "PaddedAE1SVM": (COMPONENT, "estimator of the AE1SVM detector"),

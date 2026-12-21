@@ -110,8 +110,8 @@
   },
   "other_roles": {
    "base_class": 3,
-   "component": 4,
-   "configuration_wrapper": 18,
+   "component": 5,
+   "configuration_wrapper": 19,
    "outside_registry": 5
   },
   "rows": [
