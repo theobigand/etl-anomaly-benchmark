@@ -562,3 +562,38 @@ def test_the_environment_checkpoint_is_keyed_by_detector_budget_seed_and_data(
     assert et.TunedHbos(checkpoint=given)._checkpoint_path(df) == given
     monkeypatch.delenv(et.CHECKPOINT_ENV)
     assert a._checkpoint_path(df) is None
+
+
+def test_an_explicit_total_time_limit_overrides_the_class_default():
+    assert et.TunedHbos(total_time_limit=7.0).total_time_limit == 7.0
+    assert et.TunedHbos(total_time_limit=None).total_time_limit is None
+    assert et.TunedHbos().total_time_limit == et.TOTAL_TIME_LIMIT
+    assert et.TunedVae().total_time_limit == et.NEURAL_TIME_LIMIT
+
+
+def test_the_default_checkpoint_is_keyed_by_the_data_and_the_fit_uses_it(tmp_path, monkeypatch):
+    monkeypatch.setenv(et.CHECKPOINT_ENV, str(tmp_path))
+    df = frame()
+    tuned = et.TunedHbos(budget=2)
+    path = tuned._checkpoint_path(df)
+    assert path.parent == tmp_path and path.name.startswith("hbos-2-")
+    assert path.name.endswith(".jsonl") and len(path.stem.rsplit("-", 1)[1]) == 16
+    shuffled_index = df.set_axis(range(100, 100 + len(df)))
+    assert tuned._checkpoint_path(shuffled_index) == path  # the index is not part of the key
+    assert tuned._checkpoint_path(frame(seed=1)) != path
+    tuned.fit(df)
+    assert path.is_file() and len(path.read_text().splitlines()) == 2
+    explicit = et.TunedHbos(budget=2, checkpoint=tmp_path / "own.jsonl")
+    assert explicit._checkpoint_path(df) == tmp_path / "own.jsonl"
+    monkeypatch.delenv(et.CHECKPOINT_ENV)
+    assert tuned._checkpoint_path(df) is None
+
+
+def test_a_failed_neural_style_trial_reports_no_convergence_and_untraced_memory():
+    df = frame()
+    labels = np.zeros(len(df))
+    trial = et.run_trial(Boom, {}, df, df, labels, trace_memory=False)
+    assert trial["status"] == "failed" and trial["memory_traced"] is False
+    assert trial["converged"] is None and trial["peak_bytes"] == 0
+    traced = et.run_trial(Boom, {}, df, df, labels)
+    assert "converged" not in traced and "memory_traced" not in traced

@@ -150,3 +150,61 @@ def test_a_cap_that_does_not_bind_on_a_table_is_not_planned_for_it():
     }  # fmt: skip
     planned = [(r["group"], r.get("fit_cap", 0)) for r in cr.expand(spec)]
     assert planned == [("big", 50000), ("big", 0), ("small", 0)]
+
+
+def _fitted_index(cap: int, seed: int = 5, rule: bool = False) -> pd.Index:
+    """Index of the rows a learned detector (or the rule baseline) was fitted on."""
+    seen: list[pd.Index] = []
+    if rule:
+
+        class Spy(pe.TabularConstraints):
+            def fit(self, df):
+                seen.append(df.index)
+                return super().fit(df)
+
+        original, pe.TabularConstraints = pe.TabularConstraints, Spy
+        try:
+            pe.evaluate_data(
+                "P-TAB", _frame(), None, faults=2, budget=0.15, seed=seed, fit_cap=cap,
+                use_rule_baseline=True,
+            )  # fmt: skip
+        finally:
+            pe.TabularConstraints = original
+    else:
+        Recorder.seen = []
+        pe.evaluate_data("P-TAB", _frame(), Recorder, faults=2, budget=0.15, seed=seed, fit_cap=cap)
+        seen = [Recorder.seen[0].index]
+    return seen[0]
+
+
+@pytest.mark.parametrize("rule", [False, True])
+def test_the_capped_sample_is_the_seeded_sample_and_a_cap_equal_to_the_rows_keeps_their_order(rule):
+    full = _fitted_index(0, rule=rule)
+    assert _fitted_index(len(full), rule=rule).equals(full)  # equal cap: no resampling, same order
+    assert _fitted_index(len(full) - 1, rule=rule).equals(
+        full.to_series().sample(n=len(full) - 1, random_state=5).index
+    )
+    assert len(_fitted_index(1, rule=rule)) == 1  # the smallest cap still caps
+    assert not _fitted_index(300, seed=5, rule=rule).equals(_fitted_index(300, seed=6, rule=rule))
+
+
+def test_the_smallest_accepted_cap_is_one_hundred_rows_and_the_refusals_say_why():
+    ex.validate_config(cfg(fit_cap=100))
+    with pytest.raises(ValueError, match="^fit_cap is 0 .no cap. or at least 100 rows$"):
+        ex.validate_config(cfg(fit_cap=99))
+    with pytest.raises(of.InapplicableFailure, match="^a fit cap applies to P-TAB only$"):
+        ex.validate_config(cfg(protocol="P-TS", fit_cap=1000))
+
+
+def test_a_cap_equal_to_the_training_rows_is_not_planned():
+    spec = {
+        "study": "s", "purpose": "exploratory", "owner_seed": 1,
+        "participations": [
+            {"group": "g", "category": "C1", "protocol": "P-TAB", "train_rows": 5000}
+        ],
+        "detectors": ["iforest"],
+        "arms": [{"protocol": "P-TAB", "operator": "registered", "severity": 0.0, "fit_cap": 5000}],
+    }  # fmt: skip
+    assert cr.expand(spec) == []
+    spec["participations"][0]["train_rows"] = 5001
+    assert len(cr.expand(spec)) == 1

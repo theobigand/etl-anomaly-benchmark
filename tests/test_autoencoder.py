@@ -161,3 +161,11 @@ def test_the_bottleneck_and_the_learning_rate_reach_the_network_and_the_defaults
 def test_a_run_that_stops_before_the_budget_is_reported_as_converged():
     train = _correlated()
     assert AutoencoderDetector(max_iter=5000).fit(train).settings()["converged"] is True
+
+
+def test_the_reconstruction_model_defaults_and_initial_state():
+    from etl_benchmark.quality.autoencoder import ReconstructionModel
+
+    model = ReconstructionModel(contamination=0.1, random_state=0, max_iter=10)
+    assert (model.learning_rate_init, model.bottleneck) == (0.001, 0.5)
+    assert model.threshold_ is None and model.network_ is None
