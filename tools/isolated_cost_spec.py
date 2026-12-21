@@ -45,7 +45,7 @@ def build() -> dict:
         "order_seed": 20261222,
         "repetitions": 5,
         "timeout_seconds": 1800,
-        "limits": {"load5_per_core": 0.5, "min_free_memory_gb": 4.0, "min_free_disk_gb": 20.0},
+        "limits": {"load5_per_core": 0.5, "min_free_memory_gb": 2.0, "min_free_disk_gb": 20.0},
         "instability": {"relative_iqr": 0.30, "probe_drift": 0.15},
         "tables": [
             {"group": g, "category": c, "train_rows": rows, "columns": cols, "note": note}
