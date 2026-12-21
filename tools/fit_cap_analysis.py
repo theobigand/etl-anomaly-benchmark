@@ -363,7 +363,7 @@ def analyse(main, seed2, seed3, earlier) -> dict[str, Any]:
         "contrasts_recall_complete_pairs": contrasts(main, complete_only=True),
         "contrasts_false_share": contrasts(main, "false_share"),
         "contrasts_auc": contrasts(main, "auc"),
-        "learning_curve_slope_per_decade": {d: tca.interval(slope(registered, d)) for d in LEARNED},
+        "learning_curve_slope_per_decade": {d: tca.interval(slope(main, d)) for d in LEARNED},
         "variance_shares_registered_arm": share_intervals(registered),
         "rankings_registered_arm": rankings(registered),
         "rankings_shift_arm": rankings(table(main).get("shift:2.0", {})),
