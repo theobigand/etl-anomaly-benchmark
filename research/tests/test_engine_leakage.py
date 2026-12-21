@@ -134,7 +134,7 @@ def test_changing_the_training_partition_does_change_the_fitted_rows(protocol):
 def test_a_featurizer_fitted_on_the_pooled_rows_would_be_caught(monkeypatch):
     original = pe._featurize_protocol
 
-    def pooled(protocol, train, test, preprocessing="pooled", path=pe.ur.PATH):
+    def pooled(protocol, train, test, *_args, **_kwargs):
         both = pd.concat([train, test])  # the leak: statistics from the test rows too
         ft = pe.TypedTabFeaturizer().fit(both)
         return ft.transform(train), ft.transform(test)

@@ -12,7 +12,6 @@ Missing counts and duplicate multiplicity are shared with the default featurizer
 
 from __future__ import annotations
 
-import hashlib
 import re
 from collections import Counter
 
@@ -40,12 +39,9 @@ def pattern(value: object) -> str:
 
 
 def _duplicates(df: pd.DataFrame) -> np.ndarray:
-    keys = [
-        hashlib.sha256("|".join("" if pd.isna(v) else str(v) for v in row).encode()).hexdigest()
-        for row in df.itertuples(index=False, name=None)
-    ]
+    keys = [tuple("" if pd.isna(v) else str(v) for v in row) for row in df.to_numpy(dtype=object)]
     counts = Counter(keys)
-    return np.array([float(counts[k] - 1) for k in keys], dtype=float)
+    return np.array([float(counts[k] - 1) for k in keys])
 
 
 class NumericOnly:
@@ -119,44 +115,26 @@ class Encoded:
             cols[f"num__{col}"] = series.fillna(self.medians[col]).to_numpy(dtype=float)
             cols[f"missing__{col}"] = series.isna().to_numpy(dtype=float)
         for col in self.text_cols:
-            raw = df[col]
-            missing = raw.isna().to_numpy()
-            text = raw.astype(str).to_numpy()
-            freq, seen_patterns = self.freq[col], self.pattern_freq[col]
-            cols[f"missing__{col}"] = missing.astype(float)
-            cols[f"cat_freq__{col}"] = np.array(
-                [0.0 if m else freq.get(t, 0.0) for t, m in zip(text, missing, strict=True)]
-            )
-            cols[f"cat_unseen__{col}"] = np.array(
-                [0.0 if m else float(t not in freq) for t, m in zip(text, missing, strict=True)]
-            )
-            shapes = [pattern(t) for t in text]
-            cols[f"fmt_unseen__{col}"] = np.array(
-                [
-                    0.0 if m else float(p not in seen_patterns)
-                    for p, m in zip(shapes, missing, strict=True)
-                ]
-            )
-            cols[f"fmt_freq__{col}"] = np.array(
-                [
-                    0.0 if m else seen_patterns.get(p, 0.0)
-                    for p, m in zip(shapes, missing, strict=True)
-                ]
-            )
-            nonalnum = [
-                0.0 if m else sum(not ch.isalnum() for ch in t) / max(len(t), 1)
-                for t, m in zip(text, missing, strict=True)
-            ]
+            missing = df[col].isna().to_numpy()
+            text = (
+                df[col].astype(str).fillna("").reset_index(drop=True)
+            )  # missing rows are masked below
+            shapes = text.map(pattern)
             mean, std = self.length[col]
-            lengths = [
-                0.0 if m else abs(len(t) - mean) / std for t, m in zip(text, missing, strict=True)
-            ]
-            cols[f"nonalnum_share__{col}"] = np.array(nonalnum)
-            cols[f"length_dev__{col}"] = np.array(lengths)
+            cols[f"missing__{col}"] = np.where(missing, 1.0, 0.0)
+            cols[f"cat_freq__{col}"] = np.where(missing, 0.0, text.map(self.freq[col]).fillna(0.0))
+            cols[f"cat_unseen__{col}"] = np.where(missing, 0.0, ~text.isin(self.freq[col]))
+            cols[f"fmt_unseen__{col}"] = np.where(
+                missing, 0.0, ~shapes.isin(self.pattern_freq[col])
+            )
+            cols[f"fmt_freq__{col}"] = np.where(
+                missing, 0.0, shapes.map(self.pattern_freq[col]).fillna(0.0)
+            )
+            share = text.map(lambda t: sum(not ch.isalnum() for ch in t) / max(len(t), 1))
+            cols[f"nonalnum_share__{col}"] = np.where(missing, 0.0, share)
+            cols[f"length_dev__{col}"] = np.where(missing, 0.0, (text.str.len() - mean).abs() / std)
             for level in self.levels[col]:
-                cols[f"is__{col}__{level}"] = np.array(
-                    [float(not m and t == level) for t, m in zip(text, missing, strict=True)]
-                )
+                cols[f"is__{col}__{level}"] = np.where(missing, 0.0, text == level)
         cols["meta__missing_count"] = df.isna().sum(axis=1).to_numpy(dtype=float)
         cols["meta__duplicate_multiplicity"] = _duplicates(df)
         return pd.DataFrame(cols, index=[str(i) for i in df.index])

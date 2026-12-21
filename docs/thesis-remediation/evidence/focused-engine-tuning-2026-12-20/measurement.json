@@ -1,24 +1,44 @@
 {
- "base_head": "84dbc70710297f8591d4f92f087b47f98c003519",
+ "base_head": "d935a223354bd6b0e0fbbe2b734a61eecfa76ae9",
  "command": "python -m mutmut run \"research.engine_tuning.*\" --max-children 4 in a scratch clone on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the module, test selection = research/tests/test_engine_tuning.py), forkserver isolation, single-threaded numerical libraries, mutants rebuilt",
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "environment": {
   "mutmut": "3.8.0",
   "platform": "macOS arm64 (case-sensitive volume)",
   "python": "3.13 (etl-mutation-venv)"
  },
- "kind": "local focused development measurement of one new unit (engine-level tuning selection); not the controller campaign, not attested",
+ "kind": "local focused development measurement of one unit (engine-level tuning selection and the seeded Deep SVDD variant); not the controller campaign, not attested",
  "modules": {
   "research/engine_tuning.py": {
-   "eligible": 393,
-   "killed": 383,
+   "eligible": 638,
+   "killed": 622,
    "level": "L3",
-   "raw_score": 97.46,
-   "source_sha256": "f747040fd90cf74b82488f6bd1423f96b7a08d4030497461b22bbd51f495e518",
+   "raw_score": 97.49,
+   "source_sha256": "6545615e9d791d8f5ee5980e7611b1b6e18853202b17d6a42abc358b1e651db1",
    "status": "PASS_RAW",
-   "survived": 10,
+   "survived": 16,
    "threshold": 95
   }
  },
- "notes": "393 mutants: 383 killed by a failed assertion and 10 crashed the test process (reported by mutmut as segfault, reproduced on a second run of those ten). The ten are counted conservatively as survivors, because only a failed assertion is counted as a kill; with the crashes counted as detections the score is 100. An earlier run of the first version of the tests had 104 survivors of 427 (selection and injection outputs were not pinned), after which the module was simplified and its outputs pinned."
+ "notes": "Re-measured on 2026-12-21 after the seeded Deep SVDD variant was added (638 mutants; the tests of the comparison conditions ran with it). No survivor was marked equivalent. The measurement of 2026-12-20 (393 mutants, 383 killed) is superseded.",
+ "survivors": {
+  "research/engine_tuning.py": [
+   "x_run_trial__mutmut_27",
+   "x_run_trial__mutmut_7",
+   "x_select__mutmut_195",
+   "x_select__mutmut_201",
+   "x_select__mutmut_55",
+   "x\u01c1TunableAutoencoder\u01c1__init____mutmut_1",
+   "x\u01c1TunableAutoencoder\u01c1__init____mutmut_4",
+   "x\u01c1TunableAutoencoder\u01c1__init____mutmut_6",
+   "x\u01c1TunableAutoencoder\u01c1__init____mutmut_8",
+   "x\u01c1TunableReconstruction\u01c1__init____mutmut_1",
+   "x\u01c1TunableReconstruction\u01c1__init____mutmut_2",
+   "x\u01c1TunableReconstruction\u01c1fit__mutmut_32",
+   "x\u01c1TunableReconstruction\u01c1fit__mutmut_39",
+   "x\u01c1TunableReconstruction\u01c1fit__mutmut_42",
+   "x\u01c1TunableReconstruction\u01c1fit__mutmut_44",
+   "x\u01c1Tuned\u01c1_checkpoint_path__mutmut_9"
+  ]
+ }
 }

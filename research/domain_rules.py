@@ -112,13 +112,11 @@ class DomainOracleRules:
         for col in self.numeric:
             if col in df:
                 numbers = pd.to_numeric(df[col], errors="coerce")
-                out["schema"] += (numbers.isna() & df[col].notna()).to_numpy(dtype=float)
+                out["schema"] += (numbers.isna() & df[col].notna()).to_numpy()
         for col in self.text:
             if col in df:
                 out["schema"] += (
-                    df[col]
-                    .map(lambda v: not pd.isna(v) and not isinstance(v, str))
-                    .to_numpy(dtype=float)
+                    df[col].map(lambda v: not pd.isna(v) and not isinstance(v, str)).to_numpy()
                 )
                 present = df[col].dropna().astype(str)
                 idx = df[col].notna().to_numpy()
@@ -130,20 +128,20 @@ class DomainOracleRules:
         for col, (lo, hi) in self.ranges.items():
             if col in df:
                 x = pd.to_numeric(df[col], errors="coerce")
-                out["range"] += ((x < lo) | (x > hi)).to_numpy(dtype=float)
+                out["range"] += ((x < lo) | (x > hi)).to_numpy()
         for col in self.not_null:
             if col in df:
-                out["nullability"] += df[col].isna().to_numpy(dtype=float)
+                out["nullability"] += df[col].isna().to_numpy()
         for col in self.unique:
             if col in df:
                 repeated = df[col].notna() & df[col].duplicated(keep=False)
-                out["uniqueness"] += repeated.to_numpy(dtype=float)
+                out["uniqueness"] += repeated.to_numpy()
         for a, b in self.ordered:
             if a in df and b in df:
                 x, y = pd.to_numeric(df[a], errors="coerce"), pd.to_numeric(df[b], errors="coerce")
-                out["consistency"] += (x > y).to_numpy(dtype=float)
+                out["consistency"] += (x > y).to_numpy()
         return out
 
     def score(self, df: pd.DataFrame) -> pd.Series:
         total = sum(self.violations(df).values())
-        return pd.Series(np.asarray(total, dtype=float), index=[str(i) for i in df.index])
+        return pd.Series(np.asarray(total), index=[str(i) for i in df.index])

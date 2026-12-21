@@ -1,31 +1,35 @@
 {
- "command": "python -m mutmut run \"research.injection_rows.*\" in a scratch copy (research/injection_rows.py, research/tests/test_injection_rows.py, src, contracts) with a narrowed pyproject, conda env etl-benchmark (python 3.11, mutmut 3.8.0), default APFS volume",
- "date": "2026-12-11",
+ "base_head": "d935a223354bd6b0e0fbbe2b734a61eecfa76ae9",
+ "command": "python -m mutmut run \"research.injection_rows.*\" --max-children 4 in a scratch clone on a case-sensitive APFS volume, narrowed pyproject (test selection = research/tests/test_injection_rows.py, test_text_operators_pinned.py and test_comparison_conditions.py without the child-command test), single-threaded numerical libraries, mutants rebuilt",
+ "date": "2026-12-21",
  "environment": {
   "mutmut": "3.8.0",
-  "platform": "macOS arm64",
-  "python": "3.11"
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.13 (etl-mutation-venv)"
  },
- "kind": "local focused measurement of a new governed module; not the controller campaign, not attested",
+ "kind": "local focused development measurement of one unit after the two text operators were added; supersedes the measurement of 2026-12-11 (86 mutants, 82 killed); not the controller campaign, not attested",
  "modules": {
   "research/injection_rows.py": {
-   "eligible": 86,
-   "killed": 82,
+   "eligible": 178,
+   "killed": 171,
    "level": "L3",
-   "raw_score": 95.35,
-   "source_sha256": "e2643d828e248b795a60b5d479bee7a3a7c6d4f19d6704f10d0c0392ebd3e283",
+   "raw_score": 96.07,
+   "source_sha256": "48788fcd2ffeabc233a49abc38ce3daa044731ffe72ed42ce624c0abcc8115b1",
    "status": "PASS_RAW",
-   "survived": 4,
+   "survived": 7,
    "threshold": 95
   }
  },
- "note": "A first run gave 76 killed and 10 survived (88.4 percent); tests were added for the inclusive count bound and the exact error messages and the run repeated. The four remaining survivors were not marked equivalent or reviewed: the copy flag of to_numpy (the values array is only read), replace=None of two rng.choice calls (None is falsy, the same as False). The margin over the L3 threshold is zero (82 of 86 needed).",
+ "notes": "The first run after adding the text operators killed 155 of 178 (87.1 percent); pinned tests for the selection helpers and the operators raised it. The one timeout is counted as a survivor.",
  "survivors": {
   "research/injection_rows.py": [
+   "x__text_picks__mutmut_16",
    "x_disguised_missing__mutmut_26",
+   "x_invalid_category__mutmut_17",
    "x_misaligned_fields__mutmut_14",
    "x_misaligned_fields__mutmut_15",
-   "x_misaligned_fields__mutmut_21"
+   "x_misaligned_fields__mutmut_21",
+   "x_text_columns__mutmut_6"
   ]
  }
 }

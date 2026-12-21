@@ -185,6 +185,10 @@
    "level": "L3",
    "reason": "It decides which detectors exist, which family and kind each belongs to, which unit a constraint rule is defined for and how the executor constructs each one, so a defect changes which detector-unit comparisons are called feasible and which detector a run builds; it reads no data and runs no detector."
   },
+  "research/domain_rules.py": {
+   "level": "L3",
+   "reason": "Derives the domain-oracle rule suite from the full clean table and applies it to the injected table, so a defect changes the information-advantaged upper bound reported next to the learned detectors, or lets an oracle rule read injected cells; it fits no detector and reads no dataset view of its own."
+  },
   "research/e4_analysis.py": {
    "level": "L3",
    "reason": "Registered analysis of the small-source exploratory study: cluster-level contrasts, Holm per protocol, sign agreement with the registered studies, size dependence and the attempt table that discloses failures; wrong arithmetic or a lost failure changes reported exploratory results."
@@ -528,6 +532,10 @@
   "research/relational_units.py": {
    "level": "L3",
    "reason": "It verifies the declared foreign keys of the relational sources against the data and defines the provisional relational-load detection rule, so a defect changes which references count as natural orphans and the recall reported for that unit."
+  },
+  "research/representations.py": {
+   "level": "L3",
+   "reason": "Builds the feature matrix the learned detectors of the rules-versus-models comparison score, from training rows only, so a defect changes what those detectors can see (text-fault signals, missing indicators, unseen levels) and would bias the comparison between conditions, or leak test statistics into the fit; it fits no detector and reads no dataset view of its own."
   },
   "research/roadmap_tasks.py": {
    "level": "L2",

@@ -69,7 +69,7 @@
   {
    "name": "detectors",
    "patterns": [
-    "^research/(?!\\w*_summary)(lstm_|rule_baselines|schema_rules|deep_|neural_budget|detector_applicability|detector_registry|engine_tuning|compatibility_model)"
+    "^research/(?!\\w*_summary)(lstm_|rule_baselines|schema_rules|deep_|neural_budget|detector_applicability|detector_registry|engine_tuning|compatibility_model|representations|domain_rules)"
    ]
   },
   {
