@@ -24,7 +24,9 @@ from typing import Any
 
 import domain_rules as dru
 import fault_protocols as fp
+import injection_mechanisms as im
 import injection_rows as ir
+import injection_validation as iv
 import numpy as np
 import obs_failures as of
 import pandas as pd
@@ -601,6 +603,7 @@ OPERATORS: dict[str, tuple[str, ...]] = {
         "misaligned_fields",
         "invalid_category",
         "malformed_format",
+        *im.MECHANISMS,
     ),
     "P-TS": ("registered", "level_shift", "spike"),
     "P-SEQ": ("registered", "drop_event"),
@@ -609,7 +612,14 @@ OPERATORS: dict[str, tuple[str, ...]] = {
 
 # Operators that take no severity: the fault is a replacement or an exchange, not a magnitude.
 SEVERITYLESS = frozenset(
-    {"registered", "disguised_missing", "misaligned_fields", "invalid_category", "malformed_format"}
+    {
+        "registered",
+        "disguised_missing",
+        "misaligned_fields",
+        "invalid_category",
+        "malformed_format",
+        *(name for name, m in im.MECHANISMS.items() if m.severity is None),
+    }
 )
 ROW_OPERATORS = {
     "disguised_missing": (ir.disguised_missing, 1),
@@ -621,6 +631,32 @@ TEXT_OPERATORS = {
     "invalid_category": ir.invalid_category,
     "malformed_format": ir.malformed_format,
 }
+
+
+MECHANISM_OPERATORS = {
+    "shift_correlated": im.shift_correlated,
+    "collective_shift": im.collective_shift,
+    "missing_random": im.missing_random,
+    "missing_conditional": im.missing_conditional,
+    "duplicate_row": im.duplicate_row,
+    "near_duplicate_row": im.near_duplicate_row,
+    "order_violation": im.order_violation,
+    "representation_variant": im.representation_variant,
+    "text_typo": im.text_typo,
+}
+
+
+def _inject_mechanism(test_data: pd.DataFrame, faults: int, seed: int, operator: str, severity):
+    """The additional tabular mechanisms; the label is the row id of each changed row."""
+    function = MECHANISM_OPERATORS[operator]
+    try:
+        if im.MECHANISMS[operator].severity is None:
+            out, rows = function(test_data, seed, faults)
+        else:
+            out, rows = function(test_data, seed, faults, severity)
+    except ValueError as error:
+        raise of.InapplicableFailure(f"{operator}: {error}") from None
+    return out, sorted(str(r) for r in rows)
 
 
 def _inject_text(test_data: pd.DataFrame, faults: int, seed: int, operator: str):
@@ -665,6 +701,8 @@ def _inject_test(
 ) -> tuple[Any, list[str]]:
     if operator not in OPERATORS.get(protocol, ("registered",)):
         raise of.InapplicableFailure(f"operator {operator!r} not defined for {protocol}")
+    if protocol == "P-TAB" and operator in MECHANISM_OPERATORS:
+        return _inject_mechanism(test_data, faults, seed, operator, severity)
     if protocol == "P-TAB" and operator in TEXT_OPERATORS:
         return _inject_text(test_data, faults, seed, operator)
     if protocol == "P-TAB" and operator in ROW_OPERATORS:
@@ -837,6 +875,18 @@ def _all_changed(protocol: str, before: Any, after: Any, truth: list[str]) -> bo
             for t in truth
         )
     return sum(a != b for a, b in zip(before, after, strict=True)) >= len(truth)
+
+
+def _validate_injection(protocol, operator, before, after, truth, severity, requested):
+    """Independent ground-truth validation of a tabular injection (None without a validator)."""
+    if protocol != "P-TAB":
+        return None
+    name = operator
+    if operator in ("registered", "scale", "shift"):
+        if not im.usable_numeric(before):
+            return None  # the engine's fallback for a table without a numeric column
+        name = "scale" if operator == "registered" else operator
+    return iv.validate(name, before, after, truth, severity, requested)
 
 
 MIN_TEST_UNITS = 1000
@@ -1022,6 +1072,11 @@ def evaluate_data(
         and summary.validation_units > 0
         and summary.test_units > 0,
     }
+    validation = _validate_injection(
+        protocol, operator, test_before, injected, truth, severity, faults
+    )
+    if validation is not None and (operator in im.MECHANISMS or not validation.passed):
+        checks["injection_validated"] = validation.passed
     if not all(checks.values()):
         failed = [name for name, ok in checks.items() if not ok]
         raise of.ProcessingFailure(f"{protocol} evaluation failed: {', '.join(failed)}")
