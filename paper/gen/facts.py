@@ -280,8 +280,8 @@ put("oDrillUnits", e2e["detector_contract_drill"]["units"]); put("oDrillFaults",
 put("oDrillSpans", e2e["detector_contract_drill"]["spans"]); put("oRecovSpans", e2e["outage_and_recovery"]["recovery_spans"])
 put("oGrafana", e2e["browser_screenshots"]["grafana_version"]); put("oViewport", e2e["browser_screenshots"]["viewport"].replace("x", "$\\times$"))
 import provenance  # noqa: E402
-put("fpSci", provenance.scientific_fingerprint()[:8] + "\\ldots" + provenance.scientific_fingerprint()[-4:])
-put("fpMeas", provenance.measurement_fingerprint()[:8] + "\\ldots" + provenance.measurement_fingerprint()[-4:])
+put("fpSci", provenance.scientific_fingerprint()[:8] + "\\ldots{}" + provenance.scientific_fingerprint()[-4:])
+put("fpMeas", provenance.measurement_fingerprint()[:8] + "\\ldots{}" + provenance.measurement_fingerprint()[-4:])
 # ---------------------------------------------------------------- capacity, counts, exploratory program (added 2026-12-06)
 import target_framework as tf  # noqa: E402
 
@@ -404,6 +404,38 @@ put("eSevenExtGain", _e7r["d2"]["pooled"]["mean"], "+.3f"); put("eSevenIforestGa
 put("eSevenSeedRatio", _e7c["seed_sensitivity"]["registered:0.0/d1"]["ratio"], ".2f"); put("eSevenTransfer", _e7c["transfer"]["_tuned"]["spearman"], ".2f")
 put("eSevenArmsFlat", sum(a[n]["pooled"]["reading"] == "no detectable change" for a in _e7c["contrasts_recall"].values() for n in ("d1", "d2")))
 put("eSevenArmsTotal", 2 * len(_e7c["contrasts_recall"]))
+# ---- Fit-cap, tuned-neural and factorial studies (exploratory, 2026-12-20): figures come from the committed analysis reports
+_ev = ROOT / "verification/evidence"
+_rec = j(_ev / "run_reconciliation_2026-12-20/reconciliation.json")
+_e8 = j(_ev / "exploratory-e8-fit-cap-2026-12-20/analysis/fit_cap_report.json")
+_e8c = _e8["contrasts_recall"]["registered:0.0"]
+put("eEightTables", len(j(_ev / "exploratory-e8-fit-cap-2026-12-20/study_spec.json")["participations"]))
+put("eEightPlanned", sum(_rec[k]["planned_runs"] for k in ("e8_main", "e8_seed2", "e8_seed3")))
+put("eEightTimeouts", sum(_rec[k]["final_status"].get("timeout", 0) for k in ("e8_main", "e8_seed2", "e8_seed3")))
+put("eEightClassTwo", _e8c["classical/2000"]["mean"], "+.3f"); put("eEightClassFive", _e8c["classical/5000"]["mean"], "+.3f")
+put("eEightClassTwenty", _e8c["classical/20000"]["mean"], "+.3f"); put("eEightNeuralFive", _e8c["neural/5000"]["mean"], "+.3f")
+put("eEightDetShare", 100 * _e8["variance_shares_registered_arm"]["shares"]["detector"]["point"], ".0f")
+put("eEightCapShare", 100 * _e8["variance_shares_registered_arm"]["shares"]["cap"]["point"], ".1f")
+put("eEightTauFive", _e8["rankings_registered_arm"]["levels"]["5000"]["kendall_tau_vs_no_cap"], ".2f")
+put("eEightDsvddIdentical", _e8["reproducibility_vs_earlier_studies"]["deep_svdd"]["identical"])
+put("eEightDsvddCompared", _e8["reproducibility_vs_earlier_studies"]["deep_svdd"]["compared"])
+_e9 = j(_ev / "exploratory-e9-tuned-neural-2026-12-20/analysis/tuned_neural_report.json")
+_e9r, _e9s = _e9["contrasts_recall"]["registered:0.0"], _e9["contrasts_recall"]["shift:2.0"]
+put("eNinePlanned", sum(_rec[k]["planned_runs"] for k in ("e9_main", "e9_seed2", "e9_seed3")))
+put("eNineTunedGain", _e9r["d1"]["pooled"]["mean"], "+.3f"); put("eNineTunedLo", _e9r["d1"]["pooled"]["lo90"], "+.3f"); put("eNineTunedHi", _e9r["d1"]["pooled"]["hi90"], "+.3f")
+put("eNineShiftGain", _e9s["d1"]["pooled"]["mean"], "+.3f"); put("eNineTransfer", _e9["transfer"]["_tuned"]["spearman"], ".2f")
+put("eNineSeedRatio", _e9["seed_sensitivity"]["registered:0.0"]["ratio"], ".2f")
+put("eNineCut", sum(v["cut_by_time_limit"] for v in _e9["time_budget"].values()))
+_e10 = j(_ev / "exploratory-e10-factorial-2026-12-20/analysis/factorial_report.json")
+_e10p = _e10["comparison_pooled_injected_arms"]
+put("eTenPlanned", sum(_rec[k]["planned_runs"] for k in ("e10_main", "e10_seed2")))
+put("eTenTables", len(j(_ev / "exploratory-e10-factorial-2026-12-20/study_spec.json")["participations"]))
+put("eTenClassNeuralEq", _e10p["equal_resource"]["classical-neural"]["mean"], "+.3f"); put("eTenClassNeuralBest", _e10p["best_achievable"]["classical-neural"]["mean"], "+.3f")
+put("eTenNeuralStatEq", _e10p["equal_resource"]["neural-statistical_rule"]["mean"], "+.3f"); put("eTenNeuralStatBest", _e10p["best_achievable"]["neural-statistical_rule"]["mean"], "+.3f")
+put("eTenArmShare", 100 * _e10["variance_shares"]["shares"]["arm"]["point"], ".0f"); put("eTenLevelShare", 100 * _e10["variance_shares"]["shares"]["level"]["point"], ".1f")
+put("eTenChanges", sum(_e10["resource_interaction"]["ranking_changes"].values()))
+put("eTenSameSign", sum(v["same_sign"] for v in _e10["replicate"].values()))
+put("eTenReplicates", len(_e10["replicate"]))
 # ---- Event-window unit on real event logs (exploratory, 2026-12-20)
 _ew = j(ROOT / "verification/evidence/event-window-real-2026-12-20/analysis/results.json")
 _ews = j(ROOT / "verification/evidence/event-window-real-2026-12-20/analysis/results_summary.json")
