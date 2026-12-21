@@ -12,6 +12,7 @@ import { ProgramPage } from "./pages/ProgramPage";
 import { PublicationsPage } from "./pages/PublicationsPage";
 import { ReproducibilityPage } from "./pages/ReproducibilityPage";
 import { ResultsPage } from "./pages/ResultsPage";
+import { StudiesPage } from "./pages/StudiesPage";
 import { SimulatorPage } from "./pages/SimulatorPage";
 import type { SiteBundle } from "./types";
 
@@ -62,6 +63,7 @@ export function App({ initialBundle }: { initialBundle?: SiteBundle }) {
         <Route path="/observability" element={<ObservabilityPage bundle={bundle} />} />
         <Route path="/aiops" element={<AiopsPage bundle={bundle} />} />
         <Route path="/program" element={<ProgramPage bundle={bundle} />} />
+        <Route path="/studies" element={<StudiesPage bundle={bundle} />} />
         <Route path="/results" element={<ResultsPage bundle={bundle} />} />
         <Route path="/reproducibility" element={<ReproducibilityPage bundle={bundle} />} />
         <Route path="/publications" element={<PublicationsPage />} />

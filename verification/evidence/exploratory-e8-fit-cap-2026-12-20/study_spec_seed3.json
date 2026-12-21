@@ -1,0 +1,155 @@
+{
+ "arms": [
+  {
+   "detectors": [
+    "zscore",
+    "iqr",
+    "iforest",
+    "hbos",
+    "lof",
+    "knn",
+    "autoencoder",
+    "vae",
+    "deep_svdd",
+    "lunar"
+   ],
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "hbos",
+    "lof",
+    "knn",
+    "autoencoder",
+    "vae",
+    "deep_svdd",
+    "lunar"
+   ],
+   "fit_cap": 2000,
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "hbos",
+    "lof",
+    "knn",
+    "autoencoder",
+    "vae",
+    "deep_svdd",
+    "lunar"
+   ],
+   "fit_cap": 5000,
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "hbos",
+    "lof",
+    "knn",
+    "autoencoder",
+    "vae",
+    "deep_svdd",
+    "lunar"
+   ],
+   "fit_cap": 20000,
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "hbos",
+    "lof",
+    "knn",
+    "autoencoder",
+    "vae",
+    "deep_svdd",
+    "lunar"
+   ],
+   "fit_cap": 50000,
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  }
+ ],
+ "detectors": [
+  "zscore",
+  "iqr",
+  "iforest",
+  "hbos",
+  "lof",
+  "knn",
+  "autoencoder",
+  "vae",
+  "deep_svdd",
+  "lunar"
+ ],
+ "owner_seed": 20261224,
+ "participations": [
+  {
+   "category": "C1",
+   "group": "openml_46430",
+   "protocol": "P-TAB",
+   "train_rows": 139991
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46355",
+   "protocol": "P-TAB",
+   "train_rows": 139991
+  },
+  {
+   "category": "C1",
+   "group": "openml_43066",
+   "protocol": "P-TAB",
+   "train_rows": 124420
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46920",
+   "protocol": "P-TAB",
+   "train_rows": 91018
+  },
+  {
+   "category": "C1",
+   "group": "openml_46340",
+   "protocol": "P-TAB",
+   "train_rows": 73664
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46939",
+   "protocol": "P-TAB",
+   "train_rows": 35042
+  },
+  {
+   "category": "C1",
+   "group": "openml_279",
+   "protocol": "P-TAB",
+   "train_rows": 31657
+  },
+  {
+   "category": "C1",
+   "group": "openml_43873",
+   "protocol": "P-TAB",
+   "train_rows": 31186
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e8-fit-cap-2026-12-20"
+}

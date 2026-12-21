@@ -64,6 +64,13 @@ def test_the_configuration_spaces_are_pinned():
         "lof": ("LOFDetector", ["n_neighbors", "metric"]),
         "knn": ("KNNDetector", ["n_neighbors", "method"]),
         "hbos": ("HBOSDetector", ["n_bins", "alpha"]),
+        "autoencoder": (
+            "TunableAutoencoder",
+            ["max_iter", "learning_rate_init", "bottleneck"],
+        ),
+        "vae": ("VAEDetector", ["epoch_num", "lr", "latent_dim"]),
+        "deep_svdd": ("DeepSVDDDetector", ["epochs", "learning_rate", "hidden_neurons"]),
+        "lunar": ("LUNARDetector", ["n_neighbours", "n_epochs", "lr"]),
     }
     assert (et.SEED, et.BUDGET, et.MIN_ROWS) == (20261220, 8, 60)
     assert (et.INNER_VALIDATION_SHARE, et.FAULT_SHARE) == (0.3, 0.1)
@@ -298,6 +305,10 @@ def test_a_checkpoint_entry_for_another_configuration_is_not_reused(tmp_path):
         (et.TunedLof, "lof"),
         (et.TunedKnn, "knn"),
         (et.TunedHbos, "hbos"),
+        (et.TunedAutoencoder, "autoencoder"),
+        (et.TunedVae, "vae"),
+        (et.TunedDeepSvdd, "deep_svdd"),
+        (et.TunedLunar, "lunar"),
     ],
 )
 def test_every_tuned_detector_fits_scores_and_reports_its_selection(cls, base):
@@ -384,11 +395,16 @@ def test_the_extended_budget_is_four_times_the_tuned_budget_and_names_match_the_
     import detector_registry as dr
 
     assert et.EXTENDED_BUDGET == 4 * et.BUDGET
+    expected = {"extended": et.EXTENDED_BUDGET, "lean": et.LEAN_BUDGET, "tuned": et.BUDGET}
+    assert et.LEAN_BUDGET == et.BUDGET // 2
     for name, (module, cls) in dr.tuned_table().items():
         found = getattr(et, cls)
-        assert module == "engine_tuning" and found.base == name.split("_")[0]
-        assert found().budget == (et.EXTENDED_BUDGET if name.endswith("extended") else et.BUDGET)
+        base, kind = name.rsplit("_", 1)
+        assert module == "engine_tuning" and found.base == base
+        assert found().budget == expected[kind]
         assert found.takes_run_seed is True
+        limit = et.NEURAL_TIME_LIMIT if base in et.NEURAL else et.TOTAL_TIME_LIMIT
+        assert found().total_time_limit == limit
 
 
 def test_a_total_time_limit_stops_starting_configurations_but_always_runs_the_default(
@@ -487,3 +503,117 @@ def test_the_heavy_tail_fault_clips_the_draw_at_thirty_and_hits_a_third_of_the_c
     heavy = out[counts == 4]
     assert labels.sum() == 4 and len(heavy) == 1
     assert sorted(heavy[0][heavy[0] != 0]) == [-60.0, -60.0, 60.0, 60.0]
+
+
+def test_the_default_grid_point_of_a_neural_detector_is_never_drawn_again():
+    for name in et.NEURAL:
+        space = et.SPACES[name][1]
+        default = et.DEFAULT_POINTS[name]
+        assert set(default) == set(space) and all(default[k] in space[k] for k in space)
+        drawn = et.configurations(name, 10**6, 3)
+        assert drawn[0] == {} and default not in drawn
+        size = 1
+        for values in space.values():
+            size *= len(values)
+        assert len(drawn) == size  # the whole grid but its default point, plus the default first
+    assert (
+        {} in et.configurations("hbos", 10**6, 3) and len(et.configurations("hbos", 10**6, 3)) == 13
+    )
+
+
+def test_a_neural_trial_is_not_memory_traced_and_reports_convergence(monkeypatch):
+    class Net(Fixed):
+        def settings(self):
+            return {"converged": True}
+
+    x = frame()
+    labels = np.array([0, 1] * (len(x) // 2))
+    traced = et.run_trial(Net, {}, x, x, labels, trace_memory=False)
+    assert (traced["peak_bytes"], traced["memory_traced"], traced["converged"]) == (0, False, True)
+    plain = et.run_trial(Net, {}, x, x, labels)
+    assert "converged" not in plain and "memory_traced" not in plain and plain["peak_bytes"] > 0
+
+
+def test_a_neural_selection_does_not_trace_memory_and_a_classical_one_does(monkeypatch):
+    seen = []
+
+    def spy(cls, params, fit_x, val_x, labels, trace_memory=True):
+        seen.append(trace_memory)
+        return {"params": params, "status": "ok", "auc": 0.5, "seconds": 0.1, "peak_bytes": 1,
+                "error": None}  # fmt: skip
+
+    monkeypatch.setattr(et, "run_trial", spy)
+    et.select("vae", frame(), budget=2)
+    et.select("hbos", frame(), budget=2)
+    assert seen == [False, False, True, True]
+
+
+def test_the_environment_checkpoint_is_keyed_by_detector_budget_seed_and_data(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setenv(et.CHECKPOINT_ENV, str(tmp_path))
+    a, b = et.TunedHbos(budget=2, seed=1), et.TunedHbos(budget=2, seed=2)
+    df = frame()
+    path = a._checkpoint_path(df)
+    assert path.parent == tmp_path and path.name.startswith("hbos-2-1-120x4-")
+    assert path != b._checkpoint_path(df) and path != a._checkpoint_path(frame(seed=1))
+    assert path == a._checkpoint_path(df)
+    given = tmp_path / "mine.jsonl"
+    assert et.TunedHbos(checkpoint=given)._checkpoint_path(df) == given
+    monkeypatch.delenv(et.CHECKPOINT_ENV)
+    assert a._checkpoint_path(df) is None
+
+
+def test_an_explicit_total_time_limit_overrides_the_class_default():
+    assert et.TunedHbos(total_time_limit=7.0).total_time_limit == 7.0
+    assert et.TunedHbos(total_time_limit=None).total_time_limit is None
+    assert et.TunedHbos().total_time_limit == et.TOTAL_TIME_LIMIT
+    assert et.TunedVae().total_time_limit == et.NEURAL_TIME_LIMIT
+
+
+def test_the_default_checkpoint_is_keyed_by_the_data_and_the_fit_uses_it(tmp_path, monkeypatch):
+    monkeypatch.setenv(et.CHECKPOINT_ENV, str(tmp_path))
+    df = frame()
+    tuned = et.TunedHbos(budget=2)
+    path = tuned._checkpoint_path(df)
+    assert path.parent == tmp_path and path.name.startswith("hbos-2-")
+    assert path.name.endswith(".jsonl") and len(path.stem.rsplit("-", 1)[1]) == 16
+    shuffled_index = df.set_axis(range(100, 100 + len(df)))
+    assert tuned._checkpoint_path(shuffled_index) == path  # the index is not part of the key
+    assert tuned._checkpoint_path(frame(seed=1)) != path
+    tuned.fit(df)
+    assert path.is_file() and len(path.read_text().splitlines()) == 2
+    explicit = et.TunedHbos(budget=2, checkpoint=tmp_path / "own.jsonl")
+    assert explicit._checkpoint_path(df) == tmp_path / "own.jsonl"
+    monkeypatch.delenv(et.CHECKPOINT_ENV)
+    assert tuned._checkpoint_path(df) is None
+
+
+def test_a_failed_neural_style_trial_reports_no_convergence_and_untraced_memory():
+    df = frame()
+    labels = np.zeros(len(df))
+    trial = et.run_trial(Boom, {}, df, df, labels, trace_memory=False)
+    assert trial["status"] == "failed" and trial["memory_traced"] is False
+    assert trial["converged"] is None and trial["peak_bytes"] == 0
+    traced = et.run_trial(Boom, {}, df, df, labels)
+    assert "converged" not in traced and "memory_traced" not in traced
+
+
+def test_the_tunable_autoencoder_is_the_library_autoencoder_at_its_defaults():
+    from etl_benchmark.quality.autoencoder import AutoencoderDetector
+
+    wide = pd.DataFrame(np.random.default_rng(0).normal(size=(200, 8)), columns=list("abcdefgh"))
+    plain = AutoencoderDetector(max_iter=20).fit(wide)
+    tunable = et.TunableAutoencoder(max_iter=20).fit(wide)
+    assert np.array_equal(plain.score(wide).to_numpy(), tunable.score(wide).to_numpy())
+    assert tunable.settings()["hidden_layer_sizes"] == plain.settings()["hidden_layer_sizes"]
+    assert (tunable.settings()["learning_rate_init"], tunable.settings()["bottleneck"]) == (
+        0.001,
+        0.5,
+    )
+    narrow = et.TunableAutoencoder(max_iter=5, bottleneck=0.25, learning_rate_init=0.01).fit(wide)
+    assert narrow.settings()["hidden_layer_sizes"] == [8, 2, 8]
+    assert narrow._fitted_model().network_.learning_rate_init == 0.01
+    one = pd.DataFrame({"a": np.arange(50.0)})
+    assert et.TunableAutoencoder(max_iter=5).fit(one).settings()["hidden_layer_sizes"] == [2, 1, 2]
+    assert et.SPACES["autoencoder"][0] is et.TunableAutoencoder

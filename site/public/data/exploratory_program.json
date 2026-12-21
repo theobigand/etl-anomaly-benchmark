@@ -100,6 +100,437 @@
    "same_sign": false
   }
  ],
+ "inventory": {
+  "gap_counts": {
+   "evaluated at library defaults only (no tuned variant on real tables)": 5,
+   "never run with a fit cap in the unit executor": 6,
+   "no registered tuning space": 6,
+   "not constructible in the unit executor": 2,
+   "not converged at its library default on the synthetic check": 4
+  },
+  "other_roles": {
+   "base_class": 3,
+   "component": 5,
+   "configuration_wrapper": 19,
+   "outside_registry": 5
+  },
+  "rows": [
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "ae1svm",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor",
+     "not converged at its library default on the synthetic check"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "autoencoder",
+    "executor_studies": [
+     "exploratory-e10-factorial-2026-12-20",
+     "exploratory-e6-neural-2026-12-20",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "exploratory-e9-tuned-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "copod",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "deep_svdd",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "exploratory-e9-tuned-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "not converged at its library default on the synthetic check"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "dif",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor",
+     "not converged at its library default on the synthetic check"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "ecod",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-REL": "adapter_implemented_pending_approval"
+    },
+    "detector": "fk_integrity",
+    "executor_studies": [],
+    "family": "rule",
+    "gaps": [],
+    "kind": "constraint_rule_deterministic"
+   },
+   {
+    "applicability": {
+     "P-NEST": "scientifically_inappropriate",
+     "P-REL": "scientifically_inappropriate",
+     "P-SEQ": "scientifically_inappropriate",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "great_expectations",
+    "executor_studies": [],
+    "family": "rule",
+    "gaps": [
+     "not constructible in the unit executor"
+    ],
+    "kind": "declarative_rule"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "hbos",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e7-tuning-2026-12-20",
+     "exploratory-e7-tuning-seed2-2026-12-20",
+     "exploratory-e7-tuning-seed3-2026-12-20",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "iqr",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e10-factorial-2026-12-20",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "rule",
+    "gaps": [],
+    "kind": "statistical_rule"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "isolation_forest",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e10-factorial-2026-12-20",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e7-tuning-2026-12-20",
+     "exploratory-e7-tuning-seed2-2026-12-20",
+     "exploratory-e7-tuning-seed3-2026-12-20",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "knn",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e10-factorial-2026-12-20",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e7-tuning-2026-12-20",
+     "exploratory-e7-tuning-seed2-2026-12-20",
+     "exploratory-e7-tuning-seed3-2026-12-20",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "lof",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e7-tuning-2026-12-20",
+     "exploratory-e7-tuning-seed2-2026-12-20",
+     "exploratory-e7-tuning-seed3-2026-12-20",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "lunar",
+    "executor_studies": [
+     "exploratory-e6-neural-2026-12-20",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "exploratory-e9-tuned-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "ocsvm",
+    "executor_studies": [],
+    "family": "classical",
+    "gaps": [
+     "not constructible in the unit executor",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "pca",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e2-structural-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "classical",
+    "gaps": [
+     "evaluated at library defaults only (no tuned variant on real tables)",
+     "no registered tuning space",
+     "never run with a fit cap in the unit executor"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval"
+    },
+    "detector": "schema_path_rules",
+    "executor_studies": [],
+    "family": "rule",
+    "gaps": [],
+    "kind": "constraint_rule_deterministic"
+   },
+   {
+    "applicability": {
+     "P-SEQ": "adapter_implemented_pending_approval"
+    },
+    "detector": "sequence_constraints",
+    "executor_studies": [],
+    "family": "rule",
+    "gaps": [],
+    "kind": "constraint_rule_deterministic"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "vae",
+    "executor_studies": [
+     "exploratory-e10-factorial-2026-12-20",
+     "exploratory-e6-neural-2026-12-20",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "exploratory-e9-tuned-neural-2026-12-20"
+    ],
+    "family": "neural",
+    "gaps": [
+     "not converged at its library default on the synthetic check"
+    ],
+    "kind": "learned"
+   },
+   {
+    "applicability": {
+     "P-NEST": "adapter_implemented_pending_approval",
+     "P-REL": "adapter_implemented_pending_approval",
+     "P-SEQ": "adapter_implemented_pending_approval",
+     "P-TAB": "supported_existing_adapter",
+     "P-TS": "adapter_implemented_pending_approval"
+    },
+    "detector": "zscore",
+    "executor_studies": [
+     "exploratory-e1-2026-12-04",
+     "exploratory-e10-factorial-2026-12-20",
+     "exploratory-e1b-ts-dtype-2026-12-04",
+     "exploratory-e3-new-clusters-2026-12-05",
+     "exploratory-e4-small-sources-2026-12-06",
+     "exploratory-e5-non-uci-2026-12-19",
+     "exploratory-e8-fit-cap-2026-12-20",
+     "ts-scaling-sensitivity-2026-12-04"
+    ],
+    "family": "rule",
+    "gaps": [],
+    "kind": "statistical_rule"
+   }
+  ]
+ },
  "matrix": {
   "clusters": 231,
   "clusters_by_disposition": {
@@ -2088,6 +2519,3452 @@
    "n_new": 25,
    "n_old": 22,
    "same_sign": false
+  }
+ ],
+ "reconciliation": {
+  "e10_main": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 1080,
+   "attempts": 1080,
+   "attempts_by_status": {
+    "completed": 1080
+   },
+   "final_status": {
+    "completed": 1080
+   },
+   "planned_runs": 1080,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 0,
+   "runs_without_stored_result": 0,
+   "runs_without_stored_result_by_last_status": {},
+   "stored_results": 1080,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e10_seed2": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 180,
+   "attempts": 180,
+   "attempts_by_status": {
+    "completed": 180
+   },
+   "final_status": {
+    "completed": 180
+   },
+   "planned_runs": 180,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 0,
+   "runs_without_stored_result": 0,
+   "runs_without_stored_result_by_last_status": {},
+   "stored_results": 180,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e5": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 1125,
+   "attempts": 1125,
+   "attempts_by_status": {
+    "completed": 1125
+   },
+   "final_status": {
+    "completed": 1125
+   },
+   "planned_runs": 1125,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 0,
+   "runs_without_stored_result": 0,
+   "runs_without_stored_result_by_last_status": {},
+   "stored_results": 1125,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e6": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 750,
+   "attempts": 752,
+   "attempts_by_status": {
+    "completed": 749,
+    "timeout": 3
+   },
+   "final_status": {
+    "completed": 747,
+    "timeout": 3
+   },
+   "planned_runs": 750,
+   "runs_attempted_more_than_once": 2,
+   "runs_retried_after_a_timeout_and_stored": 1,
+   "runs_that_timed_out_at_least_once": 3,
+   "runs_without_stored_result": 2,
+   "runs_without_stored_result_by_last_status": {
+    "timeout": 2
+   },
+   "stored_results": 748,
+   "stored_results_whose_last_attempt_was_not_completed": 1
+  },
+  "e7_main": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 1500,
+   "attempts": 1510,
+   "attempts_by_status": {
+    "completed": 1484,
+    "timeout": 26
+   },
+   "final_status": {
+    "completed": 1481,
+    "timeout": 19
+   },
+   "planned_runs": 1500,
+   "runs_attempted_more_than_once": 10,
+   "runs_retried_after_a_timeout_and_stored": 3,
+   "runs_that_timed_out_at_least_once": 20,
+   "runs_without_stored_result": 17,
+   "runs_without_stored_result_by_last_status": {
+    "timeout": 17
+   },
+   "stored_results": 1483,
+   "stored_results_whose_last_attempt_was_not_completed": 2
+  },
+  "e7_seed2": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 600,
+   "attempts": 609,
+   "attempts_by_status": {
+    "completed": 593,
+    "timeout": 16
+   },
+   "final_status": {
+    "completed": 592,
+    "timeout": 8
+   },
+   "planned_runs": 600,
+   "runs_attempted_more_than_once": 9,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 8,
+   "runs_without_stored_result": 8,
+   "runs_without_stored_result_by_last_status": {
+    "timeout": 8
+   },
+   "stored_results": 592,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e7_seed3": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 600,
+   "attempts": 609,
+   "attempts_by_status": {
+    "completed": 593,
+    "timeout": 16
+   },
+   "final_status": {
+    "completed": 592,
+    "timeout": 8
+   },
+   "planned_runs": 600,
+   "runs_attempted_more_than_once": 9,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 8,
+   "runs_without_stored_result": 8,
+   "runs_without_stored_result_by_last_status": {
+    "timeout": 8
+   },
+   "stored_results": 592,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e8_main": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 624,
+   "attempts": 624,
+   "attempts_by_status": {
+    "completed": 622,
+    "timeout": 2
+   },
+   "final_status": {
+    "completed": 622,
+    "timeout": 2
+   },
+   "planned_runs": 624,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 2,
+   "runs_without_stored_result": 2,
+   "runs_without_stored_result_by_last_status": {
+    "timeout": 2
+   },
+   "stored_results": 622,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e8_seed2": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 312,
+   "attempts": 312,
+   "attempts_by_status": {
+    "completed": 312
+   },
+   "final_status": {
+    "completed": 312
+   },
+   "planned_runs": 312,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 0,
+   "runs_without_stored_result": 0,
+   "runs_without_stored_result_by_last_status": {},
+   "stored_results": 312,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e8_seed3": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 312,
+   "attempts": 312,
+   "attempts_by_status": {
+    "completed": 312
+   },
+   "final_status": {
+    "completed": 312
+   },
+   "planned_runs": 312,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 0,
+   "runs_without_stored_result": 0,
+   "runs_without_stored_result_by_last_status": {},
+   "stored_results": 312,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e9_main": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 576,
+   "attempts": 576,
+   "attempts_by_status": {
+    "completed": 576
+   },
+   "final_status": {
+    "completed": 576
+   },
+   "planned_runs": 576,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 0,
+   "runs_without_stored_result": 0,
+   "runs_without_stored_result_by_last_status": {},
+   "stored_results": 576,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e9_seed2": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 192,
+   "attempts": 192,
+   "attempts_by_status": {
+    "completed": 192
+   },
+   "final_status": {
+    "completed": 192
+   },
+   "planned_runs": 192,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 0,
+   "runs_without_stored_result": 0,
+   "runs_without_stored_result_by_last_status": {},
+   "stored_results": 192,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  },
+  "e9_seed3": {
+   "attempted_digests_outside_the_plan": 0,
+   "attempted_runs": 192,
+   "attempts": 192,
+   "attempts_by_status": {
+    "completed": 192
+   },
+   "final_status": {
+    "completed": 192
+   },
+   "planned_runs": 192,
+   "runs_attempted_more_than_once": 0,
+   "runs_retried_after_a_timeout_and_stored": 0,
+   "runs_that_timed_out_at_least_once": 0,
+   "runs_without_stored_result": 0,
+   "runs_without_stored_result_by_last_status": {},
+   "stored_results": 192,
+   "stored_results_whose_last_attempt_was_not_completed": 0
+  }
+ },
+ "studies": [
+  {
+   "contrasts": [
+    {
+     "arm": "registered fault",
+     "hi": 0.2631336093461178,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": 0.11236211839048664,
+     "mean": 0.18774786386830222,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.08036768204692192,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": -0.05942567449279314,
+     "mean": 0.010471003777064393,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.3473793533045293,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": 0.1776893534230517,
+     "mean": 0.2625343533637905,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.02325265180108732,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": -0.09242081305668615,
+     "mean": -0.057836732428886733,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.1441892544078858,
+     "interval": "95% t interval over tables",
+     "label": "rule family minus classical family (recall at 1% budget)",
+     "lo": -0.050635727391518816,
+     "mean": 0.04677676350818349,
+     "n": 25,
+     "reading": null
+    }
+   ],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "scale x30",
+     "shift 2 SD",
+     "shift 8 SD"
+    ],
+    "detectors": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "iqr",
+     "knn",
+     "lof",
+     "pca",
+     "zscore"
+    ],
+    "owner_seed": 207645263,
+    "tables": 25
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 1125,
+    "completed": 1125,
+    "planned": 1125,
+    "series": 1,
+    "stored_results": 1125,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "other_sources",
+   "limitations": [
+    "Injected anomalies only; 25 tables of mostly unstated origin.",
+    "Timings were measured with other jobs running and are not isolated.",
+    "No test, no multiplicity correction and no confirmatory claim."
+   ],
+   "per_detector": [
+    {
+     "detector": "copod",
+     "max_seconds": 5.096,
+     "median_rss_mb": 256.78,
+     "median_seconds": 0.368,
+     "runs": 125
+    },
+    {
+     "detector": "ecod",
+     "max_seconds": 5.313,
+     "median_rss_mb": 257.03,
+     "median_seconds": 0.369,
+     "runs": 125
+    },
+    {
+     "detector": "hbos",
+     "max_seconds": 5.58,
+     "median_rss_mb": 341.23,
+     "median_seconds": 1.602,
+     "runs": 125
+    },
+    {
+     "detector": "iforest",
+     "max_seconds": 5.335,
+     "median_rss_mb": 282.58,
+     "median_seconds": 0.684,
+     "runs": 125
+    },
+    {
+     "detector": "iqr",
+     "max_seconds": 4.066,
+     "median_rss_mb": 222.17,
+     "median_seconds": 0.311,
+     "runs": 125
+    },
+    {
+     "detector": "knn",
+     "max_seconds": 60.605,
+     "median_rss_mb": 275.67,
+     "median_seconds": 0.83,
+     "runs": 125
+    },
+    {
+     "detector": "lof",
+     "max_seconds": 61.458,
+     "median_rss_mb": 278.2,
+     "median_seconds": 0.909,
+     "runs": 125
+    },
+    {
+     "detector": "pca",
+     "max_seconds": 4.28,
+     "median_rss_mb": 235.48,
+     "median_seconds": 0.328,
+     "runs": 125
+    },
+    {
+     "detector": "zscore",
+     "max_seconds": 3.654,
+     "median_rss_mb": 226.02,
+     "median_seconds": 0.316,
+     "runs": 125
+    }
+   ],
+   "question": "Does the earlier rule-versus-classical pattern hold on tables that were not in the first panel?",
+   "registration": "verification/studies/exploratory_e5_non_uci_2026-12-19.md",
+   "results": "verification/studies/exploratory_e5_results_2026-12-19.md",
+   "spec_sha256": "10402a56caf5a0d6a67403d1a3751872f1f8ea6c37f7e671d108444bc704fd65",
+   "status": "analysed",
+   "title": "Tables from other sources: rules against classical detectors"
+  },
+  {
+   "contrasts": [
+    {
+     "arm": "registered fault",
+     "hi": -0.017447231687348585,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.07923265721557993,
+     "mean": -0.04716367141339996,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.013586272409066937,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.08201767641422714,
+     "mean": -0.027873280829950168,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.030347843995782317,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.12537704952873924,
+     "mean": -0.07503695224335012,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": -0.1334073154069745,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.2974932314850605,
+     "mean": -0.2115657771181152,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0018943777454653553,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.10549279735495258,
+     "mean": -0.05068549892887614,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": -0.1686829078601021,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.3636334607683972,
+     "mean": -0.26225127604699133,
+     "n": 25,
+     "reading": null
+    },
+    {
+     "arm": "scale x30",
+     "hi": -0.0014692823181570412,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.09046315692655293,
+     "mean": -0.043334771306314294,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.05007971214801708,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.026840800970820373,
+     "mean": 0.010035942761498419,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.009122438722198409,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.08682487152794043,
+     "mean": -0.03329882854481587,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.17283708218306781,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.35967808060726025,
+     "mean": -0.26323713121964326,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.015549376556820036,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.15179518368401737,
+     "mean": -0.06819970039539518,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.19755319769533639,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.4711869801213466,
+     "mean": -0.3314368316150384,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": -0.07865113645615361,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus classical (best of each family)",
+     "lo": -0.33660409181103845,
+     "mean": -0.21115011270732278,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.05339606215293133,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural (best of each family)",
+     "lo": -0.06257821826436379,
+     "mean": -0.002224693521133148,
+     "n": 24,
+     "reading": null
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": -0.06854472581384898,
+     "interval": "90% cluster bootstrap",
+     "label": "rules minus neural (best of each family)",
+     "lo": -0.34874380903650676,
+     "mean": -0.21337480622845595,
+     "n": 24,
+     "reading": null
+    }
+   ],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "scale x30",
+     "shift 2 SD",
+     "shift 8 SD"
+    ],
+    "detectors": [
+     "autoencoder",
+     "vae",
+     "deep_svdd",
+     "dif",
+     "ae1svm",
+     "lunar"
+    ],
+    "owner_seed": 207645263,
+    "tables": 25
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 752,
+    "completed": 747,
+    "planned": 750,
+    "series": 1,
+    "stored_results": 748,
+    "timed_out": 3,
+    "without_result": 2
+   },
+   "key": "neural",
+   "limitations": [
+    "Library defaults only: nothing here says what a tuned neural detector could reach.",
+    "Three runs of one detector on one table timed out under heavy machine load and count as failures.",
+    "Best-of-family maxima are optimistic and the families have unequal sizes (2, 7 and 6 detectors)."
+   ],
+   "per_detector": [
+    {
+     "detector": "ae1svm",
+     "max_seconds": 829.1,
+     "median_seconds": 46.92,
+     "recall_by_arm": {
+      "registered fault": 0.5718,
+      "scale x3": 0.2139,
+      "scale x30": 0.6695,
+      "shift 2 SD": 0.0126,
+      "shift 8 SD": 0.3644
+     }
+    },
+    {
+     "detector": "autoencoder",
+     "max_seconds": 56.22,
+     "median_seconds": 3.47,
+     "recall_by_arm": {
+      "registered fault": 0.6064,
+      "scale x3": 0.3549,
+      "scale x30": 0.7016,
+      "shift 2 SD": 0.1888,
+      "shift 8 SD": 0.5659
+     }
+    },
+    {
+     "detector": "deep_svdd",
+     "max_seconds": 374.13,
+     "median_seconds": 24.8,
+     "recall_by_arm": {
+      "registered fault": 0.543,
+      "scale x3": 0.31,
+      "scale x30": 0.6742,
+      "shift 2 SD": 0.1825,
+      "shift 8 SD": 0.5025
+     }
+    },
+    {
+     "detector": "dif",
+     "max_seconds": 285.27,
+     "median_seconds": 22.46,
+     "recall_by_arm": {
+      "registered fault": 0.5189,
+      "scale x3": 0.2213,
+      "scale x30": 0.6388,
+      "shift 2 SD": 0.0344,
+      "shift 8 SD": 0.3618
+     }
+    },
+    {
+     "detector": "lunar",
+     "max_seconds": 857.38,
+     "median_seconds": 27.74,
+     "recall_by_arm": {
+      "registered fault": 0.6514,
+      "scale x3": 0.4556,
+      "scale x30": 0.6741,
+      "shift 2 SD": 0.3006,
+      "shift 8 SD": 0.6271
+     }
+    },
+    {
+     "detector": "vae",
+     "max_seconds": 493.33,
+     "median_seconds": 27.39,
+     "recall_by_arm": {
+      "registered fault": 0.5963,
+      "scale x3": 0.2848,
+      "scale x30": 0.6771,
+      "shift 2 SD": 0.0595,
+      "shift 8 SD": 0.4684
+     }
+    }
+   ],
+   "question": "How do neural detectors at library defaults compare with rules and classical detectors, and does their run-to-run variation change the sizing of a confirmatory contrast?",
+   "registration": "verification/studies/exploratory_e6_neural_2026-12-20.md",
+   "results": "verification/studies/exploratory_e6_neural_results_2026-12-20.md",
+   "sizing_ratio": {
+    "registered fault": {
+     "k": 1.6230640002668284,
+     "tables": 25,
+     "upper90": 2.5694695334457673
+    },
+    "scale x3": {
+     "k": 1.1750363281228002,
+     "tables": 25,
+     "upper90": 1.3384507044811622
+    },
+    "scale x30": {
+     "k": 1.1013057254527863,
+     "tables": 24,
+     "upper90": 1.3565120425978887
+    },
+    "shift 2 SD": {
+     "k": 1.483601397986939,
+     "tables": 24,
+     "upper90": 1.7690392030362911
+    },
+    "shift 8 SD": {
+     "k": 1.0989269033804379,
+     "tables": 24,
+     "upper90": 1.2160182383577556
+    }
+   },
+   "spec_sha256": "c2b6ffb7b00e5f7ae41a591a9c996fd39f1af4e76a87d90e175cf1d484dc38bb",
+   "status": "analysed",
+   "title": "Six neural detectors against rules and classical detectors"
+  },
+  {
+   "contrasts": [
+    {
+     "arm": "registered fault",
+     "hi": 0.030214568931928358,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.013821207469757395,
+     "mean": 0.007602297448173934,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.12847715915797758,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.004604003905538432,
+     "mean": 0.060422002171362774,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0019312401204678946,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.0056374572907084254,
+     "mean": -0.001420694901032344,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.012491781920733046,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": 0.00010275203057811554,
+     "mean": 0.005938380319090041,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.010579744245524292,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.09611063169432534,
+     "mean": -0.03453049779672475,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0002380952380952381,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.03233623648816031,
+     "mean": -0.012804161527444896,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": 0.0,
+     "mean": 0.0,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0019047619047619048,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.005732773109243698,
+     "mean": -0.0016358543417366949,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.00075949367088608,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": 0.0,
+     "mean": 0.0002531645569620267,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0017647058823529438,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": -0.12903128073972062,
+     "mean": -0.04983395632500492,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.015511866513959489,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.023908836549151533,
+     "mean": -0.0031529907349627613,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.08480489735059664,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.003381145170618855,
+     "mean": 0.034528740589314016,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0020060074210885366,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.005618476561292913,
+     "mean": -0.0013493459601181855,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.05400044441487997,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": 0.020835764499726742,
+     "mean": 0.036899276958111286,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "scale x3",
+     "hi": -0.018381454182451948,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.15836675097608627,
+     "mean": -0.08269063452715819,
+     "n": 25,
+     "reading": "reduces"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.029086213466712398,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.0028727395862544894,
+     "mean": 0.011283222902596006,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": -0.0008026755852842804,
+     "mean": -0.0002675585284280935,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.006588235294117648,
+     "mean": -0.0025882352941176473,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.030234958207133626,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": 0.0027771961549443247,
+     "mean": 0.015012490272591382,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.1011638795986622,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": -0.018041176470588234,
+     "mean": 0.03297619516033838,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.022207020132001615,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.03770110505053487,
+     "mean": -0.007212577593549632,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.1462548296167222,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.004604003905538432,
+     "mean": 0.0700477387536211,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.0019312401204678946,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.0056374572907084254,
+     "mean": -0.001420694901032344,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.017294860796212855,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": -0.006290649701176016,
+     "mean": 0.0049696705463259695,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": -0.022294623267028336,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.1914491320775735,
+     "mean": -0.10244702477311325,
+     "n": 25,
+     "reading": "reduces"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.009690927976541783,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.0008963850088530392,
+     "mean": 0.0036844851653035798,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": -0.004332087349990163,
+     "mean": -0.0019791461735195743,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.0019047619047619048,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.005732773109243698,
+     "mean": -0.0016358543417366949,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.001764705882352935,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": 0.0,
+     "mean": 0.000588235294117645,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x30",
+     "hi": 0.041294117647058835,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": 0.0,
+     "mean": 0.017764705882352946,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.018608968169104102,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.008521709497081876,
+     "mean": 0.004716330619763775,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.07605453476671599,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.004156831159504333,
+     "mean": 0.03112439574632125,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.004606465997770345,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.005369644847905717,
+     "mean": -0.0003459149546106066,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.05650487588888018,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": 0.013646246220886747,
+     "mean": 0.033593246861511446,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.012986131135307699,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.08235529017497384,
+     "mean": -0.045506405174166986,
+     "n": 25,
+     "reading": "reduces"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.010429483985466271,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.0007407407407407406,
+     "mean": 0.0043123471166540495,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": -0.0007594936708860762,
+     "mean": -0.00025316455696202533,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.006588235294117648,
+     "mean": -0.0025882352941176473,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.01974683544303797,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": 0.0,
+     "mean": 0.006582278481012658,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.03608301964060477,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": -0.002962962962962963,
+     "mean": 0.01350850983668321,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.023883734362733486,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, mean of four detectors",
+     "lo": -0.031287914137178754,
+     "mean": -0.0030622513738043228,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.12578147883351262,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, iforest",
+     "lo": 0.00950520240703801,
+     "mean": 0.05790147189622634,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.0049250084978832535,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, hbos",
+     "lo": -0.005089454780564448,
+     "mean": 4.597176563432281e-05,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.034943224122561865,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, knn",
+     "lo": 0.008835292479564938,
+     "mean": 0.021649797411972677,
+     "n": 25,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.0019040226550427388,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus default, lof",
+     "lo": -0.19056973666705215,
+     "mean": -0.09184624656905063,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.01638235294117647,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, mean of four detectors",
+     "lo": -0.014277186169897167,
+     "mean": 0.00047268933586069097,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.0020544672718585733,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, iforest",
+     "lo": -0.0016053511705685609,
+     "mean": 0.00014970536709667083,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.0019047619047619048,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, hbos",
+     "lo": -0.005732773109243698,
+     "mean": -0.0016358543417366949,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.012588235294117652,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, knn",
+     "lo": -0.0020117647058823514,
+     "mean": 0.00458823529411765,
+     "n": 25,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 8 SD",
+     "hi": 0.06080457516339869,
+     "interval": "90% cluster bootstrap",
+     "label": "extended minus tuned, lof",
+     "lo": -0.05895468409586057,
+     "mean": -0.00121132897603486,
+     "n": 25,
+     "reading": "no detectable change"
+    }
+   ],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "scale x30",
+     "shift 2 SD",
+     "shift 8 SD"
+    ],
+    "detectors": [
+     "iforest",
+     "hbos",
+     "knn",
+     "lof"
+    ],
+    "owner_seed": 207645263,
+    "tables": 25
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 2728,
+    "completed": 2665,
+    "planned": 2700,
+    "series": 3,
+    "stored_results": 2667,
+    "timed_out": 35,
+    "without_result": 33
+   },
+   "key": "tuning",
+   "limitations": [
+    "Extended means the full grid of every space (10 to 12 configurations): it says nothing about larger budgets.",
+    "35 timed-out runs, all of the local outlier factor on two large tables, count as recall 0; the complete-pairs sensitivity is in the analysis file.",
+    "Selection on synthetic faults transfers only weakly to the benchmark's injected faults."
+   ],
+   "per_detector": [
+    {
+     "completed": 225,
+     "configurations_tried": null,
+     "detector": "hbos",
+     "median_rss_mb": 327.38,
+     "median_seconds": 4.79,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 2925,
+     "detector": "hbos_extended",
+     "median_rss_mb": 367.38,
+     "median_seconds": 14.602,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 1800,
+     "detector": "hbos_tuned",
+     "median_rss_mb": 361.88,
+     "median_seconds": 14.165,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": null,
+     "detector": "iforest",
+     "median_rss_mb": 283.41,
+     "median_seconds": 2.187,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 2925,
+     "detector": "iforest_extended",
+     "median_rss_mb": 386.34,
+     "median_seconds": 65.815,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 1800,
+     "detector": "iforest_tuned",
+     "median_rss_mb": 378.2,
+     "median_seconds": 45.346,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": null,
+     "detector": "knn",
+     "median_rss_mb": 270.2,
+     "median_seconds": 2.827,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 2475,
+     "detector": "knn_extended",
+     "median_rss_mb": 290.83,
+     "median_seconds": 12.15,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": 1800,
+     "detector": "knn_tuned",
+     "median_rss_mb": 289.28,
+     "median_seconds": 9.901,
+     "runs": 225
+    },
+    {
+     "completed": 225,
+     "configurations_tried": null,
+     "detector": "lof",
+     "median_rss_mb": 274.75,
+     "median_seconds": 2.867,
+     "runs": 225
+    },
+    {
+     "completed": 209,
+     "configurations_tried": 2299,
+     "detector": "lof_extended",
+     "median_rss_mb": 302.17,
+     "median_seconds": 23.226,
+     "runs": 225
+    },
+    {
+     "completed": 208,
+     "configurations_tried": 1664,
+     "detector": "lof_tuned",
+     "median_rss_mb": 298.365,
+     "median_seconds": 18.4615,
+     "runs": 225
+    }
+   ],
+   "question": "Does selecting a configuration without labels change recall, and does a larger search budget help?",
+   "registration": "verification/studies/exploratory_e7_tuning_2026-12-20.md",
+   "results": "verification/studies/exploratory_e7_tuning_results_2026-12-20.md",
+   "spec_sha256": "436e00cbbee72abd6fbf0aa7e9a3b567310c6e93159d2ac50ed0eeadcf2d8e73",
+   "status": "analysed",
+   "title": "Label-free tuning of four classical detectors",
+   "transfer": {
+    "_extended": {
+     "mean_inner_gain": 0.027193908601479647,
+     "mean_outer_gain": 0.013640048179819527,
+     "runs": 492,
+     "spearman": 0.13629051544633045
+    },
+    "_tuned": {
+     "mean_inner_gain": 0.026177684713091353,
+     "mean_outer_gain": 0.012487407049708391,
+     "runs": 491,
+     "spearman": 0.1468830128391307
+    }
+   }
+  },
+  {
+   "contrasts": [
+    {
+     "arm": "registered fault",
+     "hi": -0.01702204885407679,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, autoencoder at 2,000 rows",
+     "lo": -0.09146328133904195,
+     "mean": -0.053318345970752856,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.0019204048613904968,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, autoencoder at 20,000 rows",
+     "lo": -0.03080780771997881,
+     "mean": -0.015846269021128588,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.0031411095214936126,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, autoencoder at 5,000 rows",
+     "lo": -0.07390352752226767,
+     "mean": -0.038646605538959905,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0033890746934225335,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, autoencoder at 50,000 rows",
+     "lo": -0.12326517364492047,
+     "mean": -0.04356325172187061,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.022795712636479178,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, classical at 2,000 rows",
+     "lo": -0.05101261058391055,
+     "mean": -0.036040948121972394,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0009779827737261622,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, classical at 20,000 rows",
+     "lo": -0.008131531323626527,
+     "mean": -0.003542131355819612,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.004475517401670095,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, classical at 5,000 rows",
+     "lo": -0.022684212878443178,
+     "mean": -0.013898102477383247,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.0008168706130934237,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, classical at 50,000 rows",
+     "lo": -0.0055369192211297425,
+     "mean": -0.003169156008857079,
+     "n": 5,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.37367768933140016,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, deep_svdd at 2,000 rows",
+     "lo": -0.02715596356100139,
+     "mean": 0.17119921567155977,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.25957492082205946,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, deep_svdd at 20,000 rows",
+     "lo": -0.1384423563165595,
+     "mean": 0.057995889300471476,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.2583523757530033,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, deep_svdd at 5,000 rows",
+     "lo": -0.08828707935907101,
+     "mean": 0.07971663365638407,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.38348815181767126,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, deep_svdd at 50,000 rows",
+     "lo": -0.08884804619821854,
+     "mean": 0.14732005280972638,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0013265777025428516,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, hbos at 2,000 rows",
+     "lo": -0.008778034625221327,
+     "mean": -0.003806293378026034,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.005403584086257674,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, hbos at 20,000 rows",
+     "lo": -0.002508361204013378,
+     "mean": 0.0014476114411221478,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.002000338681681554,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, hbos at 5,000 rows",
+     "lo": -0.0061298856886137865,
+     "mean": -0.0019385234826671015,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.002675585284280934,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, hbos at 50,000 rows",
+     "lo": -0.00882943143812709,
+     "mean": -0.003076923076923078,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0038461538461538455,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, iforest at 2,000 rows",
+     "lo": 0.0,
+     "mean": 0.0012820512820512818,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.004881245756531798,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, iforest at 20,000 rows",
+     "lo": -0.0017241054140367642,
+     "mean": 0.0010350919103779518,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.00607649222776595,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, iforest at 5,000 rows",
+     "lo": -0.004103437603698407,
+     "mean": 0.0008799658747498292,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.004774042871456187,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, iforest at 50,000 rows",
+     "lo": -0.0007560288681570143,
+     "mean": 0.002208480432273266,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.0321131267375076,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, knn at 2,000 rows",
+     "lo": -0.07917077758296635,
+     "mean": -0.05576662040278445,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.0053790955602247975,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, knn at 20,000 rows",
+     "lo": -0.018161225849433697,
+     "mean": -0.01177253254426442,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.01676947066875519,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, knn at 5,000 rows",
+     "lo": -0.051486482317738086,
+     "mean": -0.03400075928064081,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, knn at 50,000 rows",
+     "lo": -0.0127040008046873,
+     "mean": -0.00635200040234365,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.03569131557464805,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lof at 2,000 rows",
+     "lo": -0.13968717854189613,
+     "mean": -0.0858729299891304,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.009196120016349134,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lof at 20,000 rows",
+     "lo": -0.01896633051336394,
+     "mean": -0.004878696230514129,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.008747352749597617,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lof at 5,000 rows",
+     "lo": -0.04598801583662513,
+     "mean": -0.02053309302097491,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.0013377926421404673,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lof at 50,000 rows",
+     "lo": -0.009850575806605154,
+     "mean": -0.005456180988434855,
+     "n": 5,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.017823123491808146,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lunar at 2,000 rows",
+     "lo": -0.16747146619841968,
+     "mean": -0.07882005450640078,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.003420513775130321,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lunar at 20,000 rows",
+     "lo": -0.012307621249699113,
+     "mean": -0.007635809477071737,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.009356413421613738,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lunar at 5,000 rows",
+     "lo": -0.09575409111012828,
+     "mean": -0.0443061528110404,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lunar at 50,000 rows",
+     "lo": -0.0055391643666127255,
+     "mean": -0.0027695821833063627,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.06250203005423255,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, neural at 2,000 rows",
+     "lo": -0.06890743562847795,
+     "mean": -0.0006748115543920088,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.07073229385606107,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, neural at 20,000 rows",
+     "lo": -0.0390818489851673,
+     "mean": 0.014829511566245165,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.056930381047915014,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, neural at 5,000 rows",
+     "lo": -0.05773396327962919,
+     "mean": -0.0021317157026646376,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.10856652978282037,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, neural at 50,000 rows",
+     "lo": -0.03808773128791668,
+     "mean": 0.03523939924745185,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.021594789369598983,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, vae at 2,000 rows",
+     "lo": -0.062041691637088225,
+     "mean": -0.04176006141197418,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.08078251523192216,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, vae at 20,000 rows",
+     "lo": -0.012451843698403978,
+     "mean": 0.024804235462709517,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.058427052904901,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, vae at 5,000 rows",
+     "lo": -0.05596450192625205,
+     "mean": -0.0052907381170423234,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.08849246862976838,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, vae at 50,000 rows",
+     "lo": -0.007788819239156708,
+     "mean": 0.03997037808525801,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.01943854399662848,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, autoencoder at 2,000 rows",
+     "lo": -0.27788032875466395,
+     "mean": -0.1261192241581904,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0036030499134725286,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, autoencoder at 20,000 rows",
+     "lo": -0.043099294590870155,
+     "mean": -0.018210777311048514,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.018654511023547635,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, autoencoder at 5,000 rows",
+     "lo": -0.18951229212659548,
+     "mean": -0.09218841934457646,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.026755852842809347,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, autoencoder at 50,000 rows",
+     "lo": -0.003007518796992481,
+     "mean": 0.011874167022908434,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.04066259421953776,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, classical at 2,000 rows",
+     "lo": -0.11599806180089214,
+     "mean": -0.07652461778885011,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.009367154469547516,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, classical at 20,000 rows",
+     "lo": -0.05308015821676717,
+     "mean": -0.02744501935687594,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.022557602950119774,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, classical at 5,000 rows",
+     "lo": -0.08838971828376518,
+     "mean": -0.0533309483812871,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.002946538587270853,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, classical at 50,000 rows",
+     "lo": -0.015795274881246553,
+     "mean": -0.008544946783367546,
+     "n": 5,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.075657048905021,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, deep_svdd at 2,000 rows",
+     "lo": -0.29853652259583013,
+     "mean": -0.10366492104983076,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.23579857932736517,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, deep_svdd at 20,000 rows",
+     "lo": -0.031430283258567976,
+     "mean": 0.07178433908515311,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.22722746723668213,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, deep_svdd at 5,000 rows",
+     "lo": -0.08799113216277456,
+     "mean": 0.047901937693761276,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.10905126793954531,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, deep_svdd at 50,000 rows",
+     "lo": 0.0007134894091415832,
+     "mean": 0.05298364449712826,
+     "n": 5,
+     "reading": "capped is higher"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.0018514689384072506,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, hbos at 2,000 rows",
+     "lo": -0.015261142876353792,
+     "mean": -0.008181990145027148,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.002759197324414715,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, hbos at 20,000 rows",
+     "lo": -0.002508361204013378,
+     "mean": 0.000222965440356744,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0007461580796748657,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, hbos at 5,000 rows",
+     "lo": -0.012207357859531772,
+     "mean": -0.005089574248902812,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0026755852842809346,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, hbos at 50,000 rows",
+     "lo": -0.004414715719063546,
+     "mean": -0.0010256410256410267,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, iforest at 2,000 rows",
+     "lo": -0.005597014925373134,
+     "mean": -0.0018656716417910447,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0012820512820512823,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, iforest at 20,000 rows",
+     "lo": -0.0017759700253979428,
+     "mean": -0.00024695937167333034,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.006693027941681866,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, iforest at 5,000 rows",
+     "lo": -0.0005976479660690186,
+     "mean": 0.0030165573534465715,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0047740428714561885,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, iforest at 50,000 rows",
+     "lo": -0.00245999614420667,
+     "mean": 0.0014566007330251462,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.0036835399535628368,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, knn at 2,000 rows",
+     "lo": -0.15795569185229702,
+     "mean": -0.06386229476067702,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.0006410256410256411,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, knn at 20,000 rows",
+     "lo": -0.11693849399545601,
+     "mean": -0.04313819170941785,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.0024014886715115545,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, knn at 5,000 rows",
+     "lo": -0.1544692228990197,
+     "mean": -0.06036936347704185,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0015037593984962405,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, knn at 50,000 rows",
+     "lo": -0.03342533549062531,
+     "mean": -0.010640525364043025,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.13252805024599548,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lof at 2,000 rows",
+     "lo": -0.3349865815273883,
+     "mean": -0.23218851460790527,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.033844496520664236,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lof at 20,000 rows",
+     "lo": -0.10369241848539261,
+     "mean": -0.06661789178676933,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.07293032530872455,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lof at 5,000 rows",
+     "lo": -0.2374462314953967,
+     "mean": -0.15088141315265027,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.012300751879699255,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lof at 50,000 rows",
+     "lo": -0.03653359298928919,
+     "mean": -0.023970221476811285,
+     "n": 5,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.07207966157614942,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lunar at 2,000 rows",
+     "lo": -0.4226799359244268,
+     "mean": -0.24326392543294256,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.005009791409963019,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lunar at 20,000 rows",
+     "lo": -0.11068650450939824,
+     "mean": -0.04627880195212873,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.024284551877431136,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lunar at 5,000 rows",
+     "lo": -0.3003011100730084,
+     "mean": -0.16124162802601427,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.017303291674001055,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, lunar at 50,000 rows",
+     "lo": -0.04009055278643669,
+     "mean": -0.007179160381373398,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.032362053615527756,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, neural at 2,000 rows",
+     "lo": -0.24384722042609538,
+     "mean": -0.1302797648586764,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0182467815430429,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, neural at 20,000 rows",
+     "lo": -0.03125879381228917,
+     "mean": -0.007703453200860147,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.008296763231511852,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, neural at 5,000 rows",
+     "lo": -0.1257688270855942,
+     "mean": -0.06438259519114133,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.034113712374581925,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, neural at 50,000 rows",
+     "lo": -0.00885059904322425,
+     "mean": 0.01256806180813364,
+     "n": 5,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.003660529260952069,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, vae at 2,000 rows",
+     "lo": -0.11739376352547706,
+     "mean": -0.04807098879374183,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": -0.001775970025397943,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, vae at 20,000 rows",
+     "lo": -0.09035805441697889,
+     "mean": -0.03810857262541646,
+     "n": 8,
+     "reading": "capped is lower"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0008484840864703557,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, vae at 5,000 rows",
+     "lo": -0.11808807134894089,
+     "mean": -0.05200227108773585,
+     "n": 8,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.004771460423634336,
+     "interval": "90% cluster bootstrap",
+     "label": "capped minus uncapped, vae at 50,000 rows",
+     "lo": -0.02832846478416099,
+     "mean": -0.007406403906128729,
+     "n": 5,
+     "reading": "no detectable change"
+    }
+   ],
+   "design": {
+    "arms": [
+     "registered fault",
+     "shift 2 SD"
+    ],
+    "detectors": [
+     "zscore",
+     "iqr",
+     "iforest",
+     "hbos",
+     "lof",
+     "knn",
+     "autoencoder",
+     "vae",
+     "deep_svdd",
+     "lunar"
+    ],
+    "owner_seed": 207645263,
+    "tables": 8
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 1248,
+    "completed": 1246,
+    "planned": 1248,
+    "series": 3,
+    "stored_results": 1246,
+    "timed_out": 2,
+    "without_result": 2
+   },
+   "key": "fit_cap",
+   "limitations": [
+    "Eight convenience tables with more than 20,000 training rows; five have 50,000 or more, so that cap level covers five tables.",
+    "Two uncapped runs of the largest neural detector timed out and count as recall 0.",
+    "Deep SVDD scores do not reproduce between identical reruns; its cap effects are weak evidence. Only the autoencoder reports convergence."
+   ],
+   "per_detector": [
+    {
+     "completed": 16,
+     "detector": "autoencoder/0",
+     "median_rss_mb": 428.325,
+     "median_seconds": 15.567,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "autoencoder/2000",
+     "median_rss_mb": 356.0,
+     "median_seconds": 4.788500000000001,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "autoencoder/20000",
+     "median_rss_mb": 384.73,
+     "median_seconds": 9.400500000000001,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "autoencoder/5000",
+     "median_rss_mb": 356.30499999999995,
+     "median_seconds": 5.686,
+     "runs": 16
+    },
+    {
+     "completed": 10,
+     "detector": "autoencoder/50000",
+     "median_rss_mb": 401.55499999999995,
+     "median_seconds": 11.238,
+     "runs": 10
+    },
+    {
+     "completed": 16,
+     "detector": "deep_svdd/0",
+     "median_rss_mb": 723.2349999999999,
+     "median_seconds": 172.175,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "deep_svdd/2000",
+     "median_rss_mb": 629.125,
+     "median_seconds": 10.347999999999999,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "deep_svdd/20000",
+     "median_rss_mb": 654.805,
+     "median_seconds": 39.1415,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "deep_svdd/5000",
+     "median_rss_mb": 636.4,
+     "median_seconds": 13.243500000000001,
+     "runs": 16
+    },
+    {
+     "completed": 10,
+     "detector": "deep_svdd/50000",
+     "median_rss_mb": 687.31,
+     "median_seconds": 95.2875,
+     "runs": 10
+    },
+    {
+     "completed": 16,
+     "detector": "hbos/0",
+     "median_rss_mb": 534.3599999999999,
+     "median_seconds": 6.083,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "hbos/2000",
+     "median_rss_mb": 454.28999999999996,
+     "median_seconds": 6.1240000000000006,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "hbos/20000",
+     "median_rss_mb": 485.29499999999996,
+     "median_seconds": 6.3555,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "hbos/5000",
+     "median_rss_mb": 461.11,
+     "median_seconds": 6.3865,
+     "runs": 16
+    },
+    {
+     "completed": 10,
+     "detector": "hbos/50000",
+     "median_rss_mb": 511.83,
+     "median_seconds": 7.4855,
+     "runs": 10
+    },
+    {
+     "completed": 16,
+     "detector": "iforest/0",
+     "median_rss_mb": 479.735,
+     "median_seconds": 5.415,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "iforest/2000",
+     "median_rss_mb": 399.865,
+     "median_seconds": 4.048,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "iforest/20000",
+     "median_rss_mb": 433.345,
+     "median_seconds": 5.661,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "iforest/5000",
+     "median_rss_mb": 399.35,
+     "median_seconds": 3.6414999999999997,
+     "runs": 16
+    },
+    {
+     "completed": 10,
+     "detector": "iforest/50000",
+     "median_rss_mb": 449.82,
+     "median_seconds": 5.9785,
+     "runs": 10
+    },
+    {
+     "completed": 16,
+     "detector": "iqr/0",
+     "median_rss_mb": 379.895,
+     "median_seconds": 3.5275,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "knn/0",
+     "median_rss_mb": 470.155,
+     "median_seconds": 25.003,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "knn/2000",
+     "median_rss_mb": 388.65999999999997,
+     "median_seconds": 3.879,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "knn/20000",
+     "median_rss_mb": 420.375,
+     "median_seconds": 8.315999999999999,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "knn/5000",
+     "median_rss_mb": 396.29,
+     "median_seconds": 3.4299999999999997,
+     "runs": 16
+    },
+    {
+     "completed": 10,
+     "detector": "knn/50000",
+     "median_rss_mb": 440.96000000000004,
+     "median_seconds": 22.3005,
+     "runs": 10
+    },
+    {
+     "completed": 16,
+     "detector": "lof/0",
+     "median_rss_mb": 494.435,
+     "median_seconds": 30.073,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "lof/2000",
+     "median_rss_mb": 389.11,
+     "median_seconds": 3.465,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "lof/20000",
+     "median_rss_mb": 432.78,
+     "median_seconds": 6.775,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "lof/5000",
+     "median_rss_mb": 398.445,
+     "median_seconds": 4.8205,
+     "runs": 16
+    },
+    {
+     "completed": 10,
+     "detector": "lof/50000",
+     "median_rss_mb": 456.35,
+     "median_seconds": 18.1645,
+     "runs": 10
+    },
+    {
+     "completed": 14,
+     "detector": "lunar/0",
+     "median_rss_mb": 1159.7649999999999,
+     "median_seconds": 301.26149999999996,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "lunar/2000",
+     "median_rss_mb": 644.4300000000001,
+     "median_seconds": 13.3795,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "lunar/20000",
+     "median_rss_mb": 794.0350000000001,
+     "median_seconds": 67.583,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "lunar/5000",
+     "median_rss_mb": 672.365,
+     "median_seconds": 24.223,
+     "runs": 16
+    },
+    {
+     "completed": 10,
+     "detector": "lunar/50000",
+     "median_rss_mb": 1018.375,
+     "median_seconds": 225.3365,
+     "runs": 10
+    },
+    {
+     "completed": 16,
+     "detector": "vae/0",
+     "median_rss_mb": 697.45,
+     "median_seconds": 165.747,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "vae/2000",
+     "median_rss_mb": 688.995,
+     "median_seconds": 10.308,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "vae/20000",
+     "median_rss_mb": 619.97,
+     "median_seconds": 42.754999999999995,
+     "runs": 16
+    },
+    {
+     "completed": 16,
+     "detector": "vae/5000",
+     "median_rss_mb": 674.86,
+     "median_seconds": 19.524,
+     "runs": 16
+    },
+    {
+     "completed": 10,
+     "detector": "vae/50000",
+     "median_rss_mb": 696.3199999999999,
+     "median_seconds": 87.14150000000001,
+     "runs": 10
+    },
+    {
+     "completed": 16,
+     "detector": "zscore/0",
+     "median_rss_mb": 385.685,
+     "median_seconds": 2.7515,
+     "runs": 16
+    }
+   ],
+   "question": "How much of a detector's quality, cost and ranking depends on the number of training rows it sees?",
+   "registration": "verification/studies/exploratory_e8_fit_cap_2026-12-20.md",
+   "results": "verification/studies/exploratory_e8_fit_cap_results_2026-12-20.md",
+   "spec_sha256": "e2ac16b4b72583745d14523bb2dfa0866482ad1b5d03bb558936bd2076ea1270",
+   "status": "analysed",
+   "title": "Training-size limits on eight large tables"
+  },
+  {
+   "contrasts": [
+    {
+     "arm": "registered fault",
+     "hi": 0.010716474089635856,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, mean of four detectors",
+     "lo": -0.0072150735294117625,
+     "mean": 0.0013414740896358556,
+     "n": 16,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.10328256302521008,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, autoencoder",
+     "lo": -0.016360294117647063,
+     "mean": 0.03185399159663865,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.025,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, deep_svdd",
+     "lo": -0.11473214285714285,
+     "mean": -0.03720238095238095,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, lunar",
+     "lo": 0.0,
+     "mean": 0.0,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.02187499999999999,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, vae",
+     "lo": -2.2321428571425837e-05,
+     "mean": 0.010714285714285721,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.03214876575630252,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, mean of four detectors",
+     "lo": -0.007031249999999997,
+     "mean": 0.011348914565826335,
+     "n": 16,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.11578256302521008,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, autoencoder",
+     "lo": 0.006249999999999992,
+     "mean": 0.04747899159663865,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.03377976190476191,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, deep_svdd",
+     "lo": -0.05342261904761904,
+     "mean": -0.006547619047619042,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, lunar",
+     "lo": 0.0,
+     "mean": 0.0,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.015178571428571444,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, vae",
+     "lo": -0.004910714285714268,
+     "mean": 0.004464285714285726,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.004687499999999996,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, mean of four detectors",
+     "lo": -0.028683035714285716,
+     "mean": -0.010007440476190479,
+     "n": 16,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "registered fault",
+     "hi": -0.0031249999999999993,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, autoencoder",
+     "lo": -0.03125000000000001,
+     "mean": -0.015625,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.02531249999999999,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, deep_svdd",
+     "lo": -0.10760416666666667,
+     "mean": -0.03065476190476191,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, lunar",
+     "lo": 0.0,
+     "mean": 0.0,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "registered fault",
+     "hi": 0.012499999999999997,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, vae",
+     "lo": 0.0,
+     "mean": 0.006249999999999996,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.03441176470588234,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, mean of four detectors",
+     "lo": -0.02257795666343461,
+     "mean": 0.007779842706313292,
+     "n": 16,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.10512608408748114,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, autoencoder",
+     "lo": 0.01593817334626159,
+     "mean": 0.057458656539538897,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.03324404761904756,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, deep_svdd",
+     "lo": -0.1605877976190476,
+     "mean": -0.06056547619047619,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.006249999999999999,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, lunar",
+     "lo": -0.009375000000000008,
+     "mean": -0.0014880952380952415,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.060714285714285714,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, vae",
+     "lo": 0.012499999999999997,
+     "mean": 0.03571428571428571,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.01411283263305322,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, mean of four detectors",
+     "lo": -0.03157169117647059,
+     "mean": -0.007948179271708685,
+     "n": 16,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.06205357142857143,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, autoencoder",
+     "lo": 5.204170427930421e-18,
+     "mean": 0.030856092436974795,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0031250000000000028,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, deep_svdd",
+     "lo": -0.165625,
+     "mean": -0.075,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, lunar",
+     "lo": -0.009375000000000008,
+     "mean": -0.0031250000000000028,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.049553571428571426,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, vae",
+     "lo": -0.012797619047619054,
+     "mean": 0.01547619047619047,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0375,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, mean of four detectors",
+     "lo": -0.006364755036630036,
+     "mean": 0.015728021978021978,
+     "n": 16,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0625,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, autoencoder",
+     "lo": 0.0016025641025641038,
+     "mean": 0.0266025641025641,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.0956845238095238,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, deep_svdd",
+     "lo": -0.066875,
+     "mean": 0.014434523809523812,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.00788690476190476,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, lunar",
+     "lo": -0.002976190476190476,
+     "mean": 0.0016369047619047613,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "scale x3",
+     "hi": 0.04375000000000001,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, vae",
+     "lo": 0.0,
+     "mean": 0.020238095238095243,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.07926768543956043,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, mean of four detectors",
+     "lo": 0.013690476190476194,
+     "mean": 0.04375858516483517,
+     "n": 16,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.09705815018315017,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, autoencoder",
+     "lo": -0.025297619047619048,
+     "mean": 0.03431776556776557,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.14375,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, deep_svdd",
+     "lo": 0.011160714285714284,
+     "mean": 0.07053571428571428,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.00625,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, lunar",
+     "lo": -0.009374999999999998,
+     "mean": -0.0014880952380952371,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.16963026556776556,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned (8) minus default, vae",
+     "lo": -0.0014880952380952397,
+     "mean": 0.07166895604395604,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.05454799107142857,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, mean of four detectors",
+     "lo": -0.005580357142857142,
+     "mean": 0.02331158424908425,
+     "n": 16,
+     "reading": "no detectable change"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.030967261904761893,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, autoencoder",
+     "lo": -0.05029761904761905,
+     "mean": -0.0034226190476190493,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.10015624999999986,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, deep_svdd",
+     "lo": -0.015625,
+     "mean": 0.03749999999999999,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.0,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, lunar",
+     "lo": -0.009374999999999998,
+     "mean": -0.0031249999999999993,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.1617330586080586,
+     "interval": "90% cluster bootstrap",
+     "label": "lean (4) minus default, vae",
+     "lo": -0.0077380952380952375,
+     "mean": 0.062293956043956045,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.036718749999999994,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, mean of four detectors",
+     "lo": 0.007180059523809525,
+     "mean": 0.020447000915750912,
+     "n": 16,
+     "reading": "improves"
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.08798076923076924,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, autoencoder",
+     "lo": 0.0,
+     "mean": 0.03774038461538462,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.06562499999999999,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, deep_svdd",
+     "lo": 0.003571428571428569,
+     "mean": 0.03303571428571428,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.007886904761904762,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, lunar",
+     "lo": -0.002976190476190476,
+     "mean": 0.0016369047619047622,
+     "n": 16,
+     "reading": null
+    },
+    {
+     "arm": "shift 2 SD",
+     "hi": 0.021874999999999995,
+     "interval": "90% cluster bootstrap",
+     "label": "tuned minus lean, vae",
+     "lo": 0.0,
+     "mean": 0.009374999999999998,
+     "n": 16,
+     "reading": null
+    }
+   ],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "shift 2 SD"
+    ],
+    "detectors": [
+     "autoencoder",
+     "autoencoder_lean",
+     "autoencoder_tuned",
+     "vae",
+     "vae_lean",
+     "vae_tuned",
+     "deep_svdd",
+     "deep_svdd_lean",
+     "deep_svdd_tuned",
+     "lunar",
+     "lunar_lean",
+     "lunar_tuned"
+    ],
+    "owner_seed": 207645263,
+    "tables": 16
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 960,
+    "completed": 960,
+    "planned": 960,
+    "series": 3,
+    "stored_results": 960,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "tuned_neural",
+   "limitations": [
+    "Sixteen small exposed tables; a search of four or eight configurations under a 300-second limit says nothing about the best achievable neural performance.",
+    "LUNAR sits at the recall ceiling or floor on most registered-arm tables, so that arm cannot show a LUNAR effect.",
+    "Only the autoencoder reports convergence; selection transfers weakly to the benchmark faults."
+   ],
+   "per_detector": [
+    {
+     "completed": 80,
+     "configurations_tried": null,
+     "detector": "autoencoder",
+     "median_rss_mb": 202.29000000000002,
+     "median_seconds": 2.9615,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": 4.0,
+     "detector": "autoencoder_lean",
+     "median_rss_mb": 204.16500000000002,
+     "median_seconds": 4.8685,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": 8.0,
+     "detector": "autoencoder_tuned",
+     "median_rss_mb": 202.675,
+     "median_seconds": 5.202,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": null,
+     "detector": "deep_svdd",
+     "median_rss_mb": 477.41499999999996,
+     "median_seconds": 15.707999999999998,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": 4.0,
+     "detector": "deep_svdd_lean",
+     "median_rss_mb": 480.21,
+     "median_seconds": 31.3375,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": 8.0,
+     "detector": "deep_svdd_tuned",
+     "median_rss_mb": 480.105,
+     "median_seconds": 40.805,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": null,
+     "detector": "lunar",
+     "median_rss_mb": 562.9649999999999,
+     "median_seconds": 27.587,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": 4.0,
+     "detector": "lunar_lean",
+     "median_rss_mb": 558.4300000000001,
+     "median_seconds": 45.109,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": 8.0,
+     "detector": "lunar_tuned",
+     "median_rss_mb": 583.65,
+     "median_seconds": 52.628,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": null,
+     "detector": "vae",
+     "median_rss_mb": 539.52,
+     "median_seconds": 19.118000000000002,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": 4.0,
+     "detector": "vae_lean",
+     "median_rss_mb": 539.8,
+     "median_seconds": 48.6905,
+     "runs": 80
+    },
+    {
+     "completed": 80,
+     "configurations_tried": 8.0,
+     "detector": "vae_tuned",
+     "median_rss_mb": 542.715,
+     "median_seconds": 47.332,
+     "runs": 80
+    }
+   ],
+   "question": "Does a label-free search under a fixed budget change what neural detectors reach, and at what cost?",
+   "registration": "verification/studies/exploratory_e9_tuned_neural_2026-12-20.md",
+   "results": "verification/studies/exploratory_e9_tuned_neural_results_2026-12-20.md",
+   "spec_sha256": "50c5609337e84bbca322939dde828f81c47f9721fe00fa76125027ddfd069a58",
+   "status": "analysed",
+   "title": "Label-free tuning of four neural detectors"
+  },
+  {
+   "contrasts": [
+    {
+     "arm": "all four injected arms",
+     "hi": 0.06302083333333335,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus constraint_rule, family means, best achievable",
+     "lo": -0.047421875,
+     "mean": 0.009895833333333345,
+     "n": 12,
+     "reading": "no detectable difference"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": -0.12601562500000002,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural, family means, best achievable",
+     "lo": -0.21354166666666666,
+     "mean": -0.1708333333333333,
+     "n": 12,
+     "reading": "first is lower"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.030260416666666623,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus statistical_rule, family means, best achievable",
+     "lo": -0.07968750000000001,
+     "mean": -0.0234375,
+     "n": 12,
+     "reading": "no detectable difference"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.261484375,
+     "interval": "90% cluster bootstrap",
+     "label": "neural minus constraint_rule, family means, best achievable",
+     "lo": 0.09997395833333332,
+     "mean": 0.18072916666666664,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.22812500000000002,
+     "interval": "90% cluster bootstrap",
+     "label": "neural minus statistical_rule, family means, best achievable",
+     "lo": 0.07445312499999998,
+     "mean": 0.14739583333333334,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.042734374999999984,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus constraint_rule, family means, equal resource",
+     "lo": -0.06041666666666667,
+     "mean": -0.007291666666666666,
+     "n": 12,
+     "reading": "no detectable difference"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": -0.125,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural, family means, equal resource",
+     "lo": -0.20781250000000004,
+     "mean": -0.16666666666666666,
+     "n": 12,
+     "reading": "first is lower"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.0036458333333333325,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus statistical_rule, family means, equal resource",
+     "lo": -0.09687499999999999,
+     "mean": -0.044270833333333336,
+     "n": 12,
+     "reading": "no detectable difference"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.21770833333333336,
+     "interval": "90% cluster bootstrap",
+     "label": "neural minus constraint_rule, family means, equal resource",
+     "lo": 0.09322916666666665,
+     "mean": 0.15937500000000002,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.18804687499999997,
+     "interval": "90% cluster bootstrap",
+     "label": "neural minus statistical_rule, family means, equal resource",
+     "lo": 0.0625,
+     "mean": 0.12239583333333333,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.275,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus constraint_rule, best detector of each family, best achievable",
+     "lo": 0.11145833333333333,
+     "mean": 0.1947916666666667,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": -0.013541666666666667,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural, best detector of each family, best achievable",
+     "lo": -0.08333333333333333,
+     "mean": -0.046875,
+     "n": 12,
+     "reading": "first is lower"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.16041666666666668,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus statistical_rule, best detector of each family, best achievable",
+     "lo": 0.03125000000000001,
+     "mean": 0.09166666666666667,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.32291666666666663,
+     "interval": "90% cluster bootstrap",
+     "label": "neural minus constraint_rule, best detector of each family, best achievable",
+     "lo": 0.15625,
+     "mean": 0.24166666666666667,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.21770833333333336,
+     "interval": "90% cluster bootstrap",
+     "label": "neural minus statistical_rule, best detector of each family, best achievable",
+     "lo": 0.06770833333333333,
+     "mean": 0.13854166666666667,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.23645833333333333,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus constraint_rule, best detector of each family, equal resource",
+     "lo": 0.09166666666666666,
+     "mean": 0.16458333333333333,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": -0.009375000000000001,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus neural, best detector of each family, equal resource",
+     "lo": -0.11249999999999999,
+     "mean": -0.05833333333333334,
+     "n": 12,
+     "reading": "first is lower"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.11249999999999998,
+     "interval": "90% cluster bootstrap",
+     "label": "classical minus statistical_rule, best detector of each family, equal resource",
+     "lo": 0.010416666666666671,
+     "mean": 0.05937500000000001,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.2989583333333334,
+     "interval": "90% cluster bootstrap",
+     "label": "neural minus constraint_rule, best detector of each family, equal resource",
+     "lo": 0.140625,
+     "mean": 0.22291666666666665,
+     "n": 12,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "all four injected arms",
+     "hi": 0.20416666666666664,
+     "interval": "90% cluster bootstrap",
+     "label": "neural minus statistical_rule, best detector of each family, equal resource",
+     "lo": 0.04270833333333333,
+     "mean": 0.11770833333333335,
+     "n": 12,
+     "reading": "first is higher"
+    }
+   ],
+   "design": {
+    "arms": [
+     "registered fault",
+     "scale x3",
+     "scale x30",
+     "shift 2 SD",
+     "shift 8 SD"
+    ],
+    "detectors": [
+     "rule_baseline",
+     "zscore",
+     "iqr",
+     "iforest",
+     "knn",
+     "autoencoder",
+     "vae",
+     "iforest_tuned",
+     "knn_tuned",
+     "autoencoder_tuned",
+     "vae_tuned"
+    ],
+    "owner_seed": 20261225,
+    "tables": 12
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 1260,
+    "completed": 1260,
+    "planned": 1260,
+    "series": 2,
+    "stored_results": 1260,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "factorial",
+   "limitations": [
+    "Twelve small exposed tables; a cap of 5,000 rows binds only mildly, so equal-resource and uncapped levels are close by construction.",
+    "Rules are train-derived: no domain-informed rule suite and no human cost is measured.",
+    "Two numeric fault operators; isolation forest is weak here, so the classical family mean depends on its detectors."
+   ],
+   "per_detector": [
+    {
+     "completed": 140,
+     "detector": "classical/capped",
+     "median_rss_mb": 246.135,
+     "median_seconds": 1.2755,
+     "runs": 140
+    },
+    {
+     "completed": 140,
+     "detector": "classical/tuned",
+     "median_rss_mb": 289.92999999999995,
+     "median_seconds": 3.1605,
+     "runs": 140
+    },
+    {
+     "completed": 140,
+     "detector": "classical/uncapped",
+     "median_rss_mb": 245.89,
+     "median_seconds": 1.2525,
+     "runs": 140
+    },
+    {
+     "completed": 70,
+     "detector": "constraint_rule/capped",
+     "median_rss_mb": 185.29000000000002,
+     "median_seconds": 0.1525,
+     "runs": 70
+    },
+    {
+     "completed": 70,
+     "detector": "constraint_rule/uncapped",
+     "median_rss_mb": 184.26999999999998,
+     "median_seconds": 0.155,
+     "runs": 70
+    },
+    {
+     "completed": 140,
+     "detector": "neural/capped",
+     "median_rss_mb": 411.845,
+     "median_seconds": 12.938,
+     "runs": 140
+    },
+    {
+     "completed": 140,
+     "detector": "neural/tuned",
+     "median_rss_mb": 427.405,
+     "median_seconds": 20.323999999999998,
+     "runs": 140
+    },
+    {
+     "completed": 140,
+     "detector": "neural/uncapped",
+     "median_rss_mb": 399.42999999999995,
+     "median_seconds": 12.678,
+     "runs": 140
+    },
+    {
+     "completed": 140,
+     "detector": "statistical_rule/capped",
+     "median_rss_mb": 197.175,
+     "median_seconds": 0.4405,
+     "runs": 140
+    },
+    {
+     "completed": 140,
+     "detector": "statistical_rule/uncapped",
+     "median_rss_mb": 196.03,
+     "median_seconds": 0.44,
+     "runs": 140
+    }
+   ],
+   "question": "Does the ranking of rules, classical and neural detectors change between an equal-resource and a best-achievable comparison?",
+   "registration": "verification/studies/exploratory_e10_factorial_2026-12-20.md",
+   "results": "verification/studies/exploratory_e10_factorial_results_2026-12-20.md",
+   "spec_sha256": "58ca3ce744257d502f7529563d20c88f77a26b4fbf4ff9b10a80ac5043891076",
+   "status": "analysed",
+   "title": "Factorial pilot: detector families under equal and best-achievable resources"
   }
  ]
 }

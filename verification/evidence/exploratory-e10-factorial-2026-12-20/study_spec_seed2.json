@@ -1,0 +1,138 @@
+{
+ "arms": [
+  {
+   "detectors": [
+    "rule_baseline",
+    "zscore",
+    "iqr",
+    "iforest",
+    "knn",
+    "autoencoder",
+    "vae"
+   ],
+   "fit_cap": 5000,
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline",
+    "zscore",
+    "iqr",
+    "iforest",
+    "knn",
+    "autoencoder",
+    "vae"
+   ],
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_tuned",
+    "vae_tuned"
+   ],
+   "operator": "registered",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline",
+    "zscore",
+    "iqr",
+    "iforest",
+    "knn",
+    "autoencoder",
+    "vae"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "rule_baseline",
+    "zscore",
+    "iqr",
+    "iforest",
+    "knn",
+    "autoencoder",
+    "vae"
+   ],
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "iforest_tuned",
+    "knn_tuned",
+    "autoencoder_tuned",
+    "vae_tuned"
+   ],
+   "operator": "shift",
+   "preprocessing": "pooled",
+   "protocol": "P-TAB",
+   "severity": 2.0
+  }
+ ],
+ "detectors": [
+  "rule_baseline",
+  "zscore",
+  "iqr",
+  "iforest",
+  "knn",
+  "autoencoder",
+  "vae",
+  "iforest_tuned",
+  "knn_tuned",
+  "autoencoder_tuned",
+  "vae_tuned"
+ ],
+ "owner_seed": 20261226,
+ "participations": [
+  {
+   "category": "C1",
+   "group": "openml_45918",
+   "protocol": "P-TAB",
+   "train_rows": 5510
+  },
+  {
+   "category": "C1",
+   "group": "openml_197",
+   "protocol": "P-TAB",
+   "train_rows": 5839
+  },
+  {
+   "category": "C2a",
+   "group": "openml_40536",
+   "protocol": "P-TAB",
+   "train_rows": 5981
+  },
+  {
+   "category": "C1",
+   "group": "openml_41486",
+   "protocol": "P-TAB",
+   "train_rows": 6378
+  },
+  {
+   "category": "C1",
+   "group": "openml_46467",
+   "protocol": "P-TAB",
+   "train_rows": 6529
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e10-factorial-2026-12-20"
+}

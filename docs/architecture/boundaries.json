@@ -31,7 +31,7 @@
   {
    "name": "publication",
    "patterns": [
-    "^research/(paper_|publication_facts|coverage_paper|pool_extension_paper|site_export|dashboard|kpi_catalog|case_study|portfolio|typed_figures|operational_figures|roadmap_tasks)",
+    "^research/(paper_|publication_facts|coverage_paper|pool_extension_paper|site_export|site_studies|dashboard|kpi_catalog|case_study|portfolio|typed_figures|operational_figures|roadmap_tasks)",
     "^slides/"
    ]
   },
