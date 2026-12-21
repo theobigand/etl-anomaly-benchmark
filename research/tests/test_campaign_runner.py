@@ -263,3 +263,19 @@ def test_a_spec_may_name_its_detectors_and_an_unknown_one_is_refused():
     with pytest.raises(ValueError, match=r"^unknown detectors in the spec: \['nope'\]$"):
         cr.expand({**SPEC, "detectors": ["zscore", "nope"]})
     assert cr.detectors(SPEC, "P-TAB") == ("zscore", "iqr", *cr.pa.ML_FAMILY)
+
+
+def test_every_attempt_gets_one_predefined_outcome():
+    cases = {
+        ("completed", ""): "completed",
+        ("timeout", ""): "timeout",
+        ("failed", "refused: InapplicableFailure: below_floor"): "not_applicable",
+        ("failed", "P-TAB evaluation failed: injection_effective"): "ineffective_injection",
+        ("failed", "P-TAB evaluation failed: contamination_effective"): "ineffective_injection",
+        ("failed", "P-TAB evaluation failed: injection_validated"): "validator_rejected",
+        ("failed", "DetectorFailure: boom"): "detector_failure",
+        ("failed", "ZeroDivisionError"): "error",
+    }
+    for (status, stderr), expected in cases.items():
+        assert cr.outcome_of(status, stderr) == expected
+    assert set(cases.values()) == set(cr.OUTCOMES)

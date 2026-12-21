@@ -80,6 +80,33 @@ def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
+#: predefined outcomes of one attempt; a validator rejection is never counted as non-applicability
+OUTCOMES = (
+    "completed",
+    "not_applicable",
+    "ineffective_injection",
+    "validator_rejected",
+    "timeout",
+    "detector_failure",
+    "error",
+)
+
+
+def outcome_of(status: str, stderr: str = "") -> str:
+    """Classify one attempt log entry; ``error`` (operator or engine defect) stays visible."""
+    if status in ("completed", "timeout"):
+        return status
+    if "InapplicableFailure" in stderr:
+        return "not_applicable"
+    if "injection_effective" in stderr or "contamination_effective" in stderr:
+        return "ineffective_injection"
+    if "injection_validated" in stderr:
+        return "validator_rejected"
+    if "DetectorFailure" in stderr:
+        return "detector_failure"
+    return "error"
+
+
 def config_for(row: dict[str, Any], spec: dict[str, Any]) -> ex.ExecutionConfig:
     return ex.ExecutionConfig(
         protocol=row["protocol"],
