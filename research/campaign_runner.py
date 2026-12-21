@@ -60,6 +60,11 @@ def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
                         "severity": float(arm["severity"]),
                         "preprocessing": arm.get("preprocessing", "pooled"),
                         **({"fit_cap": int(arm["fit_cap"])} if arm.get("fit_cap") else {}),
+                        **{
+                            k: arm[k]
+                            for k, default in ex.FACTOR_DEFAULTS
+                            if arm.get(k, default) != default
+                        },
                         **(
                             {"representation": arm["representation"]}
                             if arm.get("representation", "typed") != "typed"
@@ -94,6 +99,7 @@ def config_for(row: dict[str, Any], spec: dict[str, Any]) -> ex.ExecutionConfig:
         fit_cap=row.get("fit_cap", 0),
         representation=row.get("representation", "typed"),
         rule_set=row.get("rule_set", "train_constraints"),
+        **{k: row.get(k, default) for k, default in ex.FACTOR_DEFAULTS},
     )
 
 

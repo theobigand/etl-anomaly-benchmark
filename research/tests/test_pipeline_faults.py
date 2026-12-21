@@ -74,6 +74,7 @@ def test_the_manifest_records_what_the_issue_requires_and_is_on_disk(elt_out, tm
         "expected_behaviour",
         "limitations",
         "synthetic",
+        "validation",
     } == set(manifest)
     assert manifest["stage"] == "raw" and manifest["synthetic"] is True
     assert manifest["original"]["sha256"] != manifest["changed"]["sha256"]
