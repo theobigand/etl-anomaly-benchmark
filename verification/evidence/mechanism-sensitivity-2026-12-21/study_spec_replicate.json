@@ -1,0 +1,692 @@
+{
+ "arms": [
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 10.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 10.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 10.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 30.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 30.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "scale",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 30.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift_correlated",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift_correlated",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift_correlated",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift_correlated",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift_correlated",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "shift_correlated",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "collective_shift",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "collective_shift",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "collective_shift",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 2.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "collective_shift",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "collective_shift",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "collective_shift",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 4.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.05
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.05
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.05
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.25
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.25
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.25
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "disguised_missing",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "disguised_missing",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "disguised_missing",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "misaligned_fields",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "misaligned_fields",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "misaligned_fields",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "invalid_category",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "invalid_category",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "invalid_category",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "malformed_format",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "malformed_format",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "malformed_format",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "missing_random",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "missing_random",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "missing_random",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "missing_conditional",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "missing_conditional",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "missing_conditional",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "duplicate_row",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "order_violation",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "order_violation",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "order_violation",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "representation_variant",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "representation_variant",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "representation_variant",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "iforest",
+    "knn",
+    "autoencoder"
+   ],
+   "fit_cap": 5000,
+   "operator": "text_typo",
+   "protocol": "P-TAB",
+   "representation": "encoded",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "text_typo",
+   "protocol": "P-TAB",
+   "rule_set": "ge_generic",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "text_typo",
+   "protocol": "P-TAB",
+   "rule_set": "train_constraints",
+   "severity": 0.0
+  }
+ ],
+ "detectors": [
+  "rule_baseline",
+  "iforest",
+  "knn",
+  "autoencoder"
+ ],
+ "evidence_class": "injected",
+ "owner_seed": 20261230,
+ "participations": [
+  {
+   "category": "C2a",
+   "group": "openml_40536",
+   "protocol": "P-TAB",
+   "train_rows": 5864
+  },
+  {
+   "category": "C2a",
+   "group": "openml_981",
+   "protocol": "P-TAB",
+   "train_rows": 7075
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43642",
+   "protocol": "P-TAB",
+   "train_rows": 9610
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43963",
+   "protocol": "P-TAB",
+   "train_rows": 19708
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46147",
+   "protocol": "P-TAB",
+   "train_rows": 18602
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46939",
+   "protocol": "P-TAB",
+   "train_rows": 35000
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e12-mechanism-sensitivity-20261230"
+}
