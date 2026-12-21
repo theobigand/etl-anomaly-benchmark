@@ -200,3 +200,10 @@ def test_load_plans_every_cell_with_its_cap_and_reads_fit_rows_scores_and_status
     assert abs(by_cap[2000]["false_share"] - 0.5) < 1e-9
     assert (by_cap[5000]["status"], by_cap[5000]["attempts"]) == ("timeout", 1)
     assert (by_cap[0]["status"], by_cap[0]["fit_rows"]) == ("missing", 9000)
+
+
+def test_analyse_runs_end_to_end_on_constructed_records():
+    rows = panel("abcd", lambda d, c, i: 0.5 if c == 0 else 0.4)
+    out = fc.analyse(rows, rows, rows, {})
+    assert abs(out["learning_curve_slope_per_decade"]["knn"]["mean"]) >= 0.0
+    assert out["contrasts_recall"][ARM]["classical/5000"]["n"] == 4
