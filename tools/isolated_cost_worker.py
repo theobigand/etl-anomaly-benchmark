@@ -146,7 +146,9 @@ def main() -> int:
         type=Path,
         default=ROOT / "verification/evidence/confirmatory_registry_2026-12-19",
     )
-    parser.add_argument("--views", type=Path, default=ROOT / "data/experimental")
+    parser.add_argument(
+        "--views", type=Path, default=Path(os.environ.get("ETL_VIEWS", ROOT / "data/experimental"))
+    )
     parser.add_argument("--synthetic", action="store_true")
     args = parser.parse_args()
     print(json.dumps(measure(args), sort_keys=True))
