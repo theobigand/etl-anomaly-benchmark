@@ -513,6 +513,7 @@
     "exploratory-e8-fit-cap-2026-12-20",
     "exploratory-e9-tuned-neural-2026-12-20",
     "mechanism-sensitivity-2026-12-21",
+    "robustness-extension-2026-12-22",
     "rules-versus-models-2026-12-21"
    ],
    "family": null,
@@ -563,6 +564,7 @@
     "tests/test_ml.py",
     "tests/test_neural_study_summary.py",
     "tests/test_reproduce.py",
+    "tests/test_stored_score_metrics.py",
     "tests/test_temporal_pilot.py",
     "tests/test_tuned_neural_analysis.py"
    ],
@@ -701,7 +703,8 @@
    "added": "2026-12-21",
    "applicability": "two numeric columns",
    "evaluated_in": [
-    "mechanism-sensitivity-2026-12-21"
+    "mechanism-sensitivity-2026-12-21",
+    "robustness-extension-2026-12-22"
    ],
    "family": "displacement",
    "ground_truth": "row ids of the changed rows",
@@ -760,7 +763,8 @@
    "added": "2026-12-21",
    "applicability": "two columns, one numeric",
    "evaluated_in": [
-    "mechanism-sensitivity-2026-12-21"
+    "mechanism-sensitivity-2026-12-21",
+    "robustness-extension-2026-12-22"
    ],
    "family": "missingness",
    "ground_truth": "row ids of the changed rows",
@@ -964,7 +968,9 @@
   {
    "added": "2026-12-21",
    "applicability": "two numeric columns",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "robustness-extension-2026-12-22"
+   ],
    "family": "consistency",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-SWAP-EFFECTIVE",
@@ -975,7 +981,7 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:misaligned_fields_v2",
    "severity": "none",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "D10"
    ],

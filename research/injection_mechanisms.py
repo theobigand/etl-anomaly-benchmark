@@ -166,7 +166,7 @@ MECHANISMS: dict[str, Mechanism] = {
             "M-TAB-SWAP-EFFECTIVE",
             "2.0",
             "consistency",
-            "M1",
+            "D10",
             "misaligned_fields",
             None,
             "two numeric columns",
