@@ -42,7 +42,8 @@
    "note": "oracle rule set of the rule baseline (rule_set=domain_oracle); reads the clean table",
    "role": "component",
    "test_files": [
-    "research/tests/test_comparison_conditions.py"
+    "research/tests/test_comparison_conditions.py",
+    "research/tests/test_representations_and_rules_pinned.py"
    ]
   },
   "FailureCount": {
