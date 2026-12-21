@@ -77,3 +77,15 @@ refusals, 34 default-condition runs completed). No result was read or analysed. 
 completed and a test now checks that the rebuilt configuration has the authorized digest; the study was
 rerun from the start at the fixing commit, which replaces the registering commit for execution. The
 specifications and every analysis choice are unchanged. The first attempt is kept apart in the durable store.
+
+## Source change after execution (2026-12-21)
+
+After the runs, the sources of the encoded representation and the domain-oracle rules were refactored to
+remove redundant arguments and to vectorise the per-row comprehensions, so that focused mutation testing
+could be measured (`docs/thesis-remediation/evidence/focused-comparison-conditions-2026-12-21/measurement.json`).
+The previous and the new implementation were compared with exact equality on the encoded features and on the
+oracle violations and scores of the six tables of this study (the first 9,000 rows of each flat view) and on
+synthetic tables, and they agree. One behaviour differs by construction: the duplicate-multiplicity feature
+keyed rows by a hash of the values joined with a separator, so two rows whose values differ only in where a
+separator character falls could collide; rows are now keyed by the tuple of values. No analysed table
+contained such a pair, so no recorded result is affected, and no result was re-stamped or re-run.
