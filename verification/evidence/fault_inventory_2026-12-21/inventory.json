@@ -1,7 +1,7 @@
 {
  "counts": {
   "conceptual": 34,
-  "evaluated": 10,
+  "evaluated": 17,
   "implemented": 26,
   "incident_supported": 0,
   "leaves": 34,
@@ -38,7 +38,7 @@
   },
   {
    "conceptual": true,
-   "evaluated": false,
+   "evaluated": true,
    "implemented": true,
    "incident_supported": false,
    "leaf": "D3",
@@ -51,7 +51,7 @@
   },
   {
    "conceptual": true,
-   "evaluated": false,
+   "evaluated": true,
    "implemented": true,
    "incident_supported": false,
    "leaf": "D4",
@@ -207,7 +207,7 @@
   },
   {
    "conceptual": true,
-   "evaluated": false,
+   "evaluated": true,
    "implemented": true,
    "incident_supported": false,
    "leaf": "M1",
@@ -341,7 +341,7 @@
   },
   {
    "conceptual": true,
-   "evaluated": false,
+   "evaluated": true,
    "implemented": true,
    "incident_supported": false,
    "leaf": "D8",
@@ -353,7 +353,7 @@
   },
   {
    "conceptual": true,
-   "evaluated": false,
+   "evaluated": true,
    "implemented": true,
    "incident_supported": false,
    "leaf": "D9",
@@ -377,7 +377,7 @@
   },
   {
    "conceptual": true,
-   "evaluated": false,
+   "evaluated": true,
    "implemented": true,
    "incident_supported": false,
    "leaf": "D11",
@@ -389,7 +389,7 @@
   },
   {
    "conceptual": true,
-   "evaluated": false,
+   "evaluated": true,
    "implemented": true,
    "incident_supported": false,
    "leaf": "D12",
@@ -410,6 +410,14 @@
    "verified": false
   }
  ],
+ "no_second_mechanism": {
+  "B:partial_load": "the fault is the absence of rows; rows of a batch are lost one way",
+  "B:schema_drop": "a column exists or not; a second mechanism is the same event",
+  "B:stale_batch": "the fault is a repeated earlier load; a second process adds nothing",
+  "B:unit_change": "the multiplicative form is the batch counterpart of scale",
+  "P-X:P-NEST:type_change": "a field has one type or another; the target type is an intensity",
+  "P-X:P-SEQ:drop_event": "the fault is the absence of an event; the choice rule is an intensity"
+ },
  "operators": [
   {
    "added": "before 2026-12-21",
@@ -423,6 +431,7 @@
     "exploratory-e6-neural-2026-12-20",
     "exploratory-e7-tuning-2026-12-20",
     "exploratory-e9-tuned-neural-2026-12-20",
+    "mechanism-sensitivity-2026-12-21",
     "rules-versus-models-2026-12-21"
    ],
    "family": null,
@@ -453,6 +462,7 @@
     "research/tests/test_injection_contracts.py",
     "research/tests/test_injection_coverage.py",
     "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py",
     "research/tests/test_injection_mixed_contracts.py",
     "research/tests/test_lstm_contracts.py",
     "research/tests/test_multi_schema_command.py",
@@ -475,6 +485,7 @@
     "research/tests/test_x1_analysis.py",
     "tests/test_comparison_analysis.py",
     "tests/test_factorial_analysis.py",
+    "tests/test_mechanism_analysis.py",
     "tests/test_pool_preprocessing_contract.py",
     "tests/test_synthetic.py",
     "tests/test_temporal_pilot.py",
@@ -498,6 +509,7 @@
     "exploratory-e7-tuning-2026-12-20",
     "exploratory-e8-fit-cap-2026-12-20",
     "exploratory-e9-tuned-neural-2026-12-20",
+    "mechanism-sensitivity-2026-12-21",
     "rules-versus-models-2026-12-21"
    ],
    "family": null,
@@ -522,6 +534,7 @@
     "research/tests/test_fusion_analysis.py",
     "research/tests/test_injection_coverage.py",
     "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py",
     "research/tests/test_operational_figures.py",
     "research/tests/test_operational_performance.py",
     "research/tests/test_operators.py",
@@ -542,6 +555,7 @@
     "tests/test_drift_contracts.py",
     "tests/test_factorial_analysis.py",
     "tests/test_fit_cap_analysis.py",
+    "tests/test_mechanism_analysis.py",
     "tests/test_ml.py",
     "tests/test_neural_study_summary.py",
     "tests/test_reproduce.py",
@@ -556,6 +570,7 @@
    "added": "before 2026-12-21",
    "applicability": "numeric columns with a free sentinel",
    "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21",
     "rules-versus-models-2026-12-21"
    ],
    "family": null,
@@ -585,6 +600,7 @@
    "added": "before 2026-12-21",
    "applicability": "two numeric columns",
    "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21",
     "rules-versus-models-2026-12-21"
    ],
    "family": null,
@@ -606,7 +622,8 @@
     "research/tests/test_injection_rows.py",
     "research/tests/test_row_fault_operators_engine.py",
     "research/tests/test_text_operators_pinned.py",
-    "tests/test_comparison_analysis.py"
+    "tests/test_comparison_analysis.py",
+    "tests/test_mechanism_analysis.py"
    ],
    "unit": "row",
    "validator": true,
@@ -616,6 +633,7 @@
    "added": "before 2026-12-21",
    "applicability": "a text column with two distinct values",
    "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21",
     "rules-versus-models-2026-12-21"
    ],
    "family": null,
@@ -645,6 +663,7 @@
    "added": "before 2026-12-21",
    "applicability": "a text column with a cell of two or more characters",
    "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21",
     "rules-versus-models-2026-12-21"
    ],
    "family": null,
@@ -673,7 +692,9 @@
   {
    "added": "2026-12-21",
    "applicability": "two numeric columns",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21"
+   ],
    "family": "displacement",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-SHIFT-JOINT",
@@ -684,12 +705,13 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:shift_correlated",
    "severity": "default 4.0, see description",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "D2"
    ],
    "tests": [
-    "research/tests/test_injection_mechanisms.py"
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py"
    ],
    "unit": "row",
    "validator": true,
@@ -698,7 +720,9 @@
   {
    "added": "2026-12-21",
    "applicability": "one numeric column",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21"
+   ],
    "family": "displacement",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-SHIFT-GROUP",
@@ -709,12 +733,14 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:collective_shift",
    "severity": "default 4.0, see description",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "D12"
    ],
    "tests": [
-    "research/tests/test_injection_mechanisms.py"
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py",
+    "tests/test_mechanism_analysis.py"
    ],
    "unit": "row",
    "validator": true,
@@ -723,7 +749,9 @@
   {
    "added": "2026-12-21",
    "applicability": "two columns, one numeric",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21"
+   ],
    "family": "missingness",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-MISSING-RANDOM",
@@ -734,12 +762,13 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:missing_random",
    "severity": "none",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "D4"
    ],
    "tests": [
-    "research/tests/test_injection_mechanisms.py"
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py"
    ],
    "unit": "row",
    "validator": true,
@@ -748,7 +777,9 @@
   {
    "added": "2026-12-21",
    "applicability": "two columns, one numeric",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21"
+   ],
    "family": "missingness",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-MISSING-COND",
@@ -759,12 +790,13 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:missing_conditional",
    "severity": "none",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "D4"
    ],
    "tests": [
-    "research/tests/test_injection_mechanisms.py"
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py"
    ],
    "unit": "row",
    "validator": true,
@@ -773,7 +805,9 @@
   {
    "added": "2026-12-21",
    "applicability": "two rows that differ",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21"
+   ],
    "family": "duplication",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-DUP-EXACT",
@@ -784,12 +818,14 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:duplicate_row",
    "severity": "none",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "D3"
    ],
    "tests": [
-    "research/tests/test_injection_mechanisms.py"
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py",
+    "tests/test_mechanism_analysis.py"
    ],
    "unit": "row",
    "validator": true,
@@ -798,7 +834,9 @@
   {
    "added": "2026-12-21",
    "applicability": "one numeric column",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21"
+   ],
    "family": "duplication",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-DUP-NEAR",
@@ -809,12 +847,14 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:near_duplicate_row",
    "severity": "default 0.05, see description",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "D11"
    ],
    "tests": [
-    "research/tests/test_injection_mechanisms.py"
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py",
+    "tests/test_mechanism_analysis.py"
    ],
    "unit": "row",
    "validator": true,
@@ -823,7 +863,9 @@
   {
    "added": "2026-12-21",
    "applicability": "a numeric pair ordered in the partition",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21"
+   ],
    "family": "invariant",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-ORDER",
@@ -834,12 +876,14 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:order_violation",
    "severity": "none",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "M1"
    ],
    "tests": [
-    "research/tests/test_injection_mechanisms.py"
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py",
+    "tests/test_mechanism_analysis.py"
    ],
    "unit": "row",
    "validator": true,
@@ -848,7 +892,9 @@
   {
    "added": "2026-12-21",
    "applicability": "a text column",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21"
+   ],
    "family": "text",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-REPR-VARIANT",
@@ -859,7 +905,7 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:representation_variant",
    "severity": "none",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "D9"
    ],
@@ -873,7 +919,9 @@
   {
    "added": "2026-12-21",
    "applicability": "a text column",
-   "evaluated_in": [],
+   "evaluated_in": [
+    "mechanism-sensitivity-2026-12-21"
+   ],
    "family": "text",
    "ground_truth": "row ids of the changed rows",
    "identity": "M-TAB-TYPO",
@@ -884,12 +932,13 @@
    "protocol": "P-TAB",
    "reference": "P-X:P-TAB:text_typo",
    "severity": "none",
-   "status": "implemented, validated, not yet evaluated",
+   "status": "implemented, validated, evaluated",
    "taxonomy_leaves": [
     "D8"
    ],
    "tests": [
-    "research/tests/test_injection_mechanisms.py"
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_mechanisms_exact.py"
    ],
    "unit": "row",
    "validator": true,

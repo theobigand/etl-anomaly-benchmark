@@ -172,7 +172,7 @@ def usable_numeric(data: pd.DataFrame) -> list[str]:
         for c in data.columns
         if pd.api.types.is_numeric_dtype(data[c])
         and not pd.api.types.is_bool_dtype(data[c])
-        and data[c].nunique(dropna=True) > 1
+        and data[c].nunique() > 1
     ]
 
 
@@ -185,7 +185,7 @@ def _check(count: int, available: int) -> None:
 
 def _floats(out: pd.DataFrame, columns: list[str]) -> None:
     for c in columns:
-        out[c] = out[c].astype(float)
+        out[c] = out[c].astype("float64")
 
 
 def shift_correlated(data, seed: int, count: int, severity: float = 4.0):
@@ -197,14 +197,14 @@ def shift_correlated(data, seed: int, count: int, severity: float = 4.0):
     complete = data.index[data[columns].notna().all(axis=1).to_numpy()]
     _check(count, len(complete))
     rng = np.random.default_rng(seed)
-    rows = [complete[i] for i in rng.choice(len(complete), size=count, replace=False)]
-    corr = data[columns].corr().iloc[0].fillna(0.0).to_numpy()
+    rows = [complete[i] for i in rng.permutation(len(complete))[:count]]
+    corr = np.nan_to_num(data[columns].corr().iloc[0].to_numpy())
     signs = np.where(corr < 0, -1.0, 1.0)
     out = data.copy()
     _floats(out, columns)
-    for sign, column in zip(signs, columns, strict=True):
+    for i, column in enumerate(columns):
         step = severity / np.sqrt(len(columns)) * float(data[column].std())
-        out.loc[rows, column] = out.loc[rows, column] + sign * step
+        out.loc[rows, column] = out.loc[rows, column] + signs[i] * step
     return out, rows
 
 
@@ -216,11 +216,11 @@ def collective_shift(data, seed: int, count: int, severity: float = 4.0):
     column = numeric[0]
     present = np.flatnonzero(data[column].notna().to_numpy())
     _check(count, len(present))
-    space = data[numeric].astype(float)
-    space = ((space - space.mean()) / space.std().replace(0.0, 1.0)).fillna(0.0).to_numpy()
+    space = data[numeric].astype("float64")
+    space = ((space - space.mean()) / space.std()).fillna(0.0).to_numpy()
     anchor = int(present[int(np.random.default_rng(seed).integers(len(present)))])
     distance = ((space[present] - space[anchor]) ** 2).sum(axis=1)
-    rows = [data.index[present[i]] for i in np.argsort(distance, kind="stable")[:count]]
+    rows = [data.index[present[i]] for i in np.lexsort((np.arange(len(present)), distance))[:count]]
     out = data.copy()
     _floats(out, [column])
     out.loc[rows, column] = out.loc[rows, column] + severity * float(data[column].std())
@@ -239,7 +239,7 @@ def _missing(data, seed: int, count: int, conditional: bool):
         eligible = data.index[(data[condition] >= cut).to_numpy()]
     rng = np.random.default_rng(seed)
     _check(count, len(eligible))
-    rows = [eligible[i] for i in rng.choice(len(eligible), size=count, replace=False)]
+    rows = [eligible[i] for i in rng.permutation(len(eligible))[:count]]
     out = data.copy()
     chosen = {}
     for row in rows:
@@ -249,7 +249,7 @@ def _missing(data, seed: int, count: int, conditional: bool):
         chosen[row] = present[int(rng.integers(len(present)))]
     for column in set(chosen.values()):
         if pd.api.types.is_numeric_dtype(out[column]):
-            out[column] = out[column].astype(float)
+            out[column] = out[column].astype("float64")
     for row, column in chosen.items():
         out.loc[row, column] = np.nan
     return out, rows
@@ -267,7 +267,7 @@ def missing_conditional(data, seed: int, count: int):
 
 def _differs(data: pd.DataFrame, a, b) -> bool:
     x, y = data.loc[a], data.loc[b]
-    return any(not (pd.isna(p) and pd.isna(q)) and p != q for p, q in zip(x, y, strict=True))
+    return bool((x.ne(y) & ~(x.isna() & y.isna())).any())
 
 
 def _copy_rows(data, seed: int, count: int, perturb: float | None):
@@ -295,7 +295,7 @@ def _copy_rows(data, seed: int, count: int, perturb: float | None):
                 out.loc[target] = data.loc[target].to_numpy()
                 continue
             column = present[int(rng.integers(len(present)))]
-            sign = 1.0 if rng.random() < 0.5 else -1.0
+            sign = float(rng.choice([1.0, -1.0]))
             out.loc[target, column] = float(out.loc[target, column]) + sign * perturb * float(
                 data[column].std()
             )
@@ -342,10 +342,13 @@ def order_violation(data, seed: int, count: int):
     eligible = data.index[(data[low] < data[high]).to_numpy()]
     _check(count, len(eligible))
     rng = np.random.default_rng(seed)
-    rows = [eligible[i] for i in rng.choice(len(eligible), size=count, replace=False)]
+    rows = [eligible[i] for i in rng.permutation(len(eligible))[:count]]
     out = data.copy()
     _floats(out, [low, high])
-    first, second = data.loc[rows, low].to_numpy(float), data.loc[rows, high].to_numpy(float)
+    first, second = (
+        data.loc[rows, low].to_numpy("float64"),
+        data.loc[rows, high].to_numpy("float64"),
+    )
     out.loc[rows, low], out.loc[rows, high] = second, first
     return out, rows
 
@@ -357,10 +360,8 @@ def _text_rows(data, seed: int, count: int, fits):
     rng = np.random.default_rng(seed)
     out = data.copy()
     for column in columns:
-        if not pd.api.types.is_object_dtype(out[column]) and not pd.api.types.is_string_dtype(
-            out[column]
-        ):
-            out[column] = out[column].astype(object)
+        if isinstance(out[column].dtype, pd.CategoricalDtype):
+            out[column] = out[column].astype(object)  # a new code is not a category
     done = []
     for i in rng.permutation(len(data)):
         row = data.index[i]

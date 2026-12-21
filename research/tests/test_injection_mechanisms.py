@@ -327,3 +327,22 @@ def test_a_defective_injection_is_refused_by_the_engine(monkeypatch):
             use_rule_baseline=True,
             operator="duplicate_row",
         )
+
+
+def test_a_historical_operator_that_fails_validation_is_reported_and_not_refused(monkeypatch):
+    raw = table(rows=9000, seed=2)
+    failing = iv.Validation("shift", {"shift_equals_severity_in_spreads": False})
+    monkeypatch.setattr(pe, "_validate_injection", lambda *args: failing)
+    result = pe.evaluate_data(
+        "P-TAB",
+        raw,
+        None,
+        seed=1,
+        faults=0,
+        budget=0.01,
+        use_rule_baseline=True,
+        operator="shift",
+        severity=4.0,
+    )
+    assert result["injection_validation_failed"] == ["shift_equals_severity_in_spreads"]
+    assert "injection_validated" not in result["checks"]

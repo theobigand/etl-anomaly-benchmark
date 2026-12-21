@@ -1075,8 +1075,11 @@ def evaluate_data(
     validation = _validate_injection(
         protocol, operator, test_before, injected, truth, severity, faults
     )
-    if validation is not None and (operator in im.MECHANISMS or not validation.passed):
+    legacy_failed: list[str] = []
+    if validation is not None and operator in im.MECHANISMS:
         checks["injection_validated"] = validation.passed
+    elif validation is not None and not validation.passed:
+        legacy_failed = validation.failed  # a historical operator is reported, never refused
     if not all(checks.values()):
         failed = [name for name, ok in checks.items() if not ok]
         raise of.ProcessingFailure(f"{protocol} evaluation failed: {', '.join(failed)}")
@@ -1091,6 +1094,7 @@ def evaluate_data(
         "recall_at_k": us.recall_at_k(alerts, truth),
         "max_recall": us.max_recall(k, len(truth)),
         "checks": checks,
+        **({"injection_validation_failed": legacy_failed} if legacy_failed else {}),
         "detail": {"scores": scores, "truth": list(truth), "alerts": list(alerts)},
     }
 

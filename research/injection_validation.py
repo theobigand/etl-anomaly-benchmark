@@ -21,6 +21,7 @@ one (``VALIDATED`` is compared with the operator list in the tests).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from operator import ne
 
 import numpy as np
 import pandas as pd
@@ -57,8 +58,8 @@ def _same(a, b) -> bool:
 
 def _diff(before: pd.DataFrame, after: pd.DataFrame) -> pd.DataFrame:
     """Boolean table, True where a cell differs (two missing cells are equal)."""
-    after = after.set_axis(before.index, axis=0)
-    return before.ne(after) & ~(before.isna() & after.isna())
+    after = after.set_axis(before.index)
+    return before.astype(object).ne(after.astype(object)) & ~(before.isna() & after.isna())
 
 
 def _usable(before: pd.DataFrame) -> list[str]:
@@ -101,6 +102,12 @@ def _std(before: pd.DataFrame, column: str) -> float:
     return float(before[column].std())
 
 
+def _close(a, b) -> bool:
+    """Equal within CLOSE, absolute and relative to the second argument."""
+    a, b = np.asarray(a, dtype="float64"), np.asarray(b, dtype="float64")
+    return bool(np.all(np.abs(a - b) <= CLOSE * (1.0 + np.abs(b))))
+
+
 def _single(changes: dict, columns: int = 1) -> bool:
     return all(len(c) == columns for c in changes.values())
 
@@ -111,8 +118,8 @@ def _check_shift(v, before, after, changes, severity):
     if v.checks["one_numeric_column_changed"]:
         column = next(iter(columns))
         delta = [after.at[r, column] - before.at[r, column] for r in changes]
-        v.checks["shift_equals_severity_in_spreads"] = np.allclose(
-            delta, severity * _std(before, column), rtol=1e-9, atol=CLOSE
+        v.checks["shift_equals_severity_in_spreads"] = _close(
+            delta, severity * _std(before, column)
         )
 
 
@@ -123,8 +130,7 @@ def _check_scale(v, before, after, changes, severity):
         column = next(iter(columns))
         factor = severity or 10.0
         v.checks["value_equals_factor_times_original"] = all(
-            np.isclose(after.at[r, column], before.at[r, column] * factor, rtol=1e-9, atol=CLOSE)
-            for r in changes
+            _close(after.at[r, column], before.at[r, column] * factor) for r in changes
         )
         v.checks["original_was_not_zero"] = all(before.at[r, column] != 0 for r in changes)
 
@@ -141,15 +147,15 @@ def _check_shift_correlated(v, before, after, changes, severity):
                 for r in changes
             ]
         )
-        v.checks["displacement_norm_equals_severity"] = np.allclose(
-            np.sqrt((steps**2).sum(axis=1)), severity, rtol=1e-9, atol=CLOSE
+        v.checks["displacement_norm_equals_severity"] = _close(
+            np.sqrt((steps**2).sum(axis=1)), severity
         )
-        v.checks["identical_displacement_in_every_row"] = np.allclose(steps, steps[0], atol=1e-9)
+        v.checks["identical_displacement_in_every_row"] = _close(steps, steps[0])
 
 
 def _locality(before, rows, columns) -> bool:
-    space = before[columns].astype(float)
-    space = ((space - space.mean()) / space.std().replace(0.0, 1.0)).fillna(0.0).to_numpy()
+    space = before[columns].astype("float64")
+    space = np.nan_to_num(((space - space.mean()) / space.std()).to_numpy())
     position = {r: i for i, r in enumerate(before.index)}
     chosen = space[[position[r] for r in rows]]
 
@@ -158,10 +164,7 @@ def _locality(before, rows, columns) -> bool:
         return float(np.sqrt((d**2).sum(axis=2)).mean())
 
     rng = np.random.default_rng(RANDOM_LOCAL_SEED)
-    draws = [
-        spread(space[rng.choice(len(space), size=len(rows), replace=False)])
-        for _ in range(LOCALITY_DRAWS)
-    ]
+    draws = [spread(space[rng.permutation(len(space))[: len(rows)]]) for _ in range(LOCALITY_DRAWS)]
     return spread(chosen) <= float(np.quantile(draws, LOCALITY_QUANTILE))
 
 
@@ -171,9 +174,9 @@ def _check_collective_shift(v, before, after, changes, severity):
     if v.checks["one_numeric_column_changed"]:
         column = next(iter(columns))
         delta = [after.at[r, column] - before.at[r, column] for r in changes]
-        v.checks["identical_shift_in_every_row"] = np.allclose(delta, delta[0], atol=CLOSE)
-        v.checks["shift_equals_severity_in_spreads"] = np.allclose(
-            delta, severity * _std(before, column), rtol=1e-9, atol=CLOSE
+        v.checks["identical_shift_in_every_row"] = _close(delta, delta[0])
+        v.checks["shift_equals_severity_in_spreads"] = _close(
+            delta, severity * _std(before, column)
         )
         if len(changes) >= 3:
             v.checks["rows_are_closer_than_random_groups"] = _locality(
@@ -201,8 +204,7 @@ def _check_missing(v, before, after, changes, conditional: bool):
 
 
 def _keys(frame: pd.DataFrame) -> list[tuple]:
-    plain = frame.astype(object).where(frame.notna(), "\0")
-    return list(plain.itertuples(index=False, name=None))
+    return [tuple(None if pd.isna(v) else v for v in row) for row in frame.to_numpy(dtype=object)]
 
 
 def _check_duplicate(v, before, after, changes, tolerance: float | None):
@@ -213,17 +215,14 @@ def _check_duplicate(v, before, after, changes, tolerance: float | None):
             k in others for k in _keys(after.loc[list(changes)])
         )
         v.checks["row_differed_before"] = all(
-            a != b
-            for a, b in zip(
-                _keys(before.loc[list(changes)]), _keys(after.loc[list(changes)]), strict=True
-            )
+            map(ne, _keys(before.loc[list(changes)]), _keys(after.loc[list(changes)]))
         )
         return
     sources = before.loc[~labelled]
     found = []
     for r in changes:
         row = after.loc[r]
-        mismatch = sources.ne(row, axis=1) & ~(sources.isna() & row.isna().to_numpy())
+        mismatch = sources.ne(row) & ~(sources.isna() & row.isna().to_numpy())
         hit = False
         for s in mismatch.index[mismatch.sum(axis=1).to_numpy() == 1]:
             column = mismatch.columns[mismatch.loc[s].to_numpy()][0]
@@ -276,8 +275,7 @@ def _check_text(v, before, after, changes, kind: str):
         )
     elif kind == "malformed_format":
         v.checks["one_character_replaced_by_hash"] = all(
-            len(a) == len(b) and sum(x != y for x, y in zip(a, b, strict=True)) == 1 and "#" in b
-            for a, b in pairs
+            len(a) == len(b) and sum(map(ne, a, b)) == 1 and "#" in b for a, b in pairs
         )
     elif kind == "representation_variant":
         v.checks["same_text_up_to_case_and_trailing_space"] = all(
@@ -286,7 +284,7 @@ def _check_text(v, before, after, changes, kind: str):
     elif kind == "text_typo":
         v.checks["two_adjacent_characters_exchanged"] = all(
             sorted(a) == sorted(b)
-            and sum(x != y for x, y in zip(a, b, strict=True)) == 2
+            and sum(map(ne, a, b)) == 2
             and any(a[i] == b[i + 1] and a[i + 1] == b[i] for i in range(len(a) - 1))
             for a, b in pairs
         )

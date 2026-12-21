@@ -120,6 +120,17 @@ BATCH_LEAF = {
 }
 
 
+#: operators where a second, independent mechanism would answer no new question (judgement)
+NO_SECOND_MECHANISM = {
+    "B:partial_load": "the fault is the absence of rows; rows of a batch are lost one way",
+    "B:stale_batch": "the fault is a repeated earlier load; a second process adds nothing",
+    "B:schema_drop": "a column exists or not; a second mechanism is the same event",
+    "B:unit_change": "the multiplicative form is the batch counterpart of scale",
+    "P-X:P-NEST:type_change": "a field has one type or another; the target type is an intensity",
+    "P-X:P-SEQ:drop_event": "the fault is the absence of an event; the choice rule is an intensity",
+}
+
+
 def _text(paths: tuple[str, ...]) -> dict[str, str]:
     out = {}
     for base in paths:
@@ -272,6 +283,7 @@ def build() -> dict[str, Any]:
             "leaves": len(cov),
             **{tier: sum(c[tier] for c in cov) for tier in tiers},
         },
+        "no_second_mechanism": NO_SECOND_MECHANISM,
         "pairs": {name: m.pair for name, m in sorted(im.MECHANISMS.items())},
     }
 
