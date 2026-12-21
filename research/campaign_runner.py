@@ -60,6 +60,16 @@ def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
                         "severity": float(arm["severity"]),
                         "preprocessing": arm.get("preprocessing", "pooled"),
                         **({"fit_cap": int(arm["fit_cap"])} if arm.get("fit_cap") else {}),
+                        **(
+                            {"representation": arm["representation"]}
+                            if arm.get("representation", "typed") != "typed"
+                            else {}
+                        ),
+                        **(
+                            {"rule_set": arm["rule_set"]}
+                            if arm.get("rule_set", "train_constraints") != "train_constraints"
+                            else {}
+                        ),
                     }
                 )
     return rows
@@ -82,6 +92,8 @@ def config_for(row: dict[str, Any], spec: dict[str, Any]) -> ex.ExecutionConfig:
         preprocessing=row["preprocessing"],
         profile=spec.get("profile", "registered"),
         fit_cap=row.get("fit_cap", 0),
+        representation=row.get("representation", "typed"),
+        rule_set=row.get("rule_set", "train_constraints"),
     )
 
 

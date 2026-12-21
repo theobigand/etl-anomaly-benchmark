@@ -71,3 +71,66 @@ def misaligned_fields(data: pd.DataFrame, seed: int, count: int) -> tuple[pd.Dat
         out.loc[row, data.columns[first]] = values[position, second]
         out.loc[row, data.columns[second]] = values[position, first]
     return out, [data.index[p] for p, _, _ in picks]
+
+
+def text_columns(data: pd.DataFrame) -> list[str]:
+    """Columns that hold text or categories and at least two distinct values."""
+    return [
+        c
+        for c in data.columns
+        if not pd.api.types.is_numeric_dtype(data[c])
+        and not pd.api.types.is_bool_dtype(data[c])
+        and data[c].dropna().nunique() >= 2
+    ]
+
+
+def _text_picks(
+    data: pd.DataFrame, seed: int, count: int
+) -> tuple[np.random.Generator, list, list]:
+    _check(data, count)
+    columns = text_columns(data)
+    if not columns:
+        raise ValueError("no text or categorical column with two distinct values")
+    rng = np.random.default_rng(seed)
+    rows = [data.index[i] for i in rng.choice(len(data), size=count, replace=False)]
+    return rng, columns, rows
+
+
+def invalid_category(data: pd.DataFrame, seed: int, count: int) -> tuple[pd.DataFrame, list]:
+    """Replace one text cell of ``count`` rows by a code the column has never held."""
+    rng, columns, rows = _text_picks(data, seed, count)
+    out = data.copy()
+    for number, row in enumerate(rows):
+        column = columns[int(rng.integers(len(columns)))]
+        used = set(data[column].dropna().astype(str))
+        code = f"ERR_{number}"
+        while code in used:
+            code += "_"
+        out.loc[row, column] = code
+    return out, rows
+
+
+def malformed_format(data: pd.DataFrame, seed: int, count: int) -> tuple[pd.DataFrame, list]:
+    """Break the format of one text cell per row: its middle character becomes ``#``.
+
+    The value keeps its length and most of its shape, so it differs from every domain value only in
+    the character classes of its pattern. A row whose chosen cell is empty, one character long or
+    already of that shape is skipped for the next row."""
+    rng, columns, rows = _text_picks(data, seed, min(len(data), count * 4))
+    out = data.copy()
+    done: list = []
+    for row in rows:
+        column = columns[int(rng.integers(len(columns)))]
+        value = data.loc[row, column]
+        if pd.isna(value) or len(str(value)) < 2:
+            continue
+        text = str(value)
+        middle = len(text) // 2
+        broken = text[:middle] + "#" + text[middle + 1 :]
+        if broken == text:
+            continue
+        out.loc[row, column] = broken
+        done.append(row)
+        if len(done) == count:
+            return out, done
+    raise ValueError("count exceeds the rows with a text cell of two or more characters")
