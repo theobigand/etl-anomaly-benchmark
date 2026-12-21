@@ -76,6 +76,7 @@ def test_the_robustness_extension_specs_name_no_protected_table_and_match_the_ge
 
     sys.path[:0] = [str(ROOT), str(ROOT / "research")]
     import campaign_runner as cr
+
     from tools import robustness_spec as rs
 
     folder = EV / "robustness-extension-2026-12-22"
