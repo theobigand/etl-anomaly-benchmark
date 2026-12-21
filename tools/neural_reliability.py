@@ -20,6 +20,7 @@ import argparse
 import itertools
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -106,7 +107,7 @@ def worker(args: argparse.Namespace) -> dict[str, Any]:
         "k": int(k),
         "positives": int(labels.sum()),
         "fits": fits,
-        "threads": {n: os.environ.get(n) for n in THREAD_VARIABLES},
+        "thread_environment": {n: os.environ.get(n) for n in THREAD_VARIABLES},
         "pandas": pd.__version__,
     }
 
@@ -206,7 +207,12 @@ def compare(a: np.ndarray, b: np.ndarray, k: int) -> dict[str, float]:
 
 
 def load_runs(directory: Path) -> list[dict[str, Any]]:
-    return [json.loads(x) for x in (directory / "runs.jsonl").read_text().splitlines()]
+    """The run log; the thread setting is read from the task id (a worker field of the same name
+    overwrote the task's value in the first log format, so the id is the reliable source)."""
+    runs = [json.loads(x) for x in (directory / "runs.jsonl").read_text().splitlines()]
+    for r in runs:
+        r["threads"] = int(re.search(r"_t(\d+)(?:_|$)", r["id"]).group(1))
+    return runs
 
 
 def vectors(directory: Path, records: list[dict[str, Any]]) -> list[tuple[dict, np.ndarray]]:

@@ -53,6 +53,10 @@ CLASSIFIED: dict[str, tuple[str, str]] = {
     "TailProbabilityModel": (COMPONENT, "inductive tail scorer of ECOD and COPOD"),
     "PCAReconstruction": (COMPONENT, "reconstruction model of the PCA detector"),
     "PaddedAE1SVM": (COMPONENT, "estimator of the AE1SVM detector"),
+    "SeededDeepSVDD": (
+        WRAPPER,
+        "Deep SVDD that also seeds the global generators; reproducible refits, separate class",
+    ),
     "Tuned": (WRAPPER, "label-free engine tuning of a registered detector"),
     "_Neural": (WRAPPER, "label-free engine tuning of a neural detector"),
     "TemporalDriftDetector": (

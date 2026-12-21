@@ -10,7 +10,7 @@
   "other_roles": {
    "base_class": 3,
    "component": 6,
-   "configuration_wrapper": 19,
+   "configuration_wrapper": 20,
    "outside_registry": 5
   },
   "registered": 20
@@ -111,6 +111,14 @@
    "role": "outside_registry",
    "test_files": [
     "research/tests/test_operational_baselines.py"
+   ]
+  },
+  "SeededDeepSVDD": {
+   "file": "research/engine_tuning.py",
+   "note": "Deep SVDD that also seeds the global generators; reproducible refits, separate class",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_engine_tuning.py"
    ]
   },
   "TailProbabilityModel": {
