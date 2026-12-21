@@ -28,7 +28,7 @@ Area under the ROC curve reads "reduces" for the pooled tuned-minus-default cont
 - Neural against classical tuning on the same tables (gain from tuning, registered arm): neural +0.001, classical +0.009, difference -0.007 (-0.027, +0.009); on the shift-2 arm neural +0.044 against classical +0.004, difference +0.040 (+0.012, +0.071): tuning helps neural detectors more than classical ones only for the small shift.
 - Transfer of the inner selection: mean gain on the inner validation area +0.010 (tuned) against +0.018 on the real faults, rank correlation 0.24 over 192 runs (lean 0.23): the label-free criterion transfers weakly, as for the classical detectors.
 - Seed sensitivity (registered arm): between-seed standard deviation 0.023 against 0.021 between tables, ratio 1.10, same sign in 72 percent of cells (shift-2 arm: 0.039 against 0.027, 53 percent). A single tuned run is as variable as the difference between tables.
-- Cost: tuned runs take 1.6 to 2.6 times the default's median seconds (autoencoder 3.0 default, 4.9 lean, 5.2 tuned; VAE 19, 49, 47; deep SVDD 16, 31, 41; LUNAR 28, 45, 53), with median peak memory unchanged within 5 percent. Convergence is reported only by the autoencoder (80 of 80 default runs converged; 75 of 80 chosen
+- Cost: tuned runs take 1.8 to 2.6 times the default's median seconds (autoencoder 3.0 default, 4.9 lean, 5.2 tuned; VAE 19, 49, 47; deep SVDD 16, 31, 41; LUNAR 28, 45, 53), with median peak memory unchanged within 5 percent. Convergence is reported only by the autoencoder (80 of 80 default runs converged; 75 of 80 chosen
   configurations and 717 of 960 evaluated trials converged); the other wrappers report no flag.
 
 ## What this supports, and what it does not
