@@ -29,3 +29,8 @@ def test_every_spec_of_the_later_studies_is_clear_of_the_reserve():
     for spec in specs:
         groups = {p["group"] for p in json.loads(spec.read_text())["participations"]}
         assert not groups & protected, spec.name
+
+
+def test_the_isolated_cost_campaign_names_no_protected_table():
+    spec = json.loads((EV / "isolated-cost-2026-12-21/study_spec.json").read_text())
+    assert not {t["group"] for t in spec["tables"]} & reserved()
