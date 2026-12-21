@@ -98,7 +98,7 @@ def sequences(v: Validation, operator, before, after, truth, severity, requested
     )
 
 
-def nested(v: Validation, operator, before, after, truth, requested) -> None:
+def nested(v: Validation, retype: bool, before, after, truth, requested) -> None:
     v.checks["same_records"] = len(before) == len(after)
     if not v.checks["same_records"]:
         return
@@ -106,7 +106,7 @@ def nested(v: Validation, operator, before, after, truth, requested) -> None:
     v.checks["labels_are_distinct_records"] = len(labels) == len(truth)
     v.checks["requested_count"] = requested is None or len(truth) == requested
     v.checks["unlabelled_unchanged"] = all(
-        a == b for i, (a, b) in enumerate(zip(before, after, strict=True)) if i not in labels
+        before[i] == after[i] for i in range(len(before)) if i not in labels
     )
 
     def faulted(a, b, parts) -> bool:
@@ -118,7 +118,7 @@ def nested(v: Validation, operator, before, after, truth, requested) -> None:
             return False
         if rest:
             return head in b and faulted(a[head], b[head], rest)
-        if operator == "remove":
+        if not retype:
             return head not in b
         return head in b and isinstance(a[head], str) != isinstance(b[head], str)
 
@@ -166,9 +166,7 @@ def validate_units(
     elif protocol == "P-SEQ":
         sequences(v, operator, before, after, truth, severity, requested)
     elif protocol == "P-NEST":
-        nested(
-            v, "type" if operator == "type_change" else "remove", before, after, truth, requested
-        )
+        nested(v, operator == "type_change", before, after, truth, requested)
     elif protocol == "P-REL":
         relational(v, before, after, truth, requested)
     else:
@@ -223,14 +221,14 @@ def validate_batch(
         )
         if not v.checks["shape_kept"]:
             return v
-        a, b = before.reset_index(drop=True), after.reset_index(drop=True)
+        a, b = before.set_axis(range(n)), after.set_axis(range(n))
         x, y = a[columns].astype(object), b[columns].astype(object)
         moved = x.ne(y) & ~(x.isna() & y.isna())
         touched = [c for c in columns if moved[c].any()]
         v.checks["time_unchanged"] = bool((a[time] == b[time]).all())
         v.checks["batch_changed"] = bool(touched)
-        hit = max(1, int(round(n * value))) if mechanism == "null_spike" else 0
         if mechanism == "null_spike":
+            hit = max(1, int(round(n * value)))
             v.checks["one_column"] = len(touched) <= 1
             v.checks["only_missing_values_added"] = all(
                 b.loc[moved[c], c].isna().all() for c in touched

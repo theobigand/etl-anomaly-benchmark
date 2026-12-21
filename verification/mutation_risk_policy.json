@@ -265,6 +265,14 @@
    "level": "L3",
    "reason": "The additional tabular fault mechanisms produce the injected rows and the truth labels of the mechanism-sensitivity study; a wrong label set or a changed unlabelled row would corrupt every score computed on their output."
   },
+  "research/ground_truth.py": {
+   "level": "L3",
+   "reason": "Label levels and the metrics read from them: a wrong rule would change which units count as anomalous and every score reported from them."
+  },
+  "research/injection_validation_units.py": {
+   "level": "L3",
+   "reason": "Independent validators of the window, sequence, nested, relational, batch and pipeline faults: a validator that accepts a wrong injection would let a wrong ground truth reach the results."
+  },
   "research/injection_validation.py": {
    "level": "L3",
    "reason": "The independent validator decides whether an injection matches its definition and makes the engine refuse a defective one; a validator that accepts a wrong injection would let a wrong ground truth reach the scores."
