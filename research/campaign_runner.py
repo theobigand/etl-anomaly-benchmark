@@ -47,7 +47,7 @@ def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
         seed = pr.derive_seed(spec["owner_seed"], part["group"], part["protocol"])
         for arm in arms:
             if arm.get("fit_cap") and arm["fit_cap"] >= part.get("train_rows", float("inf")):
-                continue  # the cap does not bind on this table: the run would equal the uncapped one
+                continue  # the cap does not bind here: the run would equal the uncapped one
             for detector in detectors(spec, part["protocol"]):
                 if detector not in arm.get("detectors", (detector,)):
                     continue  # an arm may restrict itself to some of the spec's detectors
