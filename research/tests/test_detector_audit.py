@@ -25,7 +25,7 @@ def test_learned_detector_run_records_its_settings_and_convergence():
 
 def test_detector_without_settings_still_reports_non_finite_count():
     out = pe.evaluate_data("P-TAB", _frame(), ZScoreDetector, faults=2, budget=0.15)
-    assert out["detector_audit"] == {"non_finite_scores": 0, "settings": None}
+    assert out["detector_audit"] == {"non_finite_scores": 0, "settings": None, "features": 4}
 
 
 def test_rule_baseline_run_has_no_detector_audit():

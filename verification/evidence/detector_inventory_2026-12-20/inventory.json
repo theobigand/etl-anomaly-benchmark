@@ -4,13 +4,13 @@
    "evaluated at library defaults only (no tuned variant on real tables)": 5,
    "never run with a fit cap in the unit executor": 6,
    "no registered tuning space": 6,
-   "not constructible in the unit executor": 2,
+   "not constructible in the unit executor": 1,
    "not converged at its library default on the synthetic check": 4
   },
   "other_roles": {
    "base_class": 3,
-   "component": 5,
-   "configuration_wrapper": 19,
+   "component": 6,
+   "configuration_wrapper": 20,
    "outside_registry": 5
   },
   "registered": 20
@@ -35,6 +35,15 @@
     "research/tests/test_score_shift.py",
     "research/tests/test_temporal_decision_contracts.py",
     "research/tests/test_validity_summary.py"
+   ]
+  },
+  "DomainOracleRules": {
+   "file": "research/domain_rules.py",
+   "note": "oracle rule set of the rule baseline (rule_set=domain_oracle); reads the clean table",
+   "role": "component",
+   "test_files": [
+    "research/tests/test_comparison_conditions.py",
+    "research/tests/test_representations_and_rules_pinned.py"
    ]
   },
   "FailureCount": {
@@ -103,6 +112,14 @@
    "role": "outside_registry",
    "test_files": [
     "research/tests/test_operational_baselines.py"
+   ]
+  },
+  "SeededDeepSVDD": {
+   "file": "research/engine_tuning.py",
+   "note": "Deep SVDD that also seeds the global generators; reproducible refits, separate class",
+   "role": "configuration_wrapper",
+   "test_files": [
+    "research/tests/test_engine_tuning.py"
    ]
   },
   "TailProbabilityModel": {
@@ -193,6 +210,7 @@
    "role": "configuration_wrapper",
    "test_files": [
     "research/tests/test_detector_registry.py",
+    "research/tests/test_engine_leakage.py",
     "research/tests/test_engine_tuning.py"
    ]
   },
@@ -331,6 +349,7 @@
    "class": "AE1SVMDetector",
    "constructor_defaults": {},
    "executor_name": "ae1svm",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -392,6 +411,7 @@
     "random_state": "config.RANDOM_SEED"
    },
    "executor_name": "autoencoder",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -578,6 +598,38 @@
      "study": "exploratory-e9-tuned-neural-2026-12-20",
      "tables": 8,
      "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_best_achievable.json",
+     "study": "exploratory-e11-best-achievable-2026-12-21",
+     "tables": 5,
+     "variant": "lean"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_equal_resource.json",
+     "study": "exploratory-e11-equal-resource-2026-12-21",
+     "tables": 6,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_equal_resource_seed2.json",
+     "study": "exploratory-e11-equal-resource-2026-12-21",
+     "tables": 6,
+     "variant": "default"
     }
    ],
    "family": "neural",
@@ -640,6 +692,7 @@
    "class": "COPODDetector",
    "constructor_defaults": {},
    "executor_name": "copod",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -834,6 +887,7 @@
    "class": "DeepSVDDDetector",
    "constructor_defaults": {},
    "executor_name": "deep_svdd",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -1047,6 +1101,7 @@
    "class": "DIFDetector",
    "constructor_defaults": {},
    "executor_name": "dif",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -1102,6 +1157,7 @@
    "class": "ECODDetector",
    "constructor_defaults": {},
    "executor_name": "ecod",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -1294,6 +1350,7 @@
     "key": "'parent_id'"
    },
    "executor_name": null,
+   "executor_route": null,
    "executor_studies": [],
    "family": "rule",
    "gaps": [],
@@ -1328,11 +1385,10 @@
     "columns": "None"
    },
    "executor_name": null,
+   "executor_route": "rule_baseline with rule_set=ge_generic",
    "executor_studies": [],
    "family": "rule",
-   "gaps": [
-    "not constructible in the unit executor"
-   ],
+   "gaps": [],
    "kind": "declarative_rule",
    "module": "etl_benchmark.quality.gx",
    "pool_study": {
@@ -1369,6 +1425,7 @@
    "class": "HBOSDetector",
    "constructor_defaults": {},
    "executor_name": "hbos",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -1706,6 +1763,7 @@
     "multiplier": "1.5"
    },
    "executor_name": "iqr",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -1901,6 +1959,7 @@
    "class": "IsolationForestDetector",
    "constructor_defaults": {},
    "executor_name": "iforest",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -2216,6 +2275,38 @@
      "spec": "study_spec_seed3.json",
      "study": "exploratory-e8-fit-cap-2026-12-20",
      "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_best_achievable.json",
+     "study": "exploratory-e11-best-achievable-2026-12-21",
+     "tables": 5,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_equal_resource.json",
+     "study": "exploratory-e11-equal-resource-2026-12-21",
+     "tables": 6,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_equal_resource_seed2.json",
+     "study": "exploratory-e11-equal-resource-2026-12-21",
+     "tables": 6,
      "variant": "default"
     },
     {
@@ -2285,6 +2376,7 @@
    "class": "KNNDetector",
    "constructor_defaults": {},
    "executor_name": "knn",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -2606,6 +2698,38 @@
      "fit_caps": [
       0
      ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_best_achievable.json",
+     "study": "exploratory-e11-best-achievable-2026-12-21",
+     "tables": 5,
+     "variant": "tuned"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_equal_resource.json",
+     "study": "exploratory-e11-equal-resource-2026-12-21",
+     "tables": 6,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0,
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_equal_resource_seed2.json",
+     "study": "exploratory-e11-equal-resource-2026-12-21",
+     "tables": 6,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      0
+     ],
      "protocol": "P-TS",
      "spec": "study_spec.json",
      "study": "ts-scaling-sensitivity-2026-12-04",
@@ -2663,6 +2787,7 @@
    "class": "LOFDetector",
    "constructor_defaults": {},
    "executor_name": "lof",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -2998,6 +3123,7 @@
    "class": "LUNARDetector",
    "constructor_defaults": {},
    "executor_name": "lunar",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -3198,6 +3324,7 @@
    "class": "OneClassSVMDetector",
    "constructor_defaults": {},
    "executor_name": null,
+   "executor_route": null,
    "executor_studies": [],
    "family": "classical",
    "gaps": [
@@ -3241,6 +3368,7 @@
    "class": "PCADetector",
    "constructor_defaults": {},
    "executor_name": "pca",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -3430,6 +3558,7 @@
    "class": "SchemaPathRules",
    "constructor_defaults": {},
    "executor_name": null,
+   "executor_route": null,
    "executor_studies": [],
    "family": "rule",
    "gaps": [],
@@ -3456,6 +3585,7 @@
    "class": "SequenceConstraints",
    "constructor_defaults": {},
    "executor_name": null,
+   "executor_route": null,
    "executor_studies": [],
    "family": "rule",
    "gaps": [],
@@ -3486,6 +3616,7 @@
    "class": "VAEDetector",
    "constructor_defaults": {},
    "executor_name": "vae",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [
@@ -3736,6 +3867,7 @@
     "threshold": "3.0"
    },
    "executor_name": "zscore",
+   "executor_route": null,
    "executor_studies": [
     {
      "fit_caps": [

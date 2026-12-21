@@ -105,13 +105,13 @@
    "evaluated at library defaults only (no tuned variant on real tables)": 5,
    "never run with a fit cap in the unit executor": 6,
    "no registered tuning space": 6,
-   "not constructible in the unit executor": 2,
+   "not constructible in the unit executor": 1,
    "not converged at its library default on the synthetic check": 4
   },
   "other_roles": {
    "base_class": 3,
-   "component": 5,
-   "configuration_wrapper": 19,
+   "component": 6,
+   "configuration_wrapper": 20,
    "outside_registry": 5
   },
   "rows": [
@@ -147,6 +147,8 @@
     "detector": "autoencoder",
     "executor_studies": [
      "exploratory-e10-factorial-2026-12-20",
+     "exploratory-e11-best-achievable-2026-12-21",
+     "exploratory-e11-equal-resource-2026-12-21",
      "exploratory-e6-neural-2026-12-20",
      "exploratory-e8-fit-cap-2026-12-20",
      "exploratory-e9-tuned-neural-2026-12-20"
@@ -269,9 +271,7 @@
     "detector": "great_expectations",
     "executor_studies": [],
     "family": "rule",
-    "gaps": [
-     "not constructible in the unit executor"
-    ],
+    "gaps": [],
     "kind": "declarative_rule"
    },
    {
@@ -335,6 +335,8 @@
     "executor_studies": [
      "exploratory-e1-2026-12-04",
      "exploratory-e10-factorial-2026-12-20",
+     "exploratory-e11-best-achievable-2026-12-21",
+     "exploratory-e11-equal-resource-2026-12-21",
      "exploratory-e1b-ts-dtype-2026-12-04",
      "exploratory-e2-structural-2026-12-04",
      "exploratory-e3-new-clusters-2026-12-05",
@@ -362,6 +364,8 @@
     "executor_studies": [
      "exploratory-e1-2026-12-04",
      "exploratory-e10-factorial-2026-12-20",
+     "exploratory-e11-best-achievable-2026-12-21",
+     "exploratory-e11-equal-resource-2026-12-21",
      "exploratory-e1b-ts-dtype-2026-12-04",
      "exploratory-e2-structural-2026-12-04",
      "exploratory-e3-new-clusters-2026-12-05",
@@ -5965,6 +5969,406 @@
    "spec_sha256": "58ca3ce744257d502f7529563d20c88f77a26b4fbf4ff9b10a80ac5043891076",
    "status": "analysed",
    "title": "Factorial pilot: detector families under equal and best-achievable resources"
+  },
+  {
+   "contrasts": [
+    {
+     "arm": "six fault types",
+     "hi": 0.6894444444444444,
+     "interval": "90% cluster bootstrap",
+     "label": "GE-Domain-Oracle minus GE-Generic, equal resource; unequal information",
+     "lo": 0.45122486772486775,
+     "mean": 0.5675537240537241,
+     "n": 6,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "six fault types",
+     "hi": 0.25150985280151944,
+     "interval": "90% cluster bootstrap",
+     "label": "ML-Encoded minus GE-Generic, equal resource",
+     "lo": 0.09384140550807217,
+     "mean": 0.17085809252475923,
+     "n": 6,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "six fault types",
+     "hi": 0.06717012617012622,
+     "interval": "90% cluster bootstrap",
+     "label": "GE-Generic minus Train-Rules (reference), equal resource",
+     "lo": -0.26382605820105814,
+     "mean": -0.09485409035409033,
+     "n": 6,
+     "reading": "no detectable difference"
+    },
+    {
+     "arm": "six fault types",
+     "hi": 0.17555026455026454,
+     "interval": "90% cluster bootstrap",
+     "label": "ML-Numeric-Only minus GE-Generic, equal resource",
+     "lo": 0.012999640482973767,
+     "mean": 0.0960678334011667,
+     "n": 6,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "six fault types",
+     "hi": 0.4614259259259259,
+     "interval": "90% cluster bootstrap",
+     "label": "GE-Domain-Oracle minus ML-Encoded, equal resource; unequal information",
+     "lo": 0.32443019943019946,
+     "mean": 0.3966956315289649,
+     "n": 6,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "six fault types",
+     "hi": 0.11610080043413383,
+     "interval": "90% cluster bootstrap",
+     "label": "ML-Encoded minus ML-Numeric-Only, equal resource",
+     "lo": 0.033259259259259266,
+     "mean": 0.0747902591235925,
+     "n": 6,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "six fault types",
+     "hi": 0.3166031746031746,
+     "interval": "90% cluster bootstrap",
+     "label": "ML-Encoded minus GE-Generic, best achievable",
+     "lo": 0.13309116809116803,
+     "mean": 0.2234582824582824,
+     "n": 5,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "six fault types",
+     "hi": 0.09783272283272286,
+     "interval": "90% cluster bootstrap",
+     "label": "GE-Generic minus Train-Rules (reference), best achievable",
+     "lo": -0.28971666666666673,
+     "mean": -0.09591697191697192,
+     "n": 5,
+     "reading": "no detectable difference"
+    },
+    {
+     "arm": "six fault types",
+     "hi": 0.19778306878306876,
+     "interval": "90% cluster bootstrap",
+     "label": "ML-Numeric-Only minus GE-Generic, best achievable",
+     "lo": 0.031888888888888835,
+     "mean": 0.12270899470899466,
+     "n": 5,
+     "reading": "first is higher"
+    },
+    {
+     "arm": "six fault types",
+     "hi": 0.15560113960113958,
+     "interval": "90% cluster bootstrap",
+     "label": "ML-Encoded minus ML-Numeric-Only, best achievable",
+     "lo": 0.045527065527065556,
+     "mean": 0.10074928774928775,
+     "n": 5,
+     "reading": "first is higher"
+    }
+   ],
+   "design": {
+    "arms": [
+     "scale",
+     "shift",
+     "disguised missing",
+     "misaligned fields",
+     "invalid category",
+     "malformed format"
+    ],
+    "detectors": [
+     "generic rules",
+     "domain-oracle rules (unequal information)",
+     "isolation forest",
+     "k-nearest neighbours",
+     "autoencoder"
+    ],
+    "owner_seed": 20261227,
+    "tables": 6
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 564,
+    "completed": 538,
+    "planned": 538,
+    "series": 2,
+    "stored_results": 538,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "rules_versus_models",
+   "limitations": [
+    "The domain-oracle rules read the complete clean table, which is more information than any other condition holds; contrasts with them are upper bounds, not fair comparisons.",
+    "Six tables (five for tuned runs) and three learned detectors; injected faults on real tables, not real ETL faults; no test and no multiplicity correction.",
+    "Seconds were measured while three workers shared the machine; the human effort of writing rules is not measured.",
+    "Planned runs exclude the faults a table could not carry (misaligned fields changed no cell); those runs were refused and are not scored as zero."
+   ],
+   "per_detector": [
+    {
+     "completed": 34,
+     "detector": "GE-Domain-Oracle (equal resource)",
+     "median_seconds": 1.262,
+     "runs": 34
+    },
+    {
+     "completed": 34,
+     "detector": "GE-Generic (equal resource)",
+     "median_seconds": 5.728,
+     "runs": 34
+    },
+    {
+     "completed": 102,
+     "detector": "ML-Encoded (equal resource)",
+     "median_seconds": 3.099,
+     "runs": 102
+    },
+    {
+     "completed": 102,
+     "detector": "ML-Numeric-Only (equal resource)",
+     "median_seconds": 1.556,
+     "runs": 102
+    },
+    {
+     "completed": 34,
+     "detector": "Train-Rules (reference) (equal resource)",
+     "median_seconds": 0.438,
+     "runs": 34
+    },
+    {
+     "completed": 29,
+     "detector": "GE-Generic (best achievable)",
+     "median_seconds": 2.463,
+     "runs": 29
+    },
+    {
+     "completed": 87,
+     "detector": "ML-Encoded (best achievable)",
+     "median_seconds": 5.521,
+     "runs": 87
+    },
+    {
+     "completed": 87,
+     "detector": "ML-Numeric-Only (best achievable)",
+     "median_seconds": 2.713,
+     "runs": 87
+    },
+    {
+     "completed": 29,
+     "detector": "Train-Rules (reference) (best achievable)",
+     "median_seconds": 0.225,
+     "runs": 29
+    }
+   ],
+   "question": "With domain knowledge, a richer representation and equal or tuned resources made explicit, how do generic rules, domain-oracle rules and learned detectors compare?",
+   "registration": "docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md",
+   "results": "verification/studies/rules_versus_models_results_2026-12-21.md",
+   "spec_sha256": "72d4e8a8d9e84f40ac728582d519f3d36aea9136f482a0a064907a330bd66d4c",
+   "status": "analysed",
+   "title": "Rules versus models: four conditions under two objectives"
+  },
+  {
+   "contrasts": [],
+   "design": {
+    "arms": [
+     "end-to-end seconds",
+     "peak memory",
+     "scoring latency"
+    ],
+    "detectors": [
+     "autoencoder",
+     "autoencoder_cap5000",
+     "autoencoder_lean",
+     "deep_svdd",
+     "deep_svdd_cap5000",
+     "hbos",
+     "iforest",
+     "iforest_cap5000",
+     "iforest_tuned",
+     "iqr",
+     "knn",
+     "knn_cap5000",
+     "knn_tuned",
+     "lunar",
+     "lunar_cap5000",
+     "pca",
+     "rule_baseline",
+     "vae",
+     "vae_cap5000",
+     "zscore"
+    ],
+    "owner_seed": 20261221,
+    "tables": 6
+   },
+   "evidence_class": "measurement",
+   "execution": {
+    "attempts": 560,
+    "completed": 560,
+    "planned": 560,
+    "series": 1,
+    "stored_results": 560,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "isolated_cost",
+   "limitations": [
+    "One machine (Apple M4, 16 GB), one thread per run; the machine carried an ambient load near 4 while meeting the registered limit, so absolute seconds are indicative and ratios more reliable.",
+    "Uncapped neural cells only on tables up to 25,000 training rows and tuned cells up to 40,000.",
+    "Detection quality is not read from this study."
+   ],
+   "per_detector": [
+    {
+     "completed": 12,
+     "detector": "autoencoder",
+     "median_rss_mb": 432.7,
+     "median_seconds": 3.234,
+     "runs": 12
+    },
+    {
+     "completed": 18,
+     "detector": "autoencoder_cap5000",
+     "median_rss_mb": 430.8,
+     "median_seconds": 3.9723,
+     "runs": 18
+    },
+    {
+     "completed": 12,
+     "detector": "autoencoder_lean",
+     "median_rss_mb": 466.5,
+     "median_seconds": 17.1363,
+     "runs": 12
+    },
+    {
+     "completed": 12,
+     "detector": "deep_svdd",
+     "median_rss_mb": 543.0,
+     "median_seconds": 7.7268,
+     "runs": 12
+    },
+    {
+     "completed": 18,
+     "detector": "deep_svdd_cap5000",
+     "median_rss_mb": 539.7,
+     "median_seconds": 4.6245,
+     "runs": 18
+    },
+    {
+     "completed": 30,
+     "detector": "hbos",
+     "median_rss_mb": 532.2,
+     "median_seconds": 2.098,
+     "runs": 30
+    },
+    {
+     "completed": 30,
+     "detector": "iforest",
+     "median_rss_mb": 497.2,
+     "median_seconds": 1.0875,
+     "runs": 30
+    },
+    {
+     "completed": 30,
+     "detector": "iforest_cap5000",
+     "median_rss_mb": 467.5,
+     "median_seconds": 1.0372,
+     "runs": 30
+    },
+    {
+     "completed": 25,
+     "detector": "iforest_tuned",
+     "median_rss_mb": 550.1,
+     "median_seconds": 16.9556,
+     "runs": 25
+    },
+    {
+     "completed": 30,
+     "detector": "iqr",
+     "median_rss_mb": 423.4,
+     "median_seconds": 0.6143,
+     "runs": 30
+    },
+    {
+     "completed": 30,
+     "detector": "knn",
+     "median_rss_mb": 484.4,
+     "median_seconds": 1.5441,
+     "runs": 30
+    },
+    {
+     "completed": 30,
+     "detector": "knn_cap5000",
+     "median_rss_mb": 449.8,
+     "median_seconds": 1.0014,
+     "runs": 30
+    },
+    {
+     "completed": 25,
+     "detector": "knn_tuned",
+     "median_rss_mb": 511.7,
+     "median_seconds": 4.4658,
+     "runs": 25
+    },
+    {
+     "completed": 12,
+     "detector": "lunar",
+     "median_rss_mb": 632.2,
+     "median_seconds": 13.8828,
+     "runs": 12
+    },
+    {
+     "completed": 18,
+     "detector": "lunar_cap5000",
+     "median_rss_mb": 608.6,
+     "median_seconds": 8.4577,
+     "runs": 18
+    },
+    {
+     "completed": 30,
+     "detector": "pca",
+     "median_rss_mb": 450.8,
+     "median_seconds": 0.7972,
+     "runs": 30
+    },
+    {
+     "completed": 30,
+     "detector": "rule_baseline",
+     "median_rss_mb": 384.0,
+     "median_seconds": 0.2177,
+     "runs": 30
+    },
+    {
+     "completed": 12,
+     "detector": "vae",
+     "median_rss_mb": 571.4,
+     "median_seconds": 8.313,
+     "runs": 12
+    },
+    {
+     "completed": 18,
+     "detector": "vae_cap5000",
+     "median_rss_mb": 596.5,
+     "median_seconds": 5.7301,
+     "runs": 18
+    },
+    {
+     "completed": 30,
+     "detector": "zscore",
+     "median_rss_mb": 430.2,
+     "median_seconds": 0.6444,
+     "runs": 30
+    }
+   ],
+   "question": "How many seconds and how much memory does each detector need, measured one process at a time under a registered quiet-machine protocol?",
+   "registration": "docs/roadmap/ISOLATED_COST_PROTOCOL_2026-12-21.md",
+   "results": "verification/studies/isolated_cost_results_2026-12-21.md",
+   "spec_sha256": "45a089107e5db2925b42872b36fb4b2ae7d0699786e503dca08e99bd738b2539",
+   "status": "analysed",
+   "title": "Isolated computational cost per detector"
   }
  ]
 }

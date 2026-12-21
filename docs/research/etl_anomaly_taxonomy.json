@@ -132,7 +132,8 @@
    "unit": "row",
    "ground_truth": "rows altered",
    "operators": [
-    "B:silent_corruption"
+    "B:silent_corruption",
+    "P-X:P-TAB:invalid_category"
    ],
    "status": "implemented",
    "support": "project operator",
@@ -148,10 +149,12 @@
    "stage": "extract",
    "unit": "cell",
    "ground_truth": "cells whose type changed",
-   "operators": [],
-   "status": "candidate",
-   "support": "literature, abstract level (error catalogues, data-cleaning benchmarks)",
-   "example": ""
+   "operators": [
+    "P-X:P-TAB:malformed_format"
+   ],
+   "status": "implemented",
+   "support": "literature, abstract level (error catalogues, data-cleaning benchmarks); operator malformed_format (research/injection_rows.py), engine operator of P-TAB on text columns, one middle character replaced by '#'; the cell is recoverable from the diff",
+   "example": "a postcode stored as 75#01"
   },
   {
    "id": "T1",

@@ -391,6 +391,145 @@ def _factorial_extra(root: Path, analysis: Path) -> dict[str, Any]:
     }
 
 
+def _comparison(root: Path) -> dict[str, Any] | None:
+    """Rules versus models: four conditions, two objectives (exploratory, 2026-12-21)."""
+    folder = f"{EV}/rules-versus-models-2026-12-21"
+    report = _json(root, f"{folder}/analysis/comparison_report.json")
+    spec = _json(root, f"{folder}/study_spec_equal_resource.json")
+    if not report or not spec:
+        return None
+    contrasts, per = [], []
+    for objective, label in (
+        ("equal_resource", "equal resource"),
+        ("best_achievable", "best achievable"),
+    ):
+        body = report[objective]
+        for c in body["contrasts"].values():
+            if c["mean"] is None:
+                continue
+            flag = "; unequal information" if c["unequal_information"] else ""
+            contrasts.append(
+                _contrast(
+                    f"{c['first']} minus {c['second']}, {label}{flag}",
+                    "six fault types",
+                    c["mean"], c["lo90"], c["hi90"], "90% cluster bootstrap", c["n"], c["reading"],
+                )
+            )  # fmt: skip
+        for condition, v in body["condition_means"].items():
+            per.append(
+                {
+                    "detector": f"{condition} ({label})",
+                    "median_seconds": v["median_seconds"],
+                    "runs": v["runs"],
+                    "completed": v["completed"],
+                }
+            )
+    fails = [report[o]["failures"] for o in ("equal_resource", "best_achievable")]
+    planned = sum(f["planned"] for f in fails)
+    skipped = sum(f["not_applicable"] for f in fails)
+    return {
+        "key": "rules_versus_models",
+        "title": "Rules versus models: four conditions under two objectives",
+        "evidence_class": "injected",
+        "status": "analysed",
+        "question": "With domain knowledge, a richer representation and equal or tuned resources made explicit, how do generic rules, domain-oracle rules and learned detectors compare?",
+        "registration": "docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md",
+        "results": f"{ST}/rules_versus_models_results_2026-12-21.md",
+        "spec_sha256": _sha(root, f"{folder}/study_spec_equal_resource.json"),
+        "design": {
+            "tables": len({p["group"] for p in spec["participations"]}),
+            "arms": [
+                "scale",
+                "shift",
+                "disguised missing",
+                "misaligned fields",
+                "invalid category",
+                "malformed format",
+            ],
+            "detectors": [
+                "generic rules",
+                "domain-oracle rules (unequal information)",
+                "isolation forest",
+                "k-nearest neighbours",
+                "autoencoder",
+            ],
+            "owner_seed": spec["owner_seed"],
+        },
+        "execution": {
+            "series": 2,
+            "planned": planned - skipped,
+            "attempts": planned,
+            "completed": planned - skipped,
+            "timed_out": sum(f["by_status"].get("timeout", 0) for f in fails),
+            "stored_results": planned - skipped,
+            "without_result": 0,
+        },
+        "contrasts": contrasts,
+        "per_detector": per,
+        "limitations": [
+            "The domain-oracle rules read the complete clean table, which is more information than any other condition holds; contrasts with them are upper bounds, not fair comparisons.",
+            "Six tables (five for tuned runs) and three learned detectors; injected faults on real tables, not real ETL faults; no test and no multiplicity correction.",
+            "Seconds were measured while three workers shared the machine; the human effort of writing rules is not measured.",
+            "Planned runs exclude the faults a table could not carry (misaligned fields changed no cell); those runs were refused and are not scored as zero.",
+        ],
+    }
+
+
+def _isolated_cost(root: Path) -> dict[str, Any] | None:
+    """Isolated computational cost measurements (2026-12-21)."""
+    folder = f"{EV}/isolated-cost-2026-12-21"
+    report = _json(root, f"{folder}/analysis/cost_report.json")
+    spec = _json(root, f"{folder}/study_spec.json")
+    if not report or not spec:
+        return None
+    cells: dict[str, list[dict[str, Any]]] = {}
+    for table in report["cells"].values():
+        for cell, v in table.items():
+            cells.setdefault(cell, []).append(v)
+    per = [
+        {
+            "detector": cell,
+            "median_seconds": sorted(x["end_to_end"]["median"] for x in rows)[len(rows) // 2],
+            "median_rss_mb": sorted(x["peak_rss_mb"]["median"] for x in rows)[len(rows) // 2],
+            "runs": sum(x["planned"] for x in rows),
+            "completed": sum(x["ok"] for x in rows),
+        }
+        for cell, rows in sorted(cells.items())
+    ]
+    return {
+        "key": "isolated_cost",
+        "title": "Isolated computational cost per detector",
+        "evidence_class": "measurement",
+        "status": "analysed",
+        "question": "How many seconds and how much memory does each detector need, measured one process at a time under a registered quiet-machine protocol?",
+        "registration": "docs/roadmap/ISOLATED_COST_PROTOCOL_2026-12-21.md",
+        "results": f"{ST}/isolated_cost_results_2026-12-21.md",
+        "spec_sha256": _sha(root, f"{folder}/study_spec.json"),
+        "design": {
+            "tables": len(spec["tables"]),
+            "arms": ["end-to-end seconds", "peak memory", "scoring latency"],
+            "detectors": sorted(cells),
+            "owner_seed": spec["seed"],
+        },
+        "execution": {
+            "series": 1,
+            "planned": report["runs_recorded"],
+            "attempts": report["runs_recorded"],
+            "completed": report["runs_ok"],
+            "timed_out": report["runs_timeout"],
+            "stored_results": report["runs_ok"],
+            "without_result": report["runs_failed"],
+        },
+        "contrasts": [],
+        "per_detector": per,
+        "limitations": [
+            "One machine (Apple M4, 16 GB), one thread per run; the machine carried an ambient load near 4 while meeting the registered limit, so absolute seconds are indicative and ratios more reliable.",
+            "Uncapped neural cells only on tables up to 25,000 training rows and tuned cells up to 40,000.",
+            "Detection quality is not read from this study.",
+        ],
+    }
+
+
 def studies_payload(root: Path) -> dict[str, Any]:
     reconciliation = _json(root, f"{EV}/run_reconciliation_2026-12-20/reconciliation.json")
     inventory = _json(root, f"{EV}/detector_inventory_2026-12-20/inventory.json")
@@ -431,7 +570,10 @@ def studies_payload(root: Path) -> dict[str, Any]:
             ("e10_main", "e10_seed2"),
             _factorial_extra,
         ),
+        _comparison(root),
+        _isolated_cost(root),
     ]
+    studies = [s for s in studies if s is not None]
     return {
         "studies": studies,
         "inventory": None if inventory is None else _inventory(inventory),

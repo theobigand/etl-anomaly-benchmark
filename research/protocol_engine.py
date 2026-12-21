@@ -22,11 +22,13 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+import domain_rules as dru
 import fault_protocols as fp
 import injection_rows as ir
 import numpy as np
 import obs_failures as of
 import pandas as pd
+import representations as rep
 import rule_baselines as rb
 import unit_runner as ur
 import unit_scoring as us
@@ -560,10 +562,16 @@ def synthetic_fixture(protocol: str, seed: int, *, variant: str = "default") -> 
 
 
 def _featurize_protocol(
-    protocol: str, train: Any, test: Any, preprocessing: str = "pooled", path: str = ur.PATH
+    protocol: str,
+    train: Any,
+    test: Any,
+    preprocessing: str = "pooled",
+    path: str = ur.PATH,
+    representation: str = "typed",
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     if protocol == "P-TAB":
-        ft = TypedTabFeaturizer().fit(train)
+        ft = TypedTabFeaturizer() if representation == "typed" else rep.make(representation)
+        ft = ft.fit(train)
         return ft.transform(train), ft.transform(test)
     if protocol == "P-TS":
         scaler = us.fit_series_scaler(train) if preprocessing == "series_scaled" else None
@@ -585,18 +593,43 @@ def _featurize_protocol(
 
 
 OPERATORS: dict[str, tuple[str, ...]] = {
-    "P-TAB": ("registered", "scale", "shift", "disguised_missing", "misaligned_fields"),
+    "P-TAB": (
+        "registered",
+        "scale",
+        "shift",
+        "disguised_missing",
+        "misaligned_fields",
+        "invalid_category",
+        "malformed_format",
+    ),
     "P-TS": ("registered", "level_shift", "spike"),
     "P-SEQ": ("registered", "drop_event"),
     "P-NEST": ("registered", "type_change"),
 }
 
 # Operators that take no severity: the fault is a replacement or an exchange, not a magnitude.
-SEVERITYLESS = frozenset({"registered", "disguised_missing", "misaligned_fields"})
+SEVERITYLESS = frozenset(
+    {"registered", "disguised_missing", "misaligned_fields", "invalid_category", "malformed_format"}
+)
 ROW_OPERATORS = {
     "disguised_missing": (ir.disguised_missing, 1),
     "misaligned_fields": (ir.misaligned_fields, 2),
 }
+
+
+TEXT_OPERATORS = {
+    "invalid_category": ir.invalid_category,
+    "malformed_format": ir.malformed_format,
+}
+
+
+def _inject_text(test_data: pd.DataFrame, faults: int, seed: int, operator: str):
+    """Faults in the text or categorical cells; the label is the row id of each changed row."""
+    try:
+        out, rows = TEXT_OPERATORS[operator](test_data, seed, faults)
+    except ValueError as error:
+        raise of.InapplicableFailure(f"{operator}: {error}") from None
+    return out, sorted(str(r) for r in rows)
 
 
 def _inject_rows(test_data: pd.DataFrame, faults: int, seed: int, operator: str):
@@ -632,6 +665,8 @@ def _inject_test(
 ) -> tuple[Any, list[str]]:
     if operator not in OPERATORS.get(protocol, ("registered",)):
         raise of.InapplicableFailure(f"operator {operator!r} not defined for {protocol}")
+    if protocol == "P-TAB" and operator in TEXT_OPERATORS:
+        return _inject_text(test_data, faults, seed, operator)
     if protocol == "P-TAB" and operator in ROW_OPERATORS:
         return _inject_rows(test_data, faults, seed, operator)
     if protocol == "P-TAB":
@@ -856,6 +891,20 @@ def meets_floor(protocol: str, total_units: int, profile: str = "registered") ->
     return test >= rule.min_test_units and us.alert_count(test, rule.budget) >= rule.min_alerts
 
 
+RULE_SETS = ("train_constraints", "ge_generic", "domain_oracle")
+
+
+def _tabular_rule_scores(rule_set: str, fit_part: Any, injected: Any, domain: Any) -> pd.Series:
+    if rule_set == "domain_oracle":
+        return dru.DomainOracleRules(domain).fit().score(injected)
+    if rule_set == "ge_generic":
+        from etl_benchmark.quality.gx import GreatExpectationsDetector
+
+        scores = GreatExpectationsDetector().fit(fit_part).score(injected)
+        return pd.Series(scores.to_numpy(dtype=float), index=[str(i) for i in injected.index])
+    return TabularConstraints().fit(fit_part).score(injected)
+
+
 def _detector_audit(detector: Any, scores: pd.Series) -> dict[str, Any]:
     """Settings (with the convergence flag, when there is one) and the count of non-finite scores.
 
@@ -882,6 +931,8 @@ def evaluate_data(
     preprocessing: str = "pooled",
     profile: str = "registered",
     fit_cap: int = 0,
+    representation: str = "typed",
+    rule_set: str = "train_constraints",
 ) -> dict[str, Any]:
     """Partition -> post-split inject -> fit -> score -> budget evaluation on protocol-shaped data.
 
@@ -889,10 +940,26 @@ def evaluate_data(
     rows (the sample of a smaller cap is a subset of that of a larger one for the same seed); the
     scored rows are untouched.
 
+    ``representation`` (P-TAB, learned detectors) is ``typed`` (the engine featurizer),
+    ``numeric_only`` or ``encoded``; ``rule_set`` (P-TAB, rule baseline) is ``train_constraints``
+    (rules from the training rows), ``ge_generic`` (a generic Great Expectations suite fitted on the
+    training rows) or ``domain_oracle`` (constraints read from the complete clean table, which is
+    more information than the training rows hold).
+
     Returns the metrics plus ``detail`` (scores, truth, alerts) for artifact persistence.
     """
     if faults < 0:
         raise of.DataQualityFailure("faults must be at least 1")
+    if representation not in rep.REPRESENTATIONS:
+        raise ValueError(f"representation must be one of {rep.REPRESENTATIONS}")
+    if rule_set not in RULE_SETS:
+        raise ValueError(f"rule_set must be one of {RULE_SETS}")
+    if protocol != "P-TAB" and (representation != "typed" or rule_set != "train_constraints"):
+        raise of.InapplicableFailure("representation and rule set apply to P-TAB only")
+    if use_rule_baseline and representation != "typed":
+        raise of.InapplicableFailure("a rule baseline has no representation")
+    if not use_rule_baseline and rule_set != "train_constraints":
+        raise of.InapplicableFailure("a rule set applies to the rule baseline only")
     parts, summary = partition_units(protocol, raw, get_profile(profile).fractions)
     if faults == 0:
         faults = registered_positives(summary.test_units, budget, profile)
@@ -912,7 +979,7 @@ def evaluate_data(
             fit_part = parts["train"]
             if 0 < fit_cap < len(fit_part):
                 fit_part = fit_part.sample(n=fit_cap, random_state=seed)
-            scores = TabularConstraints().fit(fit_part).score(injected)
+            scores = _tabular_rule_scores(rule_set, fit_part, injected, raw)
         elif protocol == "P-SEQ":
             scores = rb.SequenceConstraints().fit(parts["train"]).score(injected)
         elif protocol == "P-REL":
@@ -929,7 +996,7 @@ def evaluate_data(
         if make_detector is None:
             raise ValueError("make_detector is required when use_rule_baseline is False")
         train_x, test_x = _featurize_protocol(
-            protocol, parts["train"], injected, preprocessing, path
+            protocol, parts["train"], injected, preprocessing, path, representation
         )
         fit_x = (
             train_x.sample(n=fit_cap, random_state=seed) if 0 < fit_cap < len(train_x) else train_x
@@ -937,6 +1004,7 @@ def evaluate_data(
         detector = make_detector().fit(fit_x)
         scores = detector.score(test_x)
         audit = _detector_audit(detector, scores)
+        audit["features"] = int(train_x.shape[1])
         if fit_cap:
             audit["fit"] = {"cap": fit_cap, "train_rows": len(train_x), "fit_rows": len(fit_x)}
     if protocol == "P-NEST":

@@ -1,0 +1,159 @@
+"""Measure one run of one detector on one table, stage by stage, in a fresh process.
+
+Used by ``tools/isolated_cost.py``; prints one JSON record. The stages are the ones of
+``protocol_engine.evaluate_data`` (partition, injection, featurization, fit, score), timed apart,
+with the fit of a tuned detector split into the selection trials and the rest. Nothing here
+decides a result: scores are computed only to be timed, and the recall of the run is recorded
+beside the cost so a measurement can be matched to its evaluation.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import resource
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "research"), str(ROOT / "src")]
+
+THREAD_VARIABLES = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")
+
+
+def current_rss_mb() -> float:
+    out = subprocess.run(
+        ["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True, check=False
+    )
+    return round(int(out.stdout.strip() or 0) / 1024, 1)
+
+
+def peak_rss_mb() -> float:
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(peak / (1024 * 1024 if sys.platform == "darwin" else 1024), 1)
+
+
+def measure(args: argparse.Namespace) -> dict:
+    import numpy as np
+    import pandas as pd
+    import protocol_engine as pe
+    import unit_executor as ue
+
+    if args.threads:
+        for name in THREAD_VARIABLES:
+            os.environ[name] = str(args.threads)
+    try:
+        import torch
+
+        torch.set_num_threads(args.threads or 1)
+    except ImportError:
+        pass
+    clock = time.perf_counter
+    stages: dict[str, float] = {}
+    rss_start = current_rss_mb()
+    t = clock()
+    if args.synthetic:
+        rng = np.random.default_rng(args.seed)
+        raw = pd.DataFrame(rng.normal(size=(20000, 8)), columns=[f"c{i}" for i in range(8)])
+    else:
+        raw, _ = ue.load_real("P-TAB", args.group, args.category, args.evidence, args.views)
+    stages["load"] = clock() - t
+    rss_loaded = current_rss_mb()
+    t = clock()
+    parts, summary = pe.partition_units("P-TAB", raw)
+    stages["partition"] = clock() - t
+    budget = pe.get_profile("registered").budget
+    faults = pe.registered_positives(summary.test_units, budget)
+    t = clock()
+    injected, truth = pe._inject_test(
+        "P-TAB", parts["test"], faults, args.seed, "", "registered", 0.0
+    )
+    stages["injection"] = clock() - t
+    record: dict = {
+        "train_rows": int(summary.train_units),
+        "test_rows": int(summary.test_units),
+        "columns": int(raw.shape[1]),
+        "faults": len(truth),
+    }
+    if args.detector == "rule_baseline":
+        t = clock()
+        rule = pe.TabularConstraints().fit(parts["train"])
+        stages["fit"] = clock() - t
+        t = clock()
+        scores = rule.score(injected)
+        stages["score"] = clock() - t
+        stages["preprocessing"] = 0.0
+        record["fit_rows"] = int(len(parts["train"]))
+    else:
+        t = clock()
+        train_x, test_x = pe._featurize_protocol("P-TAB", parts["train"], injected)
+        stages["preprocessing"] = clock() - t
+        fit_x = (
+            train_x.sample(n=args.fit_cap, random_state=args.seed)
+            if 0 < args.fit_cap < len(train_x)
+            else train_x
+        )
+        record["fit_rows"] = int(len(fit_x))
+        record["features"] = int(train_x.shape[1])
+        detector = ue.make_detector(args.detector, args.seed)()
+        t = clock()
+        detector.fit(fit_x)
+        stages["fit"] = clock() - t
+        t = clock()
+        scores = detector.score(test_x)
+        stages["score"] = clock() - t
+        settings = detector.settings() if hasattr(detector, "settings") else {}
+        selection = getattr(detector, "selection", None)
+        if selection:
+            trials = selection.get("trials", [])
+            record["tuning"] = {
+                "configurations": len(trials),
+                "trial_seconds": round(sum(x.get("seconds", 0.0) for x in trials), 4),
+            }
+            settings = getattr(getattr(detector, "_detector", None), "settings", lambda: {})()
+        record["converged"] = settings.get("converged") if isinstance(settings, dict) else None
+        record["iterations"] = settings.get("n_iter") if isinstance(settings, dict) else None
+    k = pe.us.alert_count(len(scores), budget)
+    alerts = pe.us.select_alerts(scores, k)
+    record["recall_at_k"] = pe.us.recall_at_k(alerts, truth)
+    record["scored_units"] = int(len(scores))
+    record["finite_scores"] = bool(np.isfinite(scores.to_numpy(dtype=float)).all())
+    stages["end_to_end"] = sum(
+        stages[s] for s in ("partition", "injection", "preprocessing", "fit", "score")
+    )
+    record["seconds"] = {key: round(value, 4) for key, value in stages.items()}
+    record["score_ms_per_1000_units"] = round(
+        1000 * stages["score"] / max(len(scores), 1) * 1000, 3
+    )
+    record["rss_mb"] = {"start": rss_start, "after_load": rss_loaded, "peak": peak_rss_mb()}
+    record["threads"] = {name: os.environ.get(name) for name in THREAD_VARIABLES}
+    return record
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--group", default="")
+    parser.add_argument("--category", default="C1")
+    parser.add_argument("--detector", required=True)
+    parser.add_argument("--fit-cap", type=int, default=0)
+    parser.add_argument("--seed", type=int, default=20261221)
+    parser.add_argument("--threads", type=int, default=1)
+    parser.add_argument(
+        "--evidence",
+        type=Path,
+        default=ROOT / "verification/evidence/confirmatory_registry_2026-12-19",
+    )
+    parser.add_argument(
+        "--views", type=Path, default=Path(os.environ.get("ETL_VIEWS", ROOT / "data/experimental"))
+    )
+    parser.add_argument("--synthetic", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(measure(args), sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

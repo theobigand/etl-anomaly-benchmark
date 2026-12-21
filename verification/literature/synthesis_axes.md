@@ -44,3 +44,8 @@ Scope: only the axes for which a work was read beyond its abstract (`extraction.
 
 ## Axes with no read work beyond abstracts
 A8 (streaming and drift; the one attempted reading was blocked by a login redirect) and any axis not named above. Their entries in `extraction.csv` stay abstract-only and are pointers, not evidence.
+
+## Round 10 additions (2026-12-21, partial readings, model-assisted)
+- A3 (leakage, reproducibility, representation, collapse): a general leakage taxonomy (pre-processing on the whole dataset, duplicates and dependent data across the split) matches the stages audited by the engine-level leakage tests of this project; nondeterminism in neural training is documented as a source of run-to-run variability (supervised images), including GPU operations that cannot be seeded; one-hot encoding cannot represent categories first seen at test time (supervised); Deep SVDD can collapse to a single point and bias-free networks are the usual remedy at a possible cost in representation (images). None of these readings tests a detector on tabular faults.
+- A6 and A7 (variance, tunability, label-free selection): randomise as many sources of variation as possible and do not ignore hyperparameter-search variance; define the default configuration and report the gain of tuning over it; in one 39-dataset study the stand-alone unsupervised selectors did not differ significantly from random selection (abstract-level). Implication here: the label-free selection of the tuning engine is compared with its default, never assumed better, and a random-configuration baseline is a fair reference for any selector.
+- Not established: that the project's results on injected faults transfer to any natural fault; no novelty claim changes in this round.

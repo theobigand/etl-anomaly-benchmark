@@ -35,11 +35,12 @@ import hashlib
 import itertools
 import json
 import os
+import random
 import time
 import tracemalloc
 import warnings
 from pathlib import Path
-from typing import Any, ClassVar
+from typing import Any, ClassVar, Self
 
 import numpy as np
 import pandas as pd
@@ -134,6 +135,22 @@ class TunableAutoencoder(autoencoder.AutoencoderDetector):
             "learning_rate_init": self.learning_rate_init,
             "bottleneck": self.bottleneck,
         }
+
+
+class SeededDeepSVDD(deep.DeepSVDDDetector):
+    """``DeepSVDDDetector`` that also seeds the Python and numpy global generators before fitting.
+
+    The library detector seeds torch only; identical refits of it differ at the 1e-6 to 1e-2 level
+    (the neural reliability probes of 2026-12-21: every pair differs, and seeding the two global
+    generators makes every pair identical, with or without thread pinning). This is a separate
+    class so that no earlier result or default changes."""
+
+    name = "deep_svdd_seeded"
+
+    def fit(self, df: pd.DataFrame) -> Self:
+        random.seed(self.random_state)
+        np.random.seed(self.random_state)
+        return super().fit(df)
 
 
 SPACES: dict[str, tuple[type, dict[str, list[Any]]]] = {

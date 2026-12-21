@@ -1,28 +1,32 @@
 {
- "base_head": "4812455653192a1b4d8b5a8c5daa8afa710895b4",
- "command": "python -m mutmut run \"research.site_studies.*\" in a scratch copy of the working tree on a case-sensitive APFS volume, narrowed pyproject (only_mutate = research/site_studies.py and research/engine_tuning.py; test selection = research/tests/test_site_studies.py and research/tests/test_engine_tuning.py; the committed explorer data and study evidence copied in), generated mutants and statistics rebuilt from scratch",
+ "base_head": "d935a223354bd6b0e0fbbe2b734a61eecfa76ae9",
+ "command": "python -m mutmut run \"research.site_studies.*\" in a scratch clone on a case-sensitive APFS volume, narrowed pyproject (only_mutate = research/site_studies.py; test selection = research/tests/test_site_studies.py; the committed explorer data, study evidence and roadmap documents copied in), mutants rebuilt",
  "date": "2026-12-21",
  "environment": {
   "mutmut": "3.8.0",
   "platform": "macOS arm64 (case-sensitive volume)",
-  "python": "3.11.17 (uv .venv)"
+  "python": "3.13 (etl-mutation-venv)"
  },
  "kind": "local focused measurement of research/site_studies.py against its current source; not the controller campaign, not attested",
  "modules": {
   "research/site_studies.py": {
-   "eligible": 1162,
-   "killed": 1134,
+   "eligible": 1541,
+   "killed": 1508,
    "level": "L2",
-   "raw_score": 97.59,
-   "source_sha256": "469d27f70a4c920007ceebd056065bc861cd3a66e583a619536e59d66999c9fe",
+   "raw_score": 97.86,
+   "source_sha256": "b19e85b4c3b0bb6ffa2ab17008be0480d44d071ddc52ffa0901b86f9cc50ce91",
    "status": "PASS_RAW",
-   "survived": 28,
+   "survived": 33,
    "threshold": 90
   }
  },
- "note": "No survivor was marked equivalent and none was owner-reviewed. The module is a projection of committed analysis files; the decisive test compares the whole payload with the committed explorer data. The same run covered the TunableReconstruction and TunableAutoencoder classes of research/engine_tuning.py (the score here counts site_studies only).",
+ "note": "Re-measured on 2026-12-21 after the comparison and isolated-cost entries were added (1541 mutants). No survivor was marked equivalent and none was owner-reviewed.",
  "survivors": {
   "research/site_studies.py": [
+   "x__comparison__mutmut_12",
+   "x__comparison__mutmut_191",
+   "x__comparison__mutmut_197",
+   "x__comparison__mutmut_198",
    "x__design__mutmut_10",
    "x__design__mutmut_21",
    "x__design__mutmut_23",
@@ -31,6 +35,7 @@
    "x__execution__mutmut_24",
    "x__execution__mutmut_26",
    "x__execution__mutmut_31",
+   "x__isolated_cost__mutmut_12",
    "x__json__mutmut_4",
    "x__later__mutmut_102",
    "x__later__mutmut_105",
@@ -50,7 +55,7 @@
    "x__later__mutmut_90",
    "x__later__mutmut_96",
    "x__sha__mutmut_4",
-   "x_studies_payload__mutmut_134"
+   "x_studies_payload__mutmut_138"
   ]
  }
 }

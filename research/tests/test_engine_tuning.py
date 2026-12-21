@@ -617,3 +617,16 @@ def test_the_tunable_autoencoder_is_the_library_autoencoder_at_its_defaults():
     one = pd.DataFrame({"a": np.arange(50.0)})
     assert et.TunableAutoencoder(max_iter=5).fit(one).settings()["hidden_layer_sizes"] == [2, 1, 2]
     assert et.SPACES["autoencoder"][0] is et.TunableAutoencoder
+
+
+def test_the_seeded_deep_svdd_seeds_the_global_generators_and_refits_identically():
+    import random
+
+    rng = np.random.default_rng(0)
+    frame = pd.DataFrame(rng.normal(size=(300, 4)), columns=list("abcd"))
+    first = et.SeededDeepSVDD(epochs=3).fit(frame).score(frame).to_numpy()
+    random.random(), np.random.random()  # move the global generators
+    second = et.SeededDeepSVDD(epochs=3).fit(frame).score(frame).to_numpy()
+    assert np.array_equal(first, second)
+    assert et.SeededDeepSVDD.name == "deep_svdd_seeded"
+    assert issubclass(et.SeededDeepSVDD, et.deep.DeepSVDDDetector)

@@ -33,8 +33,14 @@ BASE, COMPONENT, WRAPPER, OUTSIDE = (
     "configuration_wrapper",
     "outside_registry",
 )
+#: registered detectors the unit executor reaches as a condition of the rule baseline, not by name
+EXECUTOR_ROUTES = {"great_expectations": "rule_baseline with rule_set=ge_generic"}
 #: class -> (role, note) for every discovered class that is not a registered detector
 CLASSIFIED: dict[str, tuple[str, str]] = {
+    "DomainOracleRules": (
+        COMPONENT,
+        "oracle rule set of the rule baseline (rule_set=domain_oracle); reads the clean table",
+    ),
     "Detector": (BASE, "abstract contract: fit, score, predict"),
     "PyODDetector": (BASE, "shared preparation of the PyOD-based detectors"),
     "TorchDetector": (BASE, "PyOD estimators that need PyTorch and a seed"),
@@ -47,6 +53,10 @@ CLASSIFIED: dict[str, tuple[str, str]] = {
     "TailProbabilityModel": (COMPONENT, "inductive tail scorer of ECOD and COPOD"),
     "PCAReconstruction": (COMPONENT, "reconstruction model of the PCA detector"),
     "PaddedAE1SVM": (COMPONENT, "estimator of the AE1SVM detector"),
+    "SeededDeepSVDD": (
+        WRAPPER,
+        "Deep SVDD that also seeds the global generators; reproducible refits, separate class",
+    ),
     "Tuned": (WRAPPER, "label-free engine tuning of a registered detector"),
     "_Neural": (WRAPPER, "label-free engine tuning of a neural detector"),
     "TemporalDriftDetector": (
@@ -202,7 +212,7 @@ def build(root: Path = ROOT) -> dict[str, Any]:
         real_variants = sorted({r["variant"] for r in runs})
         space = et.SPACES.get(spec.executor_name or "")
         gaps = []
-        if spec.executor_name is None and not spec.unit_protocol:
+        if spec.executor_name is None and not spec.unit_protocol and name not in EXECUTOR_ROUTES:
             gaps.append("not constructible in the unit executor")
         if spec.executor_name and not runs:
             gaps.append("integrated in the executor but not run in any exploratory study")
@@ -225,6 +235,7 @@ def build(root: Path = ROOT) -> dict[str, Any]:
             "family": spec.family,
             "kind": spec.kind,
             "executor_name": spec.executor_name,
+            "executor_route": EXECUTOR_ROUTES.get(name),
             "unit_protocol": spec.unit_protocol,
             "published_table": row,
             "applicability": applicability.get(name, {}),

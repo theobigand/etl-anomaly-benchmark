@@ -112,7 +112,15 @@ def test_real_small_source_config_requires_its_own_budget():
 def test_the_profile_changes_the_digest_but_the_default_keeps_old_digests():
     base = ex.ExecutionConfig("P-TAB", "zscore")
     record = asdict(base)
-    for key in ("operator", "severity", "preprocessing", "profile", "fit_cap"):
+    for key in (
+        "operator",
+        "severity",
+        "preprocessing",
+        "profile",
+        "fit_cap",
+        "representation",
+        "rule_set",
+    ):
         record.pop(key)
     assert base.digest() == hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
     small = ex.ExecutionConfig("P-TAB", "zscore", profile="small_source")

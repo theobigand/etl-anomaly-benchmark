@@ -1,0 +1,52 @@
+{
+ "base_head": "d935a223354bd6b0e0fbbe2b734a61eecfa76ae9",
+ "command": "python -m mutmut run \"research.representations.*\" \"research.domain_rules.*\" --max-children 4 in a scratch clone on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the two modules, test selection = research/tests/test_comparison_conditions.py without the child-command test, and research/tests/test_representations_and_rules_pinned.py), single-threaded numerical libraries, mutants rebuilt",
+ "date": "2026-12-21",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.13 (etl-mutation-venv)"
+ },
+ "kind": "local focused development measurement of two new units (representations and domain-oracle rules of the rules-versus-models comparison); not the controller campaign, not attested",
+ "modules": {
+  "research/domain_rules.py": {
+   "eligible": 195,
+   "killed": 194,
+   "level": "L3",
+   "raw_score": 99.49,
+   "source_sha256": "9cc1ea697ebac232035c7de88882d64d8787b179001c8bb061562536e5295a6d",
+   "status": "PASS_RAW",
+   "survived": 1,
+   "threshold": 95
+  },
+  "research/representations.py": {
+   "eligible": 275,
+   "killed": 264,
+   "level": "L3",
+   "raw_score": 96.0,
+   "source_sha256": "952e8220b64fa79aa09adb0beaf613d252c904dd8fc68e3d8323f7d2ee7243ce",
+   "status": "PASS_RAW",
+   "survived": 11,
+   "threshold": 95
+  }
+ },
+ "notes": "The first measurement of the original sources scored 63 percent and 75 percent. Tests pinning exact outputs were added, and redundant arguments and per-row comprehensions were replaced by equivalent vectorised code whose output was verified bit for bit against the previous implementation on the six real tables of the comparison and on synthetic tables, before this measurement; one rare duplicate-key collision of the previous separator-joined hash is removed. No survivor was marked equivalent and none was owner-reviewed. Survivors are the dtype=None variants of to_numpy and a few masked np.where conditions.",
+ "survivors": {
+  "research/domain_rules.py": [
+   "x\u01c1DomainOracleRules\u01c1fit__mutmut_15"
+  ],
+  "research/representations.py": [
+   "x__duplicates__mutmut_8",
+   "x\u01c1Encoded\u01c1fit__mutmut_42",
+   "x\u01c1Encoded\u01c1transform__mutmut_10",
+   "x\u01c1Encoded\u01c1transform__mutmut_105",
+   "x\u01c1Encoded\u01c1transform__mutmut_116",
+   "x\u01c1Encoded\u01c1transform__mutmut_13",
+   "x\u01c1Encoded\u01c1transform__mutmut_19",
+   "x\u01c1Encoded\u01c1transform__mutmut_34",
+   "x\u01c1Encoded\u01c1transform__mutmut_65",
+   "x\u01c1Encoded\u01c1transform__mutmut_87",
+   "x\u01c1NumericOnly\u01c1transform__mutmut_2"
+  ]
+ }
+}

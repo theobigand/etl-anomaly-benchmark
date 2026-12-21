@@ -76,3 +76,5 @@ date,index,axis,query,total_matches,returned
 2026-12-11,DBLP,A11,LLM agents incident remediation,,failed: JSONDecodeError
 2026-12-11,arXiv,A11,LLM agents data engineering,,14
 2026-12-11,DBLP,A11,LLM agents data engineering,,failed: JSONDecodeError
+2026-12-21,arXiv API (export.arxiv.org),A7,"all:""unsupervised outlier detection"" AND all:""model selection""",,5
+2026-12-21,arXiv API (export.arxiv.org),A3,Deep SVDD hypersphere collapse bias terms hyperparameters,,6

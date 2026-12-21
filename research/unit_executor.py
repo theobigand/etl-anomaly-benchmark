@@ -68,6 +68,10 @@ class ExecutionConfig:
     profile: str = "registered"
     #: fit the detector on at most this many training rows (0: all of them; P-TAB only)
     fit_cap: int = 0
+    #: P-TAB feature representation of the learned detectors: typed, numeric_only or encoded
+    representation: str = "typed"
+    #: P-TAB rule baseline: train_constraints, ge_generic or domain_oracle
+    rule_set: str = "train_constraints"
 
     def digest(self) -> str:
         record = asdict(self)
@@ -77,6 +81,8 @@ class ExecutionConfig:
             ("preprocessing", "pooled"),
             ("profile", "registered"),
             ("fit_cap", 0),
+            ("representation", "typed"),
+            ("rule_set", "train_constraints"),
         ):
             if record[key] == default:
                 del record[key]  # keeps the digests of runs made before these fields existed
@@ -135,6 +141,18 @@ def validate_config(config: ExecutionConfig) -> None:
         raise ValueError("fit_cap is 0 (no cap) or at least 100 rows")
     if config.fit_cap and config.protocol != "P-TAB":
         raise of.InapplicableFailure("a fit cap applies to P-TAB only")
+    if config.representation not in pe.rep.REPRESENTATIONS:
+        raise ValueError(f"representation must be one of {pe.rep.REPRESENTATIONS}")
+    if config.rule_set not in pe.RULE_SETS:
+        raise ValueError(f"rule_set must be one of {pe.RULE_SETS}")
+    if config.protocol != "P-TAB" and (
+        config.representation != "typed" or config.rule_set != "train_constraints"
+    ):
+        raise of.InapplicableFailure("a representation or rule set applies to P-TAB only")
+    if config.rule_set != "train_constraints" and config.detector != RULE_BASELINE:
+        raise of.InapplicableFailure("a rule set applies to the rule baseline only")
+    if config.detector == RULE_BASELINE and config.representation != "typed":
+        raise of.InapplicableFailure("a rule baseline has no representation")
     rule = pe.get_profile(config.profile)  # raises ValueError for an unknown profile
     budget = REAL_BUDGET if config.profile == "registered" else rule.budget
     if config.mode == "real" and (config.faults != 0 or config.budget != budget):
@@ -370,6 +388,8 @@ def _evaluate(config: ExecutionConfig, raw: Any, path: str) -> dict[str, Any]:
         preprocessing=config.preprocessing,
         profile=config.profile,
         fit_cap=config.fit_cap,
+        representation=config.representation,
+        rule_set=config.rule_set,
     )
 
 
@@ -380,6 +400,9 @@ def _config_record(config: ExecutionConfig) -> dict[str, Any]:
         del record["profile"]
     if record["fit_cap"] == 0:
         del record["fit_cap"]
+    for key, default in (("representation", "typed"), ("rule_set", "train_constraints")):
+        if record[key] == default:
+            del record[key]
     return record
 
 
@@ -498,6 +521,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--preprocessing", default="pooled")
     parser.add_argument("--profile", default="registered")
     parser.add_argument("--fit-cap", type=int, default=0)
+    parser.add_argument("--representation", default="typed")
+    parser.add_argument("--rule-set", default="train_constraints")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--authorization", type=Path)
     parser.add_argument("--evidence", type=Path)
@@ -524,6 +549,8 @@ def main(argv: list[str] | None = None) -> int:
         preprocessing=args.preprocessing,
         profile=args.profile,
         fit_cap=args.fit_cap,
+        representation=args.representation,
+        rule_set=args.rule_set,
     )
     try:
         result = execute(

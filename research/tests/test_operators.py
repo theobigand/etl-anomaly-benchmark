@@ -94,7 +94,16 @@ def test_default_config_digest_is_unchanged_and_new_fields_change_it():
     legacy = {
         k: v
         for k, v in base.__dict__.items()
-        if k not in ("operator", "severity", "preprocessing", "profile", "fit_cap")
+        if k
+        not in (
+            "operator",
+            "severity",
+            "preprocessing",
+            "profile",
+            "fit_cap",
+            "representation",
+            "rule_set",
+        )
     }
     legacy["groups"] = list(legacy["groups"])
     assert base.digest() == hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()

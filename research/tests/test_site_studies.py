@@ -27,11 +27,14 @@ def test_every_study_names_an_existing_registration_and_a_spec_digest():
         "fit_cap",
         "tuned_neural",
         "factorial",
+        "rules_versus_models",
+        "isolated_cost",
     ]
     for study in by_key().values():
         assert (ROOT / study["registration"]).is_file()
         assert study["results"] is None or (ROOT / study["results"]).is_file()
-        assert len(study["spec_sha256"]) == 64 and study["evidence_class"] == "injected"
+        assert len(study["spec_sha256"]) == 64
+        assert study["evidence_class"] in ("injected", "measurement")
 
 
 def test_run_counts_come_from_the_reconciliation_and_keep_failures_visible():
@@ -91,3 +94,15 @@ def test_the_payload_equals_the_committed_explorer_data_so_a_changed_projection_
     committed = json.loads((ROOT / "site/public/data/exploratory_program.json").read_text())
     for key in payload():
         assert committed[key] == payload()[key], key
+
+
+def test_the_comparison_and_cost_entries_read_their_committed_analyses():
+    comparison, cost = by_key()["rules_versus_models"], by_key()["isolated_cost"]
+    assert comparison["execution"]["planned"] == 538 and comparison["execution"]["attempts"] == 564
+    assert (
+        comparison["execution"]["timed_out"] == 0 and comparison["execution"]["without_result"] == 0
+    )
+    unequal = [c for c in comparison["contrasts"] if "unequal information" in c["label"]]
+    assert unequal and all("Oracle" in c["label"] for c in unequal)
+    assert cost["execution"]["planned"] == 560 and cost["execution"]["without_result"] == 0
+    assert cost["evidence_class"] == "measurement" and cost["contrasts"] == []

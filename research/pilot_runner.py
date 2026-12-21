@@ -217,6 +217,10 @@ def run_one(
         cmd += ["--profile", config.profile]
     if config.fit_cap:
         cmd += ["--fit-cap", str(config.fit_cap)]
+    if config.representation != "typed":
+        cmd += ["--representation", config.representation]
+    if config.rule_set != "train_constraints":
+        cmd += ["--rule-set", config.rule_set]
     entry: dict[str, Any] = {
         "digest": config.digest(),
         "config": json.loads(json.dumps(config.__dict__)),
