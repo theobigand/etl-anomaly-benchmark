@@ -68,3 +68,18 @@ the batch and event-window figures).
 | Confirmatory preparation | unchanged | Reserve sealed; nothing from this milestone was used to select or tune anything. |
 
 Next milestone, in order: (1) engine support for prevalence, contamination and label-definition axes with a registered extension of the mechanism study; (2) quiet-machine cost campaign plus latency and throughput infrastructure; (3) source-level literature completion and a first documented-incident search; (4) independent backup to a separate device (owner action).
+
+## Update after the robustness and real-world evidence milestone (2026-12-22)
+
+| Issue | State | What remains |
+|---|---|---|
+| #339 injectors and sensitivity | open | prevalence, contamination and label factors are in the engine and an extension is registered; it has not been run |
+| #340 operator coverage | open | every operator in the inventory now has an independent validator; cross-column schema and chronological faults are not implemented |
+| #321 incident and natural-anomaly search | open | search logged, one eligible natural source with a protocol; nothing coded under the incident coding rule, nothing evaluated |
+| #302, #310 literature and taxonomy | open | seven works read in part or full; no per-axis synthesis update; three mapping gaps without a leaf |
+| #311 evidence classes | open | claim review done for the manuscript; other Explorer pages unreviewed |
+| #343 cost, latency, throughput | open | latency, batch throughput and fit and score memory are measurable; no campaign run |
+
+Dependencies for the next work: the independent backup gates the extension campaign and the natural-telemetry run; the natural-telemetry run needs dataset registration and a chronological evaluation path, which the streaming and micro-batch protocols (#337, #343) also need; performance maps (#312) and adaptive selection (#322) should take mechanism, prevalence and contamination as axes and therefore follow the extension; root-cause analysis (#361) and the industrial scenarios (#353, #467) follow the platform direction (PR #469) and are not blocked by this milestone.
+
+Recommended next milestone, in order: (1) independent backup; (2) run the registered robustness extension (1,020 runs); (3) register the IBM telemetry and build the chronological evaluation path for it; (4) code the Wikimedia and audit-clearinghouse incidents under the coding rule.
