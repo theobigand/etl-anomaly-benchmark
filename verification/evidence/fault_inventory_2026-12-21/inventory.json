@@ -464,6 +464,7 @@
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_mechanisms_exact.py",
     "research/tests/test_injection_mixed_contracts.py",
+    "research/tests/test_injection_validation_exact.py",
     "research/tests/test_lstm_contracts.py",
     "research/tests/test_multi_schema_command.py",
     "research/tests/test_multimodal_fusion.py",
@@ -535,6 +536,7 @@
     "research/tests/test_injection_coverage.py",
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py",
     "research/tests/test_operational_figures.py",
     "research/tests/test_operational_performance.py",
     "research/tests/test_operators.py",
@@ -590,6 +592,7 @@
    "tests": [
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_rows.py",
+    "research/tests/test_injection_validation_exact.py",
     "research/tests/test_row_fault_operators_engine.py"
    ],
    "unit": "row",
@@ -620,6 +623,7 @@
    "tests": [
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_rows.py",
+    "research/tests/test_injection_validation_exact.py",
     "research/tests/test_row_fault_operators_engine.py",
     "research/tests/test_text_operators_pinned.py",
     "tests/test_comparison_analysis.py",
@@ -653,6 +657,7 @@
    "tests": [
     "research/tests/test_comparison_conditions.py",
     "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_validation_exact.py",
     "research/tests/test_text_operators_pinned.py"
    ],
    "unit": "row",
@@ -683,6 +688,7 @@
    "tests": [
     "research/tests/test_comparison_conditions.py",
     "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_validation_exact.py",
     "research/tests/test_text_operators_pinned.py"
    ],
    "unit": "row",
@@ -711,7 +717,8 @@
    ],
    "tests": [
     "research/tests/test_injection_mechanisms.py",
-    "research/tests/test_injection_mechanisms_exact.py"
+    "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py"
    ],
    "unit": "row",
    "validator": true,
@@ -740,6 +747,7 @@
    "tests": [
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py",
     "tests/test_mechanism_analysis.py"
    ],
    "unit": "row",
@@ -768,7 +776,8 @@
    ],
    "tests": [
     "research/tests/test_injection_mechanisms.py",
-    "research/tests/test_injection_mechanisms_exact.py"
+    "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py"
    ],
    "unit": "row",
    "validator": true,
@@ -796,7 +805,8 @@
    ],
    "tests": [
     "research/tests/test_injection_mechanisms.py",
-    "research/tests/test_injection_mechanisms_exact.py"
+    "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py"
    ],
    "unit": "row",
    "validator": true,
@@ -825,6 +835,7 @@
    "tests": [
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py",
     "tests/test_mechanism_analysis.py"
    ],
    "unit": "row",
@@ -854,6 +865,7 @@
    "tests": [
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py",
     "tests/test_mechanism_analysis.py"
    ],
    "unit": "row",
@@ -883,6 +895,7 @@
    "tests": [
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py",
     "tests/test_mechanism_analysis.py"
    ],
    "unit": "row",
@@ -910,7 +923,8 @@
     "D9"
    ],
    "tests": [
-    "research/tests/test_injection_mechanisms.py"
+    "research/tests/test_injection_mechanisms.py",
+    "research/tests/test_injection_validation_exact.py"
    ],
    "unit": "row",
    "validator": true,
@@ -938,7 +952,8 @@
    ],
    "tests": [
     "research/tests/test_injection_mechanisms.py",
-    "research/tests/test_injection_mechanisms_exact.py"
+    "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py"
    ],
    "unit": "row",
    "validator": true,

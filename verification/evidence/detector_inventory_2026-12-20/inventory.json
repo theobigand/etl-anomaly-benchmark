@@ -601,6 +601,26 @@
     },
     {
      "fit_caps": [
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_primary.json",
+     "study": "exploratory-e12-mechanism-sensitivity-20261229",
+     "tables": 6,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_replicate.json",
+     "study": "exploratory-e12-mechanism-sensitivity-20261230",
+     "tables": 6,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TAB",
@@ -2279,6 +2299,26 @@
     },
     {
      "fit_caps": [
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_primary.json",
+     "study": "exploratory-e12-mechanism-sensitivity-20261229",
+     "tables": 6,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_replicate.json",
+     "study": "exploratory-e12-mechanism-sensitivity-20261230",
+     "tables": 6,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
       0
      ],
      "protocol": "P-TAB",
@@ -2692,6 +2732,26 @@
      "spec": "study_spec_seed3.json",
      "study": "exploratory-e8-fit-cap-2026-12-20",
      "tables": 8,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_primary.json",
+     "study": "exploratory-e12-mechanism-sensitivity-20261229",
+     "tables": 6,
+     "variant": "default"
+    },
+    {
+     "fit_caps": [
+      5000
+     ],
+     "protocol": "P-TAB",
+     "spec": "study_spec_replicate.json",
+     "study": "exploratory-e12-mechanism-sensitivity-20261230",
+     "tables": 6,
      "variant": "default"
     },
     {
