@@ -190,6 +190,47 @@ def by_operator(records) -> dict[str, Any]:
     return out
 
 
+def by_detector(records) -> dict[str, Any]:
+    """Mean recall per learned detector and representation (descriptive)."""
+    out: dict[str, Any] = {}
+    for detector in sorted({r["detector"] for r in records if r["condition"].startswith("ml_")}):
+        out[detector] = {
+            LABELS[c]: round(
+                float(
+                    np.mean(
+                        [
+                            r["recall"]
+                            for r in records
+                            if r["condition"] == c and r["detector"] == detector
+                        ]
+                    )
+                ),
+                4,
+            )
+            for c in ("ml_numeric_only", "ml_encoded")
+        }
+    return out
+
+
+def oracle_reference(equal, tuned) -> dict[str, Any]:
+    """Oracle runs of the equal-resource study on the tuned study's tables, against the tuned runs.
+
+    The oracle fits nothing and has no search budget: its result is the same under both objectives.
+    """
+    groups = {r["group"] for r in tuned}
+    oracle = cells([r for r in equal if r["group"] in groups and r["condition"] == "domain_oracle"])
+    learned = cells(tuned)
+    merged = {g: {**oracle.get(g, {}), **learned.get(g, {})} for g in groups}
+    return {
+        name: {"first": LABELS[a], "second": LABELS[b], "unequal_information": True}
+        | contrast(merged, a, b)
+        for name, (a, b) in {
+            "oracle_minus_tuned_encoded": ("domain_oracle", "ml_encoded"),
+            "oracle_minus_tuned_numeric_only": ("domain_oracle", "ml_numeric_only"),
+        }.items()
+    }
+
+
 def dimensionality(records) -> dict[str, Any]:
     out: dict[str, dict[str, float]] = {}
     for r in records:
@@ -236,6 +277,7 @@ def analyse(equal, equal_seed2, tuned) -> dict[str, Any]:
             "contrasts": contrasts(equal),
             "contrasts_complete_pairs": contrasts(equal, complete_only=True),
             "by_operator": by_operator(equal),
+            "by_detector": by_detector(equal),
             "dimensionality": dimensionality(equal),
         },
         "best_achievable": {
@@ -243,6 +285,8 @@ def analyse(equal, equal_seed2, tuned) -> dict[str, Any]:
             "condition_means": condition_means(tuned),
             "contrasts": contrasts(tuned),
             "by_operator": by_operator(tuned),
+            "by_detector": by_detector(tuned),
+            "oracle_reference": oracle_reference(equal, tuned),
             "dimensionality": dimensionality(tuned),
         },
     }

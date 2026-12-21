@@ -1,0 +1,1223 @@
+{
+ "best_achievable": {
+  "by_detector": {
+   "autoencoder": {
+    "ML-Encoded": 0.6594,
+    "ML-Numeric-Only": 0.4275
+   },
+   "iforest": {
+    "ML-Encoded": 0.0523,
+    "ML-Numeric-Only": 0.1279
+   },
+   "knn": {
+    "ML-Encoded": 0.5633,
+    "ML-Numeric-Only": 0.4282
+   }
+  },
+  "by_operator": {
+   "disguised_missing": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.45668253968253947,
+      "lo90": 0.026666666666666596,
+      "mean": 0.23873015873015868,
+      "n": 5,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": 0.3087545787545788,
+      "lo90": -0.29000000000000004,
+      "mean": 0.009377289377289367,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.45565873015872965,
+      "lo90": 0.12410256410256408,
+      "mean": 0.29644688644688644,
+      "n": 5,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": 0.0033333333333333435,
+      "lo90": -0.11876678876678877,
+      "mean": -0.057716727716727714,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Generic": 0.319,
+     "ML-Encoded": 0.5577,
+     "ML-Numeric-Only": 0.6155,
+     "Train-Rules (reference)": 0.3096
+    }
+   },
+   "invalid_category": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.6066422466422468,
+      "lo90": 0.24649572649572646,
+      "mean": 0.4268131868131868,
+      "n": 5,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": -0.15428571428571428,
+      "lo90": -0.3907692307692308,
+      "mean": -0.2688644688644689,
+      "n": 5,
+      "reading": "first is lower",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.0031746031746031746,
+      "lo90": 0.0,
+      "mean": 0.0015873015873015873,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": 0.6039560439560441,
+      "lo90": 0.24539682539682536,
+      "mean": 0.4252258852258852,
+      "n": 5,
+      "reading": "first is higher",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Generic": 0.0,
+     "ML-Encoded": 0.4268,
+     "ML-Numeric-Only": 0.0016,
+     "Train-Rules (reference)": 0.2689
+    }
+   },
+   "malformed_format": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.5414163614163614,
+      "lo90": 0.23658119658119658,
+      "mean": 0.39070818070818064,
+      "n": 5,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": -0.19102564102564104,
+      "lo90": -0.26589743589743586,
+      "mean": -0.2292307692307692,
+      "n": 5,
+      "reading": "first is lower",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.01523809523809524,
+      "lo90": -0.009523809523809523,
+      "mean": 0.001904761904761905,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": 0.5432478632478632,
+      "lo90": 0.21658119658119657,
+      "mean": 0.38880341880341873,
+      "n": 5,
+      "reading": "first is higher",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Generic": 0.0048,
+     "ML-Encoded": 0.3955,
+     "ML-Numeric-Only": 0.0067,
+     "Train-Rules (reference)": 0.234
+    }
+   },
+   "misaligned_fields": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.04583333333333334,
+      "lo90": -0.2133699633699634,
+      "mean": -0.07751831501831502,
+      "n": 4,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": 0.03067765567765568,
+      "lo90": -0.2121794871794872,
+      "mean": -0.06872710622710623,
+      "n": 4,
+      "reading": "no detectable difference",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.16794871794871796,
+      "lo90": -0.08365384615384605,
+      "mean": 0.0371947496947497,
+      "n": 4,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": -0.05737179487179492,
+      "lo90": -0.18044871794871806,
+      "mean": -0.11471306471306474,
+      "n": 4,
+      "reading": "first is lower",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Generic": 0.3979,
+     "ML-Encoded": 0.3204,
+     "ML-Numeric-Only": 0.4351,
+     "Train-Rules (reference)": 0.4666
+    }
+   },
+   "scale": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.47333333333333333,
+      "lo90": 0.04102564102564099,
+      "mean": 0.2841514041514041,
+      "n": 5,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": 0.3707692307692308,
+      "lo90": -0.28,
+      "mean": 0.04538461538461538,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.48,
+      "lo90": 0.07692307692307683,
+      "mean": 0.32151404151404145,
+      "n": 5,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": 0.0,
+      "lo90": -0.07472527472527468,
+      "mean": -0.03736263736263734,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Generic": 0.3142,
+     "ML-Encoded": 0.5984,
+     "ML-Numeric-Only": 0.6358,
+     "Train-Rules (reference)": 0.2689
+    }
+   },
+   "shift": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.07238095238095238,
+      "lo90": -0.14948717948717952,
+      "mean": -0.026971916971916986,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": 0.33615384615384614,
+      "lo90": -0.30009523809523814,
+      "mean": 0.006813186813186789,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.12571428571428572,
+      "lo90": -0.057912087912087906,
+      "mean": 0.03704517704517705,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": null,
+      "lo90": null,
+      "mean": null,
+      "n": 0,
+      "reading": "undetermined: too few tables",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": 0.006183760683760497,
+      "lo90": -0.12470085470085475,
+      "mean": -0.06401709401709403,
+      "n": 5,
+      "reading": "no detectable difference",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Generic": 0.2571,
+     "ML-Encoded": 0.2301,
+     "ML-Numeric-Only": 0.2942,
+     "Train-Rules (reference)": 0.2503
+    }
+   }
+  },
+  "condition_means": {
+   "GE-Generic": {
+    "completed": 29,
+    "mean_false_alert_share": 0.7886,
+    "mean_recall": 0.2092,
+    "median_seconds": 2.463,
+    "runs": 29
+   },
+   "ML-Encoded": {
+    "completed": 87,
+    "mean_false_alert_share": 0.5281,
+    "mean_recall": 0.425,
+    "median_seconds": 5.521,
+    "runs": 87
+   },
+   "ML-Numeric-Only": {
+    "completed": 87,
+    "mean_false_alert_share": 0.6296,
+    "mean_recall": 0.3279,
+    "median_seconds": 2.713,
+    "runs": 87
+   },
+   "Train-Rules (reference)": {
+    "completed": 29,
+    "mean_false_alert_share": 0.6561,
+    "mean_recall": 0.294,
+    "median_seconds": 0.225,
+    "runs": 29
+   }
+  },
+  "contrasts": {
+   "domain_knowledge_effect": {
+    "first": "GE-Domain-Oracle",
+    "hi90": null,
+    "lo90": null,
+    "mean": null,
+    "n": 0,
+    "reading": "undetermined: too few tables",
+    "second": "GE-Generic",
+    "unequal_information": true
+   },
+   "encoded_detectors_vs_generic_rules": {
+    "first": "ML-Encoded",
+    "hi90": 0.3166031746031746,
+    "lo90": 0.13309116809116803,
+    "mean": 0.2234582824582824,
+    "n": 5,
+    "reading": "first is higher",
+    "second": "GE-Generic",
+    "unequal_information": false
+   },
+   "generic_vs_train_rules": {
+    "first": "GE-Generic",
+    "hi90": 0.09783272283272286,
+    "lo90": -0.28971666666666673,
+    "mean": -0.09591697191697192,
+    "n": 5,
+    "reading": "no detectable difference",
+    "second": "Train-Rules (reference)",
+    "unequal_information": false
+   },
+   "numeric_detectors_vs_generic_rules": {
+    "first": "ML-Numeric-Only",
+    "hi90": 0.19778306878306876,
+    "lo90": 0.031888888888888835,
+    "mean": 0.12270899470899466,
+    "n": 5,
+    "reading": "first is higher",
+    "second": "GE-Generic",
+    "unequal_information": false
+   },
+   "oracle_vs_encoded_detectors": {
+    "first": "GE-Domain-Oracle",
+    "hi90": null,
+    "lo90": null,
+    "mean": null,
+    "n": 0,
+    "reading": "undetermined: too few tables",
+    "second": "ML-Encoded",
+    "unequal_information": true
+   },
+   "representation_effect": {
+    "first": "ML-Encoded",
+    "hi90": 0.15560113960113958,
+    "lo90": 0.045527065527065556,
+    "mean": 0.10074928774928775,
+    "n": 5,
+    "reading": "first is higher",
+    "second": "ML-Numeric-Only",
+    "unequal_information": false
+   }
+  },
+  "dimensionality": {
+   "ML-Encoded": {
+    "median_features": 91.0,
+    "tables": 5
+   },
+   "ML-Numeric-Only": {
+    "median_features": 12.0,
+    "tables": 5
+   }
+  },
+  "failures": {
+   "by_status": {},
+   "not_applicable": 8,
+   "not_completed": 0,
+   "planned": 240
+  },
+  "oracle_reference": {
+   "oracle_minus_tuned_encoded": {
+    "first": "GE-Domain-Oracle",
+    "hi90": 0.41435982905982904,
+    "lo90": 0.2640822140822141,
+    "mean": 0.34081888481888484,
+    "n": 5,
+    "reading": "first is higher",
+    "second": "ML-Encoded",
+    "unequal_information": true
+   },
+   "oracle_minus_tuned_numeric_only": {
+    "first": "GE-Domain-Oracle",
+    "hi90": 0.5393532763532763,
+    "lo90": 0.34878306878306886,
+    "mean": 0.44156817256817255,
+    "n": 5,
+    "reading": "first is higher",
+    "second": "ML-Numeric-Only",
+    "unequal_information": true
+   }
+  }
+ },
+ "equal_resource": {
+  "by_detector": {
+   "autoencoder": {
+    "ML-Encoded": 0.5727,
+    "ML-Numeric-Only": 0.386
+   },
+   "iforest": {
+    "ML-Encoded": 0.0093,
+    "ML-Numeric-Only": 0.0566
+   },
+   "knn": {
+    "ML-Encoded": 0.4521,
+    "ML-Numeric-Only": 0.3681
+   }
+  },
+  "by_operator": {
+   "disguised_missing": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.791984126984127,
+      "lo90": 0.413949938949939,
+      "mean": 0.609078144078144,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.3685185185185185,
+      "lo90": 0.022578347578347552,
+      "mean": 0.19801994301994305,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": 0.23832631257631245,
+      "lo90": -0.26666666666666666,
+      "mean": -0.015518925518925525,
+      "n": 6,
+      "reading": "no detectable difference",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.40796296296296286,
+      "lo90": 0.0763899063899064,
+      "mean": 0.2407875457875458,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.5495767195767196,
+      "lo90": 0.28624338624338624,
+      "mean": 0.4110582010582011,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": -0.01943426943426944,
+      "lo90": -0.0661009361009361,
+      "mean": -0.042767602767602775,
+      "n": 6,
+      "reading": "first is lower",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Domain-Oracle": 0.8789,
+     "GE-Generic": 0.2698,
+     "ML-Encoded": 0.4678,
+     "ML-Numeric-Only": 0.5106,
+     "Train-Rules (reference)": 0.2853
+    }
+   },
+   "invalid_category": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.9644444444444445,
+      "lo90": 0.75,
+      "mean": 0.8655555555555555,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.4891636141636142,
+      "lo90": 0.1752910052910053,
+      "mean": 0.3348778998778999,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": -0.13238095238095238,
+      "lo90": -0.378021978021978,
+      "mean": -0.24913308913308915,
+      "n": 6,
+      "reading": "first is lower",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.004126984126984127,
+      "lo90": 0.0,
+      "mean": 0.0020634920634920637,
+      "n": 6,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.6423280423280423,
+      "lo90": 0.4354293854293855,
+      "mean": 0.5306776556776557,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": 0.48519536019536025,
+      "lo90": 0.1724867724867725,
+      "mean": 0.33281440781440785,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Domain-Oracle": 0.8656,
+     "GE-Generic": 0.0,
+     "ML-Encoded": 0.3349,
+     "ML-Numeric-Only": 0.0021,
+     "Train-Rules (reference)": 0.2491
+    }
+   },
+   "malformed_format": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.9893650793650793,
+      "lo90": 0.75,
+      "mean": 0.8771428571428571,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.4434472934472935,
+      "lo90": 0.1860595238095238,
+      "mean": 0.31362637362637363,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": -0.10166666666666668,
+      "lo90": -0.22158119658119657,
+      "mean": -0.1638034188034188,
+      "n": 6,
+      "reading": "first is lower",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.011166666666666616,
+      "lo90": -0.011904761904761904,
+      "mean": -0.0006349206349206349,
+      "n": 6,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.6825410052910053,
+      "lo90": 0.45735144485144497,
+      "mean": 0.5635164835164835,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": 0.44709605209605213,
+      "lo90": 0.18021367521367518,
+      "mean": 0.31426129426129423,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Domain-Oracle": 0.8833,
+     "GE-Generic": 0.0062,
+     "ML-Encoded": 0.3198,
+     "ML-Numeric-Only": 0.0056,
+     "Train-Rules (reference)": 0.17
+    }
+   },
+   "misaligned_fields": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.41250000000000003,
+      "lo90": 0.037500000000000006,
+      "mean": 0.19166666666666668,
+      "n": 4,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.05,
+      "lo90": -0.2865384615384615,
+      "mean": -0.11456043956043953,
+      "n": 4,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": 0.05128205128205121,
+      "lo90": -0.20714285714285713,
+      "mean": -0.05682234432234434,
+      "n": 4,
+      "reading": "no detectable difference",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.14583333333333334,
+      "lo90": -0.17628205128205124,
+      "mean": -0.017948717948717927,
+      "n": 4,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.4215811965811965,
+      "lo90": 0.19087301587301583,
+      "mean": 0.3062271062271062,
+      "n": 4,
+      "reading": "first is higher",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": -0.027976190476190477,
+      "lo90": -0.159508547008547,
+      "mean": -0.0966117216117216,
+      "n": 4,
+      "reading": "first is lower",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Domain-Oracle": 0.6015,
+     "GE-Generic": 0.4098,
+     "ML-Encoded": 0.2952,
+     "ML-Numeric-Only": 0.3918,
+     "Train-Rules (reference)": 0.4666
+    }
+   },
+   "scale": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.6166773504273504,
+      "lo90": 0.0837606837606837,
+      "mean": 0.34354700854700854,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.3885185185185185,
+      "lo90": 0.02723646723646722,
+      "mean": 0.21036426536426533,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": 0.294017094017094,
+      "lo90": -0.2511111111111111,
+      "mean": 0.014487179487179485,
+      "n": 6,
+      "reading": "no detectable difference",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.42830687830687825,
+      "lo90": 0.07499043549043546,
+      "mean": 0.2624013024013024,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.272079772079772,
+      "lo90": -0.01967439967439968,
+      "mean": 0.13318274318274317,
+      "n": 6,
+      "reading": "no detectable difference",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": -0.008333333333333323,
+      "lo90": -0.11777777777777776,
+      "mean": -0.05203703703703702,
+      "n": 6,
+      "reading": "first is lower",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Domain-Oracle": 0.6094,
+     "GE-Generic": 0.2658,
+     "ML-Encoded": 0.4762,
+     "ML-Numeric-Only": 0.5282,
+     "Train-Rules (reference)": 0.2514
+    }
+   },
+   "shift": {
+    "contrasts": {
+     "domain_knowledge_effect": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.5666880341880342,
+      "lo90": 0.10244200244200243,
+      "mean": 0.33455433455433453,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "GE-Generic",
+      "unequal_information": true
+     },
+     "encoded_detectors_vs_generic_rules": {
+      "first": "ML-Encoded",
+      "hi90": 0.053968253968253964,
+      "lo90": -0.13633292633292632,
+      "mean": -0.03277370777370778,
+      "n": 6,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "generic_vs_train_rules": {
+      "first": "GE-Generic",
+      "hi90": 0.23513125763125733,
+      "lo90": -0.2833333333333333,
+      "mean": -0.030830280830280832,
+      "n": 6,
+      "reading": "no detectable difference",
+      "second": "Train-Rules (reference)",
+      "unequal_information": false
+     },
+     "numeric_detectors_vs_generic_rules": {
+      "first": "ML-Numeric-Only",
+      "hi90": 0.14576719576719577,
+      "lo90": -0.07779202279202284,
+      "mean": 0.03312576312576312,
+      "n": 6,
+      "reading": "no detectable difference",
+      "second": "GE-Generic",
+      "unequal_information": false
+     },
+     "oracle_vs_encoded_detectors": {
+      "first": "GE-Domain-Oracle",
+      "hi90": 0.5981944444444444,
+      "lo90": 0.12447089947089945,
+      "mean": 0.3673280423280423,
+      "n": 6,
+      "reading": "first is higher",
+      "second": "ML-Encoded",
+      "unequal_information": true
+     },
+     "representation_effect": {
+      "first": "ML-Encoded",
+      "hi90": -0.0029537037037036993,
+      "lo90": -0.13386243386243382,
+      "mean": -0.06589947089947089,
+      "n": 6,
+      "reading": "first is lower",
+      "second": "ML-Numeric-Only",
+      "unequal_information": false
+     }
+    },
+    "mean_recall": {
+     "GE-Domain-Oracle": 0.525,
+     "GE-Generic": 0.1904,
+     "ML-Encoded": 0.1577,
+     "ML-Numeric-Only": 0.2236,
+     "Train-Rules (reference)": 0.2213
+    }
+   }
+  },
+  "condition_means": {
+   "GE-Domain-Oracle": {
+    "completed": 34,
+    "mean_false_alert_share": 0.151,
+    "mean_recall": 0.7347,
+    "median_seconds": 1.262,
+    "runs": 34
+   },
+   "GE-Generic": {
+    "completed": 34,
+    "mean_false_alert_share": 0.8207,
+    "mean_recall": 0.1774,
+    "median_seconds": 5.728,
+    "runs": 34
+   },
+   "ML-Encoded": {
+    "completed": 102,
+    "mean_false_alert_share": 0.6151,
+    "mean_recall": 0.3447,
+    "median_seconds": 3.099,
+    "runs": 102
+   },
+   "ML-Numeric-Only": {
+    "completed": 102,
+    "mean_false_alert_share": 0.692,
+    "mean_recall": 0.2702,
+    "median_seconds": 1.556,
+    "runs": 102
+   },
+   "Train-Rules (reference)": {
+    "completed": 34,
+    "mean_false_alert_share": 0.6953,
+    "mean_recall": 0.2626,
+    "median_seconds": 0.438,
+    "runs": 34
+   }
+  },
+  "contrasts": {
+   "domain_knowledge_effect": {
+    "first": "GE-Domain-Oracle",
+    "hi90": 0.6894444444444444,
+    "lo90": 0.45122486772486775,
+    "mean": 0.5675537240537241,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "GE-Generic",
+    "unequal_information": true
+   },
+   "encoded_detectors_vs_generic_rules": {
+    "first": "ML-Encoded",
+    "hi90": 0.25150985280151944,
+    "lo90": 0.09384140550807217,
+    "mean": 0.17085809252475923,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "GE-Generic",
+    "unequal_information": false
+   },
+   "generic_vs_train_rules": {
+    "first": "GE-Generic",
+    "hi90": 0.06717012617012622,
+    "lo90": -0.26382605820105814,
+    "mean": -0.09485409035409033,
+    "n": 6,
+    "reading": "no detectable difference",
+    "second": "Train-Rules (reference)",
+    "unequal_information": false
+   },
+   "numeric_detectors_vs_generic_rules": {
+    "first": "ML-Numeric-Only",
+    "hi90": 0.17555026455026454,
+    "lo90": 0.012999640482973767,
+    "mean": 0.0960678334011667,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "GE-Generic",
+    "unequal_information": false
+   },
+   "oracle_vs_encoded_detectors": {
+    "first": "GE-Domain-Oracle",
+    "hi90": 0.4614259259259259,
+    "lo90": 0.32443019943019946,
+    "mean": 0.3966956315289649,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "ML-Encoded",
+    "unequal_information": true
+   },
+   "representation_effect": {
+    "first": "ML-Encoded",
+    "hi90": 0.11610080043413383,
+    "lo90": 0.033259259259259266,
+    "mean": 0.0747902591235925,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "ML-Numeric-Only",
+    "unequal_information": false
+   }
+  },
+  "contrasts_complete_pairs": {
+   "domain_knowledge_effect": {
+    "first": "GE-Domain-Oracle",
+    "hi90": 0.6894444444444444,
+    "lo90": 0.45122486772486775,
+    "mean": 0.5675537240537241,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "GE-Generic",
+    "unequal_information": true
+   },
+   "encoded_detectors_vs_generic_rules": {
+    "first": "ML-Encoded",
+    "hi90": 0.25150985280151944,
+    "lo90": 0.09384140550807217,
+    "mean": 0.17085809252475923,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "GE-Generic",
+    "unequal_information": false
+   },
+   "generic_vs_train_rules": {
+    "first": "GE-Generic",
+    "hi90": 0.06717012617012622,
+    "lo90": -0.26382605820105814,
+    "mean": -0.09485409035409033,
+    "n": 6,
+    "reading": "no detectable difference",
+    "second": "Train-Rules (reference)",
+    "unequal_information": false
+   },
+   "numeric_detectors_vs_generic_rules": {
+    "first": "ML-Numeric-Only",
+    "hi90": 0.17555026455026454,
+    "lo90": 0.012999640482973767,
+    "mean": 0.0960678334011667,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "GE-Generic",
+    "unequal_information": false
+   },
+   "oracle_vs_encoded_detectors": {
+    "first": "GE-Domain-Oracle",
+    "hi90": 0.4614259259259259,
+    "lo90": 0.32443019943019946,
+    "mean": 0.3966956315289649,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "ML-Encoded",
+    "unequal_information": true
+   },
+   "representation_effect": {
+    "first": "ML-Encoded",
+    "hi90": 0.11610080043413383,
+    "lo90": 0.033259259259259266,
+    "mean": 0.0747902591235925,
+    "n": 6,
+    "reading": "first is higher",
+    "second": "ML-Numeric-Only",
+    "unequal_information": false
+   }
+  },
+  "dimensionality": {
+   "ML-Encoded": {
+    "median_features": 189.5,
+    "tables": 6
+   },
+   "ML-Numeric-Only": {
+    "median_features": 27.0,
+    "tables": 6
+   }
+  },
+  "failures": {
+   "by_status": {},
+   "not_applicable": 18,
+   "not_completed": 0,
+   "planned": 324
+  },
+  "replicate_seed": {
+   "domain_knowledge_effect": {
+    "main": 0.5676,
+    "replicate": 0.555,
+    "same_reading": true
+   },
+   "encoded_detectors_vs_generic_rules": {
+    "main": 0.1709,
+    "replicate": 0.155,
+    "same_reading": true
+   },
+   "generic_vs_train_rules": {
+    "main": -0.0949,
+    "replicate": -0.0668,
+    "same_reading": true
+   },
+   "numeric_detectors_vs_generic_rules": {
+    "main": 0.0961,
+    "replicate": 0.0786,
+    "same_reading": false
+   },
+   "oracle_vs_encoded_detectors": {
+    "main": 0.3967,
+    "replicate": 0.4,
+    "same_reading": true
+   },
+   "representation_effect": {
+    "main": 0.0748,
+    "replicate": 0.0764,
+    "same_reading": true
+   }
+  }
+ }
+}
