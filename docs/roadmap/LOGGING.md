@@ -213,15 +213,22 @@ between two runs without events. Checked on 2026-12-22 in synthetic mode for eve
 pair (scores, ground truth, alerts, configuration and ledger byte-equal). The isolated-cost worker refuses to start while `ETLB_EVENTS` is set. Measured on
 2026-12-22 (M4, synthetic table, 30 runs each way): median 4.62 ms without, 4.84 ms with, so 0.22 ms per run.
 
-With events on, the command also opens one span per executor run and `tools.jobs` one per job attempt (run under
-`opentelemetry-instrument` to export them; without the optional packages they do nothing). Each seal written is
-logged as `artifact.written`. The executor span is not a child of the job span.
+With events on, the command opens one span per executor run and `tools.jobs` one per job attempt. Run the job runner
+and its commands under `opentelemetry-instrument` with `OTEL_EXPORTER_OTLP_ENDPOINT` set to export them; without the
+optional packages they do nothing. The job runner hands each child `ETL_CORR_PIPELINE_RUN_ID` (the batch) and, inside
+a span, `TRACEPARENT`, so the executor's span is a child of the attempt's span and both write the same
+`pipeline_run_id`; the executor also writes `attempt_dir`, equal to the job record's `run_dir`. Each seal written is
+logged as `artifact.written`.
+
+Tempo check (2026-12-22, local Alloy and Tempo): one job run returned `jobs.job` with `unit_executor.run` as its child
+in one trace. With spans exported and events on, a synthetic run took a median 4.46 ms against 4.26 ms without
+(60 runs each way): 0.2 ms per run.
 
 Live check (2026-12-22, local Loki and Alloy): `tools.jobs` ran the executor on the synthetic table, the first
 attempt failing on purpose and the second succeeding. One query returned all 12 records: job `0000` attempt 1
 `stage.failed`, attempt 2 `stage.completed`, and the executor's four records, whose `run_dir` lies under the
-`run_dir` of attempt 2 (`runs/0000/attempt-2`, the sealed directory). The executor's own `pipeline_run_id` is the
-configuration digest, the job runner's is the batch name; the two are joined on `run_dir`.
+`run_dir` of attempt 2 (`runs/0000/attempt-2`, the sealed directory). At that date the two carried different
+`pipeline_run_id` values and were joined on the run directory.
 
 ## Not in this change
 
