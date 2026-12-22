@@ -25,7 +25,6 @@ from typing import Any
 import ground_truth as gt
 import numpy as np
 import pandas as pd
-from scipy.stats import ks_2samp
 
 MODES = ("batch", "micro_batch", "stream")
 ADAPTATIONS = ("frozen", "periodic", "drift", "incremental")
@@ -95,6 +94,20 @@ class PastTransform:
         return (frame.fillna(self.median) - self.mean) / self.std
 
 
+def ks_statistic(reference: np.ndarray, window: np.ndarray) -> float:
+    """Two-sample Kolmogorov-Smirnov distance of two sorted samples.
+
+    Both step functions only move at sample points, so the largest gap is at, or just before, a
+    point of the window.
+    """
+    found = 0.0
+    for side in ("left", "right"):
+        a = np.searchsorted(reference, window, side) / len(reference)
+        b = np.searchsorted(window, window, side) / len(window)
+        found = max(found, float(np.abs(a - b).max()))
+    return found
+
+
 class DriftMonitor:
     """Largest per-column Kolmogorov-Smirnov distance of a window from the reference rows.
 
@@ -106,6 +119,7 @@ class DriftMonitor:
         if not MIN_BLOCK <= window <= len(reference):
             raise ValueError(f"the drift window lies in [{MIN_BLOCK}, reference rows]")
         self.reference, self.window = reference, window
+        self.sorted = {c: np.sort(reference[c].dropna().to_numpy()) for c in reference.columns}
         rng = np.random.default_rng(seed)
         starts = rng.integers(0, len(reference) - window + 1, DRIFT_RESAMPLES)
         null = [self.distance(reference.iloc[s : s + window]) for s in starts]
@@ -114,10 +128,10 @@ class DriftMonitor:
     def distance(self, rows: pd.DataFrame) -> float:
         found = 0.0
         for column in self.reference.columns:
-            new = rows[column].dropna()
-            if new.empty:
+            new = np.sort(rows[column].dropna().to_numpy())
+            if not len(new):
                 return 1.0  # a column that stopped arriving
-            found = max(found, float(ks_2samp(self.reference[column].dropna(), new).statistic))
+            found = max(found, ks_statistic(self.sorted[column], new))
         return found
 
     def fired(self, rows: pd.DataFrame) -> bool:

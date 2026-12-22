@@ -156,3 +156,14 @@ def test_a_missing_column_is_drift_and_the_baseline_ignores_time():
     assert any(d > change for d in out["drift_alarms"])
     mixed = ut.random_baseline(x, labels, ut.RunningZScore, seed=3, quantile=0.97)
     assert mixed["recall"] > 0.5
+
+
+def test_the_drift_distance_equals_the_two_sample_statistic():
+    from scipy.stats import ks_2samp
+
+    rng = np.random.default_rng(4)
+    for trial in range(300):
+        a = np.sort(rng.integers(0, 8, rng.integers(1, 60)).astype(float))
+        b = np.sort(rng.normal(trial % 5, 2, rng.integers(1, 40)).round(0))
+        for x, y in ((a, b), (b, a), (a, a)):
+            assert ut.ks_statistic(x, y) == pytest.approx(ks_2samp(x, y).statistic, abs=1e-12)
