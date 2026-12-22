@@ -161,6 +161,17 @@ MECHANISMS: dict[str, Mechanism] = {
             "a text column",
             "two adjacent different characters of a text value are exchanged",
         ),
+        Mechanism(
+            "misaligned_fields_v2",
+            "M-TAB-SWAP-EFFECTIVE",
+            "2.0",
+            "consistency",
+            "D10",
+            "misaligned_fields",
+            None,
+            "two numeric columns",
+            "exact exchange of two present, different numeric values: every labelled row changes",
+        ),
     )
 }
 
@@ -351,6 +362,29 @@ def order_violation(data, seed: int, count: int):
     )
     out.loc[rows, low], out.loc[rows, high] = second, first
     return out, rows
+
+
+def misaligned_fields_v2(data, seed: int, count: int):
+    """Version 2 of the column exchange: only pairs of present, different values are chosen."""
+    columns = usable_numeric(data)
+    if len(columns) < 2:
+        raise ValueError("two numeric columns are needed")
+    values = data[columns].to_numpy("float64")
+    rng = np.random.default_rng(seed)
+    out = data.copy()
+    _floats(out, columns)
+    done = []
+    for i in rng.permutation(len(data)):
+        first, second = rng.permutation(len(columns))[:2]
+        a, b = values[i, first], values[i, second]
+        if np.isnan(a) or np.isnan(b) or a == b:
+            continue
+        row = data.index[i]
+        out.loc[row, columns[first]], out.loc[row, columns[second]] = b, a
+        done.append(row)
+        if len(done) == count:
+            return out, done
+    raise ValueError("count exceeds the rows whose two chosen fields differ")
 
 
 def _text_rows(data, seed: int, count: int, fits):

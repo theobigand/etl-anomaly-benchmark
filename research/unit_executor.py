@@ -47,6 +47,9 @@ PREPROCESSING = {"P-TS": "series_scaled", "P-NEST": "path_scoped"}  # non-defaul
 DEFAULT_OUTPUT = Path("experiments/results/engine_runs")
 
 
+FACTOR_DEFAULTS = (("prevalence", 0.0), ("contamination", 0.0), ("label_definition", "intended"))
+
+
 @dataclass(frozen=True)
 class ExecutionConfig:
     """Everything that defines a run; its digest identifies the run and binds authorization."""
@@ -72,6 +75,11 @@ class ExecutionConfig:
     representation: str = "typed"
     #: P-TAB rule baseline: train_constraints, ge_generic or domain_oracle
     rule_set: str = "train_constraints"
+    #: P-TAB robustness factors: share of injected test rows (0: the registered count), share of
+    #: injected training rows, and which labels count (intended or effective)
+    prevalence: float = 0.0
+    contamination: float = 0.0
+    label_definition: str = "intended"
 
     def digest(self) -> str:
         record = asdict(self)
@@ -83,6 +91,7 @@ class ExecutionConfig:
             ("fit_cap", 0),
             ("representation", "typed"),
             ("rule_set", "train_constraints"),
+            *FACTOR_DEFAULTS,
         ):
             if record[key] == default:
                 del record[key]  # keeps the digests of runs made before these fields existed
@@ -143,6 +152,16 @@ def validate_config(config: ExecutionConfig) -> None:
         raise of.InapplicableFailure("a fit cap applies to P-TAB only")
     if config.representation not in pe.rep.REPRESENTATIONS:
         raise ValueError(f"representation must be one of {pe.rep.REPRESENTATIONS}")
+    if not (0 <= config.prevalence < 1 and 0 <= config.contamination < 1):
+        raise ValueError("prevalence and contamination lie in [0, 1)")
+    if config.label_definition not in pe.gt.LABEL_DEFINITIONS:
+        raise ValueError(f"label_definition must be one of {pe.gt.LABEL_DEFINITIONS}")
+    if config.protocol != "P-TAB" and any(
+        getattr(config, key) != default for key, default in FACTOR_DEFAULTS
+    ):
+        raise of.InapplicableFailure("prevalence, contamination and labels apply to P-TAB only")
+    if config.prevalence and config.faults and config.mode == "real":
+        raise ValueError("give a prevalence or a fault count, not both")
     if config.rule_set not in pe.RULE_SETS:
         raise ValueError(f"rule_set must be one of {pe.RULE_SETS}")
     if config.protocol != "P-TAB" and (
@@ -390,6 +409,9 @@ def _evaluate(config: ExecutionConfig, raw: Any, path: str) -> dict[str, Any]:
         fit_cap=config.fit_cap,
         representation=config.representation,
         rule_set=config.rule_set,
+        prevalence=config.prevalence,
+        contamination=config.contamination,
+        label_definition=config.label_definition,
     )
 
 
@@ -400,7 +422,11 @@ def _config_record(config: ExecutionConfig) -> dict[str, Any]:
         del record["profile"]
     if record["fit_cap"] == 0:
         del record["fit_cap"]
-    for key, default in (("representation", "typed"), ("rule_set", "train_constraints")):
+    for key, default in (
+        ("representation", "typed"),
+        ("rule_set", "train_constraints"),
+        *FACTOR_DEFAULTS,
+    ):
         if record[key] == default:
             del record[key]
     return record
@@ -523,6 +549,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--fit-cap", type=int, default=0)
     parser.add_argument("--representation", default="typed")
     parser.add_argument("--rule-set", default="train_constraints")
+    parser.add_argument("--prevalence", type=float, default=0.0)
+    parser.add_argument("--contamination", type=float, default=0.0)
+    parser.add_argument("--label-definition", default="intended")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--authorization", type=Path)
     parser.add_argument("--evidence", type=Path)
@@ -551,6 +580,9 @@ def main(argv: list[str] | None = None) -> int:
         fit_cap=args.fit_cap,
         representation=args.representation,
         rule_set=args.rule_set,
+        prevalence=args.prevalence,
+        contamination=args.contamination,
+        label_definition=args.label_definition,
     )
     try:
         result = execute(

@@ -45,3 +45,8 @@ In the other direction, 12 leaves of the project have no counterpart in the Cata
 2. M1, M2, M3 rule and dependency violations: required for a fair rule-baseline arm (rules see these by construction); needs a rule-set registry per dataset so that the injected violation is detectable by a stated constraint, in the manner of BART's detectability guarantee. Depends on D-01 (which datasets carry constraints).
 3. D8 text-level corruption, D9 inconsistent representation: need text-capable detectors; defer until a text unit exists in the protocol.
 4. T4, T5, X3, O1, O2, W1: already candidates; their data structures belong to M08 and M13 work, not to this issue.
+
+## Readings of 2026-12-22 (partial, model-assisted)
+
+Rahm and Do (2000), pages 1 to 5, is a classic ETL data-problem classification that was listed as not found. Its missing (dummy) values, misfielded values, dependency violations, duplicates and unit differences correspond to leaves D7, D10, M3, D11 and D9. Three of its cases have no leaf: a reference that exists but is wrong, values embedded in one field, and differing aggregation levels across sources. It was not coded entry by entry, so the mapping counts above do not include it. Reading log: `verification/literature/source_readings_2026-12-22.md`.
+

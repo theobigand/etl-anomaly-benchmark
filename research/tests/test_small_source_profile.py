@@ -120,6 +120,9 @@ def test_the_profile_changes_the_digest_but_the_default_keeps_old_digests():
         "fit_cap",
         "representation",
         "rule_set",
+        "prevalence",
+        "contamination",
+        "label_definition",
     ):
         record.pop(key)
     assert base.digest() == hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()

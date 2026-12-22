@@ -19,6 +19,7 @@ from typing import Any
 
 os.environ.setdefault("TQDM_DISABLE", "1")
 
+import injection_validation_units as uv  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.stats import ks_2samp  # noqa: E402
@@ -144,6 +145,23 @@ def apply_fault(
     rows = np.sort(draw(rng, n, max(2, int(round(n * value)))))
     for name in chosen:
         out.loc[out.index[rows], name] = rng.permutation(out.loc[out.index[rows], name].to_numpy())
+    return out
+
+
+def checked_fault(
+    batch: pd.DataFrame,
+    mechanism: str,
+    level: int,
+    rng: np.random.Generator,
+    history: list[pd.DataFrame],
+    sd: pd.Series,
+    rejected: list[dict[str, Any]] | None,
+) -> pd.DataFrame:
+    """``apply_fault`` with its independent validator; a rejection is reported, not refused."""
+    out = apply_fault(batch, mechanism, level, rng, history=history, sd=sd)
+    found = uv.validate_batch(mechanism, SEVERITY[mechanism][level], batch, out, history, sd, TIME)
+    if rejected is not None and not found.passed:
+        rejected.append({"mechanism": mechanism, "level": level, "failed": found.failed})
     return out
 
 
@@ -336,6 +354,7 @@ def deliver(
     rng: np.random.Generator,
     ref: Reference,
     share: float = FAULT_SHARE,
+    rejected: list[dict[str, Any]] | None = None,
 ) -> tuple[list[pd.DataFrame], np.ndarray]:
     """The test stream with a share of its batches faulted by one mechanism, and the truth mask."""
     faulty = np.zeros(len(indices), dtype=bool)
@@ -345,7 +364,7 @@ def deliver(
     out = []
     for position, i in enumerate(indices):
         if faulty[position]:
-            out.append(apply_fault(clean[i], mechanism, level, rng, history=clean[:i], sd=ref.sd))
+            out.append(checked_fault(clean[i], mechanism, level, rng, clean[:i], ref.sd, rejected))
         else:
             out.append(clean[i])
     return out, faulty
@@ -357,6 +376,7 @@ def run_source(
 ) -> dict[str, Any]:  # fmt: skip
     """All mechanisms, severities and detectors on one replayed table (with a time column)."""
     warnings.filterwarnings("ignore")
+    rejected: list[dict[str, Any]] = []
     clean = make_batches(table)
     ref_idx, val_idx, test_idx = split_batches(len(clean))
     reference = [clean[i] for i in ref_idx]
@@ -366,8 +386,8 @@ def run_source(
         picks = draw(rng, len(reference), max(1, int(round(CONTAMINATION_SHARE * len(reference)))))
         for i in picks:
             m = MECHANISMS[int(rng.integers(len(MECHANISMS)))]
-            reference[i] = apply_fault(
-                reference[i], m, int(rng.integers(3)), rng, history=reference[:i], sd=pre.sd
+            reference[i] = checked_fault(
+                reference[i], m, int(rng.integers(3)), rng, reference[:i], pre.sd, rejected
             )
     ref = Reference(reference)
     names = tuple(learned)
@@ -383,7 +403,9 @@ def run_source(
         for mechanism in MECHANISMS:
             for level in LEVELS:
                 rng = np.random.default_rng([seed, MECHANISMS.index(mechanism), level])
-                stream, faulty = deliver(clean, test_idx, mechanism, level, rng, ref)
+                stream, faulty = deliver(
+                    clean, test_idx, mechanism, level, rng, ref, rejected=rejected
+                )
                 raw = profile_stream(ref, stream, clean[test_idx[0] - 1])
                 for d in active:
                     scores = detector_scores(d, ref, raw, fitted, seed)
@@ -417,6 +439,7 @@ def run_source(
         if len(reference) < MIN_REFERENCE_FOR_NEURAL
         else "not run in this pilot",
         "results": results,
+        **({"injection_validation_failed": rejected} if rejected else {}),
     }
 
 

@@ -59,110 +59,128 @@
   {
    "adr": "ADR-0001",
    "layer": "Scientific Core",
-   "name": "Python 3.11 & Conda Lock",
-   "role": "Pinned scientific runtime preserving exact SHA-256 fingerprint across replays."
+   "name": "Python 3.11 and Conda",
+   "role": "Pinned scientific runtime; the environment file is part of the scientific fingerprint.",
+   "status": "used"
   },
   {
    "adr": "ADR-0001",
    "layer": "Scientific Core",
-   "name": "PyOD & PyTorch",
-   "role": "8 classical ML and 6 neural detectors scored under matched evaluation budgets."
+   "name": "PyOD and PyTorch",
+   "role": "Classical and neural detectors of the benchmark.",
+   "status": "used"
   },
   {
-   "adr": "ADR-0002",
-   "layer": "Orchestration",
-   "name": "Apache Airflow",
-   "role": "Schedules ELT DAGs, bounded retries, failure drills, and correlation IDs."
-  },
-  {
-   "adr": "ADR-0003",
-   "layer": "ELT Compute",
-   "name": "Apache Spark (Local)",
-   "role": "Distributed-semantics mart backend verified for cross-engine equivalence."
+   "adr": "ADR-0001",
+   "layer": "Verification",
+   "name": "pytest, Hypothesis, Ruff and mutmut",
+   "role": "Tests, lint and risk-tiered mutation checks that gate changes.",
+   "status": "used"
   },
   {
    "adr": "ADR-0004",
    "layer": "ELT Compute",
-   "name": "DuckDB & Arrow/Parquet",
-   "role": "Embedded columnar ELT engine for zero-overhead local staging and mart builds."
+   "name": "DuckDB, Arrow and Parquet",
+   "role": "Embedded ELT engine and query store for the synthetic pipeline and the archived telemetry.",
+   "status": "used"
   },
   {
    "adr": "ADR-0005",
    "layer": "Data Modeling",
    "name": "dbt Core (dbt-duckdb)",
-   "role": "Declarative SQL staging, intermediate, and mart DAG with schema tests."
+   "role": "SQL staging and mart models with tests over the synthetic pipeline output.",
+   "status": "demonstrated"
+  },
+  {
+   "adr": "ADR-0003",
+   "layer": "ELT Compute",
+   "name": "Apache Spark (local mode)",
+   "role": "Second engine for one mart, checked for equivalence with DuckDB on synthetic rows.",
+   "status": "demonstrated"
   },
   {
    "adr": "ADR-0006",
    "layer": "Relational Store",
    "name": "PostgreSQL",
-   "role": "Enforces primary/foreign-key constraints for referential-integrity drills."
+   "role": "Disposable store for a referential-integrity experiment on synthetic tables.",
+   "status": "demonstrated"
   },
   {
    "adr": "ADR-0007",
    "layer": "Data Quality",
    "name": "Great Expectations",
-   "role": "Declarative contract validation compared fairly against learned detectors."
+   "role": "Rule baseline in the benchmark, and a declared contract over one synthetic pipeline stage.",
+   "status": "used"
+  },
+  {
+   "adr": "ADR-0002",
+   "layer": "Orchestration",
+   "name": "Apache Airflow",
+   "role": "Runs the synthetic ELT and dbt pipeline and the orchestration drills.",
+   "status": "demonstrated"
   },
   {
    "adr": "ADR-0008",
    "layer": "MLOps Tracking",
    "name": "MLflow",
-   "role": "Links pipeline runs, DAG runs, trace IDs, and artifact digests offline."
+   "role": "Records runs of the synthetic pipeline and links their identifiers and artifact digests.",
+   "status": "demonstrated"
   },
   {
    "adr": "ADR-0009",
    "layer": "Instrumentation",
-   "name": "OpenTelemetry & structlog",
-   "role": "Structured JSON events, parent-child traces, and metrics with redaction."
+   "name": "OpenTelemetry and structlog",
+   "role": "Events, traces and metrics of the synthetic pipeline and runner, with redaction.",
+   "status": "demonstrated"
   },
   {
    "adr": "ADR-0010",
    "layer": "Telemetry Collector",
    "name": "Grafana Alloy",
-   "role": "Single OTLP/log collection pipeline decoupling producers from LGTM backends."
+   "role": "One collection path from the producers to the stores.",
+   "status": "demonstrated"
   },
   {
    "adr": "ADR-0011",
    "layer": "Observability",
    "name": "Grafana Loki",
-   "role": "Centralized structured log aggregation correlated by run_id and trace_id."
+   "role": "Log store searched by run and trace identifiers.",
+   "status": "demonstrated"
   },
   {
    "adr": "ADR-0012",
    "layer": "Observability",
    "name": "Grafana Tempo",
-   "role": "Distributed trace backend linking pipeline stages, Spark jobs, and drills."
+   "role": "Trace store for the synthetic pipeline stages.",
+   "status": "demonstrated"
   },
   {
    "adr": "ADR-0013",
    "layer": "Observability",
    "name": "Prometheus",
-   "role": "Scrapes reliability, data freshness, schema drift, and resource metrics."
+   "role": "Metric store for stage durations, retries and data measurements.",
+   "status": "demonstrated"
   },
   {
    "adr": "ADR-0014",
    "layer": "Observability",
-   "name": "Grafana 13.3.2",
-   "role": "Provisioned dashboards and webhook alerts with runbook deep links."
+   "name": "Grafana",
+   "role": "Provisioned dashboards and alerts over the three stores.",
+   "status": "demonstrated"
   },
   {
-   "adr": "ADR-0016",
+   "adr": "",
    "layer": "AIOps",
-   "name": "Drain3 & scikit-learn TF-IDF",
-   "role": "Deterministic local log template mining and classical NLP (no LLMs)."
+   "name": "In-repo log template miner",
+   "role": "Templates for unstructured log lines in the operational text study.",
+   "status": "used"
   },
   {
-   "adr": "ADR-0001",
-   "layer": "Verification",
-   "name": "mutmut 3.8 & pytest",
-   "role": "Risk-tiered L1-L4 mutation governance (80/90/95/98%) and 100% branch gates."
-  },
-  {
-   "adr": "ADR-0015",
+   "adr": "",
    "layer": "Interactive Explorer",
-   "name": "React 19 + TypeScript + Vite",
-   "role": "Static publicly hosted thesis explorer synchronized with committed JSON."
+   "name": "React, TypeScript and Vite",
+   "role": "Local static explorer of the committed results.",
+   "status": "used"
   }
  ],
  "telemetry_overhead": {

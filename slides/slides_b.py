@@ -406,7 +406,7 @@ def build(deck, d):
     # ---------------------------------------------------------------- answers to the research questions
     ans = [("RQ1", "The rule against learned contrast depends on the fault mechanism, and the archived pool shows no clear leader. Neural detectors were not run at unit level."),
            ("RQ2", "Mechanism and severity decide the sign. The profile holds in outline from synthetic to real tables, but not for multivariate and drift cells."),
-           ("RQ3", "The operating point moves precision and recall by an order of magnitude. The chronological against random split is not answered."),
+           ("RQ3", "On two proxy-labelled tables the operating point moves recall several-fold. The chronological against random split is not answered."),
            ("RQ4", "Typical runs take about a second; nested pooled paths are the cost outlier. No claim about production scale.")]
     sv = ""
     for i, (rid, t_) in enumerate(ans):
@@ -422,9 +422,9 @@ def build(deck, d):
     sv += G(T(0, 560, "All four answers are exploratory, on injected faults, with the source group as the unit of inference.", 24, "tx m"), 4, "fade")
     body = svg(1440, 600, sv, "Answers to the four research questions", 80, 240)
     deck.add("rqanswers", "paper", "Research questions", "What the exploratory evidence answers, and what it leaves open", body, [
-        "[step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. No neural detector ran at unit level, so the neural contrasts are open.",
+        "[step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. Neural detectors ran only at library defaults or under a bounded search on exposed tables, so neural contrasts are exploratory and secondary.",
         "[step 2] RQ2. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.",
-        f"[step 3] RQ3. The operating point alone moves precision and recall by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on {d.BP_CLUSTERS} clusters found a between-cluster SD of {d.BP_SIGMA:.2f} for the main contrast; confirming it would need {d.BP_NEED_UPPER} clusters at the upper end of the interval against {d.BP_LEFT} left, so the batch study stays exploratory.",
+        f"[step 3] RQ3. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on {d.BP_CLUSTERS} clusters found a between-cluster SD of {d.BP_SIGMA:.2f} for the main contrast; confirming it would need {d.BP_NEED_UPPER} clusters at the upper end of the interval against {d.BP_LEFT} left, so the batch study stays exploratory.",
         "[step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.",
     ], steps=4, layout="ruled rows")
 

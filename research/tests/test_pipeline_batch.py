@@ -713,7 +713,7 @@ def test_the_generator_of_each_stream_is_keyed_by_seed_mechanism_and_severity(mo
     table = _table()
     states = []
 
-    def capture(clean, indices, mechanism, level, rng, ref, share=pb.FAULT_SHARE):
+    def capture(clean, indices, mechanism, level, rng, ref, share=pb.FAULT_SHARE, **_):
         states.append((mechanism, level, rng.bit_generator.state["state"]["state"]))
         raise RuntimeError("stop")
 

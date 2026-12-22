@@ -187,7 +187,8 @@ def test_the_text_helpers_on_their_boundaries():
 
 def test_the_mechanisms_keep_their_identity_and_their_documented_defaults():
     for name, mechanism in im.MECHANISMS.items():
-        assert mechanism.version == "1.0" and mechanism.identity.startswith("M-TAB-")
+        assert mechanism.version == ("2.0" if name.endswith("_v2") else "1.0")
+        assert mechanism.identity.startswith("M-TAB-")
         assert mechanism.name == name
     assert im.MECHANISMS["shift_correlated"].severity == 4.0
     assert im.MECHANISMS["collective_shift"].severity == 4.0

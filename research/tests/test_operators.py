@@ -103,6 +103,9 @@ def test_default_config_digest_is_unchanged_and_new_fields_change_it():
             "fit_cap",
             "representation",
             "rule_set",
+            "prevalence",
+            "contamination",
+            "label_definition",
         )
     }
     legacy["groups"] = list(legacy["groups"])

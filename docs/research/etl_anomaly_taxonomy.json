@@ -566,7 +566,8 @@
    "unit": "row",
    "ground_truth": "rows with shifted or swapped fields",
    "operators": [
-    "P-X:P-TAB:misaligned_fields"
+    "P-X:P-TAB:misaligned_fields",
+    "P-X:P-TAB:misaligned_fields_v2"
    ],
    "status": "implemented",
    "support": "external catalogue (Bhadauria et al. 2026); operator misaligned_fields (research/injection_rows.py), engine operator of P-TAB; swaps two numeric columns inside a row",

@@ -1,6 +1,6 @@
 # ADR-0002: Apache Airflow
 
-Status: accepted for planning, 2026-11-26. Nothing is installed or imported by this record.
+Status: accepted; installed in a container profile, demonstrated on the synthetic pipeline. Current state: [technology register](../technology_register.json).
 
 | Field | Value |
 |---|---|

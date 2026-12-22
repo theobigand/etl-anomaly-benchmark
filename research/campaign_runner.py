@@ -60,6 +60,11 @@ def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
                         "severity": float(arm["severity"]),
                         "preprocessing": arm.get("preprocessing", "pooled"),
                         **({"fit_cap": int(arm["fit_cap"])} if arm.get("fit_cap") else {}),
+                        **{
+                            k: arm[k]
+                            for k, default in ex.FACTOR_DEFAULTS
+                            if arm.get(k, default) != default
+                        },
                         **(
                             {"representation": arm["representation"]}
                             if arm.get("representation", "typed") != "typed"
@@ -73,6 +78,33 @@ def expand(spec: dict[str, Any]) -> list[dict[str, Any]]:
                     }
                 )
     return rows
+
+
+#: predefined outcomes of one attempt; a validator rejection is never counted as non-applicability
+OUTCOMES = (
+    "completed",
+    "not_applicable",
+    "ineffective_injection",
+    "validator_rejected",
+    "timeout",
+    "detector_failure",
+    "error",
+)
+
+
+def outcome_of(status: str, stderr: str = "") -> str:
+    """Classify one attempt log entry; ``error`` (operator or engine defect) stays visible."""
+    if status in ("completed", "timeout"):
+        return status
+    if "InapplicableFailure" in stderr:
+        return "not_applicable"
+    if "injection_effective" in stderr or "contamination_effective" in stderr:
+        return "ineffective_injection"
+    if "injection_validated" in stderr:
+        return "validator_rejected"
+    if "DetectorFailure" in stderr:
+        return "detector_failure"
+    return "error"
 
 
 def config_for(row: dict[str, Any], spec: dict[str, Any]) -> ex.ExecutionConfig:
@@ -94,6 +126,7 @@ def config_for(row: dict[str, Any], spec: dict[str, Any]) -> ex.ExecutionConfig:
         fit_cap=row.get("fit_cap", 0),
         representation=row.get("representation", "typed"),
         rule_set=row.get("rule_set", "train_constraints"),
+        **{k: row.get(k, default) for k, default in ex.FACTOR_DEFAULTS},
     )
 
 

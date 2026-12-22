@@ -24,9 +24,11 @@ from typing import Any
 
 import domain_rules as dru
 import fault_protocols as fp
+import ground_truth as gt
 import injection_mechanisms as im
 import injection_rows as ir
 import injection_validation as iv
+import injection_validation_units as uv
 import numpy as np
 import obs_failures as of
 import pandas as pd
@@ -643,6 +645,7 @@ MECHANISM_OPERATORS = {
     "order_violation": im.order_violation,
     "representation_variant": im.representation_variant,
     "text_typo": im.text_typo,
+    "misaligned_fields_v2": im.misaligned_fields_v2,
 }
 
 
@@ -878,9 +881,11 @@ def _all_changed(protocol: str, before: Any, after: Any, truth: list[str]) -> bo
 
 
 def _validate_injection(protocol, operator, before, after, truth, severity, requested):
-    """Independent ground-truth validation of a tabular injection (None without a validator)."""
+    """Independent ground-truth validation of an injection (None without a validator)."""
     if protocol != "P-TAB":
-        return None
+        return uv.validate_units(
+            protocol, operator, before, after, truth, severity, requested, ur.WINDOW
+        )
     name = operator
     if operator in ("registered", "scale", "shift"):
         if not im.usable_numeric(before):
@@ -983,6 +988,9 @@ def evaluate_data(
     fit_cap: int = 0,
     representation: str = "typed",
     rule_set: str = "train_constraints",
+    prevalence: float = 0.0,
+    contamination: float = 0.0,
+    label_definition: str = "intended",
 ) -> dict[str, Any]:
     """Partition -> post-split inject -> fit -> score -> budget evaluation on protocol-shaped data.
 
@@ -995,6 +1003,11 @@ def evaluate_data(
     (rules from the training rows), ``ge_generic`` (a generic Great Expectations suite fitted on the
     training rows) or ``domain_oracle`` (constraints read from the complete clean table, which is
     more information than the training rows hold).
+
+    P-TAB only: ``prevalence`` > 0 injects that share of the test rows instead of ``faults``;
+    ``contamination`` > 0 injects that share of the training rows with the same operator, under a
+    separate seed (the validation partition is fitted on by nothing, so it is never contaminated);
+    ``label_definition`` ``effective`` keeps only the labelled rows that actually changed.
 
     Returns the metrics plus ``detail`` (scores, truth, alerts) for artifact persistence.
     """
@@ -1010,7 +1023,21 @@ def evaluate_data(
         raise of.InapplicableFailure("a rule baseline has no representation")
     if not use_rule_baseline and rule_set != "train_constraints":
         raise of.InapplicableFailure("a rule set applies to the rule baseline only")
+    if not (0 <= prevalence < 1 and 0 <= contamination < 1):
+        raise ValueError("prevalence and contamination lie in [0, 1)")
+    if label_definition not in gt.LABEL_DEFINITIONS:
+        raise ValueError(f"label_definition must be one of {gt.LABEL_DEFINITIONS}")
+    factors = bool(prevalence or contamination or label_definition != "intended")
+    if factors and protocol != "P-TAB":
+        raise of.InapplicableFailure("prevalence, contamination and labels apply to P-TAB only")
+    if prevalence and faults:
+        raise ValueError("give a prevalence or a fault count, not both")
+    if contamination and rule_set == "domain_oracle":
+        raise of.InapplicableFailure("the domain oracle reads the clean table, not training rows")
     parts, summary = partition_units(protocol, raw, get_profile(profile).fractions)
+    if prevalence:
+        registered_positives(summary.test_units, budget, profile)  # the size floor still holds
+        faults = max(1, int(round(prevalence * summary.test_units)))
     if faults == 0:
         faults = registered_positives(summary.test_units, budget, profile)
     audit: dict[str, Any] = {}
@@ -1024,6 +1051,23 @@ def evaluate_data(
     input_unmodified = ur._same(test_before, parts["test"]) and ur._same(
         train_before, parts["train"]
     )
+    requested = faults
+    intended = len(truth)
+    if label_definition == "effective":
+        truth = gt.effective_rows(test_before, injected, truth)
+    contaminated: list[str] = []
+    contamination_checks: dict[str, bool] = {}
+    if contamination:
+        clean = parts["train"]
+        count = max(1, int(round(contamination * len(clean))))
+        # a separate stream: the training faults never reuse the test draw
+        dirty, contaminated = _inject_test(
+            protocol, clean, count, (seed + 104_729) % 2**32, path, operator, severity
+        )
+        contamination_checks["contamination_effective"] = bool(contaminated) and (
+            injected_units_changed(protocol, clean, dirty, contaminated)
+        )
+        parts["train"] = dirty
     if use_rule_baseline:
         if protocol == "P-TAB":
             fit_part = parts["train"]
@@ -1066,14 +1110,15 @@ def evaluate_data(
         "input_unmodified": input_unmodified,
         "deterministic": deterministic,
         "truth_inside_test_units": set(truth) <= set(scores.index),
-        "fault_count": len(truth) == faults,
+        "fault_count": intended == requested and bool(truth),
         "injection_effective": injected_units_changed(protocol, test_before, injected, truth),
         "non_empty_partitions": summary.train_units > 0
         and summary.validation_units > 0
         and summary.test_units > 0,
     }
+    checks.update(contamination_checks)
     validation = _validate_injection(
-        protocol, operator, test_before, injected, truth, severity, faults
+        protocol, operator, test_before, injected, truth, severity, len(truth)
     )
     legacy_failed: list[str] = []
     if validation is not None and operator in im.MECHANISMS:
@@ -1095,6 +1140,23 @@ def evaluate_data(
         "max_recall": us.max_recall(k, len(truth)),
         "checks": checks,
         **({"injection_validation_failed": legacy_failed} if legacy_failed else {}),
+        "metrics": gt.metrics(scores, truth, list(alerts)),
+        **(
+            {
+                "factors": {
+                    "prevalence": prevalence,
+                    "contamination": contamination,
+                    "label_definition": label_definition,
+                    "intended_positives": intended,
+                    "effective_positives": len(truth),
+                    "contaminated_training_rows": len(contaminated),
+                    "contaminated_validation_rows": 0,
+                    "calibration": "none: the alerts are the top of the budget",
+                }
+            }
+            if factors
+            else {}
+        ),
         "detail": {"scores": scores, "truth": list(truth), "alerts": list(alerts)},
     }
 
