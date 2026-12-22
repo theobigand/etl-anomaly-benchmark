@@ -18,6 +18,7 @@ returned as is. A failed run writes ``failure.json`` and re-raises; nothing is r
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import importlib
 import json
@@ -36,6 +37,7 @@ import detector_registry as dr
 import obs_events
 import obs_failures as of
 import obs_logging
+import obs_tracing
 import pandas as pd
 import protocol_engine as pe
 import unit_runner as ur
@@ -647,17 +649,25 @@ def main(argv: list[str] | None = None) -> int:
         label_definition=args.label_definition,
     )
     observed: dict[str, Any] = {}
+    span: Any = contextlib.nullcontext()
     if args.events:
         observed["report"] = event_reporter(args.events, config.digest()[:16])
-    try:
-        result = execute(
-            config,
-            output=args.output,
-            authorization=args.authorization,
-            evidence=args.evidence,
-            views=args.views,
-            **observed,
+        span = obs_tracing.span(
+            "unit_executor.run",
+            protocol=config.protocol,
+            detector=config.detector,
+            mode=config.mode,
         )
+    try:
+        with span:
+            result = execute(
+                config,
+                output=args.output,
+                authorization=args.authorization,
+                evidence=args.evidence,
+                views=args.views,
+                **observed,
+            )
     except (PermissionError, of.Failure, ValueError) as error:
         print(f"refused: {error}", file=sys.stderr)
         return 2

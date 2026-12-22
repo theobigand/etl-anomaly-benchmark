@@ -29,6 +29,7 @@ import tempfile
 import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -91,6 +92,7 @@ def event_reporter(path: Path, batch: str) -> Callable[..., None]:
 
     import obs_events
     import obs_logging
+    import obs_tracing
 
     obs_logging.configure(
         {"ETL_LOG_DEST": "file", "ETL_LOG_FILE": str(path), "ETL_LOG_FORMAT": "json"}
@@ -103,6 +105,7 @@ def event_reporter(path: Path, batch: str) -> Callable[..., None]:
         with obs_events.bind(pipeline_run_id=batch):
             obs_events.emit(logger, event, **fields)
 
+    report.span = obs_tracing.span  # type: ignore[attr-defined]  # a no-op without OpenTelemetry
     return report
 
 
@@ -202,22 +205,31 @@ def run_jobs(
             run.mkdir(parents=True)
         note("stage.started", stage=job.id, attempt=attempt, run_dir=str(run) if run else None)
         began = time.monotonic()
+        span = getattr(report, "span", None)
         try:
-            outcome = scratch.run_bounded(
-                [token.replace("{run_dir}", str(run)) for token in job.command]
-                if run
-                else list(job.command),
-                area,
-                int(budget.scratch_budget_gb * GIB),
-                keep_on_success,
-                keep_on_failure,
-                poll_seconds,
-                environment={"ETLB_RUN_DIR": str(run)} if run else None,
-            )
+            with span("jobs.job", stage=job.id, attempt=attempt) if span else nullcontext():
+                outcome = scratch.run_bounded(
+                    [token.replace("{run_dir}", str(run)) for token in job.command]
+                    if run
+                    else list(job.command),
+                    area,
+                    int(budget.scratch_budget_gb * GIB),
+                    keep_on_success,
+                    keep_on_failure,
+                    poll_seconds,
+                    environment={"ETLB_RUN_DIR": str(run)} if run else None,
+                )
         except OSError as error:  # the command could not even be started
             status[job.id] = "failed"
             if run:
                 run_seal.seal(run, "failed", str(error))
+                note(
+                    "artifact.written",
+                    stage=job.id,
+                    attempt=attempt,
+                    run_dir=str(run),
+                    kind="seal",
+                )
             _append(
                 ledger,
                 {
@@ -241,6 +253,7 @@ def run_jobs(
             run_seal.seal(
                 run, "ok" if result == "ok" else "failed", "" if result == "ok" else result
             )
+            note("artifact.written", stage=job.id, attempt=attempt, run_dir=str(run), kind="seal")
         _append(
             ledger,
             {

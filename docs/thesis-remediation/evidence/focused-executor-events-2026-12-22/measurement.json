@@ -130,11 +130,11 @@
    "threshold": 95
   },
   "research/unit_executor.py": {
-   "eligible": 1393,
-   "killed": 1377,
+   "eligible": 1405,
+   "killed": 1389,
    "level": "L4",
-   "raw_score": 98.85,
-   "source_sha256": "a962ae9a650ed13fa9cfa34f973f7c8e0c789d0c665f103ffc7cb4309550e677",
+   "raw_score": 98.86,
+   "source_sha256": "0ec7f42997514d56c9bc0f1d854dd35c565d8ca543ab9c00330d59ff3b50b909",
    "status": "PASS_RAW",
    "survived": 16,
    "threshold": 98
