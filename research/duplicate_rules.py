@@ -20,6 +20,7 @@ from scipy.spatial.distance import cdist
 
 SCOPES = ("batch", "history")
 CHUNK = 500
+MISSING = "\0missing"  # a missing cell of a non-numeric column, equal to itself
 
 
 class DuplicateDistance:
@@ -44,8 +45,8 @@ class DuplicateDistance:
     def _encode(self, frame: pd.DataFrame, codes: dict[str, dict]) -> tuple[np.ndarray, ...]:
         values = frame[self.numeric].astype("float64")
         scaled = ((values - self.mean) / self.std).fillna(0.0).to_numpy()
-        missing = values.isna().to_numpy("float64")
-        text = frame[self.other].astype("string").fillna("\0missing")
+        missing = values.isna().to_numpy()
+        text = frame[self.other].astype("string").fillna(MISSING)
         coded = (
             np.column_stack([text[c].map(codes[c]).to_numpy("float64") for c in self.other])
             if self.other
@@ -58,10 +59,10 @@ class DuplicateDistance:
         codes = {}
         for column in self.other:
             seen = pd.concat([frame[column], reference[column]]).astype("string")
-            codes[column] = {v: i for i, v in enumerate(seen.fillna("\0missing").unique())}
+            codes[column] = {v: i for i, v in enumerate(seen.fillna(MISSING).unique())}
         left, left_text = self._encode(frame, codes)
         right, right_text = self._encode(reference, codes)
-        closest = np.full(len(frame), np.inf)
+        closest = np.empty(len(frame))
         for start in range(0, len(frame), CHUNK):
             stop = min(start + CHUNK, len(frame))
             distance = cdist(left[start:stop], right, "sqeuclidean")
@@ -70,4 +71,4 @@ class DuplicateDistance:
             if self.scope == "batch":
                 distance[np.arange(stop - start), np.arange(start, stop)] = np.inf
             closest[start:stop] = distance.min(axis=1)
-        return pd.Series(-closest, index=[str(i) for i in frame.index], dtype=float)
+        return pd.Series(-closest, index=[str(i) for i in frame.index])
