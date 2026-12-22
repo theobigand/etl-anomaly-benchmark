@@ -59,7 +59,7 @@ def test_parse_adrs_and_parse_runbooks_extract_structured_entries(tmp_path):
             "id": "ADR-0002",
             "slug": "ADR-0002-bare",
             "source_path": "docs/architecture/adr/ADR-0002-bare.md",
-            "status": "Accepted",
+            "status": "not recorded",
             "title": "ADR-0002-bare",
         },
     ]
@@ -285,3 +285,8 @@ def test_export_all_on_committed_evidence_is_public_safe_and_complete(tmp_path, 
     assert se.main(["--root", str(ROOT), "--public-dir", str(pub2), "--no-media"]) == 0
     assert not (pub2 / "media").exists()
     assert not (pub2 / "publications").exists()
+
+
+def test_a_status_line_is_read_up_to_its_first_clause(tmp_path):
+    (tmp_path / "ADR-0001-a.md").write_text("# A\n\nStatus: superseded on 2026-12-21; removed.\n")
+    assert se.parse_adrs(tmp_path)[0]["status"] == "superseded on 2026-12-21"
