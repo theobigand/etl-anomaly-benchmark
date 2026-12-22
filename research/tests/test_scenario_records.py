@@ -328,6 +328,7 @@ def test_a_database_scenario_compares_the_source_before_and_after(monkeypatch, s
     monkeypatch.setitem(sf.DATABASE_SCENARIOS, "a_very_long_scenario_name", lambda d, n: f"{d}:{n}")
     record = sf.run_database_scenario("a_very_long_scenario_name", DATA, "dsn")
     assert record.pop("seconds") == 1.235
+    assert [e["event"] for e in record.pop("telemetry")] == record["events"]
     assert opened == [("dsn", "etl_scn_db")] * 2
     assert record == {
         "scenario": "a_very_long_scenario_name",
@@ -335,16 +336,14 @@ def test_a_database_scenario_compares_the_source_before_and_after(monkeypatch, s
         "recovered": not changed,
         "stable": not changed,
         "events": ["run.started", "run.failed" if changed else "run.completed"],
-        "incidents": int(changed),
         "retried": False,
         "failures": [],
-        "telemetry_ok": not changed,
     }
     assert seen == [("dsn", True, "a_very_long_scenario"), ("dsn", "etl_scn_db", DATA, 2)]
 
 
 def test_the_report_is_written_and_its_verdict_needs_every_part(monkeypatch, tmp_path):
-    good = {"recovered": True, "stable": True, "telemetry_ok": True}
+    good = {"recovered": True, "stable": True}
     calls = []
     monkeypatch.setattr(
         sf, "run_scenario", lambda name, data, out: calls.append((name, out)) or dict(good)
@@ -395,13 +394,12 @@ def test_a_scenario_is_timed_and_gets_its_own_sink(monkeypatch, tmp_path):
         "detected",
         "events",
         "failures",
-        "incidents",
         "recovered",
         "retried",
         "scenario",
         "seconds",
         "stable",
-        "telemetry_ok",
+        "telemetry",
     ]
 
 

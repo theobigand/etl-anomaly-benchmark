@@ -40,6 +40,18 @@ checks. DuckDB is the analytical sink: one writer, columnar queries. SQLite stay
 The generated data is plain Python (drop, repeat, reorder or corrupt it), the partner file is text, and
 `scenario_pipeline.load` takes a `fail` hook called before each commit.
 
+## Failure scenarios
+
+`scenario_failures.py` breaks one thing at a time (reference service down, renamed partner column, lost,
+repeated or late events, unknown product, failed transformation, crash before commit, memory limit; with
+PostgreSQL: refused connection, lock contention, constraint violation), checks that the recovered result
+matches the expected one and writes each scenario's events. The existing incident grouping reads those
+events in the tests; no dashboard or alert consumes them yet, and none of the scenarios runs under Airflow.
+
+```sh
+python research/scenario_failures.py --out <dir>
+```
+
 ## Sizes
 
 Tiers of 1,000, 10,000, 100,000 and 1,000,000 orders are climbed until free disk falls below 20 GB, a tier

@@ -1,9 +1,9 @@
 """Failure scenarios of the reference scenario: injection, assertions and telemetry (#353).
 
 Each scenario breaks one thing in the synthetic pipeline, shows how the failure is seen, recovers
-and checks the result against the oracle. Events use the platform schema and are then read by the
-existing incident grouping (``incident_correlation``), so a failure that fails a stage must come out
-as an incident. Synthetic data only; nothing here is a production or a chaos test.
+and checks the result against the oracle. The report keeps each scenario's events in the platform
+schema, in the form the incident grouping reads; this module does not import that analysis, which
+belongs to the AIOps domain. Synthetic data only; nothing here is a production or a chaos test.
 """
 
 from __future__ import annotations
@@ -20,7 +20,6 @@ from pathlib import Path
 from typing import Any
 
 import elt_duckdb
-import incident_correlation
 import obs_events
 import obs_failures
 import scenario as sc
@@ -292,21 +291,18 @@ DATABASE_SCENARIOS = {
 
 
 def _record(name: str, events: list[dict[str, Any]], entry: dict[str, Any]) -> dict[str, Any]:
-    incidents = incident_correlation.group(events)
-    failed = any(e["event"] == "stage.failed" for e in events)
     retried = any(e["event"] == "stage.retrying" for e in events)
     return {
         "scenario": name,
         **entry,
         "events": [e["event"] for e in events],
-        "incidents": len(incidents),
+        "telemetry": events,
         "retried": retried,
         "failures": [
             [e["stage"], e["failure_class"], e["attempt"], e.get("error", "retrying")]
             for e in events
             if e["event"] in ("stage.failed", "stage.retrying")
         ],
-        "telemetry_ok": len(incidents) == int(failed),
     }
 
 
@@ -363,7 +359,7 @@ def run_all(out: Path, seed: int, orders: int, dsn: str | None = None) -> dict[s
         "orders": orders,
         "database_scenarios": "run" if dsn else "not run: no PostgreSQL",
         "scenarios": records,
-        "passed": all(r["recovered"] and r["stable"] and r["telemetry_ok"] for r in records),
+        "passed": all(r["recovered"] and r["stable"] for r in records),
     }
     (out / "failures.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     return report

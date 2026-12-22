@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 pytest.importorskip("duckdb")
 pytest.importorskip("pyarrow")
+import incident_correlation  # noqa: E402
 import obs_events  # noqa: E402
 import scenario as sc  # noqa: E402
 import scenario_failures as sf  # noqa: E402
@@ -60,9 +61,13 @@ def test_a_scenario_is_seen_recovered_stable_and_reproducible(name, tmp_path):
     seen, events, incidents, retried = EXPECTED[name]
     record = sf.run_scenario(name, DATA, tmp_path)
     again = sf.run_scenario(name, DATA, tmp_path)
-    assert {k: v for k, v in record.items() if k != "seconds"} == {
-        k: v for k, v in again.items() if k != "seconds"
+    varying = ("seconds", "telemetry")
+    assert {k: v for k, v in record.items() if k not in varying} == {
+        k: v for k, v in again.items() if k not in varying
     }
+    # the existing incident grouping, run over the reported telemetry, is the investigation
+    assert len(incident_correlation.group(record["telemetry"])) == incidents
+    assert [e["event"] for e in record["telemetry"]] == events
     if seen is None:
         orphans = int(record["detected"].split()[0])
         assert record["detected"] == f"{orphans} orphan statuses" and orphans > 0
@@ -73,8 +78,8 @@ def test_a_scenario_is_seen_recovered_stable_and_reproducible(name, tmp_path):
         assert record["detected"] == seen
     assert record["scenario"] == name
     assert record["events"] == events
-    assert (record["incidents"], record["retried"]) == (incidents, retried)
-    assert record["recovered"] and record["stable"] and record["telemetry_ok"]
+    assert record["retried"] == retried
+    assert record["recovered"] and record["stable"]
     if seen is not None:
         assert record["failures"] == FAILURES.get(name, [])
     assert 0 <= record["seconds"] < 60
@@ -87,7 +92,7 @@ def test_a_scenario_that_does_not_recover_is_reported(tmp_path, monkeypatch):
     record = sf.run_scenario("duplicate_events", DATA, tmp_path)
     assert record["recovered"] is False and record["stable"] is False
     assert record["events"] == ["run.started", "run.failed"]
-    assert record["incidents"] == 1 and record["telemetry_ok"] is False
+    assert len(incident_correlation.group(record["telemetry"])) == 1
     monkeypatch.delenv("PG_DSN", raising=False)
     assert sf.main(["--out", str(tmp_path / "cli"), "--orders", "300"]) == 1
 
@@ -119,7 +124,12 @@ def test_the_database_scenarios_against_a_server(tmp_path):
     report = sf.run_all(tmp_path, 1, 300, os.environ["PG_DSN"])
     assert report["passed"] and report["database_scenarios"] == "run"
     seen = {
-        r["scenario"]: (r["detected"], r["retried"], r["incidents"]) for r in report["scenarios"]
+        r["scenario"]: (
+            r["detected"],
+            r["retried"],
+            len(incident_correlation.group(r["telemetry"])),
+        )
+        for r in report["scenarios"]
     }
     assert seen["database_outage"] == ("connected on attempt 2", True, 0)
     assert seen["lock_contention"] == ("succeeded after release", True, 0)
