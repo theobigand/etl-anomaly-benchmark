@@ -1,0 +1,11 @@
+{
+ "approved": "2026-12-22",
+ "decision_record": "docs/roadmap/APPROVED_DECISIONS_2026-12-22.md",
+ "groups": [
+  "ibm_cloud_console_v1.0"
+ ],
+ "protocol": "P-TS",
+ "purpose": "descriptive",
+ "study": "ibm-telemetry-2026-12-22",
+ "unit": "time_window"
+}

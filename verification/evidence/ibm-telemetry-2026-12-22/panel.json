@@ -1,0 +1,33 @@
+{
+ "evidence_class": "natural (operations telemetry, not ETL data)",
+ "groups": [
+  "4tu_bpic12",
+  "4tu_bpic13_incidents",
+  "4tu_bpic14",
+  "4tu_bpic15_m5",
+  "4tu_bpic18",
+  "4tu_bpic19",
+  "4tu_bpic20_domestic",
+  "4tu_bpic20_international",
+  "4tu_road_fines",
+  "4tu_sepsis",
+  "austin_apd_cad",
+  "cincinnati_ecc_calls",
+  "cincinnati_fire_cad",
+  "ibm_cloud_console_v1.0"
+ ],
+ "note": "superset of the event-window descriptive panel so that study stays authorised",
+ "panel_sha256": "36b8161174ebb10862ecc7ab2675bbd3372ee70a60fa22b732821cfcfdc4fb47",
+ "purpose": "descriptive",
+ "record": {
+  "files": {
+   "anomaly_windows.csv": "md5:d87f9add1d127c66dbe6158ae56c2a64",
+   "pivoted_data_all.parquet": "md5:d2b515002dadd0a339f682f4b53c6ba1"
+  },
+  "licence": "CC-BY-4.0",
+  "retrieved": "2026-12-22",
+  "version": "v1.0",
+  "zenodo": "14062900"
+ },
+ "study": "ibm-telemetry-2026-12-22"
+}
