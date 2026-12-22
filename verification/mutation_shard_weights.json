@@ -35,6 +35,7 @@
  "research/dashboard.py": 197,
  "research/data_observability.py": 125,
  "research/dataset_catalog.py": 782,
+ "research/dataset_inventory.py": 260,
  "research/dataset_registry.py": 417,
  "research/dbt_runner.py": 282,
  "research/deep_support.py": 14,

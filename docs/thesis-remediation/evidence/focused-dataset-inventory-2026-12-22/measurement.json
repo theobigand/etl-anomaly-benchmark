@@ -1,0 +1,45 @@
+{
+ "base_head": "3d87df4b8bd66f05de36054185086391fbff7c73",
+ "command": "python -m mutmut run in a scratch copy on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the module, test selection = its test files)",
+ "date": "2026-12-22",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)"
+ },
+ "kind": "local focused measurement; not the controller campaign, not attested",
+ "modules": {
+  "research/dataset_inventory.py": {
+   "eligible": 580,
+   "killed": 562,
+   "level": "L3",
+   "raw_score": 96.9,
+   "source_sha256": "b0406339930a82a9c7e6c8532d97c0dad0068f15a24813fad83e576765e1a26e",
+   "status": "PASS_RAW",
+   "survived": 18,
+   "threshold": 95
+  }
+ },
+ "note": "survivors are not reviewed for equivalence",
+ "survivors": {
+  "research/dataset_inventory.py": [
+   "research.dataset_inventory.x__pool__mutmut_81",
+   "research.dataset_inventory.x__pool__mutmut_88",
+   "research.dataset_inventory.x__pool__mutmut_102",
+   "research.dataset_inventory.x__pool__mutmut_103",
+   "research.dataset_inventory.x__pool__mutmut_104",
+   "research.dataset_inventory.x_main__mutmut_2",
+   "research.dataset_inventory.x_main__mutmut_3",
+   "research.dataset_inventory.x_main__mutmut_6",
+   "research.dataset_inventory.x_main__mutmut_9",
+   "research.dataset_inventory.x_main__mutmut_12",
+   "research.dataset_inventory.x_main__mutmut_13",
+   "research.dataset_inventory.x_main__mutmut_14",
+   "research.dataset_inventory.x_main__mutmut_30",
+   "research.dataset_inventory.x_main__mutmut_31",
+   "research.dataset_inventory.x_main__mutmut_33",
+   "research.dataset_inventory.x_main__mutmut_34",
+   "research.dataset_inventory.x_main__mutmut_36",
+   "research.dataset_inventory.x_main__mutmut_37"
+  ]
+ }
+}

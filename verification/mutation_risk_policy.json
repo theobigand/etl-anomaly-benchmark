@@ -161,6 +161,10 @@
    "level": "L3",
    "reason": "Catalog identities, duplicate-representation checks and independent-source counts are reported as experimental denominators."
   },
+  "research/dataset_inventory.py": {
+   "level": "L3",
+   "reason": "Regenerates the dataset catalog with licences, exposure and disposition per identity; its counts and exposure values are reported as experimental denominators and governance facts."
+  },
   "research/dataset_registry.py": {
    "level": "L4",
    "reason": "Pinned source downloads, integrity hashes, label diagnostics and rights bind datasets."
