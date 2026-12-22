@@ -11,8 +11,7 @@
    "base_class": 3,
    "component": 6,
    "configuration_wrapper": 20,
-   "outside_registry": 5,
-   "unclassified": 1
+   "outside_registry": 6
   },
   "registered": 20
  },
@@ -117,8 +116,8 @@
   },
   "RunningZScore": {
    "file": "research/unit_temporal.py",
-   "note": "",
-   "role": "unclassified",
+   "note": "incremental z-score of the ordered-evaluation engine; the only incremental detector; not in the registry",
+   "role": "outside_registry",
    "test_files": [
     "research/tests/test_unit_telemetry.py",
     "research/tests/test_unit_telemetry_exact.py",
