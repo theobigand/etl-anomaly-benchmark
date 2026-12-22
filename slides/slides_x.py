@@ -32,6 +32,7 @@ def build(deck, d):
              ("exploratory_evaluation_e3", "Study E3, new clusters", "alt", "solid", 1),
              ("exploratory_evaluation_e4", "Study E4, small sources", "data", "solid", 1),
              ("reserved_holdout", "Unevaluated reserve", "fault", "solid", 2),
+             ("attempted_without_result", "Attempted, no result", "fault", "hollow", 3),
              ("excluded_with_evidence", "Excluded, below every floor", "fg", "hollow", 3),
              ("descriptive_profile_only", "Profile only, reason recorded", "fg", "hollow", 3)]
     sv, x = "", 0

@@ -52,7 +52,7 @@ assert facts["scientific_freeze_active"] is True and R["groups_executed"] == 0
 # ---------------------------------------------------------------- corpus
 put("nGroups", R["groups_acquired"]); put("nClusters", R["clusters_total"])
 put("nPart", R["participations"]); put("nExecuted", R["groups_executed"])
-_mx = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json").read_text())
+_mx = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json").read_text())
 assert _mx["groups"] == R["groups_acquired"]
 put("nEval", sum(_mx["counts"][k] for k in ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3", "exploratory_evaluation_e4")))
 _rc, _rk = _mx["counts"], _mx["clusters_by_disposition"]
@@ -285,7 +285,7 @@ put("fpMeas", provenance.measurement_fingerprint()[:8] + "\\ldots{}" + provenanc
 # ---------------------------------------------------------------- capacity, counts, exploratory program (added 2026-12-06)
 import target_framework as tf  # noqa: E402
 
-_cov = j(ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json")
+_cov = j(ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json")
 _sz = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/report_merged_with_rule_v2_rerun.json")["sizing"]
 _d05 = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/d05_sensitivity.json")
 _req = {r["design_effect"]: r["clusters"] for r in _sz["by_design_effect"]}
@@ -524,7 +524,8 @@ _e3x = j(EVID / "exploratory-e3-new-clusters-2026-12-05/analysis/extension_repor
 for _tag, _name in (("old", "EOne"), ("new", "EThree")):
     _sd = [a[_tag]["analysis"]["sd"] for k, a in _e3x.items() if k.startswith("P-TAB")]
     put("sd" + _name + "Lo", min(_sd), ".2f"); put("sd" + _name + "Hi", max(_sd), ".2f")
-assert _e4i["groups_evaluated"] == sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
+# the report predates the correction of 2026-12-23: two pilot groups never produced a result
+assert _e4i["groups_evaluated"] == _mx["counts"]["attempted_without_result"] + sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
 put("nEvalBeforeE4", _e4i["groups_evaluated"] - _cov["counts"]["exploratory_evaluation_e4"])
 put("nUnused", _e4i["groups"] - _e4i["groups_evaluated"])
 _rc4 = _e4i["reason_codes"]

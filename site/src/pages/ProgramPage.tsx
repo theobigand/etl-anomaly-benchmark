@@ -7,6 +7,7 @@ const DISPOSITION_LABELS: Record<string, string> = {
   exploratory_evaluation_e2: "Run in the second study (structural protocols)",
   exploratory_evaluation_e3: "Evaluated in the third study",
   exploratory_evaluation_e4: "Evaluated in the fourth study",
+  attempted_without_result: "Attempted, no result",
   represented_by_cluster_sibling: "Cluster already represented",
   reserved_holdout: "Reserved for confirmation (unexposed)",
   reserved_outcome_exposed: "Unevaluated, outcome-exposed (not confirmatory)",

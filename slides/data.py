@@ -220,7 +220,7 @@ EW_KNN_TIME, EW_KNN_RANDOM = (
     _EWS["count_1000|random|knn"]["median_false_alert"],
 )
 MATRIX = json.loads(
-    (ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json").read_text()
+    (ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json").read_text()
 )
 E3_REPORT = json.loads(
     (
