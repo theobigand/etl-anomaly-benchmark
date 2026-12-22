@@ -1,0 +1,141 @@
+version: 2
+models:
+  - name: stg_catalog
+    description: Typed catalog rows. Grain (kind, dataset_id).
+    columns:
+      - name: kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [acquired_source, candidate_table, historical_file, labelled_series, pool_table, provenance_group, registered_view, ungrouped_record]
+      - name: dataset_id
+        data_tests: [not_null]
+      - name: disposition
+        data_tests:
+          - not_null
+  - name: stg_job_attempt
+    description: One ledger or campaign attempt. Grain (source, line_no).
+    columns:
+      - name: job_id
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [ok, completed, failed, over_budget, deferred, duplicate, refused, timeout]
+  - name: stg_job_event
+    description: One structured job event. Grain one source line.
+    columns:
+      - name: event
+        data_tests: [not_null]
+  - name: stg_scn_order
+    description: First delivery of each order. Grain order_id.
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+  - name: stg_scn_line
+    description: Order lines, one per (order_id, line_no).
+    columns:
+      - name: sku
+        data_tests: [not_null]
+  - name: int_job
+    description: Attempts of a job added up. Grain (batch, job_id).
+  - name: int_scn_rejection
+    description: Contract violations. Grain (event_id, reason).
+    columns:
+      - name: reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [unknown_customer, unknown_product, invalid_amount]
+  - name: int_scn_paid_order
+    description: Accepted, paid, not cancelled orders with their amount. Grain order_id.
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+      - name: tier
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [basic, plus, premium]
+  - name: dim_dataset
+    description: The governed dataset dimension. Grain (kind, dataset_id). Consumed by catalog queries and the warehouse report.
+    columns:
+      - name: dataset_id
+        data_tests: [not_null]
+  - name: mart_corpus_disposition
+    description: Datasets by kind, disposition, exposure and reserve status.
+    columns:
+      - name: datasets
+        data_tests: [not_null]
+  - name: mart_corpus_coverage
+    description: Coverage ratios of the acquired provenance groups. Grain kpi.
+    columns:
+      - name: kpi
+        data_tests: [not_null, unique]
+  - name: fct_study_estimate
+    description: Arm estimates of committed exploratory study reports. Grain (study, report, arm).
+    columns:
+      - name: source_sha256
+        data_tests: [not_null]
+      - name: mean
+        data_tests: [not_null]
+  - name: mart_job_reliability
+    description: Success, retry and deferral of the project's job batches. Grain batch.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: batch
+        data_type: varchar
+        data_tests: [not_null, unique]
+      - name: jobs
+        data_type: bigint
+      - name: jobs_succeeded
+        data_type: bigint
+      - name: jobs_retried
+        data_type: bigint
+      - name: attempts
+        data_type: hugeint
+      - name: deferrals
+        data_type: hugeint
+      - name: success_rate
+        data_type: double
+      - name: retry_rate
+        data_type: double
+      - name: evidence_class
+        data_type: varchar
+  - name: mart_failure_episode
+    description: Failed attempts by batch and class. Grain (batch, failure_class).
+    columns:
+      - name: failure_class
+        data_tests: [not_null]
+  - name: mart_job_duration
+    description: Start-to-seal time of attempts that recorded events. Grain (batch, job_id, attempt).
+  - name: mart_scn_daily_revenue
+    description: Revenue by day and customer tier of accepted paid orders (synthetic).
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: day
+        data_type: varchar
+        data_tests: [not_null]
+      - name: tier
+        data_type: varchar
+      - name: orders
+        data_type: bigint
+      - name: amount_cents
+        data_type: bigint
+      - name: evidence_class
+        data_type: varchar
+  - name: mart_scn_unshipped
+    description: Paid orders with no partner shipment (synthetic).
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+  - name: mart_scn_quarantine
+    description: Events kept out of the marts, with the reason (synthetic).
+    columns:
+      - name: reason
+        data_tests: [not_null]

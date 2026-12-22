@@ -1,0 +1,227 @@
+"""Load the raw tables of the research and operational warehouse (#341).
+
+It copies, and never computes a result: the dataset catalog (``dataset_inventory --out``), the KPI
+catalog output (``kpi_catalog --output``), the committed utilization ledger, exposure inventory and
+study reports, the project's own job records (``telemetry_jobs``) and one seeded synthetic order
+scenario. Models, tests and lineage are the dbt project ``platform/dbt_warehouse``. No dataset file,
+row-level label or raw score is opened. Loading again replaces the snapshot tables and only appends
+to the job tables. ``make warehouse`` runs the whole flow.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from collections.abc import Iterable, Sequence
+from pathlib import Path
+from typing import Any
+
+import scenario as sc
+import telemetry_jobs
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = "verification/evidence/dataset_registry_v2"
+CATALOG_COLUMNS = [
+    "dataset_id",
+    "kind",
+    "group_id",
+    "licence",
+    "version",
+    "origin",
+    "partition",
+    "protected_reserve",
+    "exposure",
+    "disposition",
+    "registry",
+]
+STAGES = ("acquired", "structurally_compatible", "executable", "executed")
+
+
+def _table(con: Any, name: str, columns: str, rows: Iterable[Sequence[Any]]) -> int:
+    """Replace one snapshot table."""
+    con.execute(f"create or replace table {name} ({columns})")
+    rows = [list(row) for row in rows]
+    if rows:
+        con.executemany(f"insert into {name} values ({','.join('?' * len(rows[0]))})", rows)
+    return len(rows)
+
+
+def catalog_rows(text: str) -> Iterable[list[Any]]:
+    for line in text.splitlines():
+        record = json.loads(line)
+        yield [record[name] for name in CATALOG_COLUMNS]
+
+
+def ledger_rows(root: Path) -> Iterable[list[Any]]:
+    """One row per provenance group and stage it has reached or not."""
+    ledger = json.loads((root / REGISTRY / "utilization_ledger.json").read_text())["groups"]
+    exposed = json.loads((root / REGISTRY / "exposure_inventory.json").read_text())["inventory"]
+    clusters = set(exposed["outcome_exposed_clusters"])
+    for group, entry in sorted(ledger.items()):
+        for stage in STAGES:
+            yield [
+                group,
+                entry["cluster"],
+                stage,
+                entry["stages"][stage]["status"] == "yes",
+                entry["cluster"] in clusters,
+            ]
+
+
+def study_rows(root: Path) -> Iterable[list[Any]]:
+    """The arm estimates of the committed study reports, with the file they come from."""
+    for path in sorted((root / "verification" / "evidence").glob("*/analysis/*.json")):
+        content = path.read_bytes()
+        report = json.loads(content)
+        arms = report.get("arms") if isinstance(report, dict) else None
+        if not isinstance(arms, dict):
+            continue
+        for arm, value in sorted(arms.items()):
+            found = value.get("analysis") if isinstance(value, dict) else None
+            if not isinstance(found, dict) or "mean" not in found:
+                continue
+            low, high = found.get("t_ci95") or (None, None)
+            yield [
+                path.parents[1].name,
+                path.name,
+                arm,
+                found.get("n"),
+                found.get("curators"),
+                found["mean"],
+                found.get("median"),
+                low,
+                high,
+                path.relative_to(root).as_posix(),
+                hashlib.sha256(content).hexdigest(),
+            ]
+
+
+def scenario_tables(data: dict[str, Any]) -> dict[str, tuple[str, list[list[Any]]]]:
+    """The synthetic scenario as delivered by its sources, before any contract."""
+    events = data["events"]
+    placed = [e for e in events if e["type"] == "order_placed"]
+    oracle = sc.expected(data)
+    return {
+        "raw_scn_customers": (
+            "customer_id bigint, tier varchar",
+            [list(r) for r in data["customers"]],
+        ),
+        "raw_scn_products": (
+            "sku varchar, price_cents bigint",
+            [list(r) for r in data["products"]],
+        ),
+        "raw_scn_orders": (
+            "event_id varchar, order_id bigint, customer_id bigint, ordered_at varchar",
+            [[e["event_id"], e["order_id"], e["customer_id"], e["event_time"]] for e in placed],
+        ),
+        "raw_scn_lines": (
+            "event_id varchar, order_id bigint, line_no bigint, sku varchar, qty bigint, "
+            "unit_price_cents bigint",
+            [
+                [e["event_id"], e["order_id"], *(line[c] for c in sc.COLUMNS["order_lines"][1:])]
+                for e in placed
+                for line in e["lines"]
+            ],
+        ),
+        "raw_scn_status": (
+            "event_id varchar, order_id bigint, status varchar",
+            [
+                [e["event_id"], e["order_id"], e["type"].removeprefix("order_")]
+                for e in events
+                if e["type"] != "order_placed"
+            ],
+        ),
+        "raw_scn_shipments": (
+            "order_id bigint, carrier varchar, shipped_at varchar",
+            [list(r) for r in sc.read_shipments(sc.shipments_csv(data["shipments"]))],
+        ),
+        "raw_scn_expected_revenue": (
+            "day varchar, tier varchar, orders bigint, amount_cents bigint",
+            oracle["daily_revenue"],
+        ),
+    }
+
+
+def load(
+    con: Any,
+    catalog: Path,
+    kpis: Path,
+    data: dict[str, Any],
+    job_sources: Sequence[Path] = (),
+    job_root: Path = ROOT,
+    root: Path = ROOT,
+) -> dict[str, int]:
+    """Fill every raw table; return the rows of each (job tables: rows added)."""
+    counts = {
+        "raw_catalog": _table(
+            con,
+            "raw_catalog",
+            ", ".join(
+                f"{name} {'boolean' if name == 'protected_reserve' else 'varchar'}"
+                for name in CATALOG_COLUMNS
+            ),
+            catalog_rows(catalog.read_text()),
+        ),
+        "raw_group_stage": _table(
+            con,
+            "raw_group_stage",
+            "group_id varchar, cluster varchar, stage varchar, reached boolean, "
+            "cluster_outcome_exposed boolean",
+            ledger_rows(root),
+        ),
+        "raw_study_arm": _table(
+            con,
+            "raw_study_arm",
+            "study varchar, report varchar, arm varchar, n integer, curators integer, "
+            "mean double, median double, ci_low double, ci_high double, source_path varchar, "
+            "source_sha256 varchar",
+            study_rows(root),
+        ),
+        "raw_kpi": _table(
+            con,
+            "raw_kpi",
+            "name varchar, status varchar, numerator double, denominator double, source varchar",
+            [
+                [n, k["status"], k.get("numerator"), k.get("denominator"), k.get("source")]
+                for n, k in sorted(json.loads(kpis.read_text()).items())
+            ],
+        ),
+    }
+    for name, (columns, rows) in scenario_tables(data).items():
+        counts[name] = _table(con, name, columns, rows)
+    counts.update(telemetry_jobs.ingest(con, job_sources, job_root))
+    return counts
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--db", type=Path, required=True)
+    parser.add_argument("--catalog", type=Path, required=True)
+    parser.add_argument("--kpis", type=Path, required=True)
+    parser.add_argument("--orders", type=int, default=10_000)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--jobs-root", type=Path, default=ROOT)
+    parser.add_argument("job_sources", type=Path, nargs="*")
+    args = parser.parse_args(argv)
+    import duckdb
+
+    args.db.parent.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect(str(args.db))
+    try:
+        counts = load(
+            con,
+            args.catalog,
+            args.kpis,
+            sc.generate(args.seed, args.orders),
+            args.job_sources,
+            args.jobs_root,
+        )
+    finally:
+        con.close()
+    print(json.dumps(counts, indent=1, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -56,6 +56,8 @@ collect_ignore = (
 PLATFORM_TESTS = {
     "test_elt_duckdb.py": ("duckdb",),
     "test_telemetry_jobs.py": ("duckdb",),
+    "test_elt_warehouse.py": ("duckdb", "pyarrow"),
+    "test_dbt_warehouse.py": ("duckdb", "DBT_BIN"),
     "test_dbt_integration.py": ("duckdb", "DBT_BIN"),  # a package, or an environment variable
     "test_operational_models.py": ("duckdb",),
     "test_pg_relational_live.py": ("psycopg", "PG_DSN"),
