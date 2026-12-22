@@ -490,6 +490,24 @@ put("ibmShare", _reg[0]["future_positives"] / _reg[0]["future_rows"], ".3f")
 _tp = j(_ev / "temporal-pilot-2026-12-22/report.json")["runs"]
 _far = lambda ad: sum(r["metrics"]["drift"]["false_alert_rate_after"] for r in _tp if r["scenario"] == "abrupt" and r["mode"] == "micro_batch" and r["adaptation"] == ad) / 12  # noqa: E731
 put("tpArms", len(_tp)); put("tpFrozenFar", _far("frozen"), ".2f"); put("tpDriftFar", _far("drift"), ".2f")
+_pm = j(_ev / "performance-maps-2026-12-23/maps.json")
+_bm = {(m["mechanism"], c["method"]): c for m in _pm["breadth"] for c in m["cells"]}
+_bn = {m["mechanism"]: m for m in _pm["breadth"]}
+put("pmClustersLo", min(m["clusters"] for m in _pm["breadth"])); put("pmClustersHi", max(m["clusters"] for m in _pm["breadth"]))
+put("pmCuratorsLo", min(m["curators"] for m in _pm["breadth"])); put("pmCuratorsHi", max(m["curators"] for m in _pm["breadth"]))
+for _m, _n in (("knn", "Knn"), ("lof", "Lof"), ("iforest", "Forest"), ("hbos", "Hbos")):
+    put("pm" + _n + "Lo", min(_bm[k, _m]["auroc"]["mean"] for k in _bn), ".2f")
+    put("pm" + _n + "Hi", max(_bm[k, _m]["auroc"]["mean"] for k in _bn), ".2f")
+_sel = j(_ev / "performance-maps-2026-12-23/selection.json")
+put("selClusters", _sel["clusters"]); put("selCurators", _sel["curators"])
+put("selRegret", _sel["regret"]["selector"]["mean"], ".3f"); put("selBestRegret", _sel["regret"]["single_best"]["mean"], ".3f")
+_du = j(_ev / "duplicates-2026-12-23/report.json")["seeds"]["primary"]
+_dc = {(c["operator"], c["severity"], c["method"]): c for c in _du["cells"]}
+for _o, _s, _n in (("duplicate_row", 0.0, "Exact"), ("near_duplicate_row", 0.05, "Near")):
+    put("du" + _n + "Batch", _dc[_o, _s, "rules:duplicate_batch"]["recall"], ".2f")
+    put("du" + _n + "Rules", _dc[_o, _s, "rules:train_constraints"]["recall"], ".2f")
+    put("du" + _n + "Area", _dc[_o, _s, "rules:duplicate_batch"]["auroc"], ".2f")
+put("duHistoryExact", _dc["duplicate_row", 0.0, "rules:duplicate_history"]["recall"], ".2f")
 _nr = j(_ev / "neural-reliability-2026-12-21/reliability_report.json")
 _idn = lambda mode: sum(v["identical_pairs"] for k, v in _nr["repro"].items() if k.endswith(mode))  # noqa: E731
 _prs = lambda mode: sum(v["pairs"] for k, v in _nr["repro"].items() if k.endswith(mode))  # noqa: E731
