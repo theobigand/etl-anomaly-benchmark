@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import shlex
 import sys
 import threading
@@ -311,7 +312,21 @@ def test_run_dir_placeholder_in_the_command_is_replaced_by_the_attempt_directory
     assert run_seal.verify(attempt) == []
 
 
-def test_events_follow_each_job_and_change_no_outcome(tmp_path):
+@pytest.fixture
+def restored_logging():
+    """``event_reporter`` configures the process-wide logging; later tests must not inherit it."""
+    root = logging.getLogger()
+    handlers, level = root.handlers[:], root.level
+    yield
+    for handler in root.handlers[:]:
+        if handler not in handlers:
+            root.removeHandler(handler)
+            handler.close()
+    root.setLevel(level)
+    logging.captureWarnings(False)
+
+
+def test_events_follow_each_job_and_change_no_outcome(tmp_path, restored_logging):
     batch = [
         jobs.Job("a", py("pass"), tmp_path / "runs/a"),
         jobs.Job("b", py("raise SystemExit(3)")),
