@@ -24,8 +24,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 COVERAGE = ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json"
-#: replays of one study: only the last of each series is an estimate, the others are kept
+#: two series of one pilot; only the runs linked from the merged view are its estimate
 SUPERSEDED = ("pilot_rule_v1_2026-12-04", "pilot_rule_v2_rerun_2026-12-04")
+MERGED_VIEW = "pilot_merged_replay_2026-12-04"
 SKIPPED_PREFIXES = ("aborted", "replay-src")
 FACTORS = {
     "operator": "registered",
@@ -90,6 +91,22 @@ def _row(job: tuple[str, Path]) -> dict[str, Any]:
         return {"directory": directory, "run": path.name, "error": f"{type(error).__name__}"}
 
 
+def origin(group: str, coverage: dict[str, dict]) -> dict[str, str]:
+    """Cluster and curator: the coverage matrix, else the table is its own cluster.
+
+    Later OpenML tables are analysed as separate clusters of one catalogue; their independence is
+    not shown.
+    """
+    if group in coverage:
+        row = coverage[group]
+        return {key: row.get(key, "") for key in ("cluster", "curator", "domain")} | {
+            "cluster_basis": "coverage matrix"
+        }
+    if group.startswith("openml_"):
+        return {"cluster": group, "curator": "openml", "domain": "", "cluster_basis": "own table"}
+    return {"cluster": "", "curator": "", "domain": "", "cluster_basis": "unknown"}
+
+
 def attempts(directory: Path) -> dict[str, Any]:
     """Outcome counts of the logged attempts, and the last outcome of every attempted run."""
     last: dict[str, str] = {}
@@ -124,9 +141,15 @@ def build(store: Path, workers: int = 4) -> tuple[pd.DataFrame, dict[str, Any]]:
     table = pd.DataFrame(rows)
     unreadable = table[table["digest"].isna()] if "error" in table else table.iloc[:0]
     table = table[table["digest"].notna()].copy()
-    for column in ("cluster", "curator", "domain"):
-        table[column] = [coverage.get(g, {}).get(column, "") for g in table["group"]]
-    table["superseded"] = table["directory"].isin(SUPERSEDED)
+    found_origin = [origin(g, coverage) for g in table["group"]]
+    for column in ("cluster", "curator", "domain", "cluster_basis"):
+        table[column] = [o[column] for o in found_origin]
+    view = store / MERGED_VIEW
+    linked = {p.resolve() for p in view.iterdir() if p.is_symlink()} if view.is_dir() else set()
+    table["superseded"] = [
+        d in SUPERSEDED and (store / d / run).resolve() not in linked
+        for d, run in zip(table["directory"], table["run"], strict=True)
+    ]
     used = table[~table["superseded"]]
     studies = []
     for name, part in table.groupby("directory"):
@@ -141,7 +164,7 @@ def build(store: Path, workers: int = 4) -> tuple[pd.DataFrame, dict[str, Any]]:
                 "curators": int(part["curator"].replace("", None).nunique()),
                 "methods": int(part["method"].nunique()),
                 "protocols": sorted(part["protocol"].unique()),
-                "superseded": name in SUPERSEDED,
+                "superseded_runs": int(part["superseded"].sum()),
             }
         )
     summary = {
@@ -156,6 +179,9 @@ def build(store: Path, workers: int = 4) -> tuple[pd.DataFrame, dict[str, Any]]:
         "clusters": int(used["cluster"].replace("", None).nunique()),
         "curators": int(used["curator"].replace("", None).nunique()),
         "groups_without_cluster": sorted(used.loc[used["cluster"] == "", "group"].unique()),
+        "clusters_by_basis": {
+            k: int(v) for k, v in used.groupby("cluster_basis")["cluster"].nunique().items()
+        },
         "methods": sorted(used["method"].unique()),
         "mechanisms": sorted(used["operator"].unique()),
         "by_protocol": {k: int(v) for k, v in used["protocol"].value_counts().items()},

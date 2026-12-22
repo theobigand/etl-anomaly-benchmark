@@ -25,6 +25,9 @@ def test_runs_are_listed_checked_and_replays_and_aborts_are_kept_apart(tmp_path)
     run(tmp_path, "study", "d1", recall=0.5)
     run(tmp_path, "study", "d2", recall=1.0, rule_set="ge_generic")
     run(tmp_path, "pilot_rule_v1_2026-12-04", "d1", recall=0.5)
+    run(tmp_path, "pilot_rule_v1_2026-12-04", "d7", recall=0.5)
+    (tmp_path / el.MERGED_VIEW).mkdir()
+    (tmp_path / el.MERGED_VIEW / "d7").symlink_to(tmp_path / "pilot_rule_v1_2026-12-04" / "d7")
     run(tmp_path, "aborted_study", "d9", recall=0.5)
     (tmp_path / "study" / "d3").mkdir()
     (tmp_path / "study" / "d3" / "result.json").write_text("{}")
@@ -36,11 +39,23 @@ def test_runs_are_listed_checked_and_replays_and_aborts_are_kept_apart(tmp_path)
     (tmp_path / "study" / "attempts.jsonl").write_text("\n".join(map(json.dumps, log)) + "\n")
     (tmp_path / "measure").mkdir()
     table, summary = el.build(tmp_path, workers=1)
-    assert sorted(table["method"]) == ["knn", "knn", "rules:ge_generic"]
-    assert table["auroc"].tolist() == [1.0, 1.0, 1.0]
-    assert summary["stored_results"] == 3 and summary["stored_results_used"] == 2
+    assert sorted(table["method"]) == ["knn", "knn", "knn", "rules:ge_generic"]
+    assert set(table["auroc"]) == {1.0}
+    assert summary["stored_results"] == 4 and summary["stored_results_used"] == 3
     assert summary["unreadable"] == 1 and summary["recall_mismatches"] == 1
     study = next(s for s in summary["studies"] if s["directory"] == "study")
     assert study["attempts"] == 3
     assert study["last"] == {"completed": 1, "not_applicable": 1, "timeout": 1}
-    assert summary["directories_without_run_results"] == ["measure"]
+    assert summary["directories_without_run_results"] == ["measure", el.MERGED_VIEW]
+
+
+def test_origin_comes_from_the_coverage_matrix_or_is_stated_as_assumed():
+    coverage = {"g": {"cluster": "c", "curator": "zenodo", "domain": "d"}}
+    assert el.origin("g", coverage)["cluster_basis"] == "coverage matrix"
+    assert el.origin("openml_1", coverage) == {
+        "cluster": "openml_1",
+        "curator": "openml",
+        "domain": "",
+        "cluster_basis": "own table",
+    }
+    assert el.origin("zzz", coverage)["cluster"] == ""
