@@ -230,9 +230,8 @@ def run(
                 model.transform.transform(x.iloc[record["lo"] : record["hi"]])
             )
     checked = max((r["drift_checked_to"] for r in done), default=start)
-    lo = done[-1]["hi"] if done else start
-    made = 0
-    while lo < n and (stop_after is None or made < stop_after):
+    resume_at = done[-1]["hi"] if done else start
+    for lo in range(resume_at, n, size)[:stop_after]:
         hi = min(lo + size, n)
         record: dict[str, Any] = {"lo": lo, "hi": hi, "status": "completed", "refit_seconds": 0.0}
         stale = adaptation == "periodic" and lo - model.end >= retrain_every
@@ -261,18 +260,16 @@ def run(
         if adaptation == "incremental" and record["status"] == "completed":
             model.detector.partial_fit(model.transform.transform(x.iloc[lo:hi]))
         done.append(record)
-        made += 1
         if checkpoint is not None:
             with checkpoint.open("a") as handle:
                 handle.write(json.dumps(record) + "\n")
-        lo = hi
 
     scores = np.array([np.nan if s is None else s for r in done for s in r["scores"]], dtype=float)
     per_row = [r["score_seconds"] / (r["hi"] - r["lo"]) for r in done]
     total = sum(r["score_seconds"] for r in done)
     return {
         "header": header,
-        "complete": lo >= n,
+        "complete": (done[-1]["hi"] if done else start) >= n,
         "future_start": start,
         "scores": scores,
         "alerts": np.array([a for r in done for a in r["alerts"]], dtype=bool),
@@ -315,17 +312,10 @@ def evaluate(
     def share(mask: np.ndarray, within: np.ndarray) -> float | None:
         return float(mask[within].mean()) if within.any() else None
 
-    events, i = [], 0
-    while i < len(y):
-        if y[i]:
-            j = i
-            while j < len(y) and y[j]:
-                j += 1
-            hits = np.flatnonzero(alerts[i:j])
-            events.append(int(hits[0]) if len(hits) else None)
-            i = j
-        else:
-            i += 1
+    # positions where a run of positive labels begins and, next to them, where it ends
+    edges = np.flatnonzero(np.diff(np.concatenate(([False], y, [False])))).reshape(-1, 2)
+    hits = [np.flatnonzero(alerts[i:j]) for i, j in edges]
+    events = [int(h[0]) if len(h) else None for h in hits]
     out: dict[str, Any] = {
         "recall": share(alerts, y),
         "false_alert_rate": share(alerts, ~y),
@@ -345,7 +335,7 @@ def evaluate(
         ranked = gt.metrics(
             pd.Series(scores, index=[str(k) for k in range(len(y))]),
             [str(k) for k in np.flatnonzero(y)],
-            [str(k) for k in np.flatnonzero(alerts)],
+            [],  # alerts do not enter the two ranking metrics kept below
         )
         out["auroc"], out["average_precision"] = ranked["auroc"], ranked["average_precision"]
     if change_at is not None:
@@ -369,7 +359,7 @@ def evaluate(
         above = trailing.iloc[cut:] > target
         out["drift"]["recovery_rows"] = (
             None
-            if len(above) and bool(above.iloc[-1])
+            if bool(above.iloc[-1])
             else int(np.flatnonzero(above.to_numpy())[-1] + 1)
             if above.any()
             else 0

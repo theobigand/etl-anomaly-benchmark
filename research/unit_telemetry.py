@@ -80,9 +80,9 @@ def load(data: Path, count: int = FEATURES) -> tuple[pd.DataFrame, pd.Series, np
     if np.any(np.diff(stamps) <= 0):
         raise ValueError("the intervals are not strictly increasing")
     times = pd.Series(pd.to_datetime(stamps, unit="s", utc=True))
-    fit_rows = ut.chrono_bounds(times)[0]
-    columns = select_columns(path, min(fit_rows, int(len(stamps) * 0.5)), count)
-    x = pq.read_table(path, columns=columns).to_pandas()[columns].reset_index(drop=True)
+    # the first half lies inside the fit block of every registered split
+    columns = select_columns(path, len(stamps) // 2, count)
+    x = pq.read_table(path, columns=columns).to_pandas().reset_index(drop=True)
     y = labels_of(stamps, pd.read_csv(data / "anomaly_windows.csv"))
     return x.astype("float64"), times, y
 
