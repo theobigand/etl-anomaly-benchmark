@@ -1,14 +1,14 @@
 {
  "counts": {
-  "conceptual": 36,
+  "conceptual": 37,
   "evaluated": 17,
-  "implemented": 28,
+  "implemented": 30,
   "incident_supported": 0,
-  "leaves": 36,
-  "operators": 32,
+  "leaves": 37,
+  "operators": 35,
   "p_tab_operators": 17,
   "p_tab_validated": 17,
-  "verified": 26
+  "verified": 28
  },
  "coverage": [
   {
@@ -403,12 +403,14 @@
   {
    "conceptual": true,
    "evaluated": false,
-   "implemented": false,
+   "implemented": true,
    "incident_supported": false,
    "leaf": "M3",
    "name": "Dependency violation",
-   "operators": [],
-   "verified": false
+   "operators": [
+    "A:derived_mismatch"
+   ],
+   "verified": true
   },
   {
    "conceptual": true,
@@ -431,6 +433,19 @@
    "name": "Embedded or combined value",
    "operators": [
     "P-X:P-TAB:embedded_value"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "M4",
+   "name": "Aggregate disagrees with its detail",
+   "operators": [
+    "A:aggregate_drift",
+    "A:stale_aggregate"
    ],
    "verified": true
   }
@@ -1451,6 +1466,61 @@
    "unit": "pipeline stage",
    "validator": true,
    "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "2026-12-23",
+   "evaluated_in": [],
+   "identity": "H-AGGREGATE-AGGREGATE_DRIFT",
+   "limitation": "synthetic tables only; not in any registered study",
+   "operator": "aggregate_drift",
+   "protocol": "aggregate",
+   "reference": "A:aggregate_drift",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "M4"
+   ],
+   "tests": [
+    "research/tests/test_aggregate_unit.py"
+   ],
+   "unit": "group",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-23",
+   "evaluated_in": [],
+   "identity": "H-AGGREGATE-STALE_AGGREGATE",
+   "limitation": "synthetic tables only; not in any registered study",
+   "operator": "stale_aggregate",
+   "protocol": "aggregate",
+   "reference": "A:stale_aggregate",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "M4"
+   ],
+   "tests": [],
+   "unit": "group",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-23",
+   "evaluated_in": [],
+   "identity": "H-AGGREGATE-DERIVED_MISMATCH",
+   "limitation": "synthetic tables only; not in any registered study",
+   "operator": "derived_mismatch",
+   "protocol": "aggregate",
+   "reference": "A:derived_mismatch",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "M3"
+   ],
+   "tests": [
+    "research/tests/test_aggregate_unit.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
   }
  ],
  "pairs": {
