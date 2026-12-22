@@ -50,3 +50,15 @@ In the other direction, 12 leaves of the project have no counterpart in the Cata
 
 Rahm and Do (2000), pages 1 to 5, is a classic ETL data-problem classification that was listed as not found. Its missing (dummy) values, misfielded values, dependency violations, duplicates and unit differences correspond to leaves D7, D10, M3, D11 and D9. Three of its cases have no leaf: a reference that exists but is wrong, values embedded in one field, and differing aggregation levels across sources. It was not coded entry by entry, so the mapping counts above do not include it. Reading log: `verification/literature/source_readings_2026-12-22.md`.
 
+
+## Disposition of the gaps found by the readings (2026-12-22)
+
+| Gap | Disposition |
+|---|---|
+| Reference that exists but is wrong | No operator added. Referential integrity holds, so no structural detector can see it; an honest evaluation needs a second source that states the right parent. Candidate for the relational unit once such a source is registered. |
+| Values embedded or combined in one field | No operator added. The malformed-format and representation operators cover the visible symptom of a changed cell; a dedicated operator would need a parsing rule to judge it. |
+| Aggregation-level inconsistency | No operator added. It needs a unit that holds both a detail table and its aggregate. |
+| Cross-column schema fault | Candidate, not implemented. |
+| Chronological inconsistency within a record | Already covered by the order-violation operator (cross-field invariant); inside event sequences by the adjacent-swap operator. |
+
+Injection pathways without an independent validator are those of finished, archived studies (typed injection, mixed bundles, temporal drift shift) and the software fixtures (synthetic generator). They are left unchanged so that archived results keep their meaning.

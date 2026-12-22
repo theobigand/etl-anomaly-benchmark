@@ -20,6 +20,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+import injection_validation_units as uv
 import relational_faults as rf
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -147,6 +148,13 @@ def verify(
     return rows
 
 
+def _parent_keys(fk: rf.ForeignKey, tables: dict[str, pd.DataFrame]) -> pd.Series:
+    """Every value the replaced reference column may resolve to."""
+    if fk.type_column is None:
+        return tables[fk.parent][fk.parent_columns[-1]]
+    return pd.concat([tables[p][cols[-1]] for p, cols in fk.targets.values()])
+
+
 def relational_cells(
     tables: dict[str, pd.DataFrame], fk: rf.ForeignKey, level: int, seed: int
 ) -> dict[str, Any]:
@@ -166,10 +174,22 @@ def relational_cells(
     rng = np.random.default_rng([seed, level])
     count = max(1, int(round(FAULT_SHARE * len(test))))
     faulty = sorted(int(i) for i in rng.permutation(len(test))[:count])
-    shares = []
+    shares, rejected = [], []
     for position, load in enumerate(test):
         if position in faulty:
-            load, _ = rf.inject_orphans(fk, tables, load.copy(), level, rng)
+            clean = load
+            load, broken = rf.inject_orphans(fk, tables, clean.copy(), level, rng)
+            found = uv.validate_orphans(
+                clean,
+                load,
+                broken,
+                fk.columns[-1],
+                rf.SEVERITY[level],
+                rf.reference_state(fk, tables, clean)["resolved"].to_numpy(),
+                _parent_keys(fk, tables),
+            )
+            if not found.passed:  # reported, not refused: the unit is historical
+                rejected.append({"load": position, "failed": found.failed})
         shares.append(rf.orphan_share(fk, tables, load))
     alerts = np.array(shares) > threshold
     mask = np.isin(np.arange(len(test)), faulty)
@@ -178,6 +198,7 @@ def relational_cells(
         "false_alert_rate": float(alerts[~mask].mean()),
         "threshold": threshold,
         "loads": {"validation": len(validation), "test": len(test), "faulty": faulty},
+        **({"injection_validation_failed": rejected} if rejected else {}),
     }
 
 
