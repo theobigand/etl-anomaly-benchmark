@@ -9,24 +9,43 @@
  "kind": "local focused measurement; not the controller campaign, not attested",
  "modules": {
   "research/dataset_inventory.py": {
-   "eligible": 633,
-   "killed": 615,
+   "eligible": 805,
+   "killed": 774,
    "level": "L3",
-   "raw_score": 97.16,
-   "source_sha256": "8db25e9b961f60b39146fb5526dbcbe8f4c3213c416d2da4c1dcc483f7a89720",
+   "raw_score": 96.15,
+   "source_sha256": "0a3f0f52154f10d86b70d89c927c1f848c36dc28f9fdbb574c4f5bac0c4bf816",
    "status": "PASS_RAW",
-   "survived": 18,
+   "survived": 31,
    "threshold": 95
   }
  },
  "note": "survivors are not reviewed for equivalence",
+ "remeasured": {
+  "research/dataset_inventory.py": {
+   "base_head": "e1553e3451fb566a8825af2fe269e617029b51b5",
+   "date": "2026-12-22"
+  }
+ },
  "survivors": {
   "research/dataset_inventory.py": [
+   "research.dataset_inventory.x__publisher_version__mutmut_3",
+   "research.dataset_inventory.x__groups__mutmut_133",
+   "research.dataset_inventory.x__groups__mutmut_135",
+   "research.dataset_inventory.x__groups__mutmut_142",
+   "research.dataset_inventory.x__groups__mutmut_144",
    "research.dataset_inventory.x__pool__mutmut_81",
    "research.dataset_inventory.x__pool__mutmut_88",
    "research.dataset_inventory.x__pool__mutmut_102",
    "research.dataset_inventory.x__pool__mutmut_103",
    "research.dataset_inventory.x__pool__mutmut_104",
+   "research.dataset_inventory.x__blocked__mutmut_16",
+   "research.dataset_inventory.x__blocked__mutmut_23",
+   "research.dataset_inventory.x__blocked__mutmut_36",
+   "research.dataset_inventory.x__blocked__mutmut_38",
+   "research.dataset_inventory.x__blocked__mutmut_41",
+   "research.dataset_inventory.x__blocked__mutmut_42",
+   "research.dataset_inventory.x__blocked__mutmut_43",
+   "research.dataset_inventory.x_summary__mutmut_49",
    "research.dataset_inventory.x_main__mutmut_2",
    "research.dataset_inventory.x_main__mutmut_3",
    "research.dataset_inventory.x_main__mutmut_6",
