@@ -132,15 +132,15 @@
   "retrieval_mrr": 0.5251
  },
  "fault_inventory": {
-  "conceptual": 36,
+  "conceptual": 37,
   "evaluated": 17,
-  "implemented": 28,
+  "implemented": 30,
   "incident_supported": 0,
-  "leaves": 36,
-  "operators": 32,
+  "leaves": 37,
+  "operators": 35,
   "p_tab_operators": 17,
   "p_tab_validated": 17,
-  "verified": 26
+  "verified": 28
  },
  "fingerprints": {
   "measurement": "9cd603c619d15e17d3cbd9d14986b6f62bdb5611a5ba78fbd4d10ae8f4d7285d",

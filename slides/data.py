@@ -219,6 +219,27 @@ EW_KNN_TIME, EW_KNN_RANDOM = (
     _EWS["count_1000|time|knn"]["median_false_alert"],
     _EWS["count_1000|random|knn"]["median_false_alert"],
 )
+_CAL = json.loads((_EV / "calibration-2026-12-23/report.json").read_text())["single_series"]
+
+
+def _cal(dataset):
+    """Fixed threshold against the range of the five past-only recalibration rules."""
+    methods = ("fixed", "rolling7", "rolling30", "exponential", "on_drift", "feedback")
+    means = {}
+    for method in methods:
+        rows = [r for r in _CAL if r["dataset"] == dataset and r["method"] == method]
+        means[method] = [sum(r[k] for r in rows) / len(rows) for k in ("false_alert_rate", "recall")]
+    rest = [means[m] for m in methods[1:]]
+    far, recall = ([v[i] for v in rest] for i in (0, 1))
+    return {
+        "fixed_far": means["fixed"][0],
+        "fixed_recall": means["fixed"][1],
+        "far": (min(far), max(far)),
+        "recall": (min(recall), max(recall)),
+    }
+
+
+CAL = {name: _cal(name) for name in ("ibm", "metropt3")}
 MATRIX = json.loads(
     (ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json").read_text()
 )
