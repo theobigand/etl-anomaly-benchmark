@@ -50,8 +50,15 @@ PREPROCESSING = {"P-TS": "series_scaled", "P-NEST": "path_scoped"}  # non-defaul
 
 DEFAULT_OUTPUT = Path("experiments/results/engine_runs")
 LOG = logging.getLogger("etl.executor")
-#: result fields that may differ between two runs of one configuration; all others must be equal
-VARIABLE_FIELDS = ("runtime",)
+#: result fields that may differ between two runs of one configuration, with or without events; all
+#: others must be equal. A tuned detector also records each trial's cost and the front built on it.
+_SELECTION = "detector_audit.settings.selection."
+VARIABLE_FIELDS = (
+    "runtime",
+    _SELECTION + "trials.seconds",
+    _SELECTION + "trials.peak_bytes",
+    _SELECTION + "pareto",
+)
 
 
 FACTOR_DEFAULTS = (("prevalence", 0.0), ("contamination", 0.0), ("label_definition", "intended"))

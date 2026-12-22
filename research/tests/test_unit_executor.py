@@ -981,10 +981,21 @@ def test_the_tuned_selection_sees_only_the_training_rows_of_the_run(tmp_path, mo
 SYNTHETIC = ex.ExecutionConfig(protocol="P-TAB", detector="rule_baseline")
 
 
+def _drop(node, keys):
+    if isinstance(node, list):
+        for item in node:
+            _drop(item, keys)
+    elif isinstance(node, dict) and keys[0] in node:
+        if len(keys) == 1:
+            del node[keys[0]]
+        else:
+            _drop(node[keys[0]], keys[1:])
+
+
 def _comparable(root):
     result = json.loads((root / "result.json").read_text())
     for field in ex.VARIABLE_FIELDS:
-        del result[field]
+        _drop(result, field.split("."))
     others = ("scores.csv", "ground_truth.json", "config.json", "ledger_event.json")
     return result, [(root / name).read_bytes() for name in others]
 
@@ -996,7 +1007,13 @@ def test_events_change_no_scientific_content(tmp_path):
     run = SYNTHETIC.digest()[:16]
     assert _comparable(tmp_path / "off" / run) == _comparable(tmp_path / "on" / run)
     # a scientific field in this list would hide a change: it names runtime measurements only
-    assert ex.VARIABLE_FIELDS == ("runtime",)
+    selection = "detector_audit.settings.selection."
+    assert (
+        "runtime",
+        selection + "trials.seconds",
+        selection + "trials.peak_bytes",
+        selection + "pareto",
+    ) == ex.VARIABLE_FIELDS
     names = ["run.started", "stage.completed", "stage.completed", "run.completed"]
     assert [e for e, _ in seen] == names
     assert {f["run_dir"] for _, f in seen} == {str(tmp_path / "on" / run)}
@@ -1014,6 +1031,14 @@ def test_events_change_no_scientific_content(tmp_path):
     seen.clear()
     assert ex.execute(SYNTHETIC, output=tmp_path / "on", report=seen.append)["resumed"]
     assert seen == []
+
+
+def test_a_tuned_detector_differs_only_in_declared_fields(tmp_path):
+    config = ex.ExecutionConfig(protocol="P-TAB", detector="vae_lean")
+    ex.execute(config, output=tmp_path / "off")
+    ex.execute(config, output=tmp_path / "on", report=lambda e, **f: None)
+    run = config.digest()[:16]
+    assert _comparable(tmp_path / "off" / run) == _comparable(tmp_path / "on" / run)
 
 
 def test_event_durations_are_rounded_times_since_the_start(tmp_path, monkeypatch):

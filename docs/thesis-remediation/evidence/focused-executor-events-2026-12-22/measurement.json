@@ -131,12 +131,12 @@
   },
   "research/unit_executor.py": {
    "eligible": 1393,
-   "killed": 1374,
+   "killed": 1377,
    "level": "L4",
-   "raw_score": 98.64,
-   "source_sha256": "cd7661f37b87a4174a524715c2513db0a97968bb562659bdce7967777494f45a",
+   "raw_score": 98.85,
+   "source_sha256": "a962ae9a650ed13fa9cfa34f973f7c8e0c789d0c665f103ffc7cb4309550e677",
    "status": "PASS_RAW",
-   "survived": 19,
+   "survived": 16,
    "threshold": 98
   },
   "research/unit_scoring.py": {
@@ -379,7 +379,6 @@
    "1 survived; not individually owner-reviewed"
   ],
   "research/unit_executor.py": [
-   "research.unit_executor.x_make_detector__mutmut_12",
    "research.unit_executor.x__load_seq__mutmut_14",
    "research.unit_executor.x__load_seq__mutmut_19",
    "research.unit_executor.x__load_seq__mutmut_28",
@@ -390,8 +389,6 @@
    "research.unit_executor.x__load_seq__mutmut_62",
    "research.unit_executor.x__load_seq__mutmut_64",
    "research.unit_executor.x__load_seq__mutmut_65",
-   "research.unit_executor.x_execute__mutmut_55",
-   "research.unit_executor.x_execute__mutmut_199",
    "research.unit_executor.x_build_parser__mutmut_211",
    "research.unit_executor.x_build_parser__mutmut_215",
    "research.unit_executor.x_build_parser__mutmut_222",
