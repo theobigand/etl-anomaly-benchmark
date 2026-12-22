@@ -24,7 +24,8 @@
 Alloy's built-in exporter collects PostgreSQL metrics; no second collector was added. Checked live with the
 `observability` and `relational` profiles: `pg_up` and `pg_replication_slots_pg_wal_lsn_diff` reach Prometheus, the
 "Replication slot retains write-ahead log" alert fired with about 300 MB retained by an unread slot and returned to
-normal after the slot caught up. `e2e_check.sh` passed all eleven steps the same day, without the exporter's signals.
+normal after the slot caught up. `e2e_check.sh` passed all eleven steps again with the exporter configured; the check queries the dashboard stat
+panels, including "Spark job runs", through Grafana.
 
 | Signal | Used by |
 |---|---|
