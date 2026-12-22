@@ -325,3 +325,30 @@ def test_a_replacement_equal_to_the_text_none_is_a_valid_change():
     data = pd.DataFrame({"t": ["x", "y", "z", "x", "y", "z"]}, index=list("abcdef"))
     out, rows = im._text_rows(data, 1, 3, lambda value: "None")
     assert len(rows) == 3 and (out.loc[rows, "t"] == "None").all()
+
+
+def test_the_exchange_and_embedding_refusals_are_exact():
+    data = frame()
+    assert message(im.misaligned_fields_v2, data[["a", "tag"]], 1, 5) == (
+        "two numeric columns are needed"
+    )
+    assert message(im.misaligned_fields_v2, data, 1, 500) == (
+        "count exceeds the rows whose two chosen fields differ"
+    )
+    needs = "a text column and another column are needed"
+    assert message(im.embedded_value, data[["tag"]], 1, 5) == needs
+    assert message(im.embedded_value, data[["a", "n"]], 1, 5) == needs
+    assert message(im.embedded_value, data, 1, 500) == (
+        "count exceeds the rows with a text cell and another value"
+    )
+    assert len(im.embedded_value(data[["tag", "a"]], 1, 5)[1]) == 5
+
+
+def test_the_exchange_skips_a_missing_or_equal_pair_and_embedding_skips_an_empty_cell():
+    pairs = pd.DataFrame({"a": [np.nan, 1.0, 3.0, 5.0], "b": [2.0, np.nan, 3.0, 6.0]})
+    for seed in range(20):
+        out, rows = im.misaligned_fields_v2(pairs, seed, 1)
+        assert rows == [3] and out.loc[3].tolist() == [6.0, 5.0]
+    cells = pd.DataFrame({"tag": [None, "x", None, "y"], "a": [1, 2, 3, 4]})
+    for seed in range(20):
+        assert sorted(im.embedded_value(cells, seed, 2)[1]) == [1, 3]
