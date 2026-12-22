@@ -261,6 +261,7 @@ def test_the_machine_state_reports_load_power_and_disk(monkeypatch, tmp_path):
         return SimpleNamespace(stdout="Now drawing from 'AC Power'")
 
     monkeypatch.setattr(ec.subprocess, "run", run)
+    monkeypatch.setattr(ec.shutil, "which", lambda name: name if name == "pmset" else None)
     monkeypatch.setattr(ec.os, "getloadavg", lambda: (1.234, 2.0, 3.0))
     monkeypatch.setattr(ec.shutil, "disk_usage", lambda p: SimpleNamespace(free=21_250_000_000))
     monkeypatch.setattr(ec.time, "strftime", lambda text: text)
@@ -271,6 +272,8 @@ def test_the_machine_state_reports_load_power_and_disk(monkeypatch, tmp_path):
         "free_gb": 21.2,
     }
     assert seen == [(["pmset", "-g", "batt"], {"capture_output": True, "text": True})]
+    monkeypatch.setattr(ec.shutil, "which", lambda name: None)
+    assert ec.machine_state(tmp_path)["ac_power"] is None and len(seen) == 1
 
 
 def test_the_peak_is_read_from_the_container_when_there_is_one(monkeypatch, tmp_path):

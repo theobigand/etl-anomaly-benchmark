@@ -147,11 +147,13 @@ def attempt(name: str, family: str, data: Path) -> dict[str, Any]:
 
 
 def machine_state(path: Path) -> dict[str, Any]:
-    power = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
+    power = None  # pmset is macOS only; elsewhere the power source is unknown
+    if shutil.which("pmset"):
+        power = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
     return {
         "time": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "load_average": [round(v, 2) for v in os.getloadavg()],
-        "ac_power": "AC Power" in power,
+        "ac_power": None if power is None else "AC Power" in power,
         "free_gb": round(shutil.disk_usage(path).free / 1e9, 1),
     }
 
