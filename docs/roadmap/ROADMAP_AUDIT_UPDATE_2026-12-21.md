@@ -83,3 +83,17 @@ Next milestone, in order: (1) engine support for prevalence, contamination and l
 Dependencies for the next work: the independent backup gates the extension campaign and the natural-telemetry run; the natural-telemetry run needs dataset registration and a chronological evaluation path, which the streaming and micro-batch protocols (#337, #343) also need; performance maps (#312) and adaptive selection (#322) should take mechanism, prevalence and contamination as axes and therefore follow the extension; root-cause analysis (#361) and the industrial scenarios (#353, #467) follow the platform direction (PR #469) and are not blocked by this milestone.
 
 Recommended next milestone, in order: (1) independent backup; (2) run the registered robustness extension (1,020 runs); (3) register the IBM telemetry and build the chronological evaluation path for it; (4) code the Wikimedia and audit-clearinghouse incidents under the coding rule.
+
+## Update after the real-world evidence and temporal evaluation milestone (2026-12-22)
+
+| Issue | State | What remains |
+|---|---|---|
+| #339 injectors and sensitivity | open | the registered extension ran (1,020 runs); two levels per factor, one-factor-at-a-time, tabular only |
+| #340 operator coverage | open | relational orphan injector now validated; archived-study injectors stay without validators; cross-column schema operator not implemented |
+| #337, #343 batch, micro-batch, streaming, drift, cost | open | ordered engine with three modes and four adaptation arms; synthetic pilot and one annotated telemetry evaluation; no real-data streaming-mode run, no isolated cost or latency campaign, no schema-change or multi-dataset temporal study |
+| #321 incidents and natural anomalies | open | 23 incident records coded by two model coders; none has verified evaluation data; one natural dataset evaluated; no naturally labelled ETL data found |
+| #302 literature | open | 28 of 35 cited works read in part or full, 7 only at abstract level or inaccessible; syntheses for all axes, several unchanged |
+| #303 dataset catalog | open | the telemetry dataset is recorded in a panel and protocol, not yet in a unified catalog |
+| #310, #311 | open | taxonomy gaps dispositioned; remaining presentation surfaces audited and corrected |
+
+Recommended next milestone: (1) a second copy of the evidence on a different medium; (2) a unified dataset catalog holding the natural datasets and incident sources (#303); (3) natural temporal evaluation on more than one dataset with history features registered in advance, and an ETL-related annotated source if one can be verified; (4) the isolated cost and latency campaign in a quiet window.
