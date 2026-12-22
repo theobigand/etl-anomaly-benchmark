@@ -78,7 +78,7 @@ on unindexed analytical queries over freshly loaded tables.
 - The run was stopped once: each PostgreSQL container left its data volume behind, which filled the
   disk and ended the partitioned, upsert and quality profile families early. The volumes were removed,
   the runner now deletes them, and those families, with the three not yet started, were resumed. Earlier
-  records were kept and not repeated; `stops_seed1.jsonl` keeps both sets of stop reasons.
+  records were kept and not repeated; `stops_all.jsonl` keeps both sets of stop reasons.
 
 ## Routing rule under test, fixed before the seed 2 run
 

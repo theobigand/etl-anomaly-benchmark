@@ -12,3 +12,13 @@
 {"family": "stream_windows", "seed": 1, "stop": "after 100000000 rows: the next tier is predicted to exceed the time budget"}
 {"family": "relational_ingest", "seed": 1, "stop": "after 10000000 rows: the next tier is predicted to exceed the time budget"}
 {"family": "arrangement", "seed": 1, "stop": "after 100000000 rows: fewer than two engines remain"}
+{"family": "wide_aggregation", "seed": 2, "stop": "every listed tier ran"}
+{"family": "large_join", "seed": 2, "stop": "every listed tier ran"}
+{"family": "skewed_join", "seed": 2, "stop": "every listed tier ran"}
+{"family": "window", "seed": 2, "stop": "every listed tier ran"}
+{"family": "nested", "seed": 2, "stop": "after 3000000 rows: the next tier is predicted to exceed the time budget"}
+{"family": "partitioned", "seed": 2, "stop": "every listed tier ran"}
+{"family": "upsert", "seed": 2, "stop": "every listed tier ran"}
+{"family": "quality_profile", "seed": 2, "stop": "every listed tier ran"}
+{"family": "stream_windows", "seed": 2, "stop": "every listed tier ran"}
+{"family": "relational_ingest", "seed": 2, "stop": "every listed tier ran"}

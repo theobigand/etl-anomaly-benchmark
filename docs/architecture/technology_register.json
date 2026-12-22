@@ -166,7 +166,8 @@
    ],
    "evidence": [
     "research/elt_duckdb.py",
-    "docs/roadmap/WAREHOUSE.md"
+    "docs/roadmap/WAREHOUSE.md",
+    "docs/roadmap/ENGINE_COMPARISON.md"
    ],
    "packages": [
     "duckdb",
@@ -174,7 +175,7 @@
    ],
    "last_live_check": "2026-12-22",
    "issue": "#341",
-   "limitation": "One writer per file; the warehouse is rebuilt in full.",
+   "limitation": "Single writer; measured on one machine with synthetic data.",
    "decision_record": "ADR-0004",
    "explorer_layer": "ELT Compute"
   },
@@ -213,14 +214,15 @@
    ],
    "evidence": [
     "docs/roadmap/SPARK.md",
-    "docs/roadmap/COMPONENT_CHECKS.md"
+    "docs/roadmap/COMPONENT_CHECKS.md",
+    "docs/roadmap/ENGINE_COMPARISON.md"
    ],
    "packages": [
     "pyspark"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-22",
    "issue": "#332",
-   "limitation": "Run by hand, outside the Airflow DAG; recorded timings are not a comparison.",
+   "limitation": "Preferred for no workload family on one machine; kept as a tested equivalence path, no scaling claim.",
    "decision_record": "ADR-0003",
    "explorer_layer": "ELT Compute"
   },
@@ -235,7 +237,8 @@
    ],
    "evidence": [
     "research/tests/test_scenario_pg_live.py",
-    "docs/roadmap/SCENARIO.md"
+    "docs/roadmap/SCENARIO.md",
+    "docs/roadmap/ENGINE_COMPARISON.md"
    ],
    "packages": [
     "postgres",
@@ -243,7 +246,7 @@
    ],
    "last_live_check": "2026-12-22",
    "issue": "#467",
-   "limitation": "Synthetic data only; no connector or change capture yet.",
+   "limitation": "System of record and serving; slow on large analytical scans as measured, without extra indexes.",
    "decision_record": "ADR-0006",
    "explorer_layer": "Relational Store"
   },
