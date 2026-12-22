@@ -89,7 +89,6 @@ SUPPLEMENTS = (
     / "docs/thesis-remediation/evidence/focused-compatibility-model-2026-11-26/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-unit-dry-run-2026-11-27/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-unit-runner-2026-11-27/measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-obs-tracing-2026-11-27/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-mlflow-link-2026-11-27/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-operational-corpus-2026-11-29/measurement.json",
@@ -103,6 +102,7 @@ SUPPLEMENTS = (
     / "docs/thesis-remediation/evidence/focused-operational-performance-2026-12-05"
     / "measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-executor-events-2026-12-22/measurement.json",
+    ROOT / "docs/thesis-remediation/evidence/focused-trace-propagation-2026-12-22/measurement.json",
 )
 
 

@@ -610,13 +610,21 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def event_reporter(path: Path, run_id: str) -> Callable[..., None]:
-    """Events of the platform schema, one JSON line each, under ``run_id`` (the run directory)."""
+    """Events of the platform schema, one JSON line each, under ``run_id``.
+
+    Under ``tools.jobs`` the run identifier is the job runner's and each record also names the
+    sealed attempt directory, so the records of both join exactly.
+    """
     obs_logging.configure(
         {"ETL_LOG_DEST": "file", "ETL_LOG_FILE": str(path), "ETL_LOG_FORMAT": "json"}
     )
     obs_events.attach()
 
+    attempt = os.environ.get("ETLB_RUN_DIR")
+
     def report(event: str, **fields: Any) -> None:
+        if attempt:
+            fields["attempt_dir"] = attempt
         with obs_events.bind(pipeline_run_id=run_id):
             obs_events.emit(LOG, event, **fields)
 
@@ -651,9 +659,11 @@ def main(argv: list[str] | None = None) -> int:
     observed: dict[str, Any] = {}
     span: Any = contextlib.nullcontext()
     if args.events:
-        observed["report"] = event_reporter(args.events, config.digest()[:16])
+        run_id = os.environ.get("ETL_CORR_PIPELINE_RUN_ID") or config.digest()[:16]
+        observed["report"] = event_reporter(args.events, run_id)
         span = obs_tracing.span(
             "unit_executor.run",
+            parent=os.environ,
             protocol=config.protocol,
             detector=config.detector,
             mode=config.mode,

@@ -384,3 +384,29 @@ def test_events_follow_each_job_and_change_no_outcome(tmp_path, restored_logging
     )
     assert seen[3]["duration_s"] >= 0 and seen[3]["peak_scratch_bytes"] >= 0
     assert seen[6]["not_ok"] == ["b"]
+
+
+def test_a_child_is_handed_the_run_and_trace_only_when_events_are_on(tmp_path, restored_logging):
+    show = "import json,os; names = ('ETL_CORR_PIPELINE_RUN_ID', 'TRACEPARENT'); "
+    show += "out = open(os.environ['ETLB_RUN_DIR'] + '/env', 'w'); "
+    show += "json.dump([os.environ.get(n) for n in names], out)"
+    reporter = jobs.event_reporter(tmp_path / "events.jsonl", "batch-7")
+    reporter.environment = lambda: {"ETL_CORR_PIPELINE_RUN_ID": "batch-7", "TRACEPARENT": "t"}
+    for name, report, expected in (("on", reporter, ["batch-7", "t"]), ("off", None, [None, None])):
+        jobs.run_jobs(
+            [jobs.Job("a", py(show), tmp_path / name)],
+            tmp_path / f"{name}.jsonl",
+            BUDGET,
+            tmp_path / f"scratch-{name}",
+            ram=ram(8),
+            cpus=1,
+            poll_seconds=0.05,
+            report=report,
+        )
+        seen = json.loads((tmp_path / name / "attempt-1" / "env").read_text())
+        assert seen == expected
+
+
+def test_the_reporter_names_its_batch_for_children(tmp_path, restored_logging):
+    reporter = jobs.event_reporter(tmp_path / "events.jsonl", "batch-7")
+    assert reporter.environment()["ETL_CORR_PIPELINE_RUN_ID"] == "batch-7"

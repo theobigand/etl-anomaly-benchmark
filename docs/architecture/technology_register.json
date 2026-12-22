@@ -311,10 +311,12 @@
    "name": "OpenTelemetry and structlog",
    "category": "scientific library",
    "status": "demonstrated",
-   "role": "Events, traces and metrics of the synthetic pipeline and runner, with redaction.",
+   "role": "Events, traces and metrics of the synthetic pipeline and runner, and opt-in events and spans of the job runner and executor, with redaction.",
    "consumers": [
     "research/elt_pipeline.py",
-    "research/unit_runner.py"
+    "research/unit_runner.py",
+    "research/unit_executor.py",
+    "tools/jobs.py"
    ],
    "evidence": [
     "platform/e2e_check.py",
@@ -326,9 +328,9 @@
     "opentelemetry-sdk",
     "opentelemetry-exporter-otlp-proto-http"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-22",
    "issue": "#465",
-   "limitation": "The real executor and job runner emit nothing.",
+   "limitation": "Executor and job runner signals are opt-in; no real campaign has emitted them yet.",
    "decision_record": "ADR-0009",
    "explorer_layer": "Instrumentation"
   },
@@ -378,7 +380,7 @@
    "name": "Grafana Tempo",
    "category": "infrastructure service",
    "status": "demonstrated",
-   "role": "Trace store for the synthetic pipeline stages.",
+   "role": "Trace store for the synthetic pipeline stages and for job and executor spans.",
    "consumers": [
     "platform/e2e_check.py"
    ],
@@ -389,9 +391,9 @@
    "packages": [
     "tempo"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-22",
    "issue": "#465",
-   "limitation": "Holds telemetry of synthetic runs only.",
+   "limitation": "Holds telemetry of synthetic-mode runs only; nothing reads it automatically.",
    "decision_record": "ADR-0012",
    "explorer_layer": "Observability"
   },

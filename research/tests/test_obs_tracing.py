@@ -132,7 +132,8 @@ def test_spans_nest_and_carry_their_attributes(fake):
     assert outer.attributes == {"protocol": "P-TAB", "faults": 3}
     assert inner.attributes == {"units": 7}
     assert fake.scope == "etl.platform"
-    assert fake.options == [{"record_exception": False, "set_status_on_exception": False}] * 2
+    options = {"context": None, "record_exception": False, "set_status_on_exception": False}
+    assert fake.options == [options] * 2
 
 
 def test_the_trace_id_is_bound_for_the_block_and_released_after(fake):
@@ -318,3 +319,48 @@ def test_a_failure_while_marking_the_error_is_named_and_the_error_is_kept(fake, 
     assert [r.getMessage() for r in caplog.records] == [
         "tracing error status failed and is ignored: RuntimeError: add_event broke"
     ]
+
+
+class Propagator:
+    """Stands in for ``opentelemetry.propagate``."""
+
+    def __init__(self, header="00-" + "a" * 32 + "-" + "b" * 16 + "-01"):
+        self.header = header
+
+    def inject(self, headers):
+        if self.header:
+            headers["traceparent"] = self.header
+
+    def extract(self, headers):
+        return ("context", headers["traceparent"])
+
+
+def test_the_current_span_is_handed_on_and_a_child_starts_under_it(fake, monkeypatch):
+    monkeypatch.setattr(ot, "propagate", Propagator("00-parent"))
+    handed = ot.carrier()
+    assert handed == {"TRACEPARENT": "00-parent"}
+    with ot.span("child", parent=handed), ot.span("other", parent={"PATH": "x"}):
+        pass
+    assert [o["context"] for o in fake.options] == [("context", "00-parent"), None]
+
+
+def test_without_a_span_or_the_api_there_is_nothing_to_hand_on(monkeypatch):
+    monkeypatch.setattr(ot, "trace", object())
+    monkeypatch.setattr(ot, "propagate", Propagator(header=None))
+    assert ot.carrier() == {}
+    monkeypatch.setattr(ot, "trace", None)
+    monkeypatch.setattr(ot, "propagate", Propagator())
+    assert ot.carrier() == {}
+
+
+def test_a_broken_propagator_is_reported_and_hands_on_nothing(monkeypatch, caplog):
+    def broken(headers):
+        raise RuntimeError("propagator")
+
+    monkeypatch.setattr(ot, "_warned", set())
+    monkeypatch.setattr(ot, "trace", object())
+    monkeypatch.setattr(ot, "propagate", Propagator())
+    monkeypatch.setattr(ot.propagate, "inject", broken)
+    with caplog.at_level(logging.WARNING, logger="etl.tracing"):
+        assert ot.carrier() == {}
+    assert "tracing carrier failed and is ignored: RuntimeError: propagator" in caplog.text

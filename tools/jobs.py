@@ -106,6 +106,11 @@ def event_reporter(path: Path, batch: str) -> Callable[..., None]:
             obs_events.emit(logger, event, **fields)
 
     report.span = obs_tracing.span  # type: ignore[attr-defined]  # a no-op without OpenTelemetry
+    #: what a child process needs to report under the same run and trace; read inside the job span
+    report.environment = lambda: {  # type: ignore[attr-defined]
+        "ETL_CORR_PIPELINE_RUN_ID": batch,
+        **obs_tracing.carrier(),
+    }
     return report
 
 
@@ -203,11 +208,17 @@ def run_jobs(
         if job.run_dir is not None:
             run = job.run_dir / f"attempt-{attempt}"
             run.mkdir(parents=True)
-        note("stage.started", stage=job.id, attempt=attempt, run_dir=str(run) if run else None)
         began = time.monotonic()
         span = getattr(report, "span", None)
         try:
             with span("jobs.job", stage=job.id, attempt=attempt) if span else nullcontext():
+                # inside the span, so the record carries the trace of the attempt
+                note(
+                    "stage.started",
+                    stage=job.id,
+                    attempt=attempt,
+                    run_dir=str(run) if run else None,
+                )
                 outcome = scratch.run_bounded(
                     [token.replace("{run_dir}", str(run)) for token in job.command]
                     if run
@@ -217,7 +228,14 @@ def run_jobs(
                     keep_on_success,
                     keep_on_failure,
                     poll_seconds,
-                    environment={"ETLB_RUN_DIR": str(run)} if run else None,
+                    environment={
+                        **({"ETLB_RUN_DIR": str(run)} if run else {}),
+                        **(
+                            inherited()
+                            if (inherited := getattr(report, "environment", None))
+                            else {}
+                        ),
+                    },
                 )
         except OSError as error:  # the command could not even be started
             status[job.id] = "failed"
