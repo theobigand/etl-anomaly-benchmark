@@ -1498,7 +1498,9 @@
    "taxonomy_leaves": [
     "M4"
    ],
-   "tests": [],
+   "tests": [
+    "research/tests/test_aggregate_unit.py"
+   ],
    "unit": "group",
    "validator": true,
    "version": "1.0"
