@@ -61,8 +61,9 @@ HISTORICAL: dict[str, dict[str, str]] = {
         "severity": "none (exchange)",
         "applicability": "two numeric columns",
         "ground_truth": "row ids of the changed rows",
-        "limitation": "may label a row whose two values are both missing (no change, refused by "
-        "the effectiveness check); an integer column receives only the integer part",
+        "limitation": "may select a row whose two values are both missing: the run is then refused "
+        "by the effectiveness check, so no result carries such a label (version 2 avoids it); an "
+        "integer column receives only the integer part",
     },
     "invalid_category": {
         "unit": "row",
@@ -83,28 +84,28 @@ HISTORICAL: dict[str, dict[str, str]] = {
         "severity": "multiple of the series spread",
         "applicability": "a numeric series with whole windows",
         "ground_truth": "window ids",
-        "limitation": "no per-operator validator in this milestone",
+        "limitation": "validator added 2026-12-22; historical failures are reported, not refused",
     },
     "spike": {
         "unit": "time window",
         "severity": "multiple of the series spread",
         "applicability": "a numeric series with whole windows",
         "ground_truth": "window ids",
-        "limitation": "no per-operator validator in this milestone",
+        "limitation": "validator added 2026-12-22; historical failures are reported, not refused",
     },
     "drop_event": {
         "unit": "event sequence",
         "severity": "whole number of events dropped",
         "applicability": "event logs with ordered sequences",
         "ground_truth": "sequence ids",
-        "limitation": "no per-operator validator in this milestone",
+        "limitation": "validator added 2026-12-22; historical failures are reported, not refused",
     },
     "type_change": {
         "unit": "nested record",
         "severity": "1 (single level)",
         "applicability": "nested records with a target path present in the training records",
         "ground_truth": "record ids",
-        "limitation": "no per-operator validator in this milestone",
+        "limitation": "validator added 2026-12-22; historical failures are reported, not refused",
     },
 }
 #: batch mechanisms: taxonomy leaf by name
@@ -195,7 +196,7 @@ def operators() -> list[dict[str, Any]]:
                     "ground_truth": "row ids of the changed rows",
                     "limitation": mech.description,
                 }
-            validated = protocol == "P-TAB" and name in iv.VALIDATED
+            validated = protocol != "P-TAB" or name in iv.VALIDATED
             rows.append(
                 {
                     "reference": ref,
@@ -209,8 +210,7 @@ def operators() -> list[dict[str, Any]]:
                     "taxonomy_leaves": by_ref.get(ref, []),
                     **meta,
                     "validator": validated,
-                    "ineffective_injection_detected": protocol == "P-TAB"
-                    or "injection_effective of the engine",
+                    "ineffective_injection_detected": True,
                     "tests": named_in_tests(name),
                     "evaluated_in": used_in(protocol, name),
                     "status": _status(validated, bool(used_in(protocol, name)), bool(mech)),
@@ -241,10 +241,10 @@ def _other(ref, protocol, name, leaf, by_ref, tests, specs) -> dict[str, Any]:
         "added": "before 2026-12-21",
         "taxonomy_leaves": by_ref.get(ref, [leaf] if leaf else []),
         "unit": "load" if protocol == "batch" else "pipeline stage",
-        "validator": False,
+        "validator": True,
         "tests": sorted(f for f, text in tests.items() if re.search(rf"\b{name}\b", text)),
         "evaluated_in": [],
-        "status": "implemented, not validated per operator",
+        "status": "implemented, validated",
     }
 
 

@@ -206,7 +206,7 @@ def build(deck, d):
     right = (G(T(0, 100, str(n_g), 120, "t-data") + T(260, 56, "provenance groups", 32) + T(260, 94, "each source pinned by a verified digest", 24, "tx m"), 0, "rise") +
              G(T(0, 300, str(n_c), 120, "t-alt") + T(260, 256, "linked clusters", 32) + T(260, 294, f"groups sharing a creator are linked: {n_g-n_c} fewer", 24, "tx m"), 2, "rise") +
              G(T(0, 500, str(n_p), 120, "t-fault") + T(260, 456, "category participations", 32) + T(260, 494, f"{once} groups once, {tw} twice, {th} three times", 24, "tx m"), 3, "rise"))
-    foot = G(T(0, 556, "Evaluation counts participations. Inference uses the source group.", 24, "tx") + T(0, 590, "Independence is judged at the cluster.", 24, "tx"), 3, "rise")
+    foot = G(T(0, 556, "Evaluation counts participations. Inference uses the source cluster.", 24, "tx") + T(0, 590, "Independence is judged at the cluster.", 24, "tx"), 3, "rise")
     body = (svg(520, 560, base + sq, f"Grid of {n_g} groups with four linked pairs and groups that take part more than once", 80, 235) +
             svg(840, 640, right + foot, "Three counts: groups, clusters, participations", 680, 235) +
             T(0, 0, "", 1))
@@ -215,9 +215,9 @@ def build(deck, d):
     deck.add("counting", "paper", "Corpus", "Three counts answer three different questions", body, [
         f"Groups, clusters, participations. {n_g} provenance groups is the count of sources, each pinned with a verified digest.",
         f"[step 1] Nothing yet but the {n_g} groups, one square each.",
-        f"[step 2] {n_c} linked clusters is the count that matters for independence: groups that share a creator are linked, so statistical inference should treat them together. That is {n_g-n_c} fewer than the groups. The positions of the four links on the grid are schematic.",
+        f"[step 2] {n_c} linked clusters is the count that matters for independence: groups with declared shared lineage are linked; shared curators are not, so statistical inference should treat them together. That is {n_g-n_c} fewer than the groups. The positions of the four links on the grid are schematic.",
         f"[step 3] {n_p} category participations is the count that matters for evaluation. A group can serve more than one category under different protocols: {once} groups take part once, {tw} twice and {th} three times, which gives {n_p}. The rings are the extra participations.",
-        "Rows in a results table count participations, but the inference unit will be the source group, and independence is judged at the cluster. Mixing the three would inflate the apparent sample size, so I keep them apart on every slide.",
+        "Rows in a results table count participations, but the inference unit is the source cluster, never a group, table, row or seed; independence is judged at the cluster. Mixing the three would inflate the apparent sample size, so I keep them apart on every slide.",
     ], steps=3, layout="grid + readouts")
 
     # ---------------------------------------------------------------- 9 categories dot field
@@ -474,7 +474,7 @@ def build(deck, d):
                     mat += G(f'<rect x="{cx}" y="{y}" width="26" height="26" class="f-{role}"/>', 2, "pop", d=min(r * 40 + k * 12, 300))
             x += tot_ * 31 + 26
     mat += G(T(130, 380, "filled: a technical path exists", 21, "tx m") + T(130, 410, "crossed: judged inappropriate", 21, "t-fault"), 2, "fade")
-    appr = G(T(0, 540, "42", 110, "t-fault") + T(190, 506, f"of {R['detector_cells_total']} cells executed", 30) + T(190, 542, "implemented is not executed; no neural cell has run", 22, "tx m"), 4, "rise")
+    appr = G(T(0, 540, "42", 110, "t-fault") + T(190, 506, f"of {R['detector_cells_total']} cells executed", 30) + T(190, 542, "implemented is not executed", 22, "tx m"), 4, "rise")
     body = svg(700, 490, lists, "Three detector families and their members", 80, 240) + svg(820, 600, mat + appr, f"Matrix of {R['detector_cells_total']} detector cells over five protocols", 760, 240, extra="")
     deck.add("detectors", "paper", "Detection approaches", f"{len(d.detectors)} detectors, {R['detector_cells_total']} cells, {R['detector_cells_technical']} with a technical path", body, [
         "The detectors come in three families behind one interface.",
@@ -551,11 +551,11 @@ def build(deck, d):
     sv += G(T(0, 440, "Rows inside a group are repeated measures: they tighten that group and nothing more.", 24, "tx m"), 2, "fade") + G(T(0, 484, "One paired difference per source group, at a matched alert budget", 28), 3, "rise")
     sv += G(T(0, 528, "Sample size: groups per stratum, nearer the cluster count. Holm or Bonferroni for many comparisons.", 24, "tx"), 5, "rise")
     body = svg(1440, 560, "<g transform=\"translate(0,40)\">" + sv + "</g>", "Six source groups, each with many rows, each reduced to one paired difference; two groups form one cluster", 80, 250)
-    deck.add("inference", "paper", "Evaluation design", "The unit of inference is the source group", body, [
+    deck.add("inference", "paper", "Evaluation design", "The unit of inference is the source cluster", body, [
         "This is the evaluation design in one picture. A million rows from one source is one observation about that source, not a million observations about data in general.",
-        "[step 1] Six source groups, each with many rows, windows or batches.",
+        "[step 1] Six source clusters, each with many rows, windows or batches.",
         "[step 2] Those inner units are repeated measures. They tighten the estimate for the group and nothing more.",
-        "[step 3] So the comparison is paired. For each source group I compute one metric difference between two detector families at a matched alert budget. The sample size is the number of groups within a stratum.",
-        "[step 4] Groups that share a creator are linked into a cluster, so the effective sample is closer to the cluster count than the group count.",
+        "[step 3] So the comparison is paired. For each source cluster I compute one metric difference between two detector families at a matched alert budget. The sample size is the number of groups within a stratum.",
+        "[step 4] Groups with declared shared lineage form a cluster; clusters that share a curator remain dependent, so the effective sample is smaller than the group count.",
         "[step 5] Multiple comparisons are handled with Holm or Bonferroni. The backup slides give the formulae.",
     ], steps=5, layout="hierarchy")

@@ -343,6 +343,7 @@ VALIDATED = (
     "order_violation",
     "representation_variant",
     "text_typo",
+    "misaligned_fields_v2",
 )
 
 
@@ -370,6 +371,9 @@ def validate(
         _check_disguised(v, before, after, changes)
     elif operator == "misaligned_fields":
         _check_misaligned(v, before, after, changes)
+    elif operator == "misaligned_fields_v2":
+        _check_misaligned(v, before, after, changes)
+        v.checks["exchange_is_exact"] = v.notes["exchange_exact"]
     elif operator in (
         "invalid_category",
         "malformed_format",

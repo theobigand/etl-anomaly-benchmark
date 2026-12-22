@@ -291,6 +291,9 @@ def test_config_digest_is_sha256_of_sorted_json_and_covers_every_field():
             "fit_cap",
             "representation",
             "rule_set",
+            "prevalence",
+            "contamination",
+            "label_definition",
         )
     }
     expected = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()
@@ -448,7 +451,7 @@ def test_run_directory_and_artifact_contents_are_pinned(tmp_path):
     assert set(result) == {
         "protocol", "unit", "partitions", "units_scored", "positives", "k", "recall_at_k",
         "max_recall", "checks", "detector_audit", "status", "scientific", "evidence_class",
-        "config", "config_sha256", "source", "runtime",
+        "config", "config_sha256", "source", "runtime", "metrics",
     }  # fmt: skip
     assert json.loads((run_dir / "result.json").read_text()) == json.loads(json.dumps(result))
     scores = (run_dir / "scores.csv").read_text().splitlines()
@@ -541,6 +544,7 @@ def test_build_parser_defaults_choices_and_required():
         "operator": "registered", "severity": 0.0, "preprocessing": "pooled",
         "profile": "registered", "fit_cap": 0, "representation": "typed",
         "rule_set": "train_constraints",
+        "prevalence": 0.0, "contamination": 0.0, "label_definition": "intended",
     }  # fmt: skip
     with pytest.raises(SystemExit):
         parser.parse_args([])

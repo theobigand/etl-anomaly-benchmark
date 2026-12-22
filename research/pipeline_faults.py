@@ -32,6 +32,7 @@ from typing import Any
 import dbt_runner
 import elt_duckdb
 import fault_protocols as fp
+import injection_validation_units as uv
 import obs_events
 import obs_failures
 
@@ -108,6 +109,9 @@ def inject(
             "original": {"sha256": _digest(original), "rows": table.num_rows},
             "changed": {"sha256": _digest(target), "rows": len(changed)},
             "ground_truth": {"rows": rows},
+            "validation": {
+                "failed": uv.validate_pipeline(mechanism, frame, changed, rows, factor).failed
+            },
             "expected_behaviour": MECHANISMS[mechanism]["expected"],
             "limitations": list(LIMITATIONS),
             "synthetic": True,

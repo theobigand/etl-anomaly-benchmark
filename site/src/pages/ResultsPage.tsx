@@ -11,12 +11,12 @@ const PRACTITIONER_MAP: Record<
   missing: {
     primary: "Great Expectations / dbt not-null and schema contracts",
     secondary: "Export six per-run data observability gauges to Prometheus",
-    caveat: "Rules catch 1.00 of anticipated constraints but miss silent multivariate corruption.",
+    caveat: "On one synthetic table: rules catch 1.00 of anticipated constraints but miss silent multivariate corruption.",
   },
   duplicate: {
     primary: "Deterministic deduplication stage or unique primary-key index",
     secondary: "PostgreSQL warehouse constraint enforcement",
-    caveat: "Statistical and ML row detectors recall at most 0.39 of exact duplicates alone.",
+    caveat: "On one synthetic table: statistical and ML row detectors recall at most 0.39 of exact duplicates alone.",
   },
   univariate: {
     primary: "Z-score or IQR bounds (sub-second CPU, transparent audit trail)",
@@ -35,7 +35,7 @@ const PRACTITIONER_MAP: Record<
   },
   ops: {
     primary: "Hybrid data-quality gauges + OpenTelemetry metrics/traces alerts",
-    secondary: "Local TF-IDF historical incident retrieval (0.7719 domain MRR)",
+    secondary: "Local TF-IDF historical incident retrieval (0.7719 domain MRR on the synthetic corpus)",
     caveat: "Text-log thresholds calibrated on seen templates drift under unseen phrasing.",
   },
 };
@@ -68,9 +68,10 @@ export function ResultsPage({ bundle }: { bundle: SiteBundle }) {
         </div>
         <h1>Empirical Benchmark Tables, PR Curves, Per-Type Matrix, and Decision Guide</h1>
         <p className="lede">
-          Inspect the archived five-seed detector results directly from committed CSV and JSON
-          evidence: no single algorithm wins on aggregate across 100 labelled problems, whereas
-          per-fault breakdowns expose strict family specialization.
+          Archived studies from committed CSV and JSON evidence. On 100 proxy-labelled problems
+          (rarest class, not data-quality faults) no detector is clearly ahead; on one synthetic table
+          with one injected generator per fault type, recall is specialised by family, and that
+          specialisation depends on the generator.
         </p>
       </header>
 
@@ -85,7 +86,7 @@ export function ResultsPage({ bundle }: { bundle: SiteBundle }) {
           <svg
             viewBox={`0 0 760 ${44 + matrixKeys.length * 30}`}
             role="img"
-            aria-label="Cividis recall heatmap of detectors across six ETL anomaly types"
+            aria-label="Cividis recall heatmap of detectors across six injected fault types on a synthetic table"
           >
             {FAULT_TYPES.map((t, j) => (
               <text
@@ -289,7 +290,7 @@ export function ResultsPage({ bundle }: { bundle: SiteBundle }) {
       <section className="section">
         <div className="section-head">
           <h2>Interactive Practitioner Control Recommender</h2>
-          <span className="scope-tag">Grounded in Table XI of paper/main.tex</span>
+          <span className="scope-tag">Exploratory suggestion from archived synthetic injection and a synthetic operational corpus; not a verified recommendation</span>
         </div>
         <div className="controls-bar">
           <div className="field" style={{ minWidth: "280px" }}>
@@ -299,7 +300,7 @@ export function ResultsPage({ bundle }: { bundle: SiteBundle }) {
               value={regime}
               onChange={(e) => setRegime(e.target.value)}
             >
-              <option value="missing">Missing values, schema drift, constraint violations</option>
+              <option value="missing">Missing values</option>
               <option value="duplicate">Exact or primary-key duplicates</option>
               <option value="univariate">Single-column univariate outliers</option>
               <option value="multivariate">Multivariate relational outliers</option>
@@ -309,7 +310,7 @@ export function ResultsPage({ bundle }: { bundle: SiteBundle }) {
           </div>
         </div>
         <div className="grid-3">
-          <div className="callout verified">
+          <div className="callout">
             <h3>Recommended Primary Control</h3>
             <p>{advice.primary}</p>
           </div>

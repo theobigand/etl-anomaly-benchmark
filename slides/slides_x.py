@@ -140,7 +140,7 @@ def build(deck, d):
     body = svg(1440, 520, sv, "What the exploratory program supports and does not support", 80, 250)
     deck.add("program_limits", "ink", "Exploratory evidence", "What the exploratory program supports, and what it does not", body, [
         "Two things are supported and two are not.",
-        "[step 1] Supported, exploratory: the family contrast depends on the fault mechanism and severity, and this recurs on new clusters. Complementarity exists, and plain rank fusion does not recover it.",
+        "[step 1] Supported, exploratory: the family contrast depends on the fault mechanism and severity, and this recurs on new clusters from one curator. Complementarity exists, and plain rank fusion does not recover it.",
         "[step 2] Not supported: a universal ranking of detectors, equivalence from an interval that contains zero, and any confirmatory claim. Only 22 unexposed clusters remain unevaluated, and the sizing asks for 416.",
         "[step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.",
     ], steps=3, layout="ruled rows")
