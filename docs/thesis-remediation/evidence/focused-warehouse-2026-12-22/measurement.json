@@ -1,0 +1,71 @@
+{
+ "base_head": "7277bdece382e1de940137cf0d95ab819f6d7e45",
+ "command": "python -m mutmut run in a scratch copy on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the module, test selection = its test files)",
+ "date": "2026-12-22",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)"
+ },
+ "kind": "local focused measurement; not the controller campaign, not attested",
+ "modules": {
+  "research/elt_warehouse.py": {
+   "eligible": 454,
+   "killed": 428,
+   "level": "L2",
+   "raw_score": 94.27,
+   "source_sha256": "5e666ae4e2c6f31a684a43a1df4fa10dbcd6297bf6c6c6ba7b0dd76ef1f23d8b",
+   "status": "PASS_RAW",
+   "survived": 26,
+   "threshold": 90
+  },
+  "research/elt_warehouse_report.py": {
+   "eligible": 119,
+   "killed": 113,
+   "level": "L2",
+   "raw_score": 94.96,
+   "source_sha256": "cea235c8a3548cb4d3b72819fad23e95b2c0039a5671c38879c6d483084fc641",
+   "status": "PASS_RAW",
+   "survived": 6,
+   "threshold": 90
+  }
+ },
+ "note": "survivors are not reviewed for equivalence",
+ "survivors": {
+  "research/elt_warehouse.py": [
+   "research.elt_warehouse.x_scenario_tables__mutmut_40",
+   "research.elt_warehouse.x_load_scenario__mutmut_4",
+   "research.elt_warehouse.x_load_scenario__mutmut_17",
+   "research.elt_warehouse.x_load_scenario__mutmut_20",
+   "research.elt_warehouse.x_load__mutmut_13",
+   "research.elt_warehouse.x_load__mutmut_19",
+   "research.elt_warehouse.x_load__mutmut_24",
+   "research.elt_warehouse.x_load__mutmut_29",
+   "research.elt_warehouse.x_load__mutmut_36",
+   "research.elt_warehouse.x_load__mutmut_37",
+   "research.elt_warehouse.x_load__mutmut_38",
+   "research.elt_warehouse.x_load__mutmut_39",
+   "research.elt_warehouse.x_load__mutmut_41",
+   "research.elt_warehouse.x_load__mutmut_46",
+   "research.elt_warehouse.x_load__mutmut_53",
+   "research.elt_warehouse.x_load__mutmut_54",
+   "research.elt_warehouse.x_load__mutmut_55",
+   "research.elt_warehouse.x_load__mutmut_56",
+   "research.elt_warehouse.x_load__mutmut_57",
+   "research.elt_warehouse.x_load__mutmut_58",
+   "research.elt_warehouse.x_load__mutmut_60",
+   "research.elt_warehouse.x_load__mutmut_73",
+   "research.elt_warehouse.x_load__mutmut_75",
+   "research.elt_warehouse.x_load__mutmut_101",
+   "research.elt_warehouse.x_main__mutmut_61",
+   "research.elt_warehouse.x_main__mutmut_64"
+  ],
+  "research/elt_warehouse_report.py": [
+   "research.elt_warehouse_report.x_trace__mutmut_8",
+   "research.elt_warehouse_report.x_trace__mutmut_14",
+   "research.elt_warehouse_report.x_trace__mutmut_17",
+   "research.elt_warehouse_report.x_trace__mutmut_18",
+   "research.elt_warehouse_report.x_main__mutmut_5",
+   "research.elt_warehouse_report.x_main__mutmut_8"
+  ]
+ }
+}

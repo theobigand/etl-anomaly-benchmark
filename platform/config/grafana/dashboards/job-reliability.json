@@ -1,0 +1,457 @@
+{
+ "description": "The project's own job batches and data checks, from the warehouse marts. Operational targets, not scientific results. Definitions: docs/roadmap/SLO.md.",
+ "editable": false,
+ "links": [],
+ "panels": [
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 1
+       }
+      ]
+     },
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 8,
+    "x": 0,
+    "y": 0
+   },
+   "id": 1,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "etl_slo:data_check_pass_ratio",
+     "format": "time_series",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Data checks passed (objective 100 percent) (project operational)",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 86400
+       }
+      ]
+     },
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 8,
+    "x": 8,
+    "y": 0
+   },
+   "id": 2,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "etl_slo:warehouse_age_seconds",
+     "format": "time_series",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Warehouse age (objective below 1 day) (project operational)",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 1
+       }
+      ]
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 4,
+    "w": 8,
+    "x": 16,
+    "y": 0
+   },
+   "id": 3,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "count(etl_slo:job_error_budget_remaining < 0)",
+     "format": "time_series",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Batches with the error budget spent (project operational)",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 4
+   },
+   "id": 4,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sort(etl_slo:job_success_ratio)",
+     "format": "table",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Jobs succeeded over jobs, by batch (project operational)",
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "__name__": true,
+       "evidence_class": true,
+       "instance": true,
+       "job": true
+      }
+     }
+    }
+   ],
+   "type": "table"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 4
+   },
+   "id": 5,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sort(etl_slo:job_error_budget_remaining)",
+     "format": "table",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Error budget remaining, by batch (99 percent objective) (project operational)",
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "__name__": true,
+       "evidence_class": true,
+       "instance": true,
+       "job": true
+      }
+     }
+    }
+   ],
+   "type": "table"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 13
+   },
+   "id": 6,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "sort_desc(etl_warehouse_failed_attempts)",
+     "format": "table",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Failed attempts by batch and class (project operational)",
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "__name__": true,
+       "evidence_class": true,
+       "instance": true,
+       "job": true
+      }
+     }
+    }
+   ],
+   "type": "table"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 13
+   },
+   "id": 7,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "etl_warehouse_recovery_seconds_max",
+     "format": "table",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Longest recovery of a failed job (batches with events) (project operational)",
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "__name__": true,
+       "evidence_class": true,
+       "instance": true,
+       "job": true
+      }
+     }
+    }
+   ],
+   "type": "table"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "none in the last build",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 12,
+    "x": 0,
+    "y": 22
+   },
+   "id": 8,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "etl_warehouse_quarantined_events",
+     "format": "table",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Quarantined events by reason (synthetic scenario)",
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "__name__": true,
+       "evidence_class": true,
+       "instance": true,
+       "job": true
+      }
+     }
+    }
+   ],
+   "type": "table"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 12,
+    "x": 12,
+    "y": 22
+   },
+   "id": 9,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "etl_warehouse_scenario_recovery_seconds",
+     "format": "table",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Recovery time of failure scenarios (synthetic scenario)",
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "__name__": true,
+       "evidence_class": true,
+       "instance": true,
+       "job": true
+      }
+     }
+    }
+   ],
+   "type": "table"
+  }
+ ],
+ "refresh": "30s",
+ "schemaVersion": 39,
+ "tags": [
+  "project-operations"
+ ],
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "title": "Job reliability",
+ "uid": "job-reliability",
+ "version": 1
+}

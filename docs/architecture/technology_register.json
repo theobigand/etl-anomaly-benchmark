@@ -158,44 +158,48 @@
    "name": "DuckDB, Arrow and Parquet",
    "category": "scientific library",
    "status": "used",
-   "role": "Embedded ELT engine and query store for the synthetic pipeline and the archived telemetry.",
+   "role": "Embedded ELT engine, query store for archived telemetry and the research and operational warehouse.",
    "consumers": [
     "research/elt_pipeline.py",
-    "research/operational_models.py"
+    "research/operational_models.py",
+    "research/elt_warehouse.py"
    ],
    "evidence": [
     "research/elt_duckdb.py",
-    "docs/roadmap/COMPONENT_CHECKS.md"
+    "docs/roadmap/WAREHOUSE.md"
    ],
    "packages": [
     "duckdb",
     "pyarrow"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-22",
    "issue": "#341",
-   "limitation": "Synthetic data only.",
+   "limitation": "One writer per file; the warehouse is rebuilt in full.",
    "decision_record": "ADR-0004",
    "explorer_layer": "ELT Compute"
   },
   {
    "name": "dbt Core (dbt-duckdb)",
    "category": "infrastructure service",
-   "status": "demonstrated",
-   "role": "SQL staging and mart models with tests over the synthetic pipeline output.",
+   "status": "used",
+   "role": "Models, tests, contracts and lineage of the warehouse (catalog, coverage, study estimates, job operations, scenario).",
    "consumers": [
+    "research/elt_warehouse_report.py",
+    "research/elt_warehouse_metrics.py",
     "research/elt_pipeline.py"
    ],
    "evidence": [
-    "platform/dbt_orders",
-    "docs/roadmap/COMPONENT_CHECKS.md"
+    "platform/dbt_warehouse",
+    "research/tests/test_dbt_warehouse.py",
+    "docs/roadmap/WAREHOUSE.md"
    ],
    "packages": [
     "dbt-core",
     "dbt-duckdb"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-22",
    "issue": "#341",
-   "limitation": "One small model family; no downstream decision reads it yet.",
+   "limitation": "Runs in its own environment; no incremental model; the study-estimate family only copies values.",
    "decision_record": "ADR-0005",
    "explorer_layer": "Data Modeling"
   },
@@ -268,21 +272,22 @@
   {
    "name": "Apache Airflow",
    "category": "infrastructure service",
-   "status": "demonstrated",
-   "role": "Runs the synthetic ELT and dbt pipeline and the orchestration drills.",
+   "status": "used",
+   "role": "Optional scheduling, retry and history for the three project workflows; grants no authorization.",
    "consumers": [
+    "platform/dags/project_workflows.py",
     "platform/dags/elt_pipeline.py"
    ],
    "evidence": [
-    "platform/orchestration_check.sh",
-    "docs/roadmap/COMPONENT_CHECKS.md"
+    "platform/workflow.sh",
+    "docs/roadmap/ORCHESTRATION.md"
    ],
    "packages": [
     "apache-airflow"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-22",
    "issue": "#468",
-   "limitation": "No study job runs under Airflow.",
+   "limitation": "Make runs the same stages; no multi-day schedule or scheduler crash was exercised; no study campaign runs under it.",
    "decision_record": "ADR-0002",
    "explorer_layer": "Orchestration"
   },
@@ -400,42 +405,45 @@
   {
    "name": "Prometheus",
    "category": "infrastructure service",
-   "status": "demonstrated",
-   "role": "Metric store for stage durations, retries and data measurements.",
+   "status": "used",
+   "role": "Records the service level indicators over the warehouse metrics and holds pipeline metrics.",
    "consumers": [
+    "platform/config/grafana/provisioning/alerting/alerting.yaml",
     "platform/e2e_check.py"
    ],
    "evidence": [
-    "platform/compose.yaml",
-    "docs/roadmap/COMPONENT_CHECKS.md"
+    "platform/config/slo_rules.yml",
+    "platform/config/slo_rules.test.yml",
+    "docs/roadmap/SLO.md"
    ],
    "packages": [
     "prometheus"
    ],
-   "last_live_check": "2026-11-28",
-   "issue": "#465",
-   "limitation": "Holds telemetry of synthetic runs only.",
+   "last_live_check": "2026-12-22",
+   "issue": "#354",
+   "limitation": "Scrapes the warehouse exporter only while it runs; retention two days.",
    "decision_record": "ADR-0013",
    "explorer_layer": "Observability"
   },
   {
    "name": "Grafana",
    "category": "infrastructure service",
-   "status": "demonstrated",
-   "role": "Provisioned dashboards and alerts over the three stores.",
+   "status": "used",
+   "role": "Job reliability dashboard and alerts over project operational telemetry, and the pipeline dashboards.",
    "consumers": [
+    "platform/config/grafana/dashboards/job-reliability.json",
     "platform/e2e_check.py"
    ],
    "evidence": [
-    "platform/compose.yaml",
-    "docs/roadmap/COMPONENT_CHECKS.md"
+    "docs/roadmap/SLO.md",
+    "platform/compose.yaml"
    ],
    "packages": [
     "grafana"
    ],
-   "last_live_check": "2026-11-28",
-   "issue": "#465",
-   "limitation": "Holds telemetry of synthetic runs only.",
+   "last_live_check": "2026-12-22",
+   "issue": "#354",
+   "limitation": "Local only; alerts go to a local webhook.",
    "decision_record": "ADR-0014",
    "explorer_layer": "Observability"
   },
@@ -546,7 +554,7 @@
    "name": "Apache Iceberg or Delta Lake",
    "category": "candidate",
    "status": "candidate",
-   "role": "Under evaluation; not present in the code.",
+   "role": "Assessed for the warehouse and not adopted: full rebuilds, one writer, versioned sources; see docs/roadmap/WAREHOUSE.md.",
    "consumers": [],
    "evidence": [],
    "packages": [],

@@ -33,6 +33,7 @@ EXPECTED = {
     "transformation_failure": ("failed", FAILED, 1, False),
     "crash_before_commit": ("failed", FAILED, 1, False),
     "memory_pressure": ("OutOfMemoryException", FAILED, 1, False),
+    "warehouse_load_failure": ("failed", FAILED, 1, False),
 }
 #: scenario -> what failed or was retried: stage, class, attempt, message
 FAILURES = {
@@ -49,6 +50,7 @@ FAILURES = {
     "transformation_failure": [["transform", "processing", 1, "mart query failed"]],
     "crash_before_commit": [["load", "infrastructure", 1, "disk write failed"]],
     "memory_pressure": [["transform", "infrastructure", 1, "OutOfMemoryException"]],
+    "warehouse_load_failure": [["warehouse_load", "infrastructure", 1, "disk write failed"]],
 }
 
 
@@ -61,7 +63,7 @@ def test_a_scenario_is_seen_recovered_stable_and_reproducible(name, tmp_path):
     seen, events, incidents, retried = EXPECTED[name]
     record = sf.run_scenario(name, DATA, tmp_path)
     again = sf.run_scenario(name, DATA, tmp_path)
-    varying = ("seconds", "telemetry")
+    varying = ("seconds", "recovery_seconds", "telemetry")
     assert {k: v for k, v in record.items() if k not in varying} == {
         k: v for k, v in again.items() if k not in varying
     }
@@ -83,6 +85,22 @@ def test_a_scenario_is_seen_recovered_stable_and_reproducible(name, tmp_path):
     if seen is not None:
         assert record["failures"] == FAILURES.get(name, [])
     assert 0 <= record["seconds"] < 60
+    if any(e in events for e in ("stage.failed", "stage.retrying")):
+        assert 0 <= record["recovery_seconds"] <= record["seconds"] + 0.1
+    else:
+        assert record["recovery_seconds"] is None
+
+
+def test_recovery_time_runs_from_the_first_failure_to_the_completed_run():
+    def event(name, seconds):
+        return {"event": name, "timestamp": int(seconds * 1e9)}
+
+    events = [event("run.started", 1), event("stage.retrying", 2), event("stage.failed", 3)]
+    done = [*events, event("run.completed", 4.5)]
+    assert sf.recovery_seconds(done, True) == 2.5
+    assert sf.recovery_seconds(done, False) is None
+    assert sf.recovery_seconds(events, True) is None
+    assert sf.recovery_seconds([event("run.started", 1), event("run.completed", 2)], True) is None
 
 
 def test_a_scenario_that_does_not_recover_is_reported(tmp_path, monkeypatch):

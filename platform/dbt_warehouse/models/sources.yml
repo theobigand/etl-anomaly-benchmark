@@ -1,0 +1,40 @@
+version: 2
+sources:
+  - name: research
+    schema: main
+    description: Snapshots of committed registries, ledgers and study reports, copied by research/elt_warehouse.py.
+    tables:
+      - name: raw_catalog
+        description: One row per dataset identity and kind, from dataset_inventory.
+      - name: raw_group_stage
+        description: One row per provenance group and readiness stage, from the utilization ledger.
+      - name: raw_study_arm
+        description: One row per arm of a committed study report, with the report's hash.
+      - name: raw_kpi
+        description: Output of the Python KPI catalog, the owner of each definition.
+  - name: operations
+    schema: main
+    description: The project's own job records (research/telemetry_jobs.py); evidence class project_operational.
+    tables:
+      - name: job_attempt
+        description: One ledger or campaign attempt line.
+      - name: job_event
+        description: One structured job event.
+      - name: job_seal
+        description: One sealed run directory.
+      - name: job_rejected
+        description: One line of no known shape.
+  - name: scenario
+    schema: main
+    description: Synthetic operational order scenario as its sources deliver it, before any contract.
+    tables:
+      - name: raw_scn_customers
+      - name: raw_scn_products
+      - name: raw_scn_orders
+      - name: raw_scn_lines
+      - name: raw_scn_status
+      - name: raw_scn_shipments
+      - name: raw_scn_failures
+        description: One row per failure scenario of research/scenario_failures.py, when a report was loaded.
+      - name: raw_scn_expected_revenue
+        description: The engine-free oracle of the scenario, used only to test the mart.

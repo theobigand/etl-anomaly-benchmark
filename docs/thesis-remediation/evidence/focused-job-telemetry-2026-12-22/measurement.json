@@ -1,0 +1,70 @@
+{
+ "base_head": "d005b291407b219c2538754d220779c78f391dae",
+ "command": "python -m mutmut run in a scratch copy on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the module, test selection = its test files)",
+ "date": "2026-12-22",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)"
+ },
+ "kind": "local focused measurement; not the controller campaign, not attested",
+ "modules": {
+  "research/telemetry_jobs.py": {
+   "eligible": 493,
+   "killed": 450,
+   "level": "L2",
+   "raw_score": 91.28,
+   "source_sha256": "6341a6d69ebcc2fc249089fdd351c4077a6765428aff37c834d964005e8a4b24",
+   "status": "PASS_RAW",
+   "survived": 43,
+   "threshold": 90
+  }
+ },
+ "note": "survivors are not reviewed for equivalence",
+ "survivors": {
+  "research/telemetry_jobs.py": [
+   "research.telemetry_jobs.x__run_ref__mutmut_7",
+   "research.telemetry_jobs.x__classify__mutmut_3",
+   "research.telemetry_jobs.x__classify__mutmut_21",
+   "research.telemetry_jobs.x__classify__mutmut_22",
+   "research.telemetry_jobs.x__classify__mutmut_103",
+   "research.telemetry_jobs.x__classify__mutmut_111",
+   "research.telemetry_jobs.x__classify__mutmut_122",
+   "research.telemetry_jobs.x__classify__mutmut_135",
+   "research.telemetry_jobs.x__classify__mutmut_136",
+   "research.telemetry_jobs.x__classify__mutmut_137",
+   "research.telemetry_jobs.x__classify__mutmut_138",
+   "research.telemetry_jobs.x__classify__mutmut_139",
+   "research.telemetry_jobs.x__classify__mutmut_140",
+   "research.telemetry_jobs.x__classify__mutmut_141",
+   "research.telemetry_jobs.x__classify__mutmut_142",
+   "research.telemetry_jobs.x__classify__mutmut_143",
+   "research.telemetry_jobs.x__classify__mutmut_144",
+   "research.telemetry_jobs.x__classify__mutmut_170",
+   "research.telemetry_jobs.x__classify__mutmut_175",
+   "research.telemetry_jobs.x__digest__mutmut_3",
+   "research.telemetry_jobs.x_rows_of__mutmut_14",
+   "research.telemetry_jobs.x_rows_of__mutmut_15",
+   "research.telemetry_jobs.x_rows_of__mutmut_16",
+   "research.telemetry_jobs.x_rows_of__mutmut_27",
+   "research.telemetry_jobs.x_rows_of__mutmut_28",
+   "research.telemetry_jobs.x_rows_of__mutmut_48",
+   "research.telemetry_jobs.x_rows_of__mutmut_50",
+   "research.telemetry_jobs.x_rows_of__mutmut_51",
+   "research.telemetry_jobs.x_ingest__mutmut_16",
+   "research.telemetry_jobs.x_ingest__mutmut_44",
+   "research.telemetry_jobs.x_main__mutmut_2",
+   "research.telemetry_jobs.x_main__mutmut_3",
+   "research.telemetry_jobs.x_main__mutmut_5",
+   "research.telemetry_jobs.x_main__mutmut_6",
+   "research.telemetry_jobs.x_main__mutmut_8",
+   "research.telemetry_jobs.x_main__mutmut_9",
+   "research.telemetry_jobs.x_main__mutmut_12",
+   "research.telemetry_jobs.x_main__mutmut_15",
+   "research.telemetry_jobs.x_main__mutmut_18",
+   "research.telemetry_jobs.x_main__mutmut_21",
+   "research.telemetry_jobs.x_main__mutmut_38",
+   "research.telemetry_jobs.x_main__mutmut_40",
+   "research.telemetry_jobs.x_main__mutmut_47"
+  ]
+ }
+}

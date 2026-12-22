@@ -108,3 +108,23 @@ Every runbook below is grounded in live or automated verification evidence. Wher
 ## Operational Detection (Exploratory Synthetic AIOps)
 
 *Rule:* A single log error is not an incident. `incident_correlation` groups retries, cascading failures, and concurrent faults into episodes; `root_cause` ranks candidates and abstains when evidence is ambiguous or unknown; `operational_nlp` (`#172`) and `multimodal_fusion` (`#180`) provide exploratory classical NLP and cross-modality scoring on synthetic operational corpora only (`MODEL_CARDS.md`, `OPERATIONAL_NLP.md`, `MULTIMODAL_FUSION.md`). Never treat exploratory synthetic AIOps outputs as confirmed production diagnostics or scientific benchmark detector scores.
+
+## Job error budget spent
+
+A batch has more failed jobs than its 99 percent objective allows. Open the Job reliability dashboard, read the batch's
+failure classes, then the warehouse report and the batch's attempt log. A batch of an abandoned launch stays spent: it is
+a record, and rerunning it is not required.
+
+## Warehouse data check failed
+
+Read `build/warehouse/target/run_results.json` for the failing model or test; `docs/roadmap/WAREHOUSE.md` names the owner
+of each check. Fix the source or the model and run `make warehouse`.
+
+## Failure scenario did not recover
+
+A scenario of `research/scenario_failures.py` (synthetic data) did not return to the expected result. Read its record in
+`failures.json`, reproduce with the same seed and order count, fix the recovery path and rebuild the warehouse.
+
+## Warehouse is stale
+
+Run `make warehouse` with the job sources of interest. The alert clears at the next scrape.

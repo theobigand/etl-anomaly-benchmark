@@ -1,0 +1,18 @@
+# Service level indicators, objectives and error budgets of the project's own job execution and data checks
+# (#354). Operational targets only, never scientific thresholds. Source metrics: research/elt_warehouse_metrics.py.
+groups:
+  - name: slo
+    interval: 15s
+    rules:
+      # indicator: share of a batch's jobs that succeeded (numerator and denominator are the source series)
+      - record: etl_slo:job_success_ratio
+        expr: etl_warehouse_batch_jobs_succeeded / etl_warehouse_batch_jobs
+      # objective 0.99: the budget is the failures a batch may have; 1 is untouched, below 0 is spent
+      - record: etl_slo:job_error_budget_remaining
+        expr: 1 - (etl_warehouse_batch_jobs - etl_warehouse_batch_jobs_succeeded) / (0.01 * etl_warehouse_batch_jobs)
+      # indicator: share of the last build's models and tests that passed; objective 1
+      - record: etl_slo:data_check_pass_ratio
+        expr: sum(etl_warehouse_dbt_nodes{status=~"success|pass"}) / sum(etl_warehouse_dbt_nodes)
+      # indicator: age of the warehouse; objective below one day
+      - record: etl_slo:warehouse_age_seconds
+        expr: time() - etl_warehouse_built_timestamp_seconds
