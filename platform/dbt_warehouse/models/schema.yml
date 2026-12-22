@@ -136,6 +136,13 @@ models:
     columns:
       - name: order_id
         data_tests: [not_null, unique]
+  - name: mart_scn_failure
+    description: Outcome and recovery time of each failure scenario (synthetic). Grain scenario.
+    columns:
+      - name: scenario
+        data_tests: [not_null, unique]
+      - name: recovered
+        data_tests: [not_null]
   - name: mart_scn_quarantine
     description: Events kept out of the marts, with the reason (synthetic).
     columns:

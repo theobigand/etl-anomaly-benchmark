@@ -36,6 +36,10 @@ A larger operational corpus supports the learned analyses. It holds \aEpisodes{}
 \label{sec:an}
 A KPI catalog computes the project and platform indicators from committed evidence files. A ratio always names its denominator, and an indicator whose source does not exist is reported as not available, never as zero. An offline dashboard renders the catalog as one self-contained page with no external script, font or stylesheet, and labels every row by its area as a status, a demonstration on one machine, or an exploratory result; a row that would claim a pilot or confirmatory result is refused, because none exists. This dashboard is distinct from the live Grafana dashboards. A case-study walkthrough follows one injected incident from run to interpretation and states what the telemetry could and could not show.
 
+\subsection{Research and operational warehouse}
+\label{sec:wh}
+A DuckDB warehouse built by dbt models the dataset catalog, the coverage ratios, the estimates of the committed study reports, the project's own job records and the synthetic order scenario, with declared grains, data tests, contracts and lineage. It copies values and computes no scientific result; job records are reduced to an allow-list of fields, so no command, error text or score enters it. Its marts feed an operator report, a lookup from a published estimate to its report, and metrics from which service levels, alerts and a dashboard are derived. The job stages run either from the command line or as Airflow workflows, and Airflow grants no authorization: the executor alone refuses a real run without a matching record. These components are engineering support, evaluated by tests and seeded defects, and no result of this paper depends on them.
+
 \subsection{Platform results}
 \label{sec:platres}
 All results in this subsection come from Plane~B on synthetic fixtures and are not evidence about production operations.

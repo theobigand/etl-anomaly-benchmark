@@ -69,6 +69,10 @@ source .venv/bin/activate
 
 `research/` (acquisition and experimental views) needs `pyarrow>=21,<27` for parquet and feather files. It is declared in the `research` dependency group of `pyproject.toml`, outside `[project]`, because that table is part of the scientific fingerprint of the archived runs. `make env` installs the group automatically.
 
+The research and operational warehouse (`make warehouse`, `docs/roadmap/WAREHOUSE.md`), its service levels
+(`docs/roadmap/SLO.md`) and the project workflows with and without Airflow (`docs/roadmap/ORCHESTRATION.md`) read committed
+facts, the project's own job records and synthetic data; they produce no scientific result.
+
 The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`. Research governance (experiment vs. code-change DoR/DoD, audited verification layers, certification semantics, and continuous publication maintenance) is consolidated in `docs/thesis-remediation/GOVERNANCE_DOR_DOD.md`.
 
 ## Data

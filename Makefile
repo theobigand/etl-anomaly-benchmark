@@ -2,7 +2,7 @@ UV_SYNC := uv sync --managed-python --python 3.11.17 --extra dev --extra deep --
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -244,6 +244,10 @@ workflow-refresh:
 	$(WORKFLOW) load
 	$(WORKFLOW) build
 	$(WORKFLOW) report
+
+workflow-scenarios:
+	$(WORKFLOW) scenarios
+	$(MAKE) workflow-refresh DBT_BIN="$(DBT_BIN)"
 
 workflow-campaign:
 	RUN="make-$$(date +%Y%m%dT%H%M%S)" $(WORKFLOW) all $(VARIANT)

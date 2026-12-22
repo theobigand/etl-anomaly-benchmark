@@ -1,5 +1,6 @@
 """The two project workflows as Airflow DAGs (#468). Each task is one stage of platform/workflow.sh.
 
+``failure_scenarios``: run the synthetic failure scenarios, then model and report their recovery.
 ``warehouse_refresh``: snapshot the catalog and KPIs, load, build with dbt, write the report.
 ``job_campaign``: run a job batch through tools.jobs, then model and report it, also when a job
 failed. dag_run.conf['variant']: ok (default), flaky (a job fails on its first run), unauthorized or
@@ -36,6 +37,9 @@ def stage(name: str, args: str = "", **kwargs: object) -> BashOperator:
 
 with DAG(dag_id="warehouse_refresh", **COMMON) as refresh:
     stage("snapshot") >> stage("load") >> stage("build") >> stage("report")
+
+with DAG(dag_id="failure_scenarios", **COMMON) as drills:
+    stage("scenarios") >> stage("snapshot") >> stage("load") >> stage("build") >> stage("report")
 
 with DAG(dag_id="job_campaign", **COMMON) as campaign:
     run = stage("campaign", "{{ dag_run.conf.get('variant', 'ok') }}")

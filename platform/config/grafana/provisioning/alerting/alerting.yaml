@@ -153,3 +153,28 @@ groups:
               type: threshold
               expression: A
               conditions: [{evaluator: {type: gt, params: [86400]}}]
+      - uid: scenario-not-recovered
+        title: Failure scenario did not recover
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: warning}
+        annotations:
+          summary: "Scenario {{ $labels.scenario }} did not return to the expected result (synthetic)"
+          action: Read the scenario record in failures.json and rerun research/scenario_failures.py
+          dashboard: job-reliability
+          runbook: docs/roadmap/RUNBOOKS.md#failure-scenario-did-not-recover
+          resolution: Fix the recovery, rerun the scenarios and rebuild
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'etl_warehouse_scenario_recovered', instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: lt, params: [1]}}]

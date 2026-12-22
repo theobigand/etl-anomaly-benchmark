@@ -247,3 +247,70 @@ def test_the_report_command_states_its_contract(tmp_path, capsys, monkeypatch):
     capsys.readouterr()
     assert report.main(["--db", "x.duckdb", "--trace", "1"]) == 0
     assert capsys.readouterr().out == '[\n {\n  "value": 1.0\n }\n]\n'
+
+
+def test_a_scenario_load_replaces_every_table_or_none():
+    con = duckdb.connect()
+    first, second = sc.generate(0, 5), sc.generate(1, 9)
+    counts = w.load_scenario(con, first)
+    assert counts == {n: len(rows) for n, (_, rows) in w.scenario_tables(first).items()}
+    calls = []
+
+    def die():
+        calls.append(1)
+        if len(calls) == 3:
+            raise OSError("boom")
+
+    with pytest.raises(OSError, match="boom"):
+        w.load_scenario(con, second, die)
+    for name, (_, rows) in w.scenario_tables(first).items():
+        assert sorted(con.execute(f"select * from {name}").fetchall()) == sorted(map(tuple, rows))
+    assert w.load_scenario(con, second)["raw_scn_orders"] == 9
+
+
+def test_failure_scenario_rows_come_from_the_report(tmp_path):
+    entry = dict.fromkeys(("scenario", "recovered", "stable", "retried", "seconds"), 1)
+    entry.update(failures=[["a"], ["b"]], recovery_seconds=0.5)
+    report = write(tmp_path, "failures.json", {"scenarios": [entry]})
+    assert list(w.failure_rows(report)) == [[1, 1, 1, 1, 2, 1, 0.5]]
+    assert list(w.failure_rows(None)) == []
+
+
+def test_the_command_loads_a_failure_report_and_requires_its_inputs(
+    root, tmp_path, capsys, monkeypatch
+):
+    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None))
+    catalog = write(root, "catalog.jsonl", "")
+    kpis = write(root, "kpis.json", {})
+    entry = dict(scenario="s", recovered=True, stable=False, retried=True, failures=[[1]])
+    entry.update(seconds=1.5, recovery_seconds=None)
+    found = write(root, "failures.json", {"scenarios": [entry]})
+    db = tmp_path / "w.duckdb"
+    command = ["--db", str(db), "--catalog", str(catalog), "--kpis", str(kpis), "--orders", "3"]
+    assert w.main([*command, "--failures", str(found)]) == 0
+    assert json.loads(capsys.readouterr().out)["raw_scn_failures"] == 1
+    con = duckdb.connect(str(db))
+    assert con.execute("select * from raw_scn_failures").fetchall() == [
+        ("s", True, False, True, 1, 1.5, None)
+    ]
+    assert [f"{c[0]} {c[1]}" for c in con.execute("describe raw_scn_failures").fetchall()] == [
+        "scenario VARCHAR",
+        "recovered BOOLEAN",
+        "stable BOOLEAN",
+        "retried BOOLEAN",
+        "failures INTEGER",
+        "seconds DOUBLE",
+        "recovery_seconds DOUBLE",
+    ]
+    con.close()
+    monkeypatch.setenv("COLUMNS", "200")
+    with pytest.raises(SystemExit):
+        w.main(["--help"])
+    text = capsys.readouterr().out
+    assert "Load the raw tables of the research and operational warehouse (#341)." in text
+    assert "--failures FAILURES   report of scenario_failures\n" in text
+    for name in ("--db", "--catalog", "--kpis"):
+        missing = [a for i, a in enumerate(command) if name not in (a, command[i - 1])]
+        with pytest.raises(SystemExit):
+            w.main(missing)
+    assert f"required: {name}" in capsys.readouterr().err

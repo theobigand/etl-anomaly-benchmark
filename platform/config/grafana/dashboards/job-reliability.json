@@ -391,6 +391,55 @@
     }
    ],
    "type": "table"
+  },
+  {
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 12,
+    "x": 12,
+    "y": 22
+   },
+   "id": 9,
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     },
+     "expr": "etl_warehouse_scenario_recovery_seconds",
+     "format": "table",
+     "instant": true,
+     "legendFormat": "",
+     "refId": "A"
+    }
+   ],
+   "title": "Recovery time of failure scenarios (synthetic scenario)",
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "__name__": true,
+       "evidence_class": true,
+       "instance": true,
+       "job": true
+      }
+     }
+    }
+   ],
+   "type": "table"
   }
  ],
  "refresh": "30s",

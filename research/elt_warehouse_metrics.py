@@ -54,6 +54,21 @@ MARTS = (
         "select batch, max(seconds_to_recover) from mart_job_recovery group by 1 order by 1",
     ),
     (
+        "scenario_recovered",
+        "Whether a failure scenario recovered to the expected result (1) or not (0)",
+        ("scenario",),
+        SYNTHETIC,
+        "select scenario, recovered::int from mart_scn_failure order by 1",
+    ),
+    (
+        "scenario_recovery_seconds",
+        "Time from the first failure of a scenario to its recovered result",
+        ("scenario",),
+        SYNTHETIC,
+        "select scenario, recovery_seconds from mart_scn_failure "
+        "where recovery_seconds is not null order by 1",
+    ),
+    (
         "quarantined_events",
         "Events kept out of the marts",
         ("reason",),

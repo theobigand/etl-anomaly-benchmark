@@ -120,6 +120,11 @@ a record, and rerunning it is not required.
 Read `build/warehouse/target/run_results.json` for the failing model or test; `docs/roadmap/WAREHOUSE.md` names the owner
 of each check. Fix the source or the model and run `make warehouse`.
 
+## Failure scenario did not recover
+
+A scenario of `research/scenario_failures.py` (synthetic data) did not return to the expected result. Read its record in
+`failures.json`, reproduce with the same seed and order count, fix the recovery path and rebuild the warehouse.
+
 ## Warehouse is stale
 
 Run `make warehouse` with the job sources of interest. The alert clears at the next scrape.

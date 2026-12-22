@@ -3,7 +3,7 @@
 # stages as tasks, so both arrangements execute identical commands. Airflow schedules and retries;
 # tools.jobs runs, resumes and seals; research/unit_executor.py alone decides whether a run is authorized.
 #
-#   workflow.sh snapshot | campaign [ok|flaky|unauthorized|forged] | load | build | report | all [variant]
+#   workflow.sh scenarios | snapshot | campaign [ok|flaky|unauthorized|forged] | load | build | report | all [variant]
 #
 # WORK: state directory of this workflow (kept between runs). RUN: the batch name. DBT_BIN: dbt.
 set -euo pipefail
@@ -39,6 +39,10 @@ campaign() {
     --events "$dir/events.jsonl" "$dir/commands.txt")
 }
 
+scenarios() {
+  $PY "$REPO/research/scenario_failures.py" --out "$WORK/scenarios"
+}
+
 snapshot() {
   mkdir -p "$WORK"
   $PY "$REPO/research/dataset_inventory.py" --out "$WORK/catalog.jsonl" > /dev/null
@@ -51,6 +55,7 @@ load() {
   # job ledgers and event files of every batch, and every seal; never a run's own result files
   while IFS= read -r -d '' file; do sources+=("$file"); done < <(
     find "$JOBS" -mindepth 2 \( -maxdepth 2 -name '*.jsonl' -o -name STATUS.json \) -print0)
+  [ ! -f "$WORK/scenarios/failures.json" ] || sources=(--failures "$WORK/scenarios/failures.json" ${sources[@]+"${sources[@]}"})
   $PY "$REPO/research/elt_warehouse.py" --db "$DB" --catalog "$WORK/catalog.jsonl" --kpis "$WORK/kpis.json" \
     --jobs-root "$JOBS" ${sources[@]+"${sources[@]}"}
 }
@@ -65,6 +70,7 @@ report() {
 }
 
 case "${1:?stage}" in
+  scenarios) scenarios ;;
   snapshot) snapshot ;;
   campaign) campaign "${2:-ok}" ;;
   load) load ;;

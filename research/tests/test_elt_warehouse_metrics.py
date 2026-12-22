@@ -31,6 +31,10 @@ def marts(path):
     )
     con.execute("create table mart_job_recovery as select 'b' as batch, 2.5 as seconds_to_recover")
     con.execute("create table mart_scn_quarantine (reason varchar)")
+    con.execute(
+        "create table mart_scn_failure as select 'x' as scenario, false as recovered,"
+        " null::double as recovery_seconds union all select 'y', true, 0.5"
+    )
     con.close()
 
 
@@ -45,6 +49,7 @@ def test_every_family_names_its_evidence_class_and_keeps_numerators_and_denomina
     ]
     samples = [line for line in lines if not line.startswith("#")]
     project = 'evidence_class="project_operational"'
+    synthetic = 'evidence_class="synthetic operational scenario"'
     assert samples[1:] == [
         f'etl_warehouse_batch_jobs_succeeded{{batch="b\\"1",{project}}} 2.0',
         f'etl_warehouse_batch_jobs_retried{{batch="b\\"1",{project}}} 1.0',
@@ -52,6 +57,9 @@ def test_every_family_names_its_evidence_class_and_keeps_numerators_and_denomina
         f'etl_warehouse_batch_deferrals{{batch="b\\"1",{project}}} 5.0',
         f'etl_warehouse_failed_attempts{{batch="b",failure_class="timeout",{project}}} 6.0',
         f'etl_warehouse_recovery_seconds_max{{batch="b",{project}}} 2.5',
+        f'etl_warehouse_scenario_recovered{{scenario="x",{synthetic}}} 0.0',
+        f'etl_warehouse_scenario_recovered{{scenario="y",{synthetic}}} 1.0',
+        f'etl_warehouse_scenario_recovery_seconds{{scenario="y",{synthetic}}} 0.5',
         f'etl_warehouse_dbt_nodes{{status="pass",{project}}} 1.0',
         f'etl_warehouse_dbt_nodes{{status="success",{project}}} 2.0',
         f"etl_warehouse_built_timestamp_seconds{{{project}}} 100.0",

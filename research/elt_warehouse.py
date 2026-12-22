@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -143,6 +143,40 @@ def scenario_tables(data: dict[str, Any]) -> dict[str, tuple[str, list[list[Any]
     }
 
 
+def load_scenario(
+    con: Any, data: dict[str, Any], fail: Callable[[], None] | None = None
+) -> dict[str, int]:
+    """Replace the scenario raw tables in one transaction: every table is new, or none is."""
+    counts = {}
+    con.execute("begin")
+    try:
+        for name, (columns, rows) in scenario_tables(data).items():
+            counts[name] = _table(con, name, columns, rows)
+            if fail:
+                fail()
+        con.execute("commit")
+    except BaseException:
+        con.execute("rollback")
+        raise
+    return counts
+
+
+def failure_rows(report: Path | None) -> Iterable[list[Any]]:
+    """One row per failure scenario of a ``scenario_failures`` report; none without a report."""
+    if report is None:
+        return
+    for entry in json.loads(report.read_text())["scenarios"]:
+        yield [
+            entry["scenario"],
+            entry["recovered"],
+            entry["stable"],
+            entry["retried"],
+            len(entry["failures"]),
+            entry["seconds"],
+            entry["recovery_seconds"],
+        ]
+
+
 def load(
     con: Any,
     catalog: Path,
@@ -151,6 +185,7 @@ def load(
     job_sources: Sequence[Path] = (),
     job_root: Path = ROOT,
     root: Path = ROOT,
+    failures: Path | None = None,
 ) -> dict[str, int]:
     """Fill every raw table; return the rows of each (job tables: rows added)."""
     counts = {
@@ -188,8 +223,14 @@ def load(
             ],
         ),
     }
-    for name, (columns, rows) in scenario_tables(data).items():
-        counts[name] = _table(con, name, columns, rows)
+    counts["raw_scn_failures"] = _table(
+        con,
+        "raw_scn_failures",
+        "scenario varchar, recovered boolean, stable boolean, retried boolean, "
+        "failures integer, seconds double, recovery_seconds double",
+        failure_rows(failures),
+    )
+    counts.update(load_scenario(con, data))
     counts.update(telemetry_jobs.ingest(con, job_sources, job_root))
     return counts
 
@@ -201,6 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--kpis", type=Path, required=True)
     parser.add_argument("--orders", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--failures", type=Path, help="report of scenario_failures")
     parser.add_argument("--jobs-root", type=Path, default=ROOT)
     parser.add_argument("job_sources", type=Path, nargs="*")
     args = parser.parse_args(argv)
@@ -216,6 +258,7 @@ def main(argv: list[str] | None = None) -> int:
             sc.generate(args.seed, args.orders),
             args.job_sources,
             args.jobs_root,
+            failures=args.failures,
         )
     finally:
         con.close()
