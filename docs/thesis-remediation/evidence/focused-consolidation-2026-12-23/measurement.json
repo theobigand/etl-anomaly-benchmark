@@ -1,5 +1,17 @@
 {
  "base_head": "c02b53da7e8b5bf29ef8302c7e35083925ea3187",
+ "changed_functions_only": {
+  "_inject_wrong_parent": {
+   "eligible": 51,
+   "killed": 50
+  },
+  "_tabular_rule_scores": {
+   "eligible": 30,
+   "killed": 23
+  },
+  "module": "research/protocol_engine.py",
+  "reason": "the whole module was not re-measured; only the two functions changed on this date"
+ },
  "command": "python -m mutmut run per module set in two scratch clones on case-sensitive APFS images, --max-children 3, single-threaded numerical libraries; the other modules are carried unchanged from the three records this one replaces (focused-temporal-2026-12-22, focused-executor-events-2026-12-22, focused-research-batch-2026-11-26)",
  "date": "2026-12-23",
  "environment": {
@@ -500,6 +512,13 @@
    "threshold": 95
   }
  },
+ "not_remeasured": [
+  "research/protocol_engine.py (whole module)",
+  "research/pipeline_batch.py",
+  "research/detector_registry.py",
+  "research/engine_tuning.py",
+  "research/unit_scoring.py"
+ ],
  "notes": "Survivors are mainly library-default arguments and values already of the requested type; none is counted as killed and none is approved as equivalent. Survivor review was done by the measuring process, not independently.",
  "remeasured": [
   "research/campaign_runner.py",
