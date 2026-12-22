@@ -11,7 +11,8 @@
    "base_class": 3,
    "component": 6,
    "configuration_wrapper": 20,
-   "outside_registry": 5
+   "outside_registry": 5,
+   "unclassified": 1
   },
   "registered": 20
  },
@@ -112,6 +113,17 @@
    "role": "outside_registry",
    "test_files": [
     "research/tests/test_operational_baselines.py"
+   ]
+  },
+  "RunningZScore": {
+   "file": "research/unit_temporal.py",
+   "note": "",
+   "role": "unclassified",
+   "test_files": [
+    "research/tests/test_unit_telemetry.py",
+    "research/tests/test_unit_telemetry_exact.py",
+    "research/tests/test_unit_temporal.py",
+    "research/tests/test_unit_temporal_exact.py"
    ]
   },
   "SeededDeepSVDD": {
