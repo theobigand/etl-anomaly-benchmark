@@ -9,7 +9,7 @@
   },
   "other_roles": {
    "base_class": 3,
-   "component": 6,
+   "component": 7,
    "configuration_wrapper": 20,
    "outside_registry": 6
   },
@@ -34,6 +34,7 @@
     "research/tests/test_pipeline_batch_summary.py",
     "research/tests/test_score_shift.py",
     "research/tests/test_temporal_decision_contracts.py",
+    "research/tests/test_unit_natural.py",
     "research/tests/test_validity_summary.py"
    ]
   },
@@ -44,6 +45,14 @@
    "test_files": [
     "research/tests/test_comparison_conditions.py",
     "research/tests/test_representations_and_rules_pinned.py"
+   ]
+  },
+  "DuplicateDistance": {
+   "file": "research/duplicate_rules.py",
+   "note": "distance behind the duplicate_batch and duplicate_history rule sets of the engine",
+   "role": "component",
+   "test_files": [
+    "research/tests/test_duplicate_rules.py"
    ]
   },
   "FailureCount": {
@@ -119,6 +128,7 @@
    "note": "incremental z-score of the ordered-evaluation engine; the only incremental detector; not in the registry",
    "role": "outside_registry",
    "test_files": [
+    "research/tests/test_unit_natural.py",
     "research/tests/test_unit_telemetry.py",
     "research/tests/test_unit_telemetry_exact.py",
     "research/tests/test_unit_temporal.py",
@@ -130,7 +140,8 @@
    "note": "Deep SVDD that also seeds the global generators; reproducible refits, separate class",
    "role": "configuration_wrapper",
    "test_files": [
-    "research/tests/test_engine_tuning.py"
+    "research/tests/test_engine_tuning.py",
+    "research/tests/test_unit_natural.py"
    ]
   },
   "TailProbabilityModel": {

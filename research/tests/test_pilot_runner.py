@@ -732,3 +732,38 @@ def test_an_error_in_one_run_cancels_the_pending_ones_and_is_raised():
     with pytest.raises(RuntimeError, match="boom"):
         pr.run_rows([{"n": n} for n in range(8)], run, workers=1)
     assert started == [0]
+
+
+def test_every_non_default_option_appends_its_flag_and_interrupts_stop_the_run(
+    tmp_path, monkeypatch
+):
+    calls = []
+
+    def fake(command, area, budget_bytes, keep_ok, keep_failed, **kw):
+        calls.append((command, kw))
+        return pr.scratch.Outcome(0, area, 0, False, False)
+
+    monkeypatch.setattr(pr.scratch, "run_bounded", fake)
+
+    def run(config):
+        auth = tmp_path / "auth"
+        pr.run_one(
+            config, tmp_path, tmp_path, tmp_path, tmp_path / "l",
+            auth_dir=auth, limits=_limits(tmp_path),
+        )  # fmt: skip
+        command = calls[-1][0]
+        cut = command.index("--authorization") + 1
+        return command[:cut] + command[cut + 1 :]  # the record name follows the digest
+
+    base = _config()
+    plain = run(base)
+    factors = {name: 0.25 for name, _ in ex.FACTOR_DEFAULTS}
+    changed = dataclasses.replace(
+        base, fit_cap=100, representation="encoded", rule_set="other", **factors
+    )
+    expected = ["--fit-cap", "100", "--representation", "encoded", "--rule-set", "other"]
+    for name, _ in ex.FACTOR_DEFAULTS:
+        expected += ["--" + name.replace("_", "-"), "0.25"]
+    assert any("_" in name for name, _ in ex.FACTOR_DEFAULTS)
+    assert run(changed) == plain + expected
+    assert calls[-1][1]["stop_on_interrupt"] is True

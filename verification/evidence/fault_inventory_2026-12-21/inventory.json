@@ -1,14 +1,14 @@
 {
  "counts": {
-  "conceptual": 34,
+  "conceptual": 36,
   "evaluated": 17,
-  "implemented": 26,
+  "implemented": 28,
   "incident_supported": 0,
-  "leaves": 34,
-  "operators": 30,
-  "p_tab_operators": 16,
-  "p_tab_validated": 16,
-  "verified": 24
+  "leaves": 36,
+  "operators": 32,
+  "p_tab_operators": 17,
+  "p_tab_validated": 17,
+  "verified": 26
  },
  "coverage": [
   {
@@ -409,6 +409,30 @@
    "name": "Dependency violation",
    "operators": [],
    "verified": false
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D13",
+   "name": "Valid but wrong reference",
+   "operators": [
+    "P-X:P-REL:wrong_parent"
+   ],
+   "verified": true
+  },
+  {
+   "conceptual": true,
+   "evaluated": false,
+   "implemented": true,
+   "incident_supported": false,
+   "leaf": "D14",
+   "name": "Embedded or combined value",
+   "operators": [
+    "P-X:P-TAB:embedded_value"
+   ],
+   "verified": true
   }
  ],
  "no_second_mechanism": {
@@ -489,6 +513,7 @@
     "tests/test_comparison_analysis.py",
     "tests/test_factorial_analysis.py",
     "tests/test_mechanism_analysis.py",
+    "tests/test_performance_map.py",
     "tests/test_pool_preprocessing_contract.py",
     "tests/test_synthetic.py",
     "tests/test_temporal_pilot.py",
@@ -825,6 +850,7 @@
    "added": "2026-12-21",
    "applicability": "two rows that differ",
    "evaluated_in": [
+    "duplicates-2026-12-23",
     "mechanism-sensitivity-2026-12-21"
    ],
    "family": "duplication",
@@ -855,6 +881,7 @@
    "added": "2026-12-21",
    "applicability": "one numeric column",
    "evaluated_in": [
+    "duplicates-2026-12-23",
     "mechanism-sensitivity-2026-12-21"
    ],
    "family": "duplication",
@@ -989,6 +1016,7 @@
     "D10"
    ],
    "tests": [
+    "research/tests/test_injection_mechanisms_exact.py",
     "research/tests/test_injection_validation_exact.py",
     "research/tests/test_robustness_factors.py",
     "tests/test_robustness_analysis.py"
@@ -996,6 +1024,33 @@
    "unit": "row",
    "validator": true,
    "version": "2.0"
+  },
+  {
+   "added": "2026-12-21",
+   "applicability": "a text column and another column",
+   "evaluated_in": [],
+   "family": "consistency",
+   "ground_truth": "row ids of the changed rows",
+   "identity": "M-TAB-EMBEDDED",
+   "ineffective_injection_detected": true,
+   "limitation": "a text cell also carries the value of another column of the same row",
+   "operator": "embedded_value",
+   "pair_of": "misaligned_fields",
+   "protocol": "P-TAB",
+   "reference": "P-X:P-TAB:embedded_value",
+   "severity": "none",
+   "status": "implemented, validated, not yet evaluated",
+   "taxonomy_leaves": [
+    "D14"
+   ],
+   "tests": [
+    "research/tests/test_injection_mechanisms_exact.py",
+    "research/tests/test_injection_validation_exact.py",
+    "research/tests/test_robustness_factors.py"
+   ],
+   "unit": "row",
+   "validator": true,
+   "version": "1.0"
   },
   {
    "added": "before 2026-12-21",
@@ -1102,6 +1157,26 @@
     "research/tests/test_structural_operators.py"
    ],
    "unit": "event sequence",
+   "validator": true,
+   "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "before 2026-12-21",
+   "evaluated_in": [],
+   "family": null,
+   "identity": "H-P-REL-WRONG_PARENT",
+   "ineffective_injection_detected": true,
+   "operator": "wrong_parent",
+   "pair_of": null,
+   "protocol": "P-REL",
+   "reference": "P-X:P-REL:wrong_parent",
+   "status": "implemented, validated",
+   "taxonomy_leaves": [
+    "D13"
+   ],
+   "tests": [
+    "research/tests/test_robustness_factors.py"
+   ],
    "validator": true,
    "version": "1.0 (historical, behaviour preserved)"
   },
@@ -1381,6 +1456,7 @@
  "pairs": {
   "collective_shift": "shift",
   "duplicate_row": "near_duplicate_row",
+  "embedded_value": "misaligned_fields",
   "misaligned_fields_v2": "misaligned_fields",
   "missing_conditional": "missing_random",
   "missing_random": "missing_conditional",

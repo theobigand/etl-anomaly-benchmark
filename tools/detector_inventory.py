@@ -72,6 +72,10 @@ CLASSIFIED: dict[str, tuple[str, str]] = {
         "incremental z-score of the ordered-evaluation engine; the only incremental detector; "
         "not in the registry",
     ),
+    "DuplicateDistance": (
+        COMPONENT,
+        "distance behind the duplicate_batch and duplicate_history rule sets of the engine",
+    ),
     "FailureCount": (OUTSIDE, "operational incident baseline (AIOps layer), not a table detector"),
     "RobustZ": (OUTSIDE, "operational incident baseline (AIOps layer), not a table detector"),
     "Logistic": (OUTSIDE, "operational incident baseline (AIOps layer), not a table detector"),

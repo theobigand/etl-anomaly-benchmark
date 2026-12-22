@@ -1,0 +1,292 @@
+{
+ "records": [
+  {
+   "id": "I1",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I2",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I3",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I4",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I5",
+   "error": "HTTPError"
+  },
+  {
+   "id": "I6",
+   "error": "HTTPError"
+  },
+  {
+   "id": "I7",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I8",
+   "quotes": 2,
+   "found": 2,
+   "not_found": []
+  },
+  {
+   "id": "I9",
+   "quotes": 2,
+   "found": 2,
+   "not_found": []
+  },
+  {
+   "id": "I10",
+   "quotes": 1,
+   "found": 0,
+   "not_found": [
+    "chose to fail forward and prioritize data integrity over speed"
+   ]
+  },
+  {
+   "id": "I11",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I12",
+   "quotes": 2,
+   "found": 2,
+   "not_found": []
+  },
+  {
+   "id": "I13",
+   "quotes": 2,
+   "found": 1,
+   "not_found": [
+    "A race condition. One stage assumed a write had completed when it had not"
+   ]
+  },
+  {
+   "id": "I14",
+   "quotes": 3,
+   "found": 3,
+   "not_found": []
+  },
+  {
+   "id": "I15",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I16",
+   "quotes": 1,
+   "found": 0,
+   "not_found": [
+    "a code change to the airflow_local_settings.py file that is managed by Astronomer"
+   ]
+  },
+  {
+   "id": "I17",
+   "quotes": 1,
+   "found": 0,
+   "not_found": [
+    "A bug in workflows during an internal Data Lake data migration let data reach customers before a backlog was processed."
+   ]
+  },
+  {
+   "id": "I18",
+   "quotes": 2,
+   "found": 1,
+   "not_found": [
+    "84 times the typical number"
+   ]
+  },
+  {
+   "id": "I19",
+   "quotes": 2,
+   "found": 2,
+   "not_found": []
+  },
+  {
+   "id": "I20",
+   "quotes": 2,
+   "found": 2,
+   "not_found": []
+  },
+  {
+   "id": "I21",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I22",
+   "quotes": 3,
+   "found": 3,
+   "not_found": []
+  },
+  {
+   "id": "I23",
+   "quotes": 3,
+   "found": 2,
+   "not_found": [
+    "accepting a short ingest delay to avoid data loss"
+   ]
+  },
+  {
+   "id": "I24",
+   "quotes": 2,
+   "found": 2,
+   "not_found": []
+  },
+  {
+   "id": "I25",
+   "quotes": 3,
+   "found": 3,
+   "not_found": []
+  },
+  {
+   "id": "I26",
+   "quotes": 2,
+   "found": 2,
+   "not_found": []
+  },
+  {
+   "id": "I27",
+   "quotes": 2,
+   "found": 2,
+   "not_found": []
+  },
+  {
+   "id": "I28",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I29",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I30",
+   "quotes": 1,
+   "found": 0,
+   "not_found": [
+    "The solution\u2014to delete the rows\u2014was implemented in 2025/01."
+   ]
+  },
+  {
+   "id": "I31",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I32",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I33",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I34",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I35",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I36",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I37",
+   "quotes": 0,
+   "found": 0,
+   "not_found": []
+  },
+  {
+   "id": "I38",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I39",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I40",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I41",
+   "quotes": 3,
+   "found": 3,
+   "not_found": []
+  },
+  {
+   "id": "I42",
+   "quotes": 3,
+   "found": 2,
+   "not_found": [
+    "released between November 2020 and February 2025 are incorrect."
+   ]
+  },
+  {
+   "id": "I43",
+   "quotes": 2,
+   "found": 2,
+   "not_found": []
+  },
+  {
+   "id": "I44",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I45",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  },
+  {
+   "id": "I46",
+   "quotes": 1,
+   "found": 1,
+   "not_found": []
+  }
+ ]
+}

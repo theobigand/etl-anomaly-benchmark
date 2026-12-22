@@ -1,4 +1,4 @@
-# Mapping of the working taxonomy (v0.3) to the Catalog of Data Errors, 2026-12-11 (relations updated 2026-12-21)
+# Mapping of the working taxonomy (v0.4) to the Catalog of Data Errors, 2026-12-11 (relations updated 2026-12-21)
 
 Issue F-02 (#310), second acceptance criterion. Evidence class: desk research, model-assisted; not independent review and not a validation of the taxonomy.
 Data: `etl_anomaly_taxonomy_external_mapping.json`; consistency: `research/tests/test_taxonomy_mapping.py`.
@@ -29,7 +29,7 @@ Not found in this round and therefore not mapped: a taxonomy of temporal data de
 
 35 catalogue types in total (relations as of 2026-12-21, after D7, D8, D9 and D10 gained operators and the eight former gaps became partial, each note stating what the operator does and does not cover; the comparison of 2026-12-11 found 6 exact, 13 partial and 10 gaps). 23 (exact, partial, related and broader) map to leaves that exist in v0.1 (D1 to D6, T2, T3, S1, S2, S5, B1, B3, X1, M1, M2, D3, D5); the 10 gaps led to five candidate leaves of taxonomy v0.2 (D7 disguised missing value, D8 text-level corruption, D9 inconsistent representation, D10 misaligned or swapped fields, M3 dependency violation); four types are out of scope with a stated reason (biased data, semantically ambiguous data, legal rule violation, irrelevant data).
 
-In the other direction, 12 leaves of the project have no counterpart in the Catalog: 12 leaves of the project (D12, T1, T4, T5, S3, S4, B2, X2, X3, O1, O2, W1) are listed in the mapping file as project-only with the reason. The reason is structural: the Catalog is limited to tabular data in relational databases and excludes metadata errors (its section 6.1), so sequences, nested records, series, batches, orchestration, operations and streaming are not covered by it. That is a scope difference, not evidence that these classes are unimportant.
+In the other direction, 14 leaves of the project have no counterpart in the Catalog (D12, D13, D14, T1, T4, T5, S3, S4, B2, X2, X3, O1, O2, W1) are listed in the mapping file as project-only with the reason. The reason is structural: the Catalog is limited to tabular data in relational databases and excludes metadata errors (its section 6.1), so sequences, nested records, series, batches, orchestration, operations and streaming are not covered by it. That is a scope difference, not evidence that these classes are unimportant.
 
 ## What the comparison does and does not support
 
@@ -62,3 +62,7 @@ Rahm and Do (2000), pages 1 to 5, is a classic ETL data-problem classification t
 | Chronological inconsistency within a record | Already covered by the order-violation operator (cross-field invariant); inside event sequences by the adjacent-swap operator. |
 
 Injection pathways without an independent validator are those of finished, archived studies (typed injection, mixed bundles, temporal drift shift) and the software fixtures (synthetic generator). They are left unchanged so that archived results keep their meaning.
+
+## Update of 2026-12-23 (taxonomy 0.4)
+
+Two leaves added with operators and validators: D13, a valid but wrong reference (relational; integrity rules cannot see it by construction), and D14, an embedded or combined value. Still without an operator: aggregation-level inconsistency and cross-column schema faults, which need a batch unit that holds a detail table and its aggregate; chronological inconsistencies inside a record are covered by the order-violation operator and inside event sequences by the adjacent-swap operator.

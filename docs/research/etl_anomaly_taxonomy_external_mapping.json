@@ -1,6 +1,6 @@
 {
  "source": "Bhadauria, Harmouch, Naumann, Srivastava, Ehrlinger: A Catalog of Data Errors (arXiv 2604.09277, 2026), Table 1",
- "taxonomy_version": "0.3",
+ "taxonomy_version": "0.4",
  "relations": [
   "exact",
   "partial",
@@ -363,6 +363,8 @@
   }
  ],
  "project_only": {
+    "D13": "wrong but existing references are outside the catalogue (named by Rahm and Do 2000)",
+    "D14": "combined values are named by Rahm and Do 2000; not an entry of this catalogue",
   "T1": "series structure; the catalogue is relational and has no temporal change-point type",
   "T4": "absent observations over an interval; related to missing tuple but defined by the time axis",
   "T5": "periodic structure; not in a relational error catalogue",

@@ -1,0 +1,44 @@
+{
+ "evidence_class": "natural (operations telemetry, not ETL data)",
+ "groups": [
+  "4tu_bpic12",
+  "4tu_bpic13_incidents",
+  "4tu_bpic14",
+  "4tu_bpic15_m5",
+  "4tu_bpic18",
+  "4tu_bpic19",
+  "4tu_bpic20_domestic",
+  "4tu_bpic20_international",
+  "4tu_road_fines",
+  "4tu_sepsis",
+  "austin_apd_cad",
+  "cincinnati_ecc_calls",
+  "cincinnati_fire_cad",
+  "ibm_cloud_console_v1.0",
+  "predist_enercity_v1",
+  "uci_metropt3"
+ ],
+ "note": "superset of the earlier descriptive panel so earlier studies stay authorised",
+ "panel_sha256": "2e098c37b913ad466b9f683db9524f78be23f8d004cdd8392e32a076473e118e",
+ "purpose": "descriptive",
+ "sources": {
+  "ibm_cloud_console_v1.0": {
+   "licence": "CC-BY-4.0",
+   "record": "verification/evidence/ibm-telemetry-2026-12-22/panel.json",
+   "url": "https://zenodo.org/records/14062900"
+  },
+  "predist_enercity_v1": {
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "sha256": "0bfb60e2c3fc93885d38638a26c186d0835927a59b30bbb4c761369e819db209",
+   "url": "https://zenodo.org/records/17522255"
+  },
+  "uci_metropt3": {
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "sha256": "aab991a970e58210de853bb8078ce0e63abb4d9412fdc5c79792dae3d8e1721a",
+   "url": "https://archive.ics.uci.edu/dataset/791/metropt+3+dataset"
+  }
+ },
+ "study": "natural-temporal-2026-12-23"
+}

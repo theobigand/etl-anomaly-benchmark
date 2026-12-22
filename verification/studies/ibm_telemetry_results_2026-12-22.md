@@ -25,3 +25,18 @@ Protocol and amendment: `docs/roadmap/NATURAL_TELEMETRY_PROTOCOL_2026-12-22.md`,
 ## What this does and does not show
 
 It shows that the chronological, micro-batch and adaptation paths run on naturally annotated data with honest denominators, and that this feature selection with these unsupervised detectors does not find the producer's marked windows. It does not show that the anomalies are undetectable: features chosen by coverage, five-minute rows without history features and one threshold rule are all strong restrictions. The producers note imprecise window times and unlabelled abnormalities. No detector ranking is claimed from one system.
+
+## Reassessment of 2026-12-23 (post hoc, stored scores)
+
+Data: `verification/evidence/ibm-telemetry-2026-12-22/reassessment.json`. Average precision is read against the positive share of the evaluation block (ratio 1 is chance); 95% moving-block bootstrap over days.
+
+| Detector | Average precision / chance | ROC area |
+|---|---|---|
+| autoencoder | 2.10 [1.27, 3.49] | 0.78 [0.48, 0.86] |
+| k-nearest neighbours | 1.39 [1.04, 3.77] | 0.67 [0.46, 0.76] |
+| z-score | 1.12 [0.91, 4.55] | 0.52 [0.40, 0.72] |
+| isolation forest | 1.10 [0.83, 1.69] | 0.55 [0.38, 0.64] |
+| IQR | 1.06 [0.88, 8.25] | 0.49 [0.38, 0.60] |
+
+- Low absolute average precision is not the same as chance: the autoencoder ranks the marked intervals about twice as well as chance, and its interval excludes 1. No ROC area interval excludes 0.5. With five events the intervals are wide.
+- **Correction.** The study reported three seeds for isolation forest and the autoencoder. The seed never reached those detectors, so the three runs of each are one run repeated (identical score files). Means are unaffected; there is no seed replication in that study.

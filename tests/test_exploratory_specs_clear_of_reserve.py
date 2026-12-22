@@ -91,3 +91,23 @@ def test_the_robustness_extension_specs_name_no_protected_table_and_match_the_ge
         assert len({c.digest() for c in configs}) == len(configs) == 510
         assert {c.prevalence for c in configs} == {0.0, *rs.PREVALENCES}
         assert {c.contamination for c in configs} == {0.0, *rs.CONTAMINATIONS}
+
+
+def test_the_duplicate_study_specs_name_no_protected_table_and_match_the_generator():
+    import sys
+
+    sys.path[:0] = [str(ROOT), str(ROOT / "research")]
+    import campaign_runner as cr
+
+    from tools import duplicate_spec as ds
+
+    folder = EV / "duplicates-2026-12-23"
+    for name, spec in (
+        ("study_spec_primary.json", ds.build()),
+        ("study_spec_replicate.json", ds.build(ds.ms.REPLICATE_SEED)),
+    ):
+        stored = json.loads((folder / name).read_text())
+        assert stored == spec
+        assert not {p["group"] for p in stored["participations"]} & reserved()
+        configs = [cr.config_for(row, stored) for row in cr.expand(stored)]
+        assert len({c.digest() for c in configs}) == len(configs) == 36

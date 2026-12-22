@@ -1,6 +1,6 @@
 {
- "version": "0.3",
- "date": "2026-12-21",
+ "version": "0.4",
+ "date": "2026-12-23",
  "status": "working taxonomy, not validated; coverage test pending (F-02)",
  "dimensions": {
   "mechanism": "how the data were altered",
@@ -621,6 +621,40 @@
    "status": "candidate",
    "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
    "example": "one postcode with two different cities"
+  },
+  {
+   "id": "D13",
+   "family": "D",
+   "name": "Valid but wrong reference",
+   "mechanism": "a child row points at an existing but wrong parent",
+   "symptom": "referential checks pass; the right parent is known only from another source",
+   "structure": "relational",
+   "stage": "transform",
+   "unit": "row",
+   "ground_truth": "child rows whose reference was repointed",
+   "operators": [
+    "P-X:P-REL:wrong_parent"
+   ],
+   "status": "implemented",
+   "support": "classic data-cleaning classification (Rahm and Do 2000, wrong references); read in part",
+   "example": "an order attached to another existing customer"
+  },
+  {
+   "id": "D14",
+   "family": "D",
+   "name": "Embedded or combined value",
+   "mechanism": "a field also carries the content of another field",
+   "symptom": "a longer value than the column usually holds",
+   "structure": "flat table",
+   "stage": "extract",
+   "unit": "row",
+   "ground_truth": "rows with a cell that received another value",
+   "operators": [
+    "P-X:P-TAB:embedded_value"
+   ],
+   "status": "implemented",
+   "support": "classic data-cleaning classification (Rahm and Do 2000, embedded values); read in part",
+   "example": "a city cell that also holds a postcode"
   }
  ]
 }

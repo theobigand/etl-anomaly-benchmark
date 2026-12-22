@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 import domain_rules as dru
+import duplicate_rules as dup
 import fault_protocols as fp
 import ground_truth as gt
 import injection_mechanisms as im
@@ -609,6 +610,7 @@ OPERATORS: dict[str, tuple[str, ...]] = {
     ),
     "P-TS": ("registered", "level_shift", "spike"),
     "P-SEQ": ("registered", "drop_event"),
+    "P-REL": ("registered", "wrong_parent"),
     "P-NEST": ("registered", "type_change"),
 }
 
@@ -620,6 +622,7 @@ SEVERITYLESS = frozenset(
         "misaligned_fields",
         "invalid_category",
         "malformed_format",
+        "wrong_parent",
         *(name for name, m in im.MECHANISMS.items() if m.severity is None),
     }
 )
@@ -646,6 +649,7 @@ MECHANISM_OPERATORS = {
     "representation_variant": im.representation_variant,
     "text_typo": im.text_typo,
     "misaligned_fields_v2": im.misaligned_fields_v2,
+    "embedded_value": im.embedded_value,
 }
 
 
@@ -691,6 +695,23 @@ def _inject_rows(test_data: pd.DataFrame, faults: int, seed: int, operator: str)
     out = test_data.copy()
     out[numeric] = changed.astype({c: test_data[c].dtype for c in numeric}, errors="ignore")
     return out, sorted(str(r) for r in rows)
+
+
+def _inject_wrong_parent(test_data: Any, faults: int, seed: int) -> tuple[Any, list[str]]:
+    """Point resolving references at another existing parent: integrity still holds."""
+    child = test_data["child"]
+    keys = sorted(set(test_data["parent"]["parent_id"]))
+    resolving = [i for i, v in enumerate(child["parent_id"]) if v in set(keys)]
+    if len(keys) < 2 or faults > len(resolving):
+        raise of.InapplicableFailure("wrong_parent needs two parents and enough resolving rows")
+    rows = fp.choose_within(resolving, faults, seed)
+    out = child.copy()
+    column = out.columns.get_loc("parent_id")
+    for i in rows:
+        out.iloc[i, column] = keys[(keys.index(child["parent_id"].iloc[i]) + 1) % len(keys)]
+    return {"parent": test_data["parent"].copy(), "child": out}, sorted(
+        str(child.index[i]) for i in rows
+    )
 
 
 def _inject_test(
@@ -808,6 +829,8 @@ def _inject_test(
         for name in names:
             out, _ = fp.swap_adjacent(out, name, seed % (len(out[name]) - 1))
         return out, sorted(names)
+    if protocol == "P-REL" and operator == "wrong_parent":
+        return _inject_wrong_parent(test_data, faults, seed)
     if protocol == "P-REL":
         reset_child = test_data["child"].reset_index(drop=True)
         child_out, rows, _ = fp.break_foreign_key(
@@ -946,7 +969,13 @@ def meets_floor(protocol: str, total_units: int, profile: str = "registered") ->
     return test >= rule.min_test_units and us.alert_count(test, rule.budget) >= rule.min_alerts
 
 
-RULE_SETS = ("train_constraints", "ge_generic", "domain_oracle")
+RULE_SETS = (
+    "train_constraints",
+    "ge_generic",
+    "domain_oracle",
+    "duplicate_batch",
+    "duplicate_history",
+)
 
 
 def _tabular_rule_scores(rule_set: str, fit_part: Any, injected: Any, domain: Any) -> pd.Series:
@@ -957,6 +986,9 @@ def _tabular_rule_scores(rule_set: str, fit_part: Any, injected: Any, domain: An
 
         scores = GreatExpectationsDetector().fit(fit_part).score(injected)
         return pd.Series(scores.to_numpy(dtype=float), index=[str(i) for i in injected.index])
+    if rule_set.startswith("duplicate_"):
+        scope = rule_set.removeprefix("duplicate_")
+        return dup.DuplicateDistance(scope).fit(fit_part).score(injected)
     return TabularConstraints().fit(fit_part).score(injected)
 
 

@@ -382,9 +382,9 @@ This slide shows the lifecycle in synthetic mode, which is software validation a
 
 [step 4] Atomic artifact persistence, and a finished run with the same configuration digest is returned as it is, so runs are resumable. Synthetic mode uses seeded fixtures and never reads a registered view. Real mode is fail-closed: the purpose scope registry, the unit approval and an authorisation record bound to the exact configuration are all checked before any view is opened. A request from a frontend is not approval.
 
-## 34  Exploratory studies cover 185 of 235 groups  (stacked bar, ink, 3 steps)
+## 34  Exploratory studies cover 183 of 235 groups  (stacked bar, ink, 3 steps)
 
-Since the status slide was first drafted, an exploratory program has run on part of the corpus. 185 of the 235 groups were evaluated, with the cluster as the unit of inference.
+Since the status slide was first drafted, an exploratory program has run on part of the corpus. 183 of the 235 groups were evaluated, with the cluster as the unit of inference.
 
 [step 1] Pilot, study E1, study E2 (structural protocols, descriptive for two of them), study E3 and study E4. E3 repeated the E1 design on clusters made eligible later; it checks recurrence and is not a test of E1. E4 gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.
 
@@ -442,7 +442,15 @@ Cost is research question four. These figures come from a replay of the register
 
 [step 2] Nested pooled tables are the outlier, with a median of 14.2 seconds and 6.8 gigabytes at peak, and all timeouts in the neighbour methods kNN and LOF. One machine only; this is not a statement about cloud scale.
 
-## 38  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
+## 38  On annotated telemetry the dataset decides more than the detector  (table, paper, 2 steps)
+
+A second registered study ran the same detectors in time order on three annotated datasets from different producers: cloud service telemetry, a metro air compressor and district heating substations. Each cell shows the ROC area with raw signals and then with lags and rolling statistics added.
+
+[step 1] The temporal representation helps the substations and hurts the compressor. Adopting it from a single dataset would have been wrong for another.
+
+[step 2] Thresholds calibrated on a past block do not keep their false-alert rate. The cloud telemetry intervals include chance, the compressor has only three failures in its evaluation block, and these are operations data, not data-quality faults.
+
+## 39  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 
 Two things are supported and two are not.
 
@@ -452,7 +460,7 @@ Two things are supported and two are not.
 
 [step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.
 
-## 39  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
+## 40  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
 [step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. Neural detectors ran only at library defaults or under a bounded search on exposed tables, so neural contrasts are exploratory and secondary.
 
@@ -462,9 +470,9 @@ Two things are supported and two are not.
 
 [step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 
-## 40  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
+## 41  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
-This is the one slide where I state the status in full. Exploratory studies evaluated 185 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
+This is the one slide where I state the status in full. Exploratory studies evaluated 183 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
 
 Four conditions stand before a confirmatory result, and the first two are about data, not code.
 
@@ -476,7 +484,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted, not a human review.
 
-## 41  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
+## 42  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
 None of these is hidden in an appendix. They are the reason the claims on the next slide are as narrow as they are.
 
@@ -486,7 +494,7 @@ None of these is hidden in an appendix. They are the reason the claims on the ne
 
 [step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. A second synthetic study tuned five classical detectors and moved the one-class SVM from third to first, so defaults can reorder detectors. A calibration study showed the registered relational rule raising false alerts on clean loads at 0.135 against a budget of 0.05 with forty loads, so an amendment is registered for exploratory use. On fifteen real keys with natural orphans the rate was 0.12 for the registered rule in file order and 0.075 when rows were assigned to loads at random, so the excess comes from the order of the rows, not from the rule alone. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
 
-## 42  Conclusion  (closing, sun, 3 steps)
+## 43  Conclusion  (closing, sun, 3 steps)
 
 To conclude, three statements.
 

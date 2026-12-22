@@ -172,6 +172,17 @@ MECHANISMS: dict[str, Mechanism] = {
             "two numeric columns",
             "exact exchange of two present, different numeric values: every labelled row changes",
         ),
+        Mechanism(
+            "embedded_value",
+            "M-TAB-EMBEDDED",
+            "1.0",
+            "consistency",
+            "D14",
+            "misaligned_fields",
+            None,
+            "a text column and another column",
+            "a text cell also carries the value of another column of the same row",
+        ),
     )
 }
 
@@ -385,6 +396,31 @@ def misaligned_fields_v2(data, seed: int, count: int):
         if len(done) == count:
             return out, done
     raise ValueError("count exceeds the rows whose two chosen fields differ")
+
+
+def embedded_value(data, seed: int, count: int):
+    """Append the value of another column of the same row to one text cell."""
+    columns = ir.text_columns(data)
+    if not columns or data.shape[1] < 2:
+        raise ValueError("a text column and another column are needed")
+    rng = np.random.default_rng(seed)
+    out = data.copy()
+    for column in columns:
+        if isinstance(out[column].dtype, pd.CategoricalDtype):
+            out[column] = out[column].astype(object)  # a new code is not a category
+    done = []
+    for i in rng.permutation(len(data)):
+        row = data.index[i]
+        column = columns[int(rng.integers(len(columns)))]
+        others = [c for c in data.columns if c != column and not pd.isna(data.loc[row, c])]
+        if pd.isna(data.loc[row, column]) or not others:
+            continue
+        source = others[int(rng.integers(len(others)))]
+        out.loc[row, column] = f"{data.loc[row, column]} {data.loc[row, source]}"
+        done.append(row)
+        if len(done) == count:
+            return out, done
+    raise ValueError("count exceeds the rows with a text cell and another value")
 
 
 def _text_rows(data, seed: int, count: int, fits):
