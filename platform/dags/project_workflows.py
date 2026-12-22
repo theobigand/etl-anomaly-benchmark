@@ -1,9 +1,9 @@
-"""The two project workflows as Airflow DAGs (#468). Every task is one stage of platform/workflow.sh.
+"""The two project workflows as Airflow DAGs (#468). Each task is one stage of platform/workflow.sh.
 
 ``warehouse_refresh``: snapshot the catalog and KPIs, load, build with dbt, write the report.
-``job_campaign``: run a job batch through tools.jobs, then model and report it, also when a job failed.
-dag_run.conf['variant'] of job_campaign: ok (default), flaky (a job fails on its first run), unauthorized
-or forged (a real-mode request that research/unit_executor.py must refuse). Airflow grants nothing: it
+``job_campaign``: run a job batch through tools.jobs, then model and report it, also when a job
+failed. dag_run.conf['variant']: ok (default), flaky (a job fails on its first run), unauthorized or
+forged (a real-mode request that research/unit_executor.py must refuse). Airflow grants nothing: it
 starts the command, and the executor decides.
 """
 
@@ -15,8 +15,9 @@ from airflow.sdk import DAG
 
 REPO = "/opt/airflow/repo"
 ENV = (
-    f"export REPO={REPO} PY=/home/airflow/etl-venv/bin/python DBT_BIN=/home/airflow/etl-venv/bin/dbt "
-    "WORK=/opt/airflow/data/workflows RUN=$(printf '%s' '{{ run_id }}' | tr -c 'A-Za-z0-9._-' '-'); "
+    f"export REPO={REPO} WORK=/opt/airflow/data/workflows "
+    "PY=/home/airflow/etl-venv/bin/python DBT_BIN=/home/airflow/etl-venv/bin/dbt "
+    "RUN=$(printf '%s' '{{ run_id }}' | tr -c 'A-Za-z0-9._-' '-'); "
 )
 COMMON = {
     "start_date": datetime(2026, 1, 1),
@@ -29,7 +30,8 @@ COMMON = {
 
 
 def stage(name: str, args: str = "", **kwargs: object) -> BashOperator:
-    return BashOperator(task_id=name, bash_command=f"{ENV}{REPO}/platform/workflow.sh {name} {args}", **kwargs)
+    command = f"{ENV}{REPO}/platform/workflow.sh {name} {args}"
+    return BashOperator(task_id=name, bash_command=command, **kwargs)
 
 
 with DAG(dag_id="warehouse_refresh", **COMMON) as refresh:
@@ -39,6 +41,7 @@ with DAG(dag_id="job_campaign", **COMMON) as campaign:
     run = stage("campaign", "{{ dag_run.conf.get('variant', 'ok') }}")
     # a failed batch is modelled and reported too: that is what the operator needs to see
     report = stage("report")
-    run >> stage("snapshot", trigger_rule="all_done") >> stage("load") >> stage("build") >> report
-    # a DAG run takes the state of its leaves: without this one a failed batch would show as a success
+    snapshot = stage("snapshot", trigger_rule="all_done")
+    run >> snapshot >> stage("load") >> stage("build") >> report
+    # a DAG run takes the state of its leaves: without this one a failed batch shows as a success
     [run, report] >> EmptyOperator(task_id="campaign_succeeded")

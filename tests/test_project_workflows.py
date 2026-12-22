@@ -1,4 +1,4 @@
-"""The job stage of the project workflows (#468): it runs, resumes, and cannot authorize anything."""
+"""The job stage of the project workflows (#468): it runs, resumes and cannot authorize anything."""
 
 import json
 import os
@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def campaign(work: Path, variant: str) -> tuple[int, str, list[tuple[str, str]]]:
     env = {**os.environ, "WORK": str(work), "PY": sys.executable, "RUN": "r"}
-    env["ETLB_RESOURCES__MIN_FREE_DISK_GB"] = "0"
-    env["ETLB_RESOURCES__MIN_AVAILABLE_RAM_GB"] = "0"
+    # a small runner must not defer the jobs under test
+    env["ETLB_RESOURCES__MIN_FREE_DISK_GB"] = "0.001"
+    env["ETLB_RESOURCES__MIN_AVAILABLE_RAM_GB"] = "0.001"
     run = subprocess.run(
         [str(ROOT / "platform" / "workflow.sh"), "campaign", variant],
         env=env,
