@@ -550,24 +550,35 @@
  "matrix": {
   "clusters": 231,
   "clusters_by_disposition": {
+   "attempted_without_result": 2,
    "descriptive_profile_only": 8,
    "excluded_with_evidence": 9,
    "exploratory_evaluation_e1": 34,
    "exploratory_evaluation_e2": 23,
    "exploratory_evaluation_e3": 15,
    "exploratory_evaluation_e4": 89,
-   "pilot_evidence": 24,
+   "pilot_evidence": 22,
    "reserved_holdout": 22,
    "reserved_outcome_exposed": 9
   },
+  "correction": {
+   "date": "2026-12-23",
+   "groups": [
+    "gene_ontology_consortium_annotations",
+    "mitre_attack_knowledge_base"
+   ],
+   "of": "group_coverage_matrix_2026-12-06.json",
+   "reason": "every pilot run of these two groups failed a precondition of the fault operator, so no result exists"
+  },
   "counts": {
+   "attempted_without_result": 2,
    "descriptive_profile_only": 9,
    "excluded_with_evidence": 9,
    "exploratory_evaluation_e1": 34,
    "exploratory_evaluation_e2": 23,
    "exploratory_evaluation_e3": 15,
    "exploratory_evaluation_e4": 89,
-   "pilot_evidence": 24,
+   "pilot_evidence": 22,
    "reserved_holdout": 23,
    "reserved_outcome_exposed": 9
   },
@@ -1056,7 +1067,7 @@
    {
     "cluster": "gene_ontology_consortium_annotations",
     "curator": "geneontology.org",
-    "disposition": "pilot_evidence",
+    "disposition": "attempted_without_result",
     "domain": "gene function ontology and annotation",
     "group": "gene_ontology_consortium_annotations",
     "units": 1026281
@@ -1336,7 +1347,7 @@
    {
     "cluster": "mitre_attack_knowledge_base",
     "curator": "github.com/mitre-attack",
-    "disposition": "pilot_evidence",
+    "disposition": "attempted_without_result",
     "domain": "cyber threat knowledge base",
     "group": "mitre_attack_knowledge_base",
     "units": 26699
@@ -6677,6 +6688,356 @@
    "spec_sha256": "c4b8a1a0ba09016d9399e5cf7039d469d7c8d793b15d7104609f9f7d7c30a1ae",
    "status": "analysed",
    "title": "Annotated cloud telemetry, evaluated in time order"
+  },
+  {
+   "contrasts": [],
+   "design": {
+    "arms": [
+     "batch",
+     "daily micro-batches",
+     "row by row"
+    ],
+    "detectors": [
+     "autoencoder",
+     "deep_svdd_seeded",
+     "iforest",
+     "iqr",
+     "knn",
+     "zscore"
+    ],
+    "owner_seed": 20261229,
+    "tables": 3
+   },
+   "evidence_class": "natural",
+   "execution": {
+    "attempts": 2152,
+    "completed": 2152,
+    "planned": 2152,
+    "series": 1,
+    "stored_results": 2152,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "natural_multi_dataset",
+   "limitations": [
+    "Operations telemetry, not ETL data or data-quality faults; the three datasets are never pooled.",
+    "IBM and MetroPT-3 are one series each; MetroPT-3 split shares were chosen from the failure positions.",
+    "Thresholds set on a past block often miss the nominal false-alert rate by a wide margin."
+   ],
+   "per_detector": [
+    {
+     "completed": 3,
+     "detector": "autoencoder",
+     "recall_by_arm": {
+      "IBM": 0.7567875145514075,
+      "MetroPT-3": 0.9841966759985543,
+      "PreDist": 0.8101275745742283
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "deep_svdd_seeded",
+     "recall_by_arm": {
+      "IBM": 0.7833639404288845,
+      "MetroPT-3": 0.8494609291770688,
+      "PreDist": 0.7434688603907247
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "iforest",
+     "recall_by_arm": {
+      "IBM": 0.6489703099138909,
+      "MetroPT-3": 0.9527660165932269,
+      "PreDist": 0.7703686141082883
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "iqr",
+     "recall_by_arm": {
+      "IBM": 0.5433930793465886,
+      "MetroPT-3": 0.9888333503857158,
+      "PreDist": 0.7492489226138273
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "knn",
+     "recall_by_arm": {
+      "IBM": 0.720905408430229,
+      "MetroPT-3": 0.9495926426180009,
+      "PreDist": 0.8406442174727011
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "zscore",
+     "recall_by_arm": {
+      "IBM": 0.5561283187438174,
+      "MetroPT-3": 0.7789055906865152,
+      "PreDist": 0.8383046948038493
+     },
+     "runs": 3
+    }
+   ],
+   "question": "Do results on annotated telemetry carry from one system to another, and does a temporal representation help?",
+   "registration": "docs/roadmap/NATURAL_BATCH_PROTOCOL_2026-12-23.md",
+   "results": "verification/studies/natural_temporal_results_2026-12-23.md",
+   "spec_sha256": "3879121ae5c6afa82e10fd7f133aa6115cdefbbec6a40da88ff1697120d02670",
+   "status": "analysed",
+   "title": "Three annotated telemetry datasets, evaluated in time order",
+   "value_label": "ROC area"
+  },
+  {
+   "contrasts": [],
+   "design": {
+    "arms": [
+     "duplicate_row 0",
+     "near_duplicate_row 0.05",
+     "near_duplicate_row 0.25"
+    ],
+    "detectors": [
+     "autoencoder",
+     "iforest",
+     "knn",
+     "rules:duplicate_batch",
+     "rules:duplicate_history",
+     "rules:ge_generic",
+     "rules:train_constraints"
+    ],
+    "owner_seed": 20261229,
+    "tables": 6
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 36,
+    "completed": 36,
+    "planned": 36,
+    "series": 1,
+    "stored_results": 36,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "duplicate_detection",
+   "limitations": [
+    "The batch baseline reads the whole scored batch, so it has more information than the other methods.",
+    "Injected copies only; legitimate repeated rows cannot be told apart from faulty ones."
+   ],
+   "per_detector": [
+    {
+     "completed": 3,
+     "detector": "autoencoder",
+     "recall_by_arm": {
+      "duplicate_row 0": 0.05145909645909646,
+      "near_duplicate_row 0.05": 0.010555555555555556,
+      "near_duplicate_row 0.25": 0.010555555555555556
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "iforest",
+     "recall_by_arm": {
+      "duplicate_row 0": 0.014523809523809524,
+      "near_duplicate_row 0.05": 0.010555555555555556,
+      "near_duplicate_row 0.25": 0.010555555555555556
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "knn",
+     "recall_by_arm": {
+      "duplicate_row 0": 0.006190476190476191,
+      "near_duplicate_row 0.05": 0.0022222222222222222,
+      "near_duplicate_row 0.25": 0.0022222222222222222
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "rules:duplicate_batch",
+     "recall_by_arm": {
+      "duplicate_row 0": 0.334023199023199,
+      "near_duplicate_row 0.05": 0.28444444444444444,
+      "near_duplicate_row 0.25": 0.1927777777777778
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "rules:duplicate_history",
+     "recall_by_arm": {
+      "duplicate_row 0": 0.008333333333333333,
+      "near_duplicate_row 0.05": 0.0,
+      "near_duplicate_row 0.25": 0.0
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "rules:ge_generic",
+     "recall_by_arm": {
+      "duplicate_row 0": 0.012777777777777779,
+      "near_duplicate_row 0.05": 0.07614774114774114,
+      "near_duplicate_row 0.25": 0.08805250305250305
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "rules:train_constraints",
+     "recall_by_arm": {
+      "duplicate_row 0": 0.1244993894993895,
+      "near_duplicate_row 0.05": 0.054273504273504275,
+      "near_duplicate_row 0.25": 0.06221001221001221
+     },
+     "runs": 3
+    }
+   ],
+   "question": "What does a detector that compares rows of the scored batch add over rules fitted on training data?",
+   "registration": "docs/roadmap/DUPLICATE_DETECTION_PROTOCOL_2026-12-23.md",
+   "results": "verification/studies/duplicate_detection_results_2026-12-23.md",
+   "spec_sha256": "f8f3c4f08db8b3a5ff6af0c46df7d0f85b12827ea50286da775a2903f2d24eda",
+   "status": "analysed",
+   "title": "Dedicated duplicate detection",
+   "value_label": "Recall"
+  },
+  {
+   "contrasts": [],
+   "design": {
+    "arms": [
+     "registered",
+     "scale",
+     "shift"
+    ],
+    "detectors": [
+     "copod",
+     "ecod",
+     "hbos",
+     "iforest",
+     "iqr",
+     "knn",
+     "lof",
+     "pca",
+     "zscore"
+    ],
+    "owner_seed": null,
+    "tables": 71
+   },
+   "evidence_class": "injected",
+   "execution": null,
+   "key": "performance_maps",
+   "limitations": [
+    "Post hoc: every outcome existed before the specification.",
+    "Injected faults only; a few curators supply most clusters; no winner is declared."
+   ],
+   "per_detector": [
+    {
+     "completed": 192,
+     "detector": "copod",
+     "recall_by_arm": {
+      "registered": 0.767185609652346,
+      "scale": 0.7597727437535897,
+      "shift": 0.7576411612450492
+     },
+     "runs": 192
+    },
+    {
+     "completed": 192,
+     "detector": "ecod",
+     "recall_by_arm": {
+      "registered": 0.7813747379034885,
+      "scale": 0.7772029619825516,
+      "shift": 0.7686212822588712
+     },
+     "runs": 192
+    },
+    {
+     "completed": 192,
+     "detector": "hbos",
+     "recall_by_arm": {
+      "registered": 0.6299979294371655,
+      "scale": 0.6213365928156112,
+      "shift": 0.6202746258105418
+     },
+     "runs": 192
+    },
+    {
+     "completed": 192,
+     "detector": "iforest",
+     "recall_by_arm": {
+      "registered": 0.6669512308840841,
+      "scale": 0.6525644350533993,
+      "shift": 0.6658892986616299
+     },
+     "runs": 192
+    },
+    {
+     "completed": 192,
+     "detector": "iqr",
+     "recall_by_arm": {
+      "registered": 0.8558554782117023,
+      "scale": 0.8194912900353208,
+      "shift": 0.7456781513884614
+     },
+     "runs": 192
+    },
+    {
+     "completed": 192,
+     "detector": "knn",
+     "recall_by_arm": {
+      "registered": 0.9224008585221187,
+      "scale": 0.9133757470614318,
+      "shift": 0.9074439191382316
+     },
+     "runs": 192
+    },
+    {
+     "completed": 192,
+     "detector": "lof",
+     "recall_by_arm": {
+      "registered": 0.880081233862707,
+      "scale": 0.8753478198905551,
+      "shift": 0.8490619616183354
+     },
+     "runs": 192
+    },
+    {
+     "completed": 192,
+     "detector": "pca",
+     "recall_by_arm": {
+      "registered": 0.8449784209260413,
+      "scale": 0.8397968194470475,
+      "shift": 0.8181692328796981
+     },
+     "runs": 192
+    },
+    {
+     "completed": 192,
+     "detector": "zscore",
+     "recall_by_arm": {
+      "registered": 0.8435142614303213,
+      "scale": 0.8431561580937763,
+      "shift": 0.7883926299243351
+     },
+     "runs": 192
+    }
+   ],
+   "question": "Which methods rank injected faults best across dataset clusters? Post hoc and exploratory; values are ROC area averaged per cluster.",
+   "registration": "docs/roadmap/PERFORMANCE_MAP_SPECIFICATION_2026-12-23.md",
+   "results": "verification/studies/performance_maps_results_2026-12-23.md",
+   "spec_sha256": "f79a2420dfc307d7007273290553a940180d24fbc734158aa1bf487752b85b58",
+   "status": "analysed",
+   "stored_runs": 12017,
+   "title": "Performance maps over the stored tabular runs",
+   "value_label": "ROC area"
   },
   {
    "contrasts": [],

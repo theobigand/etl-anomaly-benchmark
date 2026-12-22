@@ -715,6 +715,185 @@ def _isolated_cost(root: Path) -> dict[str, Any] | None:
     }
 
 
+def _card(
+    key,
+    title,
+    cls,
+    question,
+    registration,
+    results,
+    digest,
+    design,
+    runs,
+    per,
+    limitations,
+    value="Recall",
+):
+    return {
+        "value_label": value,
+        "key": key,
+        "title": title,
+        "evidence_class": cls,
+        "status": "analysed",
+        "question": question,
+        "registration": registration,
+        "results": results,
+        "spec_sha256": digest,
+        "design": design,
+        "execution": {
+            "series": 1,
+            "planned": runs[0],
+            "attempts": runs[0],
+            "completed": runs[1],
+            "timed_out": 0,
+            "stored_results": runs[1],
+            "without_result": runs[0] - runs[1],
+        },
+        "contrasts": [],
+        "per_detector": per,
+        "limitations": limitations,
+    }
+
+
+def _natural_multi(root: Path) -> dict[str, Any] | None:
+    """Three annotated telemetry datasets in time order (2026-12-23)."""
+    folder = f"{EV}/natural-temporal-2026-12-23"
+    report = _json(root, f"{folder}/report.json")
+    if not report:
+        return None
+    single = {
+        (r["detector"], r["dataset"]): r["ranking"]["auroc"]["mean"]
+        for r in report["single_series"]
+        if r["representation"] == "raw" and r["split"] == "primary" and r["ranking"]
+    }
+    faults = {
+        r["detector"]: r["auroc"]["mean"]
+        for r in report["predist"]
+        if r["kind"] == "fault" and r["representation"] == "raw"
+    }
+    per = [
+        {
+            "detector": name,
+            "recall_by_arm": {
+                "IBM": single[name, "ibm"],
+                "MetroPT-3": single[name, "metropt3"],
+                "PreDist": faults[name],
+            },
+            "runs": 3,
+            "completed": 3,
+        }
+        for name in sorted(faults)
+    ]
+    arms = report["arms"].values()
+    return _card(
+        "natural_multi_dataset",
+        "Three annotated telemetry datasets, evaluated in time order",
+        "natural",
+        "Do results on annotated telemetry carry from one system to another, and does a temporal representation help?",
+        "docs/roadmap/NATURAL_BATCH_PROTOCOL_2026-12-23.md",
+        f"{ST}/natural_temporal_results_2026-12-23.md",
+        _sha(root, f"{folder}/panel.json"),
+        {
+            "tables": 3,
+            "arms": ["batch", "daily micro-batches", "row by row"],
+            "detectors": sorted(faults),
+            "owner_seed": 20261229,
+        },
+        (sum(a["planned"] for a in arms), sum(a["completed"] for a in arms)),
+        per,
+        [
+            "Operations telemetry, not ETL data or data-quality faults; the three datasets are never pooled.",
+            "IBM and MetroPT-3 are one series each; MetroPT-3 split shares were chosen from the failure positions.",
+            "Thresholds set on a past block often miss the nominal false-alert rate by a wide margin.",
+        ],
+        value="ROC area",
+    )
+
+
+def _duplicates(root: Path) -> dict[str, Any] | None:
+    """Dedicated duplicate baselines against training-fitted rules (2026-12-23)."""
+    folder = f"{EV}/duplicates-2026-12-23"
+    report = _json(root, f"{folder}/report.json")
+    if not report:
+        return None
+    primary = report["seeds"]["primary"]
+    cells = {(c["method"], c["operator"], c["severity"]): c["recall"] for c in primary["cells"]}
+    kinds = sorted({(o, v) for _, o, v in cells})
+    per = [
+        {
+            "detector": method,
+            "recall_by_arm": {f"{o} {v:g}": cells[method, o, v] for o, v in kinds},
+            "runs": len(kinds),
+            "completed": len(kinds),
+        }
+        for method in sorted({m for m, _, _ in cells})
+    ]
+    spec = _json(root, f"{folder}/study_spec_primary.json")
+    return _card(
+        "duplicate_detection",
+        "Dedicated duplicate detection",
+        "injected",
+        "What does a detector that compares rows of the scored batch add over rules fitted on training data?",
+        "docs/roadmap/DUPLICATE_DETECTION_PROTOCOL_2026-12-23.md",
+        f"{ST}/duplicate_detection_results_2026-12-23.md",
+        _sha(root, f"{folder}/study_spec_primary.json"),
+        {
+            "tables": len({p["group"] for p in spec["participations"]}),
+            "arms": [f"{o} {v:g}" for o, v in kinds],
+            "detectors": sorted({m for m, _, _ in cells}),
+            "owner_seed": spec["owner_seed"],
+        },
+        (primary["planned"], primary["completed"]),
+        per,
+        [
+            "The batch baseline reads the whole scored batch, so it has more information than the other methods.",
+            "Injected copies only; legitimate repeated rows cannot be told apart from faulty ones.",
+        ],
+    )
+
+
+def _performance_maps(root: Path) -> dict[str, Any] | None:
+    """Post-hoc maps over the stored tabular runs (specification of 2026-12-23)."""
+    folder = f"{EV}/performance-maps-2026-12-23"
+    maps = _json(root, f"{folder}/maps.json")
+    if not maps:
+        return None
+    cells = {(c["method"], m["mechanism"]): c["auroc"] for m in maps["breadth"] for c in m["cells"]}
+    mechanisms = [m["mechanism"] for m in maps["breadth"]]
+    per = [
+        {
+            "detector": method,
+            "recall_by_arm": {m: cells[method, m]["mean"] for m in mechanisms},
+            "runs": sum(cells[method, m]["clusters"] for m in mechanisms),
+            "completed": sum(cells[method, m]["clusters"] for m in mechanisms),
+        }
+        for method in sorted({k[0] for k in cells})
+    ]
+    card = _card(
+        "performance_maps",
+        "Performance maps over the stored tabular runs",
+        "injected",
+        "Which methods rank injected faults best across dataset clusters? Post hoc and exploratory; values are ROC area averaged per cluster.",
+        "docs/roadmap/PERFORMANCE_MAP_SPECIFICATION_2026-12-23.md",
+        f"{ST}/performance_maps_results_2026-12-23.md",
+        _sha(root, f"{folder}/maps.json"),
+        {
+            "tables": max(m["clusters"] for m in maps["breadth"]),
+            "arms": mechanisms,
+            "detectors": sorted({k[0] for k in cells}),
+            "owner_seed": None,
+        },
+        (maps["runs_used"], maps["runs_used"]),
+        per,
+        [
+            "Post hoc: every outcome existed before the specification.",
+            "Injected faults only; a few curators supply most clusters; no winner is declared.",
+        ],
+        value="ROC area",
+    )
+    return card | {"execution": None, "stored_runs": maps["runs_used"]}
+
+
 def studies_payload(root: Path) -> dict[str, Any]:
     reconciliation = _json(root, f"{EV}/run_reconciliation_2026-12-20/reconciliation.json")
     inventory = _json(root, f"{EV}/detector_inventory_2026-12-20/inventory.json")
@@ -759,6 +938,9 @@ def studies_payload(root: Path) -> dict[str, Any]:
         _mechanism(root),
         _robustness(root),
         _natural_telemetry(root),
+        _natural_multi(root),
+        _duplicates(root),
+        _performance_maps(root),
         _isolated_cost(root),
     ]
     studies = [s for s in studies if s is not None]

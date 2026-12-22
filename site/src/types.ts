@@ -342,9 +342,11 @@ export interface StudyEntry {
   registration: string;
   results: string | null;
   spec_sha256: string | null;
-  design: { tables: number; arms: string[]; detectors: string[]; owner_seed: number };
+  design: { tables: number; arms: string[]; detectors: string[]; owner_seed: number | null };
   execution: StudyExecution | null;
   contrasts: StudyContrast[];
+  value_label?: string;
+  stored_runs?: number;
   per_detector: StudyDetectorRow[];
   limitations: string[];
 }

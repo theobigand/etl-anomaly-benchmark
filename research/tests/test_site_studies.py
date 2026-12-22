@@ -31,6 +31,9 @@ def test_every_study_names_an_existing_registration_and_a_spec_digest():
         "mechanism_sensitivity",
         "robustness_extension",
         "natural_telemetry",
+        "natural_multi_dataset",
+        "duplicate_detection",
+        "performance_maps",
         "isolated_cost",
     ]
     for study in by_key().values():
@@ -109,3 +112,21 @@ def test_the_comparison_and_cost_entries_read_their_committed_analyses():
     assert unequal and all("Oracle" in c["label"] for c in unequal)
     assert cost["execution"]["planned"] == 560 and cost["execution"]["without_result"] == 0
     assert cost["evidence_class"] == "measurement" and cost["contrasts"] == []
+
+
+def test_new_cards_read_their_numbers_from_the_committed_reports():
+    cards = by_key()
+    assert (
+        cards["natural_multi_dataset"]["execution"]["planned"],
+        cards["natural_multi_dataset"]["execution"]["without_result"],
+    ) == (2152, 0)
+    maps = json.loads(
+        (ROOT / "verification/evidence/performance-maps-2026-12-23/maps.json").read_text()
+    )
+    knn = next(r for r in cards["performance_maps"]["per_detector"] if r["detector"] == "knn")
+    cell = next(c for c in maps["breadth"][0]["cells"] if c["method"] == "knn")
+    assert knn["recall_by_arm"][maps["breadth"][0]["mechanism"]] == cell["auroc"]["mean"]
+    assert (
+        cards["duplicate_detection"]["execution"]["completed"]
+        == cards["duplicate_detection"]["execution"]["planned"]
+    )
