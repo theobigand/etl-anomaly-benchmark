@@ -1,0 +1,642 @@
+[
+ {
+  "dataset": "ibm",
+  "cell": "micro_batch:autoencoder",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 0,
+  "initial_fit_seconds": 4.933359,
+  "initial_fit_seconds_range": [
+   4.896304,
+   4.952133
+  ],
+  "latency_ms_p50": 0.0175,
+  "latency_ms_p50_range": [
+   0.0174,
+   0.018
+  ],
+  "latency_ms_p99": 0.0184,
+  "latency_ms_p99_range": [
+   0.0183,
+   0.019
+  ],
+  "rows_per_second": 56602.2,
+  "rows_per_second_range": [
+   55196.6,
+   57710.5
+  ],
+  "peak_memory_mb": 4148.7,
+  "peak_memory_mb_range": [
+   4009.5,
+   4194.5
+  ]
+ },
+ {
+  "dataset": "ibm",
+  "cell": "micro_batch:iforest",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 0.69506,
+  "initial_fit_seconds_range": [
+   0.648105,
+   1.934734
+  ],
+  "latency_ms_p50": 0.0269,
+  "latency_ms_p50_range": [
+   0.0265,
+   0.1053
+  ],
+  "latency_ms_p99": 0.0281,
+  "latency_ms_p99_range": [
+   0.0281,
+   0.1243
+  ],
+  "rows_per_second": 36732.7,
+  "rows_per_second_range": [
+   9283.3,
+   37164.0
+  ],
+  "peak_memory_mb": 3357.4,
+  "peak_memory_mb_range": [
+   3133.8,
+   4052.7
+  ]
+ },
+ {
+  "dataset": "ibm",
+  "cell": "micro_batch:knn",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 0,
+  "initial_fit_seconds": 1.984941,
+  "initial_fit_seconds_range": [
+   1.984794,
+   2.009067
+  ],
+  "latency_ms_p50": 0.0682,
+  "latency_ms_p50_range": [
+   0.0675,
+   0.0714
+  ],
+  "latency_ms_p99": 0.0697,
+  "latency_ms_p99_range": [
+   0.0694,
+   0.0736
+  ],
+  "rows_per_second": 14605.7,
+  "rows_per_second_range": [
+   14113.4,
+   14737.8
+  ],
+  "peak_memory_mb": 4066.7,
+  "peak_memory_mb_range": [
+   3458.0,
+   4087.9
+  ]
+ },
+ {
+  "dataset": "ibm",
+  "cell": "micro_batch:running_zscore",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 0.073543,
+  "initial_fit_seconds_range": [
+   0.073079,
+   0.212097
+  ],
+  "latency_ms_p50": 0.0141,
+  "latency_ms_p50_range": [
+   0.014,
+   0.058
+  ],
+  "latency_ms_p99": 0.0148,
+  "latency_ms_p99_range": [
+   0.0146,
+   0.0814
+  ],
+  "rows_per_second": 71051.0,
+  "rows_per_second_range": [
+   16501.2,
+   71410.9
+  ],
+  "peak_memory_mb": 3244.8,
+  "peak_memory_mb_range": [
+   3055.2,
+   3461.3
+  ]
+ },
+ {
+  "dataset": "ibm",
+  "cell": "micro_batch:zscore",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 0.054058,
+  "initial_fit_seconds_range": [
+   0.051462,
+   0.210896
+  ],
+  "latency_ms_p50": 0.0204,
+  "latency_ms_p50_range": [
+   0.0197,
+   0.1117
+  ],
+  "latency_ms_p99": 0.0209,
+  "latency_ms_p99_range": [
+   0.0202,
+   0.1209
+  ],
+  "rows_per_second": 49269.3,
+  "rows_per_second_range": [
+   9640.8,
+   50844.9
+  ],
+  "peak_memory_mb": 3120.6,
+  "peak_memory_mb_range": [
+   2881.8,
+   3973.8
+  ]
+ },
+ {
+  "dataset": "ibm",
+  "cell": "stream:autoencoder",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 0,
+  "initial_fit_seconds": 4.916186,
+  "initial_fit_seconds_range": [
+   4.882967,
+   4.931412
+  ],
+  "latency_ms_p50": 4.435,
+  "latency_ms_p50_range": [
+   4.396,
+   4.4475
+  ],
+  "latency_ms_p99": 5.4622,
+  "latency_ms_p99_range": [
+   5.2478,
+   5.5254
+  ],
+  "rows_per_second": 213.3,
+  "rows_per_second_range": [
+   211.0,
+   214.7
+  ],
+  "peak_memory_mb": 4150.3,
+  "peak_memory_mb_range": [
+   4063.7,
+   4201.1
+  ]
+ },
+ {
+  "dataset": "ibm",
+  "cell": "stream:iforest",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 2,
+  "initial_fit_seconds": 1.542209,
+  "initial_fit_seconds_range": [
+   0.725727,
+   1.63182
+  ],
+  "latency_ms_p50": 23.4845,
+  "latency_ms_p50_range": [
+   6.572,
+   24.9875
+  ],
+  "latency_ms_p99": 49.2696,
+  "latency_ms_p99_range": [
+   7.9342,
+   50.7154
+  ],
+  "rows_per_second": 38.5,
+  "rows_per_second_range": [
+   36.6,
+   145.6
+  ],
+  "peak_memory_mb": 3163.8,
+  "peak_memory_mb_range": [
+   2874.3,
+   3224.5
+  ]
+ },
+ {
+  "dataset": "ibm",
+  "cell": "stream:knn",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 2,
+  "initial_fit_seconds": 4.78516,
+  "initial_fit_seconds_range": [
+   1.978909,
+   4.976175
+  ],
+  "latency_ms_p50": 18.8395,
+  "latency_ms_p50_range": [
+   5.396,
+   19.9
+  ],
+  "latency_ms_p99": 40.2259,
+  "latency_ms_p99_range": [
+   6.5488,
+   40.4596
+  ],
+  "rows_per_second": 48.2,
+  "rows_per_second_range": [
+   45.2,
+   175.3
+  ],
+  "peak_memory_mb": 3766.1,
+  "peak_memory_mb_range": [
+   2978.8,
+   3964.4
+  ]
+ },
+ {
+  "dataset": "ibm",
+  "cell": "stream:running_zscore",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 2,
+  "initial_fit_seconds": 0.157061,
+  "initial_fit_seconds_range": [
+   0.070835,
+   0.194357
+  ],
+  "latency_ms_p50": 13.1645,
+  "latency_ms_p50_range": [
+   3.7375,
+   13.746
+  ],
+  "latency_ms_p99": 32.7994,
+  "latency_ms_p99_range": [
+   4.3956,
+   32.8696
+  ],
+  "rows_per_second": 68.2,
+  "rows_per_second_range": [
+   67.0,
+   254.9
+  ],
+  "peak_memory_mb": 3011.2,
+  "peak_memory_mb_range": [
+   2942.0,
+   4014.9
+  ]
+ },
+ {
+  "dataset": "ibm",
+  "cell": "stream:zscore",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 2,
+  "initial_fit_seconds": 0.200495,
+  "initial_fit_seconds_range": [
+   0.051169,
+   0.222807
+  ],
+  "latency_ms_p50": 20.5205,
+  "latency_ms_p50_range": [
+   5.412,
+   22.659
+  ],
+  "latency_ms_p99": 89.6001,
+  "latency_ms_p99_range": [
+   36.6044,
+   89.8716
+  ],
+  "rows_per_second": 43.0,
+  "rows_per_second_range": [
+   37.5,
+   171.5
+  ],
+  "peak_memory_mb": 3771.8,
+  "peak_memory_mb_range": [
+   3117.0,
+   4211.4
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "micro_batch:autoencoder",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 0.756901,
+  "initial_fit_seconds_range": [
+   0.749142,
+   2.674216
+  ],
+  "latency_ms_p50": 0.0042,
+  "latency_ms_p50_range": [
+   0.004,
+   0.0144
+  ],
+  "latency_ms_p99": 0.0044,
+  "latency_ms_p99_range": [
+   0.0043,
+   0.0161
+  ],
+  "rows_per_second": 241552.8,
+  "rows_per_second_range": [
+   68410.9,
+   245494.4
+  ],
+  "peak_memory_mb": 1204.1,
+  "peak_memory_mb_range": [
+   1203.2,
+   1205.8
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "micro_batch:iforest",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 0.339127,
+  "initial_fit_seconds_range": [
+   0.32101,
+   1.104814
+  ],
+  "latency_ms_p50": 0.0138,
+  "latency_ms_p50_range": [
+   0.0136,
+   0.0468
+  ],
+  "latency_ms_p99": 0.0152,
+  "latency_ms_p99_range": [
+   0.0141,
+   0.0677
+  ],
+  "rows_per_second": 72685.3,
+  "rows_per_second_range": [
+   20133.0,
+   74919.2
+  ],
+  "peak_memory_mb": 1245.2,
+  "peak_memory_mb_range": [
+   1244.5,
+   1245.6
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "micro_batch:knn",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 1.944779,
+  "initial_fit_seconds_range": [
+   0.667394,
+   2.19965
+  ],
+  "latency_ms_p50": 0.0729,
+  "latency_ms_p50_range": [
+   0.0265,
+   0.1088
+  ],
+  "latency_ms_p99": 0.075,
+  "latency_ms_p99_range": [
+   0.0287,
+   0.12
+  ],
+  "rows_per_second": 16113.3,
+  "rows_per_second_range": [
+   10834.5,
+   45682.2
+  ],
+  "peak_memory_mb": 1197.6,
+  "peak_memory_mb_range": [
+   1107.5,
+   1200.7
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "micro_batch:running_zscore",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 0.078592,
+  "initial_fit_seconds_range": [
+   0.025064,
+   0.091015
+  ],
+  "latency_ms_p50": 0.0095,
+  "latency_ms_p50_range": [
+   0.0026,
+   0.0278
+  ],
+  "latency_ms_p99": 0.0149,
+  "latency_ms_p99_range": [
+   0.0028,
+   0.0286
+  ],
+  "rows_per_second": 86739.5,
+  "rows_per_second_range": [
+   38039.9,
+   378165.4
+  ],
+  "peak_memory_mb": 1198.5,
+  "peak_memory_mb_range": [
+   1133.5,
+   1199.0
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "micro_batch:zscore",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 0,
+  "initial_fit_seconds": 0.009297,
+  "initial_fit_seconds_range": [
+   0.008912,
+   0.029235
+  ],
+  "latency_ms_p50": 0.0047,
+  "latency_ms_p50_range": [
+   0.0044,
+   0.0169
+  ],
+  "latency_ms_p99": 0.0056,
+  "latency_ms_p99_range": [
+   0.005,
+   0.0252
+  ],
+  "rows_per_second": 212568.5,
+  "rows_per_second_range": [
+   53353.1,
+   213785.8
+  ],
+  "peak_memory_mb": 1181.2,
+  "peak_memory_mb_range": [
+   1179.6,
+   1203.9
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "stream:autoencoder",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 2,
+  "initial_fit_seconds": 2.277815,
+  "initial_fit_seconds_range": [
+   0.762449,
+   2.676417
+  ],
+  "latency_ms_p50": 3.8395,
+  "latency_ms_p50_range": [
+   1.0215,
+   3.864
+  ],
+  "latency_ms_p99": 7.3459,
+  "latency_ms_p99_range": [
+   1.1505,
+   8.4619
+  ],
+  "rows_per_second": 244.0,
+  "rows_per_second_range": [
+   229.6,
+   950.5
+  ],
+  "peak_memory_mb": 1166.8,
+  "peak_memory_mb_range": [
+   1135.9,
+   1204.4
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "stream:iforest",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 0,
+  "initial_fit_seconds": 0.346546,
+  "initial_fit_seconds_range": [
+   0.335924,
+   0.441282
+  ],
+  "latency_ms_p50": 3.116,
+  "latency_ms_p50_range": [
+   3.106,
+   3.134
+  ],
+  "latency_ms_p99": 3.5837,
+  "latency_ms_p99_range": [
+   3.3783,
+   3.7167
+  ],
+  "rows_per_second": 317.8,
+  "rows_per_second_range": [
+   314.5,
+   320.7
+  ],
+  "peak_memory_mb": 1246.6,
+  "peak_memory_mb_range": [
+   1246.5,
+   1246.8
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "stream:knn",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 0.782365,
+  "initial_fit_seconds_range": [
+   0.654428,
+   1.82711
+  ],
+  "latency_ms_p50": 1.184,
+  "latency_ms_p50_range": [
+   1.17,
+   4.153
+  ],
+  "latency_ms_p99": 1.35,
+  "latency_ms_p99_range": [
+   1.2887,
+   9.014
+  ],
+  "rows_per_second": 840.5,
+  "rows_per_second_range": [
+   223.9,
+   849.8
+  ],
+  "peak_memory_mb": 1239.6,
+  "peak_memory_mb_range": [
+   1180.2,
+   1239.6
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "stream:running_zscore",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 0.065728,
+  "initial_fit_seconds_range": [
+   0.025059,
+   0.06789
+  ],
+  "latency_ms_p50": 2.4,
+  "latency_ms_p50_range": [
+   0.695,
+   2.434
+  ],
+  "latency_ms_p99": 5.0038,
+  "latency_ms_p99_range": [
+   0.7548,
+   5.2472
+  ],
+  "rows_per_second": 391.6,
+  "rows_per_second_range": [
+   382.8,
+   1404.6
+  ],
+  "peak_memory_mb": 1199.6,
+  "peak_memory_mb_range": [
+   1198.8,
+   1199.8
+  ]
+ },
+ {
+  "dataset": "metropt3",
+  "cell": "stream:zscore",
+  "repetitions": 3,
+  "failed": 0,
+  "unstable": 1,
+  "initial_fit_seconds": 0.027317,
+  "initial_fit_seconds_range": [
+   0.009058,
+   0.029772
+  ],
+  "latency_ms_p50": 4.225,
+  "latency_ms_p50_range": [
+   1.179,
+   4.3075
+  ],
+  "latency_ms_p99": 8.7858,
+  "latency_ms_p99_range": [
+   1.411,
+   9.445
+  ],
+  "rows_per_second": 223.9,
+  "rows_per_second_range": [
+   208.0,
+   824.5
+  ],
+  "peak_memory_mb": 1190.6,
+  "peak_memory_mb_range": [
+   1170.0,
+   1205.1
+  ]
+ }
+]
