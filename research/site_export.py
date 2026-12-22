@@ -34,7 +34,7 @@ FORBIDDEN_PATTERNS = (
     "data/experimental/",
 )
 ADR_TITLE = re.compile(r"^#\s+(.+)$", re.M)
-ADR_STATUS = re.compile(r"^##\s+Status\s*\n+(.+)$", re.M)
+ADR_STATUS = re.compile(r"^(?:##\s+Status\s*\n+|Status:\s*)([^;\n]+)", re.M)
 ADR_DECISION = re.compile(r"^##\s+Decision\s*\n+(.+?)(?:\n##\s+|\Z)", re.M | re.S)
 RUNBOOK_HEADING = re.compile(r"^#{2,3}\s+(\d+)\.\s+(.+)$", re.M)
 
@@ -60,7 +60,7 @@ ARCHITECTURE_PLANES = [
             {
                 "id": "fault-injectors",
                 "label": "Controlled Fault Operators (6 Row + 8 Batch + 5 Protocols)",
-                "path": "experiments/ & research/fault_protocols.py",
+                "path": "research/fault_protocols.py",
             },
             {
                 "id": "registry-v2",
@@ -85,7 +85,7 @@ ARCHITECTURE_PLANES = [
             {
                 "id": "airflow",
                 "label": "Apache Airflow DAG Orchestration",
-                "path": "platform/airflow/",
+                "path": "platform/dags/",
             },
             {
                 "id": "duckdb-dbt",
@@ -130,7 +130,7 @@ ARCHITECTURE_PLANES = [
             {
                 "id": "lgtm",
                 "label": "Loki + Tempo + Prometheus + Grafana 13.3",
-                "path": "platform/observability/",
+                "path": "platform/config/",
             },
             {
                 "id": "aiops-nlp",
@@ -146,129 +146,19 @@ ARCHITECTURE_PLANES = [
     },
 ]
 
-ARCHITECTURE_EDGES = [
-    {"from": "airflow", "to": "duckdb-dbt", "label": "schedules"},
-    {"from": "airflow", "to": "spark", "label": "schedules"},
-    {"from": "duckdb-dbt", "to": "gx", "label": "validates"},
-    {"from": "duckdb-dbt", "to": "postgres", "label": "loads keys"},
-    {"from": "duckdb-dbt", "to": "mlflow", "label": "logs run_id"},
-    {"from": "airflow", "to": "otel-alloy", "label": "OTLP logs/traces/metrics"},
-    {"from": "otel-alloy", "to": "lgtm", "label": "routes signals"},
-    {"from": "lgtm", "to": "aiops-nlp", "label": "archived telemetry"},
-    {"from": "lgtm", "to": "aiops-fusion", "label": "aligned features"},
-    {"from": "registry-v2", "to": "protocol-engine", "label": "read-only dry runs"},
-    {"from": "src-detectors", "to": "protocol-engine", "label": "scoring contract"},
-]
-
+# Technology list and edges come from the register, which a test checks against the code.
+_REGISTER = json.loads((ROOT / "docs/architecture/technology_register.json").read_text())
+ARCHITECTURE_EDGES = [{k: e[k] for k in ("from", "to", "label")} for e in _REGISTER["edges"]]
 TECHNOLOGY_STACK = [
     {
-        "name": "Python 3.11 & Conda Lock",
-        "layer": "Scientific Core",
-        "adr": "ADR-0001",
-        "role": "Pinned scientific runtime preserving exact SHA-256 fingerprint across replays.",
-    },
-    {
-        "name": "PyOD & PyTorch",
-        "layer": "Scientific Core",
-        "adr": "ADR-0001",
-        "role": "8 classical ML and 6 neural detectors scored under matched evaluation budgets.",
-    },
-    {
-        "name": "Apache Airflow",
-        "layer": "Orchestration",
-        "adr": "ADR-0002",
-        "role": "Schedules ELT DAGs, bounded retries, failure drills, and correlation IDs.",
-    },
-    {
-        "name": "Apache Spark (Local)",
-        "layer": "ELT Compute",
-        "adr": "ADR-0003",
-        "role": "Distributed-semantics mart backend verified for cross-engine equivalence.",
-    },
-    {
-        "name": "DuckDB & Arrow/Parquet",
-        "layer": "ELT Compute",
-        "adr": "ADR-0004",
-        "role": "Embedded columnar ELT engine for zero-overhead local staging and mart builds.",
-    },
-    {
-        "name": "dbt Core (dbt-duckdb)",
-        "layer": "Data Modeling",
-        "adr": "ADR-0005",
-        "role": "Declarative SQL staging, intermediate, and mart DAG with schema tests.",
-    },
-    {
-        "name": "PostgreSQL",
-        "layer": "Relational Store",
-        "adr": "ADR-0006",
-        "role": "Enforces primary/foreign-key constraints for referential-integrity drills.",
-    },
-    {
-        "name": "Great Expectations",
-        "layer": "Data Quality",
-        "adr": "ADR-0007",
-        "role": "Declarative contract validation compared fairly against learned detectors.",
-    },
-    {
-        "name": "MLflow",
-        "layer": "MLOps Tracking",
-        "adr": "ADR-0008",
-        "role": "Links pipeline runs, DAG runs, trace IDs, and artifact digests offline.",
-    },
-    {
-        "name": "OpenTelemetry & structlog",
-        "layer": "Instrumentation",
-        "adr": "ADR-0009",
-        "role": "Structured JSON events, parent-child traces, and metrics with redaction.",
-    },
-    {
-        "name": "Grafana Alloy",
-        "layer": "Telemetry Collector",
-        "adr": "ADR-0010",
-        "role": "Single OTLP/log collection pipeline decoupling producers from LGTM backends.",
-    },
-    {
-        "name": "Grafana Loki",
-        "layer": "Observability",
-        "adr": "ADR-0011",
-        "role": "Centralized structured log aggregation correlated by run_id and trace_id.",
-    },
-    {
-        "name": "Grafana Tempo",
-        "layer": "Observability",
-        "adr": "ADR-0012",
-        "role": "Distributed trace backend linking pipeline stages, Spark jobs, and drills.",
-    },
-    {
-        "name": "Prometheus",
-        "layer": "Observability",
-        "adr": "ADR-0013",
-        "role": "Scrapes reliability, data freshness, schema drift, and resource metrics.",
-    },
-    {
-        "name": "Grafana 13.3.2",
-        "layer": "Observability",
-        "adr": "ADR-0014",
-        "role": "Provisioned dashboards and webhook alerts with runbook deep links.",
-    },
-    {
-        "name": "Drain3 & scikit-learn TF-IDF",
-        "layer": "AIOps",
-        "adr": "ADR-0016",
-        "role": "Deterministic local log template mining and classical NLP (no LLMs).",
-    },
-    {
-        "name": "mutmut 3.8 & pytest",
-        "layer": "Verification",
-        "adr": "ADR-0001",
-        "role": "Risk-tiered L1-L4 mutation governance (80/90/95/98%) and 100% branch gates.",
-    },
-    {
-        "name": "React 19 + TypeScript + Vite",
-        "layer": "Interactive Explorer",
-        "adr": "ADR-0015",
-        "role": "Static publicly hosted thesis explorer synchronized with committed JSON.",
-    },
+        "name": t["name"],
+        "layer": t["explorer_layer"],
+        "adr": t.get("decision_record", ""),
+        "status": t["status"],
+        "role": t["role"],
+    }
+    for t in _REGISTER["technologies"]
+    if "explorer_layer" in t
 ]
 
 PILOT_OPTIONS = [
@@ -395,7 +285,7 @@ def parse_adrs(adr_dir: Path) -> list[dict[str, str]]:
                 "id": f"{parts[0]}-{parts[1]}",
                 "slug": md_path.stem,
                 "title": title_m.group(1).strip() if title_m else md_path.stem,
-                "status": status_m.group(1).strip() if status_m else "Accepted",
+                "status": status_m.group(1).strip().rstrip(".") if status_m else "not recorded",
                 "decision": decision,
                 "source_path": f"docs/architecture/adr/{md_path.name}",
             }

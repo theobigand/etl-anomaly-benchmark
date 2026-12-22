@@ -253,7 +253,7 @@ export function Layout({
         <div className="footer-inner">
           <div>
             <strong>ETL Anomaly Benchmark</strong> | Theo Bigand, ESILV M2 Data &amp; AI | Static
-            public explorer synchronized with committed repository evidence
+            explorer synchronized with committed repository evidence
           </div>
           <div className="mono-inline">
             SCIENTIFIC_FINGERPRINT: {scientificFingerprint.slice(0, 12)}...

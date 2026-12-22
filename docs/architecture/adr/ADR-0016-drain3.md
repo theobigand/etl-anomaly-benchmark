@@ -1,6 +1,6 @@
 # ADR-0016: Drain3
 
-Status: accepted for planning, 2026-11-26. Nothing is installed or imported by this record.
+Status: installed and smoke-tested, not used; the in-repo template miner is used (comparison open). Current state: [technology register](../technology_register.json).
 
 | Field | Value |
 |---|---|
