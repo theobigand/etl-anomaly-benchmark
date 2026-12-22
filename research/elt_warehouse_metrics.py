@@ -140,9 +140,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=9108)
     args = parser.parse_args(argv)
-    with server(args.db, args.target, args.host, args.port) as httpd:
-        with contextlib.suppress(KeyboardInterrupt):
-            httpd.serve_forever()
+    httpd = server(args.db, args.target, args.host, args.port)
+    with httpd, contextlib.suppress(KeyboardInterrupt):
+        httpd.serve_forever()
     return 0
 
 

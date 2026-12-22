@@ -22,8 +22,8 @@ RESULTS = {
 def marts(path):
     con = duckdb.connect(str(path))
     con.execute(
-        "create table mart_job_reliability as select 'b\"1' as batch, 3 as jobs, 2 as jobs_succeeded,"
-        " 1 as jobs_retried, 4 as attempts, 5 as deferrals"
+        "create table mart_job_reliability as select 'b\"1' as batch, 3 as jobs,"
+        " 2 as jobs_succeeded, 1 as jobs_retried, 4 as attempts, 5 as deferrals"
     )
     con.execute(
         "create table mart_failure_episode as select 'b' as batch, 'timeout' as failure_class,"
