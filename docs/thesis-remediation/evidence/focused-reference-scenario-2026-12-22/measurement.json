@@ -20,13 +20,13 @@
    "threshold": 90
   },
   "research/scenario_failures.py": {
-   "eligible": 773,
-   "killed": 715,
+   "eligible": 880,
+   "killed": 805,
    "level": "L2",
-   "raw_score": 92.5,
-   "source_sha256": "2faac01e6b3d0206db6df831fa3c5f54bcb24227e9e1f82ccf087cd4721f4f49",
+   "raw_score": 91.48,
+   "source_sha256": "180ac09ba3770175ed013019541021cb53be79ffff54724a33a14893a2e8a41a",
    "status": "PASS_RAW",
-   "survived": 58,
+   "survived": 75,
    "threshold": 90
   },
   "research/scenario_pipeline.py": {
@@ -50,7 +50,7 @@
    "threshold": 95
   }
  },
- "note": "No timeout. The live PostgreSQL tests are not part of the mutation selection; they passed separately against PostgreSQL 18.7.",
+ "note": "No timeout. The live PostgreSQL tests are not part of the mutation selection; they passed separately against PostgreSQL 18.7. scenario_failures was measured again on 2026-12-22 after the warehouse load scenario and recovery timing were added, with the same four test files and the tier climbing test deselected.",
  "survivors": {
   "research/scenario.py": [
    "11 survived; not individually reviewed, none marked equivalent"
@@ -88,6 +88,21 @@
    "research.scenario_failures.x_crash_before_commit__mutmut_28",
    "research.scenario_failures.x_crash_before_commit__mutmut_32",
    "research.scenario_failures.x_crash_before_commit__mutmut_33",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_3",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_6",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_10",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_11",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_16",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_20",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_41",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_42",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_43",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_47",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_51",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_52",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_65",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_66",
+   "research.scenario_failures.x_warehouse_load_failure__mutmut_67",
    "research.scenario_failures.x_memory_pressure__mutmut_3",
    "research.scenario_failures.x_memory_pressure__mutmut_6",
    "research.scenario_failures.x_memory_pressure__mutmut_7",
@@ -110,6 +125,8 @@
    "research.scenario_failures.x_constraint_violation__mutmut_38",
    "research.scenario_failures.x_constraint_violation__mutmut_48",
    "research.scenario_failures.x_constraint_violation__mutmut_49",
+   "research.scenario_failures.x_recovery_seconds__mutmut_31",
+   "research.scenario_failures.x_recovery_seconds__mutmut_32",
    "research.scenario_failures.x_run_database_scenario__mutmut_1",
    "research.scenario_failures.x_run_all__mutmut_9",
    "research.scenario_failures.x_run_all__mutmut_20",
