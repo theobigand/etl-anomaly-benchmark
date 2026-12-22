@@ -207,8 +207,10 @@ lc.prune(
 `research/unit_executor.py --events FILE` (or `ETLB_EVENTS`) appends `run.*` and `stage.*` records of the three stages
 `load`, `evaluate` and `persist`. It is off by default. `pipeline_run_id` is the run directory name, the first 16
 characters of the configuration digest. Events carry no score, label, decision or exception message, and an error
-while writing one changes no outcome. Results with and without events are equal except `runtime` (`VARIABLE_FIELDS`,
-tested in synthetic mode). The isolated-cost worker refuses to start while `ETLB_EVENTS` is set. Measured on
+while writing one changes no outcome. Results with and without events are equal except `VARIABLE_FIELDS`: `runtime`,
+and for tuned detectors each trial's `seconds` and `peak_bytes` and the Pareto front built on them, which also differ
+between two runs without events. Checked on 2026-12-22 in synthetic mode for every applicable protocol and detector
+pair (scores, ground truth, alerts, configuration and ledger byte-equal). The isolated-cost worker refuses to start while `ETLB_EVENTS` is set. Measured on
 2026-12-22 (M4, synthetic table, 30 runs each way): median 4.62 ms without, 4.84 ms with, so 0.22 ms per run.
 
 Live check (2026-12-22, local Loki and Alloy): `tools.jobs` ran the executor on the synthetic table, the first
