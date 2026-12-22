@@ -21,17 +21,21 @@ import argparse
 import hashlib
 import importlib
 import json
+import logging
 import os
 import resource
 import sys
 import time
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
 import detector_registry as dr
+import obs_events
 import obs_failures as of
+import obs_logging
 import pandas as pd
 import protocol_engine as pe
 import unit_runner as ur
@@ -45,6 +49,9 @@ RULE_PROTOCOLS = frozenset({"P-TAB", "P-SEQ", "P-REL", "P-NEST"})
 PREPROCESSING = {"P-TS": "series_scaled", "P-NEST": "path_scoped"}  # non-default, per protocol
 
 DEFAULT_OUTPUT = Path("experiments/results/engine_runs")
+LOG = logging.getLogger("etl.executor")
+#: result fields that may differ between two runs of one configuration; all others must be equal
+VARIABLE_FIELDS = ("runtime",)
 
 
 FACTOR_DEFAULTS = (("prevalence", 0.0), ("contamination", 0.0), ("label_definition", "intended"))
@@ -480,8 +487,13 @@ def execute(
     views: Path | None = None,
     freeze_active: bool | None = None,
     approved_units: frozenset[str] | None = None,
+    report: Callable[..., None] | None = None,
 ) -> dict[str, Any]:
-    """Run one configuration to completion and persist its artifacts, or raise."""
+    """Run one configuration to completion and persist its artifacts, or raise.
+
+    ``report`` is off by default. It is told the run and stage lifecycle, never a score, a label or
+    a decision, and an error in it changes nothing.
+    """
     validate_config(config)
     auth = (
         validate_authorization(
@@ -494,6 +506,20 @@ def execute(
     if paths.result.is_file():
         return {**json.loads(paths.result.read_text()), "resumed": True}
     started = time.perf_counter()
+
+    def note(event: str, timed: bool = True, **fields: Any) -> None:
+        if report is None:
+            return
+        if timed:
+            fields["duration_s"] = round(time.perf_counter() - started, 3)
+        try:
+            report(event, run_dir=str(paths.root), **fields)
+        except Exception as error:  # telemetry must not change an outcome
+            print(f"run event {event} dropped: {type(error).__name__}", file=sys.stderr)
+
+    run_of = {"protocol": config.protocol, "detector": config.detector, "mode": config.mode}
+    note("run.started", timed=False, **run_of)
+    stage = "load"
     try:
         extra: dict[str, Any] = {}
         path = ur.PATH
@@ -515,13 +541,22 @@ def execute(
             extra["authorization_sha256"] = hashlib.sha256(
                 json.dumps(auth, sort_keys=True).encode()
             ).hexdigest()
+        note("stage.completed", stage=stage)
+        stage = "evaluate"
         outcome = _evaluate(config, raw, path)
         extra["runtime"] = {
             "seconds": round(time.perf_counter() - started, 3),
             "peak_rss_mb": _peak_memory_mb(),
         }
-        return _persist(paths, config, outcome, extra)
+        note("stage.completed", stage=stage)
+        stage = "persist"
+        result = _persist(paths, config, outcome, extra)
+        note("run.completed", peak_rss_mb=extra["runtime"]["peak_rss_mb"])
+        return result
     except Exception as error:
+        failure = {"failure_class": of.classify(error)[0], "error_type": type(error).__name__}
+        note("stage.failed", timed=False, stage=stage, **failure)
+        note("run.failed", **failure)
         _atomic_write(
             paths.failure,
             _dump({"status": "failed", "error": f"{type(error).__name__}: {error}"[:500]}),
@@ -556,7 +591,27 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--authorization", type=Path)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--views", type=Path)
+    parser.add_argument(
+        "--events",
+        type=Path,
+        default=os.environ.get("ETLB_EVENTS") or None,
+        help="append run events to this file (off by default)",
+    )
     return parser
+
+
+def event_reporter(path: Path, run_id: str) -> Callable[..., None]:
+    """Events of the platform schema, one JSON line each, under ``run_id`` (the run directory)."""
+    obs_logging.configure(
+        {"ETL_LOG_DEST": "file", "ETL_LOG_FILE": str(path), "ETL_LOG_FORMAT": "json"}
+    )
+    obs_events.attach()
+
+    def report(event: str, **fields: Any) -> None:
+        with obs_events.bind(pipeline_run_id=run_id):
+            obs_events.emit(LOG, event, **fields)
+
+    return report
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -584,6 +639,9 @@ def main(argv: list[str] | None = None) -> int:
         contamination=args.contamination,
         label_definition=args.label_definition,
     )
+    observed: dict[str, Any] = {}
+    if args.events:
+        observed["report"] = event_reporter(args.events, config.digest()[:16])
     try:
         result = execute(
             config,
@@ -591,6 +649,7 @@ def main(argv: list[str] | None = None) -> int:
             authorization=args.authorization,
             evidence=args.evidence,
             views=args.views,
+            **observed,
         )
     except (PermissionError, of.Failure, ValueError) as error:
         print(f"refused: {error}", file=sys.stderr)

@@ -202,6 +202,15 @@ lc.prune(
   caught.
 - Nothing schedules `prune`: a caller (a run wrapper, or a scheduler profile of #142) invokes it.
 
+## Executor run events (#465)
+
+`research/unit_executor.py --events FILE` (or `ETLB_EVENTS`) appends `run.*` and `stage.*` records of the three stages
+`load`, `evaluate` and `persist`. It is off by default. `pipeline_run_id` is the run directory name, the first 16
+characters of the configuration digest. Events carry no score, label, decision or exception message, and an error
+while writing one changes no outcome. Results with and without events are equal except `runtime` (`VARIABLE_FIELDS`,
+tested in synthetic mode). The isolated-cost worker refuses to start while `ETLB_EVENTS` is set. Measured on
+2026-12-22 (M4, synthetic table, 30 runs each way): median 4.62 ms without, 4.84 ms with, so 0.22 ms per run.
+
 ## Not in this change
 
 OpenTelemetry (#161), and the adoption of the schema by the scientific runners (a separate
