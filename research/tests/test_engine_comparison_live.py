@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 pytest.importorskip("duckdb")
 pytest.importorskip("psycopg")
+pytest.importorskip("pyspark")
 
 import engine_workloads as ew  # noqa: E402
 
@@ -38,3 +39,9 @@ def test_postgres_gives_the_same_result_as_duckdb(tmp_path, family):
 def test_the_three_arrangements_give_one_result(tmp_path):
     data = ew.generate(tmp_path, ew.SPLIT, 5000, 1)
     assert len({result(name, ew.SPLIT, data) for name in ew.ARRANGEMENTS}) == 1
+
+
+def test_spark_gives_the_same_result_as_duckdb_in_every_family(tmp_path):
+    for family in (f for f in ew.FAMILIES if f != ew.SPLIT):
+        data = ew.generate(tmp_path, family, 500, 1)
+        assert result("spark", family, data) == result("duckdb", family, data), family

@@ -60,7 +60,7 @@ PLATFORM_TESTS = {
     "test_event_stream.py": ("duckdb",),
     "test_event_stream_live.py": ("duckdb", "kafka"),
     "test_engine_comparison.py": ("duckdb", "pyarrow"),
-    "test_engine_comparison_live.py": ("duckdb", "pyarrow", "psycopg"),
+    "test_engine_comparison_live.py": ("duckdb", "pyarrow", "psycopg", "pyspark"),
     "test_connector_postgres_live.py": ("duckdb", "pyarrow", "psycopg"),
     "test_elt_warehouse_metrics.py": ("duckdb",),
     "test_elt_warehouse.py": ("duckdb", "pyarrow"),
