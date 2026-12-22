@@ -48,7 +48,7 @@
      "refId": "A"
     }
    ],
-   "title": "Data checks passed (objective 100 percent)",
+   "title": "Data checks passed (objective 100 percent) (project operational)",
    "type": "stat"
   },
   {
@@ -96,7 +96,7 @@
      "refId": "A"
     }
    ],
-   "title": "Warehouse age (objective below 1 day)",
+   "title": "Warehouse age (objective below 1 day) (project operational)",
    "type": "stat"
   },
   {
@@ -144,7 +144,7 @@
      "refId": "A"
     }
    ],
-   "title": "Batches with the error budget spent",
+   "title": "Batches with the error budget spent (project operational)",
    "type": "stat"
   },
   {
