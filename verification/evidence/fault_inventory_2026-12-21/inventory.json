@@ -1016,6 +1016,7 @@
     "D10"
    ],
    "tests": [
+    "research/tests/test_injection_mechanisms_exact.py",
     "research/tests/test_injection_validation_exact.py",
     "research/tests/test_robustness_factors.py",
     "tests/test_robustness_analysis.py"
@@ -1043,6 +1044,7 @@
     "D14"
    ],
    "tests": [
+    "research/tests/test_injection_mechanisms_exact.py",
     "research/tests/test_injection_validation_exact.py",
     "research/tests/test_robustness_factors.py"
    ],

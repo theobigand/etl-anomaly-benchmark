@@ -60,13 +60,13 @@
    "threshold": 95
   },
   "research/campaign_runner.py": {
-   "eligible": 317,
-   "killed": 312,
+   "eligible": 459,
+   "killed": 452,
    "level": "L3",
-   "raw_score": 98.42,
-   "source_sha256": "fff03230c58d8e1be0c00cdcece7f175caebf5ac345514057ac452af272f1a26",
+   "raw_score": 98.47,
+   "source_sha256": "37156e9cbe180242cbe31c3f50971d11c9df15ff986f275fb326ce2a5694279c",
    "status": "PASS_RAW",
-   "survived": 5,
+   "survived": 7,
    "threshold": 95
   },
   "research/dataset_catalog.py": {
@@ -502,6 +502,7 @@
  },
  "notes": "Survivors are mainly library-default arguments and values already of the requested type; none is counted as killed and none is approved as equivalent. Survivor review was done by the measuring process, not independently.",
  "remeasured": [
+  "research/campaign_runner.py",
   "research/duplicate_rules.py",
   "research/injection_mechanisms.py",
   "research/injection_validation.py",
@@ -527,11 +528,13 @@
    "9 survived; not individually owner-reviewed"
   ],
   "research/campaign_runner.py": [
-   "x_main__mutmut_50",
-   "x_main__mutmut_54",
-   "x_main__mutmut_59",
-   "x_main__mutmut_64",
-   "x_main__mutmut_67"
+   "research.campaign_runner.x_expand__mutmut_53",
+   "research.campaign_runner.x_outcome_of__mutmut_1",
+   "research.campaign_runner.x_main__mutmut_50",
+   "research.campaign_runner.x_main__mutmut_54",
+   "research.campaign_runner.x_main__mutmut_59",
+   "research.campaign_runner.x_main__mutmut_64",
+   "research.campaign_runner.x_main__mutmut_67"
   ],
   "research/dataset_catalog.py": [
    "8 unresolved (5 survived, 3 timed out); not individually triaged"
