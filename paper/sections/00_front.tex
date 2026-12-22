@@ -26,13 +26,13 @@ data quality, ETL, anomaly detection, benchmarking, provenance, observability, A
 \section{Introduction}
 \label{sec:intro}
 Data pipelines move operational records into analytical stores that feed reports, forecasts and models, so a
-defect introduced upstream is paid for downstream~\cite{khatri2010data}. Three communities address it separately.
+defect introduced upstream can reach them. Three communities address it separately.
 Data engineers write declarative schema, null and range rules in tools such as Great Expectations and
 Deequ~\cite{dataqualitysurvey2024,schelter2018automating}. Anomaly-detection researchers benchmark algorithms on
 standalone tables~\cite{han2022adbench,zhao2019pyod}. Site-reliability teams watch logs, metrics and traces
 without a view of the data they carry. A rule that finds every missing value is blind to an implausible
 combination of ordinary values, a density detector misses a schema change, and neither sees a load that arrives
-twice. Even among statistical detectors, local and global methods fail on different
+twice. Even among statistical detectors, local methods perform poorly on global
 anomalies~\cite{goldstein2016comparative}.
 
 Two features of real pipelines are poorly served by the tabular benchmark. First, the unit that fails differs
@@ -108,14 +108,14 @@ A result that contradicts a hypothesis is reported as it is, and a difference th
 \section{Related Work}
 \label{sec:related}
 \paragraph{Data-quality tooling}
-Data quality is usually framed as governance~\cite{khatri2010data}, and the tools that check it are rule-based. Deequ expresses constraints as unit tests that run as aggregation queries on Spark, validates incrementally, and can suggest constraints and watch the time series of quality metrics~\cite{schelter2018automating}. Breck et al.\ describe a validation system that checks the data entering a machine-learning pipeline against a schema~\cite{breck2019data}; like Deequ, it works on the batch and not on the row. A recent survey places Great Expectations, Deequ and Soda among $17$ tools~\cite{dataqualitysurvey2024}, next to a broader survey of pipeline tooling~\cite{pipelinetoolssurvey2024}. Rules check what their author anticipated; they do not say how a learned detector would have done on the same data.
+Data quality can be framed as governance~\cite{khatri2010data}. Deequ expresses constraints as unit tests that run as aggregation queries on Spark, validates incrementally, and can suggest constraints and watch the time series of quality metrics~\cite{schelter2018automating}. Breck et al.\ describe a validation system that checks the data entering a machine-learning pipeline against a schema~\cite{breck2019data}; like Deequ, it validates data in batches. A recent survey places Great Expectations, Deequ and Soda among $17$ tools~\cite{dataqualitysurvey2024}, next to a broader survey of pipeline tooling~\cite{pipelinetoolssurvey2024}. Rules check what their author anticipated; they do not say how a learned detector would have done on the same data.
 
 \paragraph{Detectors and benchmarks}
 Wu and Keogh criticise public time-series anomaly benchmarks for triviality, unrealistic anomaly density, mislabeled ground truth and run-to-failure bias~\cite{wu2021current}; this thesis also does not measure natural anomalies, and its injected faults are declared operators. The detectors compared here are standard: Isolation Forest~\cite{liu2008isolation}, LOF~\cite{breunig2000lof}, the one-class SVM~\cite{scholkopf2001support}, and the PyOD family~\cite{zhao2019pyod}; the classical families and the point, contextual and collective
 anomaly types are surveyed by Chandola et al.~\cite{chandola2009anomaly}. Goldstein and Uchida compare $19$ unsupervised algorithms on $10$ datasets and find that the best choice depends on whether anomalies are local or global~\cite{goldstein2016comparative}. ADBench is the closest benchmark: $30$ algorithms on $57$ datasets with AUCROC and AUCPR, training and inference times, and four generated anomaly types, none of which is a data-quality fault; its text reports no decision-threshold metric and no chronological protocol~\cite{han2022adbench}. AnoShift orders ten years of network traffic in time~\cite{dragoi2022anoshift}; FedAD-Bench compares federated deep models and picks each threshold by maximising $F_1$ on a validation set that shares the test anomaly ratio~\cite{anwar2024fedadbench}; MacrOData extends tabular outlier benchmarking to $2{,}446$ datasets~\cite{ding2026macrodata}; Agyemang compares five detectors on one simulated two-feature set~\cite{agyemang2024anomaly}. Sun et al. study online thresholds that adapt to shift~\cite{sun2024online}.
 
 \paragraph{Machine learning inside ETL}
-Papers on learned detection inside ETL mostly describe architectures. Gopa aggregates figures from enterprise deployments without code~\cite{gopa2025aiaugmented}; Marupaka and Rangineni announce accuracy gains in an abstract that names no dataset or baseline~\cite{marupaka2024mlpredictive}; Sokkula and Vuppala run an Isolation Forest on resampled Credit Card data and obtain an AUC-ROC of $0.51$~\cite{sokkula2024implementing}. Chen et al. train an autoencoder on the ETL subset of one log dataset and compare it only with four neural sequence models~\cite{chen2025etlautoencoder}.
+Papers on learned detection inside ETL mostly describe architectures. Gopa aggregates figures from enterprise deployments without code~\cite{gopa2025aiaugmented}; Marupaka and Rangineni announce accuracy gains in an abstract that names no dataset or baseline~\cite{marupaka2024mlpredictive}; Sokkula and Vuppala run an Isolation Forest on resampled Credit Card data and obtain an AUC-ROC of $0.51$~\cite{sokkula2024implementing}. Chen et al. train an autoencoder on the ETL subset of one dataset and compare it only with four neural sequence models~\cite{chen2025etlautoencoder}.
 
 \begin{table*}[t]
 \caption{What each work reports, as far as the cited text shows. ``Not found'' means absent from the text read, not proven absent.}
