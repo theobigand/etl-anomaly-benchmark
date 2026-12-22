@@ -265,10 +265,6 @@
    "level": "L3",
    "reason": "The additional tabular fault mechanisms produce the injected rows and the truth labels of the mechanism-sensitivity study; a wrong label set or a changed unlabelled row would corrupt every score computed on their output."
   },
-  "research/injection_validation.py": {
-   "level": "L3",
-   "reason": "The independent validator decides whether an injection matches its definition and makes the engine refuse a defective one; a validator that accepts a wrong injection would let a wrong ground truth reach the scores."
-  },
   "research/injection_mixed.py": {
    "level": "L4",
    "reason": "Mixed-schema fault labels, train-only statistics and the encoder determine evaluation ground truth."
@@ -276,6 +272,10 @@
   "research/injection_rows.py": {
    "level": "L3",
    "reason": "Fault operators produce the ground truth of injected extraction faults; a wrong truth set or a modified untouched row would corrupt every score computed on their output."
+  },
+  "research/injection_validation.py": {
+   "level": "L3",
+   "reason": "The independent validator decides whether an injection matches its definition and makes the engine refuse a defective one; a validator that accepts a wrong injection would let a wrong ground truth reach the scores."
   },
   "research/kpi_catalog.py": {
    "level": "L2",
@@ -556,6 +556,22 @@
   "research/rule_baselines.py": {
    "level": "L3",
    "reason": "It scores the deterministic constraint baselines of the sequence, relationship and nested-path units, so a defect changes which units a rule baseline alerts on and the recall computed from them; it is validated on synthetic fixtures only, reads no benchmark view and never reads an injection log or truth."
+  },
+  "research/scenario.py": {
+   "level": "L2",
+   "reason": "It generates the synthetic reference workload, its contract and the expected results, so a defect changes which engineering comparisons and failure assertions are believed; it reads no benchmark view, fits no detector and no scientific code imports it."
+  },
+  "research/scenario_failures.py": {
+   "level": "L2",
+   "reason": "It injects failures into the synthetic reference workload and records detection and recovery, so a defect changes engineering records only; it reads no benchmark view and fits no detector."
+  },
+  "research/scenario_pipeline.py": {
+   "level": "L2",
+   "reason": "It runs the synthetic reference workload and records whether each arrangement matches the expected result, so a defect changes engineering records, never a scientific result; it refuses archived evidence paths."
+  },
+  "research/scenario_source.py": {
+   "level": "L3",
+   "reason": "It creates and drops disposable databases and writes to them concurrently, so a defect could touch a database that is not a disposable one; synthetic data only."
   },
   "research/schema_rules.py": {
    "level": "L4",
