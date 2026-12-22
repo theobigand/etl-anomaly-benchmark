@@ -701,6 +701,14 @@
    "level": "L3",
    "reason": "It proposes the seeded split of the 235 groups into the unit-level pilot and the confirmatory holdout and states which holdout groups meet the eligibility floor, so a defect changes which groups can confirm; it fits no detector and reads no detector output."
   },
+  "research/unit_telemetry.py": {
+   "level": "L4",
+   "reason": "Window-to-row labels, label-free column choice, chronological arms and the bound authorization of the natural telemetry study govern the validity of its results."
+  },
+  "research/unit_temporal.py": {
+   "level": "L4",
+   "reason": "Chronological memberships, past-only transforms, thresholds, adaptation and drift decisions govern every ordered-evaluation result: a leak of later rows would inflate them."
+  },
   "research/unit_runner.py": {
    "level": "L2",
    "reason": "It injects controlled faults into seeded synthetic fixtures and checks the ground-truth contract of each unit-level protocol: a defect could let an operator or a truth mask go unnoticed in engineering tests, never change a scientific result; it accepts only synthetic fixtures, refuses a scientific run, fits and scores nothing, and the scientific code does not import it (ADR-0001)."
