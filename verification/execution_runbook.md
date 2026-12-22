@@ -5,7 +5,8 @@ Every command below exists today. The freeze is active, so only the first block 
 ## Allowed now (no benchmark data fitting)
 
 ```
-conda activate etl-benchmark                       # pandas 3.0.6, Python 3.11; never the drifted .venv for views
+make env                                         # locked uv environment, Python 3.11.17 and pandas 3.0.6
+source .venv/bin/activate
 python research/protocol_engine.py synthetic-check --seed 0      # all five protocols on synthetic fixtures
 python research/protocol_engine.py plan --protocol P-NEST --units 1000   # partition plan, no data
 python research/unit_dry_run.py --output /tmp/unit_dry_run.json  # read-only structural pass over the real views

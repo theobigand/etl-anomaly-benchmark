@@ -61,13 +61,13 @@ dataset outside the rare-anomaly regime. `synthetic.csv` is generated and is not
 ## Install
 
 ```bash
-conda env create -f environment.yml
-conda activate etl-benchmark
+make env
+source .venv/bin/activate
 ```
 
-`environment.yml` installs the package in editable mode (`pip install -e .`), so code changes are picked up without reinstalling. It also installs PyTorch (conda-forge `pytorch`), which only the six neural detectors need; it is imported when one of them is fitted. Install PyTorch from conda in this environment: a pip wheel brings its own OpenMP runtime, which clashes with the conda one. In CI, `pip install -e ".[dev]"` gets the CPU build from the PyTorch index.
+`make env` uses uv's managed Python 3.11.17 and the committed `uv.lock`. It installs the package in editable mode, the development and mutation extras, and the research dependency group. The uv constraints preserve the observed scientific versions from the former `etl-benchmark` Conda environment, including PyTorch 2.14.1 and PyArrow 25.0.0. `environment.yml` and the platform-specific files under `verification/environment/` remain the immutable restoration record for earlier sealed results.
 
-`research/` (acquisition and experimental views) also needs `pyarrow>=21,<27` for parquet and feather files. It is declared in the `research` dependency group of `pyproject.toml`, not in `[project]`, because that table is part of the scientific fingerprint of the archived runs. Install it with `conda install -n etl-benchmark "pyarrow>=21,<27"` or `pip install --group research`; the hash locks in `verification/environment/` already include it.
+`research/` (acquisition and experimental views) needs `pyarrow>=21,<27` for parquet and feather files. It is declared in the `research` dependency group of `pyproject.toml`, outside `[project]`, because that table is part of the scientific fingerprint of the archived runs. `make env` installs the group automatically.
 
 The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`. Research governance (experiment vs. code-change DoR/DoD, audited verification layers, certification semantics, and continuous publication maintenance) is consolidated in `docs/thesis-remediation/GOVERNANCE_DOR_DOD.md`.
 
@@ -256,7 +256,8 @@ The pipeline is split into reusable stages. The demo (`make pipeline`) and the b
 ```
 etl-anomaly-benchmark/
 ├── pyproject.toml            # metadata and deps (PEP 621)
-├── environment.yml           # conda env
+├── environment.yml           # historical Conda restoration recipe
+├── uv.lock                   # active project environment lock
 ├── Makefile                  # shortcuts
 ├── src/
 │   └── etl_benchmark/        # main package (src layout)

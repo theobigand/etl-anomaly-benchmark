@@ -241,10 +241,9 @@ finale du mémoire.
 ## Reproduire les vérifications
 
 ```bash
-conda env update -f environment.yml --prune
-conda activate etl-benchmark
+make env
+source .venv/bin/activate
 make verify-fast
-python -m pip install -e '.[deep]'
 make verify-deep
 make verify-real
 python experiments/run_synthetic_benchmark.py --seeds 42 1 2 3 4

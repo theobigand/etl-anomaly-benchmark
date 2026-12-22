@@ -1,4 +1,4 @@
-CONDA_ENV := etl-benchmark
+UV_SYNC := uv sync --managed-python --python 3.11.17 --extra dev --extra deep --group research
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
@@ -6,8 +6,8 @@ CHROME ?= chromium
 
 help:
 	@echo "Available targets:"
-	@echo "  make env        Create conda env from environment.yml"
-	@echo "  make update     Update conda env"
+	@echo "  make env        Create the locked project uv environment"
+	@echo "  make update     Refresh and sync the project uv environment"
 	@echo "  make test       Run pytest"
 	@echo "  make resource-guard  Refuse an expensive run below the disk and memory budget"
 	@echo "  make jobs            Run a command list with bounded workers, bounded scratch and a resumable ledger"
@@ -22,7 +22,7 @@ help:
 	@echo "  make verify-real  Inspect available full datasets and record provenance"
 	@echo "  make verify-pool  Compare every local pool file with the pinned manifest (152 datasets)"
 	@echo "  make verify-scale Measure bounded detector growth outside FAST"
-	@echo "  make lock       Record the exact conda and pip packages of the active environment"
+	@echo "  make lock       Check that uv.lock is current"
 	@echo "  make verify-types mypy: verification/ clean, scientific code may not add errors"
 	@echo "  make verify-slides Deck matches its generator, content tests, then layout, motion and axe QA in Chromium (never skipped)"
 	@echo "  make export-site-data Export site JSON, media, and local publication copies into site/public/"
@@ -47,10 +47,10 @@ help:
 	@echo "  make clean      Remove generated artifacts"
 
 env:
-	conda env create -f environment.yml
+	$(UV_SYNC) --locked
 
 update:
-	conda env update -f environment.yml --prune
+	$(UV_SYNC)
 
 test:
 	pytest
@@ -142,7 +142,7 @@ verify-real:
 		evidence_status=$$?; test $$gate -eq 0 -a $$evidence_status -eq 0
 
 lock:
-	python verification/lock_environment.py
+	uv lock --check
 
 verify-pool:
 	python -m verification.pool_contract --output verification/evidence/pool_extension/pool_contract.json

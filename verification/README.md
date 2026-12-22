@@ -1,6 +1,6 @@
 # Vérifier le benchmark
 
-Utiliser l'environnement défini par `environment.yml`. Les commandes ci-dessous
+Lancer `make env` puis `source .venv/bin/activate`. Les commandes ci-dessous
 se lancent à la racine du dépôt.
 
 | Commande | Ce qu'elle fait |
@@ -17,7 +17,7 @@ se lancent à la racine du dépôt.
 | `real_evidence.md` | Procédure et frontière de confiance de la preuve REAL à distance (exécuteur auto-hébergé, archives à liste blanche). |
 | `make verify-reproduce` | Reproduction contrôlée de cardio (archive, deux essais, environnement verrouillé, sensibilité) et preuve `reproduction`. |
 | `make verify-release` | Réunit les preuves exigées par `release_policy.json` (voir `certification.md`) et décide CERTIFIED, INCOMPLETE ou REJECTED ; le rapport est produit localement et n'est pas une attestation indépendante. |
-| `make lock` | Enregistre les paquets conda et pip exacts de l'environnement actif. |
+| `make lock` | Vérifie que le verrou uv de l'environnement actif est à jour. |
 | `python -m verification.reproduce` | Rejoue Cardio et classe l'accord (voir `reproducibility.md`). |
 
 FAST produit `coverage.json`, `experiments/results/pytest.xml`,
@@ -27,8 +27,7 @@ tests de commandes ; leurs lignes et branches sont réunies dans le rapport.
 Le profil est reconstruit depuis `profile.template.json` avec la révision et
 les dénominateurs du moment ; le fichier produit reste hors Git. La CI conserve
 ces rapports en pièces jointes. Les données réelles ne sont pas nécessaires à
-FAST. Installer l'outil optionnel avec `python -m pip install -e '.[deep]'`
-avant DEEP.
+FAST. La cible `make env` installe aussi les dépendances de DEEP.
 
 Les trois CSV de recherche ne sont pas versionnés. Les tables, figures et
 enregistrements des essais conservés sont dans `evidence/`, avec leur manifeste.
