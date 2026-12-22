@@ -1,6 +1,6 @@
 # ADR-0017: structlog
 
-Status: accepted, 2026-11-26. The record installs nothing; #157 adds the optional group below.
+Status: accepted; demonstrated on the synthetic pipeline and runner. Current state: [technology register](../technology_register.json).
 
 | Field | Value |
 |---|---|

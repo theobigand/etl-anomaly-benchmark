@@ -43,6 +43,9 @@ needs that were not measured are left to the tickets named in each record.
 | [ADR-0016](adr/ADR-0016-drain3.md) | Drain3 | drain3 0.9.11 (last release 2022-07-17) | MIT (PyPI metadata) |
 | [ADR-0017](adr/ADR-0017-structlog.md) | structlog | structlog 26.1.0 | MIT OR Apache-2.0 |
 
+Current status, consumers and evidence of every technology: [technology_register.json](technology_register.json), checked by
+`tests/test_technology_register.py`.
+
 ## Licence note
 
 Grafana, Loki and Tempo are AGPL-3.0. The project runs the unmodified official images locally for personal and

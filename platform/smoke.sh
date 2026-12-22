@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start one runtime profile alone, check that it works, restart it, and shut it down cleanly (#142).
-# Usage: platform/smoke.sh core|elt|etl|aiops|analytics|relational|mlops|orchestration|observability [--keep]
+# Usage: platform/smoke.sh core|elt|etl|aiops|relational|mlops|orchestration|observability [--keep]
 # Credentials are generated for this run only and never written to disk.
 set -euo pipefail
 profile="${1:?profile}"; keep="${2:-}"
@@ -127,9 +127,6 @@ for line in ("user 1 logged in", "user 2 logged in", "user 3 logged in"):
     r = m.add_log_message(line)
 assert r["template_mined"] == "user <*> logged in", r
 ' ; ok "drain3 mines a log template"
-  ;;
-analytics)
-  wait_http "http://127.0.0.1:${STREAMLIT_PORT:-58501}/_stcore/health" 60 ; ok "streamlit serves"
   ;;
 *) echo "unknown profile: $profile" >&2; exit 2 ;;
 esac
