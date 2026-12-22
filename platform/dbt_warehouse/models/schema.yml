@@ -166,6 +166,15 @@ models:
         data_tests: [not_null, unique]
       - name: recovered
         data_tests: [not_null]
+  - name: mart_connector_delivery
+    description: Records delivered, loaded and held back by each connector (synthetic). Grain (batch, connector).
+    columns:
+      - name: connector
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [api, file, events, postgres_capture]
   - name: mart_scn_quarantine
     description: Events kept out of the marts, with the reason (synthetic).
     columns:

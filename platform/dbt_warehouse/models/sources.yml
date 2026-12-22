@@ -38,5 +38,7 @@ sources:
       - name: raw_scn_shipments
       - name: raw_scn_failures
         description: One row per failure scenario of research/scenario_failures.py, when a report was loaded.
+      - name: raw_connector_run
+        description: One row per connector run, from the run log of research/connectors.py.
       - name: raw_scn_expected_revenue
         description: The engine-free oracle of the scenario, used only to test the mart.

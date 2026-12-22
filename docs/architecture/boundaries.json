@@ -50,7 +50,7 @@
   {
    "name": "industrial",
    "patterns": [
-    "^research/(scenario|elt_|dbt_runner|spark_elt|pg_relational|backend_benchmark|ge_validation|parquet_reader)",
+    "^research/(connector|scenario|elt_|dbt_runner|spark_elt|pg_relational|backend_benchmark|ge_validation|parquet_reader)",
     "^platform/"
    ]
   },

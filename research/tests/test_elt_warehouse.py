@@ -183,7 +183,7 @@ def test_the_report_shows_each_mart_and_a_published_number_is_traced(tmp_path, c
 
 def test_the_command_loads_the_scenario_it_is_asked_for(root, tmp_path, capsys, monkeypatch):
     monkeypatch.setattr(w, "ROOT", root)
-    monkeypatch.setattr(w.load, "__defaults__", ((), root, root))
+    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None, None))
     catalog = write(root, "catalog.jsonl", "")
     kpis = write(root, "kpis.json", {})
     ledger = write(root, "n.jsonl", json.dumps({"id": "j", "status": "ok"}) + "\n")
@@ -289,7 +289,7 @@ def test_failure_scenario_rows_come_from_the_report(tmp_path):
 def test_the_command_loads_a_failure_report_and_requires_its_inputs(
     root, tmp_path, capsys, monkeypatch
 ):
-    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None))
+    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None, None))
     catalog = write(root, "catalog.jsonl", "")
     kpis = write(root, "kpis.json", {})
     entry = dict(scenario="s", recovered=True, stable=False, retried=True, failures=[[1]])

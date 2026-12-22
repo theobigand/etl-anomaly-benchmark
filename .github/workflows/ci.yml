@@ -85,6 +85,13 @@ jobs:
           python-version: "3.11"
           cache: pip
 
+      - name: Let PostgreSQL publish its changes (the capture connector needs wal_level=logical)
+        run: |
+          server=$(docker ps -q --filter ancestor=postgres:18.7)
+          docker exec "$server" psql -U postgres -c "alter system set wal_level = logical"
+          docker restart "$server" >/dev/null
+          timeout 60 bash -c "until docker exec $server pg_isready -U postgres; do sleep 1; done"
+
       - name: Install
         run: |
           bash verification/runner/install_locked.sh "$RUNNER_TEMP/venv" --with-extras --editable-project

@@ -123,6 +123,27 @@ def lineage_rows(root: Path) -> Iterable[list[Any]]:
             yield from ([row[f] for f in LINEAGE_COLUMNS] for row in csv.DictReader(handle))
 
 
+CONNECTOR_COUNTS = (
+    "delivered",
+    "loaded",
+    "quarantined",
+    "duplicates",
+    "deferred",
+    "refused",
+    "late",
+    "retries",
+)
+
+
+def connector_rows(log: Path | None) -> Iterable[list[Any]]:
+    """One row per connector run of a ``connectors`` run log; none without a log."""
+    if log is None:
+        return
+    for line in log.read_text().splitlines():
+        record = json.loads(line)
+        yield [record["batch"], record["connector"], *(record[n] for n in CONNECTOR_COUNTS)]
+
+
 def scenario_tables(data: dict[str, Any]) -> dict[str, tuple[str, list[list[Any]]]]:
     """The synthetic scenario as delivered by its sources, before any contract."""
     events = data["events"]
@@ -212,6 +233,7 @@ def load(
     job_root: Path = ROOT,
     root: Path = ROOT,
     failures: Path | None = None,
+    connectors: Path | None = None,
 ) -> dict[str, int]:
     """Fill every raw table; return the rows of each (job tables: rows added)."""
     counts = {
@@ -262,6 +284,12 @@ def load(
         "failures integer, seconds double, recovery_seconds double",
         failure_rows(failures),
     )
+    counts["raw_connector_run"] = _table(
+        con,
+        "raw_connector_run",
+        "batch varchar, connector varchar, " + ", ".join(f"{n} bigint" for n in CONNECTOR_COUNTS),
+        connector_rows(connectors),
+    )
     counts.update(load_scenario(con, data))
     counts.update(telemetry_jobs.ingest(con, job_sources, job_root))
     return counts
@@ -275,6 +303,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--orders", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--failures", type=Path, help="report of scenario_failures")
+    parser.add_argument("--connectors", type=Path, help="run log of connectors")
     parser.add_argument("--jobs-root", type=Path, default=ROOT)
     parser.add_argument("job_sources", type=Path, nargs="*")
     args = parser.parse_args(argv)
@@ -291,6 +320,7 @@ def main(argv: list[str] | None = None) -> int:
             args.job_sources,
             args.jobs_root,
             failures=args.failures,
+            connectors=args.connectors,
         )
     finally:
         con.close()
