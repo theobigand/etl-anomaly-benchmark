@@ -1,0 +1,1121 @@
+{
+ "status": "registered, exploratory, injected faults",
+ "seeds": {
+  "primary": {
+   "planned": 36,
+   "completed": 36,
+   "recall_mismatches": 0,
+   "cells": [
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "autoencoder",
+     "tables": 6,
+     "recall": 0.05145909645909646,
+     "auroc": 0.7666989058996186,
+     "average_precision": 0.04124183144259356
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "iforest",
+     "tables": 6,
+     "recall": 0.014523809523809524,
+     "auroc": 0.575382814305141,
+     "average_precision": 0.016782179411513932
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "knn",
+     "tables": 6,
+     "recall": 0.006190476190476191,
+     "auroc": 0.6326348397645615,
+     "average_precision": 0.024941342908873326
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "rules:duplicate_batch",
+     "tables": 6,
+     "recall": 0.334023199023199,
+     "auroc": 0.9860667907918373,
+     "average_precision": 0.38803810354857476
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "rules:duplicate_history",
+     "tables": 6,
+     "recall": 0.008333333333333333,
+     "auroc": 0.5187920111590487,
+     "average_precision": 0.016707494191199775
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "rules:ge_generic",
+     "tables": 6,
+     "recall": 0.012777777777777779,
+     "auroc": 0.5208596603231804,
+     "average_precision": 0.0133412345688693
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "rules:train_constraints",
+     "tables": 6,
+     "recall": 0.1244993894993895,
+     "auroc": 0.9143321187700422,
+     "average_precision": 0.18733044477802077
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "autoencoder",
+     "tables": 6,
+     "recall": 0.010555555555555556,
+     "auroc": 0.5327625381563227,
+     "average_precision": 0.014068444092223466
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "iforest",
+     "tables": 6,
+     "recall": 0.010555555555555556,
+     "auroc": 0.5098792952060117,
+     "average_precision": 0.014620944828923822
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "knn",
+     "tables": 6,
+     "recall": 0.0022222222222222222,
+     "auroc": 0.5475311710342458,
+     "average_precision": 0.014986639451946152
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "rules:duplicate_batch",
+     "tables": 6,
+     "recall": 0.28444444444444444,
+     "auroc": 0.8692090352957719,
+     "average_precision": 0.3426128066086474
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "rules:duplicate_history",
+     "tables": 6,
+     "recall": 0.0,
+     "auroc": 0.4777538821033922,
+     "average_precision": 0.015649880258336548
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "rules:ge_generic",
+     "tables": 6,
+     "recall": 0.07614774114774114,
+     "auroc": 0.5694832325056605,
+     "average_precision": 0.053839582781808414
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "rules:train_constraints",
+     "tables": 6,
+     "recall": 0.054273504273504275,
+     "auroc": 0.5759049712067771,
+     "average_precision": 0.035664455750345915
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "autoencoder",
+     "tables": 6,
+     "recall": 0.010555555555555556,
+     "auroc": 0.5713526560420519,
+     "average_precision": 0.01524430363317234
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "iforest",
+     "tables": 6,
+     "recall": 0.010555555555555556,
+     "auroc": 0.5167226604248126,
+     "average_precision": 0.014949134768860636
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "knn",
+     "tables": 6,
+     "recall": 0.0022222222222222222,
+     "auroc": 0.5741210010396519,
+     "average_precision": 0.016669596098268503
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "rules:duplicate_batch",
+     "tables": 6,
+     "recall": 0.1927777777777778,
+     "auroc": 0.7793533939766095,
+     "average_precision": 0.2722449828157101
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "rules:duplicate_history",
+     "tables": 6,
+     "recall": 0.0,
+     "auroc": 0.4394903853662335,
+     "average_precision": 0.01479919595045002
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "rules:ge_generic",
+     "tables": 6,
+     "recall": 0.08805250305250305,
+     "auroc": 0.5777561568199258,
+     "average_precision": 0.05613831740025571
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "rules:train_constraints",
+     "tables": 6,
+     "recall": 0.06221001221001221,
+     "auroc": 0.5849786598560412,
+     "average_precision": 0.03979250472608862
+    }
+   ],
+   "contrasts": [
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.2825641025641025,
+     "lo90": 0.1156837606837607,
+     "hi90": 0.4322222222222223
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.3194993894993895,
+     "lo90": 0.18955433455433457,
+     "hi90": 0.4411388888888889
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.32783272283272286,
+     "lo90": 0.1901098901098901,
+     "hi90": 0.4598412698412699
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.3256898656898657,
+     "lo90": 0.19804639804639804,
+     "hi90": 0.45333333333333337
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.32124542124542127,
+     "lo90": 0.183974358974359,
+     "hi90": 0.4527777777777778
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.20952380952380953,
+     "lo90": 0.09523809523809525,
+     "hi90": 0.3361111111111111
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.3467962721059812,
+     "lo90": 0.22501386915428134,
+     "hi90": 0.46020719621437406
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.3712559241370608,
+     "lo90": 0.2583582223784758,
+     "hi90": 0.48216176669131533
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.36309676063970137,
+     "lo90": 0.24235543956216785,
+     "hi90": 0.48085548252399807
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.37133060935737494,
+     "lo90": 0.2597610783632014,
+     "hi90": 0.47892244907648984
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.37469686897970544,
+     "lo90": 0.26335442479248,
+     "hi90": 0.4843351712178218
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.20070765877055394,
+     "lo90": 0.08676822169852388,
+     "hi90": 0.3146918015414806
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.2738888888888889,
+     "lo90": 0.13333333333333333,
+     "hi90": 0.40388888888888896
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.2738888888888889,
+     "lo90": 0.13333333333333333,
+     "hi90": 0.40388888888888896
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.2822222222222222,
+     "lo90": 0.14055555555555557,
+     "hi90": 0.42277777777777775
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.28444444444444444,
+     "lo90": 0.14166666666666666,
+     "hi90": 0.42500000000000004
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.20829670329670333,
+     "lo90": 0.027826617826617855,
+     "hi90": 0.3833333333333333
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.2301709401709402,
+     "lo90": 0.08311965811965812,
+     "hi90": 0.3772222222222223
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.32854436251642394,
+     "lo90": 0.17220536581717508,
+     "hi90": 0.48365668553841895
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.32799186177972356,
+     "lo90": 0.17184487185862551,
+     "hi90": 0.482144477725873
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.3276261671567013,
+     "lo90": 0.1702554699354637,
+     "hi90": 0.482323409971926
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.3269629263503109,
+     "lo90": 0.17051630021861489,
+     "hi90": 0.48007958395770595
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.288773223826839,
+     "lo90": 0.10407296679059104,
+     "hi90": 0.46237854876846596
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.30694835085830147,
+     "lo90": 0.15820259016441388,
+     "hi90": 0.4444107984145032
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.1822222222222222,
+     "lo90": 0.041666666666666664,
+     "hi90": 0.3227777777777778
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.1822222222222222,
+     "lo90": 0.041666666666666664,
+     "hi90": 0.3227777777777778
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.1905555555555556,
+     "lo90": 0.049999999999999996,
+     "hi90": 0.32277777777777783
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.1927777777777778,
+     "lo90": 0.049999999999999996,
+     "hi90": 0.32722222222222225
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.10472527472527472,
+     "lo90": -0.06407814407814406,
+     "hi90": 0.2691269841269841
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.1305677655677656,
+     "lo90": 0.00445665445665445,
+     "hi90": 0.27761904761904765
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.2570006791825377,
+     "lo90": 0.09390902447581134,
+     "hi90": 0.4036701575857112
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.2572958480468494,
+     "lo90": 0.09618615042607842,
+     "hi90": 0.40364953317650026
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.25557538671744157,
+     "lo90": 0.09244076091349145,
+     "hi90": 0.40357668599769464
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.25744578686526004,
+     "lo90": 0.09793037156713964,
+     "hi90": 0.40275229218561437
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.21610666541545434,
+     "lo90": 0.03506342641548372,
+     "hi90": 0.38581054455741587
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.2324524780896214,
+     "lo90": 0.08845158796927538,
+     "hi90": 0.3798869441689628
+    }
+   ]
+  },
+  "replicate": {
+   "planned": 36,
+   "completed": 36,
+   "recall_mismatches": 0,
+   "cells": [
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "autoencoder",
+     "tables": 6,
+     "recall": 0.04016483516483516,
+     "auroc": 0.7529623295219173,
+     "average_precision": 0.04231403773841789
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "iforest",
+     "tables": 6,
+     "recall": 0.012380952380952381,
+     "auroc": 0.5458095829538373,
+     "average_precision": 0.015330328211689346
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "knn",
+     "tables": 6,
+     "recall": 0.018797313797313798,
+     "auroc": 0.6194547358060069,
+     "average_precision": 0.028214316856596828
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "rules:duplicate_batch",
+     "tables": 6,
+     "recall": 0.32478021978021976,
+     "auroc": 0.9860467923917092,
+     "average_precision": 0.38784722222222223
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "rules:duplicate_history",
+     "tables": 6,
+     "recall": 0.006495726495726496,
+     "auroc": 0.5077687282975215,
+     "average_precision": 0.013813272255306227
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "rules:ge_generic",
+     "tables": 6,
+     "recall": 0.008412698412698413,
+     "auroc": 0.4936652963294281,
+     "average_precision": 0.012112699856320087
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "method": "rules:train_constraints",
+     "tables": 6,
+     "recall": 0.1535897435897436,
+     "auroc": 0.9098739967853132,
+     "average_precision": 0.189369006299173
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "autoencoder",
+     "tables": 6,
+     "recall": 0.0022222222222222222,
+     "auroc": 0.4978466724456292,
+     "average_precision": 0.013590009912940583
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "iforest",
+     "tables": 6,
+     "recall": 0.0044444444444444444,
+     "auroc": 0.4827841203036379,
+     "average_precision": 0.012918952600960718
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "knn",
+     "tables": 6,
+     "recall": 0.010555555555555556,
+     "auroc": 0.5104516731465202,
+     "average_precision": 0.01603967336849353
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "rules:duplicate_batch",
+     "tables": 6,
+     "recall": 0.27611111111111114,
+     "auroc": 0.8652792647257254,
+     "average_precision": 0.3426150166048851
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "rules:duplicate_history",
+     "tables": 6,
+     "recall": 0.0022222222222222222,
+     "auroc": 0.46642175773810624,
+     "average_precision": 0.012995462024088847
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "rules:ge_generic",
+     "tables": 6,
+     "recall": 0.06597680097680098,
+     "auroc": 0.5621811888145088,
+     "average_precision": 0.04810717114263665
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "method": "rules:train_constraints",
+     "tables": 6,
+     "recall": 0.045940170940170943,
+     "auroc": 0.5865406152670984,
+     "average_precision": 0.040883276869876785
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "autoencoder",
+     "tables": 6,
+     "recall": 0.0022222222222222222,
+     "auroc": 0.5334323253622261,
+     "average_precision": 0.014658701546940702
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "iforest",
+     "tables": 6,
+     "recall": 0.0044444444444444444,
+     "auroc": 0.4894486838055308,
+     "average_precision": 0.013051256762340304
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "knn",
+     "tables": 6,
+     "recall": 0.010555555555555556,
+     "auroc": 0.5382638314110794,
+     "average_precision": 0.018037514840130095
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "rules:duplicate_batch",
+     "tables": 6,
+     "recall": 0.1927777777777778,
+     "auroc": 0.7782790888615732,
+     "average_precision": 0.27382607943794524
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "rules:duplicate_history",
+     "tables": 6,
+     "recall": 0.0022222222222222222,
+     "auroc": 0.4363735021515461,
+     "average_precision": 0.012523514617055906
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "rules:ge_generic",
+     "tables": 6,
+     "recall": 0.0681990231990232,
+     "auroc": 0.5674270578366359,
+     "average_precision": 0.048721079650631514
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "method": "rules:train_constraints",
+     "tables": 6,
+     "recall": 0.045940170940170943,
+     "auroc": 0.5950261999685021,
+     "average_precision": 0.0411371558578731
+    }
+   ],
+   "contrasts": [
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.2846153846153846,
+     "lo90": 0.16495726495726495,
+     "hi90": 0.39166666666666666
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.31239926739926743,
+     "lo90": 0.21878083028083029,
+     "hi90": 0.40888888888888886
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.30598290598290595,
+     "lo90": 0.21462606837606837,
+     "hi90": 0.39444444444444443
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.3182844932844933,
+     "lo90": 0.22426739926739925,
+     "hi90": 0.41230158730158734
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.3163675213675214,
+     "lo90": 0.22521367521367522,
+     "hi90": 0.40888888888888886
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "recall",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.1711904761904762,
+     "lo90": 0.07063492063492065,
+     "hi90": 0.27611904761904765
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.3455331844838043,
+     "lo90": 0.22106213575312292,
+     "hi90": 0.4604522686695653
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.37251689401053284,
+     "lo90": 0.25757926402727477,
+     "hi90": 0.48595509399971615
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.35963290536562537,
+     "lo90": 0.23724720828118953,
+     "hi90": 0.4794834514231562
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.374033949966916,
+     "lo90": 0.26228331417689416,
+     "hi90": 0.4842559614086795
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.37573452236590216,
+     "lo90": 0.2640061875638583,
+     "hi90": 0.4866360059514279
+    },
+    {
+     "operator": "duplicate_row",
+     "severity": 0.0,
+     "metric": "average_precision",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.19847821592304923,
+     "lo90": 0.09045249269072408,
+     "hi90": 0.31034619914163514
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.2738888888888889,
+     "lo90": 0.13222222222222224,
+     "hi90": 0.4083333333333334
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.27166666666666667,
+     "lo90": 0.13,
+     "hi90": 0.4066666666666667
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.26555555555555554,
+     "lo90": 0.125,
+     "hi90": 0.39055555555555554
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.2738888888888889,
+     "lo90": 0.13222222222222224,
+     "hi90": 0.4083333333333334
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.21013431013431014,
+     "lo90": 0.014713064713064702,
+     "hi90": 0.3833333333333333
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "recall",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.23017094017094017,
+     "lo90": 0.09978632478632478,
+     "hi90": 0.36166666666666664
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.3290250066919445,
+     "lo90": 0.17212857454164185,
+     "hi90": 0.48428587392898054
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.32969606400392437,
+     "lo90": 0.17200487726408556,
+     "hi90": 0.48586338236198195
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.3265753432363916,
+     "lo90": 0.1696469117208322,
+     "hi90": 0.4812690445593568
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.32961955458079634,
+     "lo90": 0.1733304057969043,
+     "hi90": 0.48442490477178707
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.29450784546224845,
+     "lo90": 0.10740792027094037,
+     "hi90": 0.48018331167916894
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.05,
+     "metric": "average_precision",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.30173173973500833,
+     "lo90": 0.15484746331436225,
+     "hi90": 0.44090569210238467
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.1905555555555556,
+     "lo90": 0.049999999999999996,
+     "hi90": 0.32277777777777783
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.18833333333333332,
+     "lo90": 0.049999999999999996,
+     "hi90": 0.31833333333333336
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.1822222222222222,
+     "lo90": 0.041666666666666664,
+     "hi90": 0.3227777777777778
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.1905555555555556,
+     "lo90": 0.049999999999999996,
+     "hi90": 0.32277777777777783
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.12457875457875457,
+     "lo90": -0.05594169719169719,
+     "hi90": 0.29658730158730157
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "recall",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.14683760683760685,
+     "lo90": 0.016666666666666666,
+     "hi90": 0.2823931623931624
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "autoencoder",
+     "n": 6,
+     "mean": 0.2591673778910046,
+     "lo90": 0.09612477828933093,
+     "hi90": 0.40512717182676466
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "iforest",
+     "n": 6,
+     "mean": 0.260774822675605,
+     "lo90": 0.09805866434782046,
+     "hi90": 0.40517842987798036
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "knn",
+     "n": 6,
+     "mean": 0.2557885645978151,
+     "lo90": 0.09160843316059049,
+     "hi90": 0.4036845169906887
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "rules:duplicate_history",
+     "n": 6,
+     "mean": 0.2613025648208893,
+     "lo90": 0.10011971614489779,
+     "hi90": 0.4041012593976287
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "rules:ge_generic",
+     "n": 6,
+     "mean": 0.22510499978731377,
+     "lo90": 0.03323116345081963,
+     "hi90": 0.40024010612794375
+    },
+    {
+     "operator": "near_duplicate_row",
+     "severity": 0.25,
+     "metric": "average_precision",
+     "against": "rules:train_constraints",
+     "n": 6,
+     "mean": 0.23268892358007212,
+     "lo90": 0.09155335800673575,
+     "hi90": 0.37382448915340855
+    }
+   ]
+  }
+ }
+}

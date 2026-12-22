@@ -796,3 +796,36 @@ def test_parser_choices_unit_mismatch_partition_rel_val_and_main_run_ok(tmp_path
     )
     with pytest.raises(of.ProcessingFailure, match="truth_inside_test_units"):
         pe.evaluate_synthetic("P-TAB", ZScoreDetector, seed=1, faults=2, budget=0.2)
+
+
+def test_rule_sets_dispatch_to_their_own_scorer_with_the_fit_part_and_injected_rows():
+    fit = pd.DataFrame({"a": [1.0, 2.0, 3.0, 4.0], "b": ["x", "y", "x", "y"]})
+    injected = pd.DataFrame({"a": [2.0, 2.0, 900.0], "b": ["y", "y", "zz"]}, index=[5, 6, 7])
+    # duplicate_batch compares within the scored rows, duplicate_history with the fit rows
+    batch = pe._tabular_rule_scores("duplicate_batch", fit, injected, None)
+    history = pe._tabular_rule_scores("duplicate_history", fit, injected, None)
+    assert batch["5"] == batch["6"] > batch["7"]
+    assert history["5"] == history["6"] > history["7"] and batch.tolist() != history.tolist()
+    rules = pe._tabular_rule_scores("train_constraints", fit, injected, None)
+    assert rules.tolist() == pe.TabularConstraints().fit(fit).score(injected).tolist()
+    generic = pe._tabular_rule_scores("ge_generic", fit, injected, None)
+    assert generic.index.tolist() == ["5", "6", "7"] and generic["7"] > generic["5"]
+
+
+def test_wrong_parent_points_each_chosen_row_at_the_next_existing_parent():
+    data = {
+        "parent": pd.DataFrame({"parent_id": [30, 10, 20, 10]}),
+        "child": pd.DataFrame({"parent_id": [10, 20, 30, 99], "v": [1, 2, 3, 4]}),
+    }
+    out, rows = pe._inject_wrong_parent(data, 3, 0)
+    assert out["child"]["parent_id"].tolist() == [20, 30, 10, 99]
+    assert rows == ["0", "1", "2"] and out["child"]["v"].tolist() == [1, 2, 3, 4]
+    assert data["child"]["parent_id"].tolist() == [10, 20, 30, 99]
+    assert out["parent"] is not data["parent"] and out["parent"].equals(data["parent"])
+    one, picked = pe._inject_wrong_parent(data, 1, 0)
+    assert len(picked) == 1 and (one["child"]["parent_id"] != data["child"]["parent_id"]).sum() == 1
+    for bad, faults in ((data, 4), ({**data, "parent": data["parent"].iloc[[1, 3]]}, 1)):
+        with pytest.raises(of.InapplicableFailure, match="two parents and enough resolving rows"):
+            pe._inject_wrong_parent(bad, faults, 0)
+    two = {**data, "parent": pd.DataFrame({"parent_id": [10, 20]})}
+    assert pe._inject_wrong_parent(two, 2, 0)[0]["child"]["parent_id"].tolist() == [20, 10, 30, 99]

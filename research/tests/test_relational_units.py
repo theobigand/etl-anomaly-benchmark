@@ -408,3 +408,54 @@ def test_main_auto_loads_default_supplement_when_manifest_matches_default(tmp_pa
     opath = tmp_path / "out.json"
     assert ru.main(["--views", str(views), "--output", str(opath)]) == 0
     assert json.loads(opath.read_text())["ocds_georgia"]["status"] == "ok"
+
+
+def test_a_rejected_injection_is_reported_per_faulty_load_and_omitted_otherwise(monkeypatch):
+    tables = _tables(2400)
+    assert "injection_validation_failed" not in ru.relational_cells(tables, FK, 2, 5)
+
+    class Refused:
+        passed, failed = False, ["a check"]
+
+    monkeypatch.setattr(ru.uv, "validate_orphans", lambda *a: Refused())
+    out = ru.relational_cells(tables, FK, 2, 5)
+    assert out["injection_validation_failed"] == [
+        {"load": position, "failed": ["a check"]} for position in out["loads"]["faulty"]
+    ]
+
+
+def test_the_load_floor_is_24_rows_and_at_least_one_load_is_faulty():
+    assert ru.relational_cells(_tables(984), FK, 2, 1)["loads"]["test"] == 17  # 41 loads of 24
+    few = ru.relational_cells(_tables(240), FK, 2, 1)["loads"]  # 30 % of 4 test loads rounds to 1
+    assert few["test"] == 4 and len(few["faulty"]) == 1
+
+
+def test_a_polymorphic_key_resolves_against_the_last_column_of_every_target():
+    class Poly:
+        type_column = "kind"
+        targets = {"a": ("p", ("x", "id")), "b": ("q", ("y", "key"))}
+
+    tables = {
+        "p": pd.DataFrame({"x": ["no"], "id": ["1"]}),
+        "q": pd.DataFrame({"y": ["no"], "key": ["2"]}),
+    }
+    assert ru._parent_keys(Poly(), tables).tolist() == ["1", "2"]
+
+
+def test_a_supplement_skips_declared_views_and_relations_with_a_missing_table(tmp_path):
+    folder = tmp_path / "v"
+    folder.mkdir()
+    pd.DataFrame({"k": ["1"]}).to_csv(folder / "t.csv", index=False)
+    specs = {"sampling": {"relations": [["t", "k", "t", "k"]]}}
+    assert ru.build_supplement(tmp_path, {"v": {**specs, "relations": [{"child": "t.k"}]}}) == {}
+    for half in (["t", "k", "gone", "k"], ["gone", "k", "t", "k"]):
+        assert ru.build_supplement(tmp_path, {"v": {"sampling": {"relations": [half]}}}) == {}
+    assert list(ru.build_supplement(tmp_path, {"v": specs})) == ["v"]
+
+
+def test_the_report_keys_are_sorted_whatever_the_order_of_their_insertion(tmp_path):
+    manifest = tmp_path / "m.json"
+    manifest.write_text(json.dumps({"a": {"relations": [_relation("t.k", "t.k", 0, 0)]}}))
+    out = tmp_path / "o.json"
+    ru.main(["--manifest", str(manifest), "--views", str(tmp_path), "--output", str(out)])
+    assert list(json.loads(out.read_text())) == ["_unmodelled", "a"]

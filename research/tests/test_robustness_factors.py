@@ -3,6 +3,7 @@
 import ground_truth as gt
 import injection_mechanisms as im
 import injection_validation as iv
+import injection_validation_units as uv
 import numpy as np
 import pandas as pd
 import protocol_engine as pe
@@ -159,3 +160,44 @@ def test_the_corrected_exchange_between_an_integer_and_a_decimal_column_is_accep
     half = out.copy()
     half.loc[rows[0], "ratio"] = float(int(frame.at[rows[0], "count"])) + 0.25
     assert "exchange_is_exact" in iv.validate("misaligned_fields_v2", frame, half, truth).failed
+
+
+def test_an_embedded_value_carries_another_cell_of_its_row():
+    frame = pd.DataFrame({"city": list("abcdefghij"), "zip": range(10), "n": [np.nan] * 10})
+    out, rows = im.embedded_value(frame, 3, 4)
+    truth = [str(r) for r in rows]
+    assert iv.validate("embedded_value", frame, out, truth, requested=4).failed == []
+    assert all(out.at[r, "city"] == f"{frame.at[r, 'city']} {frame.at[r, 'zip']}" for r in rows)
+    wrong = out.copy()
+    wrong.loc[rows[0], "city"] = frame.at[rows[0], "city"] + " 99"
+    failed = iv.validate("embedded_value", frame, wrong, truth).failed
+    assert failed == ["another_value_of_the_row_is_appended"]
+    with pytest.raises(ValueError, match="count exceeds"):
+        im.embedded_value(frame, 3, 11)
+    with pytest.raises(ValueError, match="text column and another"):
+        im.embedded_value(frame[["zip"]], 3, 1)
+
+
+def test_a_wrong_parent_passes_integrity_and_only_its_validator_sees_it():
+    parent = pd.DataFrame({"parent_id": np.arange(20)})
+    rng = np.random.default_rng(0)
+    child = pd.DataFrame({"parent_id": rng.integers(0, 20, 9000), "x": rng.normal(size=9000)})
+    data = {"parent": parent, "child": child}
+    out, truth = pe._inject_test("P-REL", data, 12, 4, operator="wrong_parent")
+    assert out["child"]["parent_id"].isin(parent["parent_id"]).all()
+    check = uv.validate_units("P-REL", "wrong_parent", data, out, truth, 0.0, 12)
+    assert check.failed == [] and "new_reference_exists" in check.checks
+    broken = uv.validate_units("P-REL", "registered", data, out, truth, 0.0, 12)
+    assert broken.failed == ["new_reference_is_absent"]
+    result = pe.evaluate_data(
+        "P-REL",
+        data,
+        use_rule_baseline=True,
+        seed=4,
+        faults=0,
+        budget=0.01,
+        operator="wrong_parent",
+    )
+    assert result["checks"]["injection_effective"] and result["recall_at_k"] < 0.2
+    with pytest.raises(Exception, match="two parents"):
+        pe._inject_test("P-REL", {**data, "parent": parent.iloc[:1]}, 2, 1, operator="wrong_parent")

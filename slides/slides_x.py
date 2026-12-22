@@ -3,6 +3,9 @@
 Every number is read from committed evidence through data.py; the figure on the recurrence slide is drawn from
 the E3 extension report. All results here are exploratory and cluster-level.
 """
+import json
+from pathlib import Path
+
 from kit import *
 
 AX0, AX1, VMIN, VMAX = 400, 1380, -0.15, 0.5
@@ -32,6 +35,7 @@ def build(deck, d):
              ("exploratory_evaluation_e3", "Study E3, new clusters", "alt", "solid", 1),
              ("exploratory_evaluation_e4", "Study E4, small sources", "data", "solid", 1),
              ("reserved_holdout", "Unevaluated reserve", "fault", "solid", 2),
+             ("attempted_without_result", "Attempted, no result", "fault", "hollow", 3),
              ("excluded_with_evidence", "Excluded, below every floor", "fg", "hollow", 3),
              ("descriptive_profile_only", "Profile only, reason recorded", "fg", "hollow", 3)]
     sv, x = "", 0
@@ -127,6 +131,31 @@ def build(deck, d):
         f"[step 1] A typical run takes between {P['typical_s']} seconds on a MacBook Air.",
         f"[step 2] Nested pooled tables are the outlier, with a median of {P['nest_median_s']} seconds and {P['nest_peak_gb']} gigabytes at peak, and all timeouts in the neighbour methods kNN and LOF. One machine only; this is not a statement about cloud scale.",
     ], steps=2, layout="numerals")
+
+    # ------------------------------------------------------------ annotated telemetry: three datasets in time order
+    R = json.loads((Path(__file__).resolve().parents[1] / "verification/evidence/natural-temporal-2026-12-23/report.json").read_text())
+    auc = {(r["dataset"], r["detector"], r["representation"]): r["ranking"]["auroc"]["mean"]
+           for r in R["single_series"] if r["split"] == "primary" and r["ranking"]}
+    auc |= {("predist", r["detector"], r["representation"]): r["auroc"]["mean"] for r in R["predist"] if r["kind"] == "fault"}
+    cols = [("ibm", "Cloud telemetry"), ("metropt3", "Metro compressor"), ("predist", "District heating")]
+    sv = "".join(T(520 + 320 * i, 40, name, 28, "tx m", "middle") for i, (_, name) in enumerate(cols))
+    sv += line(0, 62, 1440, 62, "fg", sw=2)
+    rows = [("autoencoder", "Autoencoder"), ("knn", "Nearest neighbours"), ("iqr", "Interquartile range")]
+    for j, (det, name) in enumerate(rows):
+        y = 140 + 120 * j
+        row = T(0, y, name, 30)
+        for i, (key, _) in enumerate(cols):
+            row += T(520 + 320 * i, y, f"{auc[key, det, 'raw']:.2f} to {auc[key, det, 'temporal']:.2f}", 34, "t-data", "middle")
+        sv += G(row, 1, "rise", d=j * 80)
+    far = max(r["false_alert_rate"] for r in R["streaming"])
+    sv += G(T(0, 520, f"A threshold set on past rows aims at 0.01 false alerts; the worst observed share is {far:.2f}.", 30), 2, "rise")
+    sv += T(0, 590, "ROC area, raw signals to signals with lags and rolling statistics. Never pooled; none is ETL data.", 24, "tx m")
+    body = svg(1440, 620, sv, "ROC area of three detectors on three annotated datasets, raw and temporal representation", 80, 215)
+    deck.add("natural", "paper", "Exploratory evidence", "On annotated telemetry the dataset decides more than the detector", body, [
+        "A second registered study ran the same detectors in time order on three annotated datasets from different producers: cloud service telemetry, a metro air compressor and district heating substations. Each cell shows the ROC area with raw signals and then with lags and rolling statistics added.",
+        "[step 1] The temporal representation helps the substations and hurts the compressor. Adopting it from a single dataset would have been wrong for another.",
+        "[step 2] Thresholds calibrated on a past block do not keep their false-alert rate. The cloud telemetry intervals include chance, the compressor has only three failures in its evaluation block, and these are operations data, not data-quality faults.",
+    ], steps=2, layout="table")
 
     # ------------------------------------------------------------ what it supports
     rows = [("Supported", "The contrast between detector families depends on the fault mechanism and severity, in E1 and in E3 (E3 is one curator, so the studies are not fully independent).", "ok"),

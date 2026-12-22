@@ -281,6 +281,10 @@
    "level": "L3",
    "reason": "The additional tabular fault mechanisms produce the injected rows and the truth labels of the mechanism-sensitivity study; a wrong label set or a changed unlabelled row would corrupt every score computed on their output."
   },
+  "research/duplicate_rules.py": {
+   "level": "L3",
+   "reason": "The duplicate distance is a detector whose scores enter reported recall and precision; a defect would change which rows count as duplicates."
+  },
   "research/ground_truth.py": {
    "level": "L3",
    "reason": "Label levels and the metrics read from them: a wrong rule would change which units count as anomalous and every score reported from them."
@@ -712,6 +716,10 @@
   "research/unit_dry_run.py": {
    "level": "L2",
    "reason": "It decides, per registry participation, whether the structure a protocol's unit needs is present and why not: a defect could report a source as structurally usable or unusable and misdirect engineering work or a ledger note, never change a scientific result; it never returns cell values, fits, scores or injects, and the scientific code does not import it (ADR-0001)."
+  },
+  "research/unit_natural.py": {
+   "level": "L4",
+   "reason": "Temporal features, window-to-row labels, eligibility and the chronological arms of the multi-dataset study govern the validity of its results: a feature reading later rows would inflate them."
   },
   "research/unit_executor.py": {
    "level": "L4",

@@ -14,9 +14,9 @@ RESOLVED = ("killed", "survived")
 # Units classified after the 2026-11-13 measurement are measured in their own record; the historical
 # measurement is not restamped.
 SUPPLEMENTS = (
+    ROOT / "docs/thesis-remediation/evidence/focused-consolidation-2026-12-23/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-reference-scenario-2026-12-22/measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-temporal-2026-12-22/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-comparison-conditions-2026-12-21/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-injection-rows-2026-12-11/measurement.json",
@@ -34,7 +34,6 @@ SUPPLEMENTS = (
     / "docs/thesis-remediation/evidence/focused-train-only-replays-2026-11-19/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-coverage-extensions-2026-11-20/measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-research-batch-2026-11-26/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-utilization-ledger-2026-11-26/measurement.json",
     ROOT
@@ -101,7 +100,6 @@ SUPPLEMENTS = (
     ROOT
     / "docs/thesis-remediation/evidence/focused-operational-performance-2026-12-05"
     / "measurement.json",
-    ROOT / "docs/thesis-remediation/evidence/focused-executor-events-2026-12-22/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-trace-propagation-2026-12-22/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-dataset-inventory-2026-12-22/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-job-telemetry-2026-12-22/measurement.json",

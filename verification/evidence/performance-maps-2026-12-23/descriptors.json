@@ -1,0 +1,1175 @@
+{
+ "descriptors": {
+  "ademe_dpe": {
+   "cardinality": 0.00022829747160550196,
+   "columns": 21,
+   "dependence": 0.1689219973845314,
+   "missing_share": 0.03734566139680003,
+   "numeric_share": 0.23809523809523808,
+   "rows": 35042,
+   "skew": 1.6109987786945072,
+   "zero_share": 0.0
+  },
+  "ccin2p3_slurm": {
+   "cardinality": 0.0019741987922982404,
+   "columns": 14,
+   "dependence": 0.21642579775713663,
+   "missing_share": 0.00770304621623635,
+   "numeric_share": 0.7142857142857143,
+   "rows": 139991,
+   "skew": 5.29957165690613,
+   "zero_share": 0.11710100930594962
+  },
+  "cftc_cot_disaggregated": {
+   "cardinality": 0.38170635959172994,
+   "columns": 20,
+   "dependence": 0.6467377144492936,
+   "missing_share": 0.0,
+   "numeric_share": 0.7,
+   "rows": 19105,
+   "skew": 7.932973044778611,
+   "zero_share": 0.15233858002766665
+  },
+  "city_of_austin_campaign_finance": {
+   "cardinality": 0.006196019526849418,
+   "columns": 27,
+   "dependence": null,
+   "missing_share": 0.40476488505027747,
+   "numeric_share": 0.2222222222222222,
+   "rows": 2663,
+   "skew": 15.158435482636747,
+   "zero_share": 0.0
+  },
+  "coatings_multinational": {
+   "cardinality": 0.03216492407146447,
+   "columns": 7,
+   "dependence": 0.25018238666478937,
+   "missing_share": 0.14285714285714285,
+   "numeric_share": 0.42857142857142855,
+   "rows": 101477,
+   "skew": 3.874673668976137,
+   "zero_share": 0.07942686520098151
+  },
+  "colorado_dam_safety_registry": {
+   "cardinality": 0.03407582836943626,
+   "columns": 34,
+   "dependence": 0.14446810841100058,
+   "missing_share": 0.07984662396427103,
+   "numeric_share": 0.38235294117647056,
+   "rows": 2002,
+   "skew": 5.298691209983226,
+   "zero_share": 0.07012933689180867
+  },
+  "delaware_dnrec_well_permits": {
+   "cardinality": 0.001896611382775737,
+   "columns": 56,
+   "dependence": 0.19614455055536337,
+   "missing_share": 0.0767901296866327,
+   "numeric_share": 0.35714285714285715,
+   "rows": 14155,
+   "skew": 6.518298775939437,
+   "zero_share": 0.38286842657190456
+  },
+  "dft_stats19": {
+   "cardinality": 9.122520820812226e-05,
+   "columns": 22,
+   "dependence": 0.10006935873470986,
+   "missing_share": 0.0,
+   "numeric_share": 0.9545454545454546,
+   "rows": 93176,
+   "skew": 1.794215438663631,
+   "zero_share": 0.32965979385658273
+  },
+  "dgal_alimconfiance": {
+   "cardinality": 0.00015012169867201434,
+   "columns": 16,
+   "dependence": 0.05330588368179692,
+   "missing_share": 0.02924714771817454,
+   "numeric_share": 0.1875,
+   "rows": 49960,
+   "skew": 2.9332474717436265,
+   "zero_share": 0.3090663313000612
+  },
+  "dgccrf_fuel_prices": {
+   "cardinality": 0.0023713179306443896,
+   "columns": 8,
+   "dependence": 0.0028250510994458277,
+   "missing_share": 0.0001195964164564669,
+   "numeric_share": 0.25,
+   "rows": 22994,
+   "skew": 0.8785012006568057,
+   "zero_share": 0.0
+  },
+  "dgfip_dvf": {
+   "cardinality": 0.005351811165568137,
+   "columns": 9,
+   "dependence": 0.07320148691182626,
+   "missing_share": 0.18276487292317387,
+   "numeric_share": 0.5555555555555556,
+   "rows": 53253,
+   "skew": 25.074732338346475,
+   "zero_share": 0.12766293447878338
+  },
+  "fta_national_transit_database": {
+   "cardinality": 0.0034903846153846157,
+   "columns": 16,
+   "dependence": 0.3195164028073719,
+   "missing_share": 0.0004975961538461538,
+   "numeric_share": 0.4375,
+   "rows": 52000,
+   "skew": 10.887475075754796,
+   "zero_share": 0.004364854532352731
+  },
+  "georgia_procurement": {
+   "cardinality": 0.5290921956368148,
+   "columns": 8,
+   "dependence": null,
+   "missing_share": 0.0009698192256963302,
+   "numeric_share": 0.125,
+   "rows": 12889,
+   "skew": 38.64039615521949,
+   "zero_share": 0.0
+  },
+  "hm_land_registry": {
+   "cardinality": 0.0004674970682387246,
+   "columns": 10,
+   "dependence": null,
+   "missing_share": 0.0002915913917150011,
+   "numeric_share": 0.1,
+   "rows": 126204,
+   "skew": 23.93046152187793,
+   "zero_share": 0.0
+  },
+  "inpi_bce_ratios": {
+   "cardinality": 0.8487575054702663,
+   "columns": 22,
+   "dependence": 0.039217261090069525,
+   "missing_share": 0.02305620529890693,
+   "numeric_share": 0.8636363636363636,
+   "rows": 16168,
+   "skew": 78.75486104177646,
+   "zero_share": 0.056640500884642016
+  },
+  "italian_road_fines": {
+   "cardinality": 0.003032732596646565,
+   "columns": 9,
+   "dependence": 0.5209569670622834,
+   "missing_share": 0.33488819519350055,
+   "numeric_share": 0.4444444444444444,
+   "rows": 139991,
+   "skew": 1.4828646365508433,
+   "zero_share": 0.16052284655373977
+  },
+  "kanto_landslides": {
+   "cardinality": 0.4987937667079611,
+   "columns": 8,
+   "dependence": 0.198865047669918,
+   "missing_share": 0.008769642042120362,
+   "numeric_share": 0.5,
+   "rows": 15337,
+   "skew": 5.418976685920428,
+   "zero_share": 0.0012877355415009454
+  },
+  "nhif_hospital_cases": {
+   "cardinality": 0.0010163601193403495,
+   "columns": 13,
+   "dependence": 0.08813096600567058,
+   "missing_share": 0.017305863868271657,
+   "numeric_share": 0.38461538461538464,
+   "rows": 30501,
+   "skew": 0.6670671142389326,
+   "zero_share": 0.0026818792826464708
+  },
+  "nih_research_grants": {
+   "cardinality": 0.007400263367768978,
+   "columns": 19,
+   "dependence": 0.20786756973376785,
+   "missing_share": 0.06965405698935498,
+   "numeric_share": 0.3157894736842105,
+   "rows": 58347,
+   "skew": 7.745500411622797,
+   "zero_share": 0.015556695547631562
+  },
+  "ntnu_ev_charging": {
+   "cardinality": 0.29791859575667295,
+   "columns": 7,
+   "dependence": 0.15880876109108163,
+   "missing_share": 0.00034466317790938806,
+   "numeric_share": 0.2857142857142857,
+   "rows": 24869,
+   "skew": 2.677529559155243,
+   "zero_share": 0.0
+  },
+  "nyc_tlc": {
+   "cardinality": 0.00018572622525733797,
+   "columns": 19,
+   "dependence": 0.17855850908358337,
+   "missing_share": 0.006850064421434611,
+   "numeric_share": 0.8421052631578947,
+   "rows": 139991,
+   "skew": 3.394514148300506,
+   "zero_share": 0.16678799971239575
+  },
+  "openml_197": {
+   "cardinality": 0.12579208768624764,
+   "columns": 22,
+   "dependence": 0.2419850988314514,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 5839,
+   "skew": 4.016170772674521,
+   "zero_share": 0.17723302558034532
+  },
+  "openml_198": {
+   "cardinality": 0.003410438908659549,
+   "columns": 7,
+   "dependence": 0.17453703490237743,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 6744,
+   "skew": 0.116182361768214,
+   "zero_share": 0.16785290628706998
+  },
+  "openml_279": {
+   "cardinality": 0.6004359225447768,
+   "columns": 75,
+   "dependence": 0.27503930722977105,
+   "missing_share": 0.0,
+   "numeric_share": 0.9866666666666667,
+   "rows": 31657,
+   "skew": 0.854466348218393,
+   "zero_share": 0.12862233620675673
+  },
+  "openml_40536": {
+   "cardinality": 0.0007557642292902748,
+   "columns": 122,
+   "dependence": 0.07433067008153604,
+   "missing_share": 0.011995636455332597,
+   "numeric_share": 0.5163934426229508,
+   "rows": 5981,
+   "skew": 0.5346901663732537,
+   "zero_share": 0.07029293702913075
+  },
+  "openml_41486": {
+   "cardinality": 0.19880840388836626,
+   "columns": 77,
+   "dependence": 0.24543360185121949,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 6378,
+   "skew": 0.40845930245029305,
+   "zero_share": 0.0
+  },
+  "openml_41506": {
+   "cardinality": 0.010451866404715128,
+   "columns": 19,
+   "dependence": 0.19997734445500834,
+   "missing_share": 0.013194085409988626,
+   "numeric_share": 1.0,
+   "rows": 25450,
+   "skew": 0.13429825525379674,
+   "zero_share": 0.04055787245635727
+  },
+  "openml_42183": {
+   "cardinality": 0.0015756302521008404,
+   "columns": 15,
+   "dependence": 0.07794559326433687,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 7616,
+   "skew": 0.787560957692474,
+   "zero_share": 0.13949579831932774
+  },
+  "openml_43066": {
+   "cardinality": 1.6074586079408456e-05,
+   "columns": 40,
+   "dependence": 0.04101292618996571,
+   "missing_share": 0.0,
+   "numeric_share": 0.8,
+   "rows": 124420,
+   "skew": 3.4712310730953924,
+   "zero_share": 0.6438740757113004
+  },
+  "openml_43642": {
+   "cardinality": 0.05613348439592131,
+   "columns": 19,
+   "dependence": 0.2479358911008464,
+   "missing_share": 0.0992411512819123,
+   "numeric_share": 0.631578947368421,
+   "rows": 9710,
+   "skew": 3.2631693256407406,
+   "zero_share": 0.0034822628599356495
+  },
+  "openml_43873": {
+   "cardinality": 0.8959468992496633,
+   "columns": 28,
+   "dependence": 0.20427540999009153,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 31186,
+   "skew": 0.2956241260777347,
+   "zero_share": 0.0008680635083508167
+  },
+  "openml_43963": {
+   "cardinality": 0.00020238818053025704,
+   "columns": 7,
+   "dependence": 0.26967521957239243,
+   "missing_share": 0.0,
+   "numeric_share": 0.42857142857142855,
+   "rows": 19764,
+   "skew": 0.6362664698423224,
+   "zero_share": 0.010490454024151656
+  },
+  "openml_44311": {
+   "cardinality": 0.2654248557739317,
+   "columns": 30,
+   "dependence": 0.2928357547935367,
+   "missing_share": 6.5186923503145266e-06,
+   "numeric_share": 0.9666666666666667,
+   "rows": 10227,
+   "skew": 7.755238424516157,
+   "zero_share": 0.3797756445919018
+  },
+  "openml_45580": {
+   "cardinality": 1.0,
+   "columns": 179,
+   "dependence": 0.009993790348317811,
+   "missing_share": 0.0,
+   "numeric_share": 0.9050279329608939,
+   "rows": 8462,
+   "skew": 1.0870049905693375,
+   "zero_share": 0.007483710765046935
+  },
+  "openml_45918": {
+   "cardinality": 0.0005982483883602989,
+   "columns": 26,
+   "dependence": 0.1644654729009536,
+   "missing_share": 0.03807064079296384,
+   "numeric_share": 1.0,
+   "rows": 5510,
+   "skew": 1.7812391048754506,
+   "zero_share": 0.21461329695368853
+  },
+  "openml_46147": {
+   "cardinality": 0.00016100466913540493,
+   "columns": 6,
+   "dependence": 0.31087516043291846,
+   "missing_share": 0.0,
+   "numeric_share": 0.5,
+   "rows": 18633,
+   "skew": 1.4169393414267506,
+   "zero_share": 0.2630100717365248
+  },
+  "openml_46164": {
+   "cardinality": 0.008967604528640287,
+   "columns": 7,
+   "dependence": 0.15603631368195095,
+   "missing_share": 0.0,
+   "numeric_share": 0.8571428571428571,
+   "rows": 8921,
+   "skew": 0.7563427085507353,
+   "zero_share": 0.15314052983596757
+  },
+  "openml_46340": {
+   "cardinality": 0.21701238053866204,
+   "columns": 16,
+   "dependence": 0.21615375947612792,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 73664,
+   "skew": 0.2449938361586587,
+   "zero_share": 0.15703311658340574
+  },
+  "openml_46355": {
+   "cardinality": 3.928823995828303e-05,
+   "columns": 4,
+   "dependence": null,
+   "missing_share": 0.0,
+   "numeric_share": 0.5,
+   "rows": 139991,
+   "skew": 0.0081300150874631,
+   "zero_share": 0.500003571658178
+  },
+  "openml_46430": {
+   "cardinality": 0.0006464701302226572,
+   "columns": 40,
+   "dependence": 0.08284325098975785,
+   "missing_share": 0.0008302319434820809,
+   "numeric_share": 0.85,
+   "rows": 139991,
+   "skew": 4.422422643522147,
+   "zero_share": 0.5628094999384414
+  },
+  "openml_46467": {
+   "cardinality": 0.3937815898299893,
+   "columns": 7,
+   "dependence": 0.3332139006111278,
+   "missing_share": 0.0016191497275889984,
+   "numeric_share": 0.7142857142857143,
+   "rows": 6529,
+   "skew": 5.898819590687268,
+   "zero_share": 0.21838445242700563
+  },
+  "openml_46920": {
+   "cardinality": 6.592102661012107e-05,
+   "columns": 22,
+   "dependence": 0.14405951502883604,
+   "missing_share": 0.0001363366686709322,
+   "numeric_share": 0.8181818181818182,
+   "rows": 91018,
+   "skew": 0.47876503379473,
+   "zero_share": 0.07166565631961398
+  },
+  "openml_46939": {
+   "cardinality": 0.0027936169813866443,
+   "columns": 80,
+   "dependence": 0.10787247666336748,
+   "missing_share": 0.16042035271959362,
+   "numeric_share": 0.525,
+   "rows": 35042,
+   "skew": 6.498723349049403,
+   "zero_share": 0.2798673699007892
+  },
+  "openml_47059": {
+   "cardinality": 0.8297671491504091,
+   "columns": 6,
+   "dependence": 0.25170157885456873,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 7945,
+   "skew": 0.021716303808096707,
+   "zero_share": 0.00010488777008600797
+  },
+  "openml_574": {
+   "cardinality": 0.5606344448607469,
+   "columns": 17,
+   "dependence": 0.14617949657159254,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 16014,
+   "skew": 3.141473793317613,
+   "zero_share": 0.11568553985850616
+  },
+  "openml_981": {
+   "cardinality": 0.0002789400278940028,
+   "columns": 69,
+   "dependence": 0.0439647053715027,
+   "missing_share": 0.005124007034139834,
+   "numeric_share": 0.7101449275362319,
+   "rows": 7170,
+   "skew": 2.621487443672034,
+   "zero_share": 0.815583639313466
+  },
+  "paleobiology_database": {
+   "cardinality": 0.0016721332561579522,
+   "columns": 31,
+   "dependence": 0.22926451649094318,
+   "missing_share": 0.21354437301384122,
+   "numeric_share": 0.2903225806451613,
+   "rows": 139991,
+   "skew": 0.6508916088812596,
+   "zero_share": 0.003318923519208502
+  },
+  "paris_urban_trees": {
+   "cardinality": 0.0051000056983303895,
+   "columns": 10,
+   "dependence": 0.3881188202350821,
+   "missing_share": 0.03440651888996524,
+   "numeric_share": 0.3,
+   "rows": 17549,
+   "skew": 0.8065214522982039,
+   "zero_share": 0.04860675821984159
+  },
+  "port_noumea_stopovers": {
+   "cardinality": 0.016989556934566302,
+   "columns": 26,
+   "dependence": 0.08548364801126264,
+   "missing_share": 0.030908690546095127,
+   "numeric_share": 0.34615384615384615,
+   "rows": 5240,
+   "skew": 1.6703323822090996,
+   "zero_share": 0.001989819527996298
+  },
+  "queensland_petroleum_production": {
+   "cardinality": 0.22105263157894736,
+   "columns": 21,
+   "dependence": 0.17487536111253485,
+   "missing_share": 0.0,
+   "numeric_share": 0.6666666666666666,
+   "rows": 760,
+   "skew": 16.15665294428251,
+   "zero_share": 0.6804511278195489
+  },
+  "seattle_sdci_building_permits": {
+   "cardinality": 0.017266715650257163,
+   "columns": 27,
+   "dependence": 0.12959440179746218,
+   "missing_share": 0.13311969353739617,
+   "numeric_share": 0.4074074074074074,
+   "rows": 4022,
+   "skew": 16.86716925295925,
+   "zero_share": 0.39680509443204703
+  },
+  "sffd_fire_incidents": {
+   "cardinality": 0.0009771864546923741,
+   "columns": 29,
+   "dependence": 0.23293018419221867,
+   "missing_share": 0.0346927111480904,
+   "numeric_share": 0.4827586206896552,
+   "rows": 26607,
+   "skew": 6.141136627248148,
+   "zero_share": 0.6132171484579546
+  },
+  "sncf_tgv_regularite": {
+   "cardinality": 0.09383202099737532,
+   "columns": 23,
+   "dependence": 0.16310194502994527,
+   "missing_share": 0.0,
+   "numeric_share": 0.8260869565217391,
+   "rows": 9144,
+   "skew": 1.7184833000362176,
+   "zero_share": 0.08935396233365567
+  },
+  "tx_hhsc_child_care_operations": {
+   "cardinality": 0.0035978034463169852,
+   "columns": 29,
+   "dependence": 0.31327113893805164,
+   "missing_share": 0.01690184069109168,
+   "numeric_share": 0.41379310344827586,
+   "rows": 10562,
+   "skew": 7.5283215548426305,
+   "zero_share": 0.5863601907709801
+  },
+  "tx_hotel_occupancy_tax_revenue": {
+   "cardinality": 0.10638297872340426,
+   "columns": 19,
+   "dependence": 0.1613762063405374,
+   "missing_share": 0.3677293233082707,
+   "numeric_share": 0.8947368421052632,
+   "rows": 1750,
+   "skew": 6.308930076536376,
+   "zero_share": 0.33732808309079493
+  },
+  "uci:101": {
+   "cardinality": 0.00423728813559322,
+   "columns": 10,
+   "dependence": null,
+   "missing_share": 0.0,
+   "numeric_share": 0.0,
+   "rows": 708,
+   "skew": null,
+   "zero_share": null
+  },
+  "uci:110": {
+   "cardinality": 0.052534562211981564,
+   "columns": 10,
+   "dependence": 0.08973994468757897,
+   "missing_share": 0.0,
+   "numeric_share": 0.8,
+   "rows": 1085,
+   "skew": 1.3061919591954116,
+   "zero_share": 0.12430875576036866
+  },
+  "uci:143": {
+   "cardinality": 0.015503875968992248,
+   "columns": 15,
+   "dependence": 0.14362607087184975,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 516,
+   "skew": 1.1912312221406138,
+   "zero_share": 0.22131782945736433
+  },
+  "uci:146": {
+   "cardinality": 0.016670274951288158,
+   "columns": 37,
+   "dependence": 0.4912676153839489,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 4619,
+   "skew": 0.329760217680644,
+   "zero_share": 0.0
+  },
+  "uci:148": {
+   "cardinality": 0.0036568006675501887,
+   "columns": 8,
+   "dependence": 0.27405624844121107,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 20373,
+   "skew": 1.2757152120622313,
+   "zero_share": 0.16591812693270505
+  },
+  "uci:149": {
+   "cardinality": 0.060221870047543584,
+   "columns": 19,
+   "dependence": 0.39694267649118176,
+   "missing_share": 8.340979230961715e-05,
+   "numeric_share": 0.9473684210526315,
+   "rows": 631,
+   "skew": 0.7827404672049978,
+   "zero_share": 0.005635291009949811
+  },
+  "uci:15": {
+   "cardinality": 0.019157088122605363,
+   "columns": 11,
+   "dependence": 0.5199971059858589,
+   "missing_share": 0.0024381748519679554,
+   "numeric_share": 1.0,
+   "rows": 522,
+   "skew": 1.2445445792813117,
+   "zero_share": 0.0
+  },
+  "uci:159": {
+   "cardinality": 0.9681661933941115,
+   "columns": 11,
+   "dependence": 0.28032826609574674,
+   "missing_share": 0.0,
+   "numeric_share": 0.9090909090909091,
+   "rows": 13382,
+   "skew": 0.8688475912516671,
+   "zero_share": 0.0012404722761918995
+  },
+  "uci:165": {
+   "cardinality": 0.22076215505913271,
+   "columns": 9,
+   "dependence": 0.21933531180621954,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 761,
+   "skew": 0.5150334369461416,
+   "zero_share": 0.15170097824499926
+  },
+  "uci:189": {
+   "cardinality": 0.011304347826086957,
+   "columns": 10,
+   "dependence": 0.3426802111085931,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 575,
+   "skew": 0.11429810026307723,
+   "zero_share": 0.012869565217391304
+  },
+  "uci:19": {
+   "cardinality": 0.0031821797931583136,
+   "columns": 7,
+   "dependence": null,
+   "missing_share": 0.0,
+   "numeric_share": 0.0,
+   "rows": 1257,
+   "skew": null,
+   "zero_share": null
+  },
+  "uci:193": {
+   "cardinality": 0.03461538461538462,
+   "columns": 23,
+   "dependence": 0.2281413289000283,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 1560,
+   "skew": 1.0246747549120379,
+   "zero_share": 0.2500557413600892
+  },
+  "uci:198": {
+   "cardinality": 0.21932299012693934,
+   "columns": 34,
+   "dependence": 0.20831373794392286,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 1418,
+   "skew": 0.884921295531307,
+   "zero_share": 0.22015265908902348
+  },
+  "uci:212": {
+   "cardinality": 1.0,
+   "columns": 7,
+   "dependence": 0.4032494925575719,
+   "missing_share": 0.0,
+   "numeric_share": 0.8571428571428571,
+   "rows": 234,
+   "skew": 0.7545628856153883,
+   "zero_share": 0.0
+  },
+  "uci:22": {
+   "cardinality": 0.0008598452278589854,
+   "columns": 36,
+   "dependence": null,
+   "missing_share": 0.0,
+   "numeric_share": 0.0,
+   "rows": 2326,
+   "skew": null,
+   "zero_share": null
+  },
+  "uci:247": {
+   "cardinality": 0.9926470588235294,
+   "columns": 10,
+   "dependence": 0.5630684713513919,
+   "missing_share": 0.0,
+   "numeric_share": 0.9,
+   "rows": 408,
+   "skew": 0.297231342437329,
+   "zero_share": 0.019880174291938998
+  },
+  "uci:257": {
+   "cardinality": 0.2818471337579618,
+   "columns": 6,
+   "dependence": 0.10832349399152238,
+   "missing_share": 0.0,
+   "numeric_share": 0.8333333333333334,
+   "rows": 314,
+   "skew": 0.4209750880564787,
+   "zero_share": 0.007643312101910828
+  },
+  "uci:26": {
+   "cardinality": 0.0001263157894736842,
+   "columns": 43,
+   "dependence": null,
+   "missing_share": 0.0,
+   "numeric_share": 0.0,
+   "rows": 23750,
+   "skew": null,
+   "zero_share": null
+  },
+  "uci:264": {
+   "cardinality": 0.030641195384906374,
+   "columns": 15,
+   "dependence": 0.2771859098328199,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 10574,
+   "skew": 51.70017681596345,
+   "zero_share": 0.03639114809911103
+  },
+  "uci:267": {
+   "cardinality": 0.9331337325349301,
+   "columns": 5,
+   "dependence": 0.3872744280051502,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 1002,
+   "skew": 0.34375697752053685,
+   "zero_share": 0.11377245508982035
+  },
+  "uci:27": {
+   "cardinality": 0.01174750601995184,
+   "columns": 16,
+   "dependence": 0.16758635361786053,
+   "missing_share": 0.005087209302325582,
+   "numeric_share": 0.375,
+   "rows": 516,
+   "skew": 2.945457763889568,
+   "zero_share": 0.22305194805194806
+  },
+  "uci:270": {
+   "cardinality": 0.999491301251399,
+   "columns": 128,
+   "dependence": 0.5079040378354208,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 9829,
+   "skew": 2.3141253653927456,
+   "zero_share": 3.3383355376945775e-05
+  },
+  "uci:291": {
+   "cardinality": 0.02185792349726776,
+   "columns": 6,
+   "dependence": 0.2300639616956302,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 1098,
+   "skew": 0.5568221665443251,
+   "zero_share": 0.03642987249544627
+  },
+  "uci:292": {
+   "cardinality": 0.9618768328445748,
+   "columns": 8,
+   "dependence": 0.24517024165031678,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 341,
+   "skew": 3.0247639673678997,
+   "zero_share": 0.0
+  },
+  "uci:294": {
+   "cardinality": 0.37879681509879093,
+   "columns": 5,
+   "dependence": 0.5392585795975469,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 6782,
+   "skew": 0.25460433974451524,
+   "zero_share": 0.0
+  },
+  "uci:296": {
+   "cardinality": 1.0,
+   "columns": 82,
+   "dependence": 0.2652715419603803,
+   "missing_share": 0.01591202310007987,
+   "numeric_share": 0.9390243902439024,
+   "rows": 794,
+   "skew": 0.5857548189823737,
+   "zero_share": 0.0
+  },
+  "uci:31": {
+   "cardinality": 5.891883929886581e-05,
+   "columns": 55,
+   "dependence": 0.04909511487942562,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 33945,
+   "skew": 6.716299102662385,
+   "zero_share": 0.765793328780514
+  },
+  "uci:312": {
+   "cardinality": 0.9689165186500888,
+   "columns": 16,
+   "dependence": 0.10812017386587149,
+   "missing_share": 0.004884547069271759,
+   "numeric_share": 0.5,
+   "rows": 563,
+   "skew": 1.5675893461048274,
+   "zero_share": 0.002466367713004484
+  },
+  "uci:32": {
+   "cardinality": 0.026162477074118028,
+   "columns": 40,
+   "dependence": 0.09416748552894957,
+   "missing_share": 0.046228710462287104,
+   "numeric_share": 0.6,
+   "rows": 411,
+   "skew": 1.0273938818062804,
+   "zero_share": 0.08425414364640885
+  },
+  "uci:329": {
+   "cardinality": 0.21083627797408716,
+   "columns": 20,
+   "dependence": 0.23293791060283695,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 849,
+   "skew": 1.2220273705589237,
+   "zero_share": 0.17143698468786808
+  },
+  "uci:352": {
+   "cardinality": 0.021751398304176696,
+   "columns": 9,
+   "dependence": 0.3117069462985307,
+   "missing_share": 0.03222350008214814,
+   "numeric_share": 0.3333333333333333,
+   "rows": 139991,
+   "skew": 104.10836390441186,
+   "zero_share": 0.004243129915494567
+  },
+  "uci:368": {
+   "cardinality": 0.5931758530183727,
+   "columns": 19,
+   "dependence": 0.2793553551265521,
+   "missing_share": 0.0004144218814753419,
+   "numeric_share": 0.9473684210526315,
+   "rows": 381,
+   "skew": 4.077736838950443,
+   "zero_share": 0.05674690007293946
+  },
+  "uci:372": {
+   "cardinality": 0.9996828417380272,
+   "columns": 9,
+   "dependence": 0.4515734418426775,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 12612,
+   "skew": 2.785224841831256,
+   "zero_share": 0.10068012827289706
+  },
+  "uci:379": {
+   "cardinality": 0.00303951367781155,
+   "columns": 10,
+   "dependence": 0.19545419140722065,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 987,
+   "skew": 0.4059252907293961,
+   "zero_share": 0.2939209726443769
+  },
+  "uci:396": {
+   "cardinality": 0.09602649006622517,
+   "columns": 107,
+   "dependence": 0.48775558788426565,
+   "missing_share": 0.0,
+   "numeric_share": 0.9906542056074766,
+   "rows": 604,
+   "skew": 1.1024044287365586,
+   "zero_share": 0.29454579532675246
+  },
+  "uci:464": {
+   "cardinality": 0.20056232427366447,
+   "columns": 82,
+   "dependence": 0.34673290265696594,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 14938,
+   "skew": 0.7574778212934159,
+   "zero_share": 0.00966188701919152
+  },
+  "uci:52": {
+   "cardinality": 0.7296296296296296,
+   "columns": 34,
+   "dependence": 0.23381315871786762,
+   "missing_share": 0.0,
+   "numeric_share": 0.9705882352941176,
+   "rows": 270,
+   "skew": 0.6764839399331003,
+   "zero_share": 0.09696969696969697
+  },
+  "uci:536": {
+   "cardinality": 0.8948673082531351,
+   "columns": 8,
+   "dependence": 0.20937035169266782,
+   "missing_share": 0.0,
+   "numeric_share": 0.5,
+   "rows": 3429,
+   "skew": 0.3683886294268761,
+   "zero_share": 0.0
+  },
+  "uci:545": {
+   "cardinality": 0.992816091954023,
+   "columns": 8,
+   "dependence": 0.5399733669429352,
+   "missing_share": 0.0,
+   "numeric_share": 0.875,
+   "rows": 2784,
+   "skew": 0.31480105916338674,
+   "zero_share": 0.0
+  },
+  "uci:551": {
+   "cardinality": 0.33095182775712517,
+   "columns": 12,
+   "dependence": 0.3167344074443785,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 25824,
+   "skew": 0.3716310625081204,
+   "zero_share": 0.0
+  },
+  "uci:597": {
+   "cardinality": 0.013559322033898305,
+   "columns": 15,
+   "dependence": 0.13163871777978056,
+   "missing_share": 0.02839924670433145,
+   "numeric_share": 0.7333333333333333,
+   "rows": 885,
+   "skew": 1.9900342116341536,
+   "zero_share": 0.3201538790339816
+  },
+  "uci:601": {
+   "cardinality": 0.005994358251057828,
+   "columns": 14,
+   "dependence": 0.09800600782809071,
+   "missing_share": 0.0,
+   "numeric_share": 0.8571428571428571,
+   "rows": 7090,
+   "skew": 3.653654088887377,
+   "zero_share": 0.49540432534085566
+  },
+  "uci:602": {
+   "cardinality": 0.9962601288177851,
+   "columns": 17,
+   "dependence": 0.49816288455279245,
+   "missing_share": 0.0,
+   "numeric_share": 0.9411764705882353,
+   "rows": 9626,
+   "skew": 1.202588379411877,
+   "zero_share": 0.0
+  },
+  "uci:69": {
+   "cardinality": 0.002154243860404998,
+   "columns": 62,
+   "dependence": null,
+   "missing_share": 0.0,
+   "numeric_share": 0.0,
+   "rows": 2321,
+   "skew": null,
+   "zero_share": null
+  },
+  "uci:73": {
+   "cardinality": 0.0007774706288873532,
+   "columns": 22,
+   "dependence": null,
+   "missing_share": 0.013688195011622793,
+   "numeric_share": 0.0,
+   "rows": 5788,
+   "skew": null,
+   "zero_share": null
+  },
+  "uci:75": {
+   "cardinality": 0.0658922914466737,
+   "columns": 169,
+   "dependence": 0.2681136447412734,
+   "missing_share": 0.0,
+   "numeric_share": 0.9881656804733728,
+   "rows": 4735,
+   "skew": 0.3926808484947613,
+   "zero_share": 0.007773681781105161
+  },
+  "uci:755": {
+   "cardinality": 0.7377457521572814,
+   "columns": 8,
+   "dependence": 0.04225643186767863,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 22482,
+   "skew": 0.3260033291653571,
+   "zero_share": 0.002463081576372209
+  },
+  "uci:76": {
+   "cardinality": 0.0003267617906546128,
+   "columns": 9,
+   "dependence": null,
+   "missing_share": 0.0,
+   "numeric_share": 0.0,
+   "rows": 9181,
+   "skew": null,
+   "zero_share": null
+  },
+  "uci:78": {
+   "cardinality": 0.16726069246435846,
+   "columns": 11,
+   "dependence": 0.25899476088998596,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 3928,
+   "skew": 6.369800970239623,
+   "zero_share": 0.0
+  },
+  "uci:80": {
+   "cardinality": 0.012965340179717587,
+   "columns": 17,
+   "dependence": 0.25432851775822995,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 7790,
+   "skew": 0.3434789750080047,
+   "zero_share": 0.12682926829268293
+  },
+  "uci:850": {
+   "cardinality": 1.0,
+   "columns": 8,
+   "dependence": 0.5670205806485138,
+   "missing_share": 0.0,
+   "numeric_share": 0.875,
+   "rows": 668,
+   "skew": 1.1377392053888742,
+   "zero_share": 0.0
+  },
+  "uci:864": {
+   "cardinality": 0.010439866369710468,
+   "columns": 19,
+   "dependence": 0.4971814916970537,
+   "missing_share": 0.0,
+   "numeric_share": 0.8947368421052632,
+   "rows": 7184,
+   "skew": 2.0477976513963485,
+   "zero_share": 0.3106986112930696
+  },
+  "uci:94": {
+   "cardinality": 0.04620462046204621,
+   "columns": 58,
+   "dependence": 0.06529270492303872,
+   "missing_share": 0.0,
+   "numeric_share": 1.0,
+   "rows": 3333,
+   "skew": 9.481799898160773,
+   "zero_share": 0.7693752133834073
+  },
+  "uci:942": {
+   "cardinality": 0.015125204042649255,
+   "columns": 84,
+   "dependence": 0.18168766224466532,
+   "missing_share": 0.0,
+   "numeric_share": 0.9642857142857143,
+   "rows": 28793,
+   "skew": 19.581177172941725,
+   "zero_share": 0.4903532365762769
+  },
+  "uci:967": {
+   "cardinality": 0.0016036308623298033,
+   "columns": 55,
+   "dependence": 0.13634592158573344,
+   "missing_share": 0.0,
+   "numeric_share": 0.9090909090909091,
+   "rows": 33050,
+   "skew": 2.987920864108345,
+   "zero_share": 0.4938620272314675
+  },
+  "uk_ledger_mhra": {
+   "cardinality": 0.17234262125902994,
+   "columns": 7,
+   "dependence": null,
+   "missing_share": 0.0,
+   "numeric_share": 0.14285714285714285,
+   "rows": 969,
+   "skew": 7.214798789332535,
+   "zero_share": 0.0
+  },
+  "uk_ledger_nhsbsa": {
+   "cardinality": 0.05645851154833191,
+   "columns": 7,
+   "dependence": 0.08889801518111408,
+   "missing_share": 0.021891220943353645,
+   "numeric_share": 0.2857142857142857,
+   "rows": 2532,
+   "skew": 7.355601189626649,
+   "zero_share": 0.0
+  },
+  "us_treasury_dts": {
+   "cardinality": 0.002480215462331262,
+   "columns": 10,
+   "dependence": 0.24820472641915195,
+   "missing_share": 0.001122257053291536,
+   "numeric_share": 0.6,
+   "rows": 63800,
+   "skew": 3.9630401933401105,
+   "zero_share": 0.04331765935214211
+  },
+  "wa_ecology_ghg_reports": {
+   "cardinality": 0.04148590021691974,
+   "columns": 22,
+   "dependence": 0.1481944998528319,
+   "missing_share": 0.11499211200946559,
+   "numeric_share": 0.5454545454545454,
+   "rows": 1844,
+   "skew": 7.000100591309819,
+   "zero_share": 0.4214703425229741
+  },
+  "world_bank_projects": {
+   "cardinality": 0.04294478527607362,
+   "columns": 17,
+   "dependence": 0.24168820379998365,
+   "missing_share": 0.06482726944654046,
+   "numeric_share": 0.4117647058823529,
+   "rows": 3586,
+   "skew": 5.612690275616561,
+   "zero_share": 0.19662462571454495
+  },
+  "wri_global_power_plants": {
+   "cardinality": 0.006638429583774538,
+   "columns": 16,
+   "dependence": 0.33478020505307776,
+   "missing_share": 0.03528702044473406,
+   "numeric_share": 0.3125,
+   "rows": 24554,
+   "skew": 9.646385683964803,
+   "zero_share": 0.0006134295288494992
+  },
+  "zambia_procurement": {
+   "cardinality": 0.7532021957913999,
+   "columns": 8,
+   "dependence": 0.002260966839578087,
+   "missing_share": 0.0,
+   "numeric_share": 0.25,
+   "rows": 2186,
+   "skew": 19.769845169650896,
+   "zero_share": 0.0
+  }
+ },
+ "not_computed": {}
+}

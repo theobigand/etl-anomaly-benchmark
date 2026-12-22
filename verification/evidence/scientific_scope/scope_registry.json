@@ -31,7 +31,9 @@
    "austin_apd_cad",
    "cincinnati_ecc_calls",
    "cincinnati_fire_cad",
-   "ibm_cloud_console_v1.0"
+   "ibm_cloud_console_v1.0",
+   "predist_enercity_v1",
+   "uci_metropt3"
   ],
   "exploratory": [
    "openml_197",
@@ -108,9 +110,9 @@
    "panel_sha256": "36cbd9dbc0a432f157a9f07e849a1f98859be24822042fa6489918e4919a3ca2"
   },
   "descriptive": {
-   "exposure_ledger": "verification/evidence/ibm-telemetry-2026-12-22/exposure_ledger.json",
-   "panel": "verification/evidence/ibm-telemetry-2026-12-22/panel.json",
-   "panel_sha256": "36b8161174ebb10862ecc7ab2675bbd3372ee70a60fa22b732821cfcfdc4fb47"
+   "exposure_ledger": "verification/evidence/natural-temporal-2026-12-23/exposure_ledger.json",
+   "panel": "verification/evidence/natural-temporal-2026-12-23/panel.json",
+   "panel_sha256": "2e098c37b913ad466b9f683db9524f78be23f8d004cdd8392e32a076473e118e"
   },
   "exploratory": {
    "exposure_ledger": "verification/evidence/exploratory-e5-non-uci-2026-12-19/exposure_ledger.json",

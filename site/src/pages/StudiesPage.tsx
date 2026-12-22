@@ -5,6 +5,8 @@ const fmt = (x: number) => (x >= 0 ? "+" : "") + x.toFixed(3);
 
 function Execution({ study }: { study: StudyEntry }) {
   const e = study.execution;
+  if (study.stored_runs)
+    return <p>Post-hoc analysis of {study.stored_runs} stored runs; no new run was made.</p>;
   if (!e) return <p className="muted">Not yet executed or analysed: design and registration only.</p>;
   return (
     <p>
@@ -76,7 +78,7 @@ function CostTable({ study }: { study: StudyEntry }) {
           <tr>
             <th>Detector</th>
             {arms.map((a) => (
-              <th key={a}>Recall, {a}</th>
+              <th key={a}>{study.value_label ?? "Recall"}, {a}</th>
             ))}
             {timed && (
               <>
@@ -128,7 +130,7 @@ function Study({ study }: { study: StudyEntry }) {
       <p>
         {study.design.tables} {study.design.tables === 1 ? "dataset" : "tables"}; arms: {study.design.arms.join(", ")}; detectors:{" "}
         {study.design.detectors.length ? study.design.detectors.join(", ") : "see registration"};
-        owner seed {study.design.owner_seed}.
+        {study.design.owner_seed === null ? "" : `owner seed ${study.design.owner_seed}.`}
       </p>
       <Execution study={study} />
       <ContrastTable study={study} />
@@ -196,7 +198,7 @@ export function StudiesPage({ bundle }: { bundle: SiteBundle }) {
   const { studies, inventory } = bundle.program;
   return (
     <main className="main">
-      <p className="kicker">Exploratory studies, 2026-12-20</p>
+      <p className="kicker">Exploratory studies, 2026-12-20 to 2026-12-23</p>
       <h1>Protocols, Arms, Contrasts, Costs and Failures of the Exploratory Studies</h1>
       <p className="muted">
         Each study lists its registration, design, run counts by outcome, contrasts with their

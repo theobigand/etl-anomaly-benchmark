@@ -37,6 +37,7 @@ SPECIFIC = {
     },
     "misaligned_fields": {"two_columns_exchanged", "values_exchanged_up_to_integer_truncation"},
     "misaligned_fields_v2": {"two_columns_exchanged", "exchange_is_exact"},
+    "embedded_value": {"exactly_one_cell_per_row", "another_value_of_the_row_is_appended"},
     "invalid_category": {
         "exactly_one_cell_per_row",
         "cell_was_text_and_stays_text",

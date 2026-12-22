@@ -1,0 +1,109 @@
+{
+ "arms": [
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "duplicate_batch",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "duplicate_history",
+   "severity": 0.0
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "duplicate_batch",
+   "severity": 0.05
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "duplicate_history",
+   "severity": 0.05
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "duplicate_batch",
+   "severity": 0.25
+  },
+  {
+   "detectors": [
+    "rule_baseline"
+   ],
+   "fit_cap": 5000,
+   "operator": "near_duplicate_row",
+   "protocol": "P-TAB",
+   "rule_set": "duplicate_history",
+   "severity": 0.25
+  }
+ ],
+ "detectors": [
+  "rule_baseline"
+ ],
+ "evidence_class": "injected",
+ "owner_seed": 20261230,
+ "participations": [
+  {
+   "category": "C2a",
+   "group": "openml_40536",
+   "protocol": "P-TAB",
+   "train_rows": 5864
+  },
+  {
+   "category": "C2a",
+   "group": "openml_981",
+   "protocol": "P-TAB",
+   "train_rows": 7075
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43642",
+   "protocol": "P-TAB",
+   "train_rows": 9610
+  },
+  {
+   "category": "C2a",
+   "group": "openml_43963",
+   "protocol": "P-TAB",
+   "train_rows": 19708
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46147",
+   "protocol": "P-TAB",
+   "train_rows": 18602
+  },
+  {
+   "category": "C2a",
+   "group": "openml_46939",
+   "protocol": "P-TAB",
+   "train_rows": 35000
+  }
+ ],
+ "purpose": "exploratory",
+ "study": "exploratory-e14-duplicates-20261230"
+}

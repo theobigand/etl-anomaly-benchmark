@@ -52,7 +52,7 @@ assert facts["scientific_freeze_active"] is True and R["groups_executed"] == 0
 # ---------------------------------------------------------------- corpus
 put("nGroups", R["groups_acquired"]); put("nClusters", R["clusters_total"])
 put("nPart", R["participations"]); put("nExecuted", R["groups_executed"])
-_mx = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json").read_text())
+_mx = json.loads((ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json").read_text())
 assert _mx["groups"] == R["groups_acquired"]
 put("nEval", sum(_mx["counts"][k] for k in ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3", "exploratory_evaluation_e4")))
 _rc, _rk = _mx["counts"], _mx["clusters_by_disposition"]
@@ -285,7 +285,7 @@ put("fpMeas", provenance.measurement_fingerprint()[:8] + "\\ldots{}" + provenanc
 # ---------------------------------------------------------------- capacity, counts, exploratory program (added 2026-12-06)
 import target_framework as tf  # noqa: E402
 
-_cov = j(ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-06.json")
+_cov = j(ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json")
 _sz = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/report_merged_with_rule_v2_rerun.json")["sizing"]
 _d05 = j(ROOT / "verification/evidence/pilot_2026-12-04/analysis/d05_sensitivity.json")
 _req = {r["design_effect"]: r["clusters"] for r in _sz["by_design_effect"]}
@@ -490,6 +490,35 @@ put("ibmShare", _reg[0]["future_positives"] / _reg[0]["future_rows"], ".3f")
 _tp = j(_ev / "temporal-pilot-2026-12-22/report.json")["runs"]
 _far = lambda ad: sum(r["metrics"]["drift"]["false_alert_rate_after"] for r in _tp if r["scenario"] == "abrupt" and r["mode"] == "micro_batch" and r["adaptation"] == ad) / 12  # noqa: E731
 put("tpArms", len(_tp)); put("tpFrozenFar", _far("frozen"), ".2f"); put("tpDriftFar", _far("drift"), ".2f")
+_nt = j(_ev / "natural-temporal-2026-12-23/report.json")
+put("ntArms", sum(a["completed"] for a in _nt["arms"].values()))
+_ss = {(r["dataset"], r["detector"], r["representation"], r["split"]): r for r in _nt["single_series"] if r["ranking"]}
+_mp = [r["ranking"]["auroc"]["mean"] for k, r in _ss.items() if k[0] == "metropt3" and k[2:] == ("raw", "primary")]
+put("ntMetroLo", min(_mp), ".2f"); put("ntMetroHi", max(_mp), ".2f")
+put("ntMetroAeRaw", _ss["metropt3", "autoencoder", "raw", "primary"]["ranking"]["auroc"]["mean"], ".2f")
+put("ntMetroAeTemp", _ss["metropt3", "autoencoder", "temporal", "primary"]["ranking"]["auroc"]["mean"], ".2f")
+for r in _nt["temporal_minus_raw"]:
+    if r["dataset"] == "predist" and r["detector"] == "autoencoder" and r["metric"] == "lift":
+        put("ntPreGain", r["mean"], ".2f"); put("ntPreGainLo", r["lo95"], ".2f"); put("ntPreGainHi", r["hi95"], ".2f")
+put("ntFarMax", max(r["false_alert_rate"] for r in _nt["streaming"]), ".2f")
+_pm = j(_ev / "performance-maps-2026-12-23/maps.json")
+_bm = {(m["mechanism"], c["method"]): c for m in _pm["breadth"] for c in m["cells"]}
+_bn = {m["mechanism"]: m for m in _pm["breadth"]}
+put("pmClustersLo", min(m["clusters"] for m in _pm["breadth"])); put("pmClustersHi", max(m["clusters"] for m in _pm["breadth"]))
+put("pmCuratorsLo", min(m["curators"] for m in _pm["breadth"])); put("pmCuratorsHi", max(m["curators"] for m in _pm["breadth"]))
+for _m, _n in (("knn", "Knn"), ("lof", "Lof"), ("iforest", "Forest"), ("hbos", "Hbos")):
+    put("pm" + _n + "Lo", min(_bm[k, _m]["auroc"]["mean"] for k in _bn), ".2f")
+    put("pm" + _n + "Hi", max(_bm[k, _m]["auroc"]["mean"] for k in _bn), ".2f")
+_sel = j(_ev / "performance-maps-2026-12-23/selection.json")
+put("selClusters", _sel["clusters"]); put("selCurators", _sel["curators"])
+put("selRegret", _sel["regret"]["selector"]["mean"], ".3f"); put("selBestRegret", _sel["regret"]["single_best"]["mean"], ".3f")
+_du = j(_ev / "duplicates-2026-12-23/report.json")["seeds"]["primary"]
+_dc = {(c["operator"], c["severity"], c["method"]): c for c in _du["cells"]}
+for _o, _s, _n in (("duplicate_row", 0.0, "Exact"), ("near_duplicate_row", 0.05, "Near")):
+    put("du" + _n + "Batch", _dc[_o, _s, "rules:duplicate_batch"]["recall"], ".2f")
+    put("du" + _n + "Rules", _dc[_o, _s, "rules:train_constraints"]["recall"], ".2f")
+    put("du" + _n + "Area", _dc[_o, _s, "rules:duplicate_batch"]["auroc"], ".2f")
+put("duHistoryExact", _dc["duplicate_row", 0.0, "rules:duplicate_history"]["recall"], ".2f")
 _nr = j(_ev / "neural-reliability-2026-12-21/reliability_report.json")
 _idn = lambda mode: sum(v["identical_pairs"] for k, v in _nr["repro"].items() if k.endswith(mode))  # noqa: E731
 _prs = lambda mode: sum(v["pairs"] for k, v in _nr["repro"].items() if k.endswith(mode))  # noqa: E731
@@ -524,7 +553,8 @@ _e3x = j(EVID / "exploratory-e3-new-clusters-2026-12-05/analysis/extension_repor
 for _tag, _name in (("old", "EOne"), ("new", "EThree")):
     _sd = [a[_tag]["analysis"]["sd"] for k, a in _e3x.items() if k.startswith("P-TAB")]
     put("sd" + _name + "Lo", min(_sd), ".2f"); put("sd" + _name + "Hi", max(_sd), ".2f")
-assert _e4i["groups_evaluated"] == sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
+# the report predates the correction of 2026-12-23: two pilot groups never produced a result
+assert _e4i["groups_evaluated"] == _mx["counts"]["attempted_without_result"] + sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
 put("nEvalBeforeE4", _e4i["groups_evaluated"] - _cov["counts"]["exploratory_evaluation_e4"])
 put("nUnused", _e4i["groups"] - _e4i["groups_evaluated"])
 _rc4 = _e4i["reason_codes"]

@@ -1,0 +1,24 @@
+{
+ "exposed_groups": [
+  "4tu_bpic12",
+  "4tu_bpic13_incidents",
+  "4tu_bpic14",
+  "4tu_bpic15_m5",
+  "4tu_bpic18",
+  "4tu_bpic19",
+  "4tu_bpic20_domestic",
+  "4tu_bpic20_international",
+  "4tu_road_fines",
+  "4tu_sepsis",
+  "austin_apd_cad",
+  "cincinnati_ecc_calls",
+  "cincinnati_fire_cad",
+  "ibm_cloud_console_v1.0",
+  "predist_enercity_v1",
+  "uci_metropt3"
+ ],
+ "panel_sha256": "2e098c37b913ad466b9f683db9524f78be23f8d004cdd8392e32a076473e118e",
+ "purpose": "descriptive",
+ "rule": "exposed at launch regardless of run outcome",
+ "study": "natural-temporal-2026-12-23"
+}
