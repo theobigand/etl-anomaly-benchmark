@@ -41,6 +41,8 @@ class Capture(logging.Handler):
 
     def emit(self, record: logging.LogRecord) -> None:
         event = {k: getattr(record, k) for k in _EVENT_FIELDS if hasattr(record, k)}
+        if record.exc_info:
+            event["error"] = str(record.exc_info[1]).split("\n")[0]
         if "event" in event:
             self.events.append({"timestamp": int(record.created * 1e9), **event})
 
@@ -299,6 +301,11 @@ def _record(name: str, events: list[dict[str, Any]], entry: dict[str, Any]) -> d
         "events": [e["event"] for e in events],
         "incidents": len(incidents),
         "retried": retried,
+        "failures": [
+            [e["stage"], e["failure_class"], e["attempt"], e.get("error", "retrying")]
+            for e in events
+            if e["event"] in ("stage.failed", "stage.retrying")
+        ],
         "telemetry_ok": len(incidents) == int(failed),
     }
 

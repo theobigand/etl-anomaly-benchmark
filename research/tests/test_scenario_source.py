@@ -92,7 +92,11 @@ def test_one_event_is_one_transaction_with_idempotent_inserts(server):
 
 
 def test_writers_split_orders_between_them_and_keep_each_order_in_sequence(server):
+    opened = []
+    connect = source.pg.connect
+    source.pg.connect = lambda *a: opened.append(a) or connect(*a)
     source.write_source("dsn", "db", DATA, 3)
+    assert opened == [("dsn", "db")] * 3
     by_writer = {}
     for entry in server.log:
         if entry[0] == "many":

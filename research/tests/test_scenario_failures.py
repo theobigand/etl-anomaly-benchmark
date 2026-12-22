@@ -33,6 +33,22 @@ EXPECTED = {
     "crash_before_commit": ("failed", FAILED, 1, False),
     "memory_pressure": ("OutOfMemoryException", FAILED, 1, False),
 }
+#: scenario -> what failed or was retried: stage, class, attempt, message
+FAILURES = {
+    "source_unavailable": [["acquire", "infrastructure", 1, "retrying"]],
+    "schema_change": [
+        [
+            "partner_file",
+            "data_quality",
+            1,
+            "partner file schema changed: ['order_id', 'transporter', 'shipped_at']",
+        ]
+    ],
+    "invalid_reference": [["contract", "data_quality", 1, "1 orders quarantined"]],
+    "transformation_failure": [["transform", "processing", 1, "mart query failed"]],
+    "crash_before_commit": [["load", "infrastructure", 1, "disk write failed"]],
+    "memory_pressure": [["transform", "infrastructure", 1, "OutOfMemoryException"]],
+}
 
 
 def test_every_scenario_is_covered_here():
@@ -50,12 +66,17 @@ def test_a_scenario_is_seen_recovered_stable_and_reproducible(name, tmp_path):
     if seen is None:
         orphans = int(record["detected"].split()[0])
         assert record["detected"] == f"{orphans} orphan statuses" and orphans > 0
+        assert record["failures"] == [
+            ["reconcile", "data_quality", 1, f"{orphans} orders without content"]
+        ]
     else:
         assert record["detected"] == seen
     assert record["scenario"] == name
     assert record["events"] == events
     assert (record["incidents"], record["retried"]) == (incidents, retried)
     assert record["recovered"] and record["stable"] and record["telemetry_ok"]
+    if seen is not None:
+        assert record["failures"] == FAILURES.get(name, [])
     assert 0 <= record["seconds"] < 60
 
 
