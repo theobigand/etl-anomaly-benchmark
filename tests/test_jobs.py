@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import shlex
@@ -347,7 +348,16 @@ def test_events_follow_each_job_and_change_no_outcome(tmp_path, restored_logging
         return status, [(e["id"], e["status"]) for e in entries(ledger)]
 
     events = tmp_path / "events.jsonl"
-    with_events = run("one", jobs.event_reporter(events, "batch-1"))
+    reporter = jobs.event_reporter(events, "batch-1")
+    spans = []
+
+    @contextlib.contextmanager
+    def span(name, **attributes):
+        spans.append((name, attributes))
+        yield
+
+    reporter.span = span
+    with_events = run("one", reporter)
 
     def broken(event, **fields):
         raise OSError("collector down")
@@ -358,16 +368,19 @@ def test_events_follow_each_job_and_change_no_outcome(tmp_path, restored_logging
     assert [(e["event"], e.get("stage")) for e in seen] == [
         ("run.started", None),
         ("stage.started", "a"),
+        ("artifact.written", "a"),
         ("stage.completed", "a"),
         ("stage.started", "b"),
         ("stage.failed", "b"),
         ("run.failed", None),
     ]
     assert seen[1]["run_dir"] == seen[2]["run_dir"] == str(tmp_path / "runs/a/attempt-1")
-    assert (seen[4]["failure_class"], seen[4]["returncode"], seen[4]["attempt"]) == (
+    assert (seen[2]["kind"], seen[2]["run_dir"]) == ("seal", seen[1]["run_dir"])
+    assert spans == [("jobs.job", {"stage": name, "attempt": 1}) for name in "ab"]
+    assert (seen[5]["failure_class"], seen[5]["returncode"], seen[5]["attempt"]) == (
         "processing",
         3,
         1,
     )
-    assert seen[2]["duration_s"] >= 0 and seen[2]["peak_scratch_bytes"] >= 0
-    assert seen[5]["not_ok"] == ["b"]
+    assert seen[3]["duration_s"] >= 0 and seen[3]["peak_scratch_bytes"] >= 0
+    assert seen[6]["not_ok"] == ["b"]
