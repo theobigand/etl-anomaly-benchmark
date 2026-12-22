@@ -87,3 +87,16 @@ def test_a_watermark_misses_a_late_commit_that_capture_keeps(server, tmp_path):
     assert cp.extract_since(conn, watermark) == ([], 2)
     cp.capture(conn, con, "etl_live")
     assert con.execute("select order_id from orders order by 1").fetchall() == [(1,), (2,)]
+
+
+def test_the_ingestion_run_checks_the_captured_marts_against_the_oracle(tmp_path):
+    with pg.connect(DSN) as admin:
+        if admin.execute("show wal_level").fetchone()[0] != "logical":
+            pytest.skip("the server does not run with wal_level=logical")
+    found = cn.run(tmp_path, 2, 120, dsn=DSN)
+    assert found["matches_oracle"] == {"files_api_events": True, "postgres_capture": True}
+    record = found["records"][-1]
+    assert record["loaded"] == record["delivered"] > 0
+    assert record["lag_bytes_before"] > record["lag_bytes_after"]
+    with pg.connect(DSN) as admin:
+        assert admin.execute("select count(*) from pg_replication_slots").fetchone() == (0,)

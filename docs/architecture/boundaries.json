@@ -44,7 +44,7 @@
   {
    "name": "aiops",
    "patterns": [
-    "^research/(?!operational_figures)(aiops_|log_template_comparison|operational_|incident_|root_cause|multimodal_fusion|leakage)"
+    "^research/(?!operational_figures)(aiops_|operational_|incident_|root_cause|multimodal_fusion|leakage)"
    ]
   },
   {
