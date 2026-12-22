@@ -1,13 +1,15 @@
 # Getting started from a fresh clone (#188)
 
-Two separate environments, on purpose: the governed scientific environment (README, `environment.yml`, hash locks) and
-the optional platform environments (DuckDB, dbt, PostgreSQL client, containers). The platform never installs into the
-scientific environment, so its fingerprint does not move (ADR-0001).
+Two separate environment families remain on purpose. The local project workflow uses `uv.lock`, while `environment.yml`
+and the platform-specific Conda locks remain the immutable restoration record for sealed scientific results. DuckDB, dbt,
+the PostgreSQL client and containers use optional platform environments, so they do not alter either environment family.
 
-## 1. Scientific environment
+## 1. Local project environment and scientific restoration
 
-Follow the README: `conda env create -f environment.yml`, `conda activate etl-benchmark`, then `make test`. The hosted CI
-uses the Linux hash locks through `verification/runner/install_locked.sh`. This path was not re-run for this document.
+Follow the README with `make env`, `source .venv/bin/activate`, then `make test`. uv installs its managed Python 3.11.17 and
+the exact scientific versions constrained in `pyproject.toml`. The hosted CI uses the Linux hash locks through
+`verification/runner/install_locked.sh`. Reproduction of sealed results continues to use the historical Conda recipe or
+platform lock because those files remain inputs to the archived scientific fingerprint.
 
 ## 2. Platform environments (verified on 2026-11-28 from a fresh clone)
 

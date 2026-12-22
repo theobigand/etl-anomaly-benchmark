@@ -143,3 +143,27 @@ elt = ["duckdb==2.0.1"]
 dbt = ["dbt-core==1.12.7", "dbt-duckdb==1.11.1"]
 # PostgreSQL client for the disposable relational experiments (research/pg_relational.py, #145; ADR-0006).
 postgres = ["psycopg[binary]==3.3.9"]
+
+[tool.uv]
+# Preserve the observed scientific runtime while uv replaces the local Conda environment.
+constraint-dependencies = [
+    "faker==40.43.0",
+    "great-expectations==1.24.0",
+    "hypothesis==6.169.0",
+    "joblib==1.6.0",
+    "llvmlite==0.49.0",
+    "matplotlib==3.11.2",
+    "mutmut==3.8.0",
+    "numba==0.67.0",
+    "numpy==2.4.6",
+    "pandas==3.0.6",
+    "pyarrow==25.0.0",
+    "pyod==3.6.7",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.0",
+    "scikit-learn==1.9.1",
+    "scipy==1.17.1",
+    "threadpoolctl==3.7.0",
+    "torch==2.14.1",
+]

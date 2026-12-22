@@ -35,6 +35,9 @@ experiments/results/*.xml
 experiments/results/*.log
 experiments/results/*.gz
 !experiments/results/.gitkeep
+# local replay outputs, kept in the evidence archive
+experiments/results/cardio-env-audit/
+experiments/results/pool_train_only_replay/
 
 # LaTeX (le PDF compilé du papier est versionné, cf. paper/main.pdf)
 paper/*.aux
