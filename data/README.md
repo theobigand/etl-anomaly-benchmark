@@ -16,6 +16,13 @@ The full view, with every provenance group, registered view, acquired source and
 read only from committed registries (no dataset file is opened). A value no registry states is empty; some groups and
 views state no licence and acquired sources state no checksum.
 
+The catalog separates the publisher's version (when it issues one), the acquisition revision and the content hash.
+Licences that a registry does not state come from `verification/evidence/dataset_registry/source_metadata_2026-12-22.json`,
+which quotes the publisher page or the acquisition record. Unresolved: acquired sources other than the Zenodo records have no
+publisher version; many of them and the ungrouped records have no recorded content hash; the LogHub terms allow research
+use with citation and are not an open licence; the fourteen Monash series carry the compiler's licence while their upstream
+terms were not read, and stay blocked.
+
 Roles in `verification/legacy_data_catalog.json`: `cardio.csv` and `creditcard.csv` are duplicate representations of
 `adbench:cardio` (UCI Cardiotocography) and `adbench:fraud`, verified element by element and
 therefore not independent sources; `water_quality.csv` is a supplementary real dataset whose positive

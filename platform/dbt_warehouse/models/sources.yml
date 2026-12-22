@@ -10,6 +10,8 @@ sources:
         description: One row per provenance group and readiness stage, from the utilization ledger.
       - name: raw_study_arm
         description: One row per arm of a committed study report, with the report's hash.
+      - name: raw_estimate_run
+        description: One row per stored run an arm estimate aggregates, derived by research/report_lineage.py.
       - name: raw_kpi
         description: Output of the Python KPI catalog, the owner of each definition.
   - name: operations

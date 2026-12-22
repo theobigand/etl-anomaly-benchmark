@@ -86,6 +86,23 @@ models:
         data_tests: [not_null]
       - name: mean
         data_tests: [not_null]
+  - name: fct_estimate_run
+    description: The stored runs behind each published arm estimate. Grain (source_path, arm, directory, run).
+    columns:
+      - name: run
+        data_tests: [not_null]
+      - name: digest
+        data_tests: [not_null]
+      - name: run_origin
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [original, replay_reproduction]
+      - name: detector
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [zscore, iqr, rule_baseline, iforest, hbos, ecod, copod, pca, knn, lof]
   - name: mart_job_reliability
     description: Success, retry and deferral of the project's job batches. Grain batch.
     config:

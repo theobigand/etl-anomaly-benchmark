@@ -11,6 +11,8 @@ to the job tables. ``make warehouse`` runs the whole flow.
 from __future__ import annotations
 
 import argparse
+import csv
+import gzip
 import hashlib
 import json
 from collections.abc import Callable, Iterable, Sequence
@@ -22,12 +24,29 @@ import telemetry_jobs
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "verification/evidence/dataset_registry_v2"
+#: columns of the lineage index written by research/report_lineage.py
+LINEAGE_COLUMNS = (
+    "report_path",
+    "report_sha256",
+    "arm",
+    "cluster",
+    "group_id",
+    "detector",
+    "directory",
+    "run_origin",
+    "run",
+    "digest",
+    "result_sha256",
+)
 CATALOG_COLUMNS = [
     "dataset_id",
     "kind",
     "group_id",
     "licence",
-    "version",
+    "licence_evidence",
+    "publisher_version",
+    "acquisition_revision",
+    "content_hash",
     "origin",
     "partition",
     "protected_reserve",
@@ -95,6 +114,13 @@ def study_rows(root: Path) -> Iterable[list[Any]]:
                 path.relative_to(root).as_posix(),
                 hashlib.sha256(content).hexdigest(),
             ]
+
+
+def lineage_rows(root: Path) -> Iterable[list[Any]]:
+    """The stored runs behind each published estimate, from the committed lineage indexes."""
+    for path in sorted((root / "verification" / "evidence").glob("report_lineage_*/*.csv.gz")):
+        with gzip.open(path, "rt", newline="") as handle:
+            yield from ([row[f] for f in LINEAGE_COLUMNS] for row in csv.DictReader(handle))
 
 
 def scenario_tables(data: dict[str, Any]) -> dict[str, tuple[str, list[list[Any]]]]:
@@ -212,6 +238,12 @@ def load(
             "mean double, median double, ci_low double, ci_high double, source_path varchar, "
             "source_sha256 varchar",
             study_rows(root),
+        ),
+        "raw_estimate_run": _table(
+            con,
+            "raw_estimate_run",
+            ", ".join(f"{name} varchar" for name in LINEAGE_COLUMNS),
+            lineage_rows(root),
         ),
         "raw_kpi": _table(
             con,
