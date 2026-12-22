@@ -116,7 +116,7 @@
   },
   "other_roles": {
    "base_class": 3,
-   "component": 6,
+   "component": 7,
    "configuration_wrapper": 20,
    "outside_registry": 6
   },
