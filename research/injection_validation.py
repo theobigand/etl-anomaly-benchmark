@@ -314,17 +314,22 @@ def _exchanged(before, after, r, first, second) -> bool:
     )
 
 
-def _check_misaligned(v, before, after, changes):
-    v.checks["two_columns_exchanged"] = _single(changes, 2)
-    v.checks["values_exchanged_up_to_integer_truncation"] = all(
-        len(c) == 2 and _exchanged(before, after, r, c[0], c[1]) for r, c in changes.items()
-    )
-    v.notes["exchange_exact"] = all(
+def _exact(before, after, changes) -> bool:
+    """The two changed cells of every row hold each other's value unaltered."""
+    return all(
         len(c) == 2
         and _same(before.at[r, c[0]], after.at[r, c[1]])
         and _same(before.at[r, c[1]], after.at[r, c[0]])
         for r, c in changes.items()
     )
+
+
+def _check_misaligned(v, before, after, changes):
+    v.checks["two_columns_exchanged"] = _single(changes, 2)
+    v.checks["values_exchanged_up_to_integer_truncation"] = all(
+        len(c) == 2 and _exchanged(before, after, r, c[0], c[1]) for r, c in changes.items()
+    )
+    v.notes["exchange_exact"] = _exact(before, after, changes)
 
 
 VALIDATED = (
@@ -372,8 +377,8 @@ def validate(
     elif operator == "misaligned_fields":
         _check_misaligned(v, before, after, changes)
     elif operator == "misaligned_fields_v2":
-        _check_misaligned(v, before, after, changes)
-        v.checks["exchange_is_exact"] = v.notes["exchange_exact"]
+        v.checks["two_columns_exchanged"] = _single(changes, 2)
+        v.checks["exchange_is_exact"] = _exact(before, after, changes)
     elif operator in (
         "invalid_category",
         "malformed_format",

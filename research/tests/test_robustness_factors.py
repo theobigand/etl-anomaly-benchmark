@@ -148,3 +148,14 @@ def test_metrics_on_a_perfect_and_a_non_finite_ranking():
     assert out["precision_at_budget"] == 0.5 and out["false_alert_rate"] == 0.5
     scores["d"] = np.nan
     assert gt.metrics(scores, ["a"], ["a"])["auroc"] is None
+
+
+def test_the_corrected_exchange_between_an_integer_and_a_decimal_column_is_accepted():
+    frame = pd.DataFrame({"count": np.arange(1, 101), "ratio": np.arange(1, 101) + 0.5})
+    out, rows = im.misaligned_fields_v2(frame, 2, 10)
+    truth = [str(r) for r in rows]
+    result = iv.validate("misaligned_fields_v2", frame, out, truth, requested=10)
+    assert result.failed == []
+    half = out.copy()
+    half.loc[rows[0], "ratio"] = float(int(frame.at[rows[0], "count"])) + 0.25
+    assert "exchange_is_exact" in iv.validate("misaligned_fields_v2", frame, half, truth).failed
