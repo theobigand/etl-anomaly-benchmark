@@ -18,6 +18,7 @@ SUPPLEMENTS = (
     / "docs/thesis-remediation/evidence/focused-reference-scenario-2026-12-22/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-injection-mechanisms-2026-12-21/measurement.json",
+    ROOT
     / "docs/thesis-remediation/evidence/focused-robustness-factors-2026-12-22/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence/focused-comparison-conditions-2026-12-21/measurement.json",

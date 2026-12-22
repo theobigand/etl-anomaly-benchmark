@@ -245,10 +245,6 @@
    "level": "L2",
    "reason": "It runs a declared Great Expectations contract over a stage of the synthetic pipeline and emits the validation outcomes as structured events and a report, so a defect changes which data quality outcomes are reported, never a scientific result; it reads no benchmark view, fits no detector, learns nothing from the data it checks and no scientific code imports it (ADR-0007)."
   },
-  "research/ground_truth.py": {
-   "level": "L3",
-   "reason": "Label levels and the metrics read from them: a wrong rule would change which units count as anomalous and every score reported from them."
-  },
   "research/group_coverage_matrix.py": {
    "level": "L2",
    "reason": "Joins the frozen group table with the corpus disposition into the reported coverage matrix and refuses a group present on one side only; a wrong join or count changes the group and cluster totals quoted in the manuscript, the slides and the Explorer."
@@ -269,6 +265,18 @@
    "level": "L3",
    "reason": "The additional tabular fault mechanisms produce the injected rows and the truth labels of the mechanism-sensitivity study; a wrong label set or a changed unlabelled row would corrupt every score computed on their output."
   },
+  "research/ground_truth.py": {
+   "level": "L3",
+   "reason": "Label levels and the metrics read from them: a wrong rule would change which units count as anomalous and every score reported from them."
+  },
+  "research/injection_validation_units.py": {
+   "level": "L3",
+   "reason": "Independent validators of the window, sequence, nested, relational, batch and pipeline faults: a validator that accepts a wrong injection would let a wrong ground truth reach the results."
+  },
+  "research/injection_validation.py": {
+   "level": "L3",
+   "reason": "The independent validator decides whether an injection matches its definition and makes the engine refuse a defective one; a validator that accepts a wrong injection would let a wrong ground truth reach the scores."
+  },
   "research/injection_mixed.py": {
    "level": "L4",
    "reason": "Mixed-schema fault labels, train-only statistics and the encoder determine evaluation ground truth."
@@ -276,14 +284,6 @@
   "research/injection_rows.py": {
    "level": "L3",
    "reason": "Fault operators produce the ground truth of injected extraction faults; a wrong truth set or a modified untouched row would corrupt every score computed on their output."
-  },
-  "research/injection_validation.py": {
-   "level": "L3",
-   "reason": "The independent validator decides whether an injection matches its definition and makes the engine refuse a defective one; a validator that accepts a wrong injection would let a wrong ground truth reach the scores."
-  },
-  "research/injection_validation_units.py": {
-   "level": "L3",
-   "reason": "Independent validators of the window, sequence, nested, relational, batch and pipeline faults: a validator that accepts a wrong injection would let a wrong ground truth reach the results."
   },
   "research/kpi_catalog.py": {
    "level": "L2",
