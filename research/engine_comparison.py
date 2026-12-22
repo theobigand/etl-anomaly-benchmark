@@ -112,7 +112,8 @@ def attempt(name: str, family: str, data: Path) -> dict[str, Any]:
     _docker("rm", "-f", container)
     command = [
         "run", "--name", container, "--network", NETWORK if server else "none", *LIMITS,
-        "-e", "SPARK_LOCAL_IP=127.0.0.1", "--tmpfs", "/tmp:size=1g",
+        "--hostname", "localhost",  # Spark resolves its own name; there is no network
+        "-e", "SPARK_LOCAL_IP=127.0.0.1", "--tmpfs", "/tmp:size=1g,exec",
         "-v", f"{ROOT}:/repo:ro", "-v", f"{data.resolve()}:/data:ro",
         IMAGE, "python", "/repo/research/engine_comparison.py", "child", name, family, "/data",
     ]  # fmt: skip
