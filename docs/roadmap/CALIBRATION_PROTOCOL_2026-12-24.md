@@ -20,7 +20,7 @@ Thresholds are updated once per day of rows; the threshold of a day uses scores 
 | rolling 7 days, rolling 30 days | 0.99 quantile of the last 7 or 30 days of scores |
 | exponential | weighted 0.99 quantile of past scores, half-life 7 days (weighted quantiles as in Barber et al., arXiv 2202.13415; their coverage bound is not claimed, since the drift it depends on is unknown) |
 | rolling 7 days, censored | as rolling 7 days, leaving out past rows that raised an alert (contamination sensitivity) |
-| on drift | the fixed threshold until the Kolmogorov-Smirnov distance of the last day of scores from the reference exceeds its own 0.99 resampled distance; then the 0.99 quantile of the last 7 days, which become the new reference |
+| on drift | the fixed threshold until the Kolmogorov-Smirnov distance of the last day of scores from the reference (at first the first 7 days of scored rows, since calibration scores are not stored) exceeds its own 0.99 resampled distance; then the 0.99 quantile of the last 7 days, which become the new reference |
 | alert feedback | 0.99 replaced by 1 - a(t) over the last 30 days, with a(t+1) = a(t) + 0.005 (0.01 - share of alerts in the day). This is the update of Gibbs and Candes (arXiv 2106.00170) with the alert indicator in place of the coverage error: it steers the alert share, not the false-alert share, because labels are not available |
 | oracle (not deployable) | per day, the 0.99 quantile of that day's normal rows; an upper reference that reads labels |
 
