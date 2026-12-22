@@ -160,7 +160,9 @@ verify-types:
 # missing package into an error instead of a skip.
 verify-platform:
 	PLATFORM_REQUIRE=1 python -m pytest research/tests/test_elt_duckdb.py \
-		research/tests/test_dbt_integration.py research/tests/test_pg_relational_live.py -o addopts="-ra -q" -p no:cacheprovider
+		research/tests/test_dbt_integration.py research/tests/test_pg_relational_live.py \
+		research/tests/test_scenario.py research/tests/test_scenario_failures.py research/tests/test_scenario_records.py \
+		research/tests/test_scenario_pg_live.py -o addopts="-ra -q" -p no:cacheprovider
 
 # The verifier coverage is normally measured in the verify-fast run, which exports
 # experiments/results/verifier_coverage.json. This target enforces the 100 percent line and branch gate on

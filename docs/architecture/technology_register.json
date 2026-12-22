@@ -224,21 +224,22 @@
    "name": "PostgreSQL",
    "category": "infrastructure service",
    "status": "demonstrated",
-   "role": "Disposable store for a referential-integrity experiment on synthetic tables.",
+   "role": "System of record of the reference scenario with concurrent writers, and a referential-integrity experiment.",
    "consumers": [
+    "research/scenario_source.py",
     "research/pg_relational.py"
    ],
    "evidence": [
-    "research/tests/test_pg_relational_live.py",
-    "docs/roadmap/COMPONENT_CHECKS.md"
+    "research/tests/test_scenario_pg_live.py",
+    "docs/roadmap/SCENARIO.md"
    ],
    "packages": [
     "postgres",
     "psycopg"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-22",
    "issue": "#467",
-   "limitation": "No pipeline loads it yet.",
+   "limitation": "Synthetic data only; no connector or change capture yet.",
    "decision_record": "ADR-0006",
    "explorer_layer": "Relational Store"
   },
