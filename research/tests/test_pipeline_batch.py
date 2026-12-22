@@ -1120,3 +1120,20 @@ def test_the_compact_option_is_described_in_the_help_text():
     parser = pb.build_parser()
     helps = {a.dest: a.help for a in parser._actions}
     assert helps["compact"] == "learned detectors on the compact profile"
+
+
+def test_every_rejected_injection_of_a_run_is_listed_and_a_clean_run_has_no_list(monkeypatch):
+    def run():
+        return pb.run_source(_table(), seeds=(42,), contaminated=True, learned=())
+
+    assert "injection_validation_failed" not in run()
+    refused = pb.uv.Validation("x", {"batch_changed": False})
+    monkeypatch.setattr(pb.uv, "validate_batch", lambda *a: refused)
+    out = run()
+    batches = out["batches"]
+    contaminated = max(1, int(round(pb.CONTAMINATION_SHARE * batches["reference"])))
+    delivered = len(pb.MECHANISMS) * len(pb.LEVELS) * out["faulty_test_batches"]
+    listed = out["injection_validation_failed"]
+    assert len(listed) == contaminated + delivered
+    assert all(set(entry) == {"mechanism", "level", "failed"} for entry in listed)
+    assert all(entry["failed"] == ["batch_changed"] for entry in listed)
