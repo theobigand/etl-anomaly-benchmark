@@ -16,6 +16,12 @@ import engine_comparison as ec  # noqa: E402
 import engine_workloads as ew  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def plenty_of_disk(monkeypatch):
+    # the stop rule reads the free space of the output volume; tests must not depend on it
+    monkeypatch.setattr(ec.shutil, "disk_usage", lambda p: SimpleNamespace(free=1e12))
+
+
 @pytest.mark.parametrize("family", [f for f in ew.FAMILIES if f != ew.SPLIT])
 def test_pandas_and_duckdb_give_the_same_result_twice(tmp_path, family):
     data = ew.generate(tmp_path, family, 3000, 1)
