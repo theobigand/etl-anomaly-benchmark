@@ -71,28 +71,35 @@ def test_the_command_writes_a_reproducible_index_from_the_store(tmp_path, monkey
     (evidence / "s/mapping.json").write_text(json.dumps({"clusters": {"g1": "c1"}}))
     study = rl.Study(("d",), "s/mapping.json", rl.REPLAY)
     monkeypatch.setattr(rl, "REPORTS", {"s/analysis/report.json": study})
-    rows = [run(), run(run="old", superseded="True"), run(run="elsewhere", directory="e")]
+    rows = [run(run="r2"), run(), run(run="old", superseded="True"), run(run="x", directory="e")]
     text = io.StringIO()
     writer = csv.DictWriter(text, list(rows[0]))
     writer.writeheader()
     writer.writerows(rows)
     (store / rl.LEDGER).parent.mkdir(parents=True)
     (store / rl.LEDGER).write_bytes(gzip.compress(text.getvalue().encode()))
-    (store / "d/r1").mkdir(parents=True)
-    (store / "d/r1/result.json").write_text("{}")
+    for name in ("r1", "r2"):
+        (store / "d" / name).mkdir(parents=True)
+        (store / "d" / name / "result.json").write_text("{}")
+    (evidence / "s/analysis/report.json").write_text(json.dumps(report(completed=2)))
     out = tmp_path / "new/lineage.csv.gz"
     index = rl.index
     monkeypatch.setattr(rl, "index", lambda artifacts: index(artifacts, root))
     assert rl.main(["--artifacts", str(store), "--out", str(out)]) == 0
-    assert json.loads(capsys.readouterr().out) == {"runs": 1, "reports": 1}
+    assert capsys.readouterr().out == '{"runs": 2, "reports": 1}\n'
     first = out.read_bytes()
-    lines = gzip.decompress(first).decode().splitlines()
     report_sha = hashlib.sha256((evidence / "s/analysis/report.json").read_bytes()).hexdigest()
-    assert lines == [
-        ",".join(rl.FIELDS),
+    result_sha = hashlib.sha256(b"{}").hexdigest()
+    text = "".join(
         f"{rl.EVIDENCE}/s/analysis/report.json,{report_sha},{ARM},c1,g1,zscore,d,"
-        f"replay_reproduction,r1,x1,{hashlib.sha256(b'{}').hexdigest()}",
-    ]
+        f"replay_reproduction,{name},x1,{result_sha}\n"
+        for name in ("r1", "r2")
+    )
+    header = (
+        "report_path,report_sha256,arm,cluster,group_id,detector,directory,run_origin,run,"
+        "digest,result_sha256\n"
+    )
+    assert first == gzip.compress((header + text).encode(), mtime=0)
     assert rl.main(["--artifacts", str(store), "--out", str(out)]) == 0
     assert out.read_bytes() == first
 
@@ -109,3 +116,34 @@ def test_the_committed_index_matches_the_committed_reports():
             if body.get("analysis"):
                 got = {r["cluster"] for r in rows if r["report_path"] == name and r["arm"] == arm}
                 assert got == set(body["differences"]), (name, arm)
+
+
+def test_the_command_requires_its_two_paths_and_describes_them(monkeypatch, capsys, tmp_path):
+    monkeypatch.setenv("COLUMNS", "200")
+    with pytest.raises(SystemExit):
+        rl.main(["--help"])
+    text = capsys.readouterr().out
+    assert "Which stored runs each published arm estimate aggregates (#341)." in text
+    assert "durable artifact store\n" in text and "XX" not in text
+    for given in (["--out", str(tmp_path / "o")], ["--artifacts", str(tmp_path)]):
+        with pytest.raises(SystemExit):
+            rl.main(given)
+        assert "required" in capsys.readouterr().err
+
+
+def test_the_reports_the_index_covers_are_the_published_five():
+    assert [(n, s.origin, s.extra, len(s.directories)) for n, s in rl.REPORTS.items()] == [
+        ("exploratory-e1-2026-12-04/analysis/report.json", "replay_reproduction", 0, 1),
+        (
+            "exploratory-e1-2026-12-04/analysis/report_e1_plus_e1b.json",
+            "replay_reproduction",
+            0,
+            2,
+        ),
+        ("exploratory-e2-structural-2026-12-04/analysis/report.json", "replay_reproduction", 4, 1),
+        ("exploratory-e5-non-uci-2026-12-19/analysis/campaign_report_best_case.json",
+         "original", 0, 1),
+        ("exploratory-e5-non-uci-2026-12-19/analysis/campaign_report_worst_case.json",
+         "original", 0, 1),
+    ]  # fmt: skip
+    assert rl.LineageError.__mro__[1] is ValueError
