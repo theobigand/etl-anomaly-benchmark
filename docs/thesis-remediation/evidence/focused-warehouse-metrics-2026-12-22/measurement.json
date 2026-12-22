@@ -1,0 +1,45 @@
+{
+ "base_head": "7277bdece382e1de940137cf0d95ab819f6d7e45",
+ "command": "python -m mutmut run in a scratch copy on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the module, test selection = its test files)",
+ "date": "2026-12-22",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)"
+ },
+ "kind": "local focused measurement; not the controller campaign, not attested",
+ "modules": {
+  "research/elt_warehouse_metrics.py": {
+   "eligible": 210,
+   "killed": 192,
+   "level": "L2",
+   "raw_score": 91.43,
+   "source_sha256": "ad010fe292c1725e420ec484283da03be23ae906ab068d067f1a69c92023b805",
+   "status": "PASS_RAW",
+   "survived": 18,
+   "threshold": 90
+  }
+ },
+ "note": "survivors are not reviewed for equivalence",
+ "survivors": {
+  "research/elt_warehouse_metrics.py": [
+   "research.elt_warehouse_metrics.x_render__mutmut_6",
+   "research.elt_warehouse_metrics.x_render__mutmut_9",
+   "research.elt_warehouse_metrics.x_render__mutmut_12",
+   "research.elt_warehouse_metrics.x_render__mutmut_35",
+   "research.elt_warehouse_metrics.x_render__mutmut_42",
+   "research.elt_warehouse_metrics.x_render__mutmut_43",
+   "research.elt_warehouse_metrics.x_render__mutmut_44",
+   "research.elt_warehouse_metrics.x_render__mutmut_60",
+   "research.elt_warehouse_metrics.x_render__mutmut_61",
+   "research.elt_warehouse_metrics.x_render__mutmut_66",
+   "research.elt_warehouse_metrics.x_render__mutmut_73",
+   "research.elt_warehouse_metrics.x_render__mutmut_74",
+   "research.elt_warehouse_metrics.x_render__mutmut_75",
+   "research.elt_warehouse_metrics.x_scrape__mutmut_10",
+   "research.elt_warehouse_metrics.x_scrape__mutmut_12",
+   "research.elt_warehouse_metrics.x_server__mutmut_18",
+   "research.elt_warehouse_metrics.x_server__mutmut_24",
+   "research.elt_warehouse_metrics.x_server__mutmut_25"
+  ]
+ }
+}

@@ -52,6 +52,11 @@ events in the tests; no dashboard or alert consumes them yet, and none of the sc
 python research/scenario_failures.py --out <dir>
 ```
 
+Since 2026-12-22 a tenth pipeline scenario breaks a warehouse load midway (the previous snapshot must stay) and every
+record carries `recovery_seconds`, from the first failure seen to the recovered result. The warehouse loads the report
+(`mart_scn_failure`), and Grafana shows the times and alerts on a scenario that did not recover. The Airflow DAG
+`failure_scenarios` runs the stages; job-level failures under Airflow are in `docs/roadmap/ORCHESTRATION.md`.
+
 ## Sizes
 
 Tiers of 1,000, 10,000, 100,000 and 1,000,000 orders are climbed until free disk falls below 20 GB, a tier

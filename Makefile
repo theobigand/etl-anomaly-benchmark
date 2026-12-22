@@ -2,7 +2,7 @@ UV_SYNC := uv sync --managed-python --python 3.11.17 --extra dev --extra deep --
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -16,6 +16,7 @@ help:
 	@echo "  make verify-fast  Lint, test, measure exact line/branch coverage, write evidence"
 	@echo "  make verify-affected  Run only the tests the change since BASE (default origin/main) can affect; everything when shared tooling changed"
 	@echo "  make verify-preprocessing  Test frozen pool preparation, separate 100% coverage and three isolation defects"
+	@echo "  make warehouse       Build the DuckDB warehouse with dbt, its docs and report (needs DBT_BIN)"
 	@echo "  make verify-platform Tests of the optional platform extensions (needs the elt dependency group)"
 	@echo "  make verify-deep  Mutation campaign on src/etl_benchmark and experiments, enforce 95%"
 	@echo "  make verify-faults Apply deliberate scientific defects to a temporary copy and require a failure"
@@ -162,7 +163,9 @@ verify-platform:
 	PLATFORM_REQUIRE=1 python -m pytest research/tests/test_elt_duckdb.py \
 		research/tests/test_dbt_integration.py research/tests/test_pg_relational_live.py \
 		research/tests/test_scenario.py research/tests/test_scenario_failures.py research/tests/test_scenario_records.py \
-		research/tests/test_scenario_pg_live.py -o addopts="-ra -q" -p no:cacheprovider
+		research/tests/test_scenario_pg_live.py research/tests/test_telemetry_jobs.py \
+		research/tests/test_elt_warehouse.py research/tests/test_dbt_warehouse.py \
+		research/tests/test_elt_warehouse_metrics.py -o addopts="-ra -q" -p no:cacheprovider
 
 # The verifier coverage is normally measured in the verify-fast run, which exports
 # experiments/results/verifier_coverage.json. This target enforces the 100 percent line and branch gate on
@@ -201,6 +204,53 @@ verify-all:
 	@set +e; $(MAKE) verify-fast; fast=$$?; $(MAKE) verify-deep; deep=$$?; \
 		$(MAKE) verify-faults; faults=$$?; $(MAKE) verify-real; real=$$?; \
 		test $$fast -eq 0 -a $$deep -eq 0 -a $$faults -eq 0 -a $$real -eq 0
+
+# The research and operational warehouse (docs/roadmap/WAREHOUSE.md). Needs the elt dependency group and a dbt
+# executable of its own environment (DBT_BIN). JOB_SOURCES are job ledgers, attempt logs, event files or
+# STATUS.json files below JOBS_ROOT; none by default.
+WAREHOUSE_DIR ?= build/warehouse
+JOBS_ROOT ?= .
+JOB_SOURCES ?=
+DBT_WAREHOUSE = cd platform/dbt_warehouse && DBT_DUCKDB_PATH="$(abspath $(WAREHOUSE_DIR))/warehouse.duckdb" "$(DBT_BIN)"
+DBT_WAREHOUSE_ARGS = --profiles-dir . --target-path "$(abspath $(WAREHOUSE_DIR))/target" --log-path "$(abspath $(WAREHOUSE_DIR))/logs"
+
+warehouse-load:
+	mkdir -p $(WAREHOUSE_DIR)
+	python research/dataset_inventory.py --out $(WAREHOUSE_DIR)/catalog.jsonl
+	python research/kpi_catalog.py --output $(WAREHOUSE_DIR)/kpis.json
+	python research/elt_warehouse.py --db $(WAREHOUSE_DIR)/warehouse.duckdb --catalog $(WAREHOUSE_DIR)/catalog.jsonl \
+		--kpis $(WAREHOUSE_DIR)/kpis.json --jobs-root "$(JOBS_ROOT)" $(JOB_SOURCES)
+
+warehouse: warehouse-load
+	test -n "$(DBT_BIN)" || { echo "set DBT_BIN to the dbt executable"; exit 1; }
+	$(DBT_WAREHOUSE) build $(DBT_WAREHOUSE_ARGS)
+	# its own target directory: docs generate overwrites run_results.json, which the metrics exporter reads
+	$(DBT_WAREHOUSE) docs generate --static --profiles-dir . --target-path "$(abspath $(WAREHOUSE_DIR))/docs" \
+		--log-path "$(abspath $(WAREHOUSE_DIR))/logs"
+	python research/elt_warehouse_report.py --db $(WAREHOUSE_DIR)/warehouse.duckdb --output $(WAREHOUSE_DIR)/report.html
+
+warehouse-metrics:
+	python research/elt_warehouse_metrics.py --db $(WAREHOUSE_DIR)/warehouse.duckdb --target $(WAREHOUSE_DIR)/target
+
+slo-test:
+	docker run --rm -v "$(CURDIR)/platform/config:/c:ro" --entrypoint promtool prom/prometheus:v3.16.0 test rules /c/slo_rules.test.yml
+
+# The project workflows without Airflow (docs/roadmap/ORCHESTRATION.md); the DAGs run the same stages.
+VARIANT ?= ok
+WORKFLOW = WORK="$(abspath $(WAREHOUSE_DIR))/workflows" PY=python DBT_BIN="$(DBT_BIN)" platform/workflow.sh
+
+workflow-refresh:
+	$(WORKFLOW) snapshot
+	$(WORKFLOW) load
+	$(WORKFLOW) build
+	$(WORKFLOW) report
+
+workflow-scenarios:
+	$(WORKFLOW) scenarios
+	$(MAKE) workflow-refresh DBT_BIN="$(DBT_BIN)"
+
+workflow-campaign:
+	RUN="make-$$(date +%Y%m%dT%H%M%S)" $(WORKFLOW) all $(VARIANT)
 
 pipeline:
 	python -m etl_benchmark

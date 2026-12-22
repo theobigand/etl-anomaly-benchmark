@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 import elt_duckdb
+import elt_warehouse as ew
 import obs_events
 import obs_failures
 import scenario as sc
@@ -199,6 +200,29 @@ def crash_before_commit(run: Run) -> dict[str, Any]:
     return {"detected": seen, "result": _attempt("load", run.process)}
 
 
+def warehouse_load_failure(run: Run) -> dict[str, Any]:
+    """Warehouse: does a load that dies midway keep the last snapshot, and does a rerun finish?"""
+    import duckdb
+
+    def count(con: Any) -> int:
+        return con.execute("select count(*) from raw_scn_orders").fetchone()[0]
+
+    previous = sc.generate(0, 10)
+    crash = _fail_once(OSError("disk write failed"), at=3)
+    with duckdb.connect() as warehouse:
+        ew.load_scenario(warehouse, previous)
+        try:
+            _attempt("warehouse_load", lambda: ew.load_scenario(warehouse, run.data, crash))
+        except OSError:
+            seen = "failed"
+        else:
+            seen = "not seen"
+        intact = count(warehouse) == len(ew.scenario_tables(previous)["raw_scn_orders"][1])
+        _attempt("warehouse_load", lambda: ew.load_scenario(warehouse, run.data))
+        replaced = count(warehouse) == len(ew.scenario_tables(run.data)["raw_scn_orders"][1])
+    return {"detected": seen, "result": run.process(), "extra_ok": intact and replaced}
+
+
 def memory_pressure(run: Run) -> dict[str, Any]:
     """Does the engine refuse work over its memory limit, and succeed once it is raised?"""
     run.process()
@@ -229,6 +253,7 @@ SCENARIOS: dict[str, Callable[[Run], dict[str, Any]]] = {
         transformation_failure,
         crash_before_commit,
         memory_pressure,
+        warehouse_load_failure,
     )
 }
 
@@ -292,11 +317,21 @@ DATABASE_SCENARIOS = {
 }
 
 
+def recovery_seconds(events: list[dict[str, Any]], recovered: bool) -> float | None:
+    """From the first failure seen to the completed run; ``None`` without both."""
+    failed = [e for e in events if e["event"] in ("stage.failed", "stage.retrying")]
+    done = [e for e in events if e["event"] == "run.completed"]
+    if not (recovered and failed and done):
+        return None
+    return round((done[-1]["timestamp"] - failed[0]["timestamp"]) / 1e9, 3)
+
+
 def _record(name: str, events: list[dict[str, Any]], entry: dict[str, Any]) -> dict[str, Any]:
     retried = any(e["event"] == "stage.retrying" for e in events)
     return {
         "scenario": name,
         **entry,
+        "recovery_seconds": recovery_seconds(events, entry["recovered"]),
         "events": [e["event"] for e in events],
         "telemetry": events,
         "retried": retried,

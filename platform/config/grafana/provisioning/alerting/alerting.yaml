@@ -73,3 +73,108 @@ groups:
               type: threshold
               expression: A
               conditions: [{evaluator: {type: gt, params: [0]}}]
+  - orgId: 1
+    name: project-operations
+    folder: ETL platform
+    interval: 10s
+    rules:
+      - uid: job-error-budget-spent
+        title: Job error budget spent
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: warning}
+        annotations:
+          summary: "Batch {{ $labels.batch }} has more failed jobs than its 99 percent objective allows"
+          action: Open the Job Reliability dashboard, read the failure classes of the batch, then its attempt log
+          dashboard: job-reliability
+          runbook: docs/roadmap/RUNBOOKS.md#job-error-budget-spent
+          resolution: Rerun the failed jobs after fixing the cause; the series clears when the warehouse is rebuilt with their success
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'etl_slo:job_error_budget_remaining', instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: lt, params: [0]}}]
+      - uid: data-check-failed
+        title: Warehouse data check failed
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: critical}
+        annotations:
+          summary: A model or data test of the last warehouse build did not pass
+          action: Read run_results.json of the build for the failing test and the warehouse guide for its owner
+          dashboard: job-reliability
+          runbook: docs/roadmap/RUNBOOKS.md#warehouse-data-check-failed
+          resolution: Fix the source data or the model and rebuild
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'etl_slo:data_check_pass_ratio', instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: lt, params: [1]}}]
+      - uid: warehouse-stale
+        title: Warehouse is stale
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: warning}
+        annotations:
+          summary: The warehouse has not been built for more than a day
+          action: Run make warehouse
+          dashboard: job-reliability
+          runbook: docs/roadmap/RUNBOOKS.md#warehouse-is-stale
+          resolution: Rebuild; the alert clears at the next scrape
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'etl_slo:warehouse_age_seconds', instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [86400]}}]
+      - uid: scenario-not-recovered
+        title: Failure scenario did not recover
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: warning}
+        annotations:
+          summary: "Scenario {{ $labels.scenario }} did not return to the expected result (synthetic)"
+          action: Read the scenario record in failures.json and rerun research/scenario_failures.py
+          dashboard: job-reliability
+          runbook: docs/roadmap/RUNBOOKS.md#failure-scenario-did-not-recover
+          resolution: Fix the recovery, rerun the scenarios and rebuild
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'etl_warehouse_scenario_recovered', instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: lt, params: [1]}}]

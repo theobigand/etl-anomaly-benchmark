@@ -81,15 +81,15 @@
    "adr": "ADR-0004",
    "layer": "ELT Compute",
    "name": "DuckDB, Arrow and Parquet",
-   "role": "Embedded ELT engine and query store for the synthetic pipeline and the archived telemetry.",
+   "role": "Embedded ELT engine, query store for archived telemetry and the research and operational warehouse.",
    "status": "used"
   },
   {
    "adr": "ADR-0005",
    "layer": "Data Modeling",
    "name": "dbt Core (dbt-duckdb)",
-   "role": "SQL staging and mart models with tests over the synthetic pipeline output.",
-   "status": "demonstrated"
+   "role": "Models, tests, contracts and lineage of the warehouse (catalog, coverage, study estimates, job operations, scenario).",
+   "status": "used"
   },
   {
    "adr": "ADR-0003",
@@ -116,8 +116,8 @@
    "adr": "ADR-0002",
    "layer": "Orchestration",
    "name": "Apache Airflow",
-   "role": "Runs the synthetic ELT and dbt pipeline and the orchestration drills.",
-   "status": "demonstrated"
+   "role": "Optional scheduling, retry and history for the three project workflows; grants no authorization.",
+   "status": "used"
   },
   {
    "adr": "ADR-0008",
@@ -158,15 +158,15 @@
    "adr": "ADR-0013",
    "layer": "Observability",
    "name": "Prometheus",
-   "role": "Metric store for stage durations, retries and data measurements.",
-   "status": "demonstrated"
+   "role": "Records the service level indicators over the warehouse metrics and holds pipeline metrics.",
+   "status": "used"
   },
   {
    "adr": "ADR-0014",
    "layer": "Observability",
    "name": "Grafana",
-   "role": "Provisioned dashboards and alerts over the three stores.",
-   "status": "demonstrated"
+   "role": "Job reliability dashboard and alerts over project operational telemetry, and the pipeline dashboards.",
+   "status": "used"
   },
   {
    "adr": "",

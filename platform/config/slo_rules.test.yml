@@ -1,0 +1,38 @@
+rule_files: [slo_rules.yml]
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'etl_warehouse_batch_jobs{batch="good"}'
+        values: '200x4'
+      - series: 'etl_warehouse_batch_jobs_succeeded{batch="good"}'
+        values: '199x4'
+      - series: 'etl_warehouse_batch_jobs{batch="bad"}'
+        values: '100x4'
+      - series: 'etl_warehouse_batch_jobs_succeeded{batch="bad"}'
+        values: '97x4'
+      - series: 'etl_warehouse_dbt_nodes{status="success"}'
+        values: '3x4'
+      - series: 'etl_warehouse_dbt_nodes{status="fail"}'
+        values: '1x4'
+      - series: 'etl_warehouse_built_timestamp_seconds'
+        values: '0x4'
+    promql_expr_test:
+      - expr: etl_slo:job_success_ratio
+        eval_time: 1m
+        exp_samples:
+          - {labels: 'etl_slo:job_success_ratio{batch="good"}', value: 0.995}
+          - {labels: 'etl_slo:job_success_ratio{batch="bad"}', value: 0.97}
+      - expr: round(etl_slo:job_error_budget_remaining, 0.001)
+        eval_time: 1m
+        exp_samples:
+          - {labels: '{batch="good"}', value: 0.5}
+          - {labels: '{batch="bad"}', value: -2}
+      - expr: etl_slo:data_check_pass_ratio
+        eval_time: 1m
+        exp_samples:
+          - {labels: 'etl_slo:data_check_pass_ratio', value: 0.75}
+      - expr: etl_slo:warehouse_age_seconds
+        eval_time: 1m
+        exp_samples:
+          - {labels: 'etl_slo:warehouse_age_seconds', value: 60}
