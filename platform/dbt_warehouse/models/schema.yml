@@ -72,7 +72,13 @@ models:
     description: Coverage ratios of the acquired provenance groups. Grain kpi.
     columns:
       - name: kpi
-        data_tests: [not_null, unique]
+        data_tests:
+          - not_null
+          - unique
+          - accepted_values:
+              arguments:
+                values: [coverage.groups_structurally_compatible, coverage.groups_executable,
+                         execution.groups_executed, faults.clusters_outcome_exposed]
   - name: fct_study_estimate
     description: Arm estimates of committed exploratory study reports. Grain (study, report, arm).
     columns:

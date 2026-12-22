@@ -100,6 +100,14 @@ def test_a_clean_load_passes_and_the_marts_hold_the_expected_values(inputs):
             "update raw_scn_expected_revenue set orders = orders + 1",
             "assert_revenue_matches_oracle",
         ),
+        (
+            "update raw_study_arm set arm = 'P-NOPE|registered|0.0|pooled'",
+            "assert_study_arm_protocol",
+        ),
+        (
+            "update raw_group_stage set stage = 'invented' where stage = 'executed'",
+            "accepted_values_mart_corpus_coverage_kpi",
+        ),
         ("update job_attempt set status = 'lost'", "accepted_values_stg_job_attempt_status"),
         ("alter table raw_scn_lines drop column qty", "assert_source_schema"),
         ("alter table raw_scn_orders alter customer_id type varchar", "assert_source_schema"),
