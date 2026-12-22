@@ -2,10 +2,10 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { App } from "./App";
+import { routerBasename } from "./lib/basename";
 import "./styles/monograph.css";
 
-const rawBase = import.meta.env.BASE_URL || "/";
-const basename = rawBase === "/" ? "/" : rawBase.replace(/\/+$/, "");
+const basename = routerBasename(import.meta.env.BASE_URL || "/");
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

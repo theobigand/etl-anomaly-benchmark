@@ -471,6 +471,25 @@ put("msScaleGain", _mc[("additive_vs_multiplicative", "scale[10.0]")]["main_effe
 put("msOrderGain", _mc[("swap_vs_order_violation", "order_violation[0.0]")]["main_effect"]["mean"], "+.2f")
 put("msBlankLoss", _mc[("sentinel_vs_blank", "missing_random[0.0]")]["main_effect"]["mean"], "+.2f")
 put("msJointGap", _mc[("single_vs_joint_columns", "shift_correlated[4.0]")]["family_interaction"]["mean"], "+.2f")
+_rx = j(_ev / "robustness-extension-2026-12-22/robustness_report.json")
+_rc = {(tuple(c["cell"]), c["detector"], c["metric"]): c["mean"] for c in _rx["primary"]["cell_means"]}
+_base = lambda op, s, d: _rc[((op, s, 0.0, 0.0), d, "auroc")]  # noqa: E731
+_dirty = lambda op, s, d: _rc[((op, s, 0.0, 0.1), d, "auroc")]  # noqa: E731
+put("rxRuns", sum(_rx[k]["planned"] for k in ("primary", "replicate")))
+put("rxPrevMax", max(abs(c["mean"]) for c in _rx["primary"]["contrasts"] if c["metric"] == "auroc" and c["cell"][2] and c["detector"] not in ("iforest", "learned_minus_rules")), ".2f")
+put("rxMissRuleClean", _base("missing_random", 0.0, "train_constraints"), ".2f")
+put("rxMissRuleDirty", _dirty("missing_random", 0.0, "train_constraints"), ".2f")
+put("rxShiftAeClean", _base("shift", 4.0, "autoencoder"), ".2f")
+put("rxShiftAeDirty", _dirty("shift", 4.0, "autoencoder"), ".2f")
+_ibm = j(_ev / "ibm-telemetry-2026-12-22/results.json")["arms"]
+_reg = [a for a in _ibm if a["arm"]["split"] == "registered" and a["arm"]["mode"] == "batch"]
+put("ibmArms", len(_ibm)); put("ibmRows", _reg[0]["future_rows"]); put("ibmPos", _reg[0]["future_positives"])
+put("ibmApMax", max(a["metrics"]["average_precision"] for a in _reg), ".3f")
+put("ibmAucMax", max(a["metrics"]["auroc"] for a in _reg), ".2f")
+put("ibmShare", _reg[0]["future_positives"] / _reg[0]["future_rows"], ".3f")
+_tp = j(_ev / "temporal-pilot-2026-12-22/report.json")["runs"]
+_far = lambda ad: sum(r["metrics"]["drift"]["false_alert_rate_after"] for r in _tp if r["scenario"] == "abrupt" and r["mode"] == "micro_batch" and r["adaptation"] == ad) / 12  # noqa: E731
+put("tpArms", len(_tp)); put("tpFrozenFar", _far("frozen"), ".2f"); put("tpDriftFar", _far("drift"), ".2f")
 _nr = j(_ev / "neural-reliability-2026-12-21/reliability_report.json")
 _idn = lambda mode: sum(v["identical_pairs"] for k, v in _nr["repro"].items() if k.endswith(mode))  # noqa: E731
 _prs = lambda mode: sum(v["pairs"] for k, v in _nr["repro"].items() if k.endswith(mode))  # noqa: E731

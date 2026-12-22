@@ -6380,6 +6380,305 @@
    "title": "Sensitivity to the fault-generation mechanism"
   },
   {
+   "contrasts": [
+    {
+     "arm": "ROC area",
+     "hi": 0.2933430648466692,
+     "interval": "90% cluster bootstrap",
+     "label": "misaligned_fields_v2: severity 0.0, prevalence 0.0, contamination 0.05, learned_minus_rules",
+     "lo": 0.013065736975306668,
+     "mean": 0.14173393298333356,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.2808728395271146,
+     "interval": "90% cluster bootstrap",
+     "label": "misaligned_fields_v2: severity 0.0, prevalence 0.0, contamination 0.1, learned_minus_rules",
+     "lo": 0.0006849179805308209,
+     "mean": 0.12969116180883353,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.025068733042714935,
+     "interval": "90% cluster bootstrap",
+     "label": "misaligned_fields_v2: severity 0.0, prevalence 0.05, contamination 0.0, learned_minus_rules",
+     "lo": -0.028524247379325476,
+     "mean": -0.0031182547124284574,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.023525947195255286,
+     "interval": "90% cluster bootstrap",
+     "label": "misaligned_fields_v2: severity 0.0, prevalence 0.1, contamination 0.0, learned_minus_rules",
+     "lo": -0.03822830051420178,
+     "mean": -0.009023807186030873,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.329995654774696,
+     "interval": "90% cluster bootstrap",
+     "label": "missing_random: severity 0.0, prevalence 0.0, contamination 0.05, learned_minus_rules",
+     "lo": 0.17828815036291346,
+     "mean": 0.2578074477142747,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.32139433376110865,
+     "interval": "90% cluster bootstrap",
+     "label": "missing_random: severity 0.0, prevalence 0.0, contamination 0.1, learned_minus_rules",
+     "lo": 0.17571438695391559,
+     "mean": 0.25199609995269834,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.02128288808595045,
+     "interval": "90% cluster bootstrap",
+     "label": "missing_random: severity 0.0, prevalence 0.05, contamination 0.0, learned_minus_rules",
+     "lo": -0.013089263123496068,
+     "mean": 0.003709824416061741,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.01778002709642684,
+     "interval": "90% cluster bootstrap",
+     "label": "missing_random: severity 0.0, prevalence 0.1, contamination 0.0, learned_minus_rules",
+     "lo": -0.008021582277437246,
+     "mean": 0.00390278829002977,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.32636079570130744,
+     "interval": "90% cluster bootstrap",
+     "label": "shift: severity 4.0, prevalence 0.0, contamination 0.05, learned_minus_rules",
+     "lo": 0.020668823833403897,
+     "mean": 0.16581609262654048,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.2934099419447113,
+     "interval": "90% cluster bootstrap",
+     "label": "shift: severity 4.0, prevalence 0.0, contamination 0.1, learned_minus_rules",
+     "lo": -0.01046325016085668,
+     "mean": 0.13696746742623456,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.007021185888353078,
+     "interval": "90% cluster bootstrap",
+     "label": "shift: severity 4.0, prevalence 0.05, contamination 0.0, learned_minus_rules",
+     "lo": -0.05273041673126827,
+     "mean": -0.018754027643906927,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.010131525820203964,
+     "interval": "90% cluster bootstrap",
+     "label": "shift: severity 4.0, prevalence 0.1, contamination 0.0, learned_minus_rules",
+     "lo": -0.03432931133444263,
+     "mean": -0.010973889774740698,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.05329790129972472,
+     "interval": "90% cluster bootstrap",
+     "label": "shift: severity 6.0, prevalence 0.0, contamination 0.0, learned_minus_rules",
+     "lo": -0.12511789888192687,
+     "mean": -0.01634435429578583,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.09890360436611964,
+     "interval": "90% cluster bootstrap",
+     "label": "shift: severity 8.0, prevalence 0.0, contamination 0.0, learned_minus_rules",
+     "lo": -0.18504072070553304,
+     "mean": -0.014351242722003754,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.04895125727570518,
+     "interval": "90% cluster bootstrap",
+     "label": "shift_correlated: severity 6.0, prevalence 0.0, contamination 0.0, learned_minus_rules",
+     "lo": -0.008615380366985366,
+     "mean": 0.01961834940408307,
+     "n": 6,
+     "reading": "not material"
+    },
+    {
+     "arm": "ROC area",
+     "hi": 0.0792332574376751,
+     "interval": "90% cluster bootstrap",
+     "label": "shift_correlated: severity 8.0, prevalence 0.0, contamination 0.0, learned_minus_rules",
+     "lo": 0.0019188654691129753,
+     "mean": 0.0408570380599666,
+     "n": 6,
+     "reading": "not material"
+    }
+   ],
+   "design": {
+    "arms": [
+     "misaligned_fields_v2",
+     "missing_random",
+     "shift",
+     "shift_correlated"
+    ],
+    "detectors": [
+     "isolation forest",
+     "k-nearest neighbours",
+     "autoencoder",
+     "generic rules",
+     "train-derived rules"
+    ],
+    "owner_seed": 20261229,
+    "tables": 6
+   },
+   "evidence_class": "injected",
+   "execution": {
+    "attempts": 1020,
+    "completed": 1020,
+    "planned": 1020,
+    "series": 2,
+    "stored_results": 1020,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "robustness_extension",
+   "limitations": [
+    "Injected faults on six real tables; contamination uses the same mechanism as the test fault.",
+    "Recall at a fixed budget is not comparable across prevalence levels; contrasts here are ROC area.",
+    "A first attempt was aborted for a runner defect and is kept with the evidence."
+   ],
+   "per_detector": [],
+   "question": "How does detection change with severity, with the share of faulty test rows and with faults in the training rows?",
+   "registration": "docs/roadmap/ROBUSTNESS_EXTENSION_PROTOCOL_2026-12-22.md",
+   "results": "verification/studies/robustness_extension_results_2026-12-22.md",
+   "spec_sha256": "5ad988d0226ec8b9558b6e146a62ac3130033a37ba34fc0c59d96b7c3b157b0b",
+   "status": "analysed",
+   "title": "Robustness to severity, prevalence and training contamination"
+  },
+  {
+   "contrasts": [],
+   "design": {
+    "arms": [
+     "one batch",
+     "daily micro-batches",
+     "three chronological partitions",
+     "random split"
+    ],
+    "detectors": [
+     "autoencoder",
+     "iforest",
+     "iqr",
+     "knn",
+     "running_zscore",
+     "zscore"
+    ],
+    "owner_seed": 20261229,
+    "tables": 1
+   },
+   "evidence_class": "natural",
+   "execution": {
+    "attempts": 65,
+    "completed": 65,
+    "planned": 65,
+    "series": 1,
+    "stored_results": 65,
+    "timed_out": 0,
+    "without_result": 0
+   },
+   "key": "natural_telemetry",
+   "limitations": [
+    "One system; operations telemetry, not ETL data or data-quality faults.",
+    "Average precision stays close to the share of positive intervals: no detector ranking is claimed.",
+    "The producers note imprecise window times and unlabelled abnormalities."
+   ],
+   "per_detector": [
+    {
+     "completed": 3,
+     "detector": "autoencoder (ROC area 0.78)",
+     "recall_by_arm": {
+      "early": 0.0,
+      "late": 0.22429906542056074,
+      "registered": 0.14953271028037382
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "iforest (ROC area 0.55)",
+     "recall_by_arm": {
+      "early": 0.0027548209366391185,
+      "late": 0.21495327102803738,
+      "registered": 0.12149532710280374
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "iqr (ROC area 0.49)",
+     "recall_by_arm": {
+      "early": 0.011019283746556474,
+      "late": 0.028037383177570093,
+      "registered": 0.028037383177570093
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "knn (ROC area 0.67)",
+     "recall_by_arm": {
+      "early": 0.005509641873278237,
+      "late": 0.04672897196261682,
+      "registered": 0.056074766355140186
+     },
+     "runs": 3
+    },
+    {
+     "completed": 3,
+     "detector": "zscore (ROC area 0.52)",
+     "recall_by_arm": {
+      "early": 0.005509641873278237,
+      "late": 0.028037383177570093,
+      "registered": 0.028037383177570093
+     },
+     "runs": 3
+    }
+   ],
+   "question": "Do unsupervised detectors find the producer's marked anomaly windows when only earlier intervals are used?",
+   "registration": "docs/roadmap/NATURAL_TELEMETRY_PROTOCOL_2026-12-22.md",
+   "results": "verification/studies/ibm_telemetry_results_2026-12-22.md",
+   "spec_sha256": "c4b8a1a0ba09016d9399e5cf7039d469d7c8d793b15d7104609f9f7d7c30a1ae",
+   "status": "analysed",
+   "title": "Annotated cloud telemetry, evaluated in time order"
+  },
+  {
    "contrasts": [],
    "design": {
     "arms": [
