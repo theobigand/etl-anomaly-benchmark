@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import sys
@@ -1195,3 +1196,23 @@ def test_the_factors_reach_the_engine_and_the_command_line(monkeypatch):
         argv += [f"--{key.replace('_', '-')}", str(value)]
     assert ex.main(argv) == 0
     assert {k: getattr(configs[0], k) for k in FACTORS} == FACTORS
+
+
+def test_the_command_wraps_the_run_in_a_span_only_with_events(
+    tmp_path, monkeypatch, restored_logging
+):
+    monkeypatch.delenv("ETLB_EVENTS", raising=False)
+    seen = []
+
+    @contextlib.contextmanager
+    def span(name, **attributes):
+        seen.append((name, attributes, "in"))
+        yield
+        seen.append((name, attributes, "out"))
+
+    monkeypatch.setattr(ex.obs_tracing, "span", span)
+    argv = ["--protocol", "P-TAB", "--output", str(tmp_path / "out")]
+    assert ex.main(argv) == 0 and seen == []
+    assert ex.main([*argv, "--events", str(tmp_path / "e.jsonl")]) == 0
+    attributes = {"protocol": "P-TAB", "detector": "rule_baseline", "mode": "synthetic"}
+    assert seen == [("unit_executor.run", attributes, side) for side in ("in", "out")]
