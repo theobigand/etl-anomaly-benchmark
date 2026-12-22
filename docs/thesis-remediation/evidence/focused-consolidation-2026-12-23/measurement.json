@@ -1,0 +1,993 @@
+{
+ "base_head": "c02b53da7e8b5bf29ef8302c7e35083925ea3187",
+ "command": "python -m mutmut run per module set in two scratch clones on case-sensitive APFS images, --max-children 3, single-threaded numerical libraries; the other modules are carried unchanged from the three records this one replaces (focused-temporal-2026-12-22, focused-executor-events-2026-12-22, focused-research-batch-2026-11-26)",
+ "date": "2026-12-23",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.13 (etl-mutation-venv)"
+ },
+ "kind": "local focused development measurement; not the controller campaign, not attested",
+ "modules": {
+  "research/acquisition.py": {
+   "eligible": 862,
+   "killed": 839,
+   "level": "L3",
+   "raw_score": 97.3,
+   "source_sha256": "a01271c9a81c39fae660688dd50535e5d8ff67563ba68198954ffbc973cab1c3",
+   "status": "PASS_RAW",
+   "survived": 23,
+   "threshold": 95
+  },
+  "research/acquisition_validate.py": {
+   "eligible": 668,
+   "killed": 657,
+   "level": "L3",
+   "raw_score": 98.4,
+   "source_sha256": "ba79cbc910265b42f4315b977cb8cfe3759211cacb05d9025b1f0defc776c7df",
+   "status": "PASS_RAW",
+   "survived": 11,
+   "threshold": 95
+  },
+  "research/batch_panel.py": {
+   "eligible": 418,
+   "killed": 416,
+   "level": "L3",
+   "raw_score": 99.5,
+   "source_sha256": "6803aa6f37f756d5fedcdedcaf9f26bc58776b0f142b4ac177480e67bbbfa14a",
+   "status": "PASS_RAW",
+   "survived": 2,
+   "threshold": 95
+  },
+  "research/batch_statistics.py": {
+   "eligible": 570,
+   "killed": 564,
+   "level": "L3",
+   "raw_score": 98.9,
+   "source_sha256": "d9cc9caed346c1acff59cd299cdb929c8ce2a0efee11a2f36f06e9f0d6ddda4e",
+   "status": "PASS_RAW",
+   "survived": 6,
+   "threshold": 95
+  },
+  "research/campaign_analysis.py": {
+   "eligible": 326,
+   "killed": 317,
+   "level": "L3",
+   "raw_score": 97.2,
+   "source_sha256": "0f5a0e4598ac8c54eaa73cbd4204fcf55280d0e6fdf3195686d161778997446e",
+   "status": "PASS_RAW",
+   "survived": 9,
+   "threshold": 95
+  },
+  "research/campaign_runner.py": {
+   "eligible": 317,
+   "killed": 312,
+   "level": "L3",
+   "raw_score": 98.42,
+   "source_sha256": "fff03230c58d8e1be0c00cdcece7f175caebf5ac345514057ac452af272f1a26",
+   "status": "PASS_RAW",
+   "survived": 5,
+   "threshold": 95
+  },
+  "research/dataset_catalog.py": {
+   "eligible": 782,
+   "killed": 774,
+   "level": "L3",
+   "raw_score": 99.0,
+   "source_sha256": "6a10e61cc7b1451dea9e8f98024e025679034e72ffe20e2549bdc78bec9d1bef",
+   "status": "PASS_RAW",
+   "survived": 8,
+   "threshold": 95
+  },
+  "research/detector_applicability.py": {
+   "eligible": 338,
+   "killed": 335,
+   "level": "L3",
+   "raw_score": 99.11,
+   "source_sha256": "f239a237665ba8a389ac02841381f188750fd06825df809ffffc20967b202eae",
+   "status": "PASS_RAW",
+   "survived": 3,
+   "threshold": 95
+  },
+  "research/detector_registry.py": {
+   "eligible": 462,
+   "killed": 462,
+   "level": "L3",
+   "raw_score": 100.0,
+   "source_sha256": "d57623e5ee4edb3300d85168afbab3a515e6c964374035e60a39574196aa9fcd",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 95
+  },
+  "research/duplicate_rules.py": {
+   "eligible": 134,
+   "killed": 130,
+   "level": "L3",
+   "raw_score": 97.01,
+   "source_sha256": "53e637c2ed1398af4223869430d6352de0e68e15e3c76eac7992cdef42b2689b",
+   "status": "PASS_RAW",
+   "survived": 4,
+   "threshold": 95
+  },
+  "research/engine_tuning.py": {
+   "eligible": 491,
+   "killed": 487,
+   "level": "L3",
+   "raw_score": 99.19,
+   "source_sha256": "bcff0f32dd4179a35a8bf30630acc06c4f1cd96b4956015c6592de6c3ee0fece",
+   "status": "PASS_RAW",
+   "survived": 4,
+   "threshold": 95
+  },
+  "research/experimental_views.py": {
+   "eligible": 18236,
+   "killed": 17788,
+   "level": "L3",
+   "raw_score": 97.5,
+   "source_sha256": "db7541bd6d14291a90266c33892e1d3f14aede34214fa91c4455cff7a3c087b9",
+   "status": "PASS_RAW",
+   "survived": 448,
+   "threshold": 95
+  },
+  "research/fault_protocols.py": {
+   "eligible": 870,
+   "killed": 851,
+   "level": "L3",
+   "raw_score": 97.8,
+   "source_sha256": "0f3d7b504c31dd862e498ecdb138270c08a00b348e89e37c4dcc386a67755e11",
+   "status": "PASS_RAW",
+   "survived": 19,
+   "threshold": 95
+  },
+  "research/flat_readiness.py": {
+   "eligible": 708,
+   "killed": 699,
+   "level": "L3",
+   "raw_score": 98.7,
+   "source_sha256": "078542b56192676a1cfa9717706154834efd9b301232734abb392424e721b192",
+   "status": "PASS_RAW",
+   "survived": 9,
+   "threshold": 95
+  },
+  "research/ground_truth.py": {
+   "eligible": 111,
+   "killed": 106,
+   "level": "L3",
+   "raw_score": 95.5,
+   "source_sha256": "b158826e244ce2a09f51b7945561ac0c97cb4bc00d31883d666aef9dbff1d62e",
+   "status": "PASS_RAW",
+   "survived": 5,
+   "threshold": 95
+  },
+  "research/injection_mechanisms.py": {
+   "eligible": 465,
+   "killed": 450,
+   "level": "L3",
+   "raw_score": 96.77,
+   "source_sha256": "8acfd9a0990f8aa3ef9eb138cf3313130be53a572dd758cd1202e9638f9d4e73",
+   "status": "PASS_RAW",
+   "survived": 15,
+   "threshold": 95
+  },
+  "research/injection_validation.py": {
+   "eligible": 890,
+   "killed": 866,
+   "level": "L3",
+   "raw_score": 97.3,
+   "source_sha256": "1fa9150ec5ce1153338693a287eb4f70d4c87d936aee010792676db03f04fc22",
+   "status": "PASS_RAW",
+   "survived": 24,
+   "threshold": 95
+  },
+  "research/injection_validation_units.py": {
+   "eligible": 938,
+   "killed": 904,
+   "level": "L3",
+   "raw_score": 96.38,
+   "source_sha256": "8454a2f75d7c7db6015bb59b0e401585843e3769ee2c2dc2ffb99ce7fb28634c",
+   "status": "PASS_RAW",
+   "survived": 34,
+   "threshold": 95
+  },
+  "research/label_sensitivity.py": {
+   "eligible": 431,
+   "killed": 426,
+   "level": "L4",
+   "raw_score": 98.8,
+   "source_sha256": "6d4795fbc5331b2761017f791edf4bef72889b355b9802e59fe68653b75165ad",
+   "status": "PASS_RAW",
+   "survived": 5,
+   "threshold": 98
+  },
+  "research/natural_temporal.py": {
+   "eligible": 559,
+   "killed": 556,
+   "level": "L4",
+   "raw_score": 99.5,
+   "source_sha256": "97b923906f49e9f231d4c47226e9b2b5b0641d8bfbdd9a6dca907b1d7894a52b",
+   "status": "PASS_RAW",
+   "survived": 3,
+   "threshold": 98
+  },
+  "research/natural_temporal_summary.py": {
+   "eligible": 578,
+   "killed": 571,
+   "level": "L4",
+   "raw_score": 98.8,
+   "source_sha256": "01f5d1a8173e96c633df1a604d4a547c6fa23f7821df548aa562f8f3c75c0802",
+   "status": "PASS_RAW",
+   "survived": 7,
+   "threshold": 98
+  },
+  "research/paired_inference.py": {
+   "eligible": 223,
+   "killed": 221,
+   "level": "L4",
+   "raw_score": 99.1,
+   "source_sha256": "3d51ff8534ad053fb4ea1238bfe148e7dd29ac7579c6b0de502658300e81d328",
+   "status": "PASS_RAW",
+   "survived": 2,
+   "threshold": 98
+  },
+  "research/parquet_reader.py": {
+   "eligible": 154,
+   "killed": 152,
+   "level": "L3",
+   "raw_score": 98.7,
+   "source_sha256": "17940298cbec188b45cfe0ca9b88e2e136ec9a9cda001a8cf63ee54edb08ad1c",
+   "status": "PASS_RAW",
+   "survived": 2,
+   "threshold": 95
+  },
+  "research/pilot_analysis.py": {
+   "eligible": 960,
+   "killed": 945,
+   "level": "L4",
+   "raw_score": 98.4,
+   "source_sha256": "b54936c223de6991233e3d6bc7ad1c3de12fb1767062223195e677f34d65d049",
+   "status": "PASS_RAW",
+   "survived": 15,
+   "threshold": 98
+  },
+  "research/pilot_mapping.py": {
+   "eligible": 87,
+   "killed": 86,
+   "level": "L2",
+   "raw_score": 98.9,
+   "source_sha256": "f56b4435401532a6c67c40dc1eae1ae9d36e3c11920756dac2b6a97670bb41f3",
+   "status": "PASS_RAW",
+   "survived": 1,
+   "threshold": 90
+  },
+  "research/pilot_panel_freeze.py": {
+   "eligible": 179,
+   "killed": 175,
+   "level": "L3",
+   "raw_score": 97.8,
+   "source_sha256": "4c6354f498f03aa3c783b9ba401ebf1c2111e76df9bbf8cf833fd160ed85448d",
+   "status": "PASS_RAW",
+   "survived": 4,
+   "threshold": 95
+  },
+  "research/pilot_runner.py": {
+   "eligible": 681,
+   "killed": 673,
+   "level": "L3",
+   "raw_score": 98.83,
+   "source_sha256": "de3c12363da4742ab9ebb6af40330f9415b3b6d784a58246fa5355535c06df04",
+   "status": "PASS_RAW",
+   "survived": 8,
+   "threshold": 95
+  },
+  "research/pipeline_batch.py": {
+   "eligible": 1040,
+   "killed": 1031,
+   "level": "L4",
+   "raw_score": 99.1,
+   "source_sha256": "f16864cf2b55d9be972905504ff7c2f80d952bade52ff6cea25abdd97d0c1eab",
+   "status": "PASS_RAW",
+   "survived": 9,
+   "threshold": 98
+  },
+  "research/pipeline_batch_summary.py": {
+   "eligible": 546,
+   "killed": 541,
+   "level": "L4",
+   "raw_score": 99.1,
+   "source_sha256": "61475c2682c0ede1ae7371a6c62a17bda1dbf081a4f4a40e429e586a6e561488",
+   "status": "PASS_RAW",
+   "survived": 5,
+   "threshold": 98
+  },
+  "research/protocol_engine.py": {
+   "eligible": 2205,
+   "killed": 2019,
+   "level": "L2",
+   "raw_score": 91.56,
+   "source_sha256": "4e517a0ecea7037fd2acd18b61af3e6fc0151c91c9c3cf18e8982cb755f124fa",
+   "status": "PASS_RAW",
+   "survived": 186,
+   "threshold": 90
+  },
+  "research/provenance_audit.py": {
+   "eligible": 402,
+   "killed": 389,
+   "level": "L3",
+   "raw_score": 96.8,
+   "source_sha256": "3f43fa89c8cb3b13cc243be54fa7b94035add218c0556f9cab405c96f1fde9c2",
+   "status": "PASS_RAW",
+   "survived": 13,
+   "threshold": 95
+  },
+  "research/readiness.py": {
+   "eligible": 450,
+   "killed": 450,
+   "level": "L3",
+   "raw_score": 100.0,
+   "source_sha256": "85d1bc0bf6691e69d56196e4d4357f2dca36c9b1f10089f3168e73e2c68f7b47",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 95
+  },
+  "research/registry_units.py": {
+   "eligible": 419,
+   "killed": 415,
+   "level": "L3",
+   "raw_score": 99.0,
+   "source_sha256": "42e5374d84ed5c40233b274a7011d2e6e41fd3dbb3194a4f313f3fda5d37ef4d",
+   "status": "PASS_RAW",
+   "survived": 4,
+   "threshold": 95
+  },
+  "research/relational_faults.py": {
+   "eligible": 183,
+   "killed": 183,
+   "level": "L4",
+   "raw_score": 100.0,
+   "source_sha256": "88c96baf2482ee06341d4762b80993d9e39a574f9ddfe4aed9539ed9b456ab34",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 98
+  },
+  "research/relational_units.py": {
+   "eligible": 516,
+   "killed": 503,
+   "level": "L3",
+   "raw_score": 97.48,
+   "source_sha256": "e70534a362ce3149692d92fcd920f740bea32d72b144157d05cb2a6b7a1758f2",
+   "status": "PASS_RAW",
+   "survived": 13,
+   "threshold": 95
+  },
+  "research/rule_baselines.py": {
+   "eligible": 188,
+   "killed": 188,
+   "level": "L3",
+   "raw_score": 100.0,
+   "source_sha256": "aaf3fcdd3cfe63b82466c915b9412046e8543e70fb97efbf3b92cdb5cb1a0f1e",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 95
+  },
+  "research/schema_rules.py": {
+   "eligible": 388,
+   "killed": 385,
+   "level": "L4",
+   "raw_score": 99.2,
+   "source_sha256": "3d34aac868d21f0d48b35aff9c9212ada0824bbc1098cb9e219f77199e558e86",
+   "status": "PASS_RAW",
+   "survived": 3,
+   "threshold": 98
+  },
+  "research/schema_rules_summary.py": {
+   "eligible": 246,
+   "killed": 243,
+   "level": "L3",
+   "raw_score": 98.8,
+   "source_sha256": "cd01205ddb193080e7974842d84588e1ad12329b77a409c8356321e2becce649",
+   "status": "PASS_RAW",
+   "survived": 3,
+   "threshold": 95
+  },
+  "research/study_coverage.py": {
+   "eligible": 368,
+   "killed": 364,
+   "level": "L2",
+   "raw_score": 98.9,
+   "source_sha256": "9b3b9b361fd78202887a638e3193432a12b7389ae92769a7c6e645b94247304b",
+   "status": "PASS_RAW",
+   "survived": 4,
+   "threshold": 90
+  },
+  "research/study_panel.py": {
+   "eligible": 71,
+   "killed": 70,
+   "level": "L3",
+   "raw_score": 98.6,
+   "source_sha256": "2bb0d41608338c3258b1fc3d98d9aab4571a3a37c1ae86af7e55159fa5ce64f3",
+   "status": "PASS_RAW",
+   "survived": 1,
+   "threshold": 95
+  },
+  "research/target_framework.py": {
+   "eligible": 983,
+   "killed": 937,
+   "level": "L3",
+   "raw_score": 95.3,
+   "source_sha256": "de0abb1a644a52b3d70d99c99be35444cac855c83e9f48d5aa158cf0784c0af6",
+   "status": "PASS_RAW",
+   "survived": 46,
+   "threshold": 95
+  },
+  "research/uci_wave2.py": {
+   "eligible": 456,
+   "killed": 455,
+   "level": "L3",
+   "raw_score": 99.8,
+   "source_sha256": "d281797cf44242ce08def02bc41874c271f1d0dd001290c454a4e26b29393c7c",
+   "status": "PASS_RAW",
+   "survived": 1,
+   "threshold": 95
+  },
+  "research/unit_executor.py": {
+   "eligible": 1419,
+   "killed": 1403,
+   "level": "L4",
+   "raw_score": 98.87,
+   "source_sha256": "7f87197f494e1c0b13be026cf7f2d23dac7b696d1fb89a3c47b1d7f9d3e4b633",
+   "status": "PASS_RAW",
+   "survived": 16,
+   "threshold": 98
+  },
+  "research/unit_natural.py": {
+   "eligible": 884,
+   "killed": 875,
+   "level": "L4",
+   "raw_score": 98.98,
+   "source_sha256": "2a6a3e58f3bac3e50c03bad7074ad2268778dcca8fcb5b7c7a1b9cd2b48b799e",
+   "status": "PASS_RAW",
+   "survived": 9,
+   "threshold": 98
+  },
+  "research/unit_scoring.py": {
+   "eligible": 352,
+   "killed": 335,
+   "level": "L3",
+   "raw_score": 95.2,
+   "source_sha256": "e44e388bb0498fb4ece0d91e385bf2825594271eb37a19790eada3521ef71f60",
+   "status": "PASS_RAW",
+   "survived": 17,
+   "threshold": 95
+  },
+  "research/unit_telemetry.py": {
+   "eligible": 467,
+   "killed": 458,
+   "level": "L4",
+   "raw_score": 98.07,
+   "source_sha256": "c15a562e767902fd2345adc309af8d5822a3de78d259998c8bd83ac73ac7dd19",
+   "status": "PASS_RAW",
+   "survived": 9,
+   "threshold": 98
+  },
+  "research/unit_temporal.py": {
+   "eligible": 1098,
+   "killed": 1077,
+   "level": "L4",
+   "raw_score": 98.09,
+   "source_sha256": "b9ecfeadc0c35ee68dc9f8b60faa418e454e1eb7ceb89ec16440193fbad2600b",
+   "status": "PASS_RAW",
+   "survived": 21,
+   "threshold": 98
+  },
+  "research/validity_summary.py": {
+   "eligible": 541,
+   "killed": 538,
+   "level": "L4",
+   "raw_score": 99.4,
+   "source_sha256": "74ed27e7ff26f204a2a320ed46644d4c3365678c3188b6023fb9ee5b8aa6cf7d",
+   "status": "PASS_RAW",
+   "survived": 3,
+   "threshold": 98
+  },
+  "research/xes_stream.py": {
+   "eligible": 281,
+   "killed": 268,
+   "level": "L3",
+   "raw_score": 95.4,
+   "source_sha256": "2c121ef4e0c9c5d8a537c9ae5047a19ce7f934f9532ac80f74c6935ef578549d",
+   "status": "PASS_RAW",
+   "survived": 13,
+   "threshold": 95
+  }
+ },
+ "notes": "Survivors are mainly library-default arguments and values already of the requested type; none is counted as killed and none is approved as equivalent. Survivor review was done by the measuring process, not independently.",
+ "remeasured": [
+  "research/duplicate_rules.py",
+  "research/injection_mechanisms.py",
+  "research/injection_validation.py",
+  "research/injection_validation_units.py",
+  "research/pilot_runner.py",
+  "research/relational_units.py",
+  "research/unit_natural.py"
+ ],
+ "survivors": {
+  "research/acquisition.py": [
+   "23 unresolved (22 survived, 1 timed out); not individually triaged"
+  ],
+  "research/acquisition_validate.py": [
+   "11 unresolved (11 survived, 0 timed out); not individually triaged"
+  ],
+  "research/batch_panel.py": [
+   "2 unresolved (0 survived, 2 timed out); not individually triaged"
+  ],
+  "research/batch_statistics.py": [
+   "6 unresolved (5 survived, 1 timed out); not individually triaged"
+  ],
+  "research/campaign_analysis.py": [
+   "9 survived; not individually owner-reviewed"
+  ],
+  "research/campaign_runner.py": [
+   "x_main__mutmut_50",
+   "x_main__mutmut_54",
+   "x_main__mutmut_59",
+   "x_main__mutmut_64",
+   "x_main__mutmut_67"
+  ],
+  "research/dataset_catalog.py": [
+   "8 unresolved (5 survived, 3 timed out); not individually triaged"
+  ],
+  "research/detector_applicability.py": [
+   "x_potential_eligibility__mutmut_21",
+   "x_potential_eligibility__mutmut_23",
+   "x_main__mutmut_2"
+  ],
+  "research/detector_registry.py": [],
+  "research/duplicate_rules.py": [
+   "research.duplicate_rules.x\u01c1DuplicateDistance\u01c1fit__mutmut_9",
+   "research.duplicate_rules.x\u01c1DuplicateDistance\u01c1_encode__mutmut_2",
+   "research.duplicate_rules.x\u01c1DuplicateDistance\u01c1score__mutmut_49",
+   "research.duplicate_rules.x\u01c1DuplicateDistance\u01c1score__mutmut_60"
+  ],
+  "research/engine_tuning.py": [
+   "x_run_trial__mutmut_3",
+   "x_select__mutmut_192",
+   "x_select__mutmut_198",
+   "x_select__mutmut_55"
+  ],
+  "research/experimental_views.py": [
+   "448 unresolved (443 survived, 5 timed out); not individually triaged"
+  ],
+  "research/fault_protocols.py": [
+   "19 unresolved (19 survived, 0 timed out); not individually triaged"
+  ],
+  "research/flat_readiness.py": [
+   "9 unresolved (9 survived, 0 timed out); not individually triaged"
+  ],
+  "research/ground_truth.py": [
+   "x_metrics__mutmut_18",
+   "x_metrics__mutmut_20",
+   "x_metrics__mutmut_23",
+   "x_metrics__mutmut_49",
+   "x_metrics__mutmut_7"
+  ],
+  "research/injection_mechanisms.py": [
+   "research.injection_mechanisms.x__floats__mutmut_2",
+   "research.injection_mechanisms.x_collective_shift__mutmut_17",
+   "research.injection_mechanisms.x__missing__mutmut_42",
+   "research.injection_mechanisms.x__missing__mutmut_44",
+   "research.injection_mechanisms.x__missing__mutmut_47",
+   "research.injection_mechanisms.x_missing_random__mutmut_4",
+   "research.injection_mechanisms.x__copy_rows__mutmut_38",
+   "research.injection_mechanisms.x__copy_rows__mutmut_46",
+   "research.injection_mechanisms.x__copy_rows__mutmut_47",
+   "research.injection_mechanisms.x__copy_rows__mutmut_58",
+   "research.injection_mechanisms.x_order_violation__mutmut_24",
+   "research.injection_mechanisms.x_order_violation__mutmut_27",
+   "research.injection_mechanisms.x_misaligned_fields_v2__mutmut_9",
+   "research.injection_mechanisms.x_embedded_value__mutmut_14",
+   "research.injection_mechanisms.x_embedded_value__mutmut_15"
+  ],
+  "research/injection_validation.py": [
+   "research.injection_validation.x__close__mutmut_3",
+   "research.injection_validation.x__close__mutmut_5",
+   "research.injection_validation.x__close__mutmut_9",
+   "research.injection_validation.x__close__mutmut_11",
+   "research.injection_validation.x__close__mutmut_18",
+   "research.injection_validation.x__close__mutmut_19",
+   "research.injection_validation.x__close__mutmut_21",
+   "research.injection_validation.x__check_shift_correlated__mutmut_46",
+   "research.injection_validation.x__locality__mutmut_2",
+   "research.injection_validation.x__locality__mutmut_7",
+   "research.injection_validation.x__locality__mutmut_8",
+   "research.injection_validation.x__locality__mutmut_16",
+   "research.injection_validation.x__locality__mutmut_21",
+   "research.injection_validation.x__locality__mutmut_27",
+   "research.injection_validation.x__check_collective_shift__mutmut_24",
+   "research.injection_validation.x__keys__mutmut_5",
+   "research.injection_validation.x__check_duplicate__mutmut_38",
+   "research.injection_validation.x__check_duplicate__mutmut_39",
+   "research.injection_validation.x__check_duplicate__mutmut_54",
+   "research.injection_validation.x__check_duplicate__mutmut_55",
+   "research.injection_validation.x__check_text__mutmut_98",
+   "research.injection_validation.x__check_text__mutmut_106",
+   "research.injection_validation.x_validate__mutmut_76",
+   "research.injection_validation.x_validate__mutmut_90"
+  ],
+  "research/injection_validation_units.py": [
+   "research.injection_validation_units.x__rows__mutmut_4",
+   "research.injection_validation_units.x__rows__mutmut_7",
+   "research.injection_validation_units.x_windows__mutmut_11",
+   "research.injection_validation_units.x_windows__mutmut_15",
+   "research.injection_validation_units.x_windows__mutmut_27",
+   "research.injection_validation_units.x_windows__mutmut_28",
+   "research.injection_validation_units.x_windows__mutmut_102",
+   "research.injection_validation_units.x_windows__mutmut_103",
+   "research.injection_validation_units.x_sequences__mutmut_48",
+   "research.injection_validation_units.x_sequences__mutmut_49",
+   "research.injection_validation_units.x_sequences__mutmut_66",
+   "research.injection_validation_units.x_sequences__mutmut_69",
+   "research.injection_validation_units.x_sequences__mutmut_70",
+   "research.injection_validation_units.x_relational__mutmut_29",
+   "research.injection_validation_units.x_relational__mutmut_30",
+   "research.injection_validation_units.x_relational__mutmut_35",
+   "research.injection_validation_units.x_validate_orphans__mutmut_30",
+   "research.injection_validation_units.x_validate_orphans__mutmut_77",
+   "research.injection_validation_units.x_validate_units__mutmut_1",
+   "research.injection_validation_units.x_validate_units__mutmut_2",
+   "research.injection_validation_units.x_validate_batch__mutmut_108",
+   "research.injection_validation_units.x_validate_batch__mutmut_161",
+   "research.injection_validation_units.x_validate_batch__mutmut_162",
+   "research.injection_validation_units.x_validate_batch__mutmut_226",
+   "research.injection_validation_units.x_validate_batch__mutmut_245",
+   "research.injection_validation_units.x_validate_batch__mutmut_248",
+   "research.injection_validation_units.x_validate_batch__mutmut_249",
+   "research.injection_validation_units.x_validate_batch__mutmut_252",
+   "research.injection_validation_units.x_validate_pipeline__mutmut_46",
+   "research.injection_validation_units.x_validate_pipeline__mutmut_47",
+   "research.injection_validation_units.x_validate_pipeline__mutmut_55",
+   "research.injection_validation_units.x_validate_pipeline__mutmut_72",
+   "research.injection_validation_units.x_validate_pipeline__mutmut_86",
+   "research.injection_validation_units.x_validate_pipeline__mutmut_87"
+  ],
+  "research/label_sensitivity.py": [
+   "5 unresolved (5 survived, 0 timed out); not individually triaged"
+  ],
+  "research/natural_temporal.py": [
+   "3 unresolved (3 survived, 0 timed out); not individually triaged"
+  ],
+  "research/natural_temporal_summary.py": [
+   "7 unresolved (7 survived, 0 timed out); not individually triaged"
+  ],
+  "research/paired_inference.py": [
+   "2 unresolved (2 survived, 0 timed out); not individually triaged"
+  ],
+  "research/parquet_reader.py": [
+   "2 unresolved (2 survived, 0 timed out); not individually triaged"
+  ],
+  "research/pilot_analysis.py": [
+   "15 survived; not individually owner-reviewed"
+  ],
+  "research/pilot_mapping.py": [
+   "1 survived; not individually owner-reviewed"
+  ],
+  "research/pilot_panel_freeze.py": [
+   "4 survived; not individually owner-reviewed"
+  ],
+  "research/pilot_runner.py": [
+   "research.pilot_runner.x_run_rows__mutmut_14",
+   "research.pilot_runner.x_run_rows__mutmut_15",
+   "research.pilot_runner.x_main__mutmut_65",
+   "research.pilot_runner.x_main__mutmut_70",
+   "research.pilot_runner.x_main__mutmut_74",
+   "research.pilot_runner.x_main__mutmut_79",
+   "research.pilot_runner.x_main__mutmut_91",
+   "research.pilot_runner.x_main__mutmut_99"
+  ],
+  "research/pipeline_batch.py": [
+   "9 unresolved (9 survived, 0 timed out); not individually triaged"
+  ],
+  "research/pipeline_batch_summary.py": [
+   "5 unresolved (5 survived, 0 timed out); not individually triaged"
+  ],
+  "research/protocol_engine.py": [
+   "x__all_changed__mutmut_29",
+   "x__all_changed__mutmut_32",
+   "x__all_changed__mutmut_33",
+   "x__all_changed__mutmut_35",
+   "x__all_changed__mutmut_38",
+   "x__all_changed__mutmut_66",
+   "x__all_changed__mutmut_67",
+   "x__all_changed__mutmut_72",
+   "x__all_changed__mutmut_75",
+   "x__all_changed__mutmut_80",
+   "x__all_changed__mutmut_82",
+   "x__all_changed__mutmut_85",
+   "x__all_changed__mutmut_88",
+   "x__all_changed__mutmut_89",
+   "x__bound_evidence__mutmut_2",
+   "x__bound_evidence__mutmut_24",
+   "x__bound_evidence__mutmut_26",
+   "x__bound_evidence__mutmut_27",
+   "x__bound_evidence__mutmut_29",
+   "x__bound_evidence__mutmut_33",
+   "x__bound_evidence__mutmut_34",
+   "x__bound_evidence__mutmut_45",
+   "x__bound_evidence__mutmut_47",
+   "x__bound_evidence__mutmut_58",
+   "x__bound_evidence__mutmut_60",
+   "x__detector_audit__mutmut_15",
+   "x__detector_audit__mutmut_18",
+   "x__detector_audit__mutmut_23",
+   "x__detector_audit__mutmut_25",
+   "x__featurize_protocol__mutmut_1",
+   "x__featurize_protocol__mutmut_13",
+   "x__featurize_protocol__mutmut_14",
+   "x__featurize_protocol__mutmut_15",
+   "x__featurize_protocol__mutmut_16",
+   "x__featurize_protocol__mutmut_17",
+   "x__featurize_protocol__mutmut_18",
+   "x__featurize_protocol__mutmut_19",
+   "x__featurize_protocol__mutmut_2",
+   "x__featurize_protocol__mutmut_21",
+   "x__featurize_protocol__mutmut_23",
+   "x__featurize_protocol__mutmut_25",
+   "x__featurize_protocol__mutmut_27",
+   "x__inject_rows__mutmut_16",
+   "x__inject_test__mutmut_291",
+   "x__inject_test__mutmut_297",
+   "x__inject_test__mutmut_67",
+   "x__inject_test__mutmut_85",
+   "x_build_parser__mutmut_2",
+   "x_build_parser__mutmut_3",
+   "x_check_unit_authorization__mutmut_23",
+   "x_check_unit_authorization__mutmut_34",
+   "x_check_unit_authorization__mutmut_35",
+   "x_check_unit_authorization__mutmut_4",
+   "x_check_unit_authorization__mutmut_61",
+   "x_check_unit_authorization__mutmut_63",
+   "x_evaluate_data__mutmut_1",
+   "x_evaluate_data__mutmut_130",
+   "x_evaluate_data__mutmut_133",
+   "x_evaluate_data__mutmut_14",
+   "x_evaluate_data__mutmut_146",
+   "x_evaluate_data__mutmut_147",
+   "x_evaluate_data__mutmut_15",
+   "x_evaluate_data__mutmut_153",
+   "x_evaluate_data__mutmut_158",
+   "x_evaluate_data__mutmut_159",
+   "x_evaluate_data__mutmut_16",
+   "x_evaluate_data__mutmut_196",
+   "x_evaluate_data__mutmut_2",
+   "x_evaluate_data__mutmut_213",
+   "x_evaluate_data__mutmut_214",
+   "x_evaluate_data__mutmut_215",
+   "x_evaluate_data__mutmut_216",
+   "x_evaluate_data__mutmut_217",
+   "x_evaluate_data__mutmut_218",
+   "x_evaluate_data__mutmut_219",
+   "x_evaluate_data__mutmut_220",
+   "x_evaluate_data__mutmut_227",
+   "x_evaluate_data__mutmut_261",
+   "x_evaluate_data__mutmut_262",
+   "x_evaluate_data__mutmut_266",
+   "x_evaluate_data__mutmut_267",
+   "x_evaluate_data__mutmut_34",
+   "x_evaluate_data__mutmut_37",
+   "x_evaluate_data__mutmut_42",
+   "x_evaluate_data__mutmut_52",
+   "x_evaluate_data__mutmut_59",
+   "x_evaluate_data__mutmut_69",
+   "x_evaluate_data__mutmut_76",
+   "x_evaluate_data__mutmut_8",
+   "x_evaluate_data__mutmut_9",
+   "x_evaluate_synthetic__mutmut_1",
+   "x_evaluate_synthetic__mutmut_10",
+   "x_evaluate_synthetic__mutmut_11",
+   "x_evaluate_synthetic__mutmut_14",
+   "x_evaluate_synthetic__mutmut_15",
+   "x_evaluate_synthetic__mutmut_18",
+   "x_evaluate_synthetic__mutmut_30",
+   "x_evaluate_synthetic__mutmut_9",
+   "x_get_profile__mutmut_2",
+   "x_get_profile__mutmut_3",
+   "x_main__mutmut_3",
+   "x_main__mutmut_38",
+   "x_main__mutmut_44",
+   "x_main__mutmut_5",
+   "x_main__mutmut_52",
+   "x_meets_floor__mutmut_1",
+   "x_meets_floor__mutmut_14",
+   "x_meets_floor__mutmut_2",
+   "x_partition_units__mutmut_109",
+   "x_partition_units__mutmut_112",
+   "x_partition_units__mutmut_115",
+   "x_partition_units__mutmut_118",
+   "x_partition_units__mutmut_124",
+   "x_partition_units__mutmut_15",
+   "x_partition_units__mutmut_261",
+   "x_partition_units__mutmut_262",
+   "x_partition_units__mutmut_269",
+   "x_partition_units__mutmut_62",
+   "x_partition_units__mutmut_73",
+   "x_partition_units__mutmut_80",
+   "x_partition_units__mutmut_82",
+   "x_partition_units__mutmut_91",
+   "x_partition_units__mutmut_93",
+   "x_partition_units__mutmut_94",
+   "x_partition_units__mutmut_98",
+   "x_plan_partitions__mutmut_40",
+   "x_plan_partitions__mutmut_5",
+   "x_plan_partitions__mutmut_6",
+   "x_plan_partitions__mutmut_78",
+   "x_plan_partitions__mutmut_79",
+   "x_plan_partitions__mutmut_80",
+   "x_plan_partitions__mutmut_81",
+   "x_synthetic_fixture__mutmut_1",
+   "x_synthetic_fixture__mutmut_2",
+   "x\u01c1RelationalFeaturizer\u01c1fit__mutmut_29",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_24",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_26",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_28",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_30",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_31",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_36",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_38",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_43",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_56",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_61",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_71",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_73",
+   "x\u01c1RelationalFeaturizer\u01c1transform__mutmut_8",
+   "x\u01c1TabularConstraints\u01c1fit__mutmut_1",
+   "x\u01c1TabularConstraints\u01c1fit__mutmut_5",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_10",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_14",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_25",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_26",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_3",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_30",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_36",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_38",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_4",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_49",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_50",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_52",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_55",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_57",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_64",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_66",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_72",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_75",
+   "x\u01c1TabularConstraints\u01c1score__mutmut_8",
+   "x\u01c1TypedTabFeaturizer\u01c1fit__mutmut_1",
+   "x\u01c1TypedTabFeaturizer\u01c1fit__mutmut_5",
+   "x\u01c1TypedTabFeaturizer\u01c1fit__mutmut_6",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_10",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_16",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_18",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_19",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_31",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_33",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_46",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_52",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_53",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_55",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_58",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_60",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_68",
+   "x\u01c1TypedTabFeaturizer\u01c1transform__mutmut_70"
+  ],
+  "research/provenance_audit.py": [
+   "13 unresolved (12 survived, 1 timed out); not individually triaged"
+  ],
+  "research/readiness.py": [],
+  "research/registry_units.py": [
+   "4 unresolved (4 survived, 0 timed out); not individually triaged"
+  ],
+  "research/relational_faults.py": [],
+  "research/relational_units.py": [
+   "research.relational_units.x_build_supplement__mutmut_16",
+   "research.relational_units.x_build_supplement__mutmut_18",
+   "research.relational_units.x_build_supplement__mutmut_35",
+   "research.relational_units.x_build_supplement__mutmut_36",
+   "research.relational_units.x_build_supplement__mutmut_38",
+   "research.relational_units.x_build_supplement__mutmut_41",
+   "research.relational_units.x_build_supplement__mutmut_43",
+   "research.relational_units.x_read_tables__mutmut_3",
+   "research.relational_units.x__parent_keys__mutmut_5",
+   "research.relational_units.x_relational_cells__mutmut_13",
+   "research.relational_units.x_main__mutmut_25",
+   "research.relational_units.x_main__mutmut_26",
+   "research.relational_units.x_main__mutmut_89"
+  ],
+  "research/rule_baselines.py": [],
+  "research/schema_rules.py": [
+   "3 unresolved (3 survived, 0 timed out); not individually triaged"
+  ],
+  "research/schema_rules_summary.py": [
+   "3 unresolved (3 survived, 0 timed out); not individually triaged"
+  ],
+  "research/study_coverage.py": [
+   "4 unresolved (4 survived, 0 timed out); not individually triaged"
+  ],
+  "research/study_panel.py": [
+   "1 survived; not individually owner-reviewed"
+  ],
+  "research/target_framework.py": [
+   "46 unresolved (36 survived, 10 timed out; 95.3%, threshold 95) on 2026-11-29 refresh (case-sensitive /Volumes/etlcs, etl-mutation-venv); timed-out mutants conservatively counted under survived"
+  ],
+  "research/uci_wave2.py": [
+   "1 unresolved (1 survived, 0 timed out); not individually triaged"
+  ],
+  "research/unit_executor.py": [
+   "research.unit_executor.x__load_seq__mutmut_14",
+   "research.unit_executor.x__load_seq__mutmut_19",
+   "research.unit_executor.x__load_seq__mutmut_28",
+   "research.unit_executor.x__load_seq__mutmut_30",
+   "research.unit_executor.x__load_seq__mutmut_34",
+   "research.unit_executor.x__load_seq__mutmut_36",
+   "research.unit_executor.x__load_seq__mutmut_42",
+   "research.unit_executor.x__load_seq__mutmut_62",
+   "research.unit_executor.x__load_seq__mutmut_64",
+   "research.unit_executor.x__load_seq__mutmut_65",
+   "research.unit_executor.x_build_parser__mutmut_211",
+   "research.unit_executor.x_build_parser__mutmut_215",
+   "research.unit_executor.x_build_parser__mutmut_222",
+   "research.unit_executor.x_build_parser__mutmut_223",
+   "research.unit_executor.x_event_reporter__mutmut_5",
+   "research.unit_executor.x_event_reporter__mutmut_12"
+  ],
+  "research/unit_natural.py": [
+   "research.unit_natural.x_resample__mutmut_6",
+   "research.unit_natural.x_load_metropt__mutmut_31",
+   "research.unit_natural.x_load_metropt__mutmut_41",
+   "research.unit_natural.x_predist_series__mutmut_32",
+   "research.unit_natural.x_load_predist__mutmut_22",
+   "research.unit_natural.x_verify_files__mutmut_11",
+   "research.unit_natural.x_main__mutmut_81",
+   "research.unit_natural.x_main__mutmut_84",
+   "research.unit_natural.x_main__mutmut_85"
+  ],
+  "research/unit_scoring.py": [],
+  "research/unit_telemetry.py": [
+   "x_labels_of__mutmut_24",
+   "x_labels_of__mutmut_27",
+   "x_labels_of__mutmut_28",
+   "x_load__mutmut_11",
+   "x_load__mutmut_55",
+   "x_load__mutmut_6",
+   "x_load__mutmut_9",
+   "x_main__mutmut_95",
+   "x_verify_files__mutmut_11"
+  ],
+  "research/unit_temporal.py": [
+   "x_chrono_bounds__mutmut_34",
+   "x_chrono_bounds__mutmut_39",
+   "x_evaluate__mutmut_203",
+   "x_evaluate__mutmut_208",
+   "x_evaluate__mutmut_41",
+   "x_run__mutmut_111",
+   "x_run__mutmut_357",
+   "x_run__mutmut_359",
+   "x_run__mutmut_360",
+   "x_run__mutmut_391",
+   "x_run__mutmut_442",
+   "x_run__mutmut_449",
+   "x_synthetic_series__mutmut_72",
+   "x_synthetic_series__mutmut_86",
+   "x_synthetic_series__mutmut_99",
+   "x_time_order__mutmut_9",
+   "x\u01c1RunningZScore\u01c1partial_fit__mutmut_1",
+   "x\u01c1RunningZScore\u01c1score__mutmut_17",
+   "x\u01c1RunningZScore\u01c1score__mutmut_8",
+   "x\u01c1_Model\u01c1score__mutmut_2",
+   "x\u01c1_Model\u01c1score__mutmut_4"
+  ],
+  "research/validity_summary.py": [
+   "3 unresolved (3 survived, 0 timed out); not individually triaged"
+  ],
+  "research/xes_stream.py": [
+   "13 unresolved (12 survived, 1 timed out); not individually triaged"
+  ]
+ }
+}
