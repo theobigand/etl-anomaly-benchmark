@@ -10,13 +10,19 @@
    "volume_freshness": 0.06283353858784893
   },
   "mean": 0.6124999999999999,
+  "mean_interval": [
+   0.5439163773148147,
+   0.6810243055555556
+  ],
   "required_at_estimate": 54,
   "required_at_upper": 152,
   "sigma": 0.1285065133051264,
   "sigma_interval": [
    0.0910333908795688,
    0.21818838407513164
-  ]
+  ],
+  "unexposed_clusters": 7,
+  "unexposed_mean": 0.5624007936507937
  },
  "e3_recurrence": [
   {

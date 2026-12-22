@@ -43,12 +43,16 @@ PINNED_FINGERPRINTS = {
     "measurement": "9cd603c619d15e17d3cbd9d14986b6f62bdb5611a5ba78fbd4d10ae8f4d7285d",
 }
 
+INVENTORY_REL = "verification/evidence/fault_inventory_2026-12-21/inventory.json"
+_INVENTORY = json.loads((ROOT / INVENTORY_REL).read_text())["counts"]
+
 ARCHITECTURE_PLANES = [
     {
         "id": "scientific",
-        "name": "Scientific Benchmark Plane (Frozen Core)",
+        "name": "Scientific Benchmark Plane",
         "boundary": (
-            "Protected by recipe-2 SHA-256 fingerprint (ADR-0001). "
+            "src/etl_benchmark and experiments are protected by the recipe-2 fingerprint "
+            "(ADR-0001); research/ modules are governed by tests and mutation records. "
             "Never imports platform or observability packages."
         ),
         "nodes": [
@@ -59,7 +63,10 @@ ARCHITECTURE_PLANES = [
             },
             {
                 "id": "fault-injectors",
-                "label": "Controlled Fault Operators (6 Row + 8 Batch + 5 Protocols)",
+                "label": (
+                    f"Controlled fault operators ({_INVENTORY['operators']}, "
+                    "inventory of 2026-12-21)"
+                ),
                 "path": "research/fault_protocols.py",
             },
             {
@@ -72,13 +79,18 @@ ARCHITECTURE_PLANES = [
                 "label": "Protocol Execution Engine (P-TAB..P-NEST, Freeze-Gated)",
                 "path": "research/protocol_engine.py",
             },
+            {
+                "id": "unit-temporal",
+                "label": "Ordered evaluation engine (chronological, micro-batch, stream)",
+                "path": "research/unit_temporal.py",
+            },
         ],
     },
     {
         "id": "operational",
         "name": "Industrial ELT & Orchestration Plane",
         "boundary": (
-            "Physically isolated under research/ and platform/; "
+            "Outside the fingerprinted code, under research/ and platform/; "
             "synthetic fixtures only while freeze holds."
         ),
         "nodes": [
@@ -243,8 +255,8 @@ BATCH_PILOT_REL = "verification/evidence/batch_pilot_2026-12-19/estimation.json"
 SCREENSHOTS_REL = "docs/thesis-remediation/evidence/observability-e2e-2026-11-29/screenshots"
 PUBLICATION_FILES = (
     "paper/main.pdf",
-    "slides/thesis_progress.pdf",
-    "slides/thesis_progress.html",
+    "slides/deck.pdf",
+    "slides/deck.html",
 )
 PUBLICATION_ASSET_DIRS = (
     ("slides/assets", "assets", "*.png"),
@@ -399,9 +411,13 @@ def _program_payload(root: Path) -> dict[str, Any]:
 
 def _batch_pilot(estimation: dict[str, Any]) -> dict[str, Any]:
     primary = estimation["primary"]
+    unexposed = estimation["primary_without_exposed_groups"]["bootstrap"]
     return {
         "clusters": primary["sources"],
         "mean": primary["bootstrap"]["mean"],
+        "mean_interval": [primary["bootstrap"]["low"], primary["bootstrap"]["high"]],
+        "unexposed_clusters": unexposed["clusters"],
+        "unexposed_mean": unexposed["mean"],
         "sigma": primary["sigma_hat"],
         "sigma_interval": primary["sigma_interval"],
         "required_at_estimate": primary["required_sources_at_sigma_hat"],
@@ -451,6 +467,12 @@ def export_all(
 
     facts = pf.load_facts(root, include_aiops_v1=False)
     facts["fingerprints"] = dict(PINNED_FINGERPRINTS)
+    facts["fault_inventory"] = dict(_read_json(root / INVENTORY_REL)["counts"])
+    facts["readiness"]["groups_exploratory_evaluated"] = sum(
+        count
+        for name, count in _read_json(root / MATRIX_REL)["counts"].items()
+        if name == "pilot_evidence" or name.startswith("exploratory_evaluation_")
+    )
     audit = _read_json(root / pf.PATHS["corpus_audit"])
     e2e = _read_json(root / pf.PATHS["e2e"])
     nlp = _read_json(root / pf.PATHS["nlp"])

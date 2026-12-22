@@ -21,7 +21,7 @@ export const WALKTHROUGH_STEPS: WalkthroughStep[] = [
     route: "/architecture",
     title: "Dual-Plane Architecture and 17 ADRs",
     guidance:
-      "Click any node in the interactive 3-plane diagram to inspect repository paths, browse the 17 Architecture Decision Records, and compare DuckDB vs. Spark benchmarks.",
+      "Click any node in the interactive 3-plane diagram to inspect repository paths, browse the 17 Architecture Decision Records, and read the telemetry overhead table.",
   },
   {
     step: 3,
@@ -35,7 +35,7 @@ export const WALKTHROUGH_STEPS: WalkthroughStep[] = [
     route: "/datasets",
     title: "12-State Readiness vs. Scientific Freeze",
     guidance:
-      "Compare the 235 technically executable groups (245/246 passing dry runs, 37/37 verified relational views) against the 47 batch-approved and 0 scientifically executed groups.",
+      "Compare the 235 technically executable groups (245/246 passing dry runs, 37/37 verified relational views) against the 47 batch-approved groups. No confirmatory run exists; exploratory evaluations are listed under Exploratory Program.",
   },
   {
     step: 5,
@@ -49,7 +49,7 @@ export const WALKTHROUGH_STEPS: WalkthroughStep[] = [
     route: "/experiments",
     title: "Protocol Contracts and Coupled Pilot Capacity",
     guidance:
-      "Inspect the 85/88 technical vs. 0/88 approved detector-unit applicability matrix and toggle Options A, B, and C in the coupled pilot capacity calculator (DE = 1.3).",
+      "Inspect the 85/88 technical vs. 0/88 approved for confirmatory use in the detector-unit applicability matrix and toggle Options A, B, and C in the coupled pilot capacity calculator (DE = 1.3).",
   },
   {
     step: 7,
@@ -70,7 +70,7 @@ export const WALKTHROUGH_STEPS: WalkthroughStep[] = [
     route: "/aiops",
     title: "Five-Way Multimodal Fusion Trade-Offs",
     guidance:
-      "Compare data_only, logs_only, metrics_traces, all_telemetry, and hybrid configurations: hybrid reaches 1.00 recall across all four domains while exposing 56.25 FAB/100.",
+      "Compare data_only, logs_only, metrics_traces, all_telemetry, and hybrid configurations: hybrid reaches 1.00 recall across all four domains on synthetic episodes while exposing 56.25 FAB/100.",
   },
   {
     step: 10,
@@ -82,16 +82,16 @@ export const WALKTHROUGH_STEPS: WalkthroughStep[] = [
   {
     step: 11,
     route: "/publications",
-    title: "Verification Pyramid, Paper PDF, and 32-Slide Deck",
+    title: "Verification Pyramid, Paper PDF, and Slide Deck",
     guidance:
-      "Review the reconstructed 35-page paper, launch the 32-slide HTML defense presentation, copy BibTeX, and verify claim-to-evidence lineage.",
+      "Review the reconstructed paper, launch the HTML defense presentation, copy BibTeX, and verify claim-to-evidence lineage.",
   },
 ];
 
 const NAV_ITEMS = [
   { to: "/", label: "Overview" },
   { to: "/architecture", label: "Architecture" },
-  { to: "/datasets", label: "Datasets (235)" },
+  { to: "/datasets", label: "Dataset Groups" },
   { to: "/simulator", label: "Fault Simulator" },
   { to: "/experiments", label: "Protocols & Pilot" },
   { to: "/observability", label: "Observability" },

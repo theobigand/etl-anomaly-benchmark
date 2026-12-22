@@ -12,13 +12,13 @@ const BIBTEX = `@mastersthesis{bigand2026etl,
 
 const PROVENANCE_MATRIX = [
   {
-    claim: "17-detector worked & 152-table pool benchmark (RQ1 to RQ4)",
+    claim: "17-detector worked & 152-table pool benchmark, RQ1 to RQ4 (injected faults; proxy labels in the pool)",
     scope: "Empirical benchmark",
     artifact: "verification/evidence/ (benchmark_*, full_registry/)",
     guard: "test_publication_tables.py, test_paper_tables.py",
   },
   {
-    claim: "Per-type recall specialization & severity curves (RQ2)",
+    claim: "Per-type recall specialization & severity curves, RQ2 (under the injection generator)",
     scope: "Empirical benchmark",
     artifact: "verification/evidence/ (severity.csv, typed_injection/)",
     guard: "test_paper_generated_sections.py",
@@ -48,7 +48,7 @@ const PROVENANCE_MATRIX = [
     guard: "test_operational_nlp.py, test_multimodal_fusion.py",
   },
   {
-    claim: "Verification layers, 23 faults, 91/91 focused mutation & web export",
+    claim: "Verification layers, deliberate code faults, focused mutation records & web export",
     scope: "Software governance",
     artifact: "verification/claims.json, final-measurement.json, focused records",
     guard: "test_manuscript_claims.py, test_l4_campaign_record.py, test_site_export.py",
@@ -72,7 +72,7 @@ export function PublicationsPage() {
       <header className="page-header">
         <div className="header-meta">
           <span className="kicker">Synchronized Thesis Deliverables</span>
-          <span className="scope-tag verified">Paper + 32-Slide Deck + Explorer in Sync</span>
+          <span className="scope-tag verified">Paper + Slide Deck + Explorer</span>
         </div>
         <h1>Academic Paper, Defense Presentation, and Provenance Matrix</h1>
         <p className="lede">
@@ -88,10 +88,10 @@ export function PublicationsPage() {
         <div className="grid-2">
           <div className="panel">
             <div className="kicker">Deliverable 1 / IEEEtran Manuscript</div>
-            <h2 style={{ marginTop: "0.3rem" }}>Reconstructed 35-Page Academic Paper</h2>
+            <h2 style={{ marginTop: "0.3rem" }}>Reconstructed Academic Paper</h2>
             <p className="muted">
               Complete IMRaD monograph with Prussian cross-reference links, vector PDF figures
-              (Cividis perceptual heatmaps, Type-42 embedded fonts), 36 verified references,
+              (Cividis perceptual heatmaps, Type-42 embedded fonts), a reference list,
               Dataset Registry v2 utilization, live observability, Corpus v2 AIOps, and Appendix F
               claim provenance.
             </p>
@@ -116,17 +116,16 @@ export function PublicationsPage() {
 
           <div className="panel">
             <div className="kicker">Deliverable 2 / Swiss Systems Monograph Deck</div>
-            <h2 style={{ marginTop: "0.3rem" }}>Reconstructed 32-Slide Defense Presentation</h2>
+            <h2 style={{ marginTop: "0.3rem" }}>Reconstructed Defense Presentation</h2>
             <p className="muted">
-              26 main defense slides plus 6 Q&amp;A backup slides verified across 7 Chromium font
-              configurations (0 layout issues), featuring zero badge pills, native SVG charts,
+              Main defense slides and Q&amp;A backup slides, featuring native SVG charts,
               genuine Grafana 13.3.2 screenshots, and oral speaker notes (press{" "}
               <code className="mono-inline">N</code> in the HTML deck).
             </p>
             <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap", marginTop: "0.9rem" }}>
               <a
                 className="btn btn-primary"
-                href={assetUrl("publications/thesis_progress.html")}
+                href={assetUrl("publications/deck.html")}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -134,7 +133,7 @@ export function PublicationsPage() {
               </a>
               <a
                 className="btn"
-                href={assetUrl("publications/thesis_progress.pdf")}
+                href={assetUrl("publications/deck.pdf")}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -148,7 +147,7 @@ export function PublicationsPage() {
       <section className="section">
         <div className="section-head">
           <h2>Claim-to-Evidence Provenance Matrix (Appendix F)</h2>
-          <span className="scope-tag">Every quantitative figure traces to committed archives</span>
+          <span className="scope-tag">Claim areas and their source artifacts</span>
         </div>
         <div className="table-wrap">
           <table>

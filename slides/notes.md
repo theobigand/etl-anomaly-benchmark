@@ -466,7 +466,7 @@ This is the one slide where I state the status in full. Exploratory studies eval
 
 Four conditions stand before a confirmatory result, and the first two are about data, not code.
 
-[step 1] Enough unexposed clusters: 416 are needed and 22 remain, because the exploratory studies exposed the rest (D-02).
+[step 1] Enough unexposed clusters: 416 are needed and 22 remain, because the exploratory studies exposed the rest.
 
 [step 2] Outcome-blind acquisition under an authorisation record, or a prospectively amended design approved by the owner. The sizing and the protocol have not been changed.
 

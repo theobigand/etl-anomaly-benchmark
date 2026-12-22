@@ -36,7 +36,7 @@ export function SimulatorPage() {
         </div>
         <h1>ETL Batch Fault Injection and Detector Family Simulator</h1>
         <p className="lede">
-          Explore the core empirical mechanism of RQ2 and RQ3 live in your browser. Inject one of
+          Illustrate the questions behind RQ2 and RQ3 with a toy generator in your browser. Inject one of
           the six ETL fault classes at varying severity and operating-point contamination, and
           compare how declarative rules, deduplication, statistical fences, multivariate scoring,
           and windowed drift monitors respond on identical rows.
@@ -147,8 +147,9 @@ export function SimulatorPage() {
             <div className="callout" style={{ marginTop: "0.9rem" }}>
               <p>
                 <strong>Interactive takeaway:</strong> try switching from <em>Missing values</em> to{" "}
-                <em>Multivariate outliers</em> and <em>Temporal drift</em>. Notice that no single
-                detector family owns all six regimes, and raising contamination increases recall
+                <em>Multivariate outliers</em> and <em>Temporal drift</em>. In this toy generator no single
+                family detects all six classes; this illustrates, and does not test, the benchmark
+                result. Raising contamination increases recall
                 while inflating clean-row false alarms.
               </p>
             </div>

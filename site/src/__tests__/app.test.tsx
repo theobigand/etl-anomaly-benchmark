@@ -49,7 +49,7 @@ describe("Interactive Thesis Explorer routes", () => {
     ["/experiments", /Protocol Contracts \(P-TAB to P-NEST\) and Coupled Pilot Capacity/i],
     ["/observability", /Observability Lab, Live Grafana 13\.3\.2 Renders, and 11 Runbooks/i],
     ["/aiops", /Operational NLP Template Shift and Five-Way Multimodal Fusion/i],
-    ["/program", /Group Coverage and E1-to-E3 Recurrence of the Exploratory Studies/i],
+    ["/program", /Group Coverage and Recurrence Between the First and Third Exploratory Studies/i],
     ["/studies", /Protocols, Arms, Contrasts, Costs and Failures of the Exploratory Studies/i],
     ["/results", /Empirical Benchmark Tables, PR Curves, Per-Type Matrix, and Decision Guide/i],
     ["/reproducibility", /Verification Pyramid, Mutation Governance, and Cryptographic Fingerprints/i],
