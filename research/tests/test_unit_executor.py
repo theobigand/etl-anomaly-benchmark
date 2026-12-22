@@ -1205,7 +1205,7 @@ def test_the_command_wraps_the_run_in_a_span_only_with_events(
     seen = []
 
     @contextlib.contextmanager
-    def span(name, **attributes):
+    def span(name, parent=None, **attributes):
         seen.append((name, attributes, "in"))
         yield
         seen.append((name, attributes, "out"))
@@ -1216,3 +1216,24 @@ def test_the_command_wraps_the_run_in_a_span_only_with_events(
     assert ex.main([*argv, "--events", str(tmp_path / "e.jsonl")]) == 0
     attributes = {"protocol": "P-TAB", "detector": "rule_baseline", "mode": "synthetic"}
     assert seen == [("unit_executor.run", attributes, side) for side in ("in", "out")]
+
+
+def test_under_the_job_runner_the_records_share_its_identifiers(
+    tmp_path, monkeypatch, restored_logging
+):
+    monkeypatch.setenv("ETL_CORR_PIPELINE_RUN_ID", "batch-7")
+    monkeypatch.setenv("ETLB_RUN_DIR", str(tmp_path / "attempt-1"))
+    seen = []
+
+    @contextlib.contextmanager
+    def span(name, parent=None, **attributes):
+        seen.append(parent["ETL_CORR_PIPELINE_RUN_ID"])
+        yield
+
+    monkeypatch.setattr(ex.obs_tracing, "span", span)
+    events = tmp_path / "events.jsonl"
+    argv = ["--protocol", "P-TAB", "--output", str(tmp_path / "out"), "--events", str(events)]
+    assert ex.main(argv) == 0 and seen == ["batch-7"]
+    records = [json.loads(line) for line in events.read_text().splitlines()]
+    assert {r["pipeline_run_id"] for r in records} == {"batch-7"}
+    assert {r["attempt_dir"] for r in records} == {str(tmp_path / "attempt-1")}

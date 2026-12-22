@@ -130,7 +130,7 @@
    "adr": "ADR-0009",
    "layer": "Instrumentation",
    "name": "OpenTelemetry and structlog",
-   "role": "Events, traces and metrics of the synthetic pipeline and runner, with redaction.",
+   "role": "Events, traces and metrics of the synthetic pipeline and runner, and opt-in events and spans of the job runner and executor, with redaction.",
    "status": "demonstrated"
   },
   {
@@ -151,7 +151,7 @@
    "adr": "ADR-0012",
    "layer": "Observability",
    "name": "Grafana Tempo",
-   "role": "Trace store for the synthetic pipeline stages.",
+   "role": "Trace store for the synthetic pipeline stages and for job and executor spans.",
    "status": "demonstrated"
   },
   {
