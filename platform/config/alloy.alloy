@@ -28,6 +28,17 @@ otelcol.exporter.prometheus "default" {
   forward_to = [prometheus.remote_write.default.receiver]
 }
 
+// PostgreSQL metrics through Alloy's built-in exporter: no second collector. The capture connector (#352) makes
+// the retained write-ahead log of its replication slot the signal that matters; pg_up is 0 when no server runs.
+prometheus.exporter.postgres "etl" {
+  data_source_names = [sys.env("PG_METRICS_DSN")]
+}
+
+prometheus.scrape "postgres" {
+  targets    = prometheus.exporter.postgres.etl.targets
+  forward_to = [prometheus.remote_write.default.receiver]
+}
+
 prometheus.remote_write "default" {
   endpoint { url = "http://prometheus:9090/api/v1/write" }
 }

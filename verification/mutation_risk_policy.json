@@ -967,6 +967,30 @@
   "verification/scaling.py": {
    "level": "L3",
    "reason": "Timing/scaling measurements affect reported experimental cost, not acceptance decisions."
+  },
+  "research/report_lineage.py": {
+   "level": "L3",
+   "reason": "Names the stored runs behind each published estimate; a wrong index misattributes published numbers."
+  },
+  "research/connectors.py": {
+   "level": "L2",
+   "reason": "Ingestion connectors of the synthetic reference scenario; errors affect platform marts, not scientific results."
+  },
+  "research/connector_postgres.py": {
+   "level": "L2",
+   "reason": "Change capture for the synthetic reference scenario; errors affect platform marts, not scientific results."
+  },
+  "research/engine_workloads.py": {
+   "level": "L2",
+   "reason": "Engineering workloads of the processing engine comparison, separate from benchmark results."
+  },
+  "research/engine_comparison.py": {
+   "level": "L2",
+   "reason": "Engineering measurement harness of the engine comparison, separate from benchmark results."
+  },
+  "research/event_stream.py": {
+   "level": "L2",
+   "reason": "Event transport scenario on synthetic orders, separate from benchmark results."
   }
  }
 }

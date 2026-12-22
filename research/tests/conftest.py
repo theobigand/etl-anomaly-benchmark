@@ -56,6 +56,13 @@ collect_ignore = (
 PLATFORM_TESTS = {
     "test_elt_duckdb.py": ("duckdb",),
     "test_telemetry_jobs.py": ("duckdb",),
+    "test_connectors.py": ("duckdb", "pyarrow"),
+    "test_event_stream.py": ("duckdb",),
+    "test_event_stream_live.py": ("duckdb", "kafka"),
+    "test_engine_comparison.py": ("duckdb", "pyarrow"),
+    "test_engine_comparison_live.py": ("duckdb", "pyarrow", "psycopg"),
+    "test_engine_comparison_spark.py": ("duckdb", "pyarrow", "pyspark"),
+    "test_connector_postgres_live.py": ("duckdb", "pyarrow", "psycopg"),
     "test_elt_warehouse_metrics.py": ("duckdb",),
     "test_elt_warehouse.py": ("duckdb", "pyarrow"),
     "test_dbt_warehouse.py": ("duckdb", "DBT_BIN"),

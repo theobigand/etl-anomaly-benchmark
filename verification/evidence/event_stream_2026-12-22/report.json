@@ -1,0 +1,28 @@
+{
+ "backlog_after_crash": 3860,
+ "crash_then_resume_matches": true,
+ "late": 39,
+ "latency_p95_s": 0.01,
+ "live_matches": true,
+ "monitor_matches": true,
+ "partitions": 3,
+ "produced": 3860,
+ "rate_per_s": 200,
+ "record": {
+  "connector": "kafka",
+  "deferred": 0,
+  "delivered": 4060,
+  "duplicates": 243,
+  "late": 39,
+  "loaded": 3817,
+  "quarantined": 0,
+  "reasons": {},
+  "refused": 0,
+  "retries": 0
+ },
+ "redelivered_or_repeated": 243,
+ "replay_matches": true,
+ "takeover_matches": true,
+ "takeover_seconds": 12.1,
+ "topic": "orders-1-2000-1797958852"
+}

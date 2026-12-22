@@ -18,7 +18,6 @@ through `*_PORT` variables.
 | core | stdlib tooling | none | 256 MiB | one-shot | the roadmap validator runs with no platform service |
 | elt | DuckDB 2.0.1, PyArrow | none | 1 GiB | one-shot | a Parquet file is written and queried |
 | etl | PySpark 4.3.0, Java runtime | none | 2 GiB | one-shot | a local-mode DataFrame is counted |
-| aiops | Drain3 0.9.11 | none | 512 MiB | one-shot | a log template is mined |
 | relational | PostgreSQL 18.7 | 55432 | 512 MiB | 28 MiB | insert, select, data kept after a restart, an invalid query fails |
 | mlops | MLflow 3.18.0 (SQLite, local artifacts) | 55000 | 1.5 GiB | about 1 GiB | experiment created, kept after a restart |
 | orchestration | Airflow 3.4.0, standalone, LocalExecutor | 58080 | 3 GiB | about 920 MiB | metadata database and scheduler report healthy |

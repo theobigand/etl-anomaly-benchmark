@@ -143,6 +143,8 @@ elt = ["duckdb==2.0.1"]
 dbt = ["dbt-core==1.12.7", "dbt-duckdb==1.11.1"]
 # PostgreSQL client for the disposable relational experiments (research/pg_relational.py, #145; ADR-0006).
 postgres = ["psycopg[binary]==3.3.9"]
+# Kafka client of the event arrangement (research/event_stream.py, #348; DR-0005), pure Python.
+events = ["kafka-python==3.0.13"]
 
 [tool.uv]
 # Preserve the observed scientific runtime while uv replaces the local Conda environment.

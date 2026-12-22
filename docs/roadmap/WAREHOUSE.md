@@ -55,8 +55,14 @@ Great Expectations has two separate uses that share no configuration or result: 
 pipeline (`research/ge_validation.py`) and the detector under study (`src/etl_benchmark/quality/`). Only the second is
 part of the benchmark.
 
-Lineage from a source to a mart is the dbt graph. Lineage from a published estimate to its run is
-`fct_study_estimate.source_path` and `source_sha256`; the study specification beside that report names the run.
+Lineage from a source to a mart is the dbt graph. Lineage from a published estimate to its stored runs is
+`fct_estimate_run` (grain: report, arm, run): the run directory, run folder, run digest and the SHA-256 of its result
+file. `python research/elt_warehouse_report.py --db <db> --trace <mean>` counts them per estimate. The index is
+`verification/evidence/report_lineage_*/lineage.csv.gz`, derived read only from the artifact store by
+`research/report_lineage.py`; no report was edited. It is accepted only when it reproduces each arm's clusters.
+The runs of the first three studies are replays at the registering commit (`run_origin = replay_reproduction`): the
+original run files were lost, so those rows show a reproduction, not the original execution. The structural study's
+replay completed four runs that had timed out originally; they belong to no published estimate.
 
 ## Is dbt worth its cost here
 

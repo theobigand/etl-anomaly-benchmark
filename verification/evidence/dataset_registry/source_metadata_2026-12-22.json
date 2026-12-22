@@ -1,0 +1,331 @@
+{
+ "applies_to": {
+  "flat_uci_101_C2a": [
+   "uci:101"
+  ],
+  "flat_uci_143_C1": [
+   "uci:143"
+  ],
+  "flat_uci_19_C2a": [
+   "uci:19"
+  ],
+  "flat_uci_22_C2a": [
+   "uci:22"
+  ],
+  "flat_uci_264_C1": [
+   "uci:264"
+  ],
+  "flat_uci_26_C2a": [
+   "uci:26"
+  ],
+  "flat_uci_396_C1": [
+   "uci:396"
+  ],
+  "flat_uci_536_C1": [
+   "uci:536"
+  ],
+  "flat_uci_69_C2a": [
+   "uci:69"
+  ],
+  "flat_uci_755_C1": [
+   "uci:755"
+  ],
+  "flat_uci_760_C1": [
+   "uci:760"
+  ],
+  "flat_uci_76_C2a": [
+   "uci:76"
+  ],
+  "flat_uci_942_C1": [
+   "uci:942"
+  ],
+  "loghub": [
+   "loghub"
+  ],
+  "monash_pedestrian": [
+   "monash_zenodo"
+  ],
+  "openalex": [
+   "openalex_works"
+  ],
+  "openfda_drug_label": [
+   "openfda_drug_label"
+  ],
+  "openfoodfacts": [
+   "openfoodfacts_products"
+  ],
+  "panels": [
+   "zen_rki_notaufnahme",
+   "zen_rki_hospitalisation"
+  ],
+  "series": [
+   "uci:172",
+   "uci:357",
+   "uci:360",
+   "uci:374",
+   "uci:492",
+   "uci:560",
+   "uci:799",
+   "uci:849",
+   "uci:851"
+  ],
+  "stackexchange": [
+   "stackexchange_dump"
+  ],
+  "ukspend": [
+   "ukspend_mhra",
+   "ukspend_nice",
+   "ukspend_charity_commission",
+   "ukspend_ofsted",
+   "ukspend_nhsbsa"
+  ]
+ },
+ "purpose": "Licence statements read from publisher pages or recorded at acquisition, for catalog rows whose registry states none. No exposure label is changed and no data was read.",
+ "sources": {
+  "loghub": {
+   "evidence_url": "https://raw.githubusercontent.com/logpai/loghub/dd61d0952749ee7963bde24220d1be5ede023033/LICENSE",
+   "identifier": "commit dd61d0952749ee7963bde24220d1be5ede023033",
+   "licence": "LogHub terms: research or academic use, with citation (not an open licence)",
+   "retrieved": "2026-12-22",
+   "statement": "The datasets are freely available for research or academic work, with the repository URL and paper cited."
+  },
+  "monash_zenodo": {
+   "evidence_url": "https://zenodo.org/api/records/<record>  (metadata.license.id)",
+   "identifier": null,
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry monash_zenodo."
+  },
+  "openalex_works": {
+   "evidence_url": "https://docs.openalex.org/ (data licence) and https://openalex.org/about",
+   "identifier": null,
+   "licence": "CC0-1.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry openalex_works."
+  },
+  "openfda_drug_label": {
+   "evidence_url": "https://open.fda.gov/terms/",
+   "identifier": null,
+   "licence": "CC0-1.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry openfda_drug_label."
+  },
+  "openfoodfacts_products": {
+   "evidence_url": "https://world.openfoodfacts.org/terms-of-use",
+   "identifier": null,
+   "licence": "ODbL-1.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry openfoodfacts_products."
+  },
+  "stackexchange_dump": {
+   "evidence_url": "https://stackoverflow.com/legal/terms-of-service/public",
+   "identifier": null,
+   "licence": "CC-BY-SA",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry stackexchange_dump."
+  },
+  "uci:101": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/101",
+   "identifier": "10.24432/C5688J",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:143": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/143",
+   "identifier": "10.24432/C59012",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:172": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/172",
+   "identifier": "10.24432/C5NG6W",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:19": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/19",
+   "identifier": "10.24432/C5JP48",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:22": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/22",
+   "identifier": "10.24432/C5DK5C",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:26": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/26",
+   "identifier": "10.24432/C59P43",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:264": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/264",
+   "identifier": "10.24432/C57G7J",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:357": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/357",
+   "identifier": "10.24432/C5X01N",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:360": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/360",
+   "identifier": "10.24432/C59K5F",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:374": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/374",
+   "identifier": "10.24432/C5VC8G",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:396": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/396",
+   "identifier": "10.24432/C5XS4Q",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:492": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/492",
+   "identifier": "10.24432/C5X60B",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:536": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/536",
+   "identifier": "10.24432/C5189C",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:560": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/560",
+   "identifier": "10.24432/C5F62R",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:69": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/69",
+   "identifier": "10.24432/C5M888",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:755": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/755",
+   "identifier": null,
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:76": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/76",
+   "identifier": "10.24432/C5P88W",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:760": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/760",
+   "identifier": "10.24432/C5861T",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:799": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/799",
+   "identifier": "10.24432/C5762W",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:849": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/849",
+   "identifier": "10.24432/C5B034",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:851": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/851",
+   "identifier": "10.24432/C52G8C",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "uci:942": {
+   "evidence_url": "https://archive.ics.uci.edu/dataset/942",
+   "identifier": "10.24432/C5P338",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "statement": "The dataset page states a Creative Commons Attribution 4.0 International licence."
+  },
+  "ukspend_charity_commission": {
+   "evidence_url": "https://ckan.publishing.service.gov.uk/dataset/financial-transactions-data-charity-commission (licence field) and https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "identifier": null,
+   "licence": "OGL-UK-3.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry ukspend_charity_commission."
+  },
+  "ukspend_mhra": {
+   "evidence_url": "https://ckan.publishing.service.gov.uk/dataset/financial-transactions-data-mhra (licence field) and https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "identifier": null,
+   "licence": "OGL-UK-3.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry ukspend_mhra."
+  },
+  "ukspend_nhsbsa": {
+   "evidence_url": "https://ckan.publishing.service.gov.uk/dataset/financial-transactions-data-nhsbsa (licence field) and https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "identifier": null,
+   "licence": "OGL-UK-3.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry ukspend_nhsbsa."
+  },
+  "ukspend_nice": {
+   "evidence_url": "https://ckan.publishing.service.gov.uk/dataset/financial-transactions-data-nice (licence field) and https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "identifier": null,
+   "licence": "OGL-UK-3.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry ukspend_nice."
+  },
+  "ukspend_ofsted": {
+   "evidence_url": "https://ckan.publishing.service.gov.uk/dataset/ofsted-spend-data (licence field) and https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "identifier": null,
+   "licence": "OGL-UK-3.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry ukspend_ofsted."
+  },
+  "zen_rki_hospitalisation": {
+   "evidence_url": "https://zenodo.org/api/records/24388435",
+   "identifier": null,
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry zen_rki_hospitalisation."
+  },
+  "zen_rki_notaufnahme": {
+   "evidence_url": "https://zenodo.org/api/records/24396501",
+   "identifier": null,
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-11-21",
+   "statement": "Recorded at acquisition in dataset_registry_v2/acquisition_sources.json, entry zen_rki_notaufnahme."
+  }
+ }
+}

@@ -19,6 +19,32 @@
 | MLflow | Run tags (`etl.trace_id`, `etl.pipeline_run_id`) | Not instrumented natively | Stage durations, dbt counts, data observability scalars | SQLite link table + MLflow tags |
 | Alloy, Loki, Tempo, Prometheus, Grafana | Native backend + Alloy file tailing | Native Tempo ingestion | Native Prometheus scrape/OTLP + 3 dashboards + 2 alert rules | Bidirectional Loki-to-Tempo links verified |
 
+## PostgreSQL metrics, signal consumers and investigation (2026-12-22, #349)
+
+Alloy's built-in exporter collects PostgreSQL metrics; no second collector was added. Checked live with the
+`observability` and `relational` profiles: `pg_up` and `pg_replication_slots_pg_wal_lsn_diff` reach Prometheus, the
+"Replication slot retains write-ahead log" alert fired with about 300 MB retained by an unread slot and returned to
+normal after the slot caught up. `e2e_check.sh` passed all eleven steps again with the exporter configured; the check queries the dashboard stat
+panels, including "Spark job runs", through Grafana.
+
+| Signal | Used by |
+|---|---|
+| Run, stage, retry and row metrics | pipeline dashboards, "Pipeline run failed" and "Stage retried" alerts |
+| Structured logs | failure panel, incident grouping, investigation by `pipeline_run_id` |
+| Traces | opened from a log line and back |
+| Data quality and drift metrics | data observability dashboard |
+| Job attempts and events | warehouse marts, job reliability dashboard, error budget alert |
+| PostgreSQL up and slot retention | pipeline reliability panels and the slot alert |
+
+To investigate a failed job: read its attempts in `mart_job_reliability` or the job ledger; take its `pipeline_run_id`;
+query Loki for that id; open the trace from the failing line; read the run and stage metrics around that time; check the
+data quality panel and `mart_scn_failure` for the recovery. The job-record part of this path (ledger to warehouse to id)
+is covered by tests, not by the live check.
+
+The added exporter's load on the server was not measured; instrumentation overhead of the pipeline is in
+[TELEMETRY_OVERHEAD](TELEMETRY_OVERHEAD.md). Cost measurements run without instrumentation: the comparison
+containers have no telemetry endpoint or environment.
+
 ## Complete 11-Step Scenario Verification (2026-11-29)
 
 Evidence artifact: `docs/thesis-remediation/evidence/observability-e2e-2026-11-29/e2e_report.json`.
@@ -47,6 +73,6 @@ Captured during the 2026-11-29 live run (`docs/thesis-remediation/evidence/obser
 
 ## Remaining Explicit Limitations
 
-- Spark's native JMX/Prometheus metrics sink and a standalone PostgreSQL exporter are not configured; Prometheus receives the metrics emitted by the platform wrappers around Spark and PostgreSQL.
+- Spark's native metrics sink is not configured: its jobs are too short to be scraped, so their counts and durations are exported over OTLP, and no scenario run uses Spark since the [engine comparison](ENGINE_COMPARISON.md).
 - dbt's native text log file is not shipped to Loki; structured stage events and `run_results.json` node metrics are exported instead.
 - All runs execute on synthetic data on a single local Docker host; real production retention tuning and multi-node scaling are outside thesis scope.

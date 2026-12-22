@@ -588,6 +588,7 @@
     "research/tests/test_prevalence_shift.py",
     "research/tests/test_protocol_engine.py",
     "research/tests/test_protocol_engine_amendments.py",
+    "research/tests/test_report_lineage.py",
     "research/tests/test_score_shift.py",
     "research/tests/test_site_export.py",
     "research/tests/test_temporal_decision.py",

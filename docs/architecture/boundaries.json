@@ -50,7 +50,7 @@
   {
    "name": "industrial",
    "patterns": [
-    "^research/(scenario|elt_|dbt_runner|spark_elt|pg_relational|backend_benchmark|ge_validation|parquet_reader)",
+    "^research/(connector|engine_c|engine_w|event_stream|scenario|elt_|dbt_runner|spark_elt|pg_relational|backend_benchmark|ge_validation|parquet_reader)",
     "^platform/"
    ]
   },
@@ -81,7 +81,7 @@
   {
    "name": "statistics",
    "patterns": [
-    "^research/(equivalence_comparison|paired_|source_clustered|batch_statistics|alert_budget|matched_alert|prevalence_shift|score_shift|label_sensitivity|analysis_design|campaign_analysis|e4_analysis|x1_analysis|fusion_analysis|extension_analysis|pilot_analysis|validity_summary|cost_study|temporal_|calibration|combination|pool_train_only_compare|pool_train_only_replay|pool_extension_summary|natural_temporal_summary|pipeline_batch_summary|schema_rules_summary|labelled_summary|full_registry_summary|typed_mixed_summary|alert_budget_summary)",
+    "^research/(equivalence_comparison|paired_|source_clustered|batch_statistics|alert_budget|matched_alert|prevalence_shift|score_shift|label_sensitivity|analysis_design|campaign_analysis|report_lineage|e4_analysis|x1_analysis|fusion_analysis|extension_analysis|pilot_analysis|validity_summary|cost_study|temporal_|calibration|combination|pool_train_only_compare|pool_train_only_replay|pool_extension_summary|natural_temporal_summary|pipeline_batch_summary|schema_rules_summary|labelled_summary|full_registry_summary|typed_mixed_summary|alert_budget_summary)",
     "^research/\\w+_summary\\.py$"
    ]
   }

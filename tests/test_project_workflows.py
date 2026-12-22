@@ -11,13 +11,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def campaign(work: Path, variant: str) -> tuple[int, str, list[tuple[str, str]]]:
+def campaign(work: Path, variant: str, root: Path = ROOT) -> tuple[int, str, list[tuple[str, str]]]:
     env = {**os.environ, "WORK": str(work), "PY": sys.executable, "RUN": "r"}
     # a small runner must not defer the jobs under test
     env["ETLB_RESOURCES__MIN_FREE_DISK_GB"] = "0.001"
     env["ETLB_RESOURCES__MIN_AVAILABLE_RAM_GB"] = "0.001"
     run = subprocess.run(
-        [str(ROOT / "platform" / "workflow.sh"), "campaign", variant],
+        [str(root / "platform" / "workflow.sh"), "campaign", variant],
         env=env,
         capture_output=True,
         text=True,
@@ -48,3 +48,12 @@ def test_a_real_run_without_a_valid_authorization_is_refused(tmp_path, variant, 
     assert ("0002", "failed") in entries
     attempt = tmp_path / "jobs" / "r" / "runs" / "0002" / "attempt-1"
     assert sorted(p.name for p in attempt.iterdir()) == ["MANIFEST.sha256", "STATUS.json"]
+
+
+def test_paths_with_spaces_reach_the_jobs_whole(tmp_path):
+    root = tmp_path / "a repo"
+    root.symlink_to(ROOT, target_is_directory=True)
+    code, _, entries = campaign(tmp_path / "a work", "flaky", root)
+    assert code == 1 and sorted(entries) == [("0000", "ok"), ("0001", "ok"), ("0002", "failed")]
+    code, output, _ = campaign(tmp_path / "a work", "forged", root)
+    assert "groups not covered by authorization" in output

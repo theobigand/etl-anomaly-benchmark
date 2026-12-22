@@ -9,3 +9,8 @@ union all
 select 'fct_study_estimate' from {{ ref('fct_study_estimate') }} group by study, report, arm having count(*) > 1
 union all
 select 'mart_job_recovery' from {{ ref('mart_job_recovery') }} group by batch, job_id having count(*) > 1
+union all
+select 'fct_estimate_run' from {{ ref('fct_estimate_run') }}
+group by source_path, arm, directory, run having count(*) > 1
+union all
+select 'mart_connector_delivery' from {{ ref('mart_connector_delivery') }} group by batch, connector having count(*) > 1

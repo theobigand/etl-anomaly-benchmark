@@ -21,17 +21,21 @@ REAL="--protocol P-TAB --detector zscore --mode real --purpose descriptive --stu
 campaign() {
   local variant="${1:-ok}" dir="$JOBS/$RUN"
   mkdir -p "$dir"
-  local run="$PY $REPO/research/unit_executor.py --output {run_dir}"
+  # the job runner splits each line like a shell, so paths are quoted for it
+  local run flag forged
+  run="$(printf '%q %q --output {run_dir}' "$PY" "$REPO/research/unit_executor.py")"
+  flag="$(printf %q "$dir/flag")"
+  forged="$(printf %q "$dir/forged.json")"
   {
     echo "$run --protocol P-TAB --detector zscore"
     echo "$run --protocol P-TAB --detector iforest"
     case "$variant" in
       ok) ;;
-      flaky) echo "sh -c \"test -f $dir/flag || { touch $dir/flag; exit 1; }\"" ;;
+      flaky) echo "sh -c \"test -f $flag || { touch $flag; exit 1; }\"" ;;
       unauthorized) echo "$run $REAL" ;;
       forged)
         echo '{"protocol": "P-TAB", "unit": "row", "groups": []}' > "$dir/forged.json"
-        echo "$run $REAL --authorization $dir/forged.json" ;;
+        echo "$run $REAL --authorization $forged" ;;
       *) echo "unknown variant: $variant" >&2; exit 2 ;;
     esac
   } > "$dir/commands.txt"

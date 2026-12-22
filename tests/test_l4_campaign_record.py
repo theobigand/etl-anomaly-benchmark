@@ -107,6 +107,8 @@ SUPPLEMENTS = (
     ROOT / "docs/thesis-remediation/evidence/focused-job-telemetry-2026-12-22/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-warehouse-2026-12-22/measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-warehouse-metrics-2026-12-22/measurement.json",
+    ROOT
+    / "docs/thesis-remediation/evidence/focused-platform-connectors-2026-12-22/measurement.json",
 )
 
 

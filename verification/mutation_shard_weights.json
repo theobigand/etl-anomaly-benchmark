@@ -232,5 +232,11 @@
  "verification/scaling.py": 307,
  "research/aggregate_unit.py": 335,
  "research/calibration.py": 268,
- "research/combination.py": 109
+ "research/combination.py": 109,
+ "research/report_lineage.py": 220,
+ "research/connectors.py": 812,
+ "research/connector_postgres.py": 264,
+ "research/engine_workloads.py": 1175,
+ "research/engine_comparison.py": 864,
+ "research/event_stream.py": 669
 }

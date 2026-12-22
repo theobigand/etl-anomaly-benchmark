@@ -17,7 +17,6 @@ EXPECTED = set(
         "orchestration",
         "mlops",
         "observability",
-        "aiops",
     ]
 )
 
