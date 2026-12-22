@@ -82,6 +82,16 @@ services:
       - ./probes:/opt/airflow/probes:ro
       - ../research:/opt/airflow/research:ro
       - ./dbt_orders:/opt/airflow/platform/dbt_orders:ro
+      # the project workflows (#468): code and committed facts only; no data directory is mounted
+      - ../research:/opt/airflow/repo/research:ro
+      - ../tools:/opt/airflow/repo/tools:ro
+      - ../contracts:/opt/airflow/repo/contracts:ro
+      - ../config:/opt/airflow/repo/config:ro
+      - ../src:/opt/airflow/repo/src:ro
+      - ../verification:/opt/airflow/repo/verification:ro
+      - ../docs:/opt/airflow/repo/docs:ro
+      - ../platform/dbt_warehouse:/opt/airflow/repo/platform/dbt_warehouse:ro
+      - ../platform/workflow.sh:/opt/airflow/repo/platform/workflow.sh:ro
       - etl-logs:/var/log/etl
     mem_limit: 3g
     healthcheck:
