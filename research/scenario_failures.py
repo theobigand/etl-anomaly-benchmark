@@ -239,8 +239,10 @@ def database_outage(dsn: str, name: str) -> str:
 
     def call() -> Any:
         tries.append(1)
-        target = f"{dsn} port=1" if len(tries) == 1 else dsn
         try:
+            from psycopg.conninfo import make_conninfo  # optional dependency; accepts URL DSNs
+
+            target = make_conninfo(dsn, port=1) if len(tries) == 1 else dsn
             with source.pg.connect(target, name) as conn:
                 return source.snapshot(conn)
         except source.pg.PgUnavailable as error:

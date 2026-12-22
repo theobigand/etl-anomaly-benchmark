@@ -58,6 +58,10 @@ PLATFORM_TESTS = {
     "test_dbt_integration.py": ("duckdb", "DBT_BIN"),  # a package, or an environment variable
     "test_operational_models.py": ("duckdb",),
     "test_pg_relational_live.py": ("psycopg", "PG_DSN"),
+    "test_scenario.py": ("duckdb", "pyarrow"),
+    "test_scenario_failures.py": ("duckdb", "pyarrow"),
+    "test_scenario_records.py": ("duckdb", "pyarrow", "psycopg"),
+    "test_scenario_pg_live.py": ("psycopg", "PG_DSN"),
 }
 
 
@@ -67,7 +71,7 @@ def _missing(requirement: str) -> bool:
     return importlib.util.find_spec(requirement) is None
 
 
-collect_ignore = [
+collect_ignore += [
     name
     for name, requirements in PLATFORM_TESTS.items()
     if os.environ.get("PLATFORM_REQUIRE") != "1" and any(_missing(r) for r in requirements)

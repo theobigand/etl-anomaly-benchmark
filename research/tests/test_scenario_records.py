@@ -255,12 +255,12 @@ def server(monkeypatch):
 
 def test_outage_scenario_connects_on_the_second_attempt(server):
     with sf.captured() as events:
-        assert sf.database_outage("dsn", "db") == "connected on attempt 2"
+        assert sf.database_outage("dbname=dsn", "db") == "connected on attempt 2"
     assert [(e["event"], e["stage"]) for e in events] == [
         ("stage.retrying", "extract"),
         ("stage.completed", "extract"),
     ]
-    assert server.log == [("connect", "dsn", "db")]
+    assert server.log == [("connect", "dbname=dsn", "db")]
 
 
 def test_lock_scenario_times_out_then_succeeds_after_the_release(server, monkeypatch):

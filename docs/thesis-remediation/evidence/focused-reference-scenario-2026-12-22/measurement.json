@@ -1,69 +1,126 @@
 {
-  "base_head": "02cf36e5e6e18bb6acd67fa1d5df6b4879a5bf46",
-  "command": "python -m mutmut run in a scratch copy holding research/ and src/etl_benchmark with a narrowed pyproject and the four scenario test files other than the live one; PG_DSN unset",
-  "date": "2026-12-22",
-  "environment": {
-    "mutmut": "3.8.x (etl-mutation-venv)",
-    "platform": "macOS arm64",
-    "python": "3.13"
+ "base_head": "02cf36e5e6e18bb6acd67fa1d5df6b4879a5bf46",
+ "command": "python -m mutmut run in a scratch copy holding research/ and src/etl_benchmark with a narrowed pyproject and the four scenario test files other than the live one; PG_DSN unset; scenario_failures re-measured after the outage scenario was fixed for URL connection strings, on a case-sensitive volume, the timing-dependent tier test deselected",
+ "date": "2026-12-22",
+ "environment": {
+  "mutmut": "3.8.x (etl-mutation-venv)",
+  "platform": "macOS arm64",
+  "python": "3.13"
+ },
+ "kind": "local focused development measurement of new engineering modules (issues #467, #353); not the controller campaign, not attested",
+ "modules": {
+  "research/scenario.py": {
+   "eligible": 425,
+   "killed": 414,
+   "level": "L2",
+   "raw_score": 97.4,
+   "source_sha256": "cfe70ac3b957153af5ddcb34da27a12461711783c632daf63508c2330d47a99a",
+   "status": "PASS_RAW",
+   "survived": 11,
+   "threshold": 90
   },
-  "kind": "local focused development measurement of new engineering modules (issues #467, #353); not the controller campaign, not attested",
-  "modules": {
-    "research/scenario.py": {
-      "eligible": 425,
-      "killed": 414,
-      "level": "L2",
-      "raw_score": 97.4,
-      "source_sha256": "cfe70ac3b957153af5ddcb34da27a12461711783c632daf63508c2330d47a99a",
-      "status": "PASS_RAW",
-      "survived": 11,
-      "threshold": 90
-    },
-    "research/scenario_failures.py": {
-      "eligible": 768,
-      "killed": 710,
-      "level": "L2",
-      "raw_score": 92.4,
-      "source_sha256": "3c6e3aebef1e8245a7741f031c5bddf8f9746308ddd635512bda1277bc787f29",
-      "status": "PASS_RAW",
-      "survived": 58,
-      "threshold": 90
-    },
-    "research/scenario_pipeline.py": {
-      "eligible": 445,
-      "killed": 424,
-      "level": "L2",
-      "raw_score": 95.3,
-      "source_sha256": "0660e15c8a6a9ce9840b7628c15a26aae38863e3fbf46d7cb03caf27c8598e12",
-      "status": "PASS_RAW",
-      "survived": 21,
-      "threshold": 90
-    },
-    "research/scenario_source.py": {
-      "eligible": 35,
-      "killed": 34,
-      "level": "L3",
-      "raw_score": 97.1,
-      "source_sha256": "dd2647b65e3becc2c5631fc3655458f4767e4e704c5f41fbfacdfee1a7701a88",
-      "status": "PASS_RAW",
-      "survived": 1,
-      "threshold": 95
-    }
+  "research/scenario_failures.py": {
+   "eligible": 773,
+   "killed": 715,
+   "level": "L2",
+   "raw_score": 92.5,
+   "source_sha256": "2faac01e6b3d0206db6df831fa3c5f54bcb24227e9e1f82ccf087cd4721f4f49",
+   "status": "PASS_RAW",
+   "survived": 58,
+   "threshold": 90
   },
-  "note": "No timeout. The live PostgreSQL tests are not part of the mutation selection; they passed separately against PostgreSQL 18.7.",
-  "survivors": {
-    "research/scenario.py": [
-      "11 survived; not individually reviewed, none marked equivalent"
-    ],
-    "research/scenario_failures.py": [
-      "58 survived; not individually reviewed, none marked equivalent"
-    ],
-    "research/scenario_pipeline.py": [
-      "21 survived; not individually reviewed, none marked equivalent"
-    ],
-    "research/scenario_source.py": [
-      "1 survived; not individually reviewed, none marked equivalent"
-    ]
+  "research/scenario_pipeline.py": {
+   "eligible": 445,
+   "killed": 424,
+   "level": "L2",
+   "raw_score": 95.3,
+   "source_sha256": "0660e15c8a6a9ce9840b7628c15a26aae38863e3fbf46d7cb03caf27c8598e12",
+   "status": "PASS_RAW",
+   "survived": 21,
+   "threshold": 90
   },
-  "working_tree": "clean"
+  "research/scenario_source.py": {
+   "eligible": 35,
+   "killed": 34,
+   "level": "L3",
+   "raw_score": 97.1,
+   "source_sha256": "dd2647b65e3becc2c5631fc3655458f4767e4e704c5f41fbfacdfee1a7701a88",
+   "status": "PASS_RAW",
+   "survived": 1,
+   "threshold": 95
+  }
+ },
+ "note": "No timeout. The live PostgreSQL tests are not part of the mutation selection; they passed separately against PostgreSQL 18.7.",
+ "survivors": {
+  "research/scenario.py": [
+   "11 survived; not individually reviewed, none marked equivalent"
+  ],
+  "research/scenario_failures.py": [
+   "research.scenario_failures.x\u01c1Capture\u01c1emit__mutmut_16",
+   "research.scenario_failures.x\u01c1Capture\u01c1emit__mutmut_26",
+   "research.scenario_failures.x__fail_once__mutmut_3",
+   "research.scenario_failures.x__fail_once__mutmut_4",
+   "research.scenario_failures.x\u01c1Run\u01c1process__mutmut_9",
+   "research.scenario_failures.x_source_unavailable__mutmut_3",
+   "research.scenario_failures.x_source_unavailable__mutmut_4",
+   "research.scenario_failures.x_source_unavailable__mutmut_5",
+   "research.scenario_failures.x_schema_change__mutmut_11",
+   "research.scenario_failures.x_schema_change__mutmut_16",
+   "research.scenario_failures.x_schema_change__mutmut_28",
+   "research.scenario_failures.x_schema_change__mutmut_29",
+   "research.scenario_failures.x_schema_change__mutmut_30",
+   "research.scenario_failures.x_missing_events__mutmut_20",
+   "research.scenario_failures.x_missing_events__mutmut_22",
+   "research.scenario_failures.x_invalid_reference__mutmut_42",
+   "research.scenario_failures.x_invalid_reference__mutmut_53",
+   "research.scenario_failures.x_invalid_reference__mutmut_54",
+   "research.scenario_failures.x_transformation_failure__mutmut_16",
+   "research.scenario_failures.x_transformation_failure__mutmut_17",
+   "research.scenario_failures.x_transformation_failure__mutmut_18",
+   "research.scenario_failures.x_transformation_failure__mutmut_23",
+   "research.scenario_failures.x_transformation_failure__mutmut_27",
+   "research.scenario_failures.x_transformation_failure__mutmut_28",
+   "research.scenario_failures.x_crash_before_commit__mutmut_5",
+   "research.scenario_failures.x_crash_before_commit__mutmut_9",
+   "research.scenario_failures.x_crash_before_commit__mutmut_21",
+   "research.scenario_failures.x_crash_before_commit__mutmut_22",
+   "research.scenario_failures.x_crash_before_commit__mutmut_23",
+   "research.scenario_failures.x_crash_before_commit__mutmut_28",
+   "research.scenario_failures.x_crash_before_commit__mutmut_32",
+   "research.scenario_failures.x_crash_before_commit__mutmut_33",
+   "research.scenario_failures.x_memory_pressure__mutmut_3",
+   "research.scenario_failures.x_memory_pressure__mutmut_6",
+   "research.scenario_failures.x_memory_pressure__mutmut_7",
+   "research.scenario_failures.x_memory_pressure__mutmut_10",
+   "research.scenario_failures.x_memory_pressure__mutmut_11",
+   "research.scenario_failures.x_memory_pressure__mutmut_13",
+   "research.scenario_failures.x_memory_pressure__mutmut_14",
+   "research.scenario_failures.x_memory_pressure__mutmut_15",
+   "research.scenario_failures.x_memory_pressure__mutmut_28",
+   "research.scenario_failures.x_memory_pressure__mutmut_29",
+   "research.scenario_failures.x_database_outage__mutmut_2",
+   "research.scenario_failures.x_database_outage__mutmut_3",
+   "research.scenario_failures.x_database_outage__mutmut_19",
+   "research.scenario_failures.x_database_outage__mutmut_20",
+   "research.scenario_failures.x_lock_contention__mutmut_21",
+   "research.scenario_failures.x_lock_contention__mutmut_22",
+   "research.scenario_failures.x_constraint_violation__mutmut_35",
+   "research.scenario_failures.x_constraint_violation__mutmut_36",
+   "research.scenario_failures.x_constraint_violation__mutmut_37",
+   "research.scenario_failures.x_constraint_violation__mutmut_38",
+   "research.scenario_failures.x_constraint_violation__mutmut_48",
+   "research.scenario_failures.x_constraint_violation__mutmut_49",
+   "research.scenario_failures.x_run_database_scenario__mutmut_1",
+   "research.scenario_failures.x_run_all__mutmut_9",
+   "research.scenario_failures.x_run_all__mutmut_20",
+   "research.scenario_failures.x_run_all__mutmut_23"
+  ],
+  "research/scenario_pipeline.py": [
+   "21 survived; not individually reviewed, none marked equivalent"
+  ],
+  "research/scenario_source.py": [
+   "1 survived; not individually reviewed, none marked equivalent"
+  ]
+ },
+ "working_tree": "clean"
 }
