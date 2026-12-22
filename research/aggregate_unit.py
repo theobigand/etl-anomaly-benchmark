@@ -11,7 +11,6 @@ from collections import defaultdict
 from typing import Any
 
 import numpy as np
-import obs_failures as of
 import pandas as pd
 
 #: operator -> (fault unit, what it breaks)
@@ -22,6 +21,10 @@ OPERATORS = {
 }
 DETAIL = ("group", "quantity", "price", "amount")
 AGGREGATE = ("lines", "total")
+
+
+class Inapplicable(ValueError):
+    """The tables cannot carry the requested fault."""
 
 
 def synthetic(groups: int, seed: int) -> dict[str, pd.DataFrame]:
@@ -57,11 +60,11 @@ def _check(data: dict[str, pd.DataFrame]) -> None:
     detail, aggregate = data["detail"], data["aggregate"]
     columns = [detail[c] for c in DETAIL] + [aggregate[c] for c in AGGREGATE]
     if not all(pd.api.types.is_integer_dtype(c) for c in columns):
-        raise of.InapplicableFailure("the constraints need integer columns without missing values")
+        raise Inapplicable("the constraints need integer columns without missing values")
     if not (detail.index.is_unique and aggregate.index.is_unique):
-        raise of.InapplicableFailure("line and group identifiers must be unique")
+        raise Inapplicable("line and group identifiers must be unique")
     if any(violations(data).values()):
-        raise of.InapplicableFailure("the clean tables already break a constraint")
+        raise Inapplicable("the clean tables already break a constraint")
 
 
 def inject(
@@ -79,9 +82,9 @@ def inject(
     else:
         candidates = list(aggregate.index[aggregate["total"] != 0])
     if not 0 < faults <= len(candidates):
-        raise of.InapplicableFailure(f"{faults} faults requested among {len(candidates)} units")
+        raise Inapplicable(f"{faults} faults requested among {len(candidates)} units")
     if operator != "stale_aggregate" and not severity > 0:
-        raise of.InapplicableFailure("severity is a positive relative error")
+        raise Inapplicable("severity is a positive relative error")
     rng = np.random.default_rng(seed)
     chosen = sorted(candidates[i] for i in rng.choice(len(candidates), faults, replace=False))
     for unit in chosen:

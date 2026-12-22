@@ -63,7 +63,7 @@
   {
    "name": "faults",
    "patterns": [
-    "^research/(?!\\w*_summary)(injection|ground_truth|duplicate_rules|fault_protocols|pipeline_faults|relational_faults|relational_units|typed_(benchmark|masking|mixed|summary|train_only)|pipeline_batch|batch_panel|chrono_)"
+    "^research/(?!\\w*_summary)(injection|ground_truth|duplicate_rules|fault_protocols|pipeline_faults|relational_faults|relational_units|typed_(benchmark|masking|mixed|summary|train_only)|pipeline_batch|batch_panel|chrono_|aggregate_unit)"
    ]
   },
   {
@@ -81,7 +81,7 @@
   {
    "name": "statistics",
    "patterns": [
-    "^research/(equivalence_comparison|paired_|source_clustered|batch_statistics|alert_budget|matched_alert|prevalence_shift|score_shift|label_sensitivity|analysis_design|campaign_analysis|e4_analysis|x1_analysis|fusion_analysis|extension_analysis|pilot_analysis|validity_summary|cost_study|temporal_|pool_train_only_compare|pool_train_only_replay|pool_extension_summary|natural_temporal_summary|pipeline_batch_summary|schema_rules_summary|labelled_summary|full_registry_summary|typed_mixed_summary|alert_budget_summary)",
+    "^research/(equivalence_comparison|paired_|source_clustered|batch_statistics|alert_budget|matched_alert|prevalence_shift|score_shift|label_sensitivity|analysis_design|campaign_analysis|e4_analysis|x1_analysis|fusion_analysis|extension_analysis|pilot_analysis|validity_summary|cost_study|temporal_|calibration|combination|pool_train_only_compare|pool_train_only_replay|pool_extension_summary|natural_temporal_summary|pipeline_batch_summary|schema_rules_summary|labelled_summary|full_registry_summary|typed_mixed_summary|alert_budget_summary)",
     "^research/\\w+_summary\\.py$"
    ]
   }

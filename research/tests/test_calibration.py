@@ -68,3 +68,89 @@ def test_oracle_holds_the_target_on_normal_rows():
     scores, _ = shifted()
     alerts = cal.oracle(scores, np.zeros(2000, dtype=bool), 500)
     assert alerts.mean() == pytest.approx(0.01)
+
+
+def series():
+    rng = np.random.default_rng(7)
+    scores = rng.normal(size=960)
+    scores[240:] += 1.0
+    scores[600:] *= 1.5
+    scores[[5, 300, 301]] = np.nan
+    return scores
+
+
+@pytest.mark.parametrize(
+    ("method", "alerts", "thresholds"),
+    [
+        ("fixed", 175, 0.0),
+        ("rolling7", 31, 2851.878346),
+        ("rolling30", 47, 2603.673703),
+        ("exponential", 32, 2814.906703),
+        ("censored7", 273, 993.33622),
+        ("on_drift", 32, 2638.097848),
+        ("feedback", 36, 2737.268721),
+    ],
+)
+def test_every_method_is_pinned_on_a_drifting_series(method, alerts, thresholds):
+    scores = series()
+    out = cal.calibrate(scores, np.nan_to_num(scores) > 2.0, 24, method)
+    assert set(out) == {"alerts", "threshold"} and out["alerts"].dtype == bool
+    assert int(out["alerts"].sum()) == alerts
+    assert round(float(np.nansum(out["threshold"])), 6) == thresholds
+
+
+def test_the_oracle_is_pinned_and_an_unknown_method_is_named():
+    labels = np.zeros(960, bool)
+    labels[::11] = True
+    alerts = cal.oracle(series(), labels, 24)
+    assert alerts.dtype == bool and int(alerts.sum()) == 46
+    assert np.flatnonzero(alerts)[:6].tolist() == [7, 34, 44, 49, 79, 103]
+    with pytest.raises(ValueError) as caught:
+        cal.calibrate(series(), labels, 24, "other")
+    assert str(caught.value) == f"method is one of {cal.METHODS}"
+
+
+def test_the_weighted_quantile_takes_the_first_row_that_reaches_the_share():
+    values, even = np.array([3.0, 1.0, 2.0, 4.0]), np.ones(4)
+    assert cal.weighted_quantile(values, even, 0.5) == 2.0  # exactly half the weight
+    assert cal.weighted_quantile(values, even, 0.5000001) == 3.0
+    assert cal.weighted_quantile(values, even, 1.0) == 4.0
+
+
+@pytest.mark.parametrize("method", [m for m in cal.METHODS if m not in ("fixed", "on_drift")])
+def test_a_score_equal_to_the_threshold_does_not_alert(method):
+    out = cal.calibrate(np.ones(240), np.zeros(240, bool), 24, method, warmup=100)
+    assert not out["alerts"].any() and out["threshold"][-1] == 1.0
+
+
+def test_inputs_are_converted_to_numbers_and_flags():
+    scores = [float(i % 7) for i in range(72)]
+    scores[50] = None
+    fixed, labels = [0, 1] * 36, [0] * 71 + [1]
+    out = cal.calibrate(scores, fixed, 24, "rolling7", warmup=24)
+    assert out["alerts"].dtype == bool and not out["alerts"][50]
+    alerts = cal.oracle(scores, labels, 24)
+    assert alerts.dtype == bool and not alerts[50]
+
+
+def test_the_oracle_starts_at_the_first_row_and_ignores_ties():
+    scores = np.zeros(48)
+    scores[0] = 9.0
+    alerts = cal.oracle(scores, np.zeros(48, bool), 24)
+    assert np.flatnonzero(alerts).tolist() == [0]
+
+
+def test_feedback_stays_a_quantile_level_under_constant_alerting():
+    rising = np.arange(2400, dtype=float)
+    out = cal.calibrate(rising, np.zeros(2400, bool), 24, "feedback", warmup=24)
+    assert out["alerts"][24:].all()
+    assert out["threshold"][-1] == rising[: 2400 - 24][-30 * 24 :].max()
+
+
+def test_the_drift_reference_is_the_first_seven_days():
+    rng = np.random.default_rng(1)
+    scores = rng.normal(size=24 * 24)
+    scores[24 * 7 :] += 0.8
+    out = cal.calibrate(scores, np.zeros(len(scores), bool), 24, "on_drift", warmup=24 * 8)
+    assert int(out["alerts"].sum()) == 9
+    assert round(float(np.nansum(out["threshold"])), 6) == 1080.168228
