@@ -21,7 +21,7 @@ outputs and are not tracked.
 
 ## Build from a clean checkout
 
-1. Environment: `conda env create -f environment.yml` (or the locked install in `verification/runner/install_locked.sh`), then
+1. Environment: `make env` and `source .venv/bin/activate` (or the locked install in `verification/runner/install_locked.sh`), then
    use that interpreter for every Python command. The manuscript needs `latexmk` with TeX Live packages `XCharter`, `tgheros`,
    `zi4`, `newtxmath`, `microtype`, `booktabs`, `multirow`, `supertabular`, `tikz`, `cite`.
 2. Manuscript: `PYTHON=<python> paper/build.sh`. It regenerates the macros, tables and figures from the archived evidence,

@@ -6,7 +6,7 @@ repository. Tracking it is not a release: nothing here is deployed, given a DOI 
 ## Build
 
 ```bash
-PYTHON=~/miniconda3/envs/etl-benchmark/bin/python paper/build.sh    # or: make paper
+PYTHON=.venv/bin/python paper/build.sh    # after `make env`; or: make paper
 ```
 
 `build.sh` regenerates `build/facts.tex` (about 290 macros), `build/tables.tex` and the vector figures in `figures/` from the

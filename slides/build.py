@@ -4,7 +4,7 @@
 ``--check`` builds into a temporary directory and fails when the committed deck, notes or inventory differ.
 
 Facts come from research/publication_facts.py via data.py. That module needs numpy; when the interpreter lacks it the
-build re-runs itself with the project conda environment (or .venv). No network, no external assets."""
+build re-runs itself with the project uv environment (.venv). No network, no external assets."""
 import os, pathlib, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -12,9 +12,9 @@ ROOT = HERE.parent
 try:
     import numpy  # noqa: F401
 except ModuleNotFoundError:
-    for py in (pathlib.Path.home() / "miniconda3/envs/etl-benchmark/bin/python", ROOT / ".venv/bin/python"):
-        if py.exists() and os.environ.get("DECK_REEXEC") != "1":
-            sys.exit(subprocess.call([str(py), __file__, *sys.argv[1:]], env={**os.environ, "DECK_REEXEC": "1"}))
+    py = ROOT / ".venv/bin/python"
+    if py.exists() and os.environ.get("DECK_REEXEC") != "1":
+        sys.exit(subprocess.call([str(py), __file__, *sys.argv[1:]], env={**os.environ, "DECK_REEXEC": "1"}))
     sys.exit("numpy missing and no project environment found")
 
 CHECK = "--check" in sys.argv
