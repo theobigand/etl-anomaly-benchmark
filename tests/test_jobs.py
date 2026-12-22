@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import shlex
 import sys
 import threading
@@ -309,3 +310,64 @@ def test_run_dir_placeholder_in_the_command_is_replaced_by_the_attempt_directory
     attempt = tmp_path / "runs" / "p" / "attempt-1"
     assert got == {"p": "ok"} and (attempt / "out.txt").read_text() == "x"
     assert run_seal.verify(attempt) == []
+
+
+@pytest.fixture
+def restored_logging():
+    """``event_reporter`` configures the process-wide logging; later tests must not inherit it."""
+    root = logging.getLogger()
+    handlers, level = root.handlers[:], root.level
+    yield
+    for handler in root.handlers[:]:
+        if handler not in handlers:
+            root.removeHandler(handler)
+            handler.close()
+    root.setLevel(level)
+    logging.captureWarnings(False)
+
+
+def test_events_follow_each_job_and_change_no_outcome(tmp_path, restored_logging):
+    batch = [
+        jobs.Job("a", py("pass"), tmp_path / "runs/a"),
+        jobs.Job("b", py("raise SystemExit(3)")),
+    ]
+
+    def run(name, report):
+        ledger = tmp_path / f"{name}.jsonl"
+        status = jobs.run_jobs(
+            batch if name == "one" else [jobs.Job(j.id, j.command) for j in batch],
+            ledger,
+            BUDGET,
+            tmp_path / name,
+            ram=ram(8),
+            cpus=1,
+            poll_seconds=0.05,
+            report=report,
+        )
+        return status, [(e["id"], e["status"]) for e in entries(ledger)]
+
+    events = tmp_path / "events.jsonl"
+    with_events = run("one", jobs.event_reporter(events, "batch-1"))
+
+    def broken(event, **fields):
+        raise OSError("collector down")
+
+    assert with_events == run("two", None) == run("three", broken)
+    seen = [json.loads(line) for line in events.read_text().splitlines()]
+    assert {e["pipeline_run_id"] for e in seen} == {"batch-1"}
+    assert [(e["event"], e.get("stage")) for e in seen] == [
+        ("run.started", None),
+        ("stage.started", "a"),
+        ("stage.completed", "a"),
+        ("stage.started", "b"),
+        ("stage.failed", "b"),
+        ("run.failed", None),
+    ]
+    assert seen[1]["run_dir"] == seen[2]["run_dir"] == str(tmp_path / "runs/a/attempt-1")
+    assert (seen[4]["failure_class"], seen[4]["returncode"], seen[4]["attempt"]) == (
+        "processing",
+        3,
+        1,
+    )
+    assert seen[2]["duration_s"] >= 0 and seen[2]["peak_scratch_bytes"] >= 0
+    assert seen[5]["not_ok"] == ["b"]
