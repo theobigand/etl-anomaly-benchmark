@@ -30,7 +30,8 @@
    "4tu_sepsis",
    "austin_apd_cad",
    "cincinnati_ecc_calls",
-   "cincinnati_fire_cad"
+   "cincinnati_fire_cad",
+   "ibm_cloud_console_v1.0"
   ],
   "exploratory": [
    "openml_197",
@@ -107,9 +108,9 @@
    "panel_sha256": "36cbd9dbc0a432f157a9f07e849a1f98859be24822042fa6489918e4919a3ca2"
   },
   "descriptive": {
-   "exposure_ledger": "verification/evidence/event-window-real-2026-12-20/exposure_ledger.json",
-   "panel": "verification/evidence/event-window-real-2026-12-20/panel.json",
-   "panel_sha256": "45b78c5b45f55ca530e8101bf0fd3e4c586a9539c21a84836c00fa217a0d8e2d"
+   "exposure_ledger": "verification/evidence/ibm-telemetry-2026-12-22/exposure_ledger.json",
+   "panel": "verification/evidence/ibm-telemetry-2026-12-22/panel.json",
+   "panel_sha256": "36b8161174ebb10862ecc7ab2675bbd3372ee70a60fa22b732821cfcfdc4fb47"
   },
   "exploratory": {
    "exposure_ledger": "verification/evidence/exploratory-e5-non-uci-2026-12-19/exposure_ledger.json",

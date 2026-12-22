@@ -1,0 +1,235 @@
+{
+ "coder": "E",
+ "entries": [
+  {
+   "id": "I24",
+   "symptom": "Traffic records from some caching nodes are missing, so global pageviews are under-reported by 2-8%.",
+   "primary": "B1",
+   "mechanism": "configuration: automatic upgrade left incompatible Varnish and varnishkafka versions",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "A partial shortfall in row counts; T4 is the alternative because whole nodes stopped sending for an interval."
+  },
+  {
+   "id": "I25",
+   "symptom": "Request messages from some hosts are missing for intervals, lowering pageview metrics by up to 2%.",
+   "primary": "T4",
+   "mechanism": "other: unknown cause",
+   "nearest": null,
+   "silent": true,
+   "confidence": "medium",
+   "note": "Per-host absence over an interval; B1 is the alternative for the aggregate shortfall."
+  },
+  {
+   "id": "I26",
+   "symptom": "Pageviews and unique devices are wrongly inflated, with an unusual jump in May 2025.",
+   "primary": "B2",
+   "mechanism": "upstream_change: new bot traffic pattern not detected by heuristics",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "Aggregate statistics of a period drift because of extra non-genuine traffic."
+  },
+  {
+   "id": "I27",
+   "symptom": "The snapshot contains 256 million duplicate revision-create events, some with inconsistent revert fields.",
+   "primary": "D3",
+   "mechanism": "infrastructure: non-deterministic shuffle retries under cluster resource constraints",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "high",
+   "note": null
+  },
+  {
+   "id": "I28",
+   "symptom": "About 0.2% of rows are missing from derived datasets.",
+   "primary": "B1",
+   "mechanism": "software_defect: Hadoop shared temporary directory let one job delete another's uncommitted data",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "high",
+   "note": null
+  },
+  {
+   "id": "I29",
+   "symptom": "About 201 million events are lost, giving lower counts, and some events arrive up to 13 h late.",
+   "primary": "B1",
+   "mechanism": "configuration: stale network-policy address list after brokers changed IP",
+   "nearest": null,
+   "silent": false,
+   "confidence": "medium",
+   "note": "Loss dominates; lateness (W1) is secondary. Canary and HTTP alerts made failures visible although clients were told events were accepted."
+  },
+  {
+   "id": "I30",
+   "symptom": "Award and finding rows are repeated, so sums may be wrong.",
+   "primary": "D3",
+   "mechanism": "software_defect: double submission stored duplicates",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "high",
+   "note": null
+  },
+  {
+   "id": "I31",
+   "symptom": "Several records exist for the same entity and audit year, so totals may be double counted.",
+   "primary": "D11",
+   "mechanism": "software_defect: no resubmission workflow, corrections entered as new records",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "Superseded and corrected records are near copies; D3 is the alternative."
+  },
+  {
+   "id": "I32",
+   "symptom": "Dates in migrated records are one day early.",
+   "primary": "D2",
+   "mechanism": "migration: time-zone adjustment applied to migrated dates",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "high",
+   "note": null
+  },
+  {
+   "id": "I33",
+   "symptom": "Accepted dates in migrated records are wrong by days.",
+   "primary": "D5",
+   "mechanism": "migration: wrong source date field used",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "Values keep type and plausibility; D2 is the alternative given the additional one-day shift."
+  },
+  {
+   "id": "I34",
+   "symptom": "A migrated field holds values that disagree with the legacy values.",
+   "primary": "D5",
+   "mechanism": "migration: wrong source field mapped",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "D10 is the alternative, but the record does not say the values are from another domain."
+  },
+  {
+   "id": "I35",
+   "symptom": "Certifying names and titles are wrong but look plausible.",
+   "primary": "D5",
+   "mechanism": "migration: wrong source fields",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "D10 is the alternative; values stay within the plausible domain."
+  },
+  {
+   "id": "I36",
+   "symptom": "SF-SAC data for two submissions is missing.",
+   "primary": "B1",
+   "mechanism": "migration: two submissions unrecoverable, no further cause documented",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "low",
+   "note": "Missing records, not a time-series hole; row count below expectation is the closest fit."
+  },
+  {
+   "id": "I37",
+   "symptom": "658 submissions have data but no audit report.",
+   "primary": "S1",
+   "mechanism": "migration: reports believed lost before the move",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "A record points to a report that does not exist."
+  },
+  {
+   "id": "I38",
+   "symptom": "214 submissions have reports but no SF-SAC data.",
+   "primary": "S1",
+   "mechanism": "migration: data believed lost before the move",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "An unresolved cross-object reference; B1 is the alternative for missing records."
+  },
+  {
+   "id": "I39",
+   "symptom": "An incorrect submission under the wrong entity identifier sits alongside the correct one.",
+   "primary": "D11",
+   "mechanism": "operator_error: submitter used another entity's identifier then resubmitted",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "Two records that differ essentially in the identifier."
+  },
+  {
+   "id": "I40",
+   "symptom": "The year embedded in a report ID disagrees with the audit report.",
+   "primary": "M1",
+   "mechanism": "operator_error: wrong user-entered year built permanently into the ID",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": null
+  },
+  {
+   "id": "I41",
+   "symptom": "A feature file contains many duplicate rows and doubles in size.",
+   "primary": "D3",
+   "mechanism": "configuration: database permission change made a query return duplicate metadata",
+   "nearest": null,
+   "silent": false,
+   "confidence": "high",
+   "note": null
+  },
+  {
+   "id": "I42",
+   "symptom": "Published price index values are wrong for versions over several years.",
+   "primary": "D5",
+   "mechanism": "migration: scaled-back processing system kept the old re-basing method",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "No data-level symptom is described beyond the values being incorrect."
+  },
+  {
+   "id": "I43",
+   "symptom": "Some imports data is missing from the deliveries to ONS.",
+   "primary": "B1",
+   "mechanism": "operator_error: technical change implemented in error",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "high",
+   "note": null
+  },
+  {
+   "id": "I44",
+   "symptom": "Retail sales figures are wrong because they were not correctly seasonally adjusted.",
+   "primary": "T5",
+   "mechanism": "software_defect: 4-4-5 week calendar not accounted for",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "medium",
+   "note": "The periodic pattern is mishandled, leaving wrong residual structure."
+  },
+  {
+   "id": "I45",
+   "symptom": "Unique device counts by project family are overcounted.",
+   "primary": "D5",
+   "mechanism": "upstream_change: Hive bug introduced by a Hadoop upgrade let redirects escape a filter",
+   "nearest": null,
+   "silent": "unclear",
+   "confidence": "low",
+   "note": "Aggregates are inflated with no schema or type change; B2 is the alternative."
+  },
+  {
+   "id": "I46",
+   "symptom": "Writes are missing for an interval after migration, a gap in the data.",
+   "primary": "T4",
+   "mechanism": "migration: credential rotation crashed replication, which resumed without signalling",
+   "nearest": null,
+   "silent": true,
+   "confidence": "high",
+   "note": null
+  }
+ ]
+}

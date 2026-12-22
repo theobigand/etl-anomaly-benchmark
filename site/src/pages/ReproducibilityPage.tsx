@@ -3,7 +3,7 @@ import type { SiteBundle } from "../types";
 
 const LOCAL_COMMANDS = [
   { label: "Offline FAST suite + 100% branch coverage", cmd: "make verify-fast" },
-  { label: "23 deliberate scientific defects (FAULTS)", cmd: "make verify-faults" },
+  { label: "Deliberate scientific defects (FAULTS)", cmd: "make verify-faults" },
   { label: "Frozen pool preprocessing 100% + 3 faults", cmd: "make verify-preprocessing" },
   { label: "Verifier scripts 100% line/branch coverage", cmd: "make verify-tools" },
   { label: "7-font Chromium slide layout & browser tests", cmd: "make verify-slides" },
@@ -95,9 +95,9 @@ export function ReproducibilityPage({ bundle }: { bundle: SiteBundle }) {
                 <td style={{ fontWeight: 600 }}>FAULTS</td>
                 <td className="mono">tests/test_fault_matrix.py</td>
                 <td className="cell-best">
-                  {ver.faults} / {ver.faults} deliberate scientific defects caught
+                  {ver.faults} deliberate scientific defects in the recorded fault matrix
                 </td>
-                <td>Checks 23 modelled leakage/metric defects, not exhaustive bugs</td>
+                <td>Checks {ver.faults} modelled leakage/metric defects, not exhaustive bugs</td>
               </tr>
               <tr>
                 <td style={{ fontWeight: 600 }}>DEEP (L1-L4 Archive)</td>
@@ -109,7 +109,8 @@ export function ReproducibilityPage({ bundle }: { bundle: SiteBundle }) {
                 <td style={{ fontWeight: 600 }}>DEEP (Focused Live)</td>
                 <td className="mono">research/ &amp; new L2-L3 modules</td>
                 <td className="cell-best">
-                  {ver.focused_records_current} / {ver.focused_records_total} current (0 stale)
+                  {ver.focused_records_current} / {ver.focused_records_total} current (
+                  {ver.focused_records_total - ver.focused_records_current} not current)
                 </td>
                 <td>Local development evidence reported strictly apart from Linux campaign</td>
               </tr>
@@ -131,11 +132,12 @@ export function ReproducibilityPage({ bundle }: { bundle: SiteBundle }) {
         </div>
         <div className="callout accent">
           <p>
-            <strong>Issues remaining intentionally OPEN:</strong> <strong>#153</strong>{" "}
-            (independent statistical review of paired design &amp; DE = 1.3), <strong>#154</strong>{" "}
-            (owner decisions D-01 through D-17 selecting Option A, B, or C), <strong>#140</strong>{" "}
-            (unit protocol confirmation across P-TAB through P-NEST), and <strong>#84</strong>{" "}
-            (external independent release attestation).
+            <strong>Confirmatory freeze not lifted.</strong> The owner approved preparation of the
+            confirmatory package on 2026-12-18; the freeze record is a draft, not in force (
+            <code className="mono-inline">
+              docs/roadmap/CONFIRMATORY_FREEZE_PACKAGE_2026-12-20.md
+            </code>
+            ).
           </p>
         </div>
       </section>

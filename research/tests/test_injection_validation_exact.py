@@ -36,11 +36,7 @@ SPECIFIC = {
         "placeholder_absent_elsewhere_in_column",
     },
     "misaligned_fields": {"two_columns_exchanged", "values_exchanged_up_to_integer_truncation"},
-    "misaligned_fields_v2": {
-        "two_columns_exchanged",
-        "values_exchanged_up_to_integer_truncation",
-        "exchange_is_exact",
-    },
+    "misaligned_fields_v2": {"two_columns_exchanged", "exchange_is_exact"},
     "invalid_category": {
         "exactly_one_cell_per_row",
         "cell_was_text_and_stays_text",

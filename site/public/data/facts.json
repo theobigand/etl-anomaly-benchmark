@@ -131,6 +131,17 @@
   "retrieval_domain_mrr": 0.7719,
   "retrieval_mrr": 0.5251
  },
+ "fault_inventory": {
+  "conceptual": 34,
+  "evaluated": 17,
+  "implemented": 26,
+  "incident_supported": 0,
+  "leaves": 34,
+  "operators": 30,
+  "p_tab_operators": 16,
+  "p_tab_validated": 16,
+  "verified": 24
+ },
  "fingerprints": {
   "measurement": "9cd603c619d15e17d3cbd9d14986b6f62bdb5611a5ba78fbd4d10ae8f4d7285d",
   "scientific": "00bc79c11881ea6d3ed811e632e39b1adeda2aed2be6d9ba1a464b1a9bf15d61"
@@ -233,6 +244,7 @@
   "groups_acquired": 235,
   "groups_executable": 47,
   "groups_executed": 0,
+  "groups_exploratory_evaluated": 185,
   "groups_structurally_compatible": 235,
   "groups_technically_executable": 235,
   "participations": 246,
@@ -244,8 +256,8 @@
  "verification": {
   "fast_tests": 1292,
   "faults": 23,
-  "focused_records_current": 135,
-  "focused_records_total": 186,
+  "focused_records_current": 138,
+  "focused_records_total": 192,
   "mutation_killed": 4980,
   "mutation_survived": 122,
   "mutation_total": 5102,

@@ -11,7 +11,7 @@
    "base_class": 3,
    "component": 6,
    "configuration_wrapper": 20,
-   "outside_registry": 5
+   "outside_registry": 6
   },
   "registered": 20
  },
@@ -112,6 +112,17 @@
    "role": "outside_registry",
    "test_files": [
     "research/tests/test_operational_baselines.py"
+   ]
+  },
+  "RunningZScore": {
+   "file": "research/unit_temporal.py",
+   "note": "incremental z-score of the ordered-evaluation engine; the only incremental detector; not in the registry",
+   "role": "outside_registry",
+   "test_files": [
+    "research/tests/test_unit_telemetry.py",
+    "research/tests/test_unit_telemetry_exact.py",
+    "research/tests/test_unit_temporal.py",
+    "research/tests/test_unit_temporal_exact.py"
    ]
   },
   "SeededDeepSVDD": {

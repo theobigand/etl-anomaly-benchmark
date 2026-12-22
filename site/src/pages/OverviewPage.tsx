@@ -8,21 +8,22 @@ export function OverviewPage({ bundle }: { bundle: SiteBundle }) {
   const obs = facts.observability;
   const ai = facts.aiops_v2;
   const ver = facts.verification;
+  const inv = facts.fault_inventory;
 
   const scopes = [
     {
       scope: "1. Empirical Benchmark",
-      artifacts: "17 detectors across 3 worked datasets, 152-table pool (100 labelled), 42+86 typed-injection tables, 5 seeds.",
+      artifacts: "17 detectors on 3 worked tables, a 152-table pool (100 with rare-class proxy labels) and 42+86 tables with controlled injected faults, 5 seeds; tables are not independent units.",
       limit: "Frozen prior campaign; historical pool schema filtering bounded via train-only replay.",
     },
     {
       scope: "2. Engineering Readiness",
       artifacts: `Dataset Registry v2: ${rd.groups_acquired} groups (${rd.clusters_total} clusters), ${rd.participations_dry_run_passed}/${rd.participations_dry_run_total} passing dry runs, ${rd.relational_views_verified}/37 relational views verified, protocol_engine.py.`,
-      limit: `Technical readiness only: ${rd.groups_executable} batch-approved, ${rd.groups_executed} scientifically executed under the active freeze.`,
+      limit: `Technical readiness only: ${rd.groups_executable} batch-approved, ${rd.groups_executed} confirmatory runs (freeze active for confirmatory use). ${rd.groups_exploratory_evaluated} groups evaluated in exploratory studies (see Exploratory Program).`,
     },
     {
       scope: "3. Live Synthetic Stack",
-      artifacts: `Docker Compose ELT, dbt, Postgres, GX, Airflow, MLflow, OpenTelemetry, Alloy, Loki, Tempo, Prometheus, Grafana 13.3.2 (${obs.e2e_steps_verified}/${obs.e2e_steps_verified} E2E).`,
+      artifacts: `Docker Compose ELT, dbt, Postgres, GX, Airflow, MLflow, OpenTelemetry, Alloy, Loki, Tempo, Prometheus, Grafana 13.3.2 (${obs.e2e_steps_verified} E2E steps recorded).`,
       limit: "Exercises seeded synthetic streams only; never accesses acquired scientific views.",
     },
     {
@@ -32,7 +33,7 @@ export function OverviewPage({ bundle }: { bundle: SiteBundle }) {
     },
     {
       scope: "5. Software Governance",
-      artifacts: `${ver.faults}/${ver.faults} scientific faults caught, L1-L4 controller campaign (37,759 mutants), ${ver.focused_records_current}/${ver.focused_records_total} live focused records.`,
+      artifacts: `${ver.faults} deliberate defects in the recorded fault matrix, L1-L4 controller campaign (37,759 mutants), ${ver.focused_records_current}/${ver.focused_records_total} live focused records.`,
       limit: "Bounded code-integrity evidence; never proves statistical truth or peer review.",
     },
   ];
@@ -43,7 +44,10 @@ export function OverviewPage({ bundle }: { bundle: SiteBundle }) {
         <div className="header-meta">
           <span className="kicker">ESILV M2 Master Thesis / Interactive Monograph</span>
           <span className="scope-tag frozen">
-            Scientific Freeze: {facts.scientific_freeze_active ? "Active (0/235 Executed)" : "Open"}
+            Scientific Freeze:{" "}
+            {facts.scientific_freeze_active
+              ? `Active for confirmatory use (${rd.groups_executed}/${rd.groups_acquired} confirmatory runs)`
+              : "Open"}
           </span>
         </div>
         <h1>
@@ -52,13 +56,13 @@ export function OverviewPage({ bundle }: { bundle: SiteBundle }) {
         </h1>
         <p className="lede">
           This interactive explorer presents the complete dual-plane research project: a 17-detector
-          empirical ETL fault benchmark, a 235-group multi-modal corpus readiness infrastructure
+          benchmark on controlled injected faults and proxy-labelled outliers, a 235-group multi-modal corpus readiness infrastructure
           (P-TAB through P-NEST), a live containerized OpenTelemetry observability platform, and a
           leak-audited classical local AIOps evaluation.
         </p>
         <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap", marginTop: "1.1rem" }}>
           <Link className="btn btn-primary" to="/datasets">
-            Explore 235 Dataset Groups
+            Explore {rd.groups_acquired} Provenance Groups ({rd.clusters_total} Clusters)
           </Link>
           <Link className="btn" to="/simulator">
             Open Fault Simulator
@@ -69,15 +73,15 @@ export function OverviewPage({ bundle }: { bundle: SiteBundle }) {
             target="_blank"
             rel="noreferrer"
           >
-            Read 35-Page Paper (PDF)
+            Read Paper (PDF)
           </a>
           <a
             className="btn"
-            href={assetUrl("publications/thesis_progress.html")}
+            href={assetUrl("publications/deck.html")}
             target="_blank"
             rel="noreferrer"
           >
-            Launch 32-Slide Deck (HTML)
+            Launch Slide Deck (HTML)
           </a>
         </div>
       </header>
@@ -100,14 +104,14 @@ export function OverviewPage({ bundle }: { bundle: SiteBundle }) {
           <span className="kpi-num vermilion">
             {rd.groups_executable} / {rd.groups_executed}
           </span>
-          <span className="kpi-label">Batch-approved vs. scientifically executed (freeze active)</span>
+          <span className="kpi-label">Batch-approved vs. confirmatory runs ({rd.groups_exploratory_evaluated} groups evaluated in exploratory studies)</span>
         </div>
         <div className="kpi-item">
           <span className="kpi-num teal">
-            {obs.e2e_steps_verified} / {obs.e2e_steps_verified}
+            {obs.e2e_steps_verified}
           </span>
           <span className="kpi-label">
-            Live Docker OTel E2E checks (+{obs.telemetry_overhead_1k_pct.toFixed(2)}% overhead)
+            Live Docker OTel E2E steps recorded (+{obs.telemetry_overhead_1k_pct.toFixed(2)}% overhead)
           </span>
         </div>
         <div className="kpi-item">
@@ -121,7 +125,7 @@ export function OverviewPage({ bundle }: { bundle: SiteBundle }) {
             {ver.focused_records_current} / {ver.focused_records_total}
           </span>
           <span className="kpi-label">
-            Focused mutation records matching live SHA-256 ({ver.faults}/{ver.faults} faults)
+            Focused mutation records matching live SHA-256
           </span>
         </div>
       </section>
@@ -164,9 +168,12 @@ export function OverviewPage({ bundle }: { bundle: SiteBundle }) {
             <p className="muted">
               Protected by recipe-2 SHA-256 fingerprint{" "}
               <code className="mono-inline">{facts.fingerprints.scientific.slice(0, 16)}...</code>{" "}
-              (ADR-0001). Evaluates 17 detectors across 6 controlled fault classes, 152 historical
-              tables, and 235 technically executable v2 groups without flattening relational or
-              nested schemas.
+              (ADR-0001). Evaluated 17 detectors on the six historical fault classes and a 152-table
+              pool. The current inventory has {inv.operators} controlled operators, with{" "}
+              {inv.evaluated} of {inv.leaves} fault types evaluated, all injected;{" "}
+              {inv.incident_supported} are supported by an incident.{" "}
+              {rd.groups_technically_executable} groups are technically executable; that is not an
+              evaluation.
             </p>
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
               <Link className="btn btn-sm" to="/results">

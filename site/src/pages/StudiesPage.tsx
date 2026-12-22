@@ -68,6 +68,7 @@ function CostTable({ study }: { study: StudyEntry }) {
   const arms = Array.from(
     new Set(study.per_detector.flatMap((d) => Object.keys(d.recall_by_arm ?? {}))),
   );
+  const timed = study.per_detector.some((d) => d.median_seconds != null);
   return (
     <div className="table-wrap">
       <table>
@@ -77,9 +78,13 @@ function CostTable({ study }: { study: StudyEntry }) {
             {arms.map((a) => (
               <th key={a}>Recall, {a}</th>
             ))}
-            <th>Median seconds</th>
-            <th>Slowest run (s)</th>
-            <th>Median memory (MB)</th>
+            {timed && (
+              <>
+                <th>Median seconds</th>
+                <th>Slowest run (s)</th>
+                <th>Median memory (MB)</th>
+              </>
+            )}
           </tr>
         </thead>
         <tbody>
@@ -89,9 +94,13 @@ function CostTable({ study }: { study: StudyEntry }) {
               {arms.map((a) => (
                 <td key={a}>{d.recall_by_arm?.[a]?.toFixed(3) ?? ""}</td>
               ))}
-              <td>{d.median_seconds?.toFixed(2) ?? ""}</td>
-              <td>{d.max_seconds?.toFixed(0) ?? ""}</td>
-              <td>{d.median_rss_mb?.toFixed(0) ?? ""}</td>
+              {timed && (
+                <>
+                  <td>{d.median_seconds?.toFixed(2) ?? ""}</td>
+                  <td>{d.max_seconds?.toFixed(0) ?? ""}</td>
+                  <td>{d.median_rss_mb?.toFixed(0) ?? ""}</td>
+                </>
+              )}
             </tr>
           ))}
         </tbody>
@@ -117,7 +126,7 @@ function Study({ study }: { study: StudyEntry }) {
       </p>
       <p>{study.question}</p>
       <p>
-        {study.design.tables} tables; arms: {study.design.arms.join(", ")}; detectors:{" "}
+        {study.design.tables} {study.design.tables === 1 ? "dataset" : "tables"}; arms: {study.design.arms.join(", ")}; detectors:{" "}
         {study.design.detectors.length ? study.design.detectors.join(", ") : "see registration"};
         owner seed {study.design.owner_seed}.
       </p>
@@ -191,7 +200,7 @@ export function StudiesPage({ bundle }: { bundle: SiteBundle }) {
       <h1>Protocols, Arms, Contrasts, Costs and Failures of the Exploratory Studies</h1>
       <p className="muted">
         Each study lists its registration, design, run counts by outcome, contrasts with their
-        intervals and the limits stated in advance. All studies are exploratory; all but the isolated cost study use injected faults: none
+        intervals and the limits stated in advance. All studies are exploratory; each card names its evidence class, and most use injected faults: none
         supports a confirmatory claim, and none opened the protected reserve. Timings come from a
         machine shared with other jobs and are not isolated measurements.
       </p>

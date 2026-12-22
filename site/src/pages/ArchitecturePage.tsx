@@ -48,8 +48,8 @@ export function ArchitecturePage({ bundle }: { bundle: SiteBundle }) {
         <h1>Dual-Plane Architecture, Technology Stack, and ADRs</h1>
         <p className="lede">
           Click any component node below to inspect its repository path, plane boundary, and data
-          flow edges. Plane A remains cryptographically frozen under ADR-0001 while Plane B runs
-          real containerized services on synthetic streams.
+          flow edges. In Plane A, src/etl_benchmark and experiments are fingerprinted under ADR-0001; Plane B
+          runs real containerized services on synthetic streams.
         </p>
       </header>
 

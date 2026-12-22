@@ -30,7 +30,7 @@ export function ObservabilityPage({ bundle }: { bundle: SiteBundle }) {
         <div className="header-meta">
           <span className="kicker">Plane B / Live Containerized OpenTelemetry &amp; Grafana LGTM</span>
           <span className="scope-tag verified">
-            Live Synthetic E2E: {obsFacts.e2e_steps_verified}/{obsFacts.e2e_steps_verified} Passed
+            Live Synthetic E2E: {obsFacts.e2e_steps_verified} steps recorded
           </span>
         </div>
         <h1>Observability Lab, Live Grafana 13.3.2 Renders, and 11 Runbooks</h1>
@@ -44,9 +44,9 @@ export function ObservabilityPage({ bundle }: { bundle: SiteBundle }) {
       <section className="kpi-strip">
         <div className="kpi-item">
           <span className="kpi-num teal">
-            {obsFacts.e2e_steps_verified} / {obsFacts.e2e_steps_verified}
+            {obsFacts.e2e_steps_verified}
           </span>
-          <span className="kpi-label">Live Docker E2E steps passed ({observability.e2e_report.date})</span>
+          <span className="kpi-label">Live Docker E2E steps recorded ({observability.e2e_report.date})</span>
         </div>
         <div className="kpi-item">
           <span className="kpi-num prussian">+{obsFacts.telemetry_overhead_1k_pct.toFixed(2)}%</span>
@@ -104,7 +104,7 @@ export function ObservabilityPage({ bundle }: { bundle: SiteBundle }) {
               <tr>
                 <th>Step Key</th>
                 <th>Verified Scenario &amp; Observed Outcome</th>
-                <th>Status</th>
+                <th>Evidence</th>
               </tr>
             </thead>
             <tbody>
@@ -114,7 +114,7 @@ export function ObservabilityPage({ bundle }: { bundle: SiteBundle }) {
                     {key}
                   </td>
                   <td>{desc}</td>
-                  <td className="cell-best mono">PASS</td>
+                  <td className="mono">Recorded</td>
                 </tr>
               ))}
             </tbody>

@@ -1,0 +1,22 @@
+{
+ "exposed_groups": [
+  "4tu_bpic12",
+  "4tu_bpic13_incidents",
+  "4tu_bpic14",
+  "4tu_bpic15_m5",
+  "4tu_bpic18",
+  "4tu_bpic19",
+  "4tu_bpic20_domestic",
+  "4tu_bpic20_international",
+  "4tu_road_fines",
+  "4tu_sepsis",
+  "austin_apd_cad",
+  "cincinnati_ecc_calls",
+  "cincinnati_fire_cad",
+  "ibm_cloud_console_v1.0"
+ ],
+ "panel_sha256": "36b8161174ebb10862ecc7ab2675bbd3372ee70a60fa22b732821cfcfdc4fb47",
+ "purpose": "descriptive",
+ "rule": "exposed at launch regardless of run outcome",
+ "study": "ibm-telemetry-2026-12-22"
+}

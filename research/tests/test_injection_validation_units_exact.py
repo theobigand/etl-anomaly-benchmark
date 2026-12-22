@@ -532,3 +532,44 @@ def test_one_third_of_the_columns_and_every_sequence_labelled():
     assert check("schema_drop", 1, batch()).operator == "schema_drop"
     nothing = uv.validate_pipeline("duplicate_rows", orders(), orders(), [], 1.0)
     assert nothing.operator == "duplicate_rows"
+
+
+def test_broken_references_of_a_load_pass_and_each_wrong_edit_fails():
+    before = pd.DataFrame({"ref": [1, 2, 9, 1, 2], "x": [1.0, np.nan, 3.0, 4.0, 5.0]})
+    resolved = np.array([True, True, False, True, True])
+    mask = np.array([True, False, False, True, False])
+    after = before.copy()
+    after.loc[[0, 3], "ref"] = [100, 101]
+
+    def run(new=after, flags=mask, share=0.4):
+        return uv.validate_orphans(before, new, flags, "ref", share, resolved, pd.Series([1, 2]))
+
+    good = run()
+    assert names(good) == {
+        "shape_kept",
+        "one_flag_per_row",
+        "labels_are_the_changed_rows",
+        "only_the_reference_changed",
+        "only_resolving_rows_broken",
+        "new_reference_is_absent",
+        "requested_share",
+    }
+    failed(good)
+    assert good.operator == "orphans"
+    failed(run(after.iloc[:4]), "shape_kept")
+    failed(run(after.set_axis(range(5, 10))), "shape_kept")
+    failed(run(flags=mask[:4]), "one_flag_per_row")
+    assert "labels_are_the_changed_rows" in run(flags=np.roll(mask, 1)).failed
+    other = after.copy()
+    other.loc[0, "x"] = 7.0
+    failed(run(other), "only_the_reference_changed")
+    natural = before.copy()
+    natural.loc[[0, 2], "ref"] = [100, 101]
+    failed(run(natural, np.array([True, False, True, False, False])), "only_resolving_rows_broken")
+    present = before.copy()
+    present.loc[[0, 3], "ref"] = [2, 2]
+    failed(run(present), "new_reference_is_absent")
+    failed(run(share=0.6), "requested_share")
+    every = after.copy()
+    every.loc[[1, 4], "ref"] = [102, 103]
+    failed(run(every, resolved.copy(), share=1.0))  # capped at the resolving rows

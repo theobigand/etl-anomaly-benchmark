@@ -148,6 +148,38 @@ def relational(v: Validation, before, after, truth, requested) -> None:
     v.checks["new_reference_is_absent"] = not new.loc[rows, "parent_id"].isin(keys).any()
 
 
+def validate_orphans(
+    before: pd.DataFrame,
+    after: pd.DataFrame,
+    mask: np.ndarray,
+    column: str,
+    share: float,
+    resolved: np.ndarray,
+    parent_keys: pd.Series,
+) -> Validation:
+    """Validate broken references of a delivered child load (``relational_faults.inject_orphans``).
+
+    ``resolved`` marks the rows whose reference resolved before the fault; natural orphans are
+    never labelled. ``column`` is the reference column that was replaced.
+    """
+    v = Validation("orphans")
+    v.checks["shape_kept"] = before.shape == after.shape and list(before.index) == list(after.index)
+    v.checks["one_flag_per_row"] = len(mask) == len(before)
+    if not (v.checks["shape_kept"] and v.checks["one_flag_per_row"]):
+        return v
+    old, new = before.astype(object), after.astype(object)
+    moved = (old.ne(new) & ~(old.isna() & new.isna())).to_numpy()
+    at = list(before.columns).index(column)
+    v.checks["labels_are_the_changed_rows"] = bool((moved.any(axis=1) == mask).all())
+    v.checks["only_the_reference_changed"] = not np.delete(moved, at, axis=1).any()
+    v.checks["only_resolving_rows_broken"] = bool(resolved[mask].all())
+    v.checks["new_reference_is_absent"] = not after.loc[mask, column].isin(set(parent_keys)).any()
+    v.checks["requested_share"] = int(mask.sum()) == min(
+        int(resolved.sum()), max(1, int(round(share * len(before))))
+    )
+    return v
+
+
 def validate_units(
     protocol: str,
     operator: str,
