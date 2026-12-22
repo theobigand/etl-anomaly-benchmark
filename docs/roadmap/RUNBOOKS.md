@@ -30,6 +30,12 @@ The operational alerts are provisioned from `platform/config/grafana/provisionin
 
 ---
 
+### Replication slot retains write-ahead log
+
+1. Read the slot name from the alert and the retained bytes on the Pipeline Reliability dashboard.
+2. Check that its consumer runs (`research/connector_postgres.py`); a capture run confirms what it applied.
+3. If nothing will consume the slot, `select pg_drop_replication_slot('<name>')`. The server then recycles the log.
+
 ## Complete Operational Runbook Index (All 11 Platform Areas, #167)
 
 Every runbook below is grounded in live or automated verification evidence. Where an area involves the frozen scientific benchmark, the runbook documents the verified synthetic integration contract and states the freeze boundary explicitly.
