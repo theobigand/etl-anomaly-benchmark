@@ -63,7 +63,7 @@
   {
    "name": "faults",
    "patterns": [
-    "^research/(?!\\w*_summary)(injection|fault_protocols|pipeline_faults|relational_faults|relational_units|typed_(benchmark|masking|mixed|summary|train_only)|pipeline_batch|batch_panel|chrono_)"
+    "^research/(?!\\w*_summary)(injection|ground_truth|fault_protocols|pipeline_faults|relational_faults|relational_units|typed_(benchmark|masking|mixed|summary|train_only)|pipeline_batch|batch_panel|chrono_)"
    ]
   },
   {

@@ -191,7 +191,7 @@ export function StudiesPage({ bundle }: { bundle: SiteBundle }) {
       <h1>Protocols, Arms, Contrasts, Costs and Failures of the Exploratory Studies</h1>
       <p className="muted">
         Each study lists its registration, design, run counts by outcome, contrasts with their
-        intervals and the limits stated in advance. All studies are exploratory and injected: none
+        intervals and the limits stated in advance. All studies are exploratory; all but the isolated cost study use injected faults: none
         supports a confirmatory claim, and none opened the protected reserve. Timings come from a
         machine shared with other jobs and are not isolated measurements.
       </p>
