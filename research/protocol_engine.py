@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 import domain_rules as dru
+import duplicate_rules as dup
 import fault_protocols as fp
 import ground_truth as gt
 import injection_mechanisms as im
@@ -946,7 +947,13 @@ def meets_floor(protocol: str, total_units: int, profile: str = "registered") ->
     return test >= rule.min_test_units and us.alert_count(test, rule.budget) >= rule.min_alerts
 
 
-RULE_SETS = ("train_constraints", "ge_generic", "domain_oracle")
+RULE_SETS = (
+    "train_constraints",
+    "ge_generic",
+    "domain_oracle",
+    "duplicate_batch",
+    "duplicate_history",
+)
 
 
 def _tabular_rule_scores(rule_set: str, fit_part: Any, injected: Any, domain: Any) -> pd.Series:
@@ -957,6 +964,9 @@ def _tabular_rule_scores(rule_set: str, fit_part: Any, injected: Any, domain: An
 
         scores = GreatExpectationsDetector().fit(fit_part).score(injected)
         return pd.Series(scores.to_numpy(dtype=float), index=[str(i) for i in injected.index])
+    if rule_set.startswith("duplicate_"):
+        scope = rule_set.removeprefix("duplicate_")
+        return dup.DuplicateDistance(scope).fit(fit_part).score(injected)
     return TabularConstraints().fit(fit_part).score(injected)
 
 
