@@ -210,7 +210,7 @@ This is the integrated architecture, one data path through six layers. Each band
 
 [step 2] Orchestration: an Airflow DAG with retries and recorded run state.
 
-[step 3] MLOps: the protocol engine and the unit executor, which fit and score detectors, and MLflow lineage that ties a run to its inputs.
+[step 3] MLOps: the protocol engine and the unit executor, which fit and score detectors, and MLflow, which records the runs of the synthetic pipeline and links them to their output digests.
 
 [step 4] Observability: OpenTelemetry signals from the code, collected into Loki for logs, Tempo for traces, Prometheus for metrics and Grafana for dashboards.
 
@@ -226,11 +226,11 @@ Here is what happens to one dataset, as it moves through the data-engineering la
 
 [step 2] Validation checks expectations on the ingested batch.
 
-[step 3] The path forks. ETL transforms first, in Spark, and then loads into PostgreSQL. ELT loads the raw data into DuckDB first and transforms inside the warehouse with dbt models. Both are in the platform because the choice changes where a fault can enter.
+[step 3] The path forks. ETL transforms first, in Spark, and writes the mart to Parquet; this job runs in its own container and its mart is checked against the DuckDB one. ELT loads the raw data into DuckDB first and transforms inside the warehouse with dbt models. Both are in the platform because the choice changes where a fault can enter.
 
-[step 4] Both lanes load.
+[step 4] Both lanes write their output.
 
-[step 5] Both arrive at the quality gate, which is where the detector guard sits.
+[step 5] The pipeline lane arrives at the quality gate, which is where the detector guard sits.
 
 [step 6] A faulty batch arrives in a later run; the clean batches have landed.
 
