@@ -1,0 +1,17 @@
+# Backup: artifacts waiting for synchronization (2026-12-23)
+
+The verified backup of 2026-12-22 on the USB drive keeps that status and date. The drive is not connected, so the artifacts created since then exist on the internal disk only. A single unencrypted consumer USB drive is not a complete long-term backup strategy.
+
+Waiting, under `Master Thesis Bootcamp/scientific-artifacts/`: `natural_temporal_2026-12-23`, `duplicates_2026-12-23_primary`, `duplicates_2026-12-23_replicate`, `evidence_ledger_2026-12-23`, `isolated_latency_2026-12-23`, with their manifests, run scripts, logs and registering-commit files; and the source files `data/temporal/metropt3` and `data/temporal/predist` (public, pinned by digest).
+
+With the drive connected, from the repository root:
+
+```bash
+python tools/backup_evidence.py --root ".." --dest "/Volumes/PHILIPS USB/etl-thesis-backup-2026-12-22" --only \
+  scientific-artifacts/natural_temporal_2026-12-23 \
+  scientific-artifacts/duplicates_2026-12-23_primary scientific-artifacts/duplicates_2026-12-23_replicate \
+  scientific-artifacts/evidence_ledger_2026-12-23 scientific-artifacts/isolated_latency_2026-12-23 \
+  etl-anomaly-benchmark/data/temporal/metropt3 etl-anomaly-benchmark/data/temporal/predist
+```
+
+The command only adds and verifies files; it overwrites and deletes no earlier evidence.
