@@ -86,7 +86,7 @@ def _version(name: str) -> str:
 
 
 def server_up() -> None:
-    _docker("rm", "-f", SERVER)
+    _docker("rm", "-f", "-v", SERVER)  # -v: the server image declares a data volume
     run = _docker(
         "run", "-d", "--name", SERVER, "--network", NETWORK, *LIMITS, "--shm-size", "1g",
         "-e", "POSTGRES_PASSWORD=throwaway", PG_IMAGE, "-c", "shared_buffers=1GB",
@@ -141,7 +141,7 @@ def attempt(name: str, family: str, data: Path) -> dict[str, Any]:
     finally:
         _docker("rm", "-f", container)
         if server:
-            _docker("rm", "-f", SERVER)
+            _docker("rm", "-f", "-v", SERVER)  # -v: the server image declares a data volume
     record["wall_s"] = time.perf_counter() - started
     return record
 
