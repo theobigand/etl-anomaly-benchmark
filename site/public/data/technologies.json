@@ -102,7 +102,7 @@
    "adr": "ADR-0006",
    "layer": "Relational Store",
    "name": "PostgreSQL",
-   "role": "Disposable store for a referential-integrity experiment on synthetic tables.",
+   "role": "System of record of the reference scenario with concurrent writers, and a referential-integrity experiment.",
    "status": "demonstrated"
   },
   {
