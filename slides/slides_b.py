@@ -19,7 +19,7 @@ def build(deck, d):
     # ---------------------------------------------------------------- architecture layers
     lay = [("Data engineering", "ETL and ELT", ["DuckDB ELT", "Spark", "dbt", "PostgreSQL", "contract checks"], "data"),
            ("Orchestration", "scheduled, retried runs", ["Airflow DAG", "retry policy", "run state"], "fault"),
-           ("MLOps", "fit, score, lineage", ["protocol engine", "unit executor", "MLflow lineage"], "ok"),
+           ("MLOps", "fit, score, lineage", ["protocol engine", "unit executor", "MLflow (pipeline runs)"], "ok"),
            ("Observability", "logs, traces, metrics", ["OpenTelemetry", "Loki", "Tempo", "Prometheus", "Grafana"], "alt"),
            ("AIOps", "incidents, fusion", ["incident correlation", "multimodal fusion", "root cause"], "data"),
            ("Analytics", "KPIs, dashboards", ["KPI catalog", "dashboards"], "fg")]
@@ -41,7 +41,7 @@ def build(deck, d):
         "This is the integrated architecture, one data path through six layers. Each band is a module group in the repository, named by what it does.",
         "[step 1] Data engineering: ELT in DuckDB, Spark, dbt and PostgreSQL, with contract checks.",
         "[step 2] Orchestration: an Airflow DAG with retries and recorded run state.",
-        "[step 3] MLOps: the protocol engine and the unit executor, which fit and score detectors, and MLflow lineage that ties a run to its inputs.",
+        "[step 3] MLOps: the protocol engine and the unit executor, which fit and score detectors, and MLflow, which records the runs of the synthetic pipeline and links them to their output digests.",
         "[step 4] Observability: OpenTelemetry signals from the code, collected into Loki for logs, Tempo for traces, Prometheus for metrics and Grafana for dashboards.",
         "[step 5] AIOps: correlating signals into incidents, fusing modalities and proposing a root cause.",
         "[step 6] Analytics: a KPI catalog and dashboards. All components are free software running on one laptop in containers, so the whole platform is reproducible without paid services. Grafana, Loki and Tempo are AGPL, used unmodified for academic purposes; any hosted or redistributed use would need a licence review.",
@@ -53,7 +53,7 @@ def build(deck, d):
         "ing": (300, 480, 170, 84, "Ingest", "snapshot, digest", "data"),
         "val": (520, 480, 190, 84, "Validate", "Great Expectations", "alt"),
         "etl_t": (790, 330, 190, 84, "Transform", "Spark", "data"),
-        "etl_l": (1030, 330, 190, 84, "Load", "PostgreSQL", "ok"),
+        "etl_l": (1030, 330, 190, 84, "Write", "Parquet mart", "ok"),
         "elt_l": (790, 630, 190, 84, "Load raw", "DuckDB", "ok"),
         "elt_t": (1030, 630, 190, 84, "Transform", "dbt models", "data"),
         "gate": (1290, 480, 200, 84, "Quality gate", "detector guard", "fault"),
@@ -63,11 +63,11 @@ def build(deck, d):
     for k, (x, y, w, h, t, sub, role) in nodes.items():
         stp = {"src": 1, "ing": 1, "val": 2, "etl_t": 3, "etl_l": 3, "elt_l": 3, "elt_t": 3, "gate": 5}[k]
         sv += G(pill(x, y, w, h, t, role, 24, sub=sub, fill=(role != "fg")), stp, "rise")
-    conn = [(250, 522, 300, 522, 1), (470, 522, 520, 522, 1), (710, 506, 790, 372, 2), (710, 538, 790, 672, 2), (980, 372, 1030, 372, 3), (980, 672, 1030, 672, 3), (1220, 372, 1290, 506, 4), (1220, 672, 1290, 538, 4)]
+    conn = [(250, 522, 300, 522, 1), (470, 522, 520, 522, 1), (710, 506, 790, 372, 2), (710, 538, 790, 672, 2), (980, 372, 1030, 372, 3), (980, 672, 1030, 672, 3), (1220, 672, 1290, 538, 4)]
     for x1, y1, x2, y2, st in conn:
         sv += G(arrow(x1, y1, x2, y2, "fg", 4), st, "draw", extra='pathLength="1"')
-    sv += G(T(884, 446, "ETL: transform, then load", 22, "tx m", "middle") + T(884, 766, "ELT: load, then transform in the warehouse", 22, "tx m", "middle"), 3, "fade")
-    tokA = G(f'<g class="tr" {tr({1: (165, 454), 2: (615, 454), 3: (885, 304), 4: (1125, 304), 5: (1262, 506)})}><circle r="20" class="f-fg" style="stroke:var(--bg);stroke-width:4"/></g>', 1, "pop", u=6)
+    sv += G(T(1005, 466, "ETL: transform, then write", 22, "tx m", "middle") + T(884, 766, "ELT: load, then transform in the warehouse", 22, "tx m", "middle"), 3, "fade")
+    tokA = G(f'<g class="tr" {tr({1: (165, 454), 2: (615, 454), 3: (885, 304), 4: (1125, 304)})}><circle r="20" class="f-fg" style="stroke:var(--bg);stroke-width:4"/></g>', 1, "pop", u=6)
     tokB = G(f'<g class="tr" {tr({3: (885, 604), 4: (1125, 604), 5: (1262, 542)})}><rect x="-17" y="-17" width="34" height="34" class="f-alt" style="stroke:var(--bg);stroke-width:4"/></g>', 3, "fade", u=6)
     bad = G(f'<g class="tr" {tr({6: (600, 400), 7: (1262, 522)})}>' + shape("d", 0, 0, 22, "fault") + cross(0, 0, 9, "bg", 4) + '</g>', 6, "pop")
     stop = G(T(1520, 424, "refused,", 26, "t-fault", "end") + T(1520, 456, "alert recorded", 26, "t-fault", "end"), 7, "rise")
@@ -77,9 +77,9 @@ def build(deck, d):
         "Here is what happens to one dataset, as it moves through the data-engineering layers. The orchestrator on top schedules the run, retries failed tasks and records state.",
         "[step 1] A source table is snapshotted and its digest recorded at ingestion.",
         "[step 2] Validation checks expectations on the ingested batch.",
-        "[step 3] The path forks. ETL transforms first, in Spark, and then loads into PostgreSQL. ELT loads the raw data into DuckDB first and transforms inside the warehouse with dbt models. Both are in the platform because the choice changes where a fault can enter.",
-        "[step 4] Both lanes load.",
-        "[step 5] Both arrive at the quality gate, which is where the detector guard sits.",
+        "[step 3] The path forks. ETL transforms first, in Spark, and writes the mart to Parquet; this job runs in its own container and its mart is checked against the DuckDB one. ELT loads the raw data into DuckDB first and transforms inside the warehouse with dbt models. Both are in the platform because the choice changes where a fault can enter.",
+        "[step 4] Both lanes write their output.",
+        "[step 5] The pipeline lane arrives at the quality gate, which is where the detector guard sits.",
         "[step 6] A faulty batch arrives in a later run; the clean batches have landed.",
         "[step 7] The guard refuses it, and the refusal is recorded as telemetry. In the live run, the guard refused a non-synthetic input to a detector drill, which is the behaviour I want from it.",
     ], steps=7, frames=(3, 5), layout="flow animation")

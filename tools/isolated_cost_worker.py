@@ -194,6 +194,8 @@ def main() -> int:
     parser.add_argument("--synthetic", action="store_true")
     parser.add_argument("--latency", action="store_true", help="also profile single-row and batch")
     args = parser.parse_args()
+    if os.environ.get("ETLB_EVENTS"):
+        parser.error("unset ETLB_EVENTS: cost is measured with instrumentation off")
     print(json.dumps(measure(args), sort_keys=True))
     return 0
 
