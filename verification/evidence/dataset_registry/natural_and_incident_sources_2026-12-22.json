@@ -55,6 +55,40 @@
    "protocols": [],
    "eligibility": "descriptive only",
    "exposure": "not applicable"
+  },
+  {
+   "id": "uci_metropt3",
+   "kind": "dataset",
+   "evidence_class": "natural (operations telemetry, not ETL data)",
+   "version": "UCI 791",
+   "source": "https://archive.ics.uci.edu/dataset/791/metropt+3+dataset",
+   "producer": "Porto metro operator / INESC TEC",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "protocols": [
+    "batch",
+    "micro-batch",
+    "streaming"
+   ],
+   "eligibility": "eligible",
+   "exposure": "exposed (descriptive evaluation registered 2026-12-23)",
+   "record": "docs/roadmap/NATURAL_BATCH_PROTOCOL_2026-12-23.md"
+  },
+  {
+   "id": "predist_enercity_v1",
+   "kind": "dataset",
+   "evidence_class": "natural (operations telemetry, not ETL data)",
+   "version": "Zenodo 17522255",
+   "source": "https://zenodo.org/records/17522255",
+   "producer": "enercity / Fraunhofer IEE",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "protocols": [
+    "batch"
+   ],
+   "eligibility": "eligible",
+   "exposure": "exposed (descriptive evaluation registered 2026-12-23)",
+   "record": "docs/roadmap/NATURAL_BATCH_PROTOCOL_2026-12-23.md"
   }
  ]
 }
