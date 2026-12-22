@@ -46,6 +46,23 @@ needs that were not measured are left to the tickets named in each record.
 Current status, consumers and evidence of every technology: [technology_register.json](technology_register.json), checked by
 `tests/test_technology_register.py`.
 
+## Platform data flow
+
+Synthetic reference scenario only; no edge reaches the scientific benchmark.
+
+```mermaid
+flowchart LR
+  F[partner files] --> S[(ingestion sink, DuckDB)]
+  A[paginated service] --> S
+  L[event log] --> S
+  P[(PostgreSQL source)] -- change capture --> S
+  E[order events] --> K[Kafka] --> C[sink group] --> D[(event sink, DuckDB)]
+  K --> M[monitor group]
+  S -- run records --> W[(warehouse, dbt marts)]
+  C -- run records --> W
+  P -- postgres exporter --> R[Alloy, Prometheus, Grafana alerts]
+```
+
 ## Licence note
 
 Grafana, Loki and Tempo are AGPL-3.0. The project runs the unmodified official images locally for personal and
@@ -67,5 +84,7 @@ Cross-cutting decisions of the modular-monorepo rebuild, separate from the compo
 | [DR-0002](decisions/DR-0002-additive-migration-and-fingerprint-safety.md) | Additive migration that keeps the scientific fingerprint and evidence bindings valid |
 | [DR-0003](decisions/DR-0003-technology-evaluation-criteria.md) | Technology evaluation criteria, standing stack, open evaluations |
 | [DR-0004](decisions/DR-0004-warehouse-and-orchestration.md) | Research and operational warehouse, service levels and orchestration |
+| [DR-0005](decisions/DR-0005-event-transport.md) | Kafka for the order events; alternatives and why not |
+| [DR-0006](decisions/DR-0006-engine-routing.md) | No automatic choice of processing engine |
 
 Migration steps, rollback and recovery: [MIGRATION_PLAN.md](MIGRATION_PLAN.md).
