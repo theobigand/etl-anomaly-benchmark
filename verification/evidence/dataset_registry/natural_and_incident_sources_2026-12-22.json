@@ -1,0 +1,60 @@
+{
+ "purpose": "Records of natural and incident sources acquired or coded in 2026-12, for the unified catalog (#303). No exposure label of any existing dataset is changed here.",
+ "sources": [
+  {
+   "id": "ibm_cloud_console_v1.0",
+   "kind": "dataset",
+   "evidence_class": "natural (operations telemetry, not ETL data)",
+   "version": "v1.0",
+   "source": "https://zenodo.org/records/14062900",
+   "producer": "Toronto Metropolitan University and IBM",
+   "licence": "CC-BY-4.0",
+   "retrieved": "2026-12-22",
+   "files": {
+    "anomaly_windows.csv": "md5:d87f9add1d127c66dbe6158ae56c2a64",
+    "pivoted_data_all.parquet": "md5:d2b515002dadd0a339f682f4b53c6ba1"
+   },
+   "annotation": "25 producer windows from an issue tracker, instant messages and a test log",
+   "protocols": [
+    "P-TS, chronological"
+   ],
+   "eligibility": "eligible, one provenance group",
+   "exposure": "exposed (exploratory/descriptive evaluation on 2026-12-22)",
+   "related_sources": [],
+   "record": "docs/roadmap/NATURAL_TELEMETRY_PROTOCOL_2026-12-22.md"
+  },
+  {
+   "id": "incident_round_1",
+   "kind": "incident records",
+   "evidence_class": "documented incident (no evaluation data verified)",
+   "source": "docs/research/incident_validation/records.json",
+   "records": 7,
+   "licence": "per record",
+   "protocols": [],
+   "eligibility": "descriptive only",
+   "exposure": "not applicable"
+  },
+  {
+   "id": "incident_round_2",
+   "kind": "incident records",
+   "evidence_class": "documented incident (no evaluation data verified)",
+   "source": "docs/research/incident_validation/records_round2.json",
+   "records": 16,
+   "licence": "per record",
+   "protocols": [],
+   "eligibility": "descriptive only",
+   "exposure": "not applicable"
+  },
+  {
+   "id": "incident_round_3",
+   "kind": "incident records",
+   "evidence_class": "documented incident (no evaluation data verified)",
+   "source": "docs/research/incident_validation/records_round3.json",
+   "records": 23,
+   "licence": "per record",
+   "protocols": [],
+   "eligibility": "descriptive only",
+   "exposure": "not applicable"
+  }
+ ]
+}
