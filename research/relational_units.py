@@ -18,9 +18,9 @@ import re
 from pathlib import Path
 from typing import Any
 
+import injection_validation_units as uv
 import numpy as np
 import pandas as pd
-import injection_validation_units as uv
 import relational_faults as rf
 
 ROOT = Path(__file__).resolve().parent.parent
