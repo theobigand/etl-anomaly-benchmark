@@ -490,6 +490,17 @@ put("ibmShare", _reg[0]["future_positives"] / _reg[0]["future_rows"], ".3f")
 _tp = j(_ev / "temporal-pilot-2026-12-22/report.json")["runs"]
 _far = lambda ad: sum(r["metrics"]["drift"]["false_alert_rate_after"] for r in _tp if r["scenario"] == "abrupt" and r["mode"] == "micro_batch" and r["adaptation"] == ad) / 12  # noqa: E731
 put("tpArms", len(_tp)); put("tpFrozenFar", _far("frozen"), ".2f"); put("tpDriftFar", _far("drift"), ".2f")
+_nt = j(_ev / "natural-temporal-2026-12-23/report.json")
+put("ntArms", sum(a["completed"] for a in _nt["arms"].values()))
+_ss = {(r["dataset"], r["detector"], r["representation"], r["split"]): r for r in _nt["single_series"] if r["ranking"]}
+_mp = [r["ranking"]["auroc"]["mean"] for k, r in _ss.items() if k[0] == "metropt3" and k[2:] == ("raw", "primary")]
+put("ntMetroLo", min(_mp), ".2f"); put("ntMetroHi", max(_mp), ".2f")
+put("ntMetroAeRaw", _ss["metropt3", "autoencoder", "raw", "primary"]["ranking"]["auroc"]["mean"], ".2f")
+put("ntMetroAeTemp", _ss["metropt3", "autoencoder", "temporal", "primary"]["ranking"]["auroc"]["mean"], ".2f")
+for r in _nt["temporal_minus_raw"]:
+    if r["dataset"] == "predist" and r["detector"] == "autoencoder" and r["metric"] == "lift":
+        put("ntPreGain", r["mean"], ".2f"); put("ntPreGainLo", r["lo95"], ".2f"); put("ntPreGainHi", r["hi95"], ".2f")
+put("ntFarMax", max(r["false_alert_rate"] for r in _nt["streaming"]), ".2f")
 _pm = j(_ev / "performance-maps-2026-12-23/maps.json")
 _bm = {(m["mechanism"], c["method"]): c for m in _pm["breadth"] for c in m["cells"]}
 _bn = {m["mechanism"]: m for m in _pm["breadth"]}
