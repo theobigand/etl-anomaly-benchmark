@@ -465,18 +465,18 @@
   {
    "name": "Drain3",
    "category": "candidate",
-   "status": "installed",
-   "role": "Possible replacement for the in-repo template miner.",
+   "status": "removed",
+   "role": "Compared with the in-repo template miner and removed: no measured gain.",
    "consumers": [],
    "evidence": [
-    "platform/compose.yaml"
+    "verification/evidence/log_template_comparison_2026-12-22/report.json"
    ],
    "packages": [
     "drain3"
    ],
    "last_live_check": null,
    "issue": "#305",
-   "limitation": "Smoke-tested only; no code imports it.",
+   "limitation": "Compared on synthetic lines only; its online learning and persistence were not needed or tested.",
    "decision_record": "ADR-0016"
   },
   {
@@ -518,37 +518,53 @@
    "explorer_layer": "Interactive Explorer"
   },
   {
-   "name": "Apache Kafka or Redpanda",
+   "name": "Apache Kafka",
    "category": "candidate",
-   "status": "candidate",
-   "role": "Under evaluation; not present in the code.",
-   "consumers": [],
-   "evidence": [],
-   "packages": [],
-   "last_live_check": null,
-   "issue": "#348"
+   "status": "demonstrated",
+   "role": "Transport of the event arrangement of the order scenario.",
+   "consumers": [
+    "research/event_stream.py"
+   ],
+   "evidence": [
+    "verification/evidence/event_stream_2026-12-22/report.json",
+    "research/tests/test_event_stream_live.py"
+   ],
+   "packages": [
+    "kafka-python"
+   ],
+   "last_live_check": "2026-12-22",
+   "issue": "#348",
+   "limitation": "One broker node; no replication or cluster failure tested.",
+   "decision_record": "DR-0005"
   },
   {
    "name": "Spark Structured Streaming",
    "category": "candidate",
    "status": "candidate",
-   "role": "Under evaluation; not present in the code.",
+   "role": "Not adopted as event transport: a processor over a source, not a transport.",
    "consumers": [],
    "evidence": [],
    "packages": [],
    "last_live_check": null,
-   "issue": "#348"
+   "issue": "#348",
+   "decision_record": "DR-0005"
   },
   {
    "name": "Change data capture",
    "category": "candidate",
-   "status": "candidate",
-   "role": "Under evaluation; not present in the code.",
-   "consumers": [],
-   "evidence": [],
+   "status": "demonstrated",
+   "role": "PostgreSQL logical decoding feeds the capture connector.",
+   "consumers": [
+    "research/connector_postgres.py"
+   ],
+   "evidence": [
+    "research/tests/test_connector_postgres_live.py",
+    "docs/roadmap/CONNECTORS.md"
+   ],
    "packages": [],
-   "last_live_check": null,
-   "issue": "#348"
+   "last_live_check": "2026-12-22",
+   "issue": "#352",
+   "limitation": "test_decoding plugin, no schema change capture."
   },
   {
    "name": "Apache Iceberg or Delta Lake",

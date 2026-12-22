@@ -174,7 +174,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: [api, file, events, postgres_capture]
+                values: [api, file, events, postgres_capture, kafka]
   - name: mart_scn_quarantine
     description: Events kept out of the marts, with the reason (synthetic).
     columns:

@@ -73,8 +73,12 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s
           --health-retries 12
+      kafka:
+        image: apache/kafka:4.3.2  # one KRaft node with the image defaults, listening on localhost
+        ports: ["9092:9092"]
     env:
       PG_DSN: postgresql://postgres@127.0.0.1:5432/postgres
+      KAFKA_BOOTSTRAP: 127.0.0.1:9092
     steps:
       - uses: actions/checkout@v4
         with:
@@ -98,6 +102,7 @@ jobs:
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
           bash verification/runner/install_platform.sh "$RUNNER_TEMP/venv" elt
           bash verification/runner/install_platform.sh "$RUNNER_TEMP/venv" postgres
+          bash verification/runner/install_platform.sh "$RUNNER_TEMP/venv" events
           # dbt keeps its own environment (ADR-0001, ADR-0005)
           bash verification/runner/install_platform.sh "$RUNNER_TEMP/dbt-venv" dbt
           echo "DBT_BIN=$RUNNER_TEMP/dbt-venv/bin/dbt" >> "$GITHUB_ENV"

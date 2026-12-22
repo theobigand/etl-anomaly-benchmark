@@ -164,11 +164,12 @@ def test_duplicates_late_events_and_contract_breaks_are_counted(tmp_path, con):
     cn.upsert(con, "shipments", DATA["shipments"])
     broken = dict(DATA["events"][0], event_id="order_placed:999", order_id=999, customer_id=-1)
     old = DATA["events"][0]
-    events = [*DATA["events"], broken, old]
+    held = [e for e in DATA["events"] if e["order_id"] == 1]
+    events = [*(e for e in DATA["events"] if e["order_id"] != 1), broken, *held, old]
     record = cn.consume(stream(tmp_path, events), con, "s")
     assert record["duplicates"] == 1 and record["quarantined"] == 1
     assert record["reasons"] == {"unknown_customer": 1}
-    assert record["late"] >= 2
+    assert record["late"] == len(held)  # a repeat or a refused event is not a late one
     assert sp.marts(con) == sc.expected(DATA)
 
 

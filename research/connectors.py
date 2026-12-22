@@ -34,7 +34,7 @@ import scenario_pipeline as sp
 
 LOG = logging.getLogger("etl.connectors")
 POLICY = obs_failures.Policy(max_attempts=5, base_delay_s=0.01, max_delay_s=1, deadline_s=30)
-#: an event this far behind the newest one seen is counted as late; it is still applied
+#: a new event this far behind the newest of its stream is counted as late; it is still applied
 LATENESS = timedelta(hours=1)
 #: tables whose rows a source may change later; the others keep the first row of each key
 MUTABLE = ("customers", "products")
@@ -328,12 +328,6 @@ def apply_events(
     with transaction(con):
         for event in events:
             record["delivered"] += 1
-            newest = seen.get("newest", event["event_time"])
-            if datetime.fromisoformat(event["event_time"]) < (
-                datetime.fromisoformat(newest) - LATENESS
-            ):
-                record["late"] += 1
-            seen["newest"] = max(newest, event["event_time"])
             known = con.execute(
                 "select 1 from applied_event where event_id = ?", [event["event_id"]]
             ).fetchone()
@@ -344,6 +338,12 @@ def apply_events(
                 for reason in bad[event["event_id"]]:
                     record["reasons"][reason] = record["reasons"].get(reason, 0) + 1
             else:
+                newest = seen.get(stream, event["event_time"])  # lateness is per stream
+                if datetime.fromisoformat(event["event_time"]) < (
+                    datetime.fromisoformat(newest) - LATENESS
+                ):
+                    record["late"] += 1
+                seen[stream] = max(newest, event["event_time"])
                 for table, rows in sc.rows_of([event]).items():
                     upsert(con, table, rows)
                 con.execute("insert into applied_event values (?)", [event["event_id"]])

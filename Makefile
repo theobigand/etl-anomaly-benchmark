@@ -164,7 +164,7 @@ verify-platform:
 		research/tests/test_dbt_integration.py research/tests/test_pg_relational_live.py \
 		research/tests/test_scenario.py research/tests/test_scenario_failures.py research/tests/test_scenario_records.py \
 		research/tests/test_scenario_pg_live.py research/tests/test_telemetry_jobs.py \
-		research/tests/test_connectors.py research/tests/test_connector_postgres_live.py \
+		research/tests/test_connectors.py research/tests/test_engine_comparison.py research/tests/test_event_stream.py research/tests/test_event_stream_live.py research/tests/test_connector_postgres_live.py \
 		research/tests/test_elt_warehouse.py research/tests/test_dbt_warehouse.py \
 		research/tests/test_elt_warehouse_metrics.py -o addopts="-ra -q" -p no:cacheprovider
 

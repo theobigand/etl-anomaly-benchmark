@@ -219,17 +219,6 @@ services:
     command: ["python", "-c", "import pyspark; print(pyspark.__version__)"]
     mem_limit: 2g
 
-  # aiops: log template mining (ADR-0016)
-  aiops:
-    <<: *hardening
-    profiles: [aiops]
-    build:
-      context: .
-      dockerfile: tools.Dockerfile
-      args: {PACKAGES: "drain3==0.9.11"}
-    command: ["python", "-c", "import drain3; print('drain3')"]
-    mem_limit: 512m
-
 volumes:
   postgres-data:
   mlflow-data:

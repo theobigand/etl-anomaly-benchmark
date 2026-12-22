@@ -44,13 +44,13 @@
   {
    "name": "aiops",
    "patterns": [
-    "^research/(?!operational_figures)(aiops_|operational_|incident_|root_cause|multimodal_fusion|leakage)"
+    "^research/(?!operational_figures)(aiops_|log_template_comparison|operational_|incident_|root_cause|multimodal_fusion|leakage)"
    ]
   },
   {
    "name": "industrial",
    "patterns": [
-    "^research/(connector|scenario|elt_|dbt_runner|spark_elt|pg_relational|backend_benchmark|ge_validation|parquet_reader)",
+    "^research/(connector|engine_c|engine_w|event_stream|scenario|elt_|dbt_runner|spark_elt|pg_relational|backend_benchmark|ge_validation|parquet_reader)",
     "^platform/"
    ]
   },

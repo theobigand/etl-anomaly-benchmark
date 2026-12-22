@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start one runtime profile alone, check that it works, restart it, and shut it down cleanly (#142).
-# Usage: platform/smoke.sh core|elt|etl|aiops|relational|mlops|orchestration|observability [--keep]
+# Usage: platform/smoke.sh core|elt|etl|relational|mlops|orchestration|observability [--keep]
 # Credentials are generated for this run only and never written to disk.
 set -euo pipefail
 profile="${1:?profile}"; keep="${2:-}"
@@ -18,7 +18,7 @@ wait_http() { # url, seconds
 ok() { echo "ok: $*"; }
 
 case "$profile" in
-core|elt|etl|aiops) ;; # one-shot tools: run by the checks below
+core|elt|etl) ;; # one-shot tools: run by the checks below
 *) "${compose[@]}" up -d --wait --wait-timeout 300 ;;
 esac
 "${compose[@]}" config --format json | python3 -c '
@@ -118,15 +118,6 @@ s = SparkSession.builder.master("local[1]").config("spark.ui.enabled", "false").
 assert s.range(10).count() == 10
 s.stop()
 ' ; ok "pyspark counts a dataframe in local mode"
-  ;;
-aiops)
-  "${compose[@]}" run --rm aiops python -c '
-from drain3 import TemplateMiner
-m = TemplateMiner()
-for line in ("user 1 logged in", "user 2 logged in", "user 3 logged in"):
-    r = m.add_log_message(line)
-assert r["template_mined"] == "user <*> logged in", r
-' ; ok "drain3 mines a log template"
   ;;
 *) echo "unknown profile: $profile" >&2; exit 2 ;;
 esac
