@@ -1,5 +1,6 @@
 """The warehouse loader and its report (#341): exact rows from small inputs."""
 
+import gzip
 import hashlib
 import json
 import sys
@@ -11,6 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import elt_warehouse as w  # noqa: E402
 import elt_warehouse_report as report  # noqa: E402
+import report_lineage  # noqa: E402
 import scenario as sc  # noqa: E402
 
 
@@ -146,6 +148,11 @@ def test_the_report_shows_each_mart_and_a_published_number_is_traced(tmp_path, c
         "create table fct_study_estimate as select 's' as study, 'r' as report, 'a' as arm, "
         "3 as n, 0.1877::double as mean, 'p' as source_path, 'h' as source_sha256"
     )
+    con.execute(
+        "create table fct_estimate_run as select 'p' as source_path, 'a' as arm, * from "
+        "(values ('d2', 'original', 'r1'), ('d1', 'original', 'r2'), ('d1', 'original', 'r3')) "
+        "t(directory, run_origin, run)"
+    )
     con.close()
     page = tmp_path / "r.html"
     assert report.main(["--db", str(db), "--output", str(page)]) == 0
@@ -165,6 +172,9 @@ def test_the_report_shows_each_mart_and_a_published_number_is_traced(tmp_path, c
             "mean": 0.1877,
             "source_path": "p",
             "source_sha256": "h",
+            "source_runs": 3,
+            "run_directories": "d1;d2",
+            "run_origins": "original",
         }
     ]
     assert report.main(["--db", str(db), "--trace", "0.19"]) == 0
@@ -173,7 +183,7 @@ def test_the_report_shows_each_mart_and_a_published_number_is_traced(tmp_path, c
 
 def test_the_command_loads_the_scenario_it_is_asked_for(root, tmp_path, capsys, monkeypatch):
     monkeypatch.setattr(w, "ROOT", root)
-    monkeypatch.setattr(w.load, "__defaults__", ((), root, root))
+    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None, None))
     catalog = write(root, "catalog.jsonl", "")
     kpis = write(root, "kpis.json", {})
     ledger = write(root, "n.jsonl", json.dumps({"id": "j", "status": "ok"}) + "\n")
@@ -279,7 +289,7 @@ def test_failure_scenario_rows_come_from_the_report(tmp_path):
 def test_the_command_loads_a_failure_report_and_requires_its_inputs(
     root, tmp_path, capsys, monkeypatch
 ):
-    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None))
+    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None, None))
     catalog = write(root, "catalog.jsonl", "")
     kpis = write(root, "kpis.json", {})
     entry = dict(scenario="s", recovered=True, stable=False, retried=True, failures=[[1]])
@@ -314,3 +324,14 @@ def test_the_command_loads_a_failure_report_and_requires_its_inputs(
         with pytest.raises(SystemExit):
             w.main(missing)
     assert f"required: {name}" in capsys.readouterr().err
+
+
+def test_lineage_rows_come_from_the_compressed_indexes(tmp_path):
+    folder = tmp_path / "verification/evidence/report_lineage_2026-12-22"
+    folder.mkdir(parents=True)
+    header = ",".join(w.LINEAGE_COLUMNS)
+    values = [f"v{i}" for i in range(len(w.LINEAGE_COLUMNS))]
+    text = f"{header}\n{','.join(values)}\n"
+    (folder / "lineage.csv.gz").write_bytes(gzip.compress(text.encode()))
+    assert list(w.lineage_rows(tmp_path)) == [values]
+    assert w.LINEAGE_COLUMNS == report_lineage.FIELDS

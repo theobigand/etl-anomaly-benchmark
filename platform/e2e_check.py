@@ -1204,7 +1204,7 @@ def main() -> int:
         }
         with open(os.path.join(evidence_dir, "e2e_report.json"), "w") as handle:
             json.dump(report, handle, indent=2, sort_keys=True)
-    print("NOTE: Spark's metrics sink and a PostgreSQL exporter are not configured")
+    print("NOTE: Spark's own metrics sink is not configured; its jobs export counts over OTLP")
     print("PASS: all 11 observability steps, drills, and correlations verified")
     return 0
 

@@ -54,6 +54,9 @@ def inputs(tmp_path_factory):
             )
         )
     )
+    delivery = {"connector": "events", "delivered": 3, "loaded": 2, "duplicates": 1}
+    record = dict.fromkeys(w.CONNECTOR_COUNTS, 0) | {"batch": "1-200", **delivery}
+    (out / "connector_runs.jsonl").write_text(json.dumps(record) + "\n")
     return out, catalog, kpis, jobs
 
 
@@ -61,7 +64,7 @@ def loaded(inputs, name: str, data) -> Path:
     out, catalog, kpis, jobs = inputs
     db = out / f"{name}.duckdb"
     con = duckdb.connect(str(db))
-    w.load(con, catalog, kpis, data, [jobs], out)
+    w.load(con, catalog, kpis, data, [jobs], out, connectors=out / "connector_runs.jsonl")
     con.close()
     return db
 
@@ -108,6 +111,12 @@ def test_a_clean_load_passes_and_the_marts_hold_the_expected_values(inputs):
             "update raw_group_stage set stage = 'invented' where stage = 'executed'",
             "accepted_values_mart_corpus_coverage_kpi",
         ),
+        (
+            "delete from raw_estimate_run "
+            "where cluster = (select min(cluster) from raw_estimate_run)",
+            "assert_estimate_lineage",
+        ),
+        ("update raw_connector_run set loaded = 0", "assert_connector_accounting"),
         ("update job_attempt set status = 'lost'", "accepted_values_stg_job_attempt_status"),
         ("alter table raw_scn_lines drop column qty", "assert_source_schema"),
         ("alter table raw_scn_orders alter customer_id type varchar", "assert_source_schema"),

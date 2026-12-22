@@ -178,3 +178,28 @@ groups:
               type: threshold
               expression: A
               conditions: [{evaluator: {type: lt, params: [1]}}]
+      - uid: replication-slot-retention
+        title: Replication slot retains write-ahead log
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: warning}
+        annotations:
+          summary: "Slot {{ $labels.slot_name }} makes PostgreSQL keep more than 256 MB of write-ahead log"
+          action: Check that the capture consumer runs; drop a slot that has no consumer
+          dashboard: pipeline-reliability
+          runbook: docs/roadmap/RUNBOOKS.md#replication-slot-retains-write-ahead-log
+          resolution: Restart the consumer and the alert clears at the next scrapes; after dropping the slot it clears within five minutes
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: 'pg_replication_slots_pg_wal_lsn_diff', instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [256000000]}}]

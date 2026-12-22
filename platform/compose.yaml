@@ -153,6 +153,8 @@ services:
     profiles: [observability]
     image: grafana/alloy:v1.22.0
     command: ["run", "--server.http.listen-addr=0.0.0.0:12345", "/etc/alloy/config.alloy"]
+    environment:
+      PG_METRICS_DSN: postgresql://etl:${POSTGRES_PASSWORD:-unset}@postgres:5432/etl?sslmode=disable
     ports:
       - "127.0.0.1:${ALLOY_PORT:-52345}:12345"
       - "127.0.0.1:${OTLP_GRPC_PORT:-54317}:4317"
@@ -218,17 +220,6 @@ services:
       args: {PACKAGES: "pyspark==4.3.0", JAVA: "yes"}
     command: ["python", "-c", "import pyspark; print(pyspark.__version__)"]
     mem_limit: 2g
-
-  # aiops: log template mining (ADR-0016)
-  aiops:
-    <<: *hardening
-    profiles: [aiops]
-    build:
-      context: .
-      dockerfile: tools.Dockerfile
-      args: {PACKAGES: "drain3==0.9.11"}
-    command: ["python", "-c", "import drain3; print('drain3')"]
-    mem_limit: 512m
 
 volumes:
   postgres-data:

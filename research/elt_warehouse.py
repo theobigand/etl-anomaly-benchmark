@@ -11,6 +11,8 @@ to the job tables. ``make warehouse`` runs the whole flow.
 from __future__ import annotations
 
 import argparse
+import csv
+import gzip
 import hashlib
 import json
 from collections.abc import Callable, Iterable, Sequence
@@ -22,12 +24,29 @@ import telemetry_jobs
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "verification/evidence/dataset_registry_v2"
+#: columns of the lineage index written by research/report_lineage.py
+LINEAGE_COLUMNS = (
+    "report_path",
+    "report_sha256",
+    "arm",
+    "cluster",
+    "group_id",
+    "detector",
+    "directory",
+    "run_origin",
+    "run",
+    "digest",
+    "result_sha256",
+)
 CATALOG_COLUMNS = [
     "dataset_id",
     "kind",
     "group_id",
     "licence",
-    "version",
+    "licence_evidence",
+    "publisher_version",
+    "acquisition_revision",
+    "content_hash",
     "origin",
     "partition",
     "protected_reserve",
@@ -95,6 +114,34 @@ def study_rows(root: Path) -> Iterable[list[Any]]:
                 path.relative_to(root).as_posix(),
                 hashlib.sha256(content).hexdigest(),
             ]
+
+
+def lineage_rows(root: Path) -> Iterable[list[Any]]:
+    """The stored runs behind each published estimate, from the committed lineage indexes."""
+    for path in sorted((root / "verification" / "evidence").glob("report_lineage_*/*.csv.gz")):
+        with gzip.open(path, "rt", newline="") as handle:
+            yield from ([row[f] for f in LINEAGE_COLUMNS] for row in csv.DictReader(handle))
+
+
+CONNECTOR_COUNTS = (
+    "delivered",
+    "loaded",
+    "quarantined",
+    "duplicates",
+    "deferred",
+    "refused",
+    "late",
+    "retries",
+)
+
+
+def connector_rows(log: Path | None) -> Iterable[list[Any]]:
+    """One row per connector run of a ``connectors`` run log; none without a log."""
+    if log is None:
+        return
+    for line in log.read_text().splitlines():
+        record = json.loads(line)
+        yield [record["batch"], record["connector"], *(record[n] for n in CONNECTOR_COUNTS)]
 
 
 def scenario_tables(data: dict[str, Any]) -> dict[str, tuple[str, list[list[Any]]]]:
@@ -186,6 +233,7 @@ def load(
     job_root: Path = ROOT,
     root: Path = ROOT,
     failures: Path | None = None,
+    connectors: Path | None = None,
 ) -> dict[str, int]:
     """Fill every raw table; return the rows of each (job tables: rows added)."""
     counts = {
@@ -213,6 +261,12 @@ def load(
             "source_sha256 varchar",
             study_rows(root),
         ),
+        "raw_estimate_run": _table(
+            con,
+            "raw_estimate_run",
+            ", ".join(f"{name} varchar" for name in LINEAGE_COLUMNS),
+            lineage_rows(root),
+        ),
         "raw_kpi": _table(
             con,
             "raw_kpi",
@@ -230,6 +284,12 @@ def load(
         "failures integer, seconds double, recovery_seconds double",
         failure_rows(failures),
     )
+    counts["raw_connector_run"] = _table(
+        con,
+        "raw_connector_run",
+        "batch varchar, connector varchar, " + ", ".join(f"{n} bigint" for n in CONNECTOR_COUNTS),
+        connector_rows(connectors),
+    )
     counts.update(load_scenario(con, data))
     counts.update(telemetry_jobs.ingest(con, job_sources, job_root))
     return counts
@@ -243,6 +303,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--orders", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--failures", type=Path, help="report of scenario_failures")
+    parser.add_argument("--connectors", type=Path, help="run log of connectors")
     parser.add_argument("--jobs-root", type=Path, default=ROOT)
     parser.add_argument("job_sources", type=Path, nargs="*")
     args = parser.parse_args(argv)
@@ -259,6 +320,7 @@ def main(argv: list[str] | None = None) -> int:
             args.job_sources,
             args.jobs_root,
             failures=args.failures,
+            connectors=args.connectors,
         )
     finally:
         con.close()

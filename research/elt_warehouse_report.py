@@ -2,7 +2,7 @@
 
 It reads only dbt marts, never a raw table, and computes nothing: ``report`` writes one
 self-contained HTML page (job reliability, failure episodes, corpus coverage, quarantine), and
-``--trace VALUE`` prints the committed study report behind a published estimate.
+``--trace VALUE`` prints the committed study report and source runs behind a published estimate.
 """
 
 from __future__ import annotations
@@ -73,11 +73,20 @@ def render(con: Any) -> str:
 
 
 def trace(con: Any, value: float, tolerance: float = 5e-4) -> list[dict[str, Any]]:
-    """The study arms whose published mean is ``value``, with the report file and its hash."""
+    """The study arms whose published mean is ``value``: report, its hash and its source runs.
+
+    ``fct_estimate_run`` lists the runs one by one; here they are counted.
+    """
     names, rows = _rows(
         con,
-        "select study, report, arm, n, mean, source_path, source_sha256 from fct_study_estimate "
-        f"where abs(mean - {float(value)}) <= {float(tolerance)} order by study, report, arm",
+        "select e.study, e.report, e.arm, e.n, e.mean, e.source_path, e.source_sha256, "
+        "count(r.run) as source_runs, "
+        "string_agg(distinct r.directory, ';' order by r.directory) as run_directories, "
+        "string_agg(distinct r.run_origin, ';') as run_origins "
+        "from fct_study_estimate e left join fct_estimate_run r "
+        "on r.source_path = e.source_path and r.arm = e.arm "
+        f"where abs(e.mean - {float(value)}) <= {float(tolerance)} "
+        "group by all order by e.study, e.report, e.arm",
     )
     return [dict(zip(names, row, strict=True)) for row in rows]
 

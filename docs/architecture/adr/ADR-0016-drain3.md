@@ -1,6 +1,6 @@
 # ADR-0016: Drain3
 
-Status: installed and smoke-tested, not used; the in-repo template miner is used (comparison open). Current state: [technology register](../technology_register.json).
+Status: superseded on 2026-12-22 (#305): Drain3 showed no measured gain over the in-repo miner and was removed; see [the comparison](../../roadmap/LOG_TEMPLATES.md#choice-of-miner). Current state: [technology register](../technology_register.json).
 
 | Field | Value |
 |---|---|

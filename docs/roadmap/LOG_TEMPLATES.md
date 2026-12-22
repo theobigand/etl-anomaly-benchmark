@@ -8,9 +8,22 @@ when at least half of its positions agree (the others become `<*>`).
 
 ## Choice of miner
 
-Drain3 was checked on PyPI on 2026-11-29: MIT licence, version 0.9.11, last release 2022-07-17 (about four years without a
-release). A dependency-free miner of this size was written instead; it is not claimed to be better than Drain3 and it was not
-compared with it.
+Drain3 0.9.11 (MIT, last release 2022-07-17) was compared with this miner on 2026-12-22 (#305) by a one-off script
+(`research/log_template_comparison.py` at commit `7031bcae`, removed with the decision): lines filled from the 70 message formats of the operational corpus, so the true
+template is known; two families of each fault kind are fitted, the third is held out; five seeds; Python 3.13 with the
+locked NumPy. Results: `verification/evidence/log_template_comparison_2026-12-22/report.json`.
+
+| Miner | Grouping accuracy | Lines in an exactly right group | Templates found of 70 | Held-out lines absorbed | Fault-kind macro F1 | Match, µs a line |
+|---|---:|---:|---:|---:|---:|---:|
+| In-repo | 0.988 | 0.829 | 60 | 0 | 0.75 | about 13 |
+| Drain3 | 0.988 | 0.829 | 60 | 0 | 0.75 | about 8 |
+| Drain3 with the same masks | 0.988 | 0.829 | 60 | 0 | 0.75 | about 16 |
+
+All three fail the same way: some distinct formats are merged. Drain3 is no more accurate; its faster raw matching does
+not matter at this volume. The in-repo miner is kept and Drain3 is removed from the platform; the comparison reruns from that
+commit with `drain3==0.9.11` installed. The lines are synthetic and regular, so nothing is claimed about real logs, and Drain3's
+online learning and state persistence, which no analysis needs, were not tested. The consumer of the kept miner is the
+template baseline of `research/operational_nlp.py`. No unresolved need justifies embeddings.
 
 ## Train-only fitting
 
