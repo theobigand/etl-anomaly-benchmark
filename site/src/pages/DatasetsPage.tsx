@@ -43,6 +43,8 @@ export function DatasetsPage({ bundle }: { bundle: SiteBundle }) {
     });
   }, [datasets.groups, query, catFilter, protoFilter, cohortFilter, exposedFilter]);
 
+  const exposedGroups = datasets.groups.filter((g) => g.outcome_exposed).length;
+
   const funnelRows = [
     { label: "Acquired provenance groups", value: rd.groups_acquired, color: "#334155", note: "" },
     {
@@ -58,22 +60,16 @@ export function DatasetsPage({ bundle }: { bundle: SiteBundle }) {
       note: `(${rd.participations_dry_run_passed}/${rd.participations_dry_run_total} dry runs; ${rd.relational_views_verified}/37 rel.)`,
     },
     {
-      label: "Outcome-exposed clusters",
-      value: rd.clusters_outcome_exposed,
-      color: "var(--vermilion)",
-      note: "(57/231 linked clusters)",
-    },
-    {
       label: "Approved on temporal_batch",
       value: rd.groups_executable,
       color: "var(--teal)",
       note: "(registered protocol)",
     },
     {
-      label: "Scientifically executed",
+      label: "Confirmatory runs",
       value: rd.groups_executed,
       color: "#94a3b8",
-      note: "(scientific freeze active)",
+      note: "(confirmatory freeze)",
     },
   ];
 
@@ -82,7 +78,8 @@ export function DatasetsPage({ bundle }: { bundle: SiteBundle }) {
       <header className="page-header">
         <div className="header-meta">
           <span className="kicker">Dataset Registry v2 / 235 Provenance Groups</span>
-          <span className="scope-tag frozen">Engineering Ready: 235/235 | Executed: 0/235</span>
+          <span className="scope-tag frozen">Engineering Ready: {rd.groups_technically_executable}/{rd.groups_acquired} | Confirmatory
+            runs: {rd.groups_executed}/{rd.groups_acquired}</span>
         </div>
         <h1>Corpus Utilization, 12-State Readiness, and 235-Group Explorer</h1>
         <p className="lede">
@@ -100,7 +97,7 @@ export function DatasetsPage({ bundle }: { bundle: SiteBundle }) {
               <svg
                 viewBox="0 0 700 230"
                 role="img"
-                aria-label="Horizontal funnel showing 235 technically executable groups versus 47 batch-approved and 0 scientifically executed"
+                aria-label="Horizontal funnel showing 235 technically executable groups versus 47 batch-approved and 0 confirmatory runs"
               >
                 {funnelRows.map((row, idx) => {
                   const y = 14 + idx * 35;
@@ -133,7 +130,9 @@ export function DatasetsPage({ bundle }: { bundle: SiteBundle }) {
               </svg>
             </div>
             <p className="muted" style={{ marginTop: "0.55rem" }}>
-              Single remaining dry-run failure across all 246 participations:{" "}
+              {rd.groups_exploratory_evaluated} groups were evaluated in exploratory studies (see
+              Exploratory Program). {rd.clusters_outcome_exposed} of {rd.clusters_total} clusters
+              are outcome-exposed. Single remaining dry-run failure across all 246 participations:{" "}
               <code className="mono-inline">openalex</code> C6/P-NEST (
               <code className="mono-inline">no_table</code> under frozen manifest);{" "}
               <code className="mono-inline">openalex</code> passes C5/P-REL.
@@ -251,9 +250,9 @@ export function DatasetsPage({ bundle }: { bundle: SiteBundle }) {
               value={exposedFilter}
               onChange={(e) => setExposedFilter(e.target.value)}
             >
-              <option value="ALL">All (235)</option>
-              <option value="unexposed">Unexposed only (178)</option>
-              <option value="exposed">Outcome-exposed (57)</option>
+              <option value="ALL">All ({datasets.groups.length})</option>
+              <option value="unexposed">Unexposed only ({datasets.groups.length - exposedGroups} groups)</option>
+              <option value="exposed">Outcome-exposed ({exposedGroups} groups)</option>
             </select>
           </div>
         </div>
@@ -338,7 +337,7 @@ export function DatasetsPage({ bundle }: { bundle: SiteBundle }) {
                   <li>Protocols: {selectedGroup.protocols.join(", ")}</li>
                   <li>Applicable units: {selectedGroup.applicable_units.join(", ")}</li>
                   <li>Modalities: {selectedGroup.modalities.join(", ")}</li>
-                  <li>Native labels available: {selectedGroup.natural_labels ? "Yes" : "No"}</li>
+                  <li>Source-provided labels (class not verified): {selectedGroup.natural_labels ? "Yes" : "No"}</li>
                   <li>Exposure class: {selectedGroup.exposure_class}</li>
                   <li>
                     Allocation role:{" "}
@@ -347,7 +346,7 @@ export function DatasetsPage({ bundle }: { bundle: SiteBundle }) {
                   <li>
                     Technically executable: {selectedGroup.technically_executable ? "Yes" : "No"} |
                     Scientifically approved: {selectedGroup.scientifically_approved ? "Yes (temporal_batch)" : "No"} |
-                    Executed: {selectedGroup.executed ? "Yes" : "No (freeze active)"}
+                    Confirmatory run: {selectedGroup.executed ? "Yes" : "No"}
                   </li>
                 </ul>
               </div>

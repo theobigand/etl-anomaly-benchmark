@@ -438,13 +438,13 @@ def build(deck, d):
         sv += G(rect(x, 290, 340, 150, "fg", hollow=True, rx=14, dash=True, sw=3) + T(x + 18, 346, f"{i+1}", 44, "t-data") + TL(x + 66, 332, ls, 24, 30), i + 1, "rise")
         if i < 3:
             sv += G(arrow(x + 343, 365, x + 362, 365, "fg", 3, dash=True), i + 1, "fade")
-    sv += G(TW(0, 520, f"The deficit is {d.PROG['required'] - d.PROG['usable_cap']} clusters. Confirmation is not feasible with the present corpus and confirmatory execution is not authorised; the completed studies are exploratory and the protocol is unchanged. One of the 22 registered clusters is below the structural floor: at most 21 are eligible, so the deficit is at least 395.", 26, 100), 4, "rise")
+    sv += G(TW(0, 520, f"The deficit is {d.PROG['required'] - d.PROG['usable_cap']} clusters, at least 395 since one registered cluster is below the structural floor. Confirmation is not feasible or authorised.", 26, 100), 4, "rise")
     sv += G(TW(0, 612, "Expected: one figure per protocol, recall at a given alert budget for each detector family, with uncertainty.", 24, 110, "tx m"), 4, "rise")
     body = svg(1440, 680, sv, "No reserve cluster evaluated; four conditions stand before a sealed confirmatory run", 80, 196)
     deck.add("status", "ink", "Scientific status", "No confirmatory result yet, by design", body, [
         f"This is the one slide where I state the status in full. Exploratory studies evaluated {d.EVALUATED} of {n_g} groups. None of the {d.PROG['reserved_cap']} reserve clusters was evaluated; {d.PROG['reserved_cap'] - d.PROG['usable_cap']} of them are outcome-exposed and excluded, leaving {d.PROG['usable_cap']} unexposed clusters against the {d.PROG['required']} that the registered sizing needs. The deficit is {d.PROG['required'] - d.PROG['usable_cap']}.",
         "Four conditions stand before a confirmatory result, and the first two are about data, not code.",
-        f"[step 1] Enough unexposed clusters: {d.PROG['required']} are needed and {d.PROG['usable_cap']} remain, because the exploratory studies exposed the rest (D-02).",
+        f"[step 1] Enough unexposed clusters: {d.PROG['required']} are needed and {d.PROG['usable_cap']} remain, because the exploratory studies exposed the rest.",
         "[step 2] Outcome-blind acquisition under an authorisation record, or a prospectively amended design approved by the owner. The sizing and the protocol have not been changed.",
         "[step 3] The owner authorises the confirmatory purpose. It is not scopable in the executor until the sizing is satisfied.",
         "[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted, not a human review.",

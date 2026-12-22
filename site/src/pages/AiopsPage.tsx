@@ -3,6 +3,18 @@ import type { SiteBundle } from "../types";
 
 const CONFIG_ORDER = ["data_only", "logs_only", "metrics_traces", "all_telemetry", "hybrid"];
 
+type FusionRun = {
+  strategies: {
+    calibrated_score_mean: Record<"val" | "test", { false_alert_burden_per_100: number }>;
+  };
+};
+
+function range(values: number[]): string {
+  const lo = Math.min(...values).toFixed(2);
+  const hi = Math.max(...values).toFixed(2);
+  return lo === hi ? lo : `${lo} to ${hi}`;
+}
+
 export function AiopsPage({ bundle }: { bundle: SiteBundle }) {
   const { aiops, facts } = bundle;
   const v2 = facts.aiops_v2;
@@ -44,6 +56,11 @@ export function AiopsPage({ bundle }: { bundle: SiteBundle }) {
     },
   ];
 
+  // validation and test false alerts of the configurations that read log text
+  const logs = (["logs_only", "all_telemetry", "hybrid"] as const).map((cfg) => {
+    const run = (aiops.fusion.configurations[cfg] as FusionRun).strategies.calibrated_score_mean;
+    return { val: run.val.false_alert_burden_per_100, test: run.test.false_alert_burden_per_100 };
+  });
   const activeMetrics = v2.fusion_test[selectedCfg];
   const activeDomains = v2.fusion_domain_recall[selectedCfg];
 
@@ -132,7 +149,8 @@ export function AiopsPage({ bundle }: { bundle: SiteBundle }) {
                 macro-F1 from 0.6946 to 0.1989 without external LLMs.
               </li>
               <li>
-                <strong>Silent data-quality blind spot:</strong> five silent DQ faults emit
+                <strong>Silent data-quality blind spot:</strong> by construction of the synthetic
+                generator, five silent DQ faults emit
                 identical nominal INFO logs, so log-only text models cannot separate them from
                 healthy runs.
               </li>
@@ -161,7 +179,8 @@ export function AiopsPage({ bundle }: { bundle: SiteBundle }) {
 
       <section className="section">
         <div className="section-head">
-          <h2>Five-Configuration Multimodal Fusion Comparator (n = 202 test)</h2>
+          <h2>Five-Configuration Multimodal Fusion Comparator (point estimates on 202 synthetic test
+            episodes; no interval)</h2>
           <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
             {CONFIG_ORDER.map((cfg) => (
               <button
@@ -271,8 +290,9 @@ export function AiopsPage({ bundle }: { bundle: SiteBundle }) {
             <div className="callout accent">
               <p>
                 Every configuration using <code className="mono-inline">logs_text</code> jumps from
-                6.25 validation FAB/100 to 54.69 to 56.25 on held-out test splits due to unseen log
-                phrasing templates.
+                {range(logs.map((l) => l.val))} validation FAB/100 to{" "}
+                {range(logs.map((l) => l.test))} on the held-out test split. Unseen log phrasing
+                templates are a possible cause that this run did not isolate.
               </p>
             </div>
           </div>

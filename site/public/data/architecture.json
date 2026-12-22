@@ -176,9 +176,9 @@
  ],
  "planes": [
   {
-   "boundary": "Protected by recipe-2 SHA-256 fingerprint (ADR-0001). Never imports platform or observability packages.",
+   "boundary": "src/etl_benchmark and experiments are protected by the recipe-2 fingerprint (ADR-0001); research/ modules are governed by tests and mutation records. Never imports platform or observability packages.",
    "id": "scientific",
-   "name": "Scientific Benchmark Plane (Frozen Core)",
+   "name": "Scientific Benchmark Plane",
    "nodes": [
     {
      "id": "src-detectors",
@@ -187,7 +187,7 @@
     },
     {
      "id": "fault-injectors",
-     "label": "Controlled Fault Operators (6 Row + 8 Batch + 5 Protocols)",
+     "label": "Controlled fault operators (30, inventory of 2026-12-21)",
      "path": "research/fault_protocols.py"
     },
     {
@@ -199,11 +199,16 @@
      "id": "protocol-engine",
      "label": "Protocol Execution Engine (P-TAB..P-NEST, Freeze-Gated)",
      "path": "research/protocol_engine.py"
+    },
+    {
+     "id": "unit-temporal",
+     "label": "Ordered evaluation engine (chronological, micro-batch, stream)",
+     "path": "research/unit_temporal.py"
     }
    ]
   },
   {
-   "boundary": "Physically isolated under research/ and platform/; synthetic fixtures only while freeze holds.",
+   "boundary": "Outside the fingerprinted code, under research/ and platform/; synthetic fixtures only while freeze holds.",
    "id": "operational",
    "name": "Industrial ELT & Orchestration Plane",
    "nodes": [

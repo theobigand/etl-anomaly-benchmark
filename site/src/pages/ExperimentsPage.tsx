@@ -8,41 +8,37 @@ const PROTOCOLS = [
     unit: "Row (flat & mixed tabular)",
     featurizer: "TypedTabFeaturizer + TabularConstraints",
     isolation: "70/15/15 split; train-only imputation, median/IQR scaling, one-hot cap",
-    status: "17/17 technical contracts ready; 0/17 scientifically approved",
   },
   {
     id: "P-TS",
     unit: "Time window",
     featurizer: "Windowed temporal statistics + chronological split",
     isolation: "Strict time ordering; zero future leakage into normalization or thresholds",
-    status: "17/17 technical contracts ready; 0/17 scientifically approved",
   },
   {
     id: "P-SEQ",
     unit: "Event sequence",
     featurizer: "Order-preserving session & transition features",
     isolation: "Entity/session grouping prevents sequence fragments crossing partitions",
-    status: "17/17 technical contracts ready; 0/17 scientifically approved",
   },
   {
     id: "P-REL",
     unit: "Relationship / FK join",
     featurizer: "RelationalFeaturizer (quarantines reference_present)",
     isolation: "37/37 relational views verified via additive wave-1 FK supplement",
-    status: "17/17 technical contracts ready; 0/17 scientifically approved",
   },
   {
     id: "P-NEST",
     unit: "Nested JSON/XML path",
     featurizer: "Path-aware structural and leaf distribution features",
-    isolation: "No blind flattening; preserves nested path semantics (3 structural N/As)",
-    status: "17/20 technical contracts ready (3 N/A); 0 scientifically approved",
+    isolation: "No blind flattening; preserves nested path semantics",
   },
 ];
 
 export function ExperimentsPage({ bundle }: { bundle: SiteBundle }) {
   const { benchmark, facts } = bundle;
   const rd = facts.readiness;
+  const pilot = bundle.program.batch_pilot;
 
   const [pilotSize, setPilotSize] = useState<16 | 24 | 32>(24);
   const [excludeAllExposed, setExcludeAllExposed] = useState<boolean>(true);
@@ -66,21 +62,21 @@ export function ExperimentsPage({ bundle }: { bundle: SiteBundle }) {
           <span className="kicker">Experimental Design / Protocol Engine &amp; Power Analysis</span>
           <span className="scope-tag frozen">
             {rd.detector_cells_technical}/{rd.detector_cells_total} Technical |{" "}
-            {rd.detector_cells_approved}/{rd.detector_cells_total} Approved
+            {rd.detector_cells_approved}/{rd.detector_cells_total} Approved for confirmatory use
           </span>
         </div>
         <h1>Protocol Contracts (P-TAB to P-NEST) and Coupled Pilot Capacity</h1>
         <p className="lede">
           Inspect the five modality-native execution protocols implemented in{" "}
-          <code className="mono-inline">research/protocol_engine.py</code> and test the exact
-          coupled statistical capacity trade-offs facing independent review (#153) and owner
-          decision selection (#154).
+          <code className="mono-inline">research/protocol_engine.py</code> and test the coupled
+          statistical capacity trade-offs of the pilot design. Exploratory unit-level runs: see
+          Exploratory Studies.
         </p>
       </header>
 
       <section className="section">
         <div className="section-head">
-          <h2>Interactive Coupled Pilot Capacity Calculator (D-01 x D-06 x D-08)</h2>
+          <h2>Interactive Coupled Pilot Capacity Calculator</h2>
           <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap" }}>
             <button
               type="button"
@@ -177,7 +173,10 @@ export function ExperimentsPage({ bundle }: { bundle: SiteBundle }) {
           <div className="kpi-item">
             <span className="kpi-num">{cap.requiredClusters}</span>
             <span className="kpi-label">
-              Clusters required (Delta = 0.05, power 0.80, sigma = 0.10)
+              Clusters required (Delta = 0.05, power 0.80, sigma = 0.10). Sigma is a planning
+              assumption; the batch pilot, a different contrast, estimated{" "}
+              {pilot.sigma.toFixed(2)} (95% interval {pilot.sigma_interval[0].toFixed(2)} to{" "}
+              {pilot.sigma_interval[1].toFixed(2)}).
             </span>
           </div>
           <div className="kpi-item">
@@ -212,7 +211,13 @@ export function ExperimentsPage({ bundle }: { bundle: SiteBundle }) {
               </tr>
             </thead>
             <tbody>
-              {PROTOCOLS.map((p) => (
+              {PROTOCOLS.map((p) => {
+                const cells = benchmark.detector_applicability.matrix.filter(
+                  (row) => row.protocol === p.id,
+                );
+                const ready = cells.filter((row) => row.technical !== "not_applicable").length;
+                const approved = cells.filter((row) => row.scientific === "approved").length;
+                return (
                 <tr key={p.id}>
                   <td className="mono" style={{ fontWeight: 600 }}>
                     {p.id}
@@ -220,9 +225,13 @@ export function ExperimentsPage({ bundle }: { bundle: SiteBundle }) {
                   <td>{p.unit}</td>
                   <td>{p.featurizer}</td>
                   <td>{p.isolation}</td>
-                  <td>{p.status}</td>
+                  <td>
+                    {ready}/{cells.length} contracts ready ({cells.length - ready} not applicable);{" "}
+                    {approved} approved for confirmatory use
+                  </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -253,7 +262,7 @@ export function ExperimentsPage({ bundle }: { bundle: SiteBundle }) {
                 <th>Family</th>
                 <th>Input Representation</th>
                 <th>Technical Status</th>
-                <th>Scientific Approval</th>
+                <th>Confirmatory Approval</th>
               </tr>
             </thead>
             <tbody>

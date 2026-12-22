@@ -173,6 +173,8 @@
  "research/uci_pool.py": 423,
  "research/uci_wave2.py": 456,
  "research/unit_dry_run.py": 945,
+ "research/unit_telemetry.py": 360,
+ "research/unit_temporal.py": 900,
  "research/unit_executor.py": 1067,
  "research/unit_pilot_plan.py": 345,
  "research/unit_runner.py": 472,

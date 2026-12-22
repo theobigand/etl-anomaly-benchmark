@@ -7,7 +7,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: [acquired_source, candidate_table, historical_file, labelled_series, pool_table, provenance_group, registered_view, ungrouped_record]
+                values: [acquired_source, candidate_table, historical_file, labelled_series, pool_table, provenance_group, registered_view, ungrouped_record, natural_source, incident_records]
       - name: dataset_id
         data_tests: [not_null]
       - name: disposition

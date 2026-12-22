@@ -67,6 +67,11 @@ CLASSIFIED: dict[str, tuple[str, str]] = {
         OUTSIDE,
         "sequence autoencoder of the time-series pilot and cost study; not in the registry",
     ),
+    "RunningZScore": (
+        OUTSIDE,
+        "incremental z-score of the ordered-evaluation engine; the only incremental detector; "
+        "not in the registry",
+    ),
     "FailureCount": (OUTSIDE, "operational incident baseline (AIOps layer), not a table detector"),
     "RobustZ": (OUTSIDE, "operational incident baseline (AIOps layer), not a table detector"),
     "Logistic": (OUTSIDE, "operational incident baseline (AIOps layer), not a table detector"),

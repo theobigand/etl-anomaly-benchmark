@@ -1,5 +1,5 @@
 {
- "base_head": "3d87df4b8bd66f05de36054185086391fbff7c73",
+ "base_head": "7277bdece382e1de940137cf0d95ab819f6d7e45",
  "command": "python -m mutmut run in a scratch copy on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the module, test selection = its test files)",
  "date": "2026-12-22",
  "environment": {
@@ -9,11 +9,11 @@
  "kind": "local focused measurement; not the controller campaign, not attested",
  "modules": {
   "research/dataset_inventory.py": {
-   "eligible": 580,
-   "killed": 562,
+   "eligible": 633,
+   "killed": 615,
    "level": "L3",
-   "raw_score": 96.9,
-   "source_sha256": "b0406339930a82a9c7e6c8532d97c0dad0068f15a24813fad83e576765e1a26e",
+   "raw_score": 97.16,
+   "source_sha256": "8db25e9b961f60b39146fb5526dbcbe8f4c3213c416d2da4c1dcc483f7a89720",
    "status": "PASS_RAW",
    "survived": 18,
    "threshold": 95

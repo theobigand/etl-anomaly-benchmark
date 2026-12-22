@@ -1,0 +1,54 @@
+{
+ "round": 3,
+ "records": 23,
+ "coders": [
+  "E",
+  "F"
+ ],
+ "coder_kind": "two model instances, each coding alone under coding_rule_v2",
+ "primary_agreement": 19,
+ "primary_agreement_share": 0.826,
+ "cohen_kappa": 0.795,
+ "family_agreement_share": 0.87,
+ "silent_agreement_share": 1.0,
+ "agreed_leaves": {
+  "B1": 5,
+  "B2": 1,
+  "D11": 2,
+  "D2": 1,
+  "D3": 3,
+  "D5": 4,
+  "M1": 1,
+  "S1": 2
+ },
+ "disagreements": [
+  {
+   "id": "I25",
+   "E": "T4",
+   "F": "B1",
+   "E_nearest": null,
+   "F_nearest": null
+  },
+  {
+   "id": "I35",
+   "E": "D5",
+   "F": "D10",
+   "E_nearest": null,
+   "F_nearest": null
+  },
+  {
+   "id": "I44",
+   "E": "T5",
+   "F": "D5",
+   "E_nearest": null,
+   "F_nearest": null
+  },
+  {
+   "id": "I46",
+   "E": "T4",
+   "F": "B1",
+   "E_nearest": null,
+   "F_nearest": null
+  }
+ ]
+}

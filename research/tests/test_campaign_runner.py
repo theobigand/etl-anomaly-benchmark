@@ -279,3 +279,42 @@ def test_every_attempt_gets_one_predefined_outcome():
     for (status, stderr), expected in cases.items():
         assert cr.outcome_of(status, stderr) == expected
     assert set(cases.values()) == set(cr.OUTCOMES)
+
+
+def test_every_configuration_field_reaches_the_executor_process(tmp_path, monkeypatch):
+    """A field the runner does not forward changes the digest, so the run is refused."""
+    import unit_executor as ex
+
+    seen = {}
+
+    def fake(cmd, *args, **kwargs):
+        seen["argv"] = cmd[2:]
+        raise RuntimeError("stop before running")
+
+    monkeypatch.setattr(pr.scratch, "run_bounded", fake)
+    config = ex.ExecutionConfig(
+        protocol="P-TAB",
+        detector="rule_baseline",
+        mode="real",
+        purpose="exploratory",
+        study="s",
+        seed=7,
+        faults=0,
+        budget=ex.REAL_BUDGET,
+        groups=("g",),
+        category="C2a",
+        operator="shift",
+        severity=4.0,
+        preprocessing="pooled",
+        profile="small_source",
+        fit_cap=5000,
+        rule_set="ge_generic",
+        prevalence=0.05,
+        contamination=0.1,
+        label_definition="effective",
+    )
+    with pytest.raises(RuntimeError, match="stop before"):
+        pr.run_one(config, tmp_path, tmp_path, tmp_path, tmp_path / "log.jsonl")
+    args = ex.build_parser().parse_args(seen["argv"])
+    rebuilt = {k: getattr(args, k) for k in ex.asdict(config) if k != "groups"}
+    assert ex.ExecutionConfig(**rebuilt, groups=tuple(args.groups)).digest() == config.digest()

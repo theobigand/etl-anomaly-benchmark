@@ -15,6 +15,7 @@ export interface FactsPayload {
     groups_executable: number;
     groups_not_executable: number;
     groups_executed: number;
+    groups_exploratory_evaluated: number;
     relational_views_verified: number;
     detector_cells_technical: number;
     detector_cells_total: number;
@@ -24,6 +25,12 @@ export interface FactsPayload {
       string,
       { clusters: number; groups: number; temporal_batch_overlap_groups: number }
     >;
+  };
+  fault_inventory: {
+    operators: number;
+    leaves: number;
+    evaluated: number;
+    incident_supported: number;
   };
   observability: {
     e2e_steps_verified: number;
@@ -282,6 +289,9 @@ export interface RecurrenceArm {
 export interface BatchPilot {
   clusters: number;
   mean: number;
+  mean_interval: [number, number];
+  unexposed_clusters: number;
+  unexposed_mean: number;
   sigma: number;
   sigma_interval: [number, number];
   required_at_estimate: number;

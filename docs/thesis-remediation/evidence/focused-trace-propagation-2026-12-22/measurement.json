@@ -1,0 +1,28 @@
+{
+ "base_head": "3d87df4b8bd66f05de36054185086391fbff7c73",
+ "command": "python -m mutmut run in a scratch copy on a case-sensitive APFS volume, narrowed pyproject (only_mutate = research/obs_tracing.py; test selection = test_obs_tracing)",
+ "date": "2026-12-22",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)"
+ },
+ "kind": "local focused re-measurement after trace propagation was added; not the controller campaign, not attested",
+ "modules": {
+  "research/obs_tracing.py": {
+   "eligible": 114,
+   "killed": 113,
+   "level": "L2",
+   "raw_score": 99.12,
+   "source_sha256": "bb0c34271f00b70c760ff517be2fa43eb139c45e411ce477b49de1dbaf26dd14",
+   "status": "PASS_RAW",
+   "survived": 1,
+   "threshold": 90
+  }
+ },
+ "note": "the survivor is not reviewed for equivalence",
+ "survivors": {
+  "research/obs_tracing.py": [
+   "research.obs_tracing.x_carrier__mutmut_5"
+  ]
+ }
+}

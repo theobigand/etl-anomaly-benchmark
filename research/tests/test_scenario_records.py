@@ -336,6 +336,7 @@ def test_a_database_scenario_compares_the_source_before_and_after(monkeypatch, s
         "recovered": not changed,
         "stable": not changed,
         "events": ["run.started", "run.failed" if changed else "run.completed"],
+        "recovery_seconds": None,
         "retried": False,
         "failures": [],
     }
@@ -395,6 +396,7 @@ def test_a_scenario_is_timed_and_gets_its_own_sink(monkeypatch, tmp_path):
         "events",
         "failures",
         "recovered",
+        "recovery_seconds",
         "retried",
         "scenario",
         "seconds",

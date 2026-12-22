@@ -214,6 +214,8 @@ def test_export_all_on_committed_evidence_is_public_safe_and_complete(tmp_path, 
     assert pilot["clusters"] == 12 and pilot["clusters_left"] == 34
     assert 0.5 < pilot["mean"] < 0.7
     assert pilot["confirmatory_supported"] is False
+    assert pilot["mean_interval"][0] < pilot["mean"] < pilot["mean_interval"][1]
+    assert pilot["unexposed_clusters"] == 7 and pilot["unexposed_mean"] < pilot["mean"]
     assert pilot["required_at_upper"] > pilot["required_at_estimate"] > pilot["clusters_left"]
     assert pilot["sigma_interval"][0] < pilot["sigma"] < pilot["sigma_interval"][1]
     assert set(pilot["false_alert_rate"]) >= {"constraint_rules", "isolation_forest"}
@@ -239,6 +241,11 @@ def test_export_all_on_committed_evidence_is_public_safe_and_complete(tmp_path, 
     assert facts["readiness"]["groups_technically_executable"] == 235
     assert facts["readiness"]["groups_executable"] == 47
     assert facts["readiness"]["groups_executed"] == 0
+    counts = program["matrix"]["counts"]
+    assert facts["readiness"]["groups_exploratory_evaluated"] == counts["pilot_evidence"] + sum(
+        v for k, v in counts.items() if k.startswith("exploratory_evaluation_")
+    )
+    assert facts["fault_inventory"]["evaluated"] <= facts["fault_inventory"]["leaves"]
     assert facts["readiness"]["participations_dry_run_passed"] == 245
     assert facts["readiness"]["relational_views_verified"] == 37
     assert facts["fingerprints"] == se.PINNED_FINGERPRINTS
@@ -278,7 +285,7 @@ def test_export_all_on_committed_evidence_is_public_safe_and_complete(tmp_path, 
 
     assert (pub / "publications/main.pdf").is_file()
     # the exporter still names the earlier deck files; they are copied only when they exist
-    assert not (pub / "publications/thesis_progress.html").exists()
+    assert (pub / "publications/deck.html").is_file() and (pub / "publications/deck.pdf").is_file()
 
     # --no-media skips copying media and omitted --copy-publications skips publications/
     pub2 = tmp_path / "public2"

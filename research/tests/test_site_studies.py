@@ -29,13 +29,15 @@ def test_every_study_names_an_existing_registration_and_a_spec_digest():
         "factorial",
         "rules_versus_models",
         "mechanism_sensitivity",
+        "robustness_extension",
+        "natural_telemetry",
         "isolated_cost",
     ]
     for study in by_key().values():
         assert (ROOT / study["registration"]).is_file()
         assert study["results"] is None or (ROOT / study["results"]).is_file()
         assert len(study["spec_sha256"]) == 64
-        assert study["evidence_class"] in ("injected", "measurement")
+        assert study["evidence_class"] in ("injected", "measurement", "natural")
 
 
 def test_run_counts_come_from_the_reconciliation_and_keep_failures_visible():

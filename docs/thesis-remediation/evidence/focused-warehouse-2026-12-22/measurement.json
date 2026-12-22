@@ -1,5 +1,5 @@
 {
- "base_head": "b98508529d283235d34c7ea0bdf038d4fe3f629d",
+ "base_head": "7277bdece382e1de940137cf0d95ab819f6d7e45",
  "command": "python -m mutmut run in a scratch copy on a case-sensitive APFS volume, narrowed pyproject (only_mutate = the module, test selection = its test files)",
  "date": "2026-12-22",
  "environment": {
@@ -9,13 +9,13 @@
  "kind": "local focused measurement; not the controller campaign, not attested",
  "modules": {
   "research/elt_warehouse.py": {
-   "eligible": 393,
-   "killed": 360,
+   "eligible": 454,
+   "killed": 428,
    "level": "L2",
-   "raw_score": 91.6,
-   "source_sha256": "962cd1793d2d51b86674e788861f076eb2d9b8343d59f24d91f2299fc9d1fe2c",
+   "raw_score": 94.27,
+   "source_sha256": "5e666ae4e2c6f31a684a43a1df4fa10dbcd6297bf6c6c6ba7b0dd76ef1f23d8b",
    "status": "PASS_RAW",
-   "survived": 33,
+   "survived": 26,
    "threshold": 90
   },
   "research/elt_warehouse_report.py": {
@@ -33,6 +33,9 @@
  "survivors": {
   "research/elt_warehouse.py": [
    "research.elt_warehouse.x_scenario_tables__mutmut_40",
+   "research.elt_warehouse.x_load_scenario__mutmut_4",
+   "research.elt_warehouse.x_load_scenario__mutmut_17",
+   "research.elt_warehouse.x_load_scenario__mutmut_20",
    "research.elt_warehouse.x_load__mutmut_13",
    "research.elt_warehouse.x_load__mutmut_19",
    "research.elt_warehouse.x_load__mutmut_24",
@@ -52,19 +55,9 @@
    "research.elt_warehouse.x_load__mutmut_60",
    "research.elt_warehouse.x_load__mutmut_73",
    "research.elt_warehouse.x_load__mutmut_75",
-   "research.elt_warehouse.x_main__mutmut_2",
-   "research.elt_warehouse.x_main__mutmut_3",
-   "research.elt_warehouse.x_main__mutmut_6",
-   "research.elt_warehouse.x_main__mutmut_9",
-   "research.elt_warehouse.x_main__mutmut_12",
-   "research.elt_warehouse.x_main__mutmut_15",
-   "research.elt_warehouse.x_main__mutmut_18",
-   "research.elt_warehouse.x_main__mutmut_21",
-   "research.elt_warehouse.x_main__mutmut_24",
-   "research.elt_warehouse.x_main__mutmut_27",
-   "research.elt_warehouse.x_main__mutmut_30",
-   "research.elt_warehouse.x_main__mutmut_51",
-   "research.elt_warehouse.x_main__mutmut_54"
+   "research.elt_warehouse.x_load__mutmut_101",
+   "research.elt_warehouse.x_main__mutmut_61",
+   "research.elt_warehouse.x_main__mutmut_64"
   ],
   "research/elt_warehouse_report.py": [
    "research.elt_warehouse_report.x_trace__mutmut_8",

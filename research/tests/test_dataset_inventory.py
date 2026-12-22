@@ -77,6 +77,30 @@ def root(tmp_path):
             }
         },
     )
+    evidence(
+        "dataset_registry/natural_and_incident_sources_2026-12-22.json",
+        {
+            "sources": [
+                {
+                    "id": "cloud",
+                    "kind": "dataset",
+                    "licence": "CC-BY-4.0",
+                    "version": "v1",
+                    "source": "https://example.org/cloud",
+                    "exposure": "exposed",
+                    "eligibility": "eligible",
+                },
+                {
+                    "id": "round_1",
+                    "kind": "incident records",
+                    "licence": "per record",
+                    "source": "docs/records.json",
+                    "exposure": "not applicable",
+                    "eligibility": "descriptive only",
+                },
+            ]
+        },
+    )
     write(tmp_path, f"{E}/natural_temporal/results/nab_x_results.json", {})
     table = {"licence": "cc0", "sha256": "h", "origin_url": "o", "exposure": "none"}
     old = {"id": "openml:7", "partition": "reserve", "protected_reserve": True, **table}
@@ -112,7 +136,7 @@ def test_the_rows_are_exactly_what_the_registries_state(root):
     first = {"group_id": "uci:1", "exposure": "outcome"}
     reserve = {"partition": "reserve", "protected_reserve": True, "version": "h", "origin": "o"}
     registered = "/registered_groups.json"
-    assert ci.rows(root) == [
+    expected = [
         row(
             "stray",
             "acquired_source",
@@ -223,7 +247,27 @@ def test_the_rows_are_exactly_what_the_registries_state(root):
             "blocked",
             licence="cc",
         ),
+        row(
+            "cloud",
+            "natural_source",
+            "natural_and_incident_sources_2026-12-22.json",
+            "eligible",
+            licence="CC-BY-4.0",
+            version="v1",
+            origin="https://example.org/cloud",
+            exposure="exposed",
+        ),
+        row(
+            "round_1",
+            "incident_records",
+            "natural_and_incident_sources_2026-12-22.json",
+            "descriptive only",
+            licence="per record",
+            origin="docs/records.json",
+            exposure="not applicable",
+        ),
     ]
+    assert ci.rows(root) == sorted(expected, key=lambda r: (r["kind"], r["dataset_id"]))
 
 
 def test_the_summary_counts_what_is_missing(root):

@@ -535,6 +535,131 @@ def _mechanism(root: Path) -> dict[str, Any] | None:
     }
 
 
+def _robustness(root: Path) -> dict[str, Any] | None:
+    """Robustness extension: one factor at a time from the mechanism study (exploratory)."""
+    folder = f"{EV}/robustness-extension-2026-12-22"
+    report = _json(root, f"{folder}/robustness_report.json")
+    spec = _json(root, f"{folder}/study_spec_primary.json")
+    if not report or not spec:
+        return None
+    primary = report["primary"]
+    completed = sum(report[k]["outcomes"].get("completed", 0) for k in ("primary", "replicate"))
+    planned = sum(report[k]["planned"] for k in ("primary", "replicate"))
+    contrasts = [
+        _contrast(
+            f"{c['cell'][0]}: severity {c['cell'][1]}, prevalence {c['cell'][2]}, "
+            f"contamination {c['cell'][3]}, {c['detector']}",
+            "ROC area",
+            c["mean"], c["lo90"], c["hi90"], "90% cluster bootstrap", c["n"],
+            "material" if c["material"] else "not material",
+        )
+        for c in primary["contrasts"]
+        if c["metric"] == "auroc" and c["detector"] == "learned_minus_rules"
+    ]  # fmt: skip
+    return {
+        "key": "robustness_extension",
+        "title": "Robustness to severity, prevalence and training contamination",
+        "evidence_class": "injected",
+        "status": "analysed",
+        "question": "How does detection change with severity, with the share of faulty test rows and with faults in the training rows?",
+        "registration": "docs/roadmap/ROBUSTNESS_EXTENSION_PROTOCOL_2026-12-22.md",
+        "results": f"{ST}/robustness_extension_results_2026-12-22.md",
+        "spec_sha256": _sha(root, f"{folder}/study_spec_primary.json"),
+        "design": {
+            "tables": len({p["group"] for p in spec["participations"]}),
+            "arms": sorted({a["operator"] for a in spec["arms"]}),
+            "detectors": [
+                "isolation forest",
+                "k-nearest neighbours",
+                "autoencoder",
+                "generic rules",
+                "train-derived rules",
+            ],
+            "owner_seed": spec["owner_seed"],
+        },
+        "execution": {
+            "series": 2,
+            "planned": planned,
+            "attempts": planned,
+            "completed": completed,
+            "timed_out": 0,
+            "stored_results": completed,
+            "without_result": planned - completed,
+        },
+        "contrasts": contrasts,
+        "per_detector": [],
+        "limitations": [
+            "Injected faults on six real tables; contamination uses the same mechanism as the test fault.",
+            "Recall at a fixed budget is not comparable across prevalence levels; contrasts here are ROC area.",
+            "A first attempt was aborted for a runner defect and is kept with the evidence.",
+        ],
+    }
+
+
+def _natural_telemetry(root: Path) -> dict[str, Any] | None:
+    """IBM Cloud Console telemetry: ordered evaluation on producer-annotated windows."""
+    folder = f"{EV}/ibm-telemetry-2026-12-22"
+    report = _json(root, f"{folder}/results.json")
+    if not report:
+        return None
+    arms = report["arms"]
+    completed = sum(a["status"] == "completed" for a in arms)
+    seed = arms[0]["arm"]["seed"]
+    batch = {
+        (a["arm"]["detector"], a["arm"]["split"]): a["metrics"]
+        for a in arms
+        if a["arm"]["mode"] == "batch" and a["arm"]["seed"] == seed
+    }
+    per = [
+        {
+            "detector": f"{name} (ROC area {batch[name, 'registered']['auroc']:.2f})",
+            "recall_by_arm": {
+                split: batch[name, split]["recall"] for split in ("registered", "early", "late")
+            },
+            "runs": 3,
+            "completed": 3,
+        }
+        for name in sorted({k[0] for k in batch})
+    ]
+    return {
+        "key": "natural_telemetry",
+        "title": "Annotated cloud telemetry, evaluated in time order",
+        "evidence_class": "natural",
+        "status": "analysed",
+        "question": "Do unsupervised detectors find the producer's marked anomaly windows when only earlier intervals are used?",
+        "registration": "docs/roadmap/NATURAL_TELEMETRY_PROTOCOL_2026-12-22.md",
+        "results": f"{ST}/ibm_telemetry_results_2026-12-22.md",
+        "spec_sha256": _sha(root, f"{folder}/panel.json"),
+        "design": {
+            "tables": 1,
+            "arms": [
+                "one batch",
+                "daily micro-batches",
+                "three chronological partitions",
+                "random split",
+            ],
+            "detectors": sorted({a["arm"]["detector"] for a in arms}),
+            "owner_seed": arms[0]["arm"]["seed"],
+        },
+        "execution": {
+            "series": 1,
+            "planned": len(arms),
+            "attempts": len(arms),
+            "completed": completed,
+            "timed_out": 0,
+            "stored_results": completed,
+            "without_result": len(arms) - completed,
+        },
+        "contrasts": [],
+        "per_detector": per,
+        "limitations": [
+            "One system; operations telemetry, not ETL data or data-quality faults.",
+            "Average precision stays close to the share of positive intervals: no detector ranking is claimed.",
+            "The producers note imprecise window times and unlabelled abnormalities.",
+        ],
+    }
+
+
 def _isolated_cost(root: Path) -> dict[str, Any] | None:
     """Isolated computational cost measurements (2026-12-21)."""
     folder = f"{EV}/isolated-cost-2026-12-21"
@@ -632,6 +757,8 @@ def studies_payload(root: Path) -> dict[str, Any]:
         ),
         _comparison(root),
         _mechanism(root),
+        _robustness(root),
+        _natural_telemetry(root),
         _isolated_cost(root),
     ]
     studies = [s for s in studies if s is not None]

@@ -204,9 +204,25 @@ def _blocked(root: Path) -> Iterator[dict[str, Any]]:
         )
 
 
+def _recorded(root: Path) -> Iterator[dict[str, Any]]:
+    """Natural telemetry sources and coded incident rounds, with their labels as recorded."""
+    name = "dataset_registry/natural_and_incident_sources_2026-12-22.json"
+    for entry in _read(root, name)["sources"]:
+        yield _row(
+            entry["id"],
+            "natural_source" if entry["kind"] == "dataset" else "incident_records",
+            name.split("/")[1],
+            licence=entry["licence"],
+            version=entry.get("version"),
+            origin=entry["source"],
+            exposure=entry["exposure"],
+            disposition=entry["eligibility"],
+        )
+
+
 def rows(root: Path = ROOT) -> list[dict[str, Any]]:
     """The whole catalog, one row per dataset identity and kind, in a stable order."""
-    found = [*_groups(root), *_pool(root), *_candidates(root), *_blocked(root)]
+    found = [*_groups(root), *_pool(root), *_candidates(root), *_blocked(root), *_recorded(root)]
     return sorted(found, key=lambda r: (r["kind"], r["dataset_id"]))
 
 

@@ -3,9 +3,10 @@ import type { SiteBundle } from "../types";
 
 const DISPOSITION_LABELS: Record<string, string> = {
   pilot_evidence: "Pilot evidence",
-  exploratory_evaluation_e1: "Evaluated in E1",
-  exploratory_evaluation_e2: "Run in E2 (structural protocols)",
-  exploratory_evaluation_e3: "Evaluated in E3",
+  exploratory_evaluation_e1: "Evaluated in the first study",
+  exploratory_evaluation_e2: "Run in the second study (structural protocols)",
+  exploratory_evaluation_e3: "Evaluated in the third study",
+  exploratory_evaluation_e4: "Evaluated in the fourth study",
   represented_by_cluster_sibling: "Cluster already represented",
   reserved_holdout: "Reserved for confirmation (unexposed)",
   reserved_outcome_exposed: "Unevaluated, outcome-exposed (not confirmatory)",
@@ -17,7 +18,7 @@ const DISPOSITION_LABELS: Record<string, string> = {
 
 function armLabel(arm: string): string {
   const [, op, sev] = arm.split("|");
-  if (op === "registered") return "registered fault";
+  if (op === "registered") return "registered outlier rule (proxy label)";
   return op === "scale" ? `scale x${Number(sev)}` : `shift ${Number(sev)} SD`;
 }
 
@@ -32,12 +33,13 @@ export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
 
   return (
     <main className="main">
-      <p className="kicker">Exploratory program, 2026-12-05</p>
-      <h1>Group Coverage and E1-to-E3 Recurrence of the Exploratory Studies</h1>
+      <p className="kicker">Exploratory program (coverage matrix of 2026-12-06)</p>
+      <h1>Group Coverage and Recurrence Between the First and Third Exploratory Studies</h1>
       <p className="muted">
         {matrix.groups} provenance groups in {matrix.clusters} clusters; each group has exactly one
-        disposition. The cluster is the unit of inference. Exploratory evidence: no confirmatory
-        claim.
+        disposition. The cluster is the unit of inference. Evidence class: controlled injected
+        faults in real tables, plus one proxy-labelled arm (each table's registered outlier rule);
+        no natural or incident labels. Exploratory evidence: no confirmatory claim.
       </p>
 
       <section aria-labelledby="program-counts">
@@ -63,13 +65,13 @@ export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
       </section>
 
       <section aria-labelledby="program-recurrence">
-        <h2 id="program-recurrence">Rule minus ML recall, E1 against E3 (1% budget)</h2>
+        <h2 id="program-recurrence">Rule minus ML recall, first against third study (1% budget)</h2>
         <table>
           <thead>
             <tr>
               <th>Arm</th>
-              <th>E1 mean [95% interval]</th>
-              <th>E3 mean [95% interval]</th>
+              <th>First study mean [95% interval]</th>
+              <th>Third study mean [95% interval]</th>
               <th>Same sign</th>
             </tr>
           </thead>
@@ -78,12 +80,12 @@ export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
               <tr key={a.arm}>
                 <td>{armLabel(a.arm)}</td>
                 <td>
-                  {a.mean_old.toFixed(3)} [{a.ci_old[0].toFixed(3)}, {a.ci_old[1].toFixed(3)}] (n=
-                  {a.n_old})
+                  {a.mean_old.toFixed(3)} [{a.ci_old[0].toFixed(3)}, {a.ci_old[1].toFixed(3)}] (n =
+                  {a.n_old} clusters)
                 </td>
                 <td>
-                  {a.mean_new.toFixed(3)} [{a.ci_new[0].toFixed(3)}, {a.ci_new[1].toFixed(3)}] (n=
-                  {a.n_new})
+                  {a.mean_new.toFixed(3)} [{a.ci_new[0].toFixed(3)}, {a.ci_new[1].toFixed(3)}] (n =
+                  {a.n_new} clusters)
                 </td>
                 <td>{a.same_sign ? "yes" : "no"}</td>
               </tr>
@@ -91,18 +93,18 @@ export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
           </tbody>
         </table>
         <p className="muted">
-          Unadjusted bootstrap intervals; E3 comes from one curator. After Holm correction over the
-          five arms only the registered fault and scale x30 are distinguishable from zero.
+          Unadjusted bootstrap intervals; the third study comes from one curator. After Holm
+          correction over the five arms only the registered outlier rule and scale x30 are distinguishable from zero.
         </p>
       </section>
 
       <section aria-labelledby="program-other-sources">
-        <h2 id="program-other-sources">Rule minus ML recall on newly acquired tables from other sources, E1 against the new tables (1% budget)</h2>
+        <h2 id="program-other-sources">Rule minus ML recall on newly acquired tables from other sources, first study against the new tables (1% budget)</h2>
         <table>
           <thead>
             <tr>
               <th>Arm</th>
-              <th>E1 mean [95% interval]</th>
+              <th>First study mean [95% interval]</th>
               <th>New tables mean [95% interval]</th>
               <th>Same sign</th>
             </tr>
@@ -112,12 +114,12 @@ export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
               <tr key={a.arm}>
                 <td>{armLabel(a.arm)}</td>
                 <td>
-                  {a.mean_old.toFixed(3)} [{a.ci_old[0].toFixed(3)}, {a.ci_old[1].toFixed(3)}] (n=
-                  {a.n_old})
+                  {a.mean_old.toFixed(3)} [{a.ci_old[0].toFixed(3)}, {a.ci_old[1].toFixed(3)}] (n =
+                  {a.n_old} clusters)
                 </td>
                 <td>
-                  {a.mean_new.toFixed(3)} [{a.ci_new[0].toFixed(3)}, {a.ci_new[1].toFixed(3)}] (n=
-                  {a.n_new})
+                  {a.mean_new.toFixed(3)} [{a.ci_new[0].toFixed(3)}, {a.ci_new[1].toFixed(3)}] (n =
+                  {a.n_new} clusters)
                 </td>
                 <td>{a.same_sign ? "yes" : "no"}</td>
               </tr>
@@ -134,8 +136,12 @@ export function ProgramPage({ bundle }: { bundle: SiteBundle }) {
       <section aria-labelledby="program-batch-pilot">
         <h2 id="program-batch-pilot">Batch-level variance pilot (sizing)</h2>
         <p>
-          {pilot.clusters} clusters; mean recall contrast {pilot.mean.toFixed(3)} (constraint rules
-          minus isolation forest, 5% budget); between-cluster SD {pilot.sigma.toFixed(3)} (95%
+          Controlled injected faults only. {pilot.clusters} clusters; mean recall contrast{" "}
+          {pilot.mean.toFixed(3)} (95% interval {pilot.mean_interval[0].toFixed(3)} to{" "}
+          {pilot.mean_interval[1].toFixed(3)}; without the{" "}
+          {pilot.clusters - pilot.unexposed_clusters} exposed clusters: {pilot.unexposed_clusters}{" "}
+          clusters, mean {pilot.unexposed_mean.toFixed(3)}), constraint rules minus isolation
+          forest, 5% budget; between-cluster SD {pilot.sigma.toFixed(3)} (95%
           interval {pilot.sigma_interval[0].toFixed(3)} to {pilot.sigma_interval[1].toFixed(3)}).
           A confirmatory contrast of 0.05 would need {pilot.required_at_estimate} clusters at the
           estimate and {pilot.required_at_upper} at the upper end, against {pilot.clusters_left}{" "}

@@ -564,6 +564,7 @@
     "tests/test_ml.py",
     "tests/test_neural_study_summary.py",
     "tests/test_reproduce.py",
+    "tests/test_robustness_analysis.py",
     "tests/test_stored_score_metrics.py",
     "tests/test_temporal_pilot.py",
     "tests/test_tuned_neural_analysis.py"
@@ -723,7 +724,8 @@
    "tests": [
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_mechanisms_exact.py",
-    "research/tests/test_injection_validation_exact.py"
+    "research/tests/test_injection_validation_exact.py",
+    "tests/test_robustness_analysis.py"
    ],
    "unit": "row",
    "validator": true,
@@ -783,7 +785,8 @@
    "tests": [
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_mechanisms_exact.py",
-    "research/tests/test_injection_validation_exact.py"
+    "research/tests/test_injection_validation_exact.py",
+    "tests/test_robustness_analysis.py"
    ],
    "unit": "row",
    "validator": true,
@@ -987,7 +990,8 @@
    ],
    "tests": [
     "research/tests/test_injection_validation_exact.py",
-    "research/tests/test_robustness_factors.py"
+    "research/tests/test_robustness_factors.py",
+    "tests/test_robustness_analysis.py"
    ],
    "unit": "row",
    "validator": true,

@@ -221,6 +221,9 @@ def run_one(
         cmd += ["--representation", config.representation]
     if config.rule_set != "train_constraints":
         cmd += ["--rule-set", config.rule_set]
+    for name, default in ex.FACTOR_DEFAULTS:
+        if getattr(config, name) != default:
+            cmd += [f"--{name.replace('_', '-')}", str(getattr(config, name))]
     entry: dict[str, Any] = {
         "digest": config.digest(),
         "config": json.loads(json.dumps(config.__dict__)),
