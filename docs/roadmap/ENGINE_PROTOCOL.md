@@ -70,3 +70,18 @@ Rows of the main table: 100 000, 1 000 000, 10 000 000, then tenfold again.
 One machine, one virtual machine, a shared page cache that cannot be dropped, synthetic data with
 simple types, Spark in local mode only (no cluster behaviour can be concluded), and PostgreSQL measured
 on unindexed analytical queries over freshly loaded tables.
+
+## Record of the first campaign (seed 1), 2026-12-22
+
+- Before it, the harness was checked at 20 000 and 100 000 rows in separate directories; none of those
+  runs is in the record.
+- The run was stopped once: each PostgreSQL container left its data volume behind, which filled the
+  disk and ended the partitioned, upsert and quality profile families early. The volumes were removed,
+  the runner now deletes them, and those families, with the three not yet started, were resumed. Earlier
+  records were kept and not repeated; `stops_seed1.jsonl` keeps both sets of stop reasons.
+
+## Routing rule under test, fixed before the seed 2 run
+
+Derived from seed 1 by the rule above: pandas for incremental upserts and relational ingestion, and for
+both joins up to 100 000 rows; DuckDB for everything else. The best single engine is DuckDB, the only
+one with no failed size in any family.
