@@ -127,7 +127,7 @@ def nested(v: Validation, retype: bool, before, after, truth, requested) -> None
     )
 
 
-def relational(v: Validation, before, after, truth, requested) -> None:
+def relational(v: Validation, wrong: bool, before, after, truth, requested) -> None:
     child, new = before["child"], after["child"]
     v.checks["parent_unchanged"] = _frames_equal(before["parent"], after["parent"])
     v.checks["child_shape_kept"] = child.shape == new.shape and list(child.index) == list(new.index)
@@ -145,7 +145,10 @@ def relational(v: Validation, before, after, truth, requested) -> None:
     keys = set(before["parent"]["parent_id"])
     rows = moved.any(axis=1)
     v.checks["old_reference_resolved"] = bool(child.loc[rows, "parent_id"].isin(keys).all())
-    v.checks["new_reference_is_absent"] = not new.loc[rows, "parent_id"].isin(keys).any()
+    if wrong:  # a valid but wrong reference: integrity still holds
+        v.checks["new_reference_exists"] = bool(new.loc[rows, "parent_id"].isin(keys).all())
+    else:
+        v.checks["new_reference_is_absent"] = not new.loc[rows, "parent_id"].isin(keys).any()
 
 
 def validate_orphans(
@@ -200,7 +203,7 @@ def validate_units(
     elif protocol == "P-NEST":
         nested(v, operator == "type_change", before, after, truth, requested)
     elif protocol == "P-REL":
-        relational(v, before, after, truth, requested)
+        relational(v, operator == "wrong_parent", before, after, truth, requested)
     else:
         raise KeyError(f"no validator for protocol {protocol!r}")
     return v

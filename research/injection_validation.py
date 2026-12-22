@@ -349,6 +349,7 @@ VALIDATED = (
     "representation_variant",
     "text_typo",
     "misaligned_fields_v2",
+    "embedded_value",
 )
 
 
@@ -376,6 +377,17 @@ def validate(
         _check_disguised(v, before, after, changes)
     elif operator == "misaligned_fields":
         _check_misaligned(v, before, after, changes)
+    elif operator == "embedded_value":
+        v.checks["exactly_one_cell_per_row"] = _single(changes, 1)
+        v.checks["another_value_of_the_row_is_appended"] = all(
+            len(c) == 1
+            and any(
+                str(after.at[r, c[0]]) == f"{before.at[r, c[0]]} {before.at[r, other]}"
+                for other in before.columns
+                if other != c[0] and not pd.isna(before.at[r, other])
+            )
+            for r, c in changes.items()
+        )
     elif operator == "misaligned_fields_v2":
         v.checks["two_columns_exchanged"] = _single(changes, 2)
         v.checks["exchange_is_exact"] = _exact(before, after, changes)
