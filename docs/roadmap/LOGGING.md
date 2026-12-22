@@ -202,6 +202,21 @@ lc.prune(
   caught.
 - Nothing schedules `prune`: a caller (a run wrapper, or a scheduler profile of #142) invokes it.
 
+## Executor run events (#465)
+
+`research/unit_executor.py --events FILE` (or `ETLB_EVENTS`) appends `run.*` and `stage.*` records of the three stages
+`load`, `evaluate` and `persist`. It is off by default. `pipeline_run_id` is the run directory name, the first 16
+characters of the configuration digest. Events carry no score, label, decision or exception message, and an error
+while writing one changes no outcome. Results with and without events are equal except `runtime` (`VARIABLE_FIELDS`,
+tested in synthetic mode). The isolated-cost worker refuses to start while `ETLB_EVENTS` is set. Measured on
+2026-12-22 (M4, synthetic table, 30 runs each way): median 4.62 ms without, 4.84 ms with, so 0.22 ms per run.
+
+Live check (2026-12-22, local Loki and Alloy): `tools.jobs` ran the executor on the synthetic table, the first
+attempt failing on purpose and the second succeeding. One query returned all 12 records: job `0000` attempt 1
+`stage.failed`, attempt 2 `stage.completed`, and the executor's four records, whose `run_dir` lies under the
+`run_dir` of attempt 2 (`runs/0000/attempt-2`, the sealed directory). The executor's own `pipeline_run_id` is the
+configuration digest, the job runner's is the batch name; the two are joined on `run_dir`.
+
 ## Not in this change
 
 OpenTelemetry (#161), and the adoption of the schema by the scientific runners (a separate

@@ -135,3 +135,15 @@ def test_the_serving_profile_reports_latency_and_throughput_by_batch_size():
     assert seen == [1] * worker.LATENCY_CALLS + [10] * worker.LATENCY_CALLS
     for row in out["batches"].values():
         assert 0 <= row["median_ms"] <= row["p95_ms"]
+
+
+def test_the_cost_worker_refuses_to_run_with_instrumentation_on(monkeypatch, capsys):
+    import pytest
+
+    from tools import isolated_cost_worker as worker
+
+    monkeypatch.setenv("ETLB_EVENTS", "events.jsonl")
+    monkeypatch.setattr(sys, "argv", ["worker", "--detector", "rule_baseline", "--synthetic"])
+    with pytest.raises(SystemExit):
+        worker.main()
+    assert "instrumentation off" in capsys.readouterr().err

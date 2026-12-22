@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import sys
 from pathlib import Path
 
@@ -541,6 +542,7 @@ def test_build_parser_defaults_choices_and_required():
         "purpose": "descriptive", "study": "synthetic-validation", "seed": 0, "faults": 2,
         "budget": 0.15, "variant": "default", "groups": [], "category": "",
         "output": ex.DEFAULT_OUTPUT, "authorization": None, "evidence": None, "views": None,
+        "events": None,
         "operator": "registered", "severity": 0.0, "preprocessing": "pooled",
         "profile": "registered", "fit_cap": 0, "representation": "typed",
         "rule_set": "train_constraints",
@@ -974,3 +976,197 @@ def test_the_tuned_selection_sees_only_the_training_rows_of_the_run(tmp_path, mo
     parts = result["partitions"]
     assert seen == [parts["train_units"]]
     assert parts["train_units"] < parts["total_units"]  # validation and test rows never reach it
+
+
+SYNTHETIC = ex.ExecutionConfig(protocol="P-TAB", detector="rule_baseline")
+
+
+def _comparable(root):
+    result = json.loads((root / "result.json").read_text())
+    for field in ex.VARIABLE_FIELDS:
+        del result[field]
+    others = ("scores.csv", "ground_truth.json", "config.json", "ledger_event.json")
+    return result, [(root / name).read_bytes() for name in others]
+
+
+def test_events_change_no_scientific_content(tmp_path):
+    seen = []
+    ex.execute(SYNTHETIC, output=tmp_path / "off")
+    ex.execute(SYNTHETIC, output=tmp_path / "on", report=lambda e, **f: seen.append((e, f)))
+    run = SYNTHETIC.digest()[:16]
+    assert _comparable(tmp_path / "off" / run) == _comparable(tmp_path / "on" / run)
+    # a scientific field in this list would hide a change: it names runtime measurements only
+    assert ex.VARIABLE_FIELDS == ("runtime",)
+    names = ["run.started", "stage.completed", "stage.completed", "run.completed"]
+    assert [e for e, _ in seen] == names
+    assert {f["run_dir"] for _, f in seen} == {str(tmp_path / "on" / run)}
+    assert seen[0][1] == {
+        "run_dir": str(tmp_path / "on" / run),
+        "protocol": "P-TAB",
+        "detector": "rule_baseline",
+        "mode": "synthetic",
+    }
+    assert [f["stage"] for e, f in seen if e == "stage.completed"] == ["load", "evaluate"]
+    assert set(seen[1][1]) == {"run_dir", "stage", "duration_s"}
+    runtime = json.loads((tmp_path / "on" / run / "result.json").read_text())["runtime"]
+    assert seen[-1][1]["peak_rss_mb"] == runtime["peak_rss_mb"]
+    assert set(seen[-1][1]) == {"run_dir", "duration_s", "peak_rss_mb"}
+    seen.clear()
+    assert ex.execute(SYNTHETIC, output=tmp_path / "on", report=seen.append)["resumed"]
+    assert seen == []
+
+
+def test_event_durations_are_rounded_times_since_the_start(tmp_path, monkeypatch):
+    ticks = iter(10 + i * 1.23456 for i in range(100))
+    monkeypatch.setattr(ex.time, "perf_counter", lambda: next(ticks))
+    seen = []
+    result = ex.execute(SYNTHETIC, output=tmp_path, report=lambda e, **f: seen.append(f))
+    assert [f.get("duration_s") for f in seen] == [None, 1.235, 3.704, 4.938]
+    assert result["runtime"]["seconds"] == 2.469
+
+
+@pytest.mark.parametrize("stage", ["load", "evaluate", "persist"])
+def test_a_failure_is_reported_with_its_stage_and_class(tmp_path, monkeypatch, stage):
+    def fail(*args, **kwargs):
+        raise OSError("disk")
+
+    targets = {
+        "load": (ex.pe, "synthetic_fixture"),
+        "evaluate": (ex, "_evaluate"),
+        "persist": (ex, "_persist"),
+    }
+    monkeypatch.setattr(*targets[stage], fail)
+    seen = []
+    with pytest.raises(OSError, match="disk"):
+        ex.execute(SYNTHETIC, output=tmp_path, report=lambda e, **f: seen.append((e, f)))
+    failure = {
+        "run_dir": str(tmp_path / SYNTHETIC.digest()[:16]),
+        "failure_class": "infrastructure",
+        "error_type": "OSError",
+    }
+    assert seen[-2] == ("stage.failed", {**failure, "stage": stage})
+    event, fields = seen[-1]
+    assert event == "run.failed" and fields.pop("duration_s") >= 0
+    assert fields == failure
+
+
+def test_a_broken_reporter_changes_nothing(tmp_path, capsys):
+    def broken(event, **fields):
+        raise OSError("collector down")
+
+    assert ex.execute(SYNTHETIC, output=tmp_path, report=broken)["status"] == "completed"
+    assert "run event run.started dropped: OSError\n" in capsys.readouterr().err
+
+
+@pytest.fixture
+def restored_logging():
+    root = logging.getLogger()
+    handlers, level = root.handlers[:], root.level
+    yield
+    for handler in root.handlers[:]:
+        if handler not in handlers:
+            root.removeHandler(handler)
+            handler.close()
+    root.setLevel(level)
+    logging.captureWarnings(False)
+
+
+def test_the_command_writes_events_only_when_asked(tmp_path, monkeypatch, restored_logging):
+    monkeypatch.delenv("ETLB_EVENTS", raising=False)
+    argv = ["--protocol", "P-TAB", "--output", str(tmp_path / "out")]
+    assert ex.build_parser().parse_args(argv).events is None
+    monkeypatch.setenv("ETLB_EVENTS", str(tmp_path / "env.jsonl"))
+    assert ex.build_parser().parse_args(argv).events == tmp_path / "env.jsonl"
+    events = tmp_path / "events.jsonl"
+    assert ex.main([*argv, "--events", str(events)]) == 0
+    lines = [json.loads(line) for line in events.read_text().splitlines()]
+    assert lines[0]["event"] == "run.started" and lines[-1]["event"] == "run.completed"
+    run = ex.build_parser().parse_args(argv)
+    assert run.protocol == "P-TAB"
+    assert len({line["pipeline_run_id"] for line in lines}) == 1
+    assert lines[0]["run_dir"].endswith(lines[0]["pipeline_run_id"])
+    assert {line["logger"] for line in lines} == {"etl.executor"}
+
+
+BASE = {"protocol": "P-TAB", "detector": "rule_baseline"}
+ONLY_TAB = "prevalence, contamination and labels apply to P-TAB only"
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"fit_cap": -1}, "fit_cap is 0 (no cap) or at least 100 rows"),
+        ({"fit_cap": 99}, "fit_cap is 0 (no cap) or at least 100 rows"),
+        ({"protocol": "P-SEQ", "fit_cap": 100}, "a fit cap applies to P-TAB only"),
+        ({"representation": "x"}, f"representation must be one of {ex.pe.rep.REPRESENTATIONS}"),
+        ({"prevalence": -0.1}, "prevalence and contamination lie in [0, 1)"),
+        ({"prevalence": 1.0}, "prevalence and contamination lie in [0, 1)"),
+        ({"contamination": -0.1}, "prevalence and contamination lie in [0, 1)"),
+        ({"contamination": 1.0}, "prevalence and contamination lie in [0, 1)"),
+        (
+            {"label_definition": "x"},
+            f"label_definition must be one of {ex.pe.gt.LABEL_DEFINITIONS}",
+        ),
+        ({"protocol": "P-SEQ", "prevalence": 0.1}, ONLY_TAB),
+        ({"protocol": "P-SEQ", "contamination": 0.1}, ONLY_TAB),
+        ({"rule_set": "x"}, f"rule_set must be one of {ex.pe.RULE_SETS}"),
+        (
+            {"protocol": "P-SEQ", "representation": "one_hot"},
+            "a representation or rule set applies to P-TAB only",
+        ),
+        (
+            {"protocol": "P-SEQ", "rule_set": "OTHER_RULES"},
+            "a representation or rule set applies to P-TAB only",
+        ),
+        (
+            {"detector": "iforest", "rule_set": "OTHER_RULES"},
+            "a rule set applies to the rule baseline only",
+        ),
+        ({"representation": "OTHER"}, "a rule baseline has no representation"),
+    ],
+)
+def test_factor_and_representation_messages_are_exact(changes, message):
+    other = {
+        "OTHER_RULES": next(r for r in ex.pe.RULE_SETS if r != "train_constraints"),
+        "OTHER": next(r for r in ex.pe.rep.REPRESENTATIONS if r != "typed"),
+        "one_hot": next(r for r in ex.pe.rep.REPRESENTATIONS if r != "typed"),
+    }
+    changes = {k: other.get(v, v) if isinstance(v, str) else v for k, v in changes.items()}
+    with pytest.raises((ValueError, ex.of.Failure)) as error:
+        ex.validate_config(ex.ExecutionConfig(**{**BASE, **changes}))
+    assert str(error.value) == message
+
+
+def test_factor_bounds_are_accepted():
+    for changes in ({"fit_cap": 100}, {"prevalence": 0.0, "contamination": 0.5}):
+        ex.validate_config(ex.ExecutionConfig(**{**BASE, **changes}))
+    ex.validate_config(ex.ExecutionConfig(**BASE, prevalence=0.5))
+    both = {**BASE, "mode": "real", "groups": ("g",), "prevalence": 0.1, "faults": 2}
+    with pytest.raises(ValueError, match="^give a prevalence or a fault count, not both$"):
+        ex.validate_config(ex.ExecutionConfig(**both))
+
+
+FACTORS = {
+    "fit_cap": 200,
+    "representation": "rep",
+    "rule_set": "rules",
+    "prevalence": 0.25,
+    "contamination": 0.125,
+    "label_definition": "observed",
+}
+
+
+def test_the_factors_reach_the_engine_and_the_command_line(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(ex.pe, "evaluate_data", lambda *a, **kw: seen.update(kw))
+    ex._evaluate(ex.ExecutionConfig(**BASE, **FACTORS), None, "p")
+    assert {k: seen[k] for k in FACTORS} == FACTORS
+    configs = []
+    monkeypatch.setattr(
+        ex, "execute", lambda config, **kw: configs.append(config) or {"status": "completed"}
+    )
+    argv = ["--protocol", "P-TAB"]
+    for key, value in FACTORS.items():
+        argv += [f"--{key.replace('_', '-')}", str(value)]
+    assert ex.main(argv) == 0
+    assert {k: getattr(configs[0], k) for k in FACTORS} == FACTORS
