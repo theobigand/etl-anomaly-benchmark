@@ -10,7 +10,8 @@ totals as (
 )
 select case stage when 'structurally_compatible' then 'coverage.groups_structurally_compatible'
                   when 'executable' then 'coverage.groups_executable'
-                  else 'execution.groups_executed' end as kpi,
+                  when 'executed' then 'execution.groups_executed'
+                  else stage end as kpi,
        count(*) filter (where reached) as numerator, any_value(acquired.n) as denominator
 from {{ source('research', 'raw_group_stage') }} cross join acquired
 where stage <> 'acquired'

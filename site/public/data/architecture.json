@@ -172,6 +172,11 @@
    "from": "src-detectors",
    "label": "scoring contract",
    "to": "protocol-engine"
+  },
+  {
+   "from": "duckdb-dbt",
+   "label": "warehouse metrics",
+   "to": "lgtm"
   }
  ],
  "planes": [

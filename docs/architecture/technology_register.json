@@ -682,6 +682,15 @@
     "path": "research/protocol_engine.py",
     "contains": "etl_benchmark"
    }
+  },
+  {
+   "from": "duckdb-dbt",
+   "to": "lgtm",
+   "label": "warehouse metrics",
+   "support": {
+    "path": "platform/config/prometheus.yml",
+    "contains": "9108"
+   }
   }
  ]
 }
