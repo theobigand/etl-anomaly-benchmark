@@ -37,11 +37,11 @@ source, with recall, false alerts at the budget, average precision, and summed s
 
 ## Pilot
 
-The combination study already contains the two-stage case "declared rules, then nearest
-neighbours" wherever stored rule scores exist for the same rows. That is the only hybrid that can be
-examined from stored evidence; it is post hoc and on injected faults.
+No hybrid can be examined from stored evidence. The combination study was meant to include the
+two-stage case "declared rules, then nearest neighbours", but its blocks hold no matching stored rule
+scores (`verification/studies/combination_results_2026-12-23.md`).
 
-A wider pilot needs new runs (duplicate matching and rules on the same units as the learned
-detectors) and, for the aggregate constraints, a registered use of `research/aggregate_unit.py`.
-It is not started here: it needs its own registration, and the gain would have to be shown under
-the budget and information rules above before any pipeline is called better.
+A pilot therefore needs new runs (rules, duplicate matching and the learned detectors on the same
+units) and, for the aggregate constraints, a registered use of `research/aggregate_unit.py`. It is not
+started: it needs its own registration and an independent backup of pending evidence, and the gain
+would have to be shown under the budget and information rules above before any pipeline is called better.
