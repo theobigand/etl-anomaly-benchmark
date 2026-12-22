@@ -637,6 +637,10 @@
    "level": "L2",
    "reason": "It archives operational telemetry (logs, spans, metrics) with a manifest and verifies it offline, so a defect changes what operational evidence is stored or whether the archive verifies, never a scientific result; it drops ground-truth vocabulary and scrubs secrets, reads no benchmark view, fits no detector and no scientific code imports it."
   },
+  "research/telemetry_jobs.py": {
+   "level": "L2",
+   "reason": "Copies allow-listed fields of the project's own job records into operational tables, so a defect changes which operational numbers are reported or lets private text into them, never a scientific result; it reads no benchmark view and no scientific code imports it."
+  },
   "research/temporal_decision.py": {
    "level": "L4",
    "reason": "Threshold policies, prevalence controls and time-block uncertainty govern temporal inference."

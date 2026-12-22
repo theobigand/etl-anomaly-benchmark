@@ -154,6 +154,7 @@
  "research/target_framework.py": 983,
  "research/telemetry_alignment.py": 252,
  "research/telemetry_archive.py": 428,
+ "research/telemetry_jobs.py": 260,
  "research/temporal_decision.py": 836,
  "research/temporal_pilot.py": 586,
  "research/time_scan.py": 135,
