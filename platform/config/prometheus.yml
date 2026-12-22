@@ -1,6 +1,10 @@
 global:
   scrape_interval: 15s
+rule_files: [/etc/prometheus/slo_rules.yml]
 scrape_configs:
+  # the warehouse exporter on the host (research/elt_warehouse_metrics.py); down when it is not running
+  - job_name: warehouse
+    static_configs: [{targets: ["host.docker.internal:9108"]}]
   - job_name: prometheus
     static_configs: [{targets: ["127.0.0.1:9090"]}]
   - job_name: loki

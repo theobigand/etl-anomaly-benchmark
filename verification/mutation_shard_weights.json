@@ -47,6 +47,7 @@
  "research/elt_duckdb.py": 352,
  "research/elt_pipeline.py": 512,
  "research/elt_warehouse.py": 200,
+ "research/elt_warehouse_metrics.py": 200,
  "research/elt_warehouse_report.py": 200,
  "research/engine_tuning.py": 638,
  "research/equivalence_comparison.py": 276,

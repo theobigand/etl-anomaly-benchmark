@@ -2,7 +2,7 @@ UV_SYNC := uv sync --managed-python --python 3.11.17 --extra dev --extra deep --
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help warehouse warehouse-load env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: help warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -164,7 +164,8 @@ verify-platform:
 		research/tests/test_dbt_integration.py research/tests/test_pg_relational_live.py \
 		research/tests/test_scenario.py research/tests/test_scenario_failures.py research/tests/test_scenario_records.py \
 		research/tests/test_scenario_pg_live.py research/tests/test_telemetry_jobs.py \
-		research/tests/test_elt_warehouse.py research/tests/test_dbt_warehouse.py -o addopts="-ra -q" -p no:cacheprovider
+		research/tests/test_elt_warehouse.py research/tests/test_dbt_warehouse.py \
+		research/tests/test_elt_warehouse_metrics.py -o addopts="-ra -q" -p no:cacheprovider
 
 # The verifier coverage is normally measured in the verify-fast run, which exports
 # experiments/results/verifier_coverage.json. This target enforces the 100 percent line and branch gate on
@@ -223,8 +224,16 @@ warehouse-load:
 warehouse: warehouse-load
 	test -n "$(DBT_BIN)" || { echo "set DBT_BIN to the dbt executable"; exit 1; }
 	$(DBT_WAREHOUSE) build $(DBT_WAREHOUSE_ARGS)
-	$(DBT_WAREHOUSE) docs generate --static $(DBT_WAREHOUSE_ARGS)
+	# its own target directory: docs generate overwrites run_results.json, which the metrics exporter reads
+	$(DBT_WAREHOUSE) docs generate --static --profiles-dir . --target-path "$(abspath $(WAREHOUSE_DIR))/docs" \
+		--log-path "$(abspath $(WAREHOUSE_DIR))/logs"
 	python research/elt_warehouse_report.py --db $(WAREHOUSE_DIR)/warehouse.duckdb --output $(WAREHOUSE_DIR)/report.html
+
+warehouse-metrics:
+	python research/elt_warehouse_metrics.py --db $(WAREHOUSE_DIR)/warehouse.duckdb --target $(WAREHOUSE_DIR)/target
+
+slo-test:
+	docker run --rm -v "$(CURDIR)/platform/config:/c:ro" --entrypoint promtool prom/prometheus:v3.16.0 test rules /c/slo_rules.test.yml
 
 pipeline:
 	python -m etl_benchmark

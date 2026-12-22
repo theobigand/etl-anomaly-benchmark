@@ -112,6 +112,8 @@ models:
         data_tests: [not_null]
   - name: mart_job_duration
     description: Start-to-seal time of attempts that recorded events. Grain (batch, job_id, attempt).
+  - name: mart_job_recovery
+    description: Time from a job's first failure to its success, from recorded events. Grain (batch, job_id).
   - name: mart_scn_daily_revenue
     description: Revenue by day and customer tier of accepted paid orders (synthetic).
     config:

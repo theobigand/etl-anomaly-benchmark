@@ -7,3 +7,5 @@ union all
 select 'mart_failure_episode' from {{ ref('mart_failure_episode') }} group by batch, failure_class having count(*) > 1
 union all
 select 'fct_study_estimate' from {{ ref('fct_study_estimate') }} group by study, report, arm having count(*) > 1
+union all
+select 'mart_job_recovery' from {{ ref('mart_job_recovery') }} group by batch, job_id having count(*) > 1

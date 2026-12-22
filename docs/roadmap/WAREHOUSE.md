@@ -10,7 +10,7 @@ python research/elt_warehouse_report.py --db build/warehouse/warehouse.duckdb --
 ```
 
 Outputs, all under `build/warehouse/` (not committed): `warehouse.duckdb`, `report.html` (operator report),
-`target/static_index.html` (dbt documentation with the lineage graph; open it in a browser).
+`docs/static_index.html` (dbt documentation with the lineage graph; open it in a browser).
 
 `dbt` is installed in its own environment (`dbt-core==1.12.7`, `dbt-duckdb==1.11.1`, `duckdb==2.0.1`).
 

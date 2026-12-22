@@ -209,6 +209,10 @@
    "level": "L2",
    "reason": "Copies committed registry facts, study estimates, job records and the synthetic scenario into the warehouse raw tables, so a defect changes what operational and governance reports show, never a scientific result; no scientific code imports it."
   },
+  "research/elt_warehouse_metrics.py": {
+   "level": "L2",
+   "reason": "Publishes warehouse marts as operational metrics for dashboards and alerts, so a defect changes which operational numbers are shown, never a scientific result."
+  },
   "research/elt_warehouse_report.py": {
    "level": "L2",
    "reason": "Renders warehouse marts for an operator and looks up the report behind a published estimate; it computes no result and no scientific code imports it."
