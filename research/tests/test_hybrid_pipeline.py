@@ -35,3 +35,9 @@ def test_every_pipeline_starts_with_the_declared_rules_and_has_two_stages_or_mor
     for name, stages in hp.HYBRIDS.items():
         assert stages[0] == "constraint_rules" and len(stages) == name.count("+") + 1
     assert hp.HYBRIDS["rules+iforest"][1] == "isolation_forest"
+
+
+def test_the_refusal_is_named():
+    with pytest.raises(ValueError) as caught:
+        hp.tail(np.array([]), np.array([1.0]))
+    assert str(caught.value) == "a tail probability needs validation scores"

@@ -155,3 +155,65 @@ def test_the_paired_difference_has_an_interval_and_refuses_other_rows():
     moved = [(s, np.roll(y, 1)) for s, y in folds()]
     with pytest.raises(ValueError, match="same rows"):
         tq.auroc_difference(folds(), moved, block=5, resamples=2)
+
+
+def test_the_evaluation_floor_is_seven_days_of_rows_at_any_rate():
+    times = pd.Series(pd.date_range("2020-02-01", "2020-04-07 23:00", freq="5min"))
+    assert [f[0] for f in tq.calendar_folds(times, 12)] == []
+    longer = pd.Series(pd.date_range("2020-02-01", "2020-04-07 23:55", freq="5min"))
+    assert [f[0] for f in tq.calendar_folds(longer, 12)] == ["2020-04"]
+
+
+def test_a_constant_past_gives_no_residual_even_when_the_value_jumps():
+    out = tq.residual(pd.DataFrame({"a": np.r_[np.ones(60), 9.0]}), 1)
+    assert np.isnan(out.a[60])
+
+
+def test_a_single_request_and_a_centre_without_server_errors():
+    frame = pd.DataFrame(
+        {
+            column("dc1", "200", "e1", "count"): [1.0],
+            column("dc1", "200", "e1", "avg"): [3.0],
+            column("dc2", "500", "e2", "count"): [1.0],
+        }
+    )
+    out = tq.service_signals([frame])
+    assert out["dc1__error_share"].tolist() == [0.0]
+    assert out["dc1__latency_mean"].tolist() == [3.0]
+    assert out["dc2__error_share"].tolist() == [1.0]
+
+
+def test_refusal_messages_are_exact():
+    with pytest.raises(ValueError) as caught:
+        tq.calendar_folds(hourly("2021-01-01", "2021-05-01").iloc[::-1], 1)
+    assert str(caught.value) == "sort the rows by time first"
+    with pytest.raises(ValueError) as caught:
+        tq.LinearForecast().fit(pd.DataFrame({"a": [1.0]}))
+    assert str(caught.value) == "a forecast needs at least three rows"
+    moved = [(s, np.roll(y, 1)) for s, y in folds()]
+    with pytest.raises(ValueError) as caught:
+        tq.auroc_difference(folds(), moved, block=5, resamples=2)
+    assert str(caught.value) == "paired scores need the same rows"
+
+
+def noisy(seed):
+    rng = np.random.default_rng(seed)
+    label = np.zeros(90, bool)
+    label[[3, 4, 5, 40, 41, 77, 88, 89]] = True
+    return [(label * 0.8 + rng.normal(size=90), label)]
+
+
+def test_the_block_resampling_is_pinned():
+    out = tq.auroc_difference(noisy(1), noisy(2), block=8, resamples=200)
+    assert {k: round(v, 6) for k, v in out.items()} == {
+        "difference": -0.153963,
+        "lo95": -0.697271,
+        "hi95": 0.221875,
+    }
+
+
+def test_one_sided_classes_and_unequal_fold_counts_are_refused_or_empty():
+    empty = [(s, np.zeros_like(y)) for s, y in folds()]
+    assert tq.auroc_difference(folds(), empty, block=5, resamples=2) is None
+    with pytest.raises(ValueError):
+        tq.auroc_difference(folds(), folds()[:1], block=5, resamples=2)

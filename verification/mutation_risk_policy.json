@@ -85,6 +85,10 @@
    "level": "L4",
    "reason": "Denominators, failed and skipped accounting and cell medians of the alert-budget study govern its conclusions."
   },
+  "research/alternative_injectors.py": {
+   "level": "L4",
+   "reason": "Second fault operators, their ground truth and validators define the injected population and the reported recall, as for the other pipeline-level fault operators."
+  },
   "research/analysis_design_simulation.py": {
    "level": "L2",
    "reason": "It simulates the candidate cluster-level analysis on synthetic differences and derives the alert probability after the registered quantile threshold, so a defect changes a design recommendation, never a scientific result; it reads no dataset, fits no detector, and no scientific code imports it."
@@ -276,6 +280,10 @@
   "research/group_coverage_matrix.py": {
    "level": "L2",
    "reason": "Joins the frozen group table with the corpus disposition into the reported coverage matrix and refuses a group present on one side only; a wrong join or count changes the group and cluster totals quoted in the manuscript, the slides and the Explorer."
+  },
+  "research/hybrid_pipeline.py": {
+   "level": "L4",
+   "reason": "It turns stage scores into one alert decision under one budget, so a defect changes which loads alert and every reported hybrid comparison."
   },
   "research/incident_catalog.py": {
    "level": "L2",
@@ -676,6 +684,10 @@
   "research/temporal_pilot.py": {
    "level": "L4",
    "reason": "Chronological/stratified memberships, labels and causal controls govern time-shift results."
+  },
+  "research/temporal_quality.py": {
+   "level": "L4",
+   "reason": "Calendar splits and past-only representations decide which rows each temporal model may see and how scores are compared: a later row read early would inflate every result."
   },
   "research/time_scan.py": {
    "level": "L3",

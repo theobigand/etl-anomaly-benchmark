@@ -116,12 +116,7 @@ def ramp_rows(length: int = 48) -> list[dict[str, Any]]:
 def summarise(rows: list[dict[str, Any]], keys: list[str]) -> list[dict[str, Any]]:
     table = pd.DataFrame(rows)
     measures = [c for c in ("roc_auc", "ap", "exact") if c in table]
-    return (
-        table.groupby(keys)[measures]
-        .mean()
-        .reset_index()
-        .to_dict("records")
-    )
+    return table.groupby(keys)[measures].mean().reset_index().to_dict("records")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

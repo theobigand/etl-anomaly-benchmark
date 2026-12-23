@@ -28,11 +28,10 @@ def calendar_folds(times: pd.Series, rows_per_hour: int) -> list[tuple[str, int,
     if not times.is_monotonic_increasing:
         raise ValueError("sort the rows by time first")
     month = times.dt.strftime("%Y-%m").to_numpy()
-    starts = [0, *(np.flatnonzero(month[1:] != month[:-1]) + 1), len(month)]
+    bounds = [*(np.flatnonzero(month[1:] != month[:-1]) + 1), len(month)]
     enough = MIN_EVAL / pd.Timedelta(hours=1) * rows_per_hour
     out = []
-    for i in range(2, len(starts) - 1):
-        fit_end, cal_end, end = starts[i - 1], starts[i], starts[i + 1]
+    for fit_end, cal_end, end in (bounds[i : i + 3] for i in range(len(bounds) - 2)):
         if times.iloc[fit_end] - times.iloc[0] >= MIN_FIT and end - cal_end >= enough:
             out.append((str(month[cal_end]), int(fit_end), int(cal_end), int(end)))
     return out
@@ -156,7 +155,7 @@ def auroc_difference(
             left.append((score_a[rows], label[rows]))
             right.append((score_b[rows], label[rows]))
         x, y = monthly_auroc(left), monthly_auroc(right)
-        if x is not None and y is not None:
+        if x is not None:  # the same labels, so both exist or neither
             found.append(x - y)
     lo, hi = np.quantile(found, [0.025, 0.975])
     return {"difference": point_a - point_b, "lo95": float(lo), "hi95": float(hi)}

@@ -200,7 +200,13 @@ def judge(stored: Any, folds: list, label: np.ndarray, rows: int, day: int) -> d
         )
         out[rule] = {
             k: found[k]
-            for k in ("recall", "false_alert_rate", "events", "events_detected", "median_delay_rows")
+            for k in (
+                "recall",
+                "false_alert_rate",
+                "events",
+                "events_detected",
+                "median_delay_rows",
+            )
         }
     return out
 
@@ -259,7 +265,7 @@ def report(data: Path, store: Path) -> dict[str, Any]:
                 row |= table.groupby("unit").mean().mean().to_dict()
                 row["series"] = len(table)
             else:
-                (name, value), = per.items()
+                ((name, value),) = per.items()
                 row |= value
                 row["months"] = series[name][0]["months"]
             seconds = np.array(cost[key[:2]])

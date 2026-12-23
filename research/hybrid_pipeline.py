@@ -21,10 +21,10 @@ HYBRIDS = {
 
 def tail(validation: np.ndarray, scores: np.ndarray) -> np.ndarray:
     """(1 + validation scores at least as large) / (n + 1), per score."""
-    ordered = np.sort(np.asarray(validation, dtype=float))
+    ordered = np.sort(validation)
     if not len(ordered):
         raise ValueError("a tail probability needs validation scores")
-    above = len(ordered) - np.searchsorted(ordered, np.asarray(scores, dtype=float), "left")
+    above = len(ordered) - np.searchsorted(ordered, scores)
     return (1.0 + above) / (len(ordered) + 1.0)
 
 

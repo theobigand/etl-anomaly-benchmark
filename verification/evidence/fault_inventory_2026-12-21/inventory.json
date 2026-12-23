@@ -1,11 +1,11 @@
 {
  "counts": {
   "conceptual": 37,
-  "evaluated": 17,
+  "evaluated": 18,
   "implemented": 30,
   "incident_supported": 0,
   "leaves": 37,
-  "operators": 35,
+  "operators": 39,
   "p_tab_operators": 17,
   "p_tab_validated": 17,
   "verified": 28
@@ -241,7 +241,7 @@
   },
   {
    "conceptual": true,
-   "evaluated": false,
+   "evaluated": true,
    "implemented": true,
    "incident_supported": false,
    "leaf": "B2",
@@ -1467,6 +1467,94 @@
    "unit": "pipeline stage",
    "validator": true,
    "version": "1.0 (historical, behaviour preserved)"
+  },
+  {
+   "added": "2026-12-23",
+   "evaluated_in": [
+    "hybrid-batch-2026-12-23"
+   ],
+   "identity": "H-BATCH-NULL_BLOCK",
+   "limitation": "one numeric column; exploratory pilot clusters only",
+   "operator": "null_block",
+   "pair_of": "B:null_spike",
+   "protocol": "batch",
+   "reference": "C:null_block",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "D4"
+   ],
+   "tests": [
+    "research/tests/test_alternative_injectors.py"
+   ],
+   "unit": "load",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-23",
+   "evaluated_in": [
+    "hybrid-batch-2026-12-23"
+   ],
+   "identity": "H-BATCH-STUCK_VALUE",
+   "limitation": "one numeric column; exploratory pilot clusters only",
+   "operator": "stuck_value",
+   "pair_of": "B:silent_corruption",
+   "protocol": "batch",
+   "reference": "C:stuck_value",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "D5"
+   ],
+   "tests": [
+    "research/tests/test_alternative_injectors.py"
+   ],
+   "unit": "load",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-23",
+   "evaluated_in": [
+    "hybrid-batch-2026-12-23"
+   ],
+   "identity": "H-BATCH-SPREAD_CHANGE",
+   "limitation": "one numeric column; exploratory pilot clusters only",
+   "operator": "spread_change",
+   "pair_of": "B:distribution_shift",
+   "protocol": "batch",
+   "reference": "C:spread_change",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "B2"
+   ],
+   "tests": [
+    "research/tests/test_alternative_injectors.py"
+   ],
+   "unit": "load",
+   "validator": true,
+   "version": "1.0"
+  },
+  {
+   "added": "2026-12-23",
+   "evaluated_in": [
+    "temporal-quality-2026-12-23"
+   ],
+   "identity": "H-SERIES-RAMP",
+   "limitation": "synthetic series only",
+   "operator": "ramp",
+   "pair_of": "level_shift",
+   "protocol": "series",
+   "reference": "C:ramp",
+   "status": "implemented, validated, evaluated",
+   "taxonomy_leaves": [
+    "B2"
+   ],
+   "tests": [
+    "research/tests/test_alternative_injectors.py"
+   ],
+   "unit": "time window",
+   "validator": true,
+   "version": "1.0"
   },
   {
    "added": "2026-12-23",

@@ -36,7 +36,7 @@ def apply(
     out = batch.copy()
     values = out[column].to_numpy(dtype=float, copy=True)
     n = len(values)
-    hit = max(2, int(round(n * value))) if mechanism != "spread_change" else n
+    hit = max(2, int(round(n * value)))  # unused by spread_change, which moves every row
     start = int(rng.integers(n - min(hit, n) + 1))
     block = slice(start, start + hit)
     if mechanism == "null_block":
@@ -60,19 +60,21 @@ def validate(
     n = len(before)
     if before.shape != after.shape or list(before.columns) != list(after.columns):
         return ["shape_kept"]
-    a, b = before.reset_index(drop=True), after.reset_index(drop=True)
+    a, b = before.set_axis(range(n)), after.set_axis(range(n))
     changed = [c for c in a.columns if not a[c].astype(object).equals(b[c].astype(object))]
     if len(changed) != 1 or changed[0] == time:
         return ["exactly_one_value_column_changed"]
     old = a[changed[0]].to_numpy(dtype=float)
     new = b[changed[0]].to_numpy(dtype=float)
     moved = np.flatnonzero(~((old == new) | (np.isnan(old) & np.isnan(new))))
-    hit = max(2, int(round(n * value))) if mechanism != "spread_change" else n
+    hit = max(2, int(round(n * value)))
     checks = {}
     if mechanism == "null_block":
         missing = np.flatnonzero(np.isnan(new) & ~np.isnan(old))
         checks["only_missing_values_added"] = len(missing) == len(moved)
-        checks["one_block_of_the_requested_size"] = moved[-1] - moved[0] < hit <= np.isnan(new).sum()
+        checks["one_block_of_the_requested_size"] = (
+            moved[-1] - moved[0] < hit <= np.isnan(new).sum()
+        )
     elif mechanism == "stuck_value":
         checks["changed_rows_hold_one_value"] = len(np.unique(new[moved])) == 1
         checks["within_one_block_of_the_requested_size"] = moved[-1] - moved[0] < hit
