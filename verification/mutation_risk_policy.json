@@ -66,8 +66,8 @@
    "reason": "Structural checks (series content, nesting shape, referential integrity) decide the stratum eligibility of acquired sources."
   },
   "research/aggregate_unit.py": {
-   "level": "L3",
-   "reason": "Fault operators, ground truth and their validator for the detail and aggregate unit: a wrong label or a missed constraint would falsify any later result."
+   "level": "L4",
+   "reason": "Fault operators, ground truth and their validator for the detail and aggregate unit define the injected population and the reported recall of the rule and detector comparison, as for the referential-integrity fault."
   },
   "research/aiops_feasibility.py": {
    "level": "L2",
@@ -106,8 +106,8 @@
    "reason": "Download manifests, rights records and source digests determine pool identity."
   },
   "research/calibration.py": {
-   "level": "L3",
-   "reason": "Past-only threshold rules govern every recalibration result: a read of later scores or of labels would inflate them."
+   "level": "L4",
+   "reason": "Past-only threshold rules decide which rows alert in every recalibration result: a read of later scores or of labels would inflate them, the leakage case of level 4 as in the chronological engine."
   },
   "research/campaign_analysis.py": {
    "level": "L3",

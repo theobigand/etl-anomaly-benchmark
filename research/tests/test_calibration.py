@@ -154,3 +154,37 @@ def test_the_drift_reference_is_the_first_seven_days():
     out = cal.calibrate(scores, np.zeros(len(scores), bool), 24, "on_drift", warmup=24 * 8)
     assert int(out["alerts"].sum()) == 9
     assert round(float(np.nansum(out["threshold"])), 6) == 1080.168228
+
+
+def test_the_drift_null_resamples_one_day_windows_of_the_first_seven_days(monkeypatch):
+    calls, real = [], cal.ut.ks_statistic
+    monkeypatch.setattr(cal.ut, "ks_statistic", lambda a, b: calls.append(b) or real(a, b))
+    scores = np.random.default_rng(3).normal(size=24 * 12)
+    cal.calibrate(scores, np.zeros(len(scores), bool), 24, "on_drift", warmup=24 * 8)
+    starts = np.random.default_rng(0).integers(0, 24 * 7 - 24 + 1, cal.ut.DRIFT_RESAMPLES)
+    for start, sample in zip(starts, calls[: cal.ut.DRIFT_RESAMPLES], strict=True):
+        assert np.array_equal(sample, np.sort(scores[start : start + 24]))
+
+
+def test_a_distance_equal_to_the_null_threshold_is_not_drift(monkeypatch):
+    monkeypatch.setattr(cal.ut, "ks_statistic", lambda a, b: 0.5)
+    scores = np.arange(240.0)
+    out = cal.calibrate(scores, np.zeros(240, bool), 24, "on_drift")
+    assert np.isnan(out["threshold"]).all() and not out["alerts"].any()
+
+
+def test_a_level_above_one_is_clamped_to_the_largest_value():
+    assert cal.weighted_quantile(np.array([2.0, 5.0]), np.ones(2), 1.5) == 5.0
+
+
+def test_feedback_clips_a_level_that_drifts_below_the_smallest_quantile():
+    out = cal.calibrate(np.ones(240), np.zeros(240, bool), 24, "feedback", quantile=0.0)
+    assert out["threshold"][-1] == 1.0 and not out["alerts"].any()
+
+
+def test_the_oracle_reads_integer_labels_as_flags():
+    scores = np.arange(48.0)[::-1].copy()
+    labels = [1, 0] * 24
+    assert np.array_equal(
+        cal.oracle(scores, labels, 24), cal.oracle(scores, np.array(labels, bool), 24)
+    )

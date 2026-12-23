@@ -17,7 +17,7 @@ SUPPLEMENTS = (
     ROOT / "docs/thesis-remediation/evidence/focused-fast-shards-2026-12-23/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence"
-    / "focused-calibration-combination-2026-12-23"
+    / "focused-reclassification-2026-12-23"
     / "measurement.json",
     ROOT / "docs/thesis-remediation/evidence/focused-refresh-2026-12-23/measurement.json",
     ROOT
