@@ -1,0 +1,44 @@
+{
+ "note": "unweighted means over tracked runs, for exploration; not the registered estimand",
+ "recall_at_k": {
+  "copod": {
+   "mean": 0.061838,
+   "runs": 125
+  },
+  "ecod": {
+   "mean": 0.101084,
+   "runs": 125
+  },
+  "hbos": {
+   "mean": 0.01387,
+   "runs": 125
+  },
+  "iforest": {
+   "mean": 0.016242,
+   "runs": 125
+  },
+  "iqr": {
+   "mean": 0.2217,
+   "runs": 125
+  },
+  "knn": {
+   "mean": 0.479834,
+   "runs": 125
+  },
+  "lof": {
+   "mean": 0.540092,
+   "runs": 125
+  },
+  "pca": {
+   "mean": 0.330582,
+   "runs": 125
+  },
+  "zscore": {
+   "mean": 0.39919,
+   "runs": 125
+  }
+ },
+ "report_completed_runs": 1125,
+ "runs": 1125,
+ "study": "exploratory-e5-non-uci-2026-12-19"
+}

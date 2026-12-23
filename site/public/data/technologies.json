@@ -120,11 +120,11 @@
    "status": "used"
   },
   {
-   "adr": "ADR-0008",
+   "adr": "DR-0007",
    "layer": "MLOps Tracking",
    "name": "MLflow",
-   "role": "Records runs of the synthetic pipeline and links their identifiers and artifact digests.",
-   "status": "demonstrated"
+   "role": "Derived copies of sealed runs, tuning records and operational model promotions, read back by a comparison; records synthetic pipeline runs.",
+   "status": "used"
   },
   {
    "adr": "ADR-0009",
@@ -145,7 +145,7 @@
    "layer": "Observability",
    "name": "Grafana Loki",
    "role": "Log store searched by run and trace identifiers.",
-   "status": "demonstrated"
+   "status": "used"
   },
   {
    "adr": "ADR-0012",

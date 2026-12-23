@@ -61,6 +61,10 @@ flowchart LR
   S -- run records --> W[(warehouse, dbt marts)]
   C -- run records --> W
   P -- postgres exporter --> R[Alloy, Prometheus, Grafana alerts]
+  J[job and pipeline logs] --> I[incident diagnosis] --> O[(Loki)] --> G[Grafana incident console]
+  MR[model registry] --> I
+  MR -- derived copy --> ML[(MLflow)]
+  SR[sealed run records, read only] -- derived copy --> ML
 ```
 
 ## Licence note
@@ -86,5 +90,6 @@ Cross-cutting decisions of the modular-monorepo rebuild, separate from the compo
 | [DR-0004](decisions/DR-0004-warehouse-and-orchestration.md) | Research and operational warehouse, service levels and orchestration |
 | [DR-0005](decisions/DR-0005-event-transport.md) | Kafka for the order events; alternatives and why not |
 | [DR-0006](decisions/DR-0006-engine-routing.md) | No automatic choice of processing engine |
+| [DR-0007](decisions/DR-0007-model-tracking-and-console.md) | File registry for the deployed model, MLflow as a derived copy, console in Grafana |
 
 Migration steps, rollback and recovery: [MIGRATION_PLAN.md](MIGRATION_PLAN.md).

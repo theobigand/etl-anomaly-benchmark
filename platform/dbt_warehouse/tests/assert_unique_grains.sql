@@ -14,3 +14,5 @@ select 'fct_estimate_run' from {{ ref('fct_estimate_run') }}
 group by source_path, arm, directory, run having count(*) > 1
 union all
 select 'mart_connector_delivery' from {{ ref('mart_connector_delivery') }} group by batch, connector having count(*) > 1
+union all
+select 'mart_aiops_method' from {{ ref('mart_aiops_method') }} group by task, method having count(*) > 1

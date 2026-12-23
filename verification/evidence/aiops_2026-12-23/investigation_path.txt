@@ -1,0 +1,13 @@
+ok: Prometheus is ready
+job telemetry rows: [['stage.started', '0000', 1, 'inv.ledger', '8b3bc619d3c07ed0cc807041d8bbd1fd'], ['stage.failed', '0000', 1, 'inv.ledger', '8b3bc619d3c07ed0cc807041d8bbd1fd'], ['stage.started', '0001', 1, 'inv.ledger', 'c690394cc36d7216af2a966845c95c25'], ['stage.completed', '0001', 1, 'inv.ledger', 'c690394cc36d7216af2a966845c95c25'], ['stage.started', '0000', 2, 'inv.ledger', 'ea0c03bec693a16a8f7be45900102d4d'], ['stage.completed', '0000', 2, 'inv.ledger', 'ea0c03bec693a16a8f7be45900102d4d']]
+ok: the warehouse job telemetry holds the failed job attempt
+ok: the failed attempt (0000, attempt 1) carries a trace id
+ok: the pipeline's run.failed line has the job's trace id
+ok: one trace holds the job and the pipeline stage (elt_pipeline.dbt, elt_pipeline.elt, elt_pipeline.run, jobs.job)
+ok: Prometheus counts the failed stage attempts
+ok: the quality scenarios logged data_quality failures
+ok: the diagnosis has one incident for the failed run, with its trace id
+ok: the incident records that the retried job recovered
+ok: the job telemetry shows the successful retry
+ok: Grafana returns the diagnosed incident for the console
+PASS (investigation only)

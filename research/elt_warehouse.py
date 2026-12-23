@@ -144,6 +144,46 @@ def connector_rows(log: Path | None) -> Iterable[list[Any]]:
         yield [record["batch"], record["connector"], *(record[n] for n in CONNECTOR_COUNTS)]
 
 
+AIOPS_COLUMNS = {
+    "raw_incident": "incident_id varchar, pipeline_run_id varchar, component varchar, "
+    "status varchar, leading_cause varchar, candidates varchar, advice varchar, "
+    "model_version varchar, provenance varchar",
+    "raw_model_window": "window_name varchar, model_version varchar, prediction_psi double, "
+    "recall double, false_alert_rate double, action varchar",
+    "raw_aiops_method": "task varchar, method varchar, coverage double, "
+    "correct_of_all double, average_precision double",
+}
+
+
+def aiops_rows(directory: Path | None) -> dict[str, list[list[Any]]]:
+    """Incidents, monitored windows and compared methods of ``make aiops``; empty without it."""
+    rows: dict[str, list[list[Any]]] = {name: [] for name in AIOPS_COLUMNS}
+    if directory is None:
+        return rows
+    incidents = AIOPS_COLUMNS["raw_incident"].replace(" varchar", "").split(", ")
+    for line in (directory / "incidents.jsonl").read_text().splitlines():
+        record = json.loads(line)
+        rows["raw_incident"].append([record[name] for name in incidents])
+    lifecycle = json.loads((directory / "lifecycle.json").read_text())
+    for name, window in lifecycle["windows"].items():
+        seen = window["monitor"]
+        quality = seen["quality"]
+        rows["raw_model_window"].append(
+            [name, seen["model"], seen["prediction_psi"], quality["recall"],
+             quality["false_alert_rate"], window["adaptation"]["action"]]
+        )  # fmt: skip
+    diagnosis = json.loads((directory / "diagnosis.json").read_text())
+    for task, key in (("cause_kind", "kind"), ("component", "component")):
+        for method, found in diagnosis["root_cause"][key].items():
+            rows["raw_aiops_method"].append(
+                [task, method, found["coverage"], found["correct_of_all"], None]
+            )
+    for method in ("logistic", "previous_duration"):
+        score = diagnosis["prediction"][method]["average_precision"]
+        rows["raw_aiops_method"].append(["prediction", method, None, None, score])
+    return rows
+
+
 def scenario_tables(data: dict[str, Any]) -> dict[str, tuple[str, list[list[Any]]]]:
     """The synthetic scenario as delivered by its sources, before any contract."""
     events = data["events"]
@@ -234,6 +274,7 @@ def load(
     root: Path = ROOT,
     failures: Path | None = None,
     connectors: Path | None = None,
+    aiops: Path | None = None,
 ) -> dict[str, int]:
     """Fill every raw table; return the rows of each (job tables: rows added)."""
     counts = {
@@ -290,6 +331,8 @@ def load(
         "batch varchar, connector varchar, " + ", ".join(f"{n} bigint" for n in CONNECTOR_COUNTS),
         connector_rows(connectors),
     )
+    for name, found in aiops_rows(aiops).items():
+        counts[name] = _table(con, name, AIOPS_COLUMNS[name], found)
     counts.update(load_scenario(con, data))
     counts.update(telemetry_jobs.ingest(con, job_sources, job_root))
     return counts
@@ -304,6 +347,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--failures", type=Path, help="report of scenario_failures")
     parser.add_argument("--connectors", type=Path, help="run log of connectors")
+    parser.add_argument("--aiops", type=Path, help="output directory of make aiops")
     parser.add_argument("--jobs-root", type=Path, default=ROOT)
     parser.add_argument("job_sources", type=Path, nargs="*")
     args = parser.parse_args(argv)
@@ -321,6 +365,7 @@ def main(argv: list[str] | None = None) -> int:
             args.jobs_root,
             failures=args.failures,
             connectors=args.connectors,
+            aiops=args.aiops,
         )
     finally:
         con.close()

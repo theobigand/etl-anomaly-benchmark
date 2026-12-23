@@ -195,6 +195,10 @@ def run_family(
                 key = (family, rows, seed, name, repeat)
                 record = done.get(key)
                 if record is None:
+                    # checked before every attempt: one tier alone can fill the disk
+                    if shutil.disk_usage(out).free / 1e9 < FREE_GB:
+                        shutil.rmtree(data)
+                        return f"at {rows} rows: free disk under the guard"
                     record = dict(
                         family=family, rows=rows, seed=seed, engine=name, repeat=repeat,
                         machine=machine_state(out), **execute(name, family, data),

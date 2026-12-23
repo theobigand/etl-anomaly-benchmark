@@ -1,0 +1,247 @@
+{
+ "description": "Failures by class, retries and recovery of the pipeline stages, with the failure log lines and their traces.",
+ "editable": false,
+ "refresh": "10s",
+ "schemaVersion": 39,
+ "tags": [
+  "etl",
+  "incidents"
+ ],
+ "time": {
+  "from": "now-3h",
+  "to": "now"
+ },
+ "title": "Incident investigation (read-only, synthetic)",
+ "uid": "incident-investigation",
+ "version": 1,
+ "id": null,
+ "templating": {
+  "list": [
+   {
+    "name": "run",
+    "label": "Pipeline run id (regex)",
+    "type": "textbox",
+    "query": ".*",
+    "current": {
+     "text": ".*",
+     "value": ".*"
+    }
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "text",
+   "title": "How to read this",
+   "gridPos": {
+    "h": 3,
+    "w": 24,
+    "x": 0,
+    "y": 31
+   },
+   "options": {
+    "mode": "markdown",
+    "content": "Diagnoses are **automatic candidates from correlated observations, not verified causes**. `undetermined` means the evidence was insufficient. Nothing on this page runs an action. Open a line and follow `trace_id` to Tempo."
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Incidents",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 8,
+    "x": 0,
+    "y": 0
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "refId": "A",
+     "expr": "sum(count_over_time({job=\"etl-pipeline\", event=\"incident.diagnosed\"} [$__range]))",
+     "queryType": "instant",
+     "legendFormat": ""
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Undetermined",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 8,
+    "x": 8,
+    "y": 0
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "refId": "A",
+     "expr": "sum(count_over_time({job=\"etl-pipeline\", event=\"incident.diagnosed\"} |= \"undetermined\" [$__range]))",
+     "queryType": "instant",
+     "legendFormat": ""
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Recovered",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 8,
+    "x": 16,
+    "y": 0
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "0",
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "refId": "A",
+     "expr": "sum(count_over_time({job=\"etl-pipeline\", event=\"incident.diagnosed\"} |= \"\\\"recovery\\\": \\\"recovered\\\"\" [$__range]))",
+     "queryType": "instant",
+     "legendFormat": ""
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "logs",
+   "title": "Incident timeline and diagnosis",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 11,
+    "w": 24,
+    "x": 0,
+    "y": 5
+   },
+   "options": {
+    "showTime": true,
+    "wrapLogMessage": true,
+    "enableLogDetails": true,
+    "sortOrder": "Descending",
+    "dedupStrategy": "none"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "refId": "A",
+     "expr": "{job=\"etl-pipeline\", event=\"incident.diagnosed\"} | json | pipeline_run_id=~\"$run\" | line_format \"{{.incident_id}} {{.component}} {{.status}} cause={{.leading_cause}}{{if .recovery}} recovery={{.recovery}}{{end}} | candidates: {{.candidates}} | evidence: {{.evidence}} | {{.advice}}{{if .trace_id}} trace_id={{.trace_id}}{{end}}\""
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "logs",
+   "title": "Related failures, retries, data checks and recovery",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 24,
+    "x": 0,
+    "y": 16
+   },
+   "options": {
+    "showTime": true,
+    "wrapLogMessage": true,
+    "enableLogDetails": true,
+    "sortOrder": "Descending",
+    "dedupStrategy": "none"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "refId": "A",
+     "expr": "{job=\"etl-pipeline\", event=~\"run.failed|stage.failed|stage.retrying|run.completed|data.*\"} | json | pipeline_run_id=~\"$run\" | line_format \"{{.pipeline_run_id}} {{.event}} {{.stage}} {{.failure_class}}\""
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "logs",
+   "title": "Deployed model: drift, quality and gated action",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 24,
+    "x": 0,
+    "y": 25
+   },
+   "options": {
+    "showTime": true,
+    "wrapLogMessage": true,
+    "enableLogDetails": true,
+    "sortOrder": "Descending",
+    "dedupStrategy": "none"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "refId": "A",
+     "expr": "{job=\"etl-pipeline\", event=\"model.monitored\"} | json | line_format \"{{.window}} recall={{.recall}} false_alerts={{.false_alert_rate}} psi={{.prediction_psi}} action={{.action}} | {{.triggers}}\""
+    }
+   ]
+  }
+ ]
+}

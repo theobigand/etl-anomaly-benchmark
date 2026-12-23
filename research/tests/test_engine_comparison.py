@@ -394,7 +394,7 @@ def test_the_disk_guard_and_digest_checks_of_a_family(monkeypatch, tmp_path):
     monkeypatch.setattr(ec, "machine_state", lambda p: {})
     ok = fake(lambda name, rows: ("ok", "d", 1.0))
     assert ec.run_family("window", tmp_path, 1, (100, 200), 1, ok) == (
-        "after 100 rows: free disk under the guard"
+        "at 100 rows: free disk under the guard"
     )
     assert not list((tmp_path / "data").iterdir())
     monkeypatch.setattr(ec.shutil, "disk_usage", lambda p: SimpleNamespace(free=1e12))
@@ -408,3 +408,18 @@ def test_the_disk_guard_and_digest_checks_of_a_family(monkeypatch, tmp_path):
     (tmp_path / "x").mkdir()
     with pytest.raises(ValueError, match="the result changed between runs"):
         ec.run_family("window", tmp_path / "x", 1, (100,), 1, fake(later))
+
+
+def test_the_disk_guard_is_checked_before_every_attempt(tmp_path, monkeypatch):
+    free = iter([1e12, 1e12, 1e9])
+    monkeypatch.setattr(ec.shutil, "disk_usage", lambda p: SimpleNamespace(free=next(free, 1e9)))
+    monkeypatch.setattr(ec, "machine_state", lambda p: {})
+    calls = []
+
+    def execute(name, family, data):
+        calls.append(name)
+        return {"status": "ok", "digest": "d", "wall_s": 1.0}
+
+    reason = ec.run_family("window", tmp_path, 1, (100,), 3, execute)
+    assert reason == "at 100 rows: free disk under the guard"
+    assert len(calls) == 2 and not list((tmp_path / "data").iterdir())

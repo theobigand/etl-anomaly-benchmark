@@ -268,6 +268,25 @@ JOB_SOURCES ?=
 DBT_WAREHOUSE = cd platform/dbt_warehouse && DBT_DUCKDB_PATH="$(abspath $(WAREHOUSE_DIR))/warehouse.duckdb" "$(DBT_BIN)"
 DBT_WAREHOUSE_ARGS = --profiles-dir . --target-path "$(abspath $(WAREHOUSE_DIR))/target" --log-path "$(abspath $(WAREHOUSE_DIR))/logs"
 
+aiops:
+	python research/model_lifecycle.py --out build/aiops
+	python research/incident_diagnosis.py --out build/aiops
+
+# a separate compose project, so the check scripts' "down -v" never removes these records
+MLFLOW_RECORDS = GRAFANA_ADMIN_PASSWORD=unused POSTGRES_PASSWORD=unused \
+	docker compose -p etl-records -f platform/compose.yaml --profile mlops
+ARTIFACTS ?= ../scientific-artifacts
+STUDY = exploratory-e5-non-uci-2026-12-19
+
+mlflow-records: aiops
+	$(MLFLOW_RECORDS) up -d --wait mlflow
+	python research/mlflow_import.py sealed "$(ARTIFACTS)/exploratory_e5_2026-12-19"
+	python research/mlflow_import.py tuning docs/roadmap/detector_tuning_study_2026-12-19.json
+	python research/mlflow_import.py models build/aiops/registry
+	python research/mlflow_import.py models build/aiops/registry-slower_platform
+	python research/mlflow_import.py compare $(STUDY) \
+		verification/evidence/$(STUDY)/analysis/campaign_report_best_case.json --out build/aiops/mlflow_compare.json
+
 warehouse-load:
 	mkdir -p $(WAREHOUSE_DIR)
 	python research/dataset_inventory.py --out $(WAREHOUSE_DIR)/catalog.jsonl
@@ -276,6 +295,7 @@ warehouse-load:
 	python research/connectors.py --out $(WAREHOUSE_DIR)/ingest $(if $(PG_DSN),--dsn "$(PG_DSN)")
 	python research/elt_warehouse.py --db $(WAREHOUSE_DIR)/warehouse.duckdb --catalog $(WAREHOUSE_DIR)/catalog.jsonl \
 		--connectors $(WAREHOUSE_DIR)/ingest/connector_runs.jsonl \
+		$(if $(wildcard build/aiops/diagnosis.json),--aiops build/aiops) \
 		--kpis $(WAREHOUSE_DIR)/kpis.json --jobs-root "$(JOBS_ROOT)" $(JOB_SOURCES)
 
 warehouse: warehouse-load

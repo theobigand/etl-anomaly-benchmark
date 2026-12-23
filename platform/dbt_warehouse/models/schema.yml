@@ -180,3 +180,32 @@ models:
     columns:
       - name: reason
         data_tests: [not_null]
+  - name: mart_incident
+    description: Diagnosed incidents of the synthetic scenarios. Grain incident_id.
+    columns:
+      - name: incident_id
+        data_tests: [not_null, unique]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [diagnosed, insufficient_evidence]
+  - name: mart_model_monitoring
+    description: Monitored windows of the deployed model. Grain window_name.
+    columns:
+      - name: window_name
+        data_tests: [not_null, unique]
+      - name: action
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [none, kept, promoted]
+  - name: mart_aiops_method
+    description: Compared root-cause and prediction methods. Grain (task, method).
+    columns:
+      - name: task
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [cause_kind, component, prediction]
+

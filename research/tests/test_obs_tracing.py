@@ -61,6 +61,13 @@ class Fake:
         self.spans, self.stack, self.broken = [], [], set()
         self.options, self.exits = [], []
 
+    def get_current_span(self):
+        if self.stack:
+            return self.stack[-1]
+        outside = Span("none", None, 0)
+        outside.context = Context(0, valid=False)
+        return outside
+
     def get_tracer(self, scope):
         self.scope = scope
         return self
@@ -364,3 +371,14 @@ def test_a_broken_propagator_is_reported_and_hands_on_nothing(monkeypatch, caplo
     with caplog.at_level(logging.WARNING, logger="etl.tracing"):
         assert ot.carrier() == {}
     assert "tracing carrier failed and is ignored: RuntimeError: propagator" in caplog.text
+
+
+def test_a_first_span_joins_the_parent_process_trace_and_a_nested_one_does_not(fake, monkeypatch):
+    monkeypatch.setattr(ot, "propagate", Propagator("00-parent"))
+    monkeypatch.setenv("TRACEPARENT", "00-from-the-parent-process")
+    with ot.span("run"), ot.span("stage"):
+        pass
+    assert [o["context"] for o in fake.options] == [
+        ("context", "00-from-the-parent-process"),
+        None,
+    ]

@@ -239,5 +239,8 @@
  "research/connector_postgres.py": 264,
  "research/engine_workloads.py": 1175,
  "research/engine_comparison.py": 864,
- "research/event_stream.py": 669
+ "research/event_stream.py": 669,
+ "research/model_lifecycle.py": 1106,
+ "research/incident_diagnosis.py": 1139,
+ "research/mlflow_import.py": 578
 }

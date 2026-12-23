@@ -183,7 +183,7 @@ def test_the_report_shows_each_mart_and_a_published_number_is_traced(tmp_path, c
 
 def test_the_command_loads_the_scenario_it_is_asked_for(root, tmp_path, capsys, monkeypatch):
     monkeypatch.setattr(w, "ROOT", root)
-    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None, None))
+    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None, None, None))
     catalog = write(root, "catalog.jsonl", "")
     kpis = write(root, "kpis.json", {})
     ledger = write(root, "n.jsonl", json.dumps({"id": "j", "status": "ok"}) + "\n")
@@ -289,7 +289,7 @@ def test_failure_scenario_rows_come_from_the_report(tmp_path):
 def test_the_command_loads_a_failure_report_and_requires_its_inputs(
     root, tmp_path, capsys, monkeypatch
 ):
-    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None, None))
+    monkeypatch.setattr(w.load, "__defaults__", ((), root, root, None, None, None))
     catalog = write(root, "catalog.jsonl", "")
     kpis = write(root, "kpis.json", {})
     entry = dict(scenario="s", recovered=True, stable=False, retried=True, failures=[[1]])
@@ -335,3 +335,35 @@ def test_lineage_rows_come_from_the_compressed_indexes(tmp_path):
     (folder / "lineage.csv.gz").write_bytes(gzip.compress(text.encode()))
     assert list(w.lineage_rows(tmp_path)) == [values]
     assert w.LINEAGE_COLUMNS == report_lineage.FIELDS
+
+
+def test_the_outputs_of_make_aiops_become_three_tables(tmp_path):
+    assert w.aiops_rows(None) == {name: [] for name in w.AIOPS_COLUMNS}
+    incident = {name: f"v-{name}" for name in (
+        "incident_id", "pipeline_run_id", "component", "status", "leading_cause", "candidates",
+        "advice", "model_version", "provenance")}  # fmt: skip
+    (tmp_path / "incidents.jsonl").write_text(json.dumps({**incident, "extra": 1}) + "\n")
+    monitor = {"model": "m", "prediction_psi": 0.5,
+               "quality": {"recall": 0.9, "false_alert_rate": 0.1}}  # fmt: skip
+    (tmp_path / "lifecycle.json").write_text(
+        json.dumps({"windows": {"w": {"monitor": monitor, "adaptation": {"action": "kept"}}}})
+    )
+    method = {"coverage": 0.7, "correct_of_all": 0.6}
+    diagnosis = {
+        "root_cause": {"kind": {"rules": method}, "component": {"causal": method}},
+        "prediction": {
+            "logistic": {"average_precision": 0.4},
+            "previous_duration": {"average_precision": 0.3},
+        },
+    }
+    (tmp_path / "diagnosis.json").write_text(json.dumps(diagnosis))
+    assert w.aiops_rows(tmp_path) == {
+        "raw_incident": [list(incident.values())],
+        "raw_model_window": [["w", "m", 0.5, 0.9, 0.1, "kept"]],
+        "raw_aiops_method": [
+            ["cause_kind", "rules", 0.7, 0.6, None],
+            ["component", "causal", 0.7, 0.6, None],
+            ["prediction", "logistic", None, None, 0.4],
+            ["prediction", "previous_duration", None, None, 0.3],
+        ],
+    }

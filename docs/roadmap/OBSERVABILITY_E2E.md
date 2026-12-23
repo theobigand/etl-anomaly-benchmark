@@ -76,3 +76,18 @@ Captured during the 2026-11-29 live run (`docs/thesis-remediation/evidence/obser
 - Spark's native metrics sink is not configured: its jobs are too short to be scraped, so their counts and durations are exported over OTLP, and no scenario run uses Spark since the [engine comparison](ENGINE_COMPARISON.md).
 - dbt's native text log file is not shipped to Loki; structured stage events and `run_results.json` node metrics are exported instead.
 - All runs execute on synthetic data on a single local Docker host; real production retention tuning and multi-node scaling are outside thesis scope.
+
+## Follow-up checks (2026-12-23, #349)
+
+* **Investigation path, live** (`E2E_ONLY=investigation bash platform/e2e_check.sh`): job record, warehouse job
+  telemetry, the pipeline's log line, one trace holding the job and pipeline spans, the Prometheus counter, data-quality
+  failures, the diagnosed incident and its recovery. It found two defects, now fixed: job outcome events carried no
+  trace id, and a child process started a new trace instead of joining its parent's.
+* **Replication slot alert:** fired 91 s after about 400 MB were retained, and returned to inactive 60 s after the slot
+  was dropped. The compose PostgreSQL now runs with `wal_level=logical`, without which no slot could be created there.
+* **Exporter overhead:** five alternated 60 s `pgbench` runs with Alloy running and stopped gave median 7,711 and 8,320
+  transactions per second; paired differences ran from -19 % to +16 %. The exporter's cost is not distinguishable from
+  this noise on a laptop. Alloy used 79 MiB of memory.
+* **Native Spark metrics:** not adopted. Scenario Spark jobs last seconds, fewer than one scrape interval, and no
+  scenario or consumer needs executor-level figures; the wrapper's run counts and durations stay. Revisit for a
+  long-running Spark job.

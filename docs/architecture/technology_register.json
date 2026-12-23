@@ -55,7 +55,9 @@
    "status": "used",
    "role": "Classical detectors, metrics and TF-IDF for the operational text study.",
    "consumers": [
-    "research/operational_nlp.py"
+    "research/operational_nlp.py",
+    "research/model_lifecycle.py",
+    "research/incident_diagnosis.py"
    ],
    "evidence": [
     "pyproject.toml"
@@ -297,22 +299,24 @@
   {
    "name": "MLflow",
    "category": "infrastructure service",
-   "status": "demonstrated",
-   "role": "Records runs of the synthetic pipeline and links their identifiers and artifact digests.",
+   "status": "used",
+   "role": "Derived copies of sealed runs, tuning records and operational model promotions, read back by a comparison; records synthetic pipeline runs.",
    "consumers": [
-    "research/elt_pipeline.py"
+    "research/elt_pipeline.py",
+    "research/mlflow_import.py"
    ],
    "evidence": [
-    "platform/mlflow_check.py",
-    "docs/roadmap/COMPONENT_CHECKS.md"
+    "research/mlflow_import.py",
+    "docs/roadmap/AIOPS_SYSTEM.md",
+    "verification/evidence/aiops_2026-12-23/mlflow_compare.json"
    ],
    "packages": [
     "mlflow"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-23",
    "issue": "#355",
-   "limitation": "No scientific run or model lifecycle uses it.",
-   "decision_record": "ADR-0008",
+   "limitation": "A derived copy for exploration; the file registry, not MLflow, holds the deployed model.",
+   "decision_record": "DR-0007",
    "explorer_layer": "MLOps Tracking"
   },
   {
@@ -357,7 +361,7 @@
    "packages": [
     "alloy"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-23",
    "issue": "#465",
    "limitation": "Holds telemetry of synthetic runs only.",
    "decision_record": "ADR-0010",
@@ -366,19 +370,21 @@
   {
    "name": "Grafana Loki",
    "category": "infrastructure service",
-   "status": "demonstrated",
+   "status": "used",
    "role": "Log store searched by run and trace identifiers.",
    "consumers": [
-    "platform/e2e_check.py"
+    "platform/e2e_check.py",
+    "platform/config/grafana/dashboards/incident-investigation.json"
    ],
    "evidence": [
     "platform/compose.yaml",
-    "docs/roadmap/COMPONENT_CHECKS.md"
+    "docs/roadmap/COMPONENT_CHECKS.md",
+    "docs/roadmap/AIOPS_SYSTEM.md"
    ],
    "packages": [
     "loki"
    ],
-   "last_live_check": "2026-11-28",
+   "last_live_check": "2026-12-23",
    "issue": "#465",
    "limitation": "Holds telemetry of synthetic runs only.",
    "decision_record": "ADR-0011",
@@ -399,7 +405,7 @@
    "packages": [
     "tempo"
    ],
-   "last_live_check": "2026-12-22",
+   "last_live_check": "2026-12-23",
    "issue": "#465",
    "limitation": "Holds telemetry of synthetic-mode runs only; nothing reads it automatically.",
    "decision_record": "ADR-0012",
@@ -435,16 +441,18 @@
    "role": "Job reliability dashboard and alerts over project operational telemetry, and the pipeline dashboards.",
    "consumers": [
     "platform/config/grafana/dashboards/job-reliability.json",
-    "platform/e2e_check.py"
+    "platform/e2e_check.py",
+    "platform/config/grafana/dashboards/incident-investigation.json"
    ],
    "evidence": [
     "docs/roadmap/SLO.md",
-    "platform/compose.yaml"
+    "platform/compose.yaml",
+    "docs/roadmap/AIOPS_SYSTEM.md"
    ],
    "packages": [
     "grafana"
    ],
-   "last_live_check": "2026-12-22",
+   "last_live_check": "2026-12-23",
    "issue": "#354",
    "limitation": "Local only; alerts go to a local webhook.",
    "decision_record": "ADR-0014",

@@ -102,10 +102,12 @@ def event_reporter(path: Path, batch: str) -> Callable[..., None]:
 
     def report(event: str, **fields: object) -> None:
         # bound per call: worker threads do not inherit the caller's context
-        with obs_events.bind(pipeline_run_id=batch):
+        trace = fields.pop("trace_id", None)  # an identifier, bound like the batch
+        with obs_events.bind(pipeline_run_id=batch, trace_id=trace):
             obs_events.emit(logger, event, **fields)
 
     report.span = obs_tracing.span  # type: ignore[attr-defined]  # a no-op without OpenTelemetry
+    report.ids = obs_events.current  # type: ignore[attr-defined]
     #: what a child process needs to report under the same run and trace; read inside the job span
     report.environment = lambda: {  # type: ignore[attr-defined]
         "ETL_CORR_PIPELINE_RUN_ID": batch,
@@ -210,9 +212,13 @@ def run_jobs(
             run.mkdir(parents=True)
         began = time.monotonic()
         span = getattr(report, "span", None)
+        #: the attempt's trace id, read inside its span: the outcome is reported after the span ends
+        traced: dict[str, object] = {}
         try:
             with span("jobs.job", stage=job.id, attempt=attempt) if span else nullcontext():
                 # inside the span, so the record carries the trace of the attempt
+                if ids := getattr(report, "ids", None):
+                    traced = {k: v for k, v in ids().items() if k == "trace_id"}
                 note(
                     "stage.started",
                     stage=job.id,
@@ -259,7 +265,7 @@ def run_jobs(
                     "run_dir": str(run) if run else None,
                 },
             )
-            failed(job, attempt, run, "failed", error_type=type(error).__name__)
+            failed(job, attempt, run, "failed", error_type=type(error).__name__, **traced)
             return
         result = (
             "ok"
@@ -296,9 +302,10 @@ def run_jobs(
                 attempt=attempt,
                 run_dir=str(run) if run else None,
                 **measured,
+                **traced,
             )
         else:
-            failed(job, attempt, run, result, **measured)
+            failed(job, attempt, run, result, **measured, **traced)
 
     pool = ThreadPoolExecutor(max_workers=max(workers, 1))
     futures = [pool.submit(execute, job) for job in todo]
