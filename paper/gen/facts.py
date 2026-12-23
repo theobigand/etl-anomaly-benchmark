@@ -501,6 +501,23 @@ for r in _nt["temporal_minus_raw"]:
     if r["dataset"] == "predist" and r["detector"] == "autoencoder" and r["metric"] == "lift":
         put("ntPreGain", r["mean"], ".2f"); put("ntPreGainLo", r["lo95"], ".2f"); put("ntPreGainHi", r["hi95"], ".2f")
 put("ntFarMax", max(r["false_alert_rate"] for r in _nt["streaming"]), ".2f")
+# ---- Recalibration of stored scores and combination of stored scores (exploratory, 2026-12-23)
+_cal = j(_ev / "calibration-2026-12-23/report.json")["single_series"]
+_cm = lambda ds, method, key: statistics.mean(r[key] for r in _cal if r["dataset"] == ds and r["method"] == method)  # noqa: E731
+_adaptive = ("rolling7", "rolling30", "exponential", "on_drift", "feedback")
+for _ds, _n in (("ibm", "Ibm"), ("metropt3", "Metro")):
+    put("cal" + _n + "Fixed", _cm(_ds, "fixed", "false_alert_rate"), ".3f")
+    put("cal" + _n + "Lo", min(_cm(_ds, m, "false_alert_rate") for m in _adaptive), ".3f")
+    put("cal" + _n + "Hi", max(_cm(_ds, m, "false_alert_rate") for m in _adaptive), ".3f")
+    put("cal" + _n + "RecallFixed", _cm(_ds, "fixed", "recall"), ".2f")
+    put("cal" + _n + "RecallLo", min(_cm(_ds, m, "recall") for m in _adaptive), ".2f")
+    put("cal" + _n + "RecallHi", max(_cm(_ds, m, "recall") for m in _adaptive), ".2f")
+    put("cal" + _n + "RecallOracle", _cm(_ds, "oracle", "recall"), ".2f")
+_cb = j(_ev / "combination-2026-12-23/report.json")
+_cp = _cb["policies"]
+put("cbClusters", _cb["clusters"]); put("cbCurators", _cb["curators"])
+for _k, _n in (("knn", "Knn"), ("max_rank", "Max")):
+    put("cb" + _n + "Auc", _cp[_k]["auroc"]["mean"], ".3f"); put("cb" + _n + "Ap", _cp[_k]["average_precision"]["mean"], ".2f")
 _pm = j(_ev / "performance-maps-2026-12-23/maps.json")
 _bm = {(m["mechanism"], c["method"]): c for m in _pm["breadth"] for c in m["cells"]}
 _bn = {m["mechanism"]: m for m in _pm["breadth"]}

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import aggregate_unit as au
 import pipeline_batch as pb
 import pipeline_faults as pf
 import protocol_engine as pe
@@ -28,6 +29,7 @@ def resolves(ref: str) -> bool:
         "B": lambda: rest in pb.MECHANISMS,
         "F": lambda: rest in pf.MECHANISMS,
         "U": lambda: rest in ur.RUNNERS,
+        "A": lambda: rest in au.OPERATORS,
         "R": lambda: callable(getattr(rf, rest, None)),
     }.get(kind, lambda: False)()
 
@@ -60,6 +62,7 @@ def test_every_registered_operator_belongs_to_some_leaf():
         if op != "registered"
     }
     registered |= {f"B:{m}" for m in pb.MECHANISMS} | {f"F:{m}" for m in pf.MECHANISMS}
+    registered |= {f"A:{m}" for m in au.OPERATORS}
     assert registered <= named, sorted(registered - named)
 
 

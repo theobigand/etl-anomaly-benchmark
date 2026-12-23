@@ -65,6 +65,10 @@
    "level": "L3",
    "reason": "Structural checks (series content, nesting shape, referential integrity) decide the stratum eligibility of acquired sources."
   },
+  "research/aggregate_unit.py": {
+   "level": "L3",
+   "reason": "Fault operators, ground truth and their validator for the detail and aggregate unit: a wrong label or a missed constraint would falsify any later result."
+  },
   "research/aiops_feasibility.py": {
    "level": "L2",
    "reason": "It measures whether the synthetic operational collection supports failure prediction, deep models and a modality comparison and returns a verdict, so a defect changes an operational feasibility statement, never a scientific result; it reads no benchmark view and no scientific code imports it."
@@ -101,6 +105,10 @@
    "level": "L4",
    "reason": "Download manifests, rights records and source digests determine pool identity."
   },
+  "research/calibration.py": {
+   "level": "L3",
+   "reason": "Past-only threshold rules govern every recalibration result: a read of later scores or of labels would inflate them."
+  },
   "research/campaign_analysis.py": {
    "level": "L3",
    "reason": "Exploratory arm-wise contrasts, severity curves and rule/ML complementarity from alert sets; reuses the pilot inference and feeds reported exploratory results."
@@ -124,6 +132,10 @@
   "research/chrono_train_only.py": {
    "level": "L3",
    "reason": "Fits the feature schema on the oldest 70% of rows and applies it unchanged to later rows; it defines the train-only chronological replay. Exploratory protocol, classified by the implementer and open to owner reclassification."
+  },
+  "research/combination.py": {
+   "level": "L3",
+   "reason": "Rank combination of detector scores determines the reported combination results and must read no label."
   },
   "research/compatibility_model.py": {
    "level": "L2",

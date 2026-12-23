@@ -24,6 +24,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+import aggregate_unit as au
 import injection_mechanisms as im
 import injection_validation as iv
 import pipeline_batch as pb
@@ -220,6 +221,18 @@ def operators() -> list[dict[str, Any]]:
         rows.append(_other(f"B:{name}", "batch", name, BATCH_LEAF[name], by_ref, tests, specs))
     for name in pf.MECHANISMS:
         rows.append(_other(f"F:{name}", "pipeline", name, None, by_ref, tests, specs))
+    for name in au.OPERATORS:
+        row = _other(f"A:{name}", "aggregate", name, None, by_ref, tests, specs)
+        rows.append(
+            row
+            | {
+                "added": "2026-12-23",
+                "version": "1.0",
+                "unit": au.OPERATORS[name][0],
+                "limitation": "synthetic tables only; not in any registered study",
+                "status": "implemented, validated, not yet evaluated",
+            }
+        )
     return rows
 
 

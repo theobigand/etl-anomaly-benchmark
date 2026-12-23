@@ -1,6 +1,6 @@
 {
  "source": "Bhadauria, Harmouch, Naumann, Srivastava, Ehrlinger: A Catalog of Data Errors (arXiv 2604.09277, 2026), Table 1",
- "taxonomy_version": "0.4",
+ "taxonomy_version": "0.5",
  "relations": [
   "exact",
   "partial",
@@ -278,11 +278,11 @@
    "id": "I21",
    "category": "incorrect",
    "name": "Functional dependency violation",
-   "relation": "exact",
+   "relation": "partial",
    "project_leaves": [
     "M3"
    ],
-   "note": "Proposed leaf M3."
+   "note": "M3 has one operator, a derived amount that no longer matches its factors; general functional dependencies have none."
   },
   {
    "id": "I22",
@@ -292,7 +292,7 @@
    "project_leaves": [
     "M3"
    ],
-   "note": "Proposed leaf M3, conditional form."
+   "note": "M3 has one operator, a derived amount that no longer matches its factors; general functional dependencies have none."
   },
   {
    "id": "I23",
@@ -364,7 +364,8 @@
  ],
  "project_only": {
     "D13": "wrong but existing references are outside the catalogue (named by Rahm and Do 2000)",
-    "D14": "combined values are named by Rahm and Do 2000; not an entry of this catalogue",
+    "M4": "no aggregation-level type in the Catalog, which excludes relations between tables of different grain",
+  "D14": "combined values are named by Rahm and Do 2000; not an entry of this catalogue",
   "T1": "series structure; the catalogue is relational and has no temporal change-point type",
   "T4": "absent observations over an interval; related to missing tuple but defined by the time axis",
   "T5": "periodic structure; not in a relational error catalogue",

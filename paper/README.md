@@ -1,6 +1,6 @@
 # Manuscript
 
-The thesis manuscript (IEEEtran conference class, Letter paper, 19 pages) is a version-controlled deliverable of this
+The thesis manuscript (IEEEtran conference class, Letter paper, 28 pages) is a version-controlled deliverable of this
 repository. Tracking it is not a release: nothing here is deployed, given a DOI or submitted anywhere.
 
 ## Build

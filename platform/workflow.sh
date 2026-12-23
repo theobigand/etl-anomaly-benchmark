@@ -39,18 +39,18 @@ campaign() {
       *) echo "unknown variant: $variant" >&2; exit 2 ;;
     esac
   } > "$dir/commands.txt"
-  (cd "$REPO" && $PY -m tools.jobs --ledger "$dir/$RUN.jsonl" --runs-dir "$dir/runs" \
+  (cd "$REPO" && "$PY" -m tools.jobs --ledger "$dir/$RUN.jsonl" --runs-dir "$dir/runs" \
     --events "$dir/events.jsonl" "$dir/commands.txt")
 }
 
 scenarios() {
-  $PY "$REPO/research/scenario_failures.py" --out "$WORK/scenarios"
+  "$PY" "$REPO/research/scenario_failures.py" --out "$WORK/scenarios"
 }
 
 snapshot() {
   mkdir -p "$WORK"
-  $PY "$REPO/research/dataset_inventory.py" --out "$WORK/catalog.jsonl" > /dev/null
-  $PY "$REPO/research/kpi_catalog.py" --output "$WORK/kpis.json"
+  "$PY" "$REPO/research/dataset_inventory.py" --out "$WORK/catalog.jsonl" > /dev/null
+  "$PY" "$REPO/research/kpi_catalog.py" --output "$WORK/kpis.json"
 }
 
 load() {
@@ -60,7 +60,7 @@ load() {
   while IFS= read -r -d '' file; do sources+=("$file"); done < <(
     find "$JOBS" -mindepth 2 \( -maxdepth 2 -name '*.jsonl' -o -name STATUS.json \) -print0)
   [ ! -f "$WORK/scenarios/failures.json" ] || sources=(--failures "$WORK/scenarios/failures.json" ${sources[@]+"${sources[@]}"})
-  $PY "$REPO/research/elt_warehouse.py" --db "$DB" --catalog "$WORK/catalog.jsonl" --kpis "$WORK/kpis.json" \
+  "$PY" "$REPO/research/elt_warehouse.py" --db "$DB" --catalog "$WORK/catalog.jsonl" --kpis "$WORK/kpis.json" \
     --jobs-root "$JOBS" ${sources[@]+"${sources[@]}"}
 }
 
@@ -70,7 +70,7 @@ build() {
 }
 
 report() {
-  $PY "$REPO/research/elt_warehouse_report.py" --db "$DB" --output "$WORK/report.html"
+  "$PY" "$REPO/research/elt_warehouse_report.py" --db "$DB" --output "$WORK/report.html"
 }
 
 case "${1:?stage}" in

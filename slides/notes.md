@@ -450,7 +450,15 @@ A second registered study ran the same detectors in time order on three annotate
 
 [step 2] Thresholds calibrated on a past block do not keep their false-alert rate. The cloud telemetry intervals include chance, the compressor has only three failures in its evaluation block, and these are operations data, not data-quality faults.
 
-## 39  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
+## 39  Recalibration lowers false alerts, and on one dataset the recall with them  (table, paper, 2 steps)
+
+The stored scores were recalibrated with rules that only read earlier rows. No detector was refitted.
+
+[step 1] On the cloud telemetry false alerts drop sharply, and most of the detections go with them: the scores barely separate the marked windows.
+
+[step 2] On the compressor the result is mixed. No rule held the target week after week.
+
+## 40  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 
 Two things are supported and two are not.
 
@@ -460,7 +468,7 @@ Two things are supported and two are not.
 
 [step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.
 
-## 40  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
+## 41  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
 [step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. Neural detectors ran only at library defaults or under a bounded search on exposed tables, so neural contrasts are exploratory and secondary.
 
@@ -470,7 +478,7 @@ Two things are supported and two are not.
 
 [step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 
-## 41  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
+## 42  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
 This is the one slide where I state the status in full. Exploratory studies evaluated 183 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
 
@@ -484,7 +492,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted, not a human review.
 
-## 42  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
+## 43  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
 None of these is hidden in an appendix. They are the reason the claims on the next slide are as narrow as they are.
 
@@ -494,7 +502,7 @@ None of these is hidden in an appendix. They are the reason the claims on the ne
 
 [step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. A second synthetic study tuned five classical detectors and moved the one-class SVM from third to first, so defaults can reorder detectors. A calibration study showed the registered relational rule raising false alerts on clean loads at 0.135 against a budget of 0.05 with forty loads, so an amendment is registered for exploratory use. On fifteen real keys with natural orphans the rate was 0.12 for the registered rule in file order and 0.075 when rows were assigned to loads at random, so the excess comes from the order of the rows, not from the rule alone. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
 
-## 43  Conclusion  (closing, sun, 3 steps)
+## 44  Conclusion  (closing, sun, 3 steps)
 
 To conclude, three statements.
 

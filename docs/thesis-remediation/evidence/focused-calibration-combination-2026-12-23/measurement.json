@@ -1,0 +1,43 @@
+{
+ "base_head": "319f865c09af675192c65dc0de6726dadca53800",
+ "command": "python -m mutmut run per module in a scratch copy (src layout) on a case-sensitive APFS volume, --max-children 4",
+ "date": "2026-12-23",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.13 (etl-mutation-venv)"
+ },
+ "kind": "local focused development measurement; not the controller campaign, not attested",
+ "modules": {
+  "research/aggregate_unit.py": {
+   "eligible": 335,
+   "killed": 327,
+   "level": "L3",
+   "raw_score": 97.6,
+   "source_sha256": "7dd6e7708e17e3e62e25d4bb1878366130d1d47ce973bf67b55de4c13f817ac9",
+   "status": "PASS_RAW",
+   "survived": 8,
+   "threshold": 95
+  },
+  "research/calibration.py": {
+   "eligible": 268,
+   "killed": 255,
+   "level": "L3",
+   "raw_score": 95.1,
+   "source_sha256": "907dc0299c0e1803e96a5eed387960fa7d014b11e7dc4ee39abef440335e5f5c",
+   "status": "PASS_RAW",
+   "survived": 13,
+   "threshold": 95
+  },
+  "research/combination.py": {
+   "eligible": 109,
+   "killed": 105,
+   "level": "L3",
+   "raw_score": 96.3,
+   "source_sha256": "500b8c9807c84a19dc413a169ebb3ed71c3c5d62bdd48bc1ec038111ace57347",
+   "status": "PASS_RAW",
+   "survived": 4,
+   "threshold": 95
+  }
+ }
+}

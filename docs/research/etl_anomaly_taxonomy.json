@@ -1,5 +1,5 @@
 {
- "version": "0.4",
+ "version": "0.5",
  "date": "2026-12-23",
  "status": "working taxonomy, not validated; coverage test pending (F-02)",
  "dimensions": {
@@ -616,10 +616,12 @@
    "structure": "flat table",
    "stage": "transform",
    "unit": "row",
-   "ground_truth": "rows violating the dependency",
-   "operators": [],
-   "status": "candidate",
-   "support": "external catalogue (Bhadauria et al. 2026); no operator yet",
+   "ground_truth": "lines whose amount is not quantity times price",
+   "operators": [
+    "A:derived_mismatch"
+   ],
+   "status": "implemented",
+   "support": "external catalogue (Bhadauria et al. 2026); one derived-column case implemented",
    "example": "one postcode with two different cities"
   },
   {
@@ -655,6 +657,24 @@
    "status": "implemented",
    "support": "classic data-cleaning classification (Rahm and Do 2000, embedded values); read in part",
    "example": "a city cell that also holds a postcode"
+  },
+  {
+   "id": "M4",
+   "family": "M",
+   "name": "Aggregate disagrees with its detail",
+   "mechanism": "an aggregate row is changed, or a detail line is removed without updating it",
+   "symptom": "count or sum differs from the detail lines of the group",
+   "structure": "detail and aggregate tables",
+   "stage": "transform",
+   "unit": "group",
+   "ground_truth": "groups whose aggregate row no longer matches",
+   "operators": [
+    "A:aggregate_drift",
+    "A:stale_aggregate"
+   ],
+   "status": "implemented",
+   "support": "classic data-cleaning classification (Rahm and Do 2000, differing aggregation levels); read in part",
+   "example": "an order header total that still counts a removed line"
   }
  ]
 }

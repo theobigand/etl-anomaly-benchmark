@@ -157,6 +157,23 @@ def build(deck, d):
         "[step 2] Thresholds calibrated on a past block do not keep their false-alert rate. The cloud telemetry intervals include chance, the compressor has only three failures in its evaluation block, and these are operations data, not data-quality faults.",
     ], steps=2, layout="table")
 
+    # ------------------------------------------------------------ recalibration
+    sv = T(570, 40, "Fixed threshold", 28, "tx m", "middle") + T(1050, 40, "Recalibrated from past rows", 28, "tx m", "middle") + line(0, 62, 1440, 62, "fg", sw=2)
+    lines_ = [("Cloud telemetry, false alerts", f"{d.CAL['ibm']['fixed_far']:.3f}", d.CAL["ibm"]["far"], ".3f"),
+              ("Cloud telemetry, recall", f"{d.CAL['ibm']['fixed_recall']:.2f}", d.CAL["ibm"]["recall"], ".2f"),
+              ("Metro compressor, false alerts", f"{d.CAL['metropt3']['fixed_far']:.3f}", d.CAL["metropt3"]["far"], ".3f"),
+              ("Metro compressor, recall", f"{d.CAL['metropt3']['fixed_recall']:.2f}", d.CAL["metropt3"]["recall"], ".2f")]
+    for i, (name, fixed, (lo, hi), fmt) in enumerate(lines_):
+        y = 130 + 92 * i
+        sv += G(T(0, y, name, 28) + T(570, y, fixed, 34, "t-data", "middle") + T(1050, y, f"{lo:{fmt}} to {hi:{fmt}}", 34, "t-data", "middle"), i // 2 + 1, "rise", d=(i % 2) * 70)
+    sv += T(0, 540, "Target false-alert share 0.01. Stored scores, no refit; exploratory; none is ETL data.", 24, "tx m")
+    body = svg(1440, 580, sv, "False alerts and recall with a fixed and a recalibrated threshold on two annotated datasets", 80, 215)
+    deck.add("recalibration", "paper", "Exploratory evidence", "Recalibration lowers false alerts, and on one dataset the recall with them", body, [
+        "The stored scores were recalibrated with rules that only read earlier rows. No detector was refitted.",
+        "[step 1] On the cloud telemetry false alerts drop sharply, and most of the detections go with them: the scores barely separate the marked windows.",
+        "[step 2] On the compressor the result is mixed. No rule held the target week after week.",
+    ], steps=2, layout="table")
+
     # ------------------------------------------------------------ what it supports
     rows = [("Supported", "The contrast between detector families depends on the fault mechanism and severity, in E1 and in E3 (E3 is one curator, so the studies are not fully independent).", "ok"),
             ("Supported", "Complementarity exists; plain rank fusion at an equal budget does not recover it.", "ok"),

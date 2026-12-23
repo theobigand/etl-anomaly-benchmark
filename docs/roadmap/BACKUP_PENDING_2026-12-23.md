@@ -15,3 +15,10 @@ python tools/backup_evidence.py --root ".." --dest "/Volumes/PHILIPS USB/etl-the
 ```
 
 The command only adds and verifies files; it overwrites and deletes no earlier evidence.
+
+## Check of 2026-12-23 (seventh milestone)
+
+The drive was not connected. The artifact store manifest verifies (17,438 files). The milestone added
+no raw run (its two analyses reread stored scores), so the pending list is unchanged. Free disk: 97 GB.
+The earlier fall to 43 GB was mostly unused container volumes of the parallel engine work, since
+removed by that work; nothing of this project was deleted.

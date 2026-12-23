@@ -1,6 +1,6 @@
 # Defence deck
 
-The thesis defence deck (cobalt identity, 43 main slides and 8 backups, `B1` to `B8`). It is a version-controlled
+The thesis defence deck (cobalt identity, 44 main slides and 8 backups, `B1` to `B8`). It is a version-controlled
 deliverable of this repository. Tracking it is not a release: nothing here is deployed, hosted, given a DOI or published
 elsewhere, and the deck adds no analytics. No runtime network access: one HTML file, inline CSS and JS, one local PNG,
 system fonts.
