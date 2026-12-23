@@ -664,3 +664,13 @@ def test_partial_shards_produce_no_coverage_and_no_evidence():
     shard = makefile[makefile.index("\nverify-shard:") : makefile.index("\nverify-fast-merge:")]
     assert "evidence_schema" not in shard and "coverage json" not in shard
     assert shard.split("\n# ")[0].rstrip().endswith("exit $$tests_status")
+
+
+def test_downloaded_shard_results_do_not_dirty_the_worktree_of_the_evidence():
+    # the FAST envelope records whether the worktree was dirty, and the release gate rejects it
+    root = WORKFLOWS.parents[1]
+    directory = re.search(
+        r"^SHARD_DIR := (\S+)$", (root / "Makefile").read_text(), flags=re.M
+    ).group(1)
+    assert f"\n{directory}/\n" in (root / ".gitignore").read_text()
+    assert f"path: {directory}\n" in _ci_job("test")
