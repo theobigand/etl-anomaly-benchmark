@@ -1,0 +1,23 @@
+{
+ "base_head": "869d7ea0f5e43fb91c2c13ed2bf3b0df27685fd0",
+ "command": "python -m mutmut run \"verification.fast_shards.*\" in a scratch copy on a case-sensitive APFS volume; the module's test file only",
+ "date": "2026-12-23",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.13 (etl-mutation-venv)"
+ },
+ "kind": "local focused development measurement; not the controller campaign, not attested",
+ "modules": {
+  "verification/fast_shards.py": {
+   "eligible": 365,
+   "killed": 362,
+   "level": "L4",
+   "raw_score": 99.2,
+   "source_sha256": "4f9df9b58855b6b5eaba71ece46a4b0a23b4c93348b4ff2d0b747fe2ed06e661",
+   "status": "PASS_RAW",
+   "survived": 3,
+   "threshold": 98
+  }
+ }
+}

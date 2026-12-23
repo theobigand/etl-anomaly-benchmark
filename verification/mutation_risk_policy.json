@@ -900,6 +900,10 @@
    "level": "L4",
    "reason": "Raw outcomes, evidence validation and pass-status derivation govern certification."
   },
+  "verification/fast_shards.py": {
+   "level": "L4",
+   "reason": "Shard planning and the completeness check decide which tests ran for a commit and whether FAST coverage evidence may be produced."
+  },
   "verification/lineage.py": {
    "level": "L4",
    "reason": "Scientific and measurement fingerprints prevent reuse of incompatible historical records."

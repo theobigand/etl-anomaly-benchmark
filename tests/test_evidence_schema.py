@@ -807,3 +807,14 @@ def test_an_unreadable_acquisition_report_makes_the_real_envelope_incomplete(tmp
         execution=EXECUTION,
     )
     assert doc["status"] == "INCOMPLETE"
+
+
+def test_a_fault_matrix_cut_short_by_a_failure_is_incomplete_not_a_pass(tmp_path):
+    matrix = tmp_path / "fault_matrix.json"
+    row = {"defect": "first", "caught_by_expected_test": True, "control_passed": True}
+    matrix.write_text(json.dumps([row]))
+    stamp = {"revision": "0" * 40, "worktree_dirty": False, "scientific_fingerprint": "0" * 64}
+    built = evidence.build_faults(
+        matrix, ["first", "second"], root=tmp_path, source=stamp, environment={}, execution={}
+    )
+    assert built["status"] == "INCOMPLETE"

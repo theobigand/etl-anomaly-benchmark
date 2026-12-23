@@ -6,7 +6,7 @@ missing dependency is not a pass: the hosted `platform` job sets `PLATFORM_REQUI
 
 | Component | Check | Where | What it verifies | Result on 2026-11-28 |
 |---|---|---|---|---|
-| Scientific code and verifiers | `make verify-fast`, `make verify-tools`, `make verify-types` | hosted job `test` | the routine suite, 100 percent coverage gates, static typing, lint | passes on `main` |
+| Scientific code and verifiers | `make verify-fast`, `make verify-tools`, `make verify-types` | hosted jobs `checks`, `fast-shard-N`, `test` ([CI.md](CI.md)) | the routine suite, 100 percent coverage gates, static typing, lint | passes on `main` |
 | Scientific fault injection | `make verify-faults` | hosted job `faults` | deliberate defects must fail the suite | passes on `main` |
 | Deck | `make verify-slides` | hosted job `slides` | committed deck equals its generator; rendered geometry in 7 font configurations | passes on `main` |
 | DuckDB ELT | `make verify-platform` (`test_elt_duckdb.py`) | hosted job `platform` | ELT over Parquet, provenance, schema preservation | passes on `main` |

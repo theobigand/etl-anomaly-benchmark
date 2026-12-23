@@ -13,7 +13,7 @@ def _text(name):
 def test_normal_ci_runs_fast_and_faults_on_every_push_and_pull_request():
     text = _text("ci.yml")
     assert "pull_request:" in text and "branches: [main]" in text
-    assert "make verify-fast" in text
+    assert "make verify-shard " in text and "make verify-fast-merge" in text
     assert "make verify-faults" in text
 
 
@@ -595,3 +595,82 @@ def test_the_release_gate_installs_the_dependency_set_that_the_sharded_evidence_
     shards = _text("mutation-shards.yml")
     assert pins in shards[shards.index("  shard:") : shards.index("  aggregate:")]
     assert pins in shards[shards.index("  aggregate:") :]
+
+
+def _ci_job(name):
+    text = _text("ci.yml")
+    body = text[text.index("\njobs:\n") + len("\njobs:\n") :]
+    parts = re.split(r"^  ([a-z][a-z-]*):\n", body, flags=re.MULTILINE)
+    return dict(zip(parts[1::2], parts[2::2], strict=True))[name]
+
+
+def test_a_superseded_pull_request_run_is_cancelled_and_main_never_is():
+    text = _text("ci.yml")
+    block = text[text.index("\nconcurrency:\n") : text.index("\nenv:\n")]
+    assert "group: ci-${{ github.event.pull_request.number || github.run_id }}" in block
+    assert "cancel-in-progress: ${{ github.event_name == 'pull_request' }}" in block
+
+
+def test_every_ci_suite_stops_at_its_first_failure():
+    assert re.search(r"^  PYTEST_FLAGS: -x\b", _text("ci.yml"), flags=re.MULTILINE)
+    makefile = (WORKFLOWS.parents[1] / "Makefile").read_text()
+    for target in ("verify-fast", "verify-gate", "verify-shard", "verify-faults", "verify-slides"):
+        block = makefile[makefile.index(f"\n{target}:") :].split("\n\n")[0]
+        assert "$(PYTEST_FLAGS)" in block, target
+    for target in ("verify-preprocessing", "verify-platform"):
+        block = makefile[makefile.index(f"\n{target}:") :].split("\n\n")[0]
+        assert block.count("$(PYTEST_FLAGS)") == block.count("pytest ") > 0, target
+
+
+def test_the_expensive_jobs_wait_for_the_cheap_checks_but_faults_always_runs():
+    for name in ("fast-shard", "platform"):
+        assert "\n    needs: checks\n" in "\n" + _ci_job(name), name
+    assert "needs:" not in _ci_job("faults")  # required: it must never be skipped, hence "passed"
+    checks = _ci_job("checks")
+    for target in ("make verify-gate", "make verify-types", "make verify-preprocessing"):
+        assert target in checks
+
+
+def test_the_required_test_check_fails_closed_on_anything_but_a_complete_run():
+    test = _ci_job("test")
+    assert "needs: [checks, fast-shard]" in test and "\n    if: always()\n" in "\n" + test
+    guard = (
+        'run: test "${{ needs.checks.result }} ${{ needs.fast-shard.result }}" = "success success"'
+    )
+    assert guard in test
+    # the guard is the first step, and no later step other than the upload runs after it fails
+    assert test.index(guard) < test.index("actions/checkout@")
+    assert test.count("if: always()") == 2  # the job itself and the evidence upload
+    assert test.index("make verify-fast-merge") < test.index("make verify-tools")
+
+
+def test_the_shard_matrix_matches_the_shard_count_and_keeps_each_result():
+    text = _text("ci.yml")
+    count = int(re.search(r'^  SHARDS: "(\d+)"$', text, flags=re.MULTILINE).group(1))
+    job = _ci_job("fast-shard")
+    assert f"index: {list(range(count))}" in job and "fail-fast: false" in job
+    assert "make verify-shard SHARD=${{ matrix.index }}" in job
+    assert "name: fast-shard-${{ matrix.index }}" in job and "overwrite: true" in job
+    assert "actions/cache" not in text  # only downloads are cached, never a test result
+
+
+def test_partial_shards_produce_no_coverage_and_no_evidence():
+    makefile = (WORKFLOWS.parents[1] / "Makefile").read_text()
+    merge = makefile[makefile.index("\nverify-fast-merge:") : makefile.index("\ntest-failed:")]
+    # a make recipe line of its own: its failure stops the target before anything is combined
+    gate = merge.index("\n\tpython -m verification.fast_shards check ")
+    assert gate < merge.index("coverage combine") < merge.index("$(FAST_REPORT)")
+    assert "rm -f $(FAST_OUTPUTS)" in merge[:gate]
+    shard = makefile[makefile.index("\nverify-shard:") : makefile.index("\nverify-fast-merge:")]
+    assert "evidence_schema" not in shard and "coverage json" not in shard
+    assert shard.split("\n# ")[0].rstrip().endswith("exit $$tests_status")
+
+
+def test_downloaded_shard_results_do_not_dirty_the_worktree_of_the_evidence():
+    # the FAST envelope records whether the worktree was dirty, and the release gate rejects it
+    root = WORKFLOWS.parents[1]
+    directory = re.search(
+        r"^SHARD_DIR := (\S+)$", (root / "Makefile").read_text(), flags=re.M
+    ).group(1)
+    assert f"\n{directory}/\n" in (root / ".gitignore").read_text()
+    assert f"path: {directory}\n" in _ci_job("test")

@@ -9,8 +9,20 @@ on:
 permissions:
   contents: read
 
+# A newer commit on a pull request cancels the run it supersedes. Every push to main gets its own
+# group, so verification of the protected branch is never cancelled or queued behind another.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTEST_FLAGS: -x  # stop each suite at its first failure
+  SHARDS: "4"
+
 jobs:
-  test:
+  # A few minutes of lint, governance tests, typing and preprocessing. The test shards and the
+  # platform job start only when these pass.
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,20 +34,110 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+          cache-dependency-path: verification/environment/*.lock.txt
 
       - name: Install
         run: |
           bash verification/runner/install_locked.sh "$RUNNER_TEMP/venv" --with-extras --editable-project
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
-      - name: FAST verification
-        run: make verify-fast
+      - name: Lint and governance tests
+        run: make verify-gate
+
+      - name: Static typing (mypy is pinned here, not in pyproject)
+        run: make verify-types
 
       - name: Frozen-partition pool preparation
         run: make verify-preprocessing
 
-      - name: Static typing (mypy is pinned here, not in pyproject)
-        run: make verify-types
+      - name: Preserve check evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-checks
+          path: |
+            experiments/results/evidence/types.json
+            experiments/results/types_report.json
+            experiments/results/preprocessing_coverage.json
+            experiments/results/preprocessing_pytest.xml
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 30
+
+  # One quarter of the FAST test files each. "Re-run failed jobs" reruns only the shards that
+  # failed; the others keep the results they produced for this same commit.
+  fast-shard:
+    name: fast-shard-${{ matrix.index }}
+    needs: checks
+    runs-on: ubuntu-latest
+    strategy:
+      # each shard already stops at its first failure; the others finish and need no rerun
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # the lineage test reads the committed anchor tree
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: verification/environment/*.lock.txt
+
+      - name: Install
+        run: |
+          bash verification/runner/install_locked.sh "$RUNNER_TEMP/venv" --with-extras --editable-project
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: FAST test shard
+        run: make verify-shard SHARD=${{ matrix.index }}
+
+      - name: Preserve the shard result (complete only when its manifest says exit_status 0)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fast-shard-${{ matrix.index }}
+          path: experiments/results/fast-shards/fast-shard-${{ matrix.index }}
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 30
+
+  # The required check. It runs whatever happened before it, because GitHub treats a skipped
+  # required check as passing, and fails unless every check and shard of this commit passed.
+  test:
+    needs: [checks, fast-shard]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse a failed, cancelled or incomplete run
+        run: test "${{ needs.checks.result }} ${{ needs.fast-shard.result }}" = "success success"
+
+      - uses: actions/checkout@v4
+        with:
+          # the lineage test reads the committed anchor tree
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: verification/environment/*.lock.txt
+
+      - name: Install
+        run: |
+          bash verification/runner/install_locked.sh "$RUNNER_TEMP/venv" --with-extras --editable-project
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fast-shard-*
+          path: experiments/results/fast-shards
+
+      - name: FAST coverage and evidence from all shards
+        run: make verify-fast-merge
 
       - name: Verifier coverage (verification/, reported apart from FAST)
         run: make verify-tools
@@ -51,18 +153,16 @@ jobs:
             experiments/results/verification_fast.json
             experiments/results/evidence/fast.json
             experiments/results/evidence/tools.json
-            experiments/results/evidence/types.json
-            experiments/results/types_report.json
             experiments/results/verifier_coverage.json
             verification/profile.json
-            experiments/results/preprocessing_coverage.json
-            experiments/results/preprocessing_pytest.xml
           if-no-files-found: warn
+          overwrite: true
           retention-days: 30
 
   # Optional platform extensions (ELT over DuckDB, dbt). FAST counts a skip as a failure and the scientific lock does not
   # pin these packages, so they run here with the dependency group installed; a missing package is an error.
   platform:
+    needs: checks
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -88,6 +188,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+          cache-dependency-path: verification/environment/*.lock.txt
 
       - name: Let PostgreSQL publish its changes (the capture connector needs wal_level=logical)
         run: |
@@ -121,6 +222,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+          cache-dependency-path: verification/environment/*.lock.txt
 
       - name: Install
         run: |
@@ -141,6 +243,7 @@ jobs:
           name: verification-faults
           path: evidence-faults.tgz
           if-no-files-found: warn
+          overwrite: true
           retention-days: 30
 
   # Rendered verification of the thesis deck. It is separate from FAST on purpose: FAST must not
@@ -158,6 +261,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: verification/environment/*.lock.txt
 
       - name: Install the project environment
         # the deck generator reads the archived evidence through research/publication_facts.py

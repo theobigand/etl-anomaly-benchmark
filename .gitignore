@@ -34,6 +34,7 @@ experiments/results/*.json
 experiments/results/*.xml
 experiments/results/*.log
 experiments/results/*.gz
+experiments/results/fast-shards/
 !experiments/results/.gitkeep
 # local replay outputs, kept in the evidence archive
 experiments/results/cardio-env-audit/
