@@ -2,7 +2,7 @@ UV_SYNC := uv sync --managed-python --python 3.11.17 --extra dev --extra deep --
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-gate verify-shard verify-fast-merge test-failed verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -14,6 +14,10 @@ help:
 	@echo "  make bounded         Run one command with a bounded scratch directory"
 	@echo "  make lint       Run ruff check + format"
 	@echo "  make verify-fast  Lint, test, measure exact line/branch coverage, write evidence"
+	@echo "  make verify-gate     Lint and the fast governance tests (CI runs this before the expensive jobs)"
+	@echo "  make verify-shard SHARD=0 SHARDS=4  One independently retryable part of the FAST test run"
+	@echo "  make verify-fast-merge  Combine all shards of this commit into the FAST coverage and evidence"
+	@echo "  make test-failed     Rerun only the tests that failed last time, stopping at the first failure"
 	@echo "  make verify-affected  Run only the tests the change since BASE (default origin/main) can affect; everything when shared tooling changed"
 	@echo "  make verify-preprocessing  Test frozen pool preparation, separate 100% coverage and three isolation defects"
 	@echo "  make warehouse       Build the DuckDB warehouse with dbt, its docs and report (needs DBT_BIN)"
@@ -74,37 +78,85 @@ bounded:
 	python -m tools.scratch $(if $(ENV),--env $(ENV)) -- $(CMD)
 
 EVIDENCE := experiments/results/evidence
+# Extra pytest options of every verification target; CI passes -x to stop at the first failure.
+PYTEST_FLAGS ?=
+
+FAST_SELECTION := -m 'not real and not fault' --cov=src/etl_benchmark --cov=experiments --cov=verification \
+	--cov-branch --cov-report=
+# Coverage, profile and evidence from a finished test run; expects the shell variable tests_status.
+define FAST_REPORT
+coverage report --include='src/etl_benchmark/*,experiments/*' --skip-covered -m; \
+	coverage json --include='src/etl_benchmark/*,experiments/*' -o coverage.json -q; json_status=$$?; \
+	coverage json --include='verification/*' -o experiments/results/verifier_coverage.json -q; \
+	tools_json_status=$$?; \
+	python verification/refresh_profile.py --coverage coverage.json \
+	--template verification/profile.template.json --output verification/profile.json; \
+	profile_status=$$?; \
+	python experiments/verification_report.py --coverage coverage.json \
+	--junit experiments/results/pytest.xml --output experiments/results/verification_fast.json; \
+	report_status=$$?; \
+	python -m verification.evidence_schema fast --coverage coverage.json \
+	--junit experiments/results/pytest.xml --output $(EVIDENCE)/fast.json; \
+	evidence_status=$$?; \
+	test $$tests_status -eq 0 -a $$json_status -eq 0 -a $$tools_json_status -eq 0 -a $$profile_status -eq 0 \
+	-a $$report_status -eq 0 -a $$evidence_status -eq 0
+endef
+FAST_OUTPUTS := experiments/results/verification_fast.json $(EVIDENCE)/fast.json \
+	experiments/results/verifier_coverage.json coverage.json
 
 verify-fast: lint
 	@mkdir -p experiments/results $(EVIDENCE)
-	@rm -f experiments/results/verification_fast.json $(EVIDENCE)/fast.json experiments/results/verifier_coverage.json coverage.json
-	@set +e; pytest -m 'not real and not fault' --cov=src/etl_benchmark --cov=experiments --cov=verification --cov-branch \
-		--cov-report= --junitxml=experiments/results/pytest.xml; tests_status=$$?; \
-		coverage report --include='src/etl_benchmark/*,experiments/*' --skip-covered -m; \
-		coverage json --include='src/etl_benchmark/*,experiments/*' -o coverage.json -q; json_status=$$?; \
-		coverage json --include='verification/*' -o experiments/results/verifier_coverage.json -q; \
-		tools_json_status=$$?; \
-		python verification/refresh_profile.py --coverage coverage.json \
-		--template verification/profile.template.json --output verification/profile.json; \
-		profile_status=$$?; \
-		python experiments/verification_report.py --coverage coverage.json \
-		--junit experiments/results/pytest.xml --output experiments/results/verification_fast.json; \
-		report_status=$$?; \
-		python -m verification.evidence_schema fast --coverage coverage.json \
-		--junit experiments/results/pytest.xml --output $(EVIDENCE)/fast.json; \
-		evidence_status=$$?; \
-		test $$tests_status -eq 0 -a $$json_status -eq 0 -a $$tools_json_status -eq 0 -a $$profile_status -eq 0 \
-		-a $$report_status -eq 0 -a $$evidence_status -eq 0
+	@rm -f $(FAST_OUTPUTS)
+	@set +e; pytest $(PYTEST_FLAGS) $(FAST_SELECTION) --junitxml=experiments/results/pytest.xml; tests_status=$$?; \
+		$(FAST_REPORT)
+
+# Cheap checks that fail most often; CI runs them before anything expensive. The same tests run
+# again inside the shards, where they count towards coverage.
+GATE_TESTS := tests/test_workflows.py tests/test_branch_protection.py tests/test_verification_policy.py \
+	tests/test_l4_campaign_record.py tests/verifier/test_fast_shards.py
+verify-gate: lint
+	pytest $(PYTEST_FLAGS) $(GATE_TESTS)
+
+# The FAST test run in SHARDS independently retryable parts (verification/fast_shards.py). A shard
+# only records its own result; coverage and evidence come from verify-fast-merge over all of them.
+SHARDS ?= 4
+SHARD ?= 0
+SHARD_DIR := experiments/results/fast-shards
+verify-shard:
+	@rm -rf .coverage $(SHARD_DIR)/fast-shard-$(SHARD)
+	@mkdir -p $(SHARD_DIR)/fast-shard-$(SHARD)
+	@set +e; files=$$(python -m verification.fast_shards files --index $(SHARD) --count $(SHARDS)); \
+		test -n "$$files" || exit 1; \
+		pytest $(PYTEST_FLAGS) $(FAST_SELECTION) --junitxml=$(SHARD_DIR)/fast-shard-$(SHARD)/junit.xml $$files; \
+		tests_status=$$?; \
+		if test -f .coverage; then mv .coverage $(SHARD_DIR)/fast-shard-$(SHARD)/coverage.data; fi; \
+		python -m verification.fast_shards record --index $(SHARD) --count $(SHARDS) \
+		--status $$tests_status --directory $(SHARD_DIR) || exit 1; \
+		exit $$tests_status
+
+# A missing, failed or foreign shard stops at the first command: no coverage, no evidence.
+verify-fast-merge:
+	@mkdir -p experiments/results $(EVIDENCE)
+	@rm -f $(FAST_OUTPUTS) .coverage experiments/results/pytest.xml
+	python -m verification.fast_shards check --count $(SHARDS) --directory $(SHARD_DIR) \
+		--junit experiments/results/pytest.xml
+	coverage combine --keep $(SHARD_DIR)/fast-shard-*/coverage.data
+	@set +e; tests_status=0; \
+		$(FAST_REPORT)
+
+# Debugging loop after a failure; not evidence.
+test-failed:
+	pytest -x --lf --lfnf=none
 
 # Experimental research scope is measured separately from the historical FAST denominator.
 verify-preprocessing:
 	@mkdir -p experiments/results
-	pytest tests/test_pool_preprocessing.py --cov=research.pool_preprocessing \
+	pytest $(PYTEST_FLAGS) tests/test_pool_preprocessing.py --cov=research.pool_preprocessing \
 		--cov=research.pool_train_only --cov-branch --cov-fail-under=100 \
 		--cov-report=term-missing:skip-covered \
 		--cov-report=json:experiments/results/preprocessing_coverage.json \
 		--junitxml=experiments/results/preprocessing_pytest.xml
-	pytest -m fault tests/test_pool_preprocessing_faults.py
+	pytest -m fault tests/test_pool_preprocessing_faults.py $(PYTEST_FLAGS)
 
 verify-deep:
 	@mkdir -p $(EVIDENCE) mutants
@@ -123,7 +175,7 @@ verify-deep:
 verify-faults:
 	@mkdir -p $(EVIDENCE)
 	@rm -f $(EVIDENCE)/faults.json experiments/results/fault_matrix.json
-	@set +e; pytest -m fault tests/test_fault_matrix.py; tests_status=$$?; \
+	@set +e; pytest $(PYTEST_FLAGS) -m fault tests/test_fault_matrix.py; tests_status=$$?; \
 		python -m verification.evidence_schema faults \
 		--matrix experiments/results/fault_matrix.json --output $(EVIDENCE)/faults.json; \
 		evidence_status=$$?; test $$tests_status -eq 0 -a $$evidence_status -eq 0
@@ -160,7 +212,7 @@ verify-types:
 # scientific lock does not pin (DBT_BIN names the dbt executable of its own environment). PLATFORM_REQUIRE turns a
 # missing package into an error instead of a skip.
 verify-platform:
-	PLATFORM_REQUIRE=1 python -m pytest research/tests/test_elt_duckdb.py \
+	PLATFORM_REQUIRE=1 python -m pytest $(PYTEST_FLAGS) research/tests/test_elt_duckdb.py \
 		research/tests/test_dbt_integration.py research/tests/test_pg_relational_live.py \
 		research/tests/test_scenario.py research/tests/test_scenario_failures.py research/tests/test_scenario_records.py \
 		research/tests/test_scenario_pg_live.py research/tests/test_telemetry_jobs.py \
@@ -309,7 +361,7 @@ verify-affected:
 verify-slides:
 	cd slides && bun install --frozen-lockfile
 	python slides/build.py --check
-	SLIDES_REQUIRE_BROWSER=1 python -m pytest slides/tests -o addopts="-ra -q" -p no:cacheprovider
+	SLIDES_REQUIRE_BROWSER=1 python -m pytest $(PYTEST_FLAGS) slides/tests -o addopts="-ra -q" -p no:cacheprovider
 
 export-site-data:
 	python research/site_export.py --copy-publications

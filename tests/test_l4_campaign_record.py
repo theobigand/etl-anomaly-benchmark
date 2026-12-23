@@ -14,6 +14,7 @@ RESOLVED = ("killed", "survived")
 # Units classified after the 2026-11-13 measurement are measured in their own record; the historical
 # measurement is not restamped.
 SUPPLEMENTS = (
+    ROOT / "docs/thesis-remediation/evidence/focused-fast-shards-2026-12-23/measurement.json",
     ROOT
     / "docs/thesis-remediation/evidence"
     / "focused-calibration-combination-2026-12-23"
