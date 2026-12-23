@@ -22,7 +22,7 @@ FILES = [
 ]
 PLAN = [
     ["slides/tests/deep/e_test.py", "tests/test_a.py"],
-    ["tests/test_d.py", "research/tests/test_c.py", "tests/test_b.py"],
+    ["research/tests/test_c.py", "tests/test_b.py", "tests/test_d.py"],
 ]
 
 
@@ -55,16 +55,16 @@ def _edit(results, shard, **changes):
     path.write_text(json.dumps(json.loads(path.read_text()) | changes))
 
 
-def test_files_are_the_ones_pytest_collects_below_its_test_roots(repo):
+def test_files_are_the_test_named_files_below_the_configured_test_roots(repo):
     assert shards.test_files(repo) == FILES
     with (ROOT / "pyproject.toml").open("rb") as handle:
         configured = tomllib.load(handle)["tool"]["pytest"]["ini_options"]["testpaths"]
     assert list(shards.TEST_ROOTS) == configured
 
 
-def test_the_plan_is_balanced_longest_first_and_each_shard_runs_cheapest_first():
+def test_the_plan_is_balanced_longest_first_and_each_shard_is_sorted_by_name():
     assert shards.plan(FILES, WEIGHTS, 2) == PLAN
-    assert shards.plan(FILES, WEIGHTS, 1) == [[FILES[1], FILES[4], FILES[0], FILES[3], FILES[2]]]
+    assert shards.plan(FILES, WEIGHTS, 1) == [FILES]
     assert shards.plan(["tests/test_a.py"], {}, 2) == [["tests/test_a.py"], []]
 
 
@@ -182,8 +182,9 @@ def test_the_junit_reports_are_joined_whatever_their_root(tmp_path):
 
 def test_the_command_line_lists_records_and_checks(repo, capsys):
     for index in (0, 1):
-        assert shards.main(["files", "--index", str(index), "--count", "2"], repo) == 0
-        assert capsys.readouterr().out == " ".join(PLAN[index]) + "\n"
+        assert shards.main(["ignored", "--index", str(index), "--count", "2"], repo) == 0
+        options = [f"--ignore={name}" for name in PLAN[1 - index]]
+        assert capsys.readouterr().out == " ".join(options) + "\n"
     results = repo / "results"
     merged = repo / "pytest.xml"
     check = ["check", "--directory", str(results), "--count", "2", "--junit", str(merged)]
@@ -205,7 +206,7 @@ def test_the_command_line_lists_records_and_checks(repo, capsys):
 
 
 @pytest.mark.parametrize("index", ["-1", "2"])
-@pytest.mark.parametrize("command", ["files", "record"])
+@pytest.mark.parametrize("command", ["ignored", "record"])
 def test_an_index_outside_the_plan_is_an_error(repo, command, index, capsys):
     extra = ["--status", "0", "--directory", str(repo)] if command == "record" else []
     with pytest.raises(SystemExit):
@@ -217,8 +218,8 @@ def test_an_index_outside_the_plan_is_an_error(repo, command, index, capsys):
     "arguments",
     [
         [],
-        ["files", "--count", "2"],
-        ["files", "--index", "0"],
+        ["ignored", "--count", "2"],
+        ["ignored", "--index", "0"],
         ["record", "--index", "0", "--count", "2", "--directory", "d"],
         ["record", "--count", "2", "--status", "0", "--directory", "d"],
         ["record", "--index", "0", "--count", "2", "--status", "0"],
@@ -234,17 +235,46 @@ def test_the_command_line_requires_its_arguments(repo, arguments, capsys):
 
 
 def test_the_module_runs_as_a_command_from_the_repository_root():
+    command = ["-m", "verification.fast_shards", "ignored", "--index", "0", "--count", "4"]
     done = subprocess.run(
-        [sys.executable, "-m", "verification.fast_shards", "files", "--index", "0", "--count", "4"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
+        [sys.executable, *command], cwd=ROOT, capture_output=True, text=True, check=True
     )
-    assert done.stdout.split() == shards.planned(ROOT, 4)[0]
+    assert done.stdout.split() == shards.ignored(ROOT, 0, 4)
 
 
 def test_the_help_states_what_the_check_accepts(repo, capsys):
     with pytest.raises(SystemExit):
         shards.main(["--help"], repo)
     assert "Split the FAST test run into shards" in capsys.readouterr().out
+
+
+def test_a_shard_collects_like_the_unsharded_run_including_collect_ignore(repo):
+    for name in FILES:
+        (repo / name).write_text("def test_it():\n    pass\n")
+    (repo / "research/tests/test_c.py").write_text("import a_package_that_is_not_installed\n")
+    (repo / "research/tests/conftest.py").write_text('collect_ignore = ["test_c.py"]\n')
+    (repo / "pyproject.toml").write_text(
+        '[tool.pytest.ini_options]\ntestpaths = ["tests", "research/tests", "slides/tests"]\n'
+        'addopts = "--import-mode=importlib"\n'
+    )
+
+    def collected(options):
+        command = ["-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", *options]
+        done = subprocess.run(
+            [sys.executable, *command], cwd=repo, capture_output=True, text=True, check=True
+        )
+        return [line for line in done.stdout.splitlines() if "::" in line]
+
+    parts = [collected(shards.ignored(repo, index, 2)) for index in range(2)]
+    assert sorted(parts[0] + parts[1]) == sorted(collected([])) and all(parts)
+
+
+def test_results_left_over_from_another_shard_count_are_refused(repo):
+    results = _finish(repo, 0)
+    _finish(repo, 1)
+    for extra in ("fast-shard-5", "fast-shard-4"):
+        (results / extra).mkdir()
+    assert shards.check(results, 2, repo) == [
+        "fast-shard-4: is not a shard of this plan",
+        "fast-shard-5: is not a shard of this plan",
+    ]

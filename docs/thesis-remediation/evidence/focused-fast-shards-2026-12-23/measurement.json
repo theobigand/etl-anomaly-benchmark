@@ -10,13 +10,13 @@
  "kind": "local focused development measurement; not the controller campaign, not attested",
  "modules": {
   "verification/fast_shards.py": {
-   "eligible": 347,
-   "killed": 345,
+   "eligible": 365,
+   "killed": 362,
    "level": "L4",
-   "raw_score": 99.4,
-   "source_sha256": "16d5708bf9a538bc592fb1af69902e691a6bb953593347cb7f008e6ccdd5184e",
+   "raw_score": 99.2,
+   "source_sha256": "4f9df9b58855b6b5eaba71ece46a4b0a23b4c93348b4ff2d0b747fe2ed06e661",
    "status": "PASS_RAW",
-   "survived": 2,
+   "survived": 3,
    "threshold": 98
   }
  }

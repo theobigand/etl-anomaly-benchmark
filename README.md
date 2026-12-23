@@ -103,6 +103,9 @@ make severity          # detection-rate versus injection-severity curves
 make test              # pytest
 make lint              # ruff check + format check
 make verify-fast       # offline tests, coverage and evidence
+make verify-gate       # lint and governance tests (seconds)
+make verify-affected   # only the tests the change can affect (docs/roadmap/CI.md)
+make test-failed       # rerun the tests that failed last time
 make verify-deep       # managed four-root mutation campaign with per-risk thresholds
 make verify-faults     # deliberate defects on a temporary copy must fail a test
 make verify-real       # all three research datasets must match the manifest
@@ -294,7 +297,7 @@ etl-anomaly-benchmark/
 │   ├── run_synthetic_benchmark.py # multi-seed per-type + heatmap
 │   ├── run_curves.py              # precision-recall curves + contamination sweep
 │   └── run_severity.py            # detection-vs-severity curves
-├── .github/workflows/ci.yml       # ruff + pytest on push / PR
+├── .github/workflows/ci.yml       # checks, test shards, fault injection (docs/roadmap/CI.md)
 ├── slides/                   # living thesis presentation (HTML + PDF), rules in the repository instructions
 ├── tests/                    # pytest
 ├── data/                     # raw datasets (gitignored)

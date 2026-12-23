@@ -125,9 +125,8 @@ SHARD_DIR := experiments/results/fast-shards
 verify-shard:
 	@rm -rf .coverage $(SHARD_DIR)/fast-shard-$(SHARD)
 	@mkdir -p $(SHARD_DIR)/fast-shard-$(SHARD)
-	@set +e; files=$$(python -m verification.fast_shards files --index $(SHARD) --count $(SHARDS)); \
-		test -n "$$files" || exit 1; \
-		pytest $(PYTEST_FLAGS) $(FAST_SELECTION) --junitxml=$(SHARD_DIR)/fast-shard-$(SHARD)/junit.xml $$files; \
+	@set +e; ignored=$$(python -m verification.fast_shards ignored --index $(SHARD) --count $(SHARDS)) || exit 1; \
+		pytest $(PYTEST_FLAGS) $(FAST_SELECTION) --junitxml=$(SHARD_DIR)/fast-shard-$(SHARD)/junit.xml $$ignored; \
 		tests_status=$$?; \
 		if test -f .coverage; then mv .coverage $(SHARD_DIR)/fast-shard-$(SHARD)/coverage.data; fi; \
 		python -m verification.fast_shards record --index $(SHARD) --count $(SHARDS) \
