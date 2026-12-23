@@ -2,7 +2,7 @@ UV_SYNC := uv sync --managed-python --python 3.11.17 --extra dev --extra deep --
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: explorer-check help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -28,6 +28,7 @@ help:
 	@echo "  make verify-slides Deck matches its generator, content tests, then layout, motion and axe QA in Chromium (never skipped)"
 	@echo "  make export-site-data Export site JSON, media, and local publication copies into site/public/"
 	@echo "  make build-site Export site data and build the local thesis explorer into site/dist/ (local use only; never deploy)"
+	@echo "  make explorer-check Check that the local thesis explorer covers the repository and is consistent"
 	@echo "  make verify-site Verify site data export freshness, TypeScript types, Vitest suite, and production bundle"
 	@echo "  make mutation-focus MODULE=m  Focused mutmut run of one module (development feedback, not evidence)"
 	@echo "  make verify-tools Enforce 100% line/branch coverage of verification/ (measured in the verify-fast pytest run)"
@@ -330,3 +331,6 @@ clean:
 	rm -rf experiments/results/*.csv experiments/results/*.md experiments/results/*.png
 	find . -type d -name __pycache__ -exec rm -rf {} +
 	rm -rf .pytest_cache .ruff_cache
+
+explorer-check:
+	python tools/explorer_sync.py
