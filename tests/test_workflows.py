@@ -13,7 +13,7 @@ def _text(name):
 def test_normal_ci_runs_fast_and_faults_on_every_push_and_pull_request():
     text = _text("ci.yml")
     assert "pull_request:" in text and "branches: [main]" in text
-    assert "make verify-fast" in text
+    assert "make verify-shard " in text and "make verify-fast-merge" in text
     assert "make verify-faults" in text
 
 

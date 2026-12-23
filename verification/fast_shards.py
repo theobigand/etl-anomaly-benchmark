@@ -1,10 +1,13 @@
 """Split the FAST test run into shards and refuse to merge an incomplete one.
 
-Shards partition the test *files* the unsharded run collects, so each test runs
-exactly once. ``check`` accepts the set only when every shard of the plan is
-present for this commit, ran exactly its planned files and passed. Only then are
-the JUnit reports joined; coverage is combined and gated by ``make
-verify-fast-merge`` with the same steps as the unsharded run.
+Shards partition the test *files* below the test roots. Each shard lets pytest
+collect from its configured ``testpaths`` and ignores the other shards' files, so
+``collect_ignore`` and every other collection rule apply as in the unsharded run
+(naming files on the command line would bypass them). ``check`` accepts the set
+only when every shard of the plan is present for this commit, ran exactly its
+planned files and passed. Only then are the JUnit reports joined; coverage is
+combined and gated by ``make verify-fast-merge`` with the same steps as the
+unsharded run.
 """
 
 from __future__ import annotations
@@ -22,7 +25,7 @@ DEFAULT_WEIGHT = 1
 
 
 def test_files(root: Path) -> list[str]:
-    """Every file pytest collects below the test roots, repository-relative."""
+    """Every file named like a test below the test roots, repository-relative."""
     return sorted(
         {
             path.relative_to(root).as_posix()
@@ -34,10 +37,10 @@ def test_files(root: Path) -> list[str]:
 
 
 def plan(files: list[str], weights: dict[str, int], count: int) -> list[list[str]]:
-    """Balance the files over ``count`` shards, longest first; each shard runs cheapest first.
+    """Balance the files over ``count`` shards, placing the longest first.
 
-    Weights are estimated seconds. They only affect balance and order: every file
-    is placed whether or not it has a weight.
+    Weights are estimated seconds. They only affect balance: every file is placed
+    whether or not it has a weight.
     """
     if count < 1:
         raise ValueError("shard count must be a positive integer")
@@ -51,11 +54,17 @@ def plan(files: list[str], weights: dict[str, int], count: int) -> list[list[str
         target = totals.index(min(totals))
         shards[target].append(name)
         totals[target] += weight(name)
-    return [sorted(shard, key=lambda item: (weight(item), item)) for shard in shards]
+    return [sorted(shard) for shard in shards]
 
 
 def planned(root: Path, count: int) -> list[list[str]]:
     return plan(test_files(root), json.loads((root / WEIGHTS).read_text()), count)
+
+
+def ignored(root: Path, index: int, count: int) -> list[str]:
+    """The pytest options that leave one shard's files to be collected."""
+    other = [name for i, files in enumerate(planned(root, count)) if i != index for name in files]
+    return [f"--ignore={name}" for name in sorted(other)]
 
 
 def revision(root: Path) -> str:
@@ -83,6 +92,12 @@ def record(directory: Path, index: int, count: int, status: int, root: Path) -> 
 def check(directory: Path, count: int, root: Path) -> list[str]:
     """Why these shard results do not add up to one complete, passing run."""
     expected, head, problems = planned(root, count), revision(root), []
+    wanted_directories = {shard_directory(directory, index) for index in range(count)}
+    problems += [
+        f"{extra.name}: is not a shard of this plan"
+        for extra in sorted(directory.glob("fast-shard-*"))
+        if extra not in wanted_directories
+    ]
     for index, files in enumerate(expected):
         target, name = shard_directory(directory, index), f"shard {index}"
         try:
@@ -120,7 +135,7 @@ def merge_junit(directory: Path, count: int, output: Path) -> int:
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    listing = commands.add_parser("files")
+    listing = commands.add_parser("ignored")
     listing.add_argument("--index", type=int, required=True)
     writing = commands.add_parser("record")
     writing.add_argument("--index", type=int, required=True)
@@ -134,8 +149,8 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     args = parser.parse_args(argv)
     if args.command != "check" and not 0 <= args.index < args.count:
         parser.error("index must lie in [0, count)")
-    if args.command == "files":
-        print(" ".join(planned(root, args.count)[args.index]))
+    if args.command == "ignored":
+        print(" ".join(ignored(root, args.index, args.count)))
     elif args.command == "record":
         record(args.directory, args.index, args.count, args.status, root)
     else:

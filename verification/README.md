@@ -6,6 +6,10 @@ se lancent à la racine du dépôt.
 | Commande | Ce qu'elle fait |
 | --- | --- |
 | `make verify-fast` | Ruff, tests hors données réelles, couverture des lignes et branches. |
+| `make verify-gate` | Ruff et tests de gouvernance, en quelques secondes ; la CI les lance avant les étapes longues. |
+| `make verify-shard SHARD=0 SHARDS=4` | Un quart des tests FAST ; ne produit ni couverture globale ni preuve. |
+| `make verify-fast-merge` | Réunit tous les quarts du même commit ; refuse un quart absent, en échec ou d'un autre commit. |
+| `make test-failed` | Relance les tests en échec au dernier lancement ; pour le débogage, sans valeur de preuve. |
 | `make verify-preprocessing` | Préparation exploratoire du pool : tests construits, couverture lignes/branches des deux nouveaux modules `research/` (100 % exigé), puis trois défauts de fuite introduits dans des copies temporaires. |
 | `make verify-deep` | Mutations de `src/etl_benchmark` et `experiments/` avec mutmut (environ vingt-cinq minutes) ; seuil de 95 %. |
 | `make verify-faults` | Vingt-trois défauts scientifiques appliqués à une copie temporaire ; chacun doit faire échouer un test prévu (environ deux minutes). |
