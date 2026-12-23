@@ -31,6 +31,9 @@ outputs and are not tracked.
    a Chromium found by `render.py`) (`slides/README.md`).
 4. Explorer: `cd private/explorer && bun install && bun run build`, then `bun server/index.ts` and open `http://127.0.0.1:5317`.
    `start.sh --refresh-data` re-exports its data from the repository.
+   The export fails on a broken page link, an unknown generated value, a missing source file or a study, detector or
+   technology without a page, and marks a page whose sources changed since it was last checked. After checking such pages,
+   `python private/explorer/tools/export_data.py --review` records the new state.
 
 ## Where the numbers come from
 
@@ -43,7 +46,8 @@ deliverables only by regeneration.
 After any content change (datasets, protocols, detectors, architecture, results, metrics, limitations):
 
 1. regenerate the manuscript (`make paper`) and the deck (`make slides`);
-2. refresh the Explorer data (`private/explorer/start.sh --refresh-data`);
+2. refresh the Explorer data (`private/explorer/start.sh --refresh-data`), update the pages it reports as out of date and
+   run `make explorer-check`;
 3. run the checks below and look at the rendered pages and slides.
 
 ## Checks
@@ -53,7 +57,8 @@ After any content change (datasets, protocols, detectors, architecture, results,
 | Lint and format | `ruff check .` and `ruff format --check .` (the deliverable generators in `paper/gen` and `slides` are excluded and checked by their builds) |
 | Manuscript claims, tables, bibliography | `pytest tests/test_manuscript_claims.py tests/test_publication_tables.py tests/test_claims_provenance.py` |
 | Deck against its generator, content, rendered QA | `make verify-slides` (also the `slides` CI job) |
-| Explorer | `cd private/explorer && bun run typecheck && bun run test && bun run build` |
+| Explorer | `cd private/explorer && bun run typecheck && bun run test && bun run build`, then `bun qa/run-qa.ts` against the running server |
+| Explorer coverage of the repository | `make explorer-check`; a new top-level area must be added to `docs/maintenance/explorer_coverage.json` |
 | Fast profile, faults, types, tools | `make verify-fast`, `make verify-faults`, `make verify-types`, `make verify-tools` |
 | Focused mutation of a changed governed module | `make mutation-focus MODULE=research.<module>` on a case-sensitive volume, recorded under `docs/thesis-remediation/evidence/focused-<module>-<date>/` and bound to the source hash (`verification/mutation_risk_policy.json`) |
 
