@@ -1,0 +1,209 @@
+{
+ "catalog": {
+  "failed_events": 56,
+  "grouping": {
+   "found": [
+    "s000",
+    "s001",
+    "s002",
+    "s003",
+    "s004",
+    "s005",
+    "s008",
+    "s009",
+    "s010",
+    "s011",
+    "s012",
+    "s013"
+   ],
+   "injected": 14,
+   "merged_incidents": [],
+   "not_found": [
+    "s006",
+    "s007"
+   ],
+   "predicted": 12,
+   "pure": true,
+   "split_incidents": [],
+   "unmatched_records": []
+  },
+  "incident_records": 12,
+  "propagated": [
+   [
+    {
+     "run": "r008-0",
+     "stage": "ingest",
+     "t": 22802000000000,
+     "upstream": null
+    },
+    {
+     "run": "r008-1",
+     "stage": "ingest",
+     "t": 22807000000000,
+     "upstream": null
+    }
+   ],
+   [
+    {
+     "run": "r009-0",
+     "stage": "validate",
+     "t": 24602000000000,
+     "upstream": null
+    },
+    {
+     "run": "r009-1",
+     "stage": "validate",
+     "t": 24607000000000,
+     "upstream": null
+    },
+    {
+     "run": "r009-2",
+     "stage": "validate",
+     "t": 24612000000000,
+     "upstream": null
+    }
+   ],
+   [
+    {
+     "run": "r012-up",
+     "stage": "transform",
+     "t": 30002000000000,
+     "upstream": null
+    },
+    {
+     "run": "r012-down",
+     "stage": "load",
+     "t": 30008000000000,
+     "upstream": "r012-up"
+    }
+   ],
+   [
+    {
+     "run": "r013-up",
+     "stage": "load",
+     "t": 31802000000000,
+     "upstream": null
+    },
+    {
+     "run": "r013-down",
+     "stage": "load",
+     "t": 31808000000000,
+     "upstream": "r013-up"
+    }
+   ]
+  ]
+ },
+ "detection": {
+  "false_alert_rate": 0.078125,
+  "incidents": 138,
+  "ms_per_run": 0.0016557376259490662,
+  "normal": 64,
+  "recall": 0.9855072463768116,
+  "version": "af53a27b4298f20f"
+ },
+ "evidence_class": "synthetic operational scenario",
+ "leakage_findings": [],
+ "modalities": {
+  "all_telemetry": {
+   "auprc": 0.9316,
+   "coverage": 1.0,
+   "detection_latency_s": 8.27,
+   "f1": 0.8231,
+   "false_alert_burden_per_100": 54.69,
+   "fpr": 0.5469,
+   "precision": 0.7756,
+   "recall": 0.8768
+  },
+  "data_only": {
+   "auprc": 0.8476,
+   "coverage": 1.0,
+   "detection_latency_s": 11.21,
+   "f1": 0.5842,
+   "false_alert_burden_per_100": 7.81,
+   "fpr": 0.0781,
+   "precision": 0.9219,
+   "recall": 0.4275
+  },
+  "hybrid": {
+   "auprc": 0.9918,
+   "coverage": 1.0,
+   "detection_latency_s": 8.87,
+   "f1": 0.8846,
+   "false_alert_burden_per_100": 56.25,
+   "fpr": 0.5625,
+   "precision": 0.7931,
+   "recall": 1.0
+  },
+  "logs_only": {
+   "auprc": 0.9139,
+   "coverage": 0.9109,
+   "detection_latency_s": 8.36,
+   "f1": 0.7817,
+   "false_alert_burden_per_100": 54.69,
+   "fpr": 0.5469,
+   "precision": 0.7603,
+   "recall": 0.8043
+  },
+  "metrics_traces": {
+   "auprc": 0.9128,
+   "coverage": 1.0,
+   "detection_latency_s": 7.95,
+   "f1": 0.8403,
+   "false_alert_burden_per_100": 0.0,
+   "fpr": 0.0,
+   "precision": 1.0,
+   "recall": 0.7246
+  }
+ },
+ "prediction": {
+  "base_rate": 0.6831683168316832,
+  "logistic": {
+   "average_precision": 0.7123364543451325,
+   "false_alert_rate": 0.0625,
+   "recall": 0.08695652173913043,
+   "recall_gradual": 0.3333333333333333,
+   "recall_other": 0.07575757575757576
+  },
+  "previous_duration": {
+   "average_precision": 0.715583712376892,
+   "false_alert_rate": 0.015625,
+   "recall": 0.050724637681159424,
+   "recall_gradual": 0.5,
+   "recall_other": 0.030303030303030304
+  }
+ },
+ "root_cause": {
+  "component": {
+   "causal": {
+    "accuracy_when_named": 1.0,
+    "correct_of_all": 0.7318840579710145,
+    "coverage": 0.7318840579710145
+   },
+   "topological": {
+    "accuracy_when_named": 1.0,
+    "correct_of_all": 0.7318840579710145,
+    "coverage": 0.7318840579710145
+   }
+  },
+  "incidents": 138,
+  "kind": {
+   "rules": {
+    "accuracy_when_named": 0.4496124031007752,
+    "correct_of_all": 0.42028985507246375,
+    "coverage": 0.9347826086956522,
+    "top3_of_all": 0.463768115942029
+   },
+   "statistical": {
+    "accuracy_when_named": 0.9166666666666666,
+    "correct_of_all": 0.6376811594202898,
+    "coverage": 0.6956521739130435,
+    "top3_of_all": 0.8260869565217391
+   }
+  }
+ },
+ "seed": 2026,
+ "serving": {
+  "source": "champion",
+  "version": "af53a27b4298f20f"
+ }
+}

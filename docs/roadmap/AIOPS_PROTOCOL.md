@@ -17,6 +17,15 @@ approves it (see Authorization) every result is a development check, not a scien
 
 No confirmatory hypothesis is stated: the scenario collection is small and synthetic, so claims are descriptive.
 
+## Operational questions and evidence classes (added 2026-12-23, #356)
+
+The system answers: what happened, when, which components, which condition may have caused it, how it spread, whether to
+alert, what a person could safely check, and whether it could have been anticipated. Each evidence class is reported
+alone: generated log corpora, synthetic operational scenarios, controlled failure injections, the project's own
+operational telemetry (unlabelled unless an independent rule annotates it) and independently annotated real evidence
+(none exists). False alerts and latency are reported with every detection figure. Remediation safety is structural: the
+system only advises, abstention never advises a change, and no interface executes anything.
+
 ## Units of inference
 
 | Claim | Unit | Never counted as independent |

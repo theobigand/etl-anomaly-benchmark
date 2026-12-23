@@ -1,9 +1,10 @@
 """Correlate, diagnose and anticipate incidents of the synthetic scenarios (#356, #360, #361).
 
-Four root-cause families are compared on the same held-out runs. Rules and a nearest-centroid model
-name a cause kind; a topological and a causal method locate a component on the known stage graph.
-Every family may abstain. Deduplication and propagation are measured on the scenario catalog, whose
-dependency failures name their upstream run. Prediction uses only observations made before the onset.
+Four root-cause families are compared on the same held-out runs. Rules and a nearest-centroid
+model name a cause kind; a topological and a causal method locate a component on the known stage
+graph. Every family may abstain. Deduplication and propagation are measured on the scenario
+catalog, whose dependency failures name their upstream run. Prediction uses only observations made
+before the onset.
 
 A diagnosis is a ranked candidate from correlated observations, never a verified cause. Nothing here
 runs an action. Synthetic operational data only; no result is pooled with another evidence class.
@@ -102,7 +103,7 @@ def signals(view: Mapping[str, Sequence[Mapping[str, Any]]]) -> dict[str, list[d
 def ranked(scores: Mapping[str, float]) -> dict[str, Any]:
     """Candidates by score; abstain when nothing scores or the two best are too close."""
     order = sorted(((v, k) for k, v in scores.items() if v > 0), key=lambda p: (-p[0], p[1]))
-    clear = bool(order) and (len(order) == 1 or order[0][0] - order[1][0] >= MARGIN)
+    clear = bool(order) and (len(order) == 1 or round(order[0][0] - order[1][0], 9) >= MARGIN)
     return {
         "status": "diagnosed" if clear else "insufficient_evidence",
         "candidates": [{"cause": k, "score": round(float(v), 3)} for v, k in order[:3]],

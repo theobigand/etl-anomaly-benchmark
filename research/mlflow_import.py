@@ -41,7 +41,10 @@ PARAMS = (
 
 def sealed_runs(directory: Path) -> Iterator[dict[str, Any]]:
     """One record per run directory of a sealed campaign; the files are only read."""
-    for path in sorted(directory.glob("*/result.json")):
+    paths = sorted(directory.glob("*/result.json"))
+    if not paths:
+        raise ValueError(f"no sealed run below {directory}")
+    for path in paths:
         result = json.loads(path.read_text())
         config = result["config"]
         params = {k: str(config[k]) for k in PARAMS if k in config}

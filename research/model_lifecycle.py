@@ -53,7 +53,8 @@ Labels = Mapping[str, Mapping[str, Any]]
 
 
 def matrix(rows: Rows) -> np.ndarray:
-    return np.array([[float(r[g][n]) for g, n in FEATURES] for r in rows], dtype=float)
+    values = [[float(r[g][n]) for g, n in FEATURES] for r in rows]
+    return np.array(values, dtype=float).reshape(-1, len(FEATURES))
 
 
 def truth(rows: Rows, labels: Labels) -> np.ndarray:

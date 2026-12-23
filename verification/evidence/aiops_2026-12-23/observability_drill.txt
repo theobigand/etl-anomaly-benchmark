@@ -1,0 +1,17 @@
+wal_level=logical
+ERROR:  relation "filler" already exists
+retained=436635592
+firing: state firing after 91 s
+after slot drop: state inactive after 60 s
+run 1 on tps=7711.300448
+run 1 off tps=8320.300372
+run 2 on tps=6138.040296
+run 2 off tps=6316.097909
+run 3 on tps=7180.892857
+run 3 off tps=8872.968851
+run 4 on tps=8382.829748
+run 4 off tps=8764.137100
+run 5 on tps=8188.417726
+run 5 off tps=7055.786861
+alloy_mem=79.22MiB / 384MiB
+done

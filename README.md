@@ -73,7 +73,7 @@ The research and operational warehouse (`make warehouse`, `docs/roadmap/WAREHOUS
 (`docs/roadmap/SLO.md`) and the project workflows with and without Airflow (`docs/roadmap/ORCHESTRATION.md`) read committed
 facts, the project's own job records and synthetic data; they produce no scientific result.
 
-The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL, Kafka) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`. Ingestion connectors: `docs/roadmap/CONNECTORS.md`; processing engine comparison: `docs/roadmap/ENGINE_COMPARISON.md`; event transport: `docs/architecture/decisions/DR-0005-event-transport.md`; metrics, traces and the investigation path: `docs/roadmap/OBSERVABILITY_E2E.md`. Research governance (experiment vs. code-change DoR/DoD, audited verification layers, certification semantics, and continuous publication maintenance) is consolidated in `docs/thesis-remediation/GOVERNANCE_DOR_DOD.md`.
+The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL, Kafka) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`. Ingestion connectors: `docs/roadmap/CONNECTORS.md`; processing engine comparison: `docs/roadmap/ENGINE_COMPARISON.md`; event transport: `docs/architecture/decisions/DR-0005-event-transport.md`; metrics, traces and the investigation path: `docs/roadmap/OBSERVABILITY_E2E.md`; operational model, incident diagnosis, console and MLflow: `docs/roadmap/AIOPS_SYSTEM.md`. Research governance (experiment vs. code-change DoR/DoD, audited verification layers, certification semantics, and continuous publication maintenance) is consolidated in `docs/thesis-remediation/GOVERNANCE_DOR_DOD.md`.
 
 ## Data
 

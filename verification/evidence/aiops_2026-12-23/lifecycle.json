@@ -1,0 +1,280 @@
+{
+ "evidence_class": "synthetic operational scenario",
+ "first_gate": {
+  "challenger": {
+   "false_alert_rate": 0.046875,
+   "incidents": 141,
+   "ms_per_run": 0.0008638243898309245,
+   "normal": 64,
+   "recall": 1.0,
+   "version": "386cd52833a9aa0d"
+  },
+  "champion": {
+   "false_alert_rate": 0.046875,
+   "incidents": 141,
+   "ms_per_run": 0.0009154487776047573,
+   "normal": 64,
+   "recall": 1.0,
+   "version": "af53a27b4298f20f"
+  },
+  "checks": {
+   "better": false,
+   "enough_incidents": true,
+   "false_alerts_within_budget": true,
+   "latency_within_limit": true,
+   "not_worse": true
+  },
+  "passed": false
+ },
+ "logistic": "386cd52833a9aa0d",
+ "rules": "af53a27b4298f20f",
+ "seed": 2026,
+ "serving": "af53a27b4298f20f",
+ "test": {
+  "logistic": {
+   "false_alert_rate": 0.03125,
+   "incidents": 138,
+   "ms_per_run": 0.0008611782144690002,
+   "normal": 64,
+   "recall": 1.0,
+   "version": "386cd52833a9aa0d"
+  },
+  "rules": {
+   "false_alert_rate": 0.078125,
+   "incidents": 138,
+   "ms_per_run": 0.0010202128722463242,
+   "normal": 64,
+   "recall": 0.9855072463768116,
+   "version": "af53a27b4298f20f"
+  }
+ },
+ "windows": {
+  "no_change": {
+   "adaptation": {
+    "action": "none",
+    "reason": "no trigger"
+   },
+   "monitor": {
+    "alert_rate": 0.6854166666666667,
+    "input_psi": {
+     "data_quality.constraint_fail_rate": 0.0009254261012197466,
+     "data_quality.duplicate_fraction": 0.03135098299758903,
+     "data_quality.freshness_lag_s": 0.0237240877786438,
+     "data_quality.null_fraction": 0.017362022631445356,
+     "data_quality.psi_numeric_shift": 0.023240593287225685,
+     "data_quality.schema_drift_columns": 3.2113471565776806e-05,
+     "logs_structured.error_events": 0.0013016454397767757,
+     "logs_structured.retries_logged": 0.0002567374395525546,
+     "logs_structured.warning_events": 0.0015959152329541515,
+     "metrics.cpu_pct": 0.008793847046593072,
+     "metrics.duration_s": 0.014692382096512286,
+     "metrics.exporter_drops": 3.2113471565776806e-05,
+     "metrics.mem_pct": 0.022818254850896467,
+     "metrics.retries": 0.0001867316270788911,
+     "traces.span_duration_s": 0.02534644916123217,
+     "traces.span_error": 0.0001946659587067507
+    },
+    "model": "af53a27b4298f20f",
+    "ms_per_run": 0.0008238718758472411,
+    "prediction_psi": 0.02485650691956908,
+    "quality": {
+     "false_alert_rate": 0.0625,
+     "incidents": 640,
+     "ms_per_run": 0.0008238718758472411,
+     "normal": 320,
+     "recall": 0.996875,
+     "version": "af53a27b4298f20f"
+    },
+    "retrain_reasons": [],
+    "runs": 960
+   }
+  },
+  "silent_failures": {
+   "adaptation": {
+    "action": "promoted",
+    "gate": {
+     "challenger": {
+      "false_alert_rate": 0.0660377358490566,
+      "incidents": 214,
+      "ms_per_run": 0.0008345062497028266,
+      "normal": 106,
+      "recall": 0.9485981308411215,
+      "version": "9f4758aa6e877c2f"
+     },
+     "champion": {
+      "false_alert_rate": 0.05660377358490566,
+      "incidents": 214,
+      "ms_per_run": 0.0009263031245154707,
+      "normal": 106,
+      "recall": 0.9439252336448598,
+      "version": "af53a27b4298f20f"
+     },
+     "checks": {
+      "better": true,
+      "enough_incidents": true,
+      "false_alerts_within_budget": true,
+      "latency_within_limit": true,
+      "not_worse": true
+     },
+     "passed": true
+    },
+    "version": "9f4758aa6e877c2f"
+   },
+   "after_withdrawal": {
+    "current": {
+     "false_alert_rate": 0.053125,
+     "incidents": 640,
+     "ms_per_run": 0.0008677520838773489,
+     "normal": 320,
+     "recall": 0.95,
+     "version": "9f4758aa6e877c2f"
+    },
+    "previous": {
+     "false_alert_rate": 0.0625,
+     "incidents": 640,
+     "ms_per_run": 0.0008482635413050351,
+     "normal": 320,
+     "recall": 0.996875,
+     "version": "af53a27b4298f20f"
+    },
+    "rolled_back": false
+   },
+   "damaged_champion": {
+    "served": "9f4758aa6e877c2f",
+    "source": "previous"
+   },
+   "monitor": {
+    "alert_rate": 0.6520833333333333,
+    "input_psi": {
+     "data_quality.constraint_fail_rate": 0.0009254261012197466,
+     "data_quality.duplicate_fraction": 0.03135098299758903,
+     "data_quality.freshness_lag_s": 0.0237240877786438,
+     "data_quality.null_fraction": 0.017362022631445356,
+     "data_quality.psi_numeric_shift": 0.023240593287225685,
+     "data_quality.schema_drift_columns": 3.2113471565776806e-05,
+     "logs_structured.error_events": 3.166112717170778,
+     "logs_structured.retries_logged": 0.0002567374395525546,
+     "logs_structured.warning_events": 0.0015959152329541515,
+     "metrics.cpu_pct": 0.008793847046593072,
+     "metrics.duration_s": 0.014692382096512286,
+     "metrics.exporter_drops": 3.2113471565776806e-05,
+     "metrics.mem_pct": 0.022818254850896467,
+     "metrics.retries": 0.0001867316270788911,
+     "traces.span_duration_s": 0.02534644916123217,
+     "traces.span_error": 3.460643424482652
+    },
+    "model": "af53a27b4298f20f",
+    "ms_per_run": 0.0008339406245265005,
+    "prediction_psi": 0.8589557253206355,
+    "quality": {
+     "false_alert_rate": 0.0625,
+     "incidents": 640,
+     "ms_per_run": 0.0008339406245265005,
+     "normal": 320,
+     "recall": 0.946875,
+     "version": "af53a27b4298f20f"
+    },
+    "retrain_reasons": [
+     "input drift: logs_structured.error_events",
+     "input drift: traces.span_error",
+     "prediction drift"
+    ],
+    "runs": 960
+   }
+  },
+  "slower_platform": {
+   "adaptation": {
+    "action": "promoted",
+    "gate": {
+     "challenger": {
+      "false_alert_rate": 0.08490566037735849,
+      "incidents": 214,
+      "ms_per_run": 0.000857553123978505,
+      "normal": 106,
+      "recall": 1.0,
+      "version": "1dcb49ac30b1ec3d"
+     },
+     "champion": {
+      "false_alert_rate": 0.7641509433962265,
+      "incidents": 214,
+      "ms_per_run": 0.0009298187478634645,
+      "normal": 106,
+      "recall": 1.0,
+      "version": "af53a27b4298f20f"
+     },
+     "checks": {
+      "better": true,
+      "enough_incidents": true,
+      "false_alerts_within_budget": true,
+      "latency_within_limit": true,
+      "not_worse": true
+     },
+     "passed": true
+    },
+    "version": "1dcb49ac30b1ec3d"
+   },
+   "after_withdrawal": {
+    "current": {
+     "false_alert_rate": 0.0,
+     "incidents": 640,
+     "ms_per_run": 0.000816276042314712,
+     "normal": 320,
+     "recall": 0.9984375,
+     "version": "1dcb49ac30b1ec3d"
+    },
+    "previous": {
+     "false_alert_rate": 0.0625,
+     "incidents": 640,
+     "ms_per_run": 0.0008173614588713463,
+     "normal": 320,
+     "recall": 0.996875,
+     "version": "af53a27b4298f20f"
+    },
+    "rolled_back": false
+   },
+   "damaged_champion": {
+    "served": "1dcb49ac30b1ec3d",
+    "source": "previous"
+   },
+   "monitor": {
+    "alert_rate": 0.9114583333333334,
+    "input_psi": {
+     "data_quality.constraint_fail_rate": 0.0009254261012197466,
+     "data_quality.duplicate_fraction": 0.03135098299758903,
+     "data_quality.freshness_lag_s": 0.0237240877786438,
+     "data_quality.null_fraction": 0.017362022631445356,
+     "data_quality.psi_numeric_shift": 0.023240593287225685,
+     "data_quality.schema_drift_columns": 3.2113471565776806e-05,
+     "logs_structured.error_events": 0.0013016454397767757,
+     "logs_structured.retries_logged": 0.0002567374395525546,
+     "logs_structured.warning_events": 0.0015959152329541515,
+     "metrics.cpu_pct": 0.008793847046593072,
+     "metrics.duration_s": 3.506487631383782,
+     "metrics.exporter_drops": 3.2113471565776806e-05,
+     "metrics.mem_pct": 0.022818254850896467,
+     "metrics.retries": 0.0001867316270788911,
+     "traces.span_duration_s": 3.1646397603285488,
+     "traces.span_error": 0.0001946659587067507
+    },
+    "model": "af53a27b4298f20f",
+    "ms_per_run": 0.0008248270830790716,
+    "prediction_psi": 0.6402421077451383,
+    "quality": {
+     "false_alert_rate": 0.740625,
+     "incidents": 640,
+     "ms_per_run": 0.0008248270830790716,
+     "normal": 320,
+     "recall": 0.996875,
+     "version": "af53a27b4298f20f"
+    },
+    "retrain_reasons": [
+     "input drift: metrics.duration_s",
+     "input drift: traces.span_duration_s",
+     "prediction drift",
+     "quality: false alerts above twice the budget"
+    ],
+    "runs": 960
+   }
+  }
+ }
+}
