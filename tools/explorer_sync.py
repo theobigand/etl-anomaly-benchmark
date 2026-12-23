@@ -54,16 +54,17 @@ def tracked(root: Path) -> list[str]:
     return [p for p in out.split("\0") if p]
 
 
-def main(root: Path = ROOT) -> int:
+def main(argv: list[str], root: Path = ROOT) -> int:
     areas = json.loads((root / COVERAGE).read_text())
     explorer = root / EXPLORER
     topics = explorer / "content" / "topics"
-    pages = {p.stem for p in topics.glob("*.md")} if topics.is_dir() else None
+    full = "--coverage-only" not in argv and topics.is_dir()
+    pages = {p.stem for p in topics.glob("*.md")} if full else None
     problems = check(tracked(root), areas, pages)
     for p in problems:
         print(p)
     if pages is None:
-        print("local Explorer absent: coverage map checked, pages not verified")
+        print("coverage map checked; Explorer pages not verified")
         return 1 if problems else 0
     export = subprocess.run(
         [sys.executable, "-B", str(explorer / "tools" / "export_data.py")], cwd=root
@@ -72,4 +73,4 @@ def main(root: Path = ROOT) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))

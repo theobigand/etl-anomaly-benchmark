@@ -61,6 +61,7 @@ lint:
 	ruff check .
 	ruff format --check .
 	python -m tools.boundaries
+	python -m tools.explorer_sync --coverage-only
 
 resource-guard:
 	python -m tools.resource_guard --min-free-gb 20
