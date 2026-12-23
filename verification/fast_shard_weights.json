@@ -77,6 +77,5 @@
   "tests/test_typed_train_only.py": 46,
   "tests/test_verifier_tools.py": 4,
   "tests/verifier/test_mutation_run.py": 27,
-  "tests/verifier/test_mutation_run_contracts.py": 4,
-  "tests/test_ci_probe_late.py": 200
+  "tests/verifier/test_mutation_run_contracts.py": 4
 }
