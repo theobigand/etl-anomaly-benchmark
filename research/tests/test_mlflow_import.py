@@ -161,3 +161,91 @@ def test_comparison_reads_the_tracked_runs_and_must_match_the_report(tmp_path, m
 def test_a_missing_campaign_is_an_error_not_an_empty_import(tmp_path):
     with pytest.raises(ValueError, match="^no sealed run below "):
         list(mi.sealed_runs(tmp_path / "absent"))
+
+
+def test_every_parameter_and_measure_of_a_run_is_kept(tmp_path):
+    config = {name: f"v-{name}" for name in mi.PARAMS}
+    directory = tmp_path / "c" / "r"
+    directory.mkdir(parents=True)
+    result = {
+        "config": {**config, "unlisted": "x"},
+        "recall_at_k": 0,
+        "max_recall": 0.5,
+        "runtime": {"seconds": 2, "peak_rss_mb": 3},
+    }
+    (directory / "result.json").write_text(json.dumps(result))
+    (record,) = mi.sealed_runs(tmp_path / "c")
+    assert record["params"] == {**config, "group": ""}
+    assert list(record["params"])[:-1] == [
+        "protocol", "detector", "variant", "preprocessing", "operator", "severity", "budget",
+        "category", "faults", "seed", "mode", "study", "purpose",
+    ]  # fmt: skip
+    assert record["metrics"] == {
+        "recall_at_k": 0.0,
+        "max_recall": 0.5,
+        "seconds": 2.0,
+        "peak_rss_mb": 3.0,
+    }
+    assert record["tags"] == {
+        "etl.source_sha256": record["key"],
+        "etl.config_sha256": "",
+        "etl.authorization_sha256": "",
+        "etl.evidence_class": "",
+        "etl.status": "",
+    }
+    (directory / "result.json").write_text(json.dumps({"config": {}}))
+    (record,) = mi.sealed_runs(tmp_path / "c")
+    assert record["params"] == {"group": ""} and record["metrics"] == {}
+
+
+def test_the_command_names_its_server_and_requires_its_inputs(monkeypatch, capsys, tmp_path):
+    urls = []
+
+    def connect(url):
+        urls.append(url)
+        return Client()
+
+    monkeypatch.setattr(mi.mlflow_link, "MlflowRest", connect)
+    (tmp_path / "registry.json").write_text(json.dumps({"history": []}))
+    assert mi.main(["models", str(tmp_path)]) == 0
+    assert capsys.readouterr().out == '{\n "already_present": 0,\n "imported": 0\n}\n'
+    assert mi.main(["--url", "http://other", "models", str(tmp_path)]) == 0
+    assert urls == ["http://127.0.0.1:55000", "http://other"]
+    client = Client()
+    monkeypatch.setattr(mi.mlflow_link, "MlflowRest", lambda url: client)
+    root = campaign(tmp_path / "c")
+    assert mi.main(["sealed", str(root)]) == 0
+    assert mi.SCIENTIFIC == "scientific/sealed-runs" and mi.TUNING == "scientific/tuning-records"
+    assert mi.OPERATIONAL == "operational/incident-model"
+    tags = {t["key"]: t["value"] for t in client.runs[0]["data"]["tags"]}
+    assert (tags["etl.kind"], tags["etl.notice"]) == (
+        "scientific",
+        "derived copy for exploration; the sealed record is authoritative",
+    )
+    cell = {"best_params": {}}
+    for name in ("auc", "fit_seconds", "score_seconds", "peak_mb"):
+        cell |= {f"{name}_default": 1, f"{name}_tuned": 1}
+    study = tmp_path / "study.json"
+    study.write_text(json.dumps({"cells": {"z": {"cluster": [cell]}}}))
+    assert mi.main(["tuning", str(study)]) == 0
+    assert client.runs[-1]["data"]["tags"][-2] == {"key": "etl.kind", "value": "scientific"}
+    (tmp_path / "registry.json").write_text(
+        json.dumps({"history": [{"action": "promote", "champion": "v"}]})
+    )
+    assert mi.main(["models", str(tmp_path)]) == 0
+    assert {"key": "etl.kind", "value": "synthetic"} in client.runs[-1]["data"]["tags"]
+    report = tmp_path / "report.json"
+    report.write_text(json.dumps({"completed_runs": 2}))
+    capsys.readouterr()
+    assert mi.main(["compare", "s", str(report)]) == 0
+    printed = capsys.readouterr().out
+    assert printed == json.dumps(json.loads(printed), indent=1, sort_keys=True) + "\n"
+    for missing in ([], ["sealed"], ["compare", "s"]):
+        with pytest.raises(SystemExit):
+            mi.main(missing)
+    monkeypatch.setenv("COLUMNS", "200")
+    capsys.readouterr()
+    with pytest.raises(SystemExit):
+        mi.main(["--help"])
+    text = capsys.readouterr().out
+    assert "Derived MLflow copy of sealed runs" in text and "XX" not in text
