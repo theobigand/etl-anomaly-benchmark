@@ -117,3 +117,21 @@ No manuscript claim is changed by this file. Candidates to check before citing: 
 - Cao et al., Revisiting streaming anomaly detection (DOI 10.1007/s10462-024-10995-w): the arXiv and ar5iv addresses returned for identifier 2405.00704 served an unrelated survey of ChatGPT. Not read; publisher page was recorded earlier as redirecting to login. The identifier given by the search tool should not be cited.
 - AutoARTS and the AI-service incident studies: search summaries only.
 - Not attempted today: Hinder et al. on unsupervised drift detection, TSB-AD, the OpenAlex A8 benchmark inclusions (still abstract-only).
+
+## Novelty assessment update, 2026-12-23
+
+No claim of a new method is made. What this project can report, each on exploratory, outcome-exposed
+or injected data:
+
+- Positive: declared rules give the strongest ranking of faulty loads in the load-level pilot; the
+  choice of the second injector changes the reading for two of three batch faults; ramps are much
+  harder than steps; declared constraints detect detail and aggregate faults that value detectors miss
+  (by construction).
+- Negative: recalibration rules did not hold a false-alert target; rank combination did not beat the
+  best single detector; label-free dataset descriptors gave no selection gain; neither drift-removing
+  nor service-aggregated representations improved ranking on calendar splits; hybrid load pipelines
+  did not rank better than rules alone.
+
+These are bounded evaluations of known methods. None supports "first" or "novel" wording; a search for
+prior negative results of the same kind was not made. Holm (1979) is cited for attribution only and
+Khatri and Brown (2010) was removed from the paper, neither having been read at source.
