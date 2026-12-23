@@ -12,7 +12,7 @@ Data: `etl_anomaly_taxonomy_external_mapping.json`; consistency: `research/tests
 | Arocena et al., *Messing up with BART*, PVLDB 9 (2015) | error generation that guarantees detectability under denial constraints (typos, duplicates, outliers, missing and bogus values) | text opened and the generator design read; it is an injector, not a taxonomy |
 | Abdelaal, Hammacher, Schöning, *REIN: A Comprehensive Benchmark Framework for Data Cleaning Methods in ML Pipelines*, arXiv 2302.04702 (2023) | benchmark of data-cleaning methods with injected error types (missing values, outliers, duplicates, pattern and rule violations, inconsistencies) | text opened; error and detector table read |
 | Bhatia, Eghan, Grichi, Cavanagh, Jiang, Adams, *Towards a Change Taxonomy for Machine Learning Pipelines*, arXiv 2203.11365 (2022) | changes in ML repositories (data and dependency management), a change taxonomy rather than a fault taxonomy | abstract and introduction read; not mapped |
-| *Data pipeline quality: influencing factors, root causes of data-related issues, and processing problem areas for developers*, J. Syst. Softw. (2023), OpenAlex W4386797617 | root causes of data-pipeline issues | not accessible in full (hybrid access): abstract only, not used as evidence |
+| Foidl, Golendukhina, Ramler, Felderer, *Data pipeline quality: influencing factors, root causes of data-related issues, and processing problem areas for developers*, arXiv 2309.07067 (2023) | root causes of data-pipeline issues, mapped below | abstract and section 5 read in the open arXiv version (2026-12-23); the influencing-factor sections skimmed |
 
 Not found in this round and therefore not mapped: a taxonomy of temporal data defects (Josko et al., cited by the Catalog), the classic Rahm and Do and Kim et al. papers, and any taxonomy of sequence, nested-document or orchestration faults. The comparison is complete only for the Catalog.
 
@@ -70,3 +70,22 @@ Two leaves added with operators and validators: D13, a valid but wrong reference
 ## Update of 2026-12-23 (taxonomy 0.5)
 
 A unit holding a detail table and its aggregate (`research/aggregate_unit.py`) adds operators for dependency violations (M3, one derived-column case: a line amount that is not quantity times price) and for the new leaf M4, an aggregate that disagrees with its detail. The unit is tested on synthetic tables only; it is in no registered study and no detector result exists for it.
+
+## Second mapping: root causes of data-related issues (Foidl et al., added 2026-12-23)
+
+The source classifies causes found in 100 GitHub issues of data pipelines, not observable data
+anomalies, so no category can be an exact counterpart of a leaf. Shares are the source's.
+
+| Root-cause category (share) | Relation | Leaves | Note |
+|---|---|---|---|
+| data types (33%) | partial | D6, S4 | the taxonomy records the corrupted format or changed type, not the wrong declaration or cast that causes it |
+| misplaced symbols and characters (17%) | partial | D8, D6 | encoding and delimiter faults appear as text or format corruption |
+| raw data: duplicated, missing, corrupted (share not stated in the text) | partial | D3, D4, D5 | the source groups what the taxonomy separates |
+| functionality: wrong or inconsistent function output (13%) | related | D5, M3 | a defect whose symptom may be silent corruption or a broken dependency |
+| data-frame operations: creation, merge, purge, access (11%) | related | X1, B1 | only the duplication or loss they can produce is represented |
+| large data sets: read or load failures (7%) | partial | O1, X3 | resource limits and failed jobs |
+| logical errors: calls to missing attributes or methods (2%) | gap | none (closest X3) | a programming defect; visible here only if the job fails |
+
+Reading: the categories the taxonomy covers weakly are causes (casts, encodings, function defects),
+which a data-level benchmark sees only through their effects. The mapping is model-assisted and not
+an independent validation.
