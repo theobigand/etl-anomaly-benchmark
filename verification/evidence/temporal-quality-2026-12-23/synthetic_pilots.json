@@ -1,0 +1,296 @@
+{
+ "status": "synthetic tables and series only",
+ "seeds": 20,
+ "aggregate_unit": [
+  {
+   "operator": "aggregate_drift",
+   "severity": 0.1,
+   "information": "aggregate_table",
+   "detector": "iforest",
+   "roc_auc": 0.5077467105263158,
+   "ap": 0.06892273424182302,
+   "exact": null
+  },
+  {
+   "operator": "aggregate_drift",
+   "severity": 0.1,
+   "information": "aggregate_table",
+   "detector": "knn",
+   "roc_auc": 0.4966842105263158,
+   "ap": 0.07319617300463364,
+   "exact": null
+  },
+  {
+   "operator": "aggregate_drift",
+   "severity": 0.1,
+   "information": "aggregate_table",
+   "detector": "zscore",
+   "roc_auc": 0.519595394736842,
+   "ap": 0.07096895067967454,
+   "exact": null
+  },
+  {
+   "operator": "aggregate_drift",
+   "severity": 0.1,
+   "information": "declared_constraints",
+   "detector": "constraint_check",
+   "roc_auc": null,
+   "ap": null,
+   "exact": 1.0
+  },
+  {
+   "operator": "aggregate_drift",
+   "severity": 0.5,
+   "information": "aggregate_table",
+   "detector": "iforest",
+   "roc_auc": 0.6587828947368422,
+   "ap": 0.21162916478356597,
+   "exact": null
+  },
+  {
+   "operator": "aggregate_drift",
+   "severity": 0.5,
+   "information": "aggregate_table",
+   "detector": "knn",
+   "roc_auc": 0.6594210526315789,
+   "ap": 0.22335254315379377,
+   "exact": null
+  },
+  {
+   "operator": "aggregate_drift",
+   "severity": 0.5,
+   "information": "aggregate_table",
+   "detector": "zscore",
+   "roc_auc": 0.6364407894736842,
+   "ap": 0.18598509303987992,
+   "exact": null
+  },
+  {
+   "operator": "aggregate_drift",
+   "severity": 0.5,
+   "information": "declared_constraints",
+   "detector": "constraint_check",
+   "roc_auc": null,
+   "ap": null,
+   "exact": 1.0
+  },
+  {
+   "operator": "derived_mismatch",
+   "severity": 0.1,
+   "information": "declared_constraints",
+   "detector": "constraint_check",
+   "roc_auc": null,
+   "ap": null,
+   "exact": 1.0
+  },
+  {
+   "operator": "derived_mismatch",
+   "severity": 0.1,
+   "information": "detail_table",
+   "detector": "iforest",
+   "roc_auc": 0.5292969896248504,
+   "ap": 0.061559720159934994,
+   "exact": null
+  },
+  {
+   "operator": "derived_mismatch",
+   "severity": 0.1,
+   "information": "detail_table",
+   "detector": "knn",
+   "roc_auc": 0.6615241991744403,
+   "ap": 0.11204232122936697,
+   "exact": null
+  },
+  {
+   "operator": "derived_mismatch",
+   "severity": 0.1,
+   "information": "detail_table",
+   "detector": "zscore",
+   "roc_auc": 0.5141701072237217,
+   "ap": 0.06718683179562066,
+   "exact": null
+  },
+  {
+   "operator": "derived_mismatch",
+   "severity": 0.5,
+   "information": "declared_constraints",
+   "detector": "constraint_check",
+   "roc_auc": null,
+   "ap": null,
+   "exact": 1.0
+  },
+  {
+   "operator": "derived_mismatch",
+   "severity": 0.5,
+   "information": "detail_table",
+   "detector": "iforest",
+   "roc_auc": 0.6833846359703629,
+   "ap": 0.12712006051498476,
+   "exact": null
+  },
+  {
+   "operator": "derived_mismatch",
+   "severity": 0.5,
+   "information": "detail_table",
+   "detector": "knn",
+   "roc_auc": 0.8971822004982769,
+   "ap": 0.7212127447258783,
+   "exact": null
+  },
+  {
+   "operator": "derived_mismatch",
+   "severity": 0.5,
+   "information": "detail_table",
+   "detector": "zscore",
+   "roc_auc": 0.5931445186202847,
+   "ap": 0.16830334809540842,
+   "exact": null
+  },
+  {
+   "operator": "stale_aggregate",
+   "severity": 0.1,
+   "information": "aggregate_table",
+   "detector": "iforest",
+   "roc_auc": 0.4863453947368421,
+   "ap": 0.061813941785585726,
+   "exact": null
+  },
+  {
+   "operator": "stale_aggregate",
+   "severity": 0.1,
+   "information": "aggregate_table",
+   "detector": "knn",
+   "roc_auc": 0.47895394736842106,
+   "ap": 0.06358696761737759,
+   "exact": null
+  },
+  {
+   "operator": "stale_aggregate",
+   "severity": 0.1,
+   "information": "aggregate_table",
+   "detector": "zscore",
+   "roc_auc": 0.49515789473684213,
+   "ap": 0.062065978429849955,
+   "exact": null
+  },
+  {
+   "operator": "stale_aggregate",
+   "severity": 0.1,
+   "information": "declared_constraints",
+   "detector": "constraint_check",
+   "roc_auc": null,
+   "ap": null,
+   "exact": 1.0
+  }
+ ],
+ "ramp_against_step": [
+  {
+   "shape": "ramp",
+   "height": 1.0,
+   "detector": "linear_forecast",
+   "roc_auc": 0.5249317956349207
+  },
+  {
+   "shape": "ramp",
+   "height": 1.0,
+   "detector": "residual_7d",
+   "roc_auc": 0.5198738219246032
+  },
+  {
+   "shape": "ramp",
+   "height": 1.0,
+   "detector": "zscore",
+   "roc_auc": 0.5338386656746031
+  },
+  {
+   "shape": "ramp",
+   "height": 2.0,
+   "detector": "linear_forecast",
+   "roc_auc": 0.5378921750992063
+  },
+  {
+   "shape": "ramp",
+   "height": 2.0,
+   "detector": "residual_7d",
+   "roc_auc": 0.5897925967261906
+  },
+  {
+   "shape": "ramp",
+   "height": 2.0,
+   "detector": "zscore",
+   "roc_auc": 0.6298347594246032
+  },
+  {
+   "shape": "ramp",
+   "height": 4.0,
+   "detector": "linear_forecast",
+   "roc_auc": 0.5843005952380953
+  },
+  {
+   "shape": "ramp",
+   "height": 4.0,
+   "detector": "residual_7d",
+   "roc_auc": 0.766792224702381
+  },
+  {
+   "shape": "ramp",
+   "height": 4.0,
+   "detector": "zscore",
+   "roc_auc": 0.8037217881944445
+  },
+  {
+   "shape": "step",
+   "height": 1.0,
+   "detector": "linear_forecast",
+   "roc_auc": 0.5359281994047619
+  },
+  {
+   "shape": "step",
+   "height": 1.0,
+   "detector": "residual_7d",
+   "roc_auc": 0.553396267361111
+  },
+  {
+   "shape": "step",
+   "height": 1.0,
+   "detector": "zscore",
+   "roc_auc": 0.6009843129960317
+  },
+  {
+   "shape": "step",
+   "height": 2.0,
+   "detector": "linear_forecast",
+   "roc_auc": 0.5602802579365079
+  },
+  {
+   "shape": "step",
+   "height": 2.0,
+   "detector": "residual_7d",
+   "roc_auc": 0.7256293402777778
+  },
+  {
+   "shape": "step",
+   "height": 2.0,
+   "detector": "zscore",
+   "roc_auc": 0.8523639012896826
+  },
+  {
+   "shape": "step",
+   "height": 4.0,
+   "detector": "linear_forecast",
+   "roc_auc": 0.6372411334325397
+  },
+  {
+   "shape": "step",
+   "height": 4.0,
+   "detector": "residual_7d",
+   "roc_auc": 0.9182369171626984
+  },
+  {
+   "shape": "step",
+   "height": 4.0,
+   "detector": "zscore",
+   "roc_auc": 0.9991737971230158
+  }
+ ]
+}
