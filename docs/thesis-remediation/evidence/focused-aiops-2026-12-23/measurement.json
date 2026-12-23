@@ -9,13 +9,13 @@
  "kind": "local focused measurement; not the controller campaign, not attested",
  "modules": {
   "research/incident_diagnosis.py": {
-   "eligible": 1139,
-   "killed": 1053,
+   "eligible": 1153,
+   "killed": 1068,
    "level": "L2",
-   "raw_score": 92.45,
-   "source_sha256": "7a6ba1b8a5701f3c134b91fa30c422e35941bf5db88cad775f62b5e03374f78d",
+   "raw_score": 92.63,
+   "source_sha256": "33e2b66dc10807d6c6aca01dc2f3f578649224dab3ebf162916130273e3cd14a",
    "status": "PASS_RAW",
-   "survived": 86,
+   "survived": 85,
    "threshold": 90
   },
   "research/mlflow_import.py": {
@@ -29,17 +29,27 @@
    "threshold": 90
   },
   "research/model_lifecycle.py": {
-   "eligible": 1106,
-   "killed": 1021,
+   "eligible": 1199,
+   "killed": 1107,
    "level": "L2",
-   "raw_score": 92.31,
-   "source_sha256": "7e909f118cf65fdc39207a8c9d1cf1ed39bc390220d9b44575288c7fd9416166",
+   "raw_score": 92.33,
+   "source_sha256": "9a1b5a0eb11493ae7323aa096c65a160f0a5267f4bad7e98895976a0d8b4d805",
    "status": "PASS_RAW",
-   "survived": 85,
+   "survived": 92,
    "threshold": 90
   }
  },
  "note": "survivors are not reviewed for equivalence",
+ "remeasured": {
+  "research/incident_diagnosis.py": {
+   "base_head": "c5f5e3d786f945dc3006ce39b6ce9cf4788d8d6c",
+   "date": "2026-12-23"
+  },
+  "research/model_lifecycle.py": {
+   "base_head": "c5f5e3d786f945dc3006ce39b6ce9cf4788d8d6c",
+   "date": "2026-12-23"
+  }
+ },
  "survivors": {
   "research/incident_diagnosis.py": [
    "research.incident_diagnosis.x_signals__mutmut_63",
@@ -77,20 +87,19 @@
    "research.incident_diagnosis.x_console_lines__mutmut_95",
    "research.incident_diagnosis.x_console_lines__mutmut_121",
    "research.incident_diagnosis.x_log_events__mutmut_23",
-   "research.incident_diagnosis.x_from_logs__mutmut_62",
-   "research.incident_diagnosis.x_from_logs__mutmut_63",
-   "research.incident_diagnosis.x_from_logs__mutmut_64",
-   "research.incident_diagnosis.x_from_logs__mutmut_65",
-   "research.incident_diagnosis.x_from_logs__mutmut_66",
-   "research.incident_diagnosis.x_from_logs__mutmut_67",
-   "research.incident_diagnosis.x_from_logs__mutmut_68",
-   "research.incident_diagnosis.x_from_logs__mutmut_69",
-   "research.incident_diagnosis.x_from_logs__mutmut_74",
+   "research.incident_diagnosis.x_from_logs__mutmut_78",
+   "research.incident_diagnosis.x_from_logs__mutmut_79",
+   "research.incident_diagnosis.x_from_logs__mutmut_81",
+   "research.incident_diagnosis.x_from_logs__mutmut_82",
+   "research.incident_diagnosis.x_from_logs__mutmut_83",
+   "research.incident_diagnosis.x_from_logs__mutmut_84",
    "research.incident_diagnosis.x_from_logs__mutmut_85",
-   "research.incident_diagnosis.x_from_logs__mutmut_86",
-   "research.incident_diagnosis.x_from_logs__mutmut_100",
-   "research.incident_diagnosis.x_from_logs__mutmut_107",
-   "research.incident_diagnosis.x_from_logs__mutmut_123",
+   "research.incident_diagnosis.x_from_logs__mutmut_90",
+   "research.incident_diagnosis.x_from_logs__mutmut_101",
+   "research.incident_diagnosis.x_from_logs__mutmut_102",
+   "research.incident_diagnosis.x_from_logs__mutmut_114",
+   "research.incident_diagnosis.x_from_logs__mutmut_121",
+   "research.incident_diagnosis.x_from_logs__mutmut_137",
    "research.incident_diagnosis.x_analyse__mutmut_1",
    "research.incident_diagnosis.x_analyse__mutmut_24",
    "research.incident_diagnosis.x_analyse__mutmut_25",
@@ -231,16 +240,23 @@
    "research.model_lifecycle.x_main__mutmut_14",
    "research.model_lifecycle.x_main__mutmut_16",
    "research.model_lifecycle.x_main__mutmut_19",
-   "research.model_lifecycle.x_main__mutmut_30",
-   "research.model_lifecycle.x_main__mutmut_37",
-   "research.model_lifecycle.x_main__mutmut_38",
+   "research.model_lifecycle.x_main__mutmut_26",
+   "research.model_lifecycle.x_main__mutmut_29",
+   "research.model_lifecycle.x_main__mutmut_32",
+   "research.model_lifecycle.x_main__mutmut_33",
    "research.model_lifecycle.x_main__mutmut_40",
-   "research.model_lifecycle.x_main__mutmut_41",
-   "research.model_lifecycle.x_main__mutmut_42",
-   "research.model_lifecycle.x_main__mutmut_43",
    "research.model_lifecycle.x_main__mutmut_47",
-   "research.model_lifecycle.x_main__mutmut_49",
-   "research.model_lifecycle.x_main__mutmut_54"
+   "research.model_lifecycle.x_main__mutmut_48",
+   "research.model_lifecycle.x_main__mutmut_50",
+   "research.model_lifecycle.x_main__mutmut_51",
+   "research.model_lifecycle.x_main__mutmut_52",
+   "research.model_lifecycle.x_main__mutmut_53",
+   "research.model_lifecycle.x_main__mutmut_133",
+   "research.model_lifecycle.x_main__mutmut_135",
+   "research.model_lifecycle.x_main__mutmut_136",
+   "research.model_lifecycle.x_main__mutmut_140",
+   "research.model_lifecycle.x_main__mutmut_142",
+   "research.model_lifecycle.x_main__mutmut_147"
   ]
  }
 }

@@ -295,6 +295,7 @@ warehouse-load:
 	python research/connectors.py --out $(WAREHOUSE_DIR)/ingest $(if $(PG_DSN),--dsn "$(PG_DSN)")
 	python research/elt_warehouse.py --db $(WAREHOUSE_DIR)/warehouse.duckdb --catalog $(WAREHOUSE_DIR)/catalog.jsonl \
 		--connectors $(WAREHOUSE_DIR)/ingest/connector_runs.jsonl \
+		$(if $(wildcard build/aiops/diagnosis.json),--aiops build/aiops) \
 		--kpis $(WAREHOUSE_DIR)/kpis.json --jobs-root "$(JOBS_ROOT)" $(JOB_SOURCES)
 
 warehouse: warehouse-load

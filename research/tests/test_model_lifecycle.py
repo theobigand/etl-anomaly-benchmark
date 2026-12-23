@@ -250,7 +250,25 @@ def normalised(report):
 
 def test_the_lifecycle_on_generated_corpora(tmp_path, monkeypatch, corpora, capsys):
     monkeypatch.setattr(ml, "corpus", corpora)
-    assert ml.main(["--out", str(tmp_path)]) == 0
+    log = tmp_path / "shared.log"
+    log.write_text("kept\n")
+    assert ml.main(["--out", str(tmp_path), "--log", str(log)]) == 0
+    first, *lines = log.read_text().splitlines()
+    assert first == "kept"
+    seen = {x["window"]: x for x in map(json.loads, lines)}
+    assert seen["no_change"] == {
+        "event": "model.monitored",
+        "level": "info",
+        "window": "no_change",
+        "model_version": seen["no_change"]["model_version"],
+        "prediction_psi": 0.025,
+        "recall": 0.997,
+        "false_alert_rate": 0.062,
+        "triggers": "none",
+        "action": "none",
+    }
+    assert seen["slower_platform"]["level"] == "warning"
+    assert seen["slower_platform"]["triggers"].startswith("input drift: metrics.duration_s; ")
     report = json.loads((tmp_path / "lifecycle.json").read_text())
     assert json.loads(capsys.readouterr().out) == {
         "serving": report["serving"],

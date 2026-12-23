@@ -145,7 +145,7 @@ def test_log_lines_of_real_runs_become_console_records(tmp_path):
 
 def test_advice_covers_every_named_cause_and_never_runs_anything():
     assert set(d.ADVICE) | {"relational_integrity_failure"} >= {r[0] for r in d.RULES}
-    assert set(d.LIVE_ADVICE) == set(d.root_cause.CAUSES)
+    assert set(d.LIVE_ADVICE) == set(d.root_cause.CAUSES) | {"data_quality_check"}
     for text in [*d.ADVICE.values(), *d.LIVE_ADVICE.values(), d.ABSTAIN_ADVICE]:
         assert text.endswith(".") and not any(w in text for w in ("$", "`", "sudo", "restart"))
 
@@ -181,3 +181,14 @@ def test_the_analysis_of_a_generated_corpus(tmp_path, capsys):
     again = tmp_path / "logs"
     assert d.main(["--out", str(again), "--from-logs", str(log)]) == 0
     assert (again / "incidents.jsonl").read_text() == "" and not (again / "diagnosis.json").exists()
+
+
+def test_a_refused_delivery_is_named_from_its_failure_class(tmp_path):
+    path = tmp_path / "dq.log"
+    event = {"timestamp": "2026-12-23T10:00:00Z", "event": "stage.failed", "stage": "partner_file",
+             "failure_class": "data_quality", "pipeline_run_id": "r"}  # fmt: skip
+    path.write_text(json.dumps(event) + "\n")
+    (record,) = d.from_logs([path])
+    assert (record["status"], record["leading_cause"]) == ("diagnosed", "data_quality_check")
+    assert record["advice"] == "Read the rows the named check refused before reloading."
+    assert record["evidence"] == "stage.failed" and record["component"] == "partner_file"

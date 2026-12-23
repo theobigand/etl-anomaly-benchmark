@@ -1181,6 +1181,9 @@ def investigation() -> dict:
         pairs,
     )
     lines = [json.loads(x) for x in _in_pipeline("cat /logs/incidents.log").splitlines()]
+    _in_pipeline(
+        "python /repo/research/model_lifecycle.py --out /tmp/life --log /logs/incidents.log", pairs
+    )
     quality_checks = [
         x for x in _in_pipeline("cat /logs/inv-dq.log").splitlines() if "data_quality" in x
     ]
@@ -1204,6 +1207,17 @@ def investigation() -> dict:
         )["results"]["A"]["frames"][0]["data"]["values"][1],
     )  # fmt: skip
     check(bool(found), "Grafana returns the diagnosed incident for the console")
+    monitored = wait_for(
+        "the monitoring records in the console's Loki query",
+        lambda: grafana(
+            "/api/ds/query",
+            {"queries": [{"refId": "A", "datasource": {"type": "loki", "uid": "loki"},
+                          "expr": '{job="etl-pipeline", event="model.monitored"}',
+                          "queryType": "range"}],
+             "from": "now-1h", "to": "now"},
+        )["results"]["A"]["frames"][0]["data"]["values"][1],
+    )  # fmt: skip
+    check(len(monitored) == 3, "Grafana returns the three monitored windows of the model")
     return {"trace_id": trace, "job": job, "incident": mine[0], "incidents": len(lines)}
 
 

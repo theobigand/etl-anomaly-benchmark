@@ -355,9 +355,26 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--log", type=Path, help="append one monitoring record per window here")
     args = parser.parse_args(argv)
     report = lifecycle(args.out, args.seed)
     (args.out / "lifecycle.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+    if args.log:
+        with args.log.open("a") as handle:
+            for name, window in report["windows"].items():
+                seen = window["monitor"]
+                line = {
+                    "event": "model.monitored",
+                    "level": "warning" if seen["retrain_reasons"] else "info",
+                    "window": name,
+                    "model_version": seen["model"],
+                    "prediction_psi": round(seen["prediction_psi"], 3),
+                    "recall": round(seen["quality"]["recall"], 3),
+                    "false_alert_rate": round(seen["quality"]["false_alert_rate"], 3),
+                    "triggers": "; ".join(seen["retrain_reasons"]) or "none",
+                    "action": window["adaptation"]["action"],
+                }
+                handle.write(json.dumps(line, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("serving", "test")}, indent=1))
     return 0
 

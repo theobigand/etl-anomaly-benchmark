@@ -40,5 +40,11 @@ sources:
         description: One row per failure scenario of research/scenario_failures.py, when a report was loaded.
       - name: raw_connector_run
         description: One row per connector run, from the run log of research/connectors.py.
+      - name: raw_incident
+        description: One diagnosed incident of the synthetic scenarios (make aiops).
+      - name: raw_model_window
+        description: One monitored window of the deployed run-incident model.
+      - name: raw_aiops_method
+        description: One compared root-cause or prediction method.
       - name: raw_scn_expected_revenue
         description: The engine-free oracle of the scenario, used only to test the mart.

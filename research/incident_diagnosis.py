@@ -69,6 +69,7 @@ LIVE_ADVICE = {
     "timeout": "Compare the stage duration with its timeout; the run has since recovered.",
     "resource_pressure": ADVICE["resource_pressure"],
     "failure": ADVICE["failure"],
+    "data_quality_check": "Read the rows the named check refused before reloading.",
 }
 ABSTAIN_ADVICE = "Evidence is insufficient: investigate the signals by hand."
 MARGIN = 0.1
@@ -305,6 +306,10 @@ def from_logs(paths: Sequence[Path]) -> list[dict[str, Any]]:
         diagnosis = root_cause.diagnose(incident, events)
         lead = diagnosis["candidates"][0]["cause"]
         named = diagnosis["status"] == "diagnosed"
+        status = diagnosis["status"]
+        if not named and incident["failure_class"] == ["data_quality"]:
+            # a check refused the data: that is what the log states, not an inference
+            lead, named, status = "data_quality_check", True, "diagnosed"
         mine = [e for e in events if e["dag_run_id"] in incident["runs"]]
         traces = [e["trace_id"] for e in mine if e.get("trace_id") and e["event"] in corr.FAILED]
         checks = sorted({e["event"] for e in mine if e["event"].startswith("data.")})
@@ -317,7 +322,7 @@ def from_logs(paths: Sequence[Path]) -> list[dict[str, Any]]:
                 "trace_id": traces[0] if traces else "",
                 "observed_ns": incident["first_ns"],
                 "component": diagnosis["component"] or "unknown",
-                "status": diagnosis["status"],
+                "status": status,
                 "leading_cause": lead if named else "undetermined",
                 "candidates": " ".join(
                     f"{c['cause']}={c['score']}" for c in diagnosis["candidates"][:3] if c["score"]

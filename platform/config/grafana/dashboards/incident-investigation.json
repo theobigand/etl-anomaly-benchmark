@@ -35,10 +35,10 @@
    "type": "text",
    "title": "How to read this",
    "gridPos": {
-    "h": 4,
+    "h": 3,
     "w": 24,
     "x": 0,
-    "y": 28
+    "y": 31
    },
    "options": {
     "mode": "markdown",
@@ -175,7 +175,7 @@
       "uid": "loki"
      },
      "refId": "A",
-     "expr": "{job=\"etl-pipeline\", event=\"incident.diagnosed\"} | json | pipeline_run_id=~\"$run\" | line_format \"{{.incident_id}} {{.component}} {{.status}} cause={{.leading_cause}} recovery={{.recovery}} | {{.candidates}} | {{.advice}}\""
+     "expr": "{job=\"etl-pipeline\", event=\"incident.diagnosed\"} | json | pipeline_run_id=~\"$run\" | line_format \"{{.incident_id}} {{.component}} {{.status}} cause={{.leading_cause}}{{if .recovery}} recovery={{.recovery}}{{end}} | candidates: {{.candidates}} | evidence: {{.evidence}} | {{.advice}}{{if .trace_id}} trace_id={{.trace_id}}{{end}}\""
     }
    ]
   },
@@ -188,7 +188,7 @@
     "uid": "loki"
    },
    "gridPos": {
-    "h": 12,
+    "h": 9,
     "w": 24,
     "x": 0,
     "y": 16
@@ -207,7 +207,39 @@
       "uid": "loki"
      },
      "refId": "A",
-     "expr": "{job=\"etl-pipeline\", event=~\"run.failed|stage.failed|stage.retrying|run.completed|data.*\"} | json | pipeline_run_id=~\"$run\""
+     "expr": "{job=\"etl-pipeline\", event=~\"run.failed|stage.failed|stage.retrying|run.completed|data.*\"} | json | pipeline_run_id=~\"$run\" | line_format \"{{.pipeline_run_id}} {{.event}} {{.stage}} {{.failure_class}}\""
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "logs",
+   "title": "Deployed model: drift, quality and gated action",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 24,
+    "x": 0,
+    "y": 25
+   },
+   "options": {
+    "showTime": true,
+    "wrapLogMessage": true,
+    "enableLogDetails": true,
+    "sortOrder": "Descending",
+    "dedupStrategy": "none"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "refId": "A",
+     "expr": "{job=\"etl-pipeline\", event=\"model.monitored\"} | json | line_format \"{{.window}} recall={{.recall}} false_alerts={{.false_alert_rate}} psi={{.prediction_psi}} action={{.action}} | {{.triggers}}\""
     }
    ]
   }
