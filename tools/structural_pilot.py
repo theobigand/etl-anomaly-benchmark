@@ -116,7 +116,15 @@ def ramp_rows(length: int = 48) -> list[dict[str, Any]]:
 def summarise(rows: list[dict[str, Any]], keys: list[str]) -> list[dict[str, Any]]:
     table = pd.DataFrame(rows)
     measures = [c for c in ("roc_auc", "ap", "exact") if c in table]
-    return table.groupby(keys)[measures].mean().reset_index().to_dict("records")
+    grouped = table.groupby(keys)[measures]
+    # t quantile for 20 seeds (19 degrees of freedom)
+    half = 2.093 * grouped.sem()
+    bounds = (
+        (grouped.mean() - half)
+        .add_suffix("_lo95")
+        .join((grouped.mean() + half).add_suffix("_hi95"))
+    )
+    return grouped.mean().join(bounds).reset_index().to_dict("records")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

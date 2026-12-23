@@ -27,3 +27,6 @@ decides.
 
 A ramp of the same peak is much harder than a step for every detector, so a level-shift result from
 steps alone overstates detection of gradual changes.
+
+95% intervals over the 20 seeds (t distribution) are in the JSON file for every cell of both pilots.
+Ramp against step, the half-width is at most 0.04; the means are unchanged from the first run.
