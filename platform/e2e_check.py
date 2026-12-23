@@ -23,9 +23,11 @@ import http.server
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -215,7 +217,12 @@ def grafana_provisioning() -> None:
 
 def dashboard_queries() -> None:
     """Run the real queries of the dashboards through Grafana's data source proxy."""
-    for uid in ("pipeline-overview", "pipeline-reliability", "data-observability"):
+    for uid in (
+        "pipeline-overview",
+        "pipeline-reliability",
+        "data-observability",
+        "incident-investigation",
+    ):
         panels = grafana(f"/api/dashboards/uid/{uid}")["dashboard"]["panels"]
         stats = [p for p in panels if p["type"] == "stat"]
         for panel in stats:
@@ -1078,6 +1085,142 @@ def capture_grafana_screenshots(evidence_dir: str) -> dict:
     return {"captured": True, **provenance}
 
 
+def _in_pipeline(script: str, env: dict[str, str] | None = None) -> str:
+    """Run a shell script in a pipeline container that shares the log volume Alloy tails."""
+    command = [
+        "docker", "run", "--rm", "--memory", "1g", "--network", NETWORK, "-w", "/repo",
+        "-v", f"{REPO}:/repo:ro", "-v", f"{LOGS}:/logs",
+        *[arg for k, v in (env or {}).items() for arg in ("-e", f"{k}={v}")],
+        IMAGE, "sh", "-c", script,
+    ]  # fmt: skip
+    done = subprocess.run(command, capture_output=True, text=True, check=False)
+    if done.returncode:
+        raise AssertionError(f"container step failed: {done.stdout[-800:]} {done.stderr[-800:]}")
+    return done.stdout
+
+
+def investigation() -> dict:
+    """One incident followed from its job record to its recovery, read back at every step."""
+    env = otel_env("etl-jobs") + ["-e", "ETLB_RESOURCES__MIN_FREE_DISK_GB=0.001"]
+    env += ["-e", "ETLB_RESOURCES__MIN_AVAILABLE_RAM_GB=0.001", "-e", "PYTHONPATH=/repo/research"]
+    pairs = dict(item.split("=", 1) for item in env if item != "-e")
+    flaky = (
+        "sh -c 'D=/nonexistent/dbt; test -f /logs/inv.flag && D=/usr/local/bin/dbt; "
+        "touch /logs/inv.flag; "
+        "ETL_LOG_DEST=file ETL_LOG_FILE=/logs/inv-run.log ETL_LOG_FORMAT=json "
+        "opentelemetry-instrument python /repo/research/elt_pipeline.py --out /tmp/out "
+        "--link-db /tmp/links.sqlite --seed 3 --rows 300 --dbt $D --mlflow-url http://mlflow:5000 "
+        "--pipeline-run-id inv-1 --dag-run-id inv-1'"
+    )
+    quality = (
+        "sh -c 'ETL_LOG_DEST=file ETL_LOG_FILE=/logs/inv-dq.log ETL_LOG_FORMAT=json python -c "
+        '"import obs_logging, obs_events, scenario_failures as s; obs_logging.configure(); '
+        'obs_events.attach(); s.main([\\"--out\\", \\"/tmp/scn\\", \\"--orders\\", '
+        '\\"200\\"])"\''
+    )
+    jobs = (
+        "opentelemetry-instrument python -m tools.jobs --root /repo "
+        "--ledger /logs/inv.ledger.jsonl --events /logs/inv-jobs.log /logs/inv.commands"
+    )
+    commands = base64.b64encode(f"{flaky}\n{quality}\n".encode()).decode()
+    _in_pipeline(f"echo {commands} | base64 -d > /logs/inv.commands; {jobs} || true; {jobs}", pairs)
+
+    # 1. the job record and its warehouse telemetry, loaded by the repository's own loader
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in ("inv.ledger.jsonl", "inv-jobs.log"):
+            with open(os.path.join(tmp, name), "w") as handle:
+                handle.write(_in_pipeline(f"cat /logs/{name}"))
+        query = (
+            "import sys, telemetry_jobs as t, duckdb; con = duckdb.connect(); "
+            "t.ingest(con, [__import__('pathlib').Path(p) for p in sys.argv[1:]], "
+            "__import__('pathlib').Path('/logs')); "
+            "print(__import__('json').dumps(con.execute(\"select event, job_id, attempt, batch, "
+            "trace_id from job_event where event like 'stage.%' order by ts\").fetchall()))"
+        )
+        rows = json.loads(
+            _in_pipeline(
+                f"python -c {shlex.quote(query)} /logs/inv.ledger.jsonl /logs/inv-jobs.log", pairs
+            )
+        )
+    print(f"job telemetry rows: {rows}")
+    failed = [r for r in rows if r[0] == "stage.failed"]
+    check(bool(failed), "the warehouse job telemetry holds the failed job attempt")
+    _, job, attempt, batch, trace = failed[0]
+    check(bool(trace), f"the failed attempt ({job}, attempt {attempt}) carries a trace id")
+
+    # 2. logs, traces and metrics found from that record
+    events = wait_for(
+        "the failed run of the job in Loki",
+        lambda: "run.failed" in (e := loki_events("inv-1")) and e,
+    )
+    check(
+        events["run.failed"]["trace_id"] == trace,
+        "the pipeline's run.failed line has the job's trace id",
+    )
+    spans = wait_for(
+        "the job's trace in Tempo", lambda: len(tempo_spans(trace)) >= 3 and tempo_spans(trace)
+    )
+    names = sorted({span["name"] for span in spans})
+    check(
+        "jobs.job" in names and "elt_pipeline.dbt" in names,
+        f"one trace holds the job and the pipeline stage ({', '.join(names)})",
+    )
+    check(
+        bool(
+            wait_for(
+                "the stage failure counter", lambda: prometheus("sum(etl_stage_failures_total)")
+            )
+        ),
+        "Prometheus counts the failed stage attempts",
+    )
+
+    # 3. data quality failures, then the diagnosis the console shows
+    _in_pipeline(
+        "python /repo/research/incident_diagnosis.py --out /tmp/inv --from-logs /logs/inv-run.log "
+        "/logs/inv-dq.log --log /logs/incidents.log",
+        pairs,
+    )
+    lines = [json.loads(x) for x in _in_pipeline("cat /logs/incidents.log").splitlines()]
+    _in_pipeline(
+        "python /repo/research/model_lifecycle.py --out /tmp/life --log /logs/incidents.log", pairs
+    )
+    quality_checks = [
+        x for x in _in_pipeline("cat /logs/inv-dq.log").splitlines() if "data_quality" in x
+    ]
+    check(bool(quality_checks), "the quality scenarios logged data_quality failures")
+    mine = [x for x in lines if x["trace_id"] == trace]
+    check(len(mine) == 1, "the diagnosis has one incident for the failed run, with its trace id")
+    check(mine[0]["recovery"] == "recovered", "the incident records that the retried job recovered")
+    check(
+        any(r[0] == "stage.completed" and r[1] == job for r in rows),
+        "the job telemetry shows the successful retry",
+    )
+    incident_query = f'{{job="etl-pipeline", event="incident.diagnosed"}} |= "{trace}"'
+    found = wait_for(
+        "the incident in the console's Loki query",
+        lambda: grafana(
+            "/api/ds/query",
+            {"queries": [{"refId": "A", "datasource": {"type": "loki", "uid": "loki"},
+                          "expr": incident_query,
+                          "queryType": "range"}],
+             "from": "now-1h", "to": "now"},
+        )["results"]["A"]["frames"][0]["data"]["values"][1],
+    )  # fmt: skip
+    check(bool(found), "Grafana returns the diagnosed incident for the console")
+    monitored = wait_for(
+        "the monitoring records in the console's Loki query",
+        lambda: grafana(
+            "/api/ds/query",
+            {"queries": [{"refId": "A", "datasource": {"type": "loki", "uid": "loki"},
+                          "expr": '{job="etl-pipeline", event="model.monitored"}',
+                          "queryType": "range"}],
+             "from": "now-1h", "to": "now"},
+        )["results"]["A"]["frames"][0]["data"]["values"][1],
+    )  # fmt: skip
+    check(len(monitored) == 3, "Grafana returns the three monitored windows of the model")
+    return {"trace_id": trace, "job": job, "incident": mine[0], "incidents": len(lines)}
+
+
 def outage() -> dict:
     subprocess.run([*COMPOSE, "--profile", "observability", "stop", "alloy"], check=True,
                    capture_output=True, env={**os.environ, **UNREACHABLE})  # fmt: skip
@@ -1128,6 +1271,10 @@ def main() -> int:
     server = http.server.ThreadingHTTPServer(("127.0.0.1", SINK_PORT), Sink)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     wait_for("Grafana", lambda: grafana("/api/health") or None)
+    if os.environ.get("E2E_ONLY") == "investigation":
+        investigation()
+        print("PASS (investigation only)")
+        return 0
     if os.environ.get("E2E_ONLY") == "components":  # iterate on one scenario against the live stack
         components()
         print("PASS (components only)")
@@ -1144,6 +1291,7 @@ def main() -> int:
     components()
     drift_info = data_observability_drill()
     detector_info = detector_contract_drill()
+    investigation()
     dashboard_queries()
     evidence_dir = os.environ.get("E2E_EVIDENCE_DIR")
     shots_info = (

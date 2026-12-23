@@ -38,13 +38,13 @@
   {
    "name": "observability",
    "patterns": [
-    "^research/(obs_|telemetry_|mlflow_link|log_templates|data_observability)"
+    "^research/(obs_|telemetry_|mlflow_link|mlflow_import|log_templates|data_observability)"
    ]
   },
   {
    "name": "aiops",
    "patterns": [
-    "^research/(?!operational_figures)(aiops_|operational_|incident_|root_cause|multimodal_fusion|leakage)"
+    "^research/(?!operational_figures)(aiops_|operational_|incident_|root_cause|multimodal_fusion|model_lifecycle|leakage)"
    ]
   },
   {

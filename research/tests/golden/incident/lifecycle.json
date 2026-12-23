@@ -1,0 +1,262 @@
+{
+ "evidence_class": "synthetic operational scenario",
+ "first_gate": {
+  "challenger": {
+   "false_alert_rate": 0.0469,
+   "incidents": 141,
+   "normal": 64,
+   "recall": 1.0,
+   "version": "logistic"
+  },
+  "champion": {
+   "false_alert_rate": 0.0469,
+   "incidents": 141,
+   "normal": 64,
+   "recall": 1.0,
+   "version": "rules"
+  },
+  "checks": {
+   "better": false,
+   "enough_incidents": true,
+   "false_alerts_within_budget": true,
+   "latency_within_limit": true,
+   "not_worse": true
+  },
+  "passed": false
+ },
+ "logistic": "logistic",
+ "rules": "rules",
+ "seed": 2026,
+ "serving": "rules",
+ "test": {
+  "logistic": {
+   "false_alert_rate": 0.0312,
+   "incidents": 138,
+   "normal": 64,
+   "recall": 1.0,
+   "version": "logistic"
+  },
+  "rules": {
+   "false_alert_rate": 0.0781,
+   "incidents": 138,
+   "normal": 64,
+   "recall": 0.9855,
+   "version": "rules"
+  }
+ },
+ "windows": {
+  "no_change": {
+   "adaptation": {
+    "action": "none",
+    "reason": "no trigger"
+   },
+   "monitor": {
+    "alert_rate": 0.6854,
+    "input_psi": {
+     "data_quality.constraint_fail_rate": 0.0009,
+     "data_quality.duplicate_fraction": 0.0314,
+     "data_quality.freshness_lag_s": 0.0237,
+     "data_quality.null_fraction": 0.0174,
+     "data_quality.psi_numeric_shift": 0.0232,
+     "data_quality.schema_drift_columns": 0.0,
+     "logs_structured.error_events": 0.0013,
+     "logs_structured.retries_logged": 0.0003,
+     "logs_structured.warning_events": 0.0016,
+     "metrics.cpu_pct": 0.0088,
+     "metrics.duration_s": 0.0147,
+     "metrics.exporter_drops": 0.0,
+     "metrics.mem_pct": 0.0228,
+     "metrics.retries": 0.0002,
+     "traces.span_duration_s": 0.0253,
+     "traces.span_error": 0.0002
+    },
+    "model": "rules",
+    "prediction_psi": 0.0249,
+    "quality": {
+     "false_alert_rate": 0.0625,
+     "incidents": 640,
+     "normal": 320,
+     "recall": 0.9969,
+     "version": "rules"
+    },
+    "retrain_reasons": [],
+    "runs": 960
+   }
+  },
+  "silent_failures": {
+   "adaptation": {
+    "action": "promoted",
+    "gate": {
+     "challenger": {
+      "false_alert_rate": 0.066,
+      "incidents": 214,
+      "normal": 106,
+      "recall": 0.9486,
+      "version": "retrained"
+     },
+     "champion": {
+      "false_alert_rate": 0.0566,
+      "incidents": 214,
+      "normal": 106,
+      "recall": 0.9439,
+      "version": "rules"
+     },
+     "checks": {
+      "better": true,
+      "enough_incidents": true,
+      "false_alerts_within_budget": true,
+      "latency_within_limit": true,
+      "not_worse": true
+     },
+     "passed": true
+    },
+    "version": "retrained"
+   },
+   "after_withdrawal": {
+    "current": {
+     "false_alert_rate": 0.0531,
+     "incidents": 640,
+     "normal": 320,
+     "recall": 0.95,
+     "version": "retrained"
+    },
+    "previous": {
+     "false_alert_rate": 0.0625,
+     "incidents": 640,
+     "normal": 320,
+     "recall": 0.9969,
+     "version": "rules"
+    },
+    "rolled_back": false
+   },
+   "damaged_champion": {
+    "served": "retrained",
+    "source": "previous"
+   },
+   "monitor": {
+    "alert_rate": 0.6521,
+    "input_psi": {
+     "data_quality.constraint_fail_rate": 0.0009,
+     "data_quality.duplicate_fraction": 0.0314,
+     "data_quality.freshness_lag_s": 0.0237,
+     "data_quality.null_fraction": 0.0174,
+     "data_quality.psi_numeric_shift": 0.0232,
+     "data_quality.schema_drift_columns": 0.0,
+     "logs_structured.error_events": 3.1661,
+     "logs_structured.retries_logged": 0.0003,
+     "logs_structured.warning_events": 0.0016,
+     "metrics.cpu_pct": 0.0088,
+     "metrics.duration_s": 0.0147,
+     "metrics.exporter_drops": 0.0,
+     "metrics.mem_pct": 0.0228,
+     "metrics.retries": 0.0002,
+     "traces.span_duration_s": 0.0253,
+     "traces.span_error": 3.4606
+    },
+    "model": "rules",
+    "prediction_psi": 0.859,
+    "quality": {
+     "false_alert_rate": 0.0625,
+     "incidents": 640,
+     "normal": 320,
+     "recall": 0.9469,
+     "version": "rules"
+    },
+    "retrain_reasons": [
+     "input drift: logs_structured.error_events",
+     "input drift: traces.span_error",
+     "prediction drift"
+    ],
+    "runs": 960
+   }
+  },
+  "slower_platform": {
+   "adaptation": {
+    "action": "promoted",
+    "gate": {
+     "challenger": {
+      "false_alert_rate": 0.0849,
+      "incidents": 214,
+      "normal": 106,
+      "recall": 1.0,
+      "version": "retrained"
+     },
+     "champion": {
+      "false_alert_rate": 0.7642,
+      "incidents": 214,
+      "normal": 106,
+      "recall": 1.0,
+      "version": "rules"
+     },
+     "checks": {
+      "better": true,
+      "enough_incidents": true,
+      "false_alerts_within_budget": true,
+      "latency_within_limit": true,
+      "not_worse": true
+     },
+     "passed": true
+    },
+    "version": "retrained"
+   },
+   "after_withdrawal": {
+    "current": {
+     "false_alert_rate": 0.0,
+     "incidents": 640,
+     "normal": 320,
+     "recall": 0.9984,
+     "version": "retrained"
+    },
+    "previous": {
+     "false_alert_rate": 0.0625,
+     "incidents": 640,
+     "normal": 320,
+     "recall": 0.9969,
+     "version": "rules"
+    },
+    "rolled_back": false
+   },
+   "damaged_champion": {
+    "served": "retrained",
+    "source": "previous"
+   },
+   "monitor": {
+    "alert_rate": 0.9115,
+    "input_psi": {
+     "data_quality.constraint_fail_rate": 0.0009,
+     "data_quality.duplicate_fraction": 0.0314,
+     "data_quality.freshness_lag_s": 0.0237,
+     "data_quality.null_fraction": 0.0174,
+     "data_quality.psi_numeric_shift": 0.0232,
+     "data_quality.schema_drift_columns": 0.0,
+     "logs_structured.error_events": 0.0013,
+     "logs_structured.retries_logged": 0.0003,
+     "logs_structured.warning_events": 0.0016,
+     "metrics.cpu_pct": 0.0088,
+     "metrics.duration_s": 3.5065,
+     "metrics.exporter_drops": 0.0,
+     "metrics.mem_pct": 0.0228,
+     "metrics.retries": 0.0002,
+     "traces.span_duration_s": 3.1646,
+     "traces.span_error": 0.0002
+    },
+    "model": "rules",
+    "prediction_psi": 0.6402,
+    "quality": {
+     "false_alert_rate": 0.7406,
+     "incidents": 640,
+     "normal": 320,
+     "recall": 0.9969,
+     "version": "rules"
+    },
+    "retrain_reasons": [
+     "input drift: metrics.duration_s",
+     "input drift: traces.span_duration_s",
+     "prediction drift",
+     "quality: false alerts above twice the budget"
+    ],
+    "runs": 960
+   }
+  }
+ }
+}

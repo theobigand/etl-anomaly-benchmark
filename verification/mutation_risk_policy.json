@@ -1007,6 +1007,18 @@
   "research/event_stream.py": {
    "level": "L2",
    "reason": "Event transport scenario on synthetic orders, separate from benchmark results."
+  },
+  "research/model_lifecycle.py": {
+   "level": "L2",
+   "reason": "Validation, promotion and rollback of the operational scenario model; separate from benchmark results."
+  },
+  "research/incident_diagnosis.py": {
+   "level": "L2",
+   "reason": "Read-only diagnosis of synthetic operational incidents; errors affect the console, not scientific results."
+  },
+  "research/mlflow_import.py": {
+   "level": "L2",
+   "reason": "Derived exploration copies of records; the sealed evidence stays authoritative."
   }
  }
 }

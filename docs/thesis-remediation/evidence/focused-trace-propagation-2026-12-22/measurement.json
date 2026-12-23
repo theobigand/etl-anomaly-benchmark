@@ -13,13 +13,19 @@
    "killed": 113,
    "level": "L2",
    "raw_score": 99.12,
-   "source_sha256": "bb0c34271f00b70c760ff517be2fa43eb139c45e411ce477b49de1dbaf26dd14",
+   "source_sha256": "c8195c991dcf6f25044c6af715f0c2b890919daf5d857d638987c01fcee5ee3d",
    "status": "PASS_RAW",
    "survived": 1,
    "threshold": 90
   }
  },
  "note": "the survivor is not reviewed for equivalence",
+ "remeasured": {
+  "research/obs_tracing.py": {
+   "base_head": "af8b442a15aa0e4c768871fff3ae701bf620aca2",
+   "date": "2026-12-23"
+  }
+ },
  "survivors": {
   "research/obs_tracing.py": [
    "research.obs_tracing.x_carrier__mutmut_5"

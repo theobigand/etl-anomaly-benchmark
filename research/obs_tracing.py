@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import contextlib
 import logging
+import os
 from collections.abc import Iterator, Mapping
 from typing import Any
 
@@ -82,6 +83,13 @@ def clean(attributes: dict[str, Any]) -> tuple[dict[str, Any], int]:
     return kept, dropped
 
 
+def _inherited() -> Mapping[str, str] | None:
+    """The parent process's ``TRACEPARENT`` when this process has no span of its own yet."""
+    if trace.get_current_span().get_span_context().is_valid:
+        return None
+    return os.environ
+
+
 @contextlib.contextmanager
 def span(name: str, parent: Mapping[str, str] | None = None, **attributes: Any) -> Iterator[Any]:
     """Run the block inside a span named ``name``; yields the span, or ``None`` when disabled."""
@@ -91,7 +99,7 @@ def span(name: str, parent: Mapping[str, str] | None = None, **attributes: Any) 
     try:
         manager = trace.get_tracer(SCOPE).start_as_current_span(
             name,
-            context=_parent(parent),
+            context=_parent(_inherited() if parent is None else parent),
             record_exception=False,
             set_status_on_exception=False,
         )

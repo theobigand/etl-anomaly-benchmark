@@ -174,6 +174,21 @@ def build(deck, d):
         "[step 2] On the compressor the result is mixed. No rule held the target week after week.",
     ], steps=2, layout="table")
 
+    # ------------------------------------------------------------ calendar splits
+    heads = ((700, "Cloud, service signals"), (1000, "Compressor, residual"), (1300, "Heating, residual"))
+    sv = "".join(T(x, 40, h, 24, "tx m", "middle") for x, h in heads) + line(0, 62, 1440, 62, "fg", sw=2)
+    for i, (name, key) in enumerate((("z-score", "zscore"), ("Interquartile rule", "iqr"), ("Principal components", "pca"),
+                                     ("Nearest neighbours", "knn"), ("Isolation forest", "iforest"), ("Linear forecast", "linear_forecast"))):
+        y = 112 + 66 * i
+        sv += G(T(0, y, name, 26) + "".join(T(x, y, f"{d.TEMPORAL[ds][key]:+.2f}", 32, "t-data", "middle") for (x, _), ds in zip(heads, ("ibm", "metropt3", "predist"))), 1 + i // 3, "rise", d=(i % 3) * 70)
+    sv += T(0, 540, "Change in ROC area against raw signals, splits by calendar month or producer. Exploratory; none is ETL data.", 24, "tx m")
+    body = svg(1440, 580, sv, "Change in ROC area from two new representations on three annotated datasets", 80, 215)
+    deck.add("calendar", "paper", "Exploratory evidence", "Neither new representation improved ranking on calendar splits", body, [
+        "The splits were fixed by calendar month, without looking at where the anomalies are, and both improvements were declared before computing.",
+        "[step 1] Aggregating the cloud telemetry into service signals does not help.",
+        "[step 2] Removing the past seven-day mean usually hurts, most on the compressor. These datasets had visible outcomes before the study.",
+    ], steps=2, layout="table")
+
     # ------------------------------------------------------------ hybrid load pipelines
     heads = ((760, "Average precision"), (1040, "Recall"), (1300, "False alerts"))
     sv = "".join(T(x, 40, h, 28, "tx m", "middle") for x, h in heads) + line(0, 62, 1440, 62, "fg", sw=2)

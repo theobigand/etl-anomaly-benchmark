@@ -20,6 +20,8 @@ if not BOOTSTRAP:
 
 def test_replay_duplicates_late_events_and_a_killed_member_leave_the_oracle(tmp_path):
     report = es.run(BOOTSTRAP, tmp_path, 1, 600)
-    assert es.passed(report), report
+    # name the failed checks first: the whole report is cut off in a CI log
+    checks = {k: v for k, v in report.items() if k.endswith("_matches") or k == "latency_p95_s"}
+    assert es.passed(report), f"{checks}"
     assert report["backlog_after_crash"] > 0 and report["late"] > 0
     assert report["redelivered_or_repeated"] > 0

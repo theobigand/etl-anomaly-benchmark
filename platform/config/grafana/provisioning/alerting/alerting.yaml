@@ -190,7 +190,7 @@ groups:
           action: Check that the capture consumer runs; drop a slot that has no consumer
           dashboard: pipeline-reliability
           runbook: docs/roadmap/RUNBOOKS.md#replication-slot-retains-write-ahead-log
-          resolution: Restart the consumer and the alert clears at the next scrapes; after dropping the slot it clears within five minutes
+          resolution: Restart the consumer and the alert clears at the next scrapes; after dropping the slot it clears within about a minute
         data:
           - refId: A
             relativeTimeRange: {from: 300, to: 0}

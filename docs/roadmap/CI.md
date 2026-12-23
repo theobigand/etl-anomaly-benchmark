@@ -45,3 +45,8 @@ missing or stale entry cannot drop a test. Refresh it from the `pytest.xml` of a
 slower than the others.
 
 The label-triggered release verification (`verify-release.yml`) is separate and unchanged.
+
+## Local interpreter
+
+Run tests with the locked interpreter (`.python-version`, 3.11; `make env`). Under Python 3.13 the mutation verifier's
+tests fail with "settled native verdicts do not match current source", because the syntax-tree dump differs.
