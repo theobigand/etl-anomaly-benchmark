@@ -174,6 +174,21 @@ def build(deck, d):
         "[step 2] On the compressor the result is mixed. No rule held the target week after week.",
     ], steps=2, layout="table")
 
+    # ------------------------------------------------------------ hybrid load pipelines
+    heads = ((760, "Average precision"), (1040, "Recall"), (1300, "False alerts"))
+    sv = "".join(T(x, 40, h, 28, "tx m", "middle") for x, h in heads) + line(0, 62, 1440, 62, "fg", sw=2)
+    for i, (name, key) in enumerate((("Declared rules", "constraint_rules"), ("Nearest neighbours", "knn"),
+                                     ("Rules and nearest neighbours", "rules+knn"), ("Rules, distance and neighbours", "rules+distance+knn"))):
+        y, row = 140 + 92 * i, d.HYBRID[key]
+        sv += G(T(0, y, name, 28) + "".join(T(x, y, f"{row[m]:.2f}", 34, "t-data", "middle") for (x, _), m in zip(heads, ("ap", "recall", "false_alert_rate"))), i // 2 + 1, "rise", d=(i % 2) * 70)
+    sv += T(0, 540, f"Injected faults on {d.HYBRID_CLUSTERS} exposed source clusters, one nominal budget of 0.05; exploratory.", 24, "tx m")
+    body = svg(1440, 580, sv, "Average precision, recall and false alerts of rules, a learned detector and two hybrid pipelines", 80, 215)
+    deck.add("hybrid", "paper", "Exploratory evidence", "Hybrid pipelines did not rank better than the rules alone", body, [
+        "A registered pilot gave each hybrid pipeline the same reference loads and alert budget as each of its parts.",
+        "[step 1] The declared rules rank faulty loads better than the learned detector alone.",
+        "[step 2] Hybrids find more faulty loads but also raise more false alerts, so this is not a gain at equal false alerts. No method held the nominal budget with so few validation loads.",
+    ], steps=2, layout="table")
+
     # ------------------------------------------------------------ what it supports
     rows = [("Supported", "The contrast between detector families depends on the fault mechanism and severity, in E1 and in E3 (E3 is one curator, so the studies are not fully independent).", "ok"),
             ("Supported", "Complementarity exists; plain rank fusion at an equal budget does not recover it.", "ok"),

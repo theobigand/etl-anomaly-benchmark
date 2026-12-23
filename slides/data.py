@@ -240,6 +240,9 @@ def _cal(dataset):
 
 
 CAL = {name: _cal(name) for name in ("ibm", "metropt3")}
+_HY = json.loads((ROOT / "verification/evidence/hybrid-batch-2026-12-23/report.json").read_text())
+HYBRID = {r["method"]: r for r in _HY["cells"] if r["budget"] == 0.05}
+HYBRID_CLUSTERS = _HY["clusters"]
 MATRIX = json.loads(
     (ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json").read_text()
 )

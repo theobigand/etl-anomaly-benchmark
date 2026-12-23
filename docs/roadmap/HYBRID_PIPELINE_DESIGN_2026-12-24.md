@@ -45,3 +45,8 @@ A pilot therefore needs new runs (rules, duplicate matching and the learned dete
 units) and, for the aggregate constraints, a registered use of `research/aggregate_unit.py`. It is not
 started: it needs its own registration and an independent backup of pending evidence, and the gain
 would have to be shown under the budget and information rules above before any pipeline is called better.
+
+## Pilot run (2026-12-23)
+
+The load-level pilot was registered and run: `verification/studies/hybrid_batch_results_2026-12-23.md`.
+It compares rule-plus-learned pipelines with their components under one budget per method.

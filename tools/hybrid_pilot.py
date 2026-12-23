@@ -146,6 +146,21 @@ def report(store: Path) -> dict[str, Any]:
         .mean()
         .reset_index()
     )
+    cell = (
+        table[table["budget"] == BUDGETS[0]]
+        .groupby(["method", "mechanism", "level", "cluster"])[["roc_auc", "recall"]]
+        .mean()
+    )
+    second = []
+    for name, (first, _) in ai.MECHANISMS.items():
+        for method in METHODS:
+            for level in pb.LEVELS:
+                row = {"second": name, "first": first, "method": method, "level": level}
+                for metric in ("roc_auc", "recall"):
+                    gap = cell.loc[(method, name, level), metric]
+                    gap = gap - cell.loc[(method, first, level), metric]
+                    row[metric] = na.unit_interval(gap)
+                second.append(row)
     seconds = {
         s: float(np.mean([p["seconds"][s] for p in found.values() if "seconds" in p]))
         for s in STAGES
@@ -158,6 +173,7 @@ def report(store: Path) -> dict[str, Any]:
         "stage_seconds_per_cluster": seconds,
         "cells": cells.to_dict("records"),
         "primary": primary,
+        "second_against_first": second,
         "by_mechanism": by_mechanism.to_dict("records"),
     }
 

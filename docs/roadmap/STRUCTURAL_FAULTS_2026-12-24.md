@@ -56,3 +56,12 @@ A second injector is useful when it changes what a detector can see, not only an
 | partial load, stale batch, schema drop, unit change, type change, dropped event | not built | reasons recorded in the fault inventory |
 
 The four "worth building" entries are not implemented. #339 stays open for them.
+
+## Update 2026-12-23: the four second injectors and a first evaluation
+
+`research/alternative_injectors.py` implements the null block, the stuck value, the change of spread
+and the gradual ramp, each with refusals, a validator and tests; the historical operators are
+unchanged. They are in the fault inventory. Results:
+`verification/studies/hybrid_batch_results_2026-12-23.md` and
+`verification/studies/structural_and_ramp_results_2026-12-23.md`. The detail and aggregate unit was
+evaluated on synthetic tables in the second file.
