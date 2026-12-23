@@ -1,13 +1,13 @@
 """The deployed run-incident model of the reference scenario and its lifecycle (#355, #359).
 
-Requirement: decide, from the telemetry and data-quality observations of one pipeline run, whether an
-incident should be raised. The decision is consumed by ``incident_diagnosis`` and the console.
+Requirement: decide, from the telemetry and data-quality observations of one pipeline run, whether
+an incident should be raised. The decision is consumed by ``incident_diagnosis`` and the console.
 
-A model is a small JSON document (no pickle) whose version is the digest of its content. The champion
-starts as a hand-written rule score; a logistic challenger replaces it only through ``gate``. Monitoring
-compares a window of new runs with the training reference and can ask for a retraining, which goes
-through the same gate; a drift signal alone never promotes anything. A champion file that is missing
-or altered falls back to the previous version and then to the rules.
+A model is a small JSON document (no pickle) whose version is the digest of its content. The
+champion starts as a hand-written rule score; a logistic challenger replaces it only through
+``gate``. Monitoring compares a window of new runs with the training reference and can ask for a
+retraining, which goes through the same gate; a drift signal alone never promotes anything. A
+champion file that is missing or altered falls back to the previous version, then to the rules.
 
 Synthetic operational scenarios only; no benchmark view is read and no benchmark detector is fitted.
 """

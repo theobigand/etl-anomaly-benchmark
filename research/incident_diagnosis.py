@@ -15,6 +15,7 @@ import argparse
 import json
 import sys
 from collections.abc import Mapping, Sequence
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +25,8 @@ import model_lifecycle as ml
 import multimodal_fusion as mf
 import numpy as np
 import operational_corpus as oc
+import operational_features as of
+import root_cause
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
 
@@ -56,6 +59,15 @@ ADVICE = {
     "resource_pressure": "Compare memory use with the limit of the previous successful run.",
     "delay": "Compare stage durations with recent runs to find the slow stage.",
     "failure": "Read the first error log line of the failed stage and its trace.",
+}
+#: the causes research/root_cause.py names for job and pipeline failures
+LIVE_ADVICE = {
+    "dependency_failure": "Fix the upstream run it names before rerunning this one.",
+    "retry_storm": ADVICE["retry_storm"],
+    "unavailability": "Check the shared service used by the failing stage.",
+    "timeout": "Compare the stage duration with its timeout; the run has since recovered.",
+    "resource_pressure": ADVICE["resource_pressure"],
+    "failure": ADVICE["failure"],
 }
 ABSTAIN_ADVICE = "Evidence is insufficient: investigate the signals by hand."
 MARGIN = 0.1
@@ -170,8 +182,7 @@ def rca(rows: ml.Rows, labels: ml.Labels, found: Mapping[str, list]) -> dict[str
         }
     for name, method in (("topological", by_topology), ("causal", by_causal_graph)):
         results = [
-            (method(found.get(r["episode_id"], [])), labels[r["episode_id"]]["stage"])
-            for r in test
+            (method(found.get(r["episode_id"], [])), labels[r["episode_id"]]["stage"]) for r in test
         ]
         named = [(got, stage) for got, stage in results if got]
         out["component"][name] = {
@@ -268,6 +279,61 @@ def console_lines(
     return sorted(lines, key=lambda r: (r["observed_ns"], r["incident_id"]))
 
 
+def log_events(paths: Sequence[Path]) -> list[dict[str, Any]]:
+    """The pipeline's JSON log lines as correlation events: nanosecond time and a run identifier."""
+    events = []
+    for path in paths:
+        for line in path.read_text().splitlines():
+            try:
+                event = json.loads(line)
+                at = datetime.fromisoformat(event["timestamp"])
+                run = of.run_key(event)
+                name = event["event"]
+            except (ValueError, TypeError, KeyError):
+                continue  # not a structured event line
+            if run and name != "incident.diagnosed":
+                events.append({**event, "timestamp": int(at.timestamp() * 1e9), "dag_run_id": run})
+    return sorted(events, key=lambda e: (e["timestamp"], e["event"]))
+
+
+def from_logs(paths: Sequence[Path]) -> list[dict[str, Any]]:
+    """Console records for the failures of real pipeline runs, with their trace to open."""
+    events = log_events(paths)
+    lines = []
+    for incident in corr.group(events):
+        diagnosis = root_cause.diagnose(incident, events)
+        lead = diagnosis["candidates"][0]["cause"]
+        named = diagnosis["status"] == "diagnosed"
+        mine = [e for e in events if e["dag_run_id"] in incident["runs"]]
+        traces = [e["trace_id"] for e in mine if e.get("trace_id") and e["event"] in corr.FAILED]
+        checks = sorted({e["event"] for e in mine if e["event"].startswith("data.")})
+        lines.append(
+            {
+                "event": "incident.diagnosed",
+                "level": "warning",
+                "incident_id": incident["incident_id"],
+                "pipeline_run_id": mine[0].get("pipeline_run_id") or incident["runs"][0],
+                "trace_id": traces[0] if traces else "",
+                "observed_ns": incident["first_ns"],
+                "component": diagnosis["component"] or "unknown",
+                "status": diagnosis["status"],
+                "leading_cause": lead if named else "undetermined",
+                "candidates": " ".join(
+                    f"{c['cause']}={c['score']}" for c in diagnosis["candidates"][:3] if c["score"]
+                ),
+                "evidence": " ".join(
+                    sorted({e["event"] for e in mine if e["event"] in corr.FAILED})
+                ),
+                "data_checks": " ".join(checks),
+                "recovery": "recovered" if incident["recovered"] else "not recovered",
+                "advice": LIVE_ADVICE[lead] if named else ABSTAIN_ADVICE,
+                "model_version": "rules of research/root_cause.py",
+                "provenance": PROVENANCE,
+            }
+        )
+    return lines
+
+
 def analyse(out: Path, seed: int = 2026) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     rows, labels = ml.corpus(out, seed)
     found = signals(oc.detector_view(out / f"corpus-{seed}"))
@@ -292,9 +358,7 @@ def analyse(out: Path, seed: int = 2026) -> tuple[dict[str, Any], list[dict[str,
             "failed_events": catalog["failed_events"],
             "incident_records": len(catalog["incidents"]),
             "grouping": catalog["grouping"],
-            "propagated": [
-                i["propagation"] for i in catalog["incidents"] if len(i["runs"]) > 1
-            ],
+            "propagated": [i["propagation"] for i in catalog["incidents"] if len(i["runs"]) > 1],
         },
     }
     return report, console_lines(model, part["test"], found)
@@ -303,12 +367,17 @@ def analyse(out: Path, seed: int = 2026) -> tuple[dict[str, Any], list[dict[str,
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--from-logs", type=Path, nargs="+", help="diagnose these pipeline logs")
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--log", type=Path, help="also append the console records to this log file")
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
-    report, lines = analyse(args.out, args.seed)
-    (args.out / "diagnosis.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+    if args.from_logs:
+        report, lines = {"serving": "rules"}, from_logs(args.from_logs)
+    else:
+        report, lines = analyse(args.out, args.seed)
+        text = json.dumps(report, indent=1, sort_keys=True) + "\n"
+        (args.out / "diagnosis.json").write_text(text)
     text = "".join(json.dumps(r, sort_keys=True) + "\n" for r in lines)
     (args.out / "incidents.jsonl").write_text(text)
     if args.log:
