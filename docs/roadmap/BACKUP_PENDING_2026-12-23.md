@@ -7,7 +7,7 @@ Waiting, under `Master Thesis Bootcamp/scientific-artifacts/`: `natural_temporal
 With the drive connected, from the repository root:
 
 ```bash
-python tools/backup_evidence.py --root ".." --dest "/Volumes/PHILIPS USB/etl-thesis-backup-2026-12-22" --only \
+python tools/backup_evidence.py --root ".." --dest "<backup drive>" --only \
   scientific-artifacts/natural_temporal_2026-12-23 \
   scientific-artifacts/duplicates_2026-12-23_primary scientific-artifacts/duplicates_2026-12-23_replicate \
   scientific-artifacts/evidence_ledger_2026-12-23 scientific-artifacts/isolated_latency_2026-12-23 \

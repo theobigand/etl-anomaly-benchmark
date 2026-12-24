@@ -28,4 +28,4 @@ Of 131 intervals in the five exploratory studies, 50 have only singleton curator
   confirmatory list (up to hundreds of Zenodo records sharing uploaders) is different from these panels.
 - It replaces the earlier statement that nothing could be said (the pilot's interval ratio of 0.99 rested on fifteen singleton-dominated clusters) with a range, not with a justification of 1.3.
 
-Paper, deck, Explorer: unchanged; the paper states the design effect as an assumption and this note does not change that statement.
+Paper, deck: unchanged; the paper states the design effect as an assumption and this note does not change that statement.

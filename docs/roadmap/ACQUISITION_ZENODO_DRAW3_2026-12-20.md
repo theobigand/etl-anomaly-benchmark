@@ -10,7 +10,7 @@ identical to the second selection (checked), so 380 records are new. The owner a
 - Views: 492 experiment-ready tables after cleaning (the 291 of the earlier draws are reproduced with identical digests; 201 are new). 90 of the new tables meet the registered floor, and all 90 load through the executor's table loader
   (`loadability_new_floor_meeting.json`).
 - Content audit (`duplication_audit.json`, `tools/duplication_audit.py`): no candidate shares content with a corpus table beyond one weak pair of three columns (`zenodo_17447571` with `zenodo_3757669`).
-- Origin reading of the 90 new tables (`origin_reading.json`, model-assisted, record descriptions only, read through the Zenodo API; no data row read): seven leave the reserve (three simulated datasets, one record from a named
+- Origin reading of the 90 new tables (`origin_reading.json`, automated, record descriptions only, read through the Zenodo API; no data row read): seven leave the reserve (three simulated datasets, one record from a named
   benchmark collection, one probable copy of a table published elsewhere, two extracts of credentialed or restricted sources). Ten records have no description and are kept as unstated, which this reading cannot resolve.
   Three course exercises join the earlier course block. That leaves 83 tables: 83 clusters on the best reading and 80 additional clusters on the cautious reading.
 
@@ -29,6 +29,6 @@ The earlier list of 177 records is unchanged and remains the digest the first fr
 Independence is a metadata reading; ten records are unstated and the creator field can hide a shared laboratory. Time order and upstream licence terms of the new tables are not read. The new tables are not evaluated, and the
 tables below the floor and the 32 failures have no evaluation pathway yet. The candidate provenance table (`candidate_provenance_2026-12-20`) covers the earlier list of 177 only.
 
-## Paper, slides and Explorer
+## Paper and slides
 
 No change: none of the three artifacts reports the availability of confirmatory candidates, and the acquired tables are not evaluated. Justified no-change.

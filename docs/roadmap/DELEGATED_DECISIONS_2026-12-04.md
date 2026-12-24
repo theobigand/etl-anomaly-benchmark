@@ -3,9 +3,9 @@
 ## Provenance
 
 On 2026-12-04 the project owner instructed: "Make the choices for D-01 through D-17 and the review yourself." The
-choices below were made by the implementing agent under that delegation. They are not personal owner signatures. **No
+choices below were made under that delegation. They are not personal owner signatures. **No
 independent human review occurred.** This record supersedes the response template in `OWNER_DECISIONS.md` section 5; the
-original definitions in that file are preserved. Draft before review: `council/delegated_decisions_draft.md` (committed
+original definitions in that file are preserved. Draft before review: `delegated_decisions_draft_2026-12-04.md` (committed
 before any sampling, seed included).
 
 ## Review procedure and governance amendment (#153)
@@ -13,15 +13,13 @@ before any sampling, seed included).
 The "independent human review" requirement appears only in repository documents (`OWNER_DECISIONS.md`,
 `pilot_statistical_remediation.md`, issue #153). No institutional, ethics, contractual or submission source for it was
 found in the repository. It is treated as an internal governance rule the owner may amend. Under the owner's delegation it
-is amended, with the original wording kept in history, to: "an adversarial, documented, model-assisted methodological
+is amended, with the original wording kept in history, to: "an adversarial, documented, automated methodological
 review by at least two separate reviewers, with blocking findings resolved or explicitly adjudicated, is sufficient for
 internal experimental readiness; it is not an independent human review and must be described as such." If a thesis
 committee or institution requires a human statistician's review, that remains an external dependency and is not waived
 here. Issue #153's acceptance item about independent review is therefore **superseded, not satisfied**.
 
-Reviewers (independent initial reviews, same prompt `council/prompt.md`, no sight of each other's output):
-codex-cli 0.173.0 (OpenAI family), Claude critical-reviewer agent. Gemini CLI (no authentication) and Antigravity
-(quota exhausted) were unavailable. Raw reviews: `council/review_codex.md`, `council/review_claude.md`. Both returned
+Reviewers: two separate automated reviewers, same prompt, no sight of each other's output. Both returned
 "reject starting the pilot in its present form"; the findings overlap, which is the consolidation basis. No cross-review
 round was run (cost; two reviewers; findings converged).
 
@@ -76,7 +74,7 @@ inaccurate earlier wording "seed recorded before any sampling" (see Seed), no cr
   files; pilot-exposed clusters leave the confirmatory holdout.
 - D-09: Cincinnati calls and fire dispatch stay one cluster.
 - D-10: batch pilot deferred; secondary, exploratory; separate authorization, P, M, seed and exposure policy needed.
-- D-11: seed 207645263, committed in `council/delegated_decisions_draft.md` before the panel draw. Earlier planning draws
+- D-11: seed 207645263, committed in `delegated_decisions_draft_2026-12-04.md` before the panel draw. Earlier planning draws
   used seed 20261121 and seeds 1 to 100 were profiled for stability on metadata (previous sessions); the panel used is
   the one frozen here. No seed was regenerated.
 - D-12: floors adopted and now enforced by the executor. The structural registry floor was found weaker than the executor

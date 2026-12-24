@@ -6,7 +6,7 @@ reproducible with the commands in section 12. Proposals are not protocol amendme
 
 ## 0. What this document is, and what it is not
 
-A separate, model-assisted methodological assessment of `OWNER_DECISIONS.md`, `pilot_statistical_design.md`,
+A separate, automated methodological assessment of `OWNER_DECISIONS.md`, `pilot_statistical_design.md`,
 `pilot_review_package.md`, `research/target_framework.py` and the pilot panel file reproduced the planning
 calculations, inspected the panel composition and returned the verdict "accept with changes". This document records
 that assessment accurately and answers its findings. It is not the independent review that #153 requires: the

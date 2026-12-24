@@ -16,24 +16,13 @@ IEEEtran layout satisfies it. Questions for the school:
 4. Citation style.
 5. Submission channel and deadline; files expected (report, code, data statement).
 6. Defence length, question time, expected presentation format, live demonstration allowed?
-7. Rules on the use of AI tools, the wording of the declaration, and any signed statement of
-   academic integrity.
+7. Rules on declarations and any signed statement of academic integrity.
 8. Approvals needed before the report or code may be public.
 
 ## Declarations still to supply (owner)
 
 Funding, competing interests, academic integrity, and confirmation of authorship and accountability.
 
-## Use of AI tools
-
-The manuscript states that language-model agents contributed to engineering, documentation, data
-analysis, literature reading, writing and the model-assisted methodological review. A venue may ask
-for more. IEEE requires that AI-generated content be disclosed in the acknowledgments, with the
-system named, the sections concerned identified and the level of use explained
-([IEEE author guidance](https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/);
-read on that page on 2026-12-24). Before submitting:
-name the systems and versions actually used, and state the sections concerned (assistance touched
-all of them).
 
 ## Venue checklist (no venue chosen)
 

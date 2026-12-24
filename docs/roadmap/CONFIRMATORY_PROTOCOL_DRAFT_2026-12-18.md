@@ -83,7 +83,7 @@ support or refute anything beyond the registered contrast.
 
 ## 8. Approval path
 
-1. Owner decisions D-01 (pilot size and allocation), D-04, D-05, D-06 and D-12 recorded, with the model-assisted methodological review of `REVIEW_POLICY.md`.
+1. Owner decisions D-01 (pilot size and allocation), D-04, D-05, D-06 and D-12 recorded, with the automated methodological review of `REVIEW_POLICY.md`.
 2. D-14 (pilot execution) and D-17 (lifting the freeze for the pilot): separate gates; they authorize a pilot, not a confirmatory run.
 3. The pilot runs on its 24 balanced clusters; sigma-hat, the dependence and the contrast-specific eligible counts are computed from it only.
 4. D-15 records the confirmatory size from section 4; the protocol is then frozen with its content hash and registered before any reserve cluster is opened.
@@ -95,4 +95,4 @@ Any change after step 4 is an amendment that carries its date, reason and the st
 Not decided: the effect size (D-05), the planning ratio and assurance level (D-04), the family (D-06), the pilot design (D-01), the sample size (D-15). The draft
 does not estimate power from exposed outcomes. It does not claim that a confirmatory study is feasible: with a family of three and a design effect of 1.3 it does
 not fit the reserve unless an unexposed-only sensitivity is accepted or new sources are acquired. Methodological review of this draft, when it happens, is
-model-assisted and is recorded under `docs/roadmap/council/`.
+automated and is recorded with the decisions.

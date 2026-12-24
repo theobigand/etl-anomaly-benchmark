@@ -1,7 +1,7 @@
 """Per-candidate licence and origin table, joined from existing evidence, with the gaps named.
 
 Joins the unfrozen candidate list with the catalogue licence of the OpenML and Zenodo selections,
-the model-assisted origin readings (catalogue descriptions only) and, for the earlier groups, the
+the automated origin readings (catalogue descriptions only) and, for the earlier groups, the
 acquired source registry. Reads no data file, label or score. A record without a licence or origin
 reading is listed as a gap, not filled in.
 

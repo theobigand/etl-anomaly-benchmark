@@ -1,6 +1,6 @@
 # Security triage of the 30 filelock advisories, 2026-12-11
 
-Evidence class: `pip-audit 2.10.1` over `verification/environment/linux-x86_64-py311.extras.lock.txt` (advisory text read from the audit output), repository search, lock inspection. Model-assisted triage.
+Evidence class: `pip-audit 2.10.1` over `verification/environment/linux-x86_64-py311.extras.lock.txt` (advisory text read from the audit output), repository search, lock inspection. Automated triage.
 
 ## Findings common to all 30
 

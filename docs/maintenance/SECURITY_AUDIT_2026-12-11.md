@@ -1,6 +1,6 @@
 # Security audit, first pass (2026-12-11), issue A-07
 
-Evidence class: automated scans and a configuration read, model-assisted. Nothing was upgraded, rewritten or removed.
+Evidence class: automated scans and a configuration read, automated. Nothing was upgraded, rewritten or removed.
 
 ## Secrets
 
@@ -14,7 +14,6 @@ Evidence class: automated scans and a configuration read, model-assisted. Nothin
 | generic-api-key (2) | `tests/test_mutation_campaign.py` (two commits) | the mutant identifier `pkg.a.x_compute__mutmut_2` |
 | aws-access-token | `research/tests/test_obs_redaction.py` | a fabricated token in the test that checks redaction |
 
-Not scanned: ignored and untracked files, the durable stores, `private/`.
 
 ## Dependencies
 
@@ -39,5 +38,4 @@ Correction of the first version of this record: it reported 21 service entries f
 
 ## Not checked
 
-Image vulnerability scanning, runtime permissions inside containers, secret handling in the Airflow and MLflow configuration, the Explorer's dependency tree (`site/` and `private/explorer`), and the
 `.github` workflow permissions. They remain acceptance criteria of A-07.

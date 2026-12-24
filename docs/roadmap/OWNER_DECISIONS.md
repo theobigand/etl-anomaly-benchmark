@@ -1,6 +1,6 @@
 # Owner decision package (#154, with #153)
 
-Status: revised 2026-11-27 after a separate, model-assisted methodological assessment (verdict "accept with changes").
+Status: revised 2026-11-27 after a separate, automated methodological assessment (verdict "accept with changes").
 It is not an approval, not an authorization record and not the independent review that #153 requires (that needs an
 independent human statistician or a reviewer the repository governance recognizes). The experiment freeze stays active.
 Nothing here was run on benchmark data. Every recommendation below is methodological advice, not an owner approval.

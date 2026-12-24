@@ -2,8 +2,7 @@
 
 Each surface (the manuscript with its generated macros expanded, the deck text, the speaker notes)
 is held to the same retired-wording list and to the same figures, which are read from the archived
-evidence rather than typed here. The local Thesis Explorer applies the same checks to its exported
-data in ``private/explorer/tools/check_data.py`` (it is git-excluded, so it cannot be tested here).
+evidence rather than typed here.
 """
 
 import json

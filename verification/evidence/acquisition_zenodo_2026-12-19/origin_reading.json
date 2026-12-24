@@ -1,5 +1,5 @@
 {
- "reader": "model-assisted reading of the record titles, descriptions and related identifiers fetched from the Zenodo API for the 70 floor-meeting tables; no data row, label or score was read",
+ "reader": "automated reading of the record titles, descriptions and related identifiers fetched from the Zenodo API for the 70 floor-meeting tables; no data row, label or score was read",
  "rows": [
   {
    "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",

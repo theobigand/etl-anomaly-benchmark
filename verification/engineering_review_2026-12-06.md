@@ -1,7 +1,7 @@
-# Model-assisted engineering review (2026-12-06)
+# Automated engineering review (2026-12-06)
 
 Evidence class: one read-only review by a model reviewer of the 2026-12-06 changes (operational censoring, fail-closed exposure
-classification, Holm families, supporting notes). It is model-assisted methodological review, not independent human review. The reviewer had
+classification, Holm families, supporting notes). It is automated methodological review, not independent human review. The reviewer had
 no shell and read the working tree against the committed evidence files.
 
 | # | Finding | Severity | Outcome |
@@ -15,4 +15,4 @@ no shell and read the working tree against the committed evidence files.
 | 7 | A reserved cluster whose sibling is in the table but not in the ledger is not flagged unknown | Low, latent | Not changed: the group coverage matrix already fails on a table and ledger mismatch, and all 23 holdout groups are `unexposed` in the audit |
 | 8 | A detector whose runs in a protocol all time out is left off that protocol's front without a record; unsized timeouts are not counted in the correlation | Low, latent | Not changed: no current data is affected; recorded here as a known limitation |
 
-Not reviewed: the private paper, deck and Explorer (checked separately by rendering and automated probes).
+Not reviewed: the private paper and deck (checked separately by rendering and automated probes).

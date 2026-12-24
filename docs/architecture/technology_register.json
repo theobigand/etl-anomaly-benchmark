@@ -14,7 +14,7 @@
    "packages": [],
    "last_live_check": null,
    "decision_record": "ADR-0001",
-   "explorer_layer": "Scientific Core"
+   "layer": "Scientific Core"
   },
   {
    "name": "pandas and NumPy",
@@ -89,7 +89,7 @@
    ],
    "last_live_check": null,
    "decision_record": "ADR-0001",
-   "explorer_layer": "Scientific Core"
+   "layer": "Scientific Core"
   },
   {
    "name": "Faker",
@@ -143,7 +143,7 @@
    ],
    "last_live_check": null,
    "decision_record": "ADR-0001",
-   "explorer_layer": "Verification"
+   "layer": "Verification"
   },
   {
    "name": "Job runner",
@@ -183,7 +183,7 @@
    "issue": "#341",
    "limitation": "Single writer; measured on one machine with synthetic data.",
    "decision_record": "ADR-0004",
-   "explorer_layer": "ELT Compute"
+   "layer": "ELT Compute"
   },
   {
    "name": "dbt Core (dbt-duckdb)",
@@ -208,7 +208,7 @@
    "issue": "#341",
    "limitation": "Runs in its own environment; no incremental model; the study-estimate family only copies values.",
    "decision_record": "ADR-0005",
-   "explorer_layer": "Data Modeling"
+   "layer": "Data Modeling"
   },
   {
    "name": "Apache Spark (local mode)",
@@ -230,7 +230,7 @@
    "issue": "#332",
    "limitation": "Preferred for no workload family on one machine; kept as a tested equivalence path, no scaling claim.",
    "decision_record": "ADR-0003",
-   "explorer_layer": "ELT Compute"
+   "layer": "ELT Compute"
   },
   {
    "name": "PostgreSQL",
@@ -254,7 +254,7 @@
    "issue": "#467",
    "limitation": "System of record and serving; slow on large analytical scans as measured, without extra indexes.",
    "decision_record": "ADR-0006",
-   "explorer_layer": "Relational Store"
+   "layer": "Relational Store"
   },
   {
    "name": "Great Expectations",
@@ -276,7 +276,7 @@
    "issue": "#333",
    "limitation": "The pipeline does not yet gate on the operational contract.",
    "decision_record": "ADR-0007",
-   "explorer_layer": "Data Quality"
+   "layer": "Data Quality"
   },
   {
    "name": "Apache Airflow",
@@ -298,7 +298,7 @@
    "issue": "#468",
    "limitation": "Make runs the same stages; no multi-day schedule or scheduler crash was exercised; no study campaign runs under it.",
    "decision_record": "ADR-0002",
-   "explorer_layer": "Orchestration"
+   "layer": "Orchestration"
   },
   {
    "name": "MLflow",
@@ -322,7 +322,7 @@
    "issue": "#355",
    "limitation": "A derived copy for exploration; the file registry, not MLflow, holds the deployed model.",
    "decision_record": "DR-0007",
-   "explorer_layer": "MLOps Tracking"
+   "layer": "MLOps Tracking"
   },
   {
    "name": "OpenTelemetry and structlog",
@@ -349,7 +349,7 @@
    "issue": "#465",
    "limitation": "Executor and job runner signals are opt-in; no real campaign has emitted them yet.",
    "decision_record": "ADR-0009",
-   "explorer_layer": "Instrumentation"
+   "layer": "Instrumentation"
   },
   {
    "name": "Grafana Alloy",
@@ -370,7 +370,7 @@
    "issue": "#465",
    "limitation": "Holds telemetry of synthetic runs only.",
    "decision_record": "ADR-0010",
-   "explorer_layer": "Telemetry Collector"
+   "layer": "Telemetry Collector"
   },
   {
    "name": "Grafana Loki",
@@ -393,7 +393,7 @@
    "issue": "#465",
    "limitation": "Holds telemetry of synthetic runs only.",
    "decision_record": "ADR-0011",
-   "explorer_layer": "Observability"
+   "layer": "Observability"
   },
   {
    "name": "Grafana Tempo",
@@ -414,7 +414,7 @@
    "issue": "#465",
    "limitation": "Holds telemetry of synthetic-mode runs only; nothing reads it automatically.",
    "decision_record": "ADR-0012",
-   "explorer_layer": "Observability"
+   "layer": "Observability"
   },
   {
    "name": "Prometheus",
@@ -437,7 +437,7 @@
    "issue": "#354",
    "limitation": "Scrapes the warehouse exporter only while it runs; retention two days.",
    "decision_record": "ADR-0013",
-   "explorer_layer": "Observability"
+   "layer": "Observability"
   },
   {
    "name": "Grafana",
@@ -461,7 +461,7 @@
    "issue": "#354",
    "limitation": "Local only; alerts go to a local webhook.",
    "decision_record": "ADR-0014",
-   "explorer_layer": "Observability"
+   "layer": "Observability"
   },
   {
    "name": "In-repo log template miner",
@@ -476,7 +476,7 @@
    ],
    "packages": [],
    "last_live_check": null,
-   "explorer_layer": "AIOps"
+   "layer": "AIOps"
   },
   {
    "name": "Drain3",
@@ -508,30 +508,6 @@
    ],
    "packages": [],
    "last_live_check": "2026-11-28"
-  },
-  {
-   "name": "React, TypeScript and Vite",
-   "category": "analytical or presentation platform",
-   "status": "used",
-   "role": "Local static explorer of the committed results.",
-   "consumers": [
-    "site/src/main.tsx"
-   ],
-   "evidence": [
-    "site/package.json"
-   ],
-   "packages": [
-    "react",
-    "react-dom",
-    "react-router-dom",
-    "typescript",
-    "vite",
-    "vitest",
-    "jsdom"
-   ],
-   "last_live_check": null,
-   "limitation": "Kept local; not hosted.",
-   "explorer_layer": "Interactive Explorer"
   },
   {
    "name": "Apache Kafka",

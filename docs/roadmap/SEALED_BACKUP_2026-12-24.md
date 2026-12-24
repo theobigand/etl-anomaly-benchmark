@@ -24,7 +24,7 @@ on the real data. gpg asks for the passphrase twice to write and once more to re
 ```bash
 cd "<thesis directory>/etl-anomaly-benchmark"
 export GPG_TTY=$(tty)   # lets gpg ask for the passphrase in this terminal
-tools/sealed_backup.sh .. etl-anomaly-benchmark/data "/Volumes/PHILIPS USB/etl-thesis-backup-2026-12-22"
+tools/sealed_backup.sh .. etl-anomaly-benchmark/data "<backup drive>"
 ```
 
 Keep the passphrase in a password manager or on paper, not on the drive or in this repository.

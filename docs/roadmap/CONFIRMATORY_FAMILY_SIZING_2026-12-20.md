@@ -9,7 +9,7 @@ of the form "between this value minus 20 and this value"). It opens no reserve c
 |---|---|
 | 2026-12-04 | The smallest effect of interest is registered at 0.05 recall points (provisionally). The authorized pilot runs; its primary result (mean difference 0.044, interval -0.056 to 0.145, standard deviation 0.181, 15 clusters) becomes known the same day. |
 | 2026-12-04 | The rule, with planning ratio 1.755 and design effect 1.3, gives 416 clusters at 0.05. No parameter is relaxed. |
-| 2026-12-19 | An amendment proposes 0.10 because 0.05 is unaffordable. Three further reasons given with it were withdrawn on 2026-12-20 after a model-assisted methodological review. The amendment is not in force. |
+| 2026-12-19 | An amendment proposes 0.10 because 0.05 is unaffordable. Three further reasons given with it were withdrawn on 2026-12-20 after an automated methodological review. The amendment is not in force. |
 
 Scientific relevance and statistical feasibility are separate questions. Nothing in the project establishes that 0.10 recall points is the smallest difference that matters to an operator; it is the smallest
 effect that the corpus can confirm. A confirmatory result at 0.10 is a statement about differences of at least that size and is inconclusive about smaller ones.
@@ -83,7 +83,7 @@ the reserve; it is listed as the next step, not done here.
 Normal scores, paired t tests, equal variance for rules and classical, one common correlation; 1,500 repetitions (error of about 0.01 on each power); steps of 20 clusters; the second and third contrasts
 use the recall-based planning values only as stand-ins. Binary or heavy-tailed cluster differences, unequal true gaps beyond the four scenarios, and curator-block resampling are not simulated.
 
-## 7. Paper, slides, Explorer
+## 7. Paper, slides
 
 No change in this cycle: the paper states that confirmatory sizing is a planning exercise and gives no confirmatory family requirement; a justified no-change. The withdrawal of 142 for the family is recorded here
 and in the freeze package.

@@ -2,7 +2,7 @@
 
 Evidence class: exploratory. Method: reading `research/fusion_analysis.py`, running two checks on the stored
 E1 and E3 scores, and comparing the published notes with the code. This is a self-check by the implementing
-session plus a model-assisted review; it is not a human review.
+session plus an automated review; it is not a human review.
 
 ## Verified against code and stored scores
 

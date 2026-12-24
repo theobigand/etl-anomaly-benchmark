@@ -1,5 +1,5 @@
 {
- "reader": "model-assisted reading of record titles, descriptions and related identifiers of the 90 new floor-meeting tables of the third draw; no data row, label or score was read",
+ "reader": "automated reading of record titles, descriptions and related identifiers of the 90 new floor-meeting tables of the third draw; no data row, label or score was read",
  "rows": [
   {
    "basis": "Supplement to a robotics paper with GPS and compass logs, videos and a source-code link for real-robot trials; distinct authors, no mirror or reuse stated.",

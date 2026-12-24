@@ -1,7 +1,7 @@
 # Independent review package for the pilot statistical design (#153, #154)
 
 Status: 2026-11-28, prepared for an independent statistical reviewer and for the owner. It is not a review, an approval or
-an authorization, and no reviewer is named: none has been recorded, and the model-assisted methodological assessment of
+an authorization, and no reviewer is named: none has been recorded, and the automated methodological assessment of
 2026-11 is not an independent review under the repository rules. The experiment freeze stays active; no benchmark table
 was read and no detector was run to produce anything below. This file supersedes the dated figures of
 [`pilot_review_package.md`](pilot_review_package.md) (written 2026-11-26) and indexes the current evidence; the decision

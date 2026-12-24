@@ -116,10 +116,6 @@ One path from evidence to page.
 
 [step 2] No silent zeros.
 
-[step 3] Local only.
-
-[step 4] No hosting.
-
 ## 13  What is used, only demonstrated, removed or not adopted
 
 The technology register is the record; a test checks it.
@@ -143,8 +139,6 @@ Nothing shown in a demonstration enters the thesis results.
 [step 3] Fault drill.
 
 [step 4] Warehouse.
-
-[step 5] Explorer.
 
 ## 15  What this engineering does not show
 

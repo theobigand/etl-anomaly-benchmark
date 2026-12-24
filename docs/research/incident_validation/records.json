@@ -1,6 +1,6 @@
 {
  "kind": "real incidents (public reports); not synthetic scenarios and not injected faults",
- "note": "Records were extracted from the pages by a delegated fetch reader (model-assisted) with no taxonomy fields; pages were read once in full by that reader. Dates and figures are as stated by the source. I3 and I4: analytics and logging part only.",
+ "note": "Records were extracted from the pages by a delegated fetch reader (automated) with no taxonomy fields; pages were read once in full by that reader. Dates and figures are as stated by the source. I3 and I4: analytics and logging part only.",
  "records": [
   {
    "id": "I1",

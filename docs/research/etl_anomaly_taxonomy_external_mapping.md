@@ -1,6 +1,6 @@
 # Mapping of the working taxonomy (v0.5) to the Catalog of Data Errors, 2026-12-11 (relations updated 2026-12-21)
 
-Issue F-02 (#310), second acceptance criterion. Evidence class: desk research, model-assisted; not independent review and not a validation of the taxonomy.
+Issue F-02 (#310), second acceptance criterion. Evidence class: desk research, automated; not independent review and not a validation of the taxonomy.
 Data: `etl_anomaly_taxonomy_external_mapping.json`; consistency: `research/tests/test_taxonomy_mapping.py`.
 
 ## Sources and how deeply each was read
@@ -46,7 +46,7 @@ In the other direction, 15 leaves of the project have no counterpart in the Cata
 3. D8 text-level corruption, D9 inconsistent representation: need text-capable detectors; defer until a text unit exists in the protocol.
 4. T4, T5, X3, O1, O2, W1: already candidates; their data structures belong to M08 and M13 work, not to this issue.
 
-## Readings of 2026-12-22 (partial, model-assisted)
+## Readings of 2026-12-22 (partial, automated)
 
 Rahm and Do (2000), pages 1 to 5, is a classic ETL data-problem classification that was listed as not found. Its missing (dummy) values, misfielded values, dependency violations, duplicates and unit differences correspond to leaves D7, D10, M3, D11 and D9. Three of its cases have no leaf: a reference that exists but is wrong, values embedded in one field, and differing aggregation levels across sources. It was not coded entry by entry, so the mapping counts above do not include it. Reading log: `verification/literature/source_readings_2026-12-22.md`.
 
@@ -87,5 +87,5 @@ anomalies, so no category can be an exact counterpart of a leaf. Shares are the 
 | logical errors: calls to missing attributes or methods (2%) | gap | none (closest X3) | a programming defect; visible here only if the job fails |
 
 Reading: the categories the taxonomy covers weakly are causes (casts, encodings, function defects),
-which a data-level benchmark sees only through their effects. The mapping is model-assisted and not
+which a data-level benchmark sees only through their effects. The mapping is automated and not
 an independent validation.

@@ -60,11 +60,11 @@ the batch and event-window figures).
 | #339 independent injectors | open, mostly done | Nine second mechanisms with identities and versions, independent validators, a registered two-seed sensitivity study. Prevalence, training-contamination and label-definition axes need engine support and were not run. |
 | #340 operator coverage | open, mostly done | Fifteen tabular operators have a validator and negative controls; the inventory lists seven fault types where a second mechanism would be meaningless. Cross-column schema and chronological faults remain candidates. Historical operators are unchanged; one historical defect (ineffective labelled rows in the column exchange) is reported, not fixed. |
 | #302, #310 literature and taxonomy | open | Taxonomy 0.3 (34 leaves, 26 with operators), mapping 0.3 with no gap entry; reading log started but only one source was read at search-result depth. No incident support for any leaf. |
-| #311 evidence classes | open | Audit written; paper, deck and Explorer carry no unqualified real-world claim by term search; documented-incident and incident-inspired classes are empty. |
+| #311 evidence classes | open | Audit written; paper and deck carry no unqualified real-world claim by term search; documented-incident and incident-inspired classes are empty. |
 | #343 isolated cost, latency, memory, throughput | open | Registered quiet condition not met during the runs; no single-unit latency, batch-size throughput or fit-versus-score memory yet. |
 | #321, #337, #308 | open | Unchanged. |
 | Statistical validity, performance maps, adaptive selection | unchanged | The new study adds mechanism as a measured source of variation that those items should treat as an axis, not noise. |
-| Explorer and publication readiness | open | New study card; no visual inspection of the card was done beyond a successful build. |
+| publication readiness | open | New study card; no visual inspection of the card was done beyond a successful build. |
 | Confirmatory preparation | unchanged | Reserve sealed; nothing from this milestone was used to select or tune anything. |
 
 Next milestone, in order: (1) engine support for prevalence, contamination and label-definition axes with a registered extension of the mechanism study; (2) quiet-machine cost campaign plus latency and throughput infrastructure; (3) source-level literature completion and a first documented-incident search; (4) independent backup to a separate device (owner action).
@@ -77,7 +77,7 @@ Next milestone, in order: (1) engine support for prevalence, contamination and l
 | #340 operator coverage | open | every operator in the inventory now has an independent validator; cross-column schema and chronological faults are not implemented |
 | #321 incident and natural-anomaly search | open | search logged, one eligible natural source with a protocol; nothing coded under the incident coding rule, nothing evaluated |
 | #302, #310 literature and taxonomy | open | seven works read in part or full; no per-axis synthesis update; three mapping gaps without a leaf |
-| #311 evidence classes | open | claim review done for the manuscript; other Explorer pages unreviewed |
+| #311 evidence classes | open | claim review done for the manuscript; other reading tools pages unreviewed |
 | #343 cost, latency, throughput | open | latency, batch throughput and fit and score memory are measurable; no campaign run |
 
 Dependencies for the next work: the independent backup gates the extension campaign and the natural-telemetry run; the natural-telemetry run needs dataset registration and a chronological evaluation path, which the streaming and micro-batch protocols (#337, #343) also need; performance maps (#312) and adaptive selection (#322) should take mechanism, prevalence and contamination as axes and therefore follow the extension; root-cause analysis (#361) and the industrial scenarios (#353, #467) follow the platform direction (PR #469) and are not blocked by this milestone.

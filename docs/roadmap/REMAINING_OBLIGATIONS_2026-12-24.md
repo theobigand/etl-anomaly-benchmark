@@ -42,7 +42,7 @@ authorisation. Deferred.
 |---|---|
 | Incident layer follow-ups | #491, #492, #493 |
 | Package migration, generated references, public and private separation, BI tool evaluation | #327, #323, #319, #350 |
-| Explorer and design system, generation pipeline | #313, #306, #307 |
+| design system, generation pipeline | #313, #306, #307 |
 | Publication release, DOI and venue | #325 |
 | Incompatible structures and ineligible tables | #329 |
 | Optional agentic studies and agents | #104, #334, #362 |
@@ -70,7 +70,7 @@ opened. The open count is not a measure of completion.
 | #325 | venue, anonymised copy, release and DOI decision, rerun of release profiles | p2 | owner | no (publication only) | no |
 | #331 | confirmatory programme | p0, deferred | owner decisions | no | no |
 | #329 | ineligible tables and incompatible structures | p2 | new protocols | no | no |
-| #313 | Explorer criteria not yet verified | p1 | Explorer work | no | no |
+| #313 | reading tools criteria not yet verified | p1 | reading tools work | no | no |
 | #306 | shared design tokens and accessibility check | p1 | #313 | no | no |
 | #307 | one-command generation of all deliverables from facts | p1 | none | no | no |
 | #323 | generated architecture and API references | p1 | none | no | no |

@@ -1,6 +1,6 @@
 # Mapping to temporal and tabular taxonomies, 2026-12-24
 
-Issue #310. Model-assisted desk reading; not an independent review and not a validation of the
+Issue #310. Automated desk reading; not an independent review and not a validation of the
 taxonomy. It complements `etl_anomaly_taxonomy_external_mapping.md` (Catalog of Data Errors and
 pipeline root causes). Entries: `etl_anomaly_taxonomy_temporal_tabular_mapping.json`; checks:
 `research/tests/test_taxonomy_mapping.py`.

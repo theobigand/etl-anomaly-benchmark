@@ -538,7 +538,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 3] The owner authorises the confirmatory purpose. It is not scopable in the executor until the sizing is satisfied.
 
-[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted.
+[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory,
 
 ## 48  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 

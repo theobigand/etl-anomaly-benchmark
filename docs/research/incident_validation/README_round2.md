@@ -1,6 +1,6 @@
 # Taxonomy validation against public incidents: second round, 23 incidents, two blind coders (2026-12-19)
 
-Scope and honesty limits. This is model-assisted validation, not human validation. The 16 new records (I8 to I23) were
+Scope and honesty limits. This is automated validation, not human validation. The 16 new records (I8 to I23) were
 collected from primary engineering post-mortems by one delegated model reader that did not see the taxonomy
 (`records_round2.json`, search log `round2_search_log.md`, with 10 rejected sources). The fetch tool returned model-written
 summaries of the pages, not verbatim text, so every record is a reader's account of its source; 14 are marked high evidence

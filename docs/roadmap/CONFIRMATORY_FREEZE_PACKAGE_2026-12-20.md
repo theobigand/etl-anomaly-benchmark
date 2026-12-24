@@ -53,7 +53,7 @@ The cautious cluster count of the extended list (225) is 189 under the original 
 uploader, community or creator name of the Zenodo records as a link gives 152 (`ZENODO_LINKAGE_2026-12-20.md`). The single-contrast requirement is 107 raw clusters, so the single contrast is covered under every
 reading; the family is not covered under the conservative readings. The freeze record should state which reading it adopts and carry the others as sensitivity.
 
-## Review caveats (model-assisted methodological review, 2026-12-20)
+## Review caveats (automated methodological review, 2026-12-20)
 
 - The cautious margin for the family of three was 3 clusters on the first list (118 on the extended one); the duplication rule was changed twice after its first run, and counts under the original rule are not given.
 - Clusters are treated as independent for planning; the design effect 1.3 is not estimated for this list, and 121 of 177 earlier records are Zenodo records whose independence rests on stated authors.

@@ -29,4 +29,4 @@ What the table says, and does not say:
 Consequence for the comparisons: the rule-versus-neural contrasts describe the neural detectors at their library defaults. They are not best-achievable comparisons, and for Deep SVDD
 the default is measurably short of convergence on this check. The tuned-versus-default comparison (issue on the fair factorial comparison) is not done.
 
-Paper, slides and Explorer: the paper's internal-validity paragraph and the speaker note of the limitations slide state the finding; the Explorer shows no detector-training facts, so it is unchanged.
+Paper and slides: the paper's internal-validity paragraph and the speaker note of the limitations slide state the finding;

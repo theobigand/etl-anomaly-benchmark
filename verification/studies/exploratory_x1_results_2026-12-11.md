@@ -28,7 +28,7 @@ E4 per-cluster contrasts are not committed (only arm summaries), so E4 is outsid
 
 Reading, within limits: the sign of rule minus ML is positive for the registered arm and both scale arms and negative for shift 2, and each is stable to the removal of any single cluster or curator. For shift 8 the sign depends on which curator is removed, so that arm is inconclusive. About half the clusters come from one curator and the effective number of curators is below four of 35 clusters, so every statement is conditional on that concentration. These are descriptions of an exposed corpus, hypotheses for a future outcome-blind study, not tests.
 
-## Adversarial review (model-assisted, not human)
+## Adversarial review (automated, not human)
 
 1. Coverage gate. The rule "a descriptor must be known for at least 30 clusters" was fixed in code before any run but is not in the registered plan. It prevents a rank correlation on 19 points being reported as a result; it also means question 1 and 4 yield nothing. Disclosed here rather than relaxed.
 2. Repeated participation: the contrasts come from reports that already aggregate participations per cluster; X1 does not re-verify that aggregation.
@@ -45,7 +45,7 @@ Reading, within limits: the sign of rule minus ML is positive for the registered
 
 ## Deliverable synchronisation
 
-No change to the paper, slides or Explorer in this cycle: the result is partial, uncertified at its tier and carries no claim beyond description of an exposed corpus. It enters `research/publication_facts.py` only after the descriptor extraction, the mutation review and the corpus-level reading are complete.
+It enters `research/publication_facts.py` only after the descriptor extraction, the mutation review and the corpus-level reading are complete.
 
 ## Next steps
 

@@ -99,7 +99,7 @@ the observable behaviour behind the two records on the owner's word that remain 
 
 ### Equivalence decisions and their limits
 
-- **Authority.** The owner delegated equivalence verdicts to the assistant on 2026-11-16 and asked that a mutant
+- **Authority.** The owner delegated equivalence verdicts to automated analysis on 2026-11-16 and asked that a mutant
   that cannot be shown to differ be treated as equivalent. Records are in `verification/mutation_equivalence.json`
   under `sole_author_owner_review`; this is not independent peer review. The owner can revoke any record.
   The review of 2026-11-18 changed no record and no threshold. The later source correction changed `ml.py` and its records
@@ -121,7 +121,7 @@ the observable behaviour behind the two records on the owner's word that remain 
   test could kill, removed and covered by tests, and corrected wording. They are model reviews, not human approval.
   On 2026-11-18 no new model review was run: the seven weaker records, the two CPU-only records, the record
   bindings and the certified evidence were re-checked by direct probes and deterministic comparisons
-  (`evidence/final-review-2026-11-18/`). That check is the assistant's, not independent.
+  (`evidence/final-review-2026-11-18/`). That check is automated, not independent.
 - Five survivors of `verification/mutation_shards.py` are equivalent by analysis (`allow_nan=None`, an unused default,
   two length boundaries of an always-non-empty list, a falsy initial flag). They need no record: the unit passes raw.
 
@@ -138,7 +138,7 @@ the observable behaviour behind the two records on the owner's word that remain 
 - **Records.** `ml.py` was measured natively on Linux in the locked environment (run 44277267046, 248/261 raw), and its
   records rebound (`401c7bf`). Three accepted `PyODDetector.__init__` records (mutants 4, 5, 6) became killed and went back to
   `proposed` with an empty approver and date, with the technical finding recorded; this is a technical consequence of a test, not
-  a revocation by the assistant, and the owner is asked to confirm. The other nine received revalidation assessments; no verdict
+  an automated revocation, and the owner is asked to confirm. The other nine received revalidation assessments; no verdict
   was invented or changed.
 - **Replay.** The fix changed `src/`, hence the scientific fingerprint that binds every archived experiment record, and the
   lineage tests failed on `401c7bf`. With the owner's authorisation, the nine archived experiments (benchmark and fixed-split on

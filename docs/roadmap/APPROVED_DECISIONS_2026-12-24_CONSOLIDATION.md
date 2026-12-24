@@ -16,7 +16,6 @@ registration, unit approval, authorization, exposure or freeze requirements.
 - Use the seeded Deep SVDD variant in future applicable experiments; keep historical identities.
 - Human cost of defining and maintaining rules stays a documented limitation.
 - Reuse existing evidence where scientifically appropriate.
-- Verify the Explorer additions rather than duplicate them.
 - Consolidate existing literature, taxonomy mappings and candidate reviews before broader searches.
 - Keep verified independent backups of experimental evidence.
 - Keep the mutation-risk policy and classifications.

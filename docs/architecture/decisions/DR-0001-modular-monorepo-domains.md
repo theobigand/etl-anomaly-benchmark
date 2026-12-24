@@ -26,7 +26,7 @@ instrument share the namespace although they are separate systems by design. Mov
 | observability | 12 | logging, tracing, metrics, telemetry archives |
 | industrial | 8 | ELT, dbt, Spark, PostgreSQL, quality suites |
 | aiops | 13 | operational corpus, models, incidents, fusion |
-| publication | 13 | paper tables, facts, Explorer export, dashboard |
+| publication | 13 | paper tables, facts, reading tools export, dashboard |
 
 2. Allowed direction (lower to higher): contracts, kernel < fingerprint < datasets, detectors < faults < engine < statistics < verification;
    observability < industrial, aiops; publication may read everything and nothing may read publication.

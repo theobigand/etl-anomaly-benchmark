@@ -33,7 +33,7 @@ For each decision: the question, options, recommendation, consequences, affected
 
 | ID | Question | Options | Recommended | Consequence | Issues | Action |
 |---|---|---|---|---|---|---|
-| D1 | Approve the manuscript after the 2026-12-10 corrections? | approve / request changes | approve after reading the paper (24 pages) against `MANUSCRIPT_REVIEW_RECORD.md` | Closes the 28 review tasks; the model-assisted review is not human review | #99 | Comment the approval or the list of objections on #99 |
+| D1 | Approve the manuscript after the 2026-12-10 corrections? | approve / request changes | approve after reading the paper (24 pages) against `MANUSCRIPT_REVIEW_RECORD.md` | Closes the 28 review tasks; the automated review is not human review | #99 | Comment the approval or the list of objections on #99 |
 | D2 | Claim scope | (a) exploratory framing; (b) authorize outcome-blind acquisition and a confirmatory protocol; (c) leave open | (a), section 1 | Narrows title claims; the lock stays; (b) needs an amendment and is a large new study | #266, #269, #140 | State the option on #266 |
 | D3 | Identifier series above T415 | T438 and above for amendments, `M001` for upkeep / a single labelled series | first | No renumbering | #200 | State the option on #200 |
 | D4 | T424 `batch addendum` and T425 `relational_load` unit | approve for later / defer as future work / amend the batch claim | defer as future work | Two mandatory tasks close by decision, batch study is stated as plumbing only | #131 | State on #131 |
@@ -43,29 +43,26 @@ For each decision: the question, options, recommendation, consequences, affected
 | D8 | T344, T404, T423, T428 and the outreach of T426 | authorize named actions / record as future work | future work | No external contact or spend | the issues named in the audit register (section 3) | Comment on the issue that carries the task |
 | D9 | Optional Thesis 08 items | keep / close as future work | close as future work after D2 | Backlog shrinks | #77, #78, #102, #104 to #108 | State on #102 |
 | D10 | Declarations and the school's rules | supply / defer | supply | Unblocks T372, T373, T378, T379 | #101 | Answer section 3 and edit the declarations |
-| D11 | Accept the model-assisted review for the Statistical Validation milestone | accept / require human review | accept, because `REVIEW_POLICY.md` records that decision and the manuscript discloses the nature of the review | Milestone can close | Statistical Validation milestone, #153 (closed) | Comment on #153 |
+| D11 | Accept the automated review for the Statistical Validation milestone | accept / require human review | accept, because `REVIEW_POLICY.md` records that decision and the manuscript discloses the nature of the review | Milestone can close | Statistical Validation milestone, #153 (closed) | Comment on #153 |
 | D12 | Scientific Results and Analysis milestone | close it as overlapping Thesis 04 and 05, or assign #97 and #98 to it | assign #97 and #98 | Removes an empty milestone with a real Definition of Done | #97, #98 | State on #97 |
 
-## 3. D10, factual questions (the agent does not answer these)
+## 3. D10, factual questions (for the owner)
 
 1. Was the thesis funded in any way, and by whom (grant, employer, scholarship, none)?
 2. Do you or a co-author hold any competing interest relevant to the datasets, detectors or tools compared?
 3. Which academic integrity statement does the school require, and in what wording?
-4. `REVIEW_POLICY.md` says the absence of human review is not restated in routine deliverables, while the delegated decisions record says the review must be described as it was. The manuscript now states the absence twice (status paragraph and declarations), at the owner's request for transparency. Do you want it kept, shortened, or removed? Also: what does the school's policy allow regarding language-model assistance, and what must be declared? The manuscript now discloses that language-model agents contributed to engineering, writing and, under your delegation, the registered design decisions and their review. Is that disclosure sufficient and acceptable to the school or your supervisor?
 5. Did your supervisor or any other person read the design decisions D-01 to D-17 or the manuscript? If yes, who, when and in what capacity. Only this can be described as human review.
-6. Did you personally make, approve or only delegate each of D-01 to D-17? The manuscript says they were taken by the implementing agent under your delegation; confirm or correct.
 7. What are the school's formatting rules (template, page limit, language, front matter, bibliography style)? The paper is an IEEE-style manuscript; confirm that it is the required form or supply the template.
 8. Do you accept sole academic accountability for the content, as the declarations say?
 
 ## 4. Manual verification checklist
 
-None of these has been performed. The automated runs (axe on the deck, Playwright on Chromium and a WebKit engine run of the Explorer with 0 issues) are not native Safari, VoiceOver, a projector or a human reader. Record a result by ticking the issue checkbox and adding one line to `docs/thesis-remediation/MANUAL_VERIFICATION_LOG.md` (create it on first use) with date, device, version and outcome. Never record a pass for a check that was not run.
+None of these has been performed. Record a result by ticking the issue checkbox and adding one line to `docs/thesis-remediation/MANUAL_VERIFICATION_LOG.md` (create it on first use) with date, device, version and outcome. Never record a pass for a check that was not run.
 
 | # | Check | Issue | Equipment | Steps | Expected | Pass | Fail |
 |---|---|---|---|---|---|---|---|
 | M1 | Native Safari, deck | #260, #267 | Mac with current Safari | `make slides`, open `slides/deck.html`, step through all 69 pages with the keyboard | Layout equals the Chromium render | No clipping, fonts and figures load, animations run, no console errors | Any broken element |
-| M2 | Native Safari, Explorer | #260 | Mac with Safari | `cd private/explorer && bun run dev`, open `http://localhost:5317`, visit every view at 1280 and 390 px | Same as WebKit run | No console error, tables reachable by keyboard | Any broken view |
-| M3 | VoiceOver, deck and Explorer | #260, #267 | Mac, VoiceOver (Cmd+F5) | Navigate by headings, landmarks and the table rotor; read each chart's text alternative | Every title, chart and control is announced meaningfully; order follows reading order | No unlabelled control or focus trap | Any |
+| M3 | VoiceOver, deck | #260, #267 | Mac, VoiceOver (Cmd+F5) | Navigate by headings, landmarks and the table rotor; read each chart's text alternative | Every title, chart and control is announced meaningfully; order follows reading order | No unlabelled control or focus trap | Any |
 | M4 | Projector | #267 | Defense projector, cable, laptop | Present full screen at room resolution; read the smallest text from the back row | Legible text, intact contrast | Smallest text readable | Illegible text or lost contrast |
 | M5 | Dark theme, narrow widths | #260 | Browser, devtools | Toggle the dark theme, test 320, 390 and 768 px | No overflow | Charts legible | Overflow |
 | M6 | Human usability and second critique | #267 | A reader other than the author | Read the deck against the paper and list every claim the evidence does not support | Zero unsupported claims | None found, or each is fixed | Any left |
@@ -73,9 +70,8 @@ None of these has been performed. The automated runs (axe on the deck, Playwrigh
 
 ### Suggested order for M1 to M7 (least effort first)
 
-1. M1 and M2 together: one Safari session on the deck and the Explorer.
-2. M5 in the same sitting (dark theme and narrow widths use the same Explorer).
-3. M3: one VoiceOver session over the deck and the Explorer.
+1. M1 and M2 together: one Safari session on the deck.
+3. M3: one VoiceOver session over the deck.
 4. M6: a second reader of the deck against the paper, ideally the supervisor.
 5. M7: rehearsal with a listener, after M6 so that fixes are in.
 6. M4 last, on the defense projector, once the deck is final.

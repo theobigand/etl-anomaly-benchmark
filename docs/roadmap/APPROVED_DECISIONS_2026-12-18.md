@@ -28,12 +28,12 @@ used by a finished study, or a sealed partition.
    effect of the 2026-12-04 record; the pilot's own deficit (416 clusters needed against 56 available for the narrow contrast) is why
    acquisition is the next scientific bottleneck, not a later nicety.
 6. **Review.** Where a consequential choice benefits from a second view, an adversarial review is run and recorded under
-   `docs/roadmap/council/`, described exactly as it was carried out.
+   the decision record, described exactly as it was carried out.
 
 ## Limits that stay
 
 No result is fabricated or restamped. Sealed archives, fingerprints and the protected reserve are not opened. The paper, slides and
-Explorer stay local and are not deployed. The executor still requires a freeze lift for the purpose, an approved unit and a bound
+The executor still requires a freeze lift for the purpose, an approved unit and a bound
 authorization record for every real run.
 
 ## Not checked

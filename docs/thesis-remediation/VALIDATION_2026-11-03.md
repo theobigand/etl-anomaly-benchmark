@@ -7,7 +7,7 @@ neither issue nor any parent milestone is complete.
 
 ## Checks and outcomes
 
-Commands use `export PATH=/Users/theo/miniconda3/envs/etl-benchmark/bin:$PATH`
+Commands use `export PATH=<home>/miniconda3/envs/etl-benchmark/bin:$PATH`
 in the existing environment, without dependency installation or upgrades.
 
 - **Baseline, before edits:** `pytest tests/test_metric_contract.py tests/test_publication_tables.py tests/test_manuscript_claims.py tests/test_artifact_lineage.py -q` — 38 passed.

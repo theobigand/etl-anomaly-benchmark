@@ -24,7 +24,7 @@ cluster was opened.
 
 ## Origin reading of the 70 floor-meeting tables
 
-A model-assisted reading of each record's title, description and related identifiers (`verification/evidence/acquisition_zenodo_2026-12-19/origin_reading.json`; no data row,
+An automated reading of each record's title, description and related identifiers (`verification/evidence/acquisition_zenodo_2026-12-19/origin_reading.json`; no data row,
 label or score was read). Four tables leave the reserve: a teaching dataset that ships with a plotting package, annotations of a credentialed clinical database, a course
 exercise test file, and a record whose creator field is withheld. Three web-scraping exercises from one course family are read as one block. That leaves 66 tables: 66 clusters
 on the best reading and 64 on the cautious one. Time order and upstream licence terms were still not read. All 70 tables load through the executor's table loader (`tools/registry_loadability.py`,
@@ -36,7 +36,7 @@ Counting only tables that meet the floor, the independent clusters available for
 the origin reading, and 66 from Zenodo after its origin reading (64 on the cautious reading): 94 on the cautious reading and 122 on the best case. The best reading passes the 107 clusters the registered rule needs at an effect of
 0.10 and design effect 1.3 (122), the cautious reading does not (94), and both fall far short of the 416 needed at 0.05.
 
-## Paper, slides and Explorer
+## Paper and slides
 
 No change: the acquired tables are not evaluated, the published corpus counts describe the evaluated corpus, and the confirmatory availability is a planning figure that none of the
 three artifacts reports. The amendment note for the confirmatory effect (`verification/confirmatory_effect_amendment_2026-12-19.md`) changes nothing they state either.

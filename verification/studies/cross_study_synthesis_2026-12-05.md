@@ -91,6 +91,6 @@ Confirmatory execution is not authorized. The 31 unevaluated reserved clusters a
 from confirmatory eligibility. No `pending_selection` group remains. The 14 Monash records and `openfda_drug_label` still need upstream terms or a governed view before any use.
 No confirmatory claim is made anywhere in this program.
 
-## Review findings and their resolution (model-assisted engineering review, 2026-12-05; fixed 2026-12-06)
+## Review findings and their resolution (automated engineering review, 2026-12-05; fixed 2026-12-06)
 
 The four confirmed defects were fixed test-first: `research/operational_performance.py` now includes timeouts (at the 900 s limit, sized from completed siblings) in the size and scaling lower-bound sections and in the cost front, keeps `missing_artifact` apart from detector failures and in the failure-reason table, and reports a cell made only of failed runs as counts without a distribution; `research/corpus_disposition.py` now treats a reserved cluster as confirmatory capacity only when no group of the cluster is evaluated, ledger-exposed or audit-exposed and the audit describes every group, and otherwise returns `reserved_outcome_exposed` or `reserved_exposure_unknown`. The committed disposition counts are unchanged. One result changed: the P-NEST cost front is `rule_baseline`, not `knn` (4 of 8 `knn` runs time out, so its median runtime is a lower bound of about 470 s, not 9.7 s). The pooled-arm Holm family of E3 was computed on 2026-12-06.

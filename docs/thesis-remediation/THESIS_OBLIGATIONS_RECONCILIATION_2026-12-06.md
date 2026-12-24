@@ -1,7 +1,7 @@
 # Thesis 02 to 07 obligations: reconciliation of the unchecked tasks (2026-12-06)
 
 Evidence class: repository audit of the canonical checklists against the implementation, tests, protocols and archived results in
-this repository. Model-assisted classification; it is not an independent review and it is not scientific attestation. No experiment
+this repository. Automated classification; it is not an independent review and it is not scientific attestation. No experiment
 was run, no confirmatory data were read, no requirement was weakened and the confirmatory lock stays active.
 
 An unchecked box is not an unfinished task, and an existing file is not a fulfilled criterion. Each unchecked task of the volumes
@@ -88,7 +88,7 @@ Exploratory study E4 (issue #285) raised exploratory coverage from 96 to 185 of 
 the state before E4 and is kept as written. E4 answers no existing T-task differently and adds no obligation the thesis must meet: it
 is an exploratory extension tracked by #285, `verification/studies/exploratory_e4_small_sources_2026-12-06.md` and its execution
 erratum. Recommendation: do not add `T438` for E4. If the owner adopts option A, the next thesis requirement, if one ever arises, is
-`T438`; E4-related maintenance (manifest, mutation records, Explorer) belongs to the `M` series. Not applied: this is an owner decision.
+`T438`; Not applied: this is an owner decision.
 
 ## Per-task dispositions
 
@@ -370,7 +370,7 @@ erratum. Recommendation: do not add `T438` for E4. If the owner adopts option A,
 | T424 Run a variance pilot of 24 to 48 sources at batch level; estimate the between... | OWN | the batch-level addendum (`verification/batch_pilot_addendum_proposal.md`) needs approval before the variance pilot |
 | T425 Add relational sources (two or more tables with keys) and the referential-int... | OWN | the `relational_load` unit is not approved (addendum 10.6); the operator and key declarations are done |
 | T428 Check realism where natural labels exist: natural chronological series aggreg... | LOCK | needs batch-level results on natural-label series, which need the freeze lifted |
-| T429 Update the manuscript, slides, coverage generator and evidence index together... | LIM | paper, deck, site and Explorer carry the exploratory program; the remainder follows results that do not exist |
+| T429 Update the manuscript, slides, coverage generator and evidence index together... | LIM | paper and deck carry the exploratory program; the remainder follows results that do not exist |
 | T430 Account for source families (lineage) in the coverage matrix for the batch st... | LIM | generation is done (`research/study_coverage.py`, 235 groups, 231 clusters); the manuscript matrix follows T429 |
 
 Unticked tasks marked REV concern manuscript wording (volume 10). The manuscript is a private local deliverable; its statements are

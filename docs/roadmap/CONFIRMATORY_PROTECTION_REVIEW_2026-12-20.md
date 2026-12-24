@@ -1,6 +1,6 @@
 # Confirmatory protection review (2026-12-20)
 
-Scope: the detector-evaluation milestone of 2026-12-20 (fit-cap, tuned-neural and factorial studies, detector inventory, run reconciliation, evidence-class protocols, Explorer). The owner approved this review on 2026-12-20.
+The owner approved this review on 2026-12-20.
 
 ## Findings
 

@@ -23,7 +23,7 @@ milestones stay attached to closed issues. Counts come from `docs/maintenance/tr
 | M13 AIOps Benchmark | Apr 11 to May 31 | M11 | 3 | none | 3 |
 | M14 Agentic Systems | May 1 to May 31 | M12, M13 | 2 | #104 to #108 | 0 |
 | M15 Analytics and BI | May 1 to Jun 5 | M10 | 3 | none | 0 |
-| M16 Explorer and Design System | Feb 11 to Jun 5 | M09 (ST-02) | 3 | #260, #267 | 0 |
+| M16 reading tools and Design System | Feb 11 to Jun 5 | M09 (ST-02) | 3 | #260, #267 | 0 |
 | M17 Documentation and Reproducibility | continuous, gate Jun 5 | all | 3 | #84, #100, #103 | 43 |
 | M18 Scientific Publication | continuous, gate Jun 11 | M09, M16, M17 | 3 | #99, #101, #259, #272 | 39 |
 
@@ -38,17 +38,17 @@ milestones stay attached to closed issues. Counts come from `docs/maintenance/tr
 | 3 | Detector ecosystem, AutoML, independent injectors, sensitivity, batch, micro-batch, streaming, cost campaigns | not started |
 | 4 | Exploratory statistics, performance maps, selector, fusion, event-driven platform | not started |
 | 5 | Observability, MLOps, AIOps, agents, confirmatory readiness | not started |
-| 6 | Remaining campaigns, integration, BI and Explorer, package, manuscripts, presentations, portfolio | not started |
+| 6 | Remaining campaigns, integration, BI, package, manuscripts, presentations, portfolio | not started |
 
 Outcome-blind acquisition (D-01) and the literature review (F-01) start in month 1 or 2 because everything scientific waits on them.
 
 ## Capacity estimate
 
-Method: effort ranges in agent working days per milestone, anchored on observed throughput (57 platform issues in four days, 2026-11-26 to 29, mostly
+Method: effort ranges in working days per milestone, anchored on observed throughput (57 platform issues in four days, 2026-11-26 to 29, mostly
 documentation and synthetic checks; E1 to E4 executed in three days once the executor existed) and discounted for gates (local suite about 11 minutes,
 hosted `test` job about 28 minutes), review rounds and the 16 GB host.
 
-| Milestones | Agent days |
+| Milestones | Working days |
 |---|---|
 | M01, M02, M17 | 24 to 37 |
 | M03, M04 | 35 to 60 |

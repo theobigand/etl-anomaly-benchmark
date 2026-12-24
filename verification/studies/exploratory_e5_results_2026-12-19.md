@@ -43,5 +43,5 @@ memory was 222 to 341 MB; the maximum was 1.16 GB. No run approached the 900 s t
 
 ## Not done
 
-Fusion analysis, and the update of the paper, slides and Thesis Explorer
+Fusion analysis, and the update of the Paper and slides
 from these numbers (tracked as the next step, from shared facts).

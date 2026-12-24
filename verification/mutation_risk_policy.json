@@ -633,14 +633,6 @@
    "level": "L4",
    "reason": "Fixed-threshold alerts under controlled score shifts, shift definitions and monitor trigger conditions govern the T170 and T171 conclusions."
   },
-  "research/site_export.py": {
-   "level": "L2",
-   "reason": "Public-safe static JSON and media exporter for the standalone interactive thesis explorer; enforces forbidden-token checks and never accesses raw dataset views or secrets; outside the scientific fingerprint (ADR-0001)."
-  },
-  "research/site_studies.py": {
-   "level": "L2",
-   "reason": "Projects committed analysis, specification and reconciliation files of the exploratory studies into the payload of the local thesis explorer, so a defect misreports an already committed number in a private deliverable but changes no run, result or fingerprint; it reads no dataset view and fits no detector."
-  },
   "research/small_source_panel.py": {
    "level": "L3",
    "reason": "Outcome-blind selection of the small-source study population from load-only probe rows, with the confirmatory reserve excluded; a wrong selection silently changes which sources the study covers or touches the reserve."
