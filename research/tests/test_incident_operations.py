@@ -201,7 +201,9 @@ def test_diagnosis_tasks_are_scored_apart(pools):
         ),
     )
     lines = diag.console_lines(pools["test"], model, ref, "advisory")
-    golden("console", lines)
+    # the version digests raw floats, which differ in their last bits between platforms
+    assert {r["model_version"] for r in lines} == {model["version"]}
+    golden("console", [{**r, "model_version": "the served model"} for r in lines])
     text = json.dumps(lines)
     assert not any(word in text for word in (*iw.DEVELOPMENT, "identifiable", "roots"))
 
