@@ -78,7 +78,7 @@ def build(deck, d):
             a = body_[key]["analysis"]
             lo, hi = a["bootstrap_ci95"]
             sv += G(line(_x(lo), y + off, _x(hi), y + off, role, sw=5) + shape(kind, _x(a["mean"]), y + off, 11, role), st, "rise", d=i * 60)
-    sv += G(shape("c", 1100, 0, 10, "data") + T(1124, 8, "First", 24) + shape("s", 1210, 0, 10, "alt") + T(1234, 8, "Repetition, one curator", 24), 2, "fade")
+    sv += G(shape("c", 990, 0, 10, "data") + T(1014, 8, "First", 24) + shape("s", 1100, 0, 10, "alt") + T(1124, 8, "Repetition, one curator", 24), 2, "fade")
     exc = [a for a, b in d.TAB_ARMS if not b["recurrence"]["same_sign"]]
     sv += G(T(0, 590, f"Same sign in {len(d.TAB_ARMS) - len(exc)} of {len(d.TAB_ARMS)} arms; the exception, {_arm(exc[0])}, has a first-study mean near zero.", 24, "tx"), 3, "rise")
     body = svg(1440, 620, sv, "Rule minus ML recall per tabular arm, first study against repetition, with bootstrap intervals", 80, 215)
@@ -206,7 +206,7 @@ def build(deck, d):
     ], steps=2, layout="table")
 
     # ------------------------------------------------------------ what it supports
-    rows = [("Supported", "The contrast between detector families depends on the fault mechanism and severity, in the first study and its repetition (one curator, so not fully independent).", "ok"),
+    rows = [("Supported", "The family contrast depends on fault mechanism and severity, in the first study and its repetition (one curator).", "ok"),
             ("Supported", "Complementarity exists; plain rank fusion at an equal budget does not recover it.", "ok"),
             ("Not supported", "Any universal ranking of detectors, or equivalence where an interval contains zero.", "fault"),
             ("Not supported", "A confirmatory claim: only 22 unexposed clusters remain and the sizing asks for 416.", "fault")]
