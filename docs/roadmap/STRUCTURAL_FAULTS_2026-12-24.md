@@ -65,3 +65,6 @@ unchanged. They are in the fault inventory. Results:
 `verification/studies/hybrid_batch_results_2026-12-23.md` and
 `verification/studies/structural_and_ramp_results_2026-12-23.md`. The detail and aggregate unit was
 evaluated on synthetic tables in the second file.
+
+The gradual ramp was then compared with a step on 23 exposed real series:
+`verification/studies/hybrid_followup_results_2026-12-24.md`.

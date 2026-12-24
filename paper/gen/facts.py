@@ -457,8 +457,8 @@ put("cmpOracleAboveTuned", _cb["oracle_reference"]["oracle_minus_tuned_encoded"]
 put("cmpSameReading", sum(v["same_reading"] for v in _ce["replicate_seed"].values())); put("cmpContrasts", len(_ce["replicate_seed"]))
 put("cmpTextRepGain", _ce["by_operator"]["invalid_category"]["contrasts"]["representation_effect"]["mean"], "+.2f")
 put("cmpNumericRepLoss", _ce["by_operator"]["scale"]["contrasts"]["representation_effect"]["mean"], "+.2f")
-_cost = j(_ev / "isolated-cost-2026-12-21/analysis/cost_report.json")
-put("costRuns", _cost["runs_recorded"]); put("costUnstableRuns", _cost["runs_flagged_unstable"]); put("costTables", len(_cost["cells"]))
+_cost = j(_ev / "isolated-cost-2026-12-24/report.json")
+put("costRuns", _cost["runs_recorded"]); put("costUnstableRuns", _cost["runs_flagged_unstable"]); put("costTables", sum(t.startswith("openml_") for t in _cost["cells"]))
 _cf, _cc = _cost["comparisons"]["family"], _cost["comparisons"]["capped_over_uncapped"]
 put("costAeVsRule", _cf["autoencoder / zscore"]["end_to_end"]["median"], ".0f"); put("costLunarVsRule", _cf["lunar / zscore"]["end_to_end"]["median"], ".0f")
 put("costLunarCap", _cc["lunar_cap5000 / lunar"]["end_to_end"]["median"], ".2f"); put("costTunedForest", _cost["comparisons"]["tuned_over_default"]["iforest_tuned / iforest"]["end_to_end"]["median"], ".0f")
@@ -531,6 +531,24 @@ for _k, _n in (("constraint_rules", "Rules"), ("knn", "Knn"), ("rules+knn", "Pai
     put("hy" + _n + "Ap", _hc[_k]["ap"], ".2f"); put("hy" + _n + "Recall", _hc[_k]["recall"], ".2f"); put("hy" + _n + "Far", _hc[_k]["false_alert_rate"], ".2f")
 _gap = [r["ap"]["mean"] for r in _hy["primary"] if r["budget"] == 0.05 and r["against"] == "constraint_rules"]
 put("hyApGapLo", -max(_gap), ".2f"); put("hyApGapHi", -min(_gap), ".2f")
+_hf = j(_ev / "hybrid-followup-2026-12-24/report.json")["arms"]
+_hm = {a: {(r["labelling"], r["method"]): r for r in _hf[a]["methods"]} for a in _hf}
+_hs = _hf["short"]["hybrids_against_rules"]["effective"]
+put("hfClusters", len(_hf["short"]["clusters"]))
+put("hfValLo", min(_hf["short"]["validation_loads"].values())); put("hfValHi", max(_hf["short"]["validation_loads"].values()))
+for _k, _n in (("ap", "Ap"), ("matched_5", "Matched"), ("recall", "Recall"), ("false_alert_rate", "Far")):
+    _v = [r[_k]["mean"] for r in _hs]
+    put("hf" + _n + "Lo", min(_v), "+.2f"); put("hf" + _n + "Hi", max(_v), "+.2f")
+put("hfRulesFar", _hm["short"]["effective", "constraint_rules"]["false_alert_rate"]["mean"], ".2f")
+put("hfRulesPairRecall", _hm["replay"]["as_run", "rules+knn"]["recall"]["mean"], ".2f")
+put("hfRulesReplayRecall", _hm["replay"]["as_run", "constraint_rules"]["recall"]["mean"], ".2f")
+_bym = {(r["method"], r["mechanism"]): r["matched_5"] for r in _hf["short"]["by_mechanism"]}
+put("hfSpreadRules", _bym["constraint_rules", "spread_change"], ".2f"); put("hfSpreadPair", _bym["rules+knn", "spread_change"], ".2f")
+put("hfSchemaRules", _bym["constraint_rules", "schema_drop"], ".2f"); put("hfSchemaPair", _bym["rules+knn", "schema_drop"], ".2f")
+_rp = j(_ev / "hybrid-followup-2026-12-24/ramp.json")
+put("rampClusters", len(_rp["clusters"]))
+_rd = [-c["ramp_minus_step"]["mean"] for c in _rp["contrasts"]]
+put("rampGapLo", min(_rd), ".2f"); put("rampGapHi", max(_rd), ".2f")
 _cb = j(_ev / "combination-2026-12-23/report.json")
 _cp = _cb["policies"]
 put("cbClusters", _cb["clusters"]); put("cbCurators", _cb["curators"])

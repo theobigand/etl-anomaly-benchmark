@@ -181,7 +181,7 @@ CMP_NUMERIC, CMP_ENCODED = (
 )
 CMP_DOM = _CMP["contrasts"]["domain_knowledge_effect"]["mean"]
 CMP_REP = _CMP["contrasts"]["representation_effect"]["mean"]
-_COST = json.loads((_EV / "isolated-cost-2026-12-21/analysis/cost_report.json").read_text())
+_COST = json.loads((_EV / "isolated-cost-2026-12-24/report.json").read_text())
 COST_RUNS, COST_UNSTABLE = _COST["runs_recorded"], _COST["runs_flagged_unstable"]
 _NR = json.loads((_EV / "neural-reliability-2026-12-21/reliability_report.json").read_text())[
     "repro"
@@ -245,6 +245,9 @@ TEMPORAL = {name: {r["detector"]: r.get("difference", r.get("mean")) for r in fo
 _HY = json.loads((ROOT / "verification/evidence/hybrid-batch-2026-12-23/report.json").read_text())
 HYBRID = {r["method"]: r for r in _HY["cells"] if r["budget"] == 0.05}
 HYBRID_CLUSTERS = _HY["clusters"]
+_HF = json.loads((ROOT / "verification/evidence/hybrid-followup-2026-12-24/report.json").read_text())["arms"]["short"]
+FOLLOWUP = {r["method"]: {k: r[k]["mean"] for k in ("ap", "matched_5", "recall", "false_alert_rate")} for r in _HF["methods"] if r["labelling"] == "effective"}
+FOLLOWUP_CLUSTERS = len(_HF["clusters"])
 MATRIX = json.loads(
     (ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json").read_text()
 )

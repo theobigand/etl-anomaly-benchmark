@@ -36,6 +36,10 @@ def tasks(spec: dict) -> list[dict]:
     rows = []
     for table in spec["tables"]:
         for cell in spec["cells"]:
+            if "tables" in cell and table["group"] not in cell["tables"]:
+                continue
+            if "cells" in table and cell["id"] not in table["cells"]:
+                continue
             if cell.get("max_train_rows") and table["train_rows"] > cell["max_train_rows"]:
                 continue
             reps = cell.get("repetitions", spec["repetitions"])
@@ -162,6 +166,8 @@ def run_task(task: dict, spec: dict, cell: dict, timeout: int) -> dict:
         "--seed",
         str(spec["seed"]),
     ]
+    if cell.get("latency"):
+        command.append("--latency")
     env = {k: v for k, v in os.environ.items() if k != "ETL_TUNING_CHECKPOINT_DIR"} | THREADS
     env["OBJC_DISABLE_INITIALIZE_FORK_SAFETY"] = "YES"
     started = time.perf_counter()

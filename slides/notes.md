@@ -412,7 +412,7 @@ Cap, tuned neural detectors and factorial pilot (exploratory, three studies regi
 
 Rules versus models with domain knowledge (exploratory, injected faults on six real tables, registered before the runs): at equal resources (5,000 training rows, defaults) mean recall at the 1% budget is 0.18 for generic rules, 0.27 and 0.34 for numeric-only and encoded learned detectors, and 0.73 for domain-oracle rules. The oracle reads its constraints from the complete clean table, so its contrast with generic rules (+0.57) is an information-advantaged upper bound, not a fair comparison, and the human cost of writing such rules is not measured. The encoded representation changes mean recall by +0.07 net: it lets learned detectors see text faults at all and slightly lowers recall on numeric faults. Tuning inside bounded spaces keeps the ordering.
 
-Cost and reliability (exploratory): 560 isolated cost runs, one process at a time under a registered quiet-machine protocol on a machine with ambient load, so 152 runs were flagged by the calibration probe and ratios are more reliable than seconds. Deep SVDD reruns were never bit-identical (0 of 36 pairs) and all were identical once the Python and numpy generators were also seeded (36 of 36), so the cause is unseeded generators, not threads; its rankings and recall were stable between reruns. Not a statement about real ETL faults.
+Cost and reliability (exploratory): 612 isolated cost runs, one process at a time under a registered quiet-machine protocol on a machine with ambient load, so 7 runs were flagged by the calibration probe and ratios are more reliable than seconds. Deep SVDD reruns were never bit-identical (0 of 36 pairs) and all were identical once the Python and numpy generators were also seeded (36 of 36), so the cause is unseeded generators, not threads; its rankings and recall were stable between reruns. Not a statement about real ETL faults.
 
 Sensitivity to the fault-generation mechanism (exploratory, injected faults on six real tables, registered before the runs): 14 paired contrasts that change only how the fault is generated. A multiplicative factor instead of an additive shift changes mean recall by +0.25, an ordered-pair reversal instead of a column exchange by +0.21, a true blank instead of a placeholder by -0.17; the sign agrees under a replicate seed in 14 of 14 contrasts. Injected faults only: prevalence, training contamination and label definition were not varied, and nothing here speaks to natural anomalies or incidents.
 
@@ -466,13 +466,13 @@ The splits were fixed by calendar month, without looking at where the anomalies 
 
 [step 2] Removing the past seven-day mean usually hurts, most on the compressor. These datasets had visible outcomes before the study.
 
-## 41  Hybrid pipelines did not rank better than the rules alone  (table, paper, 2 steps)
+## 41  Hybrid pipelines were not better than the rules at equal false alerts  (table, paper, 2 steps)
 
-A registered pilot gave each hybrid pipeline the same reference loads and alert budget as each of its parts.
+A registered follow-up gave each pipeline the same reference and validation loads and alert budget as each of its parts.
 
-[step 1] The declared rules rank faulty loads better than the learned detector alone.
+[step 1] The declared rules rank faulty loads far better than the learned detector alone.
 
-[step 2] Hybrids find more faulty loads but also raise more false alerts, so this is not a gain at equal false alerts. No method held the nominal budget with so few validation loads.
+[step 2] Hybrids raise more alerts and so find more faulty loads, but at a matched false-alert rate they find fewer. No method held the nominal budget. An earlier pilot's recall gain came from a threshold set too low.
 
 ## 42  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 
