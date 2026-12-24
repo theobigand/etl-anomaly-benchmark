@@ -19,11 +19,11 @@
    "threshold": 90
   },
   "research/incident_rca.py": {
-   "eligible": 1246,
-   "killed": 1164,
+   "eligible": 1265,
+   "killed": 1183,
    "level": "L2",
-   "raw_score": 93.42,
-   "source_sha256": "7317dc3f019fe5bd01fff2ab2eabb1520fd3493ed401b73f41970011e80fd9fb",
+   "raw_score": 93.52,
+   "source_sha256": "4f18f84f2de72bc74539c8a9bc1025ba284cef581534098c72637ea84011e21c",
    "status": "PASS_RAW",
    "survived": 82,
    "threshold": 90
@@ -257,5 +257,6 @@
    "research.incident_world.x__observe__mutmut_26",
    "research.incident_world.x__observe__mutmut_48"
   ]
- }
+ },
+ "updated_2026_12_24": "reliability round: incident_rca measured again at aa32a03a3f6a; a timeout counts as killed"
 }
