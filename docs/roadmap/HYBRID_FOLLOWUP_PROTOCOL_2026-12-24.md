@@ -87,6 +87,6 @@ learned stage and not by the rules; stage seconds; lag-one correlation of clean 
 On the long tables, the first 5,000 rows of each cluster: the first half fits, a segment of 48 rows
 at a seeded place in the second half receives a step or a linear ramp of the same length and peak,
 in the continuous column of largest reference spread, at 1, 2 and 4 reference standard deviations,
-20 seeds. Detectors: z-score, residual against a trailing 24-row mean, one-step linear forecast, as
+20 seeds. Detectors: z-score, seven-day residual (trailing 168 rows, at least 24), one-step linear forecast, as
 in the synthetic pilot. Metric: ROC area over the rows of the second half; step and ramp paired by
 cluster. A table with fewer than 2,000 rows or no varying column is listed as not eligible.
