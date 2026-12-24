@@ -94,7 +94,7 @@ The point is traceability and reversibility, not model quality.
 
 [step 1] Promotion records its gate metrics.
 
-[step 2] Exercised on synthetic scenarios only.
+[step 2] Exercised on synthetic scenarios only; nothing is remediated automatically.
 
 ## 11  Root cause is a ranked candidate, never a verdict
 
@@ -140,9 +140,11 @@ Nothing shown in a demonstration enters the thesis results.
 
 [step 2] Operations.
 
-[step 3] Warehouse.
+[step 3] Fault drill.
 
-[step 4] Explorer.
+[step 4] Warehouse.
+
+[step 5] Explorer.
 
 ## 15  What this engineering does not show
 

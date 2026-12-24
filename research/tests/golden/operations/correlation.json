@@ -1,0 +1,26 @@
+{
+ "none": {
+  "incidents_with_alerts": 32,
+  "pair_precision": null,
+  "pair_recall": 0.0,
+  "records_mixing_incidents": 0,
+  "records_per_incident": 2.8125,
+  "share_in_one_record": 0.28125
+ },
+ "time": {
+  "incidents_with_alerts": 32,
+  "pair_precision": 0.346021,
+  "pair_recall": 0.892857,
+  "records_mixing_incidents": 1,
+  "records_per_incident": 1.1875,
+  "share_in_one_record": 0.9375
+ },
+ "topology": {
+  "incidents_with_alerts": 32,
+  "pair_precision": 0.477124,
+  "pair_recall": 0.651786,
+  "records_mixing_incidents": 1,
+  "records_per_incident": 1.59375,
+  "share_in_one_record": 0.625
+ }
+}

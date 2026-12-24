@@ -57,7 +57,9 @@
    "consumers": [
     "research/operational_nlp.py",
     "research/model_lifecycle.py",
-    "research/incident_diagnosis.py"
+    "research/incident_diagnosis.py",
+    "research/incident_detect.py",
+    "research/incident_rca.py"
    ],
    "evidence": [
     "pyproject.toml"
@@ -308,12 +310,13 @@
    "evidence": [
     "research/mlflow_import.py",
     "docs/roadmap/AIOPS_SYSTEM.md",
-    "verification/evidence/aiops_2026-12-23/mlflow_compare.json"
+    "verification/evidence/aiops_2026-12-24/mlflow_compare.json",
+    "verification/evidence/aiops_2026-12-24/mlflow_import.json"
    ],
    "packages": [
     "mlflow"
    ],
-   "last_live_check": "2026-12-23",
+   "last_live_check": "2026-12-24",
    "issue": "#355",
    "limitation": "A derived copy for exploration; the file registry, not MLflow, holds the deployed model.",
    "decision_record": "DR-0007",

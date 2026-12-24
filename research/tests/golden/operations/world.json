@@ -1,0 +1,6621 @@
+{
+ "p1-0000": {
+  "family": "concurrent",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor"
+    ],
+    "breach": 62,
+    "edges": [],
+    "end": 101,
+    "first_affected": {
+     "marts": 62,
+     "processor": 61
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 61
+   },
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "source",
+     "warehouse"
+    ],
+    "breach": 62,
+    "edges": [
+     [
+      "source",
+      "broker"
+     ]
+    ],
+    "end": 103,
+    "first_affected": {
+     "broker": 98,
+     "marts": 62,
+     "processor": 63,
+     "source": 62,
+     "warehouse": 64
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 62
+   }
+  ],
+  "missing": 90,
+  "seen": [
+   20547.760657,
+   4904.179183,
+   100.0,
+   48.171037,
+   9.0,
+   10869.306739,
+   20396.392688,
+   34.0,
+   20.0,
+   6428.458323,
+   21.0,
+   1178.803981,
+   48096.850569,
+   1.406676,
+   0.950392,
+   9485.864191,
+   10991.540396
+  ]
+ },
+ "p1-0001": {
+  "family": "processor_crash_loop",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 70,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 107,
+    "first_affected": {
+     "broker": 72,
+     "marts": 70,
+     "processor": 70
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 70
+   }
+  ],
+  "missing": 86,
+  "seen": [
+   26944.412588,
+   4733.372648,
+   10.0,
+   3966.483624,
+   11.0,
+   12321.168163,
+   27363.884881,
+   46.0,
+   19.0,
+   7295.001287,
+   7.0,
+   1187.266105,
+   4102.467152,
+   1.413984,
+   0.923635,
+   9845.282789,
+   10721.069097
+  ]
+ },
+ "p1-0002": {
+  "family": "host_contention",
+  "incidents": [
+   {
+    "affected": [
+     "host",
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "host",
+      "processor"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ]
+    ],
+    "end": 52,
+    "first_affected": {
+     "host": 34,
+     "processor": 41,
+     "warehouse": 49
+    },
+    "identifiable": true,
+    "modes": [
+     "contention:host"
+    ],
+    "roots": [
+     "host"
+    ],
+    "start": 32
+   }
+  ],
+  "missing": 93,
+  "seen": [
+   21521.139533,
+   4774.35032,
+   6.0,
+   25.793458,
+   11.0,
+   10665.780162,
+   21383.092588,
+   21.0,
+   0.0,
+   7027.264476,
+   11.0,
+   1179.142273,
+   1177.916493,
+   1.40693,
+   0.936881,
+   9996.058607,
+   10916.323365
+  ]
+ },
+ "p1-0003": {
+  "family": "recurrence",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor"
+    ],
+    "breach": 36,
+    "edges": [],
+    "end": 50,
+    "first_affected": {
+     "marts": 36,
+     "processor": 35
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 35
+   },
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 116,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 132,
+    "first_affected": {
+     "broker": 129,
+     "marts": 116,
+     "processor": 115
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 115
+   }
+  ],
+  "missing": 104,
+  "seen": [
+   25283.685176,
+   4632.117911,
+   16.0,
+   2328.226586,
+   9.0,
+   12141.154863,
+   25755.206831,
+   35.0,
+   18.0,
+   7266.093594,
+   7.0,
+   1178.425531,
+   2727.687694,
+   1.400926,
+   0.947551,
+   9643.716097,
+   10831.163182
+  ]
+ },
+ "p1-0004": {
+  "family": "bad_data",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 85,
+    "edges": [],
+    "end": 118,
+    "first_affected": {
+     "marts": 85
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 83
+   }
+  ],
+  "missing": 95,
+  "seen": [
+   25266.976105,
+   4763.817117,
+   6.0,
+   0.0,
+   6.0,
+   10921.761672,
+   25082.63881,
+   16.0,
+   0.0,
+   7251.711546,
+   12.0,
+   1169.569866,
+   1186.781956,
+   8.602905,
+   0.928775,
+   9644.358817,
+   10914.000618
+  ]
+ },
+ "p1-0005": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 102,
+  "seen": [
+   21544.246215,
+   4770.122202,
+   3.0,
+   0.0,
+   10.0,
+   10328.413164,
+   21023.852508,
+   15.0,
+   0.0,
+   6898.0519,
+   9.0,
+   1168.679855,
+   1164.488716,
+   1.400243,
+   0.935749,
+   9204.79804,
+   10909.89888
+  ]
+ },
+ "p1-0006": {
+  "family": "source_slowdown",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 174,
+    "first_affected": {
+     "processor": 144,
+     "source": 144
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 144
+   }
+  ],
+  "missing": 92,
+  "seen": [
+   25597.235971,
+   6383.891364,
+   28.0,
+   0.0,
+   10.0,
+   10878.425522,
+   25450.152053,
+   8.0,
+   0.0,
+   7266.933505,
+   12.0,
+   1159.528414,
+   1172.371643,
+   1.409583,
+   0.955882,
+   9878.58891,
+   10851.697698
+  ]
+ },
+ "p1-0007": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 100,
+  "seen": [
+   23378.534732,
+   4798.013844,
+   21.0,
+   472.995802,
+   12.0,
+   10771.982847,
+   24237.415549,
+   14.0,
+   0.0,
+   7083.514883,
+   8.0,
+   1175.547873,
+   1314.947979,
+   1.410979,
+   0.940427,
+   9347.271328,
+   10419.382613
+  ]
+ },
+ "p1-0008": {
+  "family": "broker_outage",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "processor"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "broker",
+      "processor"
+     ]
+    ],
+    "end": 99,
+    "first_affected": {
+     "broker": 68,
+     "processor": 68
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:broker"
+    ],
+    "roots": [
+     "broker"
+    ],
+    "start": 68
+   }
+  ],
+  "missing": 82,
+  "seen": [
+   22213.073987,
+   4764.923634,
+   11.0,
+   0.0,
+   82.0,
+   10377.647284,
+   21176.888248,
+   20.0,
+   0.0,
+   6863.042195,
+   6.0,
+   1176.576615,
+   1141.003026,
+   1.410772,
+   0.936709,
+   9263.438718,
+   10867.080616
+  ]
+ },
+ "p1-0009": {
+  "family": "concurrent",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 50,
+    "edges": [],
+    "end": 75,
+    "first_affected": {
+     "marts": 50
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 48
+   },
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source",
+     "warehouse"
+    ],
+    "breach": 55,
+    "edges": [],
+    "end": 93,
+    "first_affected": {
+     "marts": 55,
+     "processor": 55,
+     "source": 55,
+     "warehouse": 72
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 55
+   }
+  ],
+  "missing": 97,
+  "seen": [
+   19788.577619,
+   4683.996232,
+   98.0,
+   0.0,
+   9.0,
+   9608.996442,
+   20052.712292,
+   22.0,
+   0.0,
+   6347.595162,
+   24.0,
+   1177.621619,
+   48227.779343,
+   6.505456,
+   0.916732,
+   9426.842176,
+   10899.455927
+  ]
+ },
+ "p1-0010": {
+  "family": "recurrence",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 37,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 53,
+    "first_affected": {
+     "broker": 39,
+     "marts": 37,
+     "processor": 37
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 37
+   },
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 117,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 133,
+    "first_affected": {
+     "broker": 125,
+     "marts": 117,
+     "processor": 117
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 117
+   }
+  ],
+  "missing": 105,
+  "seen": [
+   26860.008417,
+   4657.97303,
+   14.0,
+   2485.231274,
+   11.0,
+   12713.084177,
+   27544.251898,
+   68.0,
+   18.0,
+   7338.010437,
+   12.0,
+   1172.306858,
+   3504.329465,
+   1.428197,
+   0.930841,
+   9781.250141,
+   10599.421126
+  ]
+ },
+ "p1-0011": {
+  "family": "source_outage",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source"
+    ],
+    "breach": 77,
+    "edges": [],
+    "end": 122,
+    "first_affected": {
+     "marts": 77,
+     "processor": 77,
+     "source": 77
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 77
+   }
+  ],
+  "missing": 87,
+  "seen": [
+   18409.812445,
+   4757.389506,
+   100.0,
+   0.0,
+   13.0,
+   9293.209138,
+   18355.16636,
+   25.0,
+   0.0,
+   6238.575003,
+   15.0,
+   1186.088035,
+   66057.830995,
+   1.410701,
+   0.941864,
+   9251.17099,
+   10845.864505
+  ]
+ },
+ "p1-0012": {
+  "family": "processor_degradation",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 137,
+    "first_affected": {
+     "processor": 113
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 90
+   }
+  ],
+  "missing": 102,
+  "seen": [
+   27413.031087,
+   4715.067612,
+   15.0,
+   18.524456,
+   2.0,
+   11994.680146,
+   26991.235889,
+   14.0,
+   0.0,
+   7334.09756,
+   11.0,
+   1153.50543,
+   1171.330621,
+   1.342941,
+   0.909403,
+   9765.751333,
+   10923.745809
+  ]
+ },
+ "p1-0013": {
+  "family": "host_contention",
+  "incidents": [
+   {
+    "affected": [
+     "host",
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "host",
+      "processor"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ]
+    ],
+    "end": 80,
+    "first_affected": {
+     "host": 54,
+     "processor": 60,
+     "warehouse": 60
+    },
+    "identifiable": true,
+    "modes": [
+     "contention:host"
+    ],
+    "roots": [
+     "host"
+    ],
+    "start": 51
+   }
+  ],
+  "missing": 77,
+  "seen": [
+   26444.813499,
+   4719.978877,
+   8.0,
+   4314.977262,
+   12.0,
+   10954.164071,
+   25874.564101,
+   10.0,
+   0.0,
+   7381.890022,
+   13.0,
+   1200.360121,
+   2448.392977,
+   1.393163,
+   0.955745,
+   10284.97033,
+   11446.013864
+  ]
+ },
+ "p1-0014": {
+  "family": "warehouse_lock",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 139,
+    "edges": [
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 174,
+    "first_affected": {
+     "marts": 139,
+     "processor": 129,
+     "warehouse": 129
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 129
+   }
+  ],
+  "missing": 81,
+  "seen": [
+   22717.164431,
+   4677.721108,
+   18.0,
+   626.977642,
+   10.0,
+   16210.514129,
+   22110.78117,
+   18.0,
+   0.0,
+   25736.720035,
+   40.0,
+   18940.179022,
+   1556.949451,
+   1.402961,
+   0.938099,
+   9517.559326,
+   10595.543222
+  ]
+ },
+ "p1-0015": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 85,
+  "seen": [
+   21413.202722,
+   4674.202978,
+   10.0,
+   0.0,
+   11.0,
+   10258.203076,
+   21388.794573,
+   15.0,
+   0.0,
+   6866.479162,
+   7.0,
+   1185.671936,
+   1188.158208,
+   1.417035,
+   0.921373,
+   9394.891014,
+   10754.000649
+  ]
+ },
+ "p1-0016": {
+  "family": "source_outage",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 72,
+    "first_affected": {
+     "processor": 42,
+     "source": 42
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 42
+   }
+  ],
+  "missing": 98,
+  "seen": [
+   24285.202102,
+   4685.064198,
+   55.0,
+   247.301638,
+   14.0,
+   10400.359734,
+   23989.094556,
+   9.0,
+   0.0,
+   7073.132303,
+   10.0,
+   1174.426441,
+   1235.126201,
+   1.400744,
+   0.934768,
+   9492.449796,
+   10931.405418
+  ]
+ },
+ "p1-0017": {
+  "family": "warehouse_lock",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 77,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 124,
+    "first_affected": {
+     "broker": 80,
+     "marts": 77,
+     "processor": 77,
+     "warehouse": 77
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 77
+   }
+  ],
+  "missing": 83,
+  "seen": [
+   25936.681139,
+   4755.877351,
+   12.0,
+   40470.931072,
+   18.0,
+   14637.180791,
+   26194.558853,
+   14.0,
+   0.0,
+   20053.104431,
+   17.0,
+   12947.107508,
+   23752.347265,
+   1.408968,
+   0.934291,
+   9715.726865,
+   10860.315428
+  ]
+ },
+ "p1-0018": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 96,
+  "seen": [
+   23761.425578,
+   4802.296737,
+   12.0,
+   20.646001,
+   13.0,
+   10725.641324,
+   23571.340194,
+   10.0,
+   0.0,
+   7102.319808,
+   10.0,
+   1173.019881,
+   1168.994731,
+   1.383552,
+   0.933563,
+   9566.575297,
+   10969.152457
+  ]
+ },
+ "p1-0019": {
+  "family": "broker_outage",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "processor"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "broker",
+      "processor"
+     ]
+    ],
+    "end": 159,
+    "first_affected": {
+     "broker": 122,
+     "processor": 122
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:broker"
+    ],
+    "roots": [
+     "broker"
+    ],
+    "start": 122
+   }
+  ],
+  "missing": 99,
+  "seen": [
+   27697.741021,
+   4692.960436,
+   9.0,
+   125.876844,
+   77.0,
+   10883.06648,
+   25570.363456,
+   25.0,
+   0.0,
+   7228.79501,
+   11.0,
+   1179.058579,
+   1228.381998,
+   1.399563,
+   0.926565,
+   9575.535564,
+   10603.307187
+  ]
+ },
+ "p1-0020": {
+  "family": "processor_crash_loop",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor"
+    ],
+    "breach": 151,
+    "edges": [],
+    "end": 194,
+    "first_affected": {
+     "marts": 151,
+     "processor": 149
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 149
+   }
+  ],
+  "missing": 96,
+  "seen": [
+   24659.782281,
+   4807.700921,
+   11.0,
+   1092.392532,
+   14.0,
+   12116.324812,
+   25111.554484,
+   47.0,
+   22.0,
+   7424.121753,
+   13.0,
+   1197.186772,
+   1832.561133,
+   1.393697,
+   0.947181,
+   9500.849783,
+   10959.747851
+  ]
+ },
+ "p1-0021": {
+  "family": "blind_spot",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 181,
+    "first_affected": {
+     "processor": 147
+    },
+    "identifiable": false,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 147
+   }
+  ],
+  "missing": 756,
+  "seen": [
+   21238.389528,
+   4585.085975,
+   10.0,
+   0.0,
+   14.0,
+   6354.483787,
+   13486.365384,
+   8.0,
+   0.0,
+   4204.479076,
+   9.0,
+   717.148647,
+   1171.974126,
+   1.410101,
+   0.93583,
+   9349.519702,
+   10840.243459
+  ]
+ },
+ "p1-0022": {
+  "family": "warehouse_lock",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 93,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 136,
+    "first_affected": {
+     "broker": 99,
+     "marts": 93,
+     "processor": 91,
+     "warehouse": 91
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 91
+   }
+  ],
+  "missing": 125,
+  "seen": [
+   22120.498706,
+   4753.525244,
+   16.0,
+   16465.99733,
+   23.0,
+   17137.825486,
+   21234.992448,
+   20.0,
+   0.0,
+   29378.406824,
+   28.0,
+   21803.866091,
+   13925.166096,
+   1.382983,
+   0.931724,
+   9367.45625,
+   10785.714584
+  ]
+ },
+ "p1-0023": {
+  "family": "source_slowdown",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 75,
+    "first_affected": {
+     "processor": 46,
+     "source": 46
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 46
+   }
+  ],
+  "missing": 92,
+  "seen": [
+   18811.367851,
+   8062.488857,
+   11.0,
+   0.0,
+   10.0,
+   9774.678413,
+   18994.605625,
+   14.0,
+   0.0,
+   6531.069799,
+   7.0,
+   1165.605893,
+   1148.054038,
+   1.406648,
+   0.936805,
+   9176.927226,
+   10856.488277
+  ]
+ },
+ "p1-0024": {
+  "family": "source_outage",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 111,
+    "first_affected": {
+     "processor": 70,
+     "source": 70
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 70
+   }
+  ],
+  "missing": 114,
+  "seen": [
+   22149.679209,
+   4648.159817,
+   76.0,
+   55.666322,
+   14.0,
+   10391.72179,
+   23658.597629,
+   18.0,
+   0.0,
+   6803.466301,
+   9.0,
+   1178.468323,
+   1166.325613,
+   1.411315,
+   0.930974,
+   9618.429239,
+   11022.456996
+  ]
+ },
+ "p1-0025": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 103,
+  "seen": [
+   21603.315411,
+   4728.268359,
+   10.0,
+   0.0,
+   8.0,
+   9879.079556,
+   20863.338187,
+   22.0,
+   0.0,
+   6912.623029,
+   9.0,
+   1197.079354,
+   1169.350479,
+   1.413119,
+   0.940124,
+   9213.158111,
+   10936.045094
+  ]
+ },
+ "p1-0026": {
+  "family": "broker_outage",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 94,
+    "edges": [
+     [
+      "broker",
+      "processor"
+     ]
+    ],
+    "end": 130,
+    "first_affected": {
+     "broker": 94,
+     "marts": 94,
+     "processor": 94
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:broker"
+    ],
+    "roots": [
+     "broker"
+    ],
+    "start": 94
+   }
+  ],
+  "missing": 85,
+  "seen": [
+   24681.581683,
+   4854.494131,
+   11.0,
+   0.0,
+   109.0,
+   9818.884833,
+   21405.487239,
+   32.0,
+   0.0,
+   6554.728865,
+   9.0,
+   1176.539362,
+   40324.783145,
+   1.413069,
+   0.932397,
+   9484.866582,
+   10884.950367
+  ]
+ },
+ "p1-0027": {
+  "family": "processor_degradation",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor"
+    ],
+    "breach": 93,
+    "edges": [],
+    "end": 98,
+    "first_affected": {
+     "marts": 93,
+     "processor": 94
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 85
+   }
+  ],
+  "missing": 76,
+  "seen": [
+   27658.192345,
+   4720.229522,
+   14.0,
+   4444.12278,
+   16.0,
+   11435.770409,
+   28415.685205,
+   18.0,
+   0.0,
+   7466.736596,
+   7.0,
+   1179.456956,
+   2625.85458,
+   1.393315,
+   0.9432,
+   9808.2074,
+   10913.771718
+  ]
+ },
+ "p1-0028": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 87,
+  "seen": [
+   23543.988223,
+   4746.325407,
+   3.0,
+   0.0,
+   14.0,
+   10490.712546,
+   23465.751729,
+   21.0,
+   0.0,
+   7059.164504,
+   8.0,
+   1179.196352,
+   1172.658727,
+   1.418653,
+   0.927413,
+   9522.862319,
+   10834.569896
+  ]
+ },
+ "p1-0029": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 84,
+  "seen": [
+   23534.912518,
+   4775.077021,
+   12.0,
+   2.809835,
+   7.0,
+   10686.946323,
+   23678.260994,
+   17.0,
+   0.0,
+   7028.269186,
+   11.0,
+   1151.619402,
+   1188.561179,
+   1.413395,
+   0.92765,
+   9217.078154,
+   10910.998403
+  ]
+ },
+ "p1-0030": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 95,
+  "seen": [
+   26909.988445,
+   4627.048762,
+   18.0,
+   0.0,
+   4.0,
+   11314.760843,
+   27020.224865,
+   24.0,
+   0.0,
+   7383.354076,
+   20.0,
+   1168.33667,
+   1156.640514,
+   1.343942,
+   0.945138,
+   9862.86431,
+   10848.782313
+  ]
+ },
+ "p1-0031": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 77,
+  "seen": [
+   24861.490458,
+   4729.499526,
+   11.0,
+   0.0,
+   6.0,
+   10767.533133,
+   24561.461941,
+   23.0,
+   0.0,
+   7216.60479,
+   5.0,
+   1193.362459,
+   1179.171997,
+   1.396733,
+   0.949988,
+   9610.206007,
+   10716.554707
+  ]
+ },
+ "p1-0032": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 82,
+  "seen": [
+   21262.627784,
+   4739.253612,
+   11.0,
+   0.0,
+   9.0,
+   10241.677119,
+   21639.493485,
+   11.0,
+   0.0,
+   6906.873013,
+   20.0,
+   1183.931055,
+   1175.864503,
+   1.423153,
+   0.933109,
+   9224.475941,
+   10729.087744
+  ]
+ },
+ "p1-0033": {
+  "family": "processor_degradation",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 174,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 215,
+    "first_affected": {
+     "broker": 175,
+     "marts": 174,
+     "processor": 161
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 143
+   }
+  ],
+  "missing": 106,
+  "seen": [
+   25032.016962,
+   4618.848864,
+   9.0,
+   26658.737593,
+   15.0,
+   11878.632882,
+   25332.44366,
+   15.0,
+   0.0,
+   7358.097713,
+   11.0,
+   1176.687618,
+   10799.651505,
+   1.381331,
+   0.938429,
+   9596.658527,
+   10954.994244
+  ]
+ },
+ "p1-0034": {
+  "family": "bad_data",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 104,
+    "edges": [],
+    "end": 145,
+    "first_affected": {
+     "marts": 104
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 102
+   }
+  ],
+  "missing": 100,
+  "seen": [
+   24657.75552,
+   4722.224921,
+   9.0,
+   0.0,
+   13.0,
+   11043.467868,
+   24381.582524,
+   20.0,
+   0.0,
+   7114.482358,
+   19.0,
+   1166.319996,
+   1171.150151,
+   7.669464,
+   0.943586,
+   9574.427803,
+   10839.793036
+  ]
+ },
+ "p1-0035": {
+  "family": "source_slowdown",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 81,
+    "first_affected": {
+     "processor": 43,
+     "source": 43
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 43
+   }
+  ],
+  "missing": 95,
+  "seen": [
+   21480.451745,
+   8133.056474,
+   4.0,
+   0.0,
+   9.0,
+   9998.245179,
+   20910.101276,
+   15.0,
+   0.0,
+   6754.399363,
+   11.0,
+   1168.691548,
+   1186.124113,
+   1.407312,
+   0.921521,
+   9340.155505,
+   10676.437334
+  ]
+ },
+ "p1-0036": {
+  "family": "blind_spot",
+  "incidents": [],
+  "missing": 979,
+  "seen": [
+   24774.660938,
+   4733.789977,
+   15.0,
+   261.86849,
+   11.0,
+   4978.934928,
+   10301.214955,
+   8.0,
+   0.0,
+   3284.651459,
+   11.0,
+   537.83982,
+   1254.26649,
+   1.385536,
+   0.932643,
+   9574.46905,
+   10914.035298
+  ]
+ },
+ "p1-0037": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 95,
+  "seen": [
+   24060.611235,
+   4755.934216,
+   9.0,
+   0.0,
+   11.0,
+   10800.82148,
+   23302.652482,
+   14.0,
+   0.0,
+   6956.709458,
+   13.0,
+   1191.803474,
+   1162.562434,
+   1.407595,
+   0.939695,
+   9387.837216,
+   10880.194994
+  ]
+ },
+ "p1-0038": {
+  "family": "processor_crash_loop",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor"
+    ],
+    "breach": 70,
+    "edges": [],
+    "end": 94,
+    "first_affected": {
+     "marts": 70,
+     "processor": 50
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 50
+   }
+  ],
+  "missing": 81,
+  "seen": [
+   23658.89974,
+   4707.071255,
+   5.0,
+   914.385813,
+   8.0,
+   11754.672069,
+   23146.839492,
+   39.0,
+   23.0,
+   7152.838935,
+   9.0,
+   1161.06338,
+   1821.316157,
+   1.407864,
+   0.938852,
+   9414.269291,
+   10768.614431
+  ]
+ },
+ "p1-0039": {
+  "family": "concurrent",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 33,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 98,
+    "first_affected": {
+     "broker": 37,
+     "marts": 33,
+     "processor": 32,
+     "warehouse": 32
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 32
+   },
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 33,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ]
+    ],
+    "end": 98,
+    "first_affected": {
+     "broker": 34,
+     "marts": 33,
+     "processor": 33,
+     "warehouse": 70
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 33
+   }
+  ],
+  "missing": 91,
+  "seen": [
+   27206.706793,
+   4646.99809,
+   4.0,
+   77672.904663,
+   17.0,
+   16158.232651,
+   27382.941535,
+   49.0,
+   24.0,
+   17396.607884,
+   15.0,
+   10177.160893,
+   54048.229508,
+   1.420209,
+   0.937343,
+   9688.768197,
+   10969.488694
+  ]
+ },
+ "p1-0040": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 93,
+  "seen": [
+   20835.991727,
+   4731.273559,
+   17.0,
+   0.0,
+   13.0,
+   10126.878346,
+   20625.181983,
+   11.0,
+   0.0,
+   6831.485619,
+   16.0,
+   1176.108634,
+   1167.153636,
+   1.405325,
+   0.92134,
+   9346.979355,
+   10984.391902
+  ]
+ },
+ "p1-0041": {
+  "family": "host_contention",
+  "incidents": [
+   {
+    "affected": [
+     "host",
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "host",
+      "processor"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ]
+    ],
+    "end": 124,
+    "first_affected": {
+     "host": 79,
+     "processor": 83,
+     "warehouse": 85
+    },
+    "identifiable": true,
+    "modes": [
+     "contention:host"
+    ],
+    "roots": [
+     "host"
+    ],
+    "start": 77
+   }
+  ],
+  "missing": 90,
+  "seen": [
+   26517.642782,
+   4751.078721,
+   4.0,
+   1637.394939,
+   9.0,
+   11900.106251,
+   26298.549868,
+   13.0,
+   0.0,
+   7955.257853,
+   4.0,
+   1155.13471,
+   1836.443093,
+   1.391601,
+   0.923676,
+   10813.725715,
+   11625.864764
+  ]
+ },
+ "p1-0042": {
+  "family": "bad_data",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 135,
+    "edges": [],
+    "end": 169,
+    "first_affected": {
+     "marts": 135
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 133
+   }
+  ],
+  "missing": 98,
+  "seen": [
+   24597.503032,
+   4692.634963,
+   9.0,
+   1497.810909,
+   10.0,
+   10445.250065,
+   23910.651924,
+   19.0,
+   0.0,
+   7263.966583,
+   20.0,
+   1196.789168,
+   1628.549707,
+   7.756841,
+   0.924257,
+   9450.202651,
+   10943.614951
+  ]
+ },
+ "p1-0043": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 95,
+  "seen": [
+   22948.297744,
+   4846.423596,
+   7.0,
+   0.0,
+   12.0,
+   10614.150208,
+   22548.556996,
+   15.0,
+   0.0,
+   6997.265286,
+   11.0,
+   1155.96147,
+   1158.531752,
+   1.414181,
+   0.930996,
+   9393.433538,
+   10896.717804
+  ]
+ },
+ "p2-0000": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 101,
+  "seen": [
+   28436.160294,
+   4700.660268,
+   17.0,
+   1643.889329,
+   9.0,
+   11272.329296,
+   28236.496338,
+   10.0,
+   0.0,
+   7412.583524,
+   10.0,
+   1152.390244,
+   1623.423636,
+   1.403031,
+   0.920883,
+   9821.697462,
+   10791.964082
+  ]
+ },
+ "p2-0001": {
+  "family": "bad_data",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 114,
+    "edges": [],
+    "end": 143,
+    "first_affected": {
+     "marts": 114
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 112
+   }
+  ],
+  "missing": 109,
+  "seen": [
+   26837.246105,
+   4723.702567,
+   9.0,
+   0.0,
+   9.0,
+   10874.563415,
+   27409.898739,
+   8.0,
+   0.0,
+   7370.702595,
+   17.0,
+   1176.572235,
+   1166.903168,
+   8.671473,
+   0.932756,
+   9823.539884,
+   10895.046398
+  ]
+ },
+ "p2-0002": {
+  "family": "source_slowdown",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 127,
+    "first_affected": {
+     "processor": 90,
+     "source": 90,
+     "warehouse": 120
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 90
+   }
+  ],
+  "missing": 96,
+  "seen": [
+   23606.559276,
+   9037.698261,
+   7.0,
+   0.0,
+   9.0,
+   10584.471926,
+   23132.444075,
+   9.0,
+   0.0,
+   7061.745637,
+   6.0,
+   1178.777354,
+   1155.637064,
+   1.399119,
+   0.930254,
+   9656.394587,
+   10761.789166
+  ]
+ },
+ "p2-0003": {
+  "family": "host_contention",
+  "incidents": [
+   {
+    "affected": [
+     "host",
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "host",
+      "processor"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ]
+    ],
+    "end": 149,
+    "first_affected": {
+     "host": 106,
+     "processor": 111,
+     "warehouse": 111
+    },
+    "identifiable": true,
+    "modes": [
+     "contention:host"
+    ],
+    "roots": [
+     "host"
+    ],
+    "start": 104
+   }
+  ],
+  "missing": 107,
+  "seen": [
+   21215.717368,
+   4672.948184,
+   12.0,
+   16.652655,
+   13.0,
+   11083.067653,
+   21260.103901,
+   13.0,
+   0.0,
+   7154.770885,
+   6.0,
+   1154.080028,
+   1188.185804,
+   1.414173,
+   0.924994,
+   10898.58027,
+   11920.173452
+  ]
+ },
+ "p2-0004": {
+  "family": "processor_crash_loop",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 129,
+    "first_affected": {
+     "processor": 85
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 85
+   }
+  ],
+  "missing": 85,
+  "seen": [
+   28271.999426,
+   4660.229035,
+   6.0,
+   4.759785,
+   7.0,
+   11988.922721,
+   27592.537351,
+   28.0,
+   23.0,
+   7449.059985,
+   20.0,
+   1167.317509,
+   1173.664199,
+   1.41653,
+   0.945036,
+   9678.652609,
+   10722.159347
+  ]
+ },
+ "p2-0005": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 104,
+  "seen": [
+   24566.100078,
+   4781.875328,
+   8.0,
+   0.0,
+   12.0,
+   10657.615753,
+   24648.329418,
+   14.0,
+   0.0,
+   6810.063283,
+   9.0,
+   1128.909823,
+   1173.153864,
+   1.418937,
+   0.926742,
+   9495.762334,
+   10835.414021
+  ]
+ },
+ "p2-0006": {
+  "family": "source_slowdown",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 158,
+    "first_affected": {
+     "processor": 117,
+     "source": 117
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 117
+   }
+  ],
+  "missing": 104,
+  "seen": [
+   20214.679476,
+   9244.390324,
+   12.0,
+   0.0,
+   9.0,
+   9915.337599,
+   19805.753095,
+   11.0,
+   0.0,
+   6741.173539,
+   17.0,
+   1194.705449,
+   1159.324758,
+   1.378117,
+   0.916288,
+   9330.247869,
+   10824.468711
+  ]
+ },
+ "p2-0007": {
+  "family": "warehouse_lock",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 172,
+    "first_affected": {
+     "processor": 127,
+     "warehouse": 127
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 127
+   }
+  ],
+  "missing": 92,
+  "seen": [
+   23560.318443,
+   4720.136594,
+   9.0,
+   4.177216,
+   6.0,
+   13774.006493,
+   23616.563586,
+   22.0,
+   0.0,
+   19103.475848,
+   18.0,
+   12140.970241,
+   1137.39836,
+   1.371691,
+   0.932627,
+   9354.506139,
+   11012.205002
+  ]
+ },
+ "p2-0008": {
+  "family": "broker_outage",
+  "incidents": [
+   {
+    "affected": [
+     "broker"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 62,
+    "first_affected": {
+     "broker": 41
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:broker"
+    ],
+    "roots": [
+     "broker"
+    ],
+    "start": 40
+   }
+  ],
+  "missing": 74,
+  "seen": [
+   21534.818588,
+   4780.544706,
+   8.0,
+   0.0,
+   31.0,
+   10327.165905,
+   21463.818293,
+   19.0,
+   0.0,
+   6787.804501,
+   15.0,
+   1172.875522,
+   1191.12262,
+   1.40816,
+   0.930129,
+   9242.887444,
+   10959.569549
+  ]
+ },
+ "p2-0009": {
+  "family": "recurrence",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 38,
+    "first_affected": {
+     "processor": 23
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 23
+   },
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 105,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 118,
+    "first_affected": {
+     "broker": 111,
+     "marts": 105,
+     "processor": 103
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 103
+   }
+  ],
+  "missing": 105,
+  "seen": [
+   22729.635632,
+   4608.609551,
+   16.0,
+   1016.673342,
+   11.0,
+   12084.956737,
+   23214.810975,
+   54.0,
+   18.0,
+   6806.70721,
+   14.0,
+   1188.09943,
+   1946.579807,
+   1.390228,
+   0.92694,
+   9188.958122,
+   10882.991914
+  ]
+ },
+ "p2-0010": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 86,
+  "seen": [
+   23719.652503,
+   4769.5173,
+   11.0,
+   0.0,
+   14.0,
+   10552.155071,
+   23474.761004,
+   14.0,
+   0.0,
+   7140.94331,
+   17.0,
+   1189.409284,
+   1170.745982,
+   1.385643,
+   0.933911,
+   9505.627269,
+   10783.899102
+  ]
+ },
+ "p2-0011": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 73,
+  "seen": [
+   27721.740027,
+   4691.574641,
+   16.0,
+   3799.190818,
+   8.0,
+   10957.467049,
+   27776.965208,
+   10.0,
+   0.0,
+   7427.07164,
+   5.0,
+   1190.977526,
+   2427.00384,
+   1.409507,
+   0.939902,
+   9859.894148,
+   10975.194385
+  ]
+ },
+ "p2-0012": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 77,
+  "seen": [
+   27575.755279,
+   4655.603306,
+   10.0,
+   866.428562,
+   6.0,
+   11416.329838,
+   28129.070136,
+   14.0,
+   0.0,
+   7529.667939,
+   18.0,
+   1189.094338,
+   1473.208838,
+   1.413309,
+   0.930244,
+   9879.943495,
+   11024.87705
+  ]
+ },
+ "p2-0013": {
+  "family": "source_outage",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source",
+     "warehouse"
+    ],
+    "breach": 115,
+    "edges": [],
+    "end": 145,
+    "first_affected": {
+     "marts": 115,
+     "processor": 115,
+     "source": 115,
+     "warehouse": 115
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 115
+   }
+  ],
+  "missing": 77,
+  "seen": [
+   22535.102418,
+   4721.019228,
+   99.0,
+   0.0,
+   10.0,
+   10157.997879,
+   22523.386561,
+   14.0,
+   0.0,
+   6770.526524,
+   12.0,
+   1170.796399,
+   30612.180212,
+   1.420277,
+   0.94926,
+   9689.456024,
+   10762.622477
+  ]
+ },
+ "p2-0014": {
+  "family": "processor_degradation",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 133,
+    "first_affected": {
+     "processor": 129
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 97
+   }
+  ],
+  "missing": 93,
+  "seen": [
+   28093.843527,
+   4567.668081,
+   13.0,
+   22.440328,
+   10.0,
+   11638.844963,
+   28432.072582,
+   16.0,
+   0.0,
+   7470.504847,
+   11.0,
+   1178.405476,
+   1162.416593,
+   1.421631,
+   0.916049,
+   9839.020697,
+   11033.166451
+  ]
+ },
+ "p2-0015": {
+  "family": "blind_spot",
+  "incidents": [],
+  "missing": 1419,
+  "seen": [
+   22210.979488,
+   4685.534961,
+   13.0,
+   0.0,
+   9.0,
+   1991.451436,
+   3849.519788,
+   1.0,
+   0.0,
+   1343.277728,
+   4.0,
+   226.007655,
+   1139.229161,
+   1.390364,
+   0.911774,
+   9332.920933,
+   10866.092465
+  ]
+ },
+ "p2-0016": {
+  "family": "broker_outage",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "processor"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "broker",
+      "processor"
+     ]
+    ],
+    "end": 91,
+    "first_affected": {
+     "broker": 47,
+     "processor": 47
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:broker"
+    ],
+    "roots": [
+     "broker"
+    ],
+    "start": 47
+   }
+  ],
+  "missing": 88,
+  "seen": [
+   23993.957035,
+   4716.833918,
+   17.0,
+   0.0,
+   91.0,
+   10173.412453,
+   20046.50616,
+   6.0,
+   0.0,
+   6818.447253,
+   6.0,
+   1187.669293,
+   1165.824483,
+   1.41374,
+   0.91623,
+   9239.960105,
+   10716.643819
+  ]
+ },
+ "p2-0017": {
+  "family": "warehouse_lock",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 88,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 134,
+    "first_affected": {
+     "broker": 90,
+     "marts": 88,
+     "processor": 87,
+     "warehouse": 87
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 87
+   }
+  ],
+  "missing": 99,
+  "seen": [
+   28865.779055,
+   4739.482453,
+   9.0,
+   36805.824449,
+   18.0,
+   17158.464092,
+   28394.02813,
+   24.0,
+   0.0,
+   25060.740423,
+   19.0,
+   17339.987664,
+   22410.565106,
+   1.419119,
+   0.934124,
+   9895.294505,
+   10921.768555
+  ]
+ },
+ "p2-0018": {
+  "family": "processor_crash_loop",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 115,
+    "first_affected": {
+     "processor": 79
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 79
+   }
+  ],
+  "missing": 82,
+  "seen": [
+   21865.797936,
+   4731.816588,
+   9.0,
+   0.0,
+   10.0,
+   10898.417624,
+   21685.413337,
+   26.0,
+   19.0,
+   6932.460589,
+   10.0,
+   1173.483788,
+   1168.196101,
+   1.403267,
+   0.942328,
+   9203.692073,
+   10743.469243
+  ]
+ },
+ "p2-0019": {
+  "family": "processor_degradation",
+  "incidents": [],
+  "missing": 86,
+  "seen": [
+   21428.426155,
+   4670.154197,
+   23.0,
+   0.0,
+   6.0,
+   10559.821764,
+   21929.937279,
+   12.0,
+   0.0,
+   6896.711755,
+   5.0,
+   1187.680203,
+   1193.221658,
+   1.39855,
+   0.942655,
+   9276.803327,
+   10968.822157
+  ]
+ },
+ "p2-0020": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 110,
+  "seen": [
+   22855.599814,
+   4708.96617,
+   6.0,
+   0.0,
+   7.0,
+   10250.573172,
+   22664.487896,
+   10.0,
+   0.0,
+   7178.30864,
+   13.0,
+   1180.310721,
+   1131.187098,
+   1.324568,
+   0.909159,
+   9483.257165,
+   10824.410573
+  ]
+ },
+ "p2-0021": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 98,
+  "seen": [
+   26395.032668,
+   4815.889258,
+   7.0,
+   417.426539,
+   11.0,
+   10808.485866,
+   26563.321286,
+   26.0,
+   0.0,
+   7330.831002,
+   11.0,
+   1179.469463,
+   1278.339296,
+   1.410087,
+   0.943233,
+   9640.446562,
+   10790.415075
+  ]
+ },
+ "p2-0022": {
+  "family": "recurrence",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 65,
+    "first_affected": {
+     "processor": 48,
+     "warehouse": 48
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 48
+   },
+   {
+    "affected": [
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 145,
+    "first_affected": {
+     "processor": 128,
+     "warehouse": 128
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 128
+   }
+  ],
+  "missing": 104,
+  "seen": [
+   26557.098701,
+   4720.077559,
+   4.0,
+   4270.201652,
+   6.0,
+   14163.246846,
+   26747.476583,
+   19.0,
+   0.0,
+   17886.178818,
+   14.0,
+   10245.460297,
+   2485.048038,
+   1.385456,
+   0.919441,
+   9567.773411,
+   10829.239037
+  ]
+ },
+ "p2-0023": {
+  "family": "source_outage",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source",
+     "warehouse"
+    ],
+    "breach": 87,
+    "edges": [],
+    "end": 123,
+    "first_affected": {
+     "marts": 87,
+     "processor": 87,
+     "source": 87,
+     "warehouse": 103
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 87
+   }
+  ],
+  "missing": 91,
+  "seen": [
+   17992.898138,
+   4745.155277,
+   80.0,
+   0.0,
+   14.0,
+   9451.947237,
+   18428.30289,
+   19.0,
+   0.0,
+   6221.559782,
+   12.0,
+   1182.243052,
+   43782.425287,
+   1.386173,
+   0.94771,
+   9273.005042,
+   10959.459491
+  ]
+ },
+ "p2-0024": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 91,
+  "seen": [
+   26804.343245,
+   4886.81705,
+   14.0,
+   0.0,
+   9.0,
+   11070.509116,
+   26414.389273,
+   11.0,
+   0.0,
+   7275.278459,
+   8.0,
+   1191.075507,
+   1142.959437,
+   1.409691,
+   0.927364,
+   9736.198403,
+   10896.449355
+  ]
+ },
+ "p2-0025": {
+  "family": "bad_data",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 118,
+    "edges": [],
+    "end": 162,
+    "first_affected": {
+     "marts": 118
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 116
+   }
+  ],
+  "missing": 92,
+  "seen": [
+   23644.398079,
+   4874.306963,
+   14.0,
+   0.0,
+   15.0,
+   10578.528305,
+   23849.017317,
+   13.0,
+   0.0,
+   7139.965226,
+   11.0,
+   1180.610289,
+   1175.067864,
+   15.760106,
+   0.94302,
+   9486.141325,
+   10747.259074
+  ]
+ },
+ "p2-0026": {
+  "family": "processor_crash_loop",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor"
+    ],
+    "breach": 41,
+    "edges": [],
+    "end": 78,
+    "first_affected": {
+     "marts": 41,
+     "processor": 40
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 40
+   }
+  ],
+  "missing": 87,
+  "seen": [
+   24832.089217,
+   4793.431264,
+   9.0,
+   1231.241338,
+   10.0,
+   11882.3396,
+   25114.255597,
+   51.0,
+   20.0,
+   7244.698068,
+   9.0,
+   1176.88072,
+   2033.527553,
+   1.398953,
+   0.943287,
+   9537.485158,
+   10932.71988
+  ]
+ },
+ "p2-0027": {
+  "family": "broker_outage",
+  "incidents": [
+   {
+    "affected": [
+     "broker"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 76,
+    "first_affected": {
+     "broker": 51
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:broker"
+    ],
+    "roots": [
+     "broker"
+    ],
+    "start": 51
+   }
+  ],
+  "missing": 88,
+  "seen": [
+   22480.648136,
+   4700.215001,
+   7.0,
+   0.0,
+   46.0,
+   10592.346507,
+   21863.359919,
+   25.0,
+   0.0,
+   7011.559783,
+   12.0,
+   1171.12238,
+   1164.96249,
+   1.424032,
+   0.92618,
+   9153.800493,
+   10938.146089
+  ]
+ },
+ "p2-0028": {
+  "family": "host_contention",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "host",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 92,
+    "edges": [
+     [
+      "host",
+      "processor"
+     ],
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ]
+    ],
+    "end": 140,
+    "first_affected": {
+     "broker": 95,
+     "host": 86,
+     "marts": 92,
+     "processor": 90,
+     "warehouse": 90
+    },
+    "identifiable": true,
+    "modes": [
+     "contention:host"
+    ],
+    "roots": [
+     "host"
+    ],
+    "start": 84
+   }
+  ],
+  "missing": 83,
+  "seen": [
+   27512.67201,
+   4753.584804,
+   15.0,
+   22177.991447,
+   19.0,
+   12879.121047,
+   26657.329311,
+   20.0,
+   0.0,
+   8599.718962,
+   7.0,
+   1165.628944,
+   15055.550589,
+   1.413542,
+   0.928793,
+   11551.62897,
+   12092.00619
+  ]
+ },
+ "p2-0029": {
+  "family": "source_outage",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source"
+    ],
+    "breach": 80,
+    "edges": [],
+    "end": 118,
+    "first_affected": {
+     "marts": 80,
+     "processor": 80,
+     "source": 80
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 80
+   }
+  ],
+  "missing": 89,
+  "seen": [
+   19172.523689,
+   4861.395704,
+   82.0,
+   0.0,
+   17.0,
+   9759.466696,
+   18904.289558,
+   8.0,
+   0.0,
+   6397.892015,
+   11.0,
+   1181.762884,
+   48147.073874,
+   1.390679,
+   0.910521,
+   9266.152195,
+   10899.831005
+  ]
+ },
+ "p2-0030": {
+  "family": "processor_degradation",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 72,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 100,
+    "first_affected": {
+     "broker": 75,
+     "marts": 72,
+     "processor": 62
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 46
+   }
+  ],
+  "missing": 76,
+  "seen": [
+   26472.667243,
+   4801.265152,
+   16.0,
+   8967.754766,
+   17.0,
+   12613.585864,
+   26264.314524,
+   15.0,
+   0.0,
+   7303.553544,
+   12.0,
+   1203.240948,
+   6532.78923,
+   1.387379,
+   0.949973,
+   9658.747356,
+   10939.110238
+  ]
+ },
+ "p2-0031": {
+  "family": "bad_data",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 47,
+    "edges": [],
+    "end": 80,
+    "first_affected": {
+     "marts": 47
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 45
+   }
+  ],
+  "missing": 90,
+  "seen": [
+   23818.401386,
+   4771.662042,
+   7.0,
+   0.0,
+   8.0,
+   10302.003111,
+   23450.832359,
+   18.0,
+   0.0,
+   7083.148498,
+   9.0,
+   1192.251138,
+   1163.451393,
+   9.524434,
+   0.939927,
+   9321.296465,
+   10929.306627
+  ]
+ },
+ "p2-0032": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 89,
+  "seen": [
+   24339.016274,
+   4778.382004,
+   7.0,
+   0.0,
+   8.0,
+   10862.378546,
+   24250.353257,
+   11.0,
+   0.0,
+   7237.572227,
+   15.0,
+   1185.317221,
+   1177.100253,
+   1.410327,
+   0.946628,
+   9642.987595,
+   10721.572507
+  ]
+ },
+ "p2-0033": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 70,
+  "seen": [
+   23272.341541,
+   4777.380631,
+   13.0,
+   0.0,
+   9.0,
+   10674.115217,
+   23534.721326,
+   23.0,
+   0.0,
+   7023.676963,
+   17.0,
+   1193.201002,
+   1176.514042,
+   1.418004,
+   0.953537,
+   9443.179174,
+   11019.860396
+  ]
+ },
+ "p2-0034": {
+  "family": "warehouse_lock",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 40,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 95,
+    "first_affected": {
+     "broker": 41,
+     "marts": 40,
+     "processor": 32,
+     "warehouse": 32
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 32
+   }
+  ],
+  "missing": 99,
+  "seen": [
+   21617.423669,
+   4740.283416,
+   8.0,
+   62551.367366,
+   13.0,
+   17440.142505,
+   21407.62826,
+   13.0,
+   0.0,
+   30172.47818,
+   23.0,
+   22878.258313,
+   37488.570282,
+   1.38158,
+   0.925548,
+   9213.576745,
+   10824.313425
+  ]
+ },
+ "p2-0035": {
+  "family": "concurrent",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 160,
+    "first_affected": {
+     "processor": 140
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 140
+   },
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source",
+     "warehouse"
+    ],
+    "breach": 144,
+    "edges": [],
+    "end": 173,
+    "first_affected": {
+     "marts": 144,
+     "processor": 144,
+     "source": 144,
+     "warehouse": 159
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 144
+   }
+  ],
+  "missing": 87,
+  "seen": [
+   17748.029383,
+   4646.253194,
+   87.0,
+   0.0,
+   10.0,
+   9811.813954,
+   17665.295587,
+   24.0,
+   12.0,
+   6321.64678,
+   9.0,
+   1174.842679,
+   29086.986177,
+   1.408161,
+   0.933831,
+   9128.111511,
+   10821.234652
+  ]
+ },
+ "p2-0036": {
+  "family": "blind_spot",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 141,
+    "first_affected": {
+     "processor": 117
+    },
+    "identifiable": false,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 117
+   }
+  ],
+  "missing": 943,
+  "seen": [
+   21454.754282,
+   4885.057052,
+   13.0,
+   3.998486,
+   13.0,
+   4940.732412,
+   10254.936584,
+   3.0,
+   0.0,
+   3297.148787,
+   6.0,
+   575.053758,
+   1164.299353,
+   1.401037,
+   0.935826,
+   9212.366271,
+   10769.535356
+  ]
+ },
+ "p2-0037": {
+  "family": "host_contention",
+  "incidents": [
+   {
+    "affected": [
+     "host",
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "host",
+      "processor"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ]
+    ],
+    "end": 101,
+    "first_affected": {
+     "host": 80,
+     "processor": 85,
+     "warehouse": 87
+    },
+    "identifiable": true,
+    "modes": [
+     "contention:host"
+    ],
+    "roots": [
+     "host"
+    ],
+    "start": 78
+   }
+  ],
+  "missing": 128,
+  "seen": [
+   27886.579306,
+   4723.695813,
+   6.0,
+   9.387098,
+   11.0,
+   11370.044636,
+   26881.571179,
+   12.0,
+   0.0,
+   7534.846792,
+   9.0,
+   1176.07208,
+   1178.132514,
+   1.395872,
+   0.9228,
+   10466.065334,
+   11391.434302
+  ]
+ },
+ "p2-0038": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 109,
+  "seen": [
+   25091.854265,
+   4826.512467,
+   11.0,
+   0.0,
+   14.0,
+   10718.704263,
+   25054.883746,
+   16.0,
+   0.0,
+   7307.255347,
+   8.0,
+   1190.910526,
+   1147.335833,
+   1.399189,
+   0.935311,
+   9649.1472,
+   10769.592802
+  ]
+ },
+ "p2-0039": {
+  "family": "concurrent",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor"
+    ],
+    "breach": 48,
+    "edges": [],
+    "end": 94,
+    "first_affected": {
+     "marts": 48,
+     "processor": 48
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 48
+   },
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 56,
+    "edges": [],
+    "end": 77,
+    "first_affected": {
+     "marts": 56
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 54
+   }
+  ],
+  "missing": 87,
+  "seen": [
+   26931.551626,
+   4723.707498,
+   7.0,
+   5183.368827,
+   14.0,
+   12974.2127,
+   27337.270909,
+   39.0,
+   23.0,
+   7529.693888,
+   6.0,
+   1181.70074,
+   4205.590842,
+   7.883261,
+   0.947026,
+   9809.657357,
+   10851.058322
+  ]
+ },
+ "p2-0040": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 88,
+  "seen": [
+   21570.22415,
+   4708.374181,
+   6.0,
+   0.0,
+   14.0,
+   10622.673938,
+   21281.481554,
+   14.0,
+   0.0,
+   6992.970236,
+   12.0,
+   1176.782671,
+   1164.677964,
+   1.405417,
+   0.930543,
+   9314.081929,
+   10796.267021
+  ]
+ },
+ "p2-0041": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 91,
+  "seen": [
+   27044.387922,
+   4610.40387,
+   16.0,
+   0.0,
+   10.0,
+   11079.638895,
+   27257.792711,
+   17.0,
+   0.0,
+   7245.377873,
+   12.0,
+   1174.392007,
+   1178.687001,
+   1.374414,
+   0.936086,
+   9782.698604,
+   10706.420451
+  ]
+ },
+ "p2-0042": {
+  "family": "concurrent",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 137,
+    "edges": [],
+    "end": 175,
+    "first_affected": {
+     "marts": 137
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 135
+   },
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 142,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ]
+    ],
+    "end": 191,
+    "first_affected": {
+     "broker": 143,
+     "marts": 142,
+     "processor": 142,
+     "warehouse": 149
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 142
+   }
+  ],
+  "missing": 90,
+  "seen": [
+   26189.411125,
+   4775.402154,
+   8.0,
+   5214.92665,
+   13.0,
+   16593.923948,
+   25829.436373,
+   79.0,
+   23.0,
+   7181.396914,
+   9.0,
+   1172.493741,
+   10737.93216,
+   10.143243,
+   0.959913,
+   9511.628186,
+   10936.240065
+  ]
+ },
+ "p2-0043": {
+  "family": "source_slowdown",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 122,
+    "first_affected": {
+     "processor": 76,
+     "source": 76
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 76
+   }
+  ],
+  "missing": 94,
+  "seen": [
+   20668.413856,
+   10220.91942,
+   5.0,
+   0.0,
+   12.0,
+   10318.107417,
+   20889.00506,
+   16.0,
+   0.0,
+   6665.756284,
+   7.0,
+   1176.795348,
+   1171.161993,
+   1.420132,
+   0.928964,
+   9372.622869,
+   10840.472604
+  ]
+ },
+ "p3-0000": {
+  "family": "warehouse_lock",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 132,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 161,
+    "first_affected": {
+     "broker": 133,
+     "marts": 132,
+     "processor": 131,
+     "warehouse": 131
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 131
+   }
+  ],
+  "missing": 108,
+  "seen": [
+   27343.245446,
+   4606.58946,
+   14.0,
+   7788.194015,
+   10.0,
+   13902.412843,
+   27869.923441,
+   23.0,
+   0.0,
+   15683.201183,
+   9.0,
+   8971.867248,
+   4519.144722,
+   1.414726,
+   0.926702,
+   9528.945625,
+   10760.038024
+  ]
+ },
+ "p3-0001": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 87,
+  "seen": [
+   22485.778215,
+   4750.793347,
+   7.0,
+   0.0,
+   12.0,
+   10673.022303,
+   22922.102436,
+   17.0,
+   0.0,
+   7164.574912,
+   12.0,
+   1200.479963,
+   1164.973155,
+   1.401604,
+   0.930262,
+   9238.868917,
+   10847.647691
+  ]
+ },
+ "p3-0002": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 97,
+  "seen": [
+   26391.720204,
+   4709.582589,
+   3.0,
+   0.0,
+   15.0,
+   11086.187947,
+   26020.587385,
+   8.0,
+   0.0,
+   7215.345234,
+   7.0,
+   1179.699256,
+   1191.570294,
+   1.412772,
+   0.942217,
+   9831.882869,
+   10858.205286
+  ]
+ },
+ "p3-0003": {
+  "family": "host_contention",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "host",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 95,
+    "edges": [
+     [
+      "host",
+      "processor"
+     ],
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ]
+    ],
+    "end": 126,
+    "first_affected": {
+     "broker": 116,
+     "host": 83,
+     "marts": 95,
+     "processor": 87,
+     "warehouse": 87
+    },
+    "identifiable": true,
+    "modes": [
+     "contention:host"
+    ],
+    "roots": [
+     "host"
+    ],
+    "start": 81
+   }
+  ],
+  "missing": 71,
+  "seen": [
+   22553.920066,
+   4846.194822,
+   9.0,
+   2858.428636,
+   12.0,
+   12185.461257,
+   22261.349955,
+   12.0,
+   0.0,
+   8245.506894,
+   6.0,
+   1193.805068,
+   3156.061203,
+   1.402252,
+   0.953206,
+   11071.552537,
+   12001.774473
+  ]
+ },
+ "p3-0004": {
+  "family": "blind_spot",
+  "incidents": [],
+  "missing": 1476,
+  "seen": [
+   26405.248161,
+   4804.390105,
+   9.0,
+   0.0,
+   9.0,
+   1767.449314,
+   4023.993128,
+   3.0,
+   0.0,
+   1259.275122,
+   2.0,
+   188.542489,
+   1170.11647,
+   1.413931,
+   0.932294,
+   9775.491059,
+   10986.198805
+  ]
+ },
+ "p3-0005": {
+  "family": "source_slowdown",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 137,
+    "first_affected": {
+     "processor": 99,
+     "source": 99
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 99
+   }
+  ],
+  "missing": 88,
+  "seen": [
+   22528.966284,
+   8912.412989,
+   10.0,
+   0.0,
+   6.0,
+   10401.081089,
+   22592.551796,
+   19.0,
+   0.0,
+   6920.617069,
+   4.0,
+   1193.606854,
+   1176.268457,
+   1.374696,
+   0.931339,
+   9556.672972,
+   10666.816637
+  ]
+ },
+ "p3-0006": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 79,
+  "seen": [
+   24749.782655,
+   4714.217382,
+   10.0,
+   117.20386,
+   14.0,
+   10639.158213,
+   24533.846969,
+   2.0,
+   0.0,
+   7282.891912,
+   29.0,
+   1171.703883,
+   1210.007633,
+   1.420024,
+   0.934372,
+   9656.082648,
+   11088.290178
+  ]
+ },
+ "p3-0007": {
+  "family": "bad_data",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 37,
+    "edges": [],
+    "end": 58,
+    "first_affected": {
+     "marts": 37
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 35
+   }
+  ],
+  "missing": 90,
+  "seen": [
+   23878.223486,
+   4668.160674,
+   9.0,
+   0.0,
+   14.0,
+   10763.404568,
+   23706.977525,
+   9.0,
+   0.0,
+   7101.698255,
+   15.0,
+   1180.058185,
+   1139.659026,
+   5.357993,
+   0.943547,
+   9591.995585,
+   10694.054201
+  ]
+ },
+ "p3-0008": {
+  "family": "warehouse_lock",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 69,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 134,
+    "first_affected": {
+     "broker": 72,
+     "marts": 69,
+     "processor": 69,
+     "warehouse": 69
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 69
+   }
+  ],
+  "missing": 81,
+  "seen": [
+   23328.869261,
+   4720.516659,
+   8.0,
+   57494.825388,
+   16.0,
+   19896.703247,
+   23495.183819,
+   14.0,
+   0.0,
+   39129.250377,
+   38.0,
+   30503.608515,
+   51969.257113,
+   1.425296,
+   0.937191,
+   9448.464582,
+   10777.705911
+  ]
+ },
+ "p3-0009": {
+  "family": "broker_outage",
+  "incidents": [
+   {
+    "affected": [
+     "broker"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 96,
+    "first_affected": {
+     "broker": 53
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:broker"
+    ],
+    "roots": [
+     "broker"
+    ],
+    "start": 53
+   }
+  ],
+  "missing": 88,
+  "seen": [
+   21922.387096,
+   4695.275135,
+   8.0,
+   0.0,
+   84.0,
+   10266.079063,
+   21297.957358,
+   17.0,
+   0.0,
+   6872.395302,
+   9.0,
+   1177.955357,
+   1168.676488,
+   1.404664,
+   0.941883,
+   9297.818994,
+   10999.889545
+  ]
+ },
+ "p3-0010": {
+  "family": "source_outage",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source",
+     "warehouse"
+    ],
+    "breach": 132,
+    "edges": [],
+    "end": 175,
+    "first_affected": {
+     "marts": 132,
+     "processor": 132,
+     "source": 132,
+     "warehouse": 171
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 132
+   }
+  ],
+  "missing": 96,
+  "seen": [
+   22652.812126,
+   4830.582716,
+   79.0,
+   0.0,
+   10.0,
+   10148.942146,
+   22871.19684,
+   11.0,
+   0.0,
+   6618.352154,
+   7.0,
+   1167.076869,
+   60513.221947,
+   1.413066,
+   0.937443,
+   9509.481087,
+   10932.628893
+  ]
+ },
+ "p3-0011": {
+  "family": "source_outage",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source",
+     "warehouse"
+    ],
+    "breach": 110,
+    "edges": [],
+    "end": 147,
+    "first_affected": {
+     "marts": 110,
+     "processor": 110,
+     "source": 110,
+     "warehouse": 145
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 110
+   }
+  ],
+  "missing": 90,
+  "seen": [
+   21497.265185,
+   4782.394587,
+   113.0,
+   0.0,
+   8.0,
+   9889.213982,
+   21859.510054,
+   11.0,
+   0.0,
+   6549.431678,
+   11.0,
+   1167.222564,
+   44294.193026,
+   1.392765,
+   0.925199,
+   9503.36609,
+   10774.34699
+  ]
+ },
+ "p3-0012": {
+  "family": "bad_data",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 93,
+    "edges": [],
+    "end": 136,
+    "first_affected": {
+     "marts": 93
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 91
+   }
+  ],
+  "missing": 87,
+  "seen": [
+   23060.25707,
+   4712.370636,
+   11.0,
+   231.770825,
+   8.0,
+   10665.169652,
+   23090.897055,
+   13.0,
+   0.0,
+   7019.423301,
+   11.0,
+   1162.741051,
+   1250.6457,
+   10.121416,
+   0.949257,
+   9294.262539,
+   10926.61823
+  ]
+ },
+ "p3-0013": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 129,
+  "seen": [
+   23078.442193,
+   4759.004296,
+   8.0,
+   0.0,
+   14.0,
+   10513.116453,
+   23201.780092,
+   21.0,
+   0.0,
+   6912.042892,
+   7.0,
+   1161.709526,
+   1142.618468,
+   1.366701,
+   0.889518,
+   9334.139082,
+   10703.850797
+  ]
+ },
+ "p3-0014": {
+  "family": "processor_degradation",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 66,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 86,
+    "first_affected": {
+     "broker": 70,
+     "marts": 66,
+     "processor": 52
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 37
+   }
+  ],
+  "missing": 93,
+  "seen": [
+   21787.745843,
+   4792.468503,
+   10.0,
+   4797.937761,
+   7.0,
+   11903.417416,
+   21771.901784,
+   14.0,
+   0.0,
+   6924.971525,
+   9.0,
+   1180.235334,
+   4481.344405,
+   1.395148,
+   0.936876,
+   9167.8186,
+   10846.648953
+  ]
+ },
+ "p3-0015": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 90,
+  "seen": [
+   20976.341656,
+   4754.813184,
+   11.0,
+   0.0,
+   7.0,
+   10260.327757,
+   21462.72887,
+   14.0,
+   0.0,
+   6773.939184,
+   6.0,
+   1201.599797,
+   1184.425499,
+   1.420073,
+   0.918305,
+   9194.32901,
+   10888.341926
+  ]
+ },
+ "p3-0016": {
+  "family": "source_slowdown",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 169,
+    "first_affected": {
+     "processor": 129,
+     "source": 129
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 129
+   }
+  ],
+  "missing": 80,
+  "seen": [
+   21043.88451,
+   8672.308806,
+   6.0,
+   0.0,
+   14.0,
+   10483.752357,
+   21321.558792,
+   18.0,
+   0.0,
+   6816.839582,
+   12.0,
+   1169.483714,
+   1167.852846,
+   1.420224,
+   0.931363,
+   9534.700276,
+   10817.871566
+  ]
+ },
+ "p3-0017": {
+  "family": "source_outage",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source"
+    ],
+    "breach": 97,
+    "edges": [],
+    "end": 126,
+    "first_affected": {
+     "marts": 97,
+     "processor": 97,
+     "source": 97
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 97
+   }
+  ],
+  "missing": 100,
+  "seen": [
+   19385.982634,
+   4648.46528,
+   73.0,
+   0.0,
+   13.0,
+   10029.432113,
+   19755.047766,
+   12.0,
+   0.0,
+   6556.233802,
+   17.0,
+   1171.946866,
+   29591.978018,
+   1.406586,
+   0.937629,
+   9232.792613,
+   10940.526047
+  ]
+ },
+ "p3-0018": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 90,
+  "seen": [
+   26489.190358,
+   4781.166932,
+   12.0,
+   0.0,
+   19.0,
+   10927.847766,
+   26492.521873,
+   12.0,
+   0.0,
+   7318.728213,
+   8.0,
+   1170.723987,
+   1158.712781,
+   1.418377,
+   0.94592,
+   9626.126253,
+   10834.158106
+  ]
+ },
+ "p3-0019": {
+  "family": "recurrence",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 44,
+    "first_affected": {
+     "processor": 30
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 30
+   },
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 124,
+    "first_affected": {
+     "processor": 110
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 110
+   }
+  ],
+  "missing": 87,
+  "seen": [
+   21244.792541,
+   4803.007303,
+   12.0,
+   215.528669,
+   12.0,
+   11535.945468,
+   21296.30978,
+   38.0,
+   16.0,
+   6986.194822,
+   10.0,
+   1182.798588,
+   1329.680733,
+   1.393627,
+   0.942844,
+   9231.061528,
+   10821.401399
+  ]
+ },
+ "p3-0020": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 88,
+  "seen": [
+   24736.400853,
+   4696.737137,
+   18.0,
+   0.0,
+   15.0,
+   10902.634766,
+   24580.494544,
+   31.0,
+   0.0,
+   7047.746412,
+   14.0,
+   1171.92344,
+   1181.302949,
+   1.403674,
+   0.941829,
+   9554.985163,
+   10903.532259
+  ]
+ },
+ "p3-0021": {
+  "family": "blind_spot",
+  "incidents": [
+   {
+    "affected": [
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 127,
+    "first_affected": {
+     "warehouse": 105
+    },
+    "identifiable": false,
+    "modes": [
+     "slow:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 105
+   }
+  ],
+  "missing": 1030,
+  "seen": [
+   22194.338927,
+   4759.849193,
+   7.0,
+   147.128567,
+   13.0,
+   4724.482096,
+   10779.683062,
+   8.0,
+   0.0,
+   3135.237912,
+   3.0,
+   491.92128,
+   1229.786018,
+   1.417776,
+   0.916045,
+   9340.557735,
+   10648.849764
+  ]
+ },
+ "p3-0022": {
+  "family": "source_slowdown",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "source"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 133,
+    "first_affected": {
+     "processor": 111,
+     "source": 111
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 111
+   }
+  ],
+  "missing": 106,
+  "seen": [
+   20861.013646,
+   6480.131185,
+   16.0,
+   0.0,
+   7.0,
+   10311.380554,
+   21222.483574,
+   6.0,
+   0.0,
+   6846.174316,
+   13.0,
+   1166.115129,
+   1177.843326,
+   1.419803,
+   0.929927,
+   9412.64118,
+   10953.405157
+  ]
+ },
+ "p3-0023": {
+  "family": "processor_degradation",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 99,
+    "first_affected": {
+     "processor": 98
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 69
+   }
+  ],
+  "missing": 80,
+  "seen": [
+   23123.109027,
+   4777.848687,
+   9.0,
+   29.187017,
+   11.0,
+   11031.206321,
+   22693.366502,
+   16.0,
+   0.0,
+   6895.988141,
+   9.0,
+   1193.229612,
+   1193.115721,
+   1.396675,
+   0.938762,
+   9360.759297,
+   10851.333629
+  ]
+ },
+ "p3-0024": {
+  "family": "broker_outage",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 72,
+    "edges": [
+     [
+      "broker",
+      "processor"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ]
+    ],
+    "end": 97,
+    "first_affected": {
+     "broker": 72,
+     "marts": 72,
+     "processor": 72,
+     "warehouse": 80
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:broker"
+    ],
+    "roots": [
+     "broker"
+    ],
+    "start": 72
+   }
+  ],
+  "missing": 102,
+  "seen": [
+   24259.942305,
+   4659.93056,
+   10.0,
+   0.0,
+   98.0,
+   9829.957838,
+   21077.59675,
+   22.0,
+   0.0,
+   6827.795059,
+   9.0,
+   1193.989039,
+   20136.878229,
+   1.392217,
+   0.927319,
+   9422.648202,
+   10458.351485
+  ]
+ },
+ "p3-0025": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 95,
+  "seen": [
+   23858.945549,
+   4640.617664,
+   5.0,
+   0.0,
+   7.0,
+   10747.349155,
+   23199.721717,
+   12.0,
+   0.0,
+   7080.725441,
+   8.0,
+   1185.62675,
+   1177.223961,
+   1.406348,
+   0.935832,
+   9528.461765,
+   11035.486046
+  ]
+ },
+ "p3-0026": {
+  "family": "concurrent",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 97,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 151,
+    "first_affected": {
+     "broker": 99,
+     "marts": 97,
+     "processor": 97,
+     "warehouse": 97
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 97
+   },
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 128,
+    "first_affected": {
+     "processor": 108
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 108
+   }
+  ],
+  "missing": 96,
+  "seen": [
+   26989.055705,
+   4749.205227,
+   6.0,
+   43715.904416,
+   7.0,
+   16269.015768,
+   27262.178375,
+   25.0,
+   12.0,
+   25332.489449,
+   22.0,
+   17899.644023,
+   30635.570682,
+   1.393051,
+   0.943673,
+   9663.212246,
+   10979.677696
+  ]
+ },
+ "p3-0027": {
+  "family": "bad_data",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 108,
+    "edges": [],
+    "end": 147,
+    "first_affected": {
+     "marts": 108
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 106
+   }
+  ],
+  "missing": 92,
+  "seen": [
+   21361.349032,
+   4746.294346,
+   10.0,
+   0.0,
+   22.0,
+   10416.370083,
+   21829.631203,
+   19.0,
+   0.0,
+   6850.669437,
+   12.0,
+   1186.655758,
+   1184.861036,
+   7.363514,
+   0.937952,
+   9341.323749,
+   10740.896491
+  ]
+ },
+ "p3-0028": {
+  "family": "processor_crash_loop",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 111,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 163,
+    "first_affected": {
+     "broker": 112,
+     "marts": 111,
+     "processor": 111
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 111
+   }
+  ],
+  "missing": 104,
+  "seen": [
+   28200.155342,
+   4820.360467,
+   14.0,
+   28544.731035,
+   7.0,
+   14904.389027,
+   28590.671578,
+   45.0,
+   20.0,
+   7426.782308,
+   15.0,
+   1157.376474,
+   27624.973839,
+   1.382038,
+   0.92596,
+   9649.47729,
+   10710.459285
+  ]
+ },
+ "p3-0029": {
+  "family": "host_contention",
+  "incidents": [
+   {
+    "affected": [
+     "host",
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "host",
+      "processor"
+     ],
+     [
+      "processor",
+      "warehouse"
+     ]
+    ],
+    "end": 128,
+    "first_affected": {
+     "host": 101,
+     "processor": 106,
+     "warehouse": 112
+    },
+    "identifiable": true,
+    "modes": [
+     "contention:host"
+    ],
+    "roots": [
+     "host"
+    ],
+    "start": 98
+   }
+  ],
+  "missing": 77,
+  "seen": [
+   24647.087626,
+   4645.281978,
+   7.0,
+   0.0,
+   12.0,
+   11021.300567,
+   24278.380333,
+   9.0,
+   0.0,
+   7280.086001,
+   6.0,
+   1196.185198,
+   1179.682879,
+   1.410026,
+   0.944206,
+   10291.061172,
+   11595.990732
+  ]
+ },
+ "p3-0030": {
+  "family": "concurrent",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 131,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 154,
+    "first_affected": {
+     "broker": 132,
+     "marts": 131,
+     "processor": 131
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 131
+   },
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 140,
+    "edges": [],
+    "end": 173,
+    "first_affected": {
+     "marts": 140
+    },
+    "identifiable": true,
+    "modes": [
+     "bad:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 138
+   }
+  ],
+  "missing": 81,
+  "seen": [
+   23979.820677,
+   4751.560358,
+   8.0,
+   2453.090277,
+   19.0,
+   12345.558139,
+   23780.156201,
+   36.0,
+   12.0,
+   7118.135455,
+   12.0,
+   1170.162794,
+   4563.262188,
+   7.800432,
+   0.934909,
+   9446.391012,
+   10673.579698
+  ]
+ },
+ "p3-0031": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 94,
+  "seen": [
+   24409.082204,
+   4720.85377,
+   13.0,
+   0.0,
+   6.0,
+   10809.89797,
+   24927.262044,
+   17.0,
+   0.0,
+   7140.511523,
+   11.0,
+   1188.078769,
+   1163.329059,
+   1.40315,
+   0.919899,
+   9469.517959,
+   10884.965489
+  ]
+ },
+ "p3-0032": {
+  "family": "recurrence",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 45,
+    "first_affected": {
+     "processor": 28,
+     "warehouse": 28
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 28
+   },
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 110,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ],
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 141,
+    "first_affected": {
+     "broker": 111,
+     "marts": 110,
+     "processor": 108,
+     "warehouse": 108
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 108
+   }
+  ],
+  "missing": 87,
+  "seen": [
+   24974.597603,
+   4734.433909,
+   7.0,
+   21977.295316,
+   14.0,
+   15558.823345,
+   24828.466564,
+   13.0,
+   0.0,
+   24570.175211,
+   15.0,
+   16628.24249,
+   11301.198665,
+   1.39982,
+   0.935175,
+   9521.66165,
+   10731.161916
+  ]
+ },
+ "p3-0033": {
+  "family": "warehouse_lock",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 113,
+    "first_affected": {
+     "processor": 85,
+     "warehouse": 85
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 85
+   }
+  ],
+  "missing": 81,
+  "seen": [
+   21921.551969,
+   4747.120866,
+   5.0,
+   2.464017,
+   11.0,
+   13703.173773,
+   21470.866848,
+   10.0,
+   0.0,
+   17763.30347,
+   19.0,
+   10682.372875,
+   1165.751353,
+   1.424672,
+   0.921015,
+   9227.42716,
+   10741.402257
+  ]
+ },
+ "p3-0034": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 103,
+  "seen": [
+   28012.623428,
+   4767.41365,
+   6.0,
+   1858.20404,
+   11.0,
+   11147.930314,
+   27801.830189,
+   9.0,
+   0.0,
+   7488.656846,
+   6.0,
+   1162.908792,
+   1745.446098,
+   1.421873,
+   0.935756,
+   9454.175674,
+   10472.254358
+  ]
+ },
+ "p3-0035": {
+  "family": "processor_degradation",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 133,
+    "first_affected": {
+     "processor": 123
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 108
+   }
+  ],
+  "missing": 101,
+  "seen": [
+   21013.190639,
+   4775.415619,
+   8.0,
+   0.460097,
+   10.0,
+   10860.183422,
+   20878.254701,
+   15.0,
+   0.0,
+   6747.382837,
+   12.0,
+   1173.816562,
+   1157.229789,
+   1.392568,
+   0.931991,
+   9198.369132,
+   10928.73709
+  ]
+ },
+ "p3-0036": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 85,
+  "seen": [
+   22507.928594,
+   4722.580054,
+   11.0,
+   0.0,
+   10.0,
+   10326.66081,
+   22828.926548,
+   13.0,
+   0.0,
+   7127.567081,
+   15.0,
+   1185.774994,
+   1177.45753,
+   1.400238,
+   0.939886,
+   9251.526014,
+   10911.211505
+  ]
+ },
+ "p3-0037": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 81,
+  "seen": [
+   22536.270098,
+   4689.712635,
+   10.0,
+   0.0,
+   19.0,
+   10499.228423,
+   22776.116913,
+   17.0,
+   0.0,
+   7083.186652,
+   8.0,
+   1174.160886,
+   1186.896811,
+   1.397111,
+   0.942728,
+   9247.524839,
+   10984.889278
+  ]
+ },
+ "p3-0038": {
+  "family": "processor_crash_loop",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 68,
+    "first_affected": {
+     "processor": 44
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 44
+   }
+  ],
+  "missing": 86,
+  "seen": [
+   27619.305365,
+   4758.236456,
+   13.0,
+   1778.594579,
+   14.0,
+   11529.484939,
+   28544.273763,
+   36.0,
+   12.0,
+   7352.25955,
+   8.0,
+   1182.608169,
+   1728.576462,
+   1.400335,
+   0.942692,
+   9825.259129,
+   10729.154657
+  ]
+ },
+ "p3-0039": {
+  "family": "broker_outage",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 40,
+    "edges": [
+     [
+      "broker",
+      "processor"
+     ]
+    ],
+    "end": 60,
+    "first_affected": {
+     "broker": 40,
+     "marts": 40,
+     "processor": 40
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:broker"
+    ],
+    "roots": [
+     "broker"
+    ],
+    "start": 40
+   }
+  ],
+  "missing": 81,
+  "seen": [
+   21724.920825,
+   4824.637924,
+   9.0,
+   0.0,
+   69.0,
+   10085.061828,
+   20229.988692,
+   13.0,
+   0.0,
+   6717.072444,
+   17.0,
+   1185.580295,
+   14578.603628,
+   1.396381,
+   0.947538,
+   9332.366869,
+   10779.19722
+  ]
+ },
+ "p3-0040": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 121,
+  "seen": [
+   20414.959645,
+   4754.216057,
+   8.0,
+   0.0,
+   10.0,
+   10141.406527,
+   19793.192319,
+   17.0,
+   0.0,
+   6823.018801,
+   7.0,
+   1158.241917,
+   1166.774114,
+   1.393858,
+   0.939584,
+   8961.292265,
+   10499.270361
+  ]
+ },
+ "p3-0041": {
+  "family": "host_contention",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "host",
+     "marts",
+     "processor"
+    ],
+    "breach": 141,
+    "edges": [
+     [
+      "host",
+      "processor"
+     ],
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 172,
+    "first_affected": {
+     "broker": 145,
+     "host": 130,
+     "marts": 141,
+     "processor": 137
+    },
+    "identifiable": true,
+    "modes": [
+     "contention:host"
+    ],
+    "roots": [
+     "host"
+    ],
+    "start": 128
+   }
+  ],
+  "missing": 106,
+  "seen": [
+   27399.11304,
+   4626.031727,
+   7.0,
+   10190.916396,
+   10.0,
+   11643.496093,
+   27592.569335,
+   12.0,
+   0.0,
+   7527.329114,
+   11.0,
+   1205.938635,
+   4474.584214,
+   1.358833,
+   0.898454,
+   10052.72986,
+   11086.141903
+  ]
+ },
+ "p3-0042": {
+  "family": "processor_crash_loop",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 87,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 133,
+    "first_affected": {
+     "broker": 89,
+     "marts": 87,
+     "processor": 87
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 87
+   }
+  ],
+  "missing": 102,
+  "seen": [
+   24810.460196,
+   4767.61015,
+   26.0,
+   3710.514442,
+   9.0,
+   13700.056835,
+   24633.218342,
+   58.0,
+   24.0,
+   7070.57037,
+   11.0,
+   1186.085604,
+   6116.846182,
+   1.396919,
+   0.926283,
+   9179.631202,
+   10499.348824
+  ]
+ },
+ "p3-0043": {
+  "family": "concurrent",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [
+     [
+      "warehouse",
+      "processor"
+     ]
+    ],
+    "end": 90,
+    "first_affected": {
+     "processor": 45,
+     "warehouse": 45
+    },
+    "identifiable": true,
+    "modes": [
+     "lock:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 45
+   },
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source",
+     "warehouse"
+    ],
+    "breach": 50,
+    "edges": [],
+    "end": 69,
+    "first_affected": {
+     "marts": 50,
+     "processor": 50,
+     "source": 50,
+     "warehouse": 50
+    },
+    "identifiable": true,
+    "modes": [
+     "outage:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 50
+   }
+  ],
+  "missing": 98,
+  "seen": [
+   19199.652437,
+   4619.630699,
+   43.0,
+   0.0,
+   13.0,
+   15137.996178,
+   18916.893971,
+   12.0,
+   0.0,
+   23613.808389,
+   29.0,
+   18373.705334,
+   13533.816479,
+   1.380653,
+   0.933624,
+   9154.248173,
+   10948.781242
+  ]
+ },
+ "p4-0000": {
+  "family": "silent_stall",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor"
+    ],
+    "breach": 59,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ]
+    ],
+    "end": 124,
+    "first_affected": {
+     "broker": 62,
+     "marts": 59,
+     "processor": 57
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 57
+   }
+  ],
+  "missing": 84,
+  "seen": [
+   26132.645833,
+   4687.890956,
+   5.0,
+   46286.618702,
+   11.0,
+   13673.393765,
+   25427.518607,
+   14.0,
+   0.0,
+   7235.316324,
+   6.0,
+   1180.930049,
+   28396.179005,
+   1.42346,
+   0.946949,
+   9648.02986,
+   10909.9318
+  ]
+ },
+ "p4-0001": {
+  "family": "broker_slowdown",
+  "incidents": [],
+  "missing": 88,
+  "seen": [
+   25820.741457,
+   4697.71655,
+   9.0,
+   667.782221,
+   10.0,
+   10997.949513,
+   25646.355388,
+   16.0,
+   0.0,
+   7300.314514,
+   8.0,
+   1166.300002,
+   1339.891772,
+   1.396011,
+   0.933745,
+   9677.479172,
+   10948.864968
+  ]
+ },
+ "p4-0002": {
+  "family": "broker_slowdown",
+  "incidents": [],
+  "missing": 87,
+  "seen": [
+   22290.856977,
+   4724.542255,
+   13.0,
+   0.0,
+   9.0,
+   10299.396408,
+   22620.234998,
+   14.0,
+   0.0,
+   7006.913291,
+   12.0,
+   1165.544865,
+   1175.84269,
+   1.399162,
+   0.938976,
+   9439.857964,
+   10961.642091
+  ]
+ },
+ "p4-0003": {
+  "family": "silent_stall",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 148,
+    "first_affected": {
+     "processor": 122
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 122
+   }
+  ],
+  "missing": 82,
+  "seen": [
+   20745.696061,
+   4736.566154,
+   10.0,
+   0.0,
+   8.0,
+   10897.537821,
+   20826.792303,
+   9.0,
+   0.0,
+   6768.733915,
+   16.0,
+   1174.468534,
+   1180.38514,
+   1.403054,
+   0.936324,
+   9243.58174,
+   10828.682859
+  ]
+ },
+ "p4-0004": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 88,
+  "seen": [
+   22418.591373,
+   4782.177895,
+   9.0,
+   0.0,
+   11.0,
+   10615.209025,
+   23347.819436,
+   24.0,
+   0.0,
+   6960.816471,
+   9.0,
+   1164.968776,
+   1195.413603,
+   1.411236,
+   0.937332,
+   9336.662132,
+   10789.915874
+  ]
+ },
+ "p4-0005": {
+  "family": "silent_stall",
+  "incidents": [
+   {
+    "affected": [
+     "processor"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 145,
+    "first_affected": {
+     "processor": 117
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:processor"
+    ],
+    "roots": [
+     "processor"
+    ],
+    "start": 117
+   }
+  ],
+  "missing": 112,
+  "seen": [
+   22200.672656,
+   4725.054121,
+   11.0,
+   0.0,
+   15.0,
+   11520.592157,
+   22022.835375,
+   12.0,
+   0.0,
+   6950.401341,
+   13.0,
+   1131.849612,
+   1176.508407,
+   1.415562,
+   0.929134,
+   9379.798597,
+   10889.523826
+  ]
+ },
+ "p4-0006": {
+  "family": "warehouse_slow_growth",
+  "incidents": [
+   {
+    "affected": [
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 128,
+    "first_affected": {
+     "warehouse": 121
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 86
+   }
+  ],
+  "missing": 87,
+  "seen": [
+   25585.744137,
+   4728.954528,
+   9.0,
+   3.341757,
+   17.0,
+   11219.82638,
+   25760.847652,
+   21.0,
+   0.0,
+   7596.301683,
+   9.0,
+   1179.300384,
+   1154.544123,
+   1.399635,
+   0.927433,
+   9742.690011,
+   10723.726277
+  ]
+ },
+ "p4-0007": {
+  "family": "cascade",
+  "incidents": [
+   {
+    "affected": [
+     "processor",
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 92,
+    "first_affected": {
+     "processor": 73,
+     "warehouse": 73
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor",
+     "lock:warehouse"
+    ],
+    "roots": [
+     "processor",
+     "warehouse"
+    ],
+    "start": 73
+   }
+  ],
+  "missing": 95,
+  "seen": [
+   26351.952865,
+   4789.420917,
+   16.0,
+   6.115087,
+   8.0,
+   12588.674554,
+   26138.250849,
+   21.0,
+   6.0,
+   12238.445384,
+   20.0,
+   5831.604357,
+   1171.096328,
+   1.412515,
+   0.929275,
+   9491.374828,
+   10335.707142
+  ]
+ },
+ "p4-0008": {
+  "family": "duplicate_redelivery",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 110,
+    "edges": [],
+    "end": 133,
+    "first_affected": {
+     "marts": 110
+    },
+    "identifiable": true,
+    "modes": [
+     "duplicates:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 108
+   }
+  ],
+  "missing": 76,
+  "seen": [
+   21287.728073,
+   4670.840149,
+   10.0,
+   0.0,
+   10.0,
+   10562.579758,
+   21280.46351,
+   11.0,
+   0.0,
+   6826.121404,
+   11.0,
+   1185.231579,
+   1188.82476,
+   1.400914,
+   4.054043,
+   9286.293981,
+   10924.275975
+  ]
+ },
+ "p4-0009": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 96,
+  "seen": [
+   22553.155474,
+   4843.512042,
+   12.0,
+   0.0,
+   10.0,
+   10372.613522,
+   22320.985733,
+   11.0,
+   0.0,
+   6617.532648,
+   12.0,
+   1136.282083,
+   1186.854416,
+   1.402846,
+   0.95498,
+   9373.224499,
+   10824.990032
+  ]
+ },
+ "p4-0010": {
+  "family": "warehouse_slow_growth",
+  "incidents": [
+   {
+    "affected": [
+     "warehouse"
+    ],
+    "breach": null,
+    "edges": [],
+    "end": 84,
+    "first_affected": {
+     "warehouse": 81
+    },
+    "identifiable": true,
+    "modes": [
+     "slow:warehouse"
+    ],
+    "roots": [
+     "warehouse"
+    ],
+    "start": 40
+   }
+  ],
+  "missing": 96,
+  "seen": [
+   20259.279809,
+   4754.372839,
+   11.0,
+   0.0,
+   19.0,
+   10174.990494,
+   20332.127632,
+   17.0,
+   0.0,
+   7240.714837,
+   14.0,
+   1170.514541,
+   1158.139393,
+   1.412982,
+   0.926644,
+   9249.665408,
+   11006.868744
+  ]
+ },
+ "p4-0011": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 76,
+  "seen": [
+   27825.513434,
+   4746.457597,
+   11.0,
+   254.682411,
+   6.0,
+   11272.351349,
+   28260.479806,
+   12.0,
+   0.0,
+   7564.353644,
+   4.0,
+   1193.014661,
+   1263.225709,
+   1.425353,
+   0.937514,
+   9825.584778,
+   10767.573077
+  ]
+ },
+ "p4-0012": {
+  "family": "duplicate_redelivery",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "processor",
+     "source"
+    ],
+    "breach": 120,
+    "edges": [],
+    "end": 146,
+    "first_affected": {
+     "marts": 120,
+     "processor": 118,
+     "source": 118
+    },
+    "identifiable": true,
+    "modes": [
+     "duplicates:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 118
+   }
+  ],
+  "missing": 98,
+  "seen": [
+   27309.866559,
+   4728.473694,
+   6.0,
+   0.0,
+   10.0,
+   11232.070418,
+   27510.899774,
+   10.0,
+   0.0,
+   7308.902422,
+   8.0,
+   1182.491791,
+   1180.98704,
+   1.41313,
+   5.1597,
+   9555.155263,
+   10737.026182
+  ]
+ },
+ "p4-0013": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 77,
+  "seen": [
+   26489.025947,
+   4691.265183,
+   13.0,
+   1279.624352,
+   10.0,
+   10910.922206,
+   26588.398117,
+   17.0,
+   0.0,
+   7376.045012,
+   21.0,
+   1173.278512,
+   1609.377386,
+   1.401177,
+   0.954107,
+   9609.432501,
+   11044.928354
+  ]
+ },
+ "p4-0014": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 99,
+  "seen": [
+   21656.016209,
+   4681.811216,
+   12.0,
+   0.0,
+   17.0,
+   10249.762164,
+   22268.622688,
+   13.0,
+   0.0,
+   7026.753656,
+   19.0,
+   1175.607738,
+   1157.468586,
+   1.387638,
+   0.929142,
+   9416.956309,
+   10915.928184
+  ]
+ },
+ "p4-0015": {
+  "family": "duplicate_redelivery",
+  "incidents": [
+   {
+    "affected": [
+     "marts",
+     "source"
+    ],
+    "breach": 114,
+    "edges": [],
+    "end": 145,
+    "first_affected": {
+     "marts": 114
+    },
+    "identifiable": true,
+    "modes": [
+     "duplicates:source"
+    ],
+    "roots": [
+     "source"
+    ],
+    "start": 112
+   }
+  ],
+  "missing": 94,
+  "seen": [
+   23532.783459,
+   4756.87489,
+   10.0,
+   0.0,
+   10.0,
+   10732.918201,
+   24337.364951,
+   19.0,
+   0.0,
+   7056.655857,
+   11.0,
+   1161.537121,
+   1139.357357,
+   1.411494,
+   5.527808,
+   9324.809673,
+   10801.267276
+  ]
+ },
+ "p4-0016": {
+  "family": "cascade",
+  "incidents": [
+   {
+    "affected": [
+     "broker",
+     "marts",
+     "processor",
+     "warehouse"
+    ],
+    "breach": 131,
+    "edges": [
+     [
+      "processor",
+      "broker"
+     ],
+     [
+      "warehouse",
+      "marts"
+     ]
+    ],
+    "end": 201,
+    "first_affected": {
+     "broker": 134,
+     "marts": 131,
+     "processor": 131,
+     "warehouse": 131
+    },
+    "identifiable": true,
+    "modes": [
+     "crash:processor",
+     "lock:warehouse"
+    ],
+    "roots": [
+     "processor",
+     "warehouse"
+    ],
+    "start": 131
+   }
+  ],
+  "missing": 96,
+  "seen": [
+   23325.226654,
+   4743.703018,
+   12.0,
+   79973.53361,
+   10.0,
+   21439.469658,
+   22888.83271,
+   45.0,
+   19.0,
+   33727.446918,
+   28.0,
+   25174.718525,
+   79601.700154,
+   1.390139,
+   0.950109,
+   9429.059801,
+   10809.632552
+  ]
+ },
+ "p4-0017": {
+  "family": "broker_slowdown",
+  "incidents": [],
+  "missing": 81,
+  "seen": [
+   25389.910444,
+   4759.819537,
+   9.0,
+   0.0,
+   10.0,
+   10704.64276,
+   25518.96592,
+   9.0,
+   0.0,
+   7313.958192,
+   10.0,
+   1164.492799,
+   1163.43656,
+   1.40615,
+   0.939613,
+   9532.587651,
+   10926.840781
+  ]
+ },
+ "p4-0018": {
+  "family": "warehouse_slow_growth",
+  "incidents": [],
+  "missing": 82,
+  "seen": [
+   24132.756351,
+   4717.677783,
+   15.0,
+   225.769688,
+   16.0,
+   11127.174899,
+   24038.975503,
+   16.0,
+   0.0,
+   7473.316518,
+   9.0,
+   1165.589736,
+   1253.98057,
+   1.415297,
+   0.93669,
+   9232.065839,
+   10786.836571
+  ]
+ },
+ "p4-0019": {
+  "family": "healthy",
+  "incidents": [],
+  "missing": 86,
+  "seen": [
+   25773.62685,
+   4609.762733,
+   6.0,
+   4936.297218,
+   8.0,
+   10830.919496,
+   25687.960794,
+   15.0,
+   0.0,
+   7304.341003,
+   15.0,
+   1184.259752,
+   2772.645036,
+   1.38125,
+   0.945939,
+   9659.718304,
+   10794.266606
+  ]
+ }
+}

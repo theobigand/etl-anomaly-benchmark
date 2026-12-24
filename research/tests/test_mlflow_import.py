@@ -80,6 +80,8 @@ def test_a_sealed_run_is_copied_by_digest_once_and_left_as_it_was(tmp_path, monk
         "metrics": {"recall_at_k": 0.25, "seconds": 2.0},
         "tags": {
             "etl.source_sha256": digest,
+            "etl.source_run": "c/run0/result.json",
+            "etl.campaign": "c",
             "etl.config_sha256": "c",
             "etl.authorization_sha256": "a",
             "etl.evidence_class": "exploratory",
@@ -115,7 +117,7 @@ def test_tuning_records_and_model_versions_name_their_source(tmp_path):
     history = [
         {"action": "promote", "champion": "v1", "evidence": {"reason": "first"}},
         {"action": "promote", "champion": "v2",
-         "evidence": {"challenger": {"recall": 1, "false_alert_rate": 0, "incidents": 3}}},
+         "evidence": {"challenger": {"version": "v2", "conditions": {"normal": {"recall": 1}}}}},
         {"action": "rollback", "champion": "v1"},
     ]  # fmt: skip
     (tmp_path / "registry.json").write_text(json.dumps({"history": history}))
@@ -125,7 +127,7 @@ def test_tuning_records_and_model_versions_name_their_source(tmp_path):
         "key": "v2:1:promote",
         "name": "1-promote-v2",
         "params": {"action": "promote", "model_version": "v2"},
-        "metrics": {"recall": 1.0, "false_alert_rate": 0.0},
+        "metrics": {"normal.recall": 1.0},
         "tags": {"etl.source_sha256": "v2"},
     }
 
@@ -172,6 +174,7 @@ def test_every_parameter_and_measure_of_a_run_is_kept(tmp_path):
         "recall_at_k": 0,
         "max_recall": 0.5,
         "runtime": {"seconds": 2, "peak_rss_mb": 3},
+        "evidence_class": "pilot",
     }
     (directory / "result.json").write_text(json.dumps(result))
     (record,) = mi.sealed_runs(tmp_path / "c")
@@ -190,10 +193,14 @@ def test_every_parameter_and_measure_of_a_run_is_kept(tmp_path):
         "etl.source_sha256": record["key"],
         "etl.config_sha256": "",
         "etl.authorization_sha256": "",
-        "etl.evidence_class": "",
+        "etl.source_run": "c/r/result.json",
+        "etl.campaign": "c",
+        "etl.evidence_class": "pilot",
         "etl.status": "",
     }
-    (directory / "result.json").write_text(json.dumps({"config": {}}))
+    (directory / "result.json").write_text(
+        json.dumps({"config": {}, "evidence_class": "sensitivity"})
+    )
     (record,) = mi.sealed_runs(tmp_path / "c")
     assert record["params"] == {"group": ""} and record["metrics"] == {}
 
@@ -249,3 +256,71 @@ def test_the_command_names_its_server_and_requires_its_inputs(monkeypatch, capsy
         mi.main(["--help"])
     text = capsys.readouterr().out
     assert "Derived MLflow copy of sealed runs" in text and "XX" not in text
+
+
+def test_a_confirmatory_or_unclassified_record_is_refused(tmp_path):
+    for i, evidence_class in enumerate(("confirmatory", None)):
+        directory = tmp_path / str(i) / "r"
+        directory.mkdir(parents=True)
+        result = {"config": {}} | ({"evidence_class": evidence_class} if evidence_class else {})
+        (directory / "result.json").write_text(json.dumps(result))
+        with pytest.raises(ValueError, match="^r: evidence class is not importable$"):
+            list(mi.sealed_runs(tmp_path / str(i)))
+
+
+def test_only_completed_campaigns_are_copied_and_their_files_match_the_manifest(
+    tmp_path, monkeypatch, capsys
+):
+    for name in ("b_study", "a_study", "aborted_x", "replay-src-x"):
+        campaign(tmp_path / name, ("knn",))
+    (tmp_path / "empty").mkdir()
+    (tmp_path / "file").write_text("")
+    assert [d.name for d in mi.campaigns(tmp_path)] == ["a_study", "b_study"]
+    digest = hashlib.sha256((tmp_path / "a_study/run0/result.json").read_bytes()).hexdigest()
+    manifest = tmp_path / "MANIFEST.sha256"
+    manifest.write_text(f"{digest}  ./a_study/run0/result.json\n")
+    assert mi.verify(tmp_path) == {"verified": 1, "not_in_manifest": 1}
+    other = tmp_path / "MANIFEST-b.sha256"
+    second = hashlib.sha256((tmp_path / "b_study/run0/result.json").read_bytes()).hexdigest()
+    other.write_text(f"{second}  b_study/run0/result.json\n")
+    assert mi.verify(tmp_path) == {"verified": 2, "not_in_manifest": 0}
+    other.write_text(f"{'0' * 64}  a_study/run0/result.json\n")
+    with pytest.raises(ValueError, match="differs from a manifest"):
+        mi.verify(tmp_path)
+    other.unlink()
+    client = Client()
+    monkeypatch.setattr(mi.mlflow_link, "MlflowRest", lambda url: client)
+    assert mi.main(["stores", str(tmp_path)]) == 0
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["manifest"] == {"verified": 1, "not_in_manifest": 1}
+    assert printed["a_study"] == {"imported": 1, "already_present": 0}
+    assert set(printed) == {"manifest", "a_study", "b_study"}
+    assert set(client.experiments) == {mi.SCIENTIFIC}
+    manifest.write_text(f"{'0' * 64}  ./a_study/run0/result.json\n")
+    with pytest.raises(ValueError, match="^a_study/run0/result.json differs from a manifest$"):
+        mi.main(["stores", str(tmp_path)])
+
+
+def test_an_operational_evaluation_is_tracked_apart_per_method_pool_and_budget(
+    tmp_path, monkeypatch, capsys
+):
+    found = {"recall": 1, "false_per_1000_healthy_runs": 2, "alert_precision": 0.5, "x": 9}
+    budgets = {"primary": {"test": found, "against_best_simple": {}}}
+    path = tmp_path / "diagnosis.json"
+    path.write_text(json.dumps({"detection": {"methods": {"cusum": budgets}}}))
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert list(mi.evaluation_records(tmp_path)) == [
+        {
+            "key": f"{digest}:cusum:primary:test",
+            "name": "cusum-primary-test",
+            "params": {"method": "cusum", "budget": "primary", "pool": "test"},
+            "metrics": {"recall": 1.0, "false_per_1000_healthy_runs": 2.0, "alert_precision": 0.5},
+            "tags": {"etl.source_sha256": digest},
+        }
+    ]
+    client = Client()
+    monkeypatch.setattr(mi.mlflow_link, "MlflowRest", lambda url: client)
+    assert mi.main(["evaluation", str(tmp_path)]) == 0
+    assert mi.EVALUATION == "operational/incident-evaluation"
+    assert set(client.experiments) == {mi.EVALUATION}
+    assert {"key": "etl.kind", "value": "synthetic"} in client.runs[0]["data"]["tags"]

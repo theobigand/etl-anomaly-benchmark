@@ -1,64 +1,47 @@
-"""The deployed run-incident model of the reference scenario and its lifecycle (#355, #359).
+"""The deployed incident detector and its lifecycle (#355, #359).
 
-Requirement: decide, from the telemetry and data-quality observations of one pipeline run, whether
-an incident should be raised. The decision is consumed by ``incident_diagnosis`` and the console.
+A model is a small JSON document (no pickle) whose version is the digest of its content. It
+qualifies only by meeting the operational requirement on every validation condition, and replaces
+the champion only through ``gate``, confirmed on a later shadow window. Monitoring can ask for a
+retraining when inputs or alerts drift; without outcomes it asks for a person instead. A champion
+file that is missing or altered falls back to the previous version, then to the written rules. The
+criteria were recorded before the evaluation (``docs/roadmap/AIOPS_PROTOCOL.md``).
 
-A model is a small JSON document (no pickle) whose version is the digest of its content. The
-champion starts as a hand-written rule score; a logistic challenger replaces it only through
-``gate``. Monitoring compares a window of new runs with the training reference and can ask for a
-retraining, which goes through the same gate; a drift signal alone never promotes anything. A
-champion file that is missing or altered falls back to the previous version, then to the rules.
-
-Synthetic operational scenarios only; no benchmark view is read and no benchmark detector is fitted.
+Simulated operation only; no benchmark view is read and no benchmark detector is fitted.
 """
 
 from __future__ import annotations
 
 import argparse
-import copy
 import hashlib
 import json
 import os
+import shutil
 import sys
 import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-import multimodal_fusion as mf
+import incident_detect as idt
+import incident_world as iw
 import numpy as np
-import operational_corpus as oc
-import operational_features as of
-from sklearn.linear_model import LogisticRegression
 
-FEATURES = tuple(
-    (group, name)
-    for group, names in (
-        ("data_quality", ("null_fraction", "duplicate_fraction", "schema_drift_columns")),
-        ("data_quality", ("constraint_fail_rate", "freshness_lag_s", "psi_numeric_shift")),
-        ("metrics", ("duration_s", "mem_pct", "cpu_pct", "retries", "exporter_drops")),
-        ("traces", ("span_duration_s", "span_error")),
-        ("logs_structured", ("error_events", "warning_events", "retries_logged")),
-    )
-    for name in names
-)
-BUDGET = 0.05  # false alerts among normal validation runs
+MIN_RECALL = 0.80
+UPPER_BUDGET = 1.5 * idt.BUDGET
 MAX_MS_PER_RUN = 5.0
 MIN_INCIDENTS = 30
+MIN_HEALTHY_RUNS = 2000
+MARGIN_RECALL = 0.05  # non-inferiority
+MARGIN_FALSE = 1.0  # false alerts per 1,000 healthy runs
+ROLLBACK_RECALL = 0.02
 PSI_LIMIT = 0.25
-RECALL_DROP = 0.1
+#: of the scoring code; raise it when a change alters what a stored model would answer
+SCHEMA = 2
+CANDIDATES = ("cusum", "ewma_z", "robust_z", "rolling_z", "logistic")
+STEADY = ("normal", "sudden", "gradual", "recurring")
 
-Rows = Sequence[Mapping[str, Any]]
-Labels = Mapping[str, Mapping[str, Any]]
-
-
-def matrix(rows: Rows) -> np.ndarray:
-    values = [[float(r[g][n]) for g, n in FEATURES] for r in rows]
-    return np.array(values, dtype=float).reshape(-1, len(FEATURES))
-
-
-def truth(rows: Rows, labels: Labels) -> np.ndarray:
-    return np.array([int(labels[r["episode_id"]]["is_incident"]) for r in rows])
+Periods = Sequence[iw.Period]
 
 
 def version_of(model: Mapping[str, Any]) -> str:
@@ -66,68 +49,105 @@ def version_of(model: Mapping[str, Any]) -> str:
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:16]
 
 
-def score(model: Mapping[str, Any], rows: Rows) -> np.ndarray:
-    if model["kind"] == "rules":
-        return np.array([mf._dq_score(r)[0] + mf._metrics_traces_score(r)[0] for r in rows])
-    z = (matrix(rows) - np.array(model["mean"])) / np.array(model["std"])
-    return 1.0 / (1.0 + np.exp(-(z @ np.array(model["coef"]) + model["intercept"])))
-
-
-def train(kind: str, fit: Rows, calibrate: Rows, labels: Labels) -> dict[str, Any]:
-    """Fit on ``fit``; set the alert threshold on the normal runs of ``calibrate``."""
-    model: dict[str, Any] = {"kind": kind, "features": [f"{g}.{n}" for g, n in FEATURES]}
-    x = matrix(fit)
-    model["mean"] = x.mean(axis=0).tolist()
-    model["std"] = np.where(x.std(axis=0) > 1e-9, x.std(axis=0), 1.0).tolist()
+def train(kind: str, fit: Periods, calibrate: Periods) -> dict[str, Any]:
+    model = idt.fit(kind, fit, calibrate) | {"schema": SCHEMA}
     model["training_digest"] = hashlib.sha256(
-        "".join(sorted(r["payload_digest"] for r in fit)).encode()
+        b"".join(p.observed.tobytes() for p in fit)
     ).hexdigest()
-    if kind == "logistic":
-        z = (x - x.mean(axis=0)) / np.array(model["std"])
-        clf = LogisticRegression(max_iter=1000).fit(z, truth(fit, labels))
-        model["coef"] = clf.coef_[0].tolist()
-        model["intercept"] = float(clf.intercept_[0])
-    elif kind != "rules":
-        raise ValueError(f"unknown model kind: {kind}")
-    normal = score(model, calibrate)[truth(calibrate, labels) == 0]
-    if not len(normal):
-        raise ValueError("no normal run to set the threshold on")
-    model["threshold"] = float(np.quantile(normal, 1.0 - BUDGET, method="higher"))
     model["version"] = version_of(model)
     return model
 
 
-def evaluate(model: Mapping[str, Any], rows: Rows, labels: Labels) -> dict[str, Any]:
-    started = time.perf_counter()
-    flagged = score(model, rows) > model["threshold"]
-    elapsed = time.perf_counter() - started
-    y = truth(rows, labels)
-    incidents, normal = int((y == 1).sum()), int((y == 0).sum())
+def assess(model: Mapping[str, Any], periods: Periods) -> dict[str, Any]:
+    """One condition: the summary of a model and its per-period outcomes."""
+    outcomes, ms = idt.evaluate(lambda o: idt.score(model, o), model["threshold"], periods)
     return {
         "version": model["version"],
-        "incidents": incidents,
-        "normal": normal,
-        "recall": float(flagged[y == 1].mean()) if incidents else 0.0,
-        "false_alert_rate": float(flagged[y == 0].mean()) if normal else 0.0,
-        "ms_per_run": 1000.0 * elapsed / max(1, len(rows)),
+        "ms_per_run": ms,
+        "outcomes": outcomes,
+        **idt.summary(outcomes),
     }
 
 
-def gate(champion: Mapping[str, Any], challenger: Mapping[str, Any]) -> dict[str, Any]:
-    """Explicit promotion criteria, on two evaluations of the same validation runs."""
-    checks = {
-        "enough_incidents": challenger["incidents"] >= MIN_INCIDENTS,
-        "false_alerts_within_budget": challenger["false_alert_rate"] <= 2 * BUDGET,
-        "latency_within_limit": challenger["ms_per_run"] <= MAX_MS_PER_RUN,
-        "not_worse": challenger["recall"] >= champion["recall"],
-        "better": challenger["recall"] > champion["recall"]
-        or challenger["false_alert_rate"] < champion["false_alert_rate"],
-    }
+def shown(assessment: Mapping[str, Any]) -> dict[str, Any]:
+    """An assessment without the per-period records, for reports and the registry history."""
+    return {k: v for k, v in assessment.items() if k != "outcomes"}
+
+
+def within_budget(assessment: Mapping[str, Any]) -> bool:
+    return (
+        assessment["false_per_1000_healthy_runs"] <= idt.BUDGET
+        and assessment["false_positive_rate"] <= idt.MAX_FLAGGED
+    )
+
+
+def requirement(assessment: Mapping[str, Any]) -> dict[str, bool]:
     return {
-        "passed": all(checks.values()),
+        "enough_incidents": assessment["incidents"] >= MIN_INCIDENTS,
+        "enough_healthy_runs": assessment["healthy_runs"] >= MIN_HEALTHY_RUNS,
+        "false_alerts_within_budget": assessment["false_per_1000_healthy_runs"] <= idt.BUDGET,
+        "false_alerts_upper_bound": assessment["false_per_1000_upper95"] <= UPPER_BUDGET,
+        "healthy_runs_flagged": assessment["false_positive_rate"] <= idt.MAX_FLAGGED,
+        "recall": assessment["recall"] >= MIN_RECALL,
+        "latency": assessment["ms_per_run"] <= MAX_MS_PER_RUN,
+    }
+
+
+def qualification(model: Mapping[str, Any], conditions: Mapping[str, Periods]) -> dict[str, Any]:
+    found = {name: assess(model, periods) for name, periods in conditions.items()}
+    failed = {name: [k for k, ok in requirement(a).items() if not ok] for name, a in found.items()}
+    return {
+        "version": model["version"],
+        "qualified": not any(failed.values()),
+        "failed": {k: v for k, v in failed.items() if v},
+        "conditions": found,
+    }
+
+
+def compare(champion: Mapping[str, Any], challenger: Mapping[str, Any]) -> dict[str, bool]:
+    """Paired on the same periods of one condition."""
+    diff = idt.paired(champion["outcomes"], challenger["outcomes"])
+    false = challenger["false_per_1000_healthy_runs"] - champion["false_per_1000_healthy_runs"]
+    return {
+        "recall_not_worse": diff["recall"][0] > -MARGIN_RECALL,
+        "false_alerts_not_worse": false <= MARGIN_FALSE,
+        "better": diff["recall"][0] > 0 or diff["false_per_1000"][1] < 0,
+    }
+
+
+def gate(
+    champion: Mapping[str, Any],
+    challenger: Mapping[str, Any],
+    conditions: Mapping[str, Periods],
+    shadow: Mapping[str, Periods],
+) -> dict[str, Any]:
+    """Every promotion criterion, on validation conditions and then on unseen shadow ones."""
+    new = qualification(challenger, conditions)
+    compared = [compare(assess(champion, p), new["conditions"][n]) for n, p in conditions.items()]
+    checks = {
+        "qualifies": new["qualified"],
+        "not_worse_anywhere": all(
+            c["recall_not_worse"] and c["false_alerts_not_worse"] for c in compared
+        ),
+        "better_somewhere": any(c["better"] for c in compared),
+    }
+    if all(checks.values()):
+        checks["confirmed_in_shadow"] = qualification(challenger, shadow)["qualified"]
+    return {
+        "passed": all(checks.values()) and "confirmed_in_shadow" in checks,
         "checks": checks,
-        "champion": dict(champion),
-        "challenger": dict(challenger),
+        "failed_requirements": new["failed"],
+        "champion": {"version": champion["version"]},
+        "challenger": {
+            "version": challenger["version"],
+            "conditions": {
+                name: {
+                    k: a[k]
+                    for k in ("recall", "false_per_1000_healthy_runs", "false_per_1000_upper95")
+                }
+                for name, a in new["conditions"].items()
+            },
+        },
     }
 
 
@@ -159,6 +179,8 @@ class Registry:
         model = json.loads((self.root / "versions" / f"{version}.json").read_text())
         if version_of(model) != version or model["version"] != version:
             raise ValueError(f"model {version} was altered")
+        if model.get("schema") != SCHEMA:
+            raise ValueError(f"model {version} was written for other scoring code")
         return model
 
     def _move(self, state: dict[str, Any], champion: str, event: Mapping[str, Any]) -> None:
@@ -209,173 +231,248 @@ def psi(reference: np.ndarray, current: np.ndarray, bins: int = 10) -> float:
     return float(((q - p) * np.log(q / p)).sum())
 
 
+def _column(periods: Periods, i: int) -> np.ndarray:
+    values = np.concatenate([p.observed[:, i] for p in periods])
+    return values[~np.isnan(values)]
+
+
 def monitor(
-    model: Mapping[str, Any],
-    reference: Rows,
-    window: Rows,
-    labels: Labels | None = None,
-    baseline: Mapping[str, Any] | None = None,
+    model: Mapping[str, Any], reference: Periods, window: Periods, labelled: int = 0
 ) -> dict[str, Any]:
-    """Input, prediction and, where outcomes are known, quality drift of a window of new runs."""
-    before, after = matrix(reference), matrix(window)
-    inputs = {f"{g}.{n}": psi(before[:, i], after[:, i]) for i, (g, n) in enumerate(FEATURES)}
-    old, new = score(model, reference), score(model, window)
-    report: dict[str, Any] = {
-        "model": model["version"],
-        "runs": len(window),
-        "input_psi": inputs,
-        "prediction_psi": psi(old, new),
-        "alert_rate": float((new > model["threshold"]).mean()),
-        "quality": None,
+    """Input and alert drift of a window; quality only from the ``labelled`` first periods."""
+    inputs = {
+        name: psi(_column(reference, i), _column(window, i)) for i, name in enumerate(iw.NAMES)
     }
+
+    def alert_rate(periods: Periods) -> float:
+        flags = [idt.score(model, p.observed) > model["threshold"] for p in periods]
+        return float(np.concatenate(flags).mean())
+
+    before, after = alert_rate(reference), alert_rate(window)
     reasons = [f"input drift: {k}" for k, v in sorted(inputs.items()) if v > PSI_LIMIT]
-    if report["prediction_psi"] > PSI_LIMIT:
-        reasons.append("prediction drift")
-    if labels is not None:
-        report["quality"] = evaluate(model, window, labels)
-        report["ms_per_run"] = report["quality"]["ms_per_run"]
-        if baseline and baseline["recall"] - report["quality"]["recall"] > RECALL_DROP:
-            reasons.append("quality: recall fell")
-        if report["quality"]["false_alert_rate"] > 2 * BUDGET:
-            reasons.append("quality: false alerts above twice the budget")
-    report["retrain_reasons"] = reasons
-    return report
+    if after > 1.5 * before:
+        reasons.append("alert rate rose by half")
+    quality = None
+    if labelled:
+        quality = assess(model, window[:labelled])
+        if not within_budget(quality):
+            reasons.append("quality: false alerts above the budget")
+        if quality["incidents"] >= MIN_INCIDENTS and quality["recall"] < MIN_RECALL:
+            reasons.append("quality: recall below the requirement")
+    return {
+        "model": model["version"],
+        "periods": len(window),
+        "labelled_periods": labelled,
+        "largest_input_psi": max(inputs.values()),
+        "alert_rate_before": before,
+        "alert_rate_after": after,
+        "quality": None if quality is None else shown(quality),
+        "retrain_reasons": reasons,
+    }
 
 
 def adapt(
-    registry: Registry, recent: Rows, labels: Labels, report: Mapping[str, Any]
+    registry: Registry,
+    report: Mapping[str, Any],
+    recent: Periods,
+    conditions: Mapping[str, Periods],
+    shadow: Mapping[str, Periods],
 ) -> dict[str, Any]:
-    """Retrain on recent labelled runs when the monitor asks; promote only through the gate."""
+    """Retrain on recent labelled periods when asked; promote only through the gate."""
     if not report["retrain_reasons"]:
         return {"action": "none", "reason": "no trigger"}
+    if report["quality"] is None:
+        return {"action": "investigate", "reason": "inputs drifted and no outcome is known"}
     champion = registry.load(registry.state()["champion"])
-    fit = [r for i, r in enumerate(recent) if i % 3]
-    check = [r for i, r in enumerate(recent) if not i % 3]
-    challenger = train("logistic", fit, fit, labels)
-    decision = gate(evaluate(champion, check, labels), evaluate(challenger, check, labels))
-    if not decision["passed"]:
-        return {"action": "kept", "reason": "gate failed", "gate": decision}
-    registry.add(challenger)
-    registry.promote(challenger["version"], decision)
-    return {"action": "promoted", "version": challenger["version"], "gate": decision}
+    half = len(recent) // 2
+    refused = []
+    for kind in ("logistic", "cusum", "ewma_z"):
+        challenger = train(kind, recent[:half], recent[half:])
+        decision = gate(champion, challenger, conditions, shadow)
+        if decision["passed"]:
+            registry.add(challenger)
+            registry.promote(challenger["version"], decision)
+            return {"action": "promoted", "kind": kind, "gate": decision}
+        refused.append({"kind": kind, "checks": decision["checks"]})
+    return {"action": "kept", "reason": "no challenger passed the gate", "refused": refused}
 
 
-def verify_deployment(registry: Registry, fresh: Rows, labels: Labels) -> dict[str, Any]:
-    """Fail-safe after a promotion: go back when the previous champion does better on fresh runs."""
+def verify_deployment(registry: Registry, fresh: Periods) -> dict[str, Any]:
+    """Go back when the previous champion is measurably better on fresh labelled periods."""
     state = registry.state()
-    current = evaluate(registry.load(state["champion"]), fresh, labels)
-    former = evaluate(registry.load(state["previous"]), fresh, labels)
-    worse = former["recall"] - current["recall"] > RECALL_DROP or (
-        current["false_alert_rate"] > max(2 * BUDGET, former["false_alert_rate"])
-    )
-    if worse:
-        registry.rollback("the previous champion does better on fresh runs")
-    return {"current": current, "previous": former, "rolled_back": worse}
+    current = assess(registry.load(state["champion"]), fresh)
+    former = assess(registry.load(state["previous"]), fresh)
+    gain = idt.paired(current["outcomes"], former["outcomes"])
+    reasons = []
+    if not within_budget(current) and within_budget(former):
+        reasons.append("only the previous version keeps the false-alert budget")
+    if former["recall"] - current["recall"] > ROLLBACK_RECALL and gain["recall"][0] > 0:
+        reasons.append("the previous version has a measurably higher recall")
+    if reasons:
+        registry.rollback("; ".join(reasons))
+    return {
+        "current": shown(current),
+        "previous": shown(former),
+        "recall_gain_of_previous": gain["recall"],
+        "rolled_back": bool(reasons),
+        "reasons": reasons,
+    }
 
 
-def drifted(rows: Rows, kind: str) -> list[dict[str, Any]]:
-    """Seeded changes of replayed runs: a slower platform, or failures that leave no error span."""
-    out = copy.deepcopy(list(rows))
-    for row in out:
-        if kind == "slower_platform":
-            row["metrics"]["duration_s"] *= 3.0
-            row["traces"]["span_duration_s"] *= 3.0
-        elif kind == "silent_failures":
-            row["traces"]["span_error"] = 0.0
-            row["logs_structured"]["error_events"] = 0.0
-        else:
-            raise ValueError(f"unknown drift: {kind}")
-    return out
+def drills(root: Path, fallback: Mapping[str, Any], other: Mapping[str, Any]) -> dict[str, Any]:
+    """On a scratch registry: a deployment that fails while writing, then a damaged champion."""
+    registry = Registry(root)
+    registry.add(fallback)
+    registry.add(other)
+    if registry.state()["champion"] is None:
+        registry.promote(fallback["version"], {"reason": "drill"})
+    before = registry.state()["champion"]
+    decision = {
+        "passed": True,
+        "champion": {"version": before},
+        "challenger": {"version": other["version"]},
+    }
+
+    def broken(path: Path, document: Mapping[str, Any]) -> None:
+        raise OSError("no space left on device")
+
+    write, registry._write = registry._write, broken
+    try:
+        registry.promote(other["version"], decision)
+        raised = False
+    except OSError:
+        raised = True
+    finally:
+        registry._write = write
+    unchanged = registry.state()["champion"] == before
+    registry.promote(other["version"], decision)
+    (root / "versions" / f"{other['version']}.json").write_text("{}")
+    served, source = registry.serving(fallback)
+    return {
+        "failed_deployment_raised": raised,
+        "champion_unchanged_by_it": unchanged,
+        "damaged_champion_served": {"version": served["version"], "source": source},
+    }
 
 
-def corpus(root: Path, seed: int) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Feature rows and labels of one generated corpus."""
-    directory = root / f"corpus-{seed}"
-    if not directory.is_dir():
-        oc.generate(seed, directory, scale=4)
-    labels = {e["episode_id"]: e for e in oc.evaluation_labels(directory)["episodes"]}
-    return of.extract_multimodal_features(directory), labels
+def pools(seed: int, periods: int, condition: str = "normal") -> list[iw.Period]:
+    return iw.generate("development", seed, periods, condition)
 
 
-def lifecycle(out: Path, seed: int = 2026) -> dict[str, Any]:
-    """Train, validate, promote, monitor, adapt and roll back, on generated corpora."""
-    rows, labels = corpus(out, seed)
-    part = {s: [r for r in rows if r["split"] == s] for s in ("train", "val", "test")}
+def lifecycle(out: Path, seed: int = 2026, periods: int = 100) -> dict[str, Any]:
+    """Qualify, promote, monitor, adapt, verify and drill, on simulated conditions."""
+    base = seed * 100
+    for scratch in ("drill", *iw.CONDITIONS):  # rehearsals start clean; only "registry" persists
+        shutil.rmtree(out / f"registry-{scratch}", ignore_errors=True)
+    fit, calibrate = pools(base + 1, 2 * periods), pools(base + 2, 2 * periods)
+    validation = {c: pools(base + 3 + i, periods, c) for i, c in enumerate(STEADY)}
+    shadow = {c: pools(base + 11 + i, periods, c) for i, c in enumerate(STEADY)}
     registry = Registry(out / "registry")
-    rules = train("rules", part["train"], part["val"], labels)
-    logistic = train("logistic", part["train"], part["val"], labels)
+    rules = train("rules", fit, calibrate)
     registry.add(rules)
-    registry.add(logistic)
     if registry.state()["champion"] is None:
         registry.promote(rules["version"], {"reason": "first champion: the written rules"})
+    candidates, promotions, trained = {}, [], {}
+    for kind in ("rules", *CANDIDATES):
+        model = rules if kind == "rules" else train(kind, fit, calibrate)
+        trained[kind] = model
+        found = qualification(model, validation)
+        candidates[kind] = {
+            "version": model["version"],
+            "qualified": found["qualified"],
+            "failed": found["failed"],
+            "conditions": {k: shown(v) for k, v in found["conditions"].items()},
+        }
+        if kind == "rules" or not found["qualified"]:
+            continue
+        champion = registry.load(registry.state()["champion"])
+        decision = gate(champion, model, validation, shadow)
+        promotions.append({"kind": kind, "checks": decision["checks"]})
+        if decision["passed"]:
+            registry.add(model)
+            registry.promote(model["version"], decision)
     champion = registry.load(registry.state()["champion"])
-    decision = gate(
-        evaluate(champion, part["val"], labels), evaluate(logistic, part["val"], labels)
-    )
-    if decision["passed"]:
-        registry.promote(logistic["version"], decision)
-    champion = registry.load(registry.state()["champion"])
-    baseline = evaluate(champion, part["val"], labels)
-    report: dict[str, Any] = {
-        "evidence_class": "synthetic operational scenario",
-        "seed": seed,
-        "rules": rules["version"],
-        "logistic": logistic["version"],
-        "first_gate": decision,
-        "test": {
-            "rules": evaluate(rules, part["test"], labels),
-            "logistic": evaluate(logistic, part["test"], labels),
-        },
-        "windows": {},
-    }
-    later, later_labels = corpus(out, seed + 1)
-    for name in ("no_change", "slower_platform", "silent_failures"):
-        window = later if name == "no_change" else drifted(later, name)
-        seen = monitor(champion, part["train"], window, later_labels, baseline)
+    windows = {}
+    for i, name in enumerate(iw.CONDITIONS):
+        window = pools(base + 21 + i, periods, name)
         trial = Registry(out / f"registry-{name}")
-        trial.add(champion)
         if trial.state()["champion"] is None:
+            trial.add(champion)
             trial.promote(champion["version"], {"reason": "copy of the deployed champion"})
-        action = adapt(trial, window, later_labels, seen)
-        entry = {"monitor": seen, "adaptation": action}
-        if action["action"] == "promoted":
-            # the change is withdrawn again: the adapted model must not be worse on unchanged runs
-            entry["after_withdrawal"] = verify_deployment(trial, later, later_labels)
-            if not entry["after_withdrawal"]["rolled_back"]:
-                trial.rollback("rollback drill")
-            (trial.root / "versions" / f"{trial.state()['champion']}.json").write_text("{}")
-            restored, source = trial.serving(rules)
-            entry["damaged_champion"] = {"served": restored["version"], "source": source}
-        report["windows"][name] = entry
-    report["serving"] = registry.serving(rules)[0]["version"]
-    return report
+        seen = monitor(champion, fit, window, labelled=periods)
+        entry: dict[str, Any] = {
+            "without_outcomes": adapt(trial, monitor(champion, fit, window), window, {}, {}),
+            "delayed_outcomes": monitor(champion, fit, window, labelled=periods // 5),
+            "monitor": seen,
+            "adaptation": adapt(
+                trial,
+                seen,
+                window,
+                {name: pools(base + 31 + i, periods, name), "normal": validation["normal"]},
+                {name: pools(base + 41 + i, periods, name), "normal": shadow["normal"]},
+            ),
+        }
+        if entry["adaptation"]["action"] == "promoted":
+            # the change reverses: the adapted model is checked on the original distribution
+            entry["after_reversal"] = verify_deployment(trial, pools(base + 51 + i, periods))
+        windows[name] = entry
+    served, source = registry.serving(rules)
+    qualified = qualification(served, validation)["qualified"]
+    other = trained["logistic"] if served["kind"] != "logistic" else rules
+    return {
+        "evidence_class": "simulated operational scenario",
+        "seed": seed,
+        "periods_per_condition": periods,
+        "candidates": candidates,
+        "promotions": promotions,
+        "windows": windows,
+        "drills": drills(out / "registry-drill", rules, other),
+        "serving": {
+            "version": served["version"],
+            "kind": served["kind"],
+            "source": source,
+            "qualified": qualified,
+            "mode": "qualified" if qualified else "advisory: a person confirms each alert",
+        },
+    }
+
+
+def records(report: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """One monitoring log line per replayed window, for the console."""
+    lines = []
+    for name, window in report["windows"].items():
+        seen = window["monitor"]
+        lines.append(
+            {
+                "event": "model.monitored",
+                "level": "warning" if seen["retrain_reasons"] else "info",
+                "window": name,
+                "model_version": seen["model"],
+                "largest_input_psi": round(seen["largest_input_psi"], 3),
+                "recall": round(seen["quality"]["recall"], 3),
+                "false_per_1000": round(seen["quality"]["false_per_1000_healthy_runs"], 2),
+                "triggers": "; ".join(seen["retrain_reasons"]) or "none",
+                "action": window["adaptation"]["action"],
+            }
+        )
+    return lines
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--periods", type=int, default=100, help="periods per condition")
     parser.add_argument("--log", type=Path, help="append one monitoring record per window here")
     args = parser.parse_args(argv)
-    report = lifecycle(args.out, args.seed)
+    args.out.mkdir(parents=True, exist_ok=True)
+    report = lifecycle(args.out, args.seed, args.periods)
     (args.out / "lifecycle.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     if args.log:
         with args.log.open("a") as handle:
-            for name, window in report["windows"].items():
-                seen = window["monitor"]
-                line = {
-                    "event": "model.monitored",
-                    "level": "warning" if seen["retrain_reasons"] else "info",
-                    "window": name,
-                    "model_version": seen["model"],
-                    "prediction_psi": round(seen["prediction_psi"], 3),
-                    "recall": round(seen["quality"]["recall"], 3),
-                    "false_alert_rate": round(seen["quality"]["false_alert_rate"], 3),
-                    "triggers": "; ".join(seen["retrain_reasons"]) or "none",
-                    "action": window["adaptation"]["action"],
-                }
+            for line in records(report):
                 handle.write(json.dumps(line, sort_keys=True) + "\n")
-    print(json.dumps({k: report[k] for k in ("serving", "test")}, indent=1))
+    print(json.dumps({"serving": report["serving"]}, indent=1))
     return 0
 
 

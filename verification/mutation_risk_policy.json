@@ -1019,6 +1019,18 @@
   "research/mlflow_import.py": {
    "level": "L2",
    "reason": "Derived exploration copies of records; the sealed evidence stays authoritative."
+  },
+  "research/incident_world.py": {
+   "level": "L2",
+   "reason": "It simulates the operational incidents and their independent ground truth, so a defect changes what the operational detectors are evaluated on, never a scientific result. It reads no benchmark view and no scientific code imports it."
+  },
+  "research/incident_detect.py": {
+   "level": "L2",
+   "reason": "It calibrates and scores the operational detectors and alert correlation, so a defect changes operational development results, never a scientific one. It reads no benchmark view and no scientific code imports it."
+  },
+  "research/incident_rca.py": {
+   "level": "L2",
+   "reason": "It ranks candidate components and forecasts for simulated incidents, so a defect changes an advisory diagnosis, never a scientific result. It reads no benchmark view and no scientific code imports it."
   }
  }
 }

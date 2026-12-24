@@ -2,7 +2,7 @@
 """Companion technical deck: python3 slides/build_tech.py -> slides/tech/deck.html (+ notes.md, inventory.tsv).
 
 Explains the engineering behind the thesis; it reports no scientific result. Describes the repository at
-main revision 12fdf69f. Technology status is read from docs/architecture/technology_register.json.
+main revision 62527931 plus the operational evaluation of 2026-12-24. Technology status is read from docs/architecture/technology_register.json.
 ``--check`` fails when the committed files differ from the generator. Same kit and engine as the defence deck."""
 import json
 import pathlib
@@ -115,15 +115,15 @@ def build():
     chain(deck, "lifecycle", "ink", "Model operations", "A model is replaced only through a gate", [
         ("Lifecycle", ["Tracked run (MLflow)", "Challenger", "Validation gate", "Deployed model"]),
         ("After deployment", ["Drift monitoring", "Retraining", "Same gate", "Rollback"]),
-    ], "One operational model decides from a run's telemetry whether to raise an incident. A link row ties model run, pipeline run, trace and artifact digests.", [
+    ], "In simulation no detector kept both alert limits when the workload changed, so the written rules serve as advisory: a person confirms each alert.", [
         "The point is traceability and reversibility, not model quality.",
-        "[step 1] Promotion records its gate metrics.", "[step 2] Exercised on synthetic scenarios only.",
+        "[step 1] Promotion records its gate metrics.", "[step 2] Exercised on synthetic scenarios only; nothing is remediated automatically.",
     ])
     rows(deck, "incidents", "paper", "Incident investigation", "Root cause is a ranked candidate, never a verdict", [
         ("Correlation", "Three ordered rules group attempts, upstream-named failures and close same-class failures into incidents, marking ambiguity."),
-        ("Ranking", "Six candidate causes scored by a transparent rule, with the evidence used; it abstains when the lead is thin."),
+        ("Ranking", "Ranked candidates with their evidence: rules on pipeline logs, a hand-written dependency graph on simulated incidents; both can abstain."),
         ("Console", "A read-only Grafana dashboard: timeline, candidates, advice, related lines, trace link. It runs no action."),
-        ("Not established", "The generator and the rules share an author, so perfect localisation is by construction; prediction was not feasible."),
+        ("Not established", "Simulated, by the same author as the methods: no causal discovery, no real incident, forecasting too weak to act on."),
     ], ["Built for a person to decide, not to act alone.", "[step 1] Grouping.", "[step 2] Ranking with abstention.", "[step 3] Read only.",
         "[step 4] These limits come with the feature."])
     rows(deck, "explorer", "ink", "Analytics", "Numbers reach readers only through generators", [
@@ -142,10 +142,11 @@ def build():
          size=20, chars=100, step=135)
     rows(deck, "demo", "ink", "Demonstration", "Demonstrations show engineering, not science", [
         ("make pipeline", "Runs the clean, detect and write flow on a sample table."),
-        ("make aiops", "Rebuilds the model lifecycle and incident records from synthetic scenarios."),
+        ("make aiops", "Re-evaluates detection, diagnosis and the model lifecycle on simulated incidents."),
+        ("make incident-drill", "Injects faults into a temporary broker and database and watches the alerts. Needs Docker."),
         ("make warehouse", "Builds and tests the dbt warehouse. Needs the warehouse dependency group and DBT_BIN."),
         ("make explorer-check", "Checks the private local Explorer against its sources."),
-    ], ["Nothing shown in a demonstration enters the thesis results.", "[step 1] Pipeline.", "[step 2] Operations.", "[step 3] Warehouse.", "[step 4] Explorer."])
+    ], ["Nothing shown in a demonstration enters the thesis results.", "[step 1] Pipeline.", "[step 2] Operations.", "[step 3] Fault drill.", "[step 4] Warehouse.", "[step 5] Explorer."])
     rows(deck, "limits", "paper", "Limits", "What this engineering does not show", [
         ("Production", "One machine, synthetic scenarios, no real operator and no production load."),
         ("Science", "Tests and mutation checks bound the code, not the validity of a claim."),

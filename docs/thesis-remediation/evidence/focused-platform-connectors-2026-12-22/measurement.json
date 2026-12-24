@@ -19,13 +19,13 @@
    "threshold": 90
   },
   "research/connectors.py": {
-   "eligible": 812,
-   "killed": 772,
+   "eligible": 819,
+   "killed": 787,
    "level": "L2",
-   "raw_score": 95.07,
-   "source_sha256": "08e5c1c5902dc6c7b359ef677a109441687175994911e50ba22fed367ee297d9",
+   "raw_score": 96.09,
+   "source_sha256": "53cb04bf5cb25f6f3d65a7c12f3f3d2d3bdf5bab83dcb5b8c9bc10d048d6b3a0",
    "status": "PASS_RAW",
-   "survived": 40,
+   "survived": 32,
    "threshold": 90
   },
   "research/engine_comparison.py": {
@@ -71,6 +71,10 @@
  },
  "note": "survivors are not reviewed for equivalence",
  "remeasured": {
+  "research/connectors.py": {
+   "base_head": "1c42bb74180ba049a18a3fd5b6ab981688772a86",
+   "date": "2026-12-24"
+  },
   "research/engine_comparison.py": {
    "base_head": "af8b442a15aa0e4c768871fff3ae701bf620aca2",
    "date": "2026-12-23"
@@ -83,8 +87,6 @@
    "research.connector_postgres.x_run__mutmut_21"
   ],
   "research/connectors.py": [
-   "research.connectors.x_upsert__mutmut_11",
-   "research.connectors.x_upsert__mutmut_14",
    "research.connectors.x_open_sink__mutmut_5",
    "research.connectors.x_open_sink__mutmut_8",
    "research.connectors.x_open_sink__mutmut_11",
@@ -111,16 +113,10 @@
    "research.connectors.x__page__mutmut_7",
    "research.connectors.x__page__mutmut_8",
    "research.connectors.x_ingest_api__mutmut_8",
-   "research.connectors.x_ingest_api__mutmut_21",
-   "research.connectors.x_ingest_api__mutmut_70",
-   "research.connectors.x_log_source__mutmut_1",
-   "research.connectors.x_apply_events__mutmut_29",
+   "research.connectors.x_apply_events__mutmut_30",
    "research.connectors.x_apply_events__mutmut_96",
-   "research.connectors.x_apply_events__mutmut_109",
-   "research.connectors.x_position__mutmut_1",
+   "research.connectors.x_apply_events__mutmut_115",
    "research.connectors.x_position__mutmut_7",
-   "research.connectors.x_position__mutmut_8",
-   "research.connectors.x_consume__mutmut_12",
    "research.connectors.x_run__mutmut_27",
    "research.connectors.x_main__mutmut_4"
   ],
