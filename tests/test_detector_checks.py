@@ -22,7 +22,7 @@ def test_a_deterministic_and_a_neighbour_detector_pass_the_checks():
         found = dc.numeric_checks(name)
         assert found["completed"] and found["finite"] and found["planted_roc_auc"] > 0.9
         assert found["rerun_max_difference"] == 0.0 and found["subset_max_difference"] < 1e-9
-        assert found["convergence"] == "not applicable" and not found["seeded"] is None
+        assert found["convergence"] == "not applicable" and found["seeded"] is not None
 
 
 def test_an_input_that_fails_is_named_and_a_unit_rule_runs_on_its_own_fixture():

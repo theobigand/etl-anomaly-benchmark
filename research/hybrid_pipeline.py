@@ -54,9 +54,8 @@ def conformal_p(validation: Sequence[np.ndarray], scores: Sequence[np.ndarray]) 
     out = np.empty(len(np.asarray(pairs[0][1])))
     for i in range(len(out)):
         pooled = [np.append(v, s[i]) for v, s in pairs]
-        smallest = np.min(
-            [(len(p) - np.searchsorted(np.sort(p), p)) / len(p) for p in pooled], axis=0
-        )
+        # counts at least as large; the pools have one size, so the minimum needs no division
+        smallest = np.min([len(p) - np.searchsorted(np.sort(p), p) for p in pooled], axis=0)
         out[i] = np.mean(smallest <= smallest[-1])
     return out
 

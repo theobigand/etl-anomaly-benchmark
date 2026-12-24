@@ -57,7 +57,10 @@ def test_the_pooled_rank_ranks_the_load_and_the_validation_loads_the_same_way():
     assert hp.conformal_p(validation, [np.array([9.0]), np.array([9.0])]).tolist() == [0.25]
     assert hp.conformal_p(validation, [np.array([0.0]), np.array([0.0])]).tolist() == [1.0]
     for bad in ([np.zeros(2), np.zeros(3)], [np.zeros(0), np.zeros(0)]):
-        with pytest.raises(ValueError, match="same non-empty"):
+        with pytest.raises(
+            ValueError,
+            match="^a pooled rank needs the same non-empty validation loads for every stage$",
+        ):
             hp.conformal_p(bad, [np.zeros(1), np.zeros(1)])
 
 
@@ -79,5 +82,18 @@ def test_recall_at_a_false_alert_rate_reads_the_roc_curve():
     assert hp.recall_at_false_alert_rate(faulty, scores, 0.125) == 0.5
     tied = np.zeros(6)
     assert hp.recall_at_false_alert_rate(faulty, tied, 0.05) == pytest.approx(0.05)
-    with pytest.raises(ValueError, match="both classes"):
+    with pytest.raises(ValueError, match="^a ROC curve needs both classes$"):
         hp.recall_at_false_alert_rate(np.zeros(3), np.zeros(3), 0.1)
+
+
+def test_the_pooled_rank_needs_one_validation_set_per_stage():
+    with pytest.raises(ValueError, match="shorter than argument"):
+        hp.conformal_p([np.zeros(2), np.zeros(2)], [np.zeros(1)])
+
+
+def test_recall_interpolates_inside_a_tie_and_accepts_counts_as_labels():
+    faulty = np.array([0, 0, 0, 0, 1, 1])
+    scores = np.array([2.0, 1.0, 1.0, 1.0, 2.0, 1.0])
+    # points (0.25, 0.5) and (1, 1); a rate of 0.5 is one third of the way
+    assert hp.recall_at_false_alert_rate(faulty, scores, 0.5) == pytest.approx(2 / 3)
+    assert hp.recall_at_false_alert_rate(faulty, scores, 2.0) == 1.0
