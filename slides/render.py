@@ -26,8 +26,9 @@ def find_chrome():
 
 CH = find_chrome()
 assert CH, "no chrome"
-URI = (HERE / "deck.html").resolve().as_uri()
-PNG = HERE / "png"
+DECK = pathlib.Path(os.environ.get("DECK_DIR", HERE)).resolve()  # DECK_DIR=slides/tech renders the companion
+URI = (DECK / "deck.html").as_uri()
+PNG = DECK / "png"
 
 
 def chrome(*args):
@@ -35,11 +36,11 @@ def chrome(*args):
 
 
 def n_slides():
-    return sum(1 for _ in open(HERE / "inventory.tsv")) - 1
+    return sum(1 for _ in open(DECK / "inventory.tsv")) - 1
 
 
 def label(i):
-    for k, line in enumerate(open(HERE / "inventory.tsv")):
+    for k, line in enumerate(open(DECK / "inventory.tsv")):
         if k == i:
             return line.split("\t")[0]
 
@@ -54,13 +55,13 @@ def png(which):
 
 
 def pdf():
-    chrome("--virtual-time-budget=6000", "--no-pdf-header-footer", f"--print-to-pdf={HERE / 'deck.pdf'}", f"{URI}?print")
+    chrome("--virtual-time-budget=6000", "--no-pdf-header-footer", f"--print-to-pdf={DECK / 'deck.pdf'}", f"{URI}?print")
 
 
 def sheet():
     files = sorted(PNG.glob("slide-*.png"))
     for part, chunk in enumerate([files[i:i + 12] for i in range(0, len(files), 12)], 1):
-        subprocess.run(["montage", *map(str, chunk), "-tile", "4x", "-geometry", "480x270+6+6", "-background", "#222", str(HERE / f"contact-{part}.png")], check=True)
+        subprocess.run(["montage", *map(str, chunk), "-tile", "4x", "-geometry", "480x270+6+6", "-background", "#222", str(DECK / f"contact-{part}.png")], check=True)
 
 
 if __name__ == "__main__":

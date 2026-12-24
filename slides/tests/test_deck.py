@@ -36,9 +36,9 @@ def test_committed_deck_notes_and_inventory_match_the_generator():
     assert done.returncode == 0, done.stdout + done.stderr
 
 
-def test_the_inventory_is_46_main_slides_then_8_backups_with_unbroken_numbers():
+def test_the_inventory_is_49_main_slides_then_8_backups_with_unbroken_numbers():
     labels = [r[0] for r in ROWS]
-    assert labels == [str(i) for i in range(1, 47)] + [f"B{i}" for i in range(1, 9)]
+    assert labels == [str(i) for i in range(1, 50)] + [f"B{i}" for i in range(1, 9)]
     assert len(re.findall(r'<[a-z]+ class="slide ', HTML)) == len(ROWS)
 
 
@@ -71,3 +71,9 @@ def test_rendered_deck_passes_the_qa_scripts(script):
         check=False,
     )
     assert done.returncode == 0, done.stdout[-3000:] + done.stderr[-1000:]
+
+
+def test_the_technical_companion_matches_its_generator():
+    command = [sys.executable, str(SLIDES / "build_tech.py"), "--check"]
+    done = subprocess.run(command, capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr

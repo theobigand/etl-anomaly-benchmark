@@ -77,6 +77,7 @@ and Section~\ref{sec:answers} states what the exploratory evidence says about ea
 \item[RQ3] How much do the conclusions depend on the operating point (a label-free alert budget against a threshold read from training prevalence) and on time (a chronological split against a random one)?
 \item[RQ4] What does a detector cost, in alert burden and in fit and score time?
 \end{description}
+The problem addressed is the data-quality check of a batch load; ordered micro-batch and row-by-row evaluation appear only as exploratory variants. A detector or rule is called \emph{deployable} here when its fit, its score and its threshold use only information available before the units it judges: no fault label, no statistic of the test units and no record of the clean table that the training rows do not hold.
 
 The primary outcome is recall at a matched alert budget fixed per detection unit as a fraction of the units scored in the test partition, 1\pct{} for confirmation and $0.5$, $2$ and $5\pct{}$ as sensitivity points. Secondary outcomes are the average precision (AP) at a standardised prevalence, ROC-AUC, false-positive burden, and runtime and memory. Smallest effects of interest are recall $0.05$, AP $0.05$, ROC-AUC $0.02$ and a $20\pct{}$ relative change in burden and cost. These are provisional design assumptions, not validated quantities.
 

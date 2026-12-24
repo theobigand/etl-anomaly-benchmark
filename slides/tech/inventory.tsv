@@ -1,0 +1,16 @@
+num	key	theme	layout	steps	frames	section	title
+1	title	blue		0		Companion	
+2	planes	paper	flow	2		Architecture	Two planes, and only one of them produces evidence
+3	catalog	ink	ruled rows	4		Data	Every source is pinned before it is used
+4	engine	paper	flow	2		Execution	The unit executor fails closed
+5	contracts	ink	ruled rows	4		Execution	Detectors and faults meet through two contracts
+6	reproducibility	paper	ruled rows	4		Assurance	A result can be traced and rerun
+7	pipeline	blue	flow	3		Reference pipeline	One industrial scenario, several ways in
+8	orchestration	ink	ruled rows	4		Data processing	Orchestration runs work; it grants no permission
+9	observability	paper	flow	2		Observability	A failed run leads to its trace
+10	lifecycle	ink	flow	2		Model operations	A model is replaced only through a gate
+11	incidents	paper	ruled rows	4		Incident investigation	Root cause is a ranked candidate, never a verdict
+12	explorer	ink	ruled rows	4		Analytics	Numbers reach readers only through generators
+13	register	paper	ruled rows	4		Choices	What is used, only demonstrated, removed or not adopted
+14	demo	ink	ruled rows	5		Demonstration	Demonstrations show engineering, not science
+15	limits	paper	ruled rows	4		Limits	What this engineering does not show

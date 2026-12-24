@@ -132,7 +132,17 @@ The experimental design has three rules that I fix before any run.
 
 [step 5] Third, thresholds. An alert budget is a share of the unlabelled fit rows that a detector may flag. The threshold is the one minus budget quantile of scores on those rows. It never reads a test label, a test score or the training prevalence.
 
-## 13  42 fault mechanisms, defined per protocol  (columns of chips, paper, 2 steps)
+## 13  Every injected evaluation follows the same twelve steps  (step grid, paper, 3 steps)
+
+This is the order of one evaluation, as the code runs it.
+
+[step 1] The data and the unit are fixed first, and natural defects are measured so they are not counted as injected ones.
+
+[step 2] Faults are drawn into the test partition only, repeated to check determinism, and validated independently before any detector is fitted.
+
+[step 3] The threshold comes from the alert budget, and every run keeps its scores, truth, digest and checks.
+
+## 14  42 fault mechanisms, defined per protocol  (columns of chips, paper, 2 steps)
 
 Each protocol has its own set of fault mechanisms, because a fault that makes sense in a table is not a fault in a graph of relationships.
 
@@ -142,7 +152,7 @@ Each protocol has its own set of fault mechanisms, because a fault that makes se
 
 Together they make 42. They are read from the ledger, not typed in. Detectors are compared on how many of them they can see, not on one pooled score.
 
-## 14  A numeric featuriser caps what detectors see  (lens, ink, 3 steps)
+## 15  A numeric featuriser caps what detectors see  (lens, ink, 3 steps)
 
 Before any detector runs, there is a ceiling set by representation. For P-TAB, the applicability analysis asks of each fault type whether a numeric featuriser can even see it.
 
@@ -154,11 +164,11 @@ Before any detector runs, there is a ceiling set by representation. For P-TAB, t
 
 This is design analysis from metadata. No dataset was read and no detector was run. But it is the reason the thesis insists on protocol-aware evaluation: a detector that scores zero on a fault type may have been blind, not weak, and the evaluation has to be able to tell the difference.
 
-## 15  Part two  (section, sun, 0 steps)
+## 16  Part two  (section, sun, 0 steps)
 
 Second part: the detectors, how a score becomes an alert at a fixed budget, and the statistical unit.
 
-## 16  20 detectors, 88 cells, 85 with a technical path  (matrix, paper, 4 steps)
+## 17  20 detectors, 88 cells, 85 with a technical path  (matrix, paper, 4 steps)
 
 The detectors come in three families behind one interface.
 
@@ -170,7 +180,7 @@ The detectors come in three families behind one interface.
 
 [step 4] Three counts, three states. Compatible and implemented is engineering: 85 cells. Scientifically executed is a different state: 42 cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.
 
-## 17  The alert budget fixes the threshold  (two-panel chart, blue, 5 steps)
+## 18  The alert budget fixes the threshold  (two-panel chart, blue, 5 steps)
 
 How a detector turns scores into alerts, and why the comparison is fair. The scores on this slide are an illustration, not results.
 
@@ -184,7 +194,7 @@ How a detector turns scores into alerts, and why the comparison is fair. The sco
 
 [step 5] Without equal alert volume a detector can look better just by alerting more. So every detector is compared at the same budget.
 
-## 18  The unit of inference is the source cluster  (hierarchy, paper, 5 steps)
+## 19  The unit of inference is the source cluster  (hierarchy, paper, 5 steps)
 
 This is the evaluation design in one picture. A million rows from one source is one observation about that source, not a million observations about data in general.
 
@@ -198,11 +208,11 @@ This is the evaluation design in one picture. A million rows from one source is 
 
 [step 5] Multiple comparisons are handled with Holm or Bonferroni. The backup slides give the formulae.
 
-## 19  Part three  (section, sun, 0 steps)
+## 20  Part three  (section, sun, 0 steps)
 
 Third part: the platform around the benchmark. I show the architecture first, then each piece of evidence with its scope. All platform evidence is on synthetic fixtures.
 
-## 20  One data path through six layers  (layer bands, ink, 6 steps)
+## 21  One data path through six layers  (layer bands, ink, 6 steps)
 
 This is the integrated architecture, one data path through six layers. Each band is a module group in the repository, named by what it does.
 
@@ -218,7 +228,7 @@ This is the integrated architecture, one data path through six layers. Each band
 
 [step 6] Analytics: a KPI catalog and dashboards. All components are free software running on one laptop in containers, so the whole platform is reproducible without paid services. Grafana, Loki and Tempo are AGPL, used unmodified for academic purposes; any hosted or redistributed use would need a licence review.
 
-## 21  A dataset moves from ingestion to a quality gate  (flow animation, blue, 7 steps)
+## 22  A dataset moves from ingestion to a quality gate  (flow animation, blue, 7 steps)
 
 Here is what happens to one dataset, as it moves through the data-engineering layers. The orchestrator on top schedules the run, retries failed tasks and records state.
 
@@ -236,7 +246,7 @@ Here is what happens to one dataset, as it moves through the data-engineering la
 
 [step 7] The guard refuses it, and the refusal is recorded as telemetry. In the live run, the guard refused a non-synthetic input to a detector drill, which is the behaviour I want from it.
 
-## 22  Every stage emits logs, traces and metrics  (signal flow, ink, 5 steps)
+## 23  Every stage emits logs, traces and metrics  (signal flow, ink, 5 steps)
 
 How telemetry is collected. Each pipeline stage emits structured logs, spans and metrics through OpenTelemetry, and every signal carries the pipeline run id.
 
@@ -250,7 +260,7 @@ How telemetry is collected. Each pipeline stage emits structured logs, spans and
 
 [step 5] Grafana reads all three stores. Because the run id and trace id are shared, a log line links to its trace, and an alert carries a runbook and a dashboard link.
 
-## 23  From an alert to the failing stage in a few clicks  (incident animation, blue, 5 steps)
+## 24  From an alert to the failing stage in a few clicks  (incident animation, blue, 5 steps)
 
 An incident investigation, step by step, taken from the live run. It is on a synthetic fixture.
 
@@ -264,7 +274,7 @@ An incident investigation, step by step, taken from the live run. It is on a syn
 
 [step 5] The root cause is readable in seconds: in this drill, the guard refused a non-synthetic input. This shows the observability path works on a fixture. It says nothing about detection quality on real data.
 
-## 24  11 verified steps, from a run to an archive  (step grid, paper, 4 steps)
+## 25  11 verified steps, from a run to an archive  (step grid, paper, 4 steps)
 
 This is the first platform question as a runbook. Eleven steps, each checked by the end-to-end report. All of it runs on a synthetic fixture.
 
@@ -276,7 +286,7 @@ This is the first platform question as a runbook. Eleven steps, each checked by 
 
 [step 4] Recovery after a collector outage with idempotent loads, and an offline archive that can be read back. One alert was received, the recovery run exited cleanly, and the schema drift counter moved as expected. The platform can observe a failing pipeline; this is not a claim about how often real pipelines fail.
 
-## 25  A failed detector guard, read from the log line  (screenshot, paper, 3 steps)
+## 26  A failed detector guard, read from the log line  (screenshot, paper, 3 steps)
 
 A real render from the live platform, captured by headless Chromium on the 29th of November. It is the reliability dashboard from the end-to-end run.
 
@@ -286,7 +296,7 @@ A real render from the live platform, captured by headless Chromium on the 29th 
 
 [step 3] Scope matters. The fixture is synthetic and the guard refused a non-synthetic input. The screenshot proves the observability path works end to end on the fixture; it says nothing about detection quality on real data.
 
-## 26  Retry, outage and rerun stay consistent  (three timelines, ink, 3 steps)
+## 27  Retry, outage and rerun stay consistent  (three timelines, ink, 3 steps)
 
 Step ten of the live run is recovery, and I want to show it on its own because it is where platforms usually disappoint.
 
@@ -298,7 +308,7 @@ Step ten of the live run is recovery, and I want to show it on its own because i
 
 All of this is a synthetic fixture run; it shows the mechanisms work, not how often they are needed.
 
-## 27  Correlation groups log errors into incidents  (cluster animation, paper, 4 steps)
+## 28  Correlation groups log errors into incidents  (cluster animation, paper, 4 steps)
 
 Incident correlation, on the seeded synthetic scenario collection of the platform. It is a documented small collection, not real operations.
 
@@ -310,7 +320,7 @@ Incident correlation, on the seeded synthetic scenario collection of the platfor
 
 [step 4] Root-cause precision is 1.00 over the incidents that were diagnosed, and the coverage is 0.86. The two numbers are always read together: a high precision with low coverage would hide the incidents that were skipped.
 
-## 28  Warning before onset needs a precursor  (timeline animation, blue, 4 steps)
+## 29  Warning before onset needs a precursor  (timeline animation, blue, 4 steps)
 
 Failure prediction, on the synthetic AIOps corpus. It is exploratory.
 
@@ -322,7 +332,7 @@ Failure prediction, on the synthetic AIOps corpus. It is exploratory.
 
 [step 4] Overall on the test split: AUPRC 0.72 and F1 0.24 at ten percent validation false-positive rate; benign runs are flagged at 0.09. Prediction before onset is scored separately from detection after onset so the two cannot flatter each other.
 
-## 29  On synthetic episodes, no single signal source covers every fault domain  (bubble matrix, ink, 5 steps)
+## 30  On synthetic episodes, no single signal source covers every fault domain  (bubble matrix, ink, 5 steps)
 
 Multimodal fusion, the exploratory AIOps evaluation. The corpus is synthetic: 960 episodes, split 553 train, 205 validation, 202 test, with a leakage audit. The evidence file labels it exploratory synthetic.
 
@@ -336,7 +346,7 @@ Multimodal fusion, the exploratory AIOps evaluation. The corpus is synthetic: 96
 
 [step 5] The hybrid configuration reaches full recall in every domain. The price is the last column: 56.2 false alerts per hundred, against 7.8 for data-only. Because the corpus is synthetic, this shows the machinery can fuse modalities. It does not predict performance on real pipelines.
 
-## 30  Text model: 0.69 seen, 0.20 unseen templates  (bars + waffle, paper, 4 steps)
+## 31  Text model: 0.69 seen, 0.20 unseen templates  (bars + waffle, paper, 4 steps)
 
 A negative result, shown with the same weight as the positive ones. A local text classifier, TF-IDF with logistic regression and no language model, classifies fault episodes from log text.
 
@@ -348,7 +358,7 @@ A negative result, shown with the same weight as the positive ones. A local text
 
 [step 4] Where it does diagnose, top-one precision is 0.93. Declining is a design choice: an honest coverage figure is better than a precision figure that hides the skipped incidents. All of this is synthetic and exploratory.
 
-## 31  Every KPI has a denominator or a stated reason  (grouped lists, ink, 3 steps)
+## 32  Every KPI has a denominator or a stated reason  (grouped lists, ink, 3 steps)
 
 The analytics layer is a KPI catalog with 19 indicators across 9 areas, computed from committed evidence.
 
@@ -358,7 +368,7 @@ The analytics layer is a KPI catalog with 19 indicators across 9 areas, computed
 
 [step 3] A ratio is never given without its denominator. A KPI whose source does not exist yet is marked not available, with the reason; currently 1. A log error is not an incident, so incident indicators count incident records, not log lines.
 
-## 32  Verification bounds the code, not the science  (readout bars, paper, 4 steps)
+## 33  Verification bounds the code, not the science  (readout bars, paper, 4 steps)
 
 This is contribution five. 1292 fast tests.
 
@@ -370,7 +380,7 @@ This is contribution five. 1292 fast tests.
 
 What this evidence is: bounded assurance that the code does what its tests say. What it is not: evidence that the benchmark design is scientifically valid. A perfect mutation score on a flawed protocol would still be a flawed protocol.
 
-## 33  The unit executor is validated on synthetic fixtures; real runs are exploratory and scoped  (lifecycle, blue, 4 steps)
+## 34  The unit executor is validated on synthetic fixtures; real runs are exploratory and scoped  (lifecycle, blue, 4 steps)
 
 This slide shows the lifecycle in synthetic mode, which is software validation and not a scientific result. The unit executor is the one entry point that runs the whole evaluation lifecycle for the five protocols; the exploratory studies on the next slides used it in real mode under scoped authorisation.
 
@@ -382,7 +392,7 @@ This slide shows the lifecycle in synthetic mode, which is software validation a
 
 [step 4] Atomic artifact persistence, and a finished run with the same configuration digest is returned as it is, so runs are resumable. Synthetic mode uses seeded fixtures and never reads a registered view. Real mode is fail-closed: the purpose scope registry, the unit approval and an authorisation record bound to the exact configuration are all checked before any view is opened. A request from a frontend is not approval.
 
-## 34  Exploratory studies cover 183 of 235 groups  (stacked bar, ink, 3 steps)
+## 35  Exploratory studies cover 183 of 235 groups  (stacked bar, ink, 3 steps)
 
 Since the status slide was first drafted, an exploratory program has run on part of the corpus. 183 of the 235 groups were evaluated, with the cluster as the unit of inference.
 
@@ -392,7 +402,7 @@ Since the status slide was first drafted, an exploratory program has run on part
 
 [step 3] The rest is reserved, excluded with a recorded reason (load failure, below even the small-source floor, no fault could be injected) or represented by a larger group of its cluster. Everything on this slide is exploratory.
 
-## 35  The rule-minus-ML contrast is not one number, and it recurs  (dot plot, paper, 3 steps)
+## 36  The rule-minus-ML contrast is not one number, and it recurs  (dot plot, paper, 3 steps)
 
 This is the one figure I would keep from the exploratory program. Each row is a fault arm on tabular data; the dot is the mean over source clusters of the average recall of the value rules minus the average recall of the classical learned detectors, at a one percent alert budget. These are family averages: judging each family by its best member can change the sign.
 
@@ -424,7 +434,17 @@ Event windows on real logs (exploratory): the proposed event-window unit was cal
 
 Post hoc robustness note (exploratory): for the registered arm the mean contrast is 0.179 over 35 clusters in the first study and its repetition and 0.231 over 45 in the small-source study, and the sign survives removing any cluster, curator or domain. No label-free descriptor survives Holm correction, so no moderator is claimed. Curators are concentrated: 3.7 effective curators in the first two and 1.6 in the small-source study, so the intervals understate uncertainty about new sources.
 
-## 36  Rule and ML detectors miss different units, and plain rank fusion does not recover the difference  (numerals, blue, 4 steps)
+## 37  The generator of a fault is part of the result  (numerals, ink, 3 steps)
+
+The injected positions and their number were held fixed. Only the code that damages the value changed.
+
+[step 1] A multiplicative factor instead of an additive shift raises recall.
+
+[step 2] So does a reversed ordered pair instead of a column exchange.
+
+[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion.
+
+## 38  Rule and ML detectors miss different units, and plain rank fusion does not recover the difference  (numerals, blue, 4 steps)
 
 Rule and machine-learning detectors miss different faults, so combining them looks attractive. The fusion study tested the simplest combination: reciprocal-rank fusion at the same alert budget.
 
@@ -436,7 +456,7 @@ Rule and machine-learning detectors miss different faults, so combining them loo
 
 [step 4] 'Neither detects' is the largest share of injected units in most arms, from 0.36 to 0.83 for tabular faults. Learned or rule-guided combination was not tested, and I do not claim it fails. The repetition shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.
 
-## 37  Typical runs are cheap; nested pooled tables are the cost outlier  (numerals, paper, 2 steps)
+## 39  Typical runs are cheap; nested pooled tables are the cost outlier  (numerals, paper, 2 steps)
 
 Cost is the cost question. These figures come from a replay of the first three registered campaigns, because the raw run directories of the original execution were lost.
 
@@ -444,7 +464,17 @@ Cost is the cost question. These figures come from a replay of the first three r
 
 [step 2] Nested pooled tables are the outlier, with a median of 14.2 seconds and 6.8 gigabytes at peak, and all timeouts in the neighbour methods kNN and LOF. One machine only; this is not a statement about cloud scale.
 
-## 38  On annotated telemetry the dataset decides more than the detector  (table, paper, 2 steps)
+## 40  Neural detectors cost an order of magnitude more than a rule  (numerals, paper, 3 steps)
+
+These runs were made one at a time to measure cost, not detection.
+
+[step 1] The capped autoencoder takes about thirteen times as long as the z-score rule.
+
+[step 2] LUNAR takes about seventy times as long.
+
+[step 3] Label-free tuning of isolation forest multiplies its cost and brought no detectable general gain. None of this is a production throughput figure.
+
+## 41  On annotated telemetry the dataset decides more than the detector  (table, paper, 2 steps)
 
 A second registered study ran the same detectors in time order on three annotated datasets from different producers: cloud service telemetry, a metro air compressor and district heating substations. Each cell shows the ROC area with raw signals and then with lags and rolling statistics added.
 
@@ -452,7 +482,7 @@ A second registered study ran the same detectors in time order on three annotate
 
 [step 2] Thresholds calibrated on a past block do not keep their false-alert rate. The cloud telemetry intervals include chance, the compressor has only three failures in its evaluation block, and these are operations data, not data-quality faults.
 
-## 39  Recalibration lowers false alerts, and on one dataset the recall with them  (table, paper, 2 steps)
+## 42  Recalibration lowers false alerts, and on one dataset the recall with them  (table, paper, 2 steps)
 
 The stored scores were recalibrated with rules that only read earlier rows. No detector was refitted.
 
@@ -460,7 +490,7 @@ The stored scores were recalibrated with rules that only read earlier rows. No d
 
 [step 2] On the compressor the result is mixed. No rule held the target week after week.
 
-## 40  Neither new representation improved ranking on calendar splits  (table, paper, 2 steps)
+## 43  Neither new representation improved ranking on calendar splits  (table, paper, 2 steps)
 
 The splits were fixed by calendar month, without looking at where the anomalies are, and both improvements were declared before computing.
 
@@ -468,7 +498,7 @@ The splits were fixed by calendar month, without looking at where the anomalies 
 
 [step 2] Removing the past seven-day mean usually hurts, most on the compressor. These datasets had visible outcomes before the study.
 
-## 41  Hybrid pipelines were not better than the rules at equal false alerts  (table, paper, 2 steps)
+## 44  Hybrid pipelines were not better than the rules at equal false alerts  (table, paper, 2 steps)
 
 A registered follow-up gave each pipeline the same reference and validation loads and alert budget as each of its parts.
 
@@ -476,7 +506,7 @@ A registered follow-up gave each pipeline the same reference and validation load
 
 [step 2] Hybrids raise more alerts and so find more faulty loads, but at a matched false-alert rate they find fewer. No method held the nominal budget. An earlier pilot's recall gain came from a threshold set too low.
 
-## 42  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
+## 45  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 
 Two things are supported and two are not.
 
@@ -486,7 +516,7 @@ Two things are supported and two are not.
 
 [step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.
 
-## 43  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
+## 46  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
 [step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one, and neural detectors led on the tables of two studies. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.
 
@@ -496,7 +526,7 @@ Two things are supported and two are not.
 
 [step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 
-## 44  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
+## 47  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
 This is the one slide where I state the status in full. Exploratory studies evaluated 183 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
 
@@ -510,7 +540,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted.
 
-## 45  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
+## 48  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
 None of these is hidden in an appendix. They are the reason the claims on the next slide are as narrow as they are.
 
@@ -520,7 +550,7 @@ None of these is hidden in an appendix. They are the reason the claims on the ne
 
 [step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. A second synthetic study tuned five classical detectors and moved the one-class SVM from third to first, so defaults can reorder detectors. A calibration study showed the registered relational rule raising false alerts on clean loads at 0.135 against a budget of 0.05 with forty loads, so an amendment is registered for exploratory use. On fifteen real keys with natural orphans the rate was 0.12 for the registered rule in file order and 0.075 when rows were assigned to loads at random, so the excess comes from the order of the rows, not from the rule alone. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
 
-## 46  Conclusion  (closing, sun, 3 steps)
+## 49  Conclusion  (closing, sun, 3 steps)
 
 To conclude, three statements.
 

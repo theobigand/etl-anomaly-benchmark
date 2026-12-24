@@ -308,6 +308,7 @@ _res = [g for g, d in j(ROOT / "verification/evidence/coverage/corpus_dispositio
 put("dUsableStrict", len({_ca[g]["cluster_id"] for g in _res if _ca[g]["confirmatory_eligibility"]["eligible_strict_unexposed"]}))
 put("dUsable", _usable); put("dReservedExposed", _exposed); put("dDeficit", _req[1.3] - _usable)
 put("dEOneEval", _cov["counts"]["exploratory_evaluation_e1"]); put("dETwoEval", _cov["counts"]["exploratory_evaluation_e2"])
+put("dOtherGroups", sum(_cov["counts"][k] for k in ("descriptive_profile_only", "excluded_with_evidence", "attempted_without_result")))
 put("dEThreeEval", _cov["counts"]["exploratory_evaluation_e3"]); put("dEFourEval", _cov["counts"]["exploratory_evaluation_e4"]); put("dPilotEval", _cov["counts"]["pilot_evidence"])
 assert _d05["available_clusters"] - _cov["counts"]["exploratory_evaluation_e1"] == _usable  # the 56 minus E1's 34 are the 22 reserved
 
