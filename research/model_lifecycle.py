@@ -35,6 +35,8 @@ MARGIN_RECALL = 0.05  # non-inferiority
 MARGIN_FALSE = 1.0  # false alerts per 1,000 healthy runs
 ROLLBACK_RECALL = 0.02
 PSI_LIMIT = 0.25
+#: of the scoring code; raise it when a change alters what a stored model would answer
+SCHEMA = 2
 CANDIDATES = ("cusum", "ewma_z", "robust_z", "rolling_z", "logistic")
 STEADY = ("normal", "sudden", "gradual", "recurring")
 
@@ -47,7 +49,7 @@ def version_of(model: Mapping[str, Any]) -> str:
 
 
 def train(kind: str, fit: Periods, calibrate: Periods) -> dict[str, Any]:
-    model = idt.fit(kind, fit, calibrate)
+    model = idt.fit(kind, fit, calibrate) | {"schema": SCHEMA}
     model["training_digest"] = hashlib.sha256(
         b"".join(p.observed.tobytes() for p in fit)
     ).hexdigest()
@@ -71,12 +73,20 @@ def shown(assessment: Mapping[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in assessment.items() if k != "outcomes"}
 
 
+def within_budget(assessment: Mapping[str, Any]) -> bool:
+    return (
+        assessment["false_per_1000_healthy_runs"] <= idt.BUDGET
+        and assessment["false_positive_rate"] <= idt.MAX_FLAGGED
+    )
+
+
 def requirement(assessment: Mapping[str, Any]) -> dict[str, bool]:
     return {
         "enough_incidents": assessment["incidents"] >= MIN_INCIDENTS,
         "enough_healthy_runs": assessment["healthy_runs"] >= MIN_HEALTHY_RUNS,
         "false_alerts_within_budget": assessment["false_per_1000_healthy_runs"] <= idt.BUDGET,
         "false_alerts_upper_bound": assessment["false_per_1000_upper95"] <= UPPER_BUDGET,
+        "healthy_runs_flagged": assessment["false_positive_rate"] <= idt.MAX_FLAGGED,
         "recall": assessment["recall"] >= MIN_RECALL,
         "latency": assessment["ms_per_run"] <= MAX_MS_PER_RUN,
     }
@@ -168,6 +178,8 @@ class Registry:
         model = json.loads((self.root / "versions" / f"{version}.json").read_text())
         if version_of(model) != version or model["version"] != version:
             raise ValueError(f"model {version} was altered")
+        if model.get("schema") != SCHEMA:
+            raise ValueError(f"model {version} was written for other scoring code")
         return model
 
     def _move(self, state: dict[str, Any], champion: str, event: Mapping[str, Any]) -> None:
@@ -242,7 +254,7 @@ def monitor(
     quality = None
     if labelled:
         quality = assess(model, window[:labelled])
-        if quality["false_per_1000_healthy_runs"] > idt.BUDGET:
+        if not within_budget(quality):
             reasons.append("quality: false alerts above the budget")
         if quality["incidents"] >= MIN_INCIDENTS and quality["recall"] < MIN_RECALL:
             reasons.append("quality: recall below the requirement")
@@ -291,10 +303,7 @@ def verify_deployment(registry: Registry, fresh: Periods) -> dict[str, Any]:
     former = assess(registry.load(state["previous"]), fresh)
     gain = idt.paired(current["outcomes"], former["outcomes"])
     reasons = []
-    if (
-        current["false_per_1000_healthy_runs"] > idt.BUDGET
-        and former["false_per_1000_healthy_runs"] <= idt.BUDGET
-    ):
+    if not within_budget(current) and within_budget(former):
         reasons.append("only the previous version keeps the false-alert budget")
     if former["recall"] - current["recall"] > ROLLBACK_RECALL and gain["recall"][0] > 0:
         reasons.append("the previous version has a measurably higher recall")

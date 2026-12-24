@@ -18,6 +18,7 @@ from sklearn.linear_model import LogisticRegression
 
 BUDGET = 5.0  # false alerts per 1,000 healthy runs
 SECONDARY_BUDGET = 20.0
+MAX_FLAGGED = 0.05  # share of healthy runs under an alert; a raised alert must clear
 GAP = 2  # flagged runs closer than this belong to one alert
 RESAMPLES = 2000
 LOGGED = tuple(iw.INDEX[n] for n in ("broker.backlog", "marts.freshness_s"))
@@ -234,18 +235,23 @@ def paired(first: Sequence[Mapping[str, Any]], second: Sequence[Mapping[str, Any
 def calibrate(
     scores: Sequence[np.ndarray], periods: Sequence[iw.Period], budget: float = BUDGET
 ) -> float:
-    """The lowest threshold whose validation false alerts stay within half of ``budget``."""
+    """The lowest threshold within half of ``budget`` and half of ``MAX_FLAGGED`` on validation.
+
+    Both limits are needed: an alert that never clears counts as one false alert at most.
+    """
     pooled = np.concatenate(scores)
     candidates = np.unique(np.quantile(pooled, np.linspace(0.5, 1.0, 400)))
     healthy = sum(int((labels(p) == 0).sum()) for p in periods)
     low, high = 0, len(candidates) - 1
     while low < high:
         middle = (low + high) // 2
-        false = sum(
-            outcome(p, s > candidates[middle])["false"]
-            for p, s in zip(periods, scores, strict=True)
-        )
-        if 1000.0 * false / max(healthy, 1) <= budget / 2:
+        found = [
+            outcome(p, s > candidates[middle]) for p, s in zip(periods, scores, strict=True)
+        ]
+        false, flagged = (sum(o[k] for o in found) for k in ("false", "flagged_healthy"))
+        if 1000.0 * false / max(healthy, 1) <= budget / 2 and flagged / max(healthy, 1) <= (
+            MAX_FLAGGED / 2
+        ):
             high = middle
         else:
             low = middle + 1

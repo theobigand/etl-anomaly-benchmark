@@ -149,6 +149,14 @@ def test_alerts_join_small_gaps_and_outcomes_count_the_right_denominators():
     golden("summary", summary)
 
 
+def test_an_alert_that_never_clears_cannot_be_calibrated_in(pools):
+    periods = pools["validation"]
+    # every run scores alike except the first of each period: low thresholds flag all of them
+    scores = [np.r_[0.0, np.ones(len(p.observed) - 1)] for p in periods]
+    threshold = idt.calibrate(scores, periods, budget=1000.0)
+    assert not any((s > threshold).any() for s in scores)
+
+
 def test_every_detector_stays_near_its_budget_and_is_scored_alike(pools):
     report, models = idt.study(
         pools["train"],
@@ -211,6 +219,7 @@ def test_qualification_and_gate_apply_every_criterion():
         "false_per_1000_healthy_runs": 5.0,
         "false_per_1000_upper95": 7.5,
         "recall": 0.8,
+        "false_positive_rate": 0.05,
         "ms_per_run": 5.0,
     }
     assert all(ml.requirement(good).values())
@@ -220,6 +229,7 @@ def test_qualification_and_gate_apply_every_criterion():
         "false_per_1000_healthy_runs": 5.01,
         "false_per_1000_upper95": 7.51,
         "recall": 0.79,
+        "false_positive_rate": 0.051,
         "ms_per_run": 5.01,
     }
     assert not any(ml.requirement(worse).values())
@@ -229,7 +239,7 @@ def test_promotion_needs_the_gate_and_a_damaged_champion_falls_back(tmp_path):
     registry = ml.Registry(tmp_path / "r")
     models = []
     for kind, limit in (("rules", 1.0), ("rules", 2.0)):
-        model = {"kind": kind, "threshold": limit}
+        model = {"kind": kind, "threshold": limit, "schema": ml.SCHEMA}
         model["version"] = ml.version_of(model)
         registry.add(model)
         models.append(model)
@@ -240,6 +250,10 @@ def test_promotion_needs_the_gate_and_a_damaged_champion_falls_back(tmp_path):
         registry.promote(second["version"], {"passed": False})
     with pytest.raises(ValueError, match="no previous champion"):
         registry.rollback("x")
+    old = {"kind": "rules", "threshold": 1.0}
+    old["version"] = registry.add({**old, "version": ml.version_of(old)})
+    with pytest.raises(ValueError, match="written for other scoring code"):
+        registry.load(old["version"])
     with pytest.raises(ValueError, match="does not match"):
         registry.add({**first, "threshold": 3.0})
     found = ml.drills(tmp_path / "drill", first, second)

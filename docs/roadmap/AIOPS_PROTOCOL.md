@@ -1,4 +1,4 @@
-# AIOps evaluation protocol (revision 2, draft, not approved) (#176)
+# AIOps evaluation protocol (revision 3, draft, not approved) (#176)
 
 Status: **draft, not approved**. It is separate from the frozen anomaly-detection benchmark protocols and amends none of
 them. It reads no benchmark view and fits no benchmark detector. Until the owner records the authorization described at
@@ -7,6 +7,14 @@ the end, every result produced under it is a development check and not a scienti
 Revision 1 (2026-11-29) and the results obtained with it (`verification/evidence/aiops_2026-12-23/`,
 2026-12-23) are known to the author of this revision. They are development evidence. They are not an independent test
 of anything defined here.
+
+**Amendment of 2026-12-24 (revision 3), made after a first run under revision 2.** A budget on false *alerts* alone can
+be met by an alert that never clears: it is one alert per period, counted false only when the whole period is healthy.
+In that run, detectors flagging up to 98 % of healthy runs under drift met the budget with full recall, and calibration
+could select such thresholds. Revision 3 adds a limit of **5 % of healthy runs flagged**. It only removes models and
+thresholds, never admits one. Everything produced before it, including that run and its test and transfer pools, is
+development evidence (`verification/evidence/aiops_2026-12-24/superseded_without_flagged_share_limit/`). The reserved
+families have not been generated.
 
 ## 1. Research questions
 
@@ -58,16 +66,17 @@ were never applied. Earlier numbers are not converted or re-thresholded.
 
 * **Primary budget: 5 false alerts per 1,000 healthy runs** (about one per 3.3 healthy hours, two or three per shift).
   Secondary, reported only: 20.
-* Thresholds are calibrated on healthy validation runs to **half** the budget being tested, to leave room for sampling
-  error. They are never set on test periods.
+* Thresholds are calibrated on healthy validation runs to **half** the budget being tested and half the flagged-share
+  limit, to leave room for sampling error. They are never set on test periods.
 * **A model qualifies** only if on every validation condition: at least 30 incidents and 2,000 healthy runs; false-alert
-  rate at most 5 per 1,000 healthy runs and its one-sided 95 % upper bound at most 7.5; incident recall at least 0.80;
+  rate at most 5 per 1,000 healthy runs and its one-sided 95 % upper bound at most 7.5; at most 5 % of healthy runs
+  flagged; incident recall at least 0.80;
   at most 5 ms of scoring per run.
 * **A challenger replaces a champion** only if it qualifies, is not worse on any condition (lower bound of the paired
   recall difference above -0.05, false-alert rate not above the champion's by more than 1 per 1,000), is better on at
   least one (recall difference with lower bound above 0, or false-alert difference with upper bound below 0), and then
   qualifies again on a later shadow window it was not selected on.
-* **Rollback** when, on fresh labelled runs, the champion breaks the budget while the previous version does not, or the
+* **Rollback** when, on fresh labelled runs, the champion breaks the budget or the flagged-share limit while the previous version does not, or the
   previous version's recall is higher by more than 0.02 with a paired lower bound above 0.
 * **No qualified model:** the written rules stay in use in advisory mode, every alert is labelled unqualified and goes to
   a person. No model is promoted on input drift alone, and none when outcomes are unavailable.
