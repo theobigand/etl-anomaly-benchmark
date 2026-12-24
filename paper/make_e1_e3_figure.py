@@ -28,8 +28,8 @@ def label(k):
 fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=200)
 for i, k in enumerate(arms):
     for off, key, colour, name in (
-        (-0.12, "old", "#0072B2", "E1 (21 to 22 clusters)"),
-        (0.12, "new", "#D55E00", "E3 (14 clusters)"),
+        (-0.12, "old", "#0072B2", "First study (21 to 22 clusters)"),
+        (0.12, "new", "#D55E00", "Repetition (14 clusters)"),
     ):
         a = rep["arms"][k][key]["analysis"]
         lo, hi = a["bootstrap_ci95"]

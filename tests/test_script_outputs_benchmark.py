@@ -54,6 +54,7 @@ def test_command_writes_four_timestamped_files_with_the_documented_content(
     )
     with caplog.at_level(logging.INFO):
         run_benchmark.main()
+    messages = _messages(caplog)  # of the command only: the direct run below may log too
     names = sorted(path.name for path in out.iterdir())
     patterns = [
         rf"benchmark_credit_card_{STAMP}\.csv",
@@ -78,7 +79,6 @@ def test_command_writes_four_timestamped_files_with_the_documented_content(
     assert _without_time(saved) == _without_time(markdown)
     assert _without_time(capsys.readouterr().out) == _without_time("\n" + markdown + "\n")
     stamp = re.search(STAMP, table.name).group()
-    messages = _messages(caplog)
     assert f"dataset credit_card: {DATASETS['credit_card'].note}" in messages
     assert f"saved -> experiments/results/benchmark_credit_card_{stamp}.csv" == messages[-1]
 

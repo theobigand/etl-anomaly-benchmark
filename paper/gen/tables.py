@@ -149,17 +149,17 @@ for de, key in ((1.0, "dReqOne"), (1.3, "dReqReg"), (1.6, "dReqSixteen"), (2.0, 
 # ---- study ledger of the exploratory program (counts asserted against the cross-study synthesis in facts.py)
 LEDGER = [
     ("Pilot (rule v1, rule-v2 rerun)", "24 clusters, 26 participations", "285 attempts", "215", "68 failed (62 re-run to completion), 2 timed out"),
-    ("S1 (P-TS per-series scaling)", "4 clusters", "36", "36", "0"),
-    ("E1", "34 clusters, 10 arms", "1\\,530", "1\\,098", "432 (405 integer dtype)"),
-    ("E1b (amendment of E1)", "9 clusters, 5 P-TS arms", "405", "405", "0"),
-    ("E2 (structural protocols)", "P-REL 17, P-SEQ 4, P-NEST 2", "296", "268", "16 failed, 12 timed out"),
-    ("E3 (E1 design, new clusters)", "15 clusters, 10 arms", "675", "675", "0"),
-    ("F1 (rank fusion, re-ranking only)", "34 clusters, 10 arms", "167", "167", "0"),
+    ("Per-series scaling", "4 clusters", "36", "36", "0"),
+    ("First study", "34 clusters, 10 arms", "1\\,530", "1\\,098", "432 (405 integer dtype)"),
+    ("Type amendment", "9 clusters, 5 P-TS arms", "405", "405", "0"),
+    ("Structural study", "P-REL 17, P-SEQ 4, P-NEST 2", "296", "268", "16 failed, 12 timed out"),
+    ("Repetition, new clusters", "15 clusters, 10 arms", "675", "675", "0"),
+    ("Rank fusion (re-ranking)", "34 clusters, 10 arms", "167", "167", "0"),
 ]
 _e4a = json.loads((V2.parent / "exploratory-e4-small-sources-2026-12-06" / "analysis" / "e4_report.json").read_text())
 _n = {k: sum(v.get(k, 0) for v in _e4a["attempts"]["by_protocol"].values()) for k in ("completed", "timeout")}
 _tot = _e4a["attempts"]["attempted"]
-LEDGER.insert(6, ("E4 (small sources, 10\\pct{} budget)", f"{_e4a['clusters_with_a_completed_run']} clusters, five protocols",
+LEDGER.insert(6, ("Small sources (10\\pct{} budget)", f"{_e4a['clusters_with_a_completed_run']} clusters, five protocols",
                   f"{_tot:,}".replace(",", "\\,"), f"{_n['completed']:,}".replace(",", "\\,"),
                   f"{_tot - _n['completed'] - _n['timeout']} failed, {_n['timeout']} timed out"))
 (BUILD / "tab_ledger.tex").write_text("\n".join(" & ".join(r) + " \\\\" for r in LEDGER) + "\n")
@@ -254,8 +254,8 @@ _aud = json.loads((V2 / "corpus_technical_audit.json").read_text())["groups"]
 _CODE = {"unit_pilot_candidate": "P", "strict_confirmatory_holdout": "H", "technical_plumbing_calibration": "T",
          "below_floor_descriptive_or_sensitivity": "F", "outcome_exposed_exploratory": "X"}
 _disp = json.loads((V2.parent / "coverage" / "corpus_disposition_2026-12-06.json").read_text())["dispositions"]
-_ROWS = [("Pilot", "pilot_evidence"), ("E1", "exploratory_evaluation_e1"), ("E2", "exploratory_evaluation_e2"),
-         ("E3", "exploratory_evaluation_e3"), ("E4", "exploratory_evaluation_e4"),
+_ROWS = [("Pilot", "pilot_evidence"), ("First study", "exploratory_evaluation_e1"), ("Structural", "exploratory_evaluation_e2"),
+         ("Repetition", "exploratory_evaluation_e3"), ("Small sources", "exploratory_evaluation_e4"),
          ("Reserve, unexposed", "reserved_holdout"), ("Reserve, outcome-exposed", "reserved_outcome_exposed")]
 L = []
 _tot = {c: 0 for c in "PHTFX"}
@@ -275,3 +275,17 @@ for f in sorted(BUILD.glob("tab_*.tex")):
     out.append("\\newcommand{\\%s}{%%\n%s}" % (name, f.read_text()))
 (BUILD / "tables.tex").write_text("\n".join(out))
 print("tables ok")
+
+# ---- isolated cost (exploratory): cells measured on all six tables
+_cost = json.loads((V2.parent / "isolated-cost-2026-12-24/report.json").read_text())["cells"]
+_six = [t for t in _cost if t.startswith("openml_")]
+L = []
+for _c, _n in (("rule_baseline", "constraint rules"), ("zscore", "z-score"), ("iforest", "isolation forest"),
+               ("knn", "nearest neighbours"), ("autoencoder_cap5000", "autoencoder, capped"), ("vae_cap5000", "VAE, capped"),
+               ("deep_svdd_cap5000", "Deep SVDD, capped"), ("lunar_cap5000", "LUNAR, capped")):
+    _v = [_cost[t][_c] for t in _six]
+    _s = [x["end_to_end"]["median"] for x in _v]
+    _m = [x["footprint_mib"]["end_to_end_above_baseline"]["median"] for x in _v]
+    _one = _cost["openml_47059"][_c]["serving"]["1"]["median_ms"]["median"]
+    L.append(f"{_n} & {min(_s):.2f}--{max(_s):.2f} & {min(_m):.0f}--{max(_m):.0f} & {_one:.2f} \\\\")
+(BUILD / "tab_cost.tex").write_text("\\newcommand{\\tabIsolatedCost}{%\n" + "\n".join(L) + "}\n")

@@ -60,3 +60,21 @@ def test_the_note_reports_the_counts_of_the_mapping():
     for name, count in relations.items():
         assert f"| {name} | {count} |" in note, name
     assert f"{len(MAPPING['project_only'])} leaves of the project" in note
+
+
+def test_the_temporal_and_tabular_mappings_name_existing_leaves_and_declared_relations():
+    name = "docs/research/etl_anomaly_taxonomy_temporal_tabular_mapping"
+    found = json.loads((ROOT / f"{name}.json").read_text())
+    note = (ROOT / f"{name}.md").read_text()
+    assert found["taxonomy_version"] == TAXONOMY["version"]
+    for key, taxonomy in found["taxonomies"].items():
+        entries = taxonomy["entries"]
+        assert len({e["name"] for e in entries}) == len(entries) and taxonomy["read"]
+        for entry in entries:
+            assert entry["relation"] in found["relations"] and entry["note"], entry["name"]
+            assert all(leaf in LEAVES for leaf in entry["project_leaves"]), entry["name"]
+            without = entry["relation"] in ("missing", "out_of_scope")
+            assert bool(entry["project_leaves"]) is not without, entry["name"]
+        counts = Counter(e["relation"] for e in entries)
+        cells = [len(entries)] + [counts[r] for r in found["relations"]]
+        assert f"| {key} | " + " | ".join(map(str, cells)) + " |" in note

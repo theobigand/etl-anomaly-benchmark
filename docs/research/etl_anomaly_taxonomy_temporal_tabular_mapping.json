@@ -1,0 +1,570 @@
+{
+ "date": "2026-12-24",
+ "taxonomy_version": "0.5",
+ "relations": {
+  "exact": "one leaf means the same observable fault",
+  "partial": "a leaf covers part of it",
+  "related": "a neighbouring fault, not the same",
+  "missing": "no leaf",
+  "out_of_scope": "outside the structures of this benchmark"
+ },
+ "taxonomies": {
+  "classic_tabular": {
+   "source": "Merged comparison of Rahm and Do 2000, Kim et al. 2003, Mueller and Freytag 2003, Oliveira et al. 2005 and Barateiro and Galhardas 2005, as tabulated in Gschwandtner et al. 2012, Table 1",
+   "read": "secondary: the merged table and section 2 read in full in the authors' copy; the five taxonomies were not coded from their own texts (Rahm and Do pages 1 to 5 read earlier)",
+   "entries": [
+    {
+     "name": "Missing value",
+     "relation": "partial",
+     "project_leaves": [
+      "D4"
+     ],
+     "note": "D4 injects an abnormal share of nulls in a batch, not a single missing value"
+    },
+    {
+     "name": "Missing tuple",
+     "relation": "partial",
+     "project_leaves": [
+      "B1",
+      "S2"
+     ],
+     "note": "lost rows of a batch and dropped events; a single absent row of a flat table has no operator"
+    },
+    {
+     "name": "Semi-empty tuple",
+     "relation": "related",
+     "project_leaves": [
+      "D4"
+     ],
+     "note": "nulls concentrate in a column in D4, not in a record"
+    },
+    {
+     "name": "Dummy entry",
+     "relation": "exact",
+     "project_leaves": [
+      "D7"
+     ],
+     "note": "sentinel values that pass a null test"
+    },
+    {
+     "name": "Syntax violation or wrong data type",
+     "relation": "partial",
+     "project_leaves": [
+      "D6",
+      "S4"
+     ],
+     "note": "format corruption and nested type change"
+    },
+    {
+     "name": "Unique value violation",
+     "relation": "related",
+     "project_leaves": [
+      "D3"
+     ],
+     "note": "repeated records; no operator states a uniqueness constraint"
+    },
+    {
+     "name": "Exact duplicates",
+     "relation": "exact",
+     "project_leaves": [
+      "D3",
+      "X1"
+     ],
+     "note": "duplicate rows and batches"
+    },
+    {
+     "name": "Contradicting records",
+     "relation": "partial",
+     "project_leaves": [
+      "D11"
+     ],
+     "note": "a near duplicate differs slightly; contradiction is not asserted"
+    },
+    {
+     "name": "Approximate duplicates",
+     "relation": "exact",
+     "project_leaves": [
+      "D11"
+     ],
+     "note": "near-duplicate records"
+    },
+    {
+     "name": "Misspellings",
+     "relation": "exact",
+     "project_leaves": [
+      "D8"
+     ],
+     "note": "text typos"
+    },
+    {
+     "name": "Domain violation",
+     "relation": "partial",
+     "project_leaves": [
+      "D5",
+      "M2"
+     ],
+     "note": "invalid category implemented; general domain rules are a candidate leaf"
+    },
+    {
+     "name": "Functional dependency violation",
+     "relation": "partial",
+     "project_leaves": [
+      "M3",
+      "M1"
+     ],
+     "note": "one derived column and one cross-field order rule"
+    },
+    {
+     "name": "Circularity in a self-relationship",
+     "relation": "missing",
+     "project_leaves": [],
+     "note": "no leaf"
+    },
+    {
+     "name": "Incorrect derived values",
+     "relation": "partial",
+     "project_leaves": [
+      "M3",
+      "M4"
+     ],
+     "note": "derived line amount and aggregate against detail"
+    },
+    {
+     "name": "Unexpected low or high values",
+     "relation": "partial",
+     "project_leaves": [
+      "D1",
+      "D2",
+      "T2"
+     ],
+     "note": "scaled, shifted and spiked values"
+    },
+    {
+     "name": "Misfielded values",
+     "relation": "exact",
+     "project_leaves": [
+      "D10"
+     ],
+     "note": "misaligned or swapped fields"
+    },
+    {
+     "name": "Embedded values",
+     "relation": "exact",
+     "project_leaves": [
+      "D14"
+     ],
+     "note": "embedded or combined value"
+    },
+    {
+     "name": "Ambiguous or cryptic data",
+     "relation": "related",
+     "project_leaves": [
+      "D9"
+     ],
+     "note": "representation variants; ambiguity itself is not injected"
+    },
+    {
+     "name": "Outdated temporal data",
+     "relation": "partial",
+     "project_leaves": [
+      "T3"
+     ],
+     "note": "stale batch"
+    },
+    {
+     "name": "Inconsistent spatial data",
+     "relation": "out_of_scope",
+     "project_leaves": [],
+     "note": "no spatial unit in the benchmark"
+    },
+    {
+     "name": "Referential integrity violation",
+     "relation": "exact",
+     "project_leaves": [
+      "S1"
+     ],
+     "note": "broken reference"
+    },
+    {
+     "name": "Incorrect references",
+     "relation": "exact",
+     "project_leaves": [
+      "D13"
+     ],
+     "note": "valid but wrong reference"
+    },
+    {
+     "name": "Naming conflicts and synonyms",
+     "relation": "partial",
+     "project_leaves": [
+      "D9"
+     ],
+     "note": "inconsistent representation within one source"
+    },
+    {
+     "name": "Homonyms",
+     "relation": "missing",
+     "project_leaves": [],
+     "note": "needs two sources with different meanings for one name"
+    },
+    {
+     "name": "Different word orderings",
+     "relation": "partial",
+     "project_leaves": [
+      "D9"
+     ],
+     "note": "a representation variant"
+    },
+    {
+     "name": "Uses of special characters",
+     "relation": "partial",
+     "project_leaves": [
+      "D8"
+     ],
+     "note": "text-level corruption"
+    },
+    {
+     "name": "Different measure units",
+     "relation": "partial",
+     "project_leaves": [
+      "B3",
+      "D1"
+     ],
+     "note": "unit change of a batch"
+    },
+    {
+     "name": "Different aggregation or abstraction",
+     "relation": "partial",
+     "project_leaves": [
+      "M4"
+     ],
+     "note": "one detail and aggregate pair only"
+    },
+    {
+     "name": "Different points in time",
+     "relation": "related",
+     "project_leaves": [
+      "T3"
+     ],
+     "note": "staleness of one batch; no two-source alignment"
+    },
+    {
+     "name": "Different encoding formats",
+     "relation": "partial",
+     "project_leaves": [
+      "D8"
+     ],
+     "note": "encoding damage, not a mix of declared encodings"
+    }
+   ]
+  },
+  "time_oriented": {
+   "source": "Gschwandtner, Gaertner, Aigner and Miksch 2012, A taxonomy of dirty time-oriented data, Tables 2 to 4 (problems with a time-specific form)",
+   "read": "tables and section 3 read in the authors' copy (layout-preserving text extraction; the per-column marks of the tables were not used)",
+   "entries": [
+    {
+     "name": "Missing time or interval",
+     "relation": "partial",
+     "project_leaves": [
+      "T4"
+     ],
+     "note": "candidate leaf without an operator"
+    },
+    {
+     "name": "Dummy time entry",
+     "relation": "partial",
+     "project_leaves": [
+      "D7"
+     ],
+     "note": "sentinel operator is not specific to timestamps"
+    },
+    {
+     "name": "Same time or interval twice",
+     "relation": "related",
+     "project_leaves": [
+      "D3"
+     ],
+     "note": "duplicate records"
+    },
+    {
+     "name": "Implausible date range",
+     "relation": "related",
+     "project_leaves": [
+      "M2"
+     ],
+     "note": "candidate domain rule"
+    },
+    {
+     "name": "Deviation from the daily or weekly profile",
+     "relation": "partial",
+     "project_leaves": [
+      "T5",
+      "T2"
+     ],
+     "note": "profile break is a candidate; spikes are implemented"
+    },
+    {
+     "name": "Implausible change between subsequent values",
+     "relation": "partial",
+     "project_leaves": [
+      "T1",
+      "T2"
+     ],
+     "note": "level shift and spike"
+    },
+    {
+     "name": "Too long or short gap between events",
+     "relation": "missing",
+     "project_leaves": [],
+     "note": "no operator on inter-event durations"
+    },
+    {
+     "name": "Same value for too many succeeding records",
+     "relation": "partial",
+     "project_leaves": [
+      "T3"
+     ],
+     "note": "the stuck-value injector of the batch study"
+    },
+    {
+     "name": "Outdated temporal version",
+     "relation": "partial",
+     "project_leaves": [
+      "T3"
+     ],
+     "note": "stale batch"
+    },
+    {
+     "name": "Wrong date or duration format",
+     "relation": "partial",
+     "project_leaves": [
+      "D6",
+      "D9"
+     ],
+     "note": "format corruption and representation variants"
+    },
+    {
+     "name": "Times outside the raster",
+     "relation": "missing",
+     "project_leaves": [],
+     "note": "no raster constraint"
+    },
+    {
+     "name": "Time in the date field or the reverse",
+     "relation": "partial",
+     "project_leaves": [
+      "D10"
+     ],
+     "note": "misaligned fields"
+    },
+    {
+     "name": "Date and time or time zone embedded in one field",
+     "relation": "exact",
+     "project_leaves": [
+      "D14"
+     ],
+     "note": "embedded value"
+    },
+    {
+     "name": "Wrong time zone or local time instead of UTC",
+     "relation": "missing",
+     "project_leaves": [],
+     "note": "no time-zone shift operator"
+    },
+    {
+     "name": "Valid time that does not match reality",
+     "relation": "related",
+     "project_leaves": [
+      "D13"
+     ],
+     "note": "wrong but valid value, studied for references only"
+    },
+    {
+     "name": "Concurrent-value outlier",
+     "relation": "partial",
+     "project_leaves": [
+      "T2"
+     ],
+     "note": "spike"
+    },
+    {
+     "name": "Uneven or overlapping intervals",
+     "relation": "missing",
+     "project_leaves": [],
+     "note": "no interval unit"
+    },
+    {
+     "name": "Value outside the range for the type of day",
+     "relation": "partial",
+     "project_leaves": [
+      "M2"
+     ],
+     "note": "candidate"
+    },
+    {
+     "name": "Sum of sub-intervals impossible",
+     "relation": "related",
+     "project_leaves": [
+      "M4"
+     ],
+     "note": "aggregate against detail, not over intervals"
+    },
+    {
+     "name": "Start, end and duration form no valid interval",
+     "relation": "partial",
+     "project_leaves": [
+      "M1"
+     ],
+     "note": "cross-field order violation"
+    },
+    {
+     "name": "Error computing a duration or time aggregate",
+     "relation": "partial",
+     "project_leaves": [
+      "M3",
+      "M4"
+     ],
+     "note": "derived and aggregate mismatch"
+    },
+    {
+     "name": "Ambiguous short date format",
+     "relation": "related",
+     "project_leaves": [
+      "D9"
+     ],
+     "note": "representation variant"
+    },
+    {
+     "name": "Different date formats across sources",
+     "relation": "partial",
+     "project_leaves": [
+      "D9"
+     ],
+     "note": "within one source only"
+    },
+    {
+     "name": "Different table structure for time",
+     "relation": "related",
+     "project_leaves": [
+      "S5"
+     ],
+     "note": "schema drift"
+    },
+    {
+     "name": "Different time granularity across sources",
+     "relation": "missing",
+     "project_leaves": [],
+     "note": "no two-source granularity operator"
+    },
+    {
+     "name": "Sources refer to different periods",
+     "relation": "related",
+     "project_leaves": [
+      "T3"
+     ],
+     "note": "staleness"
+    },
+    {
+     "name": "No matching time reference in another source",
+     "relation": "partial",
+     "project_leaves": [
+      "S1"
+     ],
+     "note": "broken reference, not keyed on time"
+    },
+    {
+     "name": "Reference by date that is not the real one",
+     "relation": "partial",
+     "project_leaves": [
+      "D13"
+     ],
+     "note": "wrong parent"
+    }
+   ]
+  },
+  "series_outlier_types": {
+   "source": "Lai, Zha, Xu, Zhao, Wang and Hu, Revisiting time series outlier detection: definitions and benchmarks, NeurIPS 2021 datasets and benchmarks",
+   "read": "sections 3 and 4.1 of the proceedings copy",
+   "entries": [
+    {
+     "name": "Global point outlier",
+     "relation": "partial",
+     "project_leaves": [
+      "T2"
+     ],
+     "note": "spike of a few rows"
+    },
+    {
+     "name": "Contextual point outlier",
+     "relation": "related",
+     "project_leaves": [
+      "T2"
+     ],
+     "note": "the spike operator does not condition on the local context"
+    },
+    {
+     "name": "Shapelet outlier",
+     "relation": "missing",
+     "project_leaves": [],
+     "note": "no operator changes the shape of a subsequence"
+    },
+    {
+     "name": "Seasonal outlier",
+     "relation": "partial",
+     "project_leaves": [
+      "T5"
+     ],
+     "note": "candidate leaf without an operator"
+    },
+    {
+     "name": "Trend outlier",
+     "relation": "partial",
+     "project_leaves": [
+      "T1",
+      "T5"
+     ],
+     "note": "level shift and, on series only, a gradual ramp; a slope change is not implemented"
+    }
+   ]
+  },
+  "tabular_anomaly_types": {
+   "source": "Han, Hu, Huang, Jiang and Zhao, ADBench, NeurIPS 2022, arXiv 2206.09426, the four synthetic anomaly types",
+   "read": "the definitions of the four types (section on synthetic anomalies)",
+   "entries": [
+    {
+     "name": "Local anomalies",
+     "relation": "missing",
+     "project_leaves": [],
+     "note": "no operator defines deviation relative to the local neighbourhood"
+    },
+    {
+     "name": "Global anomalies",
+     "relation": "partial",
+     "project_leaves": [
+      "D1",
+      "D2"
+     ],
+     "note": "scaled and shifted values can leave the data range"
+    },
+    {
+     "name": "Dependency anomalies",
+     "relation": "partial",
+     "project_leaves": [
+      "M3",
+      "M1",
+      "D10"
+     ],
+     "note": "three specific broken dependencies, not a fitted dependency model"
+    },
+    {
+     "name": "Clustered anomalies",
+     "relation": "exact",
+     "project_leaves": [
+      "D12"
+     ],
+     "note": "collective displacement"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "base_head": "79e5741596247b8053cd8cd63fc8f6b300fe8ccc",
+ "command": "python -m mutmut run \"research.hybrid_pipeline.*\" --max-children 2 in a scratch copy (src layout)",
+ "date": "2026-12-24",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64",
+  "python": "3.13 (etl-mutation-venv)"
+ },
+ "kind": "local focused development measurement; not the controller campaign, not attested",
+ "modules": {
+  "research/hybrid_pipeline.py": {
+   "eligible": 137,
+   "killed": 135,
+   "level": "L4",
+   "raw_score": 98.5,
+   "source_sha256": "83a17cf941fbc2c6da3a40f80d8342444c59c313ac603c5586d3e67e0dc690a7",
+   "status": "PASS_RAW",
+   "survived": 2,
+   "threshold": 98
+  },
+  "research/temporal_quality.py": {
+   "eligible": 334,
+   "killed": 329,
+   "level": "L4",
+   "raw_score": 98.5,
+   "source_sha256": "b3c1588afe73e67a2042f64c5e24cc2d7ba6d36a381cde0497154d6e533b1bd1",
+   "status": "PASS_RAW",
+   "survived": 5,
+   "threshold": 98
+  },
+  "research/alternative_injectors.py": {
+   "eligible": 211,
+   "killed": 207,
+   "level": "L4",
+   "raw_score": 98.1,
+   "source_sha256": "d3fe1692a441ad6f0dbbcbdda1bf92850ff16cf5258c11e38ae582f277254719",
+   "status": "PASS_RAW",
+   "survived": 4,
+   "threshold": 98
+  }
+ },
+ "note": "Two survivors drop dtype=float on the scores, which changes nothing for numeric input; both are counted as survived. temporal_quality and alternative_injectors are carried unchanged from focused-temporal-hybrid-2026-12-23; its hybrid_pipeline entry is superseded."
+}

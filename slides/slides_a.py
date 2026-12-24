@@ -101,12 +101,12 @@ def build(deck, d):
     ], steps=4, layout="stage diagram")
 
     # ---------------------------------------------------------------- 5 research questions
-    rq = [("RQ1", "Behind one interface, how do rule, classical and neural detectors compare, and does a larger registry change the answer?"),
-          ("RQ2", "Which fault types does each family see, and does that profile survive a new generator, other magnitudes and real tables?"),
-          ("RQ3", "How far do conclusions depend on the operating point and on time?"),
-          ("RQ4", "What does a detector cost inside the pipeline, in time and memory?"),
-          ("E1", "Do telemetry signals from real containerised ETL services stay correlated under faults and collector outages?"),
-          ("E2", "Can local text models and signal fusion separate silent data faults from infrastructure faults?")]
+    rq = [("Families", "Behind one interface, how do rule, classical and neural detectors compare, and does a larger registry change the answer?"),
+          ("Faults", "Which fault types does each family see, and does that profile survive a new generator, other magnitudes and real tables?"),
+          ("Threshold", "How far do conclusions depend on the operating point and on time?"),
+          ("Cost", "What does a detector cost inside the pipeline, in time and memory?"),
+          ("Telemetry", "Do telemetry signals from real containerised ETL services stay correlated under faults and collector outages?"),
+          ("Text", "Can local text models and signal fusion separate silent data faults from infrastructure faults?")]
     ev = ["Earlier pool studies archived; protocol corpus exploratory only"] * 4 + ["Live run on a synthetic fixture", "Exploratory, synthetic corpus"]
     inner = ""
     for i, (rid, q) in enumerate(rq):
@@ -117,11 +117,11 @@ def build(deck, d):
         cur = l1
         n = 0
         for w in words:
-            if n + len(w) > 62 and cur is l1:
+            if n + len(w) > 56 and cur is l1:
                 cur = l2; n = 0
             cur.append(w); n += len(w) + 1
-        txt = T(130, y + 40, " ".join(l1), 25, "tx") + (T(130, y + 72, " ".join(l2), 25, "tx") if l2 else "")
-        row = f'<path d="M0 {y-14}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 52, rid, 46, "t-data" if i < 4 else "t-alt") + txt
+        txt = T(230, y + 36, " ".join(l1), 25, "tx") + (T(230, y + 66, " ".join(l2), 25, "tx") if l2 else "")
+        row = f'<path d="M0 {y-14}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 46, rid, 34, "t-data" if i < 4 else "t-alt") + txt
         row += G("", None)
         inner += G(row, stp, "rise", d=(i % 4) * 70)
         if i >= 4:
@@ -132,9 +132,9 @@ def build(deck, d):
     leg = G(T(0, 596, "Filled square: evidence exists, archived. Hollow dashed square: exploratory only, not confirmed.", 22, "tx m"), 3, "fade")
     body = svg(1440, 640, inner + leg, "Four research questions and two platform questions with evidence status", 80, 232)
     deck.add("rq", "paper", "Research questions", "Four research and two platform questions", body, [
-        "[step 1] The four research questions are the benchmark half. RQ1 compares the three detector families behind one interface. RQ2 asks which fault types each family sees and whether that profile holds when the generator, the magnitude or the data changes. RQ3 asks how much the answer depends on the operating point and on time. RQ4 asks what a detector costs inside a pipeline.",
-        "[step 2] Two further questions belong to the platform. E1: do telemetry signals stay correlated across real containerised services under faults and collector outages. E2: can local text models and signal fusion separate silent data faults from infrastructure faults.",
-        "[step 3] Look at the markers. For RQ1 to RQ4, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and on it the answers so far are exploratory, with no confirmatory result. For E1 and E2 evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.",
+        "[step 1] The four research questions are the benchmark half. The first compares the three detector families behind one interface. The second asks which fault types each family sees and whether that profile holds when the generator, the magnitude or the data changes. The third asks how much the answer depends on the operating point and on time. The fourth asks what a detector costs inside a pipeline.",
+        "[step 2] Two further questions belong to the platform. The first: do telemetry signals stay correlated across real containerised services under faults and collector outages. The second: can local text models and signal fusion separate silent data faults from infrastructure faults.",
+        "[step 3] Look at the markers. For the four research questions, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and on it the answers so far are exploratory, with no confirmatory result. For the two platform questions evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.",
     ], steps=3, layout="ruled rows")
 
     # ---------------------------------------------------------------- 6 contributions
@@ -481,7 +481,7 @@ def build(deck, d):
         f"[step 1] Rules: schema and constraint checks, simple statistics such as z-score or IQR, and protocol-specific checks. Classical machine learning: isolation forest, ECOD, COPOD, HBOS, PCA, k-nearest neighbours, LOF and one-class SVM. Neural: autoencoder, variational autoencoder, deep SVDD, DIF, LUNAR and AE-1SVM, all used out of the box. That is {len(d.detectors)} detectors in the protocol matrix: the 17 compared in the pool studies, plus three rules written for the protocols (schema and path, sequence constraints, foreign-key integrity).",
         f"[step 2] The matrix counts detector by protocol cells: {R['detector_cells_total']} in total, one square each. {R['detector_cells_technical']} have a technical path: an adapter exists and passes on synthetic fixtures.",
         "[step 3] Three cells are different. Great Expectations on the sequence, relational and nested protocols is judged scientifically inappropriate, because generic expectation rules do not express those structures.",
-        "[step 4] Three counts, three states. Compatible and implemented is engineering: 85 cells. Scientifically executed is a different state: 42 cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell has run at unit level. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.",
+        "[step 4] Three counts, three states. Compatible and implemented is engineering: 85 cells. Scientifically executed is a different state: 42 cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.",
     ], steps=4, layout="matrix")
 
     # ---------------------------------------------------------------- 17 fit, score, alert budget

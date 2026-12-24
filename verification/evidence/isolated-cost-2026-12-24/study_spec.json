@@ -1,0 +1,241 @@
+{
+ "cells": [
+  {
+   "detector": "rule_baseline",
+   "fit_cap": 0,
+   "id": "rule_baseline",
+   "latency": true
+  },
+  {
+   "detector": "zscore",
+   "fit_cap": 0,
+   "id": "zscore",
+   "latency": true
+  },
+  {
+   "detector": "iqr",
+   "fit_cap": 0,
+   "id": "iqr",
+   "latency": true
+  },
+  {
+   "detector": "iforest",
+   "fit_cap": 0,
+   "id": "iforest",
+   "latency": true
+  },
+  {
+   "detector": "knn",
+   "fit_cap": 0,
+   "id": "knn",
+   "latency": true
+  },
+  {
+   "detector": "hbos",
+   "fit_cap": 0,
+   "id": "hbos",
+   "latency": true
+  },
+  {
+   "detector": "pca",
+   "fit_cap": 0,
+   "id": "pca",
+   "latency": true
+  },
+  {
+   "detector": "iforest",
+   "fit_cap": 5000,
+   "id": "iforest_cap5000",
+   "latency": true
+  },
+  {
+   "detector": "knn",
+   "fit_cap": 5000,
+   "id": "knn_cap5000",
+   "latency": true
+  },
+  {
+   "detector": "iforest_tuned",
+   "fit_cap": 0,
+   "id": "iforest_tuned",
+   "latency": false,
+   "max_train_rows": 40000
+  },
+  {
+   "detector": "knn_tuned",
+   "fit_cap": 0,
+   "id": "knn_tuned",
+   "latency": false,
+   "max_train_rows": 40000
+  },
+  {
+   "detector": "autoencoder",
+   "fit_cap": 0,
+   "id": "autoencoder",
+   "latency": true,
+   "max_train_rows": 25000,
+   "repetitions": 3
+  },
+  {
+   "detector": "autoencoder",
+   "fit_cap": 5000,
+   "id": "autoencoder_cap5000",
+   "latency": true,
+   "repetitions": 3
+  },
+  {
+   "detector": "vae",
+   "fit_cap": 0,
+   "id": "vae",
+   "latency": true,
+   "max_train_rows": 25000,
+   "repetitions": 3
+  },
+  {
+   "detector": "vae",
+   "fit_cap": 5000,
+   "id": "vae_cap5000",
+   "latency": true,
+   "repetitions": 3
+  },
+  {
+   "detector": "deep_svdd",
+   "fit_cap": 0,
+   "id": "deep_svdd",
+   "latency": true,
+   "max_train_rows": 25000,
+   "repetitions": 3
+  },
+  {
+   "detector": "deep_svdd",
+   "fit_cap": 5000,
+   "id": "deep_svdd_cap5000",
+   "latency": true,
+   "repetitions": 3
+  },
+  {
+   "detector": "lunar",
+   "fit_cap": 0,
+   "id": "lunar",
+   "latency": true,
+   "max_train_rows": 25000,
+   "repetitions": 3
+  },
+  {
+   "detector": "lunar",
+   "fit_cap": 5000,
+   "id": "lunar_cap5000",
+   "latency": true,
+   "repetitions": 3
+  },
+  {
+   "detector": "autoencoder_lean",
+   "fit_cap": 0,
+   "id": "autoencoder_lean",
+   "latency": false,
+   "max_train_rows": 25000,
+   "repetitions": 3
+  },
+  {
+   "detector": "deep_svdd_seeded",
+   "fit_cap": 0,
+   "id": "deep_svdd_seeded",
+   "latency": true,
+   "max_train_rows": 25000,
+   "repetitions": 3
+  },
+  {
+   "detector": "deep_svdd_seeded",
+   "fit_cap": 5000,
+   "id": "deep_svdd_seeded_cap5000",
+   "latency": true,
+   "repetitions": 3
+  },
+  {
+   "detector": "calibration_overhead",
+   "fit_cap": 0,
+   "id": "calibration_overhead",
+   "tables": [
+    "openml_47059"
+   ]
+  },
+  {
+   "detector": "hybrid_overhead",
+   "fit_cap": 0,
+   "id": "hybrid_overhead",
+   "tables": [
+    "seoul_bike"
+   ]
+  }
+ ],
+ "evidence_class": "injected",
+ "instability": {
+  "probe_drift": 0.15,
+  "relative_iqr": 0.3
+ },
+ "limits": {
+  "load5_per_core": 0.5,
+  "min_free_disk_gb": 20.0,
+  "min_free_memory_gb": 2.0
+ },
+ "order_seed": 20261222,
+ "purpose": "exploratory",
+ "repetitions": 5,
+ "seed": 20261221,
+ "study": "isolated-cost-2026-12-24",
+ "tables": [
+  {
+   "category": "C1",
+   "columns": 6,
+   "group": "openml_47059",
+   "note": "small, narrow, numeric",
+   "train_rows": 7847
+  },
+  {
+   "category": "C2a",
+   "columns": 122,
+   "group": "openml_40536",
+   "note": "small, wide, mixed types",
+   "train_rows": 5864
+  },
+  {
+   "category": "C1",
+   "columns": 179,
+   "group": "openml_45580",
+   "note": "small, very wide, numeric",
+   "train_rows": 8327
+  },
+  {
+   "category": "C1",
+   "columns": 17,
+   "group": "openml_574",
+   "note": "medium, numeric",
+   "train_rows": 15949
+  },
+  {
+   "category": "C2a",
+   "columns": 80,
+   "group": "openml_46939",
+   "note": "medium, wide, mixed types",
+   "train_rows": 35000
+  },
+  {
+   "category": "C1",
+   "columns": 16,
+   "group": "openml_46340",
+   "note": "large, narrow, numeric",
+   "train_rows": 73617
+  },
+  {
+   "category": "batch",
+   "cells": [
+    "hybrid_overhead"
+   ],
+   "columns": 9,
+   "group": "seoul_bike",
+   "note": "replayed loads, hybrid overhead only",
+   "train_rows": 0
+  }
+ ],
+ "timeout_seconds": 1800
+}

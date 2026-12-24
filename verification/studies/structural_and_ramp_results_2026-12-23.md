@@ -25,8 +25,10 @@ decides.
 | seven-day residual | 0.55 / 0.73 / 0.92 | 0.52 / 0.59 / 0.77 |
 | linear forecast | 0.54 / 0.56 / 0.64 | 0.52 / 0.54 / 0.58 |
 
-A ramp of the same peak is much harder than a step for every detector, so a level-shift result from
-steps alone overstates detection of gradual changes.
+A ramp of the same peak is harder than a step for every detector: much harder for the z-score and the
+seven-day residual, only slightly for the linear forecast, which is weak on both. A level-shift result
+from steps alone overstates detection of gradual changes. (Wording corrected on 2026-12-24; it read
+"much harder for every detector". No figure changed.)
 
 95% intervals over the 20 seeds (t distribution) are in the JSON file for every cell of both pilots.
 Ramp against step, the half-width is at most 0.04; the means are unchanged from the first run.
