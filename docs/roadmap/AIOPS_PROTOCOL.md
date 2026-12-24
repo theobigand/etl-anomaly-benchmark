@@ -109,7 +109,9 @@ several causes. Metrics: top-1, top-3, mean reciprocal rank, coverage, accuracy 
 confident answers naming a component with no anomaly, confident answers on false alerts, abstention on unidentifiable
 incidents. The dependency graph is given in advance: nothing here is causal discovery.
 
-Prediction: onset within 5, 15 and 30 runs from a healthy run; training periods precede test periods; baselines are the
+Prediction: the onset to anticipate is the first run at which a service signal (mart freshness, bad or duplicate share)
+is materially affected; the runs before it, including a fault's silent build-up, are the population. Onset within 5, 15
+and 30 runs; training periods precede test periods; baselines are the
 base rate, the current anomaly level and a latency trend. Useful means: average precision above the best baseline with
 a paired interval excluding zero, and positive lead time at the primary budget. A negative result is a result.
 
