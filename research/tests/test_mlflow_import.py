@@ -280,6 +280,14 @@ def test_only_completed_campaigns_are_copied_and_their_files_match_the_manifest(
     manifest = tmp_path / "MANIFEST.sha256"
     manifest.write_text(f"{digest}  ./a_study/run0/result.json\n")
     assert mi.verify(tmp_path) == {"verified": 1, "not_in_manifest": 1}
+    other = tmp_path / "MANIFEST-b.sha256"
+    second = hashlib.sha256((tmp_path / "b_study/run0/result.json").read_bytes()).hexdigest()
+    other.write_text(f"{second}  b_study/run0/result.json\n")
+    assert mi.verify(tmp_path) == {"verified": 2, "not_in_manifest": 0}
+    other.write_text(f"{'0' * 64}  a_study/run0/result.json\n")
+    with pytest.raises(ValueError, match="differs from a manifest"):
+        mi.verify(tmp_path)
+    other.unlink()
     client = Client()
     monkeypatch.setattr(mi.mlflow_link, "MlflowRest", lambda url: client)
     assert mi.main(["stores", str(tmp_path)]) == 0
@@ -289,7 +297,7 @@ def test_only_completed_campaigns_are_copied_and_their_files_match_the_manifest(
     assert set(printed) == {"manifest", "a_study", "b_study"}
     assert set(client.experiments) == {mi.SCIENTIFIC}
     manifest.write_text(f"{'0' * 64}  ./a_study/run0/result.json\n")
-    with pytest.raises(ValueError, match="^a_study/run0/result.json differs from the manifest$"):
+    with pytest.raises(ValueError, match="^a_study/run0/result.json differs from a manifest$"):
         mi.main(["stores", str(tmp_path)])
 
 

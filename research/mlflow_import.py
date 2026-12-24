@@ -94,19 +94,20 @@ def campaigns(store: Path) -> list[Path]:
 
 
 def verify(store: Path) -> dict[str, int]:
-    """Compare every result file of the completed campaigns with the store's own manifest."""
-    listed = {}
-    for line in (store / "MANIFEST.sha256").read_text().splitlines():
-        digest, name = line.split(maxsplit=1)
-        listed[name.removeprefix("./")] = digest
+    """Compare every result file of the completed campaigns with the store's own manifests."""
+    listed: dict[str, set[str]] = {}
+    for manifest in sorted(store.glob("MANIFEST*.sha256")):
+        for line in manifest.read_text().splitlines():
+            digest, name = line.split(maxsplit=1)
+            listed.setdefault(name.removeprefix("./"), set()).add(digest)
     counts = {"verified": 0, "not_in_manifest": 0}
     for campaign in campaigns(store):
         for path in sorted(campaign.glob("*/result.json")):
             name = path.relative_to(store).as_posix()
             if name not in listed:
                 counts["not_in_manifest"] += 1
-            elif mlflow_link.sha256_file(path) != listed[name]:
-                raise ValueError(f"{name} differs from the manifest")
+            elif listed[name] != {mlflow_link.sha256_file(path)}:
+                raise ValueError(f"{name} differs from a manifest")
             else:
                 counts["verified"] += 1
     return counts
@@ -192,15 +193,21 @@ def _tags(run: Mapping[str, Any]) -> dict[str, str]:
     return {t["key"]: t["value"] for t in run["data"].get("tags", [])}
 
 
+def imported_keys(client: mlflow_link.MlflowRest, experiment_id: str) -> set[str]:
+    return {_tags(r).get("etl.import_key", "") for r in existing(client, experiment_id)}
+
+
 def publish(
     client: mlflow_link.MlflowRest,
     experiment: str,
     records: Iterator[dict[str, Any]],
     kind: str,
+    have: set[str] | None = None,
 ) -> dict[str, int]:
     """Create the runs that are not there yet, identified by the digest of their source."""
     experiment_id = client.experiment(experiment)
-    have = {_tags(r).get("etl.import_key") for r in existing(client, experiment_id)}
+    if have is None:
+        have = imported_keys(client, experiment_id)
     counts = {"imported": 0, "already_present": 0}
     for record in records:
         if record["key"] in have:
@@ -215,6 +222,7 @@ def publish(
         }
         client.log_batch(run_id, tags, record["params"], record["metrics"], now)
         client.end_run(run_id, "FINISHED", now)
+        have.add(record["key"])
         counts["imported"] += 1
     return counts
 
@@ -267,12 +275,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     read.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     client = mlflow_link.MlflowRest(args.url)
+    client.timeout = 60.0  # listing every run of a large experiment takes more than the default
     if args.command == "sealed":
         result = publish(client, SCIENTIFIC, sealed_runs(args.directory), "scientific")
     elif args.command == "stores":
         result = {"manifest": verify(args.store)}
+        have = imported_keys(client, client.experiment(SCIENTIFIC))
         for campaign in campaigns(args.store):
-            result[campaign.name] = publish(client, SCIENTIFIC, sealed_runs(campaign), "scientific")
+            result[campaign.name] = publish(
+                client, SCIENTIFIC, sealed_runs(campaign), "scientific", have
+            )
     elif args.command == "evaluation":
         result = publish(client, EVALUATION, evaluation_records(args.directory), "synthetic")
     elif args.command == "tuning":
