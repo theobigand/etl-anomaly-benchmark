@@ -86,10 +86,10 @@ def equivalence(a: Mapping[str, Any], b: Mapping[str, Any], probe: Periods) -> d
             worst = max(worst, abs(x - y) / max(abs(x), 1e-9))
         else:
             same_shape &= x == y
-    differing = sum(
-        int(((idt.score(a, p.observed) > a["threshold"]) != (idt.score(b, p.observed) > b["threshold"])).sum())
-        for p in probe
-    )  # fmt: skip
+    differing = 0
+    for p in probe:
+        x, y = (idt.score(m, p.observed) > m["threshold"] for m in (a, b))
+        differing += int((x != y).sum())
     return {
         "identical_artifact": a["version"] == b["version"],
         "identical_training_bytes": a.get("training_digest") == b.get("training_digest"),
@@ -100,7 +100,6 @@ def equivalence(a: Mapping[str, Any], b: Mapping[str, Any], probe: Periods) -> d
         "differing_decisions": differing,
         "decisions": sum(len(p.observed) for p in probe),
     }
-
 
 
 def version_of(model: Mapping[str, Any]) -> str:

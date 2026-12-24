@@ -65,8 +65,11 @@ ROOTS = tuple(SIGNATURES)
 def evidence(
     observed: np.ndarray, ref: Mapping[str, Any], alert: int, persist: str = "consecutive"
 ) -> dict[str, Any]:
-    """What is known ``WAIT`` runs after the alert. A signal moved when it is far from healthy on two
-    of three consecutive runs, or with ``persist="anywhere"`` on any two runs of the window."""
+    """What is known ``WAIT`` runs after the alert.
+
+    A signal moved when it is far from healthy on two of three consecutive runs, or with
+    ``persist="anywhere"`` on any two runs of the window.
+    """
     a, b = max(0, alert - 3), min(len(observed), alert + WAIT + 1)
     z = idt.zscores(observed, ref)[a:b]
     raw = observed[a:b]

@@ -59,6 +59,8 @@
     "research/model_lifecycle.py",
     "research/incident_diagnosis.py",
     "research/incident_detect.py",
+    "research/incident_adapt.py",
+    "research/incident_abstain.py",
     "research/incident_rca.py"
    ],
    "evidence": [

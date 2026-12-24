@@ -111,7 +111,12 @@ def test_a_record_states_what_supports_and_what_contradicts_the_candidate(monkey
     moved = {signals[0]: own.get(signals[0]) or 1, signals[-1]: -(follow.get(signals[-1]) or 1)}
     moved["odd.signal"] = 1
     seen = {"moved": moved, "blind": ["x.one", "x.two"]}
-    answer = {"order": [lead, other], "named": True, "reason": "", "scores": {lead: 0.9, other: 0.25}}
+    answer = {
+        "order": [lead, other],
+        "named": True,
+        "reason": "",
+        "scores": {lead: 0.9, other: 0.25},
+    }
     kind = {"order": ["a_kind"]}
     period = type("P", (), {"pid": "p1", "observed": None})
     monkeypatch.setattr(d.rca, "evidence", lambda observed, ref, first, persist: seen)

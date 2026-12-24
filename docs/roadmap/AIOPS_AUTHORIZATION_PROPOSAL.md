@@ -31,10 +31,16 @@ written by one author. It could not show real-world accuracy, real incident rate
 The development results already predict a negative outcome on qualification: no model meets the requirement once the
 workload changes.
 
-## Decisions required from the owner
+## Owner decisions of 2026-12-24
 
-1. **Run it now, later, or not at all.** Recommendation: **later**. A change-tolerant detector is the known gap; an
-   evaluation now would mostly confirm it and would use up the reserved families.
-2. **Keep the 5 % flagged-share limit** added on 2026-12-24. Recommendation: keep it.
-3. **Whether an independently written scenario set or annotated real incidents can be obtained.** Without one, no claim
-   beyond the simulator is possible.
+Approved by the owner ([DR-0009](../architecture/decisions/DR-0009-advisory-operation-and-reserved-evidence.md)):
+
+1. **Not now.** The reserved families are kept for a later evaluation and are not built or run.
+2. **The limits stay**: 5 false alerts per 1,000 healthy runs and at most 5 % of healthy runs flagged, with the recall
+   floor and other requirements unchanged.
+3. Independent scenarios are wanted; no real or external data is authorized. Preparation:
+   [AIOPS_INDEPENDENT_EVIDENCE](AIOPS_INDEPENDENT_EVIDENCE.md).
+
+This proposal stays a draft. Before it is submitted again, the workload-change conditions need a decision: under
+sudden change the simulated pipeline is saturated, so "healthy" there includes a half-hour data delay (see
+[AIOPS_SYSTEM](AIOPS_SYSTEM.md)).

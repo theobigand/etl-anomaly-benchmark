@@ -352,7 +352,11 @@ def test_repeated_drills_are_counted_per_fault(tmp_path):
     files = [str(tmp_path / f"{i}.json") for i in range(2)]
     assert drill.main(["--out", str(tmp_path / "out"), "--summarise", *files]) == 0
     summary = json.loads((tmp_path / "out" / "drill_summary.json").read_text())
-    assert (summary["runs"], summary["alerts"], summary["alerts_outside_any_injection"]) == (2, 4, 1)
+    assert (summary["runs"], summary["alerts"], summary["alerts_outside_any_injection"]) == (
+        2,
+        4,
+        1,
+    )
     assert summary["faults"]["lock"] == {
         "trials": 2, "detected": 2, "right": 1, "wrong": 1, "abstained": 0,
         "right_without_rule": 1, "wrong_without_rule": 0, "delays_s": [0.0, 1.0], "reasons": {},

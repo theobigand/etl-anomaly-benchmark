@@ -1,8 +1,9 @@
 """Detectors meant to survive a workload change, compared once under a recorded plan (#491).
 
-Candidates, search space, selection and stopping rule are in ``docs/roadmap/AIOPS_RELIABILITY_PLAN.md``,
-written before this ran. Every score at a run uses that run and earlier ones only. Simulated
-development families only; no benchmark view is read and no result is a scientific claim.
+Candidates, search space, selection and stopping rule were written before this ran, in
+``docs/roadmap/AIOPS_RELIABILITY_PLAN.md``. Every score at a run uses that run and earlier ones
+only. Simulated development
+families only; no benchmark view is read and no result is a scientific claim.
 """
 
 from __future__ import annotations
@@ -172,7 +173,10 @@ def candidates(train: Periods) -> dict[str, tuple[str, Scorer]]:
         )
     for a in (1.0, 0.5):
         out[f"residual a={a}"] = ("residual", lambda o, a=a: _peak(rz(o), a))
-    for name, base in (("ewma", lambda o: _peak(z(o), 0.3)), ("residual", lambda o: _peak(rz(o), 0.5))):
+    for name, base in (
+        ("ewma", lambda o: _peak(z(o), 0.3)),
+        ("residual", lambda o: _peak(rz(o), 0.5)),
+    ):
         calm = np.concatenate([base(p.observed) for p in healthy])
         level, limit = float(np.quantile(calm, 0.9)), float(np.quantile(calm, 0.99))
         for w in (60, 120):
