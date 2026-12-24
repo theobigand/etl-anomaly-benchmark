@@ -22,6 +22,8 @@ TIMINGS = ("ms_per_run", "at")
 
 def plain(value):
     """Rounded and without timings, so a golden file is stable."""
+    if isinstance(value, np.ndarray):
+        value = value.tolist()
     if isinstance(value, dict):
         return {str(k): plain(v) for k, v in value.items() if k not in TIMINGS}
     if isinstance(value, (list, tuple, set)):
@@ -77,8 +79,10 @@ def test_a_period_is_reproducible_and_its_truth_comes_from_the_twin(pools):
     )
 
 
-def test_backpressure_shows_upstream_of_its_cause(pools):
-    lock = next(i for p in pools["train"] if p.family == "warehouse_lock" for i in p.incidents)
+def test_backpressure_shows_upstream_of_its_cause():
+    noise = iw._noise(np.random.default_rng(1), "normal", False)
+    fault = iw.Fault("lock", "warehouse", 50, 40, 1.0)
+    lock = iw._truth(iw.simulate([fault], noise), iw.simulate([], noise), [fault], True)
     assert lock["roots"] == ["warehouse"]
     assert ("processor", "broker") in lock["edges"] and ("warehouse", "processor") in lock["edges"]
 
@@ -179,7 +183,7 @@ def test_decisions_abstain_when_nothing_or_two_things_score():
 
 
 def test_diagnosis_tasks_are_scored_apart(pools):
-    model = ml.train("cusum", pools["train"], pools["validation"])
+    model = ml.train("rules", pools["train"], pools["validation"])
     ref = idt.reference(pools["train"])
     golden("diagnosis", rca.diagnosis(pools["train"], pools["test"], model, ref))
     golden(

@@ -33,7 +33,7 @@ STEPS = {
     "host": "Compare processor and memory use with the previous period; find what shares the host.",
     "source": "Check the producer: its error log, delivery rate and the rejected or repeated rows.",
     "broker": "Check the broker's health and error log before touching the consumers.",
-    "processor": "Read the processor's restart and error log; compare its batch duration.",
+    "processor": "Read the processor's error log and how often it restarted; compare its batch duration.",
     "warehouse": "Look for a blocking statement and lock waits before retrying the load.",
     "marts": "Run the data checks on the latest load.",
 }

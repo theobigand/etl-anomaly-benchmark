@@ -1,0 +1,641 @@
+{
+ "candidates": {
+  "cusum": {
+   "failed": {
+    "recurring": [
+     "false_alerts_within_budget"
+    ]
+   },
+   "qualified": false,
+   "version": "52d93373c3d91520"
+  },
+  "ewma_z": {
+   "failed": {
+    "gradual": [
+     "false_alerts_within_budget",
+     "false_alerts_upper_bound"
+    ],
+    "recurring": [
+     "false_alerts_within_budget",
+     "false_alerts_upper_bound"
+    ]
+   },
+   "qualified": false,
+   "version": "d3992a12914312a9"
+  },
+  "logistic": {
+   "failed": {
+    "gradual": [
+     "false_alerts_within_budget",
+     "false_alerts_upper_bound"
+    ],
+    "recurring": [
+     "false_alerts_within_budget",
+     "false_alerts_upper_bound"
+    ]
+   },
+   "qualified": false,
+   "version": "7a83683ade65e66e"
+  },
+  "robust_z": {
+   "failed": {
+    "gradual": [
+     "recall"
+    ],
+    "normal": [
+     "recall"
+    ],
+    "recurring": [
+     "recall"
+    ],
+    "sudden": [
+     "recall"
+    ]
+   },
+   "qualified": false,
+   "version": "f25706117ce0fd38"
+  },
+  "rolling_z": {
+   "failed": {
+    "gradual": [
+     "false_alerts_within_budget"
+    ],
+    "normal": [
+     "recall"
+    ],
+    "recurring": [
+     "false_alerts_within_budget",
+     "false_alerts_upper_bound",
+     "recall"
+    ],
+    "sudden": [
+     "false_alerts_within_budget",
+     "false_alerts_upper_bound",
+     "recall"
+    ]
+   },
+   "qualified": false,
+   "version": "5405e65dd1984b69"
+  },
+  "rules": {
+   "failed": {
+    "gradual": [
+     "false_alerts_within_budget",
+     "false_alerts_upper_bound"
+    ],
+    "recurring": [
+     "false_alerts_within_budget",
+     "false_alerts_upper_bound"
+    ]
+   },
+   "qualified": false,
+   "version": "dea2fd644bd1bde8"
+  }
+ },
+ "drills": {
+  "champion_unchanged_by_it": true,
+  "damaged_champion_served": {
+   "source": "previous",
+   "version": "dea2fd644bd1bde8"
+  },
+  "failed_deployment_raised": true
+ },
+ "evidence_class": "simulated operational scenario",
+ "periods_per_condition": 40,
+ "promotions": [],
+ "seed": 2026,
+ "serving": {
+  "kind": "rules",
+  "mode": "advisory: a person confirms each alert",
+  "qualified": false,
+  "source": "champion",
+  "version": "dea2fd644bd1bde8"
+ },
+ "windows": {
+  "gradual": {
+   "adaptation": {
+    "action": "kept",
+    "reason": "no challenger passed the gate",
+    "refused": [
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": true
+      },
+      "kind": "logistic"
+     },
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "cusum"
+     },
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "ewma_z"
+     }
+    ]
+   },
+   "delayed_outcomes": {
+    "alert_rate_after": 0.269792,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 8,
+    "largest_input_psi": 2.358498,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.444444,
+     "alerts_per_hour": 0.5625,
+     "false_alerts": 10,
+     "false_per_1000_healthy_runs": 6.468305,
+     "false_per_1000_upper95": 7.858546,
+     "false_per_healthy_hour": 0.388098,
+     "false_positive_rate": 0.207633,
+     "healthy_runs": 1546,
+     "incidents": 5,
+     "median_delay_runs": 0.0,
+     "missed_by_family": {},
+     "periods": 8,
+     "recall": 1.0,
+     "recall_interval": [
+      1.0,
+      1.0
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": [
+     "input drift: broker.backlog",
+     "input drift: marts.freshness_s",
+     "input drift: processor.latency_ms",
+     "input drift: processor.rate",
+     "input drift: source.rate",
+     "input drift: warehouse.latency_ms",
+     "alert rate rose by half",
+     "quality: false alerts above the budget"
+    ]
+   },
+   "monitor": {
+    "alert_rate_after": 0.269792,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 40,
+    "largest_input_psi": 2.358498,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.451613,
+     "alerts_per_hour": 0.58125,
+     "false_alerts": 51,
+     "false_per_1000_healthy_runs": 6.536785,
+     "false_per_1000_upper95": 7.485665,
+     "false_per_healthy_hour": 0.392207,
+     "false_positive_rate": 0.173673,
+     "healthy_runs": 7802,
+     "incidents": 32,
+     "median_delay_runs": 0.0,
+     "missed_by_family": {
+      "blind_spot": 1,
+      "processor_degradation": 1
+     },
+     "periods": 40,
+     "recall": 0.9375,
+     "recall_interval": [
+      0.83871,
+      1.0
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": [
+     "input drift: broker.backlog",
+     "input drift: marts.freshness_s",
+     "input drift: processor.latency_ms",
+     "input drift: processor.rate",
+     "input drift: source.rate",
+     "input drift: warehouse.latency_ms",
+     "alert rate rose by half",
+     "quality: false alerts above the budget"
+    ]
+   },
+   "without_outcomes": {
+    "action": "investigate",
+    "reason": "inputs drifted and no outcome is known"
+   }
+  },
+  "normal": {
+   "adaptation": {
+    "action": "none",
+    "reason": "no trigger"
+   },
+   "delayed_outcomes": {
+    "alert_rate_after": 0.058542,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 8,
+    "largest_input_psi": 0.005592,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.714286,
+     "alerts_per_hour": 0.21875,
+     "false_alerts": 2,
+     "false_per_1000_healthy_runs": 1.148765,
+     "false_per_1000_upper95": 2.337814,
+     "false_per_healthy_hour": 0.068926,
+     "false_positive_rate": 0.005169,
+     "healthy_runs": 1741,
+     "incidents": 6,
+     "median_delay_runs": 4.0,
+     "missed_by_family": {
+      "blind_spot": 1
+     },
+     "periods": 8,
+     "recall": 0.833333,
+     "recall_interval": [
+      0.4,
+      1.0
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": []
+   },
+   "monitor": {
+    "alert_rate_after": 0.058542,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 40,
+    "largest_input_psi": 0.005592,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.704918,
+     "alerts_per_hour": 0.38125,
+     "false_alerts": 18,
+     "false_per_1000_healthy_runs": 2.068015,
+     "false_per_1000_upper95": 2.851131,
+     "false_per_healthy_hour": 0.124081,
+     "false_positive_rate": 0.004825,
+     "healthy_runs": 8704,
+     "incidents": 31,
+     "median_delay_runs": 0.0,
+     "missed_by_family": {
+      "blind_spot": 2,
+      "host_contention": 1,
+      "processor_degradation": 1
+     },
+     "periods": 40,
+     "recall": 0.870968,
+     "recall_interval": [
+      0.735245,
+      0.970588
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": []
+   },
+   "without_outcomes": {
+    "action": "none",
+    "reason": "no trigger"
+   }
+  },
+  "recurring": {
+   "adaptation": {
+    "action": "kept",
+    "reason": "no challenger passed the gate",
+    "refused": [
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "logistic"
+     },
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "cusum"
+     },
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": true
+      },
+      "kind": "ewma_z"
+     }
+    ]
+   },
+   "delayed_outcomes": {
+    "alert_rate_after": 0.430521,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 8,
+    "largest_input_psi": 2.019014,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.533333,
+     "alerts_per_hour": 0.9375,
+     "false_alerts": 14,
+     "false_per_1000_healthy_runs": 10.582011,
+     "false_per_1000_upper95": 12.125346,
+     "false_per_healthy_hour": 0.634921,
+     "false_positive_rate": 0.355253,
+     "healthy_runs": 1323,
+     "incidents": 9,
+     "median_delay_runs": 0.0,
+     "missed_by_family": {},
+     "periods": 8,
+     "recall": 1.0,
+     "recall_interval": [
+      1.0,
+      1.0
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": [
+     "input drift: broker.backlog",
+     "input drift: host.cpu_pct",
+     "input drift: marts.freshness_s",
+     "input drift: processor.latency_ms",
+     "input drift: processor.rate",
+     "input drift: source.rate",
+     "input drift: warehouse.latency_ms",
+     "alert rate rose by half",
+     "quality: false alerts above the budget"
+    ]
+   },
+   "monitor": {
+    "alert_rate_after": 0.430521,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 40,
+    "largest_input_psi": 2.019014,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.308271,
+     "alerts_per_hour": 0.83125,
+     "false_alerts": 92,
+     "false_per_1000_healthy_runs": 11.909385,
+     "false_per_1000_upper95": 12.948252,
+     "false_per_healthy_hour": 0.714563,
+     "false_positive_rate": 0.346667,
+     "healthy_runs": 7725,
+     "incidents": 32,
+     "median_delay_runs": 0.0,
+     "missed_by_family": {},
+     "periods": 40,
+     "recall": 1.0,
+     "recall_interval": [
+      1.0,
+      1.0
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": [
+     "input drift: broker.backlog",
+     "input drift: host.cpu_pct",
+     "input drift: marts.freshness_s",
+     "input drift: processor.latency_ms",
+     "input drift: processor.rate",
+     "input drift: source.rate",
+     "input drift: warehouse.latency_ms",
+     "alert rate rose by half",
+     "quality: false alerts above the budget"
+    ]
+   },
+   "without_outcomes": {
+    "action": "investigate",
+    "reason": "inputs drifted and no outcome is known"
+   }
+  },
+  "sudden": {
+   "adaptation": {
+    "action": "kept",
+    "reason": "no challenger passed the gate",
+    "refused": [
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "logistic"
+     },
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "cusum"
+     },
+     {
+      "checks": {
+       "better_somewhere": false,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "ewma_z"
+     }
+    ]
+   },
+   "delayed_outcomes": {
+    "alert_rate_after": 0.91,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 8,
+    "largest_input_psi": 8.245571,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.555556,
+     "alerts_per_hour": 0.28125,
+     "false_alerts": 4,
+     "false_per_1000_healthy_runs": 2.752925,
+     "false_per_1000_upper95": 3.684211,
+     "false_per_healthy_hour": 0.165175,
+     "false_positive_rate": 0.935306,
+     "healthy_runs": 1453,
+     "incidents": 4,
+     "median_delay_runs": 0.0,
+     "missed_by_family": {},
+     "periods": 8,
+     "recall": 1.0,
+     "recall_interval": [
+      1.0,
+      1.0
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": [
+     "input drift: broker.backlog",
+     "input drift: host.cpu_pct",
+     "input drift: marts.freshness_s",
+     "input drift: processor.latency_ms",
+     "input drift: processor.rate",
+     "input drift: source.rate",
+     "input drift: warehouse.latency_ms",
+     "alert rate rose by half"
+    ]
+   },
+   "monitor": {
+    "alert_rate_after": 0.91,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 40,
+    "largest_input_psi": 8.245571,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.74,
+     "alerts_per_hour": 0.3125,
+     "false_alerts": 13,
+     "false_per_1000_healthy_runs": 2.278703,
+     "false_per_1000_upper95": 2.844995,
+     "false_per_healthy_hour": 0.136722,
+     "false_positive_rate": 0.870114,
+     "healthy_runs": 5705,
+     "incidents": 32,
+     "median_delay_runs": 0.0,
+     "missed_by_family": {},
+     "periods": 40,
+     "recall": 1.0,
+     "recall_interval": [
+      1.0,
+      1.0
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": [
+     "input drift: broker.backlog",
+     "input drift: host.cpu_pct",
+     "input drift: marts.freshness_s",
+     "input drift: processor.latency_ms",
+     "input drift: processor.rate",
+     "input drift: source.rate",
+     "input drift: warehouse.latency_ms",
+     "alert rate rose by half"
+    ]
+   },
+   "without_outcomes": {
+    "action": "investigate",
+    "reason": "inputs drifted and no outcome is known"
+   }
+  },
+  "temporary": {
+   "adaptation": {
+    "action": "kept",
+    "reason": "no challenger passed the gate",
+    "refused": [
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "logistic"
+     },
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "cusum"
+     },
+     {
+      "checks": {
+       "better_somewhere": true,
+       "not_worse_anywhere": false,
+       "qualifies": false
+      },
+      "kind": "ewma_z"
+     }
+    ]
+   },
+   "delayed_outcomes": {
+    "alert_rate_after": 0.438542,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 8,
+    "largest_input_psi": 1.457305,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.454545,
+     "alerts_per_hour": 0.34375,
+     "false_alerts": 6,
+     "false_per_1000_healthy_runs": 4.705882,
+     "false_per_1000_upper95": 7.58214,
+     "false_per_healthy_hour": 0.282353,
+     "false_positive_rate": 0.32549,
+     "healthy_runs": 1275,
+     "incidents": 8,
+     "median_delay_runs": 0.0,
+     "missed_by_family": {},
+     "periods": 8,
+     "recall": 1.0,
+     "recall_interval": [
+      1.0,
+      1.0
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": [
+     "input drift: broker.backlog",
+     "input drift: marts.freshness_s",
+     "input drift: processor.latency_ms",
+     "input drift: processor.rate",
+     "input drift: source.rate",
+     "input drift: warehouse.latency_ms",
+     "alert rate rose by half"
+    ]
+   },
+   "monitor": {
+    "alert_rate_after": 0.438542,
+    "alert_rate_before": 0.065677,
+    "labelled_periods": 40,
+    "largest_input_psi": 1.457305,
+    "model": "dea2fd644bd1bde8",
+    "periods": 40,
+    "quality": {
+     "alert_precision": 0.634921,
+     "alerts_per_hour": 0.39375,
+     "false_alerts": 23,
+     "false_per_1000_healthy_runs": 3.39083,
+     "false_per_1000_upper95": 4.413638,
+     "false_per_healthy_hour": 0.20345,
+     "false_positive_rate": 0.283798,
+     "healthy_runs": 6783,
+     "incidents": 32,
+     "median_delay_runs": 0.0,
+     "missed_by_family": {},
+     "periods": 40,
+     "recall": 1.0,
+     "recall_interval": [
+      1.0,
+      1.0
+     ],
+     "version": "dea2fd644bd1bde8"
+    },
+    "retrain_reasons": [
+     "input drift: broker.backlog",
+     "input drift: marts.freshness_s",
+     "input drift: processor.latency_ms",
+     "input drift: processor.rate",
+     "input drift: source.rate",
+     "input drift: warehouse.latency_ms",
+     "alert rate rose by half"
+    ]
+   },
+   "without_outcomes": {
+    "action": "investigate",
+    "reason": "inputs drifted and no outcome is known"
+   }
+  }
+ }
+}

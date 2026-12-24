@@ -1,0 +1,50 @@
+{
+ "15": {
+  "base_rate": 0.029542,
+  "best_baseline": "latency_trend",
+  "current_level": {
+   "against_baseline": [
+    -0.082626,
+    0.001511
+   ],
+   "average_precision": 0.058016,
+   "incidents": 20,
+   "incidents_warned": 0,
+   "median_lead_runs": null,
+   "warned_after_the_cause_began": 0
+  },
+  "latency_trend": {
+   "against_baseline": [
+    0.0,
+    0.0
+   ],
+   "average_precision": 0.084894,
+   "incidents": 20,
+   "incidents_warned": 4,
+   "median_lead_runs": 3.5,
+   "warned_after_the_cause_began": 4
+  },
+  "logistic": {
+   "against_baseline": [
+    -0.014642,
+    0.055206
+   ],
+   "average_precision": 0.114561,
+   "incidents": 20,
+   "incidents_warned": 5,
+   "median_lead_runs": 4.0,
+   "warned_after_the_cause_began": 5
+  },
+  "trees": {
+   "against_baseline": [
+    0.001613,
+    0.129564
+   ],
+   "average_precision": 0.141572,
+   "incidents": 20,
+   "incidents_warned": 5,
+   "median_lead_runs": 4.0,
+   "warned_after_the_cause_began": 4
+  }
+ }
+}

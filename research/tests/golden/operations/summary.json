@@ -1,0 +1,21 @@
+{
+ "alert_precision": 0.333333,
+ "alerts_per_hour": 4.5,
+ "false_alerts": 2,
+ "false_per_1000_healthy_runs": 83.333333,
+ "false_per_1000_upper95": 166.666667,
+ "false_per_healthy_hour": 5.0,
+ "false_positive_rate": 0.166667,
+ "healthy_runs": 24,
+ "incidents": 4,
+ "median_delay_runs": 0.0,
+ "missed_by_family": {
+  "f": 3
+ },
+ "periods": 2,
+ "recall": 0.25,
+ "recall_interval": [
+  0.0,
+  0.5
+ ]
+}

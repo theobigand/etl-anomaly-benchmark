@@ -1,0 +1,20 @@
+{
+ "cusum": {
+  "threshold": 40.0
+ },
+ "ewma_z": {
+  "threshold": 9.227873
+ },
+ "logistic": {
+  "threshold": 0.459854
+ },
+ "robust_z": {
+  "threshold": 30.0
+ },
+ "rolling_z": {
+  "threshold": 29.369186
+ },
+ "rules": {
+  "threshold": 1.273325
+ }
+}
