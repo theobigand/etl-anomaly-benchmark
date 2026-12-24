@@ -1,0 +1,367 @@
+{
+ "detectors": {
+  "ae1svm": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "no internal diagnostic exposed",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1",
+    "random_state": "42"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "iterative: gradient descent",
+   "planted_roc_auc": 1.0,
+   "rank_correlation_across_seeds": 0.9866,
+   "rerun_max_difference": 0.0,
+   "seeded": true,
+   "subset_max_difference": 5.461230606507942e-09
+  },
+  "autoencoder": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": {
+    "converged": true,
+    "n_iter": 281
+   },
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1",
+    "max_iter": "300",
+    "random_state": "42"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "iterative: gradient descent",
+   "planted_roc_auc": 1.0,
+   "rank_correlation_across_seeds": 0.3272,
+   "rerun_max_difference": 0.0,
+   "seeded": true,
+   "subset_max_difference": 1.5690039973728924e-17
+  },
+  "copod": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: empirical copula",
+   "planted_roc_auc": 0.9918,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  },
+  "deep_svdd": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "no internal diagnostic exposed",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1",
+    "random_state": "42"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "iterative: gradient descent",
+   "planted_roc_auc": 1.0,
+   "rank_correlation_across_seeds": 0.97,
+   "rerun_max_difference": 3.814697265625e-06,
+   "seeded": true,
+   "subset_max_difference": 0.0
+  },
+  "deep_svdd_seeded": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "no internal diagnostic exposed",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1",
+    "random_state": "42"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "iterative: gradient descent",
+   "planted_roc_auc": 1.0,
+   "rank_correlation_across_seeds": 0.97,
+   "rerun_max_difference": 0.0,
+   "seeded": true,
+   "subset_max_difference": 0.0
+  },
+  "dif": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1",
+    "random_state": "42"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: random untrained representations and trees",
+   "planted_roc_auc": 1.0,
+   "rank_correlation_across_seeds": 0.9687,
+   "rerun_max_difference": 0.0,
+   "seeded": true,
+   "subset_max_difference": 0.0
+  },
+  "ecod": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: empirical distributions",
+   "planted_roc_auc": 0.9893,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  },
+  "fk_integrity": {
+   "clean_units_flagged": 2,
+   "completed": true,
+   "convergence": "not applicable",
+   "faults": 10,
+   "faults_flagged": 10,
+   "finite": true,
+   "optimiser": "none: declared constraints",
+   "protocol": "P-REL",
+   "rerun_identical": true,
+   "seeded": false,
+   "units": 60
+  },
+  "great_expectations": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "bounds_quantiles": "(0.001, 0.999)",
+    "check_nulls": "True",
+    "columns": "None"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: fitted value ranges",
+   "planted_roc_auc": 0.999,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  },
+  "hbos": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: histograms",
+   "planted_roc_auc": 0.9403,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  },
+  "iqr": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "multiplier": "1.5"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: closed form",
+   "planted_roc_auc": 1.0,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  },
+  "isolation_forest": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: random trees",
+   "planted_roc_auc": 0.9684,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  },
+  "knn": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: neighbour distances",
+   "planted_roc_auc": 1.0,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  },
+  "lof": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: neighbour distances",
+   "planted_roc_auc": 1.0,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  },
+  "lunar": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "no internal diagnostic exposed",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1",
+    "random_state": "42"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "iterative: gradient descent",
+   "planted_roc_auc": 1.0,
+   "rank_correlation_across_seeds": 0.9353,
+   "rerun_max_difference": 0.0,
+   "seeded": true,
+   "subset_max_difference": 0.0
+  },
+  "ocsvm": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "no internal diagnostic exposed",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "iterative: quadratic programme",
+   "planted_roc_auc": 1.0,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  },
+  "pca": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1"
+   },
+   "equally_correlated_columns": {
+    "columns": 6,
+    "components_kept": 6,
+    "largest_score": 1.4826065502552192e-29,
+    "scores_are_round_off": true
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: matrix decomposition",
+   "planted_roc_auc": 1.0,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 7.91464771586384e-19
+  },
+  "schema_path_rules": {
+   "clean_units_flagged": 0,
+   "completed": true,
+   "convergence": "not applicable",
+   "faults": 10,
+   "faults_flagged": 10,
+   "finite": true,
+   "optimiser": "none: declared constraints",
+   "protocol": "P-NEST",
+   "rerun_identical": true,
+   "seeded": false,
+   "units": 160
+  },
+  "sequence_constraints": {
+   "clean_units_flagged": 0,
+   "completed": true,
+   "convergence": "not applicable",
+   "faults": 10,
+   "faults_flagged": 10,
+   "finite": true,
+   "optimiser": "none: declared constraints",
+   "protocol": "P-SEQ",
+   "rerun_identical": true,
+   "seeded": false,
+   "units": 20
+  },
+  "vae": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "no internal diagnostic exposed",
+   "defaults": {
+    "columns": "None",
+    "contamination": "0.1",
+    "random_state": "42"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "iterative: gradient descent",
+   "planted_roc_auc": 1.0,
+   "rank_correlation_across_seeds": 0.9737,
+   "rerun_max_difference": 0.0,
+   "seeded": true,
+   "subset_max_difference": 9.868402356634927e-08
+  },
+  "zscore": {
+   "completed": true,
+   "constant_column": "finite",
+   "convergence": "not applicable",
+   "defaults": {
+    "columns": "None",
+    "threshold": "3.0"
+   },
+   "finite": true,
+   "missing_value_at_scoring": "finite",
+   "optimiser": "none: closed form",
+   "planted_roc_auc": 1.0,
+   "rerun_max_difference": 0.0,
+   "seeded": false,
+   "subset_max_difference": 0.0
+  }
+ },
+ "fixtures": {
+  "columns": 6,
+  "planted": 25,
+  "test": 500,
+  "train": 1500
+ },
+ "seeds": [
+  20261224,
+  20261225
+ ],
+ "status": "synthetic fixtures only"
+}
