@@ -1,0 +1,66 @@
+"""Injection protocol, generator sensitivity and isolated cost. Each slide names the key it follows."""
+from kit import *
+
+
+def build(deck, d):
+    steps = ["Dataset selection", "Unit of evaluation", "Partitions", "Clean reference",
+             "Mechanism and seed", "Injection, test only", "Validate the truth", "Fit on train, score",
+             "Threshold at the budget", "Recall, false alerts", "Digests and checks", "Scores and result kept"]
+    sv = ""
+    for row in range(3):
+        for col in range(4):
+            i = row * 4 + col
+            c = col if row != 1 else 3 - col
+            x, y = c * 370, 20 + row * 150
+            role = "fault" if i in (4, 5, 6) else "fg"
+            box = rect(x, y, 320, 90, role, hollow=True) + T(x + 160, y + 40, f"{i + 1}", 22, "tx m", "middle") + T(x + 160, y + 70, steps[i], 24, "tx", "middle")
+            if col < 3:
+                a, b = (x + 320, x + 370) if row != 1 else (x, x - 50)
+                box += arrow(a, y + 45, b, y + 45)
+            elif row < 2:
+                box += arrow(x + 160, y + 90, x + 160, y + 150)
+            sv += G(box, row + 1, "rise", d=col * 70)
+    sv += T(0, 510, "Red marks the steps that create the fault and its truth. A failed validation stops the run.", 26, "tx")
+    sv += T(0, 552, "Variations: contaminated training rows (robustness study); whole batches replayed in time order.", 24, "tx m")
+    deck.add("protocol", "paper", "Method", "Every injected evaluation follows the same twelve steps",
+             svg(1440, 580, sv, "Twelve-step injection protocol from dataset selection to stored results", 80, 215), [
+                 "This is the order of one evaluation, as the code runs it.",
+                 "[step 1] The data and the unit are fixed first, and natural defects are measured so they are not counted as injected ones.",
+                 "[step 2] Faults are drawn into the test partition only, repeated to check determinism, and validated independently before any detector is fitted.",
+                 "[step 3] The threshold comes from the alert budget, and every run keeps its scores, truth, digest and checks.",
+             ], steps=3, layout="step grid")
+    after_partition = "design"
+
+    rows = [("Additive shift replaced by a multiplicative factor", d.MS_SCALE),
+            ("Column exchange replaced by a reversed ordered pair", d.MS_ORDER),
+            ("Placeholder value replaced by a true blank", d.MS_BLANK)]
+    sv = T(1240, 40, "Change in mean recall", 28, "tx m", "middle") + line(0, 62, 1440, 62, "fg", sw=2)
+    for i, (name, value) in enumerate(rows):
+        y = 140 + 110 * i
+        sv += G(T(0, y, name, 30) + T(1240, y, f"{value:+.2f}", 52, "t-data", "middle"), i + 1, "rise")
+    sv += T(0, 520, f"{d.MS_N} paired contrasts on six tables, two seeds, same sign in {d.MS_SAME}. Exploratory; injected faults.", 24, "tx m")
+    deck.add("generator", "ink", "Exploratory evidence", "The generator of a fault is part of the result",
+             svg(1440, 560, sv, "Change in mean recall when only the fault generator changes", 80, 220), [
+                 "The injected positions and their number were held fixed. Only the code that damages the value changed.",
+                 "[step 1] A multiplicative factor instead of an additive shift raises recall.",
+                 "[step 2] So does a reversed ordered pair instead of a column exchange.",
+                 "[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion.",
+             ], steps=3, layout="numerals")
+
+    cmp_ = d.COST["comparisons"]
+    rows = [("Autoencoder against the z-score rule", cmp_["family"]["autoencoder / zscore"]["end_to_end"]["median"]),
+            ("LUNAR against the z-score rule", cmp_["family"]["lunar / zscore"]["end_to_end"]["median"]),
+            ("Tuned isolation forest against its default", cmp_["tuned_over_default"]["iforest_tuned / iforest"]["end_to_end"]["median"])]
+    sv = T(1240, 40, "Times longer, end to end", 28, "tx m", "middle") + line(0, 62, 1440, 62, "fg", sw=2)
+    for i, (name, value) in enumerate(rows):
+        y = 140 + 110 * i
+        sv += G(T(0, y, name, 30) + T(1240, y, f"{value:.0f}x", 52, "t-data", "middle"), i + 1, "rise")
+    sv += T(0, 520, f"{d.COST_RUNS} runs, one at a time, one Apple M4 laptop, one thread. Cost only; exploratory.", 24, "tx m")
+    deck.add("isolated-cost", "paper", "Exploratory evidence", "Neural detectors cost an order of magnitude more than a rule",
+             svg(1440, 560, sv, "Median end-to-end time ratios from the isolated cost study", 80, 220), [
+                 "These runs were made one at a time to measure cost, not detection.",
+                 "[step 1] The capped autoencoder takes about thirteen times as long as the z-score rule.",
+                 "[step 2] LUNAR takes about seventy times as long.",
+                 "[step 3] Label-free tuning of isolation forest multiplies its cost and brought no detectable general gain. None of this is a production throughput figure.",
+             ], steps=3, layout="numerals")
+    return {"protocol": after_partition, "generator": "recurrence", "isolated-cost": "cost1"}

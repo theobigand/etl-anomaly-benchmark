@@ -24,7 +24,7 @@ os.environ["DECK_OUT"] = str(OUT)
 sys.path.insert(0, str(HERE))
 import data as d  # noqa: E402
 import kit  # noqa: E402
-import slides_a, slides_b, slides_c, slides_x  # noqa: E402
+import slides_a, slides_b, slides_c, slides_d, slides_x  # noqa: E402
 
 deck = kit.Deck()
 slides_a.build(deck, d)
@@ -37,6 +37,13 @@ new = deck.slides[n_before:]
 del deck.slides[n_before:]
 at = next(i for i, s in enumerate(deck.slides) if s["key"] == "executor") + 1
 deck.slides[at:at] = new
+n_before = len(deck.slides)
+places = slides_d.build(deck, d)
+new = deck.slides[n_before:]
+del deck.slides[n_before:]
+for slide in new:
+    at = next(i for i, s in enumerate(deck.slides) if s["key"] == places[slide["key"]]) + 1
+    deck.slides.insert(at, slide)
 css = (HERE / "engine/engine.css").read_text()
 js = (HERE / "engine/engine.js").read_text()
 label = "ESILV M2 Data and AI · Thesis defence"
