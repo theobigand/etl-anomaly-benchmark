@@ -62,7 +62,7 @@ def conformal_p(validation: Sequence[np.ndarray], scores: Sequence[np.ndarray]) 
 
 
 def recall_at_false_alert_rate(faulty: np.ndarray, scores: np.ndarray, rate: float) -> float:
-    """Recall on the ROC curve at one false-alert rate, interpolated (retrospective: uses labels)."""
+    """Recall on the ROC curve at one false-alert rate (retrospective: it uses the labels)."""
     faulty, scores = np.asarray(faulty, dtype=bool), np.asarray(scores, dtype=float)
     if faulty.all() or not faulty.any():
         raise ValueError("a ROC curve needs both classes")

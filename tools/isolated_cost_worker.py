@@ -143,6 +143,7 @@ def measure(args: argparse.Namespace) -> dict:
     baseline = pm.read()
     rss_start = current_rss_mb()
     t = clock()
+
     def load():
         if args.synthetic:
             rng = np.random.default_rng(args.seed)

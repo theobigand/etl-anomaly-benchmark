@@ -70,8 +70,14 @@ def build_2026_12_24() -> dict:
     )
     spec["cells"].append(cell("hybrid_overhead", "hybrid_overhead", tables=["seoul_bike"]))
     spec["tables"].append(
-        {"group": "seoul_bike", "category": "batch", "train_rows": 0, "columns": 9,
-         "note": "replayed loads, hybrid overhead only", "cells": ["hybrid_overhead"]}
+        {
+            "group": "seoul_bike",
+            "category": "batch",
+            "train_rows": 0,
+            "columns": 9,
+            "note": "replayed loads, hybrid overhead only",
+            "cells": ["hybrid_overhead"],
+        }
     )
     spec["study"] = "isolated-cost-2026-12-24"
     return spec
