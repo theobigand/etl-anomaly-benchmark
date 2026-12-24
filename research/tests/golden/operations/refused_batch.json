@@ -1,0 +1,20 @@
+[
+ {
+  "advice": "Read the rows the named check refused before reloading.",
+  "candidates": "",
+  "component": "load",
+  "data_checks": "data.profiled data.quarantined",
+  "event": "incident.diagnosed",
+  "evidence": "run.failed stage.failed",
+  "incident_id": "id3e5948f4295",
+  "leading_cause": "data_quality_check",
+  "level": "warning",
+  "model_version": "rules of research/root_cause.py",
+  "observed_ns": 1798023604000000000,
+  "pipeline_run_id": "q",
+  "provenance": "automatic diagnosis from correlated observations, not a verified cause",
+  "recovery": "not recovered",
+  "status": "diagnosed",
+  "trace_id": "t9"
+ }
+]
