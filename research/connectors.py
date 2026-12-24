@@ -83,8 +83,12 @@ def upsert(con: Any, table: str, rows: Sequence[Sequence[Any]]) -> None:
     if not rows:
         return
     marks = ", ".join("?" * len(sc.COLUMNS[table]))
-    verb = "insert or replace into" if table in MUTABLE else "insert or ignore into"
-    con.executemany(f"{verb} {table} values ({marks})", [list(r) for r in rows])
+    if table in MUTABLE:
+        con.executemany(f"insert or replace into {table} values ({marks})", [list(r) for r in rows])
+        return
+    # one statement for all rows: a statement costs far more than a row, and a backlog must drain
+    values = ", ".join([f"({marks})"] * len(rows))
+    con.execute(f"insert or ignore into {table} values {values}", [v for r in rows for v in r])
 
 
 @contextmanager
@@ -325,6 +329,7 @@ def apply_events(
     }
     events = [dict(e) for _, e in batch]
     bad = {v["event_id"]: v["reasons"] for v in sc.violations({**reference, "events": events})}
+    loaded: dict[str, list[Sequence[Any]]] = {}
     with transaction(con):
         for event in events:
             record["delivered"] += 1
@@ -345,9 +350,11 @@ def apply_events(
                     record["late"] += 1
                 seen[stream] = max(newest, event["event_time"])
                 for table, rows in sc.rows_of([event]).items():
-                    upsert(con, table, rows)
+                    loaded.setdefault(table, []).extend(rows)
                 con.execute("insert into applied_event values (?)", [event["event_id"]])
                 record["loaded"] += 1
+        for table, rows in loaded.items():
+            upsert(con, table, rows)
         if fail:
             fail()
         con.execute("insert or replace into stream_offset values (?, ?)", [stream, batch[-1][0]])

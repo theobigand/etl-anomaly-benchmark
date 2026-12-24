@@ -297,3 +297,156 @@ def test_the_lifecycle_and_its_command(tmp_path, capsys):
             entry.pop("conditions", None)
     golden("lifecycle", report)
     assert len((tmp_path / "log").read_text().splitlines()) == len(iw.CONDITIONS)
+
+
+def scripted(monkeypatch):
+    """Replace training and scoring by a table, so that every lifecycle decision is reached."""
+    seeds = []
+
+    def pools_(seed, periods, condition="normal"):
+        seeds.append([seed, periods, condition])
+        return [(seed, i) for i in range(4)]
+
+    def train(kind, fit, calibrate):
+        model = {"kind": kind, "schema": ml.SCHEMA, "threshold": 1.0}
+        model["fit"] = [list(fit[0]), len(fit), list(calibrate[0]), len(calibrate)]
+        model["version"] = ml.version_of(model)
+        return model
+
+    def assess(model, periods):
+        kind, seed, trained_on = model["kind"], periods[0][0], model["fit"][0][0]
+        recall = {"rules": 0.7, "cusum": 0.7, "ewma_z": 0.85, "robust_z": 0.9}.get(kind, 0.0)
+        recall = {"rolling_z": 0.9, "logistic": 0.95}.get(kind, recall)
+        false = 6.0 if kind == "robust_z" else 2.0
+        window = trained_on - 202600 - 21
+        if 0 <= window < 5:  # retrained on a window: what it is worth depends on the window
+            recall = {"logistic": [0.5, 0.5, 0.99, 0.5, 0.99], "cusum": [0.5, 0.99] + [0.5] * 3}
+            recall = recall.get(kind, [0.5] * 5)[window]
+            if seed >= 202600 + 51:  # after the reversal the gain is lost or the budget broken
+                recall, false = (0.6, 2.0) if window == 2 else (0.95, 6.0)
+        return {
+            "version": model["version"],
+            "ms_per_run": 1.0,
+            "outcomes": (recall, false),
+            "incidents": 40,
+            "healthy_runs": 5000,
+            "recall": recall,
+            "false_per_1000_healthy_runs": false,
+            "false_per_1000_upper95": false + 1,
+            "false_positive_rate": 0.01,
+        }
+
+    def paired(first, second):
+        recall, false = second[0] - first[0], second[1] - first[1]
+        return {"recall": [recall] * 2, "false_per_1000": [false] * 2}
+
+    def monitor(model, reference, window, labelled=0):
+        quality = assess(model, window) if labelled else None
+        return {
+            "model": model["version"],
+            "labelled_periods": labelled,
+            "reference": list(reference[0]),
+            "window": list(window[0]),
+            "largest_input_psi": 0.12345,
+            "quality": None if quality is None else ml.shown(quality),
+            "retrain_reasons": ["input drift: a", "input drift: b"],
+        }
+
+    for name, fake in (("pools", pools_), ("train", train), ("assess", assess)):
+        monkeypatch.setattr(ml, name, fake)
+    monkeypatch.setattr(ml, "monitor", monitor)
+    monkeypatch.setattr(ml.idt, "paired", paired)
+    return seeds
+
+
+def test_every_lifecycle_decision_is_recorded(tmp_path, monkeypatch, capsys):
+    seeds = scripted(monkeypatch)
+    log = tmp_path / "log"
+    log.write_text("kept\n")
+    out = tmp_path / "deep" / "out"
+    assert ml.main(["--out", str(out), "--log", str(log)]) == 0
+    printed = json.loads(capsys.readouterr().out)
+    text = (out / "lifecycle.json").read_text()
+    report = json.loads(text)
+    assert text == json.dumps(report, indent=1, sort_keys=True) + "\n"
+    assert printed == {"serving": report["serving"]}
+    lines = log.read_text().splitlines()
+    assert lines[0] == "kept" and lines[1] == json.dumps(json.loads(lines[1]), sort_keys=True)
+    states = {}
+    for path in sorted(out.glob("registry*/registry.json")):
+        states[path.parent.name] = json.loads(path.read_text())
+        assert path.read_text() == json.dumps(states[path.parent.name], indent=1, sort_keys=True) + "\n"
+    golden(
+        "scripted_lifecycle",
+        {
+            "report": report,
+            "log": [json.loads(line) for line in lines[1:]],
+            "pools": seeds,
+            "registries": states,
+        },
+    )
+
+
+def test_an_altered_version_is_named_and_a_rollback_says_why(tmp_path):
+    registry = ml.Registry(tmp_path / "a" / "b")
+    ml.Registry(tmp_path / "a" / "b")
+    assert registry.state() == {"champion": None, "previous": None, "history": []}
+    assert registry.serving({"kind": "rules"}) == ({"kind": "rules"}, "fallback")
+    first, second = ({"kind": "rules", "schema": ml.SCHEMA, "threshold": t} for t in (1.0, 2.0))
+    for model in (first, second):
+        model["version"] = ml.version_of(model)
+        assert registry.add(model) == model["version"]
+    registry.promote(first["version"], {"reason": "first"})
+    for wrong in (
+        {"passed": True, "champion": {"version": "x"}, "challenger": {"version": second["version"]}},
+        {"passed": True, "champion": {"version": first["version"]}, "challenger": {"version": "x"}},
+    ):
+        with pytest.raises(ValueError, match="^promotion needs a passed gate against the current"):
+            registry.promote(second["version"], wrong)
+    registry.promote(
+        second["version"],
+        {
+            "passed": True,
+            "champion": {"version": first["version"]},
+            "challenger": {"version": second["version"]},
+        },
+    )
+    assert registry.rollback("too noisy") == first["version"]
+    event = registry.state()["history"][-1]
+    assert (event["action"], event["reason"]) == ("rollback", "too noisy") and event["at"] > 0
+    assert registry.state()["previous"] == second["version"]
+    path = tmp_path / "a" / "b" / "versions" / f"{second['version']}.json"
+    path.write_text(json.dumps({**second, "threshold": 9.0}))
+    with pytest.raises(ValueError, match=f"^model {second['version']} was altered$"):
+        registry.load(second["version"])
+    with pytest.raises(ValueError, match="was altered"):
+        registry.rollback("again")
+
+
+def test_monitoring_reports_each_reason(monkeypatch, pools):
+    model = ml.train("rules", pools["train"], pools["validation"])
+    shifted = iw.generate("development", 9, 44, "sudden")
+    golden(
+        "monitoring",
+        [
+            ml.monitor(model, pools["train"], pools["validation"]),
+            ml.monitor(model, pools["train"], shifted),
+            ml.monitor(model, pools["train"], shifted, labelled=44),
+            ml.monitor(model | {"threshold": -1.0}, pools["train"], shifted, labelled=10),
+        ],
+    )
+    at_limit = {"incidents": 30, "recall": ml.MIN_RECALL, "false_per_1000_healthy_runs": 0.0}
+    at_limit["false_positive_rate"] = 0.0
+    monkeypatch.setattr(ml, "assess", lambda m, p: at_limit)
+    monkeypatch.setattr(ml, "psi", lambda a, b: ml.PSI_LIMIT)
+    seen = ml.monitor(model, pools["train"], pools["train"], labelled=1)
+    assert seen["retrain_reasons"] == []
+    at_limit["recall"] = 0.0
+    seen = ml.monitor(model, pools["train"], pools["train"], labelled=1)
+    assert seen["retrain_reasons"] == ["quality: recall below the requirement"]
+    at_limit["incidents"] = 29
+    assert ml.monitor(model, pools["train"], pools["train"], labelled=1)["retrain_reasons"] == []
+    monkeypatch.undo()
+    reference = np.repeat([0.0, 1.0, 2.0, 3.0], 25)
+    assert ml.psi(reference, np.zeros(10)) == pytest.approx(6.905408, abs=1e-6)
+    assert ml.psi(reference, reference, bins=2) == 0.0

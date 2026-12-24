@@ -1,0 +1,108 @@
+[
+ {
+  "alert_rate_after": 0.077746,
+  "alert_rate_before": 0.075568,
+  "labelled_periods": 0,
+  "largest_input_psi": 0.00883,
+  "model": "ae1e4ded34cd5579",
+  "periods": 44,
+  "quality": null,
+  "retrain_reasons": []
+ },
+ {
+  "alert_rate_after": 0.917614,
+  "alert_rate_before": 0.075568,
+  "labelled_periods": 0,
+  "largest_input_psi": 7.887302,
+  "model": "ae1e4ded34cd5579",
+  "periods": 44,
+  "quality": null,
+  "retrain_reasons": [
+   "input drift: broker.backlog",
+   "input drift: host.cpu_pct",
+   "input drift: marts.freshness_s",
+   "input drift: processor.latency_ms",
+   "input drift: processor.rate",
+   "input drift: source.rate",
+   "input drift: warehouse.latency_ms",
+   "alert rate rose by half"
+  ]
+ },
+ {
+  "alert_rate_after": 0.917614,
+  "alert_rate_before": 0.075568,
+  "labelled_periods": 44,
+  "largest_input_psi": 7.887302,
+  "model": "ae1e4ded34cd5579",
+  "periods": 44,
+  "quality": {
+   "alert_precision": 0.644068,
+   "alerts_per_hour": 0.335227,
+   "false_alerts": 21,
+   "false_per_1000_healthy_runs": 3.287414,
+   "false_per_1000_upper95": 4.322774,
+   "false_per_healthy_hour": 0.197245,
+   "false_positive_rate": 0.88588,
+   "healthy_runs": 6388,
+   "incidents": 36,
+   "median_delay_runs": 0.0,
+   "missed_by_family": {},
+   "periods": 44,
+   "recall": 1.0,
+   "recall_interval": [
+    1.0,
+    1.0
+   ],
+   "version": "ae1e4ded34cd5579"
+  },
+  "retrain_reasons": [
+   "input drift: broker.backlog",
+   "input drift: host.cpu_pct",
+   "input drift: marts.freshness_s",
+   "input drift: processor.latency_ms",
+   "input drift: processor.rate",
+   "input drift: source.rate",
+   "input drift: warehouse.latency_ms",
+   "alert rate rose by half",
+   "quality: false alerts above the budget"
+  ]
+ },
+ {
+  "alert_rate_after": 1.0,
+  "alert_rate_before": 1.0,
+  "labelled_periods": 10,
+  "largest_input_psi": 7.887302,
+  "model": "ae1e4ded34cd5579",
+  "periods": 44,
+  "quality": {
+   "alert_precision": 0.8,
+   "alerts_per_hour": 0.25,
+   "false_alerts": 2,
+   "false_per_1000_healthy_runs": 1.447178,
+   "false_per_1000_upper95": 2.57243,
+   "false_per_healthy_hour": 0.086831,
+   "false_positive_rate": 1.0,
+   "healthy_runs": 1382,
+   "incidents": 9,
+   "median_delay_runs": 0.0,
+   "missed_by_family": {},
+   "periods": 10,
+   "recall": 1.0,
+   "recall_interval": [
+    1.0,
+    1.0
+   ],
+   "version": "ae1e4ded34cd5579"
+  },
+  "retrain_reasons": [
+   "input drift: broker.backlog",
+   "input drift: host.cpu_pct",
+   "input drift: marts.freshness_s",
+   "input drift: processor.latency_ms",
+   "input drift: processor.rate",
+   "input drift: source.rate",
+   "input drift: warehouse.latency_ms",
+   "quality: false alerts above the budget"
+  ]
+ }
+]

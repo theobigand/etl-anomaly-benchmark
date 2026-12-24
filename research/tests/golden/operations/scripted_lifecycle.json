@@ -1,0 +1,1424 @@
+{
+ "log": [
+  {
+   "action": "kept",
+   "event": "model.monitored",
+   "false_per_1000": 2.0,
+   "largest_input_psi": 0.123,
+   "level": "warning",
+   "model_version": "f4f5ded650a7c06d",
+   "recall": 0.95,
+   "triggers": "input drift: a; input drift: b",
+   "window": "normal"
+  },
+  {
+   "action": "promoted",
+   "event": "model.monitored",
+   "false_per_1000": 2.0,
+   "largest_input_psi": 0.123,
+   "level": "warning",
+   "model_version": "f4f5ded650a7c06d",
+   "recall": 0.95,
+   "triggers": "input drift: a; input drift: b",
+   "window": "sudden"
+  },
+  {
+   "action": "promoted",
+   "event": "model.monitored",
+   "false_per_1000": 2.0,
+   "largest_input_psi": 0.123,
+   "level": "warning",
+   "model_version": "f4f5ded650a7c06d",
+   "recall": 0.95,
+   "triggers": "input drift: a; input drift: b",
+   "window": "gradual"
+  },
+  {
+   "action": "kept",
+   "event": "model.monitored",
+   "false_per_1000": 2.0,
+   "largest_input_psi": 0.123,
+   "level": "warning",
+   "model_version": "f4f5ded650a7c06d",
+   "recall": 0.95,
+   "triggers": "input drift: a; input drift: b",
+   "window": "temporary"
+  },
+  {
+   "action": "promoted",
+   "event": "model.monitored",
+   "false_per_1000": 2.0,
+   "largest_input_psi": 0.123,
+   "level": "warning",
+   "model_version": "f4f5ded650a7c06d",
+   "recall": 0.95,
+   "triggers": "input drift: a; input drift: b",
+   "window": "recurring"
+  }
+ ],
+ "pools": [
+  [
+   202601,
+   200,
+   "normal"
+  ],
+  [
+   202602,
+   200,
+   "normal"
+  ],
+  [
+   202603,
+   100,
+   "normal"
+  ],
+  [
+   202604,
+   100,
+   "sudden"
+  ],
+  [
+   202605,
+   100,
+   "gradual"
+  ],
+  [
+   202606,
+   100,
+   "recurring"
+  ],
+  [
+   202611,
+   100,
+   "normal"
+  ],
+  [
+   202612,
+   100,
+   "sudden"
+  ],
+  [
+   202613,
+   100,
+   "gradual"
+  ],
+  [
+   202614,
+   100,
+   "recurring"
+  ],
+  [
+   202621,
+   100,
+   "normal"
+  ],
+  [
+   202631,
+   100,
+   "normal"
+  ],
+  [
+   202641,
+   100,
+   "normal"
+  ],
+  [
+   202622,
+   100,
+   "sudden"
+  ],
+  [
+   202632,
+   100,
+   "sudden"
+  ],
+  [
+   202642,
+   100,
+   "sudden"
+  ],
+  [
+   202652,
+   100,
+   "normal"
+  ],
+  [
+   202623,
+   100,
+   "gradual"
+  ],
+  [
+   202633,
+   100,
+   "gradual"
+  ],
+  [
+   202643,
+   100,
+   "gradual"
+  ],
+  [
+   202653,
+   100,
+   "normal"
+  ],
+  [
+   202624,
+   100,
+   "temporary"
+  ],
+  [
+   202634,
+   100,
+   "temporary"
+  ],
+  [
+   202644,
+   100,
+   "temporary"
+  ],
+  [
+   202625,
+   100,
+   "recurring"
+  ],
+  [
+   202635,
+   100,
+   "recurring"
+  ],
+  [
+   202645,
+   100,
+   "recurring"
+  ],
+  [
+   202655,
+   100,
+   "normal"
+  ]
+ ],
+ "registries": {
+  "registry": {
+   "champion": "f4f5ded650a7c06d",
+   "history": [
+    {
+     "action": "promote",
+     "champion": "eea34922a85f8967",
+     "evidence": {
+      "reason": "first champion: the written rules"
+     }
+    },
+    {
+     "action": "promote",
+     "champion": "9ee8d02695025b28",
+     "evidence": {
+      "challenger": {
+       "conditions": {
+        "gradual": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.85
+        },
+        "normal": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.85
+        },
+        "recurring": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.85
+        },
+        "sudden": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.85
+        }
+       },
+       "version": "9ee8d02695025b28"
+      },
+      "champion": {
+       "version": "eea34922a85f8967"
+      },
+      "checks": {
+       "better_somewhere": true,
+       "confirmed_in_shadow": true,
+       "not_worse_anywhere": true,
+       "qualifies": true
+      },
+      "failed_requirements": {},
+      "passed": true
+     }
+    },
+    {
+     "action": "promote",
+     "champion": "4520ad2f91965e2a",
+     "evidence": {
+      "challenger": {
+       "conditions": {
+        "gradual": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.9
+        },
+        "normal": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.9
+        },
+        "recurring": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.9
+        },
+        "sudden": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.9
+        }
+       },
+       "version": "4520ad2f91965e2a"
+      },
+      "champion": {
+       "version": "9ee8d02695025b28"
+      },
+      "checks": {
+       "better_somewhere": true,
+       "confirmed_in_shadow": true,
+       "not_worse_anywhere": true,
+       "qualifies": true
+      },
+      "failed_requirements": {},
+      "passed": true
+     }
+    },
+    {
+     "action": "promote",
+     "champion": "f4f5ded650a7c06d",
+     "evidence": {
+      "challenger": {
+       "conditions": {
+        "gradual": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.95
+        },
+        "normal": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.95
+        },
+        "recurring": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.95
+        },
+        "sudden": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.95
+        }
+       },
+       "version": "f4f5ded650a7c06d"
+      },
+      "champion": {
+       "version": "4520ad2f91965e2a"
+      },
+      "checks": {
+       "better_somewhere": true,
+       "confirmed_in_shadow": true,
+       "not_worse_anywhere": true,
+       "qualifies": true
+      },
+      "failed_requirements": {},
+      "passed": true
+     }
+    }
+   ],
+   "previous": "4520ad2f91965e2a"
+  },
+  "registry-drill": {
+   "champion": "eea34922a85f8967",
+   "history": [
+    {
+     "action": "promote",
+     "champion": "eea34922a85f8967",
+     "evidence": {
+      "reason": "drill"
+     }
+    },
+    {
+     "action": "promote",
+     "champion": "eea34922a85f8967",
+     "evidence": {
+      "challenger": {
+       "version": "eea34922a85f8967"
+      },
+      "champion": {
+       "version": "eea34922a85f8967"
+      },
+      "passed": true
+     }
+    }
+   ],
+   "previous": "eea34922a85f8967"
+  },
+  "registry-gradual": {
+   "champion": "f4f5ded650a7c06d",
+   "history": [
+    {
+     "action": "promote",
+     "champion": "f4f5ded650a7c06d",
+     "evidence": {
+      "reason": "copy of the deployed champion"
+     }
+    },
+    {
+     "action": "promote",
+     "champion": "da199e073888dcb7",
+     "evidence": {
+      "challenger": {
+       "conditions": {
+        "gradual": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        },
+        "normal": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        }
+       },
+       "version": "da199e073888dcb7"
+      },
+      "champion": {
+       "version": "f4f5ded650a7c06d"
+      },
+      "checks": {
+       "better_somewhere": true,
+       "confirmed_in_shadow": true,
+       "not_worse_anywhere": true,
+       "qualifies": true
+      },
+      "failed_requirements": {},
+      "passed": true
+     }
+    },
+    {
+     "action": "rollback",
+     "champion": "f4f5ded650a7c06d",
+     "reason": "the previous version has a measurably higher recall"
+    }
+   ],
+   "previous": "da199e073888dcb7"
+  },
+  "registry-normal": {
+   "champion": "f4f5ded650a7c06d",
+   "history": [
+    {
+     "action": "promote",
+     "champion": "f4f5ded650a7c06d",
+     "evidence": {
+      "reason": "copy of the deployed champion"
+     }
+    }
+   ],
+   "previous": null
+  },
+  "registry-recurring": {
+   "champion": "f4f5ded650a7c06d",
+   "history": [
+    {
+     "action": "promote",
+     "champion": "f4f5ded650a7c06d",
+     "evidence": {
+      "reason": "copy of the deployed champion"
+     }
+    },
+    {
+     "action": "promote",
+     "champion": "1abd75765fb18083",
+     "evidence": {
+      "challenger": {
+       "conditions": {
+        "normal": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        },
+        "recurring": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        }
+       },
+       "version": "1abd75765fb18083"
+      },
+      "champion": {
+       "version": "f4f5ded650a7c06d"
+      },
+      "checks": {
+       "better_somewhere": true,
+       "confirmed_in_shadow": true,
+       "not_worse_anywhere": true,
+       "qualifies": true
+      },
+      "failed_requirements": {},
+      "passed": true
+     }
+    },
+    {
+     "action": "rollback",
+     "champion": "f4f5ded650a7c06d",
+     "reason": "only the previous version keeps the false-alert budget"
+    }
+   ],
+   "previous": "1abd75765fb18083"
+  },
+  "registry-sudden": {
+   "champion": "f4f5ded650a7c06d",
+   "history": [
+    {
+     "action": "promote",
+     "champion": "f4f5ded650a7c06d",
+     "evidence": {
+      "reason": "copy of the deployed champion"
+     }
+    },
+    {
+     "action": "promote",
+     "champion": "cdd57291d26fc821",
+     "evidence": {
+      "challenger": {
+       "conditions": {
+        "normal": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        },
+        "sudden": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        }
+       },
+       "version": "cdd57291d26fc821"
+      },
+      "champion": {
+       "version": "f4f5ded650a7c06d"
+      },
+      "checks": {
+       "better_somewhere": true,
+       "confirmed_in_shadow": true,
+       "not_worse_anywhere": true,
+       "qualifies": true
+      },
+      "failed_requirements": {},
+      "passed": true
+     }
+    },
+    {
+     "action": "rollback",
+     "champion": "f4f5ded650a7c06d",
+     "reason": "only the previous version keeps the false-alert budget"
+    }
+   ],
+   "previous": "cdd57291d26fc821"
+  },
+  "registry-temporary": {
+   "champion": "f4f5ded650a7c06d",
+   "history": [
+    {
+     "action": "promote",
+     "champion": "f4f5ded650a7c06d",
+     "evidence": {
+      "reason": "copy of the deployed champion"
+     }
+    }
+   ],
+   "previous": null
+  }
+ },
+ "report": {
+  "candidates": {
+   "cusum": {
+    "conditions": {
+     "gradual": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.7,
+      "version": "06e99eef96e0b8b9"
+     },
+     "normal": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.7,
+      "version": "06e99eef96e0b8b9"
+     },
+     "recurring": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.7,
+      "version": "06e99eef96e0b8b9"
+     },
+     "sudden": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.7,
+      "version": "06e99eef96e0b8b9"
+     }
+    },
+    "failed": {
+     "gradual": [
+      "recall"
+     ],
+     "normal": [
+      "recall"
+     ],
+     "recurring": [
+      "recall"
+     ],
+     "sudden": [
+      "recall"
+     ]
+    },
+    "qualified": false,
+    "version": "06e99eef96e0b8b9"
+   },
+   "ewma_z": {
+    "conditions": {
+     "gradual": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.85,
+      "version": "9ee8d02695025b28"
+     },
+     "normal": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.85,
+      "version": "9ee8d02695025b28"
+     },
+     "recurring": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.85,
+      "version": "9ee8d02695025b28"
+     },
+     "sudden": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.85,
+      "version": "9ee8d02695025b28"
+     }
+    },
+    "failed": {},
+    "qualified": true,
+    "version": "9ee8d02695025b28"
+   },
+   "logistic": {
+    "conditions": {
+     "gradual": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "normal": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "recurring": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "sudden": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     }
+    },
+    "failed": {},
+    "qualified": true,
+    "version": "f4f5ded650a7c06d"
+   },
+   "robust_z": {
+    "conditions": {
+     "gradual": {
+      "false_per_1000_healthy_runs": 6.0,
+      "false_per_1000_upper95": 7.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.9,
+      "version": "ff9316350e0ae379"
+     },
+     "normal": {
+      "false_per_1000_healthy_runs": 6.0,
+      "false_per_1000_upper95": 7.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.9,
+      "version": "ff9316350e0ae379"
+     },
+     "recurring": {
+      "false_per_1000_healthy_runs": 6.0,
+      "false_per_1000_upper95": 7.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.9,
+      "version": "ff9316350e0ae379"
+     },
+     "sudden": {
+      "false_per_1000_healthy_runs": 6.0,
+      "false_per_1000_upper95": 7.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.9,
+      "version": "ff9316350e0ae379"
+     }
+    },
+    "failed": {
+     "gradual": [
+      "false_alerts_within_budget"
+     ],
+     "normal": [
+      "false_alerts_within_budget"
+     ],
+     "recurring": [
+      "false_alerts_within_budget"
+     ],
+     "sudden": [
+      "false_alerts_within_budget"
+     ]
+    },
+    "qualified": false,
+    "version": "ff9316350e0ae379"
+   },
+   "rolling_z": {
+    "conditions": {
+     "gradual": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.9,
+      "version": "4520ad2f91965e2a"
+     },
+     "normal": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.9,
+      "version": "4520ad2f91965e2a"
+     },
+     "recurring": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.9,
+      "version": "4520ad2f91965e2a"
+     },
+     "sudden": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.9,
+      "version": "4520ad2f91965e2a"
+     }
+    },
+    "failed": {},
+    "qualified": true,
+    "version": "4520ad2f91965e2a"
+   },
+   "rules": {
+    "conditions": {
+     "gradual": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.7,
+      "version": "eea34922a85f8967"
+     },
+     "normal": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.7,
+      "version": "eea34922a85f8967"
+     },
+     "recurring": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.7,
+      "version": "eea34922a85f8967"
+     },
+     "sudden": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.7,
+      "version": "eea34922a85f8967"
+     }
+    },
+    "failed": {
+     "gradual": [
+      "recall"
+     ],
+     "normal": [
+      "recall"
+     ],
+     "recurring": [
+      "recall"
+     ],
+     "sudden": [
+      "recall"
+     ]
+    },
+    "qualified": false,
+    "version": "eea34922a85f8967"
+   }
+  },
+  "drills": {
+   "champion_unchanged_by_it": true,
+   "damaged_champion_served": {
+    "source": "fallback",
+    "version": "eea34922a85f8967"
+   },
+   "failed_deployment_raised": true
+  },
+  "evidence_class": "simulated operational scenario",
+  "periods_per_condition": 100,
+  "promotions": [
+   {
+    "checks": {
+     "better_somewhere": true,
+     "confirmed_in_shadow": true,
+     "not_worse_anywhere": true,
+     "qualifies": true
+    },
+    "kind": "ewma_z"
+   },
+   {
+    "checks": {
+     "better_somewhere": true,
+     "confirmed_in_shadow": true,
+     "not_worse_anywhere": true,
+     "qualifies": true
+    },
+    "kind": "rolling_z"
+   },
+   {
+    "checks": {
+     "better_somewhere": true,
+     "confirmed_in_shadow": true,
+     "not_worse_anywhere": true,
+     "qualifies": true
+    },
+    "kind": "logistic"
+   }
+  ],
+  "seed": 2026,
+  "serving": {
+   "kind": "logistic",
+   "mode": "qualified",
+   "qualified": true,
+   "source": "champion",
+   "version": "f4f5ded650a7c06d"
+  },
+  "windows": {
+   "gradual": {
+    "adaptation": {
+     "action": "promoted",
+     "gate": {
+      "challenger": {
+       "conditions": {
+        "gradual": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        },
+        "normal": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        }
+       },
+       "version": "da199e073888dcb7"
+      },
+      "champion": {
+       "version": "f4f5ded650a7c06d"
+      },
+      "checks": {
+       "better_somewhere": true,
+       "confirmed_in_shadow": true,
+       "not_worse_anywhere": true,
+       "qualifies": true
+      },
+      "failed_requirements": {},
+      "passed": true
+     },
+     "kind": "logistic"
+    },
+    "after_reversal": {
+     "current": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.6,
+      "version": "da199e073888dcb7"
+     },
+     "previous": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reasons": [
+      "the previous version has a measurably higher recall"
+     ],
+     "recall_gain_of_previous": [
+      0.35,
+      0.35
+     ],
+     "rolled_back": true
+    },
+    "delayed_outcomes": {
+     "labelled_periods": 20,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202623,
+      0
+     ]
+    },
+    "monitor": {
+     "labelled_periods": 100,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202623,
+      0
+     ]
+    },
+    "without_outcomes": {
+     "action": "investigate",
+     "reason": "inputs drifted and no outcome is known"
+    }
+   },
+   "normal": {
+    "adaptation": {
+     "action": "kept",
+     "reason": "no challenger passed the gate",
+     "refused": [
+      {
+       "checks": {
+        "better_somewhere": false,
+        "not_worse_anywhere": false,
+        "qualifies": false
+       },
+       "kind": "logistic"
+      },
+      {
+       "checks": {
+        "better_somewhere": false,
+        "not_worse_anywhere": false,
+        "qualifies": false
+       },
+       "kind": "cusum"
+      },
+      {
+       "checks": {
+        "better_somewhere": false,
+        "not_worse_anywhere": false,
+        "qualifies": false
+       },
+       "kind": "ewma_z"
+      }
+     ]
+    },
+    "delayed_outcomes": {
+     "labelled_periods": 20,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202621,
+      0
+     ]
+    },
+    "monitor": {
+     "labelled_periods": 100,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202621,
+      0
+     ]
+    },
+    "without_outcomes": {
+     "action": "investigate",
+     "reason": "inputs drifted and no outcome is known"
+    }
+   },
+   "recurring": {
+    "adaptation": {
+     "action": "promoted",
+     "gate": {
+      "challenger": {
+       "conditions": {
+        "normal": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        },
+        "recurring": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        }
+       },
+       "version": "1abd75765fb18083"
+      },
+      "champion": {
+       "version": "f4f5ded650a7c06d"
+      },
+      "checks": {
+       "better_somewhere": true,
+       "confirmed_in_shadow": true,
+       "not_worse_anywhere": true,
+       "qualifies": true
+      },
+      "failed_requirements": {},
+      "passed": true
+     },
+     "kind": "logistic"
+    },
+    "after_reversal": {
+     "current": {
+      "false_per_1000_healthy_runs": 6.0,
+      "false_per_1000_upper95": 7.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "1abd75765fb18083"
+     },
+     "previous": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reasons": [
+      "only the previous version keeps the false-alert budget"
+     ],
+     "recall_gain_of_previous": [
+      0.0,
+      0.0
+     ],
+     "rolled_back": true
+    },
+    "delayed_outcomes": {
+     "labelled_periods": 20,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202625,
+      0
+     ]
+    },
+    "monitor": {
+     "labelled_periods": 100,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202625,
+      0
+     ]
+    },
+    "without_outcomes": {
+     "action": "investigate",
+     "reason": "inputs drifted and no outcome is known"
+    }
+   },
+   "sudden": {
+    "adaptation": {
+     "action": "promoted",
+     "gate": {
+      "challenger": {
+       "conditions": {
+        "normal": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        },
+        "sudden": {
+         "false_per_1000_healthy_runs": 2.0,
+         "false_per_1000_upper95": 3.0,
+         "recall": 0.99
+        }
+       },
+       "version": "cdd57291d26fc821"
+      },
+      "champion": {
+       "version": "f4f5ded650a7c06d"
+      },
+      "checks": {
+       "better_somewhere": true,
+       "confirmed_in_shadow": true,
+       "not_worse_anywhere": true,
+       "qualifies": true
+      },
+      "failed_requirements": {},
+      "passed": true
+     },
+     "kind": "cusum"
+    },
+    "after_reversal": {
+     "current": {
+      "false_per_1000_healthy_runs": 6.0,
+      "false_per_1000_upper95": 7.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "cdd57291d26fc821"
+     },
+     "previous": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reasons": [
+      "only the previous version keeps the false-alert budget"
+     ],
+     "recall_gain_of_previous": [
+      0.0,
+      0.0
+     ],
+     "rolled_back": true
+    },
+    "delayed_outcomes": {
+     "labelled_periods": 20,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202622,
+      0
+     ]
+    },
+    "monitor": {
+     "labelled_periods": 100,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202622,
+      0
+     ]
+    },
+    "without_outcomes": {
+     "action": "investigate",
+     "reason": "inputs drifted and no outcome is known"
+    }
+   },
+   "temporary": {
+    "adaptation": {
+     "action": "kept",
+     "reason": "no challenger passed the gate",
+     "refused": [
+      {
+       "checks": {
+        "better_somewhere": false,
+        "not_worse_anywhere": false,
+        "qualifies": false
+       },
+       "kind": "logistic"
+      },
+      {
+       "checks": {
+        "better_somewhere": false,
+        "not_worse_anywhere": false,
+        "qualifies": false
+       },
+       "kind": "cusum"
+      },
+      {
+       "checks": {
+        "better_somewhere": false,
+        "not_worse_anywhere": false,
+        "qualifies": false
+       },
+       "kind": "ewma_z"
+      }
+     ]
+    },
+    "delayed_outcomes": {
+     "labelled_periods": 20,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202624,
+      0
+     ]
+    },
+    "monitor": {
+     "labelled_periods": 100,
+     "largest_input_psi": 0.12345,
+     "model": "f4f5ded650a7c06d",
+     "quality": {
+      "false_per_1000_healthy_runs": 2.0,
+      "false_per_1000_upper95": 3.0,
+      "false_positive_rate": 0.01,
+      "healthy_runs": 5000,
+      "incidents": 40,
+      "recall": 0.95,
+      "version": "f4f5ded650a7c06d"
+     },
+     "reference": [
+      202601,
+      0
+     ],
+     "retrain_reasons": [
+      "input drift: a",
+      "input drift: b"
+     ],
+     "window": [
+      202624,
+      0
+     ]
+    },
+    "without_outcomes": {
+     "action": "investigate",
+     "reason": "inputs drifted and no outcome is known"
+    }
+   }
+  }
+ }
+}
