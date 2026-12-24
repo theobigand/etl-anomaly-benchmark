@@ -39,7 +39,7 @@ num	key	theme	layout	steps	frames	section	title
 38	natural	paper	table	2		Exploratory evidence	On annotated telemetry the dataset decides more than the detector
 39	recalibration	paper	table	2		Exploratory evidence	Recalibration lowers false alerts, and on one dataset the recall with them
 40	calendar	paper	table	2		Exploratory evidence	Neither new representation improved ranking on calendar splits
-41	hybrid	paper	table	2		Exploratory evidence	Hybrid pipelines did not rank better than the rules alone
+41	hybrid	paper	table	2		Exploratory evidence	Hybrid pipelines were not better than the rules at equal false alerts
 42	program_limits	ink	ruled rows	3		Exploratory evidence	What the exploratory program supports, and what it does not
 43	rqanswers	paper	ruled rows	4		Research questions	What the exploratory evidence answers, and what it leaves open
 44	status	ink	statement + chain	4		Scientific status	No confirmatory result yet, by design

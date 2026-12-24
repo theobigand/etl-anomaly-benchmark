@@ -50,3 +50,10 @@ would have to be shown under the budget and information rules above before any p
 
 The load-level pilot was registered and run: `verification/studies/hybrid_batch_results_2026-12-23.md`.
 It compares rule-plus-learned pipelines with their components under one budget per method.
+
+## Follow-up at comparable operating points (2026-12-24)
+
+`verification/studies/hybrid_followup_results_2026-12-24.md`: no pipeline is shown to beat the rules
+at equal false alerts, no method holds the 5% budget, and the pilot's higher pipeline recall came
+mostly from a threshold set too low. A separately budgeted channel per stage is an untested
+hypothesis; no further search over combinations is planned.

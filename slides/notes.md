@@ -466,13 +466,13 @@ The splits were fixed by calendar month, without looking at where the anomalies 
 
 [step 2] Removing the past seven-day mean usually hurts, most on the compressor. These datasets had visible outcomes before the study.
 
-## 41  Hybrid pipelines did not rank better than the rules alone  (table, paper, 2 steps)
+## 41  Hybrid pipelines were not better than the rules at equal false alerts  (table, paper, 2 steps)
 
-A registered pilot gave each hybrid pipeline the same reference loads and alert budget as each of its parts.
+A registered follow-up gave each pipeline the same reference and validation loads and alert budget as each of its parts.
 
-[step 1] The declared rules rank faulty loads better than the learned detector alone.
+[step 1] The declared rules rank faulty loads far better than the learned detector alone.
 
-[step 2] Hybrids find more faulty loads but also raise more false alerts, so this is not a gain at equal false alerts. No method held the nominal budget with so few validation loads.
+[step 2] Hybrids raise more alerts and so find more faulty loads, but at a matched false-alert rate they find fewer. No method held the nominal budget. An earlier pilot's recall gain came from a threshold set too low.
 
 ## 42  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 

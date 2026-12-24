@@ -531,6 +531,24 @@ for _k, _n in (("constraint_rules", "Rules"), ("knn", "Knn"), ("rules+knn", "Pai
     put("hy" + _n + "Ap", _hc[_k]["ap"], ".2f"); put("hy" + _n + "Recall", _hc[_k]["recall"], ".2f"); put("hy" + _n + "Far", _hc[_k]["false_alert_rate"], ".2f")
 _gap = [r["ap"]["mean"] for r in _hy["primary"] if r["budget"] == 0.05 and r["against"] == "constraint_rules"]
 put("hyApGapLo", -max(_gap), ".2f"); put("hyApGapHi", -min(_gap), ".2f")
+_hf = j(_ev / "hybrid-followup-2026-12-24/report.json")["arms"]
+_hm = {a: {(r["labelling"], r["method"]): r for r in _hf[a]["methods"]} for a in _hf}
+_hs = _hf["short"]["hybrids_against_rules"]["effective"]
+put("hfClusters", len(_hf["short"]["clusters"]))
+put("hfValLo", min(_hf["short"]["validation_loads"].values())); put("hfValHi", max(_hf["short"]["validation_loads"].values()))
+for _k, _n in (("ap", "Ap"), ("matched_5", "Matched"), ("recall", "Recall"), ("false_alert_rate", "Far")):
+    _v = [r[_k]["mean"] for r in _hs]
+    put("hf" + _n + "Lo", min(_v), "+.2f"); put("hf" + _n + "Hi", max(_v), "+.2f")
+put("hfRulesFar", _hm["short"]["effective", "constraint_rules"]["false_alert_rate"]["mean"], ".2f")
+put("hfRulesPairRecall", _hm["replay"]["as_run", "rules+knn"]["recall"]["mean"], ".2f")
+put("hfRulesReplayRecall", _hm["replay"]["as_run", "constraint_rules"]["recall"]["mean"], ".2f")
+_bym = {(r["method"], r["mechanism"]): r["matched_5"] for r in _hf["short"]["by_mechanism"]}
+put("hfSpreadRules", _bym["constraint_rules", "spread_change"], ".2f"); put("hfSpreadPair", _bym["rules+knn", "spread_change"], ".2f")
+put("hfSchemaRules", _bym["constraint_rules", "schema_drop"], ".2f"); put("hfSchemaPair", _bym["rules+knn", "schema_drop"], ".2f")
+_rp = j(_ev / "hybrid-followup-2026-12-24/ramp.json")
+put("rampClusters", len(_rp["clusters"]))
+_rd = [-c["ramp_minus_step"]["mean"] for c in _rp["contrasts"]]
+put("rampGapLo", min(_rd), ".2f"); put("rampGapHi", max(_rd), ".2f")
 _cb = j(_ev / "combination-2026-12-23/report.json")
 _cp = _cb["policies"]
 put("cbClusters", _cb["clusters"]); put("cbCurators", _cb["curators"])
