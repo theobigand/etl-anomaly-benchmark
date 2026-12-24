@@ -1,4 +1,4 @@
-"""Exploratory program slides (pilot, E1, F1, E3): group coverage, E1 against E3 recurrence, fusion, cost, limits.
+"""Exploratory program slides (pilot, first study, fusion, repetition): group coverage, E1 against E3 recurrence, fusion, cost, limits.
 
 Every number is read from committed evidence through data.py; the figure on the recurrence slide is drawn from
 the E3 extension report. All results here are exploratory and cluster-level.
@@ -30,17 +30,17 @@ def build(deck, d):
     n_g = M["groups"]
 
     # ------------------------------------------------------------ coverage: 235 groups by disposition
-    order = [("pilot_evidence", "Pilot", "data", "solid", 1), ("exploratory_evaluation_e1", "Study E1", "ok", "solid", 1),
-             ("exploratory_evaluation_e2", "Study E2, structural", "fg", "solid", 1),
-             ("exploratory_evaluation_e3", "Study E3, new clusters", "alt", "solid", 1),
-             ("exploratory_evaluation_e4", "Study E4, small sources", "data", "solid", 1),
+    order = [("pilot_evidence", "Pilot", "data", "solid", 1), ("exploratory_evaluation_e1", "First study", "ok", "solid", 1),
+             ("exploratory_evaluation_e2", "Structural study", "fg", "solid", 1),
+             ("exploratory_evaluation_e3", "Repetition, new clusters", "alt", "solid", 1),
+             ("exploratory_evaluation_e4", "Small sources", "data", "solid", 1),
              ("reserved_holdout", "Unevaluated reserve", "fault", "solid", 2),
              ("attempted_without_result", "Attempted, no result", "fault", "hollow", 3),
              ("excluded_with_evidence", "Excluded, below every floor", "fg", "hollow", 3),
              ("descriptive_profile_only", "Profile only, reason recorded", "fg", "hollow", 3)]
     sv, x = "", 0
     sv += G(T(0, 70, f"{d.EVALUATED} of {n_g}", 110, "t-data") + T(690, 52, "groups evaluated exploratorily", 34) +
-            T(690, 92, "pilot, E1, E2, E3 and E4; cluster-level inference", 26, "tx m"), 1, "rise")
+            T(690, 92, "pilot and four unit-level studies; cluster-level inference", 26, "tx m"), 1, "rise")
     narrow = 0
     for number, (key, lab, role, kind, st) in enumerate(order, 1):
         w = 1440 * cnt[key] / n_g
@@ -60,7 +60,7 @@ def build(deck, d):
     body = svg(1440, 600, sv, f"{d.EVALUATED} of {n_g} groups evaluated exploratorily, {cnt['reserved_holdout']} reserved", 80, 236)
     deck.add("program", "ink", "Exploratory evidence", f"Exploratory studies cover {d.EVALUATED} of {n_g} groups", body, [
         f"Since the status slide was first drafted, an exploratory program has run on part of the corpus. {d.EVALUATED} of the {n_g} groups were evaluated, with the cluster as the unit of inference.",
-        f"[step 1] Pilot, study E1, study E2 (structural protocols, descriptive for two of them), study E3 and study E4. E3 repeated the E1 design on clusters made eligible later; it checks recurrence and is not a test of E1. E4 gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.",
+        f"[step 1] A pilot, a first multi-mechanism study, a structural study (descriptive for two protocols), a repetition and a small-source study. The repetition ran the first design on clusters made eligible later; it checks recurrence and is not a test. The small-source study gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.",
         f"[step 2] {cnt['reserved_holdout']} groups in {P['reserved_cap']} clusters are unevaluated, but nine clusters are outcome-exposed and excluded from confirmation, so {P['usable_cap']} are usable. The sizing asks for {P['required']} clusters, so that capacity is not met.",
         "[step 3] The rest is reserved, excluded with a recorded reason (load failure, below even the small-source floor, no fault could be injected) or represented by a larger group of its cluster. Everything on this slide is exploratory.",
     ], steps=3, layout="stacked bar")
@@ -78,25 +78,26 @@ def build(deck, d):
             a = body_[key]["analysis"]
             lo, hi = a["bootstrap_ci95"]
             sv += G(line(_x(lo), y + off, _x(hi), y + off, role, sw=5) + shape(kind, _x(a["mean"]), y + off, 11, role), st, "rise", d=i * 60)
-    sv += G(shape("c", 1100, 0, 10, "data") + T(1124, 8, "E1", 24) + shape("s", 1210, 0, 10, "alt") + T(1234, 8, "E3, one curator", 24), 2, "fade")
+    sv += G(shape("c", 1100, 0, 10, "data") + T(1124, 8, "First", 24) + shape("s", 1210, 0, 10, "alt") + T(1234, 8, "Repetition, one curator", 24), 2, "fade")
     exc = [a for a, b in d.TAB_ARMS if not b["recurrence"]["same_sign"]]
-    sv += G(T(0, 590, f"Same sign in {len(d.TAB_ARMS) - len(exc)} of {len(d.TAB_ARMS)} arms; the exception, {_arm(exc[0])}, has an E1 mean near zero.", 24, "tx"), 3, "rise")
-    body = svg(1440, 620, sv, "Rule minus ML recall per tabular arm, E1 against E3, with bootstrap intervals", 80, 215)
+    sv += G(T(0, 590, f"Same sign in {len(d.TAB_ARMS) - len(exc)} of {len(d.TAB_ARMS)} arms; the exception, {_arm(exc[0])}, has a first-study mean near zero.", 24, "tx"), 3, "rise")
+    body = svg(1440, 620, sv, "Rule minus ML recall per tabular arm, first study against repetition, with bootstrap intervals", 80, 215)
     deck.add("recurrence", "paper", "Exploratory evidence", "The rule-minus-ML contrast is not one number, and it recurs", body, [
-        "This is the one figure I would keep from the exploratory program. Each row is a fault arm on tabular data; the dot is the mean over source clusters of recall for the best rule detector minus recall for the best machine-learning detector, at a one percent alert budget.",
-        "[step 1] Study E1: large multiplicative faults favour the rule detectors, small shifts favour machine learning. The sign depends on the fault mechanism, so there is no universal ranking.",
-        "[step 2] Study E3 repeats the design on new clusters, all from one curator. The intervals are unadjusted bootstrap intervals.",
+        "This is the one figure I would keep from the exploratory program. Each row is a fault arm on tabular data; the dot is the mean over source clusters of the average recall of the value rules minus the average recall of the classical learned detectors, at a one percent alert budget. These are family averages: judging each family by its best member can change the sign.",
+        "[step 1] The first study: large multiplicative faults favour the rule detectors, small shifts favour machine learning. The sign depends on the fault mechanism, so there is no universal ranking.",
+        "[step 2] The repetition reruns the design on new clusters, all from one curator. The intervals are unadjusted bootstrap intervals.",
         f"[step 3] The sign matches in {len(d.TAB_ARMS) - len(exc)} of {len(d.TAB_ARMS)} arms. After Holm correction over the five arms only the registered fault and scale times thirty are distinguishable from zero. Exploratory; an interval that contains zero is not equivalence.",
         f"Later check on other sources (exploratory): the same arms and detectors, unchanged, on {d.E5_PANEL} newly acquired tables from other catalogues give the same sign in {d.E5_SAME} of {d.E5_ARMS} arms; every difference from the first panel has an interval that includes zero, so no replication is claimed. The {d.E5_RESERVED} protected-reserve tables were not opened.",
         f"Neural detectors on the same tables (exploratory, library defaults): six neural detectors were added to the {d.E5_PANEL} tables before any neural result existed. Three runs timed out (one detector, one table) and stay counted as failures, and that table is left out of the contrasts it is incomplete for ({d.E6_TIMEOUTS} timeouts). The variability ratio of the neural contrasts to the rule-minus-classical contrast is {d.E6_K:.2f} with an upper limit of {d.E6_KUP:.2f}, above the registered threshold of 1.5, so the single rule-versus-classical contrast stays the planning basis of any confirmatory design and the neural contrasts are secondary ({d.E6_PASSING} of five arms would have passed the rule).",
         f"Tuned detectors on the same tables (exploratory): four classical detectors at library defaults, with eight label-free configurations and with the full grid, three owner seeds. On the registered arm tuning changes mean recall by {d.E7_TUNED:+.3f} and the full grid by a further {d.E7_EXT:+.3f}; only isolation forest gains clearly ({d.E7_IFOREST:+.3f}). Thirty-five local-outlier-factor runs on two large tables timed out and count as failures. Tuning costs several times the run time and leaves the planning contrast unchanged.",
         f"Cap, tuned neural detectors and factorial pilot (exploratory, three studies registered before their runs): on the eight largest exposed tables a cap of 5,000 training rows changes the classical detectors' mean recall by {d.E8_CLASS_FIVE:+.3f}; the detector explains {d.E8_DET_SHARE:.0f} percent of the variance and the cap {d.E8_CAP_SHARE:.1f} percent. Label-free tuning of four neural detectors changes mean recall by {d.E9_TUNED:+.3f} on the registered arm and {d.E9_SHIFT:+.3f} on the small-shift arm, without showing the best achievable neural performance. In the factorial pilot classical minus neural is {d.E10_CN_EQ:+.3f} at equal resources and {d.E10_CN_BEST:+.3f} at best achievable, and {d.E10_CHANGES} pairs of families change reading between the two. Rules are train-derived in this pilot; the domain-informed comparison is the next note and human cost is not measured.",
         f"Rules versus models with domain knowledge (exploratory, injected faults on six real tables, registered before the runs): at equal resources (5,000 training rows, defaults) mean recall at the 1% budget is {d.CMP_GENERIC:.2f} for generic rules, {d.CMP_NUMERIC:.2f} and {d.CMP_ENCODED:.2f} for numeric-only and encoded learned detectors, and {d.CMP_ORACLE:.2f} for domain-oracle rules. The oracle reads its constraints from the complete clean table, so its contrast with generic rules ({d.CMP_DOM:+.2f}) is an information-advantaged upper bound, not a fair comparison, and the human cost of writing such rules is not measured. The encoded representation changes mean recall by {d.CMP_REP:+.2f} net: it lets learned detectors see text faults at all and slightly lowers recall on numeric faults. Tuning inside bounded spaces keeps the ordering.",
+        "A check of stored runs found 32 of 826 principal-component runs that returned rounding noise; the two studies behind this figure hold none of them.",
         f"Cost and reliability (exploratory): {d.COST_RUNS} isolated cost runs, one process at a time under a registered quiet-machine protocol on a machine with ambient load, so {d.COST_UNSTABLE} runs were flagged by the calibration probe and ratios are more reliable than seconds. Deep SVDD reruns were never bit-identical ({d.NR_DSVDD_ID} of {d.NR_DSVDD_N} pairs) and all were identical once the Python and numpy generators were also seeded ({d.NR_SEEDED_ID} of {d.NR_SEEDED_N}), so the cause is unseeded generators, not threads; its rankings and recall were stable between reruns. Not a statement about real ETL faults.",
         f"Sensitivity to the fault-generation mechanism (exploratory, injected faults on six real tables, registered before the runs): {d.MS_N} paired contrasts that change only how the fault is generated. A multiplicative factor instead of an additive shift changes mean recall by {d.MS_SCALE:+.2f}, an ordered-pair reversal instead of a column exchange by {d.MS_ORDER:+.2f}, a true blank instead of a placeholder by {d.MS_BLANK:+.2f}; the sign agrees under a replicate seed in {d.MS_SAME} of {d.MS_N} contrasts. Injected faults only: prevalence, training contamination and label definition were not varied, and nothing here speaks to natural anomalies or incidents.",
         f"Robustness extension and annotated telemetry (exploratory): {d.RX_RUNS} injected-fault runs varied severity, prevalence and training contamination one at a time; contamination with the same fault removes much of the detection, and which family suffers depends on the mechanism. On IBM Cloud Console telemetry ({d.IBM_ARMS} arms, one system, operations data rather than ETL data) average precision is at most {d.IBM_AP:.3f} against a positive share of {d.IBM_SHARE:.3f}: the producer's marked windows are barely separable with these features, and no detector ranking is claimed.",
         f"Event windows on real logs (exploratory): the proposed event-window unit was calibrated on {d.EW_LOGS} real event logs with injected faults. At 1,000 events the nearest-neighbour detector's median clean false-alert rate is {d.EW_KNN_TIME:.3f} in time order against {d.EW_KNN_RANDOM:.3f} when the windows are shuffled, so the excess belongs to the order of the windows (drift). The unit stays proposed; nothing is said about real faults.",
-        f"Post hoc robustness note (X1, exploratory): for the registered arm the mean contrast is {d.X1_E13['mean']:.3f} over {d.X1_E13['n_clusters']} clusters in E1 and E3 and {d.X1_E4['mean']:.3f} over {d.X1_E4['n_clusters']} in E4, and the sign survives removing any cluster, curator or domain. No label-free descriptor survives Holm correction, so no moderator is claimed. Curators are concentrated: {d.X1_E13['diversity']['effective_curators']:.1f} effective curators in E1 and E3 and {d.X1_E4['diversity']['effective_curators']:.1f} in E4, so the intervals understate uncertainty about new sources.",
+        f"Post hoc robustness note (exploratory): for the registered arm the mean contrast is {d.X1_E13['mean']:.3f} over {d.X1_E13['n_clusters']} clusters in the first study and its repetition and {d.X1_E4['mean']:.3f} over {d.X1_E4['n_clusters']} in the small-source study, and the sign survives removing any cluster, curator or domain. No label-free descriptor survives Holm correction, so no moderator is claimed. Curators are concentrated: {d.X1_E13['diversity']['effective_curators']:.1f} effective curators in the first two and {d.X1_E4['diversity']['effective_curators']:.1f} in the small-source study, so the intervals understate uncertainty about new sources.",
     ], steps=3, layout="dot plot")
 
     # ------------------------------------------------------------ fusion
@@ -112,11 +113,11 @@ def build(deck, d):
     sv += G(T(0, 560, "Fusion removes most of the loss against the weaker family and gives up most of the gain of the stronger one.", 26, "tx"), 4, "rise")
     body = svg(1440, 620, sv, "Rank fusion results: below the label-free member in 10 of 10 arms", 80, 230)
     deck.add("fusion1", "blue", "Exploratory evidence", "Rule and ML detectors miss different units, and plain rank fusion does not recover the difference", body, [
-        "Rule and machine-learning detectors miss different faults, so combining them looks attractive. Study F1 tested the simplest combination: reciprocal-rank fusion at the same alert budget.",
+        "Rule and machine-learning detectors miss different faults, so combining them looks attractive. The fusion study tested the simplest combination: reciprocal-rank fusion at the same alert budget.",
         f"[step 1] In all {P['fusion_arms']} arms fusion is below the member chosen without the labels of the evaluated cluster.",
         f"[step 2] In {P['fusion_excl_zero']} of them the interval excludes zero.",
         f"[step 3] Only {P['holm_survive']} of {P['holm_total']} co-primary contrasts survive Holm correction.",
-        f"[step 4] 'Neither detects' is the largest share of injected units in most arms, from {P['neither_range']} for tabular faults. Learned or rule-guided combination was not tested, and I do not claim it fails. Study E3 shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.",
+        f"[step 4] 'Neither detects' is the largest share of injected units in most arms, from {P['neither_range']} for tabular faults. Learned or rule-guided combination was not tested, and I do not claim it fails. The repetition shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.",
     ], steps=4, layout="numerals")
 
     # ------------------------------------------------------------ cost
@@ -127,7 +128,7 @@ def build(deck, d):
     sv += G(T(0, 450, "Time and memory are single-machine measurements from a replay of the registered campaigns.", 24, "tx m"), 2, "rise")
     body = svg(1440, 480, sv, "Median run time and peak memory", 80, 260)
     deck.add("cost1", "paper", "Exploratory evidence", "Typical runs are cheap; nested pooled tables are the cost outlier", body, [
-        "Cost is research question four. These figures come from a replay of the registered E1, E1b and E2 campaigns, because the raw run directories of the original execution were lost.",
+        "Cost is the cost question. These figures come from a replay of the first three registered campaigns, because the raw run directories of the original execution were lost.",
         f"[step 1] A typical run takes between {P['typical_s']} seconds on a MacBook Air.",
         f"[step 2] Nested pooled tables are the outlier, with a median of {P['nest_median_s']} seconds and {P['nest_peak_gb']} gigabytes at peak, and all timeouts in the neighbour methods kNN and LOF. One machine only; this is not a statement about cloud scale.",
     ], steps=2, layout="numerals")
@@ -205,7 +206,7 @@ def build(deck, d):
     ], steps=2, layout="table")
 
     # ------------------------------------------------------------ what it supports
-    rows = [("Supported", "The contrast between detector families depends on the fault mechanism and severity, in E1 and in E3 (E3 is one curator, so the studies are not fully independent).", "ok"),
+    rows = [("Supported", "The contrast between detector families depends on the fault mechanism and severity, in the first study and its repetition (one curator, so not fully independent).", "ok"),
             ("Supported", "Complementarity exists; plain rank fusion at an equal budget does not recover it.", "ok"),
             ("Not supported", "Any universal ranking of detectors, or equivalence where an interval contains zero.", "fault"),
             ("Not supported", "A confirmatory claim: only 22 unexposed clusters remain and the sizing asks for 416.", "fault")]

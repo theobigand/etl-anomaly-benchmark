@@ -100,7 +100,7 @@ def build(deck, d):
           ("Detector applicability matrix", "design, synthetic fixtures", f"{R['detector_cells_total']} cells", "Technical feasibility only"),
           ("Observability run", "synthetic end to end", f"{O['e2e_steps_verified']} steps, one fixture", "The platform observes faults"),
           ("AIOps corpus v2", "synthetic, exploratory", f"{A2['episodes_total']} episodes", "Machinery, not field performance"),
-          ("Earlier pool studies", "archived, historical", f"{d.OLD['labelled']} labelled problems, {d.OLD['detectors']} detectors", "Answers to RQ1 to RQ4 on that pool"),
+          ("Earlier pool studies", "archived, historical", f"{d.OLD['labelled']} labelled problems, {d.OLD['detectors']} detectors", "Answers to the research questions on that pool"),
           ("Verification", "code assurance", f"{V['mutation_total']} mutants", "Code behaviour, not validity"),
           ("Unit executor", "software validation, synthetic", "seeded fixtures", "The lifecycle runs; no scientific result"),
           ("Exploratory program", "scientific execution, exploratory", f"{d.EVALUATED} groups, cluster level", "Fault-dependent contrasts; no ranking"),
