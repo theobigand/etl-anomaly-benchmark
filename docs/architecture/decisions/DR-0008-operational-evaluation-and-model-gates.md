@@ -11,6 +11,10 @@ Date: 2026-12-24. Status: accepted, approved by the owner.
 4. A stored model names the version of the scoring code it was written for and is refused otherwise.
 5. No automatic remediation. Diagnosis produces candidates with evidence.
 
+The live fault drill, `platform/incident_drill.py`, belongs to the AIOps domain of the boundary map
+(`docs/architecture/boundaries.json`): it sits with the platform scripts but exercises the incident
+detectors and imports nothing from the industrial platform.
+
 ## Why
 
 * A count of false alerts alone rewards an alert that never clears.
