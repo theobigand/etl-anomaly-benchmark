@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import re
 from pathlib import Path
 
 import pytest
@@ -175,3 +176,26 @@ def test_a_verdict_overrides_the_status_and_evidence_of_a_ticked_task(tmp_path):
         "absence-recorded",
     )
     assert (rows["T411"].status, rows["T411"].evidence) == ("COMPLETED", "paper/a.tex:3")
+
+
+def test_each_recorded_verdict_is_backed_by_the_content_it_cites() -> None:
+    root = Path(__file__).resolve().parents[1]
+    table = root / "docs/maintenance/traceability/R03_VERDICTS_2026-12-24.csv"
+    with table.open() as handle:
+        verdicts = list(csv.DictReader(handle))
+    assert len({v["task"] for v in verdicts}) == len(verdicts)
+    for v in verdicts:
+        assert v["status"] in {
+            "COMPLETED",
+            "SUPERSEDED",
+            "LIMITATION",
+            "OWNER_DEPENDENT",
+            "DEFERRED",
+        }, v["task"]
+        if v["status"] == "COMPLETED":
+            assert v["evidence"] and v["probe"], v["task"]
+        else:
+            assert v["note"], v["task"]
+        if v["evidence"]:
+            text = (root / v["evidence"]).read_text()
+            assert re.search(v["probe"], text), (v["task"], v["evidence"], v["probe"])

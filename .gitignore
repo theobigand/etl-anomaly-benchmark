@@ -89,3 +89,5 @@ site/public/publications/
 
 # Local-only Thesis Explorer (never published)
 /private/
+slides/tech/png/
+slides/tech/contact-*.png

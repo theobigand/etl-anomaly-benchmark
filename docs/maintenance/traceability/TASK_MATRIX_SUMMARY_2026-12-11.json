@@ -1,10 +1,12 @@
 {
   "evidence_state": {
-    "absence-recorded": 37,
-    "not-applicable-unticked": 131,
-    "section-evidence-exists": 101,
-    "superseded-recorded": 5,
-    "verified-2026-12-11": 163
+    "absence-recorded": 9,
+    "deferral-recorded": 9,
+    "limitation-recorded": 40,
+    "not-applicable-unticked": 2,
+    "superseded-recorded": 15,
+    "verified-2026-12-11": 163,
+    "verified-2026-12-24": 199
   },
   "milestone": {
     "M03": 125,
@@ -21,21 +23,21 @@
     "M18": 39
   },
   "old_disposition": {
-    "LIM": 94,
+    "LIM": 80,
     "LOCK": 4,
     "NA": 7,
     "OPT": 13,
     "OWN": 13,
     "REV": 28,
     "SUP": 4,
-    "none": 274
+    "none": 288
   },
   "status": {
-    "BLOCKED": 4,
-    "COMPLETED": 264,
-    "INCOMPLETE": 151,
+    "COMPLETED": 362,
+    "DEFERRED": 9,
+    "LIMITATION": 40,
     "OWNER_DEPENDENT": 9,
-    "SUPERSEDED": 9
+    "SUPERSEDED": 17
   },
   "tasks": 437
 }

@@ -1,6 +1,6 @@
 # Defence deck
 
-The thesis defence deck (cobalt identity, 46 main slides and 8 backups, `B1` to `B8`). It is a version-controlled
+The thesis defence deck (cobalt identity, 49 main slides and 8 backups, `B1` to `B8`). It is a version-controlled
 deliverable of this repository. Tracking it is not a release: nothing here is deployed, hosted, given a DOI or published
 elsewhere, and the deck adds no analytics. No runtime network access: one HTML file, inline CSS and JS, one local PNG,
 system fonts.
@@ -29,6 +29,7 @@ make verify-slides                 # --check, content tests, then the QA in Chro
 | `slides_a.py` | slides 1 to 18: problem, questions, corpus, design, detectors, evaluation |
 | `slides_b.py` | slides 19 to 36: platform, evidence, executor, status, limitations, conclusion |
 | `slides_c.py` | backup slides B1 to B8 |
+| `slides_d.py` | injection protocol, generator sensitivity and isolated cost, each placed after a named slide |
 | `engine/engine.css`, `engine/engine.js` | theme tokens and the presenter engine (no library) |
 | `qa.py`, `qa_layout.mjs`, `qa_motion.mjs`, `qa_axe.mjs` | rendered QA: geometry probe, navigation and motion, accessibility |
 | `art/` | recall-matrix and precision-recall data read by the historical `site/` export (`research/site_export.py`); not used by the deck |
@@ -60,7 +61,7 @@ Behaviour. State is a pure function of (slide, step), so backward navigation, re
 
 ## PDF
 
-`?print` shows the final state of every slide (no hidden initial state, transient layers removed, hidden elements `visibility:hidden` so they are absent from the text layer) and appends supplementary frames for sequences that one state cannot convey (`frames` argument in the slide source), labelled "Sequence frame: step k of n" at the bottom. the 50 slides produce 69 pages. Fonts are embedded.
+`?print` shows the final state of every slide (no hidden initial state, transient layers removed, hidden elements `visibility:hidden` so they are absent from the text layer) and appends supplementary frames for sequences that one state cannot convey (`frames` argument in the slide source), labelled "Sequence frame: step k of n" at the bottom. the 57 slides produce 76 pages. Fonts are embedded.
 
 ## Limits
 

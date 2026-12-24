@@ -1,0 +1,268 @@
+task,status,evidence,issue,note,probe
+T023,COMPLETED,paper/sections/00_front.tex,,scope is batch loads; ordered micro-batch and row modes are exploratory,data-quality check of a batch load
+T024,COMPLETED,paper/sections/00_front.tex,,definition added to the research questions,[Dd]eployable
+T025,COMPLETED,paper/main.tex,,"title reviewed: it claims controlled faults, not incidents",Controlled Batch-Level
+T026,COMPLETED,verification/references.md,,,Full text read 2026-11-19
+T027,COMPLETED,verification/references.md,,,Full text read 2026-11-19
+T028,COMPLETED,verification/references.md,,,Full text read 2026-11-19
+T029,COMPLETED,verification/references.md,,,ding2026macrodata
+T030,COMPLETED,verification/references.md,,,ding2026macrodata
+T031,COMPLETED,verification/references.md,,,chen2025etlautoencoder
+T032,COMPLETED,paper/sections/00_front.tex,,,ADBench
+T033,COMPLETED,paper/sections/00_front.tex,,,ADBench
+T034,COMPLETED,paper/sections/01_corpus.tex,,,[Tt]hree notions that are kept apart
+T035,LIMITATION,verification/literature/source_readings_2026-12-23.md,,Holm (1979) and the classic taxonomies not read at source,Holm
+T036,COMPLETED,paper/sections/00_front.tex,,,ADBench
+T037,SUPERSEDED,docs/thesis-remediation/RULE_DEFINITIONS_2026-11-03.md,,met in the earlier manuscript (paper/legacy); the reconstructed manuscript replaced that text,T037/T038
+T038,SUPERSEDED,docs/thesis-remediation/RULE_DEFINITIONS_2026-11-03.md,,met in the earlier manuscript (paper/legacy); the reconstructed manuscript replaced that text,T037/T038
+T039,COMPLETED,docs/thesis-remediation/RULE_DEFINITIONS_2026-11-03.md,,,T039
+T040,COMPLETED,docs/thesis-remediation/RULE_DEFINITIONS_2026-11-03.md,,,T039
+T041,COMPLETED,docs/thesis-remediation/RULE_DEFINITIONS_2026-11-03.md,,,tests/test_gx\.py
+T042,COMPLETED,docs/thesis-remediation/RULE_DEFINITIONS_2026-11-03.md,,,tests/test_gx\.py
+T043,COMPLETED,docs/thesis-remediation/RULE_DEFINITIONS_2026-11-03.md,,,tests/test_gx\.py
+T044,COMPLETED,docs/thesis-remediation/RULE_DEFINITIONS_2026-11-03.md,,,tests/test_gx\.py
+T045,COMPLETED,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,,T045
+T046,COMPLETED,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,,T045
+T047,COMPLETED,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,,T045
+T048,COMPLETED,verification/detector_inventory.md,,,(?i)copod
+T049,COMPLETED,verification/detector_inventory.md,,,(?i)copod
+T050,COMPLETED,verification/detector_inventory.md,,,(?i)copod
+T051,COMPLETED,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,,T045
+T052,COMPLETED,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,,T045
+T053,COMPLETED,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,,T045
+T054,COMPLETED,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,,T045
+T055,LIMITATION,docs/roadmap/DETECTOR_APPLICABILITY_2026-12-24.md,,five iterative fits expose no convergence diagnostic,unavailable
+T056,COMPLETED,docs/thesis-remediation/ETL_PATHS_2026-11-07.md,,,typed
+T057,COMPLETED,paper/figures/injection_protocol.tex,,injection protocol diagram added,[Pp]artition
+T058,COMPLETED,docs/thesis-remediation/ETL_PATHS_2026-11-07.md,,,typed
+T059,COMPLETED,docs/thesis-remediation/ETL_PATHS_2026-11-07.md,,,typed
+T060,COMPLETED,docs/thesis-remediation/ETL_PATHS_2026-11-07.md,,,typed
+T061,COMPLETED,docs/thesis-remediation/ETL_PATHS_2026-11-07.md,,,typed
+T064,COMPLETED,docs/thesis-remediation/POOL_PREPROCESSING_VALIDATION_2026-11-03.md,,,(?i)leak
+T065,COMPLETED,docs/thesis-remediation/PREPROCESSING_INFORMATION_AUDIT_2026-11-07.md,,,median imputation
+T066,COMPLETED,docs/thesis-remediation/PREPROCESSING_INFORMATION_AUDIT_2026-11-07.md,,,median imputation
+T067,COMPLETED,docs/thesis-remediation/PREPROCESSING_INFORMATION_AUDIT_2026-11-07.md,,,median imputation
+T068,COMPLETED,docs/thesis-remediation/PREPROCESSING_INFORMATION_AUDIT_2026-11-07.md,,,median imputation
+T069,COMPLETED,docs/thesis-remediation/PREPROCESSING_INFORMATION_AUDIT_2026-11-07.md,,,median imputation
+T070,COMPLETED,docs/thesis-remediation/PREPROCESSING_INFORMATION_AUDIT_2026-11-07.md,,,median imputation
+T071,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,58 injection-eligible
+T072,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,58 injection-eligible
+T073,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,58 injection-eligible
+T074,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,58 injection-eligible
+T075,SUPERSEDED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,met in the earlier manuscript (paper/legacy); the reconstructed manuscript replaced that text,eligib
+T076,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,58 injection-eligible
+T077,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,58 injection-eligible
+T078,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,Room Occupancy
+T079,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,Room Occupancy
+T080,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,Room Occupancy
+T081,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,pool_manifest\.json
+T082,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,58 injection-eligible
+T083,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,58 injection-eligible
+T084,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,58 injection-eligible
+T085,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,UCI selection requires
+T086,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,UCI selection requires
+T087,COMPLETED,docs/thesis-remediation/DATASET_INVENTORY_AUDIT_2026-11-07.md,,,Water Quality stays outside
+T088,COMPLETED,docs/thesis-remediation/PARTITION_RECOVERY_2026-11-08.md,,,T088
+T089,COMPLETED,docs/thesis-remediation/PARTITION_RECOVERY_2026-11-08.md,,,T088
+T090,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
+T094,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
+T095,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
+T096,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
+T097,COMPLETED,paper/sections/00_front.tex,,AP is reported at a standardised prevalence in the registered studies,standardised prevalence
+T098,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
+T099,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
+T104,COMPLETED,docs/thesis-remediation/03-datasets-metrics-visuals.md,,,Retest of T104
+T106,COMPLETED,paper/gen/figs.py,,,RAMP = LinearSegmentedColormap
+T108,COMPLETED,paper/sections/06_record.tex,,,monitoring it window by window
+T110,COMPLETED,paper/sections/06_record.tex,,,monitoring it window by window
+T111,COMPLETED,paper/sections/06_record.tex,,,monitoring it window by window
+T112,COMPLETED,paper/figures/injection_protocol.tex,,diagram added to the manuscript,Ground truth
+T123,COMPLETED,docs/thesis-remediation/TABLE_AUDIT_2026-11-19.md,,generated tables; re-read page by page on 2026-12-24,(?i)unit
+T124,COMPLETED,docs/thesis-remediation/TABLE_AUDIT_2026-11-19.md,,generated tables; re-read page by page on 2026-12-24,(?i)unit
+T126,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
+T127,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
+T128,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
+T129,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
+T130,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
+T131,SUPERSEDED,paper/sections/00_front.tex,,not applicable: no equivalence is claimed,not read as equivalence
+T132,COMPLETED,paper/sections/00_front.tex,,,[Ss]mallest effects of interest
+T133,DEFERRED,,,"optional Bayesian estimate, not performed",
+T134,SUPERSEDED,,,not applicable: no Bayesian analysis is used,
+T135,SUPERSEDED,,,not applicable: no Bayesian analysis is used,
+T136,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
+T137,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
+T138,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
+T139,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T140,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T141,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T142,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T143,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T144,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T145,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T146,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T147,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T148,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,source_id
+T152,SUPERSEDED,verification/studies/rules_versus_models_results_2026-12-21.md,,"reported as the false-alert share, the same quantity per row",false-alert share
+T156,COMPLETED,docs/roadmap/DUPLICATE_DETECTION_PROTOCOL_2026-12-23.md,,,(?i)pair
+T157,LIMITATION,verification/studies/duplicate_detection_results_2026-12-23.md,,rows wrongly removed by deduplication not measured,natural repeats
+T159,COMPLETED,docs/thesis-remediation/05-thresholds.md,,,train-prevalence protocol
+T160,COMPLETED,docs/thesis-remediation/05-thresholds.md,,,train-prevalence protocol
+T161,COMPLETED,docs/thesis-remediation/05-thresholds.md,,,train-prevalence protocol
+T162,COMPLETED,docs/thesis-remediation/05-thresholds.md,,,train-prevalence protocol
+T173,COMPLETED,docs/thesis-remediation/05-thresholds.md,,,train-prevalence protocol
+T175,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T177,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T178,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T179,COMPLETED,verification/studies/rules_versus_models_results_2026-12-21.md,,,Disguised missing
+T180,COMPLETED,verification/studies/rules_versus_models_results_2026-12-21.md,,,Disguised missing
+T181,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T184,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T185,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T186,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T187,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T188,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T189,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,uniquene
+T190,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,single tables: uniqueness is the key constraint available,uniquene
+T191,LIMITATION,docs/roadmap/HUMAN_RULE_COST_PROTOCOL_2026-12-21.md,,no participant study,(?i)cost
+T194,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,missing indicators
+T195,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,missing indicators
+T196,COMPLETED,docs/roadmap/RULES_VERSUS_MODELS_PROTOCOL_2026-12-21.md,,,missing indicators
+T197,LIMITATION,verification/studies/rules_versus_models_results_2026-12-21.md,,feature counts reported; dimensionality effect not isolated,190 features
+T198,COMPLETED,verification/studies/rules_versus_models_results_2026-12-21.md,,,Disguised missing
+T199,COMPLETED,verification/typed_injection_results.md,,,(?i)contamin
+T200,COMPLETED,verification/typed_injection_results.md,,,(?i)contamin
+T201,COMPLETED,verification/studies/robustness_extension_results_2026-12-22.md,,,Contamination of the training rows
+T202,COMPLETED,verification/typed_injection_results.md,,,(?i)contamin
+T203,LIMITATION,verification/typed_injection_results.md,,median and MAD variant not run as a registered study,(?i)robustes
+T204,DEFERRED,,,optional winsorised statistics,
+T205,LIMITATION,verification/typed_injection_results.md,,median and MAD variant not run as a registered study,(?i)robustes
+T206,COMPLETED,verification/studies/robustness_extension_results_2026-12-22.md,,,Contamination of the training rows
+T207,COMPLETED,verification/studies/robustness_extension_results_2026-12-22.md,,,Contamination of the training rows
+T208,COMPLETED,docs/thesis-remediation/POOL_PREPROCESSING_VALIDATION_2026-11-03.md,,,(?i)label
+T212,LIMITATION,research/injection_mechanisms.py,,central-range construction not tested; joint shifts are,joint additive shift
+T213,LIMITATION,research/injection_mechanisms.py,,central-range construction not tested; joint shifts are,joint additive shift
+T214,COMPLETED,research/injection_validation.py,,,_check_shift_correlated
+T218,LIMITATION,research/injection_mechanisms.py,,"no dedicated decimal, type or timezone operator",malformed_format
+T219,LIMITATION,research/injection_mechanisms.py,,"no dedicated decimal, type or timezone operator",malformed_format
+T220,COMPLETED,research/injection_rows.py,,,def malformed_format
+T222,COMPLETED,research/injection_rows.py,,,def invalid_category
+T225,COMPLETED,research/injection_mechanisms.py,,,def near_duplicate_row
+T227,LIMITATION,research/injection_mechanisms.py,,"no dedicated decimal, type or timezone operator",malformed_format
+T232,COMPLETED,research/injection_validation.py,,,near_duplicate_row
+T234,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,rules \+ isolation forest
+T235,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,rules \+ isolation forest
+T236,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,rules \+ isolation forest
+T237,DEFERRED,,,optional neural stage in a hybrid,
+T238,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,rules \+ isolation forest
+T239,COMPLETED,verification/studies/combination_results_2026-12-23.md,,,(?i)combin
+T240,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,rules \+ isolation forest
+T241,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,rules \+ isolation forest
+T242,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,Stage seconds per cluster
+T243,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,rules \+ isolation forest
+T244,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,rules \+ isolation forest
+T245,COMPLETED,verification/studies/hybrid_followup_results_2026-12-24.md,,,Stage seconds per cluster
+T247,LIMITATION,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,score differences shown on probes; no performance ablation,adapted score
+T248,LIMITATION,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,score differences shown on probes; no performance ablation,adapted score
+T249,LIMITATION,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,score differences shown on probes; no performance ablation,adapted score
+T250,LIMITATION,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,score differences shown on probes; no performance ablation,adapted score
+T252,LIMITATION,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,score differences shown on probes; no performance ablation,adapted score
+T253,LIMITATION,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,score differences shown on probes; no performance ablation,adapted score
+T254,LIMITATION,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,score differences shown on probes; no performance ablation,adapted score
+T255,COMPLETED,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,,T045
+T256,LIMITATION,docs/thesis-remediation/INDUCTIVE_DETECTORS_2026-11-03.md,,score differences shown on probes; no performance ablation,adapted score
+T258,COMPLETED,verification/studies/exploratory_e7_tuning_results_2026-12-20.md,,,label-free
+T259,COMPLETED,verification/studies/exploratory_e7_tuning_results_2026-12-20.md,,,label-free
+T260,COMPLETED,verification/studies/exploratory_e7_tuning_results_2026-12-20.md,,,label-free
+T261,COMPLETED,verification/studies/exploratory_e7_tuning_results_2026-12-20.md,,,label-free
+T262,COMPLETED,verification/studies/exploratory_e9_tuned_neural_results_2026-12-20.md,,,(?i)tuned
+T263,COMPLETED,verification/studies/exploratory_e9_tuned_neural_results_2026-12-20.md,,,(?i)tuned
+T265,COMPLETED,verification/temporal_decision.md,,,Bank Marketing
+T268,COMPLETED,docs/roadmap/EVIDENCE_CLASSES_AND_TEMPORAL_PROTOCOLS_2026-12-20.md,,,(?i)drift
+T270,COMPLETED,verification/temporal_decision.md,,,Bank Marketing
+T271,COMPLETED,verification/temporal_decision.md,,,Bank Marketing
+T272,COMPLETED,verification/studies/calibration_results_2026-12-23.md,,,Past-only recalibration
+T273,COMPLETED,verification/studies/calibration_results_2026-12-23.md,,,Past-only recalibration
+T274,COMPLETED,verification/studies/temporal_pilot_results_2026-12-22.md,,,Delay
+T275,COMPLETED,verification/studies/temporal_pilot_results_2026-12-22.md,,,Delay
+T276,LIMITATION,verification/studies/calibration_results_2026-12-23.md,,two calibration windows; monitor window sizes not swept,rolling 30 days
+T279,COMPLETED,verification/lstm_pilot_results.md,,,non établie
+T280,LIMITATION,verification/lstm_pilot_results.md,,no dataset with entity sequences; the pilot orders one stream,chronologique
+T281,LIMITATION,verification/lstm_pilot_results.md,,no dataset with entity sequences; the pilot orders one stream,chronologique
+T282,COMPLETED,verification/lstm_pilot_results.md,,,non établie
+T283,COMPLETED,verification/studies/natural_temporal_results_2026-12-23.md,,,PreDist
+T284,SUPERSEDED,verification/studies/natural_temporal_results_2026-12-23.md,,the corpus was extended,PreDist
+T287,LIMITATION,verification/studies/isolated_cost_results_2026-12-24.md,,the native rule baseline is timed; Great Expectations is not,rule_baseline
+T288,COMPLETED,verification/studies/isolated_latency_results_2026-12-23.md,,,Rows per second
+T289,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,Serving latency
+T292,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,autoencoder_cap5000
+T295,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,autoencoder_cap5000
+T296,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,autoencoder_cap5000
+T298,LIMITATION,verification/scaling.md,,no controlled dimensionality sweep,8 colonnes
+T299,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,Serving latency
+T301,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,autoencoder_cap5000
+T302,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,autoencoder_cap5000
+T303,COMPLETED,paper/sections/06_record.tex,,,costq
+T305,SUPERSEDED,docs/thesis-remediation/10-imrad-synthesis.md,,superseded by the reconstructed manuscript structure,SUP
+T306,SUPERSEDED,docs/thesis-remediation/10-imrad-synthesis.md,,superseded by the reconstructed manuscript structure,SUP
+T322,COMPLETED,paper/sections/04_repro.tex,,,(?i)temporal
+T336,COMPLETED,paper/sections/05_appendix.tex,,availability statement added,github\.com/theobigand
+T337,OWNER_DEPENDENT,,,"release and DOI are publication actions, not authorised",
+T338,OWNER_DEPENDENT,,,"release and DOI are publication actions, not authorised",
+T339,COMPLETED,docs/roadmap/REPRODUCTION_2026-12-24.md,,reproduction records the commit,Commit
+T342,COMPLETED,docs/roadmap/REPRODUCTION_2026-12-24.md,,,arm64
+T344,LIMITATION,verification/reproducibility.md,,no newly obtained authorised copy,(?i)archive
+T345,COMPLETED,paper/sections/05_appendix.tex,,,not redistributed
+T349,OWNER_DEPENDENT,,,publishing scores needs a publication decision,
+T351,COMPLETED,research/tests/test_engine_leakage.py,,,def test_
+T365,OWNER_DEPENDENT,,,"release and DOI are publication actions, not authorised",
+T367,LIMITATION,verification/literature/source_readings_2026-12-23.md,,Holm (1979) and the classic taxonomies not read at source,Holm
+T368,LIMITATION,verification/literature/source_readings_2026-12-23.md,,Holm (1979) and the classic taxonomies not read at source,Holm
+T371,COMPLETED,paper/sections/05_appendix.tex,,availability statement added,github\.com/theobigand
+T372,OWNER_DEPENDENT,,,"funding, interests and institutional rules need the owner",
+T373,OWNER_DEPENDENT,,,"funding, interests and institutional rules need the owner",
+T377,COMPLETED,paper/sections/04_repro.tex,,,(?i)anonymi
+T378,OWNER_DEPENDENT,,,"funding, interests and institutional rules need the owner",
+T379,OWNER_DEPENDENT,,,"funding, interests and institutional rules need the owner",
+T381,LIMITATION,research/experimental_views.py,,no dataset with a complete set of business constraints,(?i)relational
+T382,LIMITATION,verification/literature/candidate_reviews_2026-12-24.md,,no eligible naturally annotated ETL source was found,"no eligible, independently annotated ETL"
+T383,COMPLETED,verification/studies/mechanism_sensitivity_results_2026-12-21.md,,,collective_shift
+T384,COMPLETED,verification/studies/mechanism_sensitivity_results_2026-12-21.md,,,collective_shift
+T385,COMPLETED,verification/pipeline_batch_faults.md,,,schema_drop
+T386,COMPLETED,verification/pipeline_batch_faults.md,,,schema_drop
+T387,LIMITATION,docs/roadmap/EVIDENCE_CLASSES_AND_TEMPORAL_PROTOCOLS_2026-12-20.md,,false alarms under ordinary seasonality not measured on ETL data,seasonal
+T388,DEFERRED,docs/roadmap/AIOPS_SYSTEM.md,,platform development; synthetic evidence only,retrain
+T389,DEFERRED,docs/roadmap/AIOPS_SYSTEM.md,,platform development; synthetic evidence only,retrain
+T390,LIMITATION,docs/roadmap/HUMAN_RULE_COST_PROTOCOL_2026-12-21.md,,needs a human study,(?i)participant
+T391,LIMITATION,docs/roadmap/HUMAN_RULE_COST_PROTOCOL_2026-12-21.md,,needs a human study,(?i)participant
+T392,DEFERRED,docs/roadmap/AIOPS_SYSTEM.md,,platform development; synthetic evidence only,retrain
+T393,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,Added peak memory
+T394,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,Added peak memory
+T395,DEFERRED,,,high-cardinality study not performed,
+T396,COMPLETED,paper/sections/03_platform.tex,,,[Aa]rchitecture
+T397,DEFERRED,docs/roadmap/AIOPS_SYSTEM.md,,platform development; synthetic evidence only,retrain
+T398,COMPLETED,docs/thesis-remediation/GOVERNANCE_DOR_DOD.md,,,Definition of Done
+T399,COMPLETED,docs/thesis-remediation/GOVERNANCE_DOR_DOD.md,,,Definition of Done
+T400,COMPLETED,docs/thesis-remediation/GOVERNANCE_DOR_DOD.md,,,Definition of Done
+T401,COMPLETED,docs/thesis-remediation/GOVERNANCE_DOR_DOD.md,,,Definition of Done
+T402,COMPLETED,verification/studies/run_count_reconciliation_2026-12-23.md,,,repeated attempts
+T404,DEFERRED,,,legacy pool archives are not replayed; kept immutable and labelled,
+T405,LIMITATION,verification/typed_mixed.md,,8 small tables have no typed experiment,(?i)mixed|mixte
+T406,LIMITATION,verification/studies/natural_temporal_results_2026-12-23.md,,ten labelled chronological datasets not reached,MetroPT
+T407,COMPLETED,verification/studies/exploratory_e8_fit_cap_results_2026-12-20.md,,,(?i)cap
+T408,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,load average
+T409,LIMITATION,verification/validity_study.md,,ten seeds not reached on the legacy pool,V1
+T410,OWNER_DEPENDENT,,,needs a second machine or an independent person,
+T411,COMPLETED,docs/thesis-remediation/GOVERNANCE_DOR_DOD.md,,,Definition of Done
+T412,COMPLETED,tests/test_manuscript_claims.py,,,def test_
+T413,LIMITATION,verification/studies/robustness_extension_results_2026-12-22.md,,"intervals on contrasts, not on every severity curve",90%
+T414,COMPLETED,docs/roadmap/HYBRID_FOLLOWUP_PROTOCOL_2026-12-24.md,,,(?i)fail
+T415,COMPLETED,docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-24.md,,,Claim
+T416,COMPLETED,verification/pipeline_batch_faults.md,,,schema_drop
+T423,LIMITATION,verification/studies/batch_pilot_results_2026-12-19.md,,"six of eight series; one too small, one not run",plumbing
+T424,LIMITATION,verification/studies/batch_pilot_results_2026-12-19.md,,"12 sources, below the 24 to 48 asked",12 provenance clusters
+T425,COMPLETED,verification/corpus_technical_audit.md,,,245 / 246 passed
+T427,COMPLETED,paper/sections/00_front.tex,,,natural data-quality faults are rarely labelled
+T428,LIMITATION,docs/roadmap/EVIDENCE_CLASSES_AND_TEMPORAL_PROTOCOLS_2026-12-20.md,,no naturally labelled ETL batches,(?i)natural
+T429,COMPLETED,docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-24.md,,,Claim
+T430,COMPLETED,verification/corpus_disposition_audit_2026-12-06.md,,,(?i)cluster
+T437,COMPLETED,docs/thesis-remediation/13-pipeline-level-study.md,,,C2a

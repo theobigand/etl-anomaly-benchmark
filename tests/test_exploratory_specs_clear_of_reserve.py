@@ -1,4 +1,4 @@
-"""No exploratory study spec of the fifth study onward names a table of the protected reserve."""
+"""No exploratory study spec names a table of the protected reserve."""
 
 from __future__ import annotations
 
@@ -20,14 +20,10 @@ def reserved() -> set[str]:
 
 def test_every_spec_of_the_later_studies_is_clear_of_the_reserve():
     protected = reserved()
-    specs = [
-        p
-        for pattern in ("exploratory-e[5-9]*", "exploratory-e10*")
-        for p in EV.glob(f"{pattern}/study_spec*.json")
-    ]
-    assert len(specs) >= 13 and len(protected) >= 81
+    specs = list(EV.glob("*/study_spec*.json"))
+    assert len(specs) >= 29 and len(protected) >= 81
     for spec in specs:
-        groups = {p["group"] for p in json.loads(spec.read_text())["participations"]}
+        groups = {p["group"] for p in json.loads(spec.read_text()).get("participations", [])}
         assert not groups & protected, spec.name
 
 
