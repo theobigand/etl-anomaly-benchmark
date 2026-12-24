@@ -145,6 +145,12 @@ The simulator, the fault families and the methods have one author: a method can 
 both. Simulated scenarios say nothing about real incident rates. A diagnosis is a ranked candidate. Every table states
 its pool, denominator and number of incidents. Development results are labelled as such wherever they appear.
 
+**Open point recorded on 2026-12-24, nothing changed by it.** Under the sudden-change condition the simulated pipeline
+is saturated, so periods without any injected fault have a data age of about half an hour. Whether staying quiet there
+is a sensible requirement has to be decided, with the owner, before this protocol is submitted; no threshold,
+condition or earlier result is altered retrospectively. Owner decisions on the limits and the reserved families:
+[DR-0009](../architecture/decisions/DR-0009-advisory-operation-and-reserved-evidence.md).
+
 ## 12. Authorization
 
 A campaign on the reserved families needs a record, written by the owner outside this file, approving: this protocol and

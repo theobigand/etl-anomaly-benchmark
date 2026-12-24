@@ -1,0 +1,148 @@
+{
+ "alerts": 40,
+ "alerts_outside_any_injection": 5,
+ "evidence_class": "failure injection on the live local stack",
+ "faults": {
+  "bad_data": {
+   "abstained": 4,
+   "delays_s": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "detected": 5,
+   "reasons": {
+    "possibly a false alert": 4
+   },
+   "right": 1,
+   "right_without_rule": 5,
+   "trials": 5,
+   "wrong": 0,
+   "wrong_without_rule": 0
+  },
+  "broker_paused": {
+   "abstained": 5,
+   "delays_s": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "detected": 5,
+   "reasons": {
+    "possibly a false alert": 5
+   },
+   "right": 0,
+   "right_without_rule": 5,
+   "trials": 5,
+   "wrong": 0,
+   "wrong_without_rule": 0
+  },
+  "duplicate_redelivery": {
+   "abstained": 5,
+   "delays_s": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "detected": 5,
+   "reasons": {
+    "possibly a false alert": 5
+   },
+   "right": 0,
+   "right_without_rule": 5,
+   "trials": 5,
+   "wrong": 0,
+   "wrong_without_rule": 0
+  },
+  "processor_crash_loop": {
+   "abstained": 0,
+   "delays_s": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "detected": 5,
+   "reasons": {},
+   "right": 5,
+   "right_without_rule": 0,
+   "trials": 5,
+   "wrong": 0,
+   "wrong_without_rule": 0
+  },
+  "processor_slow": {
+   "abstained": 5,
+   "delays_s": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "detected": 5,
+   "reasons": {
+    "ambiguous causes": 5
+   },
+   "right": 0,
+   "right_without_rule": 0,
+   "trials": 5,
+   "wrong": 0,
+   "wrong_without_rule": 5
+  },
+  "source_stopped": {
+   "abstained": 5,
+   "delays_s": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "detected": 5,
+   "reasons": {
+    "possibly a false alert": 5
+   },
+   "right": 0,
+   "right_without_rule": 5,
+   "trials": 5,
+   "wrong": 0,
+   "wrong_without_rule": 0
+  },
+  "warehouse_lock": {
+   "abstained": 5,
+   "delays_s": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "detected": 5,
+   "reasons": {
+    "possibly a false alert": 5
+   },
+   "right": 0,
+   "right_without_rule": 5,
+   "trials": 5,
+   "wrong": 0,
+   "wrong_without_rule": 0
+  }
+ },
+ "runs": 5,
+ "totals": {
+  "abstained": 29,
+  "detected": 35,
+  "right": 6,
+  "right_without_rule": 25,
+  "trials": 35,
+  "wrong": 0,
+  "wrong_without_rule": 5
+ }
+}

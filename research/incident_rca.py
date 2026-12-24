@@ -62,16 +62,25 @@ TYPE_RULES = (
 ROOTS = tuple(SIGNATURES)
 
 
-def evidence(observed: np.ndarray, ref: Mapping[str, Any], alert: int) -> dict[str, Any]:
-    """What is known ``WAIT`` runs after the alert."""
+def evidence(
+    observed: np.ndarray, ref: Mapping[str, Any], alert: int, persist: str = "consecutive"
+) -> dict[str, Any]:
+    """What is known ``WAIT`` runs after the alert.
+
+    A signal moved when it is far from healthy on two of three consecutive runs, or with
+    ``persist="anywhere"`` on any two runs of the window.
+    """
     a, b = max(0, alert - 3), min(len(observed), alert + WAIT + 1)
     z = idt.zscores(observed, ref)[a:b]
     raw = observed[a:b]
     filled = np.nan_to_num(z)
     peak = filled[np.abs(filled).argmax(0), np.arange(filled.shape[1])]
     hot = np.abs(filled) > FAR
-    hot = hot & (np.vstack([np.zeros((1, hot.shape[1])), hot[:-1]]) + hot
-                 + np.vstack([hot[1:], np.zeros((1, hot.shape[1]))]) >= 2)  # fmt: skip
+    if persist == "anywhere":
+        hot = hot & (hot.sum(0) >= 2)
+    else:
+        hot = hot & (np.vstack([np.zeros((1, hot.shape[1])), hot[:-1]]) + hot
+                     + np.vstack([hot[1:], np.zeros((1, hot.shape[1]))]) >= 2)  # fmt: skip
     first = np.where(hot.any(0), hot.argmax(0), len(z))
     moved = {name: int(np.sign(peak[i])) for i, name in enumerate(iw.NAMES) if hot[:, i].any()}
     components: dict[str, dict[str, float]] = {}
@@ -166,7 +175,10 @@ class Learned:
 
 
 def cases(
-    periods: Sequence[iw.Period], model: Mapping[str, Any], ref: Mapping[str, Any]
+    periods: Sequence[iw.Period],
+    model: Mapping[str, Any],
+    ref: Mapping[str, Any],
+    persist: str = "consecutive",
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """One case per incident (seen or missed) and one per false alert."""
     found, false = [], []
@@ -180,7 +192,7 @@ def cases(
             if hit is not None:
                 alert = max(hit, incident["start"])
                 case["alert"] = alert
-                case["seen"] = evidence(p.observed, ref, alert)
+                case["seen"] = evidence(p.observed, ref, alert, persist)
                 until = alert + WAIT
                 case["active"] = sorted(
                     {r for i in p.incidents if i["start"] <= until and i["end"] >= alert
@@ -189,7 +201,9 @@ def cases(
             found.append(case)
         y = idt.labels(p)
         false += [
-            {"seen": evidence(p.observed, ref, a)} for a, b in raised if not y[a : b + 1].any()
+            {"period": p.pid, "seen": evidence(p.observed, ref, a, persist)}
+            for a, b in raised
+            if not y[a : b + 1].any()
         ]
     return found, false
 

@@ -1,0 +1,124 @@
+{
+ "adopted": true,
+ "evidence_class": "simulated operational scenario",
+ "plan": "docs/roadmap/AIOPS_RELIABILITY_PLAN.md",
+ "results": {
+  "evaluation": {
+   "after": {
+    "abstains_on_unidentifiable": 1.0,
+    "confident_wrong": 0.029411764705882353,
+    "correct_of_all": 0.5882352941176471,
+    "coverage": 0.6176470588235294,
+    "false_alerts": 17,
+    "identifiable": 34,
+    "names_on_false_alerts": 0.058823529411764705,
+    "right_among_names": 0.9090909090909091,
+    "unidentifiable": 1,
+    "wrong_or_baseless_per_case": 0.038461538461538464
+   },
+   "before": {
+    "abstains_on_unidentifiable": 1.0,
+    "confident_wrong": 0.058823529411764705,
+    "correct_of_all": 0.8529411764705882,
+    "coverage": 0.9117647058823529,
+    "false_alerts": 17,
+    "identifiable": 34,
+    "names_on_false_alerts": 0.4117647058823529,
+    "right_among_names": 0.7631578947368421,
+    "unidentifiable": 1,
+    "wrong_or_baseless_per_case": 0.17307692307692307
+   },
+   "change_in_right_among_names": [
+    0.03375102945620571,
+    0.2777777777777778
+   ],
+   "reasons": {
+    "ambiguous causes": 3,
+    "insufficient evidence": 9,
+    "named": 22,
+    "possibly a false alert": 16
+   },
+   "tasks": 45
+  },
+  "transfer": {
+   "after": {
+    "abstains_on_unidentifiable": 0.0,
+    "confident_wrong": 0.0,
+    "correct_of_all": 0.5625,
+    "coverage": 0.5625,
+    "false_alerts": 19,
+    "identifiable": 16,
+    "names_on_false_alerts": 0.05263157894736842,
+    "right_among_names": 0.9,
+    "unidentifiable": 0,
+    "wrong_or_baseless_per_case": 0.02857142857142857
+   },
+   "before": {
+    "abstains_on_unidentifiable": 0.0,
+    "confident_wrong": 0.0,
+    "correct_of_all": 0.6875,
+    "coverage": 0.6875,
+    "false_alerts": 19,
+    "identifiable": 16,
+    "names_on_false_alerts": 0.3684210526315789,
+    "right_among_names": 0.6111111111111112,
+    "unidentifiable": 0,
+    "wrong_or_baseless_per_case": 0.2
+   },
+   "change_in_right_among_names": [
+    0.0892857142857143,
+    0.5
+   ],
+   "reasons": {
+    "insufficient evidence": 11,
+    "named": 10,
+    "possibly a false alert": 9
+   },
+   "tasks": 30
+  }
+ },
+ "rules_compared": 4,
+ "scale": 0.15,
+ "seed": 7002,
+ "selected": {
+  "margin": 0.1,
+  "own": 1,
+  "persist": "anywhere",
+  "probability": 0.5,
+  "score": 0.0
+ },
+ "validation": {
+  "after": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.08695652173913043,
+   "correct_of_all": 0.6086956521739131,
+   "coverage": 0.6956521739130435,
+   "false_alerts": 14,
+   "identifiable": 23,
+   "names_on_false_alerts": 0.0,
+   "right_among_names": 0.875,
+   "unidentifiable": 1,
+   "wrong_or_baseless_per_case": 0.05263157894736842
+  },
+  "before": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.08695652173913043,
+   "correct_of_all": 0.782608695652174,
+   "coverage": 0.8695652173913043,
+   "false_alerts": 14,
+   "identifiable": 23,
+   "names_on_false_alerts": 0.5714285714285714,
+   "right_among_names": 0.6428571428571429,
+   "unidentifiable": 1,
+   "wrong_or_baseless_per_case": 0.2631578947368421
+  }
+ },
+ "weights": [
+  0.8268685359441577,
+  0.8343911786628365,
+  0.1439098160703507,
+  0.9259884981942472,
+  0.6709950157523674,
+  -3.1193790385168114
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "alerts": 8,
+ "alerts_outside_any_injection": 1,
+ "evidence_class": "failure injection on the live local stack, one trial per fault per run",
+ "seconds": 546,
+ "threshold": 9.591581091193483,
+ "trials": [
+  {
+   "answer": [
+    "warehouse",
+    "host"
+   ],
+   "answer_without_rule": [
+    "warehouse",
+    "host"
+   ],
+   "component": "warehouse",
+   "delay_s": 0,
+   "detected": true,
+   "end": 115.02996487500786,
+   "fault": "warehouse_lock",
+   "moved": [
+    "broker.backlog",
+    "marts.freshness_s",
+    "processor.rate",
+    "warehouse.lock_wait_ms"
+   ],
+   "named": false,
+   "named_without_rule": true,
+   "reason": "possibly a false alert",
+   "start": 90.01027433300624
+  },
+  {
+   "answer": [
+    "source"
+   ],
+   "answer_without_rule": [
+    "source"
+   ],
+   "component": "source",
+   "delay_s": 0,
+   "detected": true,
+   "end": 180.0380979170004,
+   "fault": "bad_data",
+   "moved": [
+    "broker.backlog",
+    "marts.bad_fraction"
+   ],
+   "named": false,
+   "named_without_rule": true,
+   "reason": "possibly a false alert",
+   "start": 155.03505008299544
+  },
+  {
+   "answer": [
+    "source"
+   ],
+   "answer_without_rule": [
+    "source"
+   ],
+   "component": "source",
+   "delay_s": 0,
+   "detected": true,
+   "end": 245.0442354580009,
+   "fault": "duplicate_redelivery",
+   "moved": [
+    "marts.duplicate_fraction"
+   ],
+   "named": false,
+   "named_without_rule": true,
+   "reason": "possibly a false alert",
+   "start": 220.04335208299744
+  },
+  {
+   "answer": [
+    "processor",
+    "host"
+   ],
+   "answer_without_rule": [
+    "host"
+   ],
+   "component": "processor",
+   "delay_s": 0,
+   "detected": true,
+   "end": 310.05511412500346,
+   "fault": "processor_slow",
+   "moved": [
+    "broker.backlog",
+    "marts.freshness_s",
+    "processor.latency_ms",
+    "processor.rate"
+   ],
+   "named": false,
+   "named_without_rule": true,
+   "reason": "ambiguous causes",
+   "start": 285.0450817920064
+  },
+  {
+   "answer": [
+    "processor"
+   ],
+   "answer_without_rule": [],
+   "component": "processor",
+   "delay_s": 0,
+   "detected": true,
+   "end": 375.05624066700693,
+   "fault": "processor_crash_loop",
+   "moved": [
+    "broker.backlog",
+    "processor.errors",
+    "processor.latency_ms",
+    "processor.rate",
+    "processor.restarts"
+   ],
+   "named": true,
+   "named_without_rule": false,
+   "reason": "",
+   "start": 350.0555856669962
+  },
+  {
+   "answer": [
+    "broker",
+    "host"
+   ],
+   "answer_without_rule": [
+    "broker",
+    "host"
+   ],
+   "component": "broker",
+   "delay_s": 0,
+   "detected": true,
+   "end": 440.3326032920013,
+   "fault": "broker_paused",
+   "moved": [
+    "broker.backlog",
+    "broker.errors",
+    "marts.freshness_s",
+    "processor.rate"
+   ],
+   "named": false,
+   "named_without_rule": true,
+   "reason": "possibly a false alert",
+   "start": 415.0662563750084
+  },
+  {
+   "answer": [
+    "source",
+    "host"
+   ],
+   "answer_without_rule": [
+    "source",
+    "host"
+   ],
+   "component": "source",
+   "delay_s": 1,
+   "detected": true,
+   "end": 505.33449670800474,
+   "fault": "source_stopped",
+   "moved": [
+    "marts.freshness_s",
+    "processor.rate",
+    "source.rate"
+   ],
+   "named": false,
+   "named_without_rule": true,
+   "reason": "possibly a false alert",
+   "start": 480.3330968329974
+  }
+ ]
+}

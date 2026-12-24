@@ -1028,6 +1028,14 @@
    "level": "L2",
    "reason": "It calibrates and scores the operational detectors and alert correlation, so a defect changes operational development results, never a scientific one. It reads no benchmark view and no scientific code imports it."
   },
+  "research/incident_adapt.py": {
+   "level": "L2",
+   "reason": "It compares candidate operational detectors under workload change, so a defect changes operational development results, never a scientific one. It reads no benchmark view and no scientific code imports it."
+  },
+  "research/incident_abstain.py": {
+   "level": "L2",
+   "reason": "It decides when an advisory diagnosis names no component, so a defect changes advisory records, never a scientific result. It reads no benchmark view and no scientific code imports it."
+  },
   "research/incident_rca.py": {
    "level": "L2",
    "reason": "It ranks candidate components and forecasts for simulated incidents, so a defect changes an advisory diagnosis, never a scientific result. It reads no benchmark view and no scientific code imports it."

@@ -9,33 +9,33 @@
  "kind": "local focused measurement; not the controller campaign, not attested",
  "modules": {
   "research/incident_diagnosis.py": {
-   "eligible": 731,
-   "killed": 691,
+   "eligible": 743,
+   "killed": 705,
    "level": "L2",
-   "raw_score": 94.53,
-   "source_sha256": "ce3d72183854ac2b51c14cac49a6fe8a73d2dd84dfc7a8a6182941d070ec619b",
+   "raw_score": 94.89,
+   "source_sha256": "150c171b596b4e021916f2ac887e7b999d9be0e0d56146540947cc9d24602bda",
    "status": "PASS_RAW",
-   "survived": 40,
+   "survived": 38,
    "threshold": 90
   },
   "research/mlflow_import.py": {
-   "eligible": 762,
-   "killed": 723,
+   "eligible": 941,
+   "killed": 888,
    "level": "L2",
-   "raw_score": 94.88,
-   "source_sha256": "78843bb9a920da561114096e04ac59c6eaced2d282d38e9ef571ee278a77b8c0",
+   "raw_score": 94.37,
+   "source_sha256": "fb7f10296612fd496004cffc8b7e8dcb18c26b701911f5ab1e50be36005f9503",
    "status": "PASS_RAW",
-   "survived": 39,
+   "survived": 53,
    "threshold": 90
   },
   "research/model_lifecycle.py": {
-   "eligible": 1330,
-   "killed": 1253,
+   "eligible": 1484,
+   "killed": 1382,
    "level": "L2",
-   "raw_score": 94.21,
-   "source_sha256": "96b4c3a4c2104f396dda1c666dc98392e78e4f9f2e46e762f7e1b6fc28814cdf",
+   "raw_score": 93.13,
+   "source_sha256": "859fc6d28adbdc9adf5bbe8bf8d5ea0f8af9a0b99137adcf53323a3de6059bd5",
    "status": "PASS_RAW",
-   "survived": 77,
+   "survived": 102,
    "threshold": 90
   }
  },
@@ -217,5 +217,6 @@
    "research.model_lifecycle.x_main__mutmut_92",
    "research.model_lifecycle.x_main__mutmut_97"
   ]
- }
+ },
+ "updated_2026_12_24": "reliability round: model_lifecycle, incident_diagnosis, mlflow_import measured again at aa32a03a3f6a; a timeout counts as killed"
 }

@@ -1,0 +1,44 @@
+[
+ {
+  "fault": "warehouse_lock",
+  "component": "warehouse",
+  "start": 90.01011641700461,
+  "end": 115.02240962500218
+ },
+ {
+  "fault": "bad_data",
+  "component": "source",
+  "start": 155.02893483400112,
+  "end": 180.03895700001158
+ },
+ {
+  "fault": "duplicate_redelivery",
+  "component": "source",
+  "start": 220.04904774999886,
+  "end": 245.05144066701178
+ },
+ {
+  "fault": "processor_slow",
+  "component": "processor",
+  "start": 285.0615270420094,
+  "end": 310.0685570839996
+ },
+ {
+  "fault": "processor_crash_loop",
+  "component": "processor",
+  "start": 350.06876012501016,
+  "end": 375.0780399590003
+ },
+ {
+  "fault": "broker_paused",
+  "component": "broker",
+  "start": 415.07812141699833,
+  "end": 440.33218425000086
+ },
+ {
+  "fault": "source_stopped",
+  "component": "source",
+  "start": 480.34020729199983,
+  "end": 505.3502888750081
+ }
+]
