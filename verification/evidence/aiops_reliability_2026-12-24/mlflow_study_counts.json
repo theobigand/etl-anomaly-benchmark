@@ -1,0 +1,36 @@
+{
+ "tracked_by_study": {
+  "exploratory-e1-2026-12-04": 1098,
+  "exploratory-e10-factorial-2026-12-20": 1260,
+  "exploratory-e11-best-achievable-2026-12-21": 232,
+  "exploratory-e11-equal-resource-2026-12-21": 612,
+  "exploratory-e12-mechanism-sensitivity-20261229": 585,
+  "exploratory-e12-mechanism-sensitivity-20261230": 590,
+  "exploratory-e13-robustness-extension-20261229": 510,
+  "exploratory-e13-robustness-extension-20261230": 510,
+  "exploratory-e14-duplicates-20261229": 72,
+  "exploratory-e14-duplicates-20261230": 36,
+  "exploratory-e1b-ts-dtype-2026-12-04": 405,
+  "exploratory-e2-structural-2026-12-04": 272,
+  "exploratory-e3-new-clusters-2026-12-05": 675,
+  "exploratory-e4-small-sources-2026-12-06": 3243,
+  "exploratory-e5-non-uci-2026-12-19": 1125,
+  "exploratory-e6-neural-2026-12-20": 748,
+  "exploratory-e7-tuning-2026-12-20": 1483,
+  "exploratory-e7-tuning-seed2-2026-12-20": 592,
+  "exploratory-e7-tuning-seed3-2026-12-20": 592,
+  "exploratory-e8-fit-cap-2026-12-20": 1246,
+  "exploratory-e9-tuned-neural-2026-12-20": 960,
+  "ts-scaling-sensitivity-2026-12-04": 36,
+  "unit-pilot-2026-12-04": 215
+ },
+ "committed_reports": {
+  "exploratory-e5-non-uci-2026-12-19": {
+   "completed_runs": {
+    "campaign_report_worst_case.json": 1125,
+    "campaign_report_best_case.json": 1125
+   },
+   "tracked": 1125
+  }
+ }
+}
