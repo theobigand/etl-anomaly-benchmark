@@ -11,4 +11,4 @@ Model-assisted reading; no human verification is claimed. Follows `cited_sources
 | Holm 1979 | original inaccessible; method read in full in a secondary source (Abdi 2010, [author copy](https://personal.utdallas.edu/~herve/abdi-Holm2010-pretty.pdf)) | the described method agrees with the secondary source; the original is **not** verified |
 | Khatri and Brown 2010 | abstract only, as a fetch summary; publisher refused access | **not** verified; the sentence was narrowed to what the title and record show |
 
-Of 34 cited works: 32 are read in full or in part and 2 are not verified at source (Holm's original, Khatri and Brown). Partial readings stay partial.
+Of 34 cited works: 32 are read in full or in part and 2 are not verified at source (Holm's original, Khatri and Brown). Partial readings stay partial. Update 2026-12-24: Khatri and Brown is no longer cited, so the manuscript cites 33 works and only Holm is unread.
