@@ -146,12 +146,13 @@ def connector_rows(log: Path | None) -> Iterable[list[Any]]:
 
 AIOPS_COLUMNS = {
     "raw_incident": "incident_id varchar, pipeline_run_id varchar, component varchar, "
-    "status varchar, leading_cause varchar, candidates varchar, advice varchar, "
-    "model_version varchar, provenance varchar",
-    "raw_model_window": "window_name varchar, model_version varchar, prediction_psi double, "
-    "recall double, false_alert_rate double, action varchar",
-    "raw_aiops_method": "task varchar, method varchar, coverage double, "
-    "correct_of_all double, average_precision double",
+    "status varchar, leading_cause varchar, candidates varchar, confidence_margin double, "
+    "also_suspected varchar, propagation varchar, interacting varchar, advice varchar, "
+    "model_version varchar, model_status varchar, provenance varchar",
+    "raw_model_window": "window_name varchar, model_version varchar, largest_input_psi double, "
+    "recall double, false_per_1000 double, action varchar",
+    "raw_aiops_method": "pool varchar, task varchar, method varchar, coverage double, "
+    "correct_of_all double, average_precision double, recall double, false_per_1000 double",
 }
 
 
@@ -160,7 +161,7 @@ def aiops_rows(directory: Path | None) -> dict[str, list[list[Any]]]:
     rows: dict[str, list[list[Any]]] = {name: [] for name in AIOPS_COLUMNS}
     if directory is None:
         return rows
-    incidents = AIOPS_COLUMNS["raw_incident"].replace(" varchar", "").split(", ")
+    incidents = [c.split()[0] for c in AIOPS_COLUMNS["raw_incident"].split(", ")]
     for line in (directory / "incidents.jsonl").read_text().splitlines():
         record = json.loads(line)
         rows["raw_incident"].append([record[name] for name in incidents])
@@ -169,18 +170,32 @@ def aiops_rows(directory: Path | None) -> dict[str, list[list[Any]]]:
         seen = window["monitor"]
         quality = seen["quality"]
         rows["raw_model_window"].append(
-            [name, seen["model"], seen["prediction_psi"], quality["recall"],
-             quality["false_alert_rate"], window["adaptation"]["action"]]
+            [name, seen["model"], seen["largest_input_psi"], quality["recall"],
+             quality["false_per_1000_healthy_runs"], window["adaptation"]["action"]]
         )  # fmt: skip
-    diagnosis = json.loads((directory / "diagnosis.json").read_text())
-    for task, key in (("cause_kind", "kind"), ("component", "component")):
-        for method, found in diagnosis["root_cause"][key].items():
-            rows["raw_aiops_method"].append(
-                [task, method, found["coverage"], found["correct_of_all"], None]
-            )
-    for method in ("logistic", "previous_duration"):
-        score = diagnosis["prediction"][method]["average_precision"]
-        rows["raw_aiops_method"].append(["prediction", method, None, None, score])
+    report = json.loads((directory / "diagnosis.json").read_text())
+    methods = rows["raw_aiops_method"]
+    for method, entry in report["detection"]["methods"].items():
+        for pool, found in entry["primary"].items():
+            methods.append(
+                [pool, "detection", method, None, None, None, found["recall"],
+                 found["false_per_1000_healthy_runs"]]
+            )  # fmt: skip
+    for pool, tasks in report["diagnosis"].items():
+        for task in ("component", "type"):
+            for method, found in tasks[task].items():
+                methods.append(
+                    [pool, task, method, found["coverage"], found["correct_of_all"],
+                     None, None, None]
+                )  # fmt: skip
+    for pool, horizons in report["prediction"].items():
+        for horizon, entry in horizons.items():
+            for method, found in entry.items():
+                if isinstance(found, dict):
+                    score = found["average_precision"]
+                    methods.append(
+                        [pool, f"prediction_{horizon}", method, None, None, score, None, None]
+                    )
     return rows
 
 

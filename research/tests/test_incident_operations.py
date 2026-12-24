@@ -1,0 +1,270 @@
+"""Simulator, detection, correlation, diagnosis, prediction and model gates (#356, #359-#361)."""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import incident_detect as idt  # noqa: E402
+import incident_diagnosis as diag  # noqa: E402
+import incident_rca as rca  # noqa: E402
+import incident_world as iw  # noqa: E402
+import model_lifecycle as ml  # noqa: E402
+
+GOLDEN = Path(__file__).parent / "golden" / "operations"
+TIMINGS = ("ms_per_run", "at")
+
+
+def plain(value):
+    """Rounded and without timings, so a golden file is stable."""
+    if isinstance(value, dict):
+        return {str(k): plain(v) for k, v in value.items() if k not in TIMINGS}
+    if isinstance(value, (list, tuple, set)):
+        return [plain(v) for v in (sorted(value) if isinstance(value, set) else value)]
+    if isinstance(value, (float, np.floating)):
+        return None if np.isnan(value) else round(float(value), 6)
+    if isinstance(value, (bool, np.bool_)):
+        return bool(value)
+    if isinstance(value, np.integer):
+        return int(value)
+    return value
+
+
+def golden(name, value):
+    path = GOLDEN / f"{name}.json"
+    found = plain(value)
+    if os.environ.get("WRITE_GOLDEN"):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(found, indent=1, sort_keys=True) + "\n")
+    assert json.loads(json.dumps(found)) == json.loads(path.read_text())
+
+
+@pytest.fixture(scope="module")
+def pools():
+    return {
+        "train": iw.generate("development", 1, 44),
+        "validation": iw.generate("development", 2, 44),
+        "test": iw.generate("development", 3, 44),
+        "transfer": iw.generate("transfer", 4, 20),
+    }
+
+
+def test_a_period_is_reproducible_and_its_truth_comes_from_the_twin(pools):
+    again = iw.generate("development", 1, 44)
+    for a, b in zip(pools["train"], again, strict=True):
+        assert a.pid == b.pid and a.family == b.family and a.incidents == b.incidents
+        assert np.array_equal(a.observed, b.observed, equal_nan=True)
+    assert sum(p.family == "healthy" for p in pools["train"]) == 13
+    assert all(not p.incidents for p in pools["train"] if p.family == "healthy")
+    assert not any(p.family in p.pid for p in pools["train"])
+    every = [p for v in pools.values() for p in v]
+    golden(
+        "world",
+        {
+            p.pid: {
+                "family": p.family,
+                "incidents": p.incidents,
+                "seen": np.nansum(p.observed, axis=0),
+                "missing": int(np.isnan(p.observed).sum()),
+            }
+            for p in every
+        },
+    )
+
+
+def test_backpressure_shows_upstream_of_its_cause(pools):
+    lock = next(i for p in pools["train"] if p.family == "warehouse_lock" for i in p.incidents)
+    assert lock["roots"] == ["warehouse"]
+    assert ("processor", "broker") in lock["edges"] and ("warehouse", "processor") in lock["edges"]
+
+
+def test_signals_are_late_or_missing_but_never_invented():
+    healthy = iw.period("x", "healthy", 5)
+    assert healthy.incidents == [] and np.isnan(healthy.observed).any()
+    late = [i for i, s in enumerate(iw.SIGNALS) if s[2] == "quality"]
+    assert np.isnan(healthy.observed[:2, late]).all()
+    blind = iw.period("y", "blind_spot", 6)
+    (incident,) = blind.incidents
+    assert not incident["identifiable"]
+    lost = [i for i, s in enumerate(iw.SIGNALS) if s[0] in ("processor", "warehouse")]
+    assert np.isnan(blind.observed[incident["start"] + 2 :, lost]).all()
+
+
+@pytest.mark.parametrize("condition", iw.CONDITIONS)
+def test_each_condition_changes_the_load_only_where_it_says(condition):
+    found = iw.period("x", "healthy", 7, condition).observed
+    base = iw.period("x", "healthy", 7).observed
+    rate = iw.INDEX["source.rate"]
+    changed = np.nan_to_num(found[:, rate] - base[:, rate])
+    golden(f"condition_{condition}", {"first": changed[:60].sum(), "rest": changed[60:].sum()})
+
+
+def test_reserved_families_and_pools_cannot_be_generated():
+    for pool in ("reserved", "other"):
+        with pytest.raises(PermissionError, match="needs an authorization record"):
+            iw.generate(pool, 1, 4)
+    for family in iw.RESERVED:
+        with pytest.raises(PermissionError, match="is reserved for an authorized campaign"):
+            iw.period("x", family, 1)
+    with pytest.raises(ValueError, match="^unknown family: nothing$"):
+        iw.period("x", "nothing", 1)
+    noise = iw._noise(np.random.default_rng(1), "normal", False)
+    with pytest.raises(ValueError, match="^unknown fault: melt on host$"):
+        iw.simulate([iw.Fault("melt", "host", 0, 5, 1.0)], noise)
+
+
+def test_alerts_join_small_gaps_and_outcomes_count_the_right_denominators():
+    flags = np.zeros(20, bool)
+    flags[[1, 2, 5, 9, 15]] = True
+    assert idt.alerts(flags) == [(1, 5), (9, 9), (15, 15)]
+    period = iw.Period(
+        "p",
+        "f",
+        np.zeros((20, len(iw.SIGNALS))),
+        [{"start": 4, "end": 8}, {"start": 17, "end": 19}],
+    )
+    assert idt.outcome(period, flags) == {
+        "family": "f",
+        "runs": 20,
+        "healthy": 12,
+        "flagged_healthy": 4,
+        "alerts": 3,
+        "false": 2,
+        "incidents": [{"hit": True, "delay": 0}, {"hit": False, "delay": None}],
+    }
+    other = idt.outcome(period, np.zeros(20, bool))
+    summary = idt.summary([idt.outcome(period, flags), other])
+    assert summary["false_per_1000_healthy_runs"] == pytest.approx(1000 * 2 / 24)
+    assert summary["false_per_healthy_hour"] == pytest.approx(1000 * 2 / 24 * 60 / 1000)
+    assert summary["recall"] == 0.25 and summary["missed_by_family"] == {"f": 3}
+    golden("summary", summary)
+
+
+def test_every_detector_stays_near_its_budget_and_is_scored_alike(pools):
+    report, models = idt.study(
+        pools["train"],
+        pools["validation"],
+        {"test": pools["test"], "transfer": pools["transfer"]},
+    )
+    golden("detection", report)
+    golden("models", {k: {"threshold": m["threshold"]} for k, m in models.items()})
+    with pytest.raises(ValueError, match="^unknown model kind: forest$"):
+        idt.fit("forest", pools["train"], pools["validation"])
+
+
+def test_correlation_and_grouping(pools):
+    items = [("source", 0, 5), ("broker", 6, 9), ("marts", 7, 9), ("host", 40, 41)]
+    assert idt.group(items, "none") == [[0], [1], [2], [3]]
+    assert idt.group(items, "time") == [[0, 1, 2], [3]]
+    assert idt.group(items, "topology") == [[0, 1], [2], [3]]
+    ref = idt.reference(pools["train"])
+    golden("correlation", idt.correlation(pools["test"], ref))
+
+
+def test_decisions_abstain_when_nothing_or_two_things_score():
+    assert rca.decide({}) == {"order": [], "named": False, "scores": {}}
+    assert rca.decide({"a": 0.0})["order"] == []
+    assert rca.decide({"a": 0.5})["named"]
+    assert not rca.decide({"a": 0.5, "b": 0.45})["named"]
+    assert rca.decide({"b": 0.5, "a": 0.6}) == {
+        "order": ["a", "b"],
+        "named": True,
+        "scores": {"a": 0.6, "b": 0.5},
+    }
+
+
+def test_diagnosis_tasks_are_scored_apart(pools):
+    model = ml.train("cusum", pools["train"], pools["validation"])
+    ref = idt.reference(pools["train"])
+    golden("diagnosis", rca.diagnosis(pools["train"], pools["test"], model, ref))
+    golden(
+        "prediction",
+        rca.prediction(
+            pools["train"], pools["validation"], pools["test"], ref, horizons=(15,), resamples=20
+        ),
+    )
+    lines = diag.console_lines(pools["test"], model, ref, "advisory")
+    golden("console", lines)
+    text = json.dumps(lines)
+    assert not any(word in text for word in (*iw.DEVELOPMENT, "identifiable", "roots"))
+
+
+def test_the_evaluation_writes_report_and_records(tmp_path, capsys):
+    report, lines = diag.analyse(tmp_path, seed=1, transfer=True, scale=0.15)
+    assert set(report["diagnosis"]) == set(report["prediction"]) == {"test", "transfer"}
+    assert report["serving"]["source"] == "fallback" and lines
+
+
+def test_qualification_and_gate_apply_every_criterion():
+    good = {
+        "incidents": 30,
+        "healthy_runs": 2000,
+        "false_per_1000_healthy_runs": 5.0,
+        "false_per_1000_upper95": 7.5,
+        "recall": 0.8,
+        "ms_per_run": 5.0,
+    }
+    assert all(ml.requirement(good).values())
+    worse = {
+        "incidents": 29,
+        "healthy_runs": 1999,
+        "false_per_1000_healthy_runs": 5.01,
+        "false_per_1000_upper95": 7.51,
+        "recall": 0.79,
+        "ms_per_run": 5.01,
+    }
+    assert not any(ml.requirement(worse).values())
+
+
+def test_promotion_needs_the_gate_and_a_damaged_champion_falls_back(tmp_path):
+    registry = ml.Registry(tmp_path / "r")
+    models = []
+    for kind, limit in (("rules", 1.0), ("rules", 2.0)):
+        model = {"kind": kind, "threshold": limit}
+        model["version"] = ml.version_of(model)
+        registry.add(model)
+        models.append(model)
+    first, second = models
+    assert registry.serving(first)[1] == "fallback"
+    registry.promote(first["version"], {"reason": "first"})
+    with pytest.raises(ValueError, match="needs a passed gate"):
+        registry.promote(second["version"], {"passed": False})
+    with pytest.raises(ValueError, match="no previous champion"):
+        registry.rollback("x")
+    with pytest.raises(ValueError, match="does not match"):
+        registry.add({**first, "threshold": 3.0})
+    found = ml.drills(tmp_path / "drill", first, second)
+    assert found == {
+        "failed_deployment_raised": True,
+        "champion_unchanged_by_it": True,
+        "damaged_champion_served": {"version": first["version"], "source": "previous"},
+    }
+
+
+def test_drift_without_outcomes_asks_a_person(tmp_path):
+    report = {"retrain_reasons": ["input drift: x"], "quality": None}
+    assert ml.adapt(None, report, [], {}, {}) == {
+        "action": "investigate",
+        "reason": "inputs drifted and no outcome is known",
+    }
+    assert ml.adapt(None, {"retrain_reasons": []}, [], {}, {}) == {
+        "action": "none",
+        "reason": "no trigger",
+    }
+    assert ml.psi(np.arange(100.0), np.arange(100.0)) == 0.0
+    assert ml.psi(np.arange(100.0), np.arange(100.0) + 50) > ml.PSI_LIMIT
+
+
+def test_the_lifecycle_and_its_command(tmp_path, capsys):
+    assert ml.main(["--out", str(tmp_path), "--periods", "40", "--log", str(tmp_path / "log")]) == 0
+    report = json.loads((tmp_path / "lifecycle.json").read_text())
+    for name in ("candidates", "windows"):
+        for entry in report[name].values():
+            entry.pop("conditions", None)
+    golden("lifecycle", report)
+    assert len((tmp_path / "log").read_text().splitlines()) == len(iw.CONDITIONS)

@@ -199,13 +199,13 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: [none, kept, promoted]
+                values: [none, kept, promoted, investigate]
   - name: mart_aiops_method
-    description: Compared root-cause and prediction methods. Grain (task, method).
+    description: Compared detection, diagnosis and prediction methods. Grain (pool, task, method).
     columns:
       - name: task
         data_tests:
           - accepted_values:
               arguments:
-                values: [cause_kind, component, prediction]
+                values: [detection, component, type, prediction_5, prediction_15, prediction_30]
 

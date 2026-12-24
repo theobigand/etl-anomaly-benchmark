@@ -2,7 +2,7 @@ UV_SYNC := uv sync --managed-python --python 3.11.17 --extra dev --extra deep --
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: explorer-check help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-gate verify-shard verify-fast-merge test-failed verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: incident-drill explorer-check help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-gate verify-shard verify-fast-merge test-failed verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides export-site-data build-site verify-site paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -272,6 +272,24 @@ aiops:
 	python research/model_lifecycle.py --out build/aiops
 	python research/incident_diagnosis.py --out build/aiops
 
+# faults injected into a real broker and database on this machine; one trial each
+DRILL_BROKER = etl-drill-broker
+DRILL_DB = etl-drill-db
+incident-drill:
+	docker run -d --rm --name $(DRILL_BROKER) -p 127.0.0.1:59092:9092 \
+		-e KAFKA_NODE_ID=1 -e KAFKA_PROCESS_ROLES=broker,controller \
+		-e KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093 -e KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER \
+		-e KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093 \
+		-e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:59092 \
+		-e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT \
+		-e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 apache/kafka:4.3.2
+	docker run -d --rm --name $(DRILL_DB) -p 127.0.0.1:55433:5432 -e POSTGRES_HOST_AUTH_METHOD=trust \
+		--tmpfs /var/lib/postgresql postgres:18.7
+	sleep 15
+	POSTGRES_DSN=postgresql://postgres@127.0.0.1:55433/postgres KAFKA_BOOTSTRAP=127.0.0.1:59092 \
+		python platform/incident_drill.py --out build/drill --broker-container $(DRILL_BROKER); \
+		status=$$?; docker rm -f -v $(DRILL_BROKER) $(DRILL_DB) >/dev/null; exit $$status
+
 # a separate compose project, so the check scripts' "down -v" never removes these records
 MLFLOW_RECORDS = GRAFANA_ADMIN_PASSWORD=unused POSTGRES_PASSWORD=unused \
 	docker compose -p etl-records -f platform/compose.yaml --profile mlops
@@ -280,10 +298,11 @@ STUDY = exploratory-e5-non-uci-2026-12-19
 
 mlflow-records: aiops
 	$(MLFLOW_RECORDS) up -d --wait mlflow
-	python research/mlflow_import.py sealed "$(ARTIFACTS)/exploratory_e5_2026-12-19"
+	python research/mlflow_import.py stores "$(ARTIFACTS)"
 	python research/mlflow_import.py tuning docs/roadmap/detector_tuning_study_2026-12-19.json
 	python research/mlflow_import.py models build/aiops/registry
-	python research/mlflow_import.py models build/aiops/registry-slower_platform
+	python research/mlflow_import.py models build/aiops/registry-sudden
+	python research/mlflow_import.py evaluation build/aiops
 	python research/mlflow_import.py compare $(STUDY) \
 		verification/evidence/$(STUDY)/analysis/campaign_report_best_case.json --out build/aiops/mlflow_compare.json
 
