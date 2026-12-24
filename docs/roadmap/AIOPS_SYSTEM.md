@@ -131,7 +131,7 @@ MLflow holds derived copies; the sealed store and the committed records stay aut
 
 | Experiment | Content |
 |---|---|
-| `scientific/sealed-runs` | every completed exploratory, pilot and sensitivity run of the durable store, checked against its manifest |
+| `scientific/sealed-runs` | 17,258 completed exploratory, pilot and sensitivity runs of the durable store; 17,061 result files match a store manifest and 197 are listed in none |
 | `scientific/tuning-records` | default and tuned records of one committed tuning study |
 | `operational/incident-model` | model versions, promotions and gate metrics |
 | `operational/incident-evaluation` | one run per detection method, budget and pool of a development evaluation |

@@ -212,6 +212,14 @@ def test_the_evaluation_writes_report_and_records(tmp_path, capsys):
     assert report["serving"]["source"] == "fallback" and lines
 
 
+def test_a_model_is_advisory_unless_its_lifecycle_run_qualified_it(tmp_path):
+    assert diag.model_status(tmp_path, "a").startswith("advisory")
+    serving = {"version": "a", "qualified": True}
+    (tmp_path / "lifecycle.json").write_text(json.dumps({"serving": serving}))
+    assert diag.model_status(tmp_path, "a") == "qualified"
+    assert diag.model_status(tmp_path, "b").startswith("advisory")
+
+
 def test_qualification_and_gate_apply_every_criterion():
     good = {
         "incidents": 30,
@@ -279,6 +287,9 @@ def test_drift_without_outcomes_asks_a_person(tmp_path):
 
 
 def test_the_lifecycle_and_its_command(tmp_path, capsys):
+    for stale in ("registry-drill", "registry-temporary"):  # left by an earlier run: must not count
+        (tmp_path / stale).mkdir()
+        (tmp_path / stale / "registry.json").write_text("not json")
     assert ml.main(["--out", str(tmp_path), "--periods", "40", "--log", str(tmp_path / "log")]) == 0
     report = json.loads((tmp_path / "lifecycle.json").read_text())
     for name in ("candidates", "windows"):

@@ -179,6 +179,15 @@ def from_logs(paths: Sequence[Path]) -> list[dict[str, Any]]:
     return lines
 
 
+def model_status(out: Path, version: str) -> str:
+    """Qualified only when the lifecycle run next to the registry says so of this version."""
+    path = out / "lifecycle.json"
+    serving = json.loads(path.read_text())["serving"] if path.is_file() else {}
+    if serving.get("version") == version and serving.get("qualified"):
+        return "qualified"
+    return "advisory: a person confirms each alert"
+
+
 def analyse(
     out: Path, seed: int = 2026, transfer: bool = False, scale: float = 1.0
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -192,8 +201,7 @@ def analyse(
     detection, models = idt.study(train, validation, pools)
     ref = idt.reference(train)
     registry = ml.Registry(out / "registry")
-    model, source = registry.serving(ml.train("cusum", train, validation))
-    status = "from the registry" if source != "fallback" else "not from the registry"
+    model, source = registry.serving(ml.train("rules", train, validation))
     report = {
         "evidence_class": "simulated operational scenario",
         "seed": seed,
@@ -203,7 +211,9 @@ def analyse(
         "diagnosis": {k: rca.diagnosis(train, v, model, ref) for k, v in pools.items()},
         "prediction": {k: rca.prediction(train, validation, v, ref) for k, v in pools.items()},
     }
-    return report, console_lines(pools["test"], model, ref, status)
+    return report, console_lines(
+        pools["test"], model, ref, model_status(out, model["version"])
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> int:

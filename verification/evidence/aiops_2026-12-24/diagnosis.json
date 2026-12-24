@@ -100,7 +100,7 @@
        "source_slowdown": 19,
        "warehouse_lock": 19
       },
-      "ms_per_run": 0.008951156833366744,
+      "ms_per_run": 0.010583684611143932,
       "periods": 300,
       "recall": 0.0,
       "recall_interval": [
@@ -137,7 +137,7 @@
        "silent_stall": 28,
        "warehouse_slow_growth": 16
       },
-      "ms_per_run": 0.010062630208267365,
+      "ms_per_run": 0.010569582458325991,
       "periods": 200,
       "recall": 0.0,
       "recall_interval": [
@@ -171,7 +171,7 @@
        "source_slowdown": 19,
        "warehouse_lock": 19
       },
-      "ms_per_run": 0.011375396986093418,
+      "ms_per_run": 0.010669538194431678,
       "periods": 300,
       "recall": 0.0,
       "recall_interval": [
@@ -197,7 +197,7 @@
        "silent_stall": 28,
        "warehouse_slow_growth": 16
       },
-      "ms_per_run": 0.011492500875040909,
+      "ms_per_run": 0.010792648437472963,
       "periods": 200,
       "recall": 0.0,
       "recall_interval": [
@@ -240,7 +240,7 @@
        "recurrence": 1,
        "source_outage": 3
       },
-      "ms_per_run": 0.007786118055567688,
+      "ms_per_run": 0.009128554972145745,
       "periods": 300,
       "recall": 0.8781512605042017,
       "recall_interval": [
@@ -275,7 +275,7 @@
        "silent_stall": 10,
        "warehouse_slow_growth": 3
       },
-      "ms_per_run": 0.006967771708332293,
+      "ms_per_run": 0.009228713541688194,
       "periods": 200,
       "recall": 0.8130841121495327,
       "recall_interval": [
@@ -305,7 +305,7 @@
        "recurrence": 1,
        "source_outage": 3
       },
-      "ms_per_run": 0.00730193691672159,
+      "ms_per_run": 0.009038217597258659,
       "periods": 300,
       "recall": 0.8781512605042017,
       "recall_interval": [
@@ -329,7 +329,7 @@
        "silent_stall": 10,
        "warehouse_slow_growth": 3
       },
-      "ms_per_run": 0.006542774291726043,
+      "ms_per_run": 0.009309971354165706,
       "periods": 200,
       "recall": 0.8130841121495327,
       "recall_interval": [
@@ -369,7 +369,7 @@
        "broker_outage": 2,
        "processor_degradation": 2
       },
-      "ms_per_run": 0.04100688773612799,
+      "ms_per_run": 0.05125084780552748,
       "periods": 300,
       "recall": 0.8991596638655462,
       "recall_interval": [
@@ -405,7 +405,7 @@
        "silent_stall": 1,
        "warehouse_slow_growth": 7
       },
-      "ms_per_run": 0.040681659729064755,
+      "ms_per_run": 0.049426462666663916,
       "periods": 200,
       "recall": 0.6448598130841121,
       "recall_interval": [
@@ -432,7 +432,7 @@
        "broker_outage": 2,
        "processor_degradation": 2
       },
-      "ms_per_run": 0.037919641777787345,
+      "ms_per_run": 0.047640771416707944,
       "periods": 300,
       "recall": 0.8991596638655462,
       "recall_interval": [
@@ -457,7 +457,7 @@
        "silent_stall": 1,
        "warehouse_slow_growth": 7
       },
-      "ms_per_run": 0.038268046875145956,
+      "ms_per_run": 0.04605589322924667,
       "periods": 200,
       "recall": 0.6448598130841121,
       "recall_interval": [
@@ -496,7 +496,7 @@
        "blind_spot": 5,
        "processor_degradation": 3
       },
-      "ms_per_run": 0.03727449883333773,
+      "ms_per_run": 0.05573527313885683,
       "periods": 300,
       "recall": 0.8907563025210085,
       "recall_interval": [
@@ -532,7 +532,7 @@
        "silent_stall": 1,
        "warehouse_slow_growth": 8
       },
-      "ms_per_run": 0.03691940364584904,
+      "ms_per_run": 0.05223716666660039,
       "periods": 200,
       "recall": 0.6448598130841121,
       "recall_interval": [
@@ -557,7 +557,7 @@
        "bad_data": 17,
        "blind_spot": 4
       },
-      "ms_per_run": 0.03791869097221934,
+      "ms_per_run": 0.052543802083366446,
       "periods": 300,
       "recall": 0.9117647058823529,
       "recall_interval": [
@@ -581,7 +581,7 @@
        "duplicate_redelivery": 20,
        "warehouse_slow_growth": 4
       },
-      "ms_per_run": 0.03757127256236951,
+      "ms_per_run": 0.048702130208312155,
       "periods": 200,
       "recall": 0.719626168224299,
       "recall_interval": [
@@ -621,7 +621,7 @@
        "broker_outage": 2,
        "processor_degradation": 2
       },
-      "ms_per_run": 0.03955863426391362,
+      "ms_per_run": 0.054983340861124615,
       "periods": 300,
       "recall": 0.8991596638655462,
       "recall_interval": [
@@ -657,7 +657,7 @@
        "silent_stall": 1,
        "warehouse_slow_growth": 7
       },
-      "ms_per_run": 0.03674646875000084,
+      "ms_per_run": 0.054572795999926406,
       "periods": 200,
       "recall": 0.6448598130841121,
       "recall_interval": [
@@ -684,7 +684,7 @@
        "broker_outage": 2,
        "processor_degradation": 2
       },
-      "ms_per_run": 0.040935223375021854,
+      "ms_per_run": 0.08519601388888987,
       "periods": 300,
       "recall": 0.8991596638655462,
       "recall_interval": [
@@ -709,7 +709,7 @@
        "silent_stall": 1,
        "warehouse_slow_growth": 7
       },
-      "ms_per_run": 0.03774408333326088,
+      "ms_per_run": 0.04678181077088084,
       "periods": 200,
       "recall": 0.6448598130841121,
       "recall_interval": [
@@ -747,7 +747,7 @@
        "blind_spot": 4,
        "processor_degradation": 2
       },
-      "ms_per_run": 0.007740159138949012,
+      "ms_per_run": 0.008866046291687881,
       "periods": 300,
       "recall": 0.9747899159663865,
       "recall_interval": [
@@ -781,7 +781,7 @@
        "broker_slowdown": 7,
        "warehouse_slow_growth": 15
       },
-      "ms_per_run": 0.006871402791603032,
+      "ms_per_run": 0.009138748270894817,
       "periods": 200,
       "recall": 0.794392523364486,
       "recall_interval": [
@@ -806,7 +806,7 @@
        "blind_spot": 1,
        "processor_degradation": 1
       },
-      "ms_per_run": 0.006429145249967405,
+      "ms_per_run": 0.009027017361101267,
       "periods": 300,
       "recall": 0.9915966386554622,
       "recall_interval": [
@@ -829,7 +829,7 @@
        "broker_slowdown": 7,
        "warehouse_slow_growth": 13
       },
-      "ms_per_run": 0.006483815979057302,
+      "ms_per_run": 0.016153729166641522,
       "periods": 200,
       "recall": 0.8130841121495327,
       "recall_interval": [
@@ -874,7 +874,7 @@
        "source_outage": 19,
        "source_slowdown": 18
       },
-      "ms_per_run": 0.005935161458384957,
+      "ms_per_run": 0.00923207638889936,
       "periods": 300,
       "recall": 0.4117647058823529,
       "recall_interval": [
@@ -910,7 +910,7 @@
        "silent_stall": 28,
        "warehouse_slow_growth": 14
       },
-      "ms_per_run": 0.005911822916611224,
+      "ms_per_run": 0.007823055541697007,
       "periods": 200,
       "recall": 0.32710280373831774,
       "recall_interval": [
@@ -942,7 +942,7 @@
        "source_outage": 10,
        "source_slowdown": 18
       },
-      "ms_per_run": 0.005926709486124714,
+      "ms_per_run": 0.008145772569453888,
       "periods": 300,
       "recall": 0.5672268907563025,
       "recall_interval": [
@@ -967,7 +967,7 @@
        "silent_stall": 23,
        "warehouse_slow_growth": 12
       },
-      "ms_per_run": 0.006098900166762178,
+      "ms_per_run": 0.008823211812493051,
       "periods": 200,
       "recall": 0.48598130841121495,
       "recall_interval": [
@@ -1013,7 +1013,7 @@
        "source_slowdown": 19,
        "warehouse_lock": 19
       },
-      "ms_per_run": 0.00857246759723138,
+      "ms_per_run": 0.00928991377774461,
       "periods": 300,
       "recall": 0.21428571428571427,
       "recall_interval": [
@@ -1049,7 +1049,7 @@
        "silent_stall": 28,
        "warehouse_slow_growth": 16
       },
-      "ms_per_run": 0.00800095920825091,
+      "ms_per_run": 0.009409887145920948,
       "periods": 200,
       "recall": 0.2616822429906542,
       "recall_interval": [
@@ -1082,7 +1082,7 @@
        "source_slowdown": 19,
        "warehouse_lock": 19
       },
-      "ms_per_run": 0.007879808444360807,
+      "ms_per_run": 0.009148504638889991,
       "periods": 300,
       "recall": 0.21428571428571427,
       "recall_interval": [
@@ -1107,7 +1107,7 @@
        "silent_stall": 28,
        "warehouse_slow_growth": 16
       },
-      "ms_per_run": 0.007813992187493568,
+      "ms_per_run": 0.009146096354167335,
       "periods": 200,
       "recall": 0.2616822429906542,
       "recall_interval": [
@@ -1152,7 +1152,7 @@
        "source_slowdown": 18,
        "warehouse_lock": 16
       },
-      "ms_per_run": 0.006759405097303291,
+      "ms_per_run": 0.007806752902777387,
       "periods": 300,
       "recall": 0.49159663865546216,
       "recall_interval": [
@@ -1188,7 +1188,7 @@
        "silent_stall": 24,
        "warehouse_slow_growth": 15
       },
-      "ms_per_run": 0.007129566854170359,
+      "ms_per_run": 0.007932500854167301,
       "periods": 200,
       "recall": 0.34579439252336447,
       "recall_interval": [
@@ -1219,7 +1219,7 @@
        "source_slowdown": 17,
        "warehouse_lock": 8
       },
-      "ms_per_run": 0.007711868055493041,
+      "ms_per_run": 0.009460406833366304,
       "periods": 300,
       "recall": 0.6008403361344538,
       "recall_interval": [
@@ -1244,7 +1244,7 @@
        "silent_stall": 23,
        "warehouse_slow_growth": 14
       },
-      "ms_per_run": 0.007056352437454431,
+      "ms_per_run": 0.010032972208440091,
       "periods": 200,
       "recall": 0.3925233644859813,
       "recall_interval": [
@@ -1290,7 +1290,7 @@
        "source_slowdown": 1,
        "warehouse_lock": 6
       },
-      "ms_per_run": 0.010018472222226491,
+      "ms_per_run": 0.007911372111064137,
       "periods": 300,
       "recall": 0.7647058823529411,
       "recall_interval": [
@@ -1327,7 +1327,7 @@
        "silent_stall": 9,
        "warehouse_slow_growth": 2
       },
-      "ms_per_run": 0.007621312500001902,
+      "ms_per_run": 0.007705835937485972,
       "periods": 200,
       "recall": 0.616822429906542,
       "recall_interval": [
@@ -1359,7 +1359,7 @@
        "recurrence": 9,
        "warehouse_lock": 5
       },
-      "ms_per_run": 0.006464902777831109,
+      "ms_per_run": 0.0073728084583611535,
       "periods": 300,
       "recall": 0.7857142857142857,
       "recall_interval": [
@@ -1385,7 +1385,7 @@
        "silent_stall": 8,
        "warehouse_slow_growth": 2
       },
-      "ms_per_run": 0.0061876250000144255,
+      "ms_per_run": 0.007274500000069868,
       "periods": 200,
       "recall": 0.6261682242990654,
       "recall_interval": [
@@ -1431,7 +1431,7 @@
        "source_slowdown": 19,
        "warehouse_lock": 10
       },
-      "ms_per_run": 0.006351698486064884,
+      "ms_per_run": 0.009622989583375683,
       "periods": 300,
       "recall": 0.6974789915966386,
       "recall_interval": [
@@ -1468,7 +1468,7 @@
        "silent_stall": 11,
        "warehouse_slow_growth": 7
       },
-      "ms_per_run": 0.0062338645833127275,
+      "ms_per_run": 0.009374591145842714,
       "periods": 200,
       "recall": 0.6822429906542056,
       "recall_interval": [
@@ -1501,7 +1501,7 @@
        "source_slowdown": 19,
        "warehouse_lock": 10
       },
-      "ms_per_run": 0.006048173611108925,
+      "ms_per_run": 0.009218703125043248,
       "periods": 300,
       "recall": 0.6974789915966386,
       "recall_interval": [
@@ -1527,7 +1527,7 @@
        "silent_stall": 11,
        "warehouse_slow_growth": 7
       },
-      "ms_per_run": 0.005973901041670615,
+      "ms_per_run": 0.009133395833335575,
       "periods": 200,
       "recall": 0.6822429906542056,
       "recall_interval": [
@@ -1570,7 +1570,7 @@
        "processor_degradation": 1,
        "source_outage": 20
       },
-      "ms_per_run": 0.0058284791666665114,
+      "ms_per_run": 0.00797344965283426,
       "periods": 300,
       "recall": 0.6470588235294118,
       "recall_interval": [
@@ -1605,7 +1605,7 @@
        "duplicate_redelivery": 23,
        "warehouse_slow_growth": 16
       },
-      "ms_per_run": 0.005807289916598772,
+      "ms_per_run": 0.008775467875087392,
       "periods": 200,
       "recall": 0.5794392523364486,
       "recall_interval": [
@@ -1634,7 +1634,7 @@
        "host_contention": 2,
        "source_outage": 20
       },
-      "ms_per_run": 0.005862218166637629,
+      "ms_per_run": 0.00827929919442896,
       "periods": 300,
       "recall": 0.680672268907563,
       "recall_interval": [
@@ -1658,7 +1658,7 @@
        "duplicate_redelivery": 22,
        "warehouse_slow_growth": 16
       },
-      "ms_per_run": 0.00588669791659413,
+      "ms_per_run": 0.007917202270770455,
       "periods": 200,
       "recall": 0.5887850467289719,
       "recall_interval": [
@@ -1705,7 +1705,7 @@
        "source_slowdown": 19,
        "warehouse_lock": 19
       },
-      "ms_per_run": 0.00020275116670139445,
+      "ms_per_run": 0.00023329629160192175,
       "periods": 300,
       "recall": 0.0,
       "recall_interval": [
@@ -1742,7 +1742,7 @@
        "silent_stall": 28,
        "warehouse_slow_growth": 16
       },
-      "ms_per_run": 0.000179544270849874,
+      "ms_per_run": 0.00023256077080683704,
       "periods": 200,
       "recall": 0.0,
       "recall_interval": [
@@ -1772,7 +1772,7 @@
        "recurrence": 1,
        "source_outage": 2
       },
-      "ms_per_run": 0.0001792719860734198,
+      "ms_per_run": 0.00020029918050568085,
       "periods": 300,
       "recall": 0.9033613445378151,
       "recall_interval": [
@@ -1796,7 +1796,7 @@
        "silent_stall": 9,
        "warehouse_slow_growth": 4
       },
-      "ms_per_run": 0.00017924391674265885,
+      "ms_per_run": 0.00019943749991095197,
       "periods": 200,
       "recall": 0.8317757009345794,
       "recall_interval": [
@@ -1839,7 +1839,7 @@
        "recurrence": 2,
        "source_outage": 5
       },
-      "ms_per_run": 0.009625413194448306,
+      "ms_per_run": 0.011477997097244952,
       "periods": 300,
       "recall": 0.8025210084033614,
       "recall_interval": [
@@ -1874,7 +1874,7 @@
        "silent_stall": 11,
        "warehouse_slow_growth": 8
       },
-      "ms_per_run": 0.009868254333317358,
+      "ms_per_run": 0.011368162333383225,
       "periods": 200,
       "recall": 0.7663551401869159,
       "recall_interval": [
@@ -1904,7 +1904,7 @@
        "recurrence": 1,
        "source_outage": 3
       },
-      "ms_per_run": 0.010996080444379509,
+      "ms_per_run": 0.013254756361170116,
       "periods": 300,
       "recall": 0.8781512605042017,
       "recall_interval": [
@@ -1928,7 +1928,7 @@
        "silent_stall": 10,
        "warehouse_slow_growth": 6
       },
-      "ms_per_run": 0.012090481770883343,
+      "ms_per_run": 0.015830419270969287,
       "periods": 200,
       "recall": 0.794392523364486,
       "recall_interval": [
@@ -1968,7 +1968,7 @@
        "host_contention": 9,
        "processor_degradation": 6
       },
-      "ms_per_run": 0.00011583797216493015,
+      "ms_per_run": 0.00012077198617690656,
       "periods": 300,
       "recall": 0.8823529411764706,
       "recall_interval": [
@@ -2003,7 +2003,7 @@
        "silent_stall": 14,
        "warehouse_slow_growth": 13
       },
-      "ms_per_run": 9.455729165589825e-05,
+      "ms_per_run": 0.0001239861248905072,
       "periods": 200,
       "recall": 0.6915887850467289,
       "recall_interval": [
@@ -2028,7 +2028,7 @@
        "blind_spot": 6,
        "processor_degradation": 6
       },
-      "ms_per_run": 8.207869450416183e-05,
+      "ms_per_run": 0.00010845312499441206,
       "periods": 300,
       "recall": 0.9495798319327731,
       "recall_interval": [
@@ -2052,7 +2052,7 @@
        "silent_stall": 8,
        "warehouse_slow_growth": 8
       },
-      "ms_per_run": 8.350520829480956e-05,
+      "ms_per_run": 0.00010792360414294914,
       "periods": 200,
       "recall": 0.8130841121495327,
       "recall_interval": [
@@ -2089,7 +2089,7 @@
       "missed_by_family": {
        "blind_spot": 4
       },
-      "ms_per_run": 0.04851338773611739,
+      "ms_per_run": 0.17389844733336052,
       "periods": 300,
       "recall": 0.9831932773109243,
       "recall_interval": [
@@ -2124,7 +2124,7 @@
        "duplicate_redelivery": 25,
        "warehouse_slow_growth": 3
       },
-      "ms_per_run": 0.040667358520901566,
+      "ms_per_run": 0.07195536458326994,
       "periods": 200,
       "recall": 0.6915887850467289,
       "recall_interval": [
@@ -2146,7 +2146,7 @@
       "incidents": 238,
       "median_delay_runs": 0.0,
       "missed_by_family": {},
-      "ms_per_run": 0.053374491902710965,
+      "ms_per_run": 0.07179213656945649,
       "periods": 300,
       "recall": 1.0,
       "recall_interval": [
@@ -2170,7 +2170,7 @@
        "duplicate_redelivery": 21,
        "warehouse_slow_growth": 2
       },
-      "ms_per_run": 0.042793552083367103,
+      "ms_per_run": 0.05336112239592694,
       "periods": 200,
       "recall": 0.7383177570093458,
       "recall_interval": [

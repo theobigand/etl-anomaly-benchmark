@@ -1218,7 +1218,7 @@ def investigation() -> dict:
              "from": "now-1h", "to": "now"},
         )["results"]["A"]["frames"][0]["data"]["values"][1],
     )  # fmt: skip
-    check(len(monitored) == 3, "Grafana returns the three monitored windows of the model")
+    check(len(monitored) == 5, "Grafana returns the five monitored windows of the model")
     return {"trace_id": trace, "job": job, "incident": mine[0], "incidents": len(lines)}
 
 

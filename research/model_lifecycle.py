@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sys
 import time
 from collections.abc import Mapping, Sequence
@@ -361,6 +362,8 @@ def pools(seed: int, periods: int, condition: str = "normal") -> list[iw.Period]
 def lifecycle(out: Path, seed: int = 2026, periods: int = 100) -> dict[str, Any]:
     """Qualify, promote, monitor, adapt, verify and drill, on simulated conditions."""
     base = seed * 100
+    for scratch in ("drill", *iw.CONDITIONS):  # rehearsals start clean; only "registry" persists
+        shutil.rmtree(out / f"registry-{scratch}", ignore_errors=True)
     fit, calibrate = pools(base + 1, 2 * periods), pools(base + 2, 2 * periods)
     validation = {c: pools(base + 3 + i, periods, c) for i, c in enumerate(STEADY)}
     shadow = {c: pools(base + 11 + i, periods, c) for i, c in enumerate(STEADY)}
