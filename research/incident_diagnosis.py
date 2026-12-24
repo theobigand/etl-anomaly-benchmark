@@ -1,13 +1,9 @@
-"""Correlate, diagnose and anticipate incidents of the synthetic scenarios (#356, #360, #361).
+"""Evaluate detection, correlation, diagnosis and prediction, and write the console records.
 
-Four root-cause families are compared on the same held-out runs. Rules and a nearest-centroid
-model name a cause kind; a topological and a causal method locate a component on the known stage
-graph. Every family may abstain. Deduplication and propagation are measured on the scenario
-catalog, whose dependency failures name their upstream run. Prediction uses only observations made
-before the onset.
-
-A diagnosis is a ranked candidate from correlated observations, never a verified cause. Nothing here
-runs an action. Synthetic operational data only; no result is pooled with another evidence class.
+``analyse`` runs every method on simulated periods (``incident_world``) and writes one record per
+alert of the serving detector. ``from_logs`` diagnoses the failures of real pipeline runs from
+their structured logs. A diagnosis is a ranked candidate from correlated observations, never a
+verified cause. Nothing here runs an action, and no result is pooled with another evidence class.
 """
 
 from __future__ import annotations
@@ -20,264 +16,109 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-import incident_catalog as ic
 import incident_correlation as corr
+import incident_detect as idt
+import incident_rca as rca
+import incident_world as iw
 import model_lifecycle as ml
-import multimodal_fusion as mf
-import numpy as np
-import operational_corpus as oc
 import operational_features as of
 import root_cause
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import average_precision_score
 
-STAGES = oc.STAGES  # ingest -> validate -> transform -> load: the known dependency chain
 PROVENANCE = "automatic diagnosis from correlated observations, not a verified cause"
-#: (cause kind, feature group, feature, threshold, score): a rule fires when the value exceeds it
-RULES = (
-    ("schema_mismatch", "data_quality", "schema_drift_columns", 0.0, 1.0),
-    ("missing_values_spike", "data_quality", "null_fraction", 0.05, 0.9),
-    ("duplicate_records", "data_quality", "duplicate_fraction", 0.04, 0.9),
-    ("constraint_violation", "data_quality", "constraint_fail_rate", 0.04, 0.9),
-    ("relational_integrity_failure", "data_quality", "constraint_fail_rate", 0.04, 0.5),
-    ("freshness_lag", "data_quality", "freshness_lag_s", 900.0, 0.8),
-    ("distribution_shift", "data_quality", "psi_numeric_shift", 0.2, 0.8),
-    ("retry_storm", "metrics", "retries", 2.0, 0.85),
-    ("resource_pressure", "metrics", "mem_pct", 75.0, 0.7),
-    ("delay", "metrics", "duration_s", 18.0, 0.5),
-    ("failure", "traces", "span_error", 0.0, 0.4),
-)
-#: advice only, keyed by the leading cause; nothing here executes anything
-ADVICE = {
-    "schema_mismatch": "Compare the delivered columns with the source contract before reloading.",
-    "missing_values_spike": "Inspect the quarantined rows and the producer of the empty fields.",
-    "duplicate_records": "Check for a redelivery and the deduplication key of the load.",
-    "constraint_violation": "Read the rejected keys and verify the referenced rows exist.",
-    "relational_integrity_failure": "Verify the load order of parent and child tables.",
-    "freshness_lag": "Check the upstream schedule and the age of the newest record.",
-    "distribution_shift": "Confirm with the data owner whether the change is expected.",
-    "retry_storm": "Find the first failed attempt; do not add retries before it is understood.",
-    "resource_pressure": "Compare memory use with the limit of the previous successful run.",
-    "delay": "Compare stage durations with recent runs to find the slow stage.",
-    "failure": "Read the first error log line of the failed stage and its trace.",
+DIAGNOSIS_VERSION = "dependency-graph signatures 1"
+EPOCH_NS = 1_760_000_000 * 10**9
+RUN_NS = 60 * 10**9
+#: what a person can check first, by the component the diagnosis names; nothing here runs
+STEPS = {
+    "host": "Compare processor and memory use with the previous period; find what shares the host.",
+    "source": "Check the producer: its error log, delivery rate and the rejected or repeated rows.",
+    "broker": "Check the broker's health and error log before touching the consumers.",
+    "processor": (
+        "Read the processor's error log and how often it restarted; compare its batch duration."
+    ),
+    "warehouse": "Look for a blocking statement and lock waits before retrying the load.",
+    "marts": "Run the data checks on the latest load.",
 }
+ABSTAIN_ADVICE = "Evidence is insufficient: investigate the signals by hand."
 #: the causes research/root_cause.py names for job and pipeline failures
 LIVE_ADVICE = {
     "dependency_failure": "Fix the upstream run it names before rerunning this one.",
-    "retry_storm": ADVICE["retry_storm"],
+    "retry_storm": "Find the first failed attempt; do not add retries before it is understood.",
     "unavailability": "Check the shared service used by the failing stage.",
     "timeout": "Compare the stage duration with its timeout; the run has since recovered.",
-    "resource_pressure": ADVICE["resource_pressure"],
-    "failure": ADVICE["failure"],
+    "resource_pressure": "Compare memory use with the limit of the previous successful run.",
+    "failure": "Read the first error log line of the failed stage and its trace.",
     "data_quality_check": "Read the rows the named check refused before reloading.",
 }
-ABSTAIN_ADVICE = "Evidence is insufficient: investigate the signals by hand."
-MARGIN = 0.1
 
 
-def signals(view: Mapping[str, Sequence[Mapping[str, Any]]]) -> dict[str, list[dict[str, Any]]]:
-    """Time-ordered observations of each episode that depart from a healthy run."""
-    found: dict[str, list[dict[str, Any]]] = {}
-
-    def add(record: Mapping[str, Any], modality: str, name: str, stage: str | None) -> None:
-        found.setdefault(record["episode_id"], []).append(
-            {"t": record["timestamp"], "modality": modality, "name": name, "stage": stage}
-        )
-
-    for r in view["logs"]:
-        if r["event"] in ("stage.failed", "stage.retrying"):
-            add(r, "logs", r["event"], r.get("stage"))
-    for r in view["spans"]:
-        if r.get("status_error"):
-            add(r, "traces", "span.error", r["span_name"].rsplit(".", 1)[-1])
-    for group, key in (("metrics", "metrics"), ("data_quality", "data_quality")):
-        for r in view[key]:
-            for _, g, name, limit, _ in RULES:
-                if g == group and float(r.get(name, 0.0)) > limit:
-                    add(r, group, name, None)
+def record(
+    period: iw.Period,
+    alert: tuple[int, int],
+    others: Sequence[tuple[int, int]],
+    model: Mapping[str, Any],
+    ref: Mapping[str, Any],
+    status_of_model: str,
+) -> dict[str, Any]:
+    """One console record for one alert, from what was observed up to ``rca.WAIT`` runs after it."""
+    first, last = alert
+    seen = rca.evidence(period.observed, ref, first)
+    answer = rca.decide(rca.graph_scores(seen))
+    kind = rca.type_rules(seen)
+    lead = answer["order"][0] if answer["order"] else None
+    named = answer["named"]
+    for_it, against = [], []
+    if lead:
+        own, follow = rca.SIGNATURES[lead]
+        for signal, direction in (own | follow).items():
+            moved = seen["moved"].get(signal)
+            if moved and (not direction or moved == direction):
+                for_it.append(f"{signal} {'up' if moved > 0 else 'down'}")
+            elif signal in own:
+                against.append(f"{signal} unchanged")
+        unexplained = [s for s in seen["moved"] if s not in own | follow]
+        against += [f"{s} moved but is not explained" for s in unexplained]
+    edges = sorted(rca._spread(seen, lead)[1]) if lead else []
+    scores = [answer["scores"][c] for c in answer["order"][:2]]
     return {
-        k: sorted({tuple(s.items()): s for s in v}.values(), key=lambda s: (s["t"], s["name"]))
-        for k, v in found.items()
-    }
-
-
-def ranked(scores: Mapping[str, float]) -> dict[str, Any]:
-    """Candidates by score; abstain when nothing scores or the two best are too close."""
-    order = sorted(((v, k) for k, v in scores.items() if v > 0), key=lambda p: (-p[0], p[1]))
-    clear = bool(order) and (len(order) == 1 or round(order[0][0] - order[1][0], 9) >= MARGIN)
-    return {
-        "status": "diagnosed" if clear else "insufficient_evidence",
-        "candidates": [{"cause": k, "score": round(float(v), 3)} for v, k in order[:3]],
-    }
-
-
-def by_rules(row: Mapping[str, Any]) -> dict[str, Any]:
-    scores: dict[str, float] = {}
-    for kind, group, name, limit, weight in RULES:
-        if row[group][name] > limit:
-            scores[kind] = max(scores.get(kind, 0.0), weight)
-    return ranked(scores)
-
-
-class Centroids:
-    """Nearest class centroid on standardised features; far or ambiguous runs are not named."""
-
-    def __init__(self, rows: ml.Rows, labels: ml.Labels) -> None:
-        x = ml.matrix(rows)
-        self.mean = x.mean(axis=0)
-        self.std = np.where(x.std(axis=0) > 1e-9, x.std(axis=0), 1.0)
-        kinds = [labels[r["episode_id"]]["fault_kind"] for r in rows]
-        z = (x - self.mean) / self.std
-        self.centres = {
-            k: z[[i for i, kind in enumerate(kinds) if kind == k]].mean(axis=0)
-            for k in sorted(set(kinds))
-        }
-        own = [float(np.linalg.norm(z[i] - self.centres[k])) for i, k in enumerate(kinds)]
-        self.radius = float(np.quantile(own, 0.95))
-
-    def __call__(self, row: Mapping[str, Any]) -> dict[str, Any]:
-        z = (ml.matrix([row])[0] - self.mean) / self.std
-        distance = {k: float(np.linalg.norm(z - c)) for k, c in self.centres.items()}
-        weight = {k: float(np.exp(-d)) for k, d in distance.items()}
-        total = sum(weight.values())
-        result = ranked({k: w / total for k, w in weight.items()})
-        if min(distance.values()) > self.radius:
-            result["status"] = "insufficient_evidence"  # unlike anything seen in training
-        return result
-
-
-def by_topology(found: Sequence[Mapping[str, Any]]) -> str | None:
-    """The most upstream stage that shows a signal."""
-    seen = [s["stage"] for s in found if s["stage"] in STAGES]
-    return min(seen, key=STAGES.index) if seen else None
-
-
-def by_causal_graph(found: Sequence[Mapping[str, Any]]) -> str | None:
-    """The one stage that explains every staged signal on the known chain, if it is unique.
-
-    On a chain a fault reaches only later stages, so the earliest signalled stage explains all of
-    them. It is rejected when a later stage signalled before it: effects do not precede causes.
-    """
-    staged = [s for s in found if s["stage"] in STAGES]
-    if not staged:
-        return None
-    root = min(staged, key=lambda s: STAGES.index(s["stage"]))
-    return root["stage"] if root["t"] <= min(s["t"] for s in staged) else None
-
-
-def rca(rows: ml.Rows, labels: ml.Labels, found: Mapping[str, list]) -> dict[str, Any]:
-    """Accuracy, coverage and abstention of each family on the held-out incidents."""
-    train = [r for r in rows if r["split"] == "train" and labels[r["episode_id"]]["is_incident"]]
-    test = [r for r in rows if r["split"] == "test" and labels[r["episode_id"]]["is_incident"]]
-    centroids = Centroids(train, labels)
-    out: dict[str, Any] = {"incidents": len(test), "kind": {}, "component": {}}
-    for name, method in (("rules", by_rules), ("statistical", centroids)):
-        results = [(method(r), labels[r["episode_id"]]["fault_kind"]) for r in test]
-        named = [(d, k) for d, k in results if d["status"] == "diagnosed"]
-        top3 = [k in [c["cause"] for c in d["candidates"]] for d, k in results]
-        out["kind"][name] = {
-            "coverage": len(named) / len(test),
-            "accuracy_when_named": sum(d["candidates"][0]["cause"] == k for d, k in named)
-            / max(1, len(named)),
-            "correct_of_all": sum(d["candidates"][0]["cause"] == k for d, k in named) / len(test),
-            "top3_of_all": sum(top3) / len(test),
-        }
-    for name, method in (("topological", by_topology), ("causal", by_causal_graph)):
-        results = [
-            (method(found.get(r["episode_id"], [])), labels[r["episode_id"]]["stage"]) for r in test
-        ]
-        named = [(got, stage) for got, stage in results if got]
-        out["component"][name] = {
-            "coverage": len(named) / len(test),
-            "accuracy_when_named": sum(g == s for g, s in named) / max(1, len(named)),
-            "correct_of_all": sum(g == s for g, s in named) / len(test),
-        }
-    return out
-
-
-def prediction(rows: ml.Rows, labels: ml.Labels) -> dict[str, Any]:
-    """Can the observations made before the onset anticipate the incident? Against two baselines."""
-    names = ("prev_duration_s", "prev_mem_pct", "prev_warn_count", "prev_null_fraction")
-    split = {s: [r for r in rows if r["split"] == s] for s in ("train", "val", "test")}
-    x = {s: np.array([[r["pre_onset"][n] for n in names] for r in v]) for s, v in split.items()}
-    y = {s: ml.truth(v, labels) for s, v in split.items()}
-    model = LogisticRegression(max_iter=1000).fit(x["train"], y["train"])
-    scores = {
-        "logistic": {s: model.predict_proba(x[s])[:, 1] for s in x},
-        "previous_duration": {s: x[s][:, 0] for s in x},
-    }
-    gradual = np.array(
-        [labels[r["episode_id"]]["fault_kind"] == "progressive_degradation" for r in split["test"]]
-    )
-    out: dict[str, Any] = {"base_rate": float(y["test"].mean())}
-    for name, s in scores.items():
-        limit = np.quantile(s["val"][y["val"] == 0], 1.0 - ml.BUDGET, method="higher")
-        flagged = s["test"] > limit
-        out[name] = {
-            "average_precision": float(average_precision_score(y["test"], s["test"])),
-            "recall": float(flagged[y["test"] == 1].mean()),
-            "recall_gradual": float(flagged[gradual].mean()) if gradual.any() else None,
-            "recall_other": float(flagged[(y["test"] == 1) & ~gradual].mean()),
-            "false_alert_rate": float(flagged[y["test"] == 0].mean()),
-        }
-    return out
-
-
-def catalog_incidents(out: Path, seed: int) -> dict[str, Any]:
-    """Deduplication and propagation on the scenario catalog (dependency failures included)."""
-    directory = out / f"catalog-{seed}"
-    if not directory.is_dir():
-        ic.generate(seed, [k for k in ic.KINDS for _ in range(2)], directory)
-    events = ic.detector_view(directory)
-    incidents = corr.group(events)
-    episodes = corr.episodes(events)
-    for incident in incidents:
-        chain = sorted((episodes[r] for r in incident["runs"]), key=lambda e: e["first_ns"])
-        incident["propagation"] = [
-            {"run": e["run"], "stage": e["stage"], "upstream": e["upstream"], "t": e["first_ns"]}
-            for e in chain
-        ]
-    return {
-        "failed_events": sum(e["event"] in corr.FAILED for e in events),
-        "incidents": incidents,
-        "grouping": corr.score(incidents, ic.evaluation_labels(directory)),
+        "event": "incident.diagnosed",
+        "level": "warning",
+        "incident_id": f"{period.pid}-{first:03d}",
+        "pipeline_run_id": f"{period.pid}-{first:03d}",
+        "observed_ns": EPOCH_NS + first * RUN_NS,
+        "component": lead if named else "undetermined",
+        "status": "diagnosed" if named else "insufficient_evidence",
+        "leading_cause": kind["order"][0] if named and kind["order"] else "undetermined",
+        "candidates": " ".join(f"{c}={answer['scores'][c]:.2f}" for c in answer["order"][:3]),
+        "confidence_margin": round(scores[0] - (scores[1] if len(scores) > 1 else 0.0), 2)
+        if scores
+        else 0.0,
+        "also_suspected": answer["order"][1] if named and len(answer["order"]) > 1 else "",
+        "evidence": "; ".join(for_it) or "; ".join(sorted(seen["moved"])),
+        "contradicting": "; ".join(against),
+        "missing_telemetry": " ".join(seen["blind"]),
+        "propagation": " ".join(f"{a}>{b}" for a, b in edges) if named else "",
+        "interacting": " ".join(
+            f"{period.pid}-{a:03d}"
+            for a, b in others
+            if (a, b) != alert and a <= last + rca.WAIT and b >= first - rca.WAIT
+        ),
+        "recovery": "recovered" if last < iw.RUNS - 3 else "not recovered",
+        "advice": STEPS[lead] if named else ABSTAIN_ADVICE,
+        "model_version": model["version"],
+        "model_status": status_of_model,
+        "diagnosis_version": DIAGNOSIS_VERSION,
+        "provenance": PROVENANCE,
     }
 
 
 def console_lines(
-    model: Mapping[str, Any], rows: ml.Rows, found: Mapping[str, list]
+    periods: Sequence[iw.Period], model: Mapping[str, Any], ref: Mapping[str, Any], status: str
 ) -> list[dict[str, Any]]:
-    """One record per run the serving model flags, in time order, for the read-only console."""
-    flagged = ml.score(model, rows) > model["threshold"]
     lines = []
-    for row, score, hit in zip(rows, ml.score(model, rows), flagged, strict=True):
-        if not hit:
-            continue
-        seen = found.get(row["episode_id"], [])
-        diagnosis = by_rules(row)
-        lead = diagnosis["candidates"][0]["cause"] if diagnosis["candidates"] else None
-        named = diagnosis["status"] == "diagnosed"
-        lines.append(
-            {
-                "event": "incident.diagnosed",
-                "level": "warning",
-                "incident_id": f"inc-{row['episode_id']}",
-                "pipeline_run_id": row["run_ids"][0],
-                "observed_ns": row["decision_ns"],
-                "pipeline": row["topology"],
-                "component": by_causal_graph(seen) or "unknown",
-                "status": diagnosis["status"],
-                "leading_cause": lead if named else "undetermined",
-                "candidates": " ".join(
-                    f"{c['cause']}={c['score']}" for c in diagnosis["candidates"]
-                ),
-                "evidence": " ".join(f"{s['modality']}:{s['name']}" for s in seen),
-                "advice": ADVICE[lead] if named else ABSTAIN_ADVICE,
-                "score": round(float(score), 4),
-                "model_version": model["version"],
-                "provenance": PROVENANCE,
-            }
-        )
+    for period in periods:
+        raised = idt.alerts(idt.score(model, period.observed) > model["threshold"])
+        lines += [record(period, a, raised, model, ref, status) for a in raised]
     return sorted(lines, key=lambda r: (r["observed_ns"], r["incident_id"]))
 
 
@@ -340,34 +181,39 @@ def from_logs(paths: Sequence[Path]) -> list[dict[str, Any]]:
     return lines
 
 
-def analyse(out: Path, seed: int = 2026) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    rows, labels = ml.corpus(out, seed)
-    found = signals(oc.detector_view(out / f"corpus-{seed}"))
-    part = {s: [r for r in rows if r["split"] == s] for s in ("train", "val", "test")}
+def model_status(out: Path, version: str) -> str:
+    """Qualified only when the lifecycle run next to the registry says so of this version."""
+    path = out / "lifecycle.json"
+    serving = json.loads(path.read_text())["serving"] if path.is_file() else {}
+    if serving.get("version") == version and serving.get("qualified"):
+        return "qualified"
+    return "advisory: a person confirms each alert"
+
+
+def analyse(
+    out: Path, seed: int = 2026, transfer: bool = False, scale: float = 1.0
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """``transfer`` adds the families no method was developed on; run it once, on frozen code."""
+    base = seed * 1000
+    train = iw.generate("development", base + 1, round(200 * scale))
+    validation = iw.generate("development", base + 2, round(200 * scale))
+    pools = {"test": iw.generate("development", base + 3, round(300 * scale))}
+    if transfer:
+        pools["transfer"] = iw.generate("transfer", base + 4, round(200 * scale))
+    detection, models = idt.study(train, validation, pools)
+    ref = idt.reference(train)
     registry = ml.Registry(out / "registry")
-    model, source = registry.serving(ml.train("rules", part["train"], part["val"], labels))
-    catalog = catalog_incidents(out, seed)
-    fusion = mf.evaluate_corpus(out / f"corpus-{seed}")
+    model, source = registry.serving(ml.train("rules", train, validation))
     report = {
-        "evidence_class": "synthetic operational scenario",
+        "evidence_class": "simulated operational scenario",
         "seed": seed,
-        "serving": {"version": model["version"], "source": source},
-        "detection": ml.evaluate(model, part["test"], labels),
-        "modalities": {
-            name: config["strategies"]["calibrated_score_mean"]["test"]
-            for name, config in fusion["configurations"].items()
-        },
-        "leakage_findings": fusion["leakage_findings"],
-        "root_cause": rca(rows, labels, found),
-        "prediction": prediction(rows, labels),
-        "catalog": {
-            "failed_events": catalog["failed_events"],
-            "incident_records": len(catalog["incidents"]),
-            "grouping": catalog["grouping"],
-            "propagated": [i["propagation"] for i in catalog["incidents"] if len(i["runs"]) > 1],
-        },
+        "serving": {"version": model["version"], "kind": model["kind"], "source": source},
+        "detection": detection,
+        "correlation": {k: idt.correlation(v, ref) for k, v in pools.items()},
+        "diagnosis": {k: rca.diagnosis(train, v, model, ref) for k, v in pools.items()},
+        "prediction": {k: rca.prediction(train, validation, v, ref) for k, v in pools.items()},
     }
-    return report, console_lines(model, part["test"], found)
+    return report, console_lines(pools["test"], model, ref, model_status(out, model["version"]))
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -375,13 +221,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--from-logs", type=Path, nargs="+", help="diagnose these pipeline logs")
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--transfer", action="store_true", help="also the unseen families")
     parser.add_argument("--log", type=Path, help="also append the console records to this log file")
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     if args.from_logs:
         report, lines = {"serving": "rules"}, from_logs(args.from_logs)
     else:
-        report, lines = analyse(args.out, args.seed)
+        report, lines = analyse(args.out, args.seed, args.transfer)
         text = json.dumps(report, indent=1, sort_keys=True) + "\n"
         (args.out / "diagnosis.json").write_text(text)
     text = "".join(json.dumps(r, sort_keys=True) + "\n" for r in lines)

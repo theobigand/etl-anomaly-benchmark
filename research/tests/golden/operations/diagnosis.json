@@ -1,0 +1,241 @@
+{
+ "affected": {
+  "every_anomalous": {
+   "exact": 0.387097,
+   "precision": 0.787234,
+   "recall": 0.902439
+  },
+  "graph_reachable": {
+   "exact": 0.16129,
+   "precision": 0.850746,
+   "recall": 0.695122
+  }
+ },
+ "component": {
+  "first_observed": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.147059,
+   "correct_of_all": 0.147059,
+   "correct_of_all_by_family": {
+    "bad_data": 0.0,
+    "broker_outage": 0.333333,
+    "concurrent": 0.0,
+    "host_contention": 0.0,
+    "processor_crash_loop": 0.333333,
+    "processor_degradation": 0.0,
+    "recurrence": 0.0,
+    "source_outage": 0.0,
+    "source_slowdown": 1.0,
+    "warehouse_lock": 0.0
+   },
+   "coverage": 0.294118,
+   "incidents": 34,
+   "mean_reciprocal_rank": 0.555882,
+   "named_without_anomaly": 0,
+   "names_a_cause_on_false_alerts": 0.545455,
+   "top1_when_named": 0.5,
+   "top3": 0.705882
+  },
+  "graph_explanation": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.117647,
+   "correct_of_all": 0.764706,
+   "correct_of_all_by_family": {
+    "bad_data": 1.0,
+    "broker_outage": 0.666667,
+    "concurrent": 0.5,
+    "host_contention": 0.333333,
+    "processor_crash_loop": 1.0,
+    "processor_degradation": 0.333333,
+    "recurrence": 1.0,
+    "source_outage": 1.0,
+    "source_slowdown": 1.0,
+    "warehouse_lock": 1.0
+   },
+   "coverage": 0.882353,
+   "incidents": 34,
+   "mean_reciprocal_rank": 0.838235,
+   "named_without_anomaly": 3,
+   "names_a_cause_on_false_alerts": 0.636364,
+   "top1_when_named": 0.866667,
+   "top3": 0.882353
+  },
+  "most_anomalous": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.294118,
+   "correct_of_all": 0.147059,
+   "correct_of_all_by_family": {
+    "bad_data": 0.0,
+    "broker_outage": 0.333333,
+    "concurrent": 0.0,
+    "host_contention": 0.0,
+    "processor_crash_loop": 0.333333,
+    "processor_degradation": 0.0,
+    "recurrence": 0.0,
+    "source_outage": 0.0,
+    "source_slowdown": 1.0,
+    "warehouse_lock": 0.0
+   },
+   "coverage": 0.441176,
+   "incidents": 34,
+   "mean_reciprocal_rank": 0.444608,
+   "named_without_anomaly": 0,
+   "names_a_cause_on_false_alerts": 0.545455,
+   "top1_when_named": 0.333333,
+   "top3": 0.705882
+  },
+  "most_upstream": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.588235,
+   "correct_of_all": 0.323529,
+   "correct_of_all_by_family": {
+    "bad_data": 0.0,
+    "broker_outage": 0.666667,
+    "concurrent": 0.166667,
+    "host_contention": 0.333333,
+    "processor_crash_loop": 0.333333,
+    "processor_degradation": 0.0,
+    "recurrence": 0.0,
+    "source_outage": 1.0,
+    "source_slowdown": 1.0,
+    "warehouse_lock": 0.0
+   },
+   "coverage": 0.911765,
+   "incidents": 34,
+   "mean_reciprocal_rank": 0.509804,
+   "named_without_anomaly": 0,
+   "names_a_cause_on_false_alerts": 0.636364,
+   "top1_when_named": 0.354839,
+   "top3": 0.705882
+  },
+  "trees": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.0,
+   "correct_of_all": 0.0,
+   "correct_of_all_by_family": {
+    "bad_data": 0.0,
+    "broker_outage": 0.0,
+    "concurrent": 0.0,
+    "host_contention": 0.0,
+    "processor_crash_loop": 0.0,
+    "processor_degradation": 0.0,
+    "recurrence": 0.0,
+    "source_outage": 0.0,
+    "source_slowdown": 0.0,
+    "warehouse_lock": 0.0
+   },
+   "coverage": 0.0,
+   "incidents": 34,
+   "mean_reciprocal_rank": 0.531863,
+   "named_without_anomaly": 0,
+   "names_a_cause_on_false_alerts": 0.0,
+   "top1_when_named": 0.0,
+   "top3": 0.764706
+  }
+ },
+ "false_alerts": 22,
+ "incidents": 35,
+ "propagation": {
+  "graph": {
+   "exact": 0.548387,
+   "precision": 0.555556,
+   "recall": 0.714286
+  },
+  "time_order": {
+   "exact": 0.258065,
+   "precision": 0.095238,
+   "recall": 0.214286
+  }
+ },
+ "several_causes": {
+  "cases": 6,
+  "graph_explanation": {
+   "exact": 1.0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "most_anomalous": {
+   "exact": 0.0,
+   "precision": 0.333333,
+   "recall": 0.333333
+  },
+  "trees": {
+   "exact": 0.333333,
+   "precision": 0.666667,
+   "recall": 0.666667
+  }
+ },
+ "type": {
+  "centroid": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.029412,
+   "correct_of_all": 0.676471,
+   "correct_of_all_by_family": {
+    "bad_data": 1.0,
+    "broker_outage": 1.0,
+    "concurrent": 0.5,
+    "host_contention": 0.0,
+    "processor_crash_loop": 0.666667,
+    "processor_degradation": 0.0,
+    "recurrence": 1.0,
+    "source_outage": 1.0,
+    "source_slowdown": 1.0,
+    "warehouse_lock": 0.666667
+   },
+   "coverage": 0.705882,
+   "incidents": 34,
+   "mean_reciprocal_rank": 0.762255,
+   "names_a_cause_on_false_alerts": 0.409091,
+   "top1_when_named": 0.958333,
+   "top3": 0.823529
+  },
+  "rules": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.117647,
+   "correct_of_all": 0.764706,
+   "correct_of_all_by_family": {
+    "bad_data": 1.0,
+    "broker_outage": 1.0,
+    "concurrent": 0.5,
+    "host_contention": 0.333333,
+    "processor_crash_loop": 1.0,
+    "processor_degradation": 0.0,
+    "recurrence": 1.0,
+    "source_outage": 1.0,
+    "source_slowdown": 1.0,
+    "warehouse_lock": 1.0
+   },
+   "coverage": 0.882353,
+   "incidents": 34,
+   "mean_reciprocal_rank": 0.808824,
+   "names_a_cause_on_false_alerts": 0.590909,
+   "top1_when_named": 0.866667,
+   "top3": 0.852941
+  },
+  "trees": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.0,
+   "correct_of_all": 0.0,
+   "correct_of_all_by_family": {
+    "bad_data": 0.0,
+    "broker_outage": 0.0,
+    "concurrent": 0.0,
+    "host_contention": 0.0,
+    "processor_crash_loop": 0.0,
+    "processor_degradation": 0.0,
+    "recurrence": 0.0,
+    "source_outage": 0.0,
+    "source_slowdown": 0.0,
+    "warehouse_lock": 0.0
+   },
+   "coverage": 0.0,
+   "incidents": 34,
+   "mean_reciprocal_rank": 0.391947,
+   "names_a_cause_on_false_alerts": 0.0,
+   "top1_when_named": 0.0,
+   "top3": 0.441176
+  }
+ },
+ "undetected": 4,
+ "unidentifiable": 1
+}

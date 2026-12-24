@@ -1,0 +1,108 @@
+{
+ "calls": [
+  [
+   "generate",
+   "development",
+   3001,
+   200
+  ],
+  [
+   "generate",
+   "development",
+   3002,
+   200
+  ],
+  [
+   "generate",
+   "development",
+   3003,
+   300
+  ],
+  [
+   "study",
+   "development-3001",
+   "development-3002",
+   {
+    "test": "development-3003"
+   }
+  ],
+  [
+   "reference",
+   "development-3001"
+  ],
+  [
+   "registry",
+   "registry"
+  ],
+  [
+   "train",
+   "rules",
+   "development-3001",
+   "development-3002"
+  ],
+  [
+   "serving",
+   "trained"
+  ],
+  [
+   "correlation",
+   "development-3003",
+   "ref"
+  ],
+  [
+   "diagnosis",
+   "development-3001",
+   "development-3003",
+   {
+    "kind": "rules",
+    "threshold": 1.0,
+    "version": "v1"
+   },
+   "ref"
+  ],
+  [
+   "prediction",
+   "development-3001",
+   "development-3002",
+   "development-3003",
+   "ref"
+  ],
+  [
+   "status",
+   "v1"
+  ],
+  [
+   "console",
+   "development-3003",
+   {
+    "kind": "rules",
+    "threshold": 1.0,
+    "version": "v1"
+   },
+   "ref",
+   "qualified"
+  ]
+ ],
+ "lines": [
+  "a line"
+ ],
+ "report": {
+  "correlation": {
+   "test": "development-3003"
+  },
+  "detection": "detected",
+  "diagnosis": {
+   "test": "development-3003"
+  },
+  "evidence_class": "simulated operational scenario",
+  "prediction": {
+   "test": "development-3003"
+  },
+  "seed": 3,
+  "serving": {
+   "kind": "rules",
+   "source": "fallback",
+   "version": "v1"
+  }
+ }
+}

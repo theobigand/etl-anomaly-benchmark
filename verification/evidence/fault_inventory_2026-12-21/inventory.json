@@ -498,6 +498,7 @@
     "research/tests/test_experimental_views.py",
     "research/tests/test_extension_analysis.py",
     "research/tests/test_fusion_analysis.py",
+    "research/tests/test_incident_operations.py",
     "research/tests/test_injection.py",
     "research/tests/test_injection_contracts.py",
     "research/tests/test_injection_coverage.py",

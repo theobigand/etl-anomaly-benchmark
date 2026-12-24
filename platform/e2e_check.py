@@ -1182,7 +1182,9 @@ def investigation() -> dict:
     )
     lines = [json.loads(x) for x in _in_pipeline("cat /logs/incidents.log").splitlines()]
     _in_pipeline(
-        "python /repo/research/model_lifecycle.py --out /tmp/life --log /logs/incidents.log", pairs
+        "python /repo/research/model_lifecycle.py --out /tmp/life --periods 20 "
+        "--log /logs/incidents.log",
+        pairs,
     )
     quality_checks = [
         x for x in _in_pipeline("cat /logs/inv-dq.log").splitlines() if "data_quality" in x
@@ -1217,7 +1219,7 @@ def investigation() -> dict:
              "from": "now-1h", "to": "now"},
         )["results"]["A"]["frames"][0]["data"]["values"][1],
     )  # fmt: skip
-    check(len(monitored) == 3, "Grafana returns the three monitored windows of the model")
+    check(len(monitored) == 5, "Grafana returns the five monitored windows of the model")
     return {"trace_id": trace, "job": job, "incident": mine[0], "incidents": len(lines)}
 
 

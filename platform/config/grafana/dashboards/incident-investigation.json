@@ -13,7 +13,7 @@
  },
  "title": "Incident investigation (read-only, synthetic)",
  "uid": "incident-investigation",
- "version": 1,
+ "version": 2,
  "id": null,
  "templating": {
   "list": [
@@ -42,7 +42,7 @@
    },
    "options": {
     "mode": "markdown",
-    "content": "Diagnoses are **automatic candidates from correlated observations, not verified causes**. `undetermined` means the evidence was insufficient. Nothing on this page runs an action. Open a line and follow `trace_id` to Tempo."
+    "content": "Diagnoses are **automatic candidates from correlated observations, not verified causes**, and the propagation path follows a dependency graph given in advance. `undetermined` means the evidence was insufficient; `model_status` says whether the detector meets its requirement. Nothing on this page runs an action."
    }
   },
   {
@@ -175,7 +175,7 @@
       "uid": "loki"
      },
      "refId": "A",
-     "expr": "{job=\"etl-pipeline\", event=\"incident.diagnosed\"} | json | pipeline_run_id=~\"$run\" | line_format \"{{.incident_id}} {{.component}} {{.status}} cause={{.leading_cause}}{{if .recovery}} recovery={{.recovery}}{{end}} | candidates: {{.candidates}} | evidence: {{.evidence}} | {{.advice}}{{if .trace_id}} trace_id={{.trace_id}}{{end}}\""
+     "expr": "{job=\"etl-pipeline\", event=\"incident.diagnosed\"} | json | pipeline_run_id=~\"$run\" | line_format \"{{.incident_id}} {{.component}} {{.status}} cause={{.leading_cause}}{{if .recovery}} recovery={{.recovery}}{{end}}{{if .candidates}} | candidates: {{.candidates}}{{end}}{{if .confidence_margin}} margin={{.confidence_margin}}{{end}} | for: {{.evidence}}{{if .contradicting}} | against: {{.contradicting}}{{end}}{{if .missing_telemetry}} | no telemetry: {{.missing_telemetry}}{{end}} | {{.advice}}{{if .model_status}} | model {{.model_version}} {{.model_status}}, {{.diagnosis_version}}{{end}}{{if .trace_id}} trace_id={{.trace_id}}{{end}}\""
     }
    ]
   },
@@ -239,7 +239,39 @@
       "uid": "loki"
      },
      "refId": "A",
-     "expr": "{job=\"etl-pipeline\", event=\"model.monitored\"} | json | line_format \"{{.window}} recall={{.recall}} false_alerts={{.false_alert_rate}} psi={{.prediction_psi}} action={{.action}} | {{.triggers}}\""
+     "expr": "{job=\"etl-pipeline\", event=\"model.monitored\"} | json | line_format \"{{.window}} recall={{.recall}} false_per_1000={{.false_per_1000}} input_psi={{.largest_input_psi}} action={{.action}} | {{.triggers}}\""
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "logs",
+   "title": "Interacting incidents, propagation and second candidates",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki"
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 24,
+    "x": 0,
+    "y": 34
+   },
+   "options": {
+    "showTime": true,
+    "wrapLogMessage": true,
+    "enableLogDetails": true,
+    "sortOrder": "Descending",
+    "dedupStrategy": "none"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki"
+     },
+     "refId": "A",
+     "expr": "{job=\"etl-pipeline\", event=\"incident.diagnosed\"} | json | pipeline_run_id=~\"$run\" | interacting!=\"\" or propagation!=\"\" | line_format \"{{.incident_id}} {{.component}}{{if .also_suspected}} also: {{.also_suspected}}{{end}}{{if .propagation}} | path: {{.propagation}}{{end}}{{if .interacting}} | overlaps: {{.interacting}}{{end}}\""
     }
    ]
   }

@@ -1,0 +1,24 @@
+{
+ "evidence_class": "derived copy in local MLflow; the store stays authoritative",
+ "date": "2026-12-24",
+ "first_full_import": {
+  "seconds": 1050,
+  "note": "after one attempt that stopped at a 10 s listing timeout"
+ },
+ "repeat_import": {
+  "seconds": 16,
+  "imported": 0,
+  "already_present": 17258,
+  "campaigns": 31
+ },
+ "result_files": {
+  "verified_against_a_manifest": 17061,
+  "listed_in_no_manifest": 197
+ },
+ "also_imported": {
+  "tuning_records_present": 50,
+  "evaluation_runs": 64,
+  "model_versions": 1
+ },
+ "store": "read only; files that changed during the first import belonged to a campaign then being written (hybrid follow-up of 2026-12-24)"
+}

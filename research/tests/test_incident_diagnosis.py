@@ -1,4 +1,4 @@
-"""Correlation, root-cause families, prediction and console records (#356, #360, #361, #363)."""
+"""Console records from the structured logs of real pipeline runs (#356, #363)."""
 
 import json
 import os
@@ -10,83 +10,6 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import incident_diagnosis as d  # noqa: E402
-
-GOLDEN = Path(__file__).parent / "golden" / "incident" / "diagnosis.json"
-
-
-def view(**kinds):
-    empty = {k: [] for k in ("logs", "spans", "metrics", "data_quality", "context")}
-    return empty | kinds
-
-
-def test_signals_are_the_departures_from_a_healthy_run_in_time_order():
-    log = {"episode_id": "e", "timestamp": 5, "event": "stage.failed", "stage": "load"}
-    found = d.signals(
-        view(
-            logs=[log, dict(log), {**log, "event": "run.completed"},
-                  {**log, "event": "stage.retrying", "timestamp": 1, "stage": "ingest"}],
-            spans=[{"episode_id": "e", "timestamp": 3, "status_error": True,
-                    "span_name": "a.b.transform"},
-                   {"episode_id": "e", "timestamp": 3, "status_error": False, "span_name": "x.y"}],
-            metrics=[{"episode_id": "e", "timestamp": 4, "retries": 3, "mem_pct": 75.0,
-                      "duration_s": 19, "null_fraction": 9}],
-            data_quality=[{"episode_id": "f", "timestamp": 2, "schema_drift_columns": 1,
-                           "duplicate_fraction": 0.04}],
-        )
-    )  # fmt: skip
-    assert [(s["t"], s["modality"], s["name"], s["stage"]) for s in found["e"]] == [
-        (1, "logs", "stage.retrying", "ingest"),
-        (3, "traces", "span.error", "transform"),
-        (4, "metrics", "duration_s", None),
-        (4, "metrics", "retries", None),
-        (5, "logs", "stage.failed", "load"),
-    ]
-    assert [s["name"] for s in found["f"]] == ["schema_drift_columns"]
-
-
-def test_candidates_abstain_when_nothing_scores_or_two_are_too_close():
-    assert d.ranked({}) == {"status": "insufficient_evidence", "candidates": []}
-    assert d.ranked({"a": 0.0}) == {"status": "insufficient_evidence", "candidates": []}
-    assert d.ranked({"a": 0.5})["status"] == "diagnosed"
-    close = d.ranked({"b": 0.5, "a": 0.55, "c": 0.3, "d": 0.2})
-    assert close["status"] == "insufficient_evidence"
-    assert close["candidates"] == [
-        {"cause": "a", "score": 0.55},
-        {"cause": "b", "score": 0.5},
-        {"cause": "c", "score": 0.3},
-    ]
-    assert d.ranked({"a": 0.9, "b": 0.8})["status"] == "diagnosed"
-
-
-def healthy(**changes):
-    row = {
-        "data_quality": dict.fromkeys(
-            ("null_fraction", "duplicate_fraction", "schema_drift_columns",
-             "constraint_fail_rate", "freshness_lag_s", "psi_numeric_shift"), 0.0),
-        "metrics": dict.fromkeys(("retries", "mem_pct", "duration_s"), 0.0),
-        "traces": {"span_error": 0.0},
-    }  # fmt: skip
-    for key, value in changes.items():
-        for group in row.values():
-            if key in group:
-                group[key] = value
-    return row
-
-
-@pytest.mark.parametrize("kind,group,name,limit,weight", d.RULES)
-def test_each_rule_fires_only_above_its_limit(kind, group, name, limit, weight):
-    assert kind not in [c["cause"] for c in d.by_rules(healthy(**{name: limit}))["candidates"]]
-    found = d.by_rules(healthy(**{name: limit * 1.01 + 0.001}))["candidates"]
-    assert {"cause": kind, "score": weight} in found
-
-
-def test_the_located_stage_is_the_most_upstream_one_that_did_not_signal_late():
-    s = [{"t": 5, "stage": "load"}, {"t": 2, "stage": "validate"}, {"t": 1, "stage": None},
-         {"t": 1, "stage": "other"}]  # fmt: skip
-    assert d.by_topology(s) == "validate" == d.by_causal_graph(s)
-    late = [{"t": 1, "stage": "load"}, {"t": 2, "stage": "ingest"}]
-    assert d.by_topology(late) == "ingest" and d.by_causal_graph(late) is None
-    assert d.by_topology([]) is None and d.by_causal_graph([{"t": 1, "stage": None}]) is None
 
 
 def test_log_lines_of_real_runs_become_console_records(tmp_path):
@@ -144,43 +67,20 @@ def test_log_lines_of_real_runs_become_console_records(tmp_path):
 
 
 def test_advice_covers_every_named_cause_and_never_runs_anything():
-    assert set(d.ADVICE) | {"relational_integrity_failure"} >= {r[0] for r in d.RULES}
     assert set(d.LIVE_ADVICE) == set(d.root_cause.CAUSES) | {"data_quality_check"}
-    for text in [*d.ADVICE.values(), *d.LIVE_ADVICE.values(), d.ABSTAIN_ADVICE]:
-        assert text.endswith(".") and not any(w in text for w in ("$", "`", "sudo", "restart"))
+    assert set(d.STEPS) >= set(d.rca.SIGNATURES)
+    for text in [*d.STEPS.values(), *d.LIVE_ADVICE.values(), d.ABSTAIN_ADVICE]:
+        assert text.endswith(".") and not any(w in text for w in ("$", "`", "sudo", "restart "))
 
 
-def rounded(value):
-    if isinstance(value, dict):
-        return {k: rounded(v) for k, v in value.items()
-                if k not in ("ms_per_run", "version", "model_version", "cost",
-                             "detection_latency_s")}  # fmt: skip
-    if isinstance(value, list):
-        return [rounded(v) for v in value]
-    return round(value, 3) if isinstance(value, float) else value
-
-
-def test_the_analysis_of_a_generated_corpus(tmp_path, capsys):
+def test_logs_become_records_without_an_evaluation(tmp_path, capsys):
     log = tmp_path / "shared.log"
     log.write_text("kept\n")
-    assert d.main(["--out", str(tmp_path / "o"), "--log", str(log)]) == 0
-    report = json.loads((tmp_path / "o" / "diagnosis.json").read_text())
-    lines = [json.loads(x) for x in (tmp_path / "o" / "incidents.jsonl").read_text().splitlines()]
-    assert log.read_text() == "kept\n" + (tmp_path / "o" / "incidents.jsonl").read_text()
-    assert json.loads(capsys.readouterr().out) == {
-        "incidents": len(lines),
-        "serving": report["serving"],
-    }
-    assert report["serving"]["source"] == "fallback"  # an empty registry serves the written rules
-    found = rounded({"report": report, "first": lines[:3], "incidents": len(lines)})
-    if os.environ.get("REGENERATE_GOLDEN"):
-        GOLDEN.write_text(json.dumps(found, indent=1, sort_keys=True) + "\n")
-    assert found == json.loads(GOLDEN.read_text())
-    assert not report["leakage_findings"]
-    assert [x["observed_ns"] for x in lines] == sorted(x["observed_ns"] for x in lines)
-    again = tmp_path / "logs"
-    assert d.main(["--out", str(again), "--from-logs", str(log)]) == 0
-    assert (again / "incidents.jsonl").read_text() == "" and not (again / "diagnosis.json").exists()
+    out = tmp_path / "o"
+    assert d.main(["--out", str(out), "--from-logs", str(log), "--log", str(log)]) == 0
+    assert (out / "incidents.jsonl").read_text() == "" and not (out / "diagnosis.json").exists()
+    assert json.loads(capsys.readouterr().out) == {"incidents": 0, "serving": "rules"}
+    assert log.read_text() == "kept\n"
 
 
 def test_a_refused_delivery_is_named_from_its_failure_class(tmp_path):
@@ -192,3 +92,139 @@ def test_a_refused_delivery_is_named_from_its_failure_class(tmp_path):
     assert (record["status"], record["leading_cause"]) == ("diagnosed", "data_quality_check")
     assert record["advice"] == "Read the rows the named check refused before reloading."
     assert record["evidence"] == "stage.failed" and record["component"] == "partner_file"
+
+
+GOLDEN = Path(__file__).parent / "golden" / "operations"
+
+
+def golden(name, value):
+    path = GOLDEN / f"{name}.json"
+    if os.environ.get("WRITE_GOLDEN"):
+        path.write_text(json.dumps(value, indent=1, sort_keys=True) + "\n")
+    assert json.loads(json.dumps(value)) == json.loads(path.read_text())
+
+
+def test_a_record_states_what_supports_and_what_contradicts_the_candidate(monkeypatch):
+    lead, other = list(d.rca.SIGNATURES)[:2]
+    own, follow = d.rca.SIGNATURES[lead]
+    signals = [*own, *follow]
+    moved = {signals[0]: own.get(signals[0]) or 1, signals[-1]: -(follow.get(signals[-1]) or 1)}
+    moved["odd.signal"] = 1
+    seen = {"moved": moved, "blind": ["x.one", "x.two"]}
+    answer = {"order": [lead, other], "named": True, "scores": {lead: 0.9, other: 0.25}}
+    kind = {"order": ["a_kind"]}
+    period = type("P", (), {"pid": "p1", "observed": None})
+    monkeypatch.setattr(d.rca, "evidence", lambda observed, ref, first: seen)
+    monkeypatch.setattr(d.rca, "graph_scores", lambda s: None)
+    monkeypatch.setattr(d.rca, "decide", lambda scores: answer)
+    monkeypatch.setattr(d.rca, "type_rules", lambda s: kind)
+    monkeypatch.setattr(d.rca, "_spread", lambda s, c: (None, {("b", "c"), ("a", "b")}))
+    end = d.iw.RUNS - 3
+    near, wait = (10, 20), d.rca.WAIT
+    others = [near, (20 + wait, 99), (21 + wait, 99), (0, 10 - wait), (0, 9 - wait), (12, 13)]
+
+    def made(alert=near, rest=others):
+        return d.record(period, alert, rest, {"version": "v"}, {}, "qualified")
+
+    records = [made(), made((5, end), []), made((5, end - 1), [])]
+    answer["named"] = False
+    records.append(made())
+    answer.update(order=[lead], named=True)
+    kind["order"] = []
+    records.append(made())
+    answer.update(order=[], named=False)
+    seen["moved"] = {"b.signal": 1, "a.signal": -1}
+    records.append(made())
+    golden("records", records)
+
+
+def test_logs_of_two_files_and_a_refused_batch(tmp_path, capsys):
+    def line(second, event, run, **fields):
+        stamp = f"2026-12-23T11:00:{second:02d}.000Z"
+        return json.dumps({"timestamp": stamp, "event": event, "dag_run_id": run, **fields})
+
+    one, two = tmp_path / "one.log", tmp_path / "two.log"
+    refused = {"stage": "load", "failure_class": "data_quality"}
+    one.write_text(
+        "\n".join(
+            [
+                line(2, "data.quarantined", "q", trace_id="not-a-failure"),
+                line(3, "data.quarantined", "q"),
+                line(4, "stage.failed", "q", **refused),
+                line(5, "run.failed", "q", trace_id="t9", **refused),
+            ]
+        )
+    )
+    two.write_text(line(1, "data.profiled", "q") + "\n")
+    events = d.log_events([one, two])
+    assert [e["event"] for e in events][:2] == ["data.profiled", "data.quarantined"]
+    out, log = tmp_path / "deep" / "out", tmp_path / "shared.log"
+    log.write_text("kept\n")
+    argv = ["--out", str(out), "--from-logs", str(one), str(two), "--log", str(log)]
+    assert d.main(argv) == 0
+    text = (out / "incidents.jsonl").read_text()
+    lines = [json.loads(row) for row in text.splitlines()]
+    assert text == "".join(json.dumps(r, sort_keys=True) + "\n" for r in lines)
+    assert log.read_text() == "kept\n" + text
+    assert json.loads(capsys.readouterr().out) == {"incidents": 1, "serving": "rules"}
+    golden("refused_batch", lines)
+
+
+def test_the_command_passes_its_arguments_and_writes_the_report(tmp_path, monkeypatch, capsys):
+    asked = []
+
+    def analyse(out, seed=0, transfer=False):
+        asked.append((out, seed, transfer))
+        return {"serving": {"b": 1, "a": 2}, "seed": seed}, [{"b": 1, "a": 2}]
+
+    monkeypatch.setattr(d, "analyse", analyse)
+    assert d.main(["--out", str(tmp_path / "a")]) == 0
+    assert d.main(["--out", str(tmp_path / "b"), "--seed", "7", "--transfer"]) == 0
+    assert asked == [(tmp_path / "a", 2026, False), (tmp_path / "b", 7, True)]
+    report = {"serving": {"a": 2, "b": 1}, "seed": 7}
+    text = (tmp_path / "b" / "diagnosis.json").read_text()
+    assert text == json.dumps(report, indent=1, sort_keys=True) + "\n"
+    assert (tmp_path / "b" / "incidents.jsonl").read_text() == '{"a": 2, "b": 1}\n'
+    printed = capsys.readouterr().out.splitlines()[-1]
+    assert json.loads(printed) == {"incidents": 1, "serving": report["serving"]}
+
+
+@pytest.mark.parametrize("transfer", [False, True])
+def test_the_analysis_draws_separate_pools_and_hands_them_on(tmp_path, monkeypatch, transfer):
+    model = {"version": "v1", "kind": "rules", "threshold": 1.0}
+    calls = []
+
+    def generate(split, seed, periods):
+        calls.append(["generate", split, seed, periods])
+        return f"{split}-{seed}"
+
+    class Registry:
+        def __init__(self, root):
+            calls.append(["registry", root.name])
+
+        def serving(self, fallback):
+            calls.append(["serving", fallback])
+            return model, "fallback"
+
+    def stub(name, result):
+        def fake(*args):
+            calls.append([name, *[a for a in args if isinstance(a, (str, list, tuple, dict))]])
+            return result(args) if callable(result) else result
+
+        return fake
+
+    monkeypatch.setattr(d.iw, "generate", generate)
+    monkeypatch.setattr(d.ml, "Registry", Registry)
+    monkeypatch.setattr(d.ml, "train", stub("train", "trained"))
+    monkeypatch.setattr(d.idt, "study", stub("study", ("detected", {})))
+    monkeypatch.setattr(d.idt, "reference", stub("reference", "ref"))
+    monkeypatch.setattr(d.idt, "correlation", stub("correlation", lambda a: a[0]))
+    monkeypatch.setattr(d.rca, "diagnosis", stub("diagnosis", lambda a: a[1]))
+    monkeypatch.setattr(d.rca, "prediction", stub("prediction", lambda a: a[2]))
+    monkeypatch.setattr(d, "console_lines", stub("console", ["a line"]))
+    monkeypatch.setattr(d, "model_status", stub("status", "qualified"))
+    report, lines = d.analyse(tmp_path, seed=3, transfer=transfer)
+    golden(
+        f"analysis_{'transfer' if transfer else 'test'}",
+        {"report": report, "lines": lines, "calls": calls},
+    )

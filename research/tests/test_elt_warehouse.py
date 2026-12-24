@@ -339,31 +339,28 @@ def test_lineage_rows_come_from_the_compressed_indexes(tmp_path):
 
 def test_the_outputs_of_make_aiops_become_three_tables(tmp_path):
     assert w.aiops_rows(None) == {name: [] for name in w.AIOPS_COLUMNS}
-    incident = {name: f"v-{name}" for name in (
-        "incident_id", "pipeline_run_id", "component", "status", "leading_cause", "candidates",
-        "advice", "model_version", "provenance")}  # fmt: skip
+    names = [c.split()[0] for c in w.AIOPS_COLUMNS["raw_incident"].split(", ")]
+    incident = {name: f"v-{name}" for name in names}
     (tmp_path / "incidents.jsonl").write_text(json.dumps({**incident, "extra": 1}) + "\n")
-    monitor = {"model": "m", "prediction_psi": 0.5,
-               "quality": {"recall": 0.9, "false_alert_rate": 0.1}}  # fmt: skip
+    quality = {"recall": 0.9, "false_per_1000_healthy_runs": 4.0}
+    monitor = {"model": "m", "largest_input_psi": 0.5, "quality": quality}
     (tmp_path / "lifecycle.json").write_text(
         json.dumps({"windows": {"w": {"monitor": monitor, "adaptation": {"action": "kept"}}}})
     )
     method = {"coverage": 0.7, "correct_of_all": 0.6}
     diagnosis = {
-        "root_cause": {"kind": {"rules": method}, "component": {"causal": method}},
-        "prediction": {
-            "logistic": {"average_precision": 0.4},
-            "previous_duration": {"average_precision": 0.3},
-        },
+        "detection": {"methods": {"cusum": {"primary": {"test": quality}}}},
+        "diagnosis": {"test": {"component": {"trees": method}, "type": {"rules": method}}},
+        "prediction": {"test": {"15": {"base_rate": 0.1, "trees": {"average_precision": 0.4}}}},
     }
     (tmp_path / "diagnosis.json").write_text(json.dumps(diagnosis))
     assert w.aiops_rows(tmp_path) == {
         "raw_incident": [list(incident.values())],
-        "raw_model_window": [["w", "m", 0.5, 0.9, 0.1, "kept"]],
+        "raw_model_window": [["w", "m", 0.5, 0.9, 4.0, "kept"]],
         "raw_aiops_method": [
-            ["cause_kind", "rules", 0.7, 0.6, None],
-            ["component", "causal", 0.7, 0.6, None],
-            ["prediction", "logistic", None, None, 0.4],
-            ["prediction", "previous_duration", None, None, 0.3],
+            ["test", "detection", "cusum", None, None, None, 0.9, 4.0],
+            ["test", "component", "trees", 0.7, 0.6, None, None, None],
+            ["test", "type", "rules", 0.7, 0.6, None, None, None],
+            ["test", "prediction_15", "trees", None, None, 0.4, None, None],
         ],
     }

@@ -21,6 +21,11 @@ import mlflow_link
 SCIENTIFIC = "scientific/sealed-runs"
 TUNING = "scientific/tuning-records"
 OPERATIONAL = "operational/incident-model"
+EVALUATION = "operational/incident-evaluation"
+#: only these sealed classes may be copied; anything confirmatory or unknown is refused
+IMPORTABLE = ("exploratory", "pilot", "sensitivity")
+#: directories of the durable store that are not completed campaigns
+SKIPPED = ("aborted_", "replay-src-")
 NOTICE = "derived copy for exploration; the sealed record is authoritative"
 PARAMS = (
     "protocol",
@@ -46,6 +51,8 @@ def sealed_runs(directory: Path) -> Iterator[dict[str, Any]]:
         raise ValueError(f"no sealed run below {directory}")
     for path in paths:
         result = json.loads(path.read_text())
+        if result.get("evidence_class") not in IMPORTABLE:
+            raise ValueError(f"{path.parent.name}: evidence class is not importable")
         config = result["config"]
         params = {k: str(config[k]) for k in PARAMS if k in config}
         params["group"] = ",".join(config.get("groups", []))
@@ -67,12 +74,65 @@ def sealed_runs(directory: Path) -> Iterator[dict[str, Any]]:
             "metrics": metrics,
             "tags": {
                 "etl.source_sha256": digest,
+                "etl.source_run": f"{directory.name}/{path.parent.name}/result.json",
+                "etl.campaign": directory.name,
                 "etl.config_sha256": result.get("config_sha256", ""),
                 "etl.authorization_sha256": result.get("authorization_sha256", ""),
                 "etl.evidence_class": result.get("evidence_class", ""),
                 "etl.status": result.get("status", ""),
             },
         }
+
+
+def campaigns(store: Path) -> list[Path]:
+    """The completed campaigns of the durable store, in name order."""
+    return sorted(
+        d
+        for d in store.iterdir()
+        if d.is_dir() and not d.name.startswith(SKIPPED) and any(d.glob("*/result.json"))
+    )
+
+
+def verify(store: Path) -> dict[str, int]:
+    """Compare every result file of the completed campaigns with the store's own manifests."""
+    listed: dict[str, set[str]] = {}
+    for manifest in sorted(store.glob("MANIFEST*.sha256")):
+        for line in manifest.read_text().splitlines():
+            digest, name = line.split(maxsplit=1)
+            listed.setdefault(name.removeprefix("./"), set()).add(digest)
+    counts = {"verified": 0, "not_in_manifest": 0}
+    for campaign in campaigns(store):
+        for path in sorted(campaign.glob("*/result.json")):
+            name = path.relative_to(store).as_posix()
+            if name not in listed:
+                counts["not_in_manifest"] += 1
+            elif listed[name] != {mlflow_link.sha256_file(path)}:
+                raise ValueError(f"{name} differs from a manifest")
+            else:
+                counts["verified"] += 1
+    return counts
+
+
+def evaluation_records(directory: Path) -> Iterator[dict[str, Any]]:
+    """Detection methods of one operational evaluation (``make aiops``), per pool and budget."""
+    path = directory / "diagnosis.json"
+    digest = mlflow_link.sha256_file(path)
+    report = json.loads(path.read_text())
+    for method, budgets in sorted(report["detection"]["methods"].items()):
+        for budget, pools in sorted(budgets.items()):
+            for pool, found in sorted(pools.items()):
+                if pool == "against_best_simple":
+                    continue
+                yield {
+                    "key": f"{digest}:{method}:{budget}:{pool}",
+                    "name": f"{method}-{budget}-{pool}",
+                    "params": {"method": method, "budget": budget, "pool": pool},
+                    "metrics": {
+                        k: float(found[k])
+                        for k in ("recall", "false_per_1000_healthy_runs", "alert_precision")
+                    },
+                    "tags": {"etl.source_sha256": digest},
+                }
 
 
 def tuning_records(path: Path) -> Iterator[dict[str, Any]]:
@@ -106,9 +166,9 @@ def model_versions(registry: Path) -> Iterator[dict[str, Any]]:
             "name": f"{index}-{event['action']}-{event['champion']}",
             "params": {"action": event["action"], "model_version": event["champion"]},
             "metrics": {
-                k: float(challenger[k])
-                for k in ("recall", "false_alert_rate", "ms_per_run")
-                if k in challenger
+                f"{condition}.{name}": float(value)
+                for condition, found in challenger.get("conditions", {}).items()
+                for name, value in found.items()
             },
             "tags": {"etl.source_sha256": event["champion"]},
         }
@@ -133,15 +193,21 @@ def _tags(run: Mapping[str, Any]) -> dict[str, str]:
     return {t["key"]: t["value"] for t in run["data"].get("tags", [])}
 
 
+def imported_keys(client: mlflow_link.MlflowRest, experiment_id: str) -> set[str]:
+    return {_tags(r).get("etl.import_key", "") for r in existing(client, experiment_id)}
+
+
 def publish(
     client: mlflow_link.MlflowRest,
     experiment: str,
     records: Iterator[dict[str, Any]],
     kind: str,
+    have: set[str] | None = None,
 ) -> dict[str, int]:
     """Create the runs that are not there yet, identified by the digest of their source."""
     experiment_id = client.experiment(experiment)
-    have = {_tags(r).get("etl.import_key") for r in existing(client, experiment_id)}
+    if have is None:
+        have = imported_keys(client, experiment_id)
     counts = {"imported": 0, "already_present": 0}
     for record in records:
         if record["key"] in have:
@@ -156,6 +222,7 @@ def publish(
         }
         client.log_batch(run_id, tags, record["params"], record["metrics"], now)
         client.end_run(run_id, "FINISHED", now)
+        have.add(record["key"])
         counts["imported"] += 1
     return counts
 
@@ -198,14 +265,28 @@ def main(argv: Sequence[str] | None = None) -> int:
     tuning.add_argument("file", type=Path)
     models = commands.add_parser("models")
     models.add_argument("registry", type=Path)
+    everything = commands.add_parser("stores")
+    everything.add_argument("store", type=Path)
+    evaluation = commands.add_parser("evaluation")
+    evaluation.add_argument("directory", type=Path)
     read = commands.add_parser("compare")
     read.add_argument("study")
     read.add_argument("report", type=Path)
     read.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     client = mlflow_link.MlflowRest(args.url)
+    client.timeout = 60.0  # listing every run of a large experiment takes more than the default
     if args.command == "sealed":
         result = publish(client, SCIENTIFIC, sealed_runs(args.directory), "scientific")
+    elif args.command == "stores":
+        result = {"manifest": verify(args.store)}
+        have = imported_keys(client, client.experiment(SCIENTIFIC))
+        for campaign in campaigns(args.store):
+            result[campaign.name] = publish(
+                client, SCIENTIFIC, sealed_runs(campaign), "scientific", have
+            )
+    elif args.command == "evaluation":
+        result = publish(client, EVALUATION, evaluation_records(args.directory), "synthetic")
     elif args.command == "tuning":
         result = publish(client, TUNING, tuning_records(args.file), "scientific")
     elif args.command == "models":
