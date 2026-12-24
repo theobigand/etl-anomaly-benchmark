@@ -364,7 +364,7 @@ def build(deck, d):
     for u in (14, 16, 17, 19):
         x = u * 56 + dx_units[u] + 22
         inj += G(shape("d", x, uy + 22, 16, "fault") + cross(x, uy + 22, 6, "bg", 3), 4, "pop", d=(u - 14) * 40)
-    inj += G(T(14 * 56 + 60, uy + 140, "faults injected after the split", 26, "t-fault") + T(14 * 56 + 60, uy + 172, "into validation and test, never into train", 22, "tx"), 4, "rise")
+    inj += G(T(14 * 56 + 60, uy + 140, "faults injected after the split", 26, "t-fault") + T(14 * 56 + 60, uy + 172, "into the test partition only; train stays clean", 22, "tx"), 4, "rise")
     det = G(pill(0, 330, 360, 90, "Detector: fit on train", "data", 26) + arrow(360, 375, 520, 375, "fg", 4) +
             pill(530, 330, 380, 90, "Threshold from alert budget", "fg", 26, fill=False) + arrow(910, 375, 1070, 375, "fg", 4) +
             pill(1080, 330, 360, 90, "Score test, count recall", "alt", 26), 5, "rise")

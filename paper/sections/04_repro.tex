@@ -31,6 +31,9 @@ No independently annotated ETL data-quality faults were evaluated. The results d
 \paragraph{Reconstructed and incomplete records}
 The raw runs of the first, amendment and structural studies, the scaling study and the pilot were reconstructed by replay after the originals were lost; the pilot replay reproduces every committed analysis quantity, but cannot be compared byte for byte with the lost files. The archived neural runs keep no losses or iteration counts, so the absence of an exception is not evidence of convergence.
 
+\paragraph{Anonymised and prepared columns}
+Several source tables publish anonymised or already transformed columns, so no business constraint can be written or checked on them, and a fault placed there has no domain meaning beyond its effect on the values. Constraint rules are compared only where a schema and value domains exist.
+
 \paragraph{Not measured}
 The human cost of writing domain rules and of handling a false alert was not measured; no participant study was run, so no total-cost superiority is claimed. Cost figures are serial measurements on one machine.
 

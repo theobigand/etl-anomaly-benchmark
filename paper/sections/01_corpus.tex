@@ -80,6 +80,14 @@ Anomalies are injected into real data and are never described as natural. A prop
 
 Natural labels are recorded for \nNatLabels{} groups whose upstream source publishes any kind of label. The views carry no label column, and the ground truth of every protocol is created by controlled injection. A static table cannot support some truths, such as late publication or the partial run of a real pipeline; the batch-level protocol covers those by replay under its own rules.
 
+Figure~\ref{fig:injection} gives the order of one injected evaluation. The partitions exist before any fault does, the truth is validated before a detector is fitted, and the two dashed boxes are the only studies that depart from this order.
+\begin{figure*}[t]
+\centering
+\input{figures/injection_protocol.tex}
+\caption{Injection protocol of one evaluation unit, drawn from the implemented execution path. It contains no measurement. Red borders mark the steps that create the fault and its truth.}
+\label{fig:injection}
+\end{figure*}
+
 \subsection{Protocols and units}
 Five protocols define the unit of evaluation, and the temporal batch is a sixth unit that belongs to the pipeline study (Table~\ref{tab:units}, and Appendix~\ref{app:protocols} for mechanisms and preconditions).
 \begin{table}[t]

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\scriptsize,
+  box/.style={draw=ink,line width=0.5pt,align=center,text width=3.05cm,minimum height=1.25cm,inner sep=2pt},
+  inj/.style={box,draw=accent,line width=0.9pt},
+  side/.style={box,draw=muted,dashed,text=muted},
+  flow/.style={-{Stealth[length=1.6mm]},line width=0.5pt,draw=ink}]
+% row 1: data
+\node[box] (data) at (0,0) {\textbf{1. Dataset selection}\\registered view, digest checked, exposure recorded};
+\node[box] (unit) at (4.2,0) {\textbf{2. Unit of evaluation}\\row, window, sequence, relationship, path or batch};
+\node[box] (part) at (8.4,0) {\textbf{3. Partitions}\\ordered or hashed\\train / validation / test};
+\node[box] (clean) at (12.6,0) {\textbf{4. Clean reference}\\natural defects measured and left out of the labels};
+% row 2: injection
+\node[inj] (mech) at (12.6,-2.1) {\textbf{5. Mechanism}\\fault type, generator, severity, count or prevalence, seed};
+\node[inj] (inject) at (8.4,-2.1) {\textbf{6. Injection}\\test units only; repeated to check determinism};
+\node[inj] (truth) at (4.2,-2.1) {\textbf{7. Ground truth}\\precondition and effect validated; a failure stops the run};
+\node[box] (fit) at (0,-2.1) {\textbf{8. Fit and score}\\features and detector fitted on train; test units scored};
+% row 3: decision
+\node[box] (thr) at (0,-4.2) {\textbf{9. Threshold}\\top $k$ scores at the budget, or a quantile of clean validation};
+\node[box] (eval) at (4.2,-4.2) {\textbf{10. Evaluation}\\recall at $k$, AP, false alerts; clusters resampled};
+\node[box] (prov) at (8.4,-4.2) {\textbf{11. Provenance}\\configuration digest, fingerprints, checks, timings};
+\node[box] (art) at (12.6,-4.2) {\textbf{12. Artifacts}\\scores, truth and result written once; failures kept};
+% variation
+\node[side] (cont) at (4.2,-5.95) {\textbf{Variation: contamination}\\the same operator on a share of train, separate seed};
+\node[side] (batch) at (8.4,-5.95) {\textbf{Variation: temporal batch}\\40/20/40 replay; faults applied to whole batches};
+\foreach \a/\b in {data/unit,unit/part,part/clean,clean/mech,mech/inject,inject/truth,truth/fit,fit/thr,thr/eval,eval/prov,prov/art}
+  \draw[flow] (\a) -- (\b);
+\end{tikzpicture}
