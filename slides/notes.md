@@ -458,7 +458,23 @@ The stored scores were recalibrated with rules that only read earlier rows. No d
 
 [step 2] On the compressor the result is mixed. No rule held the target week after week.
 
-## 40  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
+## 40  Neither new representation improved ranking on calendar splits  (table, paper, 2 steps)
+
+The splits were fixed by calendar month, without looking at where the anomalies are, and both improvements were declared before computing.
+
+[step 1] Aggregating the cloud telemetry into service signals does not help.
+
+[step 2] Removing the past seven-day mean usually hurts, most on the compressor. These datasets had visible outcomes before the study.
+
+## 41  Hybrid pipelines did not rank better than the rules alone  (table, paper, 2 steps)
+
+A registered pilot gave each hybrid pipeline the same reference loads and alert budget as each of its parts.
+
+[step 1] The declared rules rank faulty loads better than the learned detector alone.
+
+[step 2] Hybrids find more faulty loads but also raise more false alerts, so this is not a gain at equal false alerts. No method held the nominal budget with so few validation loads.
+
+## 42  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 
 Two things are supported and two are not.
 
@@ -468,7 +484,7 @@ Two things are supported and two are not.
 
 [step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.
 
-## 41  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
+## 43  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
 [step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. Neural detectors ran only at library defaults or under a bounded search on exposed tables, so neural contrasts are exploratory and secondary.
 
@@ -478,7 +494,7 @@ Two things are supported and two are not.
 
 [step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 
-## 42  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
+## 44  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
 This is the one slide where I state the status in full. Exploratory studies evaluated 183 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
 
@@ -492,7 +508,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted, not a human review.
 
-## 43  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
+## 45  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
 None of these is hidden in an appendix. They are the reason the claims on the next slide are as narrow as they are.
 
@@ -502,7 +518,7 @@ None of these is hidden in an appendix. They are the reason the claims on the ne
 
 [step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. A second synthetic study tuned five classical detectors and moved the one-class SVM from third to first, so defaults can reorder detectors. A calibration study showed the registered relational rule raising false alerts on clean loads at 0.135 against a budget of 0.05 with forty loads, so an amendment is registered for exploratory use. On fifteen real keys with natural orphans the rate was 0.12 for the registered rule in file order and 0.075 when rows were assigned to loads at random, so the excess comes from the order of the rows, not from the rule alone. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
 
-## 44  Conclusion  (closing, sun, 3 steps)
+## 46  Conclusion  (closing, sun, 3 steps)
 
 To conclude, three statements.
 

@@ -1,0 +1,22 @@
+{
+ "spec_sha256": "",
+ "commit": "3b75cdc6e6a62082b65eae5e13f8cf1d7a8e0e3b",
+ "cpu": "Apple M4",
+ "cores": 10,
+ "memory_gb": 16.0,
+ "os": "macOS-27.3-arm64-arm-64bit",
+ "python": "3.11.17",
+ "libraries": {
+  "numpy": "2.4.6",
+  "pandas": "3.0.6",
+  "scikit-learn": "1.9.1",
+  "torch": "2.14.1",
+  "pyod": "3.6.7"
+ },
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ },
+ "started": "2026-12-23T23:59:30+0100"
+}

@@ -11,7 +11,7 @@
    "base_class": 3,
    "component": 7,
    "configuration_wrapper": 20,
-   "outside_registry": 6
+   "outside_registry": 7
   },
   "registered": 20
  },
@@ -75,6 +75,14 @@
     "research/tests/test_lstm_detector.py",
     "research/tests/test_lstm_pilot_contracts.py",
     "research/tests/test_lstm_pilot_flow.py"
+   ]
+  },
+  "LinearForecast": {
+   "file": "research/temporal_quality.py",
+   "note": "one-step linear forecaster of the temporal quality study, run by its own runner",
+   "role": "outside_registry",
+   "test_files": [
+    "research/tests/test_temporal_quality.py"
    ]
   },
   "Logistic": {

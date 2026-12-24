@@ -242,5 +242,8 @@
  "research/event_stream.py": 669,
  "research/model_lifecycle.py": 1106,
  "research/incident_diagnosis.py": 1139,
- "research/mlflow_import.py": 578
+ "research/mlflow_import.py": 578,
+ "research/alternative_injectors.py": 211,
+ "research/hybrid_pipeline.py": 44,
+ "research/temporal_quality.py": 334
 }

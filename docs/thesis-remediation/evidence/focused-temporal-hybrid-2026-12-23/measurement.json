@@ -1,0 +1,44 @@
+{
+ "base_head": "35347234",
+ "command": "python -m mutmut run per module in a scratch copy (src layout) on a case-sensitive APFS volume, --max-children 4",
+ "date": "2026-12-23",
+ "environment": {
+  "mutmut": "3.8.0",
+  "platform": "macOS arm64 (case-sensitive volume)",
+  "python": "3.13 (etl-mutation-venv)"
+ },
+ "kind": "local focused development measurement; not the controller campaign, not attested",
+ "modules": {
+  "research/temporal_quality.py": {
+   "eligible": 334,
+   "killed": 329,
+   "level": "L4",
+   "raw_score": 98.5,
+   "source_sha256": "b3c1588afe73e67a2042f64c5e24cc2d7ba6d36a381cde0497154d6e533b1bd1",
+   "status": "PASS_RAW",
+   "survived": 5,
+   "threshold": 98
+  },
+  "research/alternative_injectors.py": {
+   "eligible": 211,
+   "killed": 207,
+   "level": "L4",
+   "raw_score": 98.1,
+   "source_sha256": "d3fe1692a441ad6f0dbbcbdda1bf92850ff16cf5258c11e38ae582f277254719",
+   "status": "PASS_RAW",
+   "survived": 4,
+   "threshold": 98
+  },
+  "research/hybrid_pipeline.py": {
+   "eligible": 44,
+   "killed": 44,
+   "level": "L4",
+   "raw_score": 100.0,
+   "source_sha256": "3c333f771574625019cc11888e3adb6115f299656bced270c625c721eeab4ec2",
+   "status": "PASS_RAW",
+   "survived": 0,
+   "threshold": 98
+  }
+ },
+ "note": "Three new modules of the temporal quality and hybrid milestone."
+}

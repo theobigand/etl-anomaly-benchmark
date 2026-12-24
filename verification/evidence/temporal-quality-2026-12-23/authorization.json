@@ -1,0 +1,13 @@
+{
+ "approved": "2026-12-23",
+ "decision_record": "docs/roadmap/APPROVED_DECISIONS_2026-12-23_TEMPORAL_QUALITY.md",
+ "groups": [
+  "ibm_cloud_console_v1.0",
+  "uci_metropt3",
+  "predist_enercity_v1"
+ ],
+ "protocol": "P-TS",
+ "purpose": "descriptive",
+ "study": "temporal-quality-2026-12-23",
+ "unit": "time_window"
+}

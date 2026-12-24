@@ -155,3 +155,10 @@ def test_the_validator_names_every_failed_check():
         "lines_are_only_removed_by_the_stale_aggregate",
         "untouched_columns_are_unchanged",
     ]
+
+
+def test_a_single_line_group_is_never_stale_and_severity_does_not_apply_to_it():
+    data = pair([(0, 1, 3), (0, 1, 4), (1, 1, 5)])
+    with pytest.raises(au.Inapplicable, match="1 units"):
+        au.inject(data, "stale_aggregate", 2, 0)
+    assert au.inject(data, "stale_aggregate", 1, 0, severity=0)[1] == [0]

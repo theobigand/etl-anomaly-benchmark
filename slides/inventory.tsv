@@ -38,11 +38,13 @@ num	key	theme	layout	steps	frames	section	title
 37	cost1	paper	numerals	2		Exploratory evidence	Typical runs are cheap; nested pooled tables are the cost outlier
 38	natural	paper	table	2		Exploratory evidence	On annotated telemetry the dataset decides more than the detector
 39	recalibration	paper	table	2		Exploratory evidence	Recalibration lowers false alerts, and on one dataset the recall with them
-40	program_limits	ink	ruled rows	3		Exploratory evidence	What the exploratory program supports, and what it does not
-41	rqanswers	paper	ruled rows	4		Research questions	What the exploratory evidence answers, and what it leaves open
-42	status	ink	statement + chain	4		Scientific status	No confirmatory result yet, by design
-43	limits	paper	ruled rows	3		Limitations	Seven limits I would put in front of you myself
-44	conclusion	sun	closing	3		Conclusion	
+40	calendar	paper	table	2		Exploratory evidence	Neither new representation improved ranking on calendar splits
+41	hybrid	paper	table	2		Exploratory evidence	Hybrid pipelines did not rank better than the rules alone
+42	program_limits	ink	ruled rows	3		Exploratory evidence	What the exploratory program supports, and what it does not
+43	rqanswers	paper	ruled rows	4		Research questions	What the exploratory evidence answers, and what it leaves open
+44	status	ink	statement + chain	4		Scientific status	No confirmatory result yet, by design
+45	limits	paper	ruled rows	3		Limitations	Seven limits I would put in front of you myself
+46	conclusion	sun	closing	3		Conclusion	
 B1	b0	sun	section	0		Backup	
 B2	b1	paper	bar list	0		Backup: accounting	Seven stages per group, counted from the ledger
 B3	b2	paper	table	0		Backup: accounting	Per-category ledger

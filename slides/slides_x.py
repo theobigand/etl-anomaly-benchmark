@@ -174,6 +174,36 @@ def build(deck, d):
         "[step 2] On the compressor the result is mixed. No rule held the target week after week.",
     ], steps=2, layout="table")
 
+    # ------------------------------------------------------------ calendar splits
+    heads = ((700, "Cloud, service signals"), (1000, "Compressor, residual"), (1300, "Heating, residual"))
+    sv = "".join(T(x, 40, h, 24, "tx m", "middle") for x, h in heads) + line(0, 62, 1440, 62, "fg", sw=2)
+    for i, (name, key) in enumerate((("z-score", "zscore"), ("Interquartile rule", "iqr"), ("Principal components", "pca"),
+                                     ("Nearest neighbours", "knn"), ("Isolation forest", "iforest"), ("Linear forecast", "linear_forecast"))):
+        y = 112 + 66 * i
+        sv += G(T(0, y, name, 26) + "".join(T(x, y, f"{d.TEMPORAL[ds][key]:+.2f}", 32, "t-data", "middle") for (x, _), ds in zip(heads, ("ibm", "metropt3", "predist"))), 1 + i // 3, "rise", d=(i % 3) * 70)
+    sv += T(0, 540, "Change in ROC area against raw signals, splits by calendar month or producer. Exploratory; none is ETL data.", 24, "tx m")
+    body = svg(1440, 580, sv, "Change in ROC area from two new representations on three annotated datasets", 80, 215)
+    deck.add("calendar", "paper", "Exploratory evidence", "Neither new representation improved ranking on calendar splits", body, [
+        "The splits were fixed by calendar month, without looking at where the anomalies are, and both improvements were declared before computing.",
+        "[step 1] Aggregating the cloud telemetry into service signals does not help.",
+        "[step 2] Removing the past seven-day mean usually hurts, most on the compressor. These datasets had visible outcomes before the study.",
+    ], steps=2, layout="table")
+
+    # ------------------------------------------------------------ hybrid load pipelines
+    heads = ((760, "Average precision"), (1040, "Recall"), (1300, "False alerts"))
+    sv = "".join(T(x, 40, h, 28, "tx m", "middle") for x, h in heads) + line(0, 62, 1440, 62, "fg", sw=2)
+    for i, (name, key) in enumerate((("Declared rules", "constraint_rules"), ("Nearest neighbours", "knn"),
+                                     ("Rules and nearest neighbours", "rules+knn"), ("Rules, distance and neighbours", "rules+distance+knn"))):
+        y, row = 140 + 92 * i, d.HYBRID[key]
+        sv += G(T(0, y, name, 28) + "".join(T(x, y, f"{row[m]:.2f}", 34, "t-data", "middle") for (x, _), m in zip(heads, ("ap", "recall", "false_alert_rate"))), i // 2 + 1, "rise", d=(i % 2) * 70)
+    sv += T(0, 540, f"Injected faults on {d.HYBRID_CLUSTERS} exposed source clusters, one nominal budget of 0.05; exploratory.", 24, "tx m")
+    body = svg(1440, 580, sv, "Average precision, recall and false alerts of rules, a learned detector and two hybrid pipelines", 80, 215)
+    deck.add("hybrid", "paper", "Exploratory evidence", "Hybrid pipelines did not rank better than the rules alone", body, [
+        "A registered pilot gave each hybrid pipeline the same reference loads and alert budget as each of its parts.",
+        "[step 1] The declared rules rank faulty loads better than the learned detector alone.",
+        "[step 2] Hybrids find more faulty loads but also raise more false alerts, so this is not a gain at equal false alerts. No method held the nominal budget with so few validation loads.",
+    ], steps=2, layout="table")
+
     # ------------------------------------------------------------ what it supports
     rows = [("Supported", "The contrast between detector families depends on the fault mechanism and severity, in E1 and in E3 (E3 is one curator, so the studies are not fully independent).", "ok"),
             ("Supported", "Complementarity exists; plain rank fusion at an equal budget does not recover it.", "ok"),

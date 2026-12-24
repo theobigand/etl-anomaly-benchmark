@@ -37,6 +37,10 @@ BASE, COMPONENT, WRAPPER, OUTSIDE = (
 EXECUTOR_ROUTES = {"great_expectations": "rule_baseline with rule_set=ge_generic"}
 #: class -> (role, note) for every discovered class that is not a registered detector
 CLASSIFIED: dict[str, tuple[str, str]] = {
+    "LinearForecast": (
+        "outside_registry",
+        "one-step linear forecaster of the temporal quality study, run by its own runner",
+    ),
     "DomainOracleRules": (
         COMPONENT,
         "oracle rule set of the rule baseline (rule_set=domain_oracle); reads the clean table",

@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 import aggregate_unit as au
+import alternative_injectors as ai
 import injection_mechanisms as im
 import injection_validation as iv
 import pipeline_batch as pb
@@ -221,6 +222,31 @@ def operators() -> list[dict[str, Any]]:
         rows.append(_other(f"B:{name}", "batch", name, BATCH_LEAF[name], by_ref, tests, specs))
     for name in pf.MECHANISMS:
         rows.append(_other(f"F:{name}", "pipeline", name, None, by_ref, tests, specs))
+    for name, (first, _) in ai.MECHANISMS.items():
+        row = _other(f"C:{name}", "batch", name, BATCH_LEAF[first], by_ref, tests, specs)
+        rows.append(
+            row
+            | {
+                "added": "2026-12-23",
+                "version": "1.0",
+                "pair_of": f"B:{first}",
+                "evaluated_in": ["hybrid-batch-2026-12-23"],
+                "limitation": "one numeric column; exploratory pilot clusters only",
+                "status": "implemented, validated, evaluated",
+            }
+        )
+    rows.append(
+        _other("C:ramp", "series", "ramp", "B2", by_ref, tests, specs)
+        | {
+            "added": "2026-12-23",
+            "version": "1.0",
+            "pair_of": "level_shift",
+            "unit": "time window",
+            "evaluated_in": ["temporal-quality-2026-12-23"],
+            "limitation": "synthetic series only",
+            "status": "implemented, validated, evaluated",
+        }
+    )
     for name in au.OPERATORS:
         row = _other(f"A:{name}", "aggregate", name, None, by_ref, tests, specs)
         rows.append(
