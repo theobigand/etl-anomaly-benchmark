@@ -42,7 +42,7 @@ all of them).
 | Venue, scope, page limit, template | not chosen |
 | Anonymity | the manuscript names the author, school and repository; a blind venue needs an anonymised copy without the URL, commit hashes and acknowledgments |
 | Novelty | no claim of a new algorithm; the closest benchmark is stated; the literature scan was not systematic |
-| Citations | 34 works; Holm (1979) and Khatri and Brown (2010) not verified at source |
+| Citations | 33 works; Holm (1979) not verified at source |
 | Fonts | figures use Type 3 fonts; a venue that forbids them needs a TrueType figure face |
 | Data redistribution | raw third-party data are not redistributed; licences are recorded per source |
 | Reproducibility | one study reproduced from a clean checkout on the same machine; no independent attestation |
@@ -51,8 +51,9 @@ all of them).
 
 ## Literature and natural data
 
-- 32 of 34 cited works were read in full or in part. Holm (1979) is cited for attribution only and
-  says so; the sentence citing Khatri and Brown was narrowed to what the record shows.
+- The manuscript cites 33 works, 32 of them read in full or in part. Holm (1979) is cited for
+  attribution only and says so. The earlier count of 34 included Khatri and Brown (2010), which the
+  manuscript no longer cites.
 - The four classic data-error taxonomies were not read at source; no claim rests on them. Only the
   Catalog of Data Errors supports the taxonomy mapping.
 - The natural-data search is logged (`verification/literature/`, `docs/research/incident_validation/`)

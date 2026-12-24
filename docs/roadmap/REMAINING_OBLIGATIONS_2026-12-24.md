@@ -52,7 +52,7 @@ authorisation. Deferred.
 No independently annotated ETL data; no human-cost study; five iterative fits expose no convergence
 diagnostic; median and MAD scoring not run as a registered study; no controlled dimensionality
 sweep; ten chronological datasets not reached; legacy pool archives not replayed on the current
-code; reserve groups not evaluated; two cited works not verified at source.
+code; reserve groups not evaluated; one cited work (Holm 1979) not verified at source.
 
 Recommended next bounded milestone: **owner review and submission**, with no new experiment.
 
