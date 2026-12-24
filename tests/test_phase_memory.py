@@ -22,9 +22,12 @@ def hold(mib: int) -> None:
     block.close()
 
 
-@pytest.mark.skipif(sys.platform != "darwin", reason="the counters are those of the macOS kernel")
 def test_each_phase_has_its_own_peak():
     phases = pm.Phases()
+    if sys.platform != "darwin":  # the counters are those of the macOS kernel
+        assert phases.run("large", lambda: 7) == 7
+        assert phases.found == {} and pm.read() is None
+        return
     assert phases.run("large", lambda: hold(200) or 7) == 7
     phases.run("small", lambda: hold(20))
     large, small = phases.found["large"], phases.found["small"]
