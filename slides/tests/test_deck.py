@@ -74,5 +74,6 @@ def test_rendered_deck_passes_the_qa_scripts(script):
 
 
 def test_the_technical_companion_matches_its_generator():
-    done = subprocess.run([sys.executable, str(SLIDES / "build_tech.py"), "--check"], capture_output=True, text=True)
+    command = [sys.executable, str(SLIDES / "build_tech.py"), "--check"]
+    done = subprocess.run(command, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr

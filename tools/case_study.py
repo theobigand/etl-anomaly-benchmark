@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write the duplicate-detection case study from its committed report; ``--check`` compares only."""
 
+# ruff: noqa: E501 - the generated sentences are kept whole
 from __future__ import annotations
 
 import json

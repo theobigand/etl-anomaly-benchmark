@@ -10,11 +10,11 @@ The question it tries to answer: does adding machine learning to an ETL pipeline
 
 ## Publications and Interactive Thesis Explorer
 
-- **Manuscript (version-controlled, not a release):** [`paper/`](paper/) (IEEEtran, 19 pages), built PDF [`paper/main.pdf`](paper/main.pdf); numbers and tables are generated from the archived evidence (`paper/build.sh`, `make paper`).
-- **Defence deck (version-controlled, not a release):** [`slides/`](slides/) (cobalt identity, 41 main slides and 8 backups), runnable [`slides/deck.html`](slides/deck.html) and [`slides/deck.pdf`](slides/deck.pdf) (`make slides`, `make verify-slides`).
+- **Manuscript (version-controlled, not a release):** [`paper/`](paper/) (IEEEtran, 31 pages), built PDF [`paper/main.pdf`](paper/main.pdf); numbers and tables are generated from the archived evidence (`paper/build.sh`, `make paper`).
+- **Defence deck (version-controlled, not a release):** [`slides/`](slides/) (cobalt identity, 49 main slides and 8 backups), runnable [`slides/deck.html`](slides/deck.html) and [`slides/deck.pdf`](slides/deck.pdf) (`make slides`, `make verify-slides`); technical companion deck [`slides/tech/`](slides/tech/).
 - **Thesis Explorer (local only, `private/explorer/`; never deployed):** interactive explorer of the repository, served on loopback. The earlier static site in `site/` is not deployed either.
 - Build, maintenance and storage commands: [`docs/maintenance/THESIS_DELIVERABLES.md`](docs/maintenance/THESIS_DELIVERABLES.md). Tracking the manuscript and the deck is not a release, a DOI or a deployment.
-- **Dataset Registry v2 Utilization:** all `235/235` acquired provenance groups (`231` linked clusters) are technically executable (`245/246` structural dry runs passing, `37/37` relational views verified, protocol-native engine across `P-TAB` through `P-NEST`), while scientific execution remains at `0/235` under the active experiment freeze (`47` groups approved on `temporal_batch`, pending `#153` independent review and `#154` owner decisions).
+- **Corpus and evidence state (2026-12-24):** 235 registered provenance groups (231 linked clusters); exploratory studies have stored runs on 182 of them and on 25 newly acquired tables; 23 groups are reserved and never evaluated. No confirmatory study has been run. See [`docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md`](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md).
 - **Website verification commands:** `make export-site-data`, `make build-site`, and `make verify-site`.
 
 ## Status

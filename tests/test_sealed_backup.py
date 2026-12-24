@@ -3,17 +3,13 @@
 from __future__ import annotations
 
 import os
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
-import pytest
-
 SCRIPT = Path(__file__).resolve().parents[1] / "tools/sealed_backup.sh"
 
 
-@pytest.mark.skipif(not (shutil.which("gpg") and shutil.which("zstd")), reason="needs gpg, zstd")
 def test_round_trip(tmp_path: Path) -> None:
     (tmp_path / "src/data").mkdir(parents=True)
     (tmp_path / "src/data/a.csv").write_text("synthetic,marker\n" * 100)
