@@ -16,6 +16,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import incident_abstain as abstain
 import incident_correlation as corr
 import incident_detect as idt
 import incident_rca as rca
@@ -25,7 +26,7 @@ import operational_features as of
 import root_cause
 
 PROVENANCE = "automatic diagnosis from correlated observations, not a verified cause"
-DIAGNOSIS_VERSION = "dependency-graph signatures 1"
+DIAGNOSIS_VERSION = "dependency-graph signatures 1, abstention rule 2"
 EPOCH_NS = 1_760_000_000 * 10**9
 RUN_NS = 60 * 10**9
 #: what a person can check first, by the component the diagnosis names; nothing here runs
@@ -62,8 +63,8 @@ def record(
 ) -> dict[str, Any]:
     """One console record for one alert, from what was observed up to ``rca.WAIT`` runs after it."""
     first, last = alert
-    seen = rca.evidence(period.observed, ref, first)
-    answer = rca.decide(rca.graph_scores(seen))
+    seen = rca.evidence(period.observed, ref, first, abstain.ADOPTED["persist"])
+    answer = abstain.answer(seen, abstain.ADOPTED, abstain.WEIGHTS)
     kind = rca.type_rules(seen)
     lead = answer["order"][0] if answer["order"] else None
     named = answer["named"]
@@ -93,6 +94,7 @@ def record(
         "confidence_margin": round(scores[0] - (scores[1] if len(scores) > 1 else 0.0), 2)
         if scores
         else 0.0,
+        "abstention_reason": answer["reason"],
         "also_suspected": answer["order"][1] if named and len(answer["order"]) > 1 else "",
         "evidence": "; ".join(for_it) or "; ".join(sorted(seen["moved"])),
         "contradicting": "; ".join(against),

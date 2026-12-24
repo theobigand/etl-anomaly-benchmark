@@ -115,7 +115,7 @@ def build():
     chain(deck, "lifecycle", "ink", "Model operations", "A model is replaced only through a gate", [
         ("Lifecycle", ["Tracked run (MLflow)", "Challenger", "Validation gate", "Deployed model"]),
         ("After deployment", ["Drift monitoring", "Retraining", "Same gate", "Rollback"]),
-    ], "In simulation no detector kept both alert limits when the workload changed, so the written rules serve as advisory: a person confirms each alert.", [
+    ], "In simulation no detector, adaptive ones included, kept both alert limits under workload change, so the written rules serve as advisory: a person confirms each alert.", [
         "The point is traceability and reversibility, not model quality.",
         "[step 1] Promotion records its gate metrics.", "[step 2] Exercised on synthetic scenarios only; nothing is remediated automatically.",
     ])

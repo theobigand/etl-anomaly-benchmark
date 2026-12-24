@@ -1,0 +1,156 @@
+{
+ "reference_environment": {
+  "machine": "arm64",
+  "system": "Darwin",
+  "python": "3.11.17",
+  "numpy": "2.4.6",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.17.1"
+ },
+ "against": {
+  "mac_b": {
+   "environment": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+   },
+   "data": {
+    "values": 163200,
+    "differing": 0,
+    "max_relative": 0.0,
+    "missing_pattern_identical": true
+   },
+   "models": {
+    "rules": {
+     "same_version": true,
+     "non_numeric_differences": [],
+     "max_relative_parameter_difference": 0.0,
+     "max_absolute_parameter_difference": 0.0,
+     "differing_decisions": 0,
+     "decisions": 9600
+    },
+    "ewma_z": {
+     "same_version": true,
+     "non_numeric_differences": [],
+     "max_relative_parameter_difference": 0.0,
+     "max_absolute_parameter_difference": 0.0,
+     "differing_decisions": 0,
+     "decisions": 9600
+    },
+    "logistic": {
+     "same_version": true,
+     "non_numeric_differences": [],
+     "max_relative_parameter_difference": 0.0,
+     "max_absolute_parameter_difference": 0.0,
+     "differing_decisions": 0,
+     "decisions": 9600
+    }
+   }
+  },
+  "linux_arm64": {
+   "environment": {
+    "machine": "aarch64",
+    "system": "Linux",
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+   },
+   "data": {
+    "values": 163200,
+    "differing": 1959,
+    "max_relative": 2.6539682868014287e-14,
+    "missing_pattern_identical": true
+   },
+   "models": {
+    "rules": {
+     "same_version": false,
+     "non_numeric_differences": [
+      ".training_digest",
+      ".version"
+     ],
+     "max_relative_parameter_difference": 0.0,
+     "max_absolute_parameter_difference": 0.0,
+     "differing_decisions": 0,
+     "decisions": 9600
+    },
+    "ewma_z": {
+     "same_version": false,
+     "non_numeric_differences": [
+      ".training_digest",
+      ".version"
+     ],
+     "max_relative_parameter_difference": 2.25896925632521e-16,
+     "max_absolute_parameter_difference": 1.7763568394002505e-15,
+     "differing_decisions": 0,
+     "decisions": 9600
+    },
+    "logistic": {
+     "same_version": false,
+     "non_numeric_differences": [
+      ".training_digest",
+      ".version"
+     ],
+     "max_relative_parameter_difference": 4.551440304367719e-07,
+     "max_absolute_parameter_difference": 1.1209321360006186e-08,
+     "differing_decisions": 0,
+     "decisions": 9600
+    }
+   }
+  },
+  "linux_amd64": {
+   "environment": {
+    "machine": "x86_64",
+    "system": "Linux",
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+   },
+   "data": {
+    "values": 163200,
+    "differing": 1959,
+    "max_relative": 2.6539682868014287e-14,
+    "missing_pattern_identical": true
+   },
+   "models": {
+    "rules": {
+     "same_version": false,
+     "non_numeric_differences": [
+      ".training_digest",
+      ".version"
+     ],
+     "max_relative_parameter_difference": 0.0,
+     "max_absolute_parameter_difference": 0.0,
+     "differing_decisions": 0,
+     "decisions": 9600
+    },
+    "ewma_z": {
+     "same_version": false,
+     "non_numeric_differences": [
+      ".training_digest",
+      ".version"
+     ],
+     "max_relative_parameter_difference": 2.25896925632521e-16,
+     "max_absolute_parameter_difference": 1.7763568394002505e-15,
+     "differing_decisions": 0,
+     "decisions": 9600
+    },
+    "logistic": {
+     "same_version": false,
+     "non_numeric_differences": [
+      ".training_digest",
+      ".version"
+     ],
+     "max_relative_parameter_difference": 8.966896317280587e-08,
+     "max_absolute_parameter_difference": 2.2088664231034727e-09,
+     "differing_decisions": 0,
+     "decisions": 9600
+    }
+   }
+  }
+ }
+}

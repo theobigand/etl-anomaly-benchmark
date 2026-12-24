@@ -1,0 +1,566 @@
+{
+ "adopted": true,
+ "evidence_class": "simulated operational scenario",
+ "plan": "docs/roadmap/AIOPS_RELIABILITY_PLAN.md",
+ "results": {
+  "evaluation": {
+   "after": {
+    "abstains_on_unidentifiable": 1.0,
+    "confident_wrong": 0.04405286343612335,
+    "correct_of_all": 0.4889867841409692,
+    "coverage": 0.5330396475770925,
+    "false_alerts": 187,
+    "identifiable": 227,
+    "names_on_false_alerts": 0.0106951871657754,
+    "right_among_names": 0.9024390243902439,
+    "unidentifiable": 18,
+    "wrong_or_baseless_per_case": 0.027777777777777776
+   },
+   "before": {
+    "abstains_on_unidentifiable": 1.0,
+    "confident_wrong": 0.05726872246696035,
+    "correct_of_all": 0.8193832599118943,
+    "coverage": 0.8766519823788547,
+    "false_alerts": 187,
+    "identifiable": 227,
+    "names_on_false_alerts": 0.32085561497326204,
+    "right_among_names": 0.7181467181467182,
+    "unidentifiable": 18,
+    "wrong_or_baseless_per_case": 0.16898148148148148
+   },
+   "change_in_right_among_names": [
+    0.1294915166492223,
+    0.24141866081234922
+   ],
+   "reasons": {
+    "ambiguous causes": 17,
+    "insufficient evidence": 106,
+    "named": 123,
+    "possibly a false alert": 147,
+    "unmeasured component": 6
+   },
+   "tasks": {
+    "affected": {
+     "every_anomalous": {
+      "exact": 0.33495145631067963,
+      "precision": 0.8106617647058824,
+      "recall": 0.8664047151277013
+     },
+     "graph_reachable": {
+      "exact": 0.1941747572815534,
+      "precision": 0.8425,
+      "recall": 0.6620825147347741
+     }
+    },
+    "component": {
+     "first_observed": {
+      "abstains_on_unidentifiable": 1.0,
+      "confident_wrong": 0.14096916299559473,
+      "correct_of_all": 0.2643171806167401,
+      "correct_of_all_by_family": {
+       "bad_data": 0.0,
+       "broker_outage": 0.631578947368421,
+       "concurrent": 0.18421052631578946,
+       "host_contention": 0.15789473684210525,
+       "processor_crash_loop": 0.3157894736842105,
+       "processor_degradation": 0.11764705882352941,
+       "recurrence": 0.13157894736842105,
+       "source_outage": 0.25,
+       "source_slowdown": 1.0,
+       "warehouse_lock": 0.05263157894736842
+      },
+      "coverage": 0.4052863436123348,
+      "incidents": 227,
+      "mean_reciprocal_rank": 0.6326725403817915,
+      "named_without_anomaly": 0,
+      "names_a_cause_on_false_alerts": 0.3048128342245989,
+      "top1_when_named": 0.6521739130434783,
+      "top3": 0.7444933920704846
+     },
+     "graph_explanation": {
+      "abstains_on_unidentifiable": 1.0,
+      "confident_wrong": 0.05726872246696035,
+      "correct_of_all": 0.8193832599118943,
+      "correct_of_all_by_family": {
+       "bad_data": 1.0,
+       "broker_outage": 0.8947368421052632,
+       "concurrent": 0.631578947368421,
+       "host_contention": 0.47368421052631576,
+       "processor_crash_loop": 0.9473684210526315,
+       "processor_degradation": 0.29411764705882354,
+       "recurrence": 1.0,
+       "source_outage": 0.9,
+       "source_slowdown": 1.0,
+       "warehouse_lock": 1.0
+      },
+      "coverage": 0.8766519823788547,
+      "incidents": 227,
+      "mean_reciprocal_rank": 0.8480176211453745,
+      "named_without_anomaly": 19,
+      "names_a_cause_on_false_alerts": 0.32085561497326204,
+      "top1_when_named": 0.9346733668341709,
+      "top3": 0.8634361233480177
+     },
+     "most_anomalous": {
+      "abstains_on_unidentifiable": 0.6666666666666666,
+      "confident_wrong": 0.3656387665198238,
+      "correct_of_all": 0.18061674008810572,
+      "correct_of_all_by_family": {
+       "bad_data": 0.0,
+       "broker_outage": 0.5263157894736842,
+       "concurrent": 0.0,
+       "host_contention": 0.0,
+       "processor_crash_loop": 0.21052631578947367,
+       "processor_degradation": 0.0,
+       "recurrence": 0.05263157894736842,
+       "source_outage": 0.25,
+       "source_slowdown": 1.0,
+       "warehouse_lock": 0.05263157894736842
+      },
+      "coverage": 0.5462555066079295,
+      "incidents": 227,
+      "mean_reciprocal_rank": 0.4691629955947134,
+      "named_without_anomaly": 0,
+      "names_a_cause_on_false_alerts": 0.35294117647058826,
+      "top1_when_named": 0.33064516129032256,
+      "top3": 0.73568281938326
+     },
+     "most_upstream": {
+      "abstains_on_unidentifiable": 0.6666666666666666,
+      "confident_wrong": 0.5066079295154186,
+      "correct_of_all": 0.3920704845814978,
+      "correct_of_all_by_family": {
+       "bad_data": 0.0,
+       "broker_outage": 0.9473684210526315,
+       "concurrent": 0.42105263157894735,
+       "host_contention": 0.47368421052631576,
+       "processor_crash_loop": 0.21052631578947367,
+       "processor_degradation": 0.11764705882352941,
+       "recurrence": 0.07894736842105263,
+       "source_outage": 0.9,
+       "source_slowdown": 1.0,
+       "warehouse_lock": 0.0
+      },
+      "coverage": 0.8986784140969163,
+      "incidents": 227,
+      "mean_reciprocal_rank": 0.5664464023494858,
+      "named_without_anomaly": 0,
+      "names_a_cause_on_false_alerts": 0.37433155080213903,
+      "top1_when_named": 0.4362745098039216,
+      "top3": 0.775330396475771
+     },
+     "trees": {
+      "abstains_on_unidentifiable": 0.8888888888888888,
+      "confident_wrong": 0.05286343612334802,
+      "correct_of_all": 0.8458149779735683,
+      "correct_of_all_by_family": {
+       "bad_data": 1.0,
+       "broker_outage": 0.8947368421052632,
+       "concurrent": 0.7894736842105263,
+       "host_contention": 0.47368421052631576,
+       "processor_crash_loop": 1.0,
+       "processor_degradation": 0.29411764705882354,
+       "recurrence": 0.9736842105263158,
+       "source_outage": 1.0,
+       "source_slowdown": 1.0,
+       "warehouse_lock": 0.8947368421052632
+      },
+      "coverage": 0.8986784140969163,
+      "incidents": 227,
+      "mean_reciprocal_rank": 0.8770190895741556,
+      "named_without_anomaly": 30,
+      "names_a_cause_on_false_alerts": 0.8288770053475936,
+      "top1_when_named": 0.9411764705882353,
+      "top3": 0.9030837004405287
+     }
+    },
+    "false_alerts": 187,
+    "incidents": 245,
+    "propagation": {
+     "graph": {
+      "exact": 0.6067961165048543,
+      "precision": 0.5786802030456852,
+      "recall": 0.7549668874172185
+     },
+     "time_order": {
+      "exact": 0.25728155339805825,
+      "precision": 0.09705882352941177,
+      "recall": 0.2185430463576159
+     }
+    },
+    "several_causes": {
+     "cases": 26,
+     "graph_explanation": {
+      "exact": 0.46153846153846156,
+      "precision": 0.95,
+      "recall": 0.7307692307692307
+     },
+     "most_anomalous": {
+      "exact": 0.07692307692307693,
+      "precision": 0.40384615384615385,
+      "recall": 0.40384615384615385
+     },
+     "trees": {
+      "exact": 0.7307692307692307,
+      "precision": 0.8653846153846154,
+      "recall": 0.8653846153846154
+     }
+    },
+    "type": {
+     "centroid": {
+      "abstains_on_unidentifiable": 0.7777777777777778,
+      "confident_wrong": 0.08370044052863436,
+      "correct_of_all": 0.7533039647577092,
+      "correct_of_all_by_family": {
+       "bad_data": 1.0,
+       "broker_outage": 1.0,
+       "concurrent": 0.5,
+       "host_contention": 0.15789473684210525,
+       "processor_crash_loop": 0.9473684210526315,
+       "processor_degradation": 0.058823529411764705,
+       "recurrence": 1.0,
+       "source_outage": 0.9,
+       "source_slowdown": 1.0,
+       "warehouse_lock": 0.8947368421052632
+      },
+      "coverage": 0.8370044052863436,
+      "incidents": 227,
+      "mean_reciprocal_rank": 0.8480176211453745,
+      "names_a_cause_on_false_alerts": 0.49732620320855614,
+      "top1_when_named": 0.9,
+      "top3": 0.8986784140969163
+     },
+     "rules": {
+      "abstains_on_unidentifiable": 0.6666666666666666,
+      "confident_wrong": 0.10572687224669604,
+      "correct_of_all": 0.7929515418502202,
+      "correct_of_all_by_family": {
+       "bad_data": 1.0,
+       "broker_outage": 1.0,
+       "concurrent": 0.5,
+       "host_contention": 0.47368421052631576,
+       "processor_crash_loop": 1.0,
+       "processor_degradation": 0.0,
+       "recurrence": 1.0,
+       "source_outage": 0.95,
+       "source_slowdown": 1.0,
+       "warehouse_lock": 1.0
+      },
+      "coverage": 0.8986784140969163,
+      "incidents": 227,
+      "mean_reciprocal_rank": 0.8303964757709251,
+      "names_a_cause_on_false_alerts": 0.7914438502673797,
+      "top1_when_named": 0.8823529411764706,
+      "top3": 0.8678414096916299
+     },
+     "trees": {
+      "abstains_on_unidentifiable": 0.8888888888888888,
+      "confident_wrong": 0.05726872246696035,
+      "correct_of_all": 0.8325991189427313,
+      "correct_of_all_by_family": {
+       "bad_data": 1.0,
+       "broker_outage": 0.8947368421052632,
+       "concurrent": 0.7368421052631579,
+       "host_contention": 0.47368421052631576,
+       "processor_crash_loop": 0.9473684210526315,
+       "processor_degradation": 0.29411764705882354,
+       "recurrence": 0.9736842105263158,
+       "source_outage": 0.95,
+       "source_slowdown": 1.0,
+       "warehouse_lock": 0.9473684210526315
+      },
+      "coverage": 0.8898678414096917,
+      "incidents": 227,
+      "mean_reciprocal_rank": 0.8709251101321587,
+      "names_a_cause_on_false_alerts": 0.5187165775401069,
+      "top1_when_named": 0.9356435643564357,
+      "top3": 0.8986784140969163
+     }
+    },
+    "undetected": 33,
+    "unidentifiable": 18
+   }
+  },
+  "transfer": {
+   "after": {
+    "abstains_on_unidentifiable": 0.0,
+    "confident_wrong": 0.0,
+    "correct_of_all": 0.3939393939393939,
+    "coverage": 0.3939393939393939,
+    "false_alerts": 122,
+    "identifiable": 99,
+    "names_on_false_alerts": 0.00819672131147541,
+    "right_among_names": 0.975,
+    "unidentifiable": 0,
+    "wrong_or_baseless_per_case": 0.004524886877828055
+   },
+   "before": {
+    "abstains_on_unidentifiable": 0.0,
+    "confident_wrong": 0.010101010101010102,
+    "correct_of_all": 0.7575757575757576,
+    "coverage": 0.7676767676767676,
+    "false_alerts": 122,
+    "identifiable": 99,
+    "names_on_false_alerts": 0.4098360655737705,
+    "right_among_names": 0.5952380952380952,
+    "unidentifiable": 0,
+    "wrong_or_baseless_per_case": 0.23076923076923078
+   },
+   "change_in_right_among_names": [
+    0.29077966003700284,
+    0.4677570303151176
+   ],
+   "reasons": {
+    "ambiguous causes": 11,
+    "insufficient evidence": 64,
+    "named": 40,
+    "possibly a false alert": 84
+   },
+   "tasks": {
+    "affected": {
+     "every_anomalous": {
+      "exact": 0.4935064935064935,
+      "precision": 0.9277777777777778,
+      "recall": 0.7695852534562212
+     },
+     "graph_reachable": {
+      "exact": 0.23376623376623376,
+      "precision": 0.94,
+      "recall": 0.6497695852534562
+     }
+    },
+    "component": {
+     "first_observed": {
+      "abstains_on_unidentifiable": 0.0,
+      "confident_wrong": 0.2727272727272727,
+      "correct_of_all": 0.050505050505050504,
+      "correct_of_all_by_family": {
+       "broker_slowdown": 0.0,
+       "cascade": 0.0,
+       "duplicate_redelivery": 0.0,
+       "silent_stall": 0.15384615384615385,
+       "warehouse_slow_growth": 0.1
+      },
+      "coverage": 0.32323232323232326,
+      "incidents": 99,
+      "mean_reciprocal_rank": 0.4158249158249159,
+      "named_without_anomaly": 0,
+      "names_a_cause_on_false_alerts": 0.32786885245901637,
+      "top1_when_named": 0.15625,
+      "top3": 0.5050505050505051
+     },
+     "graph_explanation": {
+      "abstains_on_unidentifiable": 0.0,
+      "confident_wrong": 0.010101010101010102,
+      "correct_of_all": 0.7575757575757576,
+      "correct_of_all_by_family": {
+       "broker_slowdown": 0.0,
+       "cascade": 1.0,
+       "duplicate_redelivery": 1.0,
+       "silent_stall": 0.6538461538461539,
+       "warehouse_slow_growth": 0.2
+      },
+      "coverage": 0.7676767676767676,
+      "incidents": 99,
+      "mean_reciprocal_rank": 0.7676767676767676,
+      "named_without_anomaly": 25,
+      "names_a_cause_on_false_alerts": 0.4098360655737705,
+      "top1_when_named": 0.9868421052631579,
+      "top3": 0.7777777777777778
+     },
+     "most_anomalous": {
+      "abstains_on_unidentifiable": 0.0,
+      "confident_wrong": 0.46464646464646464,
+      "correct_of_all": 0.04040404040404041,
+      "correct_of_all_by_family": {
+       "broker_slowdown": 0.0,
+       "cascade": 0.03571428571428571,
+       "duplicate_redelivery": 0.0,
+       "silent_stall": 0.07692307692307693,
+       "warehouse_slow_growth": 0.1
+      },
+      "coverage": 0.5050505050505051,
+      "incidents": 99,
+      "mean_reciprocal_rank": 0.3484848484848485,
+      "named_without_anomaly": 0,
+      "names_a_cause_on_false_alerts": 0.4098360655737705,
+      "top1_when_named": 0.08,
+      "top3": 0.5252525252525253
+     },
+     "most_upstream": {
+      "abstains_on_unidentifiable": 0.0,
+      "confident_wrong": 0.6060606060606061,
+      "correct_of_all": 0.1717171717171717,
+      "correct_of_all_by_family": {
+       "broker_slowdown": 0.0,
+       "cascade": 0.35714285714285715,
+       "duplicate_redelivery": 0.10714285714285714,
+       "silent_stall": 0.11538461538461539,
+       "warehouse_slow_growth": 0.1
+      },
+      "coverage": 0.7777777777777778,
+      "incidents": 99,
+      "mean_reciprocal_rank": 0.3417508417508417,
+      "named_without_anomaly": 0,
+      "names_a_cause_on_false_alerts": 0.4426229508196721,
+      "top1_when_named": 0.22077922077922077,
+      "top3": 0.5252525252525253
+     },
+     "trees": {
+      "abstains_on_unidentifiable": 0.0,
+      "confident_wrong": 0.15151515151515152,
+      "correct_of_all": 0.5151515151515151,
+      "correct_of_all_by_family": {
+       "broker_slowdown": 0.0,
+       "cascade": 1.0,
+       "duplicate_redelivery": 0.39285714285714285,
+       "silent_stall": 0.46153846153846156,
+       "warehouse_slow_growth": 0.0
+      },
+      "coverage": 0.6666666666666666,
+      "incidents": 99,
+      "mean_reciprocal_rank": 0.6632996632996634,
+      "named_without_anomaly": 24,
+      "names_a_cause_on_false_alerts": 0.8442622950819673,
+      "top1_when_named": 0.7727272727272727,
+      "top3": 0.7575757575757576
+     }
+    },
+    "false_alerts": 122,
+    "incidents": 99,
+    "propagation": {
+     "graph": {
+      "exact": 0.5844155844155844,
+      "precision": 0.4931506849315068,
+      "recall": 0.7659574468085106
+     },
+     "time_order": {
+      "exact": 0.36363636363636365,
+      "precision": 0.08737864077669903,
+      "recall": 0.19148936170212766
+     }
+    },
+    "several_causes": {
+     "cases": 28,
+     "graph_explanation": {
+      "exact": 0.6428571428571429,
+      "precision": 1.0,
+      "recall": 0.8214285714285714
+     },
+     "most_anomalous": {
+      "exact": 0.5357142857142857,
+      "precision": 0.7678571428571429,
+      "recall": 0.7678571428571429
+     },
+     "trees": {
+      "exact": 0.9285714285714286,
+      "precision": 0.9642857142857143,
+      "recall": 0.9642857142857143
+     }
+    },
+    "type": {
+     "centroid": {
+      "abstains_on_unidentifiable": 0.0,
+      "confident_wrong": 0.050505050505050504,
+      "correct_of_all": 0.31313131313131315,
+      "correct_of_all_by_family": {
+       "broker_slowdown": 0.0,
+       "cascade": 0.9285714285714286,
+       "duplicate_redelivery": 0.0,
+       "silent_stall": 0.19230769230769232,
+       "warehouse_slow_growth": 0.0
+      },
+      "coverage": 0.36363636363636365,
+      "incidents": 99,
+      "mean_reciprocal_rank": 0.4324194324194324,
+      "names_a_cause_on_false_alerts": 0.4098360655737705,
+      "top1_when_named": 0.8611111111111112,
+      "top3": 0.4444444444444444
+     },
+     "rules": {
+      "abstains_on_unidentifiable": 0.0,
+      "confident_wrong": 0.13131313131313133,
+      "correct_of_all": 0.6161616161616161,
+      "correct_of_all_by_family": {
+       "broker_slowdown": 0.0,
+       "cascade": 1.0,
+       "duplicate_redelivery": 1.0,
+       "silent_stall": 0.19230769230769232,
+       "warehouse_slow_growth": 0.0
+      },
+      "coverage": 0.7474747474747475,
+      "incidents": 99,
+      "mean_reciprocal_rank": 0.6212121212121212,
+      "names_a_cause_on_false_alerts": 0.680327868852459,
+      "top1_when_named": 0.8243243243243243,
+      "top3": 0.6262626262626263
+     },
+     "trees": {
+      "abstains_on_unidentifiable": 0.0,
+      "confident_wrong": 0.15151515151515152,
+      "correct_of_all": 0.36363636363636365,
+      "correct_of_all_by_family": {
+       "broker_slowdown": 0.0,
+       "cascade": 0.8928571428571429,
+       "duplicate_redelivery": 0.0,
+       "silent_stall": 0.4230769230769231,
+       "warehouse_slow_growth": 0.0
+      },
+      "coverage": 0.5151515151515151,
+      "incidents": 99,
+      "mean_reciprocal_rank": 0.438973063973064,
+      "names_a_cause_on_false_alerts": 0.5245901639344263,
+      "top1_when_named": 0.7058823529411765,
+      "top3": 0.45454545454545453
+     }
+    },
+    "undetected": 22,
+    "unidentifiable": 0
+   }
+  }
+ },
+ "rules_compared": 144,
+ "scale": 1.0,
+ "seed": 7002,
+ "selected": {
+  "margin": 0.3,
+  "own": 1,
+  "persist": "anywhere",
+  "probability": 0.7,
+  "score": 0.0
+ },
+ "validation": {
+  "after": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.0472972972972973,
+   "correct_of_all": 0.4594594594594595,
+   "coverage": 0.5067567567567568,
+   "false_alerts": 107,
+   "identifiable": 148,
+   "names_on_false_alerts": 0.037383177570093455,
+   "right_among_names": 0.8607594936708861,
+   "unidentifiable": 12,
+   "wrong_or_baseless_per_case": 0.04119850187265917
+  },
+  "before": {
+   "abstains_on_unidentifiable": 1.0,
+   "confident_wrong": 0.07432432432432433,
+   "correct_of_all": 0.7905405405405406,
+   "coverage": 0.8648648648648649,
+   "false_alerts": 107,
+   "identifiable": 148,
+   "names_on_false_alerts": 0.4205607476635514,
+   "right_among_names": 0.6763005780346821,
+   "unidentifiable": 12,
+   "wrong_or_baseless_per_case": 0.20973782771535582
+  }
+ },
+ "weights": [
+  0.5012732758014489,
+  1.3209613800373599,
+  0.06696544254275084,
+  0.6037600974386863,
+  2.3376412161039526,
+  -3.6424223106918903
+ ]
+}
