@@ -55,3 +55,28 @@ sweep; ten chronological datasets not reached; legacy pool archives not replayed
 code; reserve groups not evaluated; two cited works not verified at source.
 
 Recommended next bounded milestone: **owner review and submission**, with no new experiment.
+
+## Issue reconciliation
+
+63 issues were open at the start and 18 remain. 45 were closed: 12 with their criteria met, 22 as
+documented limitations (closed as "not planned"; the missing work was not performed) and 11
+consolidated into another issue or a document, with what remained carried over. No new issue was
+opened. The open count is not a measure of completion.
+
+| Issue | Remaining work | Priority | Depends on | Blocks submission | Blocks defence |
+|---|---|---|---|---|---|
+| #315 | author reading, school format and declarations, appendix completeness | p1 | owner, school rules | yes | yes |
+| #272 | rehearsals, browser, screen reader, projector, packaging | before defence | owner, #315 | no | yes |
+| #325 | venue, anonymised copy, release and DOI decision, rerun of release profiles | p2 | owner | no (publication only) | no |
+| #331 | confirmatory programme | p0, deferred | owner decisions | no | no |
+| #329 | ineligible tables and incompatible structures | p2 | new protocols | no | no |
+| #313 | Explorer criteria not yet verified | p1 | Explorer work | no | no |
+| #306 | shared design tokens and accessibility check | p1 | #313 | no | no |
+| #307 | one-command generation of all deliverables from facts | p1 | none | no | no |
+| #323 | generated architecture and API references | p1 | none | no | no |
+| #327 | package migration | p1 | replay check | no | no |
+| #319 | public and private separation plan | p2 | owner | no | no |
+| #350 | BI tool evaluation | p2 | none | no | no |
+| #491, #492 | alert detector and diagnosis follow-ups (simulated incidents) | p2 | none | no | no |
+| #493 | independent evidence before any operational claim | p2 | authorisation | no | no |
+| #104, #334, #362 | optional agentic studies and agents | p2 | owner | no | no |
