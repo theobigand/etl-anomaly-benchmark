@@ -181,7 +181,7 @@ CMP_NUMERIC, CMP_ENCODED = (
 )
 CMP_DOM = _CMP["contrasts"]["domain_knowledge_effect"]["mean"]
 CMP_REP = _CMP["contrasts"]["representation_effect"]["mean"]
-_COST = json.loads((_EV / "isolated-cost-2026-12-21/analysis/cost_report.json").read_text())
+_COST = json.loads((_EV / "isolated-cost-2026-12-24/report.json").read_text())
 COST_RUNS, COST_UNSTABLE = _COST["runs_recorded"], _COST["runs_flagged_unstable"]
 _NR = json.loads((_EV / "neural-reliability-2026-12-21/reliability_report.json").read_text())[
     "repro"

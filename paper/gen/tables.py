@@ -275,3 +275,17 @@ for f in sorted(BUILD.glob("tab_*.tex")):
     out.append("\\newcommand{\\%s}{%%\n%s}" % (name, f.read_text()))
 (BUILD / "tables.tex").write_text("\n".join(out))
 print("tables ok")
+
+# ---- isolated cost (exploratory): cells measured on all six tables
+_cost = json.loads((V2.parent / "isolated-cost-2026-12-24/report.json").read_text())["cells"]
+_six = [t for t in _cost if t.startswith("openml_")]
+L = []
+for _c, _n in (("rule_baseline", "constraint rules"), ("zscore", "z-score"), ("iforest", "isolation forest"),
+               ("knn", "nearest neighbours"), ("autoencoder_cap5000", "autoencoder, capped"), ("vae_cap5000", "VAE, capped"),
+               ("deep_svdd_cap5000", "Deep SVDD, capped"), ("lunar_cap5000", "LUNAR, capped")):
+    _v = [_cost[t][_c] for t in _six]
+    _s = [x["end_to_end"]["median"] for x in _v]
+    _m = [x["footprint_mib"]["end_to_end_above_baseline"]["median"] for x in _v]
+    _one = _cost["openml_47059"][_c]["serving"]["1"]["median_ms"]["median"]
+    L.append(f"{_n} & {min(_s):.2f}--{max(_s):.2f} & {min(_m):.0f}--{max(_m):.0f} & {_one:.2f} \\\\")
+(BUILD / "tab_cost.tex").write_text("\\newcommand{\\tabIsolatedCost}{%\n" + "\n".join(L) + "}\n")

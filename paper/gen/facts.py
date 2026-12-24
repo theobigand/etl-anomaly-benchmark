@@ -457,8 +457,8 @@ put("cmpOracleAboveTuned", _cb["oracle_reference"]["oracle_minus_tuned_encoded"]
 put("cmpSameReading", sum(v["same_reading"] for v in _ce["replicate_seed"].values())); put("cmpContrasts", len(_ce["replicate_seed"]))
 put("cmpTextRepGain", _ce["by_operator"]["invalid_category"]["contrasts"]["representation_effect"]["mean"], "+.2f")
 put("cmpNumericRepLoss", _ce["by_operator"]["scale"]["contrasts"]["representation_effect"]["mean"], "+.2f")
-_cost = j(_ev / "isolated-cost-2026-12-21/analysis/cost_report.json")
-put("costRuns", _cost["runs_recorded"]); put("costUnstableRuns", _cost["runs_flagged_unstable"]); put("costTables", len(_cost["cells"]))
+_cost = j(_ev / "isolated-cost-2026-12-24/report.json")
+put("costRuns", _cost["runs_recorded"]); put("costUnstableRuns", _cost["runs_flagged_unstable"]); put("costTables", sum(t.startswith("openml_") for t in _cost["cells"]))
 _cf, _cc = _cost["comparisons"]["family"], _cost["comparisons"]["capped_over_uncapped"]
 put("costAeVsRule", _cf["autoencoder / zscore"]["end_to_end"]["median"], ".0f"); put("costLunarVsRule", _cf["lunar / zscore"]["end_to_end"]["median"], ".0f")
 put("costLunarCap", _cc["lunar_cap5000 / lunar"]["end_to_end"]["median"], ".2f"); put("costTunedForest", _cost["comparisons"]["tuned_over_default"]["iforest_tuned / iforest"]["end_to_end"]["median"], ".0f")
