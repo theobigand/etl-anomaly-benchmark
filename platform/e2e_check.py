@@ -1183,7 +1183,8 @@ def investigation() -> dict:
     lines = [json.loads(x) for x in _in_pipeline("cat /logs/incidents.log").splitlines()]
     _in_pipeline(
         "python /repo/research/model_lifecycle.py --out /tmp/life --periods 20 "
-        "--log /logs/incidents.log", pairs
+        "--log /logs/incidents.log",
+        pairs,
     )
     quality_checks = [
         x for x in _in_pipeline("cat /logs/inv-dq.log").splitlines() if "data_quality" in x
