@@ -135,3 +135,13 @@ or injected data:
 These are bounded evaluations of known methods. None supports "first" or "novel" wording; a search for
 prior negative results of the same kind was not made. Holm (1979) is cited for attribution only and
 Khatri and Brown (2010) was removed from the paper, neither having been read at source.
+
+## Consolidation, 2026-12-24
+
+Model-assisted. The manuscript sections and slide sources were searched for novelty wording ("novel",
+"first to", "first study", "to our knowledge", "contribution"): no claim of novelty was found, so no
+claim depends on an unevaluated result. Source reading is unchanged for the manuscript: Holm (1979)
+is cited for attribution with a note that the original was not consulted; Khatri and Brown is no
+longer cited. Read at source this time, for the taxonomy and dataset records only (not cited in the
+manuscript): Gschwandtner et al. 2012, Lai et al. 2021, the ADBench type definitions, the ChronoGraph
+repository files, the Marconi100 data article (parts), the Loghub paper (dataset section).
