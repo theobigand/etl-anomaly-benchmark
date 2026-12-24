@@ -270,7 +270,7 @@ DBT_WAREHOUSE_ARGS = --profiles-dir . --target-path "$(abspath $(WAREHOUSE_DIR))
 
 aiops:
 	python research/model_lifecycle.py --out build/aiops
-	python research/incident_diagnosis.py --out build/aiops
+	python research/incident_diagnosis.py --out build/aiops --transfer
 
 # faults injected into a real broker and database on this machine; one trial each
 DRILL_BROKER = etl-drill-broker
