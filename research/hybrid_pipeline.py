@@ -37,3 +37,41 @@ def combine(validation: Sequence[np.ndarray], scores: Sequence[np.ndarray]) -> n
 def alerts(validation: np.ndarray, scores: np.ndarray, budget: float) -> np.ndarray:
     """Scores above the validation quantile that leaves ``budget`` of the validation loads."""
     return np.asarray(scores) > np.quantile(validation, 1.0 - budget)
+
+
+def conformal_p(validation: Sequence[np.ndarray], scores: Sequence[np.ndarray]) -> np.ndarray:
+    """Pooled rank of each scored load (HYBRID_FOLLOWUP_PROTOCOL_2026-12-24).
+
+    For each load the pool is the validation loads and that load, so both are ranked the same way:
+    each member gets its smallest stage tail probability within the pool, and the load's value is
+    the share of the pool at least as extreme. One stage gives the usual conformal p-value. Alerting
+    at ``p <= budget`` holds the budget under exchangeability; ties count against alerting.
+    """
+    pairs = list(zip(validation, scores, strict=True))
+    lengths = {len(v) for v, _ in pairs}
+    if len(lengths) != 1 or 0 in lengths:
+        raise ValueError("a pooled rank needs the same non-empty validation loads for every stage")
+    out = np.empty(len(np.asarray(pairs[0][1])))
+    for i in range(len(out)):
+        pooled = [np.append(v, s[i]) for v, s in pairs]
+        smallest = np.min(
+            [(len(p) - np.searchsorted(np.sort(p), p)) / len(p) for p in pooled], axis=0
+        )
+        out[i] = np.mean(smallest <= smallest[-1])
+    return out
+
+
+def recall_at_false_alert_rate(faulty: np.ndarray, scores: np.ndarray, rate: float) -> float:
+    """Recall on the ROC curve at one false-alert rate, interpolated (retrospective: uses labels)."""
+    faulty, scores = np.asarray(faulty, dtype=bool), np.asarray(scores, dtype=float)
+    if faulty.all() or not faulty.any():
+        raise ValueError("a ROC curve needs both classes")
+    cuts = np.unique(scores)[::-1]
+    x = [0.0] + [float((scores[~faulty] >= c).mean()) for c in cuts]
+    y = [0.0] + [float((scores[faulty] >= c).mean()) for c in cuts]
+    # of the points at one false-alert rate, the curve continues from the highest
+    at = max(i for i in range(len(x)) if x[i] <= rate)
+    if at == len(x) - 1 or x[at] == rate:
+        return y[at]
+    share = (rate - x[at]) / (x[at + 1] - x[at])
+    return y[at] + share * (y[at + 1] - y[at])

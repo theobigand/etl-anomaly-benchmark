@@ -19,7 +19,9 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "research"), str(ROOT / "src")]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "research"), str(ROOT / "src")]
+
+import phase_memory as pm  # noqa: E402
 
 THREAD_VARIABLES = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")
 
@@ -63,6 +65,59 @@ def serving_profile(score, frame) -> dict:
     return out
 
 
+def calibration_overhead(args: argparse.Namespace) -> dict:
+    """Seconds of each threshold rule on one seeded score stream."""
+    import calibration as ca
+    import numpy as np
+
+    scores = np.random.default_rng(args.seed).gamma(2.0, size=100_000)
+    fixed = scores > np.quantile(scores[:5000], 0.99)
+    seconds, phases = {}, pm.Phases()
+    for method in ca.METHODS:
+        t = time.perf_counter()
+        phases.run(method, lambda m=method: ca.calibrate(scores, fixed, 288, m))
+        seconds[method] = round(time.perf_counter() - t, 4)
+    return {"rows": len(scores), "seconds": seconds, "footprint_mib": phases.found}
+
+
+def hybrid_overhead(args: argparse.Namespace) -> dict:
+    """Seconds per load of profiling, each stage and the combined decision."""
+    import hybrid_pipeline as hp
+    import pipeline_batch as pb
+    import registry_units as ru
+
+    audit = json.loads((ru.EVIDENCE / "batch_eligibility.json").read_text())["groups"]
+    table, _ = ru.load_group(args.group, audit[args.group], args.views)
+    clean = pb.make_batches(table)
+    ref_idx, val_idx, test_idx = pb.split_batches(len(clean))
+    ref = pb.Reference([clean[i] for i in ref_idx])
+    fitted = pb.fit_learned(ref, args.seed, ("knn", "isolation_forest"))
+    val = pb.profile_stream(ref, [clean[i] for i in val_idx], clean[val_idx[0] - 1])
+    stages = ("constraint_rules", "distribution_distance", "knn", "isolation_forest")
+    checked = {s: pb.detector_scores(s, ref, val, fitted, args.seed) for s in stages}
+    seconds: dict[str, list[float]] = {name: [] for name in ("profile", *stages, *hp.HYBRIDS)}
+    for i in test_idx:
+        t = time.perf_counter()
+        raw = pb.profile_stream(ref, [clean[i]], clean[i - 1])
+        seconds["profile"].append(time.perf_counter() - t)
+        found = {}
+        for name in stages:
+            t = time.perf_counter()
+            found[name] = pb.detector_scores(name, ref, raw, fitted, args.seed)
+            seconds[name].append(time.perf_counter() - t)
+        for name, parts in hp.HYBRIDS.items():
+            t = time.perf_counter()
+            hp.conformal_p([checked[p] for p in parts], [found[p] for p in parts])
+            seconds[name].append(time.perf_counter() - t)
+    return {
+        "loads": len(test_idx),
+        "validation_loads": len(val_idx),
+        "median_ms_per_load": {
+            name: round(1000 * sorted(v)[len(v) // 2], 4) for name, v in seconds.items()
+        },
+    }
+
+
 def measure(args: argparse.Namespace) -> dict:
     import numpy as np
     import pandas as pd
@@ -78,15 +133,23 @@ def measure(args: argparse.Namespace) -> dict:
         torch.set_num_threads(args.threads or 1)
     except ImportError:
         pass
+    if args.detector == "calibration_overhead":
+        return calibration_overhead(args)
+    if args.detector == "hybrid_overhead":
+        return hybrid_overhead(args)
     clock = time.perf_counter
     stages: dict[str, float] = {}
+    phases = pm.Phases()
+    baseline = pm.read()
     rss_start = current_rss_mb()
     t = clock()
-    if args.synthetic:
-        rng = np.random.default_rng(args.seed)
-        raw = pd.DataFrame(rng.normal(size=(20000, 8)), columns=[f"c{i}" for i in range(8)])
-    else:
-        raw, _ = ue.load_real("P-TAB", args.group, args.category, args.evidence, args.views)
+    def load():
+        if args.synthetic:
+            rng = np.random.default_rng(args.seed)
+            return pd.DataFrame(rng.normal(size=(20000, 8)), columns=[f"c{i}" for i in range(8)])
+        return ue.load_real("P-TAB", args.group, args.category, args.evidence, args.views)[0]
+
+    raw = phases.run("load", load)
     stages["load"] = clock() - t
     rss_loaded = current_rss_mb()
     t = clock()
@@ -107,11 +170,11 @@ def measure(args: argparse.Namespace) -> dict:
     }
     if args.detector == "rule_baseline":
         t = clock()
-        rule = pe.TabularConstraints().fit(parts["train"])
+        rule = phases.run("fit", lambda: pe.TabularConstraints().fit(parts["train"]))
         stages["fit"] = clock() - t
         rss_fitted = current_rss_mb()
         t = clock()
-        scores = rule.score(injected)
+        scores = phases.run("score", lambda: rule.score(injected))
         stages["score"] = clock() - t
         rss_scored = current_rss_mb()
         score_rows, scored_frame = rule.score, injected
@@ -119,7 +182,10 @@ def measure(args: argparse.Namespace) -> dict:
         record["fit_rows"] = int(len(parts["train"]))
     else:
         t = clock()
-        train_x, test_x = pe._featurize_protocol("P-TAB", parts["train"], injected)
+        train_x, test_x = phases.run(
+            "preprocessing",
+            lambda: pe._featurize_protocol("P-TAB", parts["train"], injected),
+        )
         stages["preprocessing"] = clock() - t
         fit_x = (
             train_x.sample(n=args.fit_cap, random_state=args.seed)
@@ -128,13 +194,18 @@ def measure(args: argparse.Namespace) -> dict:
         )
         record["fit_rows"] = int(len(fit_x))
         record["features"] = int(train_x.shape[1])
-        detector = ue.make_detector(args.detector, args.seed)()
+        if args.detector == "deep_svdd_seeded":
+            import engine_tuning
+
+            detector = engine_tuning.SeededDeepSVDD(random_state=args.seed)
+        else:
+            detector = ue.make_detector(args.detector, args.seed)()
         t = clock()
-        detector.fit(fit_x)
+        phases.run("fit", lambda: detector.fit(fit_x))
         stages["fit"] = clock() - t
         rss_fitted = current_rss_mb()
         t = clock()
-        scores = detector.score(test_x)
+        scores = phases.run("score", lambda: detector.score(test_x))
         stages["score"] = clock() - t
         rss_scored = current_rss_mb()
         score_rows, scored_frame = detector.score, test_x
@@ -149,6 +220,14 @@ def measure(args: argparse.Namespace) -> dict:
             settings = getattr(getattr(detector, "_detector", None), "settings", lambda: {})()
         record["converged"] = settings.get("converged") if isinstance(settings, dict) else None
         record["iterations"] = settings.get("n_iter") if isinstance(settings, dict) else None
+    end = pm.read()
+    if baseline and end:
+        record["footprint_mib"] = {
+            "baseline": baseline["now"],
+            "end_to_end_peak": end["lifetime_peak"],
+            "end": end["now"],
+            "phases": phases.found,
+        }
     k = pe.us.alert_count(len(scores), budget)
     alerts = pe.us.select_alerts(scores, k)
     record["recall_at_k"] = pe.us.recall_at_k(alerts, truth)

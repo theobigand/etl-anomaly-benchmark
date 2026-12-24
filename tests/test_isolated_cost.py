@@ -147,3 +147,41 @@ def test_the_cost_worker_refuses_to_run_with_instrumentation_on(monkeypatch, cap
     with pytest.raises(SystemExit):
         worker.main()
     assert "instrumentation off" in capsys.readouterr().err
+
+
+def test_the_second_campaign_adds_serving_seeded_cells_and_overheads_on_their_tables_only():
+    spec = ics.build_2026_12_24()
+    rows = ic.tasks(spec)
+    by_cell: dict[str, set] = {}
+    for row in rows:
+        by_cell.setdefault(row["cell"], set()).add(row["table"])
+    assert by_cell["calibration_overhead"] == {"openml_47059"}
+    assert by_cell["hybrid_overhead"] == {"seoul_bike"}
+    assert all("seoul_bike" not in v for k, v in by_cell.items() if k != "hybrid_overhead")
+    assert "deep_svdd" in by_cell and "deep_svdd_seeded" in by_cell
+    latency = {c["id"] for c in spec["cells"] if c.get("latency")}
+    assert "knn" in latency and "knn_tuned" not in latency and "autoencoder_lean" not in latency
+    assert spec["limits"] == SPEC["limits"] and spec["order_seed"] == SPEC["order_seed"]
+
+
+def test_memory_serving_and_overhead_cells_are_summarised():
+    run = record()
+    run["measurement"]["footprint_mib"] = {
+        "baseline": 100.0,
+        "end_to_end_peak": 180.0,
+        "end": 150.0,
+        "phases": {"fit": {"start": 120.0, "peak": 170.0, "end": 130.0, "peak_above_start": 50.0}},
+    }
+    run["measurement"]["serving"] = {
+        "batches": {"1": {"median_ms": 2.0, "p95_ms": 3.0, "rows_per_second": 500.0}}
+    }
+    found = ica.cell_summary([run], SPEC)
+    assert found["footprint_mib"]["end_to_end_above_baseline"]["median"] == 80.0
+    assert found["footprint_mib"]["fit_peak_above_start"]["median"] == 50.0
+    assert found["serving"]["1"]["p95_ms"]["median"] == 3.0
+    over = record()
+    over["measurement"] = {"seconds": {"fixed": 0.1, "rolling7": 0.4}}
+    found = ica.cell_summary([over], SPEC)
+    assert found["overhead_unit"] == "seconds" and found["overhead"]["rolling7"]["median"] == 0.4
+    over["measurement"] = {"median_ms_per_load": {"profile": 4.0}}
+    assert ica.cell_summary([over], SPEC)["overhead_unit"] == "ms per load"

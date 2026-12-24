@@ -55,6 +55,28 @@ def build() -> dict:
     }
 
 
+def build_2026_12_24() -> dict:
+    """The same campaign with serving latency, seeded Deep SVDD and two overhead cells."""
+    spec = build()
+    seeded = {"repetitions": 3}
+    spec["cells"].append(
+        cell("deep_svdd_seeded", "deep_svdd_seeded", max_train_rows=NEURAL_MAX_ROWS, **seeded)
+    )
+    spec["cells"].append(cell("deep_svdd_seeded_cap5000", "deep_svdd_seeded", 5000, **seeded))
+    for one in spec["cells"]:
+        one["latency"] = "tuned" not in one["id"] and "lean" not in one["id"]
+    spec["cells"].append(
+        cell("calibration_overhead", "calibration_overhead", tables=["openml_47059"])
+    )
+    spec["cells"].append(cell("hybrid_overhead", "hybrid_overhead", tables=["seoul_bike"]))
+    spec["tables"].append(
+        {"group": "seoul_bike", "category": "batch", "train_rows": 0, "columns": 9,
+         "note": "replayed loads, hybrid overhead only", "cells": ["hybrid_overhead"]}
+    )
+    spec["study"] = "isolated-cost-2026-12-24"
+    return spec
+
+
 if __name__ == "__main__":
     target = Path(sys.argv[1])
-    target.write_text(json.dumps(build(), indent=1, sort_keys=True) + "\n")
+    target.write_text(json.dumps(build_2026_12_24(), indent=1, sort_keys=True) + "\n")

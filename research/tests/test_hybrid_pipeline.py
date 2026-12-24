@@ -41,3 +41,43 @@ def test_the_refusal_is_named():
     with pytest.raises(ValueError) as caught:
         hp.tail(np.array([]), np.array([1.0]))
     assert str(caught.value) == "a tail probability needs validation scores"
+
+
+def test_one_stage_gives_the_conformal_p_value_and_ties_count_against_alerting():
+    validation = np.array([1.0, 2.0, 2.0, 3.0])
+    found = hp.conformal_p([validation], [np.array([0.0, 2.0, 3.0, 4.0])])
+    assert found.tolist() == [1.0, 0.8, 0.4, 0.2]
+    assert hp.conformal_p([np.zeros(19)], [np.array([0.0, 1.0])]).tolist() == [1.0, 0.05]
+
+
+def test_the_pooled_rank_ranks_the_load_and_the_validation_loads_the_same_way():
+    validation = [np.array([1.0, 2.0, 3.0]), np.array([3.0, 2.0, 1.0])]
+    # above the maximum of one stage only: the validation load at the other maximum is as extreme
+    assert hp.conformal_p(validation, [np.array([9.0]), np.array([0.0])]).tolist() == [0.5]
+    assert hp.conformal_p(validation, [np.array([9.0]), np.array([9.0])]).tolist() == [0.25]
+    assert hp.conformal_p(validation, [np.array([0.0]), np.array([0.0])]).tolist() == [1.0]
+    for bad in ([np.zeros(2), np.zeros(3)], [np.zeros(0), np.zeros(0)]):
+        with pytest.raises(ValueError, match="same non-empty"):
+            hp.conformal_p(bad, [np.zeros(1), np.zeros(1)])
+
+
+def test_the_false_alert_probability_of_the_pooled_rank_stays_within_the_budget():
+    rng = np.random.default_rng(0)
+    hits = []
+    for _ in range(400):
+        draws = rng.normal(size=(3, 40))
+        p = hp.conformal_p(list(draws[:, :39]), list(draws[:, 39:]))
+        hits.append(p[0] <= 0.05)
+    assert np.mean(hits) <= 0.08
+
+
+def test_recall_at_a_false_alert_rate_reads_the_roc_curve():
+    faulty = np.array([False, False, False, False, True, True])
+    scores = np.array([4.0, 2.0, 1.0, 0.0, 5.0, 3.0])
+    assert hp.recall_at_false_alert_rate(faulty, scores, 0.0) == 0.5
+    assert hp.recall_at_false_alert_rate(faulty, scores, 0.25) == 1.0
+    assert hp.recall_at_false_alert_rate(faulty, scores, 0.125) == 0.5
+    tied = np.zeros(6)
+    assert hp.recall_at_false_alert_rate(faulty, tied, 0.05) == pytest.approx(0.05)
+    with pytest.raises(ValueError, match="both classes"):
+        hp.recall_at_false_alert_rate(np.zeros(3), np.zeros(3), 0.1)

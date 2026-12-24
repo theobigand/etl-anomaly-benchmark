@@ -60,11 +60,37 @@ def cell_summary(runs: list[dict], spec: dict) -> dict[str, Any]:
     if not ok:
         return out
     m = [r["measurement"] for r in ok]
+    if "rss_mb" not in m[0]:  # an overhead cell: its own timings, no detector stages
+        key = "median_ms_per_load" if "median_ms_per_load" in m[0] else "seconds"
+        out["overhead_unit"] = "ms per load" if key == "median_ms_per_load" else "seconds"
+        out["overhead"] = {name: spread([x[key][name] for x in m]) for name in m[0][key]}
+        return out
     for stage in STAGES:
         out[stage] = spread([x["seconds"][stage] for x in m])
     out["score_ms_per_1000_units"] = spread([x["score_ms_per_1000_units"] for x in m])
     out["peak_rss_mb"] = spread([x["rss_mb"]["peak"] for x in m])
     out["rss_increase_mb"] = spread([x["rss_mb"]["peak"] - x["rss_mb"]["after_load"] for x in m])
+    if "footprint_mib" in m[0]:
+        base = [x["footprint_mib"] for x in m]
+        memory = {
+            "baseline": spread([x["baseline"] for x in base]),
+            "end_to_end_peak": spread([x["end_to_end_peak"] for x in base]),
+            "end_to_end_above_baseline": spread(
+                [x["end_to_end_peak"] - x["baseline"] for x in base]
+            ),
+        }
+        for phase in base[0]["phases"]:
+            for key in ("peak", "end", "peak_above_start"):
+                memory[f"{phase}_{key}"] = spread([x["phases"][phase][key] for x in base])
+        out["footprint_mib"] = memory
+    if "serving" in m[0]:
+        out["serving"] = {
+            size: {
+                key: spread([x["serving"]["batches"][size][key] for x in m])
+                for key in ("median_ms", "p95_ms", "rows_per_second")
+            }
+            for size in m[0]["serving"]["batches"]
+        }
     out["train_rows"], out["fit_rows"] = m[0]["train_rows"], m[0]["fit_rows"]
     out["features"] = m[0].get("features")
     if "tuning" in m[0]:
