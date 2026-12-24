@@ -138,7 +138,7 @@ def fig_corpus():
     ax.set_xlabel("provenance groups (participations by category)")
     ax.text(0, 1.20, f"filled: accepted by the temporal-batch path ({FACT['nTBgroups']}); light: all groups",
             transform=ax.transAxes, fontsize=7, color=MUTED, va="bottom")
-    ax.text(0, 1.06, f"ledger stage evaluated: {FACT['nExecuted']} of {FACT['nGroups']} groups",
+    ax.text(0, 1.06, f"ledger evaluated stage, exploratory runs excluded: {FACT['nExecuted']} of {FACT['nGroups']}",
             transform=ax.transAxes, fontsize=7, color=ACCENT, fontweight="bold", va="bottom")
     save(fig, "corpus")
 

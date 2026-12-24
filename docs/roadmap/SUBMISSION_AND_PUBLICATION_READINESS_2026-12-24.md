@@ -31,7 +31,7 @@ analysis, literature reading, writing and the model-assisted methodological revi
 for more. IEEE requires that AI-generated content be disclosed in the acknowledgments, with the
 system named, the sections concerned identified and the level of use explained
 ([IEEE author guidance](https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/);
-read through a search summary, to be re-read on the page before any submission). Before submitting:
+read on that page on 2026-12-24). Before submitting:
 name the systems and versions actually used, and state the sections concerned (assistance touched
 all of them).
 
@@ -58,3 +58,18 @@ all of them).
 - The natural-data search is logged (`verification/literature/`, `docs/research/incident_validation/`)
   and negative: no eligible, independently annotated ETL data. Some candidates were not reviewed at
   source and are listed there.
+
+## What a release would have to refresh
+
+`make verify-release` rejects the current revision. It is not needed for the thesis submission. All
+profiles must be produced again, on one clean revision:
+
+| Profile or check | Why it is rejected (2026-12-24) | Needed |
+|---|---|---|
+| fast | record from an older revision and a dirty tree, with a failure since fixed | rerun on a clean tree |
+| deep | no risk-tiered mutation campaign evidence | a mutation campaign under the current tiers |
+| faults | older revision, dirty tree | rerun |
+| real | older revision, different scientific fingerprint | rerun on the real data |
+| reproduction | older revision, different scientific fingerprint | rerun |
+| types | mypy 2.4.0 and pandas-stubs 3.0.5.260914 not installed locally | install the pinned versions and rerun |
+| published figures | the manuscript must say "commit f2c64411 (local run, not independently attested)" exactly, and the profiles must share one revision | align after the reruns |

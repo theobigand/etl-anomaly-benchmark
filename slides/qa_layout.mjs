@@ -1,7 +1,7 @@
 // Layout probe: final state of every slide in headless Chromium. node qa_layout.mjs   (needs global playwright + CH env var)
 import {createRequire} from 'module'; const {chromium}=createRequire(import.meta.url)('playwright');
 import path from 'path'; import {fileURLToPath} from 'url';
-const here=path.dirname(fileURLToPath(import.meta.url));
+const here=path.resolve(process.env.DECK_DIR||path.dirname(fileURLToPath(import.meta.url))); // DECK_DIR=slides/tech checks the companion
 const b=await chromium.launch({executablePath:process.env.CH});
 const p=await b.newPage({viewport:{width:1600,height:900}});
 const errs=[];p.on('console',m=>m.type()==='error'&&errs.push(m.text()));p.on('pageerror',e=>errs.push(String(e)));p.on('requestfailed',r=>errs.push('REQFAIL '+r.url()));

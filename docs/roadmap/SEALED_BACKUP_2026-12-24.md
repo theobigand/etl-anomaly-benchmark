@@ -19,10 +19,11 @@ Two different things are protected.
 `tools/sealed_backup.sh` writes an AES-256 encrypted copy (`gpg --symmetric`) in FAT32-sized parts
 and verifies it by decrypting it and comparing the stream digest, without unpacking it. It is
 tested on synthetic files. It needs a passphrase that only the owner holds, so it has not been run
-on the real data. From a terminal, with the drive connected (about 10 GB, 51 GB free):
+on the real data. gpg asks for the passphrase twice to write and once more to read back. From a terminal, with the drive connected (about 10 GB, 51 GB free):
 
 ```bash
 cd "<thesis directory>/etl-anomaly-benchmark"
+export GPG_TTY=$(tty)   # lets gpg ask for the passphrase in this terminal
 tools/sealed_backup.sh .. etl-anomaly-benchmark/data "/Volumes/PHILIPS USB/etl-thesis-backup-2026-12-22"
 ```
 
