@@ -375,7 +375,10 @@ def test_every_lifecycle_decision_is_recorded(tmp_path, monkeypatch, capsys):
     states = {}
     for path in sorted(out.glob("registry*/registry.json")):
         states[path.parent.name] = json.loads(path.read_text())
-        assert path.read_text() == json.dumps(states[path.parent.name], indent=1, sort_keys=True) + "\n"
+        assert (
+            path.read_text()
+            == json.dumps(states[path.parent.name], indent=1, sort_keys=True) + "\n"
+        )
     golden(
         "scripted_lifecycle",
         {
@@ -398,7 +401,11 @@ def test_an_altered_version_is_named_and_a_rollback_says_why(tmp_path):
         assert registry.add(model) == model["version"]
     registry.promote(first["version"], {"reason": "first"})
     for wrong in (
-        {"passed": True, "champion": {"version": "x"}, "challenger": {"version": second["version"]}},
+        {
+            "passed": True,
+            "champion": {"version": "x"},
+            "challenger": {"version": second["version"]},
+        },
         {"passed": True, "champion": {"version": first["version"]}, "challenger": {"version": "x"}},
     ):
         with pytest.raises(ValueError, match="^promotion needs a passed gate against the current"):

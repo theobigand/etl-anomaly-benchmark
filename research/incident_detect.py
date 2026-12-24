@@ -245,9 +245,7 @@ def calibrate(
     low, high = 0, len(candidates) - 1
     while low < high:
         middle = (low + high) // 2
-        found = [
-            outcome(p, s > candidates[middle]) for p, s in zip(periods, scores, strict=True)
-        ]
+        found = [outcome(p, s > candidates[middle]) for p, s in zip(periods, scores, strict=True)]
         false, flagged = (sum(o[k] for o in found) for k in ("false", "flagged_healthy"))
         if 1000.0 * false / max(healthy, 1) <= budget / 2 and flagged / max(healthy, 1) <= (
             MAX_FLAGGED / 2

@@ -33,7 +33,9 @@ STEPS = {
     "host": "Compare processor and memory use with the previous period; find what shares the host.",
     "source": "Check the producer: its error log, delivery rate and the rejected or repeated rows.",
     "broker": "Check the broker's health and error log before touching the consumers.",
-    "processor": "Read the processor's error log and how often it restarted; compare its batch duration.",
+    "processor": (
+        "Read the processor's error log and how often it restarted; compare its batch duration."
+    ),
     "warehouse": "Look for a blocking statement and lock waits before retrying the load.",
     "marts": "Run the data checks on the latest load.",
 }
@@ -211,9 +213,7 @@ def analyse(
         "diagnosis": {k: rca.diagnosis(train, v, model, ref) for k, v in pools.items()},
         "prediction": {k: rca.prediction(train, validation, v, ref) for k, v in pools.items()},
     }
-    return report, console_lines(
-        pools["test"], model, ref, model_status(out, model["version"])
-    )
+    return report, console_lines(pools["test"], model, ref, model_status(out, model["version"]))
 
 
 def main(argv: Sequence[str] | None = None) -> int:
