@@ -78,3 +78,11 @@ See `docs/maintenance/ARCHIVE_PROTECTION_2026-12-11.md`.
 
 No content-affecting change: this work adds tooling, planning records and issue organisation only. Paper, slides and Explorer are unaffected
 and were not rebuilt. Justified no-change outcome recorded for 2026-12-11.
+
+## Verdicts of 2026-12-24
+
+`R03_VERDICTS_2026-12-24.csv` records the content review of the tasks that had only a section-level
+evidence pointer or a recorded absence. Each row names a status, the file read and a pattern that
+file must contain; `tests/test_traceability_matrix.py` checks the pattern. It overrides the
+2026-12-11 verdicts. Result for the 437 tasks: 362 completed, 17 superseded, 40 closed as
+documented limitations, 9 deferred, 9 waiting for the owner.

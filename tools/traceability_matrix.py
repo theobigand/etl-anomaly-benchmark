@@ -476,25 +476,31 @@ def _revision(number: int) -> tuple[str, str, str, str] | None:
 
 
 def _verdicts(root: Path) -> dict[str, dict[str, str]]:
-    """Task-by-task verdicts of the R-02 review (read against the implementation)."""
-    path = root / TRACE_DIR / "R02_VERDICTS_2026-12-11.csv"
-    if not path.exists():
-        return {}
-    with path.open() as handle:
-        return {r["task"]: r for r in csv.DictReader(handle)}
+    """Task-by-task verdicts read against the implementation; a later review overrides."""
+    found: dict[str, dict[str, str]] = {}
+    for date in ("2026-12-11", "2026-12-24"):
+        name = "R02" if date == "2026-12-11" else "R03"
+        path = root / TRACE_DIR / f"{name}_VERDICTS_{date}.csv"
+        if path.exists():
+            with path.open() as handle:
+                found |= {r["task"]: r | {"date": date} for r in csv.DictReader(handle)}
+    return found
 
 
 def _apply_verdict(row: Row, verdict: dict[str, str]) -> Row:
     status = verdict["status"]
-    state = {"COMPLETED": "verified-2026-12-11", "SUPERSEDED": "superseded-recorded"}.get(
-        status, "absence-recorded"
-    )
+    state = {
+        "COMPLETED": f"verified-{verdict.get('date', '2026-12-11')}",
+        "SUPERSEDED": "superseded-recorded",
+        "LIMITATION": "limitation-recorded",
+        "DEFERRED": "deferral-recorded",
+    }.get(status, "absence-recorded")
     return replace(
         row,
         status=status,
         evidence_state=state,
         evidence=verdict["evidence"],
-        carried_by=verdict["issue"],
+        carried_by=verdict.get("issue") or row.carried_by,
         revised_objective=verdict["note"] if status != "COMPLETED" else row.revised_objective,
     )
 
