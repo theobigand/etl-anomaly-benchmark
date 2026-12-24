@@ -93,23 +93,84 @@ def campaigns(store: Path) -> list[Path]:
     )
 
 
-def verify(store: Path) -> dict[str, int]:
-    """Compare every result file of the completed campaigns with the store's own manifests."""
+def inventory(store: Path) -> dict[str, dict[str, str]]:
+    """Every result file of the completed campaigns, against the store's own manifests.
+
+    ``manifest``: listed under its path. ``copy``: not listed under its path, but its bytes are
+    those of a listed file (``listed_as``). ``unverified``: no manifest holds its bytes. A file
+    that differs from the manifest entry of its path stops everything.
+    """
     listed: dict[str, set[str]] = {}
     for manifest in sorted(store.glob("MANIFEST*.sha256")):
         for line in manifest.read_text().splitlines():
             digest, name = line.split(maxsplit=1)
             listed.setdefault(name.removeprefix("./"), set()).add(digest)
-    counts = {"verified": 0, "not_in_manifest": 0}
+    by_digest: dict[str, str] = {}
+    for name in sorted(listed):
+        for digest in listed[name]:
+            by_digest.setdefault(digest, name)
+    found = {}
     for campaign in campaigns(store):
         for path in sorted(campaign.glob("*/result.json")):
             name = path.relative_to(store).as_posix()
-            if name not in listed:
-                counts["not_in_manifest"] += 1
-            elif listed[name] != {mlflow_link.sha256_file(path)}:
-                raise ValueError(f"{name} differs from a manifest")
+            digest = mlflow_link.sha256_file(path)
+            if name in listed:
+                if listed[name] != {digest}:
+                    raise ValueError(f"{name} differs from a manifest")
+                status, listed_as = "manifest", name
+            elif digest in by_digest:
+                status, listed_as = "copy", by_digest[digest]
             else:
-                counts["verified"] += 1
+                status, listed_as = "unverified", ""
+            found[name] = {"digest": digest, "status": status, "listed_as": listed_as}
+    return found
+
+
+def verify(store: Path) -> dict[str, int]:
+    """Counts of the result files by manifest status."""
+    counts = {"manifest": 0, "copy": 0, "unverified": 0}
+    for entry in inventory(store).values():
+        counts[entry["status"]] += 1
+    return counts
+
+
+def reconcile(client: mlflow_link.MlflowRest, store: Path) -> dict[str, int]:
+    """Mark every tracked sealed run with what the manifests say about its bytes.
+
+    Only tags of the derived copy change. A run whose bytes no manifest holds is marked
+    ``unverified`` and left out of comparisons; nothing is deleted and no manifest is written.
+    """
+    files = inventory(store)
+    listed_as: dict[str, str] = {}
+    copies: dict[str, list[str]] = {}
+    for name, entry in files.items():
+        if entry["listed_as"]:
+            listed_as[entry["digest"]] = entry["listed_as"]
+        if entry["status"] == "copy":
+            copies.setdefault(entry["digest"], []).append(name)
+    counts = {
+        "result_files": len(files),
+        "distinct_contents": len({e["digest"] for e in files.values()}),
+        "copies_of_listed_files": sum(map(len, copies.values())),
+        "tracked_runs": 0,
+        "tracked_verified": 0,
+        "tracked_unverified": 0,
+        "marked_now": 0,
+    }
+    for run in existing(client, client.experiment(SCIENTIFIC)):
+        tags = _tags(run)
+        digest = tags.get("etl.source_sha256", "")
+        wanted = {"etl.verification": "manifest" if digest in listed_as else "unverified"}
+        if digest in listed_as:
+            wanted["etl.manifest_path"] = listed_as[digest]
+        if digest in copies:
+            wanted["etl.unlisted_copies"] = ",".join(copies[digest])[:4000]
+        counts["tracked_runs"] += 1
+        counts["tracked_verified" if digest in listed_as else "tracked_unverified"] += 1
+        if any(tags.get(k) != v for k, v in wanted.items()):
+            run_id = run["info"]["run_id"]
+            client.log_batch(run_id, wanted, {}, {}, int(time.time() * 1000))
+            counts["marked_now"] += 1
     return counts
 
 
@@ -229,11 +290,12 @@ def publish(
 
 def compare(client: mlflow_link.MlflowRest, study: str, report: Path) -> dict[str, Any]:
     """Recall by detector from the tracked runs of one study, checked against its report."""
-    runs = [
+    found = [
         r
         for r in existing(client, client.experiment(SCIENTIFIC))
         if any(p["key"] == "study" and p["value"] == study for p in r["data"]["params"])
     ]
+    runs = [r for r in found if _tags(r).get("etl.verification") != "unverified"]
     expected = json.loads(report.read_text())["completed_runs"]
     if len(runs) != expected:
         raise ValueError(f"{len(runs)} tracked runs, the report aggregates {expected}")
@@ -247,6 +309,7 @@ def compare(client: mlflow_link.MlflowRest, study: str, report: Path) -> dict[st
         "study": study,
         "runs": len(runs),
         "report_completed_runs": expected,
+        "excluded_unverified": len(found) - len(runs),
         "note": "unweighted means over tracked runs, for exploration; not the registered estimand",
         "recall_at_k": {
             d: {"runs": len(v), "mean": round(sum(v) / len(v), 6)}
@@ -279,12 +342,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "sealed":
         result = publish(client, SCIENTIFIC, sealed_runs(args.directory), "scientific")
     elif args.command == "stores":
+        files = inventory(args.store)  # refuses a differing file before anything is copied
         result = {"manifest": verify(args.store)}
         have = imported_keys(client, client.experiment(SCIENTIFIC))
         for campaign in campaigns(args.store):
-            result[campaign.name] = publish(
-                client, SCIENTIFIC, sealed_runs(campaign), "scientific", have
+            # a copy is not imported from its own path: the listed file is the source
+            records = (
+                r
+                for r in sealed_runs(campaign)
+                if files[r["tags"]["etl.source_run"]]["status"] != "copy"
             )
+            result[campaign.name] = publish(client, SCIENTIFIC, records, "scientific", have)
+        result["reconciliation"] = reconcile(client, args.store)
     elif args.command == "evaluation":
         result = publish(client, EVALUATION, evaluation_records(args.directory), "synthetic")
     elif args.command == "tuning":

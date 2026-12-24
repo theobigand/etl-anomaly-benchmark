@@ -23,14 +23,15 @@ class Client:
 
     def create_run(self, experiment_id, name, started_ms):
         self.runs.append({"experiment": experiment_id, "name": name, "start": started_ms,
+                          "info": {"run_id": len(self.runs)},
                           "data": {"tags": [], "params": [], "metrics": []}})  # fmt: skip
         return len(self.runs) - 1
 
     def log_batch(self, run_id, tags, params, metrics, at_ms):
-        self.runs[run_id]["data"] = {
-            key: [{"key": k, "value": v} for k, v in values.items()]
-            for key, values in (("tags", tags), ("params", params), ("metrics", metrics))
-        }
+        data = self.runs[run_id]["data"]
+        for key, values in (("tags", tags), ("params", params), ("metrics", metrics)):
+            kept = {e["key"]: e["value"] for e in data[key]} | dict(values)
+            data[key] = [{"key": k, "value": v} for k, v in kept.items()]
 
     def end_run(self, run_id, status, ended_ms):
         self.ended.append((run_id, status, ended_ms))
@@ -279,11 +280,11 @@ def test_only_completed_campaigns_are_copied_and_their_files_match_the_manifest(
     digest = hashlib.sha256((tmp_path / "a_study/run0/result.json").read_bytes()).hexdigest()
     manifest = tmp_path / "MANIFEST.sha256"
     manifest.write_text(f"{digest}  ./a_study/run0/result.json\n")
-    assert mi.verify(tmp_path) == {"verified": 1, "not_in_manifest": 1}
+    assert mi.verify(tmp_path) == {"manifest": 1, "copy": 1, "unverified": 0}
     other = tmp_path / "MANIFEST-b.sha256"
     second = hashlib.sha256((tmp_path / "b_study/run0/result.json").read_bytes()).hexdigest()
     other.write_text(f"{second}  b_study/run0/result.json\n")
-    assert mi.verify(tmp_path) == {"verified": 2, "not_in_manifest": 0}
+    assert mi.verify(tmp_path) == {"manifest": 2, "copy": 0, "unverified": 0}
     other.write_text(f"{'0' * 64}  a_study/run0/result.json\n")
     with pytest.raises(ValueError, match="differs from a manifest"):
         mi.verify(tmp_path)
@@ -292,13 +293,49 @@ def test_only_completed_campaigns_are_copied_and_their_files_match_the_manifest(
     monkeypatch.setattr(mi.mlflow_link, "MlflowRest", lambda url: client)
     assert mi.main(["stores", str(tmp_path)]) == 0
     printed = json.loads(capsys.readouterr().out)
-    assert printed["manifest"] == {"verified": 1, "not_in_manifest": 1}
+    assert printed["manifest"] == {"manifest": 1, "copy": 1, "unverified": 0}
+    assert printed["b_study"] == {"imported": 0, "already_present": 0}
     assert printed["a_study"] == {"imported": 1, "already_present": 0}
-    assert set(printed) == {"manifest", "a_study", "b_study"}
+    assert set(printed) == {"manifest", "a_study", "b_study", "reconciliation"}
     assert set(client.experiments) == {mi.SCIENTIFIC}
     manifest.write_text(f"{'0' * 64}  ./a_study/run0/result.json\n")
     with pytest.raises(ValueError, match="^a_study/run0/result.json differs from a manifest$"):
         mi.main(["stores", str(tmp_path)])
+
+
+def test_copies_count_once_and_unverifiable_runs_are_marked_and_left_out(tmp_path, monkeypatch):
+    campaign(tmp_path / "a_merged", ("knn",))  # the same bytes as b_listed, under another path
+    campaign(tmp_path / "b_listed", ("knn",))
+    campaign(tmp_path / "c_unlisted", ("iqr",))
+    digest = hashlib.sha256((tmp_path / "b_listed/run0/result.json").read_bytes()).hexdigest()
+    (tmp_path / "MANIFEST.sha256").write_text(f"{digest}  ./b_listed/run0/result.json\n")
+    client = Client()
+    monkeypatch.setattr(mi.mlflow_link, "MlflowRest", lambda url: client)
+    before = sorted(p.read_bytes() for p in tmp_path.rglob("*") if p.is_file())
+    assert mi.main(["stores", str(tmp_path)]) == 0
+    tags = [{t["key"]: t["value"] for t in r["data"]["tags"]} for r in client.runs]
+    assert [(t["etl.campaign"], t["etl.verification"]) for t in tags] == [
+        ("b_listed", "manifest"),
+        ("c_unlisted", "unverified"),
+    ]
+    assert tags[0]["etl.manifest_path"] == "b_listed/run0/result.json"
+    assert tags[0]["etl.unlisted_copies"] == "a_merged/run0/result.json"
+    assert "etl.manifest_path" not in tags[1] and "etl.unlisted_copies" not in tags[1]
+    assert mi.reconcile(client, tmp_path) == {
+        "result_files": 3,
+        "distinct_contents": 2,
+        "copies_of_listed_files": 1,
+        "tracked_runs": 2,
+        "tracked_verified": 1,
+        "tracked_unverified": 1,
+        "marked_now": 0,
+    }
+    report = tmp_path / "report.json"
+    report.write_text(json.dumps({"completed_runs": 1}))
+    compared = mi.compare(client, "s", report)
+    assert (compared["runs"], compared["excluded_unverified"]) == (1, 1)
+    report.unlink()
+    assert sorted(p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()) == before
 
 
 def test_an_operational_evaluation_is_tracked_apart_per_method_pool_and_budget(

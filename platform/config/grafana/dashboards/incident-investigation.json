@@ -175,7 +175,7 @@
       "uid": "loki"
      },
      "refId": "A",
-     "expr": "{job=\"etl-pipeline\", event=\"incident.diagnosed\"} | json | pipeline_run_id=~\"$run\" | line_format \"{{.incident_id}} {{.component}} {{.status}} cause={{.leading_cause}}{{if .recovery}} recovery={{.recovery}}{{end}}{{if .candidates}} | candidates: {{.candidates}}{{end}}{{if .confidence_margin}} margin={{.confidence_margin}}{{end}} | for: {{.evidence}}{{if .contradicting}} | against: {{.contradicting}}{{end}}{{if .missing_telemetry}} | no telemetry: {{.missing_telemetry}}{{end}} | {{.advice}}{{if .model_status}} | model {{.model_version}} {{.model_status}}, {{.diagnosis_version}}{{end}}{{if .trace_id}} trace_id={{.trace_id}}{{end}}\""
+     "expr": "{job=\"etl-pipeline\", event=\"incident.diagnosed\"} | json | pipeline_run_id=~\"$run\" | line_format \"{{.incident_id}} {{.component}} {{.status}} cause={{.leading_cause}}{{if .abstention_reason}} ({{.abstention_reason}}){{end}}{{if .recovery}} recovery={{.recovery}}{{end}}{{if .candidates}} | candidates: {{.candidates}}{{end}}{{if .confidence_margin}} margin={{.confidence_margin}}{{end}} | for: {{.evidence}}{{if .contradicting}} | against: {{.contradicting}}{{end}}{{if .missing_telemetry}} | no telemetry: {{.missing_telemetry}}{{end}} | {{.advice}}{{if .model_status}} | model {{.model_version}} {{.model_status}}, {{.diagnosis_version}}{{end}}{{if .trace_id}} trace_id={{.trace_id}}{{end}}\""
     }
    ]
   },

@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import shutil
 import sys
 import time
@@ -26,6 +27,7 @@ from typing import Any
 import incident_detect as idt
 import incident_world as iw
 import numpy as np
+import sklearn
 
 MIN_RECALL = 0.80
 UPPER_BUDGET = 1.5 * idt.BUDGET
@@ -41,7 +43,64 @@ SCHEMA = 2
 CANDIDATES = ("cusum", "ewma_z", "robust_z", "rolling_z", "logistic")
 STEADY = ("normal", "sudden", "gradual", "recurring")
 
+#: relative difference of a parameter that two trainings on different machines may show: closed
+#: forms only round differently; the logistic solver stops at its own tolerance
+TOLERANCE = {"logistic": 1e-5}
+CLOSED_FORM_TOLERANCE = 1e-12
+#: identity of the artifact and of its training bytes, compared apart from the parameters
+IDENTITY = ("version", "training_digest")
+
 Periods = Sequence[iw.Period]
+
+
+def environment() -> dict[str, str]:
+    """What a training run depends on besides its code and seeds."""
+    return {
+        "system": platform.system(),
+        "machine": platform.machine(),
+        "python": platform.python_version(),
+        "numpy": np.__version__,
+        "scikit-learn": sklearn.__version__,
+    }
+
+
+def _leaves(value: Any, path: str = "") -> dict[str, Any]:
+    if isinstance(value, Mapping):
+        return {k: v for n, x in value.items() for k, v in _leaves(x, f"{path}.{n}").items()}
+    if isinstance(value, list):
+        return {k: v for i, x in enumerate(value) for k, v in _leaves(x, f"{path}[{i}]").items()}
+    return {path: value}
+
+
+def equivalence(a: Mapping[str, Any], b: Mapping[str, Any], probe: Periods) -> dict[str, Any]:
+    """Four separate questions about two models: same artifact, same training bytes, numerically
+    equal parameters within the tolerance of their kind, and the same decisions on ``probe``.
+
+    Exact identity stays the integrity check; equivalence never renames or rewrites a model.
+    """
+    first, second = (_leaves({k: v for k, v in m.items() if k not in IDENTITY}) for m in (a, b))
+    worst, same_shape = 0.0, set(first) == set(second)
+    for name in set(first) & set(second):
+        x, y = first[name], second[name]
+        if isinstance(x, float) and isinstance(y, float):
+            worst = max(worst, abs(x - y) / max(abs(x), 1e-9))
+        else:
+            same_shape &= x == y
+    differing = sum(
+        int(((idt.score(a, p.observed) > a["threshold"]) != (idt.score(b, p.observed) > b["threshold"])).sum())
+        for p in probe
+    )  # fmt: skip
+    return {
+        "identical_artifact": a["version"] == b["version"],
+        "identical_training_bytes": a.get("training_digest") == b.get("training_digest"),
+        "max_relative_parameter_difference": worst,
+        "numerically_equivalent": bool(
+            same_shape and worst <= TOLERANCE.get(a["kind"], CLOSED_FORM_TOLERANCE)
+        ),
+        "differing_decisions": differing,
+        "decisions": sum(len(p.observed) for p in probe),
+    }
+
 
 
 def version_of(model: Mapping[str, Any]) -> str:
@@ -422,6 +481,7 @@ def lifecycle(out: Path, seed: int = 2026, periods: int = 100) -> dict[str, Any]
     return {
         "evidence_class": "simulated operational scenario",
         "seed": seed,
+        "environment": environment(),
         "periods_per_condition": periods,
         "candidates": candidates,
         "promotions": promotions,
@@ -460,11 +520,21 @@ def records(report: Mapping[str, Any]) -> list[dict[str, Any]]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--periods", type=int, default=100, help="periods per condition")
     parser.add_argument("--log", type=Path, help="append one monitoring record per window here")
+    parser.add_argument(
+        "--compare", type=Path, nargs=2, metavar="MODEL", help="are two stored models equivalent?"
+    )
     args = parser.parse_args(argv)
+    if args.compare:
+        a, b = (json.loads(path.read_text()) for path in args.compare)
+        result = equivalence(a, b, pools(args.seed * 100 + 99, args.periods))
+        print(json.dumps(result, indent=1, sort_keys=True))
+        return 0 if result["numerically_equivalent"] and not result["differing_decisions"] else 1
+    if args.out is None:
+        parser.error("--out is required")
     args.out.mkdir(parents=True, exist_ok=True)
     report = lifecycle(args.out, args.seed, args.periods)
     (args.out / "lifecycle.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")

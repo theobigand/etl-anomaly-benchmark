@@ -18,7 +18,7 @@ import incident_world as iw  # noqa: E402
 import model_lifecycle as ml  # noqa: E402
 
 GOLDEN = Path(__file__).parent / "golden" / "operations"
-TIMINGS = ("ms_per_run", "at")
+TIMINGS = ("ms_per_run", "at", "environment")  # what differs between runs and machines
 
 
 def plain(value):

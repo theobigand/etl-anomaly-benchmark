@@ -4,7 +4,8 @@ A producer, a Kafka broker, a consumer and a PostgreSQL load run on this machine
 drill samples the same signals the simulator has (host signals are not measured). Faults are real:
 a table lock, a paused broker container, a slowed or crashing consumer, a stopped or defective
 producer. The injection schedule is the ground truth and is written apart from the observations.
-One trial per fault: a demonstration that the methods run on real signals, never a rate.
+Each run is one trial per fault, with its own containers and healthy baseline. --summarise counts
+outcomes over several runs: counts of these injections on this machine, never an operational rate.
 
 Needs ``POSTGRES_DSN``, a broker at ``KAFKA_BOOTSTRAP`` and, to pause it, its container name.
 """
@@ -24,6 +25,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research"))
 
+import incident_abstain as abstain  # noqa: E402
 import incident_detect as idt  # noqa: E402
 import incident_rca as rca  # noqa: E402
 import incident_world as iw  # noqa: E402
@@ -255,11 +257,15 @@ def analyse(observed: np.ndarray, schedule: list[dict[str, Any]]) -> dict[str, A
         hit = next((a for a, b in raised if a <= end + 10 and b >= start), None)
         trial = {**fault, "detected": hit is not None}
         if hit is not None:
-            seen = rca.evidence(observed, ref, max(hit, start))
-            answer = rca.decide(rca.graph_scores(seen))
+            before = rca.decide(rca.graph_scores(rca.evidence(observed, ref, max(hit, start))))
+            seen = rca.evidence(observed, ref, max(hit, start), abstain.ADOPTED["persist"])
+            answer = abstain.answer(seen, abstain.ADOPTED, abstain.WEIGHTS)
             trial |= {
                 "delay_s": max(hit, start) - start,
                 "named": answer["named"],
+                "reason": answer["reason"],
+                "named_without_rule": before["named"],
+                "answer_without_rule": before["order"][:2],
                 "answer": answer["order"][:2],
                 "moved": sorted(seen["moved"]),
             }
@@ -268,7 +274,7 @@ def analyse(observed: np.ndarray, schedule: list[dict[str, Any]]) -> dict[str, A
         not any(a <= f["end"] + QUIET and b >= f["start"] for f in schedule) for a, b in raised
     )
     return {
-        "evidence_class": "failure injection on the live local stack, one trial per fault",
+        "evidence_class": "failure injection on the live local stack, one trial per fault per run",
         "seconds": len(observed),
         "threshold": threshold,
         "alerts": len(raised),
@@ -277,12 +283,62 @@ def analyse(observed: np.ndarray, schedule: list[dict[str, Any]]) -> dict[str, A
     }
 
 
+def summarise(reports: list[dict[str, Any]]) -> dict[str, Any]:
+    """Counts per fault over independent runs; a name is right when it is the injected component."""
+    faults: dict[str, dict[str, Any]] = {}
+    for report in reports:
+        for trial in report["trials"]:
+            row = faults.setdefault(
+                trial["fault"],
+                {"trials": 0, "detected": 0, "right": 0, "wrong": 0, "abstained": 0,
+                 "right_without_rule": 0, "wrong_without_rule": 0, "delays_s": [], "reasons": {}},
+            )  # fmt: skip
+            row["trials"] += 1
+            if not trial["detected"]:
+                continue
+            row["detected"] += 1
+            row["delays_s"].append(round(trial["delay_s"], 1))
+            for suffix, named, answer in (
+                ("", "named", "answer"),
+                ("_without_rule", "named_without_rule", "answer_without_rule"),
+            ):
+                if trial[named]:
+                    good = trial[answer][0] == trial["component"]
+                    row[("right" if good else "wrong") + suffix] += 1
+            if not trial["named"]:
+                row["abstained"] += 1
+                reason = trial["reason"]
+                row["reasons"][reason] = row["reasons"].get(reason, 0) + 1
+    totals = {
+        k: sum(r[k] for r in faults.values())
+        for k in ("trials", "detected", "right", "wrong", "abstained",
+                  "right_without_rule", "wrong_without_rule")
+    }  # fmt: skip
+    return {
+        "evidence_class": "failure injection on the live local stack",
+        "runs": len(reports),
+        "alerts": sum(r["alerts"] for r in reports),
+        "alerts_outside_any_injection": sum(r["alerts_outside_any_injection"] for r in reports),
+        "faults": faults,
+        "totals": totals,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--broker-container", required=True)
+    parser.add_argument("--broker-container")
+    parser.add_argument("--summarise", type=Path, nargs="+", help="drill.json files of several runs")
     args = parser.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.summarise:
+        report = summarise([json.loads(p.read_text()) for p in args.summarise])
+        text = json.dumps(report, indent=1, sort_keys=True) + "\n"
+        (args.out / "drill_summary.json").write_text(text)
+        print(json.dumps(report["totals"]))
+        return 0
+    if not args.broker_container:
+        parser.error("--broker-container is required to run a drill")
     pipeline = Pipeline(os.environ["POSTGRES_DSN"], os.environ["KAFKA_BOOTSTRAP"])
     watcher = pipeline.make_consumer(**pipeline.consumer_args)
     monitor = pipeline.connect()

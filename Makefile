@@ -272,7 +272,8 @@ aiops:
 	python research/model_lifecycle.py --out build/aiops
 	python research/incident_diagnosis.py --out build/aiops --transfer
 
-# faults injected into a real broker and database on this machine; one trial each
+# faults injected into a real broker and database on this machine; one trial each per run
+DRILL_OUT ?= build/drill
 DRILL_BROKER = etl-drill-broker
 DRILL_DB = etl-drill-db
 incident-drill:
@@ -287,8 +288,14 @@ incident-drill:
 		--tmpfs /var/lib/postgresql postgres:18.7
 	sleep 15
 	POSTGRES_DSN=postgresql://postgres@127.0.0.1:55433/postgres KAFKA_BOOTSTRAP=127.0.0.1:59092 \
-		python platform/incident_drill.py --out build/drill --broker-container $(DRILL_BROKER); \
+		python platform/incident_drill.py --out $(DRILL_OUT) --broker-container $(DRILL_BROKER); \
 		status=$$?; docker rm -f -v $(DRILL_BROKER) $(DRILL_DB) >/dev/null; exit $$status
+
+# independent repetitions, each with fresh containers and its own baseline, then the counts
+REPEATS ?= 5
+incident-drills:
+	for i in $$(seq 1 $(REPEATS)); do $(MAKE) incident-drill DRILL_OUT=build/drills/run$$i || exit 1; done
+	python platform/incident_drill.py --out build/drills --summarise build/drills/run*/drill.json
 
 # a separate compose project, so the check scripts' "down -v" never removes these records
 MLFLOW_RECORDS = GRAFANA_ADMIN_PASSWORD=unused POSTGRES_PASSWORD=unused \
