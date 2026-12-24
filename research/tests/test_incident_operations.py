@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -43,7 +44,17 @@ def golden(name, value):
     if os.environ.get("WRITE_GOLDEN"):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(found, indent=1, sort_keys=True) + "\n")
-    assert json.loads(json.dumps(found)) == json.loads(path.read_text())
+    assert by_model(found) == by_model(json.loads(path.read_text()))
+
+
+def by_model(value):
+    """Model versions digest raw floats, whose last bits differ between machines: number them by
+    first appearance, which still tells which model is which."""
+    names = {}
+    text = json.dumps(value, sort_keys=True)
+    return re.sub(
+        r'"[0-9a-f]{16}"', lambda m: names.setdefault(m[0], f'"model {len(names)}"'), text
+    )
 
 
 @pytest.fixture(scope="module")
@@ -201,9 +212,8 @@ def test_diagnosis_tasks_are_scored_apart(pools):
         ),
     )
     lines = diag.console_lines(pools["test"], model, ref, "advisory")
-    # the version digests raw floats, which differ in their last bits between platforms
     assert {r["model_version"] for r in lines} == {model["version"]}
-    golden("console", [{**r, "model_version": "the served model"} for r in lines])
+    golden("console", lines)
     text = json.dumps(lines)
     assert not any(word in text for word in (*iw.DEVELOPMENT, "identifiable", "roots"))
 
