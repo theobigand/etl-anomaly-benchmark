@@ -36,3 +36,17 @@ byte with the source rather than with a manifest.
 `temporal_quality_2026-12-23`, `hybrid_batch_2026-12-23` and `isolated_latency_2026-12-23b` with their
 manifests, logs and registering commits were copied to the same USB drive and verified against the
 source. Nothing is pending from this milestone.
+
+## Coverage completed (2026-12-24, synthesis milestone)
+
+- `data/` (5,472 files, 23.9 GB, including the registered sources) was archived to the same USB drive
+  in 5 parts and read back: 0 mismatched, `VERIFIED`. Files were compared byte for byte; no label,
+  score or outcome was opened. `data/` has no manifest of its own.
+- The artifact store had 42,491 files in no manifest. 42,474 are source exports under `replay-src-*`,
+  reproducible from git, and are left so. Six are manifests or their records. The other 11 (logs,
+  results and registering commits of two relational and event-window checks, one replay attempt log)
+  are now listed in `MANIFEST-unlisted-2026-12-24.sha256`; no existing manifest was changed.
+- Six files of the 2026-12-11 archive are outside its manifest (pointers, provenance and restore
+  notes); they are inside the verified archive.
+
+This is one unencrypted consumer drive: not disaster recovery.

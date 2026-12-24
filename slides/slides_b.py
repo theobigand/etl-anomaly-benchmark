@@ -161,7 +161,7 @@ def build(deck, d):
     sv += G(T(0, 600, "Filled green square: step ran and was verified with artifacts. Synthetic fixture only.", 22, "tx m"), 1, "fade")
     body = svg(1440, 620, sv, "Eleven verified steps of the live observability demonstration", 80, 236)
     deck.add("e2e", "paper", "Evidence: observability", f"{F['observability']['e2e_steps_verified']} verified steps, from a run to an archive", body, [
-        "This is E1 as a runbook. Eleven steps, each checked by the end-to-end report. All of it runs on a synthetic fixture.",
+        "This is the first platform question as a runbook. Eleven steps, each checked by the end-to-end report. All of it runs on a synthetic fixture.",
         "[step 1] An orchestrated run with a flaky retry and a permanent failure; ingestion and validation; loading through DuckDB, dbt, Spark and PostgreSQL.",
         "[step 2] Controlled fault injection, where the platform is made to fail on purpose: a missing dbt model, a flaky retry, a schema drift with stale freshness, and a detector guard refusal. Then logs in Loki, traces in Tempo and metrics in Prometheus.",
         "[step 3] An operational alert in Grafana, and navigation from log to trace to MLflow.",
@@ -176,7 +176,7 @@ def build(deck, d):
     deck.add("grafana", "paper", "Evidence: observability", "A failed detector guard, read from the log line", body, [
         "A real render from the live platform, captured by headless Chromium on the 29th of November. It is the reliability dashboard from the end-to-end run.",
         "[step 1] Counters for failed runs and failed stage attempts, two time series, and at the bottom a structured log record.",
-        "[step 2] The enlarged crop is the same pixels magnified, not a separate capture. The record names the failure class, the stage, a pipeline run id and a trace id. In Grafana you can click from this log line into the matching trace in Tempo. That linkage is what E1 asks about.",
+        "[step 2] The enlarged crop is the same pixels magnified, not a separate capture. The record names the failure class, the stage, a pipeline run id and a trace id. In Grafana you can click from this log line into the matching trace in Tempo. That linkage is what the telemetry question asks about.",
         "[step 3] Scope matters. The fixture is synthetic and the guard refused a non-synthetic input. The screenshot proves the observability path works end to end on the fixture; it says nothing about detection quality on real data.",
     ], steps=3, layout="screenshot")
 
@@ -404,10 +404,10 @@ def build(deck, d):
     ], steps=4, frames=(2, 4), layout="lifecycle")
 
     # ---------------------------------------------------------------- answers to the research questions
-    ans = [("RQ1", "The rule against learned contrast depends on the fault mechanism, and the archived pool shows no clear leader. Neural detectors were not run at unit level."),
-           ("RQ2", "Mechanism and severity decide the sign. The profile holds in outline from synthetic to real tables, but not for multivariate and drift cells."),
-           ("RQ3", "On two proxy-labelled tables the operating point moves recall several-fold. The chronological against random split is not answered."),
-           ("RQ4", "Typical runs take about a second; nested pooled paths are the cost outlier. No claim about production scale.")]
+    ans = [("Families", "No family wins in general: it depends on the mechanism, on what a method reads and on whether a family is judged by its average or best member."),
+           ("Faults", "Mechanism and severity decide the sign. The profile holds in outline from synthetic to real tables, but not for multivariate and drift cells."),
+           ("Threshold", "On two proxy-labelled tables the operating point moves recall several-fold. A chronological against a random split was tried on one system only."),
+           ("Cost", "Typical runs take about a second; nested pooled paths are the cost outlier. No claim about production scale.")]
     sv = ""
     for i, (rid, t_) in enumerate(ans):
         y = i * 130
@@ -415,17 +415,17 @@ def build(deck, d):
         l1, l2, n = [], [], 0
         cur = l1
         for w in words:
-            if n + len(w) > 92 and cur is l1:
+            if n + len(w) > 82 and cur is l1:
                 cur = l2; n = 0
             cur.append(w); n += len(w) + 1
-        sv += G(f'<path d="M0 {y-8}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 62, rid, 46, "t-data") + T(150, y + 44, " ".join(l1), 28, "tx") + (T(150, y + 84, " ".join(l2), 28, "tx") if l2 else ""), i + 1, "rise")
+        sv += G(f'<path d="M0 {y-8}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 58, rid, 34, "t-data") + T(230, y + 44, " ".join(l1), 28, "tx") + (T(230, y + 84, " ".join(l2), 28, "tx") if l2 else ""), i + 1, "rise")
     sv += G(T(0, 560, "All four answers are exploratory, on injected faults, with the source group as the unit of inference.", 24, "tx m"), 4, "fade")
     body = svg(1440, 600, sv, "Answers to the four research questions", 80, 240)
     deck.add("rqanswers", "paper", "Research questions", "What the exploratory evidence answers, and what it leaves open", body, [
-        "[step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. Neural detectors ran only at library defaults or under a bounded search on exposed tables, so neural contrasts are exploratory and secondary.",
-        "[step 2] RQ2. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.",
-        f"[step 3] RQ3. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on {d.BP_CLUSTERS} clusters found a between-cluster SD of {d.BP_SIGMA:.2f} for the main contrast; confirming it would need {d.BP_NEED_UPPER} clusters at the upper end of the interval against {d.BP_LEFT} left, so the batch study stays exploratory.",
-        "[step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.",
+        "[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one, and neural detectors led on the tables of two studies. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.",
+        "[step 2] Fault types. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.",
+        f"[step 3] Threshold and time. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on {d.BP_CLUSTERS} clusters found a between-cluster SD of {d.BP_SIGMA:.2f} for the main contrast; confirming it would need {d.BP_NEED_UPPER} clusters at the upper end of the interval against {d.BP_LEFT} left, so the batch study stays exploratory.",
+        "[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.",
     ], steps=4, layout="ruled rows")
 
     # ---------------------------------------------------------------- status: pending result
@@ -447,7 +447,7 @@ def build(deck, d):
         f"[step 1] Enough unexposed clusters: {d.PROG['required']} are needed and {d.PROG['usable_cap']} remain, because the exploratory studies exposed the rest.",
         "[step 2] Outcome-blind acquisition under an authorisation record, or a prospectively amended design approved by the owner. The sizing and the protocol have not been changed.",
         "[step 3] The owner authorises the confirmatory purpose. It is not scopable in the executor until the sizing is satisfied.",
-        "[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted, not a human review.",
+        "[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted.",
     ], steps=4, layout="statement + chain")
 
     # ---------------------------------------------------------------- limitations

@@ -17,3 +17,16 @@ possibility worth a later protocol is the Wikimedia partial-load incident, as in
 
 Still not reviewed at source: GAIA label subsets, the Server Machine Dataset labelling procedure,
 the ETL-autoencoder data record, the newer version of the ESA data.
+
+## The four candidates left open, read later the same day
+
+Model-assisted reading of public pages and papers. No dataset was downloaded.
+
+| Candidate | Read this time | Annotation and independence | Licence as stated | Decision |
+|---|---|---|---|---|
+| GAIA (CloudWise) | repository README | the MicroSS scenario is a simulated service with injected anomalies and their injection records; the companion metrics carry binary labels and the page does not say who set them or how | Apache-2.0 (repository) | rejected for the natural class: injected, or labels of unstated origin; not ETL data |
+| Server Machine Dataset | OmniAnomaly repository README and camera-ready paper | the test half is "labeled by domain experts based on incident reports" (paper) | no data licence found in the README | naturally annotated server telemetry, not ETL data; not adopted: no stated data licence and it adds nothing about ETL faults |
+| Data of the ETL autoencoder study (arXiv 2511.00462) | full text, dataset section | "the ETL subset of the EDD dataset", with no reference or link found; labels "generated based on system logs and automated verification rules" | none stated | rejected: the data cannot be identified or obtained, and the labels are machine-generated |
+| ESA Anomaly Dataset (Zenodo 12528696) | ESA-ADB repository README and record description | manual annotation by spacecraft operations engineers and machine-learning experts, cross-checked with algorithms | data licence not checked on the record read | naturally annotated satellite telemetry, not ETL data; not adopted in this milestone (no new study) |
+
+Outcome unchanged: no eligible, independently annotated ETL or data-pipeline dataset was found.

@@ -48,11 +48,11 @@ To study detectors you need faults you control. The registry defines eight batch
 
 ## 5  Four research and two platform questions  (ruled rows, paper, 3 steps)
 
-[step 1] The four research questions are the benchmark half. RQ1 compares the three detector families behind one interface. RQ2 asks which fault types each family sees and whether that profile holds when the generator, the magnitude or the data changes. RQ3 asks how much the answer depends on the operating point and on time. RQ4 asks what a detector costs inside a pipeline.
+[step 1] The four research questions are the benchmark half. The first compares the three detector families behind one interface. The second asks which fault types each family sees and whether that profile holds when the generator, the magnitude or the data changes. The third asks how much the answer depends on the operating point and on time. The fourth asks what a detector costs inside a pipeline.
 
-[step 2] Two further questions belong to the platform. E1: do telemetry signals stay correlated across real containerised services under faults and collector outages. E2: can local text models and signal fusion separate silent data faults from infrastructure faults.
+[step 2] Two further questions belong to the platform. The first: do telemetry signals stay correlated across real containerised services under faults and collector outages. The second: can local text models and signal fusion separate silent data faults from infrastructure faults.
 
-[step 3] Look at the markers. For RQ1 to RQ4, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and on it the answers so far are exploratory, with no confirmatory result. For E1 and E2 evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.
+[step 3] Look at the markers. For the four research questions, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and on it the answers so far are exploratory, with no confirmatory result. For the two platform questions evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.
 
 ## 6  Five contributions on two separated planes  (two-plane diagram, blue, 4 steps)
 
@@ -168,7 +168,7 @@ The detectors come in three families behind one interface.
 
 [step 3] Three cells are different. Great Expectations on the sequence, relational and nested protocols is judged scientifically inappropriate, because generic expectation rules do not express those structures.
 
-[step 4] Three counts, three states. Compatible and implemented is engineering: 85 cells. Scientifically executed is a different state: 42 cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell has run at unit level. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.
+[step 4] Three counts, three states. Compatible and implemented is engineering: 85 cells. Scientifically executed is a different state: 42 cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.
 
 ## 17  The alert budget fixes the threshold  (two-panel chart, blue, 5 steps)
 
@@ -266,7 +266,7 @@ An incident investigation, step by step, taken from the live run. It is on a syn
 
 ## 24  11 verified steps, from a run to an archive  (step grid, paper, 4 steps)
 
-This is E1 as a runbook. Eleven steps, each checked by the end-to-end report. All of it runs on a synthetic fixture.
+This is the first platform question as a runbook. Eleven steps, each checked by the end-to-end report. All of it runs on a synthetic fixture.
 
 [step 1] An orchestrated run with a flaky retry and a permanent failure; ingestion and validation; loading through DuckDB, dbt, Spark and PostgreSQL.
 
@@ -282,7 +282,7 @@ A real render from the live platform, captured by headless Chromium on the 29th 
 
 [step 1] Counters for failed runs and failed stage attempts, two time series, and at the bottom a structured log record.
 
-[step 2] The enlarged crop is the same pixels magnified, not a separate capture. The record names the failure class, the stage, a pipeline run id and a trace id. In Grafana you can click from this log line into the matching trace in Tempo. That linkage is what E1 asks about.
+[step 2] The enlarged crop is the same pixels magnified, not a separate capture. The record names the failure class, the stage, a pipeline run id and a trace id. In Grafana you can click from this log line into the matching trace in Tempo. That linkage is what the telemetry question asks about.
 
 [step 3] Scope matters. The fixture is synthetic and the guard refused a non-synthetic input. The screenshot proves the observability path works end to end on the fixture; it says nothing about detection quality on real data.
 
@@ -386,7 +386,7 @@ This slide shows the lifecycle in synthetic mode, which is software validation a
 
 Since the status slide was first drafted, an exploratory program has run on part of the corpus. 183 of the 235 groups were evaluated, with the cluster as the unit of inference.
 
-[step 1] Pilot, study E1, study E2 (structural protocols, descriptive for two of them), study E3 and study E4. E3 repeated the E1 design on clusters made eligible later; it checks recurrence and is not a test of E1. E4 gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.
+[step 1] A pilot, a first multi-mechanism study, a structural study (descriptive for two protocols), a repetition and a small-source study. The repetition ran the first design on clusters made eligible later; it checks recurrence and is not a test. The small-source study gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.
 
 [step 2] 32 groups in 31 clusters are unevaluated, but nine clusters are outcome-exposed and excluded from confirmation, so 22 are usable. The sizing asks for 416 clusters, so that capacity is not met.
 
@@ -394,11 +394,11 @@ Since the status slide was first drafted, an exploratory program has run on part
 
 ## 35  The rule-minus-ML contrast is not one number, and it recurs  (dot plot, paper, 3 steps)
 
-This is the one figure I would keep from the exploratory program. Each row is a fault arm on tabular data; the dot is the mean over source clusters of recall for the best rule detector minus recall for the best machine-learning detector, at a one percent alert budget.
+This is the one figure I would keep from the exploratory program. Each row is a fault arm on tabular data; the dot is the mean over source clusters of the average recall of the value rules minus the average recall of the classical learned detectors, at a one percent alert budget. These are family averages: judging each family by its best member can change the sign.
 
-[step 1] Study E1: large multiplicative faults favour the rule detectors, small shifts favour machine learning. The sign depends on the fault mechanism, so there is no universal ranking.
+[step 1] The first study: large multiplicative faults favour the rule detectors, small shifts favour machine learning. The sign depends on the fault mechanism, so there is no universal ranking.
 
-[step 2] Study E3 repeats the design on new clusters, all from one curator. The intervals are unadjusted bootstrap intervals.
+[step 2] The repetition reruns the design on new clusters, all from one curator. The intervals are unadjusted bootstrap intervals.
 
 [step 3] The sign matches in 4 of 5 arms. After Holm correction over the five arms only the registered fault and scale times thirty are distinguishable from zero. Exploratory; an interval that contains zero is not equivalence.
 
@@ -412,6 +412,8 @@ Cap, tuned neural detectors and factorial pilot (exploratory, three studies regi
 
 Rules versus models with domain knowledge (exploratory, injected faults on six real tables, registered before the runs): at equal resources (5,000 training rows, defaults) mean recall at the 1% budget is 0.18 for generic rules, 0.27 and 0.34 for numeric-only and encoded learned detectors, and 0.73 for domain-oracle rules. The oracle reads its constraints from the complete clean table, so its contrast with generic rules (+0.57) is an information-advantaged upper bound, not a fair comparison, and the human cost of writing such rules is not measured. The encoded representation changes mean recall by +0.07 net: it lets learned detectors see text faults at all and slightly lowers recall on numeric faults. Tuning inside bounded spaces keeps the ordering.
 
+A check of stored runs found 32 of 826 principal-component runs that returned rounding noise; the two studies behind this figure hold none of them.
+
 Cost and reliability (exploratory): 612 isolated cost runs, one process at a time under a registered quiet-machine protocol on a machine with ambient load, so 7 runs were flagged by the calibration probe and ratios are more reliable than seconds. Deep SVDD reruns were never bit-identical (0 of 36 pairs) and all were identical once the Python and numpy generators were also seeded (36 of 36), so the cause is unseeded generators, not threads; its rankings and recall were stable between reruns. Not a statement about real ETL faults.
 
 Sensitivity to the fault-generation mechanism (exploratory, injected faults on six real tables, registered before the runs): 14 paired contrasts that change only how the fault is generated. A multiplicative factor instead of an additive shift changes mean recall by +0.25, an ordered-pair reversal instead of a column exchange by +0.21, a true blank instead of a placeholder by -0.17; the sign agrees under a replicate seed in 14 of 14 contrasts. Injected faults only: prevalence, training contamination and label definition were not varied, and nothing here speaks to natural anomalies or incidents.
@@ -420,11 +422,11 @@ Robustness extension and annotated telemetry (exploratory): 1020 injected-fault 
 
 Event windows on real logs (exploratory): the proposed event-window unit was calibrated on 13 real event logs with injected faults. At 1,000 events the nearest-neighbour detector's median clean false-alert rate is 0.146 in time order against 0.071 when the windows are shuffled, so the excess belongs to the order of the windows (drift). The unit stays proposed; nothing is said about real faults.
 
-Post hoc robustness note (X1, exploratory): for the registered arm the mean contrast is 0.179 over 35 clusters in E1 and E3 and 0.231 over 45 in E4, and the sign survives removing any cluster, curator or domain. No label-free descriptor survives Holm correction, so no moderator is claimed. Curators are concentrated: 3.7 effective curators in E1 and E3 and 1.6 in E4, so the intervals understate uncertainty about new sources.
+Post hoc robustness note (exploratory): for the registered arm the mean contrast is 0.179 over 35 clusters in the first study and its repetition and 0.231 over 45 in the small-source study, and the sign survives removing any cluster, curator or domain. No label-free descriptor survives Holm correction, so no moderator is claimed. Curators are concentrated: 3.7 effective curators in the first two and 1.6 in the small-source study, so the intervals understate uncertainty about new sources.
 
 ## 36  Rule and ML detectors miss different units, and plain rank fusion does not recover the difference  (numerals, blue, 4 steps)
 
-Rule and machine-learning detectors miss different faults, so combining them looks attractive. Study F1 tested the simplest combination: reciprocal-rank fusion at the same alert budget.
+Rule and machine-learning detectors miss different faults, so combining them looks attractive. The fusion study tested the simplest combination: reciprocal-rank fusion at the same alert budget.
 
 [step 1] In all 10 arms fusion is below the member chosen without the labels of the evaluated cluster.
 
@@ -432,11 +434,11 @@ Rule and machine-learning detectors miss different faults, so combining them loo
 
 [step 3] Only 2 of 20 co-primary contrasts survive Holm correction.
 
-[step 4] 'Neither detects' is the largest share of injected units in most arms, from 0.36 to 0.83 for tabular faults. Learned or rule-guided combination was not tested, and I do not claim it fails. Study E3 shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.
+[step 4] 'Neither detects' is the largest share of injected units in most arms, from 0.36 to 0.83 for tabular faults. Learned or rule-guided combination was not tested, and I do not claim it fails. The repetition shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.
 
 ## 37  Typical runs are cheap; nested pooled tables are the cost outlier  (numerals, paper, 2 steps)
 
-Cost is research question four. These figures come from a replay of the registered E1, E1b and E2 campaigns, because the raw run directories of the original execution were lost.
+Cost is the cost question. These figures come from a replay of the first three registered campaigns, because the raw run directories of the original execution were lost.
 
 [step 1] A typical run takes between 1.0 to 1.6 seconds on a MacBook Air.
 
@@ -486,13 +488,13 @@ Two things are supported and two are not.
 
 ## 43  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
-[step 1] RQ1. The sign of the rule-minus-ML contrast changes with the fault mechanism, and the archived pool shows no clear leader. Neural detectors ran only at library defaults or under a bounded search on exposed tables, so neural contrasts are exploratory and secondary.
+[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one, and neural detectors led on the tables of two studies. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.
 
-[step 2] RQ2. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.
+[step 2] Fault types. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.
 
-[step 3] RQ3. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
+[step 3] Threshold and time. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
 
-[step 4] RQ4. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
+[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 
 ## 44  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
@@ -506,7 +508,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 3] The owner authorises the confirmatory purpose. It is not scopable in the executor until the sizing is satisfied.
 
-[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted, not a human review.
+[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted.
 
 ## 45  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
