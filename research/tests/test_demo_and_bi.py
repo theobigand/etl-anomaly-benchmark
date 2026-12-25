@@ -39,7 +39,10 @@ def test_provisioning_registers_a_read_only_warehouse_and_only_marts():
     api = Fake()
     built = provision.provision(api)
     database = next(body for method, path, body in api.calls if path == "/database/")
-    assert json.loads(database["extra"])["engine_params"]["connect_args"] == {"read_only": True}
+    assert json.loads(database["extra"])["engine_params"]["connect_args"] == {
+        "read_only": True,
+        "config": {"enable_external_access": False},
+    }
     tables = {body["table_name"] for _, path, body in api.calls if path == "/dataset/"}
     assert tables and all(name.startswith("mart_") for name in tables)
     models = ROOT / "platform/dbt_warehouse/models/marts"
