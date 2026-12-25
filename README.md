@@ -51,6 +51,15 @@ facts, the project's own job records and synthetic data; they produce no scienti
 
 The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL, Kafka) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`. Ingestion connectors: `docs/roadmap/CONNECTORS.md`; processing engine comparison: `docs/roadmap/ENGINE_COMPARISON.md`; event transport: `docs/architecture/decisions/DR-0005-event-transport.md`; metrics, traces and the investigation path: `docs/roadmap/OBSERVABILITY_E2E.md`; operational model, incident diagnosis, console and MLflow: `docs/roadmap/AIOPS_SYSTEM.md`. Research governance (experiment vs. code-change DoR/DoD, audited verification layers, certification semantics, and continuous publication maintenance) is consolidated in `docs/thesis-remediation/GOVERNANCE_DOR_DOD.md`.
 
+## Platform demonstration
+
+```bash
+platform/demo.sh env    # once
+platform/demo.sh        # lists the stages: ingestion, warehouse, events, orchestration, observability, BI
+```
+
+Synthetic data only. Architecture: [`docs/architecture/PLATFORM.md`](docs/architecture/PLATFORM.md); technologies and where to inspect each: [`docs/reference/TECHNOLOGIES.md`](docs/reference/TECHNOLOGIES.md).
+
 ## Data
 
 The Credit Card Fraud dataset (~150 MB) is not committed. Download it and drop the CSV in `data/`:

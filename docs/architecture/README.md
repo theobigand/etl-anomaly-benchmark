@@ -1,5 +1,7 @@
 # Architecture decisions
 
+Start with [PLATFORM.md](PLATFORM.md) for the current architecture; this page lists the records.
+
 Records for the optional platform components of the roadmap (`docs/roadmap/ROADMAP.md`, issue #141). They fix
 versions, licences, platform support and isolation before any component is installed. Facts were read on
 2026-11-26 from package metadata, repository releases, container manifests and official documentation; resource
@@ -92,5 +94,8 @@ Cross-cutting decisions of the modular-monorepo rebuild, separate from the compo
 | [DR-0006](decisions/DR-0006-engine-routing.md) | No automatic choice of processing engine |
 | [DR-0007](decisions/DR-0007-model-tracking-and-console.md) | File registry for the deployed model, MLflow as a derived copy, console in Grafana |
 | [DR-0008](decisions/DR-0008-operational-evaluation-and-model-gates.md) | Operational scenarios, alert limits, model gates and no automatic remediation |
+| [DR-0009](decisions/DR-0009-advisory-operation-and-reserved-evidence.md) | Advisory operation and reserved evidence |
+| [DR-0010](decisions/DR-0010-business-intelligence.md) | Apache Superset as an optional surface over the warehouse |
+| [DR-0011](decisions/DR-0011-research-assistant.md) | A bounded research-support assistant |
 
 Migration steps, rollback and recovery: [MIGRATION_PLAN.md](MIGRATION_PLAN.md).
