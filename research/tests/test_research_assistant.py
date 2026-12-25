@@ -121,6 +121,7 @@ def test_the_provider_gets_no_tool_no_setting_and_an_empty_directory(monkeypatch
         seen.update(command=command, empty=list(Path(kwargs["cwd"]).iterdir()))
         return Done()
 
+    monkeypatch.setattr(ra, "CLIENT", "client")
     monkeypatch.setattr(ra.subprocess, "run", fake)
     text, usage = ra.client("prompt", "small")
     command = seen["command"]
@@ -142,9 +143,17 @@ def test_a_provider_failure_is_an_error_not_an_answer(monkeypatch, body, code):
     class Done:
         returncode, stderr, stdout = code, "boom", json.dumps(body)
 
+    monkeypatch.setattr(ra, "CLIENT", "client")
     monkeypatch.setattr(ra.subprocess, "run", lambda *a, **k: Done())
     with pytest.raises(RuntimeError):
         ra.client("prompt", "small")
+
+
+def test_no_client_is_called_unless_one_is_configured(monkeypatch):
+    monkeypatch.setattr(ra, "CLIENT", "")
+    monkeypatch.setattr(ra.subprocess, "run", lambda *a, **k: pytest.fail("a process was started"))
+    with pytest.raises(RuntimeError, match="ETL_ASSISTANT_CLI"):
+        ra.client("prompt", "")
 
 
 def test_the_baseline_needs_the_words_and_for_a_claim_the_numbers():

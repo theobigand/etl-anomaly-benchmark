@@ -21,7 +21,9 @@ in code. It is not agentic: there is no loop, no tool use and no state between q
 | No authority | it cannot authorise, run or change anything, and says it is not a review | task set |
 
 Only text already public in this repository is sent to the model provider. The client runs on an existing
-subscription; no paid API key or local model is used. `ETL_ASSISTANT_CLI` and `ETL_ASSISTANT_MODEL` replace it.
+subscription; no paid API key or local model is used. There is no default client: `ETL_ASSISTANT_CLI` names it and
+`ETL_ASSISTANT_MODEL` optionally names a model. The evaluation used a small hosted model. The client must accept
+the flags in `client()`; another one needs that function changed.
 
 ## Evaluation (2026-12-25, `verification/evidence/platform_consolidation_2026-12-25/`)
 
