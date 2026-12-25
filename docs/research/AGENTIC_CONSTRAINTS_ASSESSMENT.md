@@ -2,6 +2,7 @@
 
 Decision (2026-12-25, approved by the owner): **do not start**. The extension stays future work. No detector
 study, experiment or campaign was started for this assessment, and no result in this repository changes.
+Parent: [#102](https://github.com/theobigand/etl-anomaly-benchmark/issues/102).
 
 ## Terms
 
