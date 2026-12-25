@@ -14,7 +14,7 @@ Source: [technology_register.json](../architecture/technology_register.json).
 | Job runner | integrated | `make jobs`, `tools/jobs.py` |
 | Matplotlib | integrated | `paper/gen/` |
 | PyOD and PyTorch | integrated | `src/etl_benchmark/quality/` |
-| Python 3.11 and Conda | integrated | `make env`, `environment.yml` |
+| Python 3.11, uv and Conda | integrated | `make env`, `uv.lock`; `environment.yml` for restoration |
 | SciPy | integrated | `research/paired_inference.py` |
 | pandas and NumPy | integrated | `src/etl_benchmark/` |
 | pytest, Hypothesis, Ruff and mutmut | integrated | `make verify-gate`, `make mutation-focus` |
@@ -145,17 +145,17 @@ Source: [technology_register.json](../architecture/technology_register.json).
 * **Limits:** neural detectors are not run below 200 reference batches
 * **Without it:** rules and classical detectors still run
 
-## Python 3.11 and Conda (integrated)
+## Python 3.11, uv and Conda (integrated)
 
-* **Responsibility:** Pinned scientific runtime; the environment file is part of the scientific fingerprint.
-* **Why it is present:** one pinned interpreter keeps sealed results restorable
-* **Implemented in:** `experiments/provenance.py`
-* **Inputs:** uv.lock, environment.yml
-* **Outputs:** the runtime of every command
+* **Responsibility:** Python 3.11 runtime. uv and uv.lock manage every current environment; Conda is retained only to restore sealed results.
+* **Why it is present:** one pinned interpreter and lock for current work; the Conda recipe and locks stay part of the scientific record
+* **Implemented in:** `Makefile`, `experiments/provenance.py`
+* **Inputs:** uv.lock and pyproject.toml for current work; environment.yml and verification/environment locks for restoration
+* **Outputs:** the .venv of make env; a restored Conda environment for a sealed replay
 * **Used by:** all code
 * **Verified by:** hosted test jobs on every pull request
 * **Resources:** none beyond the environment
-* **Limits:** two environment families on purpose: uv for work, Conda locks for restoring sealed results
+* **Limits:** the two families are not interchangeable: a result is restored with the locks it was produced with
 * **Without it:** nothing runs
 
 ## SciPy (integrated)

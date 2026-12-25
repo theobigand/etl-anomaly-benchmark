@@ -39,7 +39,10 @@ def test_provisioning_registers_a_read_only_warehouse_and_only_marts():
     api = Fake()
     built = provision.provision(api)
     database = next(body for method, path, body in api.calls if path == "/database/")
-    assert json.loads(database["extra"])["engine_params"]["connect_args"] == {"read_only": True}
+    assert json.loads(database["extra"])["engine_params"]["connect_args"] == {
+        "read_only": True,
+        "config": {"enable_external_access": False},
+    }
     tables = {body["table_name"] for _, path, body in api.calls if path == "/dataset/"}
     assert tables and all(name.startswith("mart_") for name in tables)
     models = ROOT / "platform/dbt_warehouse/models/marts"
@@ -75,7 +78,7 @@ def test_the_demo_lists_its_stages_and_every_stage_it_lists_exists():
 
 def test_cleanup_is_limited_to_the_demonstration_and_bi_projects():
     text = (ROOT / "platform/demo.sh").read_text()
-    assert "PROJECT=etl-demo" in text and "docker system prune" not in text
+    assert 'PROJECT="etl-demo-$ID"' in text and "docker system prune" not in text
     assert 'rm -rf "$DEMO"' in text and "rm -rf build\n" not in text
     assert "name: etl-bi" in (ROOT / "platform/bi/compose.yaml").read_text()
     assert "platform/bi/compose.yaml" in (ROOT / "platform/bi/run.sh").read_text()

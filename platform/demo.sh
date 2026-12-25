@@ -20,13 +20,15 @@
 # met the alert limits under workload change, and nothing here acts on a system.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-ROOT="$PWD"
+ROOT="$(pwd -P)"
 DEMO="$ROOT/build/demo"
 PY="${PY:-$DEMO/venv/bin/python}"
 DBT_BIN="${DBT_BIN:-$DEMO/dbt/bin/dbt}"
-PROJECT=etl-demo
-BROKER=etl-demo-broker
-DATABASE=etl-demo-db
+# one set of names per checkout: cleanup cannot reach what another copy of the repository started
+ID="$(printf %s "$ROOT" | cksum | cut -d' ' -f1)"
+PROJECT="etl-demo-$ID"
+BROKER="$PROJECT-broker"
+DATABASE="$PROJECT-db"
 
 say() { printf '\n== %s\n' "$*"; }
 
@@ -91,14 +93,16 @@ wait_for() { # command, what
 events() (
   need_env
   say "Kafka broker (one node, removed afterwards)"
-  trap 'docker rm -f -v $BROKER >/dev/null 2>&1' EXIT
-  docker run -d --rm --name $BROKER -p 127.0.0.1:59093:9092 \
+  local created
+  created=$(docker run -d --rm --name $BROKER -p 127.0.0.1:59093:9092 \
     -e KAFKA_NODE_ID=1 -e KAFKA_PROCESS_ROLES=broker,controller \
     -e KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093 -e KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER \
     -e KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093 \
     -e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:59093 \
     -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT \
-    -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 apache/kafka:4.3.2 >/dev/null
+    -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 apache/kafka:4.3.2)
+  # only once it exists, and by its own id: a name already taken belongs to somebody else
+  trap "docker rm -f -v $created >/dev/null 2>&1" EXIT
   local probe="from kafka import KafkaAdminClient as A; A(bootstrap_servers='127.0.0.1:59093').list_topics()"
   wait_for "'$PY' -c \"$probe\"" broker
   rm -rf "$DEMO/events"
@@ -108,9 +112,10 @@ events() (
 database() (
   need_env
   say "PostgreSQL with logical decoding (removed afterwards)"
-  trap 'docker rm -f -v $DATABASE >/dev/null 2>&1' EXIT
-  docker run -d --rm --name $DATABASE -p 127.0.0.1:55435:5432 -e POSTGRES_HOST_AUTH_METHOD=trust \
-    --tmpfs /var/lib/postgresql postgres:18.7 -c wal_level=logical >/dev/null
+  local created
+  created=$(docker run -d --rm --name $DATABASE -p 127.0.0.1:55435:5432 -e POSTGRES_HOST_AUTH_METHOD=trust \
+    --tmpfs /var/lib/postgresql postgres:18.7 -c wal_level=logical)
+  trap "docker rm -f -v $created >/dev/null 2>&1" EXIT
   wait_for "docker exec $DATABASE pg_isready -h 127.0.0.1" database
   rm -rf "$DEMO/capture"
   "$PY" research/connectors.py --out "$DEMO/capture" --dsn postgresql://postgres@127.0.0.1:55435/postgres
@@ -119,7 +124,8 @@ database() (
 failures() {
   need_env
   say "faults injected into a real broker and database, then diagnosed (advisory)"
-  PATH="$(dirname "$PY"):$PATH" make incident-drill DRILL_OUT=build/demo/drill
+  PATH="$(dirname "$PY"):$PATH" make incident-drill DRILL_OUT=build/demo/drill \
+    DRILL_BROKER="$PROJECT-drill-broker" DRILL_DB="$PROJECT-drill-db"
   echo "look at: $DEMO/drill/drill.json"
 }
 
@@ -160,7 +166,7 @@ mlflow() {
 }
 
 status() {
-  docker ps --filter "name=etl-" --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'
+  docker ps --filter "name=$PROJECT" --filter "name=etl-bi-$ID" --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'
 }
 
 down() {
@@ -178,7 +184,7 @@ case "${1:-}" in
   failures) failures ;;
   orchestration) orchestration ;;
   observability) observability ;;
-  tracing) platform/e2e_check.sh ;;
+  tracing) COMPOSE_PROJECT_NAME="$PROJECT-trace" platform/e2e_check.sh ;;
   mlflow) mlflow ;;
   bi)
     [ -f build/warehouse/warehouse.duckdb ] || warehouse

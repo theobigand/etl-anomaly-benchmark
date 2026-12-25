@@ -97,3 +97,12 @@ def test_the_generated_references_are_current():
     import generate_reference
 
     assert generate_reference.main(["--check"]) == 0
+
+
+def test_a_hand_edited_corpus_count_is_rewritten():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import generate_reference
+
+    current = (ROOT / "README.md").read_text()
+    edited = current.replace("registered provenance groups", "registered groups")
+    assert edited != current and generate_reference.corpus_state(edited) == current

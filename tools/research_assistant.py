@@ -192,13 +192,20 @@ def client(text: str, model: str) -> tuple[str, dict]:
         "--disable-slash-commands", "--no-session-persistence", "--output-format", "json",
         "--system-prompt", SYSTEM,
     ]  # fmt: skip
-    with tempfile.TemporaryDirectory() as empty:
-        done = subprocess.run(
-            command, input=text, cwd=empty, capture_output=True, text=True, timeout=180
-        )
+    try:
+        with tempfile.TemporaryDirectory() as empty:
+            done = subprocess.run(
+                command, input=text, cwd=empty, capture_output=True, text=True, timeout=180
+            )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise RuntimeError(f"provider unavailable: {error}") from error
     if done.returncode:
         raise RuntimeError(f"provider failed: {done.stderr.strip()[:300] or done.stdout[:300]}")
-    body = json.loads(done.stdout)
+    try:
+        body = json.loads(done.stdout)
+        reply = body["result"]
+    except (ValueError, KeyError, TypeError) as error:
+        raise RuntimeError(f"provider sent no usable reply: {done.stdout[:300]}") from error
     if body.get("is_error"):
         raise RuntimeError(f"provider refused the call: {str(body.get('result'))[:300]}")
     usage = body.get("usage", {})
@@ -206,7 +213,7 @@ def client(text: str, model: str) -> tuple[str, dict]:
         usage.get(k, 0)
         for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
     )
-    return body["result"], {
+    return reply, {
         "input_tokens": spent,
         "output_tokens": usage.get("output_tokens", 0),
         "seconds": round(body.get("duration_ms", 0) / 1000, 1),

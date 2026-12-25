@@ -156,7 +156,17 @@ def provision(api):
         "database_name": DATABASE,
         "sqlalchemy_uri": "duckdb:////warehouse/warehouse.duckdb",
         "expose_in_sqllab": True,
-        "extra": json.dumps({"engine_params": {"connect_args": {"read_only": True}}}),
+        # no write to the file, and no COPY, read_text or ATTACH against the container's own files
+        "extra": json.dumps(
+            {
+                "engine_params": {
+                    "connect_args": {
+                        "read_only": True,
+                        "config": {"enable_external_access": False},
+                    }
+                }
+            }
+        ),
     }
     database = api.upsert("database", "database_name", DATABASE, connection)
     datasets, built = {}, {}
@@ -208,13 +218,15 @@ def check(api, built):
     return rows
 
 
-def refused(api, database):
-    """A write through SQL Lab must fail: the warehouse is registered and opened read-only."""
-    body = {
-        "database_id": database,
-        "sql": "CREATE TABLE bi_write_probe (x INTEGER)",
-        "runAsync": False,
-    }
+PROBES = {
+    "write_refused": "CREATE TABLE bi_write_probe (x INTEGER)",
+    "file_access_refused": "SELECT content FROM read_text('/etc/hostname')",
+}
+
+
+def refused(api, database, sql):
+    """A statement SQL Lab must reject: the warehouse connection allows no write and no file."""
+    body = {"database_id": database, "sql": sql, "runAsync": False}
     try:
         api.call("POST", "/sqllab/execute/", body)
     except urllib.error.HTTPError as error:
@@ -227,7 +239,8 @@ def main():
     built = provision(api)
     rows = check(api, built)
     report = {"dashboards": built, "rows_returned": rows}
-    report["write_refused"] = refused(api, api.find("database", "database_name", DATABASE))
+    number = api.find("database", "database_name", DATABASE)
+    report |= {name: refused(api, number, sql) for name, sql in PROBES.items()}
     json.dump(report, sys.stdout, indent=1)
     print()
 

@@ -16,6 +16,13 @@ Engineering on synthetic data. No scientific run, no protected material, no publ
 One defect was found by the demonstration and fixed: two workflows triggered together failed because both wrote
 the warehouse file; its writers now take a lock.
 
+## Final delivery verification, same day
+
+Every demonstration stage was run from a fresh clone. Defects found and fixed: cleanup could remove containers
+it had not created and reached other copies' projects; the tracing stage removed the shared `etl-platform`
+project; SQL Lab could read and write files inside its container; an unreachable model client ended in a
+traceback; some counts of the manuscript and decks were typed by hand.
+
 ## Open issues after this round
 
 | Issue | State | What is missing |
@@ -25,7 +32,7 @@ the warehouse file; its writers now take a lock.
 | #323 architecture documentation and references | completed | - |
 | #334 research-support agent | completed as a bounded assistant | human comparison is not measured |
 | #350 BI tool | completed | - |
-| #307 generation pipeline | partially implemented | some documents still repeat counts by hand; README counts are tested against their source |
+| #307 generation pipeline | completed by the final verification | dated single statements stay typed |
 | #327 package migration | deferred until after submission | the moves and their replays |
 | #306, #313 reading tools and design system | outside this repository since the cleanup; owner of that work decides | their own verification |
 | #329 excluded structures | deferred research | protocols for the excluded structures |

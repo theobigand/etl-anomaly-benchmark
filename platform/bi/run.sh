@@ -3,7 +3,9 @@
 #   platform/bi/run.sh [up|down]     down keeps nothing: it removes the profile's container and volume.
 set -eu
 cd "$(dirname "$0")/../.."
-compose="docker compose -f platform/bi/compose.yaml"
+# one project per checkout, so that "down" never removes another copy's container or volume
+project="etl-bi-$(printf %s "$(pwd -P)" | cksum | cut -d' ' -f1)"
+compose="docker compose -p $project -f platform/bi/compose.yaml"
 secrets=build/bi/secrets
 if [ "${1:-up}" = down ]; then
 	SUPERSET_SECRET_KEY=unused SUPERSET_ADMIN_PASSWORD=unused $compose down -v

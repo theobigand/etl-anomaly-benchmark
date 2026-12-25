@@ -561,7 +561,7 @@ First line of each module docstring and its public functions and classes. Module
 * `tools/fit_cap_study_spec.py`: Write the study specifications of the fit-cap ablation (registration: verification/studies).
   * `train_rows`, `build`, `main`
 * `tools/generate_reference.py`: Generate the technical references under docs/reference/ from code and metadata (#323).
-  * `tracked`, `technologies`, `commands`, `warehouse`, `public`, `modules`, `main`
+  * `tracked`, `technologies`, `commands`, `warehouse`, `corpus_state`, `public`, `modules`, `main`
 * `tools/github_plan.py`: Plan and apply the 2026-12-11 GitHub restructuring through the authenticated gh CLI.
   * `render_new_body`, `labels_for`, `compress`, `status_block`, `apply_status_block`, `label_changes`, `sync_boxes`, `gh`, `load_plan`, `milestone_titles`, `order`, `task_rows`, `task_counts`, `cmd_milestones`, `cmd_new`, `cmd_existing`, `cmd_sync`, `main`
 * `tools/gtfs_candidates.py`: Outcome-blind discovery and seeded draw of public transit feeds for the relational stratum.

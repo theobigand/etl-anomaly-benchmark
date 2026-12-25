@@ -26,7 +26,7 @@ Each study was registered before it ran. Table~\ref{tab:ledger} keeps the denomi
 Further studies, each registered or specified before it ran, add neural detectors, tuning, domain knowledge, fault mechanisms, ordered evaluation on annotated telemetry, combined pipelines and isolated cost. Their counts have different units (runs, arms, loads) and are not added together.
 
 \paragraph{A detector that sometimes carried no signal}
-A retrospective check of the stored runs found that the principal-component detector returned floating-point rounding, not a reconstruction error, in 32 of 826 stored runs on 13 groups: when the retained components include every column the reconstruction is exact. Such a run can still show high recall, because rounding grows with the size of the values. The two studies behind the first contrast below hold no such run. Leaving the 32 runs out moves no contrast's sign, and one arm of the small-source study, event sequences under a strong event drop, changes from an interval just above zero to one that includes it. The archived development studies kept no per-row scores, so their principal-component figures are unverified on this point.
+A retrospective check of the stored runs found that the principal-component detector returned floating-point rounding, not a reconstruction error, in \nPcaNoise{} of \nPcaRuns{} stored runs on \nPcaGroups{} groups: when the retained components include every column the reconstruction is exact. Such a run can still show high recall, because rounding grows with the size of the values. The two studies behind the first contrast below hold no such run. Leaving the \nPcaNoise{} runs out moves no contrast's sign, and one arm of the small-source study, event sequences under a strong event drop, changes from an interval just above zero to one that includes it. The archived development studies kept no per-row scores, so their principal-component figures are unverified on this point.
 
 \subsection{Which detector family detects more}
 \label{sec:rq1}
@@ -36,7 +36,7 @@ At the registered $1\pct{}$ budget the contrast between the value rules (z-score
 \centering
 \includegraphics[width=\columnwidth]{figures/e1_e3_rule_minus_ml.png}
 \caption{Rule minus ML recall at a 1 percent alert budget, first study against its repetition (one curator); cluster mean and 95 percent
-bootstrap interval; the first study has 21 or 22 clusters per arm and the repetition 14. Exploratory evidence.}
+bootstrap interval; the first study has \nEOnePerArmLo{} or \nEOnePerArmHi{} clusters per arm and the repetition \nEThreePerArmHi{}. Exploratory evidence.}
 \label{fig:e3-recurrence}
 \end{figure}
 

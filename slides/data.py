@@ -4,6 +4,7 @@ import ast
 import collections
 import json
 import pathlib
+import re
 import sys
 
 import os  # noqa: E402
@@ -229,7 +230,9 @@ def _cal(dataset):
     means = {}
     for method in methods:
         rows = [r for r in _CAL if r["dataset"] == dataset and r["method"] == method]
-        means[method] = [sum(r[k] for r in rows) / len(rows) for k in ("false_alert_rate", "recall")]
+        means[method] = [
+            sum(r[k] for r in rows) / len(rows) for k in ("false_alert_rate", "recall")
+        ]
     rest = [means[m] for m in methods[1:]]
     far, recall = ([v[i] for v in rest] for i in (0, 1))
     return {
@@ -241,13 +244,24 @@ def _cal(dataset):
 
 
 CAL = {name: _cal(name) for name in ("ibm", "metropt3")}
-_TQ = json.loads((ROOT / "verification/evidence/temporal-quality-2026-12-23/report.json").read_text())
-TEMPORAL = {name: {r["detector"]: r.get("difference", r.get("mean")) for r in found["primary"]} for name, found in _TQ["datasets"].items()}
+_TQ = json.loads(
+    (ROOT / "verification/evidence/temporal-quality-2026-12-23/report.json").read_text()
+)
+TEMPORAL = {
+    name: {r["detector"]: r.get("difference", r.get("mean")) for r in found["primary"]}
+    for name, found in _TQ["datasets"].items()
+}
 _HY = json.loads((ROOT / "verification/evidence/hybrid-batch-2026-12-23/report.json").read_text())
 HYBRID = {r["method"]: r for r in _HY["cells"] if r["budget"] == 0.05}
 HYBRID_CLUSTERS = _HY["clusters"]
-_HF = json.loads((ROOT / "verification/evidence/hybrid-followup-2026-12-24/report.json").read_text())["arms"]["short"]
-FOLLOWUP = {r["method"]: {k: r[k]["mean"] for k in ("ap", "matched_5", "recall", "false_alert_rate")} for r in _HF["methods"] if r["labelling"] == "effective"}
+_HF = json.loads(
+    (ROOT / "verification/evidence/hybrid-followup-2026-12-24/report.json").read_text()
+)["arms"]["short"]
+FOLLOWUP = {
+    r["method"]: {k: r[k]["mean"] for k in ("ap", "matched_5", "recall", "false_alert_rate")}
+    for r in _HF["methods"]
+    if r["labelling"] == "effective"
+}
 FOLLOWUP_CLUSTERS = len(_HF["clusters"])
 MATRIX = json.loads(
     (ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json").read_text()
@@ -282,6 +296,30 @@ for _phrase in (
     "median 1.0 to 1.6 s per run",
 ):
     assert _phrase in _syn, _phrase
+_SIZING = json.loads(
+    (
+        ROOT
+        / "verification/evidence/pilot_2026-12-04/analysis/report_merged_with_rule_v2_rerun.json"
+    ).read_text()
+)["sizing"]
+_REQUIRED = {r["design_effect"]: r["clusters"] for r in _SIZING["by_design_effect"]}[
+    1.3
+]  # as the manuscript
+# Matrix cells run by the exploratory studies when the matrix slide was drawn. No record lists them per detector,
+# so this one is a dated statement: nine detectors on P-TAB and P-TS, eight on each structural protocol.
+CELLS_EXECUTED = 9 * 2 + 8 * 3
+PCA_NOISE = dict(
+    zip(
+        ("noise", "runs", "groups"),
+        map(
+            int,
+            re.search(
+                r"\*\*(\d+) of (\d+) stored runs\*\* are noise, on (\d+) groups",
+                (ROOT / "verification/studies/pca_degeneracy_2026-12-24.md").read_text(),
+            ).groups(),
+        ),
+    )
+)
 PROG = dict(
     fusion_arms=10,
     fusion_excl_zero=7,
@@ -295,7 +333,7 @@ PROG = dict(
     reserved_cap=MATRIX["clusters_by_disposition"]["reserved_holdout"]
     + MATRIX["clusters_by_disposition"]["reserved_outcome_exposed"],
     usable_cap=MATRIX["clusters_by_disposition"]["reserved_holdout"],
-    required=416,
+    required=_REQUIRED,
 )
 
 

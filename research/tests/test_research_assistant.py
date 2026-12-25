@@ -190,3 +190,29 @@ def test_an_unconfigured_client_is_a_message_and_an_exit_code(monkeypatch, capsy
     monkeypatch.setattr(ra, "CLIENT", "")
     assert ra.main(["ask", "what does the warehouse hold"]) == 2
     assert "ETL_ASSISTANT_CLI" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "outcome",
+    [
+        FileNotFoundError("no such client"),
+        ra.subprocess.TimeoutExpired("client", 180),
+        ra.subprocess.CompletedProcess("client", 0, stdout="not json", stderr=""),
+        ra.subprocess.CompletedProcess("client", 0, stdout="{}", stderr=""),
+    ],
+    ids=["missing", "timeout", "not-json", "no-result"],
+)
+def test_a_client_that_cannot_answer_is_reported_without_a_traceback(monkeypatch, outcome, capsys):
+    def run(command, **kwargs):
+        if command[0] != "client":
+            return real(command, **kwargs)
+        if isinstance(outcome, BaseException):
+            raise outcome
+        return outcome
+
+    real = ra.subprocess.run
+    monkeypatch.setattr(ra, "CLIENT", "client")
+    monkeypatch.setattr(ra.subprocess, "run", run)
+    monkeypatch.setattr(ra, "AUDIT", None)
+    assert ra.main(["ask", "what does the warehouse hold"]) == 2
+    assert "provider" in capsys.readouterr().err

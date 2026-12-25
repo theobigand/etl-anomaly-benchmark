@@ -41,6 +41,13 @@ before two defects were fixed (file-name numbers counted as unsupported, and exc
 scored 14 of 17 with two answers withheld. An intermediate run after the first fix scored 15, answering a
 question it should have declined; that file was not kept.
 
+### Rerun with the client named explicitly (2026-12-25)
+
+Same tasks, scoring and model, after the default client was removed. The corpus had grown to 194 files with the
+documentation of this round, so the excerpts differ: 14, 15 and 16 correct of 17, with 2, 2 and 1 wrong answers
+shown, 3, 3 and 4 of 4 expected abstentions, and one answer withheld in the first of the three. The spread between
+runs is as large as the difference from the table above. None of these figures is a general accuracy.
+
 ## Limits
 
 17 tasks written by the author of the tool measure whether it works on these, not a general accuracy. No person
