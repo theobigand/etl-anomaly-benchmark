@@ -39,5 +39,6 @@ The image needs the Python 3.11 variant because DuckDB 2.0.1 does not support 3.
 
 ## Limits
 
-Single local user, SQLite metadata, plain HTTP on 127.0.0.1. The warehouse must be rebuilt while Superset is
+Datasets cover the marts only, but SQL Lab can read every table of the warehouse. The connection refuses writes
+and any file of the container (`COPY`, `read_text`, `ATTACH`); provisioning checks both. Single local user, SQLite metadata, plain HTTP on 127.0.0.1. The warehouse must be rebuilt while Superset is
 stopped, since DuckDB allows one writing process. Without the profile nothing else changes.

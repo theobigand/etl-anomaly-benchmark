@@ -225,7 +225,7 @@ PROBES = {
 
 
 def refused(api, database, sql):
-    """A statement SQL Lab must reject: the warehouse is opened read-only and without file access."""
+    """A statement SQL Lab must reject: the warehouse connection allows no write and no file."""
     body = {"database_id": database, "sql": sql, "runAsync": False}
     try:
         api.call("POST", "/sqllab/execute/", body)
