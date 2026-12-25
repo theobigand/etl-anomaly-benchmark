@@ -75,7 +75,7 @@ def test_the_demo_lists_its_stages_and_every_stage_it_lists_exists():
 
 def test_cleanup_is_limited_to_the_demonstration_and_bi_projects():
     text = (ROOT / "platform/demo.sh").read_text()
-    assert "PROJECT=etl-demo" in text and "docker system prune" not in text
+    assert 'PROJECT="etl-demo-$ID"' in text and "docker system prune" not in text
     assert 'rm -rf "$DEMO"' in text and "rm -rf build\n" not in text
     assert "name: etl-bi" in (ROOT / "platform/bi/compose.yaml").read_text()
     assert "platform/bi/compose.yaml" in (ROOT / "platform/bi/run.sh").read_text()

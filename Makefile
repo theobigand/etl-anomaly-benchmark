@@ -274,19 +274,20 @@ DRILL_OUT ?= build/drill
 DRILL_BROKER = etl-drill-broker
 DRILL_DB = etl-drill-db
 incident-drill:
-	docker run -d --rm --name $(DRILL_BROKER) -p 127.0.0.1:59092:9092 \
+	set -e; broker=$$(docker run -d --rm --name $(DRILL_BROKER) -p 127.0.0.1:59092:9092 \
 		-e KAFKA_NODE_ID=1 -e KAFKA_PROCESS_ROLES=broker,controller \
 		-e KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093 -e KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER \
 		-e KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093 \
 		-e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://127.0.0.1:59092 \
 		-e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT \
-		-e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 apache/kafka:4.3.2
-	docker run -d --rm --name $(DRILL_DB) -p 127.0.0.1:55433:5432 -e POSTGRES_HOST_AUTH_METHOD=trust \
-		--tmpfs /var/lib/postgresql postgres:18.7
-	sleep 15
-	POSTGRES_DSN=postgresql://postgres@127.0.0.1:55433/postgres KAFKA_BOOTSTRAP=127.0.0.1:59092 \
-		python platform/incident_drill.py --out $(DRILL_OUT) --broker-container $(DRILL_BROKER); \
-		status=$$?; docker rm -f -v $(DRILL_BROKER) $(DRILL_DB) >/dev/null; exit $$status
+		-e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 apache/kafka:4.3.2); \
+		trap 'docker rm -f -v $$broker >/dev/null' EXIT; \
+		database=$$(docker run -d --rm --name $(DRILL_DB) -p 127.0.0.1:55433:5432 -e POSTGRES_HOST_AUTH_METHOD=trust \
+		--tmpfs /var/lib/postgresql postgres:18.7); \
+		trap 'docker rm -f -v $$broker $$database >/dev/null' EXIT; \
+		sleep 15; \
+		POSTGRES_DSN=postgresql://postgres@127.0.0.1:55433/postgres KAFKA_BOOTSTRAP=127.0.0.1:59092 \
+		python platform/incident_drill.py --out $(DRILL_OUT) --broker-container $(DRILL_BROKER)
 
 # independent repetitions, each with fresh containers and its own baseline, then the counts
 REPEATS ?= 5

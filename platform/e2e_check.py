@@ -44,8 +44,9 @@ import telemetry_archive as ta  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 COMPOSE = ["docker", "compose", "-f", os.path.join(HERE, "compose.yaml")]
-NETWORK = "etl-platform_default"
-LOGS = "etl-platform_etl-logs"
+PROJECT = os.environ.get("COMPOSE_PROJECT_NAME", "etl-platform")
+NETWORK = f"{PROJECT}_default"
+LOGS = f"{PROJECT}_etl-logs"
 IMAGE = "etl-e2e-pipeline"
 TEMPO = f"http://127.0.0.1:{os.environ.get('TEMPO_PORT', '53200')}"
 LOKI = f"http://127.0.0.1:{os.environ.get('LOKI_PORT', '53100')}"
