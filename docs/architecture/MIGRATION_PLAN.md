@@ -21,3 +21,10 @@ Recovery from a failed step: revert the merge commit; re-run the checklist; if a
 
 Independent backup: the archive and both stores share the internal disk. A physically separate, authorized device is an owner action
 (see `docs/maintenance/ARCHIVE_PROTECTION_2026-12-11.md`).
+
+## State on 2026-12-25 (#327): remaining moves deferred
+
+Step 0 is in place (`tools/boundaries.py`, run by `make lint`). The remaining package moves (steps 1 to 6) are
+deferred until after submission: moving fingerprinted or evidence-bound modules needs a replay per step, gives no
+new capability, and adds risk while the academic handover refers to the current paths. Old import paths are the
+only paths, so nothing is half-migrated.

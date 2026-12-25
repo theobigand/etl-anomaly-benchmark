@@ -14,7 +14,17 @@
    "packages": [],
    "last_live_check": null,
    "decision_record": "ADR-0001",
-   "layer": "Scientific Core"
+   "layer": "Scientific Core",
+   "adoption": "integrated",
+   "why": "one pinned interpreter keeps sealed results restorable",
+   "inputs": "uv.lock, environment.yml",
+   "outputs": "the runtime of every command",
+   "used_by": "all code",
+   "verified": "hosted test jobs on every pull request",
+   "resources": "none beyond the environment",
+   "limits": "two environment families on purpose: uv for work, Conda locks for restoring sealed results",
+   "without": "nothing runs",
+   "inspect": "`make env`, `environment.yml`"
   },
   {
    "name": "pandas and NumPy",
@@ -31,7 +41,17 @@
     "pandas",
     "numpy"
    ],
-   "last_live_check": null
+   "last_live_check": null,
+   "adoption": "integrated",
+   "why": "tables and arrays of the detectors",
+   "inputs": "datasets, injected batches",
+   "outputs": "frames, scores",
+   "used_by": "detectors, studies, platform code",
+   "verified": "hosted test jobs on every pull request",
+   "resources": "in memory; bounded by the unit row cap",
+   "limits": "not used for inputs larger than memory",
+   "without": "nothing runs",
+   "inspect": "`src/etl_benchmark/`"
   },
   {
    "name": "SciPy",
@@ -47,7 +67,17 @@
    "packages": [
     "scipy"
    ],
-   "last_live_check": null
+   "last_live_check": null,
+   "adoption": "integrated",
+   "why": "intervals and paired tests",
+   "inputs": "stored run results",
+   "outputs": "intervals, p values",
+   "used_by": "analysis reports and the paper",
+   "verified": "hosted test jobs on every pull request",
+   "resources": "small",
+   "limits": "intervals are only as good as the independence assumed",
+   "without": "no statistical analysis",
+   "inspect": "`research/paired_inference.py`"
   },
   {
    "name": "scikit-learn",
@@ -69,7 +99,17 @@
    "packages": [
     "scikit-learn"
    ],
-   "last_live_check": null
+   "last_live_check": null,
+   "adoption": "integrated",
+   "why": "classical detectors, metrics, operational models",
+   "inputs": "feature tables",
+   "outputs": "scores, models, metrics",
+   "used_by": "benchmark, incident detection, model registry",
+   "verified": "hosted test jobs on every pull request",
+   "resources": "single thread in timed runs",
+   "limits": "model bytes differ across platforms in the last bits",
+   "without": "no classical detector or operational model",
+   "inspect": "`src/etl_benchmark/registry.py`, `research/model_lifecycle.py`"
   },
   {
    "name": "PyOD and PyTorch",
@@ -89,7 +129,17 @@
    ],
    "last_live_check": null,
    "decision_record": "ADR-0001",
-   "layer": "Scientific Core"
+   "layer": "Scientific Core",
+   "adoption": "integrated",
+   "why": "classical and neural detector families",
+   "inputs": "train batches",
+   "outputs": "anomaly scores",
+   "used_by": "benchmark runs",
+   "verified": "hosted shards; neural tests skip without the deep extra",
+   "resources": "the deep extra is the largest dependency; CPU only in timed runs",
+   "limits": "neural detectors are not run below 200 reference batches",
+   "without": "rules and classical detectors still run",
+   "inspect": "`src/etl_benchmark/quality/`"
   },
   {
    "name": "Faker",
@@ -105,7 +155,17 @@
    "packages": [
     "faker"
    ],
-   "last_live_check": null
+   "last_live_check": null,
+   "adoption": "integrated",
+   "why": "plausible values for synthetic tables",
+   "inputs": "a seed",
+   "outputs": "synthetic rows",
+   "used_by": "synthetic benchmark",
+   "verified": "hosted test jobs on every pull request",
+   "resources": "small",
+   "limits": "values carry no real distribution",
+   "without": "no synthetic generator",
+   "inspect": "`experiments/generate_synthetic.py`"
   },
   {
    "name": "Matplotlib",
@@ -121,7 +181,17 @@
    "packages": [
     "matplotlib"
    ],
-   "last_live_check": null
+   "last_live_check": null,
+   "adoption": "integrated",
+   "why": "figures of the paper",
+   "inputs": "committed results",
+   "outputs": "PDF figures",
+   "used_by": "paper",
+   "verified": "`make paper`",
+   "resources": "small",
+   "limits": "static figures",
+   "without": "figures cannot be rebuilt",
+   "inspect": "`paper/gen/`"
   },
   {
    "name": "pytest, Hypothesis, Ruff and mutmut",
@@ -143,7 +213,17 @@
    ],
    "last_live_check": null,
    "decision_record": "ADR-0001",
-   "layer": "Verification"
+   "layer": "Verification",
+   "adoption": "integrated",
+   "why": "tests, lint and mutation checks that gate changes",
+   "inputs": "source and tests",
+   "outputs": "pass or fail, mutation records",
+   "used_by": "continuous integration and local gates",
+   "verified": "hosted test jobs on every pull request",
+   "resources": "focused mutation takes minutes to hours per module",
+   "limits": "coverage and mutation score bound software behaviour, not scientific validity",
+   "without": "changes would merge unchecked",
+   "inspect": "`make verify-gate`, `make mutation-focus`"
   },
   {
    "name": "Job runner",
@@ -158,7 +238,17 @@
    ],
    "packages": [],
    "last_live_check": null,
-   "issue": "#466"
+   "issue": "#466",
+   "adoption": "integrated",
+   "why": "long studies must resume without repeating or losing runs",
+   "inputs": "a command list",
+   "outputs": "ledger, attempt log, run directories",
+   "used_by": "studies, campaign workflow, warehouse job marts",
+   "verified": "hosted test jobs on every pull request",
+   "resources": "bounded workers and scratch",
+   "limits": "one machine",
+   "without": "studies would run as unresumable scripts",
+   "inspect": "`make jobs`, `tools/jobs.py`"
   },
   {
    "name": "DuckDB, Arrow and Parquet",
@@ -183,7 +273,17 @@
    "issue": "#341",
    "limitation": "Single writer; measured on one machine with synthetic data.",
    "decision_record": "ADR-0004",
-   "layer": "ELT Compute"
+   "layer": "ELT Compute",
+   "adoption": "integrated",
+   "why": "analytics over files without a server",
+   "inputs": "Parquet, ingestion records, committed catalogues",
+   "outputs": "warehouse file, ingestion sink",
+   "used_by": "dbt, Superset, reports",
+   "verified": "hosted `platform` job (`make verify-platform`)",
+   "resources": "in process",
+   "limits": "one writing process per file",
+   "without": "no warehouse, sink or BI",
+   "inspect": "`platform/demo.sh warehouse`"
   },
   {
    "name": "dbt Core (dbt-duckdb)",
@@ -208,7 +308,17 @@
    "issue": "#341",
    "limitation": "Runs in its own environment; no incremental model; the study-estimate family only copies values.",
    "decision_record": "ADR-0005",
-   "layer": "Data Modeling"
+   "layer": "Data Modeling",
+   "adoption": "validated on synthetic scenarios",
+   "why": "tested, documented models with lineage instead of loose SQL",
+   "inputs": "warehouse staging tables",
+   "outputs": "marts, tests, lineage site",
+   "used_by": "Superset, warehouse report, metrics exporter",
+   "verified": "hosted `platform` job; 75 build and test nodes",
+   "resources": "its own environment",
+   "limits": "full rebuilds, no incremental models",
+   "without": "raw tables only, no tested marts",
+   "inspect": "`build/warehouse/docs/static_index.html`"
   },
   {
    "name": "Apache Spark (local mode)",
@@ -230,7 +340,17 @@
    "issue": "#332",
    "limitation": "Preferred for no workload family on one machine; kept as a tested equivalence path, no scaling claim.",
    "decision_record": "ADR-0003",
-   "layer": "ELT Compute"
+   "layer": "ELT Compute",
+   "adoption": "demonstrated only",
+   "why": "shows the mart logic holds on a second engine",
+   "inputs": "raw Parquet",
+   "outputs": "one mart compared with DuckDB",
+   "used_by": "the equivalence check only",
+   "verified": "`platform/spark_check.sh`, local",
+   "resources": "2 GiB container limit",
+   "limits": "no cluster, no production use, no other consumer",
+   "without": "nothing else changes",
+   "inspect": "`docs/roadmap/SPARK.md`"
   },
   {
    "name": "PostgreSQL",
@@ -254,7 +374,17 @@
    "issue": "#467",
    "limitation": "System of record and serving; slow on large analytical scans as measured, without extra indexes.",
    "decision_record": "ADR-0006",
-   "layer": "Relational Store"
+   "layer": "Relational Store",
+   "adoption": "validated on synthetic scenarios",
+   "why": "concurrent writers, constraints and change capture for the order scenario",
+   "inputs": "synthetic orders",
+   "outputs": "rows, logical decoding stream",
+   "used_by": "capture connector, scenario pipeline, integrity experiment",
+   "verified": "hosted `platform` job (live tests)",
+   "resources": "512 MiB container limit",
+   "limits": "disposable instances, no backup or replication",
+   "without": "the scenario runs from files and events only",
+   "inspect": "`platform/demo.sh database`"
   },
   {
    "name": "Great Expectations",
@@ -276,7 +406,17 @@
    "issue": "#333",
    "limitation": "The pipeline does not yet gate on the operational contract.",
    "decision_record": "ADR-0007",
-   "layer": "Data Quality"
+   "layer": "Data Quality",
+   "adoption": "integrated",
+   "why": "a declared-rule baseline and a data contract",
+   "inputs": "train batches; one synthetic pipeline stage",
+   "outputs": "pass or fail results",
+   "used_by": "benchmark tables, pipeline validation",
+   "verified": "hosted test jobs on every pull request",
+   "resources": "in process",
+   "limits": "generic rules only; no domain suite written by a second author",
+   "without": "the rule baseline keeps z-score and IQR",
+   "inspect": "`src/etl_benchmark/quality/gx.py`, `research/ge_validation.py`"
   },
   {
    "name": "Apache Airflow",
@@ -298,7 +438,17 @@
    "issue": "#468",
    "limitation": "Make runs the same stages; no multi-day schedule or scheduler crash was exercised; no study campaign runs under it.",
    "decision_record": "ADR-0002",
-   "layer": "Orchestration"
+   "layer": "Orchestration",
+   "adoption": "optional",
+   "why": "schedules, retries and history for the workflows",
+   "inputs": "DAGs calling `platform/workflow.sh`",
+   "outputs": "task states, logs",
+   "used_by": "a person; its metrics go to the collector",
+   "verified": "`platform/orchestration_check.sh`, `platform/e2e_check.sh`, local",
+   "resources": "3 GiB limit, about 1.3 GiB after runs",
+   "limits": "single node, manual triggers, grants no authorization",
+   "without": "`make workflow-refresh` runs the same stages",
+   "inspect": "`platform/demo.sh orchestration`"
   },
   {
    "name": "MLflow",
@@ -322,7 +472,17 @@
    "issue": "#355",
    "limitation": "A derived copy for exploration; the file registry, not MLflow, holds the deployed model.",
    "decision_record": "DR-0007",
-   "layer": "MLOps Tracking"
+   "layer": "MLOps Tracking",
+   "adoption": "optional",
+   "why": "browsing and comparing runs and model versions",
+   "inputs": "sealed run records (read only), model registry, evaluations",
+   "outputs": "derived runs",
+   "used_by": "comparison report",
+   "verified": "`platform/mlflow_check.sh` and `platform/e2e_check.sh`, local; importer tests in CI",
+   "resources": "1.5 GiB limit",
+   "limits": "a derived copy; the file records stay the authority",
+   "without": "nothing is lost; comparisons read the files",
+   "inspect": "`platform/demo.sh mlflow`"
   },
   {
    "name": "OpenTelemetry and structlog",
@@ -349,7 +509,17 @@
    "issue": "#465",
    "limitation": "Executor and job runner signals are opt-in; no real campaign has emitted them yet.",
    "decision_record": "ADR-0009",
-   "layer": "Instrumentation"
+   "layer": "Instrumentation",
+   "adoption": "demonstrated only",
+   "why": "correlated logs, traces and metrics with redaction",
+   "inputs": "pipeline, job runner and executor events",
+   "outputs": "OTLP spans, metrics, JSON logs",
+   "used_by": "Alloy, then Loki, Tempo, Prometheus",
+   "verified": "tests in CI; `platform/e2e_check.sh` local",
+   "resources": "negligible to about 8 % wall time at 1,000 rows",
+   "limits": "opt-in; off in scientific runs unless requested",
+   "without": "the code runs unchanged with the packages absent",
+   "inspect": "`platform/demo.sh tracing`"
   },
   {
    "name": "Grafana Alloy",
@@ -370,7 +540,17 @@
    "issue": "#465",
    "limitation": "Holds telemetry of synthetic runs only.",
    "decision_record": "ADR-0010",
-   "layer": "Telemetry Collector"
+   "layer": "Telemetry Collector",
+   "adoption": "demonstrated only",
+   "why": "one collection path for all producers",
+   "inputs": "OTLP and log files",
+   "outputs": "writes to Loki, Tempo, Prometheus",
+   "used_by": "the three stores",
+   "verified": "`platform/e2e_check.sh`, local",
+   "resources": "384 MiB limit",
+   "limits": "local single instance",
+   "without": "no collection; producers still run",
+   "inspect": "`platform/config/alloy.alloy`"
   },
   {
    "name": "Grafana Loki",
@@ -393,7 +573,17 @@
    "issue": "#465",
    "limitation": "Holds telemetry of synthetic runs only.",
    "decision_record": "ADR-0011",
-   "layer": "Observability"
+   "layer": "Observability",
+   "adoption": "optional",
+   "why": "search logs and incident records by run identifier",
+   "inputs": "JSON log lines",
+   "outputs": "queryable streams",
+   "used_by": "incident console",
+   "verified": "`platform/e2e_check.sh`, local",
+   "resources": "512 MiB limit",
+   "limits": "short local retention",
+   "without": "read the log files",
+   "inspect": "`platform/demo.sh observability`"
   },
   {
    "name": "Grafana Tempo",
@@ -414,7 +604,17 @@
    "issue": "#465",
    "limitation": "Holds telemetry of synthetic-mode runs only; nothing reads it automatically.",
    "decision_record": "ADR-0012",
-   "layer": "Observability"
+   "layer": "Observability",
+   "adoption": "demonstrated only",
+   "why": "look up the spans of one run",
+   "inputs": "OTLP spans",
+   "outputs": "traces by identifier",
+   "used_by": "Grafana trace view",
+   "verified": "`platform/e2e_check.sh`, local",
+   "resources": "512 MiB limit",
+   "limits": "no consumer beyond inspection",
+   "without": "trace identifiers stay in the logs",
+   "inspect": "`platform/demo.sh tracing` checks it, then removes it"
   },
   {
    "name": "Prometheus",
@@ -437,7 +637,17 @@
    "issue": "#354",
    "limitation": "Scrapes the warehouse exporter only while it runs; retention two days.",
    "decision_record": "ADR-0013",
-   "layer": "Observability"
+   "layer": "Observability",
+   "adoption": "optional",
+   "why": "service level indicators and alert rules",
+   "inputs": "warehouse metrics, pipeline and Airflow metrics",
+   "outputs": "time series, recorded ratios",
+   "used_by": "Grafana dashboards and alerts",
+   "verified": "`make slo-test`, `platform/e2e_check.sh`, local",
+   "resources": "384 MiB limit, 2 days retention",
+   "limits": "objectives are set on synthetic workloads",
+   "without": "figures stay in the warehouse report",
+   "inspect": "`platform/demo.sh observability`"
   },
   {
    "name": "Grafana",
@@ -461,7 +671,17 @@
    "issue": "#354",
    "limitation": "Local only; alerts go to a local webhook.",
    "decision_record": "ADR-0014",
-   "layer": "Observability"
+   "layer": "Observability",
+   "adoption": "optional",
+   "why": "operational dashboards, alerts and the incident console",
+   "inputs": "Prometheus, Loki, Tempo",
+   "outputs": "dashboards, alerts",
+   "used_by": "a person",
+   "verified": "`platform/e2e_check.sh` and a screenshot, local",
+   "resources": "768 MiB limit",
+   "limits": "read only, advisory records, simulated incidents",
+   "without": "reports and log files",
+   "inspect": "`platform/demo.sh observability`"
   },
   {
    "name": "In-repo log template miner",
@@ -476,7 +696,17 @@
    ],
    "packages": [],
    "last_live_check": null,
-   "layer": "AIOps"
+   "layer": "AIOps",
+   "adoption": "integrated",
+   "why": "group free-text log lines",
+   "inputs": "log lines",
+   "outputs": "templates",
+   "used_by": "operational text study",
+   "verified": "hosted test jobs on every pull request",
+   "resources": "small",
+   "limits": "no measured gain for Drain3, so this stayed",
+   "without": "raw text features only",
+   "inspect": "`research/log_templates.py`"
   },
   {
    "name": "Drain3",
@@ -493,7 +723,17 @@
    "last_live_check": null,
    "issue": "#305",
    "limitation": "Compared on synthetic lines only; its online learning and persistence were not needed or tested.",
-   "decision_record": "ADR-0016"
+   "decision_record": "ADR-0016",
+   "adoption": "removed",
+   "why": "compared with the in-repo miner",
+   "inputs": "-",
+   "outputs": "-",
+   "used_by": "nothing",
+   "verified": "comparison report",
+   "resources": "-",
+   "limits": "no measured gain",
+   "without": "nothing changes",
+   "inspect": "`verification/evidence/log_template_comparison_2026-12-22/`"
   },
   {
    "name": "Docker Compose",
@@ -507,7 +747,17 @@
     "platform/compose.yaml"
    ],
    "packages": [],
-   "last_live_check": "2026-11-28"
+   "last_live_check": "2026-11-28",
+   "adoption": "integrated",
+   "why": "start each optional service alone with memory limits",
+   "inputs": "`platform/compose.yaml`",
+   "outputs": "local containers",
+   "used_by": "demo, checks",
+   "verified": "`platform/smoke.sh`, local",
+   "resources": "per-service limits",
+   "limits": "one machine, loopback only",
+   "without": "offline stages still run",
+   "inspect": "`platform/demo.sh status`"
   },
   {
    "name": "Apache Kafka",
@@ -527,7 +777,17 @@
    "last_live_check": "2026-12-22",
    "issue": "#348",
    "limitation": "One broker node; no replication or cluster failure tested.",
-   "decision_record": "DR-0005"
+   "decision_record": "DR-0005",
+   "adoption": "validated on synthetic scenarios",
+   "why": "ordered, replayable transport with independent consumer groups",
+   "inputs": "synthetic order events",
+   "outputs": "event sink, monitor counts",
+   "used_by": "ingestion sink and warehouse run records",
+   "verified": "hosted `platform` job (live replay and duplicate tests)",
+   "resources": "0.5 to 0.6 GiB resident",
+   "limits": "one KRaft node, no replication, no authentication",
+   "without": "events are read from a file log",
+   "inspect": "`platform/demo.sh events`"
   },
   {
    "name": "Spark Structured Streaming",
@@ -539,7 +799,17 @@
    "packages": [],
    "last_live_check": null,
    "issue": "#348",
-   "decision_record": "DR-0005"
+   "decision_record": "DR-0005",
+   "adoption": "not adopted",
+   "why": "it processes a source; it is not a transport",
+   "inputs": "-",
+   "outputs": "-",
+   "used_by": "nothing",
+   "verified": "assessment in DR-0005",
+   "resources": "-",
+   "limits": "-",
+   "without": "nothing changes",
+   "inspect": "`docs/architecture/decisions/DR-0005-event-transport.md`"
   },
   {
    "name": "Change data capture",
@@ -556,7 +826,17 @@
    "packages": [],
    "last_live_check": "2026-12-22",
    "issue": "#352",
-   "limitation": "test_decoding plugin, no schema change capture."
+   "limitation": "test_decoding plugin, no schema change capture.",
+   "adoption": "validated on synthetic scenarios",
+   "why": "load database changes without full reads",
+   "inputs": "PostgreSQL logical decoding",
+   "outputs": "change records in the sink",
+   "used_by": "ingestion sink",
+   "verified": "hosted `platform` job (live connector test)",
+   "resources": "part of PostgreSQL",
+   "limits": "one slot, synthetic schema",
+   "without": "full reads of the source",
+   "inspect": "`platform/demo.sh database`"
   },
   {
    "name": "Apache Iceberg or Delta Lake",
@@ -567,18 +847,17 @@
    "evidence": [],
    "packages": [],
    "last_live_check": null,
-   "issue": "#341"
-  },
-  {
-   "name": "BI platform (Metabase, Superset, Tableau or other)",
-   "category": "candidate",
-   "status": "candidate",
-   "role": "Under evaluation; not present in the code.",
-   "consumers": [],
-   "evidence": [],
-   "packages": [],
-   "last_live_check": null,
-   "issue": "#350"
+   "issue": "#341",
+   "adoption": "not adopted",
+   "why": "full rebuilds, one writer, versioned sources give it nothing to solve",
+   "inputs": "-",
+   "outputs": "-",
+   "used_by": "nothing",
+   "verified": "assessment in WAREHOUSE.md",
+   "resources": "-",
+   "limits": "-",
+   "without": "nothing changes",
+   "inspect": "`docs/roadmap/WAREHOUSE.md`"
   },
   {
    "name": "Optuna",
@@ -589,18 +868,17 @@
    "evidence": [],
    "packages": [],
    "last_live_check": null,
-   "issue": "#464"
-  },
-  {
-   "name": "LLM agents",
-   "category": "candidate",
-   "status": "candidate",
-   "role": "Under evaluation; not present in the code.",
-   "consumers": [],
-   "evidence": [],
-   "packages": [],
-   "last_live_check": null,
-   "issue": "#362"
+   "issue": "#464",
+   "adoption": "not adopted",
+   "why": "tuning budgets are small fixed grids recorded in advance",
+   "inputs": "-",
+   "outputs": "-",
+   "used_by": "nothing",
+   "verified": "not installed",
+   "resources": "-",
+   "limits": "-",
+   "without": "nothing changes",
+   "inspect": "`docs/roadmap/DETECTOR_TUNING_STUDY.md`"
   },
   {
    "name": "Streamlit",
@@ -612,7 +890,17 @@
    "packages": [],
    "last_live_check": null,
    "issue": "#464",
-   "decision_record": "ADR-0015"
+   "decision_record": "ADR-0015",
+   "adoption": "removed",
+   "why": "a page with no consumer",
+   "inputs": "-",
+   "outputs": "-",
+   "used_by": "nothing",
+   "verified": "-",
+   "resources": "-",
+   "limits": "-",
+   "without": "nothing changes",
+   "inspect": "`docs/architecture/adr/ADR-0015-dashboard-framework.md`"
   },
   {
    "name": "Dash",
@@ -624,7 +912,73 @@
    "packages": [],
    "last_live_check": null,
    "issue": "#464",
-   "decision_record": "ADR-0015"
+   "decision_record": "ADR-0015",
+   "adoption": "removed",
+   "why": "alternative named in the Streamlit record",
+   "inputs": "-",
+   "outputs": "-",
+   "used_by": "nothing",
+   "verified": "never installed",
+   "resources": "-",
+   "limits": "-",
+   "without": "nothing changes",
+   "inspect": "`docs/architecture/adr/ADR-0015-dashboard-framework.md`"
+  },
+  {
+   "name": "Apache Superset",
+   "category": "analytical or presentation platform",
+   "status": "used",
+   "role": "Optional ad-hoc queries, cross-filtering and drill-down over the warehouse marts, read only.",
+   "consumers": [
+    "platform/bi/run.sh"
+   ],
+   "evidence": [
+    "platform/bi/provision.py",
+    "verification/evidence/platform_consolidation_2026-12-25/bi_provision.json"
+   ],
+   "packages": [
+    "duckdb-engine",
+    "superset"
+   ],
+   "last_live_check": "2026-12-25",
+   "decision_record": "DR-0010",
+   "layer": "Analytics",
+   "adoption": "optional",
+   "why": "explore the marts without writing a report",
+   "inputs": "warehouse DuckDB file, read only",
+   "outputs": "charts, filters, SQL results",
+   "used_by": "a person",
+   "verified": "`platform/demo.sh bi`: 10 charts returned rows, a write was refused; local",
+   "resources": "1.5 GiB limit, 347 MiB at rest",
+   "limits": "one local user, SQLite metadata, loopback HTTP",
+   "without": "`build/warehouse/report.html` and SQL on the file",
+   "inspect": "`platform/demo.sh bi`"
+  },
+  {
+   "name": "Command line model client",
+   "category": "development tool",
+   "status": "used",
+   "role": "Answers research-support questions from retrieved excerpts of tracked files; every answer is verified against them or withheld.",
+   "consumers": [
+    "tools/research_assistant.py"
+   ],
+   "evidence": [
+    "tools/assistant/tasks.json",
+    "verification/evidence/platform_consolidation_2026-12-25/assistant_evaluation.json"
+   ],
+   "packages": [],
+   "last_live_check": "2026-12-25",
+   "decision_record": "DR-0011",
+   "adoption": "restricted",
+   "why": "evidence discovery and claim checks against the project's own files",
+   "inputs": "tracked documentation and paper text on an allowlist",
+   "outputs": "verdict, short answer, quotes, audit log",
+   "used_by": "a person",
+   "verified": "17 fixed tasks against a rule baseline, three repeated runs; unit tests in CI",
+   "resources": "one call of about 4,000 input tokens per question on an existing subscription",
+   "limits": "the excerpts leave the machine to the provider; reading aid, not a review",
+   "without": "`search` mode and the rule baseline work offline",
+   "inspect": "`python tools/research_assistant.py ask \"...\"`"
   }
  ],
  "edges": [

@@ -144,14 +144,19 @@ class Pipeline:
                         rows,
                     )
                     inserted = max(cur.rowcount, 0)
-                self.add("warehouse_ms", 1000 * (time.monotonic() - wrote))
+                warehouse_ms = 1000 * (time.monotonic() - wrote)
                 consumer.commit()
-                self.add("processed", len(rows))
-                self.add("bad", sum(r["amount"] is None for r in rows))
-                self.add("duplicates", len(rows) - inserted)
-                self.add("batch_ms", 1000 * (time.monotonic() - started))
-                self.add("batches", 1)
+                # one step: a sample between two of these would read a batch without its timings
                 with self.lock:
+                    for key, value in (
+                        ("warehouse_ms", warehouse_ms),
+                        ("processed", len(rows)),
+                        ("bad", sum(r["amount"] is None for r in rows)),
+                        ("duplicates", len(rows) - inserted),
+                        ("batch_ms", 1000 * (time.monotonic() - started)),
+                        ("batches", 1),
+                    ):
+                        self.count[key] = self.count.get(key, 0.0) + value
                     self.count["newest"] = max(r["at"] for r in rows)
             except Exception as error:  # restart the consumer, as a supervisor would
                 self.add("processor.errors", 1)

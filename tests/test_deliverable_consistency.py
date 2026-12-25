@@ -120,3 +120,20 @@ def test_detector_and_cell_counts_name_their_denominators(surface):
     assert re.search(rf"\b{NAMES} (distinct |named )?detector", text)
     assert f"{CELLS} " in text
     assert f"{CELLS - INAPPROPRIATE}" in text  # cells with a technical path
+
+
+def test_the_readme_corpus_counts_are_the_ones_of_the_frozen_baseline():
+    """The README repeats five counts by hand; each must be the row of the baseline it links."""
+    readme = (ROOT / "README.md").read_text()
+    name = "docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md"
+    assert name in readme
+    baseline = (ROOT / name).read_text()
+    groups, clusters = re.search(r"coverage matrix \| (\d+) \((\d+) clusters\)", baseline).groups()
+    reserved = re.search(r"reserved groups, never evaluated \| (\d+)", baseline).group(1)
+    stored, new = re.search(r"\d+: (\d+) from the matrix, (\d+) newly acquired", baseline).groups()
+    for claim in (
+        f"{groups} registered provenance groups ({clusters} linked clusters)",
+        f"on {stored} of them and on {new} newly acquired tables",
+        f"{reserved} groups are reserved",
+    ):
+        assert claim in readme

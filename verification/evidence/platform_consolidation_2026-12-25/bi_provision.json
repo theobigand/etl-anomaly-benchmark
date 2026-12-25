@@ -1,0 +1,42 @@
+{
+ "dashboards": {
+  "Order scenario (synthetic)": {
+   "id": 1,
+   "charts": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "Incidents and models (simulated)": {
+   "id": 2,
+   "charts": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "Corpus inventory": {
+   "id": 3,
+   "charts": [
+    9,
+    10
+   ]
+  }
+ },
+ "rows_returned": {
+  "Revenue in cents by day and tier": 5,
+  "Paid orders by tier": 3,
+  "Daily revenue rows": 5,
+  "Paid orders not shipped": 5,
+  "Incident records by component": 5,
+  "Incident records": 5,
+  "Model monitoring by window": 5,
+  "Ingestion by connector": 3,
+  "Datasets by kind and exposure": 5,
+  "Disposition detail": 5
+ },
+ "write_refused": true
+}

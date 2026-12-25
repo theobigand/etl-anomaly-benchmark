@@ -61,3 +61,39 @@ def test_every_declared_dependency_and_container_package_is_registered():
     names = {re.split(r"[<>=!~\[; ]", d)[0].lower() for d in declared}
     registered = {p for t in TECHNOLOGIES for p in t["packages"]}
     assert names - registered == set()
+
+
+ADOPTIONS = {
+    "integrated",
+    "validated on synthetic scenarios",
+    "demonstrated only",
+    "restricted",
+    "optional",
+    "not adopted",
+    "removed",
+}
+DETAILS = (
+    "why",
+    "inputs",
+    "outputs",
+    "used_by",
+    "verified",
+    "resources",
+    "limits",
+    "without",
+    "inspect",
+)
+
+
+@pytest.mark.parametrize("entry", TECHNOLOGIES, ids=lambda t: t["name"])
+def test_each_entry_says_how_it_is_used_and_where_to_look(entry):
+    assert entry["adoption"] in ADOPTIONS
+    assert all(entry[key].strip() for key in DETAILS)
+    assert (entry["adoption"] in {"not adopted", "removed"}) == (not entry["consumers"])
+
+
+def test_the_generated_references_are_current():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import generate_reference
+
+    assert generate_reference.main(["--check"]) == 0

@@ -4,6 +4,8 @@ Two separate environment families remain on purpose. The local project workflow 
 and the platform-specific Conda locks remain the immutable restoration record for sealed scientific results. DuckDB, dbt,
 the PostgreSQL client and containers use optional platform environments, so they do not alter either environment family.
 
+For a guided demonstration of the whole platform use `platform/demo.sh` ([PLATFORM.md](PLATFORM.md)); the steps below set the pieces up by hand.
+
 ## 1. Local project environment and scientific restoration
 
 Follow the README with `make env`, `source .venv/bin/activate`, then `make test`. uv installs its managed Python 3.11.17 and

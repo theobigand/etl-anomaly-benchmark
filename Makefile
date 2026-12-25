@@ -2,7 +2,7 @@ UV_SYNC := uv sync --managed-python --python 3.11.17 --extra dev --extra deep --
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: incident-drill help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-gate verify-shard verify-fast-merge test-failed verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: demo docs incident-drill help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-gate verify-shard verify-fast-merge test-failed verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -30,6 +30,8 @@ help:
 	@echo "  make lock       Check that uv.lock is current"
 	@echo "  make verify-types mypy: verification/ clean, scientific code may not add errors"
 	@echo "  make verify-slides Deck matches its generator, content tests, then layout, motion and axe QA in Chromium (never skipped)"
+	@echo "  make demo STAGE=warehouse  One stage of the local platform demonstration (platform/demo.sh lists them)"
+	@echo "  make docs       Regenerate the technical references, the deck and the manuscript from their sources"
 	@echo "  make mutation-focus MODULE=m  Focused mutmut run of one module (development feedback, not evidence)"
 	@echo "  make verify-tools Enforce 100% line/branch coverage of verification/ (measured in the verify-fast pytest run)"
 	@echo "  make verify-reproduce Controlled cardio reproduction (archive, same and locked environment), write evidence"
@@ -414,3 +416,14 @@ clean:
 	rm -rf experiments/results/*.csv experiments/results/*.md experiments/results/*.png
 	find . -type d -name __pycache__ -exec rm -rf {} +
 	rm -rf .pytest_cache .ruff_cache
+
+STAGE ?=
+demo:
+	platform/demo.sh $(STAGE)
+
+# facts, references and publications from one revision. PDFs carry their build time, so compare pages, not bytes
+docs:
+	python tools/generate_reference.py
+	python slides/build.py
+	python slides/build_tech.py
+	$(MAKE) paper
