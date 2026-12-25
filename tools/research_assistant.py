@@ -288,7 +288,11 @@ def main(argv: list[str] | None = None) -> int:
         for found in search(args.text, index):
             print(f"{found['score']:7.2f}  {found['path']}  {found['heading']}")
         return 0
-    result = run(args.mode, args.text, index, args.provider, args.model)
+    try:
+        result = run(args.mode, args.text, index, args.provider, args.model)
+    except RuntimeError as error:
+        print(error, file=sys.stderr)
+        return 2
     print(json.dumps(result, indent=1))
     print("Reading aid only: check the cited files. Not a review.", file=sys.stderr)
     return 1 if result["verdict"] == "withheld" else 0

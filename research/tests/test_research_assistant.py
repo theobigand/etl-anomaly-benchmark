@@ -184,3 +184,9 @@ def test_the_summary_counts_wrong_answers_shown_and_expected_abstentions():
     report = evaluate.evaluate(tasks, INDEX, "model", "m", call=model)["summary"]
     assert report["tasks"] == len(tasks) == 17 and report["answered_and_wrong"] == 0
     assert report["tasks_expecting_abstention"] == 4 and report["abstained_where_expected"] == 2
+
+
+def test_an_unconfigured_client_is_a_message_and_an_exit_code(monkeypatch, capsys):
+    monkeypatch.setattr(ra, "CLIENT", "")
+    assert ra.main(["ask", "what does the warehouse hold"]) == 2
+    assert "ETL_ASSISTANT_CLI" in capsys.readouterr().err
