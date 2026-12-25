@@ -1,6 +1,6 @@
 # Cited works that were not verified at source, second attempt, 2026-12-23
 
-Model-assisted reading; no human verification is claimed. Follows `cited_sources_2026-12-22.md`.
+Automated reading; no human verification is claimed. Follows `cited_sources_2026-12-22.md`.
 
 | Work | Depth now | Verdict on the citing sentence |
 |---|---|---|

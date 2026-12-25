@@ -42,6 +42,6 @@ Result: 5 of 5 map to existing leaves (S5 three times, X1/X3, B1), none to a lea
 ## D. What would make this a real validation
 
 1. Read, in full, public postmortems from engineering teams that describe a data fault with a root cause, and extract the fault mechanism without looking at the taxonomy first; then map blind and record disagreements.
-2. A second coder for the mapping (model-assisted is acceptable if stated, human if available).
+2. A second coder for the mapping (automated is acceptable if stated, human if available).
 3. A rule fixed in advance for what counts as a taxonomy gap (an incident with no leaf after both coders agree).
 Until then the taxonomy stays a working hypothesis, consistent with the Catalog of Data Errors mapping and with these anecdotes, not validated.

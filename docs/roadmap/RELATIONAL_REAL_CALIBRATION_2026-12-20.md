@@ -48,6 +48,6 @@ Three source families, one of them ten keys of one curator and schema; file orde
 on 24 to 60 loads; seeds vary only the fault draws, so the false-alert rates have no sampling uncertainty over data. Natural orphans are not labelled, which is what makes them false alerts here; if some are errors
 worth catching, the false alerts are partly true positives of another kind.
 
-## Paper, slides, Explorer
+## Paper, slides
 
 Not changed in this cycle: the paper's relational section cites the synthetic calibration study; the real-source finding contradicts its practical reading and will be added with the next deliverables update.

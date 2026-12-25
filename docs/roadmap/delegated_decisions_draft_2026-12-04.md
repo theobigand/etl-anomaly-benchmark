@@ -1,7 +1,7 @@
 # Delegated methodological decisions D-01..D-17 (DRAFT under council review, 2026-12-04)
 
 Provenance: the project owner instructed on 2026-12-04: "Make the choices for D-01 through D-17 and the review yourself."
-These are agent-made choices under that delegation, not personal owner signatures. No human review has occurred.
+These are choices made under that delegation, not personal owner signatures. No human review has occurred.
 
 - D-01: balanced 24-cluster unit-level pilot (metadata-only selection; domain random effects not claimed estimable).
 - D-02: exclude the 5 plumbing groups and the 52 outcome-exposed groups (57) from primary pilot and confirmation; they may serve as exploratory/calibration evidence; exposure propagates to linked clusters.
@@ -21,4 +21,4 @@ These are agent-made choices under that delegation, not personal owner signature
 - D-16: pooled claims only for coherent, adequately powered estimands; category analyses exploratory; negative/inconclusive reported; no equivalence from non-rejection; pilot not confirmatory; synthetic not real; injected vs natural anomalies distinguished.
 - D-17: replace the global freeze with purpose-scoped authorizations; pilot scope lifted once D-14 holds; confirmatory holdout stays protected until D-15; historical evidence immutable.
 
-Review amendment (also under review): the "independent human review" in #153 is a repository-internal rule; delegated amendment would allow a documented model-assisted review, recording that no human review occurred.
+Review amendment (also under review): the "independent human review" in #153 is a repository-internal rule; delegated amendment would allow a documented automated review, recording that no human review occurred.

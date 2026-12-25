@@ -1,6 +1,6 @@
 # Source-level readings, 2026-12-22
 
-Model-assisted reading through page extraction; no claim below was checked a second time against the page unless it says so. "Partial" names the sections read; a partial reading supports no statement that a work lacks something. This is not a completed literature review and does not validate the taxonomy.
+Automated reading through page extraction; no claim below was checked a second time against the page unless it says so. "Partial" names the sections read; a partial reading supports no statement that a work lacks something. This is not a completed literature review and does not validate the taxonomy.
 
 | Work | Read from | Depth | What it supports or qualifies here |
 |---|---|---|---|

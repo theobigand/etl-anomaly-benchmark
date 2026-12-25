@@ -58,4 +58,4 @@ that this note does not make.
 ## Not done
 
 Sensitivity to the prior scale, the structural protocols, the confirmatory contrast (no confirmatory data exists), and the update of
-the paper, slides and Explorer with this analysis (the manuscript currently makes no equivalence claim, so it does not change).
+the Paper and slides with this analysis (the manuscript currently makes no equivalence claim, so it does not change).

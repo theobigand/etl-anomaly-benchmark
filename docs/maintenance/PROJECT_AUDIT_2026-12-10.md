@@ -1,6 +1,6 @@
 # Project audit, blocker register and roadmap (2026-12-10)
 
-Evidence class: repository and GitHub audit by model-assisted review (`docs/roadmap/REVIEW_POLICY.md`). It is not independent human
+Evidence class: repository and GitHub audit by automated review (`docs/roadmap/REVIEW_POLICY.md`). It is not independent human
 review and not scientific attestation. No experiment was run, no confirmatory data were read, and no requirement was weakened.
 The confirmatory lock stays active. Figures below were read from GitHub and `main` on 2026-12-10 (`main` at the merge of PR #288).
 
@@ -175,19 +175,10 @@ No issue is classified duplicate, obsolete or incorrectly closed. Columns: boxes
 | #182 | closed | Platform 06 — Intelligent  | 1/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
 | #183 | closed | Platform 06 — Intelligent  | 1/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
 | #184 | closed | Platform 06 — Intelligent  | 1/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
-| #185 | closed | Personal Thesis Explorer | 1/0 | 0+2 | Completed and verified | - | closing evidence in merged work |
-| #186 | closed | Personal Thesis Explorer | 1/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
-| #187 | closed | Personal Thesis Explorer | 1/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
-| #188 | closed | Personal Thesis Explorer | 1/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
-| #189 | closed | Personal Thesis Explorer | 1/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
-| #190 | closed | Personal Thesis Explorer | 1/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
 | #191 | open | Final Thesis Release | 2/0 | 0+0 | Partially completed | P1 | Tracker; closes when every child issue is closed or explicitly dispositioned by the owner |
 | #200 | closed | Final Thesis Release | 1/1 | 0+2 | Completed and verified | - | workflow passes; owner approval of identifiers above T415 is an open decision (D3) |
 | #258 | closed | Scientific Execution Engin | 5/0 | 1+2 | Completed and verified | - | closing evidence in merged work |
-| #259 | closed | Personal Thesis Explorer | 0/4 | 1+1 | Superseded (in part) | - | private-deliverable decision and deck choice; tracked deliverables restored 2026-12-06 |
-| #260 | open | Personal Thesis Explorer | 5/2 | 1+1 | Requires human verification | P1 | Local explorer built; GitHub Pages criterion superseded by the local-only policy; Safari, VoiceOver, projector and dark-theme checks not performed |
 | #266 | open | Scientific Execution Engin | 4/2 | 0+0 | Blocked | P0 | Needs confirmatory runs (22 usable clusters of 416 required) and an owner authorization record; exploratory coverage 185 of 235 |
-| #267 | open | Personal Thesis Explorer | 3/3 | 0+0 | Requires human verification | P1 | Local deliverables maintained; Safari and VoiceOver checks, projector check and second critique remain to be performed |
 | #268 | closed | Statistical Validation | 4/0 | 0+0 | Completed and verified | - | closing evidence in merged work |
 | #269 | open | Full-Corpus Evaluation | 2/3 | 0+0 | Blocked | P0 | Reserve groups (32) unevaluated under the lock; 9 profile-only and 9 excluded with recorded reasons |
 | #270 | closed | Scientific Execution Engin | 4/0 | 0+1 | Completed and verified | - | closing evidence in merged work |
@@ -201,18 +192,17 @@ No issue is classified duplicate, obsolete or incorrectly closed. Columns: boxes
 | Milestone | Issues (open/closed) | Verdict |
 |---|---|---|
 | Thesis 01, Manuscript and methods corrections | 0/4 | Objective met (framing, detector definitions, dataset accounting, figures); closed 2026-12-10. Later manuscript work is tracked in Thesis 06 |
-| Statistical Validation | 0/5 | Stays open: its Definition of Done names an independent review of #153; the review was model-assisted by policy (decision D11) |
+| Statistical Validation | 0/5 | Stays open: its Definition of Done names an independent review of #153; the review was automated by policy (decision D11) |
 | Full-Corpus Evaluation | 2/3 | Open: #131 and #269 are blocked by the lock and owner decisions |
 | Scientific Results and Analysis | 0/0 | Overlaps Thesis 04 and Thesis 05 and holds no issue; stays open because its Definition of Done (results integrated from shared facts) is not yet met for ablations and temporal validity (decision D12) |
 | Thesis 02 to Thesis 08 | 3,2,2,2,2,4,8 open | Open: every issue has unmet criteria with a recorded reason (sections 5 and 6) |
 | Scientific Execution Engine | 2/11 | Open: #140, #266 blocked by the lock |
-| Personal Thesis Explorer | 2/7 | Open: manual verification outstanding (#260, #267) |
 | Academic Publication and Defense | 1/1 | Open: #272 |
 | Final Thesis Release | 1/5 | Open: tracker #191 |
 | Research Platform Validation, Platform 05, Platform 06 | 0/12, 0/14, 0/16 | Closed 2026-12-10: every issue closed with merged work; Research Platform Validation's Definition of Done (archived raw outputs) is met by `docs/thesis-remediation/evidence/platform-raw-2026-12-06/` |
 
 Scientific milestones (Thesis 01 to 08, Statistical Validation, Full-Corpus Evaluation, Scientific Results) and technical platform milestones
-(Scientific Execution Engine, Research Platform Validation, Platform 05, Platform 06, Personal Thesis Explorer) stay distinct. No unfinished work was moved to a new milestone.
+No unfinished work was moved to a new milestone.
 
 ## 5. Blocker register
 
@@ -247,7 +237,7 @@ Recommendations are advice and do not authorize anything. The longer dossier wit
 | D8 | Authorization-dependent requirements (T344, T404, T423, T428 and the outreach of T426) | authorize named actions / record as future work | record as future work | No external contact or spend | Owner statement |
 | D9 | Optional Thesis 08 items | keep / close as future work | close as future work after D2 | Backlog shrinks honestly | Owner statement |
 | D10 | Funding, competing interests, integrity declarations and the school's rules | supply / defer | supply | Unblocks T372, T373, T378, T379 | Owner attestation and document |
-| D11 | Accept the model-assisted review for the Statistical Validation milestone | accept / require human review | accept | Milestone can close | Owner statement |
+| D11 | Accept the automated review for the Statistical Validation milestone | accept / require human review | accept | Milestone can close | Owner statement |
 | D12 | Scientific Results and Analysis milestone | close as overlapping, or assign #97 and #98 to it | assign | Removes the overlap | Owner statement |
 
 ## 7. Test and CI runtime
@@ -265,10 +255,8 @@ None of these has been performed. Do not record a pass until it has been.
 
 | Check | Issue | Equipment | Steps | Pass | Fail |
 |---|---|---|---|---|---|
-| Safari rendering of the deck and Explorer | #260, #267 | macOS with Safari | Build with `make slides`; open `slides/` output and the Explorer (`private/explorer`, port 5317); step through every slide and view; resize to 1280 and 390 px wide | No clipped text, no missing fonts or figures, animations run, no console errors | Any clipped, missing or broken element |
-| VoiceOver pass | #260, #267 | macOS VoiceOver | Navigate the deck and Explorer by headings and landmarks; read each chart's text alternative | Every slide title, chart and control is announced meaningfully, focus order follows reading order | Unlabelled control, focus trap, or chart with no description |
+| VoiceOver pass | #260, #267 | macOS VoiceOver | Navigate the deck by headings and landmarks; read each chart's text alternative | Every slide title, chart and control is announced meaningfully, focus order follows reading order | Unlabelled control, focus trap, or chart with no description |
 | Physical projector | #267 | The defense projector and cable | Present the full deck full-screen at the room resolution; check contrast of the cobalt palette and the smallest text from the back row | Smallest text readable, no colour loss, build animations acceptable | Illegible text or lost contrast |
-| Explorer dark theme and narrow widths | #260 | Browser and devtools | Toggle the dark theme and test 320, 390, 768 px | No overflow, charts legible | Overflow or illegible chart |
 | Second critique pass over the narrative | #267 | A reader other than the author | Read the deck against the manuscript, list unsupported claims | No unsupported claim | Any unsupported claim |
 | Rehearsal | #272 | A listener | Run `REHEARSAL_GUIDE.md` against the question bank, timed | Within the allotted time and every claim traceable | Over time or untraceable claim |
 
@@ -298,7 +286,7 @@ Defense needs the manual checks and a rehearsal. The exploratory evidence base (
 
 ## 10. Second pass (2026-12-10, after the adversarial manuscript review)
 
-Evidence class: model-assisted; not independent human review.
+Evidence class: automated; not independent human review.
 
 - **Manuscript.** An adversarial model review found two critical defects (design-time allocation presented as executed use; incomplete disclosure of the language-model role in the design decisions) and seven substantial ones. Dispositions are in `MANUSCRIPT_REVIEW_RECORD.md`. The retired-wording test in `tests/test_deliverable_consistency.py` banned the phrase "independent human review" even in a negated disclosure; it now bans only positive uses, so the manuscript can state that no independent human review took place.
 - **Dead-code sweep.** No Python module under `src`, `research`, `experiments`, `verification` or `platform` is unreferenced by non-test code, Makefile, workflow or script (`platform/overhead_check.py` is a documented CLI), and a text match found no declared dependency without a reference (a coarse heuristic: the declaration itself can count as a use, vulture was not installed, and no artefact of the method was kept). Forty-one public functions and classes are referenced only by tests (for example in `research/batch_statistics.py`, `verification/evidence_schema.py` and `research/fusion_analysis.py`). They sit inside the governed mutation scope, so removing them changes bound mutation evidence; they were left in place and listed as optional work (roadmap C). No tracked evidence, dataset, protocol or archive was removed. The untracked `experiments/results/cardio-env-audit/` and `pool_train_only_replay/` are evidence and were left alone.
@@ -306,12 +294,11 @@ Evidence class: model-assisted; not independent human review.
 - **Platform.** The `platform`, `faults`, `slides` and `website` jobs passed on #292 and #294; #293 failed once on the hash-pinned legacy manuscript, which was restored. The platform objectives were compared with the issue register only; no end-to-end re-execution of the live stack was done in this pass.
 - **Owner material.** `OWNER_DECISIONS_AND_VERIFICATION_2026-12-10.md` supersedes sections 6 and 8, which are kept as the register of 2026-12-10, as the single owner document: recommended claim scope, D1 to D12, the D10 factual questions, the manual checklist and the A to D roadmap.
 
-## 11. Governance, Explorer and live platform (2026-12-10, final pass)
+## 11. Governance and live platform (2026-12-10, final pass)
 
-Evidence class: model-assisted; not human review.
+Evidence class: automated; not human review.
 
 - **GitHub.** All 31 open issues now carry one roadmap label (`roadmap:A-before-submission`, `B-before-defense`, `C-optional`, `D-future`) and one status label (`awaiting-owner`, `awaiting-human-check`, `blocked-lock`), `status:needs-audit` was removed, and each body starts with a marked block (category, status, owner decision, blocker, next action) that links to the owner document. Counts: A 15 (#99, #101, #266, #269, #140, #131, #83, #93 to #98, #103, #191), B 4 (#100, #260, #267, #272), C 3 (#80 to #82), D 9 (#84, #102, #104 to #108, #77, #78). No issue was created: every requirement already had an issue. No issue was closed or reopened, and no milestone was closed. Statistical Validation (0 open) stays open for D11 and Scientific Results and Analysis (empty) stays open for D12, as no owner decision exists.
-- **Explorer (local, untracked).** The capacity statements now give the registered 22 and 394 and the corrected at most 21 eligible and deficit of at least 395; the Corpus page states that cohorts are design-time roles and gives the pilot and E1 counts; the Limits page discloses the delegation, the model-assisted writing and review, the absence of independent human review, and the pending attestations. Type check, 89 unit tests, the exporter data check, the production build and the browser QA (0 issues) pass. This is not native Safari or VoiceOver.
 - **Slides.** The status slide note gives the corrected eligibility; `qa.py` layout, motion and axe pass (0 violations) and the 69-page PDF was re-rendered.
 - **Live platform.** With the local Docker engine and the already built images, `platform/smoke.sh` passed for core, elt, etl, aiops, analytics, relational, mlops, observability and orchestration, and `platform/e2e_check.sh` passed all 11 observability steps with drills and correlations (traces in Tempo, metrics in Prometheus, logs in Loki, Grafana panels, collector stop and restart). Findings: the aiops profile prints `config file not found: drain3.ini` and falls back to defaults; the end-to-end check notes that Spark metrics and a PostgreSQL exporter are not configured. Neither was changed. Resources: images total roughly 20 GB, the host had 51 GB free, and every stack was torn down by the scripts. Not exercised: acquisition from the live public sources (it needs network access and authorization) and any new scientific run.
 - **Cleanup.** The dead-code sweep and dependency check of section 10 stand; the three merged working branches were deleted locally with `-d`. Remote branches are removed by the merge hook.

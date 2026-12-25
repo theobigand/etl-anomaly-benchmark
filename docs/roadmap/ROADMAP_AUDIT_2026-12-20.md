@@ -26,13 +26,13 @@ mostly untouched (0 of 3 on most). The experimental core (M05 to M09) holds the 
 | Root-cause analysis and correlation | Grouping, diagnosis and propagation on a seeded synthetic collection | No real incident data; approaches (statistical, causal, topological, rule-based) not compared (#361, 0 of 3) | incidents (#321) | medium-low |
 | Data governance, contracts, provenance | Dataset digests, manifests, exposure ledger, contract records, authorization binding, sealed archives | Contracts, schema evolution, catalog, lineage and business rules as an industrial capability (#333, 0 of 3); unified catalog (#303) | none | medium |
 | Reproducible infrastructure | Mutation certification with records bound to source hashes, durable store with manifest, hosted checks, owner's uv migration in the working tree (uncommitted) | Linux lock with PyTorch and independent attestation (#84); replay of the large pool archives (#82); packaged scientific bundle (#364); the uv migration needs a decision on the lock and environment files | none | medium |
-| Explorer and deliverables | Explorer, paper and deck regenerate from shared facts; layout checks exist | Design system, case study and honest-denominator exploration environment (#306, #313, #314, 0 of 3); the manuscript now covers the neural study and the event-window calibration (2026-12-20); the tuning study is in the manuscript (2026-12-20) | results of this cycle | medium |
+| deliverables | reading tools, paper and deck regenerate from shared facts; layout checks exist | Design system, case study and honest-denominator exploration environment (#306, #313, #314, 0 of 3); the manuscript now covers the neural study and the event-window calibration (2026-12-20); the tuning study is in the manuscript (2026-12-20) | results of this cycle | medium |
 
 ## Dependencies between workstreams
 
 1. Detector inventory (#338) and the fair comparison (#345) gate the performance maps (#312) and any selector (#322, #346). Doing selection before fairness would learn the unfairness.
 2. Literature (#302) gates the taxonomy mapping (#310) and the novelty claim of the paper (#325).
-3. Natural versus injected protocols (#311) gate the Explorer's honest-denominator views and the wording of every study already run.
+3.
 4. Streaming and latency (#337, #343) need the batch and event-window variance estimates before their sizing is meaningful.
 5. The confirmatory program (#331) needs a decision between the candidate designs; it does not need new data.
 

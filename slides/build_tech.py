@@ -126,12 +126,10 @@ def build():
         ("Not established", "Simulated, by the same author as the methods: no causal discovery, no real incident, forecasting too weak to act on."),
     ], ["Built for a person to decide, not to act alone.", "[step 1] Grouping.", "[step 2] Ranking with abstention.", "[step 3] Read only.",
         "[step 4] These limits come with the feature."])
-    rows(deck, "explorer", "ink", "Analytics", "Numbers reach readers only through generators", [
+    rows(deck, "numbers", "ink", "Analytics", "Numbers reach readers only through generators", [
         ("Publication facts", "The manuscript and both decks read generated values; tests compare them with stored evidence."),
         ("KPI catalog", "Each ratio names its denominator; a missing source shows as not available."),
-        ("Thesis Explorer", "A private, local, read-only view of datasets, faults, detectors, uncertainty and alert trade-offs."),
-        ("Not published", "The Explorer and the decks are not deployed anywhere."),
-    ], ["One path from evidence to page.", "[step 1] No hand-typed results.", "[step 2] No silent zeros.", "[step 3] Local only.", "[step 4] No hosting."])
+    ], ["One path from evidence to page.", "[step 1] No hand-typed results.", "[step 2] No silent zeros."])
     groups = {}
     for tech in REGISTER:
         groups.setdefault(tech["status"], []).append(tech["name"])
@@ -145,8 +143,7 @@ def build():
         ("make aiops", "Re-evaluates detection, diagnosis and the model lifecycle on simulated incidents."),
         ("make incident-drill", "Injects faults into a temporary broker and database and watches the alerts. Needs Docker."),
         ("make warehouse", "Builds and tests the dbt warehouse. Needs the warehouse dependency group and DBT_BIN."),
-        ("make explorer-check", "Checks the private local Explorer against its sources."),
-    ], ["Nothing shown in a demonstration enters the thesis results.", "[step 1] Pipeline.", "[step 2] Operations.", "[step 3] Fault drill.", "[step 4] Warehouse.", "[step 5] Explorer."])
+    ], ["Nothing shown in a demonstration enters the thesis results.", "[step 1] Pipeline.", "[step 2] Operations.", "[step 3] Fault drill.", "[step 4] Warehouse."])
     rows(deck, "limits", "paper", "Limits", "What this engineering does not show", [
         ("Production", "One machine, synthetic scenarios, no real operator and no production load."),
         ("Science", "Tests and mutation checks bound the code, not the validity of a claim."),

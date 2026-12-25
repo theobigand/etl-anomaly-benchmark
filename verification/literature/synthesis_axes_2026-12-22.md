@@ -1,6 +1,6 @@
 # Per-axis synthesis, 2026-12-22
 
-Companion to `synthesis_axes.md`, which is unchanged. Model-assisted desk research, not a systematic review. It does not meet the protocol stop rule and supports no claim that a gap exists.
+Companion to `synthesis_axes.md`, which is unchanged. Automated desk research, not a systematic review. It does not meet the protocol stop rule and supports no claim that a gap exists.
 
 **Depth.** "Partial (today)" means the PDF was downloaded, converted with `pdftotext`, and the named sections were read. "Record" means an earlier reading logged in this folder and not repeated. "Abstract" and "search summary" are pointers, not evidence. Figures, most appendices and most result tables were not checked. Each novelty line defaults to speculative.
 
@@ -138,7 +138,7 @@ Khatri and Brown (2010) was removed from the paper, neither having been read at 
 
 ## Consolidation, 2026-12-24
 
-Model-assisted. The manuscript sections and slide sources were searched for novelty wording ("novel",
+Automated. The manuscript sections and slide sources were searched for novelty wording ("novel",
 "first to", "first study", "to our knowledge", "contribution"): no claim of novelty was found, so no
 claim depends on an unevaluated result. Source reading is unchanged for the manuscript: Holm (1979)
 is cited for attribution with a note that the original was not consulted; Khatri and Brown is no

@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTER = json.loads((ROOT / "docs/architecture/technology_register.json").read_text())
 TECHNOLOGIES = REGISTER["technologies"]
 sys.path.insert(0, str(ROOT / "research"))
-import site_export as se  # noqa: E402
 
 
 def unsupported(edges, root=ROOT):
@@ -26,9 +25,7 @@ def unsupported(edges, root=ROOT):
 
 
 def test_every_drawn_edge_has_code_support_between_drawn_nodes():
-    nodes = {n["id"] for plane in se.ARCHITECTURE_PLANES for n in plane["nodes"]}
     assert unsupported(REGISTER["edges"]) == []
-    assert all(e["from"] in nodes and e["to"] in nodes for e in REGISTER["edges"])
 
 
 def test_a_seeded_edge_without_support_is_reported():
@@ -39,7 +36,6 @@ def test_a_seeded_edge_without_support_is_reported():
 
 def test_every_named_path_exists():
     named = [p for t in TECHNOLOGIES for p in t["consumers"] + t["evidence"]]
-    named += [n["path"] for plane in se.ARCHITECTURE_PLANES for n in plane["nodes"]]
     assert [p for p in named if not (ROOT / p).exists()] == []
 
 
@@ -62,16 +58,6 @@ def test_every_declared_dependency_and_container_package_is_registered():
     compose = (ROOT / "platform/compose.yaml").read_text()
     for packages in re.findall(r'PACKAGES: "([^"]*)"', compose):
         declared += packages.split()
-    site = json.loads((ROOT / "site/package.json").read_text())
-    declared += list(site["dependencies"])
     names = {re.split(r"[<>=!~\[; ]", d)[0].lower() for d in declared}
     registered = {p for t in TECHNOLOGIES for p in t["packages"]}
     assert names - registered == set()
-
-
-def test_the_explorer_list_is_generated_from_the_register():
-    shown = [t["name"] for t in TECHNOLOGIES if "explorer_layer" in t]
-    assert [s["name"] for s in se.TECHNOLOGY_STACK] == shown
-    assert [
-        {k: e[k] for k in ("from", "to", "label")} for e in REGISTER["edges"]
-    ] == se.ARCHITECTURE_EDGES

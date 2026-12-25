@@ -144,19 +144,10 @@ number,title,state,old_milestone,new_milestone,ticked,unticked,klass
 182,[Platform A14] Probable root-cause identification and diagnostic evaluation,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
 183,[Platform A15] Failure prediction feasibility,closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
 184,"[Platform A16] AIOps tracking, replayed inference demo and model documentation",closed,Platform 06 — Intelligent Observability and AIOps,Platform 06 — Intelligent Observability and AIOps,1,0,closed-all-criteria-ticked
-185,[Platform P01] Analytical models and KPIs,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
-186,[Platform P02] Interactive scientific and analytical dashboard,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
-187,[Platform P03] CI and local verification for optional services,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
-188,[Platform P04] Architecture and technical documentation,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
-189,[Platform P05] End-to-end demonstration scenarios and incident investigation case study,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
-190,[Platform P06] Portfolio case study,closed,Personal Thesis Explorer,Personal Thesis Explorer,1,0,closed-all-criteria-ticked
 191,[Tracker] ETL Anomaly Benchmark platform roadmap,open,Final Thesis Release,M01 Strategic Reconciliation,2,0,open-moved
 200,[Governance] Roadmap synchronization workflow still requires exactly 415 tasks,closed,Final Thesis Release,Final Thesis Release,1,1,closed-partly-ticked-needs-criterion-review
 258,"[Platform E09] Protocol-specific registry execution engine, dry-run resolution, and 235-group utilization audit",closed,Scientific Execution Engine,Scientific Execution Engine,5,0,closed-all-criteria-ticked
-259,[Publication] First-principles reconstruction of academic paper and oral defense presentation,closed,Personal Thesis Explorer,M18 Scientific Publication,0,4,closed-reopened
-260,[Platform P08] Standalone interactive thesis exploration website and GitHub Pages deployment,open,Personal Thesis Explorer,M16 Explorer and Design System,5,2,open-moved
 266,[Platform E09] Full-corpus scientific utilization: every acquired dataset evaluated,open,Scientific Execution Engine,M04 Dataset Engineering,4,2,open-moved
-267,"[Platform S04] Local-only thesis deliverables: paper, defense slides and personal Thesis Explorer",open,Personal Thesis Explorer,M16 Explorer and Design System,3,3,open-moved
 268,[Engine] Execute the unit-level statistical pilot and record results,closed,Statistical Validation,Statistical Validation,4,0,closed-all-criteria-ticked
 269,[Corpus] Per-cohort execution and evaluation of all 235 groups,open,Full-Corpus Evaluation,M04 Dataset Engineering,2,3,open-moved
 270,[Governance] Separate ledger vocabulary: scientifically_approved vs executable,closed,Scientific Execution Engine,Scientific Execution Engine,4,0,closed-all-criteria-ticked

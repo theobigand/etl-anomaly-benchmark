@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Destination | `PHILIPS USB/etl-thesis-backup-2026-12-22/` |
+| Destination | `<backup drive>` |
 | Device | USB removable drive, 63.7 GB, FAT32, volume UUID 8E6C28E0-7389-37F5-86DA-9DF3CFF59422 |
 | Independence | a physically separate USB device (`diskutil`: external, physical); the internal disk is Apple Fabric |
 | Format | one `tar.zst` stream per directory, split into parts under 2 GiB; tool `tools/backup_evidence.py` |
@@ -25,7 +25,7 @@ The drive is FAT32, which holds neither symlinks (205 in these directories) nor 
 ## Incremental use and restore
 
 ```sh
-python tools/backup_evidence.py --root "THESIS_DIR" --dest "/Volumes/PHILIPS USB/etl-thesis-backup-2026-12-22" --only scientific-artifacts/NEW_STUDY
+python tools/backup_evidence.py --root "THESIS_DIR" --dest "<backup drive>" --only scientific-artifacts/NEW_STUDY
 cat DIRECTORY-STAMP.tar.zst.part* | zstd -dc | tar -xf - -C RESTORE_DIR
 ```
 

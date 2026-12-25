@@ -1,6 +1,6 @@
 # Manuscript review record against the 28 owner-review tasks (volume 10)
 
-Date: 2026-12-06. Evidence class: model-assisted review of the manuscript against archived evidence (see
+Date: 2026-12-06. Evidence class: automated review of the manuscript against archived evidence (see
 `docs/roadmap/REVIEW_POLICY.md`). This record does not approve anything: every owner-approval cell is **pending** until the owner
 records a decision, and the 28 tasks stay unticked in the canonical checklists.
 
@@ -12,7 +12,7 @@ generated from archived evidence by `paper/gen/` and are held to the same figure
 | Finding | Correction | Where (page) | Evidence |
 |---|---|---|---|
 | A. Two capacity statements | The sigma 0.10 table is labelled superseded planning. A D-15 sizing table gives 416 required, 22 usable unexposed, deficit 394, with the 56, 34, 22 chain. Confirmation is not feasible and confirmatory execution is not authorized; the completed studies are exploratory and the protocol is unchanged. | Abstract p. 1; Capacity, p. 8; Results intro and program, p. 11 | `verification/d15_application_2026-12-04.md`, `verification/d15_feasibility_review_2026-12-06.md`, pilot sizing report |
-| B. Review and freeze wording | Status paragraph states the delegated D-01 to D-17 decisions after a documented model-assisted review, the purpose-scoped execution gate, and that the pilot and exploratory studies already ran. The "independent review, then pilot" next step is replaced by the acquisition-or-amendment decision. | p. 1 to 2; Conclusion p. 18 | `docs/roadmap/REVIEW_POLICY.md`, `DELEGATED_DECISIONS_2026-12-04.md`, `verification/evidence/scientific_scope/scope_registry.json` |
+| B. Review and freeze wording | Status paragraph states the delegated D-01 to D-17 decisions after a documented automated review, the purpose-scoped execution gate, and that the pilot and exploratory studies already ran. The "independent review, then pilot" next step is replaced by the acquisition-or-amendment decision. | p. 1 to 2; Conclusion p. 18 | `docs/roadmap/REVIEW_POLICY.md`, `DELEGATED_DECISIONS_2026-12-04.md`, `verification/evidence/scientific_scope/scope_registry.json` |
 | C. Missing studies | S1, E1b with its amendment, F1 (negative result, alert budget against compute cost) and operational performance (hardware, timeouts, limits, no production-scale claim) are reported with denominators. | p. 10 to 12 | `ts_scaling_sensitivity_*`, `exploratory_e1b_*`, `exploratory_fusion_f1_results_*`, `operational-performance*` |
 | D. Equivalence wording | "match Isolation Forest" is replaced by a statement of no ranking and no equivalence. | Discussion p. 17 | `verification/evidence/validity/summary.md` |
 | E. No explicit RQ answers | Table of RQ1 to RQ4: studies, what is supported, what is not, what is unanswered. | p. 14 | `cross_study_synthesis_2026-12-05.md` |
@@ -61,14 +61,14 @@ every owner approval stays pending, and the four items T307, T309, T315 and T324
 No owner approval is recorded. No detector was rerun and no reserved outcome was inspected. Only the macros that feed the new text were
 cross-checked against evidence; the pool, cost and platform tables are unchanged from the earlier build.
 
-## Adversarial review, 2026-12-10 (model-assisted)
+## Adversarial review, 2026-12-10 (automated)
 
 Reviewer: a same-provider model subagent, read-only, given the manuscript and the evidence directory; a second pass by a separate reviewer subagent audited the fixes. Neither is human review. Further findings of that second pass: the 22 usable clusters include one below-floor cluster (now disclosed), the declarations of funding and competing interests are withheld pending owner attestation, and the human-review test was narrowed to an allowlist of the two disclosure sentences.
 
 | Finding | Disposition |
 |---|---|
 | C1 design-time allocation versus executed use | Fixed: generated Table V of design-time cohort by study use; cohort caption and the disjointness sentence corrected. |
-| C2 AI-involvement declaration | Fixed for the disclosure of the language-model role; the funding, competing-interest and integrity statements are now explicitly pending the owner (D10), not asserted. Detail: the declarations and the status paragraph state the delegation, the model-assisted writing and review, and that no independent human review of the decisions took place. The retired-wording test now rejects only positive claims (negated disclosures are allowed). Institutional rules are not asserted (owner decision D10). |
+| C2 AI-involvement declaration | Fixed for the disclosure of the language-model role; the funding, competing-interest and integrity statements are now explicitly pending the owner (D10), not asserted. Detail: the declarations and the status paragraph state the delegation, the automated writing and review, and that no independent human review of the decisions took place. The retired-wording test now rejects only positive claims (negated disclosures are allowed). Institutional rules are not asserted (owner decision D10). |
 | S1 contrast definition | Fixed: the contrast and the unit-level rules are defined. |
 | S2 primary endpoint | Reconciled by explanation: the family structure is the earlier registration, D-06 narrowed the single sized confirmatory contrast; stated in the design section. Not changed retrospectively. |
 | S3 threshold claim | Reworded to the measured statement (precision moves by an order of magnitude on identical scores). |

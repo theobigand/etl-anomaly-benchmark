@@ -1,4 +1,4 @@
-# Search for further annotated datasets (model-assisted reading through page extraction; checksums of the two adopted files were verified after download)
+# Search for further annotated datasets (automated reading through page extraction; checksums of the two adopted files were verified after download)
 
 
 **No labelled ETL or data-quality dataset turned up in this search.** Every candidate below is operational telemetry. PreDist is the best new option, followed by MetroPT-3.

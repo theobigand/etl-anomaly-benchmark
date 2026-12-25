@@ -4,7 +4,7 @@
     "head": "2bbeef1a5d23c04842d3fcb68c88cad89f28d39d",
     "branch_at_start": "main",
     "worktree_clean": true,
-    "python_env": "/Users/theo/miniconda3/envs/etl-benchmark (python is not on the default PATH)",
+    "python_env": "<home>/miniconda3/envs/etl-benchmark (python is not on the default PATH)",
     "confirmed_defects": [
       "verify_real.main exits 0 with an empty dataset registry (all([]) is True); reproduced",
       "check_mutation.classify accepts negative counts that offset the sum (killed=100, survived=-5, total=95 gives PASS at 105%); reproduced",

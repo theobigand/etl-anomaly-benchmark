@@ -54,7 +54,7 @@ AREA = {
 STALE_LABELS = ("roadmap:C-optional", "roadmap:D-future", "status:if-time", "status:awaiting-owner")
 DOD = (
     "All acceptance criteria are met and each is backed by a recorded command, test or artifact; "
-    "relevant tests and gates pass locally; the paper, slides and Explorer are updated or a "
+    "relevant tests and gates pass locally; the Paper and slides are updated or a "
     "justified no-change outcome is recorded; no protected evidence was opened; the issue body "
     "lists what was not checked."
 )

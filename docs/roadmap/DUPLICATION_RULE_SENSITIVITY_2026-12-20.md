@@ -38,6 +38,6 @@ result is reproduced, not only reconstructed.
 - Limits: a column-value match does not prove a shared origin (common standard measures), and a lack of match does not prove independence (other upstream sources, different samples of the same process).
   Impact on clusters merges candidate clusters linked by a match and removes candidates that match an exposed table, which is a rule of this analysis, not a registered one.
 
-## Paper, slides, Explorer
+## Paper, slides
 
 No change: none reports the duplication audit; justified no-change.

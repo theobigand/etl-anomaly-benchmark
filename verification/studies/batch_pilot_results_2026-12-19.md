@@ -44,7 +44,7 @@ almost none is between sources.
 
 ## Not done
 
-Paper, slides and Explorer still describe the batch pilot as not run (to be updated from this note); the proposed units for event windows, relational loads and
+Paper and slides still describe the batch pilot as not run (to be updated from this note); the proposed units for event windows, relational loads and
 document batches; a sensitivity analysis at matched false-alert rate.
 
 ## Post hoc: the contrast without an alert threshold (added after the main result)

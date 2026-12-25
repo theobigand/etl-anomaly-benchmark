@@ -24,9 +24,9 @@ Milestones were reorganized on 2026-12-02 around completing the thesis; renames 
 | Scientific Execution Engine | Platform 02 | Unit executor merged, governed and validated on synthetic fixtures for every protocol |
 | Statistical Validation | Thesis 02 | #153 review and D-01..D-17 recorded; pilot (#268) analysed |
 | Full-Corpus Evaluation | Thesis 03 | Every suitable group evaluated (#269, #131) or an honest recorded blocker |
-| Scientific Results and Analysis | Thesis 04 | Results integrated into paper, deck and Explorer from shared facts |
+| Scientific Results and Analysis | Thesis 04 | Results integrated into paper and deck from shared facts |
 | Research Platform Validation | Platform 03 | Archived raw outputs of local platform checks (#271) |
-| Personal Thesis Explorer | Platform 07 | Local Explorer and deck verified in a browser; accessibility audit (#260) |
+| reading tools | Platform 07 | Local deck verified in a browser; accessibility audit (#260) |
 | Academic Publication and Defense | Thesis 06 | Owner attestations and school rules recorded (#101); defense packaging (#272) |
 | Final Thesis Release | Thesis 07 | Certification rerun at the final commit; independent attestation path (#84) |
 

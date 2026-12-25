@@ -6,7 +6,7 @@ with 98 exclusions in `verification/mutation_equivalence.json`: 4 owner records 
 records are sole-author decisions (`sole_author_owner_review`), not independent peer review. This file changes no
 owner-governed verdict. To revoke a record, set its `verdict` to `rejected` (the validator then counts the mutant by its
 actual outcome) and rerun the campaign aggregation; to keep it, do nothing. The review of 2026-11-18 (section 6) was
-done by the assistant with direct probes and deterministic checks, not by an independent reviewer.
+done by automated analysis with direct probes and deterministic checks, not by an independent reviewer.
 
 **What changed since the first version of this packet.** The review found that `PyODDetector.fit` left a half-fitted detector
 when it raised. It was corrected (`5de925a`), `ml.py` was remeasured natively (248/261), and its records were rebound

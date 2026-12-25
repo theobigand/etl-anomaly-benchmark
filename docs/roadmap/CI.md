@@ -11,7 +11,7 @@
 | `fast-shard-0` to `fast-shard-3` | `make verify-shard SHARD=n SHARDS=4` | after `checks` |
 | `test` | `make verify-fast-merge`, `make verify-tools` | after all shards |
 | `platform` | `make verify-platform` | after `checks` |
-| `faults`, `slides`, `website` | fault injection, deck, thesis explorer | immediately |
+| `faults`, `slides`, `website` | fault injection, deck, reading tools | immediately |
 
 `faults` has no prerequisite on purpose: GitHub counts a skipped required check as passing. For the same reason `test`
 always runs, and its first step fails unless `checks` and every shard succeeded.

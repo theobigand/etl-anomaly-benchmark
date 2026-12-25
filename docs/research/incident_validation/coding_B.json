@@ -1,5 +1,5 @@
 {
- "coder": "B (a separate model instance given only the incident text and the taxonomy leaves; model-assisted, not a human)",
+ "coder": "B (a separate model instance given only the incident text and the taxonomy leaves; automated, not a human)",
  "coding": {
   "I1": {
    "primary": "NONE",

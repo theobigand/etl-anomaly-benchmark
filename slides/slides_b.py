@@ -447,7 +447,7 @@ def build(deck, d):
         f"[step 1] Enough unexposed clusters: {d.PROG['required']} are needed and {d.PROG['usable_cap']} remain, because the exploratory studies exposed the rest.",
         "[step 2] Outcome-blind acquisition under an authorisation record, or a prospectively amended design approved by the owner. The sizing and the protocol have not been changed.",
         "[step 3] The owner authorises the confirmatory purpose. It is not scopable in the executor until the sizing is satisfied.",
-        "[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory, and the review behind the design decisions was model-assisted.",
+        "[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory,",
     ], steps=4, layout="statement + chain")
 
     # ---------------------------------------------------------------- limitations

@@ -90,7 +90,7 @@
       "counts": {},
       "total": 0,
       "seconds": 29,
-      "tail": "^^^^^^^^^^^^^^^^\n  File \"/Users/theo/.cache/etl-mutation-venv/lib/python3.11/site-packages/mutmut/__main__.py\", line 815, in collect_source_file_mutation_data\n    assert filtered_mutants, f\"Filtered for specific mutants, but nothing matches\\n\\nFilter: {mutant_names}\"\n           ^^^^^^^^^^^^^^^^\nAssertionError: Filtered for specific mutants, but nothing matches\n\nFilter: ('etl_benchmark.config.*',)\n"
+      "tail": "^^^^^^^^^^^^^^^^\n  File \"<home>/.cache/etl-mutation-venv/lib/python3.11/site-packages/mutmut/__main__.py\", line 815, in collect_source_file_mutation_data\n    assert filtered_mutants, f\"Filtered for specific mutants, but nothing matches\\n\\nFilter: {mutant_names}\"\n           ^^^^^^^^^^^^^^^^\nAssertionError: Filtered for specific mutants, but nothing matches\n\nFilter: ('etl_benchmark.config.*',)\n"
     },
     "verification/mutation_shards.py": {
       "sha256": "d80906745f22ad940088512872d5e1c9def204bf7bd855338879fd4966e2f39e",
@@ -1091,7 +1091,7 @@
       "counts": {},
       "total": 0,
       "seconds": 28,
-      "tail": "^^^^^^^^^^^^^^\n  File \"/Users/theo/.cache/etl-mutation-venv/lib/python3.11/site-packages/mutmut/__main__.py\", line 815, in collect_source_file_mutation_data\n    assert filtered_mutants, f\"Filtered for specific mutants, but nothing matches\\n\\nFilter: {mutant_names}\"\n           ^^^^^^^^^^^^^^^^\nAssertionError: Filtered for specific mutants, but nothing matches\n\nFilter: ('etl_benchmark.__init__.*',)\n"
+      "tail": "^^^^^^^^^^^^^^\n  File \"<home>/.cache/etl-mutation-venv/lib/python3.11/site-packages/mutmut/__main__.py\", line 815, in collect_source_file_mutation_data\n    assert filtered_mutants, f\"Filtered for specific mutants, but nothing matches\\n\\nFilter: {mutant_names}\"\n           ^^^^^^^^^^^^^^^^\nAssertionError: Filtered for specific mutants, but nothing matches\n\nFilter: ('etl_benchmark.__init__.*',)\n"
     },
     "src/etl_benchmark/__main__.py": {
       "sha256": "ce874443e956a2e7fdec2d24b56b7b595ce6098c1432890b1fe2b6fe502403de",
@@ -1123,7 +1123,7 @@
       "counts": {},
       "total": 0,
       "seconds": 28,
-      "tail": "^^^^^^\n  File \"/Users/theo/.cache/etl-mutation-venv/lib/python3.11/site-packages/mutmut/__main__.py\", line 815, in collect_source_file_mutation_data\n    assert filtered_mutants, f\"Filtered for specific mutants, but nothing matches\\n\\nFilter: {mutant_names}\"\n           ^^^^^^^^^^^^^^^^\nAssertionError: Filtered for specific mutants, but nothing matches\n\nFilter: ('etl_benchmark.quality.__init__.*',)\n"
+      "tail": "^^^^^^\n  File \"<home>/.cache/etl-mutation-venv/lib/python3.11/site-packages/mutmut/__main__.py\", line 815, in collect_source_file_mutation_data\n    assert filtered_mutants, f\"Filtered for specific mutants, but nothing matches\\n\\nFilter: {mutant_names}\"\n           ^^^^^^^^^^^^^^^^\nAssertionError: Filtered for specific mutants, but nothing matches\n\nFilter: ('etl_benchmark.quality.__init__.*',)\n"
     },
     "research/cost_study.py": {
       "sha256": "c754219c7d3e61d00b1cff8c228bc9c5b6c75b591558ecea2359049611378b58",

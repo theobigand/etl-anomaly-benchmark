@@ -1,7 +1,7 @@
 #!/bin/bash
 # Controlled replay of the archived experiments on a clean commit (see verification/report.md, earlier replays).
-cd "/Users/theo/Developer/school/esilv/Master Thesis Bootcamp/etl-anomaly-benchmark" || exit 2
-PY=/Users/theo/miniconda3/envs/etl-benchmark/bin/python
+cd "<repo>" || exit 2
+PY=<home>/miniconda3/envs/etl-benchmark/bin/python
 L=/tmp/replay-logs
 export PYTHONPATH=src
 echo "HEAD $(git rev-parse HEAD)" | tee $L/00-start.txt

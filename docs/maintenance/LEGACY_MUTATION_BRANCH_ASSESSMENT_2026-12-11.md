@@ -1,6 +1,6 @@
 # Assessment of `feat/risk-tiered-mutation-policy` (2026-12-11)
 
-Evidence class: Git comparison of file contents, reproducible with the commands below. Model-assisted. The branch is untouched: it is neither merged, rewritten nor deleted.
+Evidence class: Git comparison of file contents, reproducible with the commands below. Automated. The branch is untouched: it is neither merged, rewritten nor deleted.
 
 ## Method
 

@@ -606,7 +606,7 @@
   "acceptance": [
    "Note committed before numbers are read",
    "E4 budget, curator concentration, repeated participation and missingness handled",
-   "Paper, slides and Explorer synchronised"
+   "Paper and slides synchronised"
   ],
   "evidence": "Note, outputs, sync record.",
   "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
@@ -803,7 +803,7 @@
   "non_goals": "Embeddings without evidence.",
   "acceptance": [
    "Drain3 compared with the in-repo miner or removed with justification",
-   "Explorer labels are accurate",
+   "reading tools labels are accurate",
    "Actual use verified"
   ],
   "evidence": "Comparison report.",
@@ -912,7 +912,7 @@
   "acceptance": [
    "Least privilege and audit trail",
    "Untrusted inputs treated as data",
-   "No model-assisted review presented as human attestation"
+   "No automated review presented as human attestation"
   ],
   "evidence": "Prototype run record.",
   "authorization": "Authorized by the 2026-12-11 owner brief (engineering, synthetic data, local only)."
@@ -991,8 +991,8 @@
  },
  {
   "key": "EX-01",
-  "milestone": "M16 Explorer and Design System",
-  "title": "[Explorer] Original coherent design system shared by Explorer and presentations",
+  "milestone": "M16 reading tools and Design System",
+  "title": "[Reading tools] Original coherent design system shared by reading tools and presentations",
   "priority": "p1",
   "origin": "Owner brief section 8",
   "depends": "-",
@@ -1000,7 +1000,7 @@
   "scope": "Tokens, components, documentation.",
   "non_goals": "Generic templates.",
   "acceptance": [
-   "Tokens used by Explorer and slides",
+   "Tokens used by slides",
    "Accessibility checks pass",
    "Rendered output inspected"
   ],
@@ -1009,13 +1009,13 @@
  },
  {
   "key": "EX-02",
-  "milestone": "M16 Explorer and Design System",
-  "title": "[Explorer] Comprehensive local exploration environment with honest denominators and uncertainty",
+  "milestone": "M16 reading tools and Design System",
+  "title": "[Reading tools] Comprehensive local exploration environment with honest denominators and uncertainty",
   "priority": "p1",
   "origin": "#260; owner brief section 8",
   "depends": "EX-01, ST-02",
   "objective": "Dataset, detector, mechanism and protocol comparisons; interactive filtered statistics; architecture maps and flows; consultation only.",
-  "scope": "Explorer features.",
+  "scope": "reading tools features.",
   "non_goals": "Hosting; launch controls.",
   "acceptance": [
    "Denominators visible",
@@ -1027,8 +1027,8 @@
  },
  {
   "key": "EX-03",
-  "milestone": "M16 Explorer and Design System",
-  "title": "[Explorer] Professional case study with actual results and demonstrable workflows",
+  "milestone": "M16 reading tools and Design System",
+  "title": "[Reading tools] Professional case study with actual results and demonstrable workflows",
   "priority": "p2",
   "origin": "#190; S14a",
   "depends": "ST-02",
@@ -1082,7 +1082,7 @@
  {
   "key": "DR-03",
   "milestone": "M17 Documentation and Reproducibility",
-  "title": "[Docs] Versioned generation pipeline for paper, slides, Explorer and documentation from authoritative facts",
+  "title": "[Docs] Versioned generation pipeline for Paper, slides and documentation from authoritative facts",
   "priority": "p1",
   "origin": "Owner brief section 9",
   "depends": "-",

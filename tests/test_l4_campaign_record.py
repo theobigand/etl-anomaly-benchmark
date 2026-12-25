@@ -143,8 +143,10 @@ def test_the_two_records_hold_exactly_the_classified_units_with_their_current_le
 ):
     supplement = supplementary_modules()
     assert not set(record["modules"]) & set(supplement)
-    assert set(record["modules"]) | set(supplement) == set(policy["units"])
-    for path, unit in {**record["modules"], **supplement}.items():
+    # the record is historical: a module removed since the campaign stays in it
+    current = {p: u for p, u in {**record["modules"], **supplement}.items() if (ROOT / p).exists()}
+    assert set(current) == set(policy["units"])
+    for path, unit in current.items():
         assert unit["level"] == policy["units"][path]["level"], path
         assert unit["threshold"] == policy["thresholds"][unit["level"]], path
 

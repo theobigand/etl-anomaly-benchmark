@@ -2,51 +2,27 @@
 
 ![ci](https://github.com/theobigand/etl-anomaly-benchmark/actions/workflows/ci.yml/badge.svg)
 
-A reproducible benchmark comparing three families of anomaly detectors for data quality (rule-based, classical ML, deep learning), each run inside a small ETL pipeline rather than in isolation. This is the code for my master's thesis at ESILV.
+Code and evidence for my master's thesis at ESILV, *Controlled Batch-Level and Protocol-Aware Data-Quality Fault Detection and Operational Observability in ETL-Style Data Loads*.
 
-The question it tries to answer: does adding machine learning to an ETL pipeline actually improve anomaly detection over plain rules, and if so, for which kinds of anomalies? The planned original contribution is a per-anomaly-type comparison (a method-by-type heatmap on a controlled synthetic dataset), which existing benchmarks such as ADBench measure only in aggregate.
+It asks when learned anomaly detectors find data-quality faults in ETL-style loads better than rules, for which kinds of faults, and at what cost. Faults are injected under fixed protocols, the unit of analysis is the group of related sources, and every result so far is **exploratory**: no confirmatory study has been run.
 
-> Theo Bigand, ESILV M1/M2, 2026-2027
+> Theo Bigand, ESILV M2 Data and AI, 2026-2027
 
-## Publications and Interactive Thesis Explorer
+## Publications
 
 - **Manuscript (version-controlled, not a release):** [`paper/`](paper/) (IEEEtran, 31 pages), built PDF [`paper/main.pdf`](paper/main.pdf); numbers and tables are generated from the archived evidence (`paper/build.sh`, `make paper`).
 - **Defence deck (version-controlled, not a release):** [`slides/`](slides/) (cobalt identity, 49 main slides and 8 backups), runnable [`slides/deck.html`](slides/deck.html) and [`slides/deck.pdf`](slides/deck.pdf) (`make slides`, `make verify-slides`); technical companion deck [`slides/tech/`](slides/tech/).
-- **Thesis Explorer (local only, `private/explorer/`; never deployed):** interactive explorer of the repository, served on loopback. The earlier static site in `site/` is not deployed either.
 - Build, maintenance and storage commands: [`docs/maintenance/THESIS_DELIVERABLES.md`](docs/maintenance/THESIS_DELIVERABLES.md). Tracking the manuscript and the deck is not a release, a DOI or a deployment.
 - **Corpus and evidence state (2026-12-24):** 235 registered provenance groups (231 linked clusters); exploratory studies have stored runs on 182 of them and on 25 newly acquired tables; 23 groups are reserved and never evaluated. No confirmatory study has been run. See [`docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md`](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md).
-- **Website verification commands:** `make export-site-data`, `make build-site`, and `make verify-site`.
 
 ## Status
 
-- [x] ETL pipeline as composable stages (extract, transform, detect, load)
-- [x] Common `Detector` interface (fit / predict / score, PyOD-compatible)
-- [x] Rule-based detectors: Z-score, IQR, Great Expectations
-- [x] Classical ML detectors (via PyOD): Isolation Forest, LOF, One-Class SVM, ECOD, COPOD, HBOS, KNN, PCA
-- [x] Neural detectors (opt-in, PyTorch, CPU): autoencoder, VAE, Deep SVDD, DIF, AE1SVM, LUNAR; the LSTM autoencoder stays in `research/`
-- [x] Synthetic dataset (6 anomaly types), per-type recall + precision, heatmap
-- [x] Evaluation protocol: stratified 70/15/15 split, 5 seeds, mean ± std
-- [x] ML contamination read from the train-set prevalence
-- [x] Real and synthetic data: a pool of 152 open datasets, with Credit Card Fraud, Cardio (rare anomalies) and Water Quality worked out as examples, plus Faker-generated synthetic datasets
-- [x] Time-aware `drift` detector; injection severity is a tunable multiplier
-- [x] Precision-recall curves, contamination sweep, detection-vs-severity curves
-- [x] CI (GitHub Actions: ruff + pytest)
-- [x] CPU reconstruction autoencoder (opt-in: registered, not yet in the thesis tables)
-- [x] Chronological split and a windowed drift monitor, tested separately from the row-level metrics
-- [x] Causal sliding windows with leakage and alignment tests, ready for a sequence model
-- [x] Pool of 152 open datasets, pinned by checksum (`verification/dataset_pool.md`)
-- [x] Typed anomaly injection on 42 real tables (`verification/typed_injection.md`)
-- [x] Benchmark on the 100 labelled pool problems: `python research/labelled_benchmark.py --output <dir>` then `python research/labelled_summary.py --runs <dir> --output <dir>` (`verification/labelled_pool.md`, results in `verification/evidence/labelled_pool/`)
-- [x] Every study extended to the whole pool (`verification/pool_extension.md`, results in `verification/pool_extension_results.md`, archives in `verification/evidence/pool_extension/`): one-pass run on the 100 labelled problems (`python research/pool_full.py`), typed injection and severity on the 58 eligible tables (`python research/pool_typed.py eligibility|reference|severity`), end-to-end pipeline on the 152 datasets (`python research/pool_etl.py`), chronological split on the 5 labelled datasets with a time variable (`python research/pool_chrono.py`, `python research/time_scan.py`), file check (`make verify-pool`)
-- [x] Chronological pilot, LSTM autoencoder pilot, cost study
-- [x] Autoencoder and LSTM autoencoder rows in the per-type matrix, trained to convergence (`verification/deep_typed.md`, `.venv/bin/python research/deep_typed.py --output <dir>`)
-- [x] Two further synthetic schemas, transactions and sensors (`verification/multi_schema.md`, `python research/multi_schema.py --output <dir>`)
-- [x] Related work with verified references (`verification/references.md`) and the IMRaD manuscript: research questions in the introduction, studies and hypotheses in Methods, results by research question, answers in the Discussion, verification and per-dataset tables in appendices
-- [x] Complete detector registry: 8 classical and 6 neural detectors added, every study rerun, 6 pre-registered hypotheses (`verification/full_registry.md`, results in `verification/full_registry_results.md`; neural runs: `python research/full_registry.py real|synthetic --output <dir>`, `research/labelled_benchmark.py --methods deep`, `research/typed_run.py --methods deep`, `research/multi_schema.py --methods deep`; tables and figures: `python research/full_registry_summary.py`)
-- [x] Decision-level study under temporal shift on Credit Card and Bank Marketing (`verification/temporal_decision.md`, `python research/temporal_decision.py --output <dir>`)
-- [ ] Coverage gaps of the pool studies (ineligible tables, more datasets with a time variable, failed pipeline measures, fit-size and tuning ablation, isolated timings, archive replay, labelling sensitivity, independent attestation): issues #77 to #84
-- [ ] More imbalanced real datasets
+The manuscript, both decks and the engineering platform are built. The thesis is not submitted: the author's reading, the school's submission rules and the signed declarations remain.
 
+- What the results do and do not support: the [manuscript](paper/main.pdf) and the [claim-to-evidence map](docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-24.md)
+- Frozen list of studies and run counts: [exploratory evidence baseline](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md)
+- How to reproduce: [reproduction record](docs/roadmap/REPRODUCTION_2026-12-24.md)
+- What is left: [remaining obligations](docs/roadmap/REMAINING_OBLIGATIONS_2026-12-24.md) and the open [issues](https://github.com/theobigand/etl-anomaly-benchmark/issues)
 
 ## Datasets
 
@@ -92,7 +68,10 @@ make synthetic   # writes data/synthetic.csv from src/etl_benchmark/synthetic.py
 ## Usage
 
 ```bash
+make help              # list every target
 make pipeline          # ETL demo: run one detector through the pipeline
+make aiops             # operational model, gates and incident records on synthetic data
+make incident-drill    # injected faults on a real Kafka to PostgreSQL pipeline (needs Docker)
 make benchmark         # Credit Card Fraud, 5 seeds, stratified split
 make benchmark-water   # Water Quality
 make benchmark-cardio  # fetch + benchmark the rare-anomaly Cardio dataset
@@ -100,6 +79,8 @@ make synthetic         # generate the per-anomaly-type dataset
 make heatmap           # multi-seed per-type benchmark -> paper/figures/heatmap_synthetic.png
 make curves            # precision-recall curves + Isolation Forest contamination sweep
 make severity          # detection-rate versus injection-severity curves
+make paper             # rebuild the manuscript from the archived evidence
+make verify-slides     # layout, motion and accessibility checks on the defence deck
 make test              # pytest
 make lint              # ruff check + format check
 make verify-fast       # offline tests, coverage and evidence
@@ -159,9 +140,9 @@ python experiments/run_benchmark.py --dataset water_quality --seeds 42
 python experiments/run_synthetic_benchmark.py --seeds 42 --rows 3000   # quick
 ```
 
-## Current results
+## First study: three worked examples
 
-Mean over 5 seeds on the 15% held-out test split.
+These tables are the first study of the project, kept as archived. They do not summarise the thesis: the current results, over the whole corpus and with their limits, are in the [manuscript](paper/main.pdf). Mean over 5 seeds on the 15% held-out test split.
 
 ### Credit Card Fraud (283,726 rows, 0.167% fraud)
 
@@ -258,7 +239,7 @@ result, and it exercises the pipeline on real missing data.
 
 ## Layout
 
-The pipeline is split into reusable stages. The demo (`make pipeline`) and the benchmark (`make benchmark`) share them: the benchmark sends each detector through the same `detect()` stage, which is what lets it measure latency on the real pipeline path.
+Besides the package below: `research/` holds the studies and their executor, `verification/` the registrations, reports and archived evidence, `contracts/` the shared data contracts, `platform/` the optional services, and `docs/` the roadmap and architecture records. The pipeline is split into reusable stages. The demo (`make pipeline`) and the benchmark (`make benchmark`) share them: the benchmark sends each detector through the same `detect()` stage, which is what lets it measure latency on the real pipeline path.
 
 ```
 etl-anomaly-benchmark/

@@ -1,6 +1,6 @@
 # Completion of pending candidate reviews, 2026-12-24
 
-Model-assisted desk reading of candidates already listed in `incident_search_2026-12-22.md` and
+Automated desk reading of candidates already listed in `incident_search_2026-12-22.md` and
 `dataset_search_2026-12-23.md`. No new search and no dataset download. Licences and counts are as
 stated on the pages read.
 
@@ -20,7 +20,7 @@ the ETL-autoencoder data record, the newer version of the ESA data.
 
 ## The four candidates left open, read later the same day
 
-Model-assisted reading of public pages and papers. No dataset was downloaded.
+Automated reading of public pages and papers. No dataset was downloaded.
 
 | Candidate | Read this time | Annotation and independence | Licence as stated | Decision |
 |---|---|---|---|---|

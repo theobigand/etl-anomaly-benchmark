@@ -70,7 +70,7 @@ Lines that depend on the review (D-01, D-03 to D-06, D-12, D-13, D-16) are provi
 ## 3. Reviewer briefing and response template
 
 Who: an independent statistician or methodologist who did not design the study. The repository does not recognize a
-model-assisted assessment as this review. Time needed: the six questions below, roughly two hours with the package.
+automated assessment as this review. Time needed: the six questions below, roughly two hours with the package.
 
 Read first: `verification/reviewer_package_153.md` sections 2 and 3, `verification/pilot_statistical_design.md`,
 `verification/unit_amendment_proposals.md`, `verification/detector_applicability.md`.

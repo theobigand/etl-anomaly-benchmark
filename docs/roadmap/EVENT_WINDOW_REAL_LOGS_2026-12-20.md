@@ -42,6 +42,6 @@ The volume and freshness rule has no nominal rate; its median clean false-alert 
 Thirteen logs, ten from one repository; the first 400 windows of each log only; synthetic faults; three logs only for equal-time windows; the quantile thresholds rest on 8 to 80 clean validation windows; the windows
 are contiguous in time order, so drift and window size are confounded; recall values are for the mildest level only (the others are in the results file); medians over logs are descriptive.
 
-## Paper, deck, Explorer
+## Paper, deck
 
 Updated 2026-12-20: the results section of the paper (paragraph on event windows) and the matching deck note state this result from the committed analysis files. The unit remains proposed, not confirmatory.

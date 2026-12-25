@@ -1,7 +1,7 @@
 # Literature refresh protocol (registered 2026-12-11), issue F-01
 
 Purpose: refresh the literature for every scientific axis of the program, verify every cited work at source level and decide, after evaluation, which contributions can be claimed.
-No search has been run yet. This protocol is committed first so the search cannot be steered by results. Evidence class: desk research, model-assisted; it is not a systematic review in the PRISMA sense and does not claim to be.
+No search has been run yet. This protocol is committed first so the search cannot be steered by results. Evidence class: desk research, automated; it is not a systematic review in the PRISMA sense and does not claim to be.
 
 ## Axes
 
@@ -46,8 +46,8 @@ One row per included work: axis, problem setting, data structure, method, datase
 
 ## Outputs
 
-Per-axis dated review notes under `docs/research/` (to be created), the search log, the extraction table, the verified bibliography, and an update of the manuscript's related-work section and positioning table through the shared facts pipeline. The paper, slides and Explorer are updated in the same cycle as any claim that changes.
+Per-axis dated review notes under `docs/research/` (to be created), the search log, the extraction table, the verified bibliography, and an update of the manuscript's related-work section and positioning table through the shared facts pipeline. The Paper and slides are updated in the same cycle as any claim that changes.
 
 ## Limits
 
-No search was run in producing this protocol. Access to paywalled full texts is limited; such works stay "abstract only". Model-assisted screening is a convenience, not a substitute for reading the included works.
+No search was run in producing this protocol. Access to paywalled full texts is limited; such works stay "abstract only". Automated screening is a convenience, not a substitute for reading the included works.

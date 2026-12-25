@@ -1,6 +1,6 @@
 # Strategic reconciliation, 2026-12-11
 
-Evidence class: model-assisted repository audit under the owner brief of 2026-12-11. It is not independent human review and not scientific
+Evidence class: automated repository audit under the owner brief of 2026-12-11. It is not independent human review and not scientific
 attestation. No experiment was run, no protected evidence was opened and the confirmatory lock is unchanged.
 
 ## Verified baseline
@@ -55,7 +55,7 @@ non-goals, origin, dependencies, priority, acceptance criteria, required evidenc
 `R02_VERDICTS_2026-12-11.csv` holds one verdict per reviewed task (205): the 167 ticked tasks that had no verified pointer, 2 completed tasks downgraded after an adequacy check, and the 36 owner-review tasks, which are no longer owner-dependent because the human-review requirement was superseded on 2026-12-04. `tools/traceability_matrix.py` overlays the verdicts on the parsed volumes.
 Method: each task was read against the live manuscript (read section by section), the code, the tests and the archived evidence, not against file existence. A COMPLETED verdict names the file and line that satisfies it. An INCOMPLETE verdict records what is absent and the issue that carries the work. SUPERSEDED means the task referred to a table or figure of the replaced manuscript.
 Result: 263 completed, 152 incomplete, 9 superseded, 9 owner-dependent (release, DOI, declarations, venue formatting, attestation), 4 blocked.
-Limits: the verdicts show that evidence exists and addresses the requirement; they do not re-establish scientific correctness, and the 101 completed tasks that still rest on dated audit notes (2026-11) were checked for relevance to their task, not re-executed. The notes cite the old manuscript's line numbers; the live manuscript was read instead. The review is model-assisted.
+Limits: the verdicts show that evidence exists and addresses the requirement; they do not re-establish scientific correctness, and the 101 completed tasks that still rest on dated audit notes (2026-11) were checked for relevance to their task, not re-executed. The notes cite the old manuscript's line numbers; the live manuscript was read instead. The review is automated.
 
 ## Issue inventory
 
@@ -68,15 +68,15 @@ issues, including #133 to #190, were not re-checked against the implementation h
 
 `ISSUE_REVIEW_2026-12-11.csv` gives each of the 166 historical issues a disposition and the basis for it. Dispositions: `completed_verified` (boxes ticked or a progress record, cited artifacts exist, modules have tests, task statuses COMPLETED), `completed_gate_backed` (the verification-program issues #2 to #57, whose boxes were never ticked: the closing comment states the evidence, the artifacts exist and the gates pass today, but the criteria were not run one by one), `partially_completed`, `closed_prematurely` (reopened), `superseded`, `owner_dependent`, `open_in_scope_not_started`, `implemented_insufficiently_verified`.
 Findings: #88, #89, #91, #92 were closed with ticked boxes although five, one, one and eight of their tasks fail the task review; they were reopened and their boxes synchronised (`python -m tools.github_plan sync`). #259 stays reopened. #79 is complete (the review corrected an earlier matrix verdict). #200 keeps one unticked owner-approval criterion that the owner brief of 2026-12-11 answers indirectly.
-Limit: the review rests on the closing evidence, artifact existence, test presence and the current gates; it is model-assisted and does not re-execute the historical experiments.
+Limit: the review rests on the closing evidence, artifact existence, test presence and the current gates; it is automated and does not re-execute the historical experiments.
 
 ## Archive
 
 See `docs/maintenance/ARCHIVE_PROTECTION_2026-12-11.md`.
 
-## Paper, slides and Explorer
+## Paper and slides
 
-No content-affecting change: this work adds tooling, planning records and issue organisation only. Paper, slides and Explorer are unaffected
+No content-affecting change: this work adds tooling, planning records and issue organisation only. Paper and slides are unaffected
 and were not rebuilt. Justified no-change outcome recorded for 2026-12-11.
 
 ## Verdicts of 2026-12-24

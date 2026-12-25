@@ -10,7 +10,7 @@ num	key	theme	layout	steps	frames	section	title
 9	observability	paper	flow	2		Observability	A failed run leads to its trace
 10	lifecycle	ink	flow	2		Model operations	A model is replaced only through a gate
 11	incidents	paper	ruled rows	4		Incident investigation	Root cause is a ranked candidate, never a verdict
-12	explorer	ink	ruled rows	4		Analytics	Numbers reach readers only through generators
+12	numbers	ink	ruled rows	2		Analytics	Numbers reach readers only through generators
 13	register	paper	ruled rows	4		Choices	What is used, only demonstrated, removed or not adopted
-14	demo	ink	ruled rows	5		Demonstration	Demonstrations show engineering, not science
+14	demo	ink	ruled rows	4		Demonstration	Demonstrations show engineering, not science
 15	limits	paper	ruled rows	4		Limits	What this engineering does not show

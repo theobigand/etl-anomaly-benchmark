@@ -1,6 +1,6 @@
 # Search for natural anomalies and documented incidents, 2026-12-22
 
-Follows section 2 of `docs/roadmap/EVIDENCE_CLASSES_AND_TEMPORAL_PROTOCOLS_2026-12-20.md`. Desk search with model-assisted page extraction; unless marked "verified", entries were read in part only and quotes need checking against the page. No record was coded under `docs/research/incident_validation/coding_rule_v2.md`, so the incident-supported coverage tier stays zero. Previously recorded sources (SKAB, NAB, the two incident rounds, the relational orphan sources) are not repeated.
+Follows section 2 of `docs/roadmap/EVIDENCE_CLASSES_AND_TEMPORAL_PROTOCOLS_2026-12-20.md`. Desk search with automated page extraction; unless marked "verified", entries were read in part only and quotes need checking against the page. No record was coded under `docs/research/incident_validation/coding_rule_v2.md`, so the incident-supported coverage tier stays zero. Previously recorded sources (SKAB, NAB, the two incident rounds, the relational orphan sources) are not repeated.
 
 ## Search log
 

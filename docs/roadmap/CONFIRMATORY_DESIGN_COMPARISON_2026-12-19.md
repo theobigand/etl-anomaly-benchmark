@@ -5,7 +5,7 @@ Tool: `tools/confirmatory_designs.py` (grid fixed in its docstring and committed
 deviation is the registered planning value 0.318, and the effect sizes, cluster counts and scenarios are the grid written in
 the tool. This note authorizes nothing; the reserve stays sealed and the confirmatory run is not authorized.
 
-## 1. Why 0.10: a feasibility concession, with disclosures (revised 2026-12-20 after a model-assisted methodological review)
+## 1. Why 0.10: a feasibility concession, with disclosures (revised 2026-12-20 after an automated methodological review)
 
 The sizing note shows that 0.10 is what the corpus can support (107 effective clusters at design effect 1.3; 416 at 0.05). That is the only reason for registering 0.10. An earlier version of this section gave three
 further reasons (recall resolution at 20 positives, a standardised effect against 0.318, an operational reading). The review found them not to hold and they are withdrawn:

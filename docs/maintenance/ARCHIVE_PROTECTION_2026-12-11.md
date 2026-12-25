@@ -7,7 +7,6 @@ Taken before the architecture rebuild, from `main` at `9daa58e3`. Location (outs
 |---|---:|---|
 | `payload/experiments-results/` | git-ignored results plus two untracked directories | Development-pool outputs and replays that no manifest covered |
 | `payload/thesis-remediation-ignored/`, `payload/verification-ignored/` | git-ignored logs and records | Referenced by audit records |
-| `payload/private-explorer-src/` | Explorer source without dependencies | Local deliverable, not tracked |
 | `MANIFEST.sha256` | 2,190 payload files | SHA-256 of every payload file |
 | `pointers/store-manifest-hashes.sha256` | 2 | Hashes of the manifests of the two durable stores (17,296 and 34,202 files) |
 | `pointers/data-inventory.sha256` | 2,986 | Hashes of `data/` (9.7 GB) with no bulk copy; datasets are pinned by registry digests |

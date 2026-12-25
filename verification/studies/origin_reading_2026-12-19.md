@@ -1,6 +1,6 @@
 # Origin reading of the 44 protected-reserve candidates (2026-12-19)
 
-The owner approved this reading as the basis for counting independent clusters. It is a model-assisted reading of the catalogue descriptions held in the local
+The owner approved this reading as the basis for counting independent clusters. It is an automated reading of the catalogue descriptions held in the local
 metadata cache. No data row, label or score was read, and no reserve cluster was opened. Upstream licence and origin pages were not read.
 
 Result (`verification/evidence/confirmatory_registry_2026-12-19/origin_reading.json`, one row per table with its basis):

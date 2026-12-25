@@ -1,5 +1,5 @@
 {
- "reader": "model-assisted reading of the catalogue descriptions in the local metadata cache; no data row, label or score was read",
+ "reader": "automated reading of the catalogue descriptions in the local metadata cache; no data row, label or score was read",
  "rows": [
   {
    "basis": "description cites the Torgo collection of regression datasets",

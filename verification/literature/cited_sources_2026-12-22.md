@@ -1,6 +1,6 @@
 # Verification of every cited source, 2026-12-22 (second entry of the day)
 
-Two model-assisted passes over the 35 keys cited by the manuscript at the start of the day (34 after one citation was removed). The depth column is the reader's own statement. A fetch-tool summary is not a reading; abstract-only, summary-only and inaccessible works are **not** source-level verified. Corrections applied the same day: the introduction's cost claim, the description of the comparative study, the rule-based description of quality tools, the Breck clause, the Chen dataset wording, the PyOD 2 attribution, the removal of the citation for the PCA score, and the MacrOData record (now KDD 2026).
+Two automated passes over the 35 keys cited by the manuscript at the start of the day (34 after one citation was removed). The depth column is the reader's own statement. A fetch-tool summary is not a reading; abstract-only, summary-only and inaccessible works are **not** source-level verified. Corrections applied the same day: the introduction's cost claim, the description of the comparative study, the rule-based description of quality tools, the Breck clause, the Chen dataset wording, the PyOD 2 attribution, the removal of the citation for the PCA score, and the MacrOData record (now KDD 2026).
 
 ## First half
 

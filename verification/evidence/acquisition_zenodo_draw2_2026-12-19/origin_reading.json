@@ -1,5 +1,5 @@
 {
- "reader": "model-assisted reading of record titles, descriptions and related identifiers of the 57 new floor-meeting tables of the second draw; no data row, label or score was read",
+ "reader": "automated reading of record titles, descriptions and related identifiers of the 57 new floor-meeting tables of the second draw; no data row, label or score was read",
  "rows": [
   {
    "basis": "distinct stated authors; title and description show no mirror, shared project or earlier use in the corpus",

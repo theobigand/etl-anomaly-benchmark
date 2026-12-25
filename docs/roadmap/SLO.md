@@ -1,7 +1,7 @@
 # Service levels of the project's own execution (#354, #357)
 
 Operational targets for running the project. They are not scientific thresholds and say nothing about detector quality.
-Thesis indicators stay in the Thesis Explorer; these stay in Grafana.
+these stay in Grafana.
 
 ```
 make warehouse DBT_BIN=<dbt> JOBS_ROOT=<dir> JOB_SOURCES='<records>'

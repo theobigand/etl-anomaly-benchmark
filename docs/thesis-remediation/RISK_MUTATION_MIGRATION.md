@@ -770,7 +770,7 @@ The thesis has one author who is also the repository owner and the only authoriz
 a reviewer must differ from the author is replaced. The policy declares `governance: {review_mode:
 "sole_author_owner_review", owner: "theobigand"}`. Equivalence records (document version 2) carry a verdict
 (`proposed`, `accepted`, `rejected`, `inconclusive`), the approver, the decision date, the dependency versions the
-argument relies on, and the supporting assessments (assistant or AI-model findings, labelled non-authorizing). Only an
+argument relies on, and the supporting assessments (automated findings, labelled non-authorizing). Only an
 `accepted` record signed with the declared owner, bound to the current source digest, module-catalog digest, risk level,
 policy version and the campaign runtime's dependency versions, and naming a surviving mutant, removes a mutant from the
 adjusted denominator; every other verdict is validated and ignored; any mismatch rejects the whole evidence, and the

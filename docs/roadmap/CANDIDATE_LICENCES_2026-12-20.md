@@ -34,4 +34,4 @@ Reading. Non-commercial licences allow academic research, the use made of the ta
 reading leaves 215 cautious clusters, far above the 107 raw clusters of the single contrast, so no sizing conclusion changes. The record statements are the depositors' own and may differ from the upstream
 terms of the underlying data; closing that gap needs a reading of each upstream source and is carried into the freeze record as an open item, as are the ambiguous and unjoined entries named above.
 
-Paper, deck, Explorer: unchanged; no figure of the paper depends on these classes.
+Paper, deck: unchanged; no figure of the paper depends on these classes.

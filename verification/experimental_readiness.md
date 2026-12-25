@@ -131,7 +131,7 @@ is a policy change with a replay cost, not a silent waiver.
 
 ## 7. Runbook for the next authorized phase (commands exist; run in `etl-benchmark`)
 
-Environment: `export PATH=/Users/theo/miniconda3/envs/etl-benchmark/bin:$PATH` (Python 3.11.17,
+Environment: `export PATH=<home>/miniconda3/envs/etl-benchmark/bin:$PATH` (Python 3.11.17,
 pandas 3.0.6). Do not use `.venv` for scientific runs. Run from `research/` for the scripts below.
 Steps 1 to 5 read tables and provenance only and may be run during the freeze; steps 6 onward need
 the named authorization.

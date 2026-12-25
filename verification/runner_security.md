@@ -63,7 +63,7 @@ Passer le dépôt en public déplace la frontière de sécurité.
   lignes, pas de valeurs. Les fichiers de plus de 1 Mio de l'historique sont ces
   archives.
 - Chemins absolus : les enregistrements `evidence/run_*.json` contiennent le
-  chemin du poste de recherche (`/Users/theo/Developer/...`), ainsi que
+  chemin du poste de recherche (`<home>/Developer/...`), ainsi que
   `HANDOFF.md` et `milestones.json`. C'est une fuite mineure (nom de compte et
   arborescence). Elle n'est pas corrigée : les réécrire modifierait la
   provenance historique et, pour les enregistrements, l'historique git la

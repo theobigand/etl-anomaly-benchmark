@@ -39,7 +39,7 @@ workload and consumer, or to decide on evidence to restrict or remove it.
 | Streamlit | one-line stub with no consumer: remove | #464 |
 | Optuna | candidate; an in-house label-free tuning engine covers current selection | #464 |
 | Agents | kept, conditional on requirements, validity and safety | #334, #362 |
-| pandas, NumPy, scikit-learn, PyOD, PyTorch, job runner, Explorer, Docker Compose | retain | existing |
+| pandas, NumPy, scikit-learn, PyOD, PyTorch, job runner, Docker Compose | retain | existing |
 
 The earlier DuckDB and Spark timings cover different scopes and environments and support no comparison.
 

@@ -31,7 +31,7 @@ Claim wording follows the claim ladder: "anomaly detection in ETL pipelines" is 
 | Incident catalog and incident validation | Documented incident (coded records, no data) | Descriptive only |
 | Confirmatory design | Injected, on the protected reserve; sealed | Not opened by this work |
 
-Manuscript, deck and Explorer wording follows the table: each result names its class in plain words next to the number. The check is a test of the publication facts (the class label of every study listed in the facts must be one of the three plus proxy-labelled).
+Manuscript and deck wording follows the table: each result names its class in plain words next to the number. The check is a test of the publication facts (the class label of every study listed in the facts must be one of the three plus proxy-labelled).
 
 ## 2. Search protocol for natural anomalies and incidents (the data work behind the classes)
 
@@ -75,7 +75,7 @@ Manuscript, deck and Explorer wording follows the table: each result names its c
 - Repetition: five repetitions per cell after one discarded warm-up, in randomised cell order, with the median, interquartile range and the number of repetitions reported; a cell with a relative interquartile range above 30 percent is flagged.
 - Capped and uncapped runs, tuned and default runs and neural and classical runs are separate cells (training-size cap and tuning are factors of the cost table, never silently pooled with uncapped defaults).
 - Quantities: fit seconds, scoring seconds per 1,000 units, peak resident memory, number of trained epochs or trees, convergence flag, and for tuned detectors the tuning seconds with the number of configurations tried.
-- Results enter the cost tables of the paper, the deck and the Explorer from the campaign record only. Timings of studies that ran on a shared machine (all exploratory studies to date) are labelled loaded-machine timings and are never merged with isolated timings.
+- Results enter the cost tables of the paper and the deck from the campaign record only. Timings of studies that ran on a shared machine (all exploratory studies to date) are labelled loaded-machine timings and are never merged with isolated timings.
 
 ## 7. What is implemented and what is not
 

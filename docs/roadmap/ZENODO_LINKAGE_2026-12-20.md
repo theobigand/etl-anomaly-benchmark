@@ -32,6 +32,6 @@ The metadata supports independence of the Zenodo candidates at the level of reco
 shared instrument or collection campaign, or a derived dataset without a declared relation, and the descriptive fields are written by the depositors. Confirmed independence remains limited to what the
 duplication audit (content) and these relations support; the rest is assumed.
 
-## Paper, slides, Explorer
+## Paper, slides
 
 No change: none reports candidate independence; justified no-change.

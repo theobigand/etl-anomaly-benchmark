@@ -29,14 +29,14 @@
       },
       "assessments": [
         {
-          "assessor": "assistant (author of the candidate analysis)",
+          "assessor": "automated analysis (author of the candidate analysis)",
           "verdict": "ACCEPT",
           "note": "technical assessment only; not an owner decision"
         },
         {
           "assessor": "preliminary assessment relayed by the owner",
           "verdict": "ACCEPT",
-          "note": "agrees with the assistant after verification against the mutant diff; not an owner decision"
+          "note": "agrees with the automated analysis after verification against the mutant diff; not an owner decision"
         }
       ]
     },
@@ -66,14 +66,14 @@
       },
       "assessments": [
         {
-          "assessor": "assistant (author of the candidate analysis)",
+          "assessor": "automated analysis (author of the candidate analysis)",
           "verdict": "INCONCLUSIVE",
           "note": "technical assessment only; not an owner decision"
         },
         {
           "assessor": "preliminary assessment relayed by the owner",
           "verdict": "INCONCLUSIVE",
-          "note": "agrees with the assistant after verification against the mutant diff; not an owner decision"
+          "note": "agrees with the automated analysis after verification against the mutant diff; not an owner decision"
         }
       ]
     },
@@ -103,14 +103,14 @@
       },
       "assessments": [
         {
-          "assessor": "assistant (author of the candidate analysis)",
+          "assessor": "automated analysis (author of the candidate analysis)",
           "verdict": "INCONCLUSIVE",
           "note": "technical assessment only; not an owner decision"
         },
         {
           "assessor": "preliminary assessment relayed by the owner",
           "verdict": "INCONCLUSIVE",
-          "note": "agrees with the assistant after verification against the mutant diff; not an owner decision"
+          "note": "agrees with the automated analysis after verification against the mutant diff; not an owner decision"
         }
       ]
     },
@@ -140,14 +140,14 @@
       },
       "assessments": [
         {
-          "assessor": "assistant (author of the candidate analysis)",
+          "assessor": "automated analysis (author of the candidate analysis)",
           "verdict": "INCONCLUSIVE",
           "note": "technical assessment only; not an owner decision"
         },
         {
           "assessor": "preliminary assessment relayed by the owner",
           "verdict": "INCONCLUSIVE",
-          "note": "agrees with the assistant after verification against the mutant diff; not an owner decision"
+          "note": "agrees with the automated analysis after verification against the mutant diff; not an owner decision"
         }
       ]
     },
@@ -177,14 +177,14 @@
       },
       "assessments": [
         {
-          "assessor": "assistant (author of the candidate analysis)",
+          "assessor": "automated analysis (author of the candidate analysis)",
           "verdict": "INCONCLUSIVE",
           "note": "technical assessment only; not an owner decision"
         },
         {
           "assessor": "preliminary assessment relayed by the owner",
           "verdict": "INCONCLUSIVE",
-          "note": "agrees with the assistant after verification against the mutant diff; not an owner decision"
+          "note": "agrees with the automated analysis after verification against the mutant diff; not an owner decision"
         }
       ]
     },
@@ -214,14 +214,14 @@
       },
       "assessments": [
         {
-          "assessor": "assistant (author of the candidate analysis)",
+          "assessor": "automated analysis (author of the candidate analysis)",
           "verdict": "INCONCLUSIVE",
           "note": "technical assessment only; not an owner decision"
         },
         {
           "assessor": "preliminary assessment relayed by the owner",
           "verdict": "INCONCLUSIVE",
-          "note": "agrees with the assistant after verification against the mutant diff; not an owner decision"
+          "note": "agrees with the automated analysis after verification against the mutant diff; not an owner decision"
         }
       ]
     },
@@ -251,14 +251,14 @@
       },
       "assessments": [
         {
-          "assessor": "assistant (author of the candidate analysis)",
+          "assessor": "automated analysis (author of the candidate analysis)",
           "verdict": "ACCEPT",
           "note": "technical assessment only; not an owner decision"
         },
         {
           "assessor": "preliminary assessment relayed by the owner",
           "verdict": "ACCEPT",
-          "note": "agrees with the assistant after verification against the mutant diff; not an owner decision"
+          "note": "agrees with the automated analysis after verification against the mutant diff; not an owner decision"
         }
       ]
     },
@@ -288,14 +288,14 @@
       },
       "assessments": [
         {
-          "assessor": "assistant (author of the candidate analysis)",
+          "assessor": "automated analysis (author of the candidate analysis)",
           "verdict": "ACCEPT",
           "note": "technical assessment only; not an owner decision"
         },
         {
           "assessor": "preliminary assessment relayed by the owner",
           "verdict": "ACCEPT",
-          "note": "agrees with the assistant after verification against the mutant diff; not an owner decision"
+          "note": "agrees with the automated analysis after verification against the mutant diff; not an owner decision"
         }
       ]
     },
@@ -325,14 +325,14 @@
       },
       "assessments": [
         {
-          "assessor": "assistant (author of the candidate analysis)",
+          "assessor": "automated analysis (author of the candidate analysis)",
           "verdict": "ACCEPT",
           "note": "technical assessment only; not an owner decision"
         },
         {
           "assessor": "preliminary assessment relayed by the owner",
           "verdict": "ACCEPT",
-          "note": "agrees with the assistant after verification against the mutant diff; not an owner decision"
+          "note": "agrees with the automated analysis after verification against the mutant diff; not an owner decision"
         }
       ]
     }

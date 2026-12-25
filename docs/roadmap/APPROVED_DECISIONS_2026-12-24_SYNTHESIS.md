@@ -17,6 +17,6 @@ evidence.
 - Keep the human cost of rule definition and maintenance as a scientific limitation.
 - Complete targeted source-level literature verification where accessible.
 - Resolve missing backup coverage and incomplete artifact manifests.
-- Coordinate publication facts across the manuscript, presentations and Explorer.
+- Coordinate publication facts across the manuscript, presentations.
 - Prepare the confirmatory decision package separately without activating it.
 - Keep the confirmatory reserve sealed.

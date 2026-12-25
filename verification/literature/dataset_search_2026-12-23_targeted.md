@@ -1,6 +1,6 @@
 # Targeted search for naturally labelled pipeline data, and source checks (2026-12-23, second pass)
 
-Model-assisted. Records were read through the Zenodo API and the arXiv PDFs; only the passages
+Automated. Records were read through the Zenodo API and the arXiv PDFs; only the passages
 needed for the decision were read. No dataset was downloaded.
 
 Queries (web search, 2026-12-23): "public dataset data pipeline incidents labeled anomalies ETL job

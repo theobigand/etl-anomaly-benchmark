@@ -3,7 +3,7 @@
   "dataset": {
     "bytes": 770024,
     "identity": "cardio",
-    "path": "/Users/theo/Developer/school/esilv/m1/Master Thesis Bootcamp MSc1/etl-anomaly-benchmark/data/cardio.csv",
+    "path": "<home>/Developer/school/esilv/m1/Master Thesis Bootcamp MSc1/etl-anomaly-benchmark/data/cardio.csv",
     "sha256": "28bb4f67afca256f0cebe3cc6ca75a13be0bfc062e21efcaf40f1d3d80688eff"
   },
   "environment_lock": {

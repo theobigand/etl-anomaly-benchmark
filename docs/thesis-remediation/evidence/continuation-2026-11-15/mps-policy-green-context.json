@@ -1,6 +1,6 @@
 {
   "scope": "policy and device GREEN; exact selected-case count five on a machine where MPS was available",
-  "executable": "/Users/theo/miniconda3/envs/etl-benchmark/bin/python",
+  "executable": "<home>/miniconda3/envs/etl-benchmark/bin/python",
   "python": "3.11.17",
   "platform": "macOS-27.2-arm64-arm-64bit",
   "packages": {

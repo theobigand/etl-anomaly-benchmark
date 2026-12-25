@@ -163,7 +163,7 @@
    ]
   },
   "267": {
-   "milestone": "M16 Explorer and Design System",
+   "milestone": "M16 reading tools and Design System",
    "note": "Reconciled against the traceability matrix; acceptance criteria, history and comments are kept below unchanged.",
    "links": [
     "EX-02"
@@ -220,7 +220,7 @@
    ]
   },
   "260": {
-   "milestone": "M16 Explorer and Design System",
+   "milestone": "M16 reading tools and Design System",
    "note": "Local-only distribution rule applies: no hosting. Manual accessibility checks remain owner-dependent.",
    "title": "[Platform P08] Standalone interactive thesis exploration environment (local only)",
    "links": [
