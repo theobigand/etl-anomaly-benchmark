@@ -73,6 +73,18 @@ report() {
   "$PY" "$REPO/research/elt_warehouse_report.py" --db "$DB" --output "$WORK/report.html"
 }
 
+# One writer at a time: two workflows share the warehouse file and DuckDB refuses a second process.
+# macOS has no flock; there the stages run one after the other from make.
+case "${1:-}" in
+  load | build | report)
+    if command -v flock > /dev/null; then
+      mkdir -p "$WORK"
+      exec 9> "$WORK/warehouse.lock"
+      flock 9
+    fi
+    ;;
+esac
+
 case "${1:?stage}" in
   scenarios) scenarios ;;
   snapshot) snapshot ;;
