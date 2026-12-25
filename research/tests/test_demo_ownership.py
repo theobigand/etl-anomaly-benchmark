@@ -1,4 +1,4 @@
-"""The demonstration removes only what it created, shown with a stand-in ``docker`` that records its calls."""
+"""The demonstration removes only what it created, shown with a logging `docker` stand-in."""
 
 import os
 import shutil
