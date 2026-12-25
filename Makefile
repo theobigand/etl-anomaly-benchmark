@@ -425,4 +425,5 @@ demo:
 docs:
 	python tools/generate_reference.py
 	python slides/build.py
+	python slides/build_tech.py
 	$(MAKE) paper

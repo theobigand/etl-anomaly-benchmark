@@ -1,0 +1,35 @@
+# The BI surface has its own file: its secrets must not be required by the other profiles (DR-0010).
+name: etl-bi
+
+services:
+  # bi: Apache Superset over the read-only warehouse file; its own metadata lives in SQLite, so no database is added
+  superset:
+    restart: "no"
+    security_opt: ["no-new-privileges:true"]
+    image: etl-superset:6.1.0
+    build: {context: .}
+    command: >
+      sh -c 'superset db upgrade &&
+      superset fab create-admin --username admin --firstname local --lastname user --email admin@localhost
+      --password "$$SUPERSET_ADMIN_PASSWORD" && superset init &&
+      exec gunicorn --bind 0.0.0.0:8088 --workers 1 --threads 4 --worker-class gthread --timeout 120
+      "superset.app:create_app()"'
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?set SUPERSET_SECRET_KEY}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:?set SUPERSET_ADMIN_PASSWORD}
+      SUPERSET_CONFIG_PATH: /app/bi/superset_config.py
+    ports: ["127.0.0.1:${SUPERSET_PORT:-58088}:8088"]
+    volumes:
+      - .:/app/bi:ro
+      - ../../build/warehouse:/warehouse:ro
+      - superset-data:/app/superset_home
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8088/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 40
+      start_period: 40s
+
+volumes:
+  superset-data:

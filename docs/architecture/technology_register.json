@@ -942,7 +942,7 @@
    ],
    "last_live_check": "2026-12-25",
    "decision_record": "DR-0010",
-   "layer": "Observability",
+   "layer": "Analytics",
    "adoption": "optional",
    "why": "explore the marts without writing a report",
    "inputs": "warehouse DuckDB file, read only",

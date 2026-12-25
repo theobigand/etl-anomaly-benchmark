@@ -3,8 +3,7 @@
 #   platform/bi/run.sh [up|down]     down keeps nothing: it removes the profile's container and volume.
 set -eu
 cd "$(dirname "$0")/../.."
-export GRAFANA_ADMIN_PASSWORD=unused POSTGRES_PASSWORD=unused
-compose="docker compose -p etl-bi -f platform/compose.yaml --profile bi"
+compose="docker compose -f platform/bi/compose.yaml"
 secrets=build/bi/secrets
 if [ "${1:-up}" = down ]; then
 	SUPERSET_SECRET_KEY=unused SUPERSET_ADMIN_PASSWORD=unused $compose down -v
