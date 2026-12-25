@@ -70,6 +70,14 @@ platform/demo.sh down         # containers and volumes of the demonstration only
 Start one group of services at a time on a 16 GB machine. Container limits add up to about 8 GiB if every
 profile runs together.
 
+## What the demonstration owns
+
+Container, volume and project names carry a number derived from the checkout's path (`etl-demo-<number>`,
+`etl-bi-<number>`), so `down` in one copy does not reach another copy, the `etl-platform` project or the
+`etl-records` project. A container that could not be created, because its name or port was taken, is not removed.
+`clean` also deletes `build/demo`; `build/aiops` and `build/warehouse` stay, since the make targets share them.
+Records reach Grafana some tens of seconds after `observability` returns.
+
 ## Troubleshooting
 
 | Symptom | Cause and action |
