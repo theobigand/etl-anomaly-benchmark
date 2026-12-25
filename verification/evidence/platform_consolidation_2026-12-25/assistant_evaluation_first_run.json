@@ -1,5 +1,8 @@
 {
- "claude": {
+ "excerpts_in_corpus": 1180,
+ "files_in_corpus": 193,
+ "model": "smallest model of the client",
+ "model_client": {
   "rows": [
    {
     "answer": "The main reason is that pandas and DuckDB, although their result tables are equal, do not give the same guarantee: pandas merges in memory without enforcing keys, while DuckDB enforces them. No workload accepts unenforced keys for speed, so a router would have no consumer, and the time at stake is under two seconds a run. A router would also add a second code path for each operation, with its own failure behaviour.",
@@ -440,9 +443,6 @@
    "withheld_by_verification": 2
   }
  },
- "excerpts_in_corpus": 1180,
- "files_in_corpus": 193,
- "model": "haiku",
  "none": {
   "rows": [
    {
@@ -756,5 +756,6 @@
    "tasks_expecting_abstention": 4,
    "withheld_by_verification": 0
   }
- }
+ },
+ "note": "first run, before the verifier counted numbers in file names; the result key was renamed, values are as produced"
 }

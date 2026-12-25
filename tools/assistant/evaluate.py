@@ -56,7 +56,7 @@ def summary(rows: list[dict]) -> dict:
     }
 
 
-def evaluate(tasks, index, provider, model, call=ra.claude, audit=None) -> dict:
+def evaluate(tasks, index, provider, model, call=ra.client, audit=None) -> dict:
     rows = []
     for task in tasks:
         result = ra.run(task["mode"], task["text"], index, provider, model, call=call, audit=audit)
@@ -75,8 +75,8 @@ def evaluate(tasks, index, provider, model, call=ra.claude, audit=None) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--out", type=Path, default=ra.ROOT / "build/assistant/evaluation.json")
-    parser.add_argument("--model", default="haiku")
-    parser.add_argument("--providers", nargs="+", default=["none", "claude"])
+    parser.add_argument("--model", default=ra.MODEL)
+    parser.add_argument("--providers", nargs="+", default=["none", "model"])
     args = parser.parse_args(argv)
     tasks = json.loads((HERE / "tasks.json").read_text())["tasks"]
     index = ra.corpus()

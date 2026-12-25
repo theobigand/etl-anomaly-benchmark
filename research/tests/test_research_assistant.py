@@ -122,7 +122,7 @@ def test_the_provider_gets_no_tool_no_setting_and_an_empty_directory(monkeypatch
         return Done()
 
     monkeypatch.setattr(ra.subprocess, "run", fake)
-    text, usage = ra.claude("prompt", "haiku")
+    text, usage = ra.client("prompt", "small")
     command = seen["command"]
     assert (
         command[command.index("--tools") + 1] == ""
@@ -144,7 +144,7 @@ def test_a_provider_failure_is_an_error_not_an_answer(monkeypatch, body, code):
 
     monkeypatch.setattr(ra.subprocess, "run", lambda *a, **k: Done())
     with pytest.raises(RuntimeError):
-        ra.claude("prompt", "haiku")
+        ra.client("prompt", "small")
 
 
 def test_the_baseline_needs_the_words_and_for_a_claim_the_numbers():
@@ -172,6 +172,6 @@ def test_the_fixed_task_set_is_scored_by_verdict_wording_and_source():
 def test_the_summary_counts_wrong_answers_shown_and_expected_abstentions():
     model = lambda *_: (json.dumps({"verdict": "not_found"}), {})  # noqa: E731
     tasks = json.loads((ROOT / "tools/assistant/tasks.json").read_text())["tasks"]
-    report = evaluate.evaluate(tasks, INDEX, "claude", "m", call=model)["summary"]
+    report = evaluate.evaluate(tasks, INDEX, "model", "m", call=model)["summary"]
     assert report["tasks"] == len(tasks) == 17 and report["answered_and_wrong"] == 0
     assert report["tasks_expecting_abstention"] == 4 and report["abstained_where_expected"] == 2
