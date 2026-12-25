@@ -186,7 +186,8 @@ def client(text: str, model: str) -> tuple[str, dict]:
             "set ETL_ASSISTANT_CLI to a command line model client, or --provider none"
         )
     command = [
-        CLIENT, "-p", *(["--model", model] if model else []), "--tools", "", "--setting-sources", "",
+        CLIENT, "-p", *(["--model", model] if model else []),
+        "--tools", "", "--setting-sources", "",
         "--strict-mcp-config",
         "--disable-slash-commands", "--no-session-persistence", "--output-format", "json",
         "--system-prompt", SYSTEM,
