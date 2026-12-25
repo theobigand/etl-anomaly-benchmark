@@ -1,6 +1,6 @@
 # Defence deck
 
-The thesis defence deck (cobalt identity, 49 main slides and 8 backups, `B1` to `B8`). It is a version-controlled
+The thesis defence deck (cobalt identity, main slides followed by backups numbered `B1` onwards). It is a version-controlled
 deliverable of this repository. Tracking it is not a release: nothing here is deployed, hosted, given a DOI or published
 elsewhere, and the deck adds no analytics. No runtime network access: one HTML file, inline CSS and JS, one local PNG,
 system fonts.
@@ -17,7 +17,7 @@ make slides                        # build and render the PDF
 make verify-slides                 # --check, content tests, then the QA in Chromium (never skipped)
 ```
 
-`build.py` needs numpy through `research/publication_facts.py`; run it from the project environment (`environment.yml`). Chromium is the Playwright headless shell, found by `render.py find_chrome()` (`CHROME` overrides it). The QA needs Node with the global npm packages `playwright` (1.62) and `axe-core` (4.14.1). Rendered PNGs, contact sheets and step screenshots are regenerated outputs and are not tracked.
+`build.py` needs numpy through `research/publication_facts.py`; run it from the project environment (`make env`, then `source .venv/bin/activate`). Chromium is the Playwright headless shell, found by `render.py find_chrome()` (`CHROME` overrides it). The QA needs Node with the global npm packages `playwright` (1.62) and `axe-core` (4.14.1). Rendered PNGs, contact sheets and step screenshots are regenerated outputs and are not tracked.
 
 ## Sources
 

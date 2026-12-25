@@ -7,6 +7,7 @@ Run with the etl-benchmark interpreter from anywhere:  python gen/facts.py
 from __future__ import annotations
 
 import json
+import re
 import statistics
 from collections import Counter
 from pathlib import Path
@@ -314,6 +315,10 @@ assert _d05["available_clusters"] - _cov["counts"]["exploratory_evaluation_e1"] 
 
 _app = j(V2 / "detector_applicability.json")["matrix"]
 put("kNames", len({c["detector"] for c in _app})); put("kCells", len(_app))
+put("kDetectors", len({c["detector"] for c in _app} - {"fk_integrity", "schema_path_rules", "sequence_constraints"}))
+_pca = re.search(r"\*\*(\d+) of (\d+) stored runs\*\* are noise, on (\d+) groups", (ROOT / "verification/studies/pca_degeneracy_2026-12-24.md").read_text())
+for _name, _value in zip(("Noise", "Runs", "Groups"), _pca.groups()):
+    put("nPca" + _name, int(_value))
 put("kInappropriate", sum(c["status"] == "scientifically_inappropriate" for c in _app))
 put("kTechnical", len(_app) - sum(c["status"] == "scientifically_inappropriate" for c in _app))
 put("kNative", len({c["detector"] for c in _app} - {c["detector"] for c in _app if c["protocol"] == "P-TAB"}))
@@ -607,6 +612,8 @@ _e3x = j(EVID / "exploratory-e3-new-clusters-2026-12-05/analysis/extension_repor
 for _tag, _name in (("old", "EOne"), ("new", "EThree")):
     _sd = [a[_tag]["analysis"]["sd"] for k, a in _e3x.items() if k.startswith("P-TAB")]
     put("sd" + _name + "Lo", min(_sd), ".2f"); put("sd" + _name + "Hi", max(_sd), ".2f")
+    _n = [a[_tag]["analysis"]["n"] for k, a in _e3x.items() if k.startswith("P-TAB")]
+    put("n" + _name + "PerArmLo", min(_n)); put("n" + _name + "PerArmHi", max(_n))
 # the report predates the correction of 2026-12-23: two pilot groups never produced a result
 assert _e4i["groups_evaluated"] == _mx["counts"]["attempted_without_result"] + sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
 put("nEvalBeforeE4", _e4i["groups_evaluated"] - _cov["counts"]["exploratory_evaluation_e4"])

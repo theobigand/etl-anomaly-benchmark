@@ -1,14 +1,16 @@
 {
  "technologies": [
   {
-   "name": "Python 3.11 and Conda",
+   "name": "Python 3.11, uv and Conda",
    "category": "development tool",
    "status": "used",
-   "role": "Pinned scientific runtime; the environment file is part of the scientific fingerprint.",
+   "role": "Python 3.11 runtime. uv and uv.lock manage every current environment; Conda is retained only to restore sealed results.",
    "consumers": [
+    "Makefile",
     "experiments/provenance.py"
    ],
    "evidence": [
+    "uv.lock",
     "environment.yml"
    ],
    "packages": [],
@@ -16,15 +18,15 @@
    "decision_record": "ADR-0001",
    "layer": "Scientific Core",
    "adoption": "integrated",
-   "why": "one pinned interpreter keeps sealed results restorable",
-   "inputs": "uv.lock, environment.yml",
-   "outputs": "the runtime of every command",
+   "why": "one pinned interpreter and lock for current work; the Conda recipe and locks stay part of the scientific record",
+   "inputs": "uv.lock and pyproject.toml for current work; environment.yml and verification/environment locks for restoration",
+   "outputs": "the .venv of make env; a restored Conda environment for a sealed replay",
    "used_by": "all code",
    "verified": "hosted test jobs on every pull request",
    "resources": "none beyond the environment",
-   "limits": "two environment families on purpose: uv for work, Conda locks for restoring sealed results",
+   "limits": "the two families are not interchangeable: a result is restored with the locks it was produced with",
    "without": "nothing runs",
-   "inspect": "`make env`, `environment.yml`"
+   "inspect": "`make env`, `uv.lock`; `environment.yml` for restoration"
   },
   {
    "name": "pandas and NumPy",

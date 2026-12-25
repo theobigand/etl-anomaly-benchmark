@@ -330,7 +330,7 @@ def build(deck, d):
     body = svg(1440, 560, '<g transform="translate(0,120)">' + inner + "</g>", f"Stacked bar of {n_g} groups in five disjoint cohorts", 80, 250)
     deck.add("cohorts", "ink", "Corpus", "Data that designs a protocol stays apart from data that confirms it", body, [
         f"A corpus of this size is useful only if the data used to design a protocol is kept apart from the data that confirms it. The allocation policy splits the {n_g} groups into five disjoint cohorts.",
-        f"[step 1] The strict confirmatory holdout: {co['strict_confirmatory_holdout']['groups']} groups in {co['strict_confirmatory_holdout']['clusters']} clusters, unexposed at allocation time. This is the design-time role: the pilot and the exploratory studies later used many of these groups, which is why only 22 clusters remain usable for confirmation.",
+        f"[step 1] The strict confirmatory holdout: {co['strict_confirmatory_holdout']['groups']} groups in {co['strict_confirmatory_holdout']['clusters']} clusters, unexposed at allocation time. This is the design-time role: the pilot and the exploratory studies later used many of these groups, which is why only {d.PROG['usable_cap']} clusters remain usable for confirmation.",
         f"[step 2] At allocation time, {co['outcome_exposed_exploratory']['groups']} outcome-exposed groups, kept for external validity and never mixed into the confirmatory claim.",
         f"[step 3] {co['below_floor_descriptive_or_sensitivity']['groups']} groups fall below a structural floor and are descriptive or sensitivity only.",
         f"[step 4] {co['unit_pilot_candidate']['groups']} are candidates for a unit pilot; the hatching marks that they are still candidates.",
@@ -453,7 +453,7 @@ def build(deck, d):
         for j, nme in enumerate(fam[fn]):
             c += T(x, 108 + j * 36, nme, 21, "tx")
         lists += G(c, 1, "rise", d=i * 80)
-    lists += G(T(0, 410, "The pool studies compare 17 detectors.", 21, "tx") + T(0, 440, "The protocol matrix adds three rules: schema and", 21, "tx m") + T(0, 466, "path, sequence constraints, foreign-key integrity.", 21, "tx m"), 1, "fade", d=300)
+    lists += G(T(0, 410, f"The pool studies compare {d.OLD['detectors']} detectors.", 21, "tx") + T(0, 440, "The protocol matrix adds three rules: schema and", 21, "tx m") + T(0, 466, "path, sequence constraints, foreign-key integrity.", 21, "tx m"), 1, "fade", d=300)
     protos = d.PROTOS
     mat = ""
     fams = ["rule", "classical", "neural"]
@@ -474,14 +474,14 @@ def build(deck, d):
                     mat += G(f'<rect x="{cx}" y="{y}" width="26" height="26" class="f-{role}"/>', 2, "pop", d=min(r * 40 + k * 12, 300))
             x += tot_ * 31 + 26
     mat += G(T(130, 380, "filled: a technical path exists", 21, "tx m") + T(130, 410, "crossed: judged inappropriate", 21, "t-fault"), 2, "fade")
-    appr = G(T(0, 540, "42", 110, "t-fault") + T(190, 506, f"of {R['detector_cells_total']} cells executed", 30) + T(190, 542, "implemented is not executed", 22, "tx m"), 4, "rise")
+    appr = G(T(0, 540, str(d.CELLS_EXECUTED), 110, "t-fault") + T(190, 506, f"of {R['detector_cells_total']} cells executed", 30) + T(190, 542, "implemented is not executed", 22, "tx m"), 4, "rise")
     body = svg(700, 490, lists, "Three detector families and their members", 80, 240) + svg(820, 600, mat + appr, f"Matrix of {R['detector_cells_total']} detector cells over five protocols", 760, 240, extra="")
     deck.add("detectors", "paper", "Detection approaches", f"{len(d.detectors)} detectors, {R['detector_cells_total']} cells, {R['detector_cells_technical']} with a technical path", body, [
         "The detectors come in three families behind one interface.",
         f"[step 1] Rules: schema and constraint checks, simple statistics such as z-score or IQR, and protocol-specific checks. Classical machine learning: isolation forest, ECOD, COPOD, HBOS, PCA, k-nearest neighbours, LOF and one-class SVM. Neural: autoencoder, variational autoencoder, deep SVDD, DIF, LUNAR and AE-1SVM, all used out of the box. That is {len(d.detectors)} detectors in the protocol matrix: the 17 compared in the pool studies, plus three rules written for the protocols (schema and path, sequence constraints, foreign-key integrity).",
         f"[step 2] The matrix counts detector by protocol cells: {R['detector_cells_total']} in total, one square each. {R['detector_cells_technical']} have a technical path: an adapter exists and passes on synthetic fixtures.",
         "[step 3] Three cells are different. Great Expectations on the sequence, relational and nested protocols is judged scientifically inappropriate, because generic expectation rules do not express those structures.",
-        "[step 4] Three counts, three states. Compatible and implemented is engineering: 85 cells. Scientifically executed is a different state: 42 cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.",
+        f"[step 4] Three counts, three states. Compatible and implemented is engineering: {R['detector_cells_technical']} cells. Scientifically executed is a different state: {d.CELLS_EXECUTED} cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.",
     ], steps=4, layout="matrix")
 
     # ---------------------------------------------------------------- 17 fit, score, alert budget

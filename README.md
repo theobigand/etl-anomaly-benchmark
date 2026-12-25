@@ -10,10 +10,12 @@ It asks when learned anomaly detectors find data-quality faults in ETL-style loa
 
 ## Publications
 
-- **Manuscript (version-controlled, not a release):** [`paper/`](paper/) (IEEEtran, 31 pages), built PDF [`paper/main.pdf`](paper/main.pdf); numbers and tables are generated from the archived evidence (`paper/build.sh`, `make paper`).
-- **Defence deck (version-controlled, not a release):** [`slides/`](slides/) (cobalt identity, 49 main slides and 8 backups), runnable [`slides/deck.html`](slides/deck.html) and [`slides/deck.pdf`](slides/deck.pdf) (`make slides`, `make verify-slides`); technical companion deck [`slides/tech/`](slides/tech/).
+- **Manuscript (version-controlled, not a release):** [`paper/`](paper/) (IEEEtran), built PDF [`paper/main.pdf`](paper/main.pdf); numbers and tables are generated from the archived evidence (`paper/build.sh`, `make paper`).
+- **Defence deck (version-controlled, not a release):** [`slides/`](slides/) (cobalt identity), runnable [`slides/deck.html`](slides/deck.html) and [`slides/deck.pdf`](slides/deck.pdf) (`make slides`, `make verify-slides`); technical companion deck [`slides/tech/`](slides/tech/).
 - Build, maintenance and storage commands: [`docs/maintenance/THESIS_DELIVERABLES.md`](docs/maintenance/THESIS_DELIVERABLES.md). Tracking the manuscript and the deck is not a release, a DOI or a deployment.
+<!-- corpus-state: written by tools/generate_reference.py -->
 - **Corpus and evidence state (2026-12-24):** 235 registered provenance groups (231 linked clusters); exploratory studies have stored runs on 182 of them and on 25 newly acquired tables; 23 groups are reserved and never evaluated. No confirmatory study has been run. See [`docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md`](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md).
+<!-- /corpus-state -->
 
 ## Status
 

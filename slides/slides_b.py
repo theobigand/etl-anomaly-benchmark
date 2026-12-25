@@ -310,7 +310,7 @@ def build(deck, d):
     sv += G(wf, 3, "pop")
     sv += G(T(900, 536, f"{nd} diagnosed, precision {RE['root_cause_abstention']['top1_precision_over_diagnosed']:.2f}", 30, "t-ok") + T(900, 572, f"{RE['root_cause_abstention']['abstained']} abstained (hatched): coverage {RE['root_cause_abstention']['coverage']:.2f}", 26, "tx"), 4, "rise")
     sv += G(TW(0, 440, "A negative result, shown with the same weight as the positive ones. A model that memorises templates degrades when a log line is reworded.", 26, 44, w=600), 2, "rise")
-    body = svg(1440, 640, sv, "Macro-F1 on seen versus unseen log templates, and root-cause abstention on 138 incidents", 80, 236)
+    body = svg(1440, 640, sv, f"Macro-F1 on seen versus unseen log templates, and root-cause abstention on {nt} incidents", 80, 236)
     deck.add("nlp", "paper", "Evidence: AIOps, synthetic data", f"Text model: {seen:.2f} seen, {unseen:.2f} unseen templates", body, [
         "A negative result, shown with the same weight as the positive ones. A local text classifier, TF-IDF with logistic regression and no language model, classifies fault episodes from log text.",
         f"[step 1] On templates it saw during training it scores a macro-F1 of {seen:.2f}.",
@@ -429,7 +429,7 @@ def build(deck, d):
     ], steps=4, layout="ruled rows")
 
     # ---------------------------------------------------------------- status: pending result
-    gates = ["Enough unexposed clusters: 416 needed", "Outcome-blind acquisition or an amended design", "Owner authorisation of the confirmatory purpose", "One sealed run on the confirmatory cohort"]
+    gates = [f"Enough unexposed clusters: {d.PROG['required']} needed", "Outcome-blind acquisition or an amended design", "Owner authorisation of the confirmatory purpose", "One sealed run on the confirmatory cohort"]
     sv = ""
     sv += T(0, 140, f"0 of {d.PROG['reserved_cap']}", 130, "t-data") + TW(0, 222, f"reserve clusters evaluated, yet {d.PROG['required']} are needed and only {d.PROG['usable_cap']} are unexposed. {d.EVALUATED} groups were evaluated exploratorily.", 32, 64, lh=40)
     for i, g_ in enumerate(gates):
@@ -438,7 +438,7 @@ def build(deck, d):
         sv += G(rect(x, 290, 340, 150, "fg", hollow=True, rx=14, dash=True, sw=3) + T(x + 18, 346, f"{i+1}", 44, "t-data") + TL(x + 66, 332, ls, 24, 30), i + 1, "rise")
         if i < 3:
             sv += G(arrow(x + 343, 365, x + 362, 365, "fg", 3, dash=True), i + 1, "fade")
-    sv += G(TW(0, 520, f"The deficit is {d.PROG['required'] - d.PROG['usable_cap']} clusters, at least 395 since one registered cluster is below the structural floor. Confirmation is not feasible or authorised.", 26, 100), 4, "rise")
+    sv += G(TW(0, 520, f"The deficit is {d.PROG['required'] - d.PROG['usable_cap']} clusters, at least {d.PROG['required'] - d.PROG['usable_cap'] + 1} since one registered cluster is below the structural floor. Confirmation is not feasible or authorised.", 26, 100), 4, "rise")
     sv += G(TW(0, 612, "Expected: one figure per protocol, recall at a given alert budget for each detector family, with uncertainty.", 24, 110, "tx m"), 4, "rise")
     body = svg(1440, 680, sv, "No reserve cluster evaluated; four conditions stand before a sealed confirmatory run", 80, 196)
     deck.add("status", "ink", "Scientific status", "No confirmatory result yet, by design", body, [
@@ -485,6 +485,6 @@ def build(deck, d):
         "To conclude, three statements.",
         "[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why there are five protocols and a temporal-batch path.",
         f"[step 2] Second, the corpus of {n_g} groups, the protocol engine and the platform are built, checked and documented.",
-        "[step 3] Third, the step that would give a scientific answer, the sealed run on the confirmatory cohort, has not been taken: it is not feasible with the present corpus, which has 22 usable unexposed clusters against 416 required, and it has not been authorised. What I can show is that the instrument works and has produced exploratory evidence: a fail-closed engine, an observable pipeline, an exploratory AIOps layer, verification of the code, and cluster-level studies on part of the corpus. It is not a ranking of detectors, and I would rather you hold me to that sentence.",
+        f"[step 3] Third, the step that would give a scientific answer, the sealed run on the confirmatory cohort, has not been taken: it is not feasible with the present corpus, which has {d.PROG['usable_cap']} usable unexposed clusters against {d.PROG['required']} required, and it has not been authorised. What I can show is that the instrument works and has produced exploratory evidence: a fail-closed engine, an observable pipeline, an exploratory AIOps layer, verification of the code, and cluster-level studies on part of the corpus. It is not a ranking of detectors, and I would rather you hold me to that sentence.",
         "Thank you. I am happy to take questions; the backup slides cover the statistics, the accounting and the full inventories.",
     ], steps=3, layout="closing", kicker="Conclusion", status=False)
