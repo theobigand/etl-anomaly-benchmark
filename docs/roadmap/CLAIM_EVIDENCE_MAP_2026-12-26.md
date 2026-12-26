@@ -48,8 +48,16 @@ The manuscript does not quote the figure.
 - Same rows as ADBench `13_fraud`; it is not an independent source.
 - Current environment: `make env` (Python 3.11.17, `uv.lock`), then `make verify-real` for the data and
   `make benchmark` for the historical benchmark. The stored results were produced under the lock named in
-  `verification/evidence/run_fixed_benchmark_credit_card.json` (a conda explicit file). Neither rebuild
-  was run for this map.
+  `verification/evidence/run_fixed_benchmark_credit_card.json` (a conda explicit file).
+- Both paths (the existing `.venv` and a new conda environment from the explicit file) were run on
+  2026-12-26 on the author's laptop with the local file (fixed calibration at
+  contamination 0.02, seeds 42, 1, 2, 3, 4, results written outside the repository). Every metric column
+  except timing equals `verification/evidence/fixed_benchmark_credit_card.csv` exactly, and the split
+  identifiers are identical. `make verify-real` data checks passed for the three datasets.
+- The conda explicit file alone does not rebuild the environment: the pip packages of
+  `verification/environment/pip-freeze.txt` must be added (`pip install --no-deps`), and `PYTHONPATH=src`
+  set. The local conda package cache had one corrupted entry, so a clean cache was used.
+- This is a same-machine rerun with the same file, not an independent reproduction.
 
 ## Software assurance, dated
 

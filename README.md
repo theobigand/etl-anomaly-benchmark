@@ -19,7 +19,7 @@ It asks when learned anomaly detectors find data-quality faults in ETL-style loa
 
 ## Status
 
-The manuscript, both decks and the engineering platform are built. The thesis is not submitted: the author's reading, the school's submission rules and the signed declarations remain.
+The manuscript, both decks and the engineering platform are built. The thesis is not submitted: the author's final reading and the submission remain.
 
 - What the results do and do not support: the [manuscript](paper/main.pdf) and the [claim-to-evidence map](docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-26.md)
 - Frozen list of studies and run counts: [exploratory evidence baseline](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md)

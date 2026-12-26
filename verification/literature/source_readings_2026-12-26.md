@@ -19,6 +19,15 @@ were not read, and no claim in the manuscript rests on them.
 | Bates et al., arXiv 2104.08279 | abstract | marginal against conditional validity |
 | Cawley and Talbot, JMLR 11 | abstract | selection bias |
 
-Not obtainable and therefore not cited: Lakens (2022), Campos et al. (2016), Cameron, Gelbach and Miller (2008).
-Holm (1979) stays cited for attribution only; the original was not consulted. The ADBench, FedAD-Bench,
-AnoShift and ETL-study statements rest on the earlier readings of 2026-12-21 to 23.
+## Second pass, same day
+
+| Source | Version read | Passages | Used for |
+|---|---|---|---|
+| Lakens (2022) | publisher's version of record, TU/e repository | resource-constraint and sensitivity-analysis passages, pilot-study warning | reserve sensitivity paragraph |
+| Cameron, Miller and Gelbach | UC Davis working paper 06-21 (2006), not the 2008 journal text | abstract, introduction, section on bootstrap refinement | percentile bootstrap with few clusters |
+| Campos et al. | LWDA 2016 workshop summary (CEUR-WS 1670) and the authors' supplementary page | summary text | that the authors examine evaluation measures and suggest adaptations; no formula is taken from them |
+
+Not obtained: Holm (1979). The linked copy and its redirect answered 403, so it stays cited for attribution
+only, marked as not consulted. The full 2016 Campos article: no open copy found; it is not cited.
+The NBER copy of the Cameron paper also answered 403. The ADBench, FedAD-Bench, AnoShift and ETL-study
+statements rest on the earlier readings of 2026-12-21 to 23.

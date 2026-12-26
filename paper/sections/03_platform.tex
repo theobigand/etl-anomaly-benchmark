@@ -5,13 +5,6 @@ The platform exists for two reasons. A benchmark of detectors says little about 
 \subsection{Architecture and the fingerprint boundary}
 Figure~\ref{fig:arch} shows two planes. Plane~A holds the guarded scientific benchmark: detectors, registered studies, the dataset registry, the protocol engine and the verification tooling, bound by the two fingerprints of Section~\ref{sec:design}. Plane~B holds everything else. An architecture decision record fixes the rule between them: Plane~B never reads a benchmark view, never changes a registered seed, partition or digest, and leaves both fingerprints invariant. Each Plane~B component carries only synthetic data, and a guard in the detector-contract path refuses a non-synthetic origin and logs the refusal.
 
-\begin{figure*}[t]
-\centering
-\input{figures/arch.tex}
-\caption{Two planes separated by a fingerprint boundary. Solid arrows are the primary path from data engineering to indicator reporting; the dashed arrow carries observability measurements directly to the indicators. Plane~B components are listed in Appendix~\ref{app:platform}.}
-\label{fig:arch}
-\end{figure*}
-
 The components cover data engineering, observability, tracking and model operations, read-only incident analysis, indicator reporting and a warehouse; they are described with the live verification run and the text channel in Appendix~\ref{app:platform}.
 
 \subsection{Synthetic operational result}
@@ -19,26 +12,8 @@ The components cover data engineering, observability, tracking and model operati
 This result comes from Plane~B on synthetic fixtures and is not evidence about production operations. It uses \aTest{} held-out synthetic episodes, which are runs of the simulated platform and not batches of the benchmark.
 
 \paragraph{Multimodal fusion}
-Five configurations see isolated subsets of the telemetry, with thresholds set for a $5\pct{}$ false-positive rate on validation (Table~\ref{tab:fusion}, Fig.~\ref{fig:fusion}). The achieved validation rate of the hybrid is $6.25\pct{}$ and its test rate $56.25\pct{}$: it raises \bsHybFp{} false alerts on the $64$ healthy episodes, and \bsAlerts{} alerts in all, because the thresholds were set on log templates that the test split no longer uses. Every configuration that reads log text behaves in the same way. Its recall of $1$ therefore has to be read against trivial policies. Alerting on every episode also has recall $1$, with an $F_1$ of \bsAlwaysFone. Raising \bsAlerts{} alerts at random has an expected $F_1$ of \bsRandFone{} ($95\pct{}$ hypergeometric range \bsRandFoneLo{} to \bsRandFoneHi) and \bsRandFab{} false alerts per $100$ healthy episodes (\bsRandFabLo{} to \bsRandFabHi). The hybrid is better than both at that volume, but still unusable as a pager; its ranking (AUPRC against a prevalence of $0.683$) is far better than its threshold.
+Five configurations see isolated subsets of the telemetry, with thresholds set for a $5\pct{}$ false-positive rate on validation (Table~\ref{tab:fusion}, Fig.~\ref{fig:fusion}). The achieved validation rate of the hybrid is $6.25\pct{}$ and its test rate $56.25\pct{}$: it raises \bsHybFp{} false alerts on the $64$ healthy episodes, and \bsAlerts{} alerts in all (the random baseline below raises the same number; alerting on every episode raises $202$), because the thresholds were set on log templates that the test split no longer uses. Every configuration that reads log text behaves in the same way. Its recall of $1$ therefore has to be read against trivial policies. Alerting on every episode also has recall $1$, with an $F_1$ of \bsAlwaysFone. Raising \bsAlerts{} alerts at random has an expected $F_1$ of \bsRandFone{} ($95\pct{}$ hypergeometric range \bsRandFoneLo{} to \bsRandFoneHi) and \bsRandFab{} false alerts per $100$ healthy episodes (\bsRandFabLo{} to \bsRandFabHi). The hybrid is better than both at that volume, but still unusable as a pager; its ranking (AUPRC against a prevalence of $0.683$) is far better than its threshold.
 
 Metrics and traces alone raise no false alert but miss every silent data-quality fault (recall \fSilentMT); data-quality measurements alone catch them (\fSilentData) and miss most infrastructure faults (\fInfraData). Silent faults emit nominal log lines by construction, so this complementarity is partly designed into the corpus and is no evidence about rare production incidents. The hybrid keeps a recall of \fRecHyb{} in every domain, including on the \fMissN{} test episodes with a missing modality (recall \fMissRec); every test episode enters the counts. None of these rules is activated in operation.
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fusion.pdf}
-\caption{Five isolated modality configurations on the synthetic operational corpus, test split, calibrated score mean with thresholds set for a $5\pct{}$ validation false-positive rate. (a) Recall by fault domain. (b) Achieved false alerts per $100$ healthy episodes; the hybrid configuration is in oxblood. Synthetic telemetry, not production incidents.}
-\label{fig:fusion}
-\end{figure*}
-\begin{table*}[t]
-\caption{Modality configurations on the test split ($138$ incidents and $64$ healthy episodes; every episode enters every count, and in the logs-only configuration $18$ have no log input and are given the score zero), calibrated score mean, with two trivial policies. FAB is false alerts per $100$ healthy episodes; FP and TP are counts over healthy episodes and incidents. $^*$Expected values of a uniformly random choice of as many alerts as the hybrid raises.}
-\label{tab:fusion}
-\centering\footnotesize
-\begin{tabular}{@{}lrrrrrrr@{}}
-\ltop
-\hd{Configuration} & \hd{FAB} & \hd{FP} & \hd{TP} & \hd{Recall} & \hd{Precision} & \hd{$F_1$} & \hd{AUPRC}\\
-\lmid
-\tabFusion
-\lbot
-\end{tabular}
-\end{table*}
 Two further analyses use the same corpus. A strictly pre-onset predictor reaches an AUPRC of \rPreAuprc{} with a recall of \rProgRec{} on progressive degradation and \rSuddenRec{} on sudden faults, so early warning works for gradual faults only. Root-cause ranking diagnoses \rDiag{} of \rIncid{} test incidents (coverage \rCoverage) with a top-1 precision of \rTopOne{} over the diagnosed ones and abstains on the rest. The status of this whole evaluation is \rStatus.
 

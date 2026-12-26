@@ -1,5 +1,29 @@
 \section{Discussion}
 \label{sec:discussion}
+\begin{figure*}[t]
+\centering
+\input{figures/arch.tex}
+\caption{Two planes separated by a fingerprint boundary. Solid arrows are the primary path from data engineering to indicator reporting; the dashed arrow carries observability measurements directly to the indicators. Plane~B components are listed in Appendix~\ref{app:platform}.}
+\label{fig:arch}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fusion.pdf}
+\caption{Five isolated modality configurations on the synthetic operational corpus, test split, calibrated score mean with thresholds set for a $5\pct{}$ validation false-positive rate. (a) Recall by fault domain. (b) Achieved false alerts per $100$ healthy episodes; the hybrid configuration is in oxblood. Synthetic telemetry, not production incidents.}
+\label{fig:fusion}
+\end{figure*}
+\begin{table*}[t]
+\caption{Modality configurations on the test split ($138$ incidents and $64$ healthy episodes; every episode enters every count, and in the logs-only configuration $18$ have no log input and are given the score zero), calibrated score mean, with two trivial policies. FAB is false alerts per $100$ healthy episodes; FP and TP are counts over healthy episodes and incidents. $^*$Expected values of a uniformly random choice of as many alerts as the hybrid raises. For the trivial rows AUPRC is that of an uninformative score: the prevalence exactly for a constant score, and approximately in expectation for a random ranking.}
+\label{tab:fusion}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\ltop
+\hd{Configuration} & \hd{FAB} & \hd{FP} & \hd{TP} & \hd{Recall} & \hd{Precision} & \hd{$F_1$} & \hd{AUPRC}\\
+\lmid
+\tabFusion
+\lbot
+\end{tabular}
+\end{table*}
 \paragraph{Why the comparisons depend}
 Four choices move the result as much as the detector does: which mechanism and generator produce the fault, what information a method reads, whether a family is judged by its average or its best member, and where the threshold sits. A benchmark that fixes one generator, gives rules domain knowledge without saying so, or picks a threshold with test labels can reach a clear ranking that these data do not support.
 
