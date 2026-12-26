@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "upload_type": "software",
+    "title": "When Detector Rankings Change in ETL Data Quality Benchmarks: Fault Mechanisms, Information Access, and Alert Budgets: benchmark, protocols and results",
+    "version": "1.0.0-rc.1",
+    "creators": [
+      {
+        "name": "Bigand, Theo",
+        "affiliation": "ESILV, Pôle Universitaire Léonard de Vinci"
+      }
+    ],
+    "description": "Code, evaluation protocols, study specifications, aggregate results and a licence-filtered subset of raw detector scores for a master's thesis on benchmarks of ETL data quality anomaly detectors. All results are exploratory and rest on injected faults in public tables. Third-party datasets, the manuscript, the slides and a sealed confirmatory reserve are not included. Not a certified or independently reproduced release.",
+    "keywords": [
+      "data quality",
+      "ETL",
+      "anomaly detection",
+      "benchmark",
+      "fault injection"
+    ],
+    "access_right": "open",
+    "license": "to be set on confirmation (MIT for code, CC-BY-4.0 for documentation and results)",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/theobigand/etl-anomaly-benchmark",
+        "relation": "isSupplementTo",
+        "scheme": "url"
+      }
+    ]
+  }
+}

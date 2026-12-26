@@ -1,6 +1,6 @@
 # Publication materials (2026-12-26)
 
-For #325. Prepared material only: nothing is published, released or licensed by this file. It updates
+For #325. The release candidate that follows it is in `docs/publication/`. Prepared material only: nothing is published, released or licensed by this file. It updates
 `SUBMISSION_AND_PUBLICATION_READINESS_2026-12-24.md`, which keeps the venue checklist and the release
 gate detail.
 
