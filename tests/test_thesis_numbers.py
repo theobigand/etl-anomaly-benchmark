@@ -1,4 +1,4 @@
-"""Numbers and decision rules the thesis states, checked against the evidence and the executed code."""
+"""Numbers and decision rules the thesis states, checked against evidence and executed code."""
 
 import json
 from collections import Counter

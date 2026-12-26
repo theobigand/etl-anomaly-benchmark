@@ -163,6 +163,21 @@ put("aVal", A2["episodes"]["val"]); put("aTest", A2["episodes"]["test"])
 put("aNlpAll", A2["nlp_word_logreg_macro_f1"], ".3f")
 put("aNlpSeen", A2["nlp_seen_macro_f1"], ".3f"); put("aNlpUnseen", A2["nlp_unseen_macro_f1"], ".3f")
 put("aMrr", A2["retrieval_mrr"], ".3f"); put("aMrrDom", A2["retrieval_domain_mrr"], ".3f")
+# trivial alerting at the test prevalence: 138 incidents and 64 healthy episodes
+from scipy.stats import hypergeom  # noqa: E402
+
+_inc, _ok = 138, 64
+assert _inc + _ok == sum((A2["episodes"]["test"],))
+_h = A2["fusion_test"]["hybrid"]
+_tph, _fph = round(_h["recall"] * _inc), round(_h["fpr"] * _ok)
+_na = _tph + _fph
+put("bsHybFp", _fph); put("bsAlerts", _na); put("bsAlwaysFone", 2 * _inc / (2 * _inc + _ok), ".3f")
+_etp = _na * _inc / (_inc + _ok)
+_q = hypergeom(_inc + _ok, _inc, _na).ppf([0.025, 0.975])
+put("bsRandRecall", _etp / _inc, ".3f"); put("bsRandPrec", _etp / _na, ".3f"); put("bsRandFone", 2 * _etp / (_na + _inc), ".3f")
+put("bsRandFab", 100 * (_na - _etp) / _ok, ".1f")
+put("bsRandFoneLo", 2 * _q[0] / (_na + _inc), ".3f"); put("bsRandFoneHi", 2 * _q[1] / (_na + _inc), ".3f")
+put("bsRandFabLo", 100 * (_na - _q[1]) / _ok, ".1f"); put("bsRandFabHi", 100 * (_na - _q[0]) / _ok, ".1f")
 ft = A2["fusion_test"]
 for cfg, tag in [("data_only", "Data"), ("logs_only", "Logs"), ("metrics_traces", "MT"),
                  ("all_telemetry", "All"), ("hybrid", "Hyb")]:

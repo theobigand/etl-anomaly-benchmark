@@ -98,11 +98,30 @@ ft = PF["aiops_v2"]["fusion_test"]
 fd = PF["aiops_v2"]["fusion_domain_recall"]
 lab = {"data_only": "data only", "logs_only": "logs only", "metrics_traces": "metrics and traces",
        "all_telemetry": "all telemetry", "hybrid": "hybrid"}
-L = []
+# confusion matrices and two structural baselines at test prevalence (incidents, healthy)
+INC, OK = 138, 64
+L, _cov, _val = [], set(), {}
+
+
+def _row(name, tp, fp, auprc, tpfmt="d"):
+    fn = INC - tp
+    return (f"{name} & {100 * fp / OK:.1f} & {fp:{tpfmt}}/{OK} & {tp:{tpfmt}}/{INC} & {tp / INC:.3f} & "
+            f"{tp / (tp + fp):.3f} & {2 * tp / (2 * tp + fp + fn):.3f} & {auprc} \\\\")
+
+
 for c in ["data_only", "logs_only", "metrics_traces", "all_telemetry", "hybrid"]:
     r = ft[c]
-    L.append(f"{lab[c]} & {r['recall']:.3f} & {r['precision']:.3f} & {r['f1']:.3f} & {r['auprc']:.3f} & "
-             f"{r['false_alert_burden_per_100']:.1f} & {r['coverage']:.3f} & {r['detection_latency_s']:.1f} \\\\")
+    tp, fp = round(r["recall"] * INC), round(r["fpr"] * OK)
+    assert abs(tp / INC - r["recall"]) < 5e-4 and abs(fp / OK - r["fpr"]) < 5e-4
+    assert abs(2 * tp / (tp + fp + INC) - r["f1"]) < 5e-4
+    _cov.add(r["coverage"])
+    L.append(_row(lab[c], tp, fp, f"{r['auprc']:.3f}"))
+assert ft["logs_only"]["coverage"] == 0.9109 and _cov == {1.0, 0.9109}  # all episodes stay in the denominators
+L.append("\\lmid")
+L.append(_row("always alert", INC, OK, f"{INC / (INC + OK):.3f}"))
+_n = round(ft["hybrid"]["recall"] * INC) + round(ft["hybrid"]["fpr"] * OK)
+_etp = _n * INC / (INC + OK)
+L.append(_row(f"random, {_n} alerts$^*$", _etp, _n - _etp, f"{INC / (INC + OK):.3f}", ".1f"))
 (BUILD / "tab_fusion.tex").write_text("\n".join(L) + "\n")
 
 # ---- e2e steps

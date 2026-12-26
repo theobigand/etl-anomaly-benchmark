@@ -63,27 +63,31 @@ The containerised stack passes \oSteps{} verification steps end to end and leave
 \end{tabular}
 \end{table}
 
+The next two analyses use \aTest{} held-out synthetic episodes. Their episodes are runs of the simulated platform, not batches of the benchmark, and neither their scores nor their thresholds carry over to it.
+
 \paragraph{Operational NLP}
-On the held-out test split a TF-IDF word logistic regression reaches a macro-$F_1$ of \aNlpAll. Stratifying the test split by phrasing exposes its fragility: \aNlpSeen{} on templates seen in training and \aNlpUnseen{} on unseen ones. Query-excluded retrieval of similar historical incidents reaches a mean reciprocal rank of \aMrr{} for the exact fault kind and \aMrrDom{} at the level of the fault domain. Clusters found without labels are reported as exploratory structure and never as labels.
+A TF-IDF word logistic regression reaches a macro-$F_1$ of \aNlpAll{} over the test split: \aNlpSeen{} on log templates seen in training and \aNlpUnseen{} on unseen ones. A likely explanation is that the model memorises phrasing; no experiment here isolates that cause. Query-excluded retrieval of similar historical incidents reaches a mean reciprocal rank of \aMrr{} for the exact fault kind and \aMrrDom{} at the level of the fault domain. Clusters found without labels are reported as exploratory structure and never as labels.
 
 \paragraph{Multimodal fusion}
-Five configurations see isolated subsets of the telemetry, thresholded at a $5\pct{}$ false-positive budget on validation, and Fig.~\ref{fig:fusion} and Table~\ref{tab:fusion} compare them on the same splits. On this synthetic corpus the modalities are complementary, partly by construction. Metrics and traces alone raise no false alert but miss silent data-quality faults entirely (recall \fSilentMT); data-quality measurements alone catch them (\fSilentData) and miss most infrastructure faults (\fInfraData). The hybrid configuration reaches a recall of \fRecHyb{} in every domain, including on the \fMissN{} test episodes with a missing modality (recall \fMissRec). The cost is on the alert side: every configuration that uses log text shows false-alert burdens between \fFabLogs{} and \fFabHyb{} per $100$ non-incident runs on the test split, far above the validation false-positive budget it was calibrated on, because the thresholds were set on templates that the test split no longer uses.
+Five configurations see isolated subsets of the telemetry, with thresholds set for a $5\pct{}$ false-positive rate on validation (Table~\ref{tab:fusion}, Fig.~\ref{fig:fusion}). The achieved validation rate of the hybrid is $6.25\pct{}$ and its test rate $56.25\pct{}$: it raises \bsHybFp{} false alerts on the $64$ healthy episodes, and \bsAlerts{} alerts in all, because the thresholds were set on log templates that the test split no longer uses. Every configuration that reads log text behaves in the same way. Its recall of $1$ therefore has to be read against trivial policies. Alerting on every episode also has recall $1$, with an $F_1$ of \bsAlwaysFone. Raising \bsAlerts{} alerts at random has an expected $F_1$ of \bsRandFone{} ($95\pct{}$ hypergeometric range \bsRandFoneLo{} to \bsRandFoneHi) and \bsRandFab{} false alerts per $100$ healthy episodes (\bsRandFabLo{} to \bsRandFabHi). The hybrid is better than both at that volume, but still unusable as a pager; its ranking (AUPRC against a prevalence of $0.683$) is far better than its threshold.
+
+Metrics and traces alone raise no false alert but miss every silent data-quality fault (recall \fSilentMT); data-quality measurements alone catch them (\fSilentData) and miss most infrastructure faults (\fInfraData). Silent faults emit nominal log lines by construction, so this complementarity is partly designed into the corpus and is no evidence about rare production incidents. The hybrid keeps a recall of \fRecHyb{} in every domain, including on the \fMissN{} test episodes with a missing modality (recall \fMissRec); every test episode enters the counts. None of these rules is activated in operation.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fusion.pdf}
-\caption{Five isolated modality configurations on the synthetic operational corpus, test split, calibrated score mean at a $5\pct{}$ validation false-positive budget. (a) Recall by fault domain. (b) False alerts per $100$ non-incident runs; the hybrid configuration is in oxblood. Synthetic telemetry, not production incidents.}
+\caption{Five isolated modality configurations on the synthetic operational corpus, test split, calibrated score mean with thresholds set for a $5\pct{}$ validation false-positive rate. (a) Recall by fault domain. (b) Achieved false alerts per $100$ healthy episodes; the hybrid configuration is in oxblood. Synthetic telemetry, not production incidents.}
 \label{fig:fusion}
 \end{figure*}
-\begin{table}[t]
-\caption{Modality configurations on the test split ($n=\aTest{}$ episodes), calibrated score mean. FAB is false alerts per $100$ non-incident runs; Cov. is the share of episodes scored; Lat. is mean detection latency in seconds.}
+\begin{table*}[t]
+\caption{Modality configurations on the test split ($138$ incidents and $64$ healthy episodes; every episode enters every count, and in the logs-only configuration $18$ have no log input and are given the score zero), calibrated score mean, with two trivial policies. FAB is false alerts per $100$ healthy episodes; FP and TP are counts over healthy episodes and incidents. $^*$Expected values of a uniformly random choice of as many alerts as the hybrid raises.}
 \label{tab:fusion}
 \centering\footnotesize
 \begin{tabular}{@{}lrrrrrrr@{}}
 \ltop
-\hd{Config.} & \hd{Rec.} & \hd{Prec.} & \hd{$F_1$} & \hd{AUPRC} & \hd{FAB} & \hd{Cov.} & \hd{Lat.}\\
+\hd{Configuration} & \hd{FAB} & \hd{FP} & \hd{TP} & \hd{Recall} & \hd{Precision} & \hd{$F_1$} & \hd{AUPRC}\\
 \lmid
 \tabFusion
 \lbot
 \end{tabular}
-\end{table}
+\end{table*}
 Two further analyses use the same corpus. A strictly pre-onset predictor reaches an AUPRC of \rPreAuprc{} with a recall of \rProgRec{} on progressive degradation and \rSuddenRec{} on sudden faults, so early warning works for gradual faults only. Root-cause ranking diagnoses \rDiag{} of \rIncid{} test incidents (coverage \rCoverage) with a top-1 precision of \rTopOne{} over the diagnosed ones and abstains on the rest. The status of this whole evaluation is \rStatus.

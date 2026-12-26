@@ -304,7 +304,7 @@ def fig_fusion():
     for yi, v in zip(y, fab):
         ax2.text(v + 1, yi, f"{v:.1f}", va="center", fontsize=7)
     ax2.set_yticks([]); ax2.set_xlim(0, 75)
-    ax2.set_xlabel("false alerts per 100 non-incident runs")
+    ax2.set_xlabel("false alerts per 100 healthy episodes")
     ax2.set_title("(b) alert burden, test split", loc="left", fontsize=7.5, fontweight="bold")
     save(fig, "fusion")
 
