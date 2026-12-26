@@ -40,6 +40,33 @@ bootstrap interval; the first study has \nEOnePerArmLo{} or \nEOnePerArmHi{} clu
 \label{fig:e3-recurrence}
 \end{figure}
 
+\paragraph{Newly acquired tables, and multiplicity}
+Table~\ref{tab:efive} gives the registered rules-minus-classical contrast on the newly acquired tables arm by arm, and Table~\ref{tab:holm} shows how the adjusted $p$-values depend on which family of contrasts an arm is counted in.
+\begin{table}[t]
+\caption{Newly acquired tables, rule minus ML recall at the $1\pct{}$ budget, cluster mean with cluster-bootstrap interval, Holm over the five arms; last column: sign against the first study contrast (descriptive; exploratory).}
+\label{tab:efive}
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}L{2.3cm}rrrrl@{}}
+\ltop
+\hd{Arm} & \hd{Clus.} & \hd{Mean} & \hd{95\pct{} interval} & \hd{Holm $p$} & \hd{Sign}\\
+\lmid
+\tabEfive
+\lbot
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\caption{Rule-minus-ML contrast at the $1\pct{}$ budget: permutation $p$ of the repetition study and Holm-adjusted $p$ by family. A: registered new-study family (the repetition study only, five P-TAB arms); B: pooled first-study and repetition P-TAB family (five arms, adjusted here from the stored permutation $p$; descriptive); C: unregistered ten-arm family adding the five P-TS arms (pooled first-study and repetition). Exploratory; values are bounded below by the permutation resolution.}
+\label{tab:holm}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.6cm}rrrr@{}}
+\ltop
+\hd{Arm} & \hd{$p$} & \hd{A} & \hd{B} & \hd{C}\\
+\lmid
+\tabHolm
+\lbot
+\end{tabular}
+\end{table}
+
 \paragraph{Family average or best member}
 The contrast above compares family averages. Table~\ref{tab:reversal} reads the same \eSixClusters{} newly acquired datasets, at the same $1\pct{}$ alert volume, in two ways. Averaging the members, rules find \rvRegMean{} points more of the faults than classical detectors on the registered operator. Taking on each dataset the best member of each family after seeing the test results, rules minus classical is \rvRegMax{} points. These are two different estimands, and the second is optimistic: it selects on the test set, among unequal numbers of members (2 rules, 7 classical, 6 neural), and no deployment knows the best member in advance. It is not a selector and no test compares the two readings. A claim that one family wins has to say which of them it means. Within the average reading the sign also depends on the mechanism: \rvScaleMean{} points for a thirty-fold scale fault against \rvShiftMean{} for a two-standard-deviation shift.
 \begin{table*}[t]
@@ -99,7 +126,7 @@ None of the combinations tried shows a gain over a sensibly chosen single detect
 The archived development studies on synthetic tables show narrow and complementary profiles: rules own missing values, statistical rules own single-column outliers, detectors that read several columns own implausible combinations, and duplicates and drift need dedicated stages (Appendix~\ref{app:record}). These studies use a different pool and default thresholds and cannot stand in for the registered corpus. On the registered corpus, large multiplicative faults and large spikes favour value-reading rules over the average learned detector, small shifts and small spikes mildly favour learned detectors, and native constraints are ceilings for the structure an operator breaks.
 
 \paragraph{The generator is part of the result}
-With the positives held fixed and only the generator changed (\msContrasts{} paired contrasts on six tables, two seeds, the sign of all \msSameSign{} agreeing), replacing an additive shift by a multiplicative factor changes mean recall by \msScaleGain{}, a column exchange by a reversed ordered pair by \msOrderGain{}, and a placeholder by a true blank by \msBlankLoss{}. A joint shift of correlated columns changes the learned-minus-rules gap by \msJointGap{} against a one-column shift. A gradual ramp on \rampClusters{} real series has a ROC area \rampGapLo{} to \rampGapHi{} below a step of the same height. One injector per fault type would have led to a different conclusion.
+With the positives held fixed and only the generator changed (\msContrasts{} paired contrasts on six tables, two seeds, the sign of all \msSameSign{} agreeing), replacing an additive shift by a multiplicative factor changes mean recall by \msScaleGain{}, a column exchange by a reversed ordered pair by \msOrderGain{}, and a placeholder by a true blank by \msBlankLoss{}. A joint shift of correlated columns changes the learned-minus-rules gap by \msJointGap{} against a one-column shift. A gradual ramp on \rampClusters{} real series has a ROC area \rampGapLo{} to \rampGapHi{} below a step of the same height. One injector per fault type would have led to a different conclusion. The ten-condition reading of the first and repeated studies (five tabular and five time-series arms, Table~\ref{tab:holm}, column C) was assembled after the results were known and is post hoc.
 
 \paragraph{Validity and contamination}
 Every fault is checked by a validator independent of the injector, and a run whose labelled rows did not change is refused; the labels of the unit-level runs are therefore effective labels. In the load study an injection could leave a load unchanged, and relabelling those loads moves no method by more than 0.003. Contaminating a tenth of the training rows with the same fault lowers the autoencoder's ROC area under an additive shift from \rxShiftAeClean{} to \rxShiftAeDirty{} and the fitted rules under missing values from \rxMissRuleClean{} to \rxMissRuleDirty{}, because a missing value in training removes the not-null constraint. A within-batch duplicate match raises recall on exact duplicates from \duExactRules{} to \duExactBatch{}, by reading the whole batch.
@@ -182,17 +209,17 @@ One process at a time on one Apple M4 laptop with one thread (\costRuns{} runs o
 \label{sec:answers}
 Table~\ref{tab:answers} states what the exploratory evidence supports for each question, what it does not, and what remains open.
 \begin{table*}[t]
-\caption{Research questions and the evidence behind them. All entries are exploratory; faults are injected except where annotated telemetry or proxy labels are named.}
+\caption{Answers to the research questions. All entries are exploratory and on injected faults unless telemetry is named. Differences are in percentage points; brackets are 95\% cluster-bootstrap intervals.}
 \label{tab:answers}
 \centering\footnotesize
-\begin{tabular}{@{}L{2.4cm}L{5.8cm}L{3.9cm}L{4.0cm}@{}}
+\begin{tabular}{@{}L{1.7cm}L{4.6cm}L{3.0cm}L{4.9cm}L{2.0cm}@{}}
 \ltop
-\hd{Question} & \hd{Supported} & \hd{Not supported} & \hd{Open}\\
+\hd{Question} & \hd{Answer and estimate} & \hd{Denominator} & \hd{Limitation} & \hd{Evidence}\\
 \lmid
-Which family detects more (RQ1) & It depends on the mechanism, on what each method may read, and on whether a family is judged by its average or its best member. Neural means exceeded classical means in one factorial pilot; best-member readings on another panel do not separate them. Bounded tuning changes little. & A universal ranking; equivalence; any confirmatory claim. & The registered contrasts at the sample size their design needs.\\
-Which mechanisms (RQ2) & Narrow, complementary competence; changing the generator or contaminating training changes conclusions; constraints are exact for what they declare. & Detection of natural ETL data-quality faults. & Whether the profile holds on real incidents.\\
-Operating point and time (RQ3) & The threshold rule changes decisions as much as the detector; time-ordered thresholds miss their nominal false-alert share; recalibration trades false alerts for recall. & A label-free threshold that holds its budget; an advantage of hybrid pipelines at equal false alerts. & Chronological against random split on registered units (tried once, on one telemetry system).\\
-Cost (RQ4) & Rules and light detectors cost least. Neural detectors cost more; no general recall gain is established. & Production-scale or cross-machine rankings. & Operator cost of alerts and of writing rules.\\
+RQ1: which family detects more & No general answer. Rules minus classical, registered operator: \rvRegMean{} comparing family averages, \rvRegMax{} comparing best members. & \eSixClusters{} datasets, $1\pct{}$ alert volume & Best members are chosen on test results; one provider; unequal information. & Tables~\ref{tab:reversal}, \ref{tab:efive}\\
+RQ2: which mechanisms & Competence follows the mechanism. Rules minus classical, averages: \rvScaleMean{} for a thirty-fold scale fault, \rvShiftMean{} for a two-standard-deviation shift. & \eSixClusters{} datasets & Injected operators; the generator changes the result; no natural faults. & Table~\ref{tab:reversal}; Section~\ref{sec:rq2}\\
+RQ3: operating point and time & Thresholds set on past rows miss the nominal false-alert share (worst \ntFarMax{} against $0.01$; no interval). Hybrid minus rules at matched 5\pct{} false alerts: \hfMatchedPtsLo{} to \hfMatchedPtsHi{} points, \hfMatchedBelow{} of three intervals below zero. & three telemetry datasets; \hfClusters{} tables cut into loads & Telemetry is not ETL data; the matched reading uses test labels. & Section~\ref{sec:rq3}; Table~\ref{tab:hybrid}\\
+RQ4: cost & Median end-to-end time relative to the z-score rule: autoencoder \costAeVsRule{} times, LUNAR \costLunarVsRule{} times (no interval). & \costRuns{} runs on \costTables{} tables & One laptop, one thread; operator effort not measured. & Table~\ref{tab:isocost}\\
 \lbot
 \end{tabular}
 \end{table*}

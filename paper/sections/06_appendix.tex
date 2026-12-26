@@ -1,3 +1,142 @@
+\section{Corpus Inventory}
+\label{app:matrix}
+\subsection{Categories, domains and protocols}
+The seven categories follow the structure of the data (Table~\ref{tab:categories}). C1 to C3 are tabular or temporal, C4 holds event sequences and logs, C5 relational extracts with declared keys, and C6 nested documents kept unflattened. Each category maps to one protocol, with one exception: \nCFourTab{} of the \catCFourG{} C4 participations are registered under P-TAB and are evaluated as rows; the other \proPSEQG{} follow P-SEQ. Protocol group counts therefore overlap and do not add up to \nGroups{}.
+
+\begin{table}[t]
+\caption{Categories of the corpus. Participations count a group once per category it serves; ``Appr.'' is the number of groups accepted by the registered temporal-batch path. Natural labels are recorded where the upstream source publishes any kind of label.}
+\label{tab:categories}
+\centering\footnotesize
+\begin{tabular}{@{}lL{2.3cm}rrrrr@{}}
+\ltop
+\hd{Cat.} & \hd{Structure} & \hd{Prot.} & \hd{Groups} & \hd{Clus.} & \hd{Appr.} & \hd{Nat.}\\
+\lmid
+\tabCategories
+\lbot
+\end{tabular}
+\end{table}
+
+Domains are free text in the registry and are not a controlled vocabulary: \nDomains{} distinct labels occur, \nDomainsSingle{} of them once. The groups come from \nCurators{} curators, of which the UCI repository supplies \nUciGroups{} groups, and from \nSchemaFam{} schema families. These counts matter for inference. A factor in which nearly every level holds one group cannot be separated from the group residual, so domain is not an estimable random effect at pilot size; curator is the only factor with several groups per level.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/corpus.pdf}
+\caption{Provenance groups per category (a group serving two categories appears in both). The filled part is the number of groups accepted by the registered temporal-batch path. Counts come from the utilization ledger.}
+\label{fig:corpus}
+\end{figure}
+
+\subsection{Readiness and cohorts}
+Readiness is recorded in twelve states that keep engineering separate from scientific approval. All \nGroups{} groups are acquired, structurally compatible and technically executable; \nTBgroups{} groups are accepted by the registered temporal-batch path; none is scientifically authorised in the readiness ledger, and the exploratory evaluations of Section~\ref{sec:exploratory-program} are not counted as ledger evaluations. Read-only structural dry runs, which check digests, headers and a bounded prefix and never read a cell value or fit a detector, pass on \nDryPass{} of \nDryTotal{} participations. The one failure is a nested-document participation of one source whose JSON-lines file is absent from the frozen manifest; the same source passes as a relational participation. \nRelViews{} relational views have their keys verified.
+
+At allocation time (2026-11), \nExposed{} of the \nClusters{} clusters carried detector outcomes from the development studies, \nPlumbing{} of them in software plumbing runs; the exploratory program has exposed more since (Section~\ref{sec:capacity}). Outcome-exposed clusters cannot serve as unexposed confirmatory data. The prospective allocation therefore splits the corpus into five disjoint cohorts (Fig.~\ref{fig:cohorts}, Table~\ref{tab:cohorts}): a pilot that estimates variance components only, a confirmatory holdout (design-time role), a plumbing panel for software calibration, a below-floor set kept for descriptive and sensitivity analyses, and the outcome-exposed clusters, kept as an exploratory arm for external validity.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/cohorts.pdf}
+\caption{Disjoint prospective cohorts, in provenance clusters (total \nClusters{}). Hatching marks the outcome-exposed clusters. This is the design-time allocation; the confirmatory purpose stays locked, but the exploratory program used many groups of the allocated holdout (Table~\ref{tab:roleuse}) and has exposed further clusters (Section~\ref{sec:capacity}).}
+\label{fig:cohorts}
+\end{figure}
+
+\begin{table}[t]
+\caption{Cohorts of the prospective allocation. ``Batch'' is the number of groups in the cohort that the temporal-batch path accepts.}
+\label{tab:cohorts}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrL{2.6cm}@{}}
+\ltop
+\hd{Cohort} & \hd{Groups} & \hd{Clus.} & \hd{Batch} & \hd{Role}\\
+\lmid
+\tabCohorts
+\lbot
+\end{tabular}
+\end{table}
+The allocation is a plan, not a record of use. The pilot and the exploratory panels were drawn after allocation, under the delegated decisions of Section~\ref{sec:exploratory-program}, and they used groups of several design-time cohorts (Table~\ref{tab:roleuse}): most pilot, the first study and the structural study groups carry the design-time role of confirmatory holdout, which is why the holdout that remains unexposed is much smaller than the allocated one. What remains usable for confirmation is defined by the exposure ledger and not by the design-time cohort. At allocation, \dAvailPilot{} unexposed holdout units met the floors of the primary contrast; the first study later used \dEOneEval{} of them for exploration, \dUsable{} remain unused and unexposed, and \dUsableStrict{} of those meet the floor strictly (Section~\ref{sec:capacity}).
+\begin{table}[t]
+\caption{Design-time cohort (P pilot candidate, H confirmatory holdout, T plumbing, F below floor, X outcome-exposed) of the groups used by each exploratory study and of the reserve, in groups. The reserve rows are the groups held in reserve.}
+\label{tab:roleuse}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\ltop
+\hd{Use} & \hd{Groups} & \hd{P} & \hd{H} & \hd{T} & \hd{F} & \hd{X}\\
+\lmid
+\tabRoleuse
+\lbot
+\end{tabular}
+\end{table}
+
+\subsection{Provenance matrix}
+Table~\ref{tab:matrix} lists every provenance group. Category numbers are the C-categories of Table~\ref{tab:categories}; protocols are the suffixes of P-TAB, P-TS, P-SEQ, P-REL and P-NEST. Cohort codes are P (pilot), H (confirmatory holdout), T (plumbing), F (below floor) and X (outcome-exposed). A bullet marks the \nTBgroups{} groups accepted by the registered temporal-batch path.
+\begingroup
+\scriptsize\renewcommand{\arraystretch}{0.92}\setlength{\tabcolsep}{2.5pt}
+\tablecaption{Provenance matrix of the \nGroups{} groups.}
+\label{tab:matrix}
+\tablehead{\ltop\hd{Group} & \hd{Cat.} & \hd{Prot.} & \hd{Coh.} & \hd{TB}\\\lmid}
+\tabletail{\lmid\multicolumn{5}{r}{\scriptsize continued}\\}
+\tablelasttail{\lbot}
+\begin{supertabular}{@{}L{4.3cm}L{0.85cm}L{1.6cm}L{0.65cm}c@{}}
+\tabMatrix
+\end{supertabular}
+\endgroup
+
+\section{Method Details}
+\subsection{Protocol specifications}
+\label{app:protocols}
+Table~\ref{tab:protocols} gives the controlled fault mechanisms and the structural needs of each protocol. The mechanisms are generated by reusable code per structure and not per dataset. A fault whose precondition fails raises an error. Dataset applicability is recorded in an applicability matrix with natural properties to baseline, and sources of limited temporal span are restricted to the mechanisms their span supports.
+\begin{table}[!t]
+\caption{Protocol specifications: controlled fault mechanisms and structural needs. The detection unit of each protocol is in Table~\ref{tab:units}.}
+\label{tab:protocols}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lL{4.5cm}L{2.7cm}@{}}
+\ltop
+\hd{Protocol} & \hd{Mechanisms} & \hd{Needs}\\
+\lmid
+\tabProtocols
+\lbot
+\end{tabular}
+\end{table}
+
+\subsection{Protocol by detector}
+Table~\ref{tab:coverage} separates what is implemented from what was run. The \kExecuted{} cells of the first programme were run by 2026-12-05; the neural detectors and a trained Great Expectations suite were added on P-TAB afterwards. The one-class SVM appears only in the archived development studies, and temporal batches use their own detectors, listed below.
+
+\begin{table}[t]
+\caption{Protocol by detector. E: run in the first programme; L: run in later exploratory studies, P-TAB only; --: technical path, not run; $\times$: judged scientifically inappropriate; empty: no cell. The first seventeen rows are the generic methods, the last three the structural baselines.}
+\label{tab:coverage}
+\centering\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\ltop
+\hd{Detector} & \hd{P-TAB} & \hd{P-TS} & \hd{P-SEQ} & \hd{P-REL} & \hd{P-NEST}\\
+\lmid
+\tabCoverage
+\lbot
+\end{tabular}
+\end{table}
+
+\subsection{Unit execution lifecycle}
+\label{sec:executor}
+A single entry point, the unit executor, runs the lifecycle that the protocol engine had only gated: validation of the configuration, binding of the authorization, resolution of the source and verification of its digest, protocol-native partitioning, train-only featurisation, post-split fault injection, detector fitting and scoring, alert-budget metrics, runtime measurement, and atomic persistence of scores, ground truth, configuration and result. It covers P-TAB, P-TS, P-SEQ, P-REL and P-NEST with fifteen of the seventeen detectors (all but the one-class SVM and the Great Expectations suite, which enters on P-TAB as a rule set) and the native rule baseline of each protocol where one exists; the six neural detectors were added after the first studies and have run on P-TAB only. The configuration digest identifies a run: a finished run directory with the same digest is returned unchanged, and a failed run writes a failure record and raises, so nothing is reported as a success that did not complete.
+
+The executor has two modes. In \emph{synthetic} mode it uses seeded fixtures, never opens a registered view and needs no authorization; its output is tagged as synthetic software validation and is never a scientific result. In \emph{real} mode it fails closed: the scope registry entry of the purpose, the unit approval and an authorization record bound to the study, purpose, protocol, unit, groups, detectors and exact configuration digest are all checked before any registered view is opened, one group is evaluated per run, and at most $200{,}000$ rows are read. A request from a front end is not an approval. Real mode runs only for a purpose that the scope registry lists with a non-empty group allowlist (pilot, exploratory, sensitivity, descriptive or calibration); the confirmatory purpose is never scopable, so a confirmatory request is refused. The pilot and the studies of Section~\ref{sec:exploratory-program} ran through this path, each bound to its panel by digest, and the synthetic and refusal paths are engineering evidence.
+
+\subsection{Superseded sizing}
+\label{app:sizing}
+Before the pilot, the sample size was planned for $\Delta=0.05$ with an assumed standard deviation of $0.10$, inflated by a ratio for the uncertainty of a pilot of $16$, $24$ or $32$ units, and a design effect of $1.3$ (Table~\ref{tab:capacity}). It required $76$ to $102$ units for one contrast. The assumption was not an estimate, and this superseded planning is replaced by Section~\ref{sec:capacity}; it is kept because it explains why one primary contrast was chosen.
+\begin{table}[!t]
+\caption{Superseded planning before the pilot, assumed standard deviation $0.10$, $\alpha/k$ per contrast, against the floor-meeting unexposed holdout at allocation time; $k$ is the number of primary contrasts.}
+\label{tab:capacity}
+\centering\footnotesize
+\begin{tabular}{@{}rrrll@{}}
+\ltop
+\hd{Pilot} & \hd{Ratio} & \hd{Holdout} & \hd{$k=1$} & \hd{$k=3$}\\
+\lmid
+\tabCapacity
+\lbot
+\end{tabular}
+\end{table}
+
+\subsection{Candidate inventory}
+\paragraph{A wider candidate inventory}
+A later inventory, which already includes the registered candidates, lists $225$ units on a cautious reading of independence and $259$ on the best one; over alternative linkage rules the cautious count runs from $109$ to $225$. The strictest count exceeds the \dReqTen{} units needed for $\Delta=0.10$ by two. A $0.10$ effect size was approved after the pilot result was known as a conditional amendment, and it is not in force. Neither count establishes independence, eligibility, usage rights, a frozen cohort or power for three contrasts, and \dReqReg{} is not met by any of them. No effect size or mechanism may now be chosen from the exploratory outcomes without being declared as such.
+
 \section{Study-by-Study Record}
 \label{app:record}
 This appendix keeps each study as it was reported, with its denominators, deviations and tables. Where a later study corrects an earlier reading, the text says so and the later reading is the current one.
@@ -87,19 +226,7 @@ Holm adjustment over the five P-TAB arms of the registered new-study analysis (t
 and scale ×30. The registered pooled first-study and repetition P-TAB family, which is descriptive, adds shift 2 SD, whose negative sign is opposite to the two
 large multiplicative arms. A ten-arm family that also pools the P-TS arms is an unregistered exploratory extension and is not part of the
 registered analysis. Adjusted values are bounded below by the $1/20{,}000$ resolution of the permutation test. The registered sizing was not altered, and the arm-level contrast changes sign across
-mechanisms, so a single pooled confirmatory contrast would average opposing effects; confirmation remains future work. Table~\ref{tab:holm} gives the permutation $p$ values and the Holm-adjusted values of the three families side by side, so that no arm is read against a family it was not registered in.
-\begin{table}[t]
-\caption{Rule-minus-ML contrast at the $1\pct{}$ budget: permutation $p$ of the repetition study and Holm-adjusted $p$ by family. A: registered new-study family (the repetition study only, five P-TAB arms); B: pooled first-study and repetition P-TAB family (five arms, adjusted here from the stored permutation $p$; descriptive); C: unregistered ten-arm family adding the five P-TS arms (pooled first-study and repetition). Exploratory; values are bounded below by the permutation resolution.}
-\label{tab:holm}
-\centering\footnotesize
-\begin{tabular}{@{}L{2.6cm}rrrr@{}}
-\ltop
-\hd{Arm} & \hd{$p$} & \hd{A} & \hd{B} & \hd{C}\\
-\lmid
-\tabHolm
-\lbot
-\end{tabular}
-\end{table}
+mechanisms, so a single pooled confirmatory contrast would average opposing effects; confirmation remains future work. Table~\ref{tab:holm} (Section~\ref{sec:rq1}) gives the permutation $p$ values and the Holm-adjusted values of the three families side by side, so that no arm is read against a family it was not registered in.
 
 \paragraph{Sources below the registered size floors}
 The registered floors (1,000 test units, 20 positives, 10 alerts) leave \nEvalBeforeEFour{} groups evaluated and most of the rest described only. The small-source study gives the groups below those floors an exploratory pathway under a separately labelled \texttt{small\_source} profile (a $10\pct{}$ alert budget, at least 100 test units, 10 positives and 10 alerts), registered before it ran and never pooled with registered-profile results.
@@ -122,18 +249,6 @@ The P-REL contrast is a ceiling effect of the native constraint rules, P-SEQ con
 \paragraph{Newly acquired tables from other sources}
 The earlier studies rest mostly on one repository. This study applies the repetition study arms and detectors, unchanged, to the \eFivePanel{} newly acquired tables from other catalogues that are outside the protected reserve and meet the registered floor, after registering the population rule and before any run. The \eFiveReserved{} protected-reserve tables were not opened. All \eFiveRuns{} runs completed with every integrity check holding; none failed or timed out.
 Table~\ref{tab:efive} gives the cluster-level rule-minus-ML contrast per arm. The sign agrees with the first study contrast on \eFiveSignSame{} of \eFiveSignTotal{} arms, and every difference between the two panels has an interval that includes zero, so no replication is claimed: the earlier pattern is not contradicted on tables from other sources. Most tables have no stated origin, so clusters are distinct tables, not shown to be independent curation processes; treating all unstated-origin tables as one block widens the pooled intervals without changing any conclusion. The study is exploratory and does not change the confirmatory capacity.
-\begin{table}[t]
-\caption{Newly acquired tables, rule minus ML recall at the $1\pct{}$ budget, cluster mean with cluster-bootstrap interval, Holm over the five arms; last column: sign against the first study contrast (descriptive; exploratory).}
-\label{tab:efive}
-\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{@{}L{2.3cm}rrrrl@{}}
-\ltop
-\hd{Arm} & \hd{Clus.} & \hd{Mean} & \hd{95\pct{} interval} & \hd{Holm $p$} & \hd{Sign}\\
-\lmid
-\tabEfive
-\lbot
-\end{tabular}
-\end{table}
 
 \paragraph{Neural detectors on the same tables}
 Six neural detectors of the library, at library defaults on CPU, were run on the same \eSixClusters{} tables and arms before any neural result existed, with the analysis rule fixed in advance. Of \eSixPlanned{} planned runs, all but \eSixTimeouts{} completed; the \eSixTimeouts{} timeouts (one detector, one table, three arms) are kept as failures, and that table is left out of the contrasts it is incomplete for. No run produced a non-finite score and every autoencoder run reports convergence. On the registered arm the rules-minus-classical contrast has mean \eSixAMean{}, the classical-minus-neural contrast \eSixBMean{} and the rules-minus-neural contrast \eSixRnMean{} (recall at the $1\pct{}$ budget, best of each family, descriptive). The variability ratio of the two neural contrasts to the first is \eSixK{} with an upper limit of \eSixKUp{}, above the registered threshold of 1.5, so the registered rule keeps the single rules-versus-classical contrast as the planning basis of any confirmatory design and treats the neural contrasts as secondary; \eSixArmsPassing{} of the five arms would have passed the rule. Best-of-family maxima are optimistic and unequal in size, the tables are exposed, and the study does not change the confirmatory capacity.
@@ -272,4 +387,102 @@ Learned detectors on the full profile sit near the random floor on the gross fau
 
 \paragraph{Variance pilot for the confirmatory batch study}
 A variance pilot sized the batch study before any confirmatory use. Its design, panel and decision rule were approved and committed before any run: \bPilotClusters{} provenance clusters (five already seen by the plumbing pilot, the rest drawn with a registered seed), five seeds, the primary contrast being constraint rules minus isolation forest at the $5\pct{}$ budget, a detector named before any batch result was read. The mean contrast is \bPilotMean{} recall, and its between-cluster standard deviation is \bPilotSigma{} (95\pct{} interval \bPilotSigmaLo{} to \bPilotSigmaHi{}). A paired confirmatory contrast of $0.05$ recall would need \bPilotNeedPoint{} clusters at the estimate and \bPilotNeedUpper{} at the upper end of the interval, against \bPilotLeft{} clusters left in the frame. The registered rule therefore records that a confirmatory batch contrast is not supported in this stratum; the batch study stays exploratory, with intervals. The two detectors do not run at the same false-alert rate on clean test batches (\bPilotFarRules{} for constraint rules, \bPilotFarForest{} for isolation forest, against a $5\pct{}$ target), so the contrast is not a ranking.
+
+\subsection{Archived development tables}
+\label{app:dev}
+Archived studies of Section~\ref{sec:archived}, not registered results.
+\begin{table}[!t]
+\caption{Median AP over the labelled problems of the archived pool, seed-averaged test metrics, with a $95\pct{}$ bootstrap interval over problems; ROC-AUC median; median rank on AP among the seventeen (1 is best). LOF, KNN and One-Class SVM are skipped above fixed row limits and cover fewer problems. Rules first, then classical, then neural detectors.}
+\label{tab:pool}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\ltop
+\hd{Detector} & \hd{Problems} & \hd{AP [95\pct{} interval]} & \hd{ROC-AUC} & \hd{Rank}\\
+\lmid
+\tabPool
+\lbot
+\end{tabular}
+\end{table}
+\begin{table*}[!t]
+\caption{Median detection-stage time (fit and scoring of the same rows) in seconds on synthetic data with eight features at six sizes, the number of sizes completed, the growth exponent (least-squares slope of log time on log rows over the completed sizes) and the median resident memory added at the largest completed size. $>300$: budget exceeded; --: not tried after a timeout. The LSTM autoencoder is an archived detector outside the seventeen; Great Expectations was not timed. One machine, not isolated.}
+\label{tab:cost}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\ltop
+\hd{Detector} & \hd{$10^3$} & \hd{$3\cdot10^3$} & \hd{$10^4$} & \hd{$3\cdot10^4$} & \hd{$10^5$} & \hd{$3\cdot10^5$} & \hd{Sizes} & \hd{Exp.} & \hd{MiB}\\
+\lmid
+\tabCostfull
+\lbot
+\end{tabular}
+\end{table*}
+\begin{table}[!t]
+\caption{Paired mean AP differences (first minus second) on problems where both ran, with the $95\pct{}$ percentile interval of a source-level bootstrap (whole sources resampled) and the Holm-adjusted $p$-value. Exploratory, chosen after the results were known.}
+\label{tab:clustered}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrcr@{}}
+\ltop
+\hd{Comparison} & \hd{$n$} & \hd{Difference [interval]} & \hd{$p$}\\
+\lmid
+\tabClustered
+\lbot
+\end{tabular}
+\end{table}
+
+\section{Platform Components}
+\label{app:platform}
+\subsection{Data engineering}
+\label{sec:de}
+An ELT run writes seeded synthetic orders to Parquet, transforms them with DuckDB and aggregates a mart by SQL. A manifest records library versions, the seed, the SQL hash, the SHA-256 and row count of every output, and the logical schema before and after, and one DuckDB thread keeps output bytes reproducible. An equivalent Spark mart runs in a container, a dbt project builds its own models on the same fixture, a PostgreSQL load enforces referential integrity, and Great Expectations validates the staged data. Airflow orchestrates the run with bounded retries for transient failures and a permanent-failure path. Outputs are written to a temporary name and renamed, so a failed run leaves nothing. At $100{,}000$ rows the DuckDB mart takes a median of \oDuck\,s and the Spark mart \oSpark\,s, with telemetry off; these are single-machine measurements and say nothing about scale.
+
+The same reference scenario is also ingested through four connectors (partner files, a paginated service, PostgreSQL change capture and an event log), each with a stated contract and an observable failure, and the order events are replayed through a Kafka broker with duplicates, late events and a killed consumer. A separate engineering comparison ran pandas, DuckDB, Spark and PostgreSQL on synthetic workloads under one memory limit; the engines that finished a size returned identical results, and no automatic engine selection was adopted. These are single-machine engineering checks, not benchmark results.
+
+Six data-observability measurements are taken per run and stage: row count, null rate of declared columns, duplicate-key rate, freshness (now minus the newest timestamp), volume change against the previous run, and schema drift (declared columns missing, extra columns, and columns of another type). An undefined measurement is not recorded, never recorded as zero. The only metric label is the declared column name, so no run, trace or dataset identifier and no row value can become a label.
+
+\subsection{Observability}
+\label{sec:obs}
+Structured logs, traces and metrics leave the services through OpenTelemetry and Grafana Alloy to Loki, Tempo and Prometheus, and Grafana provides provisioned dashboards and alert rules. A log line carries a run identifier and a trace identifier, and a derived field in Grafana turns a failed-run line into the trace in Tempo. An allowlist keeps log fields to a short list of scalar names, and secrets and the vocabulary of injected-fault ground truth are replaced by a redaction marker before any handler sees a record, so telemetry that a detector can read cannot name the injected fault. Two alert rules are evaluated every ten seconds on pipeline metrics: a failed run, and a stage retried; each sends a payload to a webhook with a runbook and a dashboard. An operational runbook exists for each platform area, and each documents only behaviour that was demonstrated locally. Turning telemetry on adds \oOverhead\pct{} of wall time at $1{,}000$ rows on the synthetic ELT.
+
+\subsection{MLOps}
+\label{sec:mlops}
+A tracked pipeline run is an MLflow run that records the seed and the row count, and a link row ties the MLflow run, the pipeline run, the DAG run, the trace and the artifact digests together, so that any number in a dashboard resolves to the code, configuration and files that produced it. Environment locks pin the library versions of the governed environment, and a detector-contract drill runs the unit runner of the protocol engine on a synthetic P-TAB fixture. Optional dependency groups for the platform sit outside the scientific dependency set, which is why they cannot change a fingerprint.
+
+One operational model decides, in a simulated operation of the platform, whether component telemetry shows an incident, and it is replaced only when a challenger passes a validation gate, with drift monitoring, retraining through the same gate and rollback. No candidate, the written rules included, stayed within both alert limits under every change of workload, so the rules run in advisory mode and a person confirms each alert. A later comparison of sixty workload-adaptive configurations, fixed before it was run, qualified none. A rule that stopped most names on false alerts in simulation also silenced most correct names on a live fault drill, so its calibration does not carry over to real signals. A read-only incident view names candidate components with the evidence for and against them, abstains when the evidence is thin and states that a candidate is not a verified cause; no action is taken automatically. Combining one scorer per telemetry kind did not beat one model over all signals, and most early warnings came after the fault had already started. These are development checks on simulated scenarios and on fault injections repeated five times without variation in the faults, not benchmark results.
+
+\subsection{AIOps}
+\label{sec:aiops}
+Operational analysis is read-only. Incident correlation groups failure events into incident records by three ordered rules: every failed attempt and stage of one run is one episode, an episode whose failed stage names an upstream run joins that run's incident, and episodes with the same failure class and failing stage that start close together join with an ambiguity mark. Root-cause analysis ranks six candidate causes for each record with a transparent rule score and the evidence it used, and abstains when the best score is not high or not clearly ahead; a diagnosis is a candidate explanation and not a confirmed cause. On a seeded collection of \aOneTotal{} synthetic incidents, \aOneCovered{} are covered by one record each and every diagnosed record names the injected cause (top-1 precision \aOnePrec). Slow runs without failures have no record and need a duration detector. The collection is small and synthetic, and the numbers describe the wiring.
+
+A larger operational corpus supports the learned analyses. It holds \aEpisodes{} deterministic synthetic episodes with strict separation between detector-visible telemetry streams (logs, spans, metrics, data-quality measurements, context) and evaluation-only ground truth. Silent data-quality faults emit the same nominal log lines as ordinary runs, so text models cannot shortcut them. Chronological splits give \aTrain{}, \aVal{} and \aTest{} episodes for training, validation and test, introduce unseen log templates in the test split, drop logs or spans on some test episodes and add noisy partial precursors before progressive degradation. A leakage audit with eight classes of check (ground truth, run name, path, duplicate, window, related source, repeated realisation, preprocessing) must pass with no finding before any model is fitted. Models are train-fitted and classical, and no language model is called.
+
+\subsection{Analytics}
+\label{sec:an}
+A KPI catalog computes the project and platform indicators from committed evidence files. A ratio always names its denominator, and an indicator whose source does not exist is reported as not available, never as zero. An offline dashboard renders the catalog as one self-contained page with no external script, font or stylesheet, and labels every row by its area as a status, a demonstration on one machine, or an exploratory result; a row that would claim a pilot or confirmatory result is refused, because none exists. This dashboard is distinct from the live Grafana dashboards. A case-study walkthrough follows one injected incident from run to interpretation and states what the telemetry could and could not show.
+
+\subsection{Research and operational warehouse}
+\label{sec:wh}
+A DuckDB warehouse built by dbt models the dataset catalog, the coverage ratios, the estimates of the committed study reports, the project's own job records and the synthetic order scenario, with declared grains, data tests, contracts and lineage. It copies values and computes no scientific result; job records are reduced to an allow-list of fields, so no command, error text or score enters it. Its marts feed an operator report, a lookup from a published estimate to its report, and metrics from which service levels, alerts and a dashboard are derived. The job stages run either from the command line or as Airflow workflows, and Airflow grants no authorization: the executor alone refuses a real run without a matching record. These components are engineering support, evaluated by tests and seeded defects, and no result of this paper depends on them.
+
+\subsection{Verification run and text channel}
+All results here come from synthetic fixtures.
+
+\paragraph{Live run}
+The containerised stack passes \oSteps{} verification steps end to end and leaves no container behind (Table~\ref{tab:e2e}). In the controlled-fault step the schema-drift metric moves from \oDriftBefore{} to \oDriftAfter{} and freshness reaches \oFreshMillions{} million seconds, both read live from Prometheus and Grafana; the detector-contract drill covers \oDrillUnits{} synthetic units with \oDrillFaults{} injected faults and emits \oDrillSpans{} spans; after a collector outage and restart the next run resumes with \oRecovSpans{} spans; \oAlerts{} alert fires and reaches the webhook; and \oShots{} Grafana~\oGrafana{} dashboards are rendered in a browser at \oViewport.
+\begin{table}[t]
+\caption{The live verification run on synthetic fixtures. Each step was verified with stored artifacts.}
+\label{tab:e2e}
+\centering\footnotesize
+\begin{tabular}{@{}rL{2.3cm}L{4.9cm}@{}}
+\ltop
+\hd{\#} & \hd{Step} & \hd{Content}\\
+\lmid
+\tabLive
+\lbot
+\end{tabular}
+\end{table}
+
+\paragraph{Operational NLP}
+A TF-IDF word logistic regression reaches a macro-$F_1$ of \aNlpAll{} over the test split: \aNlpSeen{} on log templates seen in training and \aNlpUnseen{} on unseen ones. A likely explanation is that the model memorises phrasing; no experiment here isolates that cause. Query-excluded retrieval of similar historical incidents reaches a mean reciprocal rank of \aMrr{} for the exact fault kind and \aMrrDom{} at the level of the fault domain. Clusters found without labels are reported as exploratory structure and never as labels.
 

@@ -1,22 +1,5 @@
 \begin{abstract}\mdseries
-Quality control in extract, transform and load (ETL) pipelines mixes declared checks, anomaly detectors
-benchmarked on isolated tables, and runtime observability. Comparing them is hard because what fails differs
-with the structure of the data, a threshold is part of each method, methods read different information, and
-natural data-quality faults are rarely labelled. This thesis builds a benchmark that fixes the unit of
-evaluation per data structure, injects versioned and independently validated faults into real sources,
-compares detectors at a matched alert budget, and treats the source cluster as the unit of inference, on a
-corpus of \nGroups{} provenance groups in \nClusters{} clusters. All detection results are exploratory: the
-registered confirmatory design needs \dReqReg{} units and \dUsable{} unused unexposed ones remain, enough to detect only a recall difference of about \dMde. Within that
-scope, no detector family is better in general. Which one finds a fault depends on the mechanism and even on
-the generator that implements it, and on what a method is allowed to read: domain rules built from the clean
-table lead by a wide margin but hold information the others lack. Whether rules or learned detectors lead
-also changes with whether a family is judged by its average or its best member. Neural
-detectors led classical ones in one small pilot and were not separated from them on a larger panel; bounded tuning changed little, and score combination, label-free method
-selection and pipelines of rules with learned detectors showed no gain at an equal alert budget or false-alert rate. On three annotated operations-telemetry datasets, which are not ETL data, results depend on the
-dataset more than on the detector and thresholds set on past rows miss their false-alert rate. Some stored
-principal-component runs carried no signal; they are reported and the conclusions checked without them. A
-platform with its own synthetic operational evaluation accompanies the benchmark. The main limitation is the
-absence of confirmatory and natural ETL fault evidence; nothing here establishes production effectiveness.
+Which anomaly detector leads a data-quality benchmark for extract, transform and load (ETL) pipelines depends on choices that are often left implicit. This thesis fixes the unit that is scored for each data structure, injects versioned faults into real sources, compares rules, classical and neural detectors at a matched alert volume, and takes the source cluster as the unit of inference. Comparison is also hard because natural data-quality faults are rarely labelled. All detection results are exploratory: the registered confirmatory design needs \dReqReg{} units and \dUsable{} unused unexposed ones remain. On a panel of \eSixClusters{} datasets at a $1\pct{}$ alert volume, rules lead classical detectors by \rvRegMean{} percentage points (95\% cluster-bootstrap interval) when family averages are compared and trail them by \rvRegMaxPt{} points (\rvRegMax) when the best member of each family is taken on the test results, a more optimistic estimand. Within the averages the difference moves from \rvScaleMean{} points for a thirty-fold scale fault to \rvShiftMean{} for a two-standard-deviation shift. Domain rules built from the clean table lead by a wide margin but read information the other methods lack; bounded tuning changes little; and no score combination, method selector or rule-plus-model pipeline showed a gain at an equal alert budget or false-alert rate. On three annotated operations-telemetry datasets, which are not ETL data, the dataset matters more than the detector. A platform with a separate synthetic evaluation accompanies the benchmark. No independently annotated natural ETL faults were available, so nothing here is validated on them or establishes production effectiveness.
 \end{abstract}
 \begin{IEEEkeywords}
 data quality, ETL, anomaly detection, benchmarking, provenance, observability, AIOps, reproducibility
@@ -24,6 +7,8 @@ data quality, ETL, anomaly detection, benchmarking, provenance, observability, A
 
 \section{Introduction}
 \label{sec:intro}
+Consider a nightly load that brings $400$ rows where about $1{,}000$ were expected. Every row is complete, within range and plausible, so a detector that scores rows finds nothing, and yet the report built on the table is wrong. Three things must be kept apart. An \emph{unusual value} is rare under a model and may be correct. A \emph{data error} is a value or record that is wrong for its purpose and may look ordinary. A \emph{pipeline failure} is a run that is late, partial or repeated, and can consist entirely of correct rows.
+
 Data pipelines move operational records into analytical stores that feed reports, forecasts and models, so a
 defect introduced upstream can reach them. Three communities address it separately.
 Data engineers write declarative schema, null and range rules in tools such as Great Expectations and
@@ -41,7 +26,7 @@ itself. A single row-level score cannot be compared across these without a rule 
 Second, a threshold is part of the method. On one proxy-labelled table, the same scores yield a precision of a few percent or a few tens of
 percent depending on how many alerts are allowed, and the allowance is not a property of the detector.
 
-This paper describes a benchmark designed around those two points and the platform that supports it. Its
+This thesis describes a benchmark designed around those two points and the platform that supports it. Its
 contributions are:
 \begin{enumerate}
 \item A corpus of \nGroups{} provenance groups with explicit lineage, in which a group collects every file derived from one upstream source and cohort allocation happens on the \nClusters{} linked clusters, so that two files with a common origin never fall in different cohorts (Section~\ref{sec:corpus}).
@@ -66,70 +51,16 @@ operations telemetry; archived development studies on synthetic generators and a
 plumbing pilot on \bSources{} sources; synthetic operational results from the platform; and engineering
 evidence about the software (Section~\ref{sec:executor}), which is not a scientific result.
 
-\section{Research Questions and Registered Hypotheses}
+\paragraph{Research questions}
 \label{sec:rq}
-Four research questions organise the study. Each has a registered family of contrasts for the confirmatory design, which is locked; Table~\ref{tab:families} lists them,
-and Section~\ref{sec:answers} states what the exploratory evidence says about each question.
+The problem addressed is the data-quality check of a batch load. The primary criterion is recall at a matched alert budget, a fixed fraction of the units scored (rows, windows, sequences, relations, paths or loads), $1\pct{}$ for the registered confirmatory design; achieved false-alert rates, ranking measures and compute cost are secondary. A detector or rule is called \emph{deployable} when its fit, score and threshold use only information available before the units it judges.
 \begin{description}
-\item[RQ1] Behind one interface, how do rule-based, classical and neural detectors compare on recall at a matched alert budget, pooled over the protocols that apply to a source and within each protocol?
-\item[RQ2] Which fault mechanisms does each family detect, and does that per-mechanism profile hold across protocols and from synthetic to real data?
-\item[RQ3] How much do the conclusions depend on the operating point (a label-free alert budget against a threshold read from training prevalence) and on time (a chronological split against a random one)?
-\item[RQ4] What does a detector cost, in alert burden and in fit and score time?
+\item[RQ1] Behind one interface, how do rule-based, classical and neural detectors compare on recall at the matched budget, within and across protocols? \emph{It decides what to run first on a new source.}
+\item[RQ2] Which fault mechanisms does each family detect, and does that profile hold across protocols and from synthetic to real data? \emph{It decides what each check can be trusted to catch.}
+\item[RQ3] How much do the conclusions depend on the operating point and on time order, on alerted units and on loads? \emph{It decides whether a threshold set on past data can be kept.}
+\item[RQ4] What does a detector cost in alerts and in fit and score time? \emph{It decides what can run on every load.}
 \end{description}
-The problem addressed is the data-quality check of a batch load; ordered micro-batch and row-by-row evaluation appear only as exploratory variants. A detector or rule is called \emph{deployable} here when its fit, its score and its threshold use only information available before the units it judges: no fault label, no statistic of the test units and no record of the clean table that the training rows do not hold.
-
-The primary outcome is recall at a matched alert budget fixed per detection unit as a fraction of the units scored in the test partition, 1\pct{} for confirmation and $0.5$, $2$ and $5\pct{}$ as sensitivity points. Secondary outcomes are the average precision (AP) at a standardised prevalence, ROC-AUC, false-positive burden, and runtime and memory. Smallest effects of interest are recall $0.05$ (at a fixed number of alerts, five more faults found per hundred), AP $0.05$, ROC-AUC $0.02$ and a $20\pct{}$ relative change in burden and cost. No operator or cost study supports these values; they are provisional design assumptions, and the secondary ones are conventions rather than measured practical thresholds.
-
-\begin{table*}[t]
-\caption{The sixteen contrasts drafted on 2026-11-21 in five families, each family to be adjusted with Holm's step-down procedure~\cite{holm1979simple} at familywise $\alpha=0.05$, with what became of them.}
-\label{tab:families}
-\centering\footnotesize
-\begin{tabular}{@{}llL{5.0cm}rL{3.6cm}L{4.6cm}@{}}
-\ltop
-\hd{Family} & \hd{RQ} & \hd{Contrasts} & \hd{$k$} & \hd{Status since 2026-12-04} & \hd{Exploratory evidence that bears on it}\\
-\lmid
-First & RQ1 & rules against classical, classical against neural, rules against neural; recall at the matched budget, pooled over applicable protocols & 3 & one like-for-like rules-against-classical contrast on tabular and time-series units planned for confirmation; the rest exploratory & first, repetition, small-source, newly acquired tables, neural, factorial, information access; rank fusion (post hoc)\\
-Second & RQ2 & rules against the best prespecified learned family inside each of the five protocols & 5 & exploratory & structural study, mechanism variants, ten-condition extension (2026-12-22), batch diagnostic\\
-Third & RQ3 & label-free budget against training-prevalence threshold; chronological against random split & 2 & exploratory & annotated telemetry, threshold calibration, hybrid pipelines\\
-Fourth & RQ1 & the first family's contrasts on false-positive burden (log ratio) & 3 & exploratory; at a matched budget it restates recall & false-alert shares of the studies above\\
-Fifth & RQ4 & the first family's contrasts on fit and score time (log ratio) & 3 & exploratory & isolated cost, training-size cap\\
-\lbot
-\end{tabular}
-\end{table*}
-
-On 2026-12-04, before any detector had run on a pilot unit, the owner approved narrowing the confirmatory claim to one contrast: rules against classical detectors, like for like, on the tabular and time-series protocols. The sizing of Section~\ref{sec:capacity} covers that contrast only. A simulation of single, Bonferroni, Holm, fixed-sequence and conjunctive designs with three contrasts later found a familywise error between $0.041$ and $0.051$ under Holm and, for three true effects of $0.10$, a probability of about $0.70$ to $0.76$ of confirming all three with $109$ units. None of the sixteen contrasts, nor the narrowed one, has been tested confirmatorily.
-
-\subsection{Chronology}
-\label{sec:chronology}
-Table~\ref{tab:chronology} gives the order in which hypotheses and analyses were fixed. ``Registered'' means in this thesis that a protocol file was committed to the version-controlled repository before the runs it governs. No record was lodged with an external registry, so this is internal versioning and not preregistration in that sense.
-\begin{table*}[t]
-\caption{Order of the main decisions, with what was already known at each. Dates are those of the repository records.}
-\label{tab:chronology}
-\centering\footnotesize
-\begin{tabular}{@{}lL{8.6cm}L{6.6cm}@{}}
-\ltop
-\hd{Date} & \hd{Record} & \hd{Known at that time}\\
-\lmid
-2026-11-20 & temporal-batch protocol with its four hypotheses & no batch result\\
-2026-11-21 & sixteen contrasts in five families drafted; compact batch profile added by amendment & no unit-level pilot result; full batch profile already run for the amendment\\
-2026-12-04 & owner approval of one confirmatory contrast; pilot protocol; first and structural studies registered & no detector result on a pilot unit\\
-2026-12-04 & float amendment of the first study & that the integer columns had failed; no result of the failed runs\\
-2026-12-05 & rank fusion registered (re-ranking of stored scores) & the first study's results: post hoc\\
-2026-12-05/06 & repetition on new tables; small-source study & earlier results\\
-2026-12-11 & descriptor re-analysis & headline outcomes of the earlier studies: post hoc\\
-2026-12-19 & conditional amendment of the smallest effect to $0.10$ (not in force) & the pilot result\\
-2026-12-19/20 & newly acquired tables, neural, tuning, training-size and factorial studies & earlier results\\
-2026-12-21/24 & information access, mechanism variants, ten-condition extension (12-22), telemetry, combination and calibration studies & earlier results\\
-\lbot
-\end{tabular}
-\end{table*}
-
-The temporal-batch protocol carries four hypotheses of its own, written before its runs and treated as exploratory on the plumbing pilot:
-first, constraint rules reach a recall of at least $0.9$ at the $5\pct{}$ budget on partial load, duplicate load, stale batch, null spike and schema drop at medium and high severity;
-second, constraint rules find silent corruption and low-severity distribution shift less often than the best learned detector, by a recall gap of at least $0.2$;
-third, no single family has the best median recall for every mechanism;
-fourth, with a contaminated reference, recall falls for every detector family.
-A result that contradicts a hypothesis is reported as it is, and a difference that is not significant is not read as equivalence.
+The registered contrasts, smallest effects of interest and hypotheses behind these questions are in Section~\ref{sec:hypotheses}; Section~\ref{sec:answers} answers the questions.
 
 \section{Related Work}
 \label{sec:related}
@@ -175,3 +106,4 @@ This thesis & row, window, sequence, relation, path, batch & fixed alert volume;
 
 \paragraph{What is different here}
 No single ingredient is new. Batch validation, injected errors, matched alert volumes, clustered inference and provenance records all exist. What this thesis adds, as far as the works read show, is their combination: a unit that changes with the structure of the data, one declared matching rule per unit, alerts compared at a stated operating point per fault mechanism, the information each method reads stated next to its result, the source cluster as the unit of inference, and costs and failures kept with the estimates. No result here is directly comparable with an ROC area, an $F_2$ value or a recall at a different alert volume.
+

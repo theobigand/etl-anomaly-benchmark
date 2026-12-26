@@ -1,0 +1,41 @@
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{Why the comparisons depend}
+Four choices move the result as much as the detector does: which mechanism and generator produce the fault, what information a method reads, whether a family is judged by its average or its best member, and where the threshold sits. A benchmark that fixes one generator, gives rules domain knowledge without saying so, or picks a threshold with test labels can reach a clear ranking that these data do not support.
+
+\paragraph{Relation to earlier work}
+That no family wins in general agrees in kind with benchmarks of tabular and time-series detectors, where the leading method depends on the anomaly type or the dataset~\cite{han2022adbench,goldstein2016comparative,paparrizos2022tsbuad}. Bouman et al.\ recommend a nearest-neighbour detector when the anomaly type is unknown~\cite{bouman2024howmany}; here no rank combination of classical detectors beat it either, on a different corpus and a different measure. Wu and Keogh's warning that benchmark anomalies can be trivial~\cite{wu2021current} applies to injected faults, and the generator sensitivity above is a form of it. REIN's point that cleaning tools differ by the signals they are given~\cite{abdelaal2023rein} recurs as the information-access gap. Conformal theory explains why a finite clean sample guarantees a false-alert rate only on average~\cite{bates2023testing}. None of these agreements is numerical: prevalence, injection, unit and operating point differ, so a ROC area, an $F_2$ value or a recall at another alert volume cannot be set beside the figures here.
+
+\paragraph{Why negative results matter here}
+Fusion, rank combination, method selection, temporal representations, recalibration and hybrid pipelines were each a reasonable way to do better. None did under its registered reading, and in two cases an apparent gain disappeared once the false-alert rate was held equal or a threshold defect was corrected. These are results about specific designs, sample sizes and injected faults, not proofs that no design can work: an unobserved benefit, with these sample sizes, is not evidence that the benefit is impossible, and no equivalence margin was tested.
+
+\paragraph{Alternative readings}
+The strength of value rules on large faults can be read as a property of the injectors, which change magnitude, rather than of rules. The weakness of learned detectors on loads can come from the profile features they were given. The poor separation on cloud telemetry can come from the selected features and imprecise annotation times rather than from the detectors.
+
+\paragraph{Operational use}
+The evidence suggests, and does not establish, declared constraints first, learned detectors for what cannot be declared, alert budgets and achieved false-alert rates reported together, and no added model without a measured gain at equal false alerts.
+
+\paragraph{What the platform adds}
+On synthetic episodes in which silent data faults were generated to leave logs unchanged, data checks and runtime telemetry each catch faults the other misses, partly by construction; a text channel calibrated on one set of log templates does not carry over to another.
+
+\subsection{Threats to validity and limitations}
+\label{sec:threats}
+\label{sec:limits}
+\paragraph{Construct validity}
+Injected faults are controlled and artificial, tied to a plausible mechanism but not observed in production, and severity ranges are design ranges and not measured failure frequencies. The labels of the archived labelled problems are rare-class proxies, and the annotated periods of the telemetry datasets are operational incidents and failures; neither is a data-quality fault. A detector that reads a structure through a lifting is measured on the lifting as much as on the detector. Several source tables publish anonymised or transformed columns, where a fault has no domain meaning and no business constraint can be written. \emph{This prevents any claim about detecting real ETL faults. Testing it needs independently annotated faults from production loads.}
+
+\paragraph{Internal validity}
+Detectors receive unequal information: rules read nulls in every column, learned models mostly receive numeric features, and the domain rules read the clean table. Several detectors are inductive variants of the upstream implementation. Neural scores depend on thread count, Deep SVDD does not reproduce between identical runs unless further generators are seeded, and convergence is observable for the autoencoder only. A principal-component score on a table where every component is kept is floating-point noise (Section~\ref{sec:exploratory-program}). Tuning was label-free, bounded and on exposed tables. The raw runs of the first, amendment and structural studies, the scaling study and the pilot were reconstructed by replay after the originals were lost; the pilot replay reproduces every committed analysis quantity but cannot be compared byte for byte. The archived neural runs keep no losses or iteration counts. \emph{This prevents a claim that one family is intrinsically better. Testing it needs equal inputs and equal tuning effort, including domain rules written without the clean table.}
+
+\paragraph{External validity}
+The corpus is a public, licensed set of sources and not a sample of industrial pipelines. Domain labels are free text and \nDomainsSingle{} of \nDomains{} occur once, so a domain effect cannot be estimated. The UCI repository supplies \nUciGroups{} of the \nGroups{} datasets, and the newly acquired tables come from one provider. The three telemetry datasets are single systems, and the platform runs on synthetic fixtures on one machine. The five unit definitions have been exercised on real datasets only for exploratory purposes, and relational loads, document batches and event windows have too few valid clusters for inference. \emph{This prevents generalisation to other organisations or structures. Testing it needs sources drawn from several independent providers and pipelines.}
+
+\paragraph{Statistical conclusion validity}
+No result is confirmatory: the registered design needs \dReqReg{} units and \dUsable{} unused unexposed units remain, enough to detect only a recall difference of about \dMde{} (Section~\ref{sec:capacity}). Loads, windows and rows of one source are not independent, and seeds add no independent evidence. Clusters of one curator are related and most newly acquired tables state no origin, so independence is not shown. Percentile bootstraps are anti-conservative with few clusters. Several studies were designed after earlier results, and many report several contrasts without a multiplicity correction. \emph{This prevents any claim of statistical significance or equivalence across the studies. Testing it needs a prospectively registered study on enough unexposed independent sources.}
+
+\paragraph{Not measured}
+The human cost of writing domain rules and of handling a false alert was not measured, so no total-cost superiority is claimed. Cost figures are serial measurements on one machine.
+
+\paragraph{Relational and event units}
+Twenty-nine public transit feeds (fifteen above the registered floor, all of one schema family) now give the relational load unit a pool of sources. A synthetic calibration study found that the registered label-free rule with forty loads raises false alerts on clean loads at a mean rate of $0.135$ against a budget of $0.05$; an amendment is registered for exploratory use. An exploratory study on fifteen real keys of three source families with natural orphans found, in file order and at one hundred loads, a clean false-alert rate with a median of $0.12$ for the registered rule and $0.14$ for conformal calibration, and of $0.075$ and $0.039$ when rows were assigned to loads at random, so the excess comes from the order of the rows, whose natural orphan share drifts, and not from the rule alone; the files have no load time, and no real relational result is a detection result. Synthetic pilots of the event-window and document-batch units show that the window definition and the profile (absence and null shares) decide what a rule or a distribution detector can see; both units remain proposed.
+
