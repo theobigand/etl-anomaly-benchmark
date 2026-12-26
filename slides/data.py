@@ -174,6 +174,12 @@ E10_CHANGES = sum(_E10["resource_interaction"]["ranking_changes"].values())
 _CMP = json.loads(
     (_EV / "rules-versus-models-2026-12-21/analysis/comparison_report.json").read_text()
 )["equal_resource"]
+_KS = json.loads((ROOT / "verification/evidence/knowledge_source_2026-12-26/report_equal.json").read_text())
+_KS_ARMS = _KS["studies"][0]["arms"]
+KS_FULL, KS_TRAIN, KS_HUNDRED = (
+    _KS_ARMS[f"{source}|schema+allowed_values+format+range+nullability+uniqueness+consistency"]["recall"]
+    for source in ("full", "train", "train_100")
+)
 CMP_GENERIC, CMP_ORACLE = (
     _CMP["condition_means"][k]["mean_recall"] for k in ("GE-Generic", "GE-Domain-Oracle")
 )

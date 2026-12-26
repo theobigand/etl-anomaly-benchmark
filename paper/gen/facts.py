@@ -606,6 +606,14 @@ for _k, _n in (("representation_effect", "Rep"), ("domain_knowledge_effect", "Do
     _c = _ce["contrasts"][_k]
     put("cmp" + _n + "Mean", _c["mean"], "+.2f"); put("cmp" + _n + "Lo", _c["lo90"], "+.2f"); put("cmp" + _n + "Hi", _c["hi90"], "+.2f")
 put("cmpTunedEncoded", _cb["condition_means"]["ML-Encoded"]["mean_recall"], ".2f"); put("cmpTunedNumeric", _cb["condition_means"]["ML-Numeric-Only"]["mean_recall"], ".2f")
+_ks = [j(_ev / f"knowledge_source_2026-12-26/report_{s}.json")["studies"][0] for s in ("equal", "seed2")]
+_ksAll = "+".join(("schema", "allowed_values", "format", "range", "nullability", "uniqueness", "consistency"))
+for _s, _n in (("full", "Full"), ("train", "Train"), ("train_2000", "TwoK"), ("train_100", "Hundred")):
+    put("ks" + _n + "Recall", _ks[0]["arms"][f"{_s}|{_ksAll}"]["recall"], ".2f")
+put("ksHundredFlagged", 100 * _ks[0]["arms"][f"train_100|{_ksAll}"]["healthy_flagged"], ".0f")
+for _k, _n in (("full_minus_train", "Test"), ("train_minus_encoded", "Lead"), ("train_loss_without_range", "Range")):
+    _c = _ks[0]["contrasts"][_k]
+    put("ks" + _n + "Mean", _c["mean"], ".2f" if _n != "Lead" else "+.2f"); put("ks" + _n + "Lo", _c["lo90"], "+.2f"); put("ks" + _n + "Hi", _c["hi90"], "+.2f")
 put("cmpOracleAboveTuned", _cb["oracle_reference"]["oracle_minus_tuned_encoded"]["mean"], "+.2f")
 put("cmpSameReading", sum(v["same_reading"] for v in _ce["replicate_seed"].values())); put("cmpContrasts", len(_ce["replicate_seed"]))
 put("cmpTextRepGain", _ce["by_operator"]["invalid_category"]["contrasts"]["representation_effect"]["mean"], "+.2f")
