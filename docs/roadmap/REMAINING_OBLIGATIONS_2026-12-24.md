@@ -1,5 +1,7 @@
 # Remaining obligations and priorities (2026-12-24)
 
+> **Update 2026-12-26.** The only institutional manuscript requirement communicated by ESILV is that the thesis is written in English. The format, template, page-limit and cover-page questions below are no longer blockers; they are kept as dated history. Declarations and the author's own reading stay with #315. Local thesis checks (`make paper`, the document tests) are separate from the publication-only verification tracked in #325.
+
 Read from the open issues, the task matrix and the current manuscript. A ticked box was not taken as
 proof. Issues stay open where a criterion is unmet.
 

@@ -1,7 +1,7 @@
 task,status,evidence,issue,note,probe
 T023,COMPLETED,paper/sections/00_front.tex,,scope is batch loads; ordered micro-batch and row modes are exploratory,data-quality check of a batch load
 T024,COMPLETED,paper/sections/00_front.tex,,definition added to the research questions,[Dd]eployable
-T025,COMPLETED,paper/main.tex,,"title reviewed: it claims controlled faults, not incidents",Controlled Batch-Level
+T025,COMPLETED,paper/main.tex,,"title revised 2026-12-26: it names a benchmark and fault mechanisms, not incidents",When Detector Rankings Change
 T026,COMPLETED,verification/references.md,,,Full text read 2026-11-19
 T027,COMPLETED,verification/references.md,,,Full text read 2026-11-19
 T028,COMPLETED,verification/references.md,,,Full text read 2026-11-19
@@ -10,7 +10,7 @@ T030,COMPLETED,verification/references.md,,,ding2026macrodata
 T031,COMPLETED,verification/references.md,,,chen2025etlautoencoder
 T032,COMPLETED,paper/sections/00_front.tex,,,ADBench
 T033,COMPLETED,paper/sections/00_front.tex,,,ADBench
-T034,COMPLETED,paper/sections/01_corpus.tex,,,[Tt]hree notions that are kept apart
+T034,COMPLETED,paper/sections/01_methods.tex,,,[Tt]hree notions that are kept apart
 T035,LIMITATION,verification/literature/source_readings_2026-12-23.md,,Holm (1979) and the classic taxonomies not read at source,Holm
 T036,COMPLETED,paper/sections/00_front.tex,,,ADBench
 T037,SUPERSEDED,docs/thesis-remediation/RULE_DEFINITIONS_2026-11-03.md,,met in the earlier manuscript (paper/legacy); the reconstructed manuscript replaced that text,T037/T038
@@ -68,14 +68,14 @@ T090,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapez
 T094,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
 T095,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
 T096,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
-T097,COMPLETED,paper/sections/00_front.tex,,AP is reported at a standardised prevalence in the registered studies,standardised prevalence
+T097,COMPLETED,paper/sections/01_methods.tex,,AP is reported at a standardised prevalence in the registered studies,standardised prevalence
 T098,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
 T099,COMPLETED,docs/thesis-remediation/METRIC_DEFINITIONS_2026-11-03.md,,,trapezoidal
 T104,COMPLETED,docs/thesis-remediation/03-datasets-metrics-visuals.md,,,Retest of T104
 T106,COMPLETED,paper/gen/figs.py,,,RAMP = LinearSegmentedColormap
-T108,COMPLETED,paper/sections/06_record.tex,,,monitoring it window by window
-T110,COMPLETED,paper/sections/06_record.tex,,,monitoring it window by window
-T111,COMPLETED,paper/sections/06_record.tex,,,monitoring it window by window
+T108,COMPLETED,paper/sections/06_appendix.tex,,,monitoring it window by window
+T110,COMPLETED,paper/sections/06_appendix.tex,,,monitoring it window by window
+T111,COMPLETED,paper/sections/06_appendix.tex,,,monitoring it window by window
 T112,COMPLETED,paper/figures/injection_protocol.tex,,diagram added to the manuscript,Ground truth
 T123,COMPLETED,docs/thesis-remediation/TABLE_AUDIT_2026-11-19.md,,generated tables; re-read page by page on 2026-12-24,(?i)unit
 T124,COMPLETED,docs/thesis-remediation/TABLE_AUDIT_2026-11-19.md,,generated tables; re-read page by page on 2026-12-24,(?i)unit
@@ -84,7 +84,7 @@ T127,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,
 T128,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
 T129,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
 T130,COMPLETED,docs/thesis-remediation/SOURCE_CLUSTERED_ANALYSIS_2026-11-08.md,,,Holm
-T131,SUPERSEDED,paper/sections/00_front.tex,,not applicable: no equivalence is claimed,not read as equivalence
+T131,SUPERSEDED,paper/sections/01_methods.tex,,not applicable: no equivalence is claimed,not read as equivalence
 T132,COMPLETED,paper/sections/00_front.tex,,,[Ss]mallest effects of interest
 T133,DEFERRED,,,"optional Bayesian estimate, not performed",
 T134,SUPERSEDED,,,not applicable: no Bayesian analysis is used,
@@ -201,26 +201,26 @@ T298,LIMITATION,verification/scaling.md,,no controlled dimensionality sweep,8 co
 T299,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,Serving latency
 T301,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,autoencoder_cap5000
 T302,COMPLETED,verification/studies/isolated_cost_results_2026-12-24.md,,,autoencoder_cap5000
-T303,COMPLETED,paper/sections/06_record.tex,,,costq
+T303,COMPLETED,paper/sections/06_appendix.tex,,,costq
 T305,SUPERSEDED,docs/thesis-remediation/10-imrad-synthesis.md,,superseded by the reconstructed manuscript structure,SUP
 T306,SUPERSEDED,docs/thesis-remediation/10-imrad-synthesis.md,,superseded by the reconstructed manuscript structure,SUP
-T322,COMPLETED,paper/sections/04_repro.tex,,,(?i)temporal
-T336,COMPLETED,paper/sections/05_appendix.tex,,availability statement added,github\.com/theobigand
+T322,COMPLETED,paper/sections/00_front.tex,,,(?i)temporal
+T336,COMPLETED,paper/sections/05_closing.tex,,availability statement added,github\.com/theobigand
 T337,OWNER_DEPENDENT,,,"release and DOI are publication actions, not authorised",
 T338,OWNER_DEPENDENT,,,"release and DOI are publication actions, not authorised",
 T339,COMPLETED,docs/roadmap/REPRODUCTION_2026-12-24.md,,reproduction records the commit,Commit
 T342,COMPLETED,docs/roadmap/REPRODUCTION_2026-12-24.md,,,arm64
 T344,LIMITATION,verification/reproducibility.md,,no newly obtained authorised copy,(?i)archive
-T345,COMPLETED,paper/sections/05_appendix.tex,,,not redistributed
+T345,COMPLETED,paper/sections/01_methods.tex,,,not redistributed
 T349,OWNER_DEPENDENT,,,publishing scores needs a publication decision,
 T351,COMPLETED,research/tests/test_engine_leakage.py,,,def test_
 T365,OWNER_DEPENDENT,,,"release and DOI are publication actions, not authorised",
 T367,LIMITATION,verification/literature/source_readings_2026-12-23.md,,Holm (1979) and the classic taxonomies not read at source,Holm
 T368,LIMITATION,verification/literature/source_readings_2026-12-23.md,,Holm (1979) and the classic taxonomies not read at source,Holm
-T371,COMPLETED,paper/sections/05_appendix.tex,,availability statement added,github\.com/theobigand
+T371,COMPLETED,paper/sections/05_closing.tex,,availability statement added,github\.com/theobigand
 T372,OWNER_DEPENDENT,,,"funding, interests and institutional rules need the owner",
 T373,OWNER_DEPENDENT,,,"funding, interests and institutional rules need the owner",
-T377,COMPLETED,paper/sections/04_repro.tex,,,(?i)anonymi
+T377,COMPLETED,paper/sections/02_discussion.tex,,,(?i)anonymi
 T378,OWNER_DEPENDENT,,,"funding, interests and institutional rules need the owner",
 T379,OWNER_DEPENDENT,,,"funding, interests and institutional rules need the owner",
 T381,LIMITATION,research/experimental_views.py,,no dataset with a complete set of business constraints,(?i)relational

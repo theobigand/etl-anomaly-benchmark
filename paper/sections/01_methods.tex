@@ -1,0 +1,289 @@
+\section{Methods}
+\label{sec:methods}
+The methods are given in the order data, splits, injected faults, detectors, decision rules, metrics and inference, followed by the registered hypotheses.
+
+\paragraph{Terms}
+A \emph{dataset} is one registered record with all its files. A \emph{provenance unit} (or cluster) is the set of datasets that share an origin, and a \emph{curator} is the publisher of a dataset. A dataset is \emph{exposed} once a detector outcome on it has been seen. An \emph{arm} is one protocol, fault and setting of a study. The \emph{ledger} is the registry that records each dataset's state. The \emph{owner} is the owner of the repository, who approves registered decisions. A \emph{lifting} rewrites a structure into columns a row detector can read. A \emph{fingerprint} is a hash of the code that produces scientific results.
+
+\subsection{Data}
+\label{sec:corpus}
+\subsubsection{Datasets, clusters and participations}
+A \emph{dataset}, registered as a provenance group, is all files that derive from one upstream source. Where lineage is declared across datasets, the datasets are joined into a \emph{linked cluster}. The registry holds \nGroups{} datasets, which form \nClusters{} clusters. Cohort allocation, exposure bookkeeping and inference all work on clusters. A dataset can serve more than one category, because a log can be analysed as a sequence and as a transactional table, or an API extract as a relational model and as a document store. A \emph{participation} is a dataset in a category. There are \nPart{} participations; \nMultiGroups{} datasets take part in two or three categories, which accounts for the difference from \nGroups{}.
+
+Individual datasets and views are counted apart from datasets. The datasets are materialised as \nViews{} local experimental views holding \nViewFiles{} files and about \nViewRows{} million rows in total. A view or a file is never counted as a source, and a row never counts as a replication.
+
+A source whose terms restrict use in machine-learning development is recorded as ineligible and is not used, whatever the licence of the compilation that carries it. Raw data are not redistributed. Each view is pinned by a SHA-256 digest recorded in a manifest, and views drop columns that are not needed and pseudonymise some identifiers.
+
+\paragraph{What is counted}
+Each count in this thesis has one unit. A \emph{dataset record} is one registered source with all its files (\nGroups{}); a \emph{provenance unit} is a set of records that share an origin, and is the unit of inference (\nClusters{}). A record can take part in several categories (\nPart{} participations) and is materialised as a view of one or more files (\nViews{} views, \nViewFiles{} files). On the computing side a \emph{configuration} is one distinct run specification (\nConfigurations{}), an \emph{attempt} is one logged execution of it (\nAttempts{}, so repeats make the two differ), and a \emph{stored result} is a result file (\nStored{}, of which \nStoredUsed{} are not superseded). A contrast between two families uses only the units on which both ran, so each estimate states its own number.
+
+Table~\ref{tab:flow} follows every record to its current disposition. The reserve is held back from every study, but holding a record back is not the same as never having seen an outcome from it: \dReservedExposed{} reserved units are outcome-exposed. The panel of \nPanel{} newly acquired tables used by the later studies is not part of these records: all come from one provider (OpenML), \nPanelUnstated{} state no upstream origin, and its \eFiveReserved{} protected tables are not accessed. It is also separate from the later candidate inventory considered for confirmation (Section~\ref{sec:capacity}).
+\begin{table}[t]
+\caption{Flow of the registered records, coverage matrix of 23 December 2026. Unit counts of the rows do not add: the two evaluated records of the Cincinnati emergency calls fall in two studies but form one provenance unit, and the GitHub advisory unit has one evaluated record and two described ones.}
+\label{tab:flow}
+\centering\footnotesize
+\begin{tabular}{@{}L{5.2cm}rr@{}}
+\ltop
+\hd{Disposition} & \hd{Records} & \hd{Units}\\
+\lmid
+\tabFlow
+\lbot
+\end{tabular}
+\end{table}
+
+The datasets fall into seven categories of data structure, each mapped to a protocol; categories, domains, cohorts and every dataset are listed in Appendix~\ref{app:matrix}.
+
+\subsection{Splits, sealing and exposure}
+\label{sec:design}
+
+\subsubsection{Partitions and leakage control}
+The split depends on the protocol (Fig.~\ref{fig:partition}). Time series (P-TS) are split in time order, $70/15/15$ into training, validation and test rows, and windows that straddle a boundary are dropped. Table rows (P-TAB), event sequences (P-SEQ), relations (P-REL) and records (P-NEST) are assigned $70/15/15$ by a SHA-256 hash of their identifier, even where a source has timestamps, so for these four protocols the test units do not follow the training units in time. The small-source profile uses $50/10/40$ by the same two rules. The temporal-batch protocol splits its loads $40/20/40$ in time order. Preparation that could carry information from other partitions, such as column selection, vocabularies, imputation medians and scaling, is fitted on training units only, and labels are excluded from preparation.
+
+\begin{figure*}[t]
+\centering
+\input{figures/partition.tex}
+\caption{Partitions and alert decisions, drawn from the implemented fractions; it contains no measurement. Upper: unit-level protocols, which alert the $k$ highest test scores and do not read the validation units for that decision. Lower: temporal batches, whose threshold is frozen on clean validation loads.}
+\label{fig:partition}
+\end{figure*}
+
+\subsubsection{Sealing, fingerprints and exposure}
+A fingerprint of every partition is computed before any detector sees the data and is stored beside the seed and the configuration. A result without a matching fingerprint is rejected, not restamped. Two cryptographic fingerprints bind the scientific code and the measurement code (\fpSci{} and \fpMeas{}, truncated), and the industrial platform is not allowed to change either. If scientific behaviour changes, the affected experiments are replayed. Negative and null results are retained in the same ledger as positive ones.
+
+A cluster is exposed when a detector or an injection has touched it. Exposure is recorded and never counted as utilisation, and exposed clusters are excluded from the confirmatory holdout. Exposed clusters never serve as unexposed confirmatory data, and pilot-exposed clusters leave the confirmatory pool; where datasets share a generating system, duplicated records or a substantially shared population, the other members of a linked set are kept out of the confirmatory holdout when the inventory allows it.
+
+\subsection{Injected faults and units}
+\label{sec:units}
+\subsubsection{Three notions that are kept apart}
+A \emph{statistical outlier} is a record that is rare under a model. A \emph{data-quality fault} is a record, or a batch, that is wrong for its purpose. A \emph{pipeline failure} is a run that is late, partial, repeated or otherwise not what it should have been. The three overlap but do not coincide: a large genuine purchase is an outlier and not a fault, and a duplicated load can be made of perfectly ordinary rows. Every fault used in the benchmark is therefore tied to a plausible mechanism and to one class: ordinary statistical anomaly (S), ETL transformation failure (T), business-rule violation (B) or pipeline-operation failure (O). A fault is claimed only for the class it maps to. Examples are a value scaled by a factor (unit conversion applied twice, T), duplicate rows or events (a retried load without idempotency, O), a foreign key that points to an absent parent (a late or filtered parent table, O or T), and a missing required nested field (a schema change that drops a path, T).
+
+\subsubsection{Controlled injection}
+Anomalies are injected into real data and are never described as natural. A property the source already has, such as optional fields, natural orphans or missing values, is measured as a baseline before injection and excluded from the labels. Injection preserves unaffected data byte for byte and records what changed. A fault is valid only if its precondition holds, and a generator whose precondition fails raises instead of doing nothing. Severity grids, positions and seeds are fixed before any detector sees the data and do not depend on any detector; severity is defined in the data domain (a percentage, a number of fields or records), not in detector units. Each study uses one generator per mechanism; a separate exploratory study varies only the generator and finds that results depend on it, so every per-type or per-arm result is conditional on its generator. Injection draws only from the test partition, and the reference partition is never touched.
+
+Natural labels are recorded for \nNatLabels{} datasets whose upstream source publishes any kind of label. The views carry no label column, and the ground truth of every protocol is created by controlled injection. A static table cannot support some truths, such as late publication or the partial run of a real pipeline; the batch-level protocol covers those by replay under its own rules.
+
+Figure~\ref{fig:injection} gives the order of one injected evaluation. The partitions exist before any fault does, the truth is validated before a detector is fitted, and the two dashed boxes are the only studies that depart from this order.
+\begin{figure*}[t]
+\centering
+\input{figures/injection_protocol.tex}
+\caption{Injection protocol of one evaluation unit, drawn from the implemented execution path. It contains no measurement. Red borders mark the steps that create the fault and its truth.}
+\label{fig:injection}
+\end{figure*}
+
+\subsubsection{Protocols and units}
+Five protocols define the unit of evaluation, and the temporal batch is a sixth unit that belongs to the pipeline study (Table~\ref{tab:units}, and Appendix~\ref{app:protocols} for mechanisms and preconditions).
+\begin{table}[t]
+\caption{Evaluation units and the rule that matches a prediction to the injected truth.}
+\label{tab:units}
+\centering\footnotesize
+\begin{tabular}{@{}lL{1.55cm}L{4.1cm}@{}}
+\ltop
+\hd{Protocol} & \hd{Unit} & \hd{A prediction matches when it names}\\
+\lmid
+P-TAB & row & the row index\\
+P-TS & time window & a window that overlaps the injected interval by at least half of the shorter of the two\\
+P-SEQ & event sequence & the sequence identifier\\
+P-REL & relationship & the (table, key, relation) triple\\
+P-NEST & nested path & the (record, path) pair\\
+TB & temporal batch & the batch, a fixed count of consecutive rows replayed in time order\\
+\lbot
+\end{tabular}
+\end{table}
+A row-level detector is not applied to a relational or nested fault whose unit it cannot output. Where it is applied through a documented lifting, such as flagging a record that contains the path, the lifting is part of the method and is reported as such. Faults that need only local information (an outlier, a type change) are reported apart from faults that need context (a relation, a sequence history, a pipeline run). Recalls on different units are never pooled as if they were equivalent; aggregation across protocols happens only inside a prespecified family.
+
+\subsubsection{The registered temporal batch}
+In a pipeline the unit that fails is the load. The batch protocol replays a real timestamped table in time order as successive loads of $k=\max(24,\lfloor n/100\rfloor)$ rows, so that a source has about one hundred batches. The first $40\pct{}$ are the reference, used for fitting only; the next $20\pct{}$ are clean validation batches that set the label-free threshold; the last $40\pct{}$ are the test. Eight mechanisms each have three severities (Table~\ref{tab:mechanisms}). In each evaluation $30\pct{}$ of the test batches, chosen with the injection seed, carry one mechanism at one severity and the others stay clean. Injection seeds are $42$, $1$, $2$, $3$ and $4$.
+\begin{table}[t]
+\caption{Fault mechanisms of the temporal-batch protocol, with the pipeline event each one stands for and its low, medium and high severity.}
+\label{tab:mechanisms}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.0cm}L{2.0cm}L{3.5cm}@{}}
+\ltop
+\hd{Mechanism} & \hd{Pipeline event} & \hd{Severity}\\
+\lmid
+partial load & incomplete load & keep $70$, $40$, $10\pct{}$ of rows\\
+duplicate load & load applied twice & repeat $20$, $50$, $100\pct{}$\\
+stale batch & freshness failure & replace by the batch $1$, $3$, $10$ loads back\\
+null spike & upstream nulls & one column, $10$, $30$, $100\pct{}$ missing\\
+schema drop & schema change & $1$, $2$, one third of columns absent\\
+unit change & wrong units & one column scaled by $2$, $10$, $1000$\\
+distribution shift & upstream change & one column shifted by $0.5$, $1$, $2$ reference standard deviations\\
+silent corruption & dependencies broken, marginals kept & values of one to three columns permuted within the batch for $20$, $50$, $100\pct{}$ of rows\\
+\lbot
+\end{tabular}
+\end{table}
+A batch profile is computed against the reference batches only: relative row count, share of exact duplicate rows, share of rows identical to the previous batch, timestamp lag, number of absent columns, and, per column, the null share, mean, standard deviation, three percentiles and the distance of the batch correlation matrix to the reference. A compact profile keeps, per statistic group, the largest absolute standardised deviation over the columns, because a profile of roughly $7p+6$ dimensions against $40$ reference batches dilutes a learned detector and would make the comparison unfair to it.
+
+\subsection{Detectors and Feature Access}
+\label{sec:detectors}
+Seventeen detectors sit behind one \texttt{fit}, \texttt{predict} and \texttt{score} interface modelled on PyOD~\cite{zhao2019pyod}. Three are rules: a Z-score rule, an interquartile-range rule, and an automated Great Expectations suite of not-null checks and fitted percentile ranges~\cite{greatexpectations}. Eight are classical: Isolation Forest, LOF, the one-class SVM, ECOD~\cite{li2023ecod}, COPOD~\cite{li2020copod}, HBOS~\cite{goldstein2012hbos}, KNN~\cite{ramaswamy2000efficient} and a PCA reconstruction score. Six are neural and run on the CPU: an MLP autoencoder from scikit-learn, and five models from PyOD (four of them listed in the PyOD~2 paper~\cite{chen2025pyod2}), namely a variational autoencoder~\cite{kingma2014auto}, Deep SVDD~\cite{ruff2018deep}, Deep Isolation Forest~\cite{xu2023deep}, AE1SVM~\cite{nguyen2019scalable} and LUNAR~\cite{goodge2022lunar}, with the protocol adaptations described next. No hyperparameter search is performed, base estimator defaults are kept unless a recorded protocol overrides them, and results describe default settings.
+
+The ETL row-level contract requires a fitted model to score a unit without using the other evaluation units. Where upstream implementations recompute statistics on the evaluated batch, the repository uses inductive variants that freeze training statistics (ECOD and COPOD), decode the latent mean instead of drawing a code (the VAE), and fit one representation scaler on training rows (Deep Isolation Forest). These are algorithm-changing adaptations and not corrections that establish equivalence to the unmodified libraries, and a test compares each of the seventeen row-level detectors scored alone and in a batch. Neural models are fitted on at most $20{,}000$ rows to bound duration; LOF, KNN and the one-class SVM are skipped above fitted-row limits and the skip is recorded.
+
+Detectors differ in what they can see, and the protocol states it (Table~\ref{tab:access}). Great Expectations checks nulls in every column, whereas the learned detectors receive numeric features only. This unequal access is a limitation of the comparison and not a ranking of families. It also bounds the type-specific findings: a fault type that lives in a categorical or missing cell (missing values, formats, duplicates) is visible to rules and invisible to detectors fed numeric features, so a rule advantage on those types is partly a statement about access, and a learned-detector result on numeric types says nothing about the cells it never received. For P-SEQ, P-REL and P-NEST a native deterministic baseline replaces the flat-column Great Expectations suite, which is judged scientifically inappropriate on those units.
+
+The counts need explicit denominators. The registry holds \kDetectors{} detectors (3 rules, 8 classical, 6 neural). The protocol matrix adds \kNative{} native constraint baselines (sequence constraints, foreign-key integrity and schema-path rules), so \kNames{} distinct detector names appear in it, and it holds \kCells{} detector-protocol cells: the \kDetectors{} detectors on each of the five protocols, plus the native baselines on their own protocols. Of these cells, \kTechnical{} have an implemented technical path (\kExisting{} through the existing tabular adapter and \kAdapters{} through protocol adapters) and \kInappropriate{} are judged scientifically inappropriate. \kExecuted{} cells have been executed in the exploratory program: nine detectors on P-TAB and on P-TS (Z-score, IQR, Isolation Forest, HBOS, ECOD, COPOD, PCA, KNN and LOF), and seven learned detectors plus the native baseline on each structural protocol. The \kExecuted{} executed cells predate the later exploratory studies, which also ran the six neural detectors and a Great Expectations suite fitted on training rows on P-TAB through the unit executor (Section~\ref{sec:exploratory-program}); no one-class-SVM cell has run. Compatibility, implementation and execution are three different states, and only the last has produced a scientific estimate.
+
+\begin{table}[t]
+\caption{Feature access per unit. Rule and learned detectors score the same featuriser output; the native baseline reads the structure directly.}
+\label{tab:access}
+\centering\footnotesize
+\begin{tabular}{@{}lL{1.25cm}L{3.0cm}L{1.9cm}@{}}
+\ltop
+\hd{Prot.} & \hd{Unit} & \hd{Features of the learned and statistical detectors} & \hd{Rule baseline}\\
+\lmid
+P-TAB & row & numeric columns of the row & Great Expectations\\
+P-TS & window & mean, standard deviation, minimum, maximum, slope and mean absolute difference of the window & Great Expectations\\
+P-SEQ & sequence & length, unseen bigrams, training bigram counts & sequence constraints\\
+P-REL & relation & numeric columns of the child row & foreign-key integrity\\
+P-NEST & path & presence, type, depth, number and size of each leaf path & schema-path rules\\
+\lbot
+\end{tabular}
+\end{table}
+
+The flat Great Expectations suite on P-SEQ, P-REL and P-NEST is judged scientifically inappropriate (the counts are given above). The readiness ledger of the matrix lists \nCellsApproved{} cells as scientifically approved, a record made before the five units were approved on 2026-12-04; the executed cells are counted above.
+
+For temporal batches the learned detectors run on the batch profile, next to three label-free baselines. \texttt{constraint\_rules} learns declarative constraints from the reference batches in the manner of data-validation tools (schema present, null share, row-count range, freshness lag, duplicate share, column means within the range of reference means) and scores the largest normalised excess. \texttt{volume\_freshness} uses row count and freshness lag only. \texttt{distribution\_distance} standardises the per-column Kolmogorov--Smirnov distance to the pooled reference. A random scorer is the floor every detector must beat, and neural detectors are not run below $200$ reference batches and are recorded as not applicable, never as a low score.
+
+\subsection{Alert budgets and decision rules}
+Detectors are compared at an alert volume, not at their default thresholds. Three decision rules occur in this work, and they are not interchangeable.
+
+\paragraph{Top-$k$ on the test units (unit-level studies)}
+Over $N$ eligible test units the detector alerts on the $k=\lfloor BN\rfloor$ highest scores, the same $k$ for both members of a pair, with ties ordered by the SHA-256 of the unit identifier and no minimum of one alert, so $k=0$ raises none. The rule reads no label, but it ranks a whole test batch at once: it fixes the number of alerts, not a threshold that could be applied to one unit on arrival. A source enters a confirmatory contrast only with at least $20$ positives and $k\ge10$, hence $N\ge1{,}000$ at the $1\pct{}$ budget.
+
+\paragraph{Frozen clean-validation threshold (temporal batches)}
+Let $v_{(1)}\le\dots\le v_{(n)}$ be the scores of the $n$ fault-free validation loads, $h=0.95\,(n-1)$ and $m=\lfloor h\rfloor$. The threshold is the linearly interpolated $0.95$ quantile
+\begin{equation}
+q=v_{(m+1)}+(h-m)\,\bigl(v_{(m+2)}-v_{(m+1)}\bigr),
+\label{eq:threshold}
+\end{equation}
+with $v_{(n+1)}=v_{(n)}$, and a later load with score $s$ alerts when $s>q$ (strictly). For validation scores $1,\dots,20$ this gives $q=19.05$, so a load scoring $19.02$ does not alert; an empirical-tail rule that allows one of the twenty validation scores above the threshold would place it at $19$ and alert. Tied validation scores at the top can leave no validation load above $q$.
+
+The nominal $5\pct{}$ is not the false-alert probability of a new clean load. For $n=20$ and independent uniform scores it is $1-19.05/21=9.29\pct{}$. Under exchangeability without ties, and no distributional assumption, it lies between $1/21$ and $2/21$, because $q$ falls between the two largest validation scores. Both statements need the new load to be exchangeable with the validation loads; a source that drifts in time breaks that, and the rate can then be far higher. A split-conformal threshold would instead take the order statistic of rank $\lceil 0.95\,(n+1)\rceil$: for $n=16$ to $18$ that rank exceeds $n$, the threshold is $+\infty$ by convention and nothing alerts, a finite cutoff requires $n\ge19$, and for $n=19$ to $21$ it is the validation maximum, with a marginal false-alert probability of $1/(n+1)$ without ties. That is an average over validation samples, not a guarantee for the realised test set. No study used this conformal rule as its registered batch threshold.
+
+\paragraph{Retrospective matching (test labels)}
+Some analyses read recall off the test ROC curve at one false-alert rate. This uses the test labels to choose the operating point; it compares rankings after the fact and is not available to a deployed system.
+
+A label-free threshold is also compared with the common shortcut in which a contamination equal to the training prevalence sets the flag threshold, which reads training labels.
+
+\paragraph{What the budget implies}
+Three false-alert quantities differ: false positives per healthy unit, $\mathrm{FP}/(N-P)$ for $P$ positives; false discoveries per alert, $\mathrm{FP}/(\mathrm{TP}+\mathrm{FP})$; and the total alert fraction, $(\mathrm{TP}+\mathrm{FP})/N$. Under top-$k$, recall is at most $\min(1,k/P)$. A random ranking has expected recall $k/N$ and expected precision $P/N$, so a recall is read against $k/N$ and reported as excess recall in percentage points (Table~\ref{tab:profiles}). The unit studies inject $P=\max(\text{floor},k)$ positives, so $P$ is close to $k$: in the repetition study $P$ equals $k$ in 450 of 675 completed runs and exceeds it by 4 to 9 in the rest. Recall at $k$ is then close to precision at $k$, and absolute recall levels are specific to this prevalence.
+\begin{table*}[t]
+\caption{Decision profiles. $N$: eligible test units; $P$: injected positives; $k$: alerts. ``Random'' is the expectation of a random ranking; it is not defined for a threshold rule, whose alert count is not fixed.}
+\label{tab:profiles}
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrll@{}}
+\ltop
+\hd{Profile} & \hd{Split} & \hd{Budget $B$} & \hd{Floor on $N$} & \hd{$P$} & \hd{$k$} & \hd{Recall ceiling} & \hd{Random recall / precision}\\
+\lmid
+Unit, registered & $70/15/15$ & $1\pct{}$ & 1,000 & $\max(20,k)$ & $\lfloor BN\rfloor\ge10$ & $\min(1,k/P)$ & $k/N$ (about $1\pct{}$) / $P/N$\\
+Small source & $50/10/40$ & $10\pct{}$ & 100 & $\max(10,k)$ & $\lfloor BN\rfloor\ge10$ & $\min(1,k/P)$ & $k/N$ (about $10\pct{}$) / $P/N$\\
+Temporal batch & $40/20/40$ & $5\pct{}$ quantile & -- & $30\pct{}$ of test loads & not fixed & 1 & not defined / $0.30$\\
+\lbot
+\end{tabular}
+\end{table*}
+
+\subsection{Metrics and inference}
+\label{sec:inference}
+\subsubsection{Metrics}
+Average precision (AP) is the primary ranking metric. At successive distinct score cutoffs from the highest score down, let $P_j$ and $R_j$ be precision and recall and $R_0=0$; then
+\begin{equation}
+\mathrm{AP}=\sum_{j=1}^{J}(R_j-R_{j-1})\,P_j,
+\label{eq:ap}
+\end{equation}
+with tied scores entering together at one cutoff. It does not interpolate and differs from the trapezoidal area under a precision-recall curve. For $m$ anomalies among $n$ units the prevalence $\pi=m/n$ is the no-skill reference precision, constant scores give AP exactly $\pi$, and raw AP values at different prevalences are not directly comparable. ROC-AUC is complementary, since its false-positive rate can be small while false alerts are numerous when the normal class is large. Threshold-dependent metrics (recall, precision, $F_1$, flagged share, false-alert rate per clean unit) are reported at the matched budget.
+
+\subsubsection{Unit of inference}
+The unit of inference is the independent source cluster, never a seed, a fault variant, a table, a batch or a window. Within a cluster two detectors are compared only on the same observations: the same train, validation and test partitions, the same fault realisations and the same alert-budget rule. Seeds, severities and mechanisms are averaged to one value per cluster and detector, which improves precision inside a cluster and adds no clusters. A detector that is not applicable to a protocol is recorded as not applicable and the cluster leaves that contrast; a technical failure is recorded and never imputed, with one registered exception: the tuning study counts a timed-out run as recall $0$ in its primary analysis and reports the complete-pair analysis beside it (Appendix~\ref{app:record}); the number of clusters is reported with every estimate. Contrasts between structurally incompatible detectors are not formed.
+
+\subsubsection{Estimation, correction and capacity}
+\label{sec:capacity}
+Population estimates are means of per-cluster paired differences with a cluster bootstrap interval, and a curator-block resampling is the robustness check, since a percentile bootstrap is anti-conservative at small cluster counts and residual curator dependence inflates the type~I error. A hierarchical model with domain and schema-family effects is the registered primary analysis in principle, but domain and schema family are not estimable at pilot size (Section~\ref{sec:corpus}). The sixteen primary contrasts of Table~\ref{tab:families} are adjusted with Holm's step-down procedure~\cite{holm1979simple} inside their families. The sizing of Table~\ref{tab:sizing} covers one pooled primary contrast, not the sixteen contrasts of the families. Because the arm-level contrast changes sign across mechanisms, a pooled contrast would average opposing effects, and a per-arm confirmation would need about 45 to 210 clusters per arm according to the feasibility review; neither design has been adopted. The pilot estimates variance components only and none of its results enters a confirmatory estimate.
+
+\paragraph{Target and weights}
+An estimate is the equal-weight mean over source clusters of a difference in recall. Inside a cluster, seeds are averaged first, so a cluster with more tables, rows or seeds does not weigh more. Protocols and mechanisms are reported arm by arm; where an arm average is given over several conditions, each condition has equal weight, which is a design choice and not the frequency of faults in any pipeline. Because rules lead under multiplicative faults and trail under small additive shifts, a different mixture of arms can change the sign of a pooled figure. The target population is at most the exposed public sources under the injected operators.
+
+\paragraph{Intervals and permutation}
+The resampling unit is the source cluster: percentile cluster bootstrap with $10{,}000$ draws in the first, repetition, small-source and newly-acquired-table studies, and $2{,}000$ draws in the later ones. A percentile bootstrap is too narrow with few clusters: in a synthetic check its two-sided error was $7.7\pct{}$ at $16$ clusters, and with dependence inside providers at intraclass correlations of $0.2$ and $0.5$ the error of the plain $t$ interval rose to $14\pct{}$ and $21\pct{}$. Intervals over six tables are descriptive only, intervals over $12$ and $22$ clusters still optimistic. The sign-flip permutation test ($20{,}000$ draws, exact up to $15$ clusters) assumes that under the null hypothesis each paired difference is symmetric about zero and independent of the others; skewed differences or shared providers break that, so its $p$-values are descriptive. Table~\ref{tab:sensitivity} (Appendix~\ref{app:record}) leaves out one dataset and one provider at a time and resamples provider blocks.
+
+\paragraph{Providers}
+The UCI repository supplies \nUciGroups{} of the \nGroups{} records. The effective number of providers (inverse Simpson index) is \xEffEarly{} in the first and repetition studies taken together and \xEffSmall{} in the small-source study, where one provider holds \xShareSmall\pct{} of the clusters (\xShareEarly\pct{} in the former). In the study on newly acquired tables, the analysis counts \nPanelCurators{} provider identifiers, \nPanelUnstated{} of them standing for tables that state no origin, although one platform supplied all of them and upstream origins are uncertain. Read as one provider per table, its provider-block intervals equal its cluster intervals; read as one provider, they cannot be formed at all. A provider-block interval is therefore shown only for studies with several identified providers. The signs of the pooled arm means of the earlier and newly acquired tables did not depend on which of the two readings was used.
+
+\paragraph{Multiplicity}
+Every $p$-value belongs to one family inside one study: the ten arm-wise permutation tests of the first study; the five table arms of its repetition; the arms of each protocol in the small-source study; the five arms of the study on newly acquired tables; the co-primary contrasts of rank fusion; the descriptors of one arm in the descriptor study; and the comparisons of the archived pool. Each family is adjusted with Holm's procedure inside itself. Nothing is adjusted across studies or over the sixteen drafted contrasts, which were never tested. A sign that recurs is not a replication, and an interval that includes zero does not show equivalence.
+
+\paragraph{Sizing}
+The smallest effect of interest in force is a recall difference of $\Delta=0.05$: at the same number of alerts, five more faults found per hundred injected. No operator study supports that this is the smallest difference that matters, so its practical relevance is provisional. The sizing was made for one contrast, the pooled rule-against-classical difference on tabular and time-series units, and later narrowed to tabular rows as the only contrast a confirmatory study would claim. The pilot gives $15$ valid units (effective number \dPilotNEff{} for the uncertainty of its standard deviation), an observed standard deviation of \dSigmaHat{} and a registered upper ratio of \dRatio{}, hence a planning value of $\dSigmaHat\times\dRatio\approx\dSigmaPlan$. With a two-sided $\alpha=0.05$, power $0.80$, rounding up, and an assumed design effect of $1.3$, this requires \dReqReg{} units (\dReqTen{} for $\Delta=0.10$ and \dReqFifteen{} for $0.15$). The unrounded inputs reproduce the registered figure; multiplying the rounded ones gives \dReqRounded{}.
+\begin{table}[t]
+\caption{Units required for $\Delta=0.05$, $\alpha=0.05$, power $0.80$, one contrast, planning standard deviation \dSigmaPlan, by assumed design effect, against the \dUsable{} unused unexposed reserve units.}
+\label{tab:sizing}
+\centering\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\ltop
+\hd{Design effect} & \hd{Required} & \hd{Usable} & \hd{Deficit}\\
+\lmid
+\tabSizing
+\lbot
+\end{tabular}
+\end{table}
+
+\paragraph{What the reserve could detect}
+The reserve holds \dUsable{} unused unexposed units, \dUsableStrict{} of them strict-eligible, a deficit of \dDeficit{} against \dReqReg{}. With all \dUsable{} and the same assumptions (effective number \dReserveNEff), the smallest difference detected with $80\pct{}$ power is about \dMde{} in recall (\dMdeThree{} if three contrasts share the level; a normal approximation would give the optimistic \dMdeNormal). Confirmation of a $0.05$ difference is therefore not possible with the reserve, and confirmatory execution is not authorised. The completed studies are exploratory.
+
+\paragraph{Dependence between units}
+The design effect $1.3$ is an assumption about units that share a provider. On the exploratory studies, the squared width ratio of provider-block to plain cluster intervals over the \dDeInformative{} informative intervals has median \dDeMedian, and \dDeSmall{} in the small-source study, where the largest providers weigh most. These intervals overlap and are weak evidence; a ratio of registry counts would say nothing about dependence.
+
+\subsection{Registered hypotheses}
+\label{sec:hypotheses}
+Each research question has a registered family of contrasts for the confirmatory design, which is locked (Table~\ref{tab:families}). Smallest effects of interest are recall $0.05$ (five more faults per hundred at a fixed number of alerts), average precision $0.05$, area under the ROC curve $0.02$ and a $20\pct{}$ relative change in burden and cost; no operator or cost study supports them, and they are provisional assumptions. Secondary alert budgets are $0.5$, $2$ and $5\pct{}$, and the secondary outcomes are the average precision (AP) at a standardised prevalence, ROC-AUC, false-positive burden, runtime and memory.
+
+\begin{table*}[t]
+\caption{The sixteen contrasts drafted on 2026-11-21 in five families, each family to be adjusted with Holm's step-down procedure~\cite{holm1979simple} at familywise $\alpha=0.05$, with what became of them.}
+\label{tab:families}
+\centering\footnotesize
+\begin{tabular}{@{}llL{5.0cm}rL{3.6cm}L{4.6cm}@{}}
+\ltop
+\hd{Family} & \hd{RQ} & \hd{Contrasts} & \hd{$k$} & \hd{Status since 2026-12-04} & \hd{Exploratory evidence that bears on it}\\
+\lmid
+First & RQ1 & rules against classical, classical against neural, rules against neural; recall at the matched budget, pooled over applicable protocols & 3 & one like-for-like rules-against-classical contrast on tabular and time-series units planned for confirmation; the rest exploratory & first, repetition, small-source, newly acquired tables, neural, factorial, information access; rank fusion (post hoc)\\
+Second & RQ2 & rules against the best prespecified learned family inside each of the five protocols & 5 & exploratory & structural study, mechanism variants, ten-condition extension (2026-12-22), batch diagnostic\\
+Third & RQ3 & label-free budget against training-prevalence threshold; chronological against random split & 2 & exploratory & annotated telemetry, threshold calibration, hybrid pipelines\\
+Fourth & RQ1 & the first family's contrasts on false-positive burden (log ratio) & 3 & exploratory; at a matched budget it restates recall & false-alert shares of the studies above\\
+Fifth & RQ4 & the first family's contrasts on fit and score time (log ratio) & 3 & exploratory & isolated cost, training-size cap\\
+\lbot
+\end{tabular}
+\end{table*}
+
+On 2026-12-04, before any detector had run on a pilot unit, the owner approved narrowing the confirmatory claim to one contrast: rules against classical detectors, like for like, on the tabular and time-series protocols. The sizing of Section~\ref{sec:capacity} covers that contrast only. A simulation of single, Bonferroni, Holm, fixed-sequence and conjunctive designs with three contrasts later found a familywise error between $0.041$ and $0.051$ under Holm and, for three true effects of $0.10$, a probability of about $0.70$ to $0.76$ of confirming all three with $109$ units. None of the sixteen contrasts, nor the narrowed one, has been tested confirmatorily.
+
+\subsubsection{Chronology}
+\label{sec:chronology}
+Table~\ref{tab:chronology} gives the order in which hypotheses and analyses were fixed. ``Registered'' means in this thesis that a protocol file was committed to the version-controlled repository before the runs it governs. No record was lodged with an external registry, so this is internal versioning and not preregistration in that sense.
+\begin{table*}[t]
+\caption{Order of the main decisions, with what was already known at each. Dates are those of the repository records.}
+\label{tab:chronology}
+\centering\footnotesize
+\begin{tabular}{@{}lL{8.6cm}L{6.6cm}@{}}
+\ltop
+\hd{Date} & \hd{Record} & \hd{Known at that time}\\
+\lmid
+2026-11-20 & temporal-batch protocol with its four hypotheses & no batch result\\
+2026-11-21 & sixteen contrasts in five families drafted; compact batch profile added by amendment & no unit-level pilot result; full batch profile already run for the amendment\\
+2026-12-04 & owner approval of one confirmatory contrast; pilot protocol; first and structural studies registered & no detector result on a pilot unit\\
+2026-12-04 & float amendment of the first study & that the integer columns had failed; no result of the failed runs\\
+2026-12-05 & rank fusion registered (re-ranking of stored scores) & the first study's results: post hoc\\
+2026-12-05/06 & repetition on new tables; small-source study & earlier results\\
+2026-12-11 & descriptor re-analysis & headline outcomes of the earlier studies: post hoc\\
+2026-12-19 & conditional amendment of the smallest effect to $0.10$ (not in force) & the pilot result\\
+2026-12-19/20 & newly acquired tables, neural, tuning, training-size and factorial studies & earlier results\\
+2026-12-21/24 & information access, mechanism variants, ten-condition extension (12-22), telemetry, combination and calibration studies & earlier results\\
+\lbot
+\end{tabular}
+\end{table*}
+
+The temporal-batch protocol carries four hypotheses of its own, written before its runs and treated as exploratory on the plumbing pilot:
+first, constraint rules reach a recall of at least $0.9$ at the $5\pct{}$ budget on partial load, duplicate load, stale batch, null spike and schema drop at medium and high severity;
+second, constraint rules find silent corruption and low-severity distribution shift less often than the best learned detector, by a recall gap of at least $0.2$;
+third, no single family has the best median recall for every mechanism;
+fourth, with a contaminated reference, recall falls for every detector family.
+A result that contradicts a hypothesis is reported as it is, and a difference that is not significant is not read as equivalence.
+

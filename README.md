@@ -2,7 +2,7 @@
 
 ![ci](https://github.com/theobigand/etl-anomaly-benchmark/actions/workflows/ci.yml/badge.svg)
 
-Code and evidence for my master's thesis at ESILV, *Controlled Batch-Level and Protocol-Aware Data-Quality Fault Detection and Operational Observability in ETL-Style Data Loads*.
+Code and evidence for my master's thesis at ESILV, *When Detector Rankings Change in ETL Data Quality Benchmarks: Fault Mechanisms, Information Access, and Alert Budgets*.
 
 It asks when learned anomaly detectors find data-quality faults in ETL-style loads better than rules, for which kinds of faults, and at what cost. Faults are injected under fixed protocols, the unit of analysis is the group of related sources, and every result so far is **exploratory**: no confirmatory study has been run.
 
@@ -21,7 +21,7 @@ It asks when learned anomaly detectors find data-quality faults in ETL-style loa
 
 The manuscript, both decks and the engineering platform are built. The thesis is not submitted: the author's reading, the school's submission rules and the signed declarations remain.
 
-- What the results do and do not support: the [manuscript](paper/main.pdf) and the [claim-to-evidence map](docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-24.md)
+- What the results do and do not support: the [manuscript](paper/main.pdf) and the [claim-to-evidence map](docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-26.md)
 - Frozen list of studies and run counts: [exploratory evidence baseline](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md)
 - How to reproduce: [reproduction record](docs/roadmap/REPRODUCTION_2026-12-24.md)
 - What is left: [remaining obligations](docs/roadmap/REMAINING_OBLIGATIONS_2026-12-24.md) and the open [issues](https://github.com/theobigand/etl-anomaly-benchmark/issues)

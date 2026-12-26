@@ -4,9 +4,9 @@ The results are organised by research question. None is a confirmatory estimate 
 
 \subsection{The evidence}
 \label{sec:exploratory-program}
-The group coverage matrix assigns each of the \nGroups{} groups exactly one disposition. \nEval{} groups (\nEvalUnits{} provenance units) were evaluated
-exploratorily (\dPilotEval{} in the pilot, \dEOneEval{} in the first study, \dETwoEval{} in the structural study, \dEThreeEval{} in the repetition on new clusters and \dEFourEval{} in the small-source study); \nReservedGr{} groups in \nReservedCl{}
-clusters form the reserve and were not evaluated, but \dReservedExposed{} of those clusters are outcome-exposed and excluded from confirmation by an approved decision, so \dUsable{} clusters remain usable (Section~\ref{sec:capacity}). The other \dOtherGroups{} groups are not part of the reserve and have no evaluation: they are described only, excluded with recorded evidence, or were attempted without a result.
+The group coverage matrix assigns each of the \nGroups{} datasets exactly one disposition. \nEval{} datasets (\nEvalUnits{} provenance units) were evaluated
+exploratorily (\dPilotEval{} in the pilot, \dEOneEval{} in the first study, \dETwoEval{} in the structural study, \dEThreeEval{} in the repetition on new clusters and \dEFourEval{} in the small-source study); \nReservedGr{} datasets in \nReservedCl{}
+clusters form the reserve and were not evaluated, but \dReservedExposed{} of those clusters are outcome-exposed and excluded from confirmation by an approved decision, so \dUsable{} clusters remain usable (Section~\ref{sec:capacity}). The other \dOtherGroups{} datasets are not part of the reserve and have no evaluation: they are described only, excluded with recorded evidence, or were attempted without a result.
 The inference unit is the provenance cluster, anomalies are injected by versioned operators, so no study here measures natural anomalies, and the
 families compared are the rule family and the classical machine-learning family; neural detectors enter only the later studies on exposed P-TAB tables reported below. The contrast of a cluster, protocol and arm is the mean recall at the alert budget of the rule detectors minus the mean recall of the classical detectors that ran (the Z-score and IQR rules against up to seven classical detectors; on some protocols fewer classical detectors completed because of size limits and timeouts, and native constraint baselines replace the Z-score and IQR rules on structural protocols). These unit-level rules are value thresholds and structural constraints, not a fitted declarative suite, so statements about a ``constraint layer'' are statements about such rules.
 Each study was registered before it ran. Table~\ref{tab:ledger} keeps the denominators of every study apart.
@@ -26,7 +26,7 @@ Each study was registered before it ran. Table~\ref{tab:ledger} keeps the denomi
 Further studies, each registered or specified before it ran, add neural detectors, tuning, domain knowledge, fault mechanisms, ordered evaluation on annotated telemetry, combined pipelines and isolated cost. Their counts have different units (runs, arms, loads) and are not added together.
 
 \paragraph{A detector that sometimes carried no signal}
-A retrospective check of the stored runs found that the principal-component detector returned floating-point rounding, not a reconstruction error, in \nPcaNoise{} of \nPcaRuns{} stored runs on \nPcaGroups{} groups: when the retained components include every column the reconstruction is exact. Such a run can still show high recall, because rounding grows with the size of the values. The two studies behind the first contrast below hold no such run. Leaving the \nPcaNoise{} runs out moves no contrast's sign, and one arm of the small-source study, event sequences under a strong event drop, changes from an interval just above zero to one that includes it. The archived development studies kept no per-row scores, so their principal-component figures are unverified on this point.
+A retrospective check of the stored runs found that the principal-component detector returned floating-point rounding, not a reconstruction error, in \nPcaNoise{} of \nPcaRuns{} stored runs on \nPcaGroups{} datasets: when the retained components include every column the reconstruction is exact. Such a run can still show high recall, because rounding grows with the size of the values. The two studies behind the first contrast below hold no such run. Leaving the \nPcaNoise{} runs out moves no contrast's sign, and one arm of the small-source study, event sequences under a strong event drop, changes from an interval just above zero to one that includes it. The archived development studies kept no per-row scores, so their principal-component figures are unverified on this point.
 
 \subsection{Which detector family detects more}
 \label{sec:rq1}
@@ -39,6 +39,33 @@ At the registered $1\pct{}$ budget the contrast between the value rules (z-score
 bootstrap interval; the first study has \nEOnePerArmLo{} or \nEOnePerArmHi{} clusters per arm and the repetition \nEThreePerArmHi{}. Exploratory evidence.}
 \label{fig:e3-recurrence}
 \end{figure}
+
+\paragraph{Newly acquired tables, and multiplicity}
+Table~\ref{tab:efive} gives the registered rules-minus-classical contrast on the newly acquired tables arm by arm, and Table~\ref{tab:holm} shows how the adjusted $p$-values depend on which family of contrasts an arm is counted in.
+\begin{table}[t]
+\caption{Newly acquired tables, rule minus ML recall at the $1\pct{}$ budget, cluster mean with cluster-bootstrap interval, Holm over the five arms; last column: sign against the first study contrast (descriptive; exploratory).}
+\label{tab:efive}
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}L{2.3cm}rrrrl@{}}
+\ltop
+\hd{Arm} & \hd{Clus.} & \hd{Mean} & \hd{95\pct{} interval} & \hd{Holm $p$} & \hd{Sign}\\
+\lmid
+\tabEfive
+\lbot
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\caption{Rule-minus-ML contrast at the $1\pct{}$ budget: permutation $p$ of the repetition study and Holm-adjusted $p$ by family. A: registered new-study family (the repetition study only, five P-TAB arms); B: pooled first-study and repetition P-TAB family (five arms, adjusted here from the stored permutation $p$; descriptive); C: unregistered ten-arm family adding the five P-TS arms (pooled first-study and repetition). Exploratory; values are bounded below by the permutation resolution.}
+\label{tab:holm}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.6cm}rrrr@{}}
+\ltop
+\hd{Arm} & \hd{$p$} & \hd{A} & \hd{B} & \hd{C}\\
+\lmid
+\tabHolm
+\lbot
+\end{tabular}
+\end{table}
 
 \paragraph{Family average or best member}
 The contrast above compares family averages. Table~\ref{tab:reversal} reads the same \eSixClusters{} newly acquired datasets, at the same $1\pct{}$ alert volume, in two ways. Averaging the members, rules find \rvRegMean{} points more of the faults than classical detectors on the registered operator. Taking on each dataset the best member of each family after seeing the test results, rules minus classical is \rvRegMax{} points. These are two different estimands, and the second is optimistic: it selects on the test set, among unequal numbers of members (2 rules, 7 classical, 6 neural), and no deployment knows the best member in advance. It is not a selector and no test compares the two readings. A claim that one family wins has to say which of them it means. Within the average reading the sign also depends on the mechanism: \rvScaleMean{} points for a thirty-fold scale fault against \rvShiftMean{} for a two-standard-deviation shift.
@@ -99,7 +126,7 @@ None of the combinations tried shows a gain over a sensibly chosen single detect
 The archived development studies on synthetic tables show narrow and complementary profiles: rules own missing values, statistical rules own single-column outliers, detectors that read several columns own implausible combinations, and duplicates and drift need dedicated stages (Appendix~\ref{app:record}). These studies use a different pool and default thresholds and cannot stand in for the registered corpus. On the registered corpus, large multiplicative faults and large spikes favour value-reading rules over the average learned detector, small shifts and small spikes mildly favour learned detectors, and native constraints are ceilings for the structure an operator breaks.
 
 \paragraph{The generator is part of the result}
-With the positives held fixed and only the generator changed (\msContrasts{} paired contrasts on six tables, two seeds, the sign of all \msSameSign{} agreeing), replacing an additive shift by a multiplicative factor changes mean recall by \msScaleGain{}, a column exchange by a reversed ordered pair by \msOrderGain{}, and a placeholder by a true blank by \msBlankLoss{}. A joint shift of correlated columns changes the learned-minus-rules gap by \msJointGap{} against a one-column shift. A gradual ramp on \rampClusters{} real series has a ROC area \rampGapLo{} to \rampGapHi{} below a step of the same height. One injector per fault type would have led to a different conclusion.
+With the positives held fixed and only the generator changed (\msContrasts{} paired contrasts on six tables, two seeds, the sign of all \msSameSign{} agreeing), replacing an additive shift by a multiplicative factor changes mean recall by \msScaleGain{}, a column exchange by a reversed ordered pair by \msOrderGain{}, and a placeholder by a true blank by \msBlankLoss{}. A joint shift of correlated columns changes the gap between learned detectors and rules by \msJointGap{} against a one-column shift. A gradual ramp on \rampClusters{} real series has a ROC area \rampGapLo{} to \rampGapHi{} below a step of the same height. One injector per fault type would have led to a different conclusion. The ten-condition reading of the first and repeated studies (five tabular and five time-series arms, Table~\ref{tab:holm}, column C) was assembled after the results were known and is post hoc.
 
 \paragraph{Validity and contamination}
 Every fault is checked by a validator independent of the injector, and a run whose labelled rows did not change is refused; the labels of the unit-level runs are therefore effective labels. In the load study an injection could leave a load unchanged, and relabelling those loads moves no method by more than 0.003. Contaminating a tenth of the training rows with the same fault lowers the autoencoder's ROC area under an additive shift from \rxShiftAeClean{} to \rxShiftAeDirty{} and the fitted rules under missing values from \rxMissRuleClean{} to \rxMissRuleDirty{}, because a missing value in training removes the not-null constraint. A within-batch duplicate match raises recall on exact duplicates from \duExactRules{} to \duExactBatch{}, by reading the whole batch.
@@ -138,6 +165,14 @@ On identical scores the threshold alone moves precision by an order of magnitude
 \paragraph{Annotated telemetry}
 Three datasets with anomalies annotated by their producers were evaluated in time order and never pooled: cloud-service telemetry (IBM), a metro compressor (MetroPT-3) and district-heating substations (PreDist). They are operations telemetry, not ETL data, and their marked periods are not data-quality faults. Performance depends on the dataset more than on the detector: ROC area \ntMetroLo{} to \ntMetroHi{} on the compressor's raw signals, while no interval excludes chance on the cloud telemetry. Lagged and rolling representations help on one dataset and hurt on another, and neither predeclared improvement on calendar splits held. A lead on the cloud telemetry (seven-day differences of service-level signals) rests on two months and remains a hypothesis.
 
+The statement that the dataset matters more than the detector is bounded to these three telemetry datasets.
+
+\paragraph{An earlier chronological study on benchmark series}
+An archived study compared chronological with label-stratified random splits on series of SKAB~\cite{katser2020skab} and NAB~\cite{lavin2015nab}, with \skDetectors{} detectors. Only \skEval{} of \skTotal{} series, from \skGroups{} sources, have at least $20$ anomalous and $20$ normal rows in the test part; a series without them was not scored, which may select the series with long or late anomalies. Chronological average precision was below the stratified one for \skLower\pct{} of the \skPairs{} series-detector pairs (\skLowerLift\pct{} once each is read against its prevalence), and the median rank correlation of detectors between the two splits was \skRank. The time split therefore did not systematically lower scores here, and it did change which detector leads. The evidence is secondary: the SKAB anomalies were induced on a testbed, a NAB label is a tolerance window around an event and counts every row inside it, and the reuse terms of the third-party NAB series are not individually stated. It is kept apart from the IBM, MetroPT-3 and PreDist results.
+
+\paragraph{Search for independently annotated ETL faults}
+A desk search on 22 to 24 December 2026 looked for data that is natural (not injected), annotated independently of this work by people and not by a machine rule, about ETL or data pipelines, and obtainable under stated terms. Four kinds of record are not interchangeable: an incident notice says that something happened to a public source; automatic labels restate a monitoring rule; annotated telemetry describes a system's operation; an annotated ETL dataset would say which records or loads are wrong. The IBM console telemetry meets every criterion except the ETL one. A Wikimedia partial load is documented by its producer and was not evaluated, and a duplicate submission in a government audit file is descriptive only. ChronoGraph, the Server Machine Dataset and the ESA satellite archive hold operations or spacecraft telemetry; the Marconi100 labels come from a monitoring system, the GAIA labels are injected or of unstated origin, the data of one ETL autoencoder study could not be identified, and the Loghub BGL labels remain proxies. The search, limited to automated readings of public pages in part without the full source, \emph{found no eligible source}. That is not proof that none exists, and it leaves the external validity of every injected result open.
+
 \paragraph{Rules and learned stages together}
 A pilot of pipelines that add learned detectors to declared rules reported higher recall; its threshold was later found to be set too low. The corrected follow-up cuts \hfClusters{} exposed tables into loads of 24 rows (one further table failed to load and stays listed). Table~\ref{tab:hybrid} reports three paired contrasts against the rules. At the thresholds set on validation loads, recall is \hfRecallPtsLo{} to \hfRecallPtsHi{} points higher and false alerts \hfFarPtsLo{} to \hfFarPtsHi{} points higher. Matched at a $5\pct{}$ false-alert rate on the test labels (retrospective), recall is \hfMatchedPtsLo{} to \hfMatchedPtsHi{} points, with \hfMatchedBelow{} of the three intervals below zero and one spanning it. No method held the nominal $5\pct{}$. Some injections left a load unchanged; counting them as clean, as faulty or as first run moves no figure by more than 0.003. No pipeline is shown to do better at equal false alerts. The learned stage helps where the rules are weak and loses detections where they are nearly perfect, which suggests, without testing it, separate alert channels with separate budgets.
 \begin{table*}[t]
@@ -174,17 +209,17 @@ One process at a time on one Apple M4 laptop with one thread (\costRuns{} runs o
 \label{sec:answers}
 Table~\ref{tab:answers} states what the exploratory evidence supports for each question, what it does not, and what remains open.
 \begin{table*}[t]
-\caption{Research questions and the evidence behind them. All entries are exploratory; faults are injected except where annotated telemetry or proxy labels are named.}
+\caption{Answers to the research questions. All entries are exploratory and on injected faults unless telemetry is named. Differences are in percentage points; brackets are 95\% cluster-bootstrap intervals.}
 \label{tab:answers}
 \centering\footnotesize
-\begin{tabular}{@{}L{2.4cm}L{5.8cm}L{3.9cm}L{4.0cm}@{}}
+\begin{tabular}{@{}L{1.7cm}L{4.6cm}L{3.0cm}L{4.9cm}L{2.0cm}@{}}
 \ltop
-\hd{Question} & \hd{Supported} & \hd{Not supported} & \hd{Open}\\
+\hd{Question} & \hd{Answer and estimate} & \hd{Denominator} & \hd{Limitation} & \hd{Evidence}\\
 \lmid
-Which family detects more (RQ1) & It depends on the mechanism, on what each method may read, and on whether a family is judged by its average or its best member. Neural means exceeded classical means in one factorial pilot; best-member readings on another panel do not separate them. Bounded tuning changes little. & A universal ranking; equivalence; any confirmatory claim. & The registered contrasts at the sample size their design needs.\\
-Which mechanisms (RQ2) & Narrow, complementary competence; changing the generator or contaminating training changes conclusions; constraints are exact for what they declare. & Detection of natural ETL data-quality faults. & Whether the profile holds on real incidents.\\
-Operating point and time (RQ3) & The threshold rule changes decisions as much as the detector; time-ordered thresholds miss their nominal false-alert share; recalibration trades false alerts for recall. & A label-free threshold that holds its budget; an advantage of hybrid pipelines at equal false alerts. & Chronological against random split on registered units (tried once, on one telemetry system).\\
-Cost (RQ4) & Rules and light detectors cost least. Neural detectors cost more; no general recall gain is established. & Production-scale or cross-machine rankings. & Operator cost of alerts and of writing rules.\\
+RQ1: which family detects more & No general answer. Rules minus classical, registered operator: \rvRegMean{} comparing family averages, \rvRegMax{} comparing best members. & \eSixClusters{} datasets, $1\pct{}$ alert volume & Best members are chosen on test results; one provider; unequal information. & Tables~\ref{tab:reversal}, \ref{tab:efive}\\
+RQ2: which mechanisms & Competence follows the mechanism. Rules minus classical, averages: \rvScaleMean{} for a thirty-fold scale fault, \rvShiftMean{} for a two-standard-deviation shift. & \eSixClusters{} datasets & Injected operators; the generator changes the result; no natural faults. & Table~\ref{tab:reversal}; Section~\ref{sec:rq2}\\
+RQ3: operating point and time & Thresholds set on past rows miss the nominal false-alert share (worst \ntFarMax{} against $0.01$; no interval). Hybrid minus rules at matched 5\pct{} false alerts: \hfMatchedPtsLo{} to \hfMatchedPtsHi{} points, \hfMatchedBelow{} of three intervals below zero. & three telemetry datasets; \hfClusters{} tables cut into loads & Telemetry is not ETL data; the matched reading uses test labels. & Section~\ref{sec:rq3}; Table~\ref{tab:hybrid}\\
+RQ4: cost & Median end-to-end time relative to the z-score rule: autoencoder \costAeVsRule{} times, LUNAR \costLunarVsRule{} times (no interval). & \costRuns{} runs on \costTables{} tables & One laptop, one thread; operator effort not measured. & Table~\ref{tab:isocost}\\
 \lbot
 \end{tabular}
 \end{table*}
