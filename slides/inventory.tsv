@@ -27,7 +27,7 @@ num	key	theme	layout	steps	frames	section	title
 26	grafana	paper	screenshot	3		Evidence: observability	A failed detector guard, read from the log line
 27	recovery	ink	three timelines	3	2	Evidence: observability	Retry, outage and rerun stay consistent
 28	correlation	paper	cluster animation	4		Evidence: AIOps, synthetic data	Correlation groups log errors into incidents
-29	preonset	blue	timeline animation	4	2,4	Evidence: AIOps, synthetic data	Warning before onset needs a precursor
+29	preonset	blue	timeline animation	4	2,4	Evidence: AIOps, synthetic data	Early warning was limited for both kinds of fault
 30	fusion	ink	bubble matrix	5		Evidence: AIOps, synthetic data	On synthetic episodes, no single signal source covers every fault domain
 31	nlp	paper	bars + waffle	4		Evidence: AIOps, synthetic data	Text model: 0.69 seen, 0.20 unseen templates
 32	analytics	ink	grouped lists	3		Analytics	Every KPI has a denominator or a stated reason

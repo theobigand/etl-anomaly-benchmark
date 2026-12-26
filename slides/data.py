@@ -320,6 +320,20 @@ PCA_NOISE = dict(
         ),
     )
 )
+_AUDIT = json.loads(
+    (ROOT / "verification/evidence/dataset_registry_v2/corpus_technical_audit.json").read_text()
+)["groups"]
+_DISPOSITIONS = json.loads(
+    (ROOT / "verification/evidence/coverage/corpus_disposition_2026-12-06.json").read_text()
+)["dispositions"]
+_STRICT = len(
+    {
+        _AUDIT[g]["cluster_id"]
+        for g, row in _DISPOSITIONS.items()
+        if row == "reserved_holdout"
+        and _AUDIT[g]["confirmatory_eligibility"]["eligible_strict_unexposed"]
+    }
+)
 PROG = dict(
     fusion_arms=10,
     fusion_excl_zero=7,
@@ -333,6 +347,7 @@ PROG = dict(
     reserved_cap=MATRIX["clusters_by_disposition"]["reserved_holdout"]
     + MATRIX["clusters_by_disposition"]["reserved_outcome_exposed"],
     usable_cap=MATRIX["clusters_by_disposition"]["reserved_holdout"],
+    strict_cap=_STRICT,
     required=_REQUIRED,
 )
 

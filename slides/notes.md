@@ -320,7 +320,7 @@ Incident correlation, on the seeded synthetic scenario collection of the platfor
 
 [step 4] Root-cause precision is 1.00 over the incidents that were diagnosed, and the coverage is 0.86. The two numbers are always read together: a high precision with low coverage would hide the incidents that were skipped.
 
-## 29  Warning before onset needs a precursor  (timeline animation, blue, 4 steps)
+## 29  Early warning was limited for both kinds of fault  (timeline animation, blue, 4 steps)
 
 Failure prediction, on the synthetic AIOps corpus. It is exploratory.
 
@@ -328,7 +328,7 @@ Failure prediction, on the synthetic AIOps corpus. It is exploratory.
 
 [step 2] The warning level is crossed before the onset, so a warning is raised early. Recall for this kind of fault is 0.33.
 
-[step 3] A sudden fault has no precursor in the signals, so there is nothing to predict from. Recall here is 0.14, which is what one should expect.
+[step 3] A sudden fault has no designed precursor. Recall here is 0.14. Most faults of both kinds were not flagged before onset.
 
 [step 4] Overall on the test split: AUPRC 0.72 and F1 0.24 at ten percent validation false-positive rate; benign runs are flagged at 0.09. Prediction before onset is scored separately from detection after onset so the two cannot flatter each other.
 

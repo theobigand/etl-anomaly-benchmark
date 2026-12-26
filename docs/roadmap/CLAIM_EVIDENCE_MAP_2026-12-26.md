@@ -17,6 +17,9 @@ rebuilds them.
 | No hybrid pipeline is shown ahead at equal false alerts (operating point) | follow-up after a threshold defect in the pilot | exposed tables cut into loads of 24 rows; one table failed to load and stays listed | three paired contrasts, cluster bootstrap 95%; matched reading uses test labels | `tools/hybrid_followup.py`; `hybrid-followup-2026-12-24/report.json` | `hf*`; hybrid table |
 | Rules and light detectors cost least (cost) | exploratory, isolated | six tables, 612 runs | median end-to-end seconds against the z-score rule; one laptop, one thread | `tools/isolated_cost_analysis.py`; `isolated-cost-2026-12-24/report.json` | `costAeVsRule`, `costLunarVsRule`; cost table |
 | Batch hypotheses (four) | written before the runs; diagnostic | six regularly sampled UCI series, already exposed | 5% frozen threshold; achieved false-alert rates stated | summary module imported by `paper/gen/facts.py`; `pipeline_batch/pilot/` | hypotheses table |
+| Confirmation is not feasible (limitation) | sizing registered after the pilot | 22 unexposed provenance units, 21 of them strictly eligible | 416 required at design effect 1.3: shortfall 394 (all 22, optimistic) or 395 (strictly eligible only) | `paper/gen/facts.py`; `dataset_registry_v2/corpus_technical_audit.json`, `coverage/corpus_disposition_2026-12-06.json` | `dUsable`, `dUsableStrict`, `dDeficit`, `dDeficitStrict` |
+| Synthetic fusion against trivial policies (platform) | exploratory synthetic | 202 test episodes | hybrid and random both raise 174 alerts (the only volume-matched comparison); always-alert raises 202 | `paper/gen/facts.py` | `bsAlerts`, `bsRandFone`, `bsAlwaysFone`; platform table |
+| Early warning is limited (platform) | exploratory synthetic | same corpus, strictly pre-onset | recall 0.33 progressive degradation, 0.14 sudden faults | `paper/gen/facts.py` | `rProgRec`, `rSuddenRec` |
 
 Evidence paths without a directory prefix are under `verification/evidence/`.
 
@@ -52,7 +55,7 @@ The manuscript does not quote the figure.
 - Both paths (the existing `.venv` and a new conda environment from the explicit file) were run on
   2026-12-26 on the author's laptop with the local file (fixed calibration at
   contamination 0.02, seeds 42, 1, 2, 3, 4, results written outside the repository). Every metric column
-  except timing equals `verification/evidence/fixed_benchmark_credit_card.csv` exactly, and the split
+  except timing is identical in both environments and equals `verification/evidence/fixed_benchmark_credit_card.csv` exactly, and the split
   identifiers are identical. `make verify-real` data checks passed for the three datasets.
 - The conda explicit file alone does not rebuild the environment: the pip packages of
   `verification/environment/pip-freeze.txt` must be added (`pip install --no-deps`), and `PYTHONPATH=src`
