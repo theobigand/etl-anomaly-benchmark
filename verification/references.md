@@ -65,3 +65,17 @@ résultats expérimentaux de la thèse ne sont pas concernés.
 - Les chiffres propres à la thèse sont hors de ce contrôle.
 | `breck2019data` | Google Research publication page and a search listing of the SysML 2019 programme (2026-12-10); full text not read | Title, five authors (Breck, Polyzotis, Roy, Whang, Zinkevich), SysML 2019; a data-validation system for machine-learning pipelines. | Cited only for the existence of schema-based validation of incoming ML data at batch level; no figure or result is taken from it. |
 | `wu2021current` | arXiv 2009.13807 abstract page and IEEE listing (2026-12-10); full text not read | Two authors, accepted by IEEE TKDE, DOI 10.1109/TKDE.2021.3112126; four flaws named in the abstract: triviality, unrealistic anomaly density, mislabeled ground truth, run-to-failure bias. | Cited for that critique of public time-series benchmarks only; volume and pages are not recorded because they were not verified. |
+| `katser2020skab` | cited with the archived chronological study of this repository; publisher page not reread | SKAB benchmark, used as data; no claim about its article |
+| `lavin2015nab` | cited with the archived chronological study of this repository; publisher page not reread | Numenta Anomaly Benchmark, used as data; no claim about its article |
+| `redyuk2021automating` | openproceedings EDBT 2021 text (2026-12-26): abstract, introduction, approach and evaluation passages | partition unit, contamination percentile, five datasets |
+| `song2021autovalidate` | arXiv 2104.04659v2 (2026-12-26): abstract and introduction | string columns, false-positive aim |
+| `tu2023autohistory` | arXiv 2306.02421v1 (2026-12-26): introduction to method | history assumed clean, false-positive target |
+| `shankar2023gate` | arXiv 2303.06094 in full, CIKM title page (2026-12-26) | partition unit, precision at 90 percent recall |
+| `mahdavi2019raha` | author copy (2026-12-26): abstract and method passages | cell unit, about 20 labelled tuples |
+| `abdelaal2023rein` | arXiv 2302.04702 (2026-12-26): introduction to method, result summaries | cell-level metrics, 14 datasets |
+| `bouman2024howmany` | arXiv 2305.00735v1 (2026-12-26), most of the preprint; journal text not read | 32 algorithms, 52 datasets |
+| `jiang2023adgym` | arXiv 2309.15376 (2026-12-26), most of the paper | design-choice study |
+| `liu2024tsbad` | NeurIPS 2024 paper (2026-12-26): abstract and evaluation passages | 1,070 series, main finding |
+| `komeili2026adaptive` | arXiv 2612.00456v1 in full (2026-12-26) | injected labels used for selection |
+| `bates2023testing` | arXiv 2104.08279 abstract (2026-12-26) | marginal against conditional validity |
+| `cawley2010overfitting` | JMLR 11 abstract page (2026-12-26) | selection bias |

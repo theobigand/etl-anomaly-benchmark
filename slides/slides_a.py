@@ -14,7 +14,7 @@ def build(deck, d):
              G(f'<circle cx="1370" cy="470" r="125" style="fill:#0d0f3a"/>', 1, "pop", d=240))
     body = (svg(1600, 900, rings, "Concentric yellow, coral and ink circles", 0, 0) +
             '<div class="abs" style="left:80px;top:140px;width:800px"><div class="tag t-data">ESILV M2 Data and AI · Master thesis defence</div>'
-            '<div style="font:700 66px/1.04 var(--head);letter-spacing:-.02em;margin-top:34px">Controlled, protocol-aware fault detection in ETL data loads</div>'
+            '<div style="font:700 66px/1.04 var(--head);letter-spacing:-.02em;margin-top:34px">When detector rankings change in ETL data quality benchmarks</div>'
             '<div class="lead" style="margin-top:40px;width:760px">A benchmark protocol and an observable data platform, with the scientific evidence kept apart from the engineering.</div>'
             '<div class="mono" style="margin-top:58px;font-size:22px;color:var(--mut)">Théo Bigand</div></div>')
     deck.add("title", "blue", "Thesis defence", None, body, [

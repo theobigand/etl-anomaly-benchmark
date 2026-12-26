@@ -344,7 +344,7 @@ Multimodal fusion, the exploratory AIOps evaluation. The corpus is synthetic: 96
 
 [step 4] All telemetry without data signals still reaches only 0.53 on silent data quality.
 
-[step 5] The hybrid configuration reaches full recall in every domain. The price is the last column: 56.2 false alerts per hundred, against 7.8 for data-only. Because the corpus is synthetic, this shows the machinery can fuse modalities. It does not predict performance on real pipelines.
+[step 5] The hybrid configuration reaches full recall in every domain. A policy that always alerts also reaches full recall, so read this against the price in the last column: 56.2 false alerts per hundred, against 7.8 for data-only. Because the corpus is synthetic, this shows the machinery can fuse modalities. It does not predict performance on real pipelines.
 
 ## 31  Text model: 0.69 seen, 0.20 unseen templates  (bars + waffle, paper, 4 steps)
 
@@ -518,7 +518,7 @@ Two things are supported and two are not.
 
 ## 46  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
-[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one, and neural detectors led on the tables of two studies. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.
+[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one. Neural means led classical means in one small factorial pilot; best-member readings on another panel do not separate the two. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.
 
 [step 2] Fault types. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.
 

@@ -109,7 +109,7 @@ def test_every_surface_states_the_same_capacity_figures(surface):
 def test_the_manuscript_explains_where_each_capacity_figure_comes_from():
     text = SURFACES["manuscript"]()
     assert "superseded planning" in text  # the sigma 0.10 table is the pre-pilot assumption
-    assert "confirmatory execution is not authorized" in text.lower()
+    assert "confirmatory execution is not authorised" in text.lower()
     assert re.search(r"completed studies are exploratory", text, flags=re.I)
     assert f"{REQUIRED}" in text and f"{USABLE}" in text
 
