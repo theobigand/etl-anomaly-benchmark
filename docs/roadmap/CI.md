@@ -35,7 +35,7 @@ evidence. Test results are never cached between commits; only downloaded package
 
 ## During development
 
-1. `make verify-gate` before pushing: seconds, and it catches most governance slips.
+1. `make verify-gate` before pushing: seconds, and it catches most policy slips.
 2. `make verify-affected` to run the tests the change can affect.
 3. After a failure, run the failing test named in the log (`pytest path::test -x`), or `make test-failed`.
 4. `make verify-fast` for the full unsharded run when needed.
@@ -43,8 +43,6 @@ evidence. Test results are never cached between commits; only downloaded package
 `verification/fast_shard_weights.json` holds approximate seconds per slow test file. It only balances the shards; a
 missing or stale entry cannot drop a test. Refresh it from the `pytest.xml` of a green run when one shard becomes much
 slower than the others.
-
-The label-triggered release verification (`verify-release.yml`) is separate and unchanged.
 
 ## Local interpreter
 

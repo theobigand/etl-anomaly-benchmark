@@ -955,32 +955,6 @@
    "limits": "one local user, SQLite metadata, loopback HTTP",
    "without": "`build/warehouse/report.html` and SQL on the file",
    "inspect": "`platform/demo.sh bi`"
-  },
-  {
-   "name": "Command line model client",
-   "category": "development tool",
-   "status": "used",
-   "role": "Answers research-support questions from retrieved excerpts of tracked files; every answer is verified against them or withheld.",
-   "consumers": [
-    "tools/research_assistant.py"
-   ],
-   "evidence": [
-    "tools/assistant/tasks.json",
-    "verification/evidence/platform_consolidation_2026-12-25/assistant_evaluation.json"
-   ],
-   "packages": [],
-   "last_live_check": "2026-12-25",
-   "decision_record": "DR-0011",
-   "adoption": "restricted",
-   "why": "evidence discovery and claim checks against the project's own files",
-   "inputs": "tracked documentation and paper text on an allowlist",
-   "outputs": "verdict, short answer, quotes, audit log",
-   "used_by": "a person",
-   "verified": "17 fixed tasks against a rule baseline, three repeated runs; unit tests in CI",
-   "resources": "one call of about 4,000 input tokens per question on an existing subscription",
-   "limits": "the excerpts leave the machine to the provider; reading aid, not a review",
-   "without": "`search` mode and the rule baseline work offline",
-   "inspect": "`python tools/research_assistant.py ask \"...\"`"
   }
  ],
  "nodes": {

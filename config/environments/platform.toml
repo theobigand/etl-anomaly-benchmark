@@ -4,4 +4,4 @@ max_workers = 1
 worker_memory_gb = 3.0
 
 [platform]
-compose_profiles = ["core", "relational", "observability", "mlops", "elt"]
+compose_profiles = ["relational", "observability", "mlops", "elt"]

@@ -2,7 +2,7 @@ UV_SYNC := uv sync --managed-python --python 3.11.17 --extra dev --extra deep --
 # any Chromium-family binary that supports --print-to-pdf (chrome, chromium, chrome-headless-shell)
 CHROME ?= chromium
 
-.PHONY: demo docs incident-drill help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-gate verify-shard verify-fast-merge test-failed verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides paper mutation-focus verify-reproduce verify-release verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
+.PHONY: demo docs incident-drill help workflow-scenarios workflow-refresh workflow-campaign warehouse warehouse-load warehouse-metrics slo-test env update test lint resource-guard jobs bounded verify-platform verify-gate verify-shard verify-fast-merge test-failed verify-fast verify-affected verify-preprocessing verify-deep verify-faults verify-real verify-pool verify-scale lock verify-types verify-tools verify-slides paper mutation-focus verify-reproduce verify-all pipeline benchmark benchmark-water benchmark-cardio synthetic heatmap severity curves slides run clean
 
 help:
 	@echo "Available targets:"
@@ -35,7 +35,6 @@ help:
 	@echo "  make mutation-focus MODULE=m  Focused mutmut run of one module (development feedback, not evidence)"
 	@echo "  make verify-tools Enforce 100% line/branch coverage of verification/ (measured in the verify-fast pytest run)"
 	@echo "  make verify-reproduce Controlled cardio reproduction (archive, same and locked environment), write evidence"
-	@echo "  make verify-release Certify the evidence required by verification/release_policy.json for the current clean revision"
 	@echo "  make verify-all   Run all three verification profiles"
 	@echo "  make pipeline   Run the ETL pipeline demo (sorts data with one detector)"
 	@echo "  make benchmark       Benchmark on Credit Card Fraud (5 seeds, stratified split)"
@@ -111,7 +110,7 @@ verify-fast: lint
 
 # Cheap checks that fail most often; CI runs them before anything expensive. The same tests run
 # again inside the shards, where they count towards coverage.
-GATE_TESTS := tests/test_workflows.py tests/test_branch_protection.py tests/test_verification_policy.py \
+GATE_TESTS := tests/test_workflows.py tests/test_verification_policy.py \
 	tests/test_l4_campaign_record.py tests/verifier/test_fast_shards.py
 verify-gate: lint
 	pytest $(PYTEST_FLAGS) $(GATE_TESTS)
@@ -220,7 +219,7 @@ verify-platform:
 
 # The verifier coverage is normally measured in the verify-fast run, which exports
 # experiments/results/verifier_coverage.json. This target enforces the 100 percent line and branch gate on
-# that export and writes the evidence. Without the export (a fresh checkout, as in the release workflow) it
+# that export and writes the evidence. Without the export (a fresh checkout, for instance) it
 # measures verification/ itself with the same selection. The gate reads the exported JSON, never the shared
 # .coverage data file, which other targets overwrite.
 verify-tools:
@@ -244,9 +243,6 @@ verify-reproduce:
 		python -m verification.evidence_schema reproduction \
 		--report experiments/results/reproducibility.json --output $(EVIDENCE)/reproduction.json; \
 		evidence_status=$$?; test $$gate -eq 0 -a $$evidence_status -eq 0
-
-verify-release:
-	python -m verification.release
 
 verify-scale:
 	python verification/scaling.py

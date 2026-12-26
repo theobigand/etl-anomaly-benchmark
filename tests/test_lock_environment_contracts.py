@@ -193,10 +193,8 @@ def test_the_default_environment_and_folder_are_the_repository_ones(monkeypatch,
 def test_the_linux_command_resolves_with_the_held_versions_and_writes_the_lock(
     monkeypatch, tmp_path, capsys
 ):
-    from verification import release
-
     seen = {}
-    monkeypatch.setattr(release, "locked_versions", lambda: {"numpy": "2"})
+    monkeypatch.setattr(le, "locked_versions", lambda: {"numpy": "2"})
     monkeypatch.setattr(le, "project_requirements", lambda: ["numpy"])
 
     def resolve(requirements, held, workdir):
@@ -219,3 +217,10 @@ def test_the_help_describes_the_lock_and_the_linux_option(capsys, monkeypatch):
     assert "Write the exact conda and pip package lists of the active environment." in text
     assert "--linux write the Linux lock instead" in text
     assert "--conda-env CONDA_ENV" in text
+
+
+def test_locked_versions_reads_the_conda_lock_alone_when_no_freeze_file_exists(tmp_path):
+    (tmp_path / "conda-linux.explicit.txt").write_text(
+        "# comment\nhttps://example.org/linux-64/numpy-2.0-py311_0.conda#abc\n"
+    )
+    assert le.locked_versions(tmp_path) == {"numpy": "2.0"}

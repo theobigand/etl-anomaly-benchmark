@@ -65,7 +65,6 @@
   "tests/test_project_workflows.py": 18,
   "tests/test_registry_contract.py": 34,
   "tests/test_relational_real_study.py": 3,
-  "tests/test_release_gate.py": 5,
   "tests/test_script_outputs_curves.py": 18,
   "tests/test_script_outputs_synthetic.py": 51,
   "tests/test_settings_and_scratch.py": 5,

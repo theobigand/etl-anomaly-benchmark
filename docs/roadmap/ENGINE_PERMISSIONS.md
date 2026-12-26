@@ -1,7 +1,7 @@
 # Experimental engine: what is permitted (#135 to #139, #154)
 
 Read on 2026-11-26 from the issue texts of #135 to #139 and #154, the authorization gates of
-[ROADMAP.md](ROADMAP.md) ("The experiment freeze is active. Engineering work uses synthetic fixtures and metadata
+the platform roadmap of that date ("The experiment freeze is active. Engineering work uses synthetic fixtures and metadata
 only") and the registry evidence. This is an assessment of existing rules, not a new rule and not an authorization.
 
 ## Permission matrix

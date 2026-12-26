@@ -342,8 +342,6 @@ First line of each module docstring and its public functions and classes. Module
   * `load_raw`, `grouped_split`, `run_job`, `main`
 * `research/pool_typed.py`: Typed injection and severity sweep on every eligible table of the pool (pool_extension.md).
   * `jobs`, `load_carrier`, `eligibility`, `run_reference`, `run_severity`, `main`
-* `research/portfolio.py`: Build the portfolio case study from its template, with every figure taken from an output (#190).
-  * `kpi_text`, `case_value`, `render`, `main`
 * `research/prevalence_shift.py`: Fixed deployment thresholds under a change of anomaly prevalence (T169; exploratory).
   * `shifted`, `summarize`, `contrasts`, `main`
 * `research/protocol_engine.py`: Registry-driven protocol execution infrastructure for P-TAB, P-TS, P-SEQ, P-REL, and P-NEST.
@@ -366,8 +364,6 @@ First line of each module docstring and its public functions and classes. Module
   * `Study`, `LineageError`, `select`, `index`, `main`
 * `research/representations.py`: Tabular representations for the learned detectors: numeric only, and numeric plus encoded text.
   * `pattern`, `NumericOnly`, `Encoded`, `make`
-* `research/roadmap_tasks.py`: Validate the thesis-remediation task list without a fixed total (#200).
-  * `Result`, `validate`, `main`
 * `research/root_cause.py`: Candidate causes for an incident, with evidence and abstention, and their evaluation (#182).
   * `diagnose`, `evaluate`
 * `research/rule_baselines.py`: Deterministic constraint baselines for P-SEQ, P-REL and P-NEST (#137, #138, #139).
@@ -490,8 +486,6 @@ First line of each module docstring and its public functions and classes. Module
   * `dependents`, `imported_domains`, `name_map`, `names_file`, `select`, `changed_files`, `main`
 * `tools/alert_channels.py`: Separate rule and model alert channels at a fixed budget (issue #524).
   * `cutoff`, `split`, `score_validation`, `cluster_rows`, `interval`, `summarise`, `by_dataset`, `main`
-* `tools/assistant/evaluate.py`: Run the fixed task set with the model and with the rule based baseline, and count the outcomes.
-  * `correct`, `summary`, `evaluate`, `main`
 * `tools/batch_matched_rate.py`: Batch pilot replay with retained scores, compared at matched false-alert rates (issue #522).
   * `rank_cutoff`, `matched_cutoff`, `rates`, `replay`, `points`, `differences`, `per_dataset`, `summarise`, `main`
 * `tools/batch_pilot_analysis.py`: Estimation step of the batch-level variance pilot (design addendum of 2026-12-19).
@@ -566,8 +560,6 @@ First line of each module docstring and its public functions and classes. Module
   * `train_rows`, `build`, `main`
 * `tools/generate_reference.py`: Generate the technical references under docs/reference/ from code and metadata (#323).
   * `tracked`, `technologies`, `commands`, `warehouse`, `corpus_state`, `public`, `modules`, `main`
-* `tools/github_plan.py`: Plan and apply the 2026-12-11 GitHub restructuring through the authenticated gh CLI.
-  * `render_new_body`, `labels_for`, `compress`, `status_block`, `apply_status_block`, `label_changes`, `sync_boxes`, `gh`, `load_plan`, `milestone_titles`, `order`, `task_rows`, `task_counts`, `cmd_milestones`, `cmd_new`, `cmd_existing`, `cmd_sync`, `main`
 * `tools/gtfs_candidates.py`: Outcome-blind discovery and seeded draw of public transit feeds for the relational stratum.
   * `decide`, `draw`, `main`
 * `tools/gtfs_dispositions.py`: Explicit disposition of every selected transit feed from the recorded evidence.
@@ -594,14 +586,14 @@ First line of each module docstring and its public functions and classes. Module
   * `current_rss_mb`, `peak_rss_mb`, `serving_profile`, `calibration_overhead`, `hybrid_overhead`, `measure`, `main`
 * `tools/isolated_latency.py`: Isolated latency of single-row and micro-batch scoring on the annotated telemetry series.
   * `plan`, `one`, `summarise`, `main`
-* `tools/issue_inventory.py`: Issue-level inventory from a read-only snapshot of the GitHub issues (one row per issue).
-  * `Row`, `classify`, `build`, `write_csv`, `main`
 * `tools/jhu_errata_check.py`: Check JHU CSSE errata rows against the published history (issue #521).
   * `stated_fault`, `parse_date`, `number`, `cell`, `history`, `version`, `judge`, `listed_cells`, `check`, `main`
 * `tools/jhu_pilot.py`: Redesigned single-source pilot on the JHU CSSE correction log (issue #521).
   * `column`, `has_column`, `first_published`, `shown_wrong`, `stop_rule`, `eligibility`, `main`
 * `tools/jobs.py`: Run a list of commands with bounded workers, bounded scratch and a resumable ledger.
   * `Job`, `finished`, `attempts`, `event_reporter`, `run_jobs`, `main`
+* `tools/knowledge_study.py`: Where the domain-rule advantage comes from: constraint source and constraint class.
+  * `variants`, `evaluate`, `stored_runs`, `interval`, `summarise`, `study`, `main`
 * `tools/literature_citation_chasing.py`: Third literature round: backward and forward citation chasing through OpenAlex.
   * `short`, `aggregate`, `backward`, `forward`, `describe`, `main`
 * `tools/literature_search.py`: Run the registered literature queries against OpenAlex and log every query and result.
@@ -652,8 +644,6 @@ First line of each module docstring and its public functions and classes. Module
   * `family`, `build`, `main`
 * `tools/relational_real_study.py`: Exploratory calibration study of the relational load rule on real sources with natural orphans.
   * `group_id`, `study_key`, `main`, `summarize`
-* `tools/research_assistant.py`: A bounded research-support assistant over the public, tracked text of the project (#334).
-  * `tracked`, `chunks`, `words`, `corpus`, `search`, `plain`, `numbers`, `verify`, `prompt`, `client`, `parse`, `baseline`, `run`, `main`
 * `tools/resource_guard.py`: Pre-run resource guard: refuse an expensive run when free disk or memory is below the budget.
   * `Verdict`, `evaluate`, `parse_vm_stat`, `parse_meminfo`, `available_ram`, `main`
 * `tools/robustness_analysis.py`: Analysis of the robustness extension (ROBUSTNESS_EXTENSION_PROTOCOL_2026-12-22).
@@ -678,8 +668,6 @@ First line of each module docstring and its public functions and classes. Module
   * `arms`, `make_for`, `run_one`, `main`
 * `tools/temporal_quality_study.py`: Run and summarise the temporal score-quality study (TEMPORAL_QUALITY_HYBRID_PROTOCOL_2026-12-23).
   * `ibm_signals`, `series_of`, `represent`, `make_for`, `score_arm`, `run`, `judge`, `mean_of`, `cells`, `report`, `main`
-* `tools/traceability_matrix.py`: Task-level traceability matrix for the thesis remediation backlog (T001 onwards).
-  * `Row`, `build`, `write_csv`, `summarise`, `main`
 * `tools/tuned_neural_analysis.py`: Registered analysis of the tuned-neural study (exploratory_e9_tuned_neural_2026-12-20).
   * `load`, `evaluated`, `contrasts`, `budget_sensitivity`, `seed_sensitivity`, `transfer`, `time_budget`, `convergence`, `neural_vs_classical`, `default_selected_share`, `contrast_b`, `analyse`, `main`
 * `tools/tuned_neural_study_spec.py`: Write the study specifications of the tuned-neural study (registration: verification/studies).

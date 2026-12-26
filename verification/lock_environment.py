@@ -28,6 +28,26 @@ TARGET = ROOT / "verification" / "environment"
 LINUX_LOCK = "linux-x86_64-py311.lock.txt"
 LINUX_PYTHON = "3.11"
 LINUX_PLATFORMS = ("manylinux2014_x86_64", "manylinux_2_17_x86_64", "manylinux_2_28_x86_64")
+# Packages whose version can change a scientific result.
+RESULT_PACKAGES = ("numpy", "pandas", "scikit-learn", "pyod")
+
+
+def locked_versions(directory: Path = TARGET) -> dict[str, str]:
+    """Result-affecting package versions pinned by the recorded environment lock."""
+    pinned: dict[str, str] = {}
+    for explicit in sorted(directory.glob("conda-*.explicit.txt")):
+        for line in explicit.read_text().splitlines():
+            if line.startswith("http"):
+                stem = line.rsplit("/", 1)[1].split("#")[0]
+                name, found, _ = stem.rsplit("-", 2)
+                pinned.setdefault(name, found)
+    freeze = directory / "pip-freeze.txt"
+    if freeze.is_file():
+        for line in freeze.read_text().splitlines():
+            name, sep, found = line.partition("==")
+            if sep:
+                pinned.setdefault(name.strip().lower(), found.strip())
+    return {name: pinned[name] for name in RESULT_PACKAGES if name in pinned}
 
 
 def conda_lock(name: str) -> str:
@@ -130,9 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     args.output.mkdir(parents=True, exist_ok=True)
     if args.linux:
-        from verification import release
-
-        held = release.locked_versions()
+        held = locked_versions()
         with tempfile.TemporaryDirectory() as work:
             report = resolve_linux(project_requirements(), held, Path(work))
         (args.output / LINUX_LOCK).write_text(format_linux_lock(report, held))

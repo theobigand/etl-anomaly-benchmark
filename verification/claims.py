@@ -51,7 +51,6 @@ def is_code(path: str) -> bool:
     if path.startswith(CODE_PREFIXES) or path in CODE_FILES:
         return True
     configuration = (
-        "verification/release_policy.json",
         "verification/mutation_scope.json",
         "verification/mutation_risk_policy.json",
     )

@@ -50,7 +50,7 @@ def test_the_committed_environments_load_and_keep_to_the_schema():
     for name in ("local", "ci", "platform"):
         loaded = settings.load(ROOT, name, {})
         assert loaded.environment == name and loaded.resources.max_workers >= 1
-    assert "core" in settings.load(ROOT, "ci", {}).compose_profiles
+    assert settings.load(ROOT, "ci", {}).compose_profiles == ()
 
 
 def test_compose_profiles_named_by_the_environments_exist_in_the_compose_file():
