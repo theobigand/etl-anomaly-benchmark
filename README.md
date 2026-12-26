@@ -21,7 +21,7 @@ It asks when learned anomaly detectors find data-quality faults in ETL-style loa
 
 The manuscript, both decks and the engineering platform are built. The thesis is not submitted: the author's reading, the school's submission rules and the signed declarations remain.
 
-- What the results do and do not support: the [manuscript](paper/main.pdf) and the [claim-to-evidence map](docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-24.md)
+- What the results do and do not support: the [manuscript](paper/main.pdf) and the [claim-to-evidence map](docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-26.md)
 - Frozen list of studies and run counts: [exploratory evidence baseline](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md)
 - How to reproduce: [reproduction record](docs/roadmap/REPRODUCTION_2026-12-24.md)
 - What is left: [remaining obligations](docs/roadmap/REMAINING_OBLIGATIONS_2026-12-24.md) and the open [issues](https://github.com/theobigand/etl-anomaly-benchmark/issues)
