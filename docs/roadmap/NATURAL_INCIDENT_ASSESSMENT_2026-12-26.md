@@ -89,9 +89,9 @@ Limits that any study must carry:
 | [COVID Tracking Project](https://covidtracking.com/about-data/data-log) (pages read) | partly | reporting practice and unexplained anomalies | project and state notes | CC BY 4.0 | not eligible: data-entry corrections are not isolated; versioned history not opened |
 | [DataTrace](https://arxiv.org/abs/2611.18926) | mostly injected | pipeline code | derived mechanically | not stated in the part read | synthetic for this purpose |
 | [CloudIR-Bench](https://arxiv.org/html/2610.29185) (paper read in part) | yes | cloud operations | 950 incident reports | not found | not eligible: no pipeline incident and no affected records |
-| IncidentDB (search result only) | yes | cloud operations | post-mortems | not checked | not reviewed at source: no address found |
+| IncidentDB (searched again) | unknown | cloud operations in the earlier summary | n/a | not found | not eligible: no dataset or paper found under this name |
 | [NOAA GHCN-Daily](https://www.ncei.noaa.gov/pub/data/ghcn/daily/status.txt) (status and readme read) | yes, a few processing faults | mostly sensor quality | automated quality flags; status notes | not stated in the files read | not eligible: flags are automated; run-to-run differences are kept only from September 2015 |
-| NOAA NDBC quality flags | n/a | sensor quality | n/a | not checked | not reviewed: the site refused the request |
+| [NOAA NDBC quality control](https://www.ndbc.noaa.gov/qc.shtml) (search summary; the site refuses the page reader) | no pipeline fault described | sensor and transmission quality | automated checks, then manual review | not checked | not eligible: marks concern sensors, mostly automated |
 | [Common Crawl errata](https://commoncrawl.org/errata) (all 21 pages read) | yes | yes | producer's pages | terms not read | documented incidents; see below |
 | Wikimedia data issues, Federal Audit Clearinghouse, GH Archive, PyPI | yes | yes | producer or user reports | see earlier | unchanged: documented incidents without verified evaluation data (`incident_search_2026-12-22.md`, `README_round3.md`) |
 | IBM Cloud Console, PreDist, MetroPT-3, CARE, ESA, Server Machine Dataset, ChronoGraph | yes or induced | equipment or service telemetry | producer | see earlier | useful telemetry, out of scope (`dataset_search_2026-12-23.md`, `candidate_reviews_2026-12-24.md`) |

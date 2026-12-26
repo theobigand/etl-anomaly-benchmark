@@ -25,7 +25,8 @@ false-alert rate: `verification/studies/batch_matched_rate_results_2026-12-26.md
   24 December (artefact store, `data/`, explorer backup), and a refresh of the artefact store was made
   on 26 December.
 - Owner action: the encrypted `tools/sealed_backup.sh` needs a passphrase.
-- Not checked: restore rehearsal, and coverage of the local-only deliverables.
+- Restore rehearsal: not run. The drive was disconnected after the 26 December verification.
+- Not checked: coverage of the local-only deliverables.
 
 ## Publication readiness (#325)
 
