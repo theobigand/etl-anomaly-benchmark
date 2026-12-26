@@ -31,6 +31,8 @@ sealed or excluded from confirmation as before.
 
 ## Items carried from earlier issues
 
+- **The 94 older pool tables** outside the numeric typed experiment were taken by the separate mixed-schema protocol
+  (`verification/typed_mixed.md`, earlier issue #77), registered before its runs and never pooled with the numeric one.
 - **Eight tables under 200 rows** (from the older table pool): not run. The registered rule of the typed experiment
   (`verification/typed_mixed.md`) excludes them because six groups of faults cannot be split 70/15/15; running them would
   relax eligibility, which #329 rules out.
