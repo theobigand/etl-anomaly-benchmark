@@ -64,7 +64,30 @@ With the positives held fixed and only the generator changed (\msContrasts{} pai
 Every fault is checked by a validator independent of the injector, and a run whose labelled rows did not change is refused; the labels of the unit-level runs are therefore effective labels. In the load study an injection could leave a load unchanged, and relabelling those loads moves no method by more than 0.003. Contaminating a tenth of the training rows with the same fault lowers the autoencoder's ROC area under an additive shift from \rxShiftAeClean{} to \rxShiftAeDirty{} and the fitted rules under missing values from \rxMissRuleClean{} to \rxMissRuleDirty{}, because a missing value in training removes the not-null constraint. A within-batch duplicate match raises recall on exact duplicates from \duExactRules{} to \duExactBatch{}, by reading the whole batch.
 
 \paragraph{Loads}
-On \bSources{} exposed series, constraint rules find the visibly wrong loads (partial, duplicated, null spike, dropped column) and neither family finds silent corruption reliably. A variance pilot on \bPilotClusters{} clusters shows that a confirmatory batch contrast of $0.05$ recall would need \bPilotNeedPoint{} to \bPilotNeedUpper{} clusters against \bPilotLeft{} left, so the batch study stays exploratory.
+Three batch analyses answer different questions and are kept apart: a six-dataset diagnostic with four hypotheses written before its runs, a variance pilot on \bPilotClusters{} provenance units that sizes a confirmatory study, and the short-load follow-up of the combined pipelines (Section~\ref{sec:rq3}). All use injected faults on already exposed or unreserved tables.
+
+In the diagnostic (\bSources{} regularly sampled UCI series, $5\pct{}$ frozen threshold) the hypotheses read as follows (Table~\ref{tab:bhyp}). The false-alert rate of the rules was \bFaRules{} at the median source, so no recall below is read at the nominal $5\pct{}$.
+\begin{table}[t]
+\caption{The four batch hypotheses on the \bSources{}-dataset diagnostic (descriptive). ``Either profile'' reads the best learned variant of the full or the compact batch profile per dataset, as the protocol amendment requires; the compact profile ran on \bCompactSources{} of the datasets.}
+\label{tab:bhyp}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.9cm}L{3.9cm}L{1.2cm}@{}}
+\ltop
+\hd{Hypothesis} & \hd{Evidence} & \hd{Verdict}\\
+\lmid
+Rules reach recall $0.9$ at medium and high severity on five gross mechanisms & share of datasets: partial \bBOnePartial\pct{}, duplicate \bBOneDup\pct{}, null \bBOneNull\pct{}, schema drop \bBOneSchema\pct{}, stale \bBOneStale\pct{} & fails for stale loads; holds for four\\
+\lmid
+Rules trail the best learned detector by $0.2$ on silent corruption and low-severity shift & median per-dataset gap: silent \bBTwoSilent{} (full profile \bBTwoSilentFull); shift \bBTwoShift{} (full \bBTwoShiftFull), rule recall \bRulesShiftLow{} & shift only\\
+\lmid
+No family has the best median recall on every mechanism & rules lead on \nBatchRulesWin{} mechanisms, learned detectors on \nBatchLearnWin{} & \bBThreeHolds\\
+\lmid
+Contaminated reference lowers recall in every family & mean change of best recall: rules \bBFourRules, statistical \bBFourStat, learned \bBFourLearn{} (either profile \bBFourLearnEither) & fails: learned rises\\
+\lbot
+\end{tabular}
+\end{table}
+The best learned detector is chosen per dataset on the test outcomes, which favours it.
+
+The variance pilot's primary contrast is constraint rules minus isolation forest at the $5\pct{}$ threshold: \bPilotGapPts{} recall points, obtained at achieved false-alert rates of \bPilotFarRulesPct\pct{} and \bPilotFarForestPct\pct{}. The two detectors therefore do not operate at the same false-alert rate, and the figure is descriptive, not a ranking; per-batch scores were not stored, so no matched-rate recall can be derived from it. A post hoc threshold-free reading (ROC area and average precision) also favours the rules in every unit. A confirmatory batch contrast of $0.05$ recall would need \bPilotNeedPoint{} to \bPilotNeedUpper{} units against \bPilotLeft{} left, so the batch study stays exploratory.
 
 \subsection{Operating point and time}
 \label{sec:rq3}
@@ -75,7 +98,19 @@ On identical scores the threshold alone moves precision by an order of magnitude
 Three datasets with anomalies annotated by their producers were evaluated in time order and never pooled: cloud-service telemetry (IBM), a metro compressor (MetroPT-3) and district-heating substations (PreDist). They are operations telemetry, not ETL data, and their marked periods are not data-quality faults. Performance depends on the dataset more than on the detector: ROC area \ntMetroLo{} to \ntMetroHi{} on the compressor's raw signals, while no interval excludes chance on the cloud telemetry. Lagged and rolling representations help on one dataset and hurt on another, and neither predeclared improvement on calendar splits held. A lead on the cloud telemetry (seven-day differences of service-level signals) rests on two months and remains a hypothesis.
 
 \paragraph{Rules and learned stages together}
-A pilot of pipelines that add learned detectors to declared rules reported higher recall; its threshold was later found to be set too low. The corrected follow-up cuts \hfClusters{} exposed source clusters into short loads. Against the rules, average precision changes by \hfApLo{} to \hfApHi{}. Recall at a matched false-alert rate of 0.05, read retrospectively on the evaluation labels, changes by \hfMatchedLo{} to \hfMatchedHi{}. At the deployable threshold recall is \hfRecallLo{} to \hfRecallHi{} higher and false alerts \hfFarLo{} to \hfFarHi{} higher, and no method holds the nominal 0.05. No pipeline is shown to do better at equal false alerts. The learned stage helps where the rules are weak and loses detections where they are nearly perfect, which suggests, without testing it, separate alert channels with separate budgets.
+A pilot of pipelines that add learned detectors to declared rules reported higher recall; its threshold was later found to be set too low. The corrected follow-up cuts \hfClusters{} exposed tables into loads of 24 rows (one further table failed to load and stays listed). Table~\ref{tab:hybrid} reports three paired contrasts against the rules. At the thresholds set on validation loads, recall is \hfRecallPtsLo{} to \hfRecallPtsHi{} points higher and false alerts \hfFarPtsLo{} to \hfFarPtsHi{} points higher. Matched at a $5\pct{}$ false-alert rate on the test labels (retrospective), recall is \hfMatchedPtsLo{} to \hfMatchedPtsHi{} points, with \hfMatchedBelow{} of the three intervals below zero and one spanning it. No method held the nominal $5\pct{}$. Some injections left a load unchanged; counting them as clean, as faulty or as first run moves no figure by more than 0.003. No pipeline is shown to do better at equal false alerts. The learned stage helps where the rules are weak and loses detections where they are nearly perfect, which suggests, without testing it, separate alert channels with separate budgets.
+\begin{table*}[t]
+\caption{Short loads: hybrid pipeline minus declared rules, in percentage points, with 95\% cluster-bootstrap intervals over \hfClusters{} tables. Nine contrasts, no multiplicity correction (exploratory).}
+\label{tab:hybrid}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\ltop
+\hd{Pipeline} & \hd{Recall at matched 5\% false alerts} & \hd{Recall at validation threshold} & \hd{False-alert rate at that threshold}\\
+\lmid
+\tabHybrid
+\lbot
+\end{tabular}
+\end{table*}
 
 \subsection{What detection costs}
 \label{sec:rq4}

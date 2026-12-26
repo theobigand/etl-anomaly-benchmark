@@ -221,13 +221,25 @@ The registered temporal-batch protocol was exercised on \bSources{} regularly sa
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/batch.pdf}
-\caption{Median recall at the label-free $5\pct{}$ budget over \bSources{} plumbing sources, averaged over severities, full batch profile. Ink: constraint rules; oxblood: the best of seven learned detectors; tick: random scorer. The grey segment joins the two. Descriptive only.}
+\caption{Batch diagnostic, \bSources{} datasets, label-free $5\pct{}$ threshold (descriptive). (a) Recall by mechanism: each detector's median over datasets, averaged over three severities; the diamond is the highest of the seven full-profile learned values. This is a different quantity from (b): the per-dataset difference between the best learned detector and the rules, whose median the second hypothesis reads; squares use the full profile, diamonds the best of either profile; the dashed line is the hypothesised gap of $0.2$.}
 \label{fig:batch}
 \end{figure}
+\begin{table}[t]
+\caption{Per-dataset values behind the second batch hypothesis: rule recall and learned-minus-rule recall. Silent corruption averages three severities; shift is low severity only.}
+\label{tab:gaps}
+\centering\scriptsize
+\begin{tabular}{@{}llrrr@{}}
+\ltop
+\hd{Mechanism} & \hd{Dataset} & \hd{Rules} & \hd{Full} & \hd{Either}\\
+\lmid
+\tabGaps
+\lbot
+\end{tabular}
+\end{table}
 
-Constraint rules reach a recall of at least $0.9$ at medium and high severity on partial load (\bBOnePartial\pct{} of sources), duplicate load (\bBOneDup\pct{}), null spike (\bBOneNull\pct{}) and schema drop (\bBOneSchema\pct{}), but only on \bBOneStale\pct{} of sources for stale batch, so the first hypothesis is supported for four of the five mechanisms. On silent corruption the rules have a median recall of \bRulesSilent{} and the best learned detector is ahead by a median gap of \bBTwoSilent, which exceeds $0.2$ in \bBTwoSilentShare\pct{} of sources; on distribution shift the rules reach \bRulesShift{} and the gap is \bBTwoShift, at least $0.2$ in \bBTwoShiftShare\pct{} of sources. The second hypothesis therefore holds, at most, for distribution shift and only at its threshold. The third hypothesis \bBThreeHolds: rules lead on \nBatchRulesWin{} mechanisms and learned detectors on \nBatchLearnWin{}, unit change and distribution shift. With a contaminated reference the mean change of the best recall is \bBFourRules{} for rules, \bBFourStat{} for the statistical detector and \bBFourLearn{} for the learned family, so the fourth hypothesis does not hold: recall rises for the learned family. The false-alert rate of the rules is \bFaRules, above the nominal $5\pct{}$, which is the achieved rate that the protocol requires beside every recall; the random scorer never exceeds a recall of \bRandomMax.
+Constraint rules reach a recall of at least $0.9$ at medium and high severity on four of the five gross mechanisms but not on stale batches (Table~\ref{tab:bhyp}). Averaged over the three severities, the rules' recall on distribution shift is \bRulesShift{}; the hypothesis concerns low severity only, where it is \bRulesShiftLow{}. The learned detector's median lead there is \bBTwoShift{} with the best of either profile and \bBTwoShiftFull{} with the full profile alone (at least $0.2$ in \bBTwoShiftShare\pct{} and \bBTwoShiftShareFull\pct{} of datasets). On silent corruption it is \bBTwoSilent{} and \bBTwoSilentFull{}. With a contaminated reference the best recall of the learned family rises, against the fourth hypothesis. The random scorer never exceeds a recall of \bRandomMax.
 
-Learned detectors on the full profile sit near the random floor on the gross faults, which is why a compact profile is kept as a second input design. The pilot does not show that a learned detector cannot do better; it shows that on this input design the declarative rules are hard to beat on loads that are visibly wrong, and that silent corruption is hard for both.
+Learned detectors on the full profile sit near the random floor on the gross faults, which is why the compact profile was added after the first four datasets, by a dated amendment made before any compact-profile result. The diagnostic does not show that a learned detector cannot do better; it shows that on these input designs the declarative rules are hard to beat on loads that are visibly wrong, and that silent corruption is hard for both.
 
 \paragraph{Variance pilot for the confirmatory batch study}
 A variance pilot sized the batch study before any confirmatory use. Its design, panel and decision rule were approved and committed before any run: \bPilotClusters{} provenance clusters (five already seen by the plumbing pilot, the rest drawn with a registered seed), five seeds, the primary contrast being constraint rules minus isolation forest at the $5\pct{}$ budget, a detector named before any batch result was read. The mean contrast is \bPilotMean{} recall, and its between-cluster standard deviation is \bPilotSigma{} (95\pct{} interval \bPilotSigmaLo{} to \bPilotSigmaHi{}). A paired confirmatory contrast of $0.05$ recall would need \bPilotNeedPoint{} clusters at the estimate and \bPilotNeedUpper{} at the upper end of the interval, against \bPilotLeft{} clusters left in the frame. The registered rule therefore records that a confirmatory batch contrast is not supported in this stratum; the batch study stays exploratory, with intervals. The two detectors do not run at the same false-alert rate on clean test batches (\bPilotFarRules{} for constraint rules, \bPilotFarForest{} for isolation forest, against a $5\pct{}$ target), so the contrast is not a ranking.

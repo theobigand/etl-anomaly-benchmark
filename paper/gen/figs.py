@@ -249,7 +249,7 @@ def fig_batch():
              "distribution_shift", "silent_corruption"]
     def mean(d, m): return float(np.mean(list(tbl[d][m].values())))
     learned = ["isolation_forest", "ecod", "copod", "hbos", "pca", "knn", "lof"]
-    fig, ax = plt.subplots(figsize=(3.5, 2.5))
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(3.5, 4.1), gridspec_kw={"height_ratios": [2.5, 1], "hspace": 0.55})
     y = np.arange(len(mechs))[::-1]
     for yi, m in zip(y, mechs):
         rule, best, rnd = mean("constraint_rules", m), max(mean(d, m) for d in learned), mean("random", m)
@@ -258,12 +258,26 @@ def fig_batch():
         ax.plot(rule, yi, marker="o", color=INK, ms=4.2, ls="", zorder=3)
         ax.plot(best, yi, marker="D", color=ACCENT, ms=3.6, ls="", zorder=3)
     ax.set_yticks(y, [m.replace("_", " ") for m in mechs]); ax.tick_params(axis="y", length=0)
-    ax.set_xlim(-0.03, 1.05); ax.set_xlabel("median recall at the 5% alert budget")
+    ax.set_xlim(-0.03, 1.05); ax.set_xlabel("median recall, mean of three severities")
     ax.plot([], [], "o", color=INK, ms=4, label="constraint rules")
-    ax.plot([], [], "D", color=ACCENT, ms=3.6, label="best learned detector")
-    ax.plot([], [], "|", color=MUTED, ms=6, label="random scorer")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=7, frameon=False,
-              handletextpad=0.2, columnspacing=0.8)
+    ax.plot([], [], "D", color=ACCENT, ms=3.6, label="highest of 7 learned medians")
+    ax.plot([], [], "|", color=MUTED, ms=6, label="random")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.4, 1.02), ncol=3, fontsize=6.5, frameon=False,
+              handletextpad=0.2, columnspacing=0.6)
+    ax.set_title("(a)", loc="left", fontsize=7.5, fontweight="bold", x=-0.3)
+    rows = [("silent_corruption", "silent, all severities"), ("distribution_shift", "shift, low severity")]
+    for i, (m, label) in enumerate(rows):
+        for offset, key, mark, col, name in ((0.16, "full", "s", MUTED, "full profile"),
+                                             (-0.16, "either", "D", ACCENT, "either profile")):
+            v = [g[key] for g in FACT["batch_gaps"][m]]
+            ax2.plot(v, [1 - i + offset] * len(v), mark, color=col, ms=3, mfc="none", ls="",
+                     label=name if i == 0 else None)
+            ax2.plot([np.median(v)] * 2, [1 - i + offset - 0.13, 1 - i + offset + 0.13], color=col, lw=1.6)
+    ax2.axvline(0, color=HAIR, lw=0.6, zorder=0); ax2.axvline(0.2, color=INK, lw=0.6, ls=(0, (3, 2)), zorder=0)
+    ax2.set_yticks([1, 0], [r[1] for r in rows]); ax2.tick_params(axis="y", length=0); ax2.set_ylim(-0.5, 1.5)
+    ax2.set_xlabel("learned minus rules, per dataset (bar: median)")
+    ax2.legend(loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2, fontsize=6.5, frameon=False, handletextpad=0.2)
+    ax2.set_title("(b)", loc="left", fontsize=7.5, fontweight="bold", x=-0.3)
     save(fig, "batch")
 
 

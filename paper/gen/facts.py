@@ -17,7 +17,9 @@ from common import BUILD, EVID, NAMES, ROOT, V2
 import publication_facts  # noqa: E402
 import full_registry_summary as frs  # noqa: E402
 import paper_tables as pt  # noqa: E402
+import pipeline_batch as pb  # noqa: E402
 import pipeline_batch_summary as pbs  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 BUILD.mkdir(exist_ok=True)
@@ -238,13 +240,34 @@ RAW["batch"] = sm
 for m_, tag in [("partial_load", "Partial"), ("duplicate_load", "Dup"), ("null_spike", "Null"),
                 ("schema_drop", "Schema"), ("stale_batch", "Stale")]:
     put(f"bB1{tag}", sm["B1_share_of_sources_recall_ge_0.9"][m_] * 100, ".0f")
-put("bB2Silent", sm["B2_rules_vs_best_learned"]["silent_corruption"]["median_gap"], "+.2f")
-put("bB2Shift", sm["B2_rules_vs_best_learned"]["distribution_shift"]["median_gap"], "+.2f")
+# B2 and B3 are read with the best learned variant of either batch profile (protocol amendment 1,
+# verification/pipeline_batch_faults.md); the full-profile reading is kept beside it.
+_compact = EVID / "pipeline_batch" / "pilot_compact"
+_both = pbs.load(EVID / "pipeline_batch" / "pilot", _compact)
+sme = pbs.summarise(_both)
+put("bCompactSources", len(list(_compact.glob("uci_*.json"))))
+assert sme["B3_best_family_by_mechanism"] == sm["B3_best_family_by_mechanism"]
+for _tag, _s in (("", sme), ("Full", sm)):
+    for _m, _n in (("silent_corruption", "Silent"), ("distribution_shift", "Shift")):
+        put("bB2" + _n + _tag, _s["B2_rules_vs_best_learned"][_m]["median_gap"], "+.2f")
+        put("bB2" + _n + "Share" + _tag, _s["B2_rules_vs_best_learned"][_m]["share_ge_0.2"] * 100, ".0f")
+put("bB4LearnEither", sme["B4_mean_recall_change_contaminated_minus_clean"]["learned"], "+.3f")
+_levels = {"silent_corruption": ("0", "1", "2"), "distribution_shift": ("0",)}
+RAW["batch_gaps"] = {}
+for _m, _lv in _levels.items():
+    for _src in _both:
+        _arm = _src["arms"]["clean_reference"]
+        _rule = pbs.recall(_arm, "constraint_rules", _m, _lv)
+        _full = max(pbs.recall(_arm, d, _m, _lv) for d in pb.LEARNED if d in _arm["detectors"])
+        _either = max(pbs.recall(_arm, d, _m, _lv) for d in (*pb.LEARNED, *pb.COMPACT) if d in _arm["detectors"])
+        RAW["batch_gaps"].setdefault(_m, []).append(
+            {"source": _src["id"].replace("uci:", "UCI "), "rule": _rule, "full": _full - _rule,
+             "either": _either - _rule, "compact": any("compact" in d for d in _arm["detectors"])})
+put("bRulesShiftLow", float(np.median([g["rule"] for g in RAW["batch_gaps"]["distribution_shift"]])), ".3f")
 put("bB3Holds", "holds" if sm["B3_holds"] else "does not hold")
 b4 = sm["B4_mean_recall_change_contaminated_minus_clean"]
 put("bB4Rules", b4["rules"], "+.3f"); put("bB4Stat", b4["statistical"], "+.3f"); put("bB4Learn", b4["learned"], "+.3f")
 tbl = sm["median_recall_at_budget"]
-import numpy as np  # noqa: E402
 def mrec(d, m_): return float(np.mean(list(tbl[d][m_].values())))
 put("bRulesSilent", mrec("constraint_rules", "silent_corruption"), ".2f")
 put("bRulesShift", mrec("constraint_rules", "distribution_shift"), ".2f")
@@ -261,8 +284,6 @@ _hc = audit["allocation_strategy"]["exposure_inventory_scenarios"]["balanced"]["
 put("holdMinCat", min(_hc.values())); put("holdMaxCat", max(_hc.values()))
 _w = list(sm["B3_best_family_by_mechanism"].values())
 put("nBatchRulesWin", _w.count("rules")); put("nBatchLearnWin", _w.count("learned")); put("nBatchStatWin", _w.count("statistical"))
-put("bB2ShiftShare", sm["B2_rules_vs_best_learned"]["distribution_shift"]["share_ge_0.2"] * 100, ".0f")
-put("bB2SilentShare", sm["B2_rules_vs_best_learned"]["silent_corruption"]["share_ge_0.2"] * 100, ".0f")
 put("synZMiss", syn.loc["zscore", "missing_value"], ".2f")
 # detection-stage time at 1e5 rows, read from the generated cost rows
 for line in (BUILD / "tab_cost.tex").read_text().splitlines():
@@ -384,6 +405,9 @@ put("bPilotLeft", _bp["clusters_left_for_confirmation"])
 put("bPilotFarRules", _bp["achieved_false_alert_rate"]["constraint_rules"], ".2f")
 put("bPilotFarForest", _bp["achieved_false_alert_rate"]["isolation_forest"], ".2f")
 assert _bp["decision"]["confirmatory_supported"] is False
+put("bPilotGapPts", 100 * _bpp["bootstrap"]["mean"], ".0f")
+put("bPilotFarRulesPct", 100 * _bp["achieved_false_alert_rate"]["constraint_rules"], ".0f")
+put("bPilotFarForestPct", 100 * _bp["achieved_false_alert_rate"]["isolation_forest"], ".0f")
 # ---- E5 (newly acquired non-UCI tables, exploratory, 2026-12-19): every figure comes from the committed evidence
 _e5 = ROOT / "verification/evidence/exploratory-e5-non-uci-2026-12-19"
 _e5x, _e5c = j(_e5 / "analysis/extension_report_best_case.json"), j(_e5 / "analysis/campaign_report_best_case.json")
@@ -548,6 +572,13 @@ for _k, _n in (("ap", "Ap"), ("matched_5", "Matched"), ("recall", "Recall"), ("f
 put("hfRulesFar", _hm["short"]["effective", "constraint_rules"]["false_alert_rate"]["mean"], ".2f")
 put("hfRulesPairRecall", _hm["replay"]["as_run", "rules+knn"]["recall"]["mean"], ".2f")
 put("hfRulesReplayRecall", _hm["replay"]["as_run", "constraint_rules"]["recall"]["mean"], ".2f")
+RAW["hybrid"] = [{"hybrid": r["hybrid"], **{k: [r[k]["mean"], r[k]["lo95"], r[k]["hi95"], r[k]["units"]]
+                  for k in ("ap", "matched_5", "recall", "false_alert_rate")}} for r in _hs]
+put("hfFailed", len(_hf["short"]["failed_clusters"]))
+for _k, _n in (("recall", "Recall"), ("false_alert_rate", "Far"), ("matched_5", "Matched")):
+    _v = [100 * r[_k]["mean"] for r in _hs]
+    put("hf" + _n + "PtsLo", min(_v), "+.0f"); put("hf" + _n + "PtsHi", max(_v), "+.0f")
+put("hfMatchedBelow", sum(r["matched_5"]["hi95"] < 0 for r in _hs))
 _bym = {(r["method"], r["mechanism"]): r["matched_5"] for r in _hf["short"]["by_mechanism"]}
 put("hfSpreadRules", _bym["constraint_rules", "spread_change"], ".2f"); put("hfSpreadPair", _bym["rules+knn", "spread_change"], ".2f")
 put("hfSchemaRules", _bym["constraint_rules", "schema_drop"], ".2f"); put("hfSchemaPair", _bym["rules+knn", "schema_drop"], ".2f")
