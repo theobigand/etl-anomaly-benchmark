@@ -592,6 +592,8 @@ First line of each module docstring and its public functions and classes. Module
   * `column`, `has_column`, `first_published`, `shown_wrong`, `stop_rule`, `eligibility`, `main`
 * `tools/jobs.py`: Run a list of commands with bounded workers, bounded scratch and a resumable ledger.
   * `Job`, `finished`, `attempts`, `event_reporter`, `run_jobs`, `main`
+* `tools/knowledge_study.py`: Where the domain-rule advantage comes from: constraint source and constraint class.
+  * `variants`, `evaluate`, `stored_runs`, `interval`, `summarise`, `study`, `main`
 * `tools/literature_citation_chasing.py`: Third literature round: backward and forward citation chasing through OpenAlex.
   * `short`, `aggregate`, `backward`, `forward`, `describe`, `main`
 * `tools/literature_search.py`: Run the registered literature queries against OpenAlex and log every query and result.
