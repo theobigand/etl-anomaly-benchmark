@@ -256,31 +256,12 @@ The unit of inference is the independent source cluster, never a seed, a fault v
 
 \subsection{Estimation, correction and capacity}
 \label{sec:capacity}
-Population estimates are means of per-cluster paired differences with a cluster bootstrap interval, and a curator-block resampling is the robustness check, since a percentile bootstrap is anti-conservative at small cluster counts and residual curator dependence inflates the type~I error. A hierarchical model with domain and schema-family effects is the registered primary analysis in principle, but domain and schema family are not estimable at pilot size (Section~\ref{sec:corpus}). The sixteen primary contrasts of Table~\ref{tab:families} are adjusted with Holm's step-down procedure~\cite{holm1979simple} inside their families. The sizing of Table~\ref{tab:capacity} covers one pooled primary contrast, not the sixteen contrasts of the families. Because the arm-level contrast changes sign across mechanisms, a pooled contrast would average opposing effects, and a per-arm confirmation would need about 45 to 210 clusters per arm according to the feasibility review; neither design has been adopted. The pilot estimates variance components only and none of its results enters a confirmatory estimate.
+Population estimates are means of per-cluster paired differences with a cluster bootstrap interval, and a curator-block resampling is the robustness check, since a percentile bootstrap is anti-conservative at small cluster counts and residual curator dependence inflates the type~I error. A hierarchical model with domain and schema-family effects is the registered primary analysis in principle, but domain and schema family are not estimable at pilot size (Section~\ref{sec:corpus}). The sixteen primary contrasts of Table~\ref{tab:families} are adjusted with Holm's step-down procedure~\cite{holm1979simple} inside their families. The sizing of Table~\ref{tab:sizing} covers one pooled primary contrast, not the sixteen contrasts of the families. Because the arm-level contrast changes sign across mechanisms, a pooled contrast would average opposing effects, and a per-arm confirmation would need about 45 to 210 clusters per arm according to the feasibility review; neither design has been adopted. The pilot estimates variance components only and none of its results enters a confirmatory estimate.
 
-\paragraph{Capacity}
-Three figures have been quoted for the cluster requirement. They answer different questions and are dated here. Before the
-pilot, sample size was planned for a smallest effect $\Delta=0.05$ in recall with an \emph{assumed} standard deviation $\hat\sigma=0.10$,
-inflated by a planning ratio $r$ for the uncertainty of a pilot of $16$, $24$ or $32$ clusters, and a design effect of $1.3$.
-Table~\ref{tab:capacity} is that planning, which required $76$ to $102$ clusters for one contrast. It is superseded planning:
-the standard deviation was an assumption and not an estimate, and the table is kept because it explains why a single primary contrast was chosen.
+\paragraph{Sizing}
+The smallest effect of interest in force is a recall difference of $\Delta=0.05$: at the same number of alerts, five more faults found per hundred injected. No operator study supports that this is the smallest difference that matters, so its practical relevance is provisional. The sizing was made for one contrast, the pooled rule-against-classical difference on tabular and time-series units, and later narrowed to tabular rows as the only contrast a confirmatory study would claim. The pilot gives $15$ valid units (effective number \dPilotNEff{} for the uncertainty of its standard deviation), an observed standard deviation of \dSigmaHat{} and a registered upper ratio of \dRatio{}, hence a planning value of $\dSigmaHat\times\dRatio\approx\dSigmaPlan$. With a two-sided $\alpha=0.05$, power $0.80$, rounding up, and an assumed design effect of $1.3$, this requires \dReqReg{} units (\dReqTen{} for $\Delta=0.10$ and \dReqFifteen{} for $0.15$). The unrounded inputs reproduce the registered figure; multiplying the rounded ones gives \dReqRounded{}.
 \begin{table}[t]
-\caption{Superseded planning before the pilot: clusters required for $\Delta=0.05$ at an assumed $\hat\sigma=0.10$ (not estimated), $\alpha/k$ per contrast and design effect $1.3$, against the floor-meeting unexposed holdout at allocation time, with $k$ the number of primary confirmatory contrasts.}
-\label{tab:capacity}
-\centering\footnotesize
-\begin{tabular}{@{}rrrll@{}}
-\ltop
-\hd{Pilot} & \hd{Ratio $r$} & \hd{Holdout} & \hd{$k=1$} & \hd{$k=3$}\\
-\lmid
-\tabCapacity
-\lbot
-\end{tabular}
-\end{table}
-After the pilot, an approved decision replaced the assumption by the estimate. The \dPilotN{} valid pilot clusters give $\hat\sigma=\dSigmaHat$ and an upper standard-deviation ratio $r=\dRatio$ at $n_{\mathrm{eff}}=\dPilotNEff$, hence a planning standard deviation of $\dSigmaPlan$.
-Table~\ref{tab:sizing} gives the registered requirement, \dReqReg{} clusters at a design effect of $1.3$, and the usable unexposed clusters that remain. Recomputing from the rounded inputs
-($\dSigmaHat\times\dRatio$) gives \dReqRounded{}; the unrounded inputs reproduce \dReqRecomputed{}, which is the registered figure and is not changed.
-\begin{table}[t]
-\caption{Registered sizing after the pilot: clusters required for $\Delta=0.05$, $\alpha=0.05$, power $0.80$, one primary contrast, planning $\sigma=\dSigmaPlan$, by design effect, against the usable unexposed reserve and the deficit.}
+\caption{Units required for $\Delta=0.05$, $\alpha=0.05$, power $0.80$, one contrast, planning standard deviation \dSigmaPlan, by assumed design effect, against the \dUsable{} unused unexposed reserve units.}
 \label{tab:sizing}
 \centering\footnotesize
 \begin{tabular}{@{}rrrr@{}}
@@ -291,10 +272,12 @@ Table~\ref{tab:sizing} gives the registered requirement, \dReqReg{} clusters at 
 \lbot
 \end{tabular}
 \end{table}
-Availability fell between the two statements. When that decision was applied, \dAvailPilot{} unexposed clusters met the floors of the primary P-TAB and P-TS contrast.
-The first exploratory study evaluated \dEOneEval{} of them, which retires them from confirmation by exposure, and left the other \dUsable{} untouched.
-The later repetition study evaluated \dEThreeEval{} further clusters that were already outcome-exposed and reserved \dReservedExposed{} more of the same kind, which are also exposed and do not count.
-The small-source study evaluated \dEFourEval{} more groups, none of them from the reserve, and changes neither the usable capacity nor the requirement.
-The usable capacity is therefore \dUsable{} clusters, against \dReqReg{} required: a deficit of \dDeficit{}. One of these clusters holds two groups below the structural floor and is not strict-eligible, so only \dUsableStrict{} of them are unexposed and strict-eligible; the registered figure is kept for traceability, and the stricter count only widens the deficit. Confirmation is not feasible with the present corpus, and confirmatory execution is not authorized.
-Reaching the registered size would need new, outcome-blind acquisition under an authorization record, or a prospectively amended design approved by the owner; neither the sizing nor the design has been altered, and the completed studies are exploratory.
-Per-category confirmatory claims would have been unsupportable even at the planning stage, since holdouts of \holdMinCat{} to \holdMaxCat{} clusters per category are far below what a single contrast needs; per-category effects are exploratory.
+
+\paragraph{What the reserve could detect}
+The reserve holds \dUsable{} unused unexposed units, \dUsableStrict{} of them strict-eligible, a deficit of \dDeficit{} against \dReqReg{}. With all \dUsable{} and the same assumptions (effective number \dReserveNEff), the smallest difference detected with $80\pct{}$ power is about \dMde{} in recall (\dMdeThree{} if three contrasts share the level; a normal approximation would give the optimistic \dMdeNormal). Confirmation of a $0.05$ difference is therefore not possible with the reserve, and confirmatory execution is not authorized.
+
+\paragraph{Dependence between units}
+The design effect $1.3$ is an assumption about units that share a provider. On the exploratory studies, the squared width ratio of provider-block to plain cluster intervals over the \dDeInformative{} informative intervals has median \dDeMedian, and \dDeSmall{} in the small-source study, where the largest providers weigh most. These intervals overlap and are weak evidence; a ratio of registry counts would say nothing about dependence.
+
+\paragraph{A wider candidate inventory}
+A later inventory, which already includes the registered candidates, lists $225$ units on a cautious reading of independence and $259$ on the best one; over alternative linkage rules the cautious count runs from $109$ to $225$. The strictest count exceeds the \dReqTen{} units needed for $\Delta=0.10$ by two. A $0.10$ effect size was proposed after the pilot result was known and is not in force. Neither count establishes independence, eligibility, usage rights, a frozen cohort or power for three contrasts, and \dReqReg{} is not met by any of them. No effect size or mechanism may now be chosen from the exploratory outcomes without being declared as such.

@@ -19,6 +19,7 @@ import full_registry_summary as frs  # noqa: E402
 import paper_tables as pt  # noqa: E402
 import pipeline_batch as pb  # noqa: E402
 import pipeline_batch_summary as pbs  # noqa: E402
+import target_framework as tf_b  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -323,6 +324,29 @@ put("dReqOne", _req[1.0]); put("dReqReg", _req[1.3]); put("dReqSixteen", _req[1.
 put("dReqRecomputed", tf.paired_sources(_sz["sd"] * _sz["ratio"], _sz["delta"], design_effect=1.3))
 put("dReqRounded", tf.paired_sources(round(_sz["sd"], 3) * round(_sz["ratio"], 3), _sz["delta"], design_effect=1.3))
 put("dAvailPilot", _d05["available_clusters"])
+# ---- sizing, recomputed from the unrounded pilot inputs
+_sd = _sz["sd"] * _sz["ratio"]
+assert [tf.paired_sources(_sd, d, design_effect=1.3) for d in (0.05, 0.10, 0.15)] == [416, 107, 50]
+put("dReqTen", 107); put("dReqFifteen", 50)
+
+
+def _mde(sigma, sources, design_effect=1.0, comparisons=1):
+    low, high = 1e-4, 3.0
+    for _ in range(60):
+        mid = (low + high) / 2
+        enough = tf.paired_power(int(sources / design_effect), sigma, mid, 0.05 / comparisons) >= 0.8
+        low, high = (low, mid) if enough else (mid, high)
+    return high
+
+
+_reserve = _cov["clusters_by_disposition"]["reserved_holdout"]
+put("dReserveNEff", int(_reserve / 1.3))
+put("dMde", _mde(_sd, _reserve, 1.3), ".3f"); put("dMdeThree", _mde(_sd, _reserve, 1.3, 3), ".3f")
+put("dMdeNormal", tf.normal_factor(0.05, 0.8) ** 0.5 * _sd * (1.3 / _reserve) ** 0.5, ".3f")
+_de = (ROOT / "docs/roadmap/DESIGN_EFFECT_EMPIRICAL_2026-12-20.md").read_text()
+put("dDeInformative", int(re.search(r"(\d+) do\.", _de).group(1)))
+put("dDeMedian", float(re.search(r"\| all \| \d+ \| [\d.]+ \| ([\d.]+) \|", _de).group(1)), ".2f")
+put("dDeSmall", float(re.search(r"\| small-source study \| \d+ \| [\d.]+ \| ([\d.]+) \|", _de).group(1)), ".2f")
 _usable = _cov["clusters_by_disposition"]["reserved_holdout"]
 _exposed = _cov["clusters_by_disposition"]["reserved_outcome_exposed"]
 _ca = j(V2 / "corpus_technical_audit.json")["groups"]
@@ -405,6 +429,10 @@ put("bPilotLeft", _bp["clusters_left_for_confirmation"])
 put("bPilotFarRules", _bp["achieved_false_alert_rate"]["constraint_rules"], ".2f")
 put("bPilotFarForest", _bp["achieved_false_alert_rate"]["isolation_forest"], ".2f")
 assert _bp["decision"]["confirmatory_supported"] is False
+assert [tf_b.paired_sources(x, 0.05) for x in (_bpp["sigma_hat"], _bpp["sigma_interval"][1])] == [
+    _bpp["required_sources_at_sigma_hat"], _bpp["required_sources_at_sigma_upper"]]
+put("bPilotNeedDeLo", tf_b.paired_sources(_bpp["sigma_hat"], 0.05, design_effect=1.3))
+put("bPilotNeedDeHi", tf_b.paired_sources(_bpp["sigma_interval"][1], 0.05, design_effect=1.3))
 put("bPilotGapPts", 100 * _bpp["bootstrap"]["mean"], ".0f")
 put("bPilotFarRulesPct", 100 * _bp["achieved_false_alert_rate"]["constraint_rules"], ".0f")
 put("bPilotFarForestPct", 100 * _bp["achieved_false_alert_rate"]["isolation_forest"], ".0f")
