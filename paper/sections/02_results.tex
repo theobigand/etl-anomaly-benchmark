@@ -40,14 +40,55 @@ bootstrap interval; the first study has \nEOnePerArmLo{} or \nEOnePerArmHi{} clu
 \label{fig:e3-recurrence}
 \end{figure}
 
-\paragraph{Average detector or best detector}
-The first contrast compares family averages. Representing each family by its best member on a table changes the answer. On the \eSixClusters{} newly acquired tables, the average learned detector trails the value rules on the registered arm (Table~\ref{tab:efive}), while the best classical detector is ahead of the best rule: rules minus classical is \eSixAMean{} recall there. Best-of-family maxima are optimistic and taken over unequal numbers of detectors, and no deployment knows the best member in advance, so neither reading replaces the other. A statement that one family wins must say which of the two it means.
+\paragraph{Family average or best member}
+The contrast above compares family averages. Table~\ref{tab:reversal} reads the same \eSixClusters{} newly acquired datasets, at the same $1\pct{}$ alert volume, in two ways. Averaging the members, rules find \rvRegMean{} points more of the faults than classical detectors on the registered operator. Taking on each dataset the best member of each family after seeing the test results, rules minus classical is \rvRegMax{} points. These are two different estimands, and the second is optimistic: it selects on the test set, among unequal numbers of members (2 rules, 7 classical, 6 neural), and no deployment knows the best member in advance. It is not a selector and no test compares the two readings. A claim that one family wins has to say which of them it means. Within the average reading the sign also depends on the mechanism: \rvScaleMean{} points for a thirty-fold scale fault against \rvShiftMean{} for a two-standard-deviation shift.
+\begin{table*}[t]
+\caption{Recall differences in percentage points at the $1\pct{}$ alert volume on the same \eSixClusters{} datasets, with 95\% cluster-bootstrap intervals. ``Averages'': family means; ``maxima'': the best member per dataset chosen on the test results (optimistic). Negative values favour the second family. The last column counts the datasets of the maxima (one is left out where a neural run timed out).}
+\label{tab:reversal}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\ltop
+\hd{Condition} & \hd{Rules$-$classical, averages} & \hd{Rules$-$classical, maxima} & \hd{Rules$-$neural, maxima} & \hd{Classical$-$neural, maxima} & \hd{$n$}\\
+\lmid
+\tabReversal
+\lbot
+\end{tabular}
+\end{table*}
+\begin{table}[t]
+\caption{Mean recall of each family's members, in percent, at the $1\pct{}$ alert volume, with the excess over a random ranking (about $1$ point) in brackets. \eSixClusters{} datasets.}
+\label{tab:famrecall}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\ltop
+\hd{Condition} & \hd{Rules (2)} & \hd{Classical (7)} & \hd{Neural (6)}\\
+\lmid
+\tabFamrecall
+\lbot
+\end{tabular}
+\end{table}
 
 \paragraph{Neural detectors and tuning}
-Six neural detectors at library defaults on the same \eSixClusters{} tables are at least as good as the best classical detector on most arms: rules minus neural is \eSixRnMean{} on the registered arm, against \eSixAMean{} for rules minus classical. In a factorial pilot on \eTenTables{} small tables the average of two neural detectors is ahead of the average of two classical ones (classical minus neural \eTenClassNeuralEq{}, isolation forest pulling the classical average down) and of the statistical rules (\eTenNeuralStatEq{}). These are two studies of exposed tables with injected faults, not a general ranking of families. Label-free tuning within eight configurations changes mean recall by \eSevenTunedGain{} (90 percent interval \eSevenTunedLo{} to \eSevenTunedHi{}) for four classical detectors and by \eNineTunedGain{} (\eNineTunedLo{} to \eNineTunedHi{}) for four neural ones; the label-free criterion transfers weakly to the injected faults, so neither figure bounds what tuning with labels could reach.
+On the registered operator the maxima give classical minus neural \rvRegCn{} points, an interval that includes zero, and rules minus neural \rvRegRn{}. In a factorial pilot on \eTenTables{} small datasets, the mean of two neural detectors is \eTenNeuralAhead{} points (90\% interval \eTenNeuralLo{} to \eTenNeuralHi) above the mean of two classical ones over four injected conditions. The two readings differ in members, datasets and estimand; together they neither establish that neural detectors are better nor that the families are equivalent. Label-free tuning within eight configurations changes mean recall by \eSevenTunedGain{} (90 percent interval \eSevenTunedLo{} to \eSevenTunedHi{}) for four classical detectors and by \eNineTunedGain{} (\eNineTunedLo{} to \eNineTunedHi{}) for four neural ones; the label-free criterion transfers weakly to the injected faults, so neither figure bounds what tuning with labels could reach.
 
-\paragraph{Domain knowledge}
-What a method is allowed to know matters more than which family it belongs to. On \cmpTablesEq{} exposed mixed-type tables, mean recall at the $1\pct{}$ budget is \cmpGenericRecall{} for generic rules fitted on training rows, \cmpNumericRecall{} and \cmpEncodedRecall{} for learned detectors on numeric columns and on an encoded representation, and \cmpOracleRecall{} for domain rules read from the complete clean table. The last condition holds information that no other condition has and whose human cost was not measured, so it is an upper bound and not a competitor. Tuned learned detectors stay \cmpOracleAboveTuned{} below it. ``Rules'' therefore names two different things that are never merged here.
+\paragraph{Information access}
+What a method is allowed to read changes the comparison (Table~\ref{tab:info}). On \cmpTablesEq{} exposed mixed-type datasets, mean recall at the $1\pct{}$ volume is \cmpGenericRecall{} for generic rules fitted on training rows, \cmpNumericRecall{} and \cmpEncodedRecall{} for learned detectors on numeric columns and on an encoded representation, and \cmpOracleRecall{} for domain rules read from the complete clean table. The last condition holds information no other condition has, at a human cost that was not measured. It is a privileged-information reference, not a competitor and not a proven ceiling. The gap between privileged and generic rules is \cmpPerRun{} when every run counts once (\cmpOracle{} against \cmpGeneric{}) and \cmpPerData{} when every dataset counts once: \cmpRuleRuns{} of the \cmpRuleGrid{} dataset-fault cells could carry their fault (a column exchange changed no cell in the others, which are excluded, not scored as zero), so datasets with fewer eligible faults weigh differently. Tuned learned detectors stay \cmpOracleAboveTuned{} below the privileged rules.
+\begin{table}[t]
+\caption{What each condition can read. ``Yes'' means the information enters the input, not that the detector uses it well.}
+\label{tab:info}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}L{2.0cm}L{1.35cm}L{1.35cm}L{1.6cm}L{1.6cm}@{}}
+\ltop
+\hd{Information} & \hd{Numeric only} & \hd{Encoded} & \hd{Training-fitted rules} & \hd{Privileged clean-table rules}\\
+\lmid
+Missing values & imputed away & indicator & not-null check & yes\\
+Categories and formats of text & no & frequency, unseen flag, pattern & unseen category (engine rules only; not the generic suite) & allowed values and formats\\
+Exact duplicate rows & no & count in the scored batch & no & uniqueness\\
+Relations between columns & numeric values jointly & values jointly & none (per column) & ordered pairs\\
+Rows read & training & training & training & complete clean table\\
+\lbot
+\end{tabular}
+\end{table}
 
 \paragraph{Combining and selecting}
 None of the combinations tried shows a gain over a sensibly chosen single detector. Rank fusion of one rule and one learned detector at an unchanged alert budget stays below the member chosen without the evaluated cluster's labels in all \fLocoNeg{} arms. No rank combination of nine classical detectors beats $k$-nearest neighbours (ROC area \cbKnnAuc{} against \cbMaxAuc{}). Choosing a method from eight label-free table descriptors has a regret of \selRegret{} against \selBestRegret{} for always using the single best method. These are tests of particular designs on injected faults; they do not show that no combination or selector can work.
@@ -140,10 +181,10 @@ Table~\ref{tab:answers} states what the exploratory evidence supports for each q
 \ltop
 \hd{Question} & \hd{Supported} & \hd{Not supported} & \hd{Open}\\
 \lmid
-Which family detects more (RQ1) & It depends on the mechanism, on what each method may read, and on whether a family is judged by its average or its best member. Neural detectors are ahead on the tables of two studies; bounded tuning changes little. & A universal ranking; equivalence; any confirmatory claim. & The registered contrasts at the sample size their design needs.\\
+Which family detects more (RQ1) & It depends on the mechanism, on what each method may read, and on whether a family is judged by its average or its best member. Neural means exceeded classical means in one factorial pilot; best-member readings on another panel do not separate them. Bounded tuning changes little. & A universal ranking; equivalence; any confirmatory claim. & The registered contrasts at the sample size their design needs.\\
 Which mechanisms (RQ2) & Narrow, complementary competence; changing the generator or contaminating training changes conclusions; constraints are exact for what they declare. & Detection of natural ETL data-quality faults. & Whether the profile holds on real incidents.\\
 Operating point and time (RQ3) & The threshold rule changes decisions as much as the detector; time-ordered thresholds miss their nominal false-alert share; recalibration trades false alerts for recall. & A label-free threshold that holds its budget; an advantage of hybrid pipelines at equal false alerts. & Chronological against random split on registered units (tried once, on one telemetry system).\\
-Cost (RQ4) & Rules and light detectors cost least. Neural detectors cost more; a recall gain was seen on the tables of two studies and not established generally. & Production-scale or cross-machine rankings. & Operator cost of alerts and of writing rules.\\
+Cost (RQ4) & Rules and light detectors cost least. Neural detectors cost more; no general recall gain is established. & Production-scale or cross-machine rankings. & Operator cost of alerts and of writing rules.\\
 \lbot
 \end{tabular}
 \end{table*}

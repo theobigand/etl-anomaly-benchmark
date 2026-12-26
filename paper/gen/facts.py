@@ -452,6 +452,47 @@ put("eSixTimeouts", sum(_e6s["not_completed_attempts"].values()))
 put("eSixClusters", _e6p["clusters"]); put("eSixK", _e6p["ratio"]["k"], ".2f"); put("eSixKUp", _e6p["ratio"]["upper90"], ".2f")
 put("eSixAMean", _e6p["means"]["a"][0], ".3f"); put("eSixBMean", _e6p["means"]["b"][0], ".3f"); put("eSixRnMean", _e6p["means"]["rn"][0], ".3f")
 put("eSixArmsPassing", sum(a["ratio"]["upper90"] <= 1.5 for a in _e6c.values()))
+# ---- ranking reversals on the 25-dataset panel: family averages (fifth study) against retrospective maxima (neural study)
+_e5arms = j(_e5 / "analysis/campaign_report_best_case.json")
+_keys = [("registered|0.0", "registered:0.0", "registered operator"), ("scale|3.0", "scale:3.0", "scale $\\times3$"),
+         ("scale|30.0", "scale:30.0", "scale $\\times30$"), ("shift|2.0", "shift:2.0", "shift 2 SD"),
+         ("shift|8.0", "shift:8.0", "shift 8 SD")]
+_rules, _classical = ("zscore", "iqr"), ("copod", "ecod", "hbos", "iforest", "knn", "lof", "pca")
+_neural = _e6s["recall_mean_by_detector_and_arm"]
+RAW["reversal"], RAW["family_recall"] = [], []
+for _e5k, _e6k, _label in _keys:
+    _a = _e5arms["arms"][f"P-TAB|{_e5k}|pooled"]["analysis"]
+    _m = _e6c[_e6k]["means"]
+    RAW["reversal"].append({"label": _label, "mean": [_a["mean"], *_a["bootstrap_ci95"]], "max": _m["a"], "rn": _m["rn"],
+                            "cn": _m["b"], "n": _e6c[_e6k]["complete"]})
+    _curve = _e5arms["severity_curve"]["P-TAB|" + _e5k.split("|")[0] + "|pooled"]
+    _sev = _e5k.split("|")[1]
+    _fam = {n: statistics.mean(_curve[d][_sev] for d in ds) for n, ds in (("rules", _rules), ("classical", _classical))}
+    assert abs(_fam["rules"] - _fam["classical"] - _a["mean"]) < 1e-9
+    _fam["neural"] = statistics.mean(v[_e6k][0] for v in _neural.values())
+    RAW["family_recall"].append({"label": _label, **_fam})
+
+
+def _pts(x):
+    return format(100 * x, "+.1f").replace("-", "$-$")
+
+
+for _row, _n in ((RAW["reversal"][0], "Reg"), (RAW["reversal"][2], "Scale"), (RAW["reversal"][3], "Shift")):
+    for _k, _t in (("mean", "Mean"), ("max", "Max"), ("rn", "Rn"), ("cn", "Cn")):
+        put(f"rv{_n}{_t}", f"{_pts(_row[_k][0])} [{_pts(_row[_k][1])}, {_pts(_row[_k][2])}]")
+        put(f"rv{_n}{_t}Pt", _pts(_row[_k][0]))
+_e10x = j(ROOT / "verification/evidence/exploratory-e10-factorial-2026-12-20/analysis/factorial_report.json")[
+    "comparison_pooled_injected_arms"]["equal_resource"]["classical-neural"]
+put("eTenNeuralAhead", f"{-100 * _e10x['mean']:.0f}"); put("eTenNeuralLo", f"{-100 * _e10x['hi90']:.0f}")
+put("eTenNeuralHi", f"{-100 * _e10x['lo90']:.0f}")
+# rules against models: the per-run and the per-dataset readings of the same domain-knowledge contrast
+_eq = j(ROOT / "verification/evidence/rules-versus-models-2026-12-21/analysis/comparison_report.json")["equal_resource"]
+_cm_ = _eq["condition_means"]
+put("cmpOracle", _cm_["GE-Domain-Oracle"]["mean_recall"], ".4f"); put("cmpGeneric", _cm_["GE-Generic"]["mean_recall"], ".4f")
+put("cmpPerRun", _cm_["GE-Domain-Oracle"]["mean_recall"] - _cm_["GE-Generic"]["mean_recall"], ".4f")
+put("cmpPerData", _eq["contrasts"]["domain_knowledge_effect"]["mean"], ".4f")
+put("cmpRuleRuns", _cm_["GE-Generic"]["runs"]); put("cmpRuleGrid", 6 * len(_eq["by_operator"]))
+
 # ---- Tuned and extended-budget classical detectors (exploratory, 2026-12-20): figures come from the committed analysis report
 _e7 = ROOT / "verification/evidence/exploratory-e7-tuning-2026-12-20"
 _e7c = j(_e7 / "analysis/tuning_contrast_report.json")

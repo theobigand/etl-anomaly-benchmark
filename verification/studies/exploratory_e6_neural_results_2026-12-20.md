@@ -30,7 +30,11 @@ Variability ratio k = max(sd(b), sd(rn)) / sd(a), upper 90 percent limit from 2,
 On the primary arm the upper limit (2.57) is above 1.5, so the registered rule gives: the planning basis is contrast a (rules minus classical) alone; the other two contrasts are secondary. Three of the four
 secondary arms would have passed the rule; the primary arm decides, as registered. The point estimate on the primary arm (1.62) is also above 1.5.
 
-## Means of the contrasts (recall at the 1 percent budget, cluster-bootstrap 90 percent intervals, descriptive)
+## Means of the contrasts (recall at the 1 percent budget, cluster-bootstrap 95 percent intervals, descriptive)
+
+Correction of 2026-12-26: this heading said "90 percent". The intervals below are the 2.5th and 97.5th percentiles
+that `tools/neural_contrast_analysis.py` computes, so they are 95 percent intervals. No figure changes. The limit of
+the variability ratio above is a different quantity and remains a one-sided 90 percent upper limit.
 
 | Arm | a: rules minus classical | b: classical minus neural | rn: rules minus neural |
 |---|---|---|---|
