@@ -474,6 +474,17 @@ _share = re.search(r"Largest curator share \| ([\d.]+) \| ([\d.]+)", _x1)
 put("xEffEarly", float(_eff.group(1)), ".1f"); put("xEffSmall", float(_eff.group(2)), ".1f")
 put("xShareEarly", f"{100 * float(_share.group(1)):.0f}"); put("xShareSmall", f"{100 * float(_share.group(2)):.0f}")
 
+# ---- archived chronological study on SKAB and NAB
+_nt = j(ROOT / "verification/evidence/natural_temporal/summary.json")
+_nts = (ROOT / "verification/evidence/natural_temporal/summary.md").read_text()
+put("skEval", _nt["series"]["evaluated"]); put("skTotal", _nt["series"]["evaluated"] + _nt["series"]["excluded"])
+put("skGroups", _nt["independent_sources"]); put("skDetectors", len(_nt["N4"]["detectors"]))
+_m = re.search(r"below stratified for ([\d.]+)% of (\d+)", _nts)
+put("skLower", float(_m.group(1)), ".1f"); put("skPairs", int(_m.group(2)))
+assert int(_m.group(2)) == _nt["series"]["evaluated"] * len(_nt["N4"]["detectors"])
+put("skLowerLift", float(re.search(r"lower for ([\d.]+)% of pairs", _nts).group(1)), ".1f")
+put("skRank", float(re.search(r"median Spearman between arms ([\d.]+)", _nts).group(1)), ".2f")
+
 # ---- ranking reversals on the 25-dataset panel: family averages (fifth study) against retrospective maxima (neural study)
 _e5arms = j(_e5 / "analysis/campaign_report_best_case.json")
 _keys = [("registered|0.0", "registered:0.0", "registered operator"), ("scale|3.0", "scale:3.0", "scale $\\times3$"),
