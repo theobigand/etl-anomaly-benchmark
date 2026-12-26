@@ -214,7 +214,7 @@ Third part: the platform around the benchmark. I show the architecture first, th
 
 ## 21  One data path through six layers  (layer bands, ink, 6 steps)
 
-This is the integrated architecture, one data path through six layers. Each band is a module group in the repository, named by what it does.
+This is the engineering platform built around the benchmark: one data path through six layers. Its data path runs on synthetic operational data on one machine; the protocol engine and unit executor listed under MLOps belong to the benchmark. Its evidence is an end-to-end run with injected failures and recovery, so it supports claims about engineering behaviour, not about detection quality.
 
 [step 1] Data engineering: ELT in DuckDB, Spark, dbt and PostgreSQL, with contract checks.
 

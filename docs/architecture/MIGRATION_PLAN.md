@@ -28,3 +28,17 @@ Step 0 is in place (`tools/boundaries.py`, run by `make lint`). The remaining pa
 deferred until after submission: moving fingerprinted or evidence-bound modules needs a replay per step, gives no
 new capability, and adds risk while the academic handover refers to the current paths. Old import paths are the
 only paths, so nothing is half-migrated.
+
+## Decision on 2026-12-26 (#327): package migration not planned
+
+The remaining moves (steps 1 to 6) will not be carried out, and #327 is closed as not planned. The owner approved this.
+
+- Capability: none added; the moves only change where code lives.
+- Maintainability and risk: the property that matters, no dependency from the scientific core to platform code, is already
+  checked on every `make lint` by `tools/boundaries.py` against `boundaries.json`, with the known edges recorded.
+- Cost: moving fingerprinted or evidence-bound modules needs a replay and a rebinding of mutation records per step, and
+  changes paths that the manuscript and handover material name.
+
+The table above is kept as the record of the plan. It can be reopened if a module has to change for another reason and the
+boundary check is no longer enough.
+

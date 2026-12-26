@@ -983,6 +983,78 @@
    "inspect": "`python tools/research_assistant.py ask \"...\"`"
   }
  ],
+ "nodes": {
+  "airflow": {
+   "label": "Apache Airflow",
+   "technologies": [
+    "Apache Airflow"
+   ],
+   "code": []
+  },
+  "duckdb-dbt": {
+   "label": "DuckDB and dbt",
+   "technologies": [
+    "DuckDB, Arrow and Parquet",
+    "dbt Core (dbt-duckdb)"
+   ],
+   "code": []
+  },
+  "spark": {
+   "label": "Apache Spark",
+   "technologies": [
+    "Apache Spark (local mode)"
+   ],
+   "code": []
+  },
+  "gx": {
+   "label": "Great Expectations",
+   "technologies": [
+    "Great Expectations"
+   ],
+   "code": []
+  },
+  "mlflow": {
+   "label": "MLflow",
+   "technologies": [
+    "MLflow"
+   ],
+   "code": []
+  },
+  "otel-alloy": {
+   "label": "OpenTelemetry and Alloy",
+   "technologies": [
+    "OpenTelemetry and structlog",
+    "Grafana Alloy"
+   ],
+   "code": []
+  },
+  "lgtm": {
+   "label": "Loki, Tempo, Prometheus, Grafana",
+   "technologies": [
+    "Grafana Loki",
+    "Grafana Tempo",
+    "Prometheus",
+    "Grafana"
+   ],
+   "code": []
+  },
+  "src-detectors": {
+   "label": "Detector code",
+   "technologies": [
+    "PyOD and PyTorch"
+   ],
+   "code": [
+    "src/etl_benchmark"
+   ]
+  },
+  "protocol-engine": {
+   "label": "Protocol engine",
+   "technologies": [],
+   "code": [
+    "research/protocol_engine.py"
+   ]
+  }
+ },
  "edges": [
   {
    "from": "airflow",

@@ -28,6 +28,14 @@ def test_every_drawn_edge_has_code_support_between_drawn_nodes():
     assert unsupported(REGISTER["edges"]) == []
 
 
+def test_every_edge_endpoint_is_a_declared_node_of_registered_technologies():
+    nodes = REGISTER["nodes"]
+    names = {t["name"] for t in TECHNOLOGIES}
+    assert {end for e in REGISTER["edges"] for end in (e["from"], e["to"])} <= set(nodes)
+    assert {name for node in nodes.values() for name in node["technologies"]} <= names
+    assert all((ROOT / path).exists() for node in nodes.values() for path in node["code"])
+
+
 def test_a_seeded_edge_without_support_is_reported():
     seeded = {"from": "airflow", "to": "spark", "label": "schedules"}
     seeded["support"] = {"path": "platform/dags/elt_pipeline.py", "contains": "spark_elt"}
