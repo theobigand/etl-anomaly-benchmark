@@ -706,7 +706,8 @@
     "research/tests/test_comparison_conditions.py",
     "research/tests/test_injection_mechanisms.py",
     "research/tests/test_injection_validation_exact.py",
-    "research/tests/test_text_operators_pinned.py"
+    "research/tests/test_text_operators_pinned.py",
+    "tests/test_knowledge_study.py"
    ],
    "unit": "row",
    "validator": true,
