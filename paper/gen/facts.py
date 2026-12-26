@@ -824,6 +824,64 @@ for _phrase in ("| S1 (P-TS per-series scaling) | 4 clusters | 36 | 36 | 0 | clu
                 "lower in all 10 arms (interval excludes zero in 7)", "Only two of 20 co-primary contrasts survive Holm"):
     assert _phrase in _syn, _phrase
 
+# ---- later studies of 2026-12-26: matched batch replay, calibration, alert channels, family selection, correction log
+_ev = ROOT / "verification/evidence"
+_mr = j(_ev / "batch_matched_rate_2026-12-26/report.json")["summary"]
+RAW["matched"] = [{"label": _lab, **_mr[_key]} for _key, _lab in (
+    ("historical", "registered cutoff"), ("matched_0.05", "matched, target 0.05"), ("matched_0.10", "matched, target 0.10"),
+    ("matched_0.20", "matched, target 0.20"), ("rank", "rank cutoff on validation"))]
+_m = _mr["matched_0.05"]
+put("mrClusters", _m["difference"]["clusters"]); put("mrAhead", _m["datasets_rules_ahead"])
+for _d, _n in (("constraint_rules", "Rules"), ("isolation_forest", "Forest")):
+    put("mr" + _n + "Recall", _m[_d]["recall"], ".3f"); put("mr" + _n + "Far", _m[_d]["false_alert_rate"], ".3f")
+    put("mr" + _n + "HistFar", _mr["historical"][_d]["false_alert_rate"], ".3f")
+put("mrDiff", _m["difference"]["mean"], ".3f"); put("mrDiffLo", _m["difference"]["low"], ".3f"); put("mrDiffHi", _m["difference"]["high"], ".3f")
+_cs = {(r["detector"], r["method"], r["n"]): r for r in j(_ev / "calibration_study_2026-12-26/report.json")["short"]["summary"]
+       if r["regime"] == "all"}
+_dets = ("constraint_rules", "distribution_distance", "knn", "isolation_forest")
+for _meth, _n in (("frozen_rank", "Frozen"), ("rolling_rank", "Rolling"), ("weighted", "Weighted")):
+    for _k, _t in (("false_alert_rate", "Far"), ("recall", "Recall")):
+        _v = [_cs[d, _meth, 20][_k]["mean"] for d in _dets]
+        put("cs" + _n + _t + "Lo", min(_v), ".3f"); put("cs" + _n + _t + "Hi", max(_v), ".3f")
+put("csClusters", _cs["knn", "frozen_rank", 20]["recall"]["clusters"])
+put("csLinearSixteenFar", _cs["constraint_rules", "frozen_linear", 16]["false_alert_rate"]["mean"], ".3f")
+put("csAdjRecall", _cs["constraint_rules", "adaptive_adjudicated", 20]["recall"]["mean"], ".3f")
+put("csAdjFar", _cs["constraint_rules", "adaptive_adjudicated", 20]["false_alert_rate"]["mean"], ".3f")
+put("csAdjAbstain", 100 * _cs["constraint_rules", "adaptive_adjudicated", 20]["abstention"]["mean"], ".0f")
+put("csMatchedRecall", _cs["constraint_rules", "matched", 0]["recall"]["mean"], ".3f")
+put("csMatchedFar", _cs["constraint_rules", "matched", 0]["false_alert_rate"]["mean"], ".3f")
+_ch = {(r["policy"]): r for r in j(_ev / "alert_channels_2026-12-26/report.json")["short"]["summary"]
+       if r["budget"] == 0.05 and r["mechanism"] == "all"}
+_k = _ch["channels_knn"]
+put("chClusters", _k["recall"]["clusters"])
+put("chRulesRecall", _ch["constraint_rules"]["recall"]["mean"], ".3f"); put("chRulesFar", _ch["constraint_rules"]["false_alert_rate"]["mean"], ".3f")
+put("chRecall", _k["recall"]["mean"], ".3f"); put("chFar", _k["false_alert_rate"]["mean"], ".3f")
+for _key, _n in (("recall_minus_rules", "Gain"), ("false_alert_rate_minus_rules", "Cost")):
+    put("ch" + _n, _k[_key]["mean"], ".3f"); put("ch" + _n + "Lo", _k[_key]["low"], ".3f"); put("ch" + _n + "Hi", _k[_key]["high"], ".3f")
+_fs26 = j(_ev / "family_selection_2026-12-26/report.json")
+_sel = {arm: {(r["scheme"], r["contrast"]): r for r in _fs26[arm] if "contrast" in r} for arm in ("registered", "injected")}
+RAW["selection"] = []
+for _scheme, _lab in (("average", "family average"), ("fixed", "fixed representative"), ("nested", "chosen on other tables"),
+                      ("external", "chosen on an external pool"), ("nested_of_two", "chosen on other tables, two members"),
+                      ("retrospective_best", "best on the test table (diagnostic)")):
+    _row = {"label": _lab}
+    for _arm in ("registered", "injected"):
+        for _c, _short in (("rules - classical", "rc"), ("classical - neural", "cn")):
+            _r = _sel[_arm].get((_scheme, _c))
+            _row[_arm + "_" + _short] = None if _r is None else [_r["mean"], _r["low"], _r["high"]]
+    RAW["selection"].append(_row)
+for _scheme, _n in (("average", "Average"), ("fixed", "Fixed"), ("nested", "Nested"), ("external", "External"),
+                    ("nested_of_two", "Two"), ("retrospective_best", "Retro")):
+    _r = _sel["registered"][_scheme, "rules - classical"]
+    put("sel" + _n, f"{_pts(_r['mean'])} [{_pts(_r['low'])}, {_pts(_r['high'])}]")
+assert abs(_sel["registered"]["average", "rules - classical"]["mean"] - RAW["reversal"][0]["mean"][0]) < 1e-9
+assert abs(_sel["registered"]["retrospective_best", "rules - classical"]["mean"] - RAW["reversal"][0]["max"][0]) < 1e-9
+_jc = j(_ev / "jhu_errata_check_2026-12-26/report.json")
+_je = j(_ev / "jhu_pilot_2026-12-26/eligibility.json")["stop_rule"]
+put("jhuRows", _jc["rows_with_stated_fault"]); put("jhuReconstructed", _jc["verdicts"]["reconstructed"])
+put("jhuValued", _jc["verdicts"]["reconstructed"] + _jc["verdicts"]["cell not found"])
+put("jhuIncidents", _je["incidents"]); put("jhuCells", _je["cells"]); put("jhuShare", 100 * _je["largest_share"], ".0f")
+
 for r_ in rows:
     r_.pop("rows", None)
 (BUILD / "matrix.json").write_text(json.dumps(rows, indent=0))
