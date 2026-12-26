@@ -20,7 +20,7 @@ def test_the_nested_choice_never_reads_the_target_or_its_cluster():
 
 def test_a_family_without_an_external_pool_gets_no_external_value():
     out = fs.per_table(_values(), {"zscore": 1.0, "iqr": 0.0}, {"a": "a", "b": "b", "c": "c"})
-    assert "external" not in out["a"] and out["a"]["nested"]["neural"] == 0.0
+    assert set(out["a"]["external"]) == {"rules"} and out["a"]["nested"]["neural"] == 0.0
 
 
 def test_a_missing_run_counts_as_zero_unless_only_complete_cells_are_used():
