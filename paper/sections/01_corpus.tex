@@ -7,6 +7,23 @@ Individual datasets and views are counted apart from groups. The groups are mate
 
 A source whose terms restrict use in machine-learning development is recorded as ineligible and is not used, whatever the licence of the compilation that carries it. Raw data are not redistributed. Each view is pinned by a SHA-256 digest recorded in a manifest, and views drop columns that are not needed and pseudonymise some identifiers.
 
+\paragraph{What is counted}
+Each count in this paper has one unit. A \emph{dataset record} is one registered source with all its files (\nGroups{}); a \emph{provenance unit} is a set of records that share an origin, and is the unit of inference (\nClusters{}). A record can take part in several categories (\nPart{} participations) and is materialised as a view of one or more files (\nViews{} views, \nViewFiles{} files). On the computing side a \emph{configuration} is one distinct run specification (\nConfigurations{}), an \emph{attempt} is one logged execution of it (\nAttempts{}, so repeats make the two differ), and a \emph{stored result} is a result file (\nStored{}, of which \nStoredUsed{} are not superseded). A contrast between two families uses only the units on which both ran, so each estimate states its own number.
+
+Table~\ref{tab:flow} follows every record to its current disposition. The reserve is held back from every study, but holding a record back is not the same as never having seen an outcome from it: \dReservedExposed{} reserved units are outcome-exposed. The panel of \nPanel{} newly acquired tables used by the later studies is not part of these records: all come from one provider (OpenML), \nPanelUnstated{} state no upstream origin, and its \eFiveReserved{} protected tables are not accessed. It is also separate from the later candidate inventory considered for confirmation (Section~\ref{sec:capacity}).
+\begin{table}[t]
+\caption{Flow of the registered records, coverage matrix of 23 December 2026. Unit counts of the rows do not add: the two evaluated records of the Cincinnati emergency calls fall in two studies but form one provenance unit, and the GitHub advisory unit has one evaluated record and two described ones.}
+\label{tab:flow}
+\centering\footnotesize
+\begin{tabular}{@{}L{5.2cm}rr@{}}
+\ltop
+\hd{Disposition} & \hd{Records} & \hd{Units}\\
+\lmid
+\tabFlow
+\lbot
+\end{tabular}
+\end{table}
+
 \subsection{Categories, domains and protocols}
 The seven categories follow the structure of the data (Table~\ref{tab:categories}). C1 to C3 are tabular or temporal, C4 holds event sequences and logs, C5 relational extracts with declared keys, and C6 nested documents kept unflattened. Each category maps to one protocol, with one exception: \nCFourTab{} of the \catCFourG{} C4 participations are registered under P-TAB and are evaluated as rows; the other \proPSEQG{} follow P-SEQ. Protocol group counts therefore overlap and do not add up to \nGroups{}.
 
@@ -56,7 +73,7 @@ At allocation time (2026-11), \nExposed{} of the \nClusters{} clusters carried d
 \lbot
 \end{tabular}
 \end{table}
-The allocation is a plan, not a record of use. The pilot and the exploratory panels were drawn after allocation, under the delegated decisions of Section~\ref{sec:exploratory-program}, and they used groups of several design-time cohorts (Table~\ref{tab:roleuse}): most pilot, the first study and the structural study groups carry the design-time role of confirmatory holdout, which is why the holdout that remains unexposed is much smaller than the allocated one. What remains usable for confirmation is defined by the exposure ledger and not by the design-time cohort.
+The allocation is a plan, not a record of use. The pilot and the exploratory panels were drawn after allocation, under the delegated decisions of Section~\ref{sec:exploratory-program}, and they used groups of several design-time cohorts (Table~\ref{tab:roleuse}): most pilot, the first study and the structural study groups carry the design-time role of confirmatory holdout, which is why the holdout that remains unexposed is much smaller than the allocated one. What remains usable for confirmation is defined by the exposure ledger and not by the design-time cohort. At allocation, \dAvailPilot{} unexposed holdout units met the floors of the primary contrast; the first study later used \dEOneEval{} of them for exploration, \dUsable{} remain unused and unexposed, and \dUsableStrict{} of those meet the floor strictly (Section~\ref{sec:capacity}).
 \begin{table}[t]
 \caption{Design-time cohort (P pilot candidate, H confirmatory holdout, T plumbing, F below floor, X outcome-exposed) of the groups used by each exploratory study and of the reserve, in groups. The reserve rows are the groups held in reserve.}
 \label{tab:roleuse}
@@ -135,12 +152,12 @@ A batch profile is computed against the reference batches only: relative row cou
 \section{Benchmark Design}
 \label{sec:design}
 \subsection{Partitions and leakage control}
-Within each group the units are ordered by time where an order exists and split $70/15/15$ into train, validation and test, with the hash split used where no order exists and with windows that straddle a boundary dropped. The test partition therefore always follows the training partition (Fig.~\ref{fig:partition}). The registered batch split is $40/20/40$. Preparation that could carry information from later data, such as column selection, vocabularies, imputation medians and scaling, is fitted on training units only, and labels are excluded from preparation. Raw-feature duplicates across partitions are rejected, and categories unseen in training are encoded without extending the training vocabulary.
+The split depends on the protocol (Fig.~\ref{fig:partition}). Time series (P-TS) are split in time order, $70/15/15$ into training, validation and test rows, and windows that straddle a boundary are dropped. Table rows (P-TAB), event sequences (P-SEQ), relations (P-REL) and records (P-NEST) are assigned $70/15/15$ by a SHA-256 hash of their identifier, even where a source has timestamps, so for these four protocols the test units do not follow the training units in time. The small-source profile uses $50/10/40$ by the same two rules. The temporal-batch protocol splits its loads $40/20/40$ in time order. Preparation that could carry information from other partitions, such as column selection, vocabularies, imputation medians and scaling, is fitted on training units only, and labels are excluded from preparation.
 
 \begin{figure*}[t]
 \centering
 \input{figures/partition.tex}
-\caption{Chronological partitions and threshold selection. Schematic of the design, drawn from the registered fractions; it contains no measurement. Upper: unit-level split. Lower: temporal-batch split. The threshold is fixed on clean validation units, the test partition is hatched because it is sealed until the confirmatory run.}
+\caption{Partitions and alert decisions, drawn from the implemented fractions; it contains no measurement. Upper: unit-level protocols, which alert the $k$ highest test scores and do not read the validation units for that decision. Lower: temporal batches, whose threshold is frozen on clean validation loads.}
 \label{fig:partition}
 \end{figure*}
 
@@ -149,14 +166,43 @@ A fingerprint of every partition is computed before any detector sees the data a
 
 A cluster is exposed when a detector or an injection has touched it. Exposure is recorded and never counted as utilisation, and exposed clusters are excluded from the confirmatory holdout. Exposed clusters never serve as unexposed confirmatory data, and pilot-exposed clusters leave the confirmatory pool; where groups share a generating system, duplicated records or a substantially shared population, the other members of a linked set are kept out of the confirmatory holdout when the inventory allows it.
 
-\subsection{Alert budgets}
-Detectors are compared at an equal alert volume, not at their default thresholds. For unit-level protocols the allowance is $k=\lfloor B\,N\rfloor$ alerts over $N$ eligible test units, with the same $k$ for both detectors of a pair, no exception for a minimum of one alert, and ties broken by the SHA-256 of the unit identifier. A source enters a confirmatory contrast only with at least $20$ positives and $k\ge 10$, which means $N\ge 1{,}000$ at the $1\pct{}$ budget. Recall is then at most $\min(1,k/P)$ for $P$ positives. In the exploratory studies the number of injected units is close to the budget: in the repetition study runs $P$ equals $k$ in 450 of 675 completed runs and exceeds it by 4 to 9 in the rest, so recall at $k$ is close to precision at $k$, the share of injected units that no detector finds is bounded by this design, and absolute recall levels are specific to this prevalence. For batches the registered threshold is the $0.95$ quantile of the clean validation scores, and a batch alerts when strictly above it. With $16$ to $21$ validation batches this flags exactly one validation batch, so the false-alert probability of a new clean batch is not a clean $5\pct{}$: its expectation under exchangeable continuous scores is $1-\bigl(0.95(n-1)+1\bigr)/(n+1)$, which is $9.3\pct{}$ at $n=20$. The budget is a target, and the achieved false-alert rate is reported beside every recall.
+\subsection{Alert budgets and decision rules}
+Detectors are compared at an alert volume, not at their default thresholds. Three decision rules occur in this work, and they are not interchangeable.
 
-A label-free threshold is compared with the usual one, in which a contamination equal to the training prevalence sets the flag threshold of a learned detector. The latter reads training labels. Formally, with $V_0$ the fault-free validation units and $s(b)$ the score of unit $b$, the operating threshold for an alert budget $a$ is
+\paragraph{Top-$k$ on the test units (unit-level studies)}
+Over $N$ eligible test units the detector alerts on the $k=\lfloor BN\rfloor$ highest scores, the same $k$ for both members of a pair, with ties ordered by the SHA-256 of the unit identifier and no minimum of one alert, so $k=0$ raises none. The rule reads no label, but it ranks a whole test batch at once: it fixes the number of alerts, not a threshold that could be applied to one unit on arrival. A source enters a confirmatory contrast only with at least $20$ positives and $k\ge10$, hence $N\ge1{,}000$ at the $1\pct{}$ budget.
+
+\paragraph{Frozen clean-validation threshold (temporal batches)}
+Let $v_{(1)}\le\dots\le v_{(n)}$ be the scores of the $n$ fault-free validation loads, $h=0.95\,(n-1)$ and $m=\lfloor h\rfloor$. The threshold is the linearly interpolated $0.95$ quantile
 \begin{equation}
-\tau_a=\inf\Bigl\{\tau:\ |V_0|^{-1}\sum_{b\in V_0}\mathbf 1[s(b)\ge\tau]\le a\Bigr\}.
+q=v_{(m+1)}+(h-m)\,\bigl(v_{(m+2)}-v_{(m+1)}\bigr),
 \label{eq:threshold}
 \end{equation}
+with $v_{(n+1)}=v_{(n)}$, and a later load with score $s$ alerts when $s>q$ (strictly). For validation scores $1,\dots,20$ this gives $q=19.05$, so a load scoring $19.02$ does not alert; an empirical-tail rule that allows one of the twenty validation scores above the threshold would place it at $19$ and alert. Tied validation scores at the top can leave no validation load above $q$.
+
+The nominal $5\pct{}$ is not the false-alert probability of a new clean load. For $n=20$ and independent uniform scores it is $1-19.05/21=9.29\pct{}$. Under exchangeability without ties, and no distributional assumption, it lies between $1/21$ and $2/21$, because $q$ falls between the two largest validation scores. Both statements need the new load to be exchangeable with the validation loads; a source that drifts in time breaks that, and the rate can then be far higher. A split-conformal threshold would instead take the order statistic of rank $\lceil 0.95\,(n+1)\rceil$: for $n=16$ to $18$ that rank exceeds $n$, the threshold is $+\infty$ by convention and nothing alerts, a finite cutoff requires $n\ge19$, and for $n=19$ to $21$ it is the validation maximum, with a marginal false-alert probability of $1/(n+1)$ without ties. That is an average over validation samples, not a guarantee for the realised test set. No study used this conformal rule as its registered batch threshold.
+
+\paragraph{Retrospective matching (test labels)}
+Some analyses read recall off the test ROC curve at one false-alert rate. This uses the test labels to choose the operating point; it compares rankings after the fact and is not available to a deployed system.
+
+A label-free threshold is also compared with the common shortcut in which a contamination equal to the training prevalence sets the flag threshold, which reads training labels.
+
+\paragraph{What the budget implies}
+Three false-alert quantities differ: false positives per healthy unit, $\mathrm{FP}/(N-P)$ for $P$ positives; false discoveries per alert, $\mathrm{FP}/(\mathrm{TP}+\mathrm{FP})$; and the total alert fraction, $(\mathrm{TP}+\mathrm{FP})/N$. Under top-$k$, recall is at most $\min(1,k/P)$. A random ranking has expected recall $k/N$ and expected precision $P/N$, so a recall is read against $k/N$ and reported as excess recall in percentage points (Table~\ref{tab:profiles}). The unit studies inject $P=\max(\text{floor},k)$ positives, so $P$ is close to $k$: in the repetition study $P$ equals $k$ in 450 of 675 completed runs and exceeds it by 4 to 9 in the rest. Recall at $k$ is then close to precision at $k$, and absolute recall levels are specific to this prevalence.
+\begin{table*}[t]
+\caption{Decision profiles. $N$: eligible test units; $P$: injected positives; $k$: alerts. ``Random'' is the expectation of a random ranking; it is not defined for a threshold rule, whose alert count is not fixed.}
+\label{tab:profiles}
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrll@{}}
+\ltop
+\hd{Profile} & \hd{Split} & \hd{Budget $B$} & \hd{Floor on $N$} & \hd{$P$} & \hd{$k$} & \hd{Recall ceiling} & \hd{Random recall / precision}\\
+\lmid
+Unit, registered & $70/15/15$ & $1\pct{}$ & 1,000 & $\max(20,k)$ & $\lfloor BN\rfloor\ge10$ & $\min(1,k/P)$ & $k/N$ (about $1\pct{}$) / $P/N$\\
+Small source & $50/10/40$ & $10\pct{}$ & 100 & $\max(10,k)$ & $\lfloor BN\rfloor\ge10$ & $\min(1,k/P)$ & $k/N$ (about $10\pct{}$) / $P/N$\\
+Temporal batch & $40/20/40$ & $5\pct{}$ quantile & -- & $30\pct{}$ of test loads & not fixed & 1 & not defined / $0.30$\\
+\lbot
+\end{tabular}
+\end{table*}
 
 \subsection{Unit execution lifecycle}
 \label{sec:executor}

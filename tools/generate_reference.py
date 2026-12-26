@@ -122,10 +122,18 @@ def corpus_state(text: str) -> str:
         )
     }
     (groups, clusters), (reserved,), (stored, new) = found.values()
+    matrix = json.loads(
+        (ROOT / "verification/evidence/coverage/group_coverage_matrix_2026-12-23.json").read_text()
+    )
+    records = sum(
+        row["disposition"] == "pilot_evidence" or row["disposition"].startswith("exploratory_")
+        for row in matrix["rows"]
+    )
     sentence = (
-        f"- **Corpus and evidence state (2026-12-24):** {groups} registered provenance groups "
-        f"({clusters} linked clusters); exploratory studies have stored runs on {stored} of them "
-        f"and on {new} newly acquired tables; {reserved} groups are reserved and never evaluated. "
+        f"- **Corpus and evidence state (2026-12-24):** {groups} registered dataset records "
+        f"({clusters} provenance units); exploratory studies have stored runs on {records} records "
+        f"({stored} units) and, separately, on {new} newly acquired tables; {reserved} records are "
+        f"reserved, unexposed and never evaluated. "
         f"No confirmatory study has been run. See [`{name}`]({name})."
     )
     head, rest = text.split(MARK[0])

@@ -57,7 +57,7 @@ It does not confirm that one detector family is superior, it does not measure pe
 \paragraph{Status of the evidence}
 Scientific execution is gated by purpose. The design decisions of the exploratory programme were recorded on
 2026-12-04 and approved by the owner. The confirmatory purpose is not scopable in the executor and
-its execution is not authorized. \nEval{} of the \nGroups{} registered groups have been evaluated exploratorily,
+its execution is not authorized. \nEval{} of the \nGroups{} registered records (\nEvalUnits{} provenance units) have been evaluated exploratorily,
 none confirmatorily; the \nReservedGr{} reserve groups in \nReservedCl{} clusters are unevaluated, and only
 \nUsableCl{} clusters are unexposed and usable for confirmation, against the \dReqReg{} that the registered
 sizing needs (Section~\ref{sec:capacity}). The evidence is kept in separate classes: exploratory studies of
@@ -133,7 +133,7 @@ MacrOData~\cite{ding2026macrodata} & classical, deep, foundation; $2{,}446$ data
 Agyemang~\cite{agyemang2024anomaly} & $5$ detectors, one simulated set & none & accuracy, precision, recall, $F_1$ & one outlier type\\
 Chen et al.~\cite{chen2025etlautoencoder} & autoencoder against $4$ neural models & not found & AUC, accuracy, precision, recall & types named, no per-type result\\
 \lmid
-This paper & $17$ registry detectors in three families plus native constraint baselines (all but the one-class SVM ran at unit level, the neural ones on P-TAB); \nGroups{} provenance groups; synthetic generators & chronological partitions with boundary dropping; registered temporal batches & recall at a matched alert budget (the achieved alert rate is a registered companion metric, not reported in every table) & mechanisms per protocol, one matching rule per unit\\
+This paper & $17$ registry detectors in three families plus native constraint baselines (all but the one-class SVM ran at unit level, the neural ones on P-TAB); \nGroups{} provenance groups; synthetic generators & hash splits, time order for series; time-ordered temporal batches & recall at a matched alert budget (the achieved alert rate is a registered companion metric, not reported in every table) & mechanisms per protocol, one matching rule per unit\\
 \lbot
 \end{tabular}
 \end{table*}

@@ -614,13 +614,51 @@ for _tag, _name in (("old", "EOne"), ("new", "EThree")):
     put("sd" + _name + "Lo", min(_sd), ".2f"); put("sd" + _name + "Hi", max(_sd), ".2f")
     _n = [a[_tag]["analysis"]["n"] for k, a in _e3x.items() if k.startswith("P-TAB")]
     put("n" + _name + "PerArmLo", min(_n)); put("n" + _name + "PerArmHi", max(_n))
-# the report predates the correction of 2026-12-23: two pilot groups never produced a result
-assert _e4i["groups_evaluated"] == _mx["counts"]["attempted_without_result"] + sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
-put("nEvalBeforeE4", _e4i["groups_evaluated"] - _cov["counts"]["exploratory_evaluation_e4"])
-put("nUnused", _e4i["groups"] - _e4i["groups_evaluated"])
-_rc4 = _e4i["reason_codes"]
-put("uLoadFailed", _rc4["load_failed"]); put("uBelowSmall", _rc4["below_small_source_floor"])
-put("uRepresented", _rc4["represented_in_cluster"]); put("uInjection", _rc4["injection_not_possible"]); put("uRefused", _rc4["refused_below_floor"])
+# ---- corpus flow, from the coverage matrix of 2026-12-23 (the current disposition of every record)
+# The small-source inventory of 2026-12-06 is kept unchanged: it predates the correction of 2026-12-23 and counts
+# as evaluated two records whose runs all failed, so its totals are checked against the matrix and never quoted.
+_by_disp: dict[str, list] = {}
+for _row in _mx["rows"]:
+    _by_disp.setdefault(_row["disposition"], []).append(_row)
+_before = ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3")
+_evaluated = (*_before, "exploratory_evaluation_e4")
+_reserved = ("reserved_holdout", "reserved_outcome_exposed")
+_other = ("descriptive_profile_only", "excluded_with_evidence", "attempted_without_result")
+
+
+def _records(*names):
+    return sum(len(_by_disp[n]) for n in names)
+
+
+def _units(*names):
+    return len({r["cluster"] for n in names for r in _by_disp[n]})
+
+
+put("nEvalBeforeE4", _records(*_before)); put("nEvalE4", _records("exploratory_evaluation_e4"))
+assert _e4i["groups_evaluated"] == _records(*_evaluated, "attempted_without_result")
+assert _records(*_before) + _records("exploratory_evaluation_e4") == _records(*_evaluated) == RAW["nEval"]
+assert _records(*_evaluated, *_reserved, *_other) == R["groups_acquired"]
+_flow = [
+    ("Evaluated before the small-source study", _before), ("Evaluated in the small-source study", ("exploratory_evaluation_e4",)),
+    ("\\textbf{Evaluated}", _evaluated), ("Reserved, unexposed", ("reserved_holdout",)),
+    ("Reserved, outcome-exposed", ("reserved_outcome_exposed",)), ("\\textbf{Reserved}", _reserved),
+    ("Described only", ("descriptive_profile_only",)), ("Excluded with recorded evidence", ("excluded_with_evidence",)),
+    ("Attempted without a result", ("attempted_without_result",)), ("\\textbf{Other}", _other),
+]
+RAW["flow"] = [[label, _records(*names), _units(*names)] for label, names in _flow]
+RAW["flow"].append(["\\textbf{Registered}", R["groups_acquired"], R["clusters_total"]])
+put("nEvalUnits", _units(*_evaluated)); put("nOtherGroups", _records(*_other))
+assert _units(*_evaluated, *_reserved, *_other) == R["clusters_total"]
+_ledger = (ROOT / "verification/studies/run_count_reconciliation_2026-12-23.md").read_text()
+for _label, _nm in (("logged attempt lines", "Attempts"), ("distinct attempted runs", "Configurations")):
+    put("n" + _nm, int(re.search(rf"\| {_label} \| ([\d,]+) \|", _ledger).group(1).replace(",", "")))
+_st = re.search(r"Stored results: ([\d,]+),", _ledger).group(1)
+put("nStored", int(_st.replace(",", "")))
+put("nStoredUsed", int(re.search(r"so\s+([\d,]+) configurations are used", _ledger).group(1).replace(",", "")))
+_e5w = j(EVID / "exploratory-e5-non-uci-2026-12-19/group_cluster_mapping.json")["curators"]
+put("nPanel", len(_e5w)); put("nPanelUnstated", sum(v.startswith("unstated:") for v in _e5w.values()))
+put("nPanelCurators", len(set(_e5w.values())))
+assert all(k.startswith("openml_") for k in _e5w)  # one provider
 
 # study ledger of the exploratory program (constants asserted against the cross-study synthesis)
 _syn = (ROOT / "verification/studies/cross_study_synthesis_2026-12-05.md").read_text()
