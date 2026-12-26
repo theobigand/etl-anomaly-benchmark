@@ -246,17 +246,17 @@ def build(deck, d):
     sv += G(shape("t", 340, 150, 15, "fault") + T(230, 112, "early warning", 24, "t-fault", "middle"), 2, "pop")
     sv += G('<path d="M600 0V240" class="k s-fg" style="stroke-width:4"/>' + T(600, 262, "onset", 24, "", "middle"), 2, "rise")
     sv += T(0, 330, "Sudden fault", 26, "tag m") + '<path d="M0 520H640" class="k2 s-mut" style="stroke-width:2"/>'
-    sv += G('<path d="M0 480H590 L600 350" class="k s-data" style="stroke-width:6"/><path d="M600 290V540" class="k s-fg" style="stroke-width:4"/>' + T(600, 562, "onset", 24, "", "middle") + T(250, 440, "no precursor in the signals", 24, "tx m", "middle"), 3, "rise")
+    sv += G('<path d="M0 480H590 L600 350" class="k s-data" style="stroke-width:6"/><path d="M600 290V540" class="k s-fg" style="stroke-width:4"/>' + T(600, 562, "onset", 24, "", "middle") + T(250, 440, "no designed precursor", 24, "tx m", "middle"), 3, "rise")
     nums = G(T(780, 70, f"{po['progressive_degradation_recall']:.2f}", 90, "t-ok") + T(780, 116, "recall, progressive degradation", 24, "tx"), 2, "rise") + \
            G(T(780, 260, f"{po['sudden_fault_recall']:.2f}", 90, "t-fault") + T(780, 306, "recall, sudden fault", 24, "tx"), 3, "rise") + \
            G(T(780, 420, f"AUPRC {po['test_auprc']:.2f}   F1 {po['test_f1_at_10pct_val_fpr']:.2f}", 30) + T(780, 456, "F1 at 10% validation false-positive rate", 22, "tx m") + T(780, 496, f"benign runs flagged: {po['normal_benign_fpr']:.2f}", 24, "tx") +
              TW(780, 540, "Pre-onset prediction is scored separately from detection after onset.", 22, 52, "tx m"), 4, "rise")
-    body = svg(1440, 640, sv + nums, "Progressive degradation gives an early warning before onset; a sudden fault has no precursor", 80, 236)
-    deck.add("preonset", "blue", "Evidence: AIOps, synthetic data", "Warning before onset needs a precursor", body, [
+    body = svg(1440, 640, sv + nums, "Recall before onset is low for progressive degradation and lower for sudden faults", 80, 236)
+    deck.add("preonset", "blue", "Evidence: AIOps, synthetic data", "Early warning was limited for both kinds of fault", body, [
         "Failure prediction, on the synthetic AIOps corpus. It is exploratory.",
         "[step 1] A progressive degradation: a signal drifts upward towards a failure.",
         f"[step 2] The warning level is crossed before the onset, so a warning is raised early. Recall for this kind of fault is {po['progressive_degradation_recall']:.2f}.",
-        f"[step 3] A sudden fault has no precursor in the signals, so there is nothing to predict from. Recall here is {po['sudden_fault_recall']:.2f}, which is what one should expect.",
+        f"[step 3] A sudden fault has no designed precursor. Recall here is {po['sudden_fault_recall']:.2f}. Most faults of both kinds were not flagged before onset.",
         f"[step 4] Overall on the test split: AUPRC {po['test_auprc']:.2f} and F1 {po['test_f1_at_10pct_val_fpr']:.2f} at ten percent validation false-positive rate; benign runs are flagged at {po['normal_benign_fpr']:.2f}. Prediction before onset is scored separately from detection after onset so the two cannot flatter each other.",
     ], steps=4, frames=(2, 4), layout="timeline animation")
 
@@ -438,7 +438,7 @@ def build(deck, d):
         sv += G(rect(x, 290, 340, 150, "fg", hollow=True, rx=14, dash=True, sw=3) + T(x + 18, 346, f"{i+1}", 44, "t-data") + TL(x + 66, 332, ls, 24, 30), i + 1, "rise")
         if i < 3:
             sv += G(arrow(x + 343, 365, x + 362, 365, "fg", 3, dash=True), i + 1, "fade")
-    sv += G(TW(0, 520, f"The deficit is {d.PROG['required'] - d.PROG['usable_cap']} clusters, at least {d.PROG['required'] - d.PROG['usable_cap'] + 1} since one registered cluster is below the structural floor. Confirmation is not feasible or authorised.", 26, 100), 4, "rise")
+    sv += G(TW(0, 520, f"Shortfall: {d.PROG['required'] - d.PROG['usable_cap']} counting all {d.PROG['usable_cap']} unexposed clusters (optimistic), {d.PROG['required'] - d.PROG['strict_cap']} counting the {d.PROG['strict_cap']} strictly eligible. Confirmation is not feasible or authorised.", 26, 100), 4, "rise")
     sv += G(TW(0, 612, "Expected: one figure per protocol, recall at a given alert budget for each detector family, with uncertainty.", 24, 110, "tx m"), 4, "rise")
     body = svg(1440, 680, sv, "No reserve cluster evaluated; four conditions stand before a sealed confirmatory run", 80, 196)
     deck.add("status", "ink", "Scientific status", "No confirmatory result yet, by design", body, [
