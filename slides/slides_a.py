@@ -204,7 +204,7 @@ def build(deck, d):
     once, tw, th = d.mult[1], d.mult[2], d.mult[3]
     assert once + 2 * tw + 3 * th == n_p
     right = (G(T(0, 100, str(n_g), 120, "t-data") + T(260, 56, "provenance groups", 32) + T(260, 94, "each source pinned by a verified digest", 24, "tx m"), 0, "rise") +
-             G(T(0, 300, str(n_c), 120, "t-alt") + T(260, 256, "linked clusters", 32) + T(260, 294, f"groups sharing a creator are linked: {n_g-n_c} fewer", 24, "tx m"), 2, "rise") +
+             G(T(0, 300, str(n_c), 120, "t-alt") + T(260, 256, "linked clusters", 32) + T(260, 294, f"declared shared lineage links groups: {n_g-n_c} fewer", 24, "tx m"), 2, "rise") +
              G(T(0, 500, str(n_p), 120, "t-fault") + T(260, 456, "category participations", 32) + T(260, 494, f"{once} groups once, {tw} twice, {th} three times", 24, "tx m"), 3, "rise"))
     foot = G(T(0, 556, "Evaluation counts participations. Inference uses the source cluster.", 24, "tx") + T(0, 590, "Independence is judged at the cluster.", 24, "tx"), 3, "rise")
     body = (svg(520, 560, base + sq, f"Grid of {n_g} groups with four linked pairs and groups that take part more than once", 80, 235) +
@@ -361,14 +361,14 @@ def build(deck, d):
     seal = G(f'<rect x="{17*56+120-6}" y="{uy-8}" width="{3*56-6}" height="60" fill="url(#hatch-white)" opacity=".9"/>' +
              T(17 * 56 + 120 - 6, uy + 100, "sealed until the run is authorised", 22, "tx"), 3, "rise")
     inj = ""
-    for u in (14, 16, 17, 19):
+    for u in (17, 19):
         x = u * 56 + dx_units[u] + 22
         inj += G(shape("d", x, uy + 22, 16, "fault") + cross(x, uy + 22, 6, "bg", 3), 4, "pop", d=(u - 14) * 40)
     inj += G(T(14 * 56 + 60, uy + 140, "faults injected after the split", 26, "t-fault") + T(14 * 56 + 60, uy + 172, "into the test partition only; train stays clean", 22, "tx"), 4, "rise")
     det = G(pill(0, 330, 360, 90, "Detector: fit on train", "data", 26) + arrow(360, 375, 520, 375, "fg", 4) +
-            pill(530, 330, 380, 90, "Threshold from alert budget", "fg", 26, fill=False) + arrow(910, 375, 1070, 375, "fg", 4) +
+            pill(530, 330, 380, 90, "Alert volume from budget", "fg", 26, fill=False) + arrow(910, 375, 1070, 375, "fg", 4) +
             pill(1080, 330, 360, 90, "Score test, count recall", "alt", 26), 5, "rise")
-    note = G(T(0, 480, "Temporal-batch path: 100 batches in time order, reference, validation, test. Thresholds never read a test label.", 24, "tx m"), 5, "fade")
+    note = G(T(0, 480, "Temporal-batch path: reference, validation, test in time order; threshold frozen on clean validation scores.", 24, "tx m"), 5, "fade")
     body = svg(1440, 600, "<g>" + sq + pb + seal + inj + det + note + "</g>", "Twenty units are split 70, 15, 15; faults are injected after the split; the detector is fitted on train only", 80, 232)
     body += D('<span class="tag t-data" style="font-size:22px">One group, one run. Illustration with twenty units.</span>', 1, "fade", style="position:absolute;left:80px;top:760px")
     deck.add("design", "blue", "Experimental design", "Partition first, inject second, fit on train only", body, [
@@ -376,8 +376,8 @@ def build(deck, d):
         "[step 1] The units of one source group, in order. For P-TAB these are rows, for P-TS windows, and so on. Twenty units here for illustration.",
         "[step 2] First, the partition: seventy, fifteen, fifteen, leak-free. For the temporal-batch path the split is by time instead.",
         "[step 3] The test part is sealed. It is not read until the run is authorised.",
-        "[step 4] Second, injection happens after the split. The faults go into validation and test units, and never into train, so the fit never sees them.",
-        "[step 5] Third, thresholds. An alert budget is a share of the unlabelled fit rows that a detector may flag. The threshold is the one minus budget quantile of scores on those rows. It never reads a test label, a test score or the training prevalence.",
+        "[step 4] Second, injection happens after the split. The faults go into the test units only; train and validation stay clean.",
+        "[step 5] Third, decisions. In the unit studies a detector alerts on the highest test scores, a number fixed by the budget, without reading a label. On temporal batches the threshold is the 0.95 quantile of clean validation scores.",
     ], steps=5, frames=(2, 4, 5), layout="partition animation")
 
     # ---------------------------------------------------------------- 13 operators
@@ -495,9 +495,9 @@ def build(deck, d):
         hist += G(f'<rect x="{i*bw}" y="{290-v}" width="{bw-4}" height="{v}" class="f-data"/>', 1, "gy", d=i * 15)
     q_i = 11
     tail = G("".join(f'<rect x="{i*bw}" y="{290-hv_[i]}" width="{bw-4}" height="{hv_[i]}" class="f-fault"/>' for i in range(q_i, hist_n)) +
-             f'<path d="M{q_i*bw-2} 90V300" class="k s-fault" style="stroke-width:5"/>' + T(q_i * bw - 12, 80, "threshold", 24, "t-fault", "end") +
-             T(hist_n * bw, 338, "top share = alert budget", 22, "tx", "end"), 2, "rise")
-    left = G(T(0, -20, "Fit: scores of unlabelled fit rows", 26, "") , 1, "rise") + hist + tail + f'<path d="M-6 291H{hist_n*bw}" class="k s-fg" style="stroke-width:3"/>' + T(0, 330 + 28, "score", 22, "tx m")
+             f'<path d="M{q_i*bw-2} 90V300" class="k s-fault" style="stroke-width:5"/>' + T(q_i * bw - 12, 80, "k-th score", 24, "t-fault", "end") +
+             T(hist_n * bw, 338, "k highest = alert budget", 22, "tx", "end"), 2, "rise")
+    left = G(T(0, -20, "Test-unit scores, distribution", 26, "") , 1, "rise") + hist + tail + f'<path d="M-6 291H{hist_n*bw}" class="k s-fg" style="stroke-width:3"/>' + T(0, 330 + 28, "score", 22, "tx m")
     n_t = 36
     inj_idx = {5, 13, 22, 30}
     tv = []
@@ -518,18 +518,18 @@ def build(deck, d):
     tp = sum(1 for i in inj_idx if tv[i] > thr)
     alerts = sum(1 for v in tv if v > thr)
     marks = "".join(shape("d", i * bw2 + 8, 322, 7, "fault") for i in sorted(inj_idx))
-    right = G(T(0, -20, "Score: test units, threshold carried over", 26), 3, "rise") + right + G(marks + T(0, 358, "diamond: fault injected after the split", 22, "tx m"), 4, "rise")
+    right = G(T(0, -20, "Alerts: the k highest test scores", 26), 3, "rise") + right + G(marks + T(0, 358, "diamond: fault injected after the split", 22, "tx m"), 4, "rise")
     res = G(T(0, 34, f"{alerts} alerts", 38, "t-fault") + T(0, 74, f"{tp} of {len(inj_idx)} injected faults found: recall {tp}/{len(inj_idx)}", 28) + T(0, 108, f"{alerts-tp} alert on a clean unit", 24, "tx m"), 4, "rise")
     eq = G(T(0, 30, "Every detector gets the same alert volume: recall is compared at equal budget.", 28), 5, "rise")
-    body = (svg(480, 380, left, "Histogram of fit scores with the alert-budget tail", 80, 280) +
-            svg(760, 380, right, "Test unit scores with the carried-over threshold and alerts", 640, 280) +
+    body = (svg(480, 380, left, "Histogram of test scores with the alert-budget tail", 80, 280) +
+            svg(760, 380, right, "Test unit scores with the top-k cut and alerts", 640, 280) +
             svg(800, 130, res, "Alert count and recall", 640, 670) + svg(1440, 60, eq, "Equal alert volume rule", 80, 805))
     body += D('<span class="tag" style="font-size:20px;color:var(--mut)">Illustration with synthetic scores</span>', 1, "fade", style="position:absolute;right:80px;top:46px;white-space:nowrap")
-    deck.add("fitscore", "blue", "Detection approaches", "The alert budget fixes the threshold", body, [
+    deck.add("fitscore", "blue", "Detection approaches", "The alert budget fixes the number of alerts", body, [
         "How a detector turns scores into alerts, and why the comparison is fair. The scores on this slide are an illustration, not results.",
-        "[step 1] A detector is fitted on the train part, and the unlabelled fit rows get scores.",
-        "[step 2] The alert budget is a share of those fit rows that may be flagged. The threshold is the one-minus-budget quantile of the fit scores. It never reads a test label or a test score.",
-        "[step 3] The same threshold is carried to the test units. Everything above it is an alert.",
+        "[step 1] A detector is fitted on the train part, then scores the test units.",
+        "[step 2] The alert budget B gives k, the floor of B times the number of test units. The rule reads no label.",
+        "[step 3] The k highest test scores are alerts. It ranks a whole batch at once, so it is not a threshold for one unit on arrival. Temporal batches instead freeze a threshold on clean validation scores.",
         "[step 4] Because faults were injected after the split, we know which test units are faulty. Recall at this budget is the share of injected faults that raised an alert. In the illustration, one fault is missed and one clean unit raises an alert.",
         "[step 5] Without equal alert volume a detector can look better just by alerting more. So every detector is compared at the same budget.",
     ], steps=5, frames=(2, 4), layout="two-panel chart")
@@ -547,7 +547,7 @@ def build(deck, d):
         sv += box + G(dots, 1, "rise", d=gi * 50)
         sv += G(shape("d", x + 102, 330, 26, "fault") if False else shape("s", x + 102, 330, 22, "data"), 3, "pop", d=gi * 50)
         sv += G(f'<path d="M{x+102} 258V300" class="k s-data" style="stroke-width:4"/>', 3, "draw", extra='pathLength="1"', d=gi * 50)
-    sv += G(f'<rect x="{gx[2]-12}" y="-46" width="{gx[3]-gx[2]+229}" height="448" rx="18" class="k s-alt dash" style="stroke-width:4"/>' + T(gx[2] + 16, 386, "one cluster: same creator", 24, "t-alt"), 4, "pop")
+    sv += G(f'<rect x="{gx[2]-12}" y="-46" width="{gx[3]-gx[2]+229}" height="448" rx="18" class="k s-alt dash" style="stroke-width:4"/>' + T(gx[2] + 16, 386, "one cluster: shared lineage", 24, "t-alt"), 4, "pop")
     sv += G(T(0, 440, "Rows inside a group are repeated measures: they tighten that group and nothing more.", 24, "tx m"), 2, "fade") + G(T(0, 484, "One paired difference per source group, at a matched alert budget", 28), 3, "rise")
     sv += G(T(0, 528, "Sample size: groups per stratum, nearer the cluster count. Holm or Bonferroni for many comparisons.", 24, "tx"), 5, "rise")
     body = svg(1440, 560, "<g transform=\"translate(0,40)\">" + sv + "</g>", "Six source groups, each with many rows, each reduced to one paired difference; two groups form one cluster", 80, 250)

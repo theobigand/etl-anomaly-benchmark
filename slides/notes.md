@@ -128,9 +128,9 @@ The experimental design has three rules that I fix before any run.
 
 [step 3] The test part is sealed. It is not read until the run is authorised.
 
-[step 4] Second, injection happens after the split. The faults go into validation and test units, and never into train, so the fit never sees them.
+[step 4] Second, injection happens after the split. The faults go into the test units only; train and validation stay clean.
 
-[step 5] Third, thresholds. An alert budget is a share of the unlabelled fit rows that a detector may flag. The threshold is the one minus budget quantile of scores on those rows. It never reads a test label, a test score or the training prevalence.
+[step 5] Third, decisions. In the unit studies a detector alerts on the highest test scores, a number fixed by the budget, without reading a label. On temporal batches the threshold is the 0.95 quantile of clean validation scores.
 
 ## 13  Every injected evaluation follows the same twelve steps  (step grid, paper, 3 steps)
 
@@ -180,15 +180,15 @@ The detectors come in three families behind one interface.
 
 [step 4] Three counts, three states. Compatible and implemented is engineering: 85 cells. Scientifically executed is a different state: 42 cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.
 
-## 18  The alert budget fixes the threshold  (two-panel chart, blue, 5 steps)
+## 18  The alert budget fixes the number of alerts  (two-panel chart, blue, 5 steps)
 
 How a detector turns scores into alerts, and why the comparison is fair. The scores on this slide are an illustration, not results.
 
-[step 1] A detector is fitted on the train part, and the unlabelled fit rows get scores.
+[step 1] A detector is fitted on the train part, then scores the test units.
 
-[step 2] The alert budget is a share of those fit rows that may be flagged. The threshold is the one-minus-budget quantile of the fit scores. It never reads a test label or a test score.
+[step 2] The alert budget B gives k, the floor of B times the number of test units. The rule reads no label.
 
-[step 3] The same threshold is carried to the test units. Everything above it is an alert.
+[step 3] The k highest test scores are alerts. It ranks a whole batch at once, so it is not a threshold for one unit on arrival. Temporal batches instead freeze a threshold on clean validation scores.
 
 [step 4] Because faults were injected after the split, we know which test units are faulty. Recall at this budget is the share of injected faults that raised an alert. In the illustration, one fault is missed and one clean unit raises an alert.
 
@@ -546,7 +546,7 @@ None of these is hidden in an appendix. They are the reason the claims on the ne
 
 [step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: 57 clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.
 
-[step 2] Three: platform evidence is synthetic, one fixture and one synthetic corpus. Four: the effective sample is the source group, and groups cluster by creator.
+[step 2] Three: platform evidence is synthetic, one fixture and one synthetic corpus. Four: the effective sample is the source group, and groups with declared shared lineage form one cluster.
 
 [step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. A second synthetic study tuned five classical detectors and moved the one-class SVM from third to first, so defaults can reorder detectors. A calibration study showed the registered relational rule raising false alerts on clean loads at 0.135 against a budget of 0.05 with forty loads, so an amendment is registered for exploratory use. On fifteen real keys with natural orphans the rate was 0.12 for the registered rule in file order and 0.075 when rows were assigned to loads at random, so the excess comes from the order of the rows, not from the rule alone. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
 
@@ -574,7 +574,7 @@ Counts come from the utilisation ledger of 2026-11-26, before the exploratory st
 
 ## B3  Per-category ledger  (table, paper, 0 steps)
 
-The per-category ledger. Executable is a dry-run outcome. Natural labels count groups that carry labels from their own source.
+The per-category ledger. Batch-path acceptance is a dry-run outcome. Natural labels count groups that carry labels from their own source.
 
 ## B4  Five disjoint cohorts (design-time allocation)  (table, paper, 0 steps)
 

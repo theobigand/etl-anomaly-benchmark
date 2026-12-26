@@ -16,7 +16,7 @@ num	key	theme	layout	steps	frames	section	title
 15	visibility	ink	lens	3	2	Experimental design	A numeric featuriser caps what detectors see
 16	sec2	sun	section	0		Part two	
 17	detectors	paper	matrix	4		Detection approaches	20 detectors, 88 cells, 85 with a technical path
-18	fitscore	blue	two-panel chart	5	2,4	Detection approaches	The alert budget fixes the threshold
+18	fitscore	blue	two-panel chart	5	2,4	Detection approaches	The alert budget fixes the number of alerts
 19	inference	paper	hierarchy	5		Evaluation design	The unit of inference is the source cluster
 20	sec3	sun	section	0		Part three	
 21	arch	ink	layer bands	6	3	Integrated architecture	One data path through six layers
