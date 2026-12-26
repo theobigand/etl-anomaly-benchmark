@@ -26,7 +26,7 @@ alert channels, family selection away from the test table, temporal representati
 
 | Order | Question | Value | Feasibility | Window | Depends on |
 |---:|---|---|---|---|---|
-| 1 | How much of the domain-rule advantage comes from reading test rows, and which constraint class carries it? | removes the main internal-validity objection | high: rules only, stored runs reused | January | [protocol](KNOWLEDGE_SOURCE_PROTOCOL_2026-12-26.md) |
+| 1 | How much of the domain-rule advantage comes from reading test rows, and which constraint class carries it? | removes the main internal-validity objection | high: rules only, stored runs reused | done 2026-12-26: not mainly test rows; range constraints | [results](../../verification/studies/knowledge_source_results_2026-12-26.md) |
 | 2 | Can natural ETL faults from two independent producers be evaluated? (#521) | the largest gap | uncertain: depends on finding a second source | January to March | public correction logs; contacting a producer is a separate decision |
 | 3 | Does the main contrast hold under a fault generator written by others? | external validity of every injected result | medium: needs a published corruption library mapped to the units | February to March | protocol; exposed tables only |
 | 4 | How many clean loads does a label-free threshold need, and what does drift cost? | turns a negative result into usable guidance | high: retained scores | March to April | the calibration study |

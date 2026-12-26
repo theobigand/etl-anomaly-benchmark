@@ -1,0 +1,18 @@
+{
+ "study": "knowledge-source-2026-12-26",
+ "purpose": "exploratory",
+ "evidence_class": "injected",
+ "approved": "owner approved, 2026-12-26",
+ "protocol": "docs/roadmap/KNOWLEDGE_SOURCE_PROTOCOL_2026-12-26.md",
+ "protocol_sha256": "5fc43bb805e10794389b0d93e93e8fc24b2f2b126db249edb0ff10d07159825e",
+ "commit": "149ca83d0fc28af4e59cc7379ef11b4e3c4d0441",
+ "tables": [
+  "openml_40536",
+  "openml_981",
+  "openml_43642",
+  "openml_43963",
+  "openml_46147",
+  "openml_46939"
+ ],
+ "reserve_access": false
+}
