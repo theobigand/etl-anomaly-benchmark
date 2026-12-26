@@ -544,6 +544,10 @@ First line of each module docstring and its public functions and classes. Module
   * `load_log`, `cut`, `run`, `study`, `summarise`, `main`
 * `tools/evidence_ledger.py`: One table of every stored experimental run, rebuilt from the durable store (post hoc).
   * `method_of`, `read_run`, `origin`, `attempts`, `run_directories`, `build`, `main`
+* `tools/external_generator/generate.py`: Faults from tab_err for one test partition. Runs in the pinned environment of requirements.txt,
+  * `frame`, `plain`, `generate`
+* `tools/external_generator_study.py`: The four-condition comparison with faults from a library written by others (issue #538).
+  * `payload`, `same`, `apply`, `evaluate`, `seeds`, `load`, `gate`, `run`, `by_kind`, `contrasts`, `internal_cells`, `report`, `main`
 * `tools/factorial_analysis.py`: Registered analysis of the factorial pilot (exploratory_e10_factorial_2026-12-20).
   * `reading`, `load`, `family_values`, `comparison_contrasts`, `resource_interaction`, `operator_effects`, `variance_shares`, `rankings`, `cost`, `replicate`, `analyse`, `main`
 * `tools/factorial_pilot_spec.py`: Write the study specifications of the factorial pilot (registration: verification/studies).
