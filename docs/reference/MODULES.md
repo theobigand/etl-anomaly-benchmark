@@ -489,7 +489,7 @@ First line of each module docstring and its public functions and classes. Module
 * `tools/affected.py`: Select the tests a change can affect, from the domain map of docs/architecture/boundaries.json.
   * `dependents`, `imported_domains`, `name_map`, `names_file`, `select`, `changed_files`, `main`
 * `tools/alert_channels.py`: Separate rule and model alert channels at a fixed budget (issue #524).
-  * `cutoff`, `split`, `score_validation`, `cluster_rows`, `interval`, `summarise`, `main`
+  * `cutoff`, `split`, `score_validation`, `cluster_rows`, `interval`, `summarise`, `by_dataset`, `main`
 * `tools/assistant/evaluate.py`: Run the fixed task set with the model and with the rule based baseline, and count the outcomes.
   * `correct`, `summary`, `evaluate`, `main`
 * `tools/backup_evidence.py`: Archive evidence directories to another device and verify every archived byte.
@@ -557,7 +557,7 @@ First line of each module docstring and its public functions and classes. Module
 * `tools/factorial_pilot_spec.py`: Write the study specifications of the factorial pilot (registration: verification/studies).
   * `sizes_of`, `level_of`, `build`, `main`
 * `tools/family_selection.py`: Family selection outside the test table, from stored runs (issue #525).
-  * `load`, `score`, `pick`, `family_values`, `per_table`, `summarise`, `analyse`, `main`
+  * `load`, `score`, `pick`, `family_values`, `per_table`, `summarise`, `analyse`, `costs`, `main`
 * `tools/family_sizing.py`: Sample size of the confirmatory contrast family under coherent scenarios, before any outcome.
   * `pvalues`, `rejections`, `criteria`, `smallest`, `run`, `main`
 * `tools/fault_inventory.py`: Machine-readable inventory of the fault operators and of the taxonomy coverage, read from source.

@@ -601,6 +601,7 @@
     "tests/test_detector_tuning_study.py",
     "tests/test_drift_contracts.py",
     "tests/test_factorial_analysis.py",
+    "tests/test_family_selection.py",
     "tests/test_fit_cap_analysis.py",
     "tests/test_mechanism_analysis.py",
     "tests/test_ml.py",
