@@ -1,11 +1,14 @@
 # Independent backup: record (2026-12-22)
 
+> Historical record. Dedicated backups were discontinued on 2026-12-26
+> (`APPROVED_DECISIONS_2026-12-26_BACKUPS.md`); nothing below is an open obligation.
+
 **Status: the independent backup requirement is satisfied** as of 2026-12-22.
 
 | Item | Value |
 |---|---|
 | Destination | `<backup drive>` |
-| Device | USB removable drive, 63.7 GB, FAT32, volume UUID 8E6C28E0-7389-37F5-86DA-9DF3CFF59422 |
+| Device | USB removable drive, 63.7 GB, FAT32 |
 | Independence | a physically separate USB device (`diskutil`: external, physical); the internal disk is Apple Fabric |
 | Format | one `tar.zst` stream per directory, split into parts under 2 GiB; tool `tools/backup_evidence.py` |
 | Verification | parts read back from the drive, every member hashed and compared with the source, every `MANIFEST*.sha256` checked against the archived bytes, part digests recorded in `RECORD-*.json` on the drive |

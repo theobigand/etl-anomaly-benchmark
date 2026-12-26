@@ -9,7 +9,7 @@ proof. Issues stay open where a criterion is unmet.
 
 All 437 tasks now have a status checked against content: 362 completed, 17 superseded, 40 closed as
 documented limitations, 9 deferred, 9 waiting for the owner, none unverified. The injection diagram,
-the technical deck, the reproduction and the encrypted-backup procedure are done. The dated
+the technical deck and the reproduction are done. The dated
 sections below replace the earlier list.
 
 ## Before submission (owner)
@@ -25,13 +25,6 @@ sections below replace the earlier list.
 | Item | Issue |
 |---|---|
 | Timed rehearsals; Safari, VoiceOver and projector checks; packaging | #272 |
-
-## Scientific preservation (owner)
-
-| Item | Where |
-|---|---|
-| Run the encrypted backup with a passphrase, then decide about the unencrypted copy | [SEALED_BACKUP_2026-12-24.md](SEALED_BACKUP_2026-12-24.md) |
-| Second physical device kept elsewhere | same |
 
 ## Only if a confirmatory study is wanted
 

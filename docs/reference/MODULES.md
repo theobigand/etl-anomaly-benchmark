@@ -492,8 +492,6 @@ First line of each module docstring and its public functions and classes. Module
   * `cutoff`, `split`, `score_validation`, `cluster_rows`, `interval`, `summarise`, `by_dataset`, `main`
 * `tools/assistant/evaluate.py`: Run the fixed task set with the model and with the rule based baseline, and count the outcomes.
   * `correct`, `summary`, `evaluate`, `main`
-* `tools/backup_evidence.py`: Archive evidence directories to another device and verify every archived byte.
-  * `entries`, `write_archive`, `read_archive`, `check`, `verify`, `failed`, `main`
 * `tools/batch_matched_rate.py`: Batch pilot replay with retained scores, compared at matched false-alert rates (issue #522).
   * `rank_cutoff`, `matched_cutoff`, `rates`, `replay`, `points`, `differences`, `per_dataset`, `summarise`, `main`
 * `tools/batch_pilot_analysis.py`: Estimation step of the batch-level variance pilot (design addendum of 2026-12-19).
