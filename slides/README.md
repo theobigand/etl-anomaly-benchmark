@@ -51,6 +51,10 @@ make verify-slides                 # --check, content tests, then the QA in Chro
 | ? | help |
 | URL `#12` or `#12.3` | open slide 12 (at step 3) |
 
+Shorter oral paths: open `deck.html?path=brief` (10 slides), `?path=core` (17) or `?path=standard` (31). Next and previous
+stay on the path; `G`, Home, End and the overview still reach every slide, so the rest serves as reference for questions.
+The lists are in `build.py`.
+
 A toolbar with the same functions appears on mouse movement and on keyboard focus.
 
 Behaviour. State is a pure function of (slide, step), so backward navigation, replay and hash links are deterministic. A slide with steps opens at step 1 (its first group enters on arrival); steps 2 and up are presenter-controlled. Going back at step 1 leaves the slide. `prefers-reduced-motion: reduce` (or `?static`) shows every slide in its final state with no transitions and moves slide to slide.

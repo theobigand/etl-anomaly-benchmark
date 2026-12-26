@@ -36,18 +36,19 @@ num	key	theme	layout	steps	frames	section	title
 35	program	ink	stacked bar	3		Exploratory evidence	Exploratory studies cover 183 of 235 groups
 36	recurrence	paper	dot plot	3		Exploratory evidence	The rule-minus-ML contrast is not one number, and it recurs
 37	generator	ink	numerals	3		Exploratory evidence	The generator of a fault is part of the result
-38	fusion1	blue	numerals	4		Exploratory evidence	Rule and ML detectors miss different units, and plain rank fusion does not recover the difference
-39	cost1	paper	numerals	2		Exploratory evidence	Typical runs are cheap; nested pooled tables are the cost outlier
-40	isolated-cost	paper	numerals	3		Exploratory evidence	Neural detectors cost an order of magnitude more than a rule
-41	natural	paper	table	2		Exploratory evidence	On annotated telemetry the dataset decides more than the detector
-42	recalibration	paper	table	2		Exploratory evidence	Recalibration lowers false alerts, and on one dataset the recall with them
-43	calendar	paper	table	2		Exploratory evidence	Neither new representation improved ranking on calendar splits
-44	hybrid	paper	table	2		Exploratory evidence	Hybrid pipelines were not better than the rules at equal false alerts
-45	program_limits	ink	ruled rows	3		Exploratory evidence	What the exploratory program supports, and what it does not
-46	rqanswers	paper	ruled rows	4		Research questions	What the exploratory evidence answers, and what it leaves open
-47	status	ink	statement + chain	4		Scientific status	No confirmatory result yet, by design
-48	limits	paper	ruled rows	3		Limitations	Seven limits I would put in front of you myself
-49	conclusion	sun	closing	3		Conclusion	
+38	ranking	paper	dot plot	3		Central result	Which family leads depends on how its member is chosen
+39	fusion1	blue	numerals	4		Exploratory evidence	Rule and ML detectors miss different units, and plain rank fusion does not recover the difference
+40	cost1	paper	numerals	2		Exploratory evidence	Typical runs are cheap; nested pooled tables are the cost outlier
+41	isolated-cost	paper	numerals	3		Exploratory evidence	Neural detectors cost an order of magnitude more than a rule
+42	natural	paper	table	2		Exploratory evidence	On annotated telemetry the dataset decides more than the detector
+43	recalibration	paper	table	2		Exploratory evidence	Recalibration lowers false alerts, and on one dataset the recall with them
+44	calendar	paper	table	2		Exploratory evidence	Neither new representation improved ranking on calendar splits
+45	hybrid	paper	table	2		Exploratory evidence	Hybrid pipelines were not better than the rules at equal false alerts
+46	program_limits	ink	ruled rows	3		Exploratory evidence	What the exploratory program supports, and what it does not
+47	rqanswers	paper	ruled rows	4		Research questions	What the exploratory evidence answers, and what it leaves open
+48	status	ink	statement + chain	4		Scientific status	No confirmatory result yet, by design
+49	limits	paper	ruled rows	3		Limitations	Seven limits I would put in front of you myself
+50	conclusion	sun	closing	3		Conclusion	
 B1	b0	sun	section	0		Backup	
 B2	b1	paper	bar list	0		Backup: accounting	Seven stages per group, counted from the ledger
 B3	b2	paper	table	0		Backup: accounting	Per-category ledger

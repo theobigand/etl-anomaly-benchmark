@@ -45,8 +45,10 @@
     if (mode === 'live' && want < m) { step = 0; show(); var tgt = cur; setTimeout(function () { if (cur === tgt && step === 0) { step = m; show(); } }, 90); return; }
     step = want; show();
   }
-  function next() { stop(); if (mode !== 'live') return go(cur + 1, 0); if (step < max(slides[cur])) { step++; show(); } else if (cur < N - 1) go(cur + 1, 0); }
-  function prev() { stop(); if (mode !== 'live') return go(cur - 1, 0); if (step > min(slides[cur])) { step--; show(); } else if (cur > 0) go(cur - 1, max(slides[cur - 1])); }
+  var path = q.get('path');
+  function move(d) { for (var i = cur + d; i >= 0 && i < N; i += d) if (!path || (' ' + slides[i].dataset.paths + ' ').indexOf(' ' + path + ' ') >= 0) return i; return cur; }
+  function next() { stop(); if (mode !== 'live') return go(move(1), 0); if (step < max(slides[cur])) { step++; show(); } else if (move(1) !== cur) go(move(1), 0); }
+  function prev() { stop(); if (mode !== 'live') return go(move(-1), 0); if (step > min(slides[cur])) { step--; show(); } else if (move(-1) !== cur) go(move(-1), max(slides[move(-1)])); }
   function reset() { stop(); step = min(slides[cur]); show(); }
   function replay() { stop(); if (mode !== 'live') return; step = 0; show(); var m = max(slides[cur]); if (!m) return;
     (function tick() { timer = setTimeout(function () { if (step < m) { step++; show(); tick(); } else timer = null; }, step === 0 ? 300 : 900); })(); }
@@ -96,8 +98,8 @@
     if (body.classList.contains('ovw')) { if (k === 'Escape' || k === 'o' || k === 'O') overview(false); return; }
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'Backspace') { e.preventDefault(); prev(); }
-    else if (k === 'PageDown') { e.preventDefault(); go(cur + 1, 0); }
-    else if (k === 'PageUp') { e.preventDefault(); go(cur - 1, max(slides[Math.max(0, cur - 1)])); }
+    else if (k === 'PageDown') { e.preventDefault(); go(move(1), 0); }
+    else if (k === 'PageUp') { e.preventDefault(); go(move(-1), max(slides[move(-1)])); }
     else if (k === 'Home') go(0, 0);
     else if (k === 'End') go(N - 1, max(slides[N - 1]));
     else if (k === 'r' || k === 'R') replay();

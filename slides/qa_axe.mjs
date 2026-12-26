@@ -1,9 +1,9 @@
 // axe-core 4.14.1 (installed package, no network) on every slide in its final state, plus overlay states.
-import {createRequire} from 'module'; const {chromium}=createRequire(import.meta.url)('playwright');
+import {createRequire} from 'module'; const pw=createRequire(import.meta.url)('playwright'); const engine=process.env.BROWSER||'chromium'; // or webkit, firefox
 import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 const here=path.resolve(process.env.DECK_DIR||path.dirname(fileURLToPath(import.meta.url))); // DECK_DIR=slides/tech checks the companion
 const axeSrc=fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'),'utf8');
-const b=await chromium.launch({executablePath:process.env.CH});const p=await b.newPage({viewport:{width:1600,height:900}});
+const b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.CH}:{});const p=await b.newPage({viewport:{width:1600,height:900}});
 await p.goto('file://'+here+'/deck.html?static');await p.waitForTimeout(300);await p.evaluate(axeSrc);await p.waitForTimeout(3200);
 const n=await p.evaluate(()=>deck.state().n);const agg={};
 for(let i=0;i<n;i++){

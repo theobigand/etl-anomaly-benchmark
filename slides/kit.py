@@ -184,7 +184,7 @@ class Deck:
             fr = f' data-frames="{",".join(str(f) for f in s["frames"])}"' if s["frames"] else ""
             out.append(f'<section class="slide {s["theme"]}" id="s-{s["key"]}" data-steps="{s["steps"]}" data-num="{s["num"]}" '
                        f'data-title="{html.escape(s["title"] or s["key"], quote=True)}" data-layout="{esc(s["layout"])}"{fr}{" data-intro" if s["steps"] else ""} '
-                       f'aria-label="{html.escape(s["title"] or s["key"], quote=True)}">{kick}{ttl}{s["body"]}{foot}<aside class="notes" hidden>{notes}</aside></section>')
+                       f'data-paths="{" ".join(s.get("paths", []))}" aria-label="{html.escape(s["title"] or s["key"], quote=True)}">{kick}{ttl}{s["body"]}{foot}<aside class="notes" hidden>{notes}</aside></section>')
         bar = ('<div id="bar" role="toolbar" aria-label="Presenter controls">'
                '<button data-act="prev" title="Previous step (Left arrow)">Prev</button><span id="pos" aria-live="polite"></span>'
                '<button data-act="next" title="Next step (Right arrow or Space)">Next</button><button data-act="replay">Replay</button>'

@@ -44,7 +44,16 @@ del deck.slides[n_before:]
 for slide in new:
     at = next(i for i, s in enumerate(deck.slides) if s["key"] == places[slide["key"]]) + 1
     deck.slides.insert(at, slide)
-css = (HERE / "engine/engine.css").read_text()
+# Shorter oral paths: open deck.html?path=<name>; next and previous stay on these slides, G still reaches every slide.
+BRIEF = ["title", "silent", "rq", "protocols", "design", "ranking", "generator", "hybrid", "limits", "conclusion"]
+CORE = BRIEF + ["gap", "fitscore", "inference", "recurrence", "natural", "rqanswers", "status"]
+STANDARD = CORE + ["faults", "contrib", "categories", "detectors", "visibility", "arch", "dataflow", "executor",
+                   "program", "fusion1", "recalibration", "isolated-cost", "verify", "program_limits"]
+by_key = {s["key"]: s for s in deck.slides}
+for name, keys in (("brief", BRIEF), ("core", CORE), ("standard", STANDARD)):
+    for key in keys:
+        by_key[key].setdefault("paths", []).append(name)
+css = ((HERE / "engine/tokens.css").read_text() + (HERE / "engine/engine.css").read_text())
 js = (HERE / "engine/engine.js").read_text()
 label = "ESILV M2 Data and AI · Thesis defence"
 (OUT / "deck.html").write_text(deck.render(css, js, label), encoding="utf-8")
