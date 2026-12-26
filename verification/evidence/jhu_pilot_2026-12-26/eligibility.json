@@ -1,0 +1,852 @@
+{
+ "cells_examined": 165,
+ "stop_rule": {
+  "incidents": 13,
+  "cells": 118,
+  "largest_share": 0.711864406779661,
+  "per_incident": {
+   "Correction for Brazil duplication": 1,
+   "Correction of source error for Atacama": 1,
+   "Correction of source error for Aysen": 1,
+   "Corrections for Iowa duplication": 2,
+   "Corrections for NC duplication": 5,
+   "Corrections for Nevada duplication": 2,
+   "Corrections for Sweden duplication": 6,
+   "Remove duplicate entry on 13/3/20; add 10544 cases on 22/4; adjust 11632 to 12872": 2,
+   "Scrapper double counted probable cases": 1,
+   "Scrapper source failed to update recreated using media reporting": 3,
+   "Update from error in product generation": 9,
+   "data source error": 1,
+   "remove duplicates": 84
+  },
+  "evaluable": false
+ },
+ "marks": [
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Okaloosa, Florida",
+   "day": "2020-04-13",
+   "commit": "8c4dde4af473c5b6173f522715098a70ed266518",
+   "incident": "data source error"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-01",
+   "commit": "33640a584cfe72958910c0a9620f4d0bcf36b159",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-02",
+   "commit": "6af1fed774d43186145c59942285c2b9fad83510",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-03",
+   "commit": "6527df458e3a2480d72d363212de12a098631a67",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-04",
+   "commit": "f7c2384622806d5297d16c314a7bc0b9cde24937",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-05",
+   "commit": "865c933c0f33f8ccaf4fddc45a13abdbe87036ee",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-06",
+   "commit": "73fd981c5de5d6a9337f3ab722dc0fc9363a999f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-07",
+   "commit": "1a68338bddea934490f772051121adad47bf543e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-08",
+   "commit": "5acaa8f852178af7f0c9eebfd0d5db746bbb2305",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-01",
+   "commit": "33640a584cfe72958910c0a9620f4d0bcf36b159",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-02",
+   "commit": "6af1fed774d43186145c59942285c2b9fad83510",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-03",
+   "commit": "6527df458e3a2480d72d363212de12a098631a67",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-04",
+   "commit": "f7c2384622806d5297d16c314a7bc0b9cde24937",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-05",
+   "commit": "865c933c0f33f8ccaf4fddc45a13abdbe87036ee",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-06",
+   "commit": "73fd981c5de5d6a9337f3ab722dc0fc9363a999f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-07",
+   "commit": "1a68338bddea934490f772051121adad47bf543e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-08",
+   "commit": "5acaa8f852178af7f0c9eebfd0d5db746bbb2305",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-01",
+   "commit": "33640a584cfe72958910c0a9620f4d0bcf36b159",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-02",
+   "commit": "6af1fed774d43186145c59942285c2b9fad83510",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-03",
+   "commit": "6527df458e3a2480d72d363212de12a098631a67",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-04",
+   "commit": "f7c2384622806d5297d16c314a7bc0b9cde24937",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-05",
+   "commit": "865c933c0f33f8ccaf4fddc45a13abdbe87036ee",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-06",
+   "commit": "73fd981c5de5d6a9337f3ab722dc0fc9363a999f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-07",
+   "commit": "1a68338bddea934490f772051121adad47bf543e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-08",
+   "commit": "5acaa8f852178af7f0c9eebfd0d5db746bbb2305",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, NM",
+   "day": "2020-04-01",
+   "commit": "33640a584cfe72958910c0a9620f4d0bcf36b159",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, NM",
+   "day": "2020-04-02",
+   "commit": "6af1fed774d43186145c59942285c2b9fad83510",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, NM",
+   "day": "2020-04-03",
+   "commit": "6527df458e3a2480d72d363212de12a098631a67",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, NM",
+   "day": "2020-04-04",
+   "commit": "f7c2384622806d5297d16c314a7bc0b9cde24937",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, NM",
+   "day": "2020-04-05",
+   "commit": "865c933c0f33f8ccaf4fddc45a13abdbe87036ee",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, NM",
+   "day": "2020-04-06",
+   "commit": "73fd981c5de5d6a9337f3ab722dc0fc9363a999f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, NM",
+   "day": "2020-04-07",
+   "commit": "1a68338bddea934490f772051121adad47bf543e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, NM",
+   "day": "2020-04-08",
+   "commit": "5acaa8f852178af7f0c9eebfd0d5db746bbb2305",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "McKinley, NM",
+   "day": "2020-04-01",
+   "commit": "33640a584cfe72958910c0a9620f4d0bcf36b159",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "McKinley, NM",
+   "day": "2020-04-02",
+   "commit": "6af1fed774d43186145c59942285c2b9fad83510",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "McKinley, NM",
+   "day": "2020-04-03",
+   "commit": "6527df458e3a2480d72d363212de12a098631a67",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "McKinley, NM",
+   "day": "2020-04-04",
+   "commit": "f7c2384622806d5297d16c314a7bc0b9cde24937",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "McKinley, NM",
+   "day": "2020-04-05",
+   "commit": "865c933c0f33f8ccaf4fddc45a13abdbe87036ee",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "McKinley, NM",
+   "day": "2020-04-06",
+   "commit": "73fd981c5de5d6a9337f3ab722dc0fc9363a999f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "McKinley, NM",
+   "day": "2020-04-07",
+   "commit": "1a68338bddea934490f772051121adad47bf543e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "McKinley, NM",
+   "day": "2020-04-08",
+   "commit": "5acaa8f852178af7f0c9eebfd0d5db746bbb2305",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Cibola, NM",
+   "day": "2020-04-01",
+   "commit": "33640a584cfe72958910c0a9620f4d0bcf36b159",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Cibola, NM",
+   "day": "2020-04-03",
+   "commit": "6527df458e3a2480d72d363212de12a098631a67",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Cibola, NM",
+   "day": "2020-04-04",
+   "commit": "f7c2384622806d5297d16c314a7bc0b9cde24937",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Cibola, NM",
+   "day": "2020-04-05",
+   "commit": "865c933c0f33f8ccaf4fddc45a13abdbe87036ee",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Cibola, NM",
+   "day": "2020-04-06",
+   "commit": "73fd981c5de5d6a9337f3ab722dc0fc9363a999f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Cibola, NM",
+   "day": "2020-04-07",
+   "commit": "1a68338bddea934490f772051121adad47bf543e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Cibola, NM",
+   "day": "2020-04-08",
+   "commit": "5acaa8f852178af7f0c9eebfd0d5db746bbb2305",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Socorro, NM",
+   "day": "2020-04-02",
+   "commit": "6af1fed774d43186145c59942285c2b9fad83510",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Socorro, NM",
+   "day": "2020-04-03",
+   "commit": "6527df458e3a2480d72d363212de12a098631a67",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Socorro, NM",
+   "day": "2020-04-05",
+   "commit": "865c933c0f33f8ccaf4fddc45a13abdbe87036ee",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Socorro, NM",
+   "day": "2020-04-06",
+   "commit": "73fd981c5de5d6a9337f3ab722dc0fc9363a999f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Socorro, NM",
+   "day": "2020-04-07",
+   "commit": "1a68338bddea934490f772051121adad47bf543e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, UT",
+   "day": "2020-04-02",
+   "commit": "6af1fed774d43186145c59942285c2b9fad83510",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, UT",
+   "day": "2020-04-03",
+   "commit": "6527df458e3a2480d72d363212de12a098631a67",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, UT",
+   "day": "2020-04-04",
+   "commit": "f7c2384622806d5297d16c314a7bc0b9cde24937",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, UT",
+   "day": "2020-04-05",
+   "commit": "865c933c0f33f8ccaf4fddc45a13abdbe87036ee",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, UT",
+   "day": "2020-04-06",
+   "commit": "73fd981c5de5d6a9337f3ab722dc0fc9363a999f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, UT",
+   "day": "2020-04-07",
+   "commit": "1a68338bddea934490f772051121adad47bf543e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "San Juan, UT",
+   "day": "2020-04-08",
+   "commit": "5acaa8f852178af7f0c9eebfd0d5db746bbb2305",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-08",
+   "commit": "5acaa8f852178af7f0c9eebfd0d5db746bbb2305",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-09",
+   "commit": "130954a27f7d6a36acbfacbb2fcf807f98dd0d7f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-10",
+   "commit": "6e3f6284d4add1e2eba68609c1e763c99f95112f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-11",
+   "commit": "dcd4181613f512a6f75249fc77b63286aebe7271",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-12",
+   "commit": "b28a5e72c740591fdc78a4a02dc2b7f66068694e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-13",
+   "commit": "8c4dde4af473c5b6173f522715098a70ed266518",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-14",
+   "commit": "1ec229a9b3050c8e02c9377db9bd7167328e014b",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-15",
+   "commit": "5c48ae6b3c75c95bd3885b1b2120654fbb546db2",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-16",
+   "commit": "a31bfb1307dc58b4d097b94ad8a0e15be6494fec",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Navajo, AZ",
+   "day": "2020-04-17",
+   "commit": "a62b8218124eded66adcb6390fcca3ddc86fa1aa",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-03-31",
+   "commit": "a56cb1ca935738067e39f8bc8c7af9327ffc9d92",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-01",
+   "commit": "33640a584cfe72958910c0a9620f4d0bcf36b159",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-02",
+   "commit": "6af1fed774d43186145c59942285c2b9fad83510",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Coconino, AZ",
+   "day": "2020-04-03",
+   "commit": "6527df458e3a2480d72d363212de12a098631a67",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-08",
+   "commit": "5acaa8f852178af7f0c9eebfd0d5db746bbb2305",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-09",
+   "commit": "130954a27f7d6a36acbfacbb2fcf807f98dd0d7f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-10",
+   "commit": "6e3f6284d4add1e2eba68609c1e763c99f95112f",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-11",
+   "commit": "dcd4181613f512a6f75249fc77b63286aebe7271",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-12",
+   "commit": "b28a5e72c740591fdc78a4a02dc2b7f66068694e",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-13",
+   "commit": "8c4dde4af473c5b6173f522715098a70ed266518",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-14",
+   "commit": "1ec229a9b3050c8e02c9377db9bd7167328e014b",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-15",
+   "commit": "5c48ae6b3c75c95bd3885b1b2120654fbb546db2",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-16",
+   "commit": "a31bfb1307dc58b4d097b94ad8a0e15be6494fec",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "Apache, AZ",
+   "day": "2020-04-17",
+   "commit": "a62b8218124eded66adcb6390fcca3ddc86fa1aa",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_deaths_US.csv",
+   "location": "McKinley, NM",
+   "day": "2020-04-04",
+   "commit": "f7c2384622806d5297d16c314a7bc0b9cde24937",
+   "incident": "remove duplicates"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Mexico",
+   "day": "2020-03-13",
+   "commit": "68945a870d28e2c123b3fd214059768790c217ba",
+   "incident": "Remove duplicate entry on 13/3/20; add 10544 cases on 22/4; adjust 11632 to 12872"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Mexico",
+   "day": "2020-04-22",
+   "commit": "8ad492e92c69bbb4d0ea0f789307107d9bb3e2fb",
+   "incident": "Remove duplicate entry on 13/3/20; add 10544 cases on 22/4; adjust 11632 to 12872"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "US",
+   "day": "2020-06-19",
+   "commit": "a46d5f3763acb840372aa9c160fd51db9c7160bf",
+   "incident": "Corrections for NC duplication"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "US",
+   "day": "2020-06-18",
+   "commit": "d37b119fb103540fa201f099a44619c71b9b77f7",
+   "incident": "Corrections for NC duplication"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "US",
+   "day": "2020-06-19",
+   "commit": "a46d5f3763acb840372aa9c160fd51db9c7160bf",
+   "incident": "Corrections for NC duplication"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "US",
+   "day": "2020-06-21",
+   "commit": "70995de5dd543e37093e2dbd63958cdb79f25570",
+   "incident": "Corrections for NC duplication"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "US",
+   "day": "2020-06-21",
+   "commit": "70995de5dd543e37093e2dbd63958cdb79f25570",
+   "incident": "Corrections for NC duplication"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Sweden",
+   "day": "2020-06-19",
+   "commit": "a46d5f3763acb840372aa9c160fd51db9c7160bf",
+   "incident": "Corrections for Sweden duplication"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Sweden",
+   "day": "2020-06-20",
+   "commit": "77c1d13adf684243ea6ec7fb30e10acd86f253e7",
+   "incident": "Corrections for Sweden duplication"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Sweden",
+   "day": "2020-06-21",
+   "commit": "70995de5dd543e37093e2dbd63958cdb79f25570",
+   "incident": "Corrections for Sweden duplication"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "Sweden",
+   "day": "2020-06-19",
+   "commit": "a46d5f3763acb840372aa9c160fd51db9c7160bf",
+   "incident": "Corrections for Sweden duplication"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "Sweden",
+   "day": "2020-06-20",
+   "commit": "77c1d13adf684243ea6ec7fb30e10acd86f253e7",
+   "incident": "Corrections for Sweden duplication"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "Sweden",
+   "day": "2020-06-21",
+   "commit": "70995de5dd543e37093e2dbd63958cdb79f25570",
+   "incident": "Corrections for Sweden duplication"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Brazil",
+   "day": "2020-06-20",
+   "commit": "77c1d13adf684243ea6ec7fb30e10acd86f253e7",
+   "incident": "Correction for Brazil duplication"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "US",
+   "day": "2020-06-24",
+   "commit": "5aa3a45e09a526da380f8ddfe4e40c93f7392bfd",
+   "incident": "Corrections for Iowa duplication"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "US",
+   "day": "2020-06-24",
+   "commit": "5aa3a45e09a526da380f8ddfe4e40c93f7392bfd",
+   "incident": "Corrections for Iowa duplication"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "US",
+   "day": "2020-06-23",
+   "commit": "83f58fc464cb006949fdc106b4aaae578969b63a",
+   "incident": "Corrections for Nevada duplication"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "US",
+   "day": "2020-06-23",
+   "commit": "83f58fc464cb006949fdc106b4aaae578969b63a",
+   "incident": "Corrections for Nevada duplication"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Netherlands",
+   "day": "2020-08-11",
+   "commit": "aeef3326454050fe6eb5f35189502a7ea0e7dcaf",
+   "incident": "Update from error in product generation"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "Netherlands",
+   "day": "2020-08-11",
+   "commit": "aeef3326454050fe6eb5f35189502a7ea0e7dcaf",
+   "incident": "Update from error in product generation"
+  },
+  {
+   "file": "time_series_covid19_recovered_global.csv",
+   "location": "Netherlands",
+   "day": "2020-08-11",
+   "commit": "aeef3326454050fe6eb5f35189502a7ea0e7dcaf",
+   "incident": "Update from error in product generation"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Macau",
+   "day": "2020-08-11",
+   "commit": "aeef3326454050fe6eb5f35189502a7ea0e7dcaf",
+   "incident": "Update from error in product generation"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "Macau",
+   "day": "2020-08-11",
+   "commit": "aeef3326454050fe6eb5f35189502a7ea0e7dcaf",
+   "incident": "Update from error in product generation"
+  },
+  {
+   "file": "time_series_covid19_recovered_global.csv",
+   "location": "Macau",
+   "day": "2020-08-11",
+   "commit": "aeef3326454050fe6eb5f35189502a7ea0e7dcaf",
+   "incident": "Update from error in product generation"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Hong Kong",
+   "day": "2020-08-11",
+   "commit": "aeef3326454050fe6eb5f35189502a7ea0e7dcaf",
+   "incident": "Update from error in product generation"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "Hong Kong",
+   "day": "2020-08-11",
+   "commit": "aeef3326454050fe6eb5f35189502a7ea0e7dcaf",
+   "incident": "Update from error in product generation"
+  },
+  {
+   "file": "time_series_covid19_recovered_global.csv",
+   "location": "Hong Kong",
+   "day": "2020-08-11",
+   "commit": "aeef3326454050fe6eb5f35189502a7ea0e7dcaf",
+   "incident": "Update from error in product generation"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "France",
+   "day": "2020-11-02",
+   "commit": "1ac567f9937adb6748907631743fa69f8e2b21d9",
+   "incident": "Scrapper source failed to update recreated using media reporting"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "France",
+   "day": "2020-11-03",
+   "commit": "b8c8738470c4db7fadfc56442130ed26a1bffae8",
+   "incident": "Scrapper source failed to update recreated using media reporting"
+  },
+  {
+   "file": "time_series_covid19_deaths_global.csv",
+   "location": "France",
+   "day": "2020-11-03",
+   "commit": "b8c8738470c4db7fadfc56442130ed26a1bffae8",
+   "incident": "Scrapper source failed to update recreated using media reporting"
+  },
+  {
+   "file": "time_series_covid19_confirmed_US.csv",
+   "location": "Unassigned, Louisiana",
+   "day": "2020-11-16",
+   "commit": "83c3e355019a3333dffc74d516b38c0c032ec9c2",
+   "incident": "Scrapper double counted probable cases"
+  },
+  {
+   "file": "time_series_covid19_confirmed_global.csv",
+   "location": "Chile",
+   "day": "2021-03-06",
+   "commit": "30ce17316d417acdab85cce7b654327d40000272",
+   "incident": "Correction of source error for Atacama"
+  },
+  {
+   "file": "time_series_covid19_recovered_global.csv",
+   "location": "Chile",
+   "day": "2021-03-07",
+   "commit": "d54477e362a4b39d1070b503268677fa5d74084d",
+   "incident": "Correction of source error for Aysen"
+  }
+ ]
+}

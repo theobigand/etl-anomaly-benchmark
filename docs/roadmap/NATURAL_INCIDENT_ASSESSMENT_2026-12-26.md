@@ -128,6 +128,11 @@ must be registered knowing these dates, and the marks would still be few inciden
 The source stays a conditionally eligible single-source pilot; it is not a benchmark or a
 confirmatory set.
 
+**Redesign (later the same day).** A rolling-origin pilot was registered with a stop rule
+(`JHU_PILOT_PROTOCOL_2026-12-26.md`). 13 incidents and 118 cells are visible as first published, but
+one duplicate removal holds 71% of them, above the 60% limit: **no-go**, no detector run
+(`verification/studies/jhu_pilot_results_2026-12-26.md`).
+
 ## Common Crawl errata
 
 21 errata, each page read through a page reader. By the reader's judgement of the quoted causes, 13
