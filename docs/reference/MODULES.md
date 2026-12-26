@@ -488,6 +488,8 @@ First line of each module docstring and its public functions and classes. Module
 
 * `tools/affected.py`: Select the tests a change can affect, from the domain map of docs/architecture/boundaries.json.
   * `dependents`, `imported_domains`, `name_map`, `names_file`, `select`, `changed_files`, `main`
+* `tools/alert_channels.py`: Separate rule and model alert channels at a fixed budget (issue #524).
+  * `cutoff`, `split`, `score_validation`, `cluster_rows`, `interval`, `summarise`, `by_dataset`, `main`
 * `tools/assistant/evaluate.py`: Run the fixed task set with the model and with the rule based baseline, and count the outcomes.
   * `correct`, `summary`, `evaluate`, `main`
 * `tools/backup_evidence.py`: Archive evidence directories to another device and verify every archived byte.
@@ -498,8 +500,8 @@ First line of each module docstring and its public functions and classes. Module
   * `cells`, `analyse`, `main`
 * `tools/boundaries.py`: Import-boundary ratchet: assign every module to a domain and fail on a new forbidden import.
   * `Result`, `modules`, `dotted`, `domain_of`, `check`, `main`
-* `tools/calibration_study.py`: Recalibrate the stored scores of the multi-dataset study (CALIBRATION_PROTOCOL_2026-12-24).
-  * `weekly`, `weeks_to_return`, `measure`, `block_difference`, `diagnose`, `calibration_blocks`, `arm`, `collect`, `summarise`, `main`
+* `tools/calibration_study.py`: Calibration methods on retained per-load scores (issue #523).
+  * `rank_index`, `rank_cutoff`, `rolling`, `censored`, `weighted`, `adaptive`, `matched`, `cutoffs`, `measure`, `drifting`, `cluster_rows`, `interval`, `summarise`, `main`
 * `tools/candidate_licences.py`: Licence classes of the confirmatory candidate list and their effect on the cluster counts.
   * `licence_class`, `zenodo_licences`, `openml_licences`, `earlier_licences`, `openml_class`, `build`, `main`
 * `tools/candidate_provenance.py`: Per-candidate licence and origin table, joined from existing evidence, with the gaps named.
@@ -554,6 +556,8 @@ First line of each module docstring and its public functions and classes. Module
   * `reading`, `load`, `family_values`, `comparison_contrasts`, `resource_interaction`, `operator_effects`, `variance_shares`, `rankings`, `cost`, `replicate`, `analyse`, `main`
 * `tools/factorial_pilot_spec.py`: Write the study specifications of the factorial pilot (registration: verification/studies).
   * `sizes_of`, `level_of`, `build`, `main`
+* `tools/family_selection.py`: Family selection outside the test table, from stored runs (issue #525).
+  * `load`, `score`, `pick`, `family_values`, `per_table`, `summarise`, `analyse`, `costs`, `main`
 * `tools/family_sizing.py`: Sample size of the confirmatory contrast family under coherent scenarios, before any outcome.
   * `pvalues`, `rejections`, `criteria`, `smallest`, `run`, `main`
 * `tools/fault_inventory.py`: Machine-readable inventory of the fault operators and of the taxonomy coverage, read from source.
@@ -594,6 +598,8 @@ First line of each module docstring and its public functions and classes. Module
   * `plan`, `one`, `summarise`, `main`
 * `tools/issue_inventory.py`: Issue-level inventory from a read-only snapshot of the GitHub issues (one row per issue).
   * `Row`, `classify`, `build`, `write_csv`, `main`
+* `tools/jhu_errata_check.py`: Check JHU CSSE errata rows against the published history (issue #521).
+  * `stated_fault`, `parse_date`, `number`, `cell`, `history`, `version`, `judge`, `listed_cells`, `check`, `main`
 * `tools/jobs.py`: Run a list of commands with bounded workers, bounded scratch and a resumable ledger.
   * `Job`, `finished`, `attempts`, `event_reporter`, `run_jobs`, `main`
 * `tools/literature_citation_chasing.py`: Third literature round: backward and forward citation chasing through OpenAlex.

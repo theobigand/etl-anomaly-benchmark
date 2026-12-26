@@ -1,0 +1,4780 @@
+{
+ "chosen_external": {
+  "classical": [
+   "knn"
+  ],
+  "rules": [
+   "iqr"
+  ]
+ },
+ "injected": [
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.34737611959615,
+   "low": 0.20615068210977552,
+   "mean": 0.27303413377461655,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.26431212781819646,
+   "low": 0.15714657268297957,
+   "mean": 0.20754778671957866,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.48167021240599467,
+   "low": 0.3082127284499186,
+   "mean": 0.39664819451785044,
+   "scheme": "average"
+  },
+  {
+   "ahead": 20,
+   "behind": 5,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.11243184987891468,
+   "low": 0.0200739499618791,
+   "mean": 0.06548634705503792,
+   "scheme": "average"
+  },
+  {
+   "ahead": 2,
+   "behind": 23,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.13975929079125282,
+   "low": -0.23722727191897436,
+   "mean": -0.18910040779827178,
+   "scheme": "average"
+  },
+  {
+   "ahead": 6,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.0589659077595135,
+   "low": -0.18381639728037544,
+   "mean": -0.12361406074323385,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.4348387226021613,
+   "low": 0.26762469644716524,
+   "mean": 0.3490641709685729,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.026970412758263358,
+   "low": 0.007603617114387938,
+   "mean": 0.016066124079436223,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.5581379742460901,
+   "low": 0.35144217430780145,
+   "mean": 0.4527871572827328,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 25,
+   "behind": 0,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.4151864211206463,
+   "low": 0.2545124074424815,
+   "mean": 0.3329980468891366,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 0,
+   "behind": 24,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.3357269823421765,
+   "low": -0.5420733436167532,
+   "mean": -0.4367210332032965,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 7,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.03219478864854619,
+   "low": -0.17961039228804943,
+   "mean": -0.10372298631415998,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.4348387226021613,
+   "low": 0.26762469644716524,
+   "mean": 0.3490641709685729,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.6265401791294195,
+   "low": 0.41007093234574504,
+   "mean": 0.5214260775077277,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.6299074804559694,
+   "low": 0.3841560280405809,
+   "mean": 0.5081532387262366,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 3,
+   "behind": 21,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.10703308254998162,
+   "low": -0.23758549235651746,
+   "mean": -0.17236190653915492,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 13,
+   "behind": 9,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.08042605390774972,
+   "low": -0.058273092186461324,
+   "mean": 0.01327283878149115,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 6,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.09120747160692724,
+   "low": -0.22562663147890097,
+   "mean": -0.15908906775766377,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.4422240439123268,
+   "low": 0.2873391106242073,
+   "mean": 0.3635605295119902,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.6418768638218693,
+   "low": 0.44228108429169055,
+   "mean": 0.5422612423428926,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.6773154944389136,
+   "low": 0.45942884421987984,
+   "mean": 0.5690757324208531,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 2,
+   "behind": 22,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.11958628919257172,
+   "low": -0.2359086844180044,
+   "mean": -0.17870071283090241,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 11,
+   "behind": 12,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.019654090770788134,
+   "low": -0.07279636202080537,
+   "mean": -0.026814490077960475,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 3,
+   "behind": 21,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.13115216923193126,
+   "low": -0.2788076517836495,
+   "mean": -0.20551520290886288,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.27636127615303635,
+   "low": 0.12654548055373654,
+   "mean": 0.1970040965806603,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5536777072190926,
+   "low": 0.336410559961542,
+   "mean": 0.44401614162392883,
+   "scheme": "external"
+  },
+  {
+   "ahead": 4,
+   "behind": 20,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.1484179271967546,
+   "low": -0.34515780183434835,
+   "mean": -0.24701204504326854,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.4348387226021613,
+   "low": 0.26762469644716524,
+   "mean": 0.3490641709685729,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.412171492261616,
+   "low": 0.2557123382552575,
+   "mean": 0.3320175755439464,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.5354081107872753,
+   "low": 0.3473622816453226,
+   "mean": 0.4411412383458289,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 15,
+   "behind": 10,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.05808010509794475,
+   "low": -0.02387919703587561,
+   "mean": 0.017046595424626512,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 6,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.06696260029333416,
+   "low": -0.15382600146731784,
+   "mean": -0.10912366280188263,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 7,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.040825886055085976,
+   "low": -0.14363835229572638,
+   "mean": -0.09207706737725613,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.4422240439123268,
+   "low": 0.2873391106242073,
+   "mean": 0.3635605295119902,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.41728837120764223,
+   "low": 0.26028561092998753,
+   "mean": 0.3361750632730643,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.5709880869435582,
+   "low": 0.3758577963561054,
+   "mean": 0.47302206316445805,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 16,
+   "behind": 9,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.07007295768702207,
+   "low": -0.01515153813737217,
+   "mean": 0.027385466238925925,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 4,
+   "behind": 21,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.09462672626686304,
+   "low": -0.18077812024157539,
+   "mean": -0.1368469998913938,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 5,
+   "behind": 20,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.050842689979566494,
+   "low": -0.17102806711117247,
+   "mean": -0.10946153365246786,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.27636127615303635,
+   "low": 0.12654548055373654,
+   "mean": 0.1970040965806603,
+   "scheme": "external_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.40644988425954837,
+   "low": 0.25098490304582227,
+   "mean": 0.32659681453321887,
+   "scheme": "external_of_two"
+  },
+  {
+   "ahead": 6,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.05095004875569387,
+   "low": -0.21218470114145446,
+   "mean": -0.1295927179525586,
+   "scheme": "external_of_two"
+  }
+ ],
+ "injected_by_table": {
+  "openml_197": {
+   "average": {
+    "classical": 0.05357142857142856,
+    "neural": 0.08333333333333336,
+    "rules": 0.05
+   },
+   "external": {
+    "classical": 0.0625,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.08988095238095237,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.1375,
+    "rules": 0.1
+   },
+   "nested": {
+    "classical": 0.26249999999999996,
+    "neural": 0.05,
+    "rules": 0.1
+   },
+   "nested_of_two": {
+    "classical": 0.09940476190476188,
+    "neural": 0.08916666666666669,
+    "rules": 0.1
+   },
+   "retrospective_best": {
+    "classical": 0.26249999999999996,
+    "neural": 0.1375,
+    "rules": 0.1
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.09940476190476188,
+    "neural": 0.11250000000000003,
+    "rules": 0.1
+   }
+  },
+  "openml_198": {
+   "average": {
+    "classical": 0.1892857142857143,
+    "neural": 0.3687500000000001,
+    "rules": 0.38125000000000003
+   },
+   "external": {
+    "classical": 0.36250000000000004,
+    "rules": 0.36250000000000004
+   },
+   "external_of_two": {
+    "classical": 0.28928571428571426,
+    "rules": 0.36250000000000004
+   },
+   "fixed": {
+    "classical": 0.025,
+    "neural": 0.375,
+    "rules": 0.4
+   },
+   "nested": {
+    "classical": 0.4125,
+    "neural": 0.36250000000000004,
+    "rules": 0.4
+   },
+   "nested_of_two": {
+    "classical": 0.29107142857142854,
+    "neural": 0.3716666666666667,
+    "rules": 0.4
+   },
+   "retrospective_best": {
+    "classical": 0.4125,
+    "neural": 0.4,
+    "rules": 0.4
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.2928571428571428,
+    "neural": 0.38083333333333336,
+    "rules": 0.4
+   }
+  },
+  "openml_279": {
+   "average": {
+    "classical": 0.22478991596638656,
+    "neural": 0.6053921568627451,
+    "rules": 0.13051470588235292
+   },
+   "external": {
+    "classical": 0.39338235294117646,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.3639705882352941,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.8014705882352942,
+    "rules": 0.26102941176470584
+   },
+   "nested": {
+    "classical": 0.7095588235294117,
+    "neural": 0.875,
+    "rules": 0.26102941176470584
+   },
+   "nested_of_two": {
+    "classical": 0.37797619047619047,
+    "neural": 0.7352941176470588,
+    "rules": 0.26102941176470584
+   },
+   "retrospective_best": {
+    "classical": 0.7095588235294117,
+    "neural": 0.9044117647058824,
+    "rules": 0.26102941176470584
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3809523809523809,
+    "neural": 0.794607843137255,
+    "rules": 0.26102941176470584
+   }
+  },
+  "openml_40536": {
+   "average": {
+    "classical": 0.09107142857142857,
+    "neural": 0.2833333333333334,
+    "rules": 0.13125
+   },
+   "external": {
+    "classical": 0.175,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.1470238095238095,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.42500000000000004,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.1875,
+    "neural": 0.325,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.1476190476190476,
+    "neural": 0.33916666666666667,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.275,
+    "neural": 0.42500000000000004,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.15654761904761902,
+    "neural": 0.35750000000000004,
+    "rules": 0.2625
+   }
+  },
+  "openml_41486": {
+   "average": {
+    "classical": 0.1357142857142857,
+    "neural": 0.3458333333333334,
+    "rules": 0.2
+   },
+   "external": {
+    "classical": 0.3375,
+    "rules": 0.1375
+   },
+   "external_of_two": {
+    "classical": 0.22678571428571434,
+    "rules": 0.1375
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.2,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.38749999999999996,
+    "neural": 0.5,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.23154761904761909,
+    "neural": 0.38333333333333336,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.38749999999999996,
+    "neural": 0.575,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.23154761904761909,
+    "neural": 0.4366666666666667,
+    "rules": 0.2625
+   }
+  },
+  "openml_41506": {
+   "average": {
+    "classical": 0.36574074074074076,
+    "neural": 0.8549382716049383,
+    "rules": 0.5671296296296297
+   },
+   "external": {
+    "classical": 0.7592592592592592,
+    "rules": 0.5092592592592593
+   },
+   "external_of_two": {
+    "classical": 0.5901675485008818,
+    "rules": 0.5092592592592593
+   },
+   "fixed": {
+    "classical": 0.013888888888888888,
+    "neural": 0.8935185185185185,
+    "rules": 0.625
+   },
+   "nested": {
+    "classical": 0.8888888888888888,
+    "neural": 0.9907407407407407,
+    "rules": 0.625
+   },
+   "nested_of_two": {
+    "classical": 0.6007495590828924,
+    "neural": 0.9141975308641974,
+    "rules": 0.625
+   },
+   "retrospective_best": {
+    "classical": 0.8888888888888888,
+    "neural": 1.0,
+    "rules": 0.625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.6022927689594356,
+    "neural": 0.9299382716049381,
+    "rules": 0.625
+   }
+  },
+  "openml_42183": {
+   "average": {
+    "classical": 0.2089285714285714,
+    "neural": 0.45416666666666666,
+    "rules": 0.33125
+   },
+   "external": {
+    "classical": 0.5,
+    "rules": 0.175
+   },
+   "external_of_two": {
+    "classical": 0.3375,
+    "rules": 0.175
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "nested": {
+    "classical": 0.5874999999999999,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "nested_of_two": {
+    "classical": 0.3446428571428572,
+    "neural": 0.4925,
+    "rules": 0.4875
+   },
+   "retrospective_best": {
+    "classical": 0.5874999999999999,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3446428571428572,
+    "neural": 0.5191666666666666,
+    "rules": 0.4875
+   }
+  },
+  "openml_43066": {
+   "average": {
+    "classical": 0.16420515574650915,
+    "neural": 0.2788220551378446,
+    "rules": 0.17763157894736842
+   },
+   "external": {
+    "classical": 0.41165413533834583,
+    "rules": 0.14567669172932332
+   },
+   "external_of_two": {
+    "classical": 0.2755549588256355,
+    "rules": 0.14567669172932332
+   },
+   "fixed": {
+    "classical": 0.02443609022556391,
+    "neural": 0.3148496240601504,
+    "rules": 0.2095864661654135
+   },
+   "nested": {
+    "classical": 0.6127819548872181,
+    "neural": 0.5244360902255639,
+    "rules": 0.2095864661654135
+   },
+   "nested_of_two": {
+    "classical": 0.28687790905836025,
+    "neural": 0.33483709273182954,
+    "rules": 0.2095864661654135
+   },
+   "retrospective_best": {
+    "classical": 0.6127819548872181,
+    "neural": 0.5244360902255639,
+    "rules": 0.2095864661654135
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.2896079484425349,
+    "neural": 0.3560776942355889,
+    "rules": 0.2095864661654135
+   }
+  },
+  "openml_43642": {
+   "average": {
+    "classical": 0.32142857142857145,
+    "neural": 0.46875000000000006,
+    "rules": 0.125
+   },
+   "external": {
+    "classical": 0.6375,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.5053571428571428,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.025,
+    "neural": 0.875,
+    "rules": 0.25
+   },
+   "nested": {
+    "classical": 0.775,
+    "neural": 0.47500000000000003,
+    "rules": 0.25
+   },
+   "nested_of_two": {
+    "classical": 0.5130952380952382,
+    "neural": 0.5691666666666666,
+    "rules": 0.25
+   },
+   "retrospective_best": {
+    "classical": 0.775,
+    "neural": 0.875,
+    "rules": 0.25
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.5136904761904761,
+    "neural": 0.6166666666666667,
+    "rules": 0.25
+   }
+  },
+  "openml_43873": {
+   "average": {
+    "classical": 0.2659914712153518,
+    "neural": 0.5628109452736317,
+    "rules": 0.3712686567164179
+   },
+   "external": {
+    "classical": 0.585820895522388,
+    "rules": 0.2201492537313433
+   },
+   "external_of_two": {
+    "classical": 0.43585643212508884,
+    "rules": 0.2201492537313433
+   },
+   "fixed": {
+    "classical": 0.014925373134328358,
+    "neural": 0.6380597014925373,
+    "rules": 0.5223880597014925
+   },
+   "nested": {
+    "classical": 0.6753731343283582,
+    "neural": 0.8656716417910447,
+    "rules": 0.5223880597014925
+   },
+   "nested_of_two": {
+    "classical": 0.44065387348969437,
+    "neural": 0.6716417910447761,
+    "rules": 0.5223880597014925
+   },
+   "retrospective_best": {
+    "classical": 0.6753731343283582,
+    "neural": 0.8656716417910447,
+    "rules": 0.5223880597014925
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4408315565031983,
+    "neural": 0.6915422885572139,
+    "rules": 0.5223880597014925
+   }
+  },
+  "openml_43963": {
+   "average": {
+    "classical": 0.2704081632653061,
+    "neural": 0.316468253968254,
+    "rules": 0.5625
+   },
+   "external": {
+    "classical": 0.5059523809523809,
+    "rules": 0.5654761904761905
+   },
+   "external_of_two": {
+    "classical": 0.3920068027210884,
+    "rules": 0.5654761904761905
+   },
+   "fixed": {
+    "classical": 0.09523809523809523,
+    "neural": 0.24999999999999997,
+    "rules": 0.5595238095238095
+   },
+   "nested": {
+    "classical": 0.4583333333333333,
+    "neural": 0.45238095238095233,
+    "rules": 0.5595238095238095
+   },
+   "nested_of_two": {
+    "classical": 0.38718820861678,
+    "neural": 0.353968253968254,
+    "rules": 0.5595238095238095
+   },
+   "retrospective_best": {
+    "classical": 0.5535714285714285,
+    "neural": 0.4642857142857143,
+    "rules": 0.5654761904761905
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.40221088435374147,
+    "neural": 0.39325396825396836,
+    "rules": 0.5654761904761905
+   }
+  },
+  "openml_44311": {
+   "average": {
+    "classical": 0.054421768707483,
+    "neural": 0.05952380952380953,
+    "rules": 0.06547619047619047
+   },
+   "external": {
+    "classical": 0.011904761904761904,
+    "rules": 0.11904761904761904
+   },
+   "external_of_two": {
+    "classical": 0.09126984126984128,
+    "rules": 0.11904761904761904
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.17857142857142855,
+    "rules": 0.011904761904761904
+   },
+   "nested": {
+    "classical": 0.36904761904761907,
+    "neural": 0.011904761904761904,
+    "rules": 0.011904761904761904
+   },
+   "nested_of_two": {
+    "classical": 0.1082766439909297,
+    "neural": 0.08253968253968251,
+    "rules": 0.011904761904761904
+   },
+   "retrospective_best": {
+    "classical": 0.36904761904761907,
+    "neural": 0.17857142857142855,
+    "rules": 0.11904761904761904
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.1082766439909297,
+    "neural": 0.10238095238095234,
+    "rules": 0.11904761904761904
+   }
+  },
+  "openml_45580": {
+   "average": {
+    "classical": 0.026785714285714284,
+    "neural": 0.07708333333333334,
+    "rules": 0.049999999999999996
+   },
+   "external": {
+    "classical": 0.0375,
+    "rules": 0.0125
+   },
+   "external_of_two": {
+    "classical": 0.04345238095238095,
+    "rules": 0.0125
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.1125,
+    "rules": 0.0875
+   },
+   "nested": {
+    "classical": 0.0875,
+    "neural": 0.0,
+    "rules": 0.0875
+   },
+   "nested_of_two": {
+    "classical": 0.04583333333333334,
+    "neural": 0.09749999999999999,
+    "rules": 0.0875
+   },
+   "retrospective_best": {
+    "classical": 0.0875,
+    "neural": 0.325,
+    "rules": 0.0875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.04702380952380952,
+    "neural": 0.14250000000000002,
+    "rules": 0.0875
+   }
+  },
+  "openml_45918": {
+   "average": {
+    "classical": 0.2,
+    "neural": 0.40625,
+    "rules": 0.21875000000000003
+   },
+   "external": {
+    "classical": 0.4625,
+    "rules": 0.17500000000000004
+   },
+   "external_of_two": {
+    "classical": 0.33452380952380956,
+    "rules": 0.17500000000000004
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.5375000000000001,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.5,
+    "neural": 0.5,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.33630952380952384,
+    "neural": 0.4658333333333334,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.5,
+    "neural": 0.5375000000000001,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.33630952380952384,
+    "neural": 0.48000000000000004,
+    "rules": 0.2625
+   }
+  },
+  "openml_46147": {
+   "average": {
+    "classical": 0.45695970695970695,
+    "neural": 0.7574786324786325,
+    "rules": 0.35256410256410253
+   },
+   "external": {
+    "classical": 0.9166666666666666,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.6767399267399266,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.891025641025641,
+    "rules": 0.7051282051282051
+   },
+   "nested": {
+    "classical": 0.891025641025641,
+    "neural": 0.9294871794871795,
+    "rules": 0.7051282051282051
+   },
+   "nested_of_two": {
+    "classical": 0.7048229548229547,
+    "neural": 0.8568376068376067,
+    "rules": 0.7051282051282051
+   },
+   "retrospective_best": {
+    "classical": 0.9166666666666666,
+    "neural": 0.9423076923076923,
+    "rules": 0.7051282051282051
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.7060439560439559,
+    "neural": 0.884188034188034,
+    "rules": 0.7051282051282051
+   }
+  },
+  "openml_46164": {
+   "average": {
+    "classical": 0.3267857142857143,
+    "neural": 0.6333333333333334,
+    "rules": 0.64375
+   },
+   "external": {
+    "classical": 0.7000000000000001,
+    "rules": 0.625
+   },
+   "external_of_two": {
+    "classical": 0.47559523809523807,
+    "rules": 0.625
+   },
+   "fixed": {
+    "classical": 0.0875,
+    "neural": 0.575,
+    "rules": 0.6625000000000001
+   },
+   "nested": {
+    "classical": 0.7374999999999999,
+    "neural": 0.7125,
+    "rules": 0.6625000000000001
+   },
+   "nested_of_two": {
+    "classical": 0.47380952380952385,
+    "neural": 0.645,
+    "rules": 0.6625000000000001
+   },
+   "retrospective_best": {
+    "classical": 0.7374999999999999,
+    "neural": 0.7125,
+    "rules": 0.6625000000000001
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4773809523809524,
+    "neural": 0.675,
+    "rules": 0.6625000000000001
+   }
+  },
+  "openml_46340": {
+   "average": {
+    "classical": 0.2418625678119349,
+    "neural": 0.5110759493670886,
+    "rules": 0.3971518987341772
+   },
+   "external": {
+    "classical": 0.7531645569620253,
+    "rules": 0.22943037974683547
+   },
+   "external_of_two": {
+    "classical": 0.42028330319469553,
+    "rules": 0.22943037974683547
+   },
+   "fixed": {
+    "classical": 0.012658227848101266,
+    "neural": 0.40506329113924056,
+    "rules": 0.564873417721519
+   },
+   "nested": {
+    "classical": 0.7753164556962026,
+    "neural": 0.8386075949367089,
+    "rules": 0.564873417721519
+   },
+   "nested_of_two": {
+    "classical": 0.41892706449668476,
+    "neural": 0.5617088607594938,
+    "rules": 0.564873417721519
+   },
+   "retrospective_best": {
+    "classical": 0.7753164556962026,
+    "neural": 0.8386075949367089,
+    "rules": 0.564873417721519
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.42736588306208556,
+    "neural": 0.6304852320675106,
+    "rules": 0.564873417721519
+   }
+  },
+  "openml_46355": {
+   "average": {
+    "classical": 0.5771619684663163,
+    "neural": 0.7297937569676701,
+    "rules": 0.6647157190635452
+   },
+   "external": {
+    "classical": 0.9933110367892977,
+    "rules": 0.6187290969899666
+   },
+   "external_of_two": {
+    "classical": 0.7923236184105749,
+    "rules": 0.6187290969899666
+   },
+   "fixed": {
+    "classical": 0.046822742474916385,
+    "neural": 0.8260869565217391,
+    "rules": 0.7107023411371238
+   },
+   "nested": {
+    "classical": 0.9933110367892977,
+    "neural": 0.9933110367892977,
+    "rules": 0.7107023411371238
+   },
+   "nested_of_two": {
+    "classical": 0.7974597865902213,
+    "neural": 0.7919732441471571,
+    "rules": 0.7107023411371238
+   },
+   "retrospective_best": {
+    "classical": 0.9933110367892977,
+    "neural": 0.9933110367892977,
+    "rules": 0.7107023411371238
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.8143016403885969,
+    "neural": 0.8607023411371237,
+    "rules": 0.7107023411371238
+   }
+  },
+  "openml_46430": {
+   "average": {
+    "classical": 0.2805781175346393,
+    "neural": 0.4484392419175028,
+    "rules": 0.18394648829431437
+   },
+   "external": {
+    "classical": 0.5351170568561874,
+    "rules": 0.0033444816053511705
+   },
+   "external_of_two": {
+    "classical": 0.4549291288421723,
+    "rules": 0.0033444816053511705
+   },
+   "fixed": {
+    "classical": 0.006688963210702341,
+    "neural": 0.6153846153846154,
+    "rules": 0.36454849498327757
+   },
+   "nested": {
+    "classical": 0.7391304347826086,
+    "neural": 0.49498327759197325,
+    "rules": 0.36454849498327757
+   },
+   "nested_of_two": {
+    "classical": 0.4639671922280619,
+    "neural": 0.46850613154960974,
+    "rules": 0.36454849498327757
+   },
+   "retrospective_best": {
+    "classical": 0.7391304347826086,
+    "neural": 0.6153846153846154,
+    "rules": 0.36454849498327757
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4695413282369804,
+    "neural": 0.5137681159420289,
+    "rules": 0.36454849498327757
+   }
+  },
+  "openml_46467": {
+   "average": {
+    "classical": 0.08214285714285714,
+    "neural": 0.37916666666666665,
+    "rules": 0.0875
+   },
+   "external": {
+    "classical": 0.3125,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.1392857142857143,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.4125,
+    "rules": 0.175
+   },
+   "nested": {
+    "classical": 0.0,
+    "neural": 0.5375,
+    "rules": 0.175
+   },
+   "nested_of_two": {
+    "classical": 0.12440476190476189,
+    "neural": 0.41666666666666663,
+    "rules": 0.175
+   },
+   "retrospective_best": {
+    "classical": 0.3125,
+    "neural": 0.5375,
+    "rules": 0.175
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.15178571428571427,
+    "neural": 0.4291666666666666,
+    "rules": 0.175
+   }
+  },
+  "openml_46920": {
+   "average": {
+    "classical": 0.24871794871794872,
+    "neural": 0.4346153846153846,
+    "rules": 0.3314102564102564
+   },
+   "external": {
+    "classical": 0.608974358974359,
+    "rules": 0.21153846153846154
+   },
+   "external_of_two": {
+    "classical": 0.40115995115995123,
+    "rules": 0.21153846153846154
+   },
+   "fixed": {
+    "classical": 0.014102564102564103,
+    "neural": 0.5102564102564102,
+    "rules": 0.45128205128205123
+   },
+   "nested": {
+    "classical": 0.6987179487179487,
+    "neural": 0.5923076923076923,
+    "rules": 0.45128205128205123
+   },
+   "nested_of_two": {
+    "classical": 0.41092796092796097,
+    "neural": 0.47564102564102556,
+    "rules": 0.45128205128205123
+   },
+   "retrospective_best": {
+    "classical": 0.6987179487179487,
+    "neural": 0.5923076923076923,
+    "rules": 0.45128205128205123
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.41129426129426133,
+    "neural": 0.5142735042735042,
+    "rules": 0.45128205128205123
+   }
+  },
+  "openml_46939": {
+   "average": {
+    "classical": 0.05571428571428571,
+    "neural": 0.04777777777777777,
+    "rules": 0.08
+   },
+   "external": {
+    "classical": 0.07666666666666666,
+    "rules": 0.08333333333333334
+   },
+   "external_of_two": {
+    "classical": 0.08333333333333333,
+    "rules": 0.08333333333333334
+   },
+   "fixed": {
+    "classical": 0.013333333333333334,
+    "neural": 0.07333333333333332,
+    "rules": 0.07666666666666666
+   },
+   "nested": {
+    "classical": 0.13666666666666666,
+    "neural": 0.01,
+    "rules": 0.07666666666666666
+   },
+   "nested_of_two": {
+    "classical": 0.08619047619047619,
+    "neural": 0.041777777777777775,
+    "rules": 0.07666666666666666
+   },
+   "retrospective_best": {
+    "classical": 0.13666666666666666,
+    "neural": 0.08333333333333331,
+    "rules": 0.08333333333333334
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.0896825396825397,
+    "neural": 0.06933333333333332,
+    "rules": 0.08333333333333334
+   }
+  },
+  "openml_47059": {
+   "average": {
+    "classical": 0.19642857142857142,
+    "neural": 0.5,
+    "rules": 0.375
+   },
+   "external": {
+    "classical": 0.675,
+    "rules": 0.2625
+   },
+   "external_of_two": {
+    "classical": 0.35892857142857143,
+    "rules": 0.2625
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.48750000000000004,
+    "rules": 0.4875
+   },
+   "nested": {
+    "classical": 0.6875,
+    "neural": 0.6875,
+    "rules": 0.4875
+   },
+   "nested_of_two": {
+    "classical": 0.3595238095238095,
+    "neural": 0.5316666666666667,
+    "rules": 0.4875
+   },
+   "retrospective_best": {
+    "classical": 0.6875,
+    "neural": 0.6875,
+    "rules": 0.4875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3595238095238095,
+    "neural": 0.5616666666666668,
+    "rules": 0.4875
+   }
+  },
+  "openml_574": {
+   "average": {
+    "classical": 0.03571428571428571,
+    "neural": 0.02573529411764706,
+    "rules": 0.17279411764705882
+   },
+   "external": {
+    "classical": 0.07352941176470588,
+    "rules": 0.29411764705882354
+   },
+   "external_of_two": {
+    "classical": 0.056372549019607844,
+    "rules": 0.29411764705882354
+   },
+   "fixed": {
+    "classical": 0.022058823529411763,
+    "neural": 0.022058823529411763,
+    "rules": 0.05147058823529412
+   },
+   "nested": {
+    "classical": 0.125,
+    "neural": 0.0,
+    "rules": 0.05147058823529412
+   },
+   "nested_of_two": {
+    "classical": 0.05987394957983193,
+    "neural": 0.019607843137254898,
+    "rules": 0.05147058823529412
+   },
+   "retrospective_best": {
+    "classical": 0.125,
+    "neural": 0.03676470588235294,
+    "rules": 0.29411764705882354
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.06197478991596639,
+    "neural": 0.033333333333333326,
+    "rules": 0.29411764705882354
+   }
+  },
+  "openml_981": {
+   "average": {
+    "classical": 0.1142857142857143,
+    "neural": 0.2833333333333333,
+    "rules": 0.175
+   },
+   "external": {
+    "classical": 0.2125,
+    "rules": 0.175
+   },
+   "external_of_two": {
+    "classical": 0.1833333333333333,
+    "rules": 0.175
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.19999999999999998,
+    "rules": 0.175
+   },
+   "nested": {
+    "classical": 0.33749999999999997,
+    "neural": 0.41250000000000003,
+    "rules": 0.175
+   },
+   "nested_of_two": {
+    "classical": 0.18928571428571425,
+    "neural": 0.3183333333333333,
+    "rules": 0.175
+   },
+   "retrospective_best": {
+    "classical": 0.33749999999999997,
+    "neural": 0.41250000000000003,
+    "rules": 0.175
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.18928571428571425,
+    "neural": 0.3399999999999999,
+    "rules": 0.175
+   }
+  }
+ },
+ "injected_complete_cells": [
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.34497659050726764,
+   "low": 0.20355349036631573,
+   "mean": 0.2702916588582286,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.26754342525606567,
+   "low": 0.1579488814138751,
+   "mean": 0.20967392145440905,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.48336015647656716,
+   "low": 0.3094821448988414,
+   "mean": 0.3978299113517412,
+   "scheme": "average"
+  },
+  {
+   "ahead": 20,
+   "behind": 5,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.11110918219776476,
+   "low": 0.01182630845446797,
+   "mean": 0.060617737403819566,
+   "scheme": "average"
+  },
+  {
+   "ahead": 2,
+   "behind": 23,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.13876350499583964,
+   "low": -0.23656808411574473,
+   "mean": -0.18815598989733215,
+   "scheme": "average"
+  },
+  {
+   "ahead": 6,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.06044661002146281,
+   "low": -0.1897129239035729,
+   "mean": -0.12753825249351255,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.42921085393781416,
+   "low": 0.261530417502522,
+   "mean": 0.343579221135797,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.026970412758263358,
+   "low": 0.007603617114387938,
+   "mean": 0.016066124079436223,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.563316714060534,
+   "low": 0.3540769653188346,
+   "mean": 0.4572018730017963,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 25,
+   "behind": 0,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.40851769916160285,
+   "low": 0.24813907603818022,
+   "mean": 0.32751309705636067,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 0,
+   "behind": 24,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.33858072398187494,
+   "low": -0.5501894797511804,
+   "mean": -0.44113574892236007,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 7,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.03531507487586922,
+   "low": -0.19420463809547614,
+   "mean": -0.11362265186599943,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.42921085393781416,
+   "low": 0.261530417502522,
+   "mean": 0.343579221135797,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.6381489827310644,
+   "low": 0.4156321411946969,
+   "mean": 0.5297872815211057,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.6569099669008959,
+   "low": 0.3975185901726483,
+   "mean": 0.5279525698299156,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 3,
+   "behind": 21,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.11125890390243838,
+   "low": -0.2637391067495769,
+   "mean": -0.18620806038530877,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 12,
+   "behind": 10,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.06592134439773453,
+   "low": -0.06775235771462858,
+   "mean": 0.0018347116911901428,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 6,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.10348126457665664,
+   "low": -0.2705620762516297,
+   "mean": -0.18437334869411864,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.4372987645401707,
+   "low": 0.2813389467146064,
+   "mean": 0.35807557967921433,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.6539369341609249,
+   "low": 0.4474680835042991,
+   "mean": 0.5506224463562706,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.6993840547558288,
+   "low": 0.46598959749582025,
+   "mean": 0.5840590100128263,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 2,
+   "behind": 22,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.12420668791129796,
+   "low": -0.26390300045618054,
+   "mean": -0.19254686667705623,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 10,
+   "behind": 13,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.012426601328472262,
+   "low": -0.0779025176959149,
+   "mean": -0.03343656365655579,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 3,
+   "behind": 21,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.1412404170067458,
+   "low": -0.3119779143163964,
+   "mean": -0.22598343033361204,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.27636127615303635,
+   "low": 0.12654548055373654,
+   "mean": 0.1970040965806603,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5556593565289036,
+   "low": 0.3370467575376572,
+   "mean": 0.4452870446339623,
+   "scheme": "external"
+  },
+  {
+   "ahead": 4,
+   "behind": 20,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.14979005455582375,
+   "low": -0.3488257315849348,
+   "mean": -0.24828294805330198,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.42921085393781416,
+   "low": 0.261530417502522,
+   "mean": 0.343579221135797,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.4184294216378884,
+   "low": 0.2561182792335438,
+   "mean": 0.3356949126995443,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.5456436306089107,
+   "low": 0.3492501581404738,
+   "mean": 0.44665481351596625,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 15,
+   "behind": 10,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.05461074864209621,
+   "low": -0.0413433696526233,
+   "mean": 0.007884308436252572,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 6,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.06880491306952086,
+   "low": -0.15513298460041913,
+   "mean": -0.11095990081642189,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 7,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.04645211260048699,
+   "low": -0.16117484424612497,
+   "mean": -0.10307559238016932,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.4372987645401707,
+   "low": 0.2813389467146064,
+   "mean": 0.35807557967921433,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.4224509104808727,
+   "low": 0.2615372886984571,
+   "mean": 0.34003714322210077,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.5812427781608759,
+   "low": 0.3808700487506047,
+   "mean": 0.4794769126627858,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 16,
+   "behind": 9,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.06721983746031793,
+   "low": -0.03545348495818854,
+   "mean": 0.01803843645711354,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 4,
+   "behind": 21,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.09825893538272697,
+   "low": -0.18248672755435277,
+   "mean": -0.1394397694406851,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 5,
+   "behind": 20,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.05478629868194037,
+   "low": -0.18747750125261975,
+   "mean": -0.12140133298357153,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.27636127615303635,
+   "low": 0.12654548055373654,
+   "mean": 0.1970040965806603,
+   "scheme": "external_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.41135208120513606,
+   "low": 0.2522200272831366,
+   "mean": 0.32994129613857015,
+   "scheme": "external_of_two"
+  },
+  {
+   "ahead": 6,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.05099567060650921,
+   "low": -0.21671582043169596,
+   "mean": -0.13293719955790978,
+   "scheme": "external_of_two"
+  }
+ ],
+ "injected_complete_cells_by_table": {
+  "openml_197": {
+   "average": {
+    "classical": 0.05357142857142856,
+    "neural": 0.08333333333333336,
+    "rules": 0.05
+   },
+   "external": {
+    "classical": 0.0625,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.08988095238095237,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.1375,
+    "rules": 0.1
+   },
+   "nested": {
+    "classical": 0.26249999999999996,
+    "neural": 0.05,
+    "rules": 0.1
+   },
+   "nested_of_two": {
+    "classical": 0.09940476190476188,
+    "neural": 0.08916666666666669,
+    "rules": 0.1
+   },
+   "retrospective_best": {
+    "classical": 0.26249999999999996,
+    "neural": 0.1375,
+    "rules": 0.1
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.09940476190476188,
+    "neural": 0.11250000000000003,
+    "rules": 0.1
+   }
+  },
+  "openml_198": {
+   "average": {
+    "classical": 0.1892857142857143,
+    "neural": 0.3687500000000001,
+    "rules": 0.38125000000000003
+   },
+   "external": {
+    "classical": 0.36250000000000004,
+    "rules": 0.36250000000000004
+   },
+   "external_of_two": {
+    "classical": 0.28928571428571426,
+    "rules": 0.36250000000000004
+   },
+   "fixed": {
+    "classical": 0.025,
+    "neural": 0.375,
+    "rules": 0.4
+   },
+   "nested": {
+    "classical": 0.4125,
+    "neural": 0.36250000000000004,
+    "rules": 0.4
+   },
+   "nested_of_two": {
+    "classical": 0.29107142857142854,
+    "neural": 0.37416666666666665,
+    "rules": 0.4
+   },
+   "retrospective_best": {
+    "classical": 0.4125,
+    "neural": 0.4,
+    "rules": 0.4
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.2928571428571428,
+    "neural": 0.38083333333333336,
+    "rules": 0.4
+   }
+  },
+  "openml_279": {
+   "average": {
+    "classical": 0.22478991596638656,
+    "neural": 0.6053921568627451,
+    "rules": 0.13051470588235292
+   },
+   "external": {
+    "classical": 0.39338235294117646,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.3639705882352941,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.8014705882352942,
+    "rules": 0.26102941176470584
+   },
+   "nested": {
+    "classical": 0.7095588235294117,
+    "neural": 0.875,
+    "rules": 0.26102941176470584
+   },
+   "nested_of_two": {
+    "classical": 0.37797619047619047,
+    "neural": 0.7352941176470588,
+    "rules": 0.26102941176470584
+   },
+   "retrospective_best": {
+    "classical": 0.7095588235294117,
+    "neural": 0.9044117647058824,
+    "rules": 0.26102941176470584
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3809523809523809,
+    "neural": 0.794607843137255,
+    "rules": 0.26102941176470584
+   }
+  },
+  "openml_40536": {
+   "average": {
+    "classical": 0.09107142857142857,
+    "neural": 0.2833333333333334,
+    "rules": 0.13125
+   },
+   "external": {
+    "classical": 0.175,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.1470238095238095,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.42500000000000004,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.1875,
+    "neural": 0.325,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.1476190476190476,
+    "neural": 0.34166666666666673,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.275,
+    "neural": 0.42500000000000004,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.15654761904761902,
+    "neural": 0.35750000000000004,
+    "rules": 0.2625
+   }
+  },
+  "openml_41486": {
+   "average": {
+    "classical": 0.1357142857142857,
+    "neural": 0.3458333333333334,
+    "rules": 0.2
+   },
+   "external": {
+    "classical": 0.3375,
+    "rules": 0.1375
+   },
+   "external_of_two": {
+    "classical": 0.22678571428571434,
+    "rules": 0.1375
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.2,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.38749999999999996,
+    "neural": 0.5,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.23154761904761909,
+    "neural": 0.38333333333333336,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.38749999999999996,
+    "neural": 0.575,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.23154761904761909,
+    "neural": 0.4366666666666667,
+    "rules": 0.2625
+   }
+  },
+  "openml_41506": {
+   "average": {
+    "classical": 0.36574074074074076,
+    "neural": 0.8549382716049383,
+    "rules": 0.5671296296296297
+   },
+   "external": {
+    "classical": 0.7592592592592592,
+    "rules": 0.5092592592592593
+   },
+   "external_of_two": {
+    "classical": 0.5901675485008818,
+    "rules": 0.5092592592592593
+   },
+   "fixed": {
+    "classical": 0.013888888888888888,
+    "neural": 0.8935185185185185,
+    "rules": 0.625
+   },
+   "nested": {
+    "classical": 0.8888888888888888,
+    "neural": 0.9907407407407407,
+    "rules": 0.625
+   },
+   "nested_of_two": {
+    "classical": 0.6007495590828924,
+    "neural": 0.9141975308641974,
+    "rules": 0.625
+   },
+   "retrospective_best": {
+    "classical": 0.8888888888888888,
+    "neural": 1.0,
+    "rules": 0.625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.6022927689594356,
+    "neural": 0.9299382716049381,
+    "rules": 0.625
+   }
+  },
+  "openml_42183": {
+   "average": {
+    "classical": 0.2089285714285714,
+    "neural": 0.45416666666666666,
+    "rules": 0.33125
+   },
+   "external": {
+    "classical": 0.5,
+    "rules": 0.175
+   },
+   "external_of_two": {
+    "classical": 0.3375,
+    "rules": 0.175
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "nested": {
+    "classical": 0.5874999999999999,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "nested_of_two": {
+    "classical": 0.3446428571428572,
+    "neural": 0.4925,
+    "rules": 0.4875
+   },
+   "retrospective_best": {
+    "classical": 0.5874999999999999,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3446428571428572,
+    "neural": 0.5191666666666666,
+    "rules": 0.4875
+   }
+  },
+  "openml_43066": {
+   "average": {
+    "classical": 0.16420515574650915,
+    "neural": 0.2788220551378446,
+    "rules": 0.17763157894736842
+   },
+   "external": {
+    "classical": 0.41165413533834583,
+    "rules": 0.14567669172932332
+   },
+   "external_of_two": {
+    "classical": 0.2755549588256355,
+    "rules": 0.14567669172932332
+   },
+   "fixed": {
+    "classical": 0.02443609022556391,
+    "neural": 0.3148496240601504,
+    "rules": 0.2095864661654135
+   },
+   "nested": {
+    "classical": 0.6127819548872181,
+    "neural": 0.5244360902255639,
+    "rules": 0.2095864661654135
+   },
+   "nested_of_two": {
+    "classical": 0.28687790905836025,
+    "neural": 0.3334586466165413,
+    "rules": 0.2095864661654135
+   },
+   "retrospective_best": {
+    "classical": 0.6127819548872181,
+    "neural": 0.5244360902255639,
+    "rules": 0.2095864661654135
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.2896079484425349,
+    "neural": 0.3560776942355889,
+    "rules": 0.2095864661654135
+   }
+  },
+  "openml_43642": {
+   "average": {
+    "classical": 0.32142857142857145,
+    "neural": 0.46875000000000006,
+    "rules": 0.125
+   },
+   "external": {
+    "classical": 0.6375,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.5053571428571428,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.025,
+    "neural": 0.875,
+    "rules": 0.25
+   },
+   "nested": {
+    "classical": 0.775,
+    "neural": 0.47500000000000003,
+    "rules": 0.25
+   },
+   "nested_of_two": {
+    "classical": 0.5130952380952382,
+    "neural": 0.5691666666666666,
+    "rules": 0.25
+   },
+   "retrospective_best": {
+    "classical": 0.775,
+    "neural": 0.875,
+    "rules": 0.25
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.5136904761904761,
+    "neural": 0.6166666666666667,
+    "rules": 0.25
+   }
+  },
+  "openml_43873": {
+   "average": {
+    "classical": 0.2659914712153518,
+    "neural": 0.5628109452736317,
+    "rules": 0.3712686567164179
+   },
+   "external": {
+    "classical": 0.585820895522388,
+    "rules": 0.2201492537313433
+   },
+   "external_of_two": {
+    "classical": 0.43585643212508884,
+    "rules": 0.2201492537313433
+   },
+   "fixed": {
+    "classical": 0.014925373134328358,
+    "neural": 0.6380597014925373,
+    "rules": 0.5223880597014925
+   },
+   "nested": {
+    "classical": 0.6753731343283582,
+    "neural": 0.8656716417910447,
+    "rules": 0.5223880597014925
+   },
+   "nested_of_two": {
+    "classical": 0.44065387348969437,
+    "neural": 0.6716417910447761,
+    "rules": 0.5223880597014925
+   },
+   "retrospective_best": {
+    "classical": 0.6753731343283582,
+    "neural": 0.8656716417910447,
+    "rules": 0.5223880597014925
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4408315565031983,
+    "neural": 0.6915422885572139,
+    "rules": 0.5223880597014925
+   }
+  },
+  "openml_43963": {
+   "average": {
+    "classical": 0.2704081632653061,
+    "neural": 0.316468253968254,
+    "rules": 0.5625
+   },
+   "external": {
+    "classical": 0.5059523809523809,
+    "rules": 0.5654761904761905
+   },
+   "external_of_two": {
+    "classical": 0.3920068027210884,
+    "rules": 0.5654761904761905
+   },
+   "fixed": {
+    "classical": 0.09523809523809523,
+    "neural": 0.24999999999999997,
+    "rules": 0.5595238095238095
+   },
+   "nested": {
+    "classical": 0.4583333333333333,
+    "neural": 0.45238095238095233,
+    "rules": 0.5595238095238095
+   },
+   "nested_of_two": {
+    "classical": 0.38718820861678,
+    "neural": 0.353968253968254,
+    "rules": 0.5595238095238095
+   },
+   "retrospective_best": {
+    "classical": 0.5535714285714285,
+    "neural": 0.4642857142857143,
+    "rules": 0.5654761904761905
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.40221088435374147,
+    "neural": 0.39325396825396836,
+    "rules": 0.5654761904761905
+   }
+  },
+  "openml_44311": {
+   "average": {
+    "classical": 0.054421768707483,
+    "neural": 0.05952380952380953,
+    "rules": 0.06547619047619047
+   },
+   "external": {
+    "classical": 0.011904761904761904,
+    "rules": 0.11904761904761904
+   },
+   "external_of_two": {
+    "classical": 0.09126984126984128,
+    "rules": 0.11904761904761904
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.17857142857142855,
+    "rules": 0.011904761904761904
+   },
+   "nested": {
+    "classical": 0.36904761904761907,
+    "neural": 0.011904761904761904,
+    "rules": 0.011904761904761904
+   },
+   "nested_of_two": {
+    "classical": 0.1082766439909297,
+    "neural": 0.08174603174603172,
+    "rules": 0.011904761904761904
+   },
+   "retrospective_best": {
+    "classical": 0.36904761904761907,
+    "neural": 0.17857142857142855,
+    "rules": 0.11904761904761904
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.1082766439909297,
+    "neural": 0.10238095238095234,
+    "rules": 0.11904761904761904
+   }
+  },
+  "openml_45580": {
+   "average": {
+    "classical": 0.026785714285714284,
+    "neural": 0.07708333333333334,
+    "rules": 0.049999999999999996
+   },
+   "external": {
+    "classical": 0.0375,
+    "rules": 0.0125
+   },
+   "external_of_two": {
+    "classical": 0.04345238095238095,
+    "rules": 0.0125
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.1125,
+    "rules": 0.0875
+   },
+   "nested": {
+    "classical": 0.0875,
+    "neural": 0.0,
+    "rules": 0.0875
+   },
+   "nested_of_two": {
+    "classical": 0.04583333333333334,
+    "neural": 0.09666666666666666,
+    "rules": 0.0875
+   },
+   "retrospective_best": {
+    "classical": 0.0875,
+    "neural": 0.325,
+    "rules": 0.0875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.04702380952380952,
+    "neural": 0.14250000000000002,
+    "rules": 0.0875
+   }
+  },
+  "openml_45918": {
+   "average": {
+    "classical": 0.2,
+    "neural": 0.40625,
+    "rules": 0.21875000000000003
+   },
+   "external": {
+    "classical": 0.4625,
+    "rules": 0.17500000000000004
+   },
+   "external_of_two": {
+    "classical": 0.33452380952380956,
+    "rules": 0.17500000000000004
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.5375000000000001,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.5,
+    "neural": 0.5,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.33630952380952384,
+    "neural": 0.4658333333333334,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.5,
+    "neural": 0.5375000000000001,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.33630952380952384,
+    "neural": 0.48000000000000004,
+    "rules": 0.2625
+   }
+  },
+  "openml_46147": {
+   "average": {
+    "classical": 0.45695970695970695,
+    "neural": 0.7574786324786325,
+    "rules": 0.35256410256410253
+   },
+   "external": {
+    "classical": 0.9166666666666666,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.6767399267399266,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.891025641025641,
+    "rules": 0.7051282051282051
+   },
+   "nested": {
+    "classical": 0.891025641025641,
+    "neural": 0.9294871794871795,
+    "rules": 0.7051282051282051
+   },
+   "nested_of_two": {
+    "classical": 0.7048229548229547,
+    "neural": 0.8568376068376067,
+    "rules": 0.7051282051282051
+   },
+   "retrospective_best": {
+    "classical": 0.9166666666666666,
+    "neural": 0.9423076923076923,
+    "rules": 0.7051282051282051
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.7060439560439559,
+    "neural": 0.884188034188034,
+    "rules": 0.7051282051282051
+   }
+  },
+  "openml_46164": {
+   "average": {
+    "classical": 0.3267857142857143,
+    "neural": 0.6333333333333334,
+    "rules": 0.64375
+   },
+   "external": {
+    "classical": 0.7000000000000001,
+    "rules": 0.625
+   },
+   "external_of_two": {
+    "classical": 0.47559523809523807,
+    "rules": 0.625
+   },
+   "fixed": {
+    "classical": 0.0875,
+    "neural": 0.575,
+    "rules": 0.6625000000000001
+   },
+   "nested": {
+    "classical": 0.7374999999999999,
+    "neural": 0.7125,
+    "rules": 0.6625000000000001
+   },
+   "nested_of_two": {
+    "classical": 0.47380952380952385,
+    "neural": 0.645,
+    "rules": 0.6625000000000001
+   },
+   "retrospective_best": {
+    "classical": 0.7374999999999999,
+    "neural": 0.7125,
+    "rules": 0.6625000000000001
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4773809523809524,
+    "neural": 0.675,
+    "rules": 0.6625000000000001
+   }
+  },
+  "openml_46340": {
+   "average": {
+    "classical": 0.2418625678119349,
+    "neural": 0.5110759493670886,
+    "rules": 0.3971518987341772
+   },
+   "external": {
+    "classical": 0.7531645569620253,
+    "rules": 0.22943037974683547
+   },
+   "external_of_two": {
+    "classical": 0.42028330319469553,
+    "rules": 0.22943037974683547
+   },
+   "fixed": {
+    "classical": 0.012658227848101266,
+    "neural": 0.40506329113924056,
+    "rules": 0.564873417721519
+   },
+   "nested": {
+    "classical": 0.7753164556962026,
+    "neural": 0.8386075949367089,
+    "rules": 0.564873417721519
+   },
+   "nested_of_two": {
+    "classical": 0.41892706449668476,
+    "neural": 0.5617088607594938,
+    "rules": 0.564873417721519
+   },
+   "retrospective_best": {
+    "classical": 0.7753164556962026,
+    "neural": 0.8386075949367089,
+    "rules": 0.564873417721519
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.42736588306208556,
+    "neural": 0.6304852320675106,
+    "rules": 0.564873417721519
+   }
+  },
+  "openml_46355": {
+   "average": {
+    "classical": 0.5771619684663163,
+    "neural": 0.7297937569676701,
+    "rules": 0.6647157190635452
+   },
+   "external": {
+    "classical": 0.9933110367892977,
+    "rules": 0.6187290969899666
+   },
+   "external_of_two": {
+    "classical": 0.7923236184105749,
+    "rules": 0.6187290969899666
+   },
+   "fixed": {
+    "classical": 0.046822742474916385,
+    "neural": 0.8260869565217391,
+    "rules": 0.7107023411371238
+   },
+   "nested": {
+    "classical": 0.9933110367892977,
+    "neural": 0.9933110367892977,
+    "rules": 0.7107023411371238
+   },
+   "nested_of_two": {
+    "classical": 0.7974597865902213,
+    "neural": 0.7919732441471571,
+    "rules": 0.7107023411371238
+   },
+   "retrospective_best": {
+    "classical": 0.9933110367892977,
+    "neural": 0.9933110367892977,
+    "rules": 0.7107023411371238
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.8143016403885969,
+    "neural": 0.8607023411371237,
+    "rules": 0.7107023411371238
+   }
+  },
+  "openml_46430": {
+   "average": {
+    "classical": 0.3337314859053989,
+    "neural": 0.4779821627647715,
+    "rules": 0.11538461538461538
+   },
+   "external": {
+    "classical": 0.5668896321070234,
+    "rules": 0.0033444816053511705
+   },
+   "external_of_two": {
+    "classical": 0.5385411689759514,
+    "rules": 0.0033444816053511705
+   },
+   "fixed": {
+    "classical": 0.006688963210702341,
+    "neural": 0.725752508361204,
+    "rules": 0.22742474916387959
+   },
+   "nested": {
+    "classical": 0.9481605351170568,
+    "neural": 0.9899665551839465,
+    "rules": 0.22742474916387959
+   },
+   "nested_of_two": {
+    "classical": 0.5559006211180123,
+    "neural": 0.6023411371237458,
+    "rules": 0.22742474916387959
+   },
+   "retrospective_best": {
+    "classical": 0.9481605351170568,
+    "neural": 0.9899665551839465,
+    "rules": 0.22742474916387959
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.566093326962892,
+    "neural": 0.6751393534002229,
+    "rules": 0.22742474916387959
+   }
+  },
+  "openml_46467": {
+   "average": {
+    "classical": 0.08214285714285714,
+    "neural": 0.37916666666666665,
+    "rules": 0.0875
+   },
+   "external": {
+    "classical": 0.3125,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.1392857142857143,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.4125,
+    "rules": 0.175
+   },
+   "nested": {
+    "classical": 0.0,
+    "neural": 0.5375,
+    "rules": 0.175
+   },
+   "nested_of_two": {
+    "classical": 0.12440476190476189,
+    "neural": 0.41666666666666663,
+    "rules": 0.175
+   },
+   "retrospective_best": {
+    "classical": 0.3125,
+    "neural": 0.5375,
+    "rules": 0.175
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.15178571428571427,
+    "neural": 0.4291666666666666,
+    "rules": 0.175
+   }
+  },
+  "openml_46920": {
+   "average": {
+    "classical": 0.24871794871794872,
+    "neural": 0.4346153846153846,
+    "rules": 0.3314102564102564
+   },
+   "external": {
+    "classical": 0.608974358974359,
+    "rules": 0.21153846153846154
+   },
+   "external_of_two": {
+    "classical": 0.40115995115995123,
+    "rules": 0.21153846153846154
+   },
+   "fixed": {
+    "classical": 0.014102564102564103,
+    "neural": 0.5102564102564102,
+    "rules": 0.45128205128205123
+   },
+   "nested": {
+    "classical": 0.6987179487179487,
+    "neural": 0.5923076923076923,
+    "rules": 0.45128205128205123
+   },
+   "nested_of_two": {
+    "classical": 0.41092796092796097,
+    "neural": 0.47564102564102556,
+    "rules": 0.45128205128205123
+   },
+   "retrospective_best": {
+    "classical": 0.6987179487179487,
+    "neural": 0.5923076923076923,
+    "rules": 0.45128205128205123
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.41129426129426133,
+    "neural": 0.5142735042735042,
+    "rules": 0.45128205128205123
+   }
+  },
+  "openml_46939": {
+   "average": {
+    "classical": 0.05571428571428571,
+    "neural": 0.04777777777777777,
+    "rules": 0.08
+   },
+   "external": {
+    "classical": 0.07666666666666666,
+    "rules": 0.08333333333333334
+   },
+   "external_of_two": {
+    "classical": 0.08333333333333333,
+    "rules": 0.08333333333333334
+   },
+   "fixed": {
+    "classical": 0.013333333333333334,
+    "neural": 0.07333333333333332,
+    "rules": 0.07666666666666666
+   },
+   "nested": {
+    "classical": 0.13666666666666666,
+    "neural": 0.01,
+    "rules": 0.07666666666666666
+   },
+   "nested_of_two": {
+    "classical": 0.08619047619047619,
+    "neural": 0.041777777777777775,
+    "rules": 0.07666666666666666
+   },
+   "retrospective_best": {
+    "classical": 0.13666666666666666,
+    "neural": 0.08333333333333331,
+    "rules": 0.08333333333333334
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.0896825396825397,
+    "neural": 0.06933333333333332,
+    "rules": 0.08333333333333334
+   }
+  },
+  "openml_47059": {
+   "average": {
+    "classical": 0.19642857142857142,
+    "neural": 0.5,
+    "rules": 0.375
+   },
+   "external": {
+    "classical": 0.675,
+    "rules": 0.2625
+   },
+   "external_of_two": {
+    "classical": 0.35892857142857143,
+    "rules": 0.2625
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.48750000000000004,
+    "rules": 0.4875
+   },
+   "nested": {
+    "classical": 0.6875,
+    "neural": 0.6875,
+    "rules": 0.4875
+   },
+   "nested_of_two": {
+    "classical": 0.3595238095238095,
+    "neural": 0.5316666666666667,
+    "rules": 0.4875
+   },
+   "retrospective_best": {
+    "classical": 0.6875,
+    "neural": 0.6875,
+    "rules": 0.4875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3595238095238095,
+    "neural": 0.5616666666666668,
+    "rules": 0.4875
+   }
+  },
+  "openml_574": {
+   "average": {
+    "classical": 0.03571428571428571,
+    "neural": 0.02573529411764706,
+    "rules": 0.17279411764705882
+   },
+   "external": {
+    "classical": 0.07352941176470588,
+    "rules": 0.29411764705882354
+   },
+   "external_of_two": {
+    "classical": 0.056372549019607844,
+    "rules": 0.29411764705882354
+   },
+   "fixed": {
+    "classical": 0.022058823529411763,
+    "neural": 0.022058823529411763,
+    "rules": 0.05147058823529412
+   },
+   "nested": {
+    "classical": 0.125,
+    "neural": 0.0,
+    "rules": 0.05147058823529412
+   },
+   "nested_of_two": {
+    "classical": 0.05987394957983193,
+    "neural": 0.019117647058823527,
+    "rules": 0.05147058823529412
+   },
+   "retrospective_best": {
+    "classical": 0.125,
+    "neural": 0.03676470588235294,
+    "rules": 0.29411764705882354
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.06197478991596639,
+    "neural": 0.033333333333333326,
+    "rules": 0.29411764705882354
+   }
+  },
+  "openml_981": {
+   "average": {
+    "classical": 0.1142857142857143,
+    "neural": 0.2833333333333333,
+    "rules": 0.175
+   },
+   "external": {
+    "classical": 0.2125,
+    "rules": 0.175
+   },
+   "external_of_two": {
+    "classical": 0.1833333333333333,
+    "rules": 0.175
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.19999999999999998,
+    "rules": 0.175
+   },
+   "nested": {
+    "classical": 0.33749999999999997,
+    "neural": 0.41250000000000003,
+    "rules": 0.175
+   },
+   "nested_of_two": {
+    "classical": 0.18928571428571425,
+    "neural": 0.32083333333333325,
+    "rules": 0.175
+   },
+   "retrospective_best": {
+    "classical": 0.33749999999999997,
+    "neural": 0.41250000000000003,
+    "rules": 0.175
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.18928571428571425,
+    "neural": 0.3399999999999999,
+    "rules": 0.175
+   }
+  }
+ },
+ "label_proxy": [
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.5755995446912742,
+   "low": 0.3465436325379356,
+   "mean": 0.4600879034209226,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.340999590675618,
+   "low": 0.2083108412195489,
+   "mean": 0.27234003955262037,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.6983849987297666,
+   "low": 0.4547170123299333,
+   "mean": 0.5813010557385813,
+   "scheme": "average"
+  },
+  {
+   "ahead": 23,
+   "behind": 2,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.2598276386812127,
+   "low": 0.12018423526236527,
+   "mean": 0.18774786386830225,
+   "scheme": "average"
+  },
+  {
+   "ahead": 2,
+   "behind": 23,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.23481675526084794,
+   "low": -0.3771493405951907,
+   "mean": -0.3089610161859608,
+   "scheme": "average"
+  },
+  {
+   "ahead": 8,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.04412303498811705,
+   "low": -0.19842620291236399,
+   "mean": -0.12121315231765856,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7210078047730714,
+   "low": 0.47173560643479406,
+   "mean": 0.5996916157618487,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.030429704766694612,
+   "low": 0.006338761375755567,
+   "mean": 0.016947807297032755,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.7330425473436865,
+   "low": 0.4662339619439954,
+   "mean": 0.6064371810576432,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 23,
+   "behind": 0,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.7009380927216361,
+   "low": 0.4563884849688662,
+   "mean": 0.5827438084648159,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 0,
+   "behind": 24,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.4511700977212076,
+   "low": -0.7156027942440566,
+   "mean": -0.5894893737606104,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 6,
+   "behind": 14,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": 0.06005918682680539,
+   "low": -0.05573435614661609,
+   "mean": -0.006745565295794469,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7210078047730714,
+   "low": 0.47173560643479406,
+   "mean": 0.5996916157618487,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.7396575526294638,
+   "low": 0.4514972264461119,
+   "mean": 0.6011069901382572,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.7821143922169285,
+   "low": 0.5086349242957361,
+   "mean": 0.6514075596018375,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 5,
+   "behind": 10,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.05575627806975631,
+   "low": -0.043886332137250024,
+   "mean": -0.0014153743764084249,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 4,
+   "behind": 9,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.001373401029904687,
+   "low": -0.11915134705882917,
+   "mean": -0.05030056946358034,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 4,
+   "behind": 12,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.01161651752339733,
+   "low": -0.09748484185940555,
+   "mean": -0.05171594383998878,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7233554440533365,
+   "low": 0.4819282474581102,
+   "mean": 0.6056591227646497,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.7746168065419501,
+   "low": 0.5225302111722813,
+   "mean": 0.6528227941780497,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.80063788646903,
+   "low": 0.5476129046950904,
+   "mean": 0.6806960750079999,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 2,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.01915594064841412,
+   "low": -0.07936062581814475,
+   "mean": -0.04716367141339996,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 5,
+   "behind": 5,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.014259147698847898,
+   "low": -0.07825624002275552,
+   "mean": -0.027873280829950168,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 2,
+   "behind": 16,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.03059171587355638,
+   "low": -0.128217410085949,
+   "mean": -0.07503695224335012,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7210078047730714,
+   "low": 0.47173560643479406,
+   "mean": 0.5996916157618487,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.7517811743799167,
+   "low": 0.4844380298278149,
+   "mean": 0.6231069901382571,
+   "scheme": "external"
+  },
+  {
+   "ahead": 4,
+   "behind": 11,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.0011566406991297315,
+   "low": -0.05019769090649551,
+   "mean": -0.023415374376408428,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7210078047730714,
+   "low": 0.47173560643479406,
+   "mean": 0.5996916157618487,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5316500038669796,
+   "low": 0.3371499844171219,
+   "mean": 0.43370267096103426,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.7317712433926147,
+   "low": 0.4759603636185849,
+   "mean": 0.6088990174237088,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 22,
+   "behind": 3,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.20988667916275902,
+   "low": 0.1239194646879073,
+   "mean": 0.16598894480081441,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 4,
+   "behind": 21,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.12381717370656359,
+   "low": -0.22241140203414092,
+   "mean": -0.17519634646267448,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 9,
+   "behind": 14,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": 0.02890728542449858,
+   "low": -0.041240073955004,
+   "mean": -0.009207401661860078,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7233554440533365,
+   "low": 0.4819282474581102,
+   "mean": 0.6056591227646497,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.538100599634116,
+   "low": 0.34323349572540224,
+   "mean": 0.4394601734267847,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.7606552655671365,
+   "low": 0.505184206582251,
+   "mean": 0.6365307218831238,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 24,
+   "behind": 1,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.2069394272724816,
+   "low": 0.1267336028854214,
+   "mean": 0.1661989493378651,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 2,
+   "behind": 23,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.14755239119861413,
+   "low": -0.2424375887518237,
+   "mean": -0.19707054845633912,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 8,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": 0.002573264126688443,
+   "low": -0.06518321795390308,
+   "mean": -0.030871599118473977,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7210078047730714,
+   "low": 0.47173560643479406,
+   "mean": 0.5996916157618487,
+   "scheme": "external_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5225676348651687,
+   "low": 0.3295998154959935,
+   "mean": 0.425063263536913,
+   "scheme": "external_of_two"
+  },
+  {
+   "ahead": 22,
+   "behind": 3,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.22030086413725605,
+   "low": 0.13009095040817645,
+   "mean": 0.1746283522249357,
+   "scheme": "external_of_two"
+  }
+ ],
+ "missing": [
+  [
+   "openml_46430",
+   "scale 30",
+   "lunar"
+  ],
+  [
+   "openml_46430",
+   "shift 2",
+   "lunar"
+  ]
+ ],
+ "pool_tables": 36,
+ "scale_3": [
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.28857817469812547,
+   "low": 0.09348714556330714,
+   "mean": 0.18018908658092145,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.23830128343252566,
+   "low": 0.11047062626881185,
+   "mean": 0.16971808280385703,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.4215839465643606,
+   "low": 0.20518127268952369,
+   "mean": 0.3067522677420279,
+   "scheme": "average"
+  },
+  {
+   "ahead": 7,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.0842309501898725,
+   "low": -0.04649839655928996,
+   "mean": 0.010471003777064393,
+   "scheme": "average"
+  },
+  {
+   "ahead": 4,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.08589049243862963,
+   "low": -0.19669971691136573,
+   "mean": -0.1370341849381709,
+   "scheme": "average"
+  },
+  {
+   "ahead": 4,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.06883800443781776,
+   "low": -0.1828029098285155,
+   "mean": -0.12656318116110649,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.37853612396141506,
+   "low": 0.14350784852833579,
+   "mean": 0.2525122090871987,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.02296928479551486,
+   "low": 0.005465537091187634,
+   "mean": 0.01298790754765932,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.4918402620410215,
+   "low": 0.22602448005024778,
+   "mean": 0.3548828897943737,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 16,
+   "behind": 2,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.35885759787979554,
+   "low": 0.1332329474907869,
+   "mean": 0.23952430153953932,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 0,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.21595163479227292,
+   "low": -0.4769889632362557,
+   "mean": -0.3418949822467144,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 8,
+   "behind": 11,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.0079896348506047,
+   "low": -0.20815871490843124,
+   "mean": -0.10237068070717503,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.37853612396141506,
+   "low": 0.14350784852833579,
+   "mean": 0.2525122090871987,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5803503542193644,
+   "low": 0.30270460429744633,
+   "mean": 0.4423901603057232,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.5906763956862449,
+   "low": 0.3182237540279262,
+   "mean": 0.45563140153151815,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 2,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.1033746163824372,
+   "low": -0.28156420857958975,
+   "mean": -0.18987795121852458,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 6,
+   "behind": 8,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.05547804461982926,
+   "low": -0.08278422916098213,
+   "mean": -0.0132412412257949,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 3,
+   "behind": 17,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.12128355654580711,
+   "low": -0.2882540063460538,
+   "mean": -0.20311919244431947,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.3793931477120746,
+   "low": 0.14350784852833579,
+   "mean": 0.2534645900395796,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5981900516787203,
+   "low": 0.33119085727096653,
+   "mean": 0.46503036715769475,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.6430153213509272,
+   "low": 0.38604685844382375,
+   "mean": 0.5157158660865708,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 1,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.1296952296880415,
+   "low": -0.29869970872621576,
+   "mean": -0.2115657771181152,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 5,
+   "behind": 10,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.0046637039978524916,
+   "low": -0.10770923504455779,
+   "mean": -0.05068549892887614,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 1,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.16436889285973175,
+   "low": -0.3670105734930542,
+   "mean": -0.26225127604699133,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.37853612396141506,
+   "low": 0.14350784852833579,
+   "mean": 0.2525122090871987,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.508223406083002,
+   "low": 0.23067872347496637,
+   "mean": 0.3653258064233242,
+   "scheme": "external"
+  },
+  {
+   "ahead": 3,
+   "behind": 12,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.04755421008748511,
+   "low": -0.18541266440754464,
+   "mean": -0.11281359733612555,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.37853612396141506,
+   "low": 0.14350784852833579,
+   "mean": 0.2525122090871987,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.3746624183845079,
+   "low": 0.18017513859790668,
+   "mean": 0.2720868248257498,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.4732669550422431,
+   "low": 0.25078470907757244,
+   "mean": 0.3573543556121866,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 8,
+   "behind": 14,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.04206154541531432,
+   "low": -0.07969664322998322,
+   "mean": -0.01957461573855113,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 5,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.0444141911880551,
+   "low": -0.1284279133858742,
+   "mean": -0.08526753078643677,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 6,
+   "behind": 16,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.04684276944805195,
+   "low": -0.16732012465184076,
+   "mean": -0.10484214652498788,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.3793931477120746,
+   "low": 0.14350784852833579,
+   "mean": 0.2534645900395796,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.38288918103108877,
+   "low": 0.1846285750517372,
+   "mean": 0.2781537967356,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.5181923612366638,
+   "low": 0.28260451238924256,
+   "mean": 0.39708150181752394,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 8,
+   "behind": 14,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.036531968941618365,
+   "low": -0.08558101719939384,
+   "mean": -0.024689206696020358,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 3,
+   "behind": 20,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.07411686100604187,
+   "low": -0.16553959561129733,
+   "mean": -0.11892770508192398,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 4,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.07833036768075084,
+   "low": -0.2159002406296168,
+   "mean": -0.14361691177794436,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.37853612396141506,
+   "low": 0.14350784852833579,
+   "mean": 0.2525122090871987,
+   "scheme": "external_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.37245123500484,
+   "low": 0.17694004087215887,
+   "mean": 0.2685123317837308,
+   "scheme": "external_of_two"
+  },
+  {
+   "ahead": 8,
+   "behind": 14,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.044816414985814255,
+   "low": -0.07547721948230735,
+   "mean": -0.016000122696532126,
+   "scheme": "external_of_two"
+  }
+ ],
+ "scale_30": [
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.6934069130862586,
+   "low": 0.46099790522186096,
+   "mean": 0.5747893948743616,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.3760077355462759,
+   "low": 0.25245713040692797,
+   "mean": 0.31225504151057126,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.784319400386593,
+   "low": 0.5413693199537634,
+   "mean": 0.6680680380765242,
+   "scheme": "average"
+  },
+  {
+   "ahead": 23,
+   "behind": 2,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.3443536509986261,
+   "low": 0.18312366158197665,
+   "mean": 0.2625343533637905,
+   "scheme": "average"
+  },
+  {
+   "ahead": 2,
+   "behind": 23,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.2802110538951003,
+   "low": -0.4273164852236113,
+   "mean": -0.355812996565953,
+   "scheme": "average"
+  },
+  {
+   "ahead": 9,
+   "behind": 13,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.021837012238846387,
+   "low": -0.17077876151967078,
+   "mean": -0.09327864320216253,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7962007637911975,
+   "low": 0.5686150057682743,
+   "mean": 0.6872277146483189,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.03691262273501415,
+   "low": 0.0075476502006373986,
+   "mean": 0.02002903979002995,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.8179799272221293,
+   "low": 0.5725215051236995,
+   "mean": 0.7015969263108356,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 25,
+   "behind": 0,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.7728425820429182,
+   "low": 0.5527577966393632,
+   "mean": 0.667198674858289,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 1,
+   "behind": 24,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.5563373048692792,
+   "low": -0.7971291420447332,
+   "mean": -0.6815678865208057,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 5,
+   "behind": 7,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": 0.022057898419580876,
+   "low": -0.062385719452139374,
+   "mean": -0.014369211662516621,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7962007637911975,
+   "low": 0.5686150057682743,
+   "mean": 0.6872277146483189,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.8069791236086582,
+   "low": 0.5559642480872946,
+   "mean": 0.6844938341093497,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.8179799272221293,
+   "low": 0.5725215051236995,
+   "mean": 0.7015969263108356,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 4,
+   "behind": 7,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.0711776085882256,
+   "low": -0.05344707031030721,
+   "mean": 0.0027338805389692505,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 6,
+   "behind": 5,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.02779057064911359,
+   "low": -0.08302707051474839,
+   "mean": -0.01710309220148587,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 5,
+   "behind": 7,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": 0.022057898419580876,
+   "low": -0.062385719452139374,
+   "mean": -0.014369211662516621,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7995700882458122,
+   "low": 0.5865123459128949,
+   "mean": 0.6961913000824927,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.8375128670830413,
+   "low": 0.6312662614717943,
+   "mean": 0.7377926805365543,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.8386034607155775,
+   "low": 0.6081633319872571,
+   "mean": 0.728158175485516,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 1,
+   "behind": 11,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.0025916465154104387,
+   "low": -0.08613911705535884,
+   "mean": -0.04160138045406172,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 5,
+   "behind": 3,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.04630227724711251,
+   "low": -0.02451892083149048,
+   "mean": 0.009634505051038482,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 2,
+   "behind": 10,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": 0.00852050032478497,
+   "low": -0.08430782627945523,
+   "mean": -0.03196687540302324,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.6112054166805645,
+   "low": 0.3152299093218161,
+   "mean": 0.46235107510040435,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.8053986744549261,
+   "low": 0.5598958925397303,
+   "mean": 0.6859714600932701,
+   "scheme": "external"
+  },
+  {
+   "ahead": 4,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.09428899882408227,
+   "low": -0.3642127065838728,
+   "mean": -0.22362038499286588,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7962007637911975,
+   "low": 0.5686150057682743,
+   "mean": 0.6872277146483189,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5859561561658918,
+   "low": 0.4076029094167809,
+   "mean": 0.4961106386683972,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.7782987847887364,
+   "low": 0.5442159341744729,
+   "mean": 0.6672878794941534,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 23,
+   "behind": 2,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.23420735176605978,
+   "low": 0.14804388485867254,
+   "mean": 0.19111707597992184,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 3,
+   "behind": 22,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.11993623367985935,
+   "low": -0.22007968521405835,
+   "mean": -0.17117724082575617,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 12,
+   "behind": 9,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": 0.0534716107799965,
+   "low": -0.01344469758570991,
+   "mean": 0.019939835154165638,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.7995700882458122,
+   "low": 0.5865123459128949,
+   "mean": 0.6961913000824927,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5902891040423638,
+   "low": 0.41389521229661597,
+   "mean": 0.502094142647696,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.8194803106862892,
+   "low": 0.5802175780566924,
+   "mean": 0.704213344824804,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 23,
+   "behind": 2,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.23450509650345946,
+   "low": 0.15348499092538462,
+   "mean": 0.19409715743479666,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 2,
+   "behind": 23,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.15263494141432923,
+   "low": -0.2503536444282041,
+   "mean": -0.20211920217710794,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 10,
+   "behind": 11,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": 0.02697031711122283,
+   "low": -0.05205257279374273,
+   "mean": -0.0080220447423113,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.6112054166805645,
+   "low": 0.3152299093218161,
+   "mean": 0.46235107510040435,
+   "scheme": "external_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5775226658870996,
+   "low": 0.3995624790074883,
+   "mean": 0.4882331484158923,
+   "scheme": "external_of_two"
+  },
+  {
+   "ahead": 17,
+   "behind": 8,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.10429818574366638,
+   "low": -0.16518637772134653,
+   "mean": -0.025882073315487954,
+   "scheme": "external_of_two"
+  }
+ ],
+ "seconds": {
+  "ae1svm": {
+   "completed_runs": 125,
+   "mean_completed": 114.63769599999999,
+   "mean_with_timeouts": 114.63769599999998,
+   "median_completed": 46.921,
+   "runs_without_result": 0
+  },
+  "autoencoder": {
+   "completed_runs": 125,
+   "mean_completed": 7.277887999999999,
+   "mean_with_timeouts": 7.277888,
+   "median_completed": 3.47,
+   "runs_without_result": 0
+  },
+  "copod": {
+   "completed_runs": 125,
+   "mean_completed": 1.006632,
+   "mean_with_timeouts": 1.006632,
+   "median_completed": 0.368,
+   "runs_without_result": 0
+  },
+  "deep_svdd": {
+   "completed_runs": 125,
+   "mean_completed": 50.54304799999999,
+   "mean_with_timeouts": 50.543047999999985,
+   "median_completed": 24.805,
+   "runs_without_result": 0
+  },
+  "dif": {
+   "completed_runs": 125,
+   "mean_completed": 55.14056000000001,
+   "mean_with_timeouts": 55.140559999999994,
+   "median_completed": 22.458,
+   "runs_without_result": 0
+  },
+  "ecod": {
+   "completed_runs": 125,
+   "mean_completed": 1.010072,
+   "mean_with_timeouts": 1.010072,
+   "median_completed": 0.369,
+   "runs_without_result": 0
+  },
+  "hbos": {
+   "completed_runs": 125,
+   "mean_completed": 2.1484880000000004,
+   "mean_with_timeouts": 2.148488000000001,
+   "median_completed": 1.602,
+   "runs_without_result": 0
+  },
+  "iforest": {
+   "completed_runs": 125,
+   "mean_completed": 1.295728,
+   "mean_with_timeouts": 1.2957279999999998,
+   "median_completed": 0.684,
+   "runs_without_result": 0
+  },
+  "iqr": {
+   "completed_runs": 125,
+   "mean_completed": 0.8220640000000001,
+   "mean_with_timeouts": 0.8220640000000005,
+   "median_completed": 0.311,
+   "runs_without_result": 0
+  },
+  "knn": {
+   "completed_runs": 125,
+   "mean_completed": 6.543584000000001,
+   "mean_with_timeouts": 6.543584,
+   "median_completed": 0.83,
+   "runs_without_result": 0
+  },
+  "lof": {
+   "completed_runs": 125,
+   "mean_completed": 6.647231999999999,
+   "mean_with_timeouts": 6.647232000000002,
+   "median_completed": 0.909,
+   "runs_without_result": 0
+  },
+  "lunar": {
+   "completed_runs": 123,
+   "mean_completed": 106.58021138211383,
+   "mean_with_timeouts": 119.27492799999999,
+   "median_completed": 29.266,
+   "runs_without_result": 2
+  },
+  "pca": {
+   "completed_runs": 125,
+   "mean_completed": 0.9312480000000001,
+   "mean_with_timeouts": 0.9312479999999996,
+   "median_completed": 0.328,
+   "runs_without_result": 0
+  },
+  "vae": {
+   "completed_runs": 125,
+   "mean_completed": 56.758712,
+   "mean_with_timeouts": 56.75871199999996,
+   "median_completed": 27.394,
+   "runs_without_result": 0
+  },
+  "zscore": {
+   "completed_runs": 125,
+   "mean_completed": 0.841832,
+   "mean_with_timeouts": 0.8418320000000006,
+   "median_completed": 0.316,
+   "runs_without_result": 0
+  }
+ },
+ "shift_2": [
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.0451570081067562,
+   "low": 0.0097655664444523,
+   "mean": 0.024596470958215197,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.12827884483927451,
+   "low": 0.047164483421702985,
+   "mean": 0.08243320338710193,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.1906260963689632,
+   "low": 0.07253450553627129,
+   "mean": 0.12772561515470401,
+   "scheme": "average"
+  },
+  {
+   "ahead": 4,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.028712084139881387,
+   "low": -0.09402210070307428,
+   "mean": -0.05783673242888674,
+   "scheme": "average"
+  },
+  {
+   "ahead": 13,
+   "behind": 11,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.00876436060503753,
+   "low": -0.08876162192843597,
+   "mean": -0.04529241176760207,
+   "scheme": "average"
+  },
+  {
+   "ahead": 5,
+   "behind": 18,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.05172225687817081,
+   "low": -0.16293729471678015,
+   "mean": -0.1031291441964888,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.06257087279984878,
+   "low": 0.010291240955025345,
+   "mean": 0.031452999324329434,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.018198274789210284,
+   "low": 0.005260819189874842,
+   "mean": 0.011218509190025667,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.2969571769642671,
+   "low": 0.09398189039939134,
+   "mean": 0.1888126031147802,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 7,
+   "behind": 4,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.04690694116223944,
+   "low": 0.0031478639027117863,
+   "mean": 0.020234490134303767,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 1,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.08142759310705572,
+   "low": -0.285487376648472,
+   "mean": -0.17759409392475456,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 3,
+   "behind": 14,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.06558665050828207,
+   "low": -0.2619686527208297,
+   "mean": -0.15735960379045077,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.06257087279984878,
+   "low": 0.010291240955025345,
+   "mean": 0.031452999324329434,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.39146983233412536,
+   "low": 0.184487827356465,
+   "mean": 0.2820062666865578,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.4363214812239291,
+   "low": 0.15318600443058067,
+   "mean": 0.28860247643104375,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 0,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.15835154196089996,
+   "low": -0.3475344248867518,
+   "mean": -0.2505532673622284,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 13,
+   "behind": 7,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.0834112072287219,
+   "low": -0.1009697851864479,
+   "mean": -0.006596209744485934,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 5,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.12749014527135377,
+   "low": -0.3985085747769811,
+   "mean": -0.2571494771067143,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.06567958435095006,
+   "low": 0.01309154525522987,
+   "mean": 0.034583347583035905,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.3979480596856991,
+   "low": 0.19473639264423492,
+   "mean": 0.28956524104553216,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.4951838424587662,
+   "low": 0.21819149777619987,
+   "mean": 0.3530302644619009,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 0,
+   "behind": 22,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.167057269566962,
+   "low": -0.3509179659689282,
+   "mean": -0.2549818934624963,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 11,
+   "behind": 10,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.016160052545533734,
+   "low": -0.14569517370106982,
+   "mean": -0.06346502341636867,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 1,
+   "behind": 20,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.18925804872881988,
+   "low": -0.4531492183530565,
+   "mean": -0.3184469168788649,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.029413313476036602,
+   "low": 0.00826471418834208,
+   "mean": 0.01773994259210096,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.39146983233412536,
+   "low": 0.184487827356465,
+   "mean": 0.2820062666865578,
+   "scheme": "external"
+  },
+  {
+   "ahead": 1,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.16811227775107246,
+   "low": -0.37028956842326893,
+   "mean": -0.2642663240944569,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.06257087279984878,
+   "low": 0.010291240955025345,
+   "mean": 0.031452999324329434,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.2053770161650956,
+   "low": 0.07689212703940698,
+   "mean": 0.13363959678679094,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.2867831218001068,
+   "low": 0.10463826145133827,
+   "mean": 0.18944756986880687,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 3,
+   "behind": 20,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.05435444142623826,
+   "low": -0.15919305014523452,
+   "mean": -0.1021865974624615,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 14,
+   "behind": 10,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.0009941372332355654,
+   "low": -0.12210809094325831,
+   "mean": -0.055807973082015926,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 4,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.07805643764661929,
+   "low": -0.24967865310488654,
+   "mean": -0.1579945705444775,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.06567958435095006,
+   "low": 0.01309154525522987,
+   "mean": 0.034583347583035905,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.21406947953638236,
+   "low": 0.08290833923621684,
+   "mean": 0.1403514237328984,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.3130560748011964,
+   "low": 0.12038715062259907,
+   "mean": 0.211639278181589,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 2,
+   "behind": 21,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.057685586447126014,
+   "low": -0.16335335449958166,
+   "mean": -0.10576807614986251,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 13,
+   "behind": 11,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.013360308733238827,
+   "low": -0.1383802431255934,
+   "mean": -0.07128785444869061,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 4,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.09376691982497343,
+   "low": -0.27213378361404866,
+   "mean": -0.1770559305985531,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.029413313476036602,
+   "low": 0.00826471418834208,
+   "mean": 0.01773994259210096,
+   "scheme": "external_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.2000925946677555,
+   "low": 0.07708756296277113,
+   "mean": 0.13160519594043746,
+   "scheme": "external_of_two"
+  },
+  {
+   "ahead": 1,
+   "behind": 22,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.06229884787282726,
+   "low": -0.17840483157897447,
+   "mean": -0.1138652533483365,
+   "scheme": "external_of_two"
+  }
+ ],
+ "shift_8": [
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.42798769542008863,
+   "low": 0.20683953582035222,
+   "mean": 0.3125615826849679,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.3315435486118658,
+   "low": 0.20141315279206579,
+   "mean": 0.2657848191767844,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.5928133610617649,
+   "low": 0.3705469756606538,
+   "mean": 0.48404685709814543,
+   "scheme": "average"
+  },
+  {
+   "ahead": 12,
+   "behind": 12,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.13747838757394928,
+   "low": -0.04181684619314677,
+   "mean": 0.04677676350818349,
+   "scheme": "average"
+  },
+  {
+   "ahead": 4,
+   "behind": 21,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.14439890608253536,
+   "low": -0.2873870055002244,
+   "mean": -0.21826203792136106,
+   "scheme": "average"
+  },
+  {
+   "ahead": 6,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.0613095626534288,
+   "low": -0.27213456685467263,
+   "mean": -0.17148527441317754,
+   "scheme": "average"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.5693574015889,
+   "low": 0.2782747498138056,
+   "mean": 0.42506376081444425,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.03637260885812889,
+   "low": 0.0074556203509479405,
+   "mean": 0.02002903979002995,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.6921419175265042,
+   "low": 0.42478209151841384,
+   "mean": 0.5658562099109417,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 17,
+   "behind": 2,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.5467235988264162,
+   "low": 0.264214807829682,
+   "mean": 0.40503472102441423,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 1,
+   "behind": 23,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.3992167321638353,
+   "low": -0.6748221864420454,
+   "mean": -0.5458271701209118,
+   "scheme": "fixed"
+  },
+  {
+   "ahead": 4,
+   "behind": 16,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": 0.0006172059918785376,
+   "low": -0.27173226002000045,
+   "mean": -0.1407924490964975,
+   "scheme": "fixed"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.5693574015889,
+   "low": 0.2782747498138056,
+   "mean": 0.42506376081444425,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.7793298146534718,
+   "low": 0.5338222883883197,
+   "mean": 0.6634807155959469,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.7715582555888046,
+   "low": 0.49864338731443997,
+   "mean": 0.6412405093000058,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 5,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.11241252432086497,
+   "low": -0.3793790877654701,
+   "mean": -0.2384169547815028,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 7,
+   "behind": 11,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.1201443331690582,
+   "low": -0.07703089605612826,
+   "mean": 0.02224020629594108,
+   "scheme": "nested"
+  },
+  {
+   "ahead": 4,
+   "behind": 14,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.1049355530465253,
+   "low": -0.3442192704965862,
+   "mean": -0.21617674848556168,
+   "scheme": "nested"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.6139709373798715,
+   "low": 0.33251978347950883,
+   "mean": 0.47259989526822566,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.8164910336533839,
+   "low": 0.5956674908991937,
+   "mean": 0.7118257425976903,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.8214799210647117,
+   "low": 0.6032725669327756,
+   "mean": 0.7165032543980452,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 3,
+   "behind": 16,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.11571786131996677,
+   "low": -0.3731508917632295,
+   "mean": -0.23922584732946464,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 7,
+   "behind": 7,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": 0.0512583458646616,
+   "low": -0.06145694633001943,
+   "mean": -0.0046775118003547144,
+   "scheme": "retrospective_best"
+  },
+  {
+   "ahead": 2,
+   "behind": 17,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.102860517651322,
+   "low": -0.3847782525242429,
+   "mean": -0.24390335912981936,
+   "scheme": "retrospective_best"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.5693574015889,
+   "low": 0.2782747498138056,
+   "mean": 0.42506376081444425,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.7247143471423656,
+   "low": 0.4406584251478369,
+   "mean": 0.586883059025797,
+   "scheme": "external"
+  },
+  {
+   "ahead": 3,
+   "behind": 14,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": -0.06501997727259778,
+   "low": -0.26773302864883813,
+   "mean": -0.16181929821135277,
+   "scheme": "external"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.5693574015889,
+   "low": 0.2782747498138056,
+   "mean": 0.42506376081444425,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.519226738859479,
+   "low": 0.33016043246288895,
+   "mean": 0.4267013833521374,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.6513375350496962,
+   "low": 0.4320107624593904,
+   "mean": 0.5456394990870085,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 11,
+   "behind": 13,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.1042920052998403,
+   "low": -0.11157128146391039,
+   "mean": -0.0016376225376932396,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 6,
+   "behind": 19,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.060555958218339166,
+   "low": -0.17864399234508896,
+   "mean": -0.11893811573487108,
+   "scheme": "nested_of_two"
+  },
+  {
+   "ahead": 9,
+   "behind": 15,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.021146066633299116,
+   "low": -0.21980929011519307,
+   "mean": -0.12057573827256433,
+   "scheme": "nested_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.6139709373798715,
+   "low": 0.33251978347950883,
+   "mean": 0.47259989526822566,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5277878527689144,
+   "low": 0.3387326890365929,
+   "mean": 0.43531828349320945,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "neural",
+   "high": 0.7076978986016625,
+   "low": 0.48239230861455423,
+   "mean": 0.5976942714557344,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 13,
+   "behind": 11,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.15064000458888144,
+   "low": -0.08663093824979574,
+   "mean": 0.0372816117750163,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 5,
+   "behind": 20,
+   "clusters": 25,
+   "contrast": "classical - neural",
+   "high": -0.10176680606803104,
+   "low": -0.21830270083363595,
+   "mean": -0.16237598796252498,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "ahead": 7,
+   "behind": 16,
+   "clusters": 25,
+   "contrast": "rules - neural",
+   "high": -0.004287504244328843,
+   "low": -0.23960262702577761,
+   "mean": -0.12509437618750868,
+   "scheme": "retrospective_best_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "rules",
+   "high": 0.5693574015889,
+   "low": 0.2782747498138056,
+   "mean": 0.42506376081444425,
+   "scheme": "external_of_two"
+  },
+  {
+   "clusters": 25,
+   "family": "classical",
+   "high": 0.5017388282466265,
+   "low": 0.30959722964659747,
+   "mean": 0.40777265738330715,
+   "scheme": "external_of_two"
+  },
+  {
+   "ahead": 12,
+   "behind": 12,
+   "clusters": 25,
+   "contrast": "rules - classical",
+   "high": 0.12044857121811968,
+   "low": -0.09221196214067226,
+   "mean": 0.017291103431137073,
+   "scheme": "external_of_two"
+  }
+ ]
+}

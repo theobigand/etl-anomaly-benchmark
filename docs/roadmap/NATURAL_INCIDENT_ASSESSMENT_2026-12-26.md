@@ -85,12 +85,14 @@ Limits that any study must carry:
 | JHU CSSE errata | yes | yes | producer; detector-gated | CC BY 4.0 | **conditionally eligible**, one source |
 | [FBPosts dirty and clean](https://github.com/sergred/automating-data-quality-validation-data) (file read) | yes, crawl errors | partly | authors' semi-automatic cleaning; rows that could not be cleaned removed | repository Apache-2.0; post content terms not established | not eligible: in 1,589 aligned rows the differences are letter case (279) and boilerplate text (254); no incident boundaries |
 | [CleanBench](https://arxiv.org/abs/2612.17791) | yes, cell errors | data quality, not ETL | candidates proposed by a language model, verified by people | paper CC BY 4.0, code MIT; table terms not checked | useful, out of scope: static tables, no loads or time; candidate generation is a detector |
-| [Cleaned EIA-930 demand](https://github.com/truggles/EIA_Cleaned_Hourly_Electricity_Demand_Data) (search result only) | yes | yes | cleaning algorithm, from the search summary | not checked | automatically generated labels, pending a source reading |
-| [COVID Tracking Project annotations](https://datadryad.org/dataset/doi:10.7272/Q6JD4V1G) (search result only) | n/a | reporting definitions | notes on definitions, not fault marks | not checked | not fault annotations |
+| [Cleaned EIA-930 demand](https://github.com/truggles/EIA_Cleaned_Hourly_Electricity_Demand_Data) (repository read) | yes | source reporting | screening algorithm, then imputation; original files kept | CC BY 4.0 | not eligible: the marks are an algorithm's output |
+| [COVID Tracking Project](https://covidtracking.com/about-data/data-log) (pages read) | partly | reporting practice and unexplained anomalies | project and state notes | CC BY 4.0 | not eligible: data-entry corrections are not isolated; versioned history not opened |
 | [DataTrace](https://arxiv.org/abs/2611.18926) | mostly injected | pipeline code | derived mechanically | not stated in the part read | synthetic for this purpose |
-| [CloudIR-Bench](https://arxiv.org/html/2610.29185), IncidentDB (search results only) | yes | cloud operations | post-mortems | not checked | out of scope: no pipeline data |
-| NOAA GHCN and NDBC quality flags (search results only) | yes | sensor data quality | mostly automated checks, some manual flags | not checked | not reviewed at source; automated flags are not independent marks |
-| [Common Crawl errata](https://commoncrawl.org/errata) (search result only) | yes | yes | producer's list | not checked | documented incidents; data check not done |
+| [CloudIR-Bench](https://arxiv.org/html/2610.29185) (paper read in part) | yes | cloud operations | 950 incident reports | not found | not eligible: no pipeline incident and no affected records |
+| IncidentDB (search result only) | yes | cloud operations | post-mortems | not checked | not reviewed at source: no address found |
+| [NOAA GHCN-Daily](https://www.ncei.noaa.gov/pub/data/ghcn/daily/status.txt) (status and readme read) | yes, a few processing faults | mostly sensor quality | automated quality flags; status notes | not stated in the files read | not eligible: flags are automated; run-to-run differences are kept only from September 2015 |
+| NOAA NDBC quality flags | n/a | sensor quality | n/a | not checked | not reviewed: the site refused the request |
+| [Common Crawl errata](https://commoncrawl.org/errata) (all 21 pages read) | yes | yes | producer's pages | terms not read | documented incidents; see below |
 | Wikimedia data issues, Federal Audit Clearinghouse, GH Archive, PyPI | yes | yes | producer or user reports | see earlier | unchanged: documented incidents without verified evaluation data (`incident_search_2026-12-22.md`, `README_round3.md`) |
 | IBM Cloud Console, PreDist, MetroPT-3, CARE, ESA, Server Machine Dataset, ChronoGraph | yes or induced | equipment or service telemetry | producer | see earlier | useful telemetry, out of scope (`dataset_search_2026-12-23.md`, `candidate_reviews_2026-12-24.md`) |
 | SKAB, NAB | induced testbed faults; mixed windows | sensor and cloud metrics | producer | see `natural_temporal.md` | exploratory study already run; not ETL data |
@@ -98,6 +100,57 @@ Limits that any study must carry:
 | GHALogs, LogChunks | yes | software builds | run status or cause passages | see earlier | out of scope |
 | Raha, Flights, ETL autoencoder data | unclear | data cleaning or ETL | undocumented or automated | see earlier | insufficiently documented |
 | Loghub HDFS and BGL | yes | system logs | procedure not read | research use | proxy labels |
+
+## Correction log checked against its history
+
+`tools/jhu_errata_check.py`, output in `verification/evidence/jhu_errata_check_2026-12-26/report.json`.
+It reads committed versions of the public files; no rule or detector is run.
+
+Of the 50 rows naming a processing fault:
+
+- 19 state one date with old and new values. 18 are reconstructed: a committed version shows the old
+  value and a later one the new value. The remaining row names a location ("Florida") that the file it
+  names does not contain.
+- 30 list several dates and no values. They name 146 cells: 128 were found, and 92 differ between
+  versions before the update day and a version up to seven days after. The values of these changes
+  cannot be checked against the log, and 36 listed cells show no change or could not be read.
+- 1 row names a file that does not exist.
+
+So at most 110 of the 164 stated-fault cells are supported by the history (18 exactly, 92 as a change).
+
+**Dates.** The affected days run from 13 March 2020 to 7 March 2021; the series run to 9 March 2023.
+Most cells (119 of 165 listed dates) are from April 2020, largely one duplicate removal in Arizona and
+New Mexico. Median time to correction is 14 days, at most 45.
+
+**Consequence for the pilot.** The drafted split evaluates on the last 20% of days, which starts on
+23 July 2022 and holds no primary mark. The pilot as drafted would stop by its own rule. A redesign
+must be registered knowing these dates, and the marks would still be few incidents from one producer.
+The source stays a conditionally eligible single-source pilot; it is not a benchmark or a
+confirmatory set.
+
+## Common Crawl errata
+
+21 errata, each page read through a page reader. By the reader's judgement of the quoted causes, 13
+come from crawler, writer, extractor or configuration code; the pages do not use the word pipeline.
+
+- **Affected data.** No page says affected files were regenerated, and none points to corrected files.
+  The faulty state is what is still served; there is no corrected twin.
+- **File faults.** One missing WARC and WET file (`CC-MAIN-2017-26`) and four truncated WAT files
+  (`CC-MAIN-2017-13`). The first was checked: the path lists hold 71,839 WARC, 71,840 WAT and 71,839
+  WET entries, against equal counts in 2017-22 and 2017-30. A count rule finds it trivially, and it is
+  one case.
+- **Field and index faults.** Wrong or missing metadata, incorrect index values and missing revisit
+  records span from a handful to more than a hundred crawls. Where a fault is present from the first
+  crawl, there is no onset to detect.
+- **Duplicates.** One erratum, on web-graph nodes, not on crawl records.
+- **Controls.** Path lists exist per crawl and access is free without an account, so unaffected crawls
+  can be compared, with crawler version and date as confounders. The lists are not stated to be
+  exhaustive.
+- **One candidate.** A faulty exclusion list removed 23 two-level country domains from six crawls, with
+  both introduction (22 September 2022) and fix (27 October 2023) dated. It is a single episode.
+  Whether the loss shows in the published per-crawl statistics, and the terms of use, are unchecked.
+
+Verdict: documented incidents, not an eligible panel. At most a second single-episode pilot.
 
 ## The 18 datasets counted as labelled
 

@@ -1,263 +1,241 @@
-"""Recalibrate the stored scores of the multi-dataset study (CALIBRATION_PROTOCOL_2026-12-24).
+"""Calibration methods on retained per-load scores (issue #523).
 
-    PYTHONPATH=research:. python tools/calibration_study.py --store DIR \
-        --output JSON --data DIR
+Protocol: docs/roadmap/CALIBRATION_STUDY_PROTOCOL_2026-12-26.md. No detector is refitted.
 
-No detector is refitted. Labels stored beside the scores are used to evaluate, never to set a
-deployable threshold.
+    PYTHONPATH=research:. python -m tools.calibration_study --store DIR --out FILE
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import time
-from collections.abc import Sequence
+import math
+import sys
 from pathlib import Path
 from typing import Any
 
-import calibration as cal
+import batch_statistics as bs
 import numpy as np
-import pandas as pd
-import unit_natural as un
-import unit_temporal as ut
+from numpy.lib.stride_tricks import sliding_window_view
+from scipy.stats import ks_2samp
 
-from tools import natural_analysis as na
-
-ROWS_PER_HOUR = {"ibm": 12, "metropt3": 12, "predist": 1}
-TARGET = 1.0 - cal.QUANTILE
-BAND = (0.005, 0.02)
-METHODS = (*cal.METHODS, "oracle")
-ADAPTIVE = tuple(m for m in METHODS if m != "fixed")
+ARMS = ("short", "original", "replay")
+DETECTORS = ("constraint_rules", "distribution_distance", "knn", "isolation_forest")
+LENGTHS = (16, 17, 18, 19, 20, 21, 40, 80, 160)
+ONLINE = (19, 20, 21, 40, 160)
+ALPHA, GAMMA, SEED = 0.05, 0.01, 42
 
 
-def weekly(alerts: np.ndarray, label: np.ndarray, week: int) -> list[float]:
-    """False-alert share of normal rows in each week that has normal rows."""
-    out = []
-    for lo in range(0, len(alerts), week):
-        normal = ~label[lo : lo + week]
-        if normal.any():
-            out.append(float(alerts[lo : lo + week][normal].mean()))
+def rank_index(n: int, alpha: float = ALPHA) -> int | None:
+    """The 1-based order statistic of the split-conformal cutoff, or None if there is none."""
+    k = math.ceil((1 - alpha) * (n + 1) - 1e-9)
+    return k if 1 <= k <= n else None
+
+
+def rank_cutoff(values: np.ndarray, alpha: float = ALPHA) -> float:
+    k = rank_index(len(values), alpha)
+    return math.inf if k is None else float(np.partition(values, k - 1)[k - 1])
+
+
+def rolling(history: np.ndarray, start: int, n: int, kind: str) -> np.ndarray:
+    """Cutoff of each position from ``start`` on, from the ``n`` scores before it."""
+    windows = sliding_window_view(history, n)[start - n : len(history) - n]
+    if kind == "linear":
+        return np.quantile(windows, 1 - ALPHA, axis=1)
+    k = rank_index(n)
+    if k is None:
+        return np.full(len(windows), math.inf)
+    return np.partition(windows, k - 1, axis=1)[:, k - 1]
+
+
+def censored(history: np.ndarray, start: int, n: int) -> np.ndarray:
+    """Rolling rank cutoff over past scores, leaving out scored loads that raised an alert."""
+    kept = list(history[:start])
+    out = np.empty(len(history) - start)
+    for t, score in enumerate(history[start:]):
+        out[t] = rank_cutoff(np.asarray(kept[-n:]))
+        if not score > out[t]:
+            kept.append(score)
     return out
 
 
-def weeks_to_return(shares: list[float], limit: float = BAND[1]) -> list[int | None]:
-    """Length of every run of weeks above the limit; ``None`` for a run still open at the end."""
-    out: list[int | None] = []
-    run = 0
-    for share in shares:
-        if share > limit:
-            run += 1
-        elif run:
-            out.append(run)
-            run = 0
-    return [*out, None] if run else out
+def weighted(history: np.ndarray, start: int, half_life: int) -> np.ndarray:
+    """Weighted conformal quantile of all past scores; the new load holds weight 1."""
+    order = np.argsort(history, kind="stable")
+    positions = np.arange(start, len(history))[:, None]
+    age = positions - order[None, :]  # 1 for the load just before the scored one
+    weight = np.where(age >= 1, 0.5 ** ((age - 1) / half_life), 0.0)
+    cumulative = np.cumsum(weight, axis=1)
+    need = (1 - ALPHA) * (cumulative[:, -1] + 1.0)
+    reached = cumulative >= need[:, None] - 1e-12
+    first = reached.argmax(axis=1)
+    return np.where(reached.any(axis=1), history[order][first], math.inf)
 
 
-def measure(alerts: np.ndarray, score: np.ndarray, label: np.ndarray, rph: int) -> dict[str, Any]:
-    result = {
-        "complete": True,
-        "future_start": 0,
-        "alerts": alerts,
-        "scores": score,
-        "drift_alarms": [],
-    }
-    found = ut.evaluate(result, label)
-    shares = weekly(alerts, label, 24 * 7 * rph)
-    returns = weeks_to_return(shares)
-    closed = [r for r in returns if r is not None]
-    return {
-        "false_alert_rate": found["false_alert_rate"],
-        "recall": found["recall"],
-        "events": found["events"],
-        "events_detected": found["events_detected"],
-        "median_delay_rows": found["median_delay_rows"],
-        "weeks_in_band": float(np.mean([BAND[0] <= s <= BAND[1] for s in shares]))
-        if shares
-        else None,
-        "median_weeks_to_return": float(np.median(closed)) if closed else None,
-        "never_returned": sum(r is None for r in returns),
-    }
+def adaptive(
+    validation: np.ndarray, scores: np.ndarray, clean: np.ndarray | None = None
+) -> np.ndarray:
+    """Level moved by the alert indicator; with ``clean``, updated on confirmed clean loads only."""
+    ordered = np.sort(validation)
+    n, level = len(ordered), ALPHA
+    out = np.empty(len(scores))
+    for t, score in enumerate(scores):
+        k = math.ceil((1 - level) * (n + 1) - 1e-9)
+        out[t] = math.inf if k > n else ordered[max(k, 1) - 1]
+        if clean is None or clean[t]:
+            level = min(1.0, max(0.0, level + GAMMA * (ALPHA - float(score > out[t]))))
+    return out
 
 
-def block_difference(
-    a: np.ndarray, b: np.ndarray, within: np.ndarray, block: int
-) -> dict[str, Any]:
-    """Mean of a - b over the rows of ``within``, with a 95% moving-block bootstrap of all rows."""
-    if not within.any():
-        return {}
-    gap = a.astype(float) - b.astype(float)
-    n, block = len(gap), min(block, len(gap))
-    rng = np.random.default_rng(na.SEED)
-    means = []
-    for _ in range(na.RESAMPLES):
-        starts = rng.integers(0, n - block + 1, int(np.ceil(n / block)))
-        rows = (starts[:, None] + np.arange(block)).ravel()[:n]
-        if within[rows].any():
-            means.append(float(gap[rows][within[rows]].mean()))
-    lo, hi = np.quantile(means, [0.025, 0.975])
-    return {"mean": float(gap[within].mean()), "lo95": float(lo), "hi95": float(hi)}
+def matched(scores: np.ndarray, clean: np.ndarray) -> float:
+    values = np.sort(scores[clean])[::-1]
+    allowed = math.floor(ALPHA * len(values) + 1e-9)
+    return float(values[allowed]) if allowed < len(values) else -math.inf
 
 
-def diagnose(score: np.ndarray, alerts: np.ndarray, label: np.ndarray) -> dict[str, Any]:
-    """What the fixed threshold did, against the normal scores it was applied to."""
-    quiet = score[~alerts & np.isfinite(score)]
-    normal = score[~label & np.isfinite(score)]
-    hit = alerts.astype(float)
-    return {
-        "threshold_floor": float(quiet.max()) if len(quiet) else None,
-        "normal_q99": float(np.quantile(normal, cal.QUANTILE)) if len(normal) else None,
-        "alert_lag1": float(np.corrcoef(hit[:-1], hit[1:])[0, 1])
-        if 0 < hit.sum() < len(hit)
-        else None,
-        "rows": len(score),
-        "positive_share": float(label.mean()),
-    }
+def cutoffs(validation: np.ndarray, scores: np.ndarray, clean: np.ndarray) -> dict[str, np.ndarray]:
+    """Cutoff per test position of every method, keyed ``method|n``."""
+    size, history = len(validation), np.concatenate([validation, scores])
+    flat = lambda value: np.full(len(scores), value)  # noqa: E731
+    out = {"matched|0": flat(matched(scores, clean))}
+    for n in (n for n in LENGTHS if n <= size):
+        last = validation[-n:]
+        out[f"frozen_linear|{n}"] = flat(float(np.quantile(last, 1 - ALPHA)))
+        out[f"frozen_rank|{n}"] = flat(rank_cutoff(last))
+        if n not in ONLINE:
+            continue
+        out[f"rolling_linear|{n}"] = rolling(history, size, n, "linear")
+        out[f"rolling_rank|{n}"] = rolling(history, size, n, "rank")
+        out[f"rolling_censored|{n}"] = censored(history, size, n)
+        out[f"weighted|{n}"] = weighted(history, size, n)
+        out[f"adaptive|{n}"] = adaptive(last, scores)
+        out[f"adaptive_adjudicated|{n}"] = adaptive(last, scores, clean)
+    return out
 
 
-def calibration_blocks(series: Sequence[Any]) -> list[dict[str, Any]]:
-    """Size and labelled share of each block the stored thresholds were calibrated on."""
-    return [
-        {
-            "dataset": s.dataset,
-            "series": s.name,
-            "split": split,
-            "rows": cal_end - fit_end,
-            "positive_share": float(np.mean(s.y[fit_end:cal_end])) if cal_end > fit_end else None,
+def measure(cut: np.ndarray, scores: np.ndarray, faulty: np.ndarray) -> list[float]:
+    """Recall (NaN without faults), false-alert rate on unchanged loads, abstention share."""
+    flags = scores > cut
+    recall = float(flags[faulty].mean()) if faulty.any() else math.nan
+    return [recall, float(flags[~faulty].mean()), float(np.isposinf(cut).mean())]
+
+
+def drifting(first: np.ndarray, second: np.ndarray) -> bool:
+    return bool(ks_2samp(first, second).pvalue < 0.01)
+
+
+def cluster_rows(part: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Per detector: mean measures of each method over streams, and the drift labels."""
+    out = {}
+    size = part["batches"]["test"]
+    for detector in DETECTORS:
+        faulted: dict[str, list] = {}
+        untouched: dict[str, list] = {}
+        for seed, held in part["per_seed"].items():
+            validation = np.asarray(held["validation"][detector], dtype=float)
+            plain = np.asarray(held["clean_test"][detector], dtype=float)
+            none = np.zeros(len(plain), dtype=bool)
+            for key, cut in cutoffs(validation, plain, ~none).items():
+                untouched.setdefault(key, []).append(measure(cut, plain, none))
+            for cell in (c for c in part["cells"] if str(c["seed"]) == seed):
+                scores = np.asarray(cell["scores"][detector], dtype=float)
+                faulty = np.zeros(size, dtype=bool)
+                faulty[cell["effective"]] = True
+                if not faulty.any() or faulty.all():
+                    continue
+                for key, cut in cutoffs(validation, scores, ~faulty).items():
+                    faulted.setdefault(key, []).append(measure(cut, scores, faulty))
+        first = part["per_seed"][sorted(part["per_seed"])[0]]
+        validation = np.asarray(first["validation"][detector], dtype=float)
+        half = len(validation) // 2
+        out[detector] = {
+            "drift_calibration": drifting(validation[:half], validation[half:]),
+            "drift_test_diagnostic": drifting(
+                validation, np.asarray(first["clean_test"][detector])
+            ),
+            "methods": {
+                key: dict(
+                    zip(
+                        ("recall", "false_alert_rate", "abstention"),
+                        np.mean(rows, axis=0).tolist(),
+                        strict=True,
+                    )
+                )
+                | {"untouched_false_alert_rate": float(np.mean([r[1] for r in untouched[key]]))}
+                for key, rows in faulted.items()
+            },
         }
-        for s in series
-        for split, (fit_end, cal_end) in s.bounds.items()
-    ]
-
-
-def arm(path: Path, entry: dict[str, Any], dataset: str) -> list[dict[str, Any]]:
-    stored = np.load(path)
-    score, fixed = stored["score"].astype(float), stored["alert"].astype(bool)
-    label = stored["label"].astype(bool)
-    rph = ROWS_PER_HOUR[dataset]
-    day = 24 * rph
-    key = {"dataset": dataset, "series": entry["series"], "unit": entry["unit"], **entry["arm"]}
-    out = []
-    for method in METHODS:
-        clock = time.perf_counter()
-        alerts = (
-            cal.oracle(score, label, day)
-            if method == "oracle"
-            else cal.calibrate(score, fixed, day, method)["alerts"]
-        )
-        seconds = time.perf_counter() - clock
-        row = key | {"method": method, "seconds_per_row": seconds / len(score)}
-        row |= measure(alerts, score, label, rph)
-        if method == "fixed":
-            row |= diagnose(score, alerts, label)
-        elif dataset != "predist":
-            row["far_minus_fixed"] = block_difference(alerts, fixed, ~label, day)
-            row["recall_minus_fixed"] = block_difference(alerts, fixed, label, day)
-        out.append(row)
     return out
 
 
-def collect(store: Path) -> pd.DataFrame:
-    """Every frozen batch arm and every stored periodic-refit arm, recalibrated."""
-    rows: list[dict[str, Any]] = []
-    for log in sorted(store.glob("*/*.jsonl")):
-        for line in log.read_text().splitlines():
-            entry = json.loads(line)
-            chosen = entry["arm"]
-            frozen = chosen["protocol"] == "batch" and chosen["split"] != "random"
-            refit = chosen["protocol"] == "micro_batch" and chosen["adaptation"] == "periodic"
-            if entry["status"] != "completed" or not (frozen or refit):
+def interval(values: list[float], names: list[str]) -> dict[str, float]:
+    found = bs.cluster_bootstrap(np.asarray(values), names, SEED)
+    return {k: found[k] for k in ("mean", "low", "high", "clusters")}
+
+
+def summarise(clusters: dict[str, dict]) -> list[dict[str, Any]]:
+    """Per detector, regime, method and length: means and paired differences across clusters."""
+    rows = []
+    for detector in DETECTORS:
+        for regime in ("all", "stable", "drifting"):
+            names = sorted(
+                c
+                for c, v in clusters.items()
+                if regime == "all" or v[detector]["drift_calibration"] == (regime == "drifting")
+            )
+            if len(names) < 2:
                 continue
-            path = log.parent / f"{entry['series']}--{entry['id']}.npz"
-            found = arm(path, entry, log.parent.name)
-            rows += found if frozen else [r for r in found if r["method"] == "fixed"]
-    return pd.DataFrame(rows)
+            keys = set.intersection(*(set(clusters[c][detector]["methods"]) for c in names))
+            for key in sorted(keys):
+                method, n = key.split("|")
+                per = [clusters[c][detector]["methods"][key] for c in names]
+                row: dict[str, Any] = {
+                    "detector": detector,
+                    "regime": regime,
+                    "method": method,
+                    "n": int(n),
+                }
+                for metric in per[0]:
+                    row[metric] = interval([p[metric] for p in per], names)
+                base = f"frozen_rank|{n}"
+                if base not in keys or all(
+                    clusters[c][detector]["methods"][base]["abstention"] == 1 for c in names
+                ):
+                    base = f"frozen_linear|{n}"
+                if base in keys and base != key:
+                    row["against"] = base.split("|")[0]
+                    for metric in ("recall", "false_alert_rate"):
+                        row[f"difference_{metric}"] = interval(
+                            [
+                                p[metric] - clusters[c][detector]["methods"][base][metric]
+                                for p, c in zip(per, names, strict=True)
+                            ],
+                            names,
+                        )
+                rows.append(row)
+    return rows
 
 
-def summarise(table: pd.DataFrame) -> dict[str, Any]:
-    """Per dataset, detector, representation, split and method; seeds averaged, never pooled."""
-    keys = ["dataset", "detector", "representation", "split", "method"]
-    numbers = [
-        "false_alert_rate",
-        "recall",
-        "weeks_in_band",
-        "median_weeks_to_return",
-        "never_returned",
-        "events",
-        "events_detected",
-        "median_delay_rows",
-        "seconds_per_row",
-    ]
-    frozen = table[table["adaptation"] == "frozen"]
-    single = []
-    for found, part in frozen[frozen["dataset"] != "predist"].groupby(keys):
-        row = dict(zip(keys, found, strict=True)) | part[numbers].mean().to_dict()
-        for name in ("far_minus_fixed", "recall_minus_fixed"):
-            values = [v for v in part.get(name, []) if isinstance(v, dict) and v]
-            if values:
-                row[name] = {k: float(np.mean([v[k] for v in values])) for k in values[0]}
-        single.append(row)
-    predist = []
-    part = frozen[frozen["dataset"] == "predist"].assign(
-        kind=lambda t: np.where(t["series"].str.contains("-fault"), "fault", "normal")
-    )
-    unit = part.groupby(["detector", "representation", "kind", "method", "unit"])[
-        ["false_alert_rate", "recall"]
-    ].mean()
-    for found, group in unit.groupby(level=[0, 1, 2, 3]):
-        row = dict(zip(["detector", "representation", "kind", "method"], found, strict=True))
-        for name in ("false_alert_rate", "recall"):
-            row[name] = na.unit_interval(group[name])
-            base = unit.loc[(*found[:3], "fixed"), name]
-            values = group[name].droplevel([0, 1, 2, 3])
-            row[f"{name}_minus_fixed"] = na.unit_interval(values - base)
-        predist.append(row)
-    refit = table[table["adaptation"] == "periodic"]
-    return {
-        "status": "exploratory, outcome-exposed data; protocol of 2026-12-23",
-        "target_false_alert_rate": TARGET,
-        "single_series": single,
-        "predist": predist,
-        "periodic_refit": refit.groupby(["dataset", "detector"])[numbers]
-        .mean()
-        .reset_index()
-        .to_dict("records"),
-        "diagnosis": frozen[frozen["method"] == "fixed"]
-        .groupby(["dataset", "detector", "representation", "split"])[
-            [
-                "false_alert_rate",
-                "threshold_floor",
-                "normal_q99",
-                "alert_lag1",
-                "rows",
-                "positive_share",
-            ]
-        ]
-        .agg(["mean", "std"])
-        .pipe(lambda t: t.set_axis(["_".join(c) for c in t.columns], axis=1))
-        .reset_index()
-        .to_dict("records"),
-    }
-
-
-def main(argv: Sequence[str] | None = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--store", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--data", type=Path, help="data/temporal, for the calibration blocks")
+    parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    table = collect(args.store)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    summary = summarise(table)
-    if args.data:
-        summary["calibration_blocks"] = [
-            row for load in un.LOADERS.values() for row in calibration_blocks(load(args.data))
-        ]
-    text = json.dumps(summary, indent=1, default=float)
-    args.output.write_text(text.replace("NaN", "null") + "\n")
-    print(json.dumps({"rows": len(table)}))
+    report: dict[str, Any] = {}
+    for arm in ARMS:
+        clusters, failed = {}, {}
+        for path in sorted((args.store / arm).glob("*.json")):
+            part = json.loads(path.read_text())
+            if "error" in part:
+                failed[path.stem] = part["error"]
+                continue
+            clusters[path.stem] = cluster_rows(part)
+            print(arm, path.stem, flush=True)
+        report[arm] = {"failed": failed, "clusters": clusters, "summary": summarise(clusters)}
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
