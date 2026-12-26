@@ -33,6 +33,9 @@ Validation budget 0.05; cells are recall / false-alert rate on test loads, mean 
 - **Choosing the split without the evaluated mechanism** changes recall by at most 0.002.
 - **Against fusion.** With about 20 validation loads the pooled rank alerts far less and loses recall;
   with 148 to 200 loads fusion and channels are close.
+- **By dataset** (nearest neighbours, 5%): recall rises on 21 of 22 `short` clusters and false alerts
+  rise on 21 of 22; `original` 20 and 14 of 22, `replay` 12 and 8 of 12. Every cluster's values are in
+  the report.
 - **A 10% budget** raises recall and false alerts together; no conclusion changes.
 - **Cost.** Scoring a profiled load takes under 0.15 ms and fitting about 0.05 s per seed. Profiling
   the load is not counted; timings come from a shared machine.

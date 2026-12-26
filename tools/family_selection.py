@@ -30,6 +30,7 @@ CONTRASTS = (("rules", "classical"), ("classical", "neural"), ("rules", "neural"
 INJECTED = (("scale", 3.0), ("scale", 30.0), ("shift", 2.0), ("shift", 8.0))
 PROXY = (("registered", 0.0),)
 SEED = 42
+TIMEOUT = 900.0  # the unit runs' registered limit, the cost charged to a run without a result
 
 Recall = dict[tuple[str, tuple[str, float], str], float]  # (table, arm, detector)
 
@@ -174,13 +175,31 @@ def analyse(recall: Recall, pool_recall: Recall, clusters: dict[str, str]) -> di
             )
             for d in pool_members
         }
-        report[name] = summarise(per_table(values, pool, clusters), clusters)
+        found = per_table(values, pool, clusters)
+        report[name] = summarise(found, clusters)
+        if name.startswith("injected"):
+            report[f"{name}_by_table"] = found
         if name == "injected":
             report["chosen_external"] = {
                 f: pick({d: pool[d] for d in FAMILIES[f]}) for f in ("rules", "classical")
             }
             report["pool_tables"] = len(pool_tables)
     return report
+
+
+def costs(seconds: dict[str, list[float]], missing: list[list[str]]) -> dict[str, dict]:
+    """Run seconds per detector over completed runs, and with each missing run at the timeout."""
+    out = {}
+    for detector, values in sorted(seconds.items()):
+        lost = sum(d == detector for _, _, d in missing)
+        out[detector] = {
+            "completed_runs": len(values),
+            "runs_without_result": lost,
+            "median_completed": float(np.median(values)),
+            "mean_completed": float(np.mean(values)),
+            "mean_with_timeouts": float((sum(values) + TIMEOUT * lost) / (len(values) + lost)),
+        }
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -194,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     pool_recall, _ = load(args.store, POOL)
     tables = {t for t, _, _ in recall}
     report = analyse(recall, pool_recall, {t: clusters["clusters"][t] for t in tables})
-    report["median_seconds"] = {d: float(np.median(v)) for d, v in sorted(seconds.items())}
+    report["seconds"] = costs(seconds, report["missing"])
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     return 0

@@ -385,6 +385,1008 @@
    "scheme": "external_of_two"
   }
  ],
+ "injected_by_table": {
+  "openml_197": {
+   "average": {
+    "classical": 0.05357142857142856,
+    "neural": 0.08333333333333336,
+    "rules": 0.05
+   },
+   "external": {
+    "classical": 0.0625,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.08988095238095237,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.1375,
+    "rules": 0.1
+   },
+   "nested": {
+    "classical": 0.26249999999999996,
+    "neural": 0.05,
+    "rules": 0.1
+   },
+   "nested_of_two": {
+    "classical": 0.09940476190476188,
+    "neural": 0.08916666666666669,
+    "rules": 0.1
+   },
+   "retrospective_best": {
+    "classical": 0.26249999999999996,
+    "neural": 0.1375,
+    "rules": 0.1
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.09940476190476188,
+    "neural": 0.11250000000000003,
+    "rules": 0.1
+   }
+  },
+  "openml_198": {
+   "average": {
+    "classical": 0.1892857142857143,
+    "neural": 0.3687500000000001,
+    "rules": 0.38125000000000003
+   },
+   "external": {
+    "classical": 0.36250000000000004,
+    "rules": 0.36250000000000004
+   },
+   "external_of_two": {
+    "classical": 0.28928571428571426,
+    "rules": 0.36250000000000004
+   },
+   "fixed": {
+    "classical": 0.025,
+    "neural": 0.375,
+    "rules": 0.4
+   },
+   "nested": {
+    "classical": 0.4125,
+    "neural": 0.36250000000000004,
+    "rules": 0.4
+   },
+   "nested_of_two": {
+    "classical": 0.29107142857142854,
+    "neural": 0.3716666666666667,
+    "rules": 0.4
+   },
+   "retrospective_best": {
+    "classical": 0.4125,
+    "neural": 0.4,
+    "rules": 0.4
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.2928571428571428,
+    "neural": 0.38083333333333336,
+    "rules": 0.4
+   }
+  },
+  "openml_279": {
+   "average": {
+    "classical": 0.22478991596638656,
+    "neural": 0.6053921568627451,
+    "rules": 0.13051470588235292
+   },
+   "external": {
+    "classical": 0.39338235294117646,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.3639705882352941,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.8014705882352942,
+    "rules": 0.26102941176470584
+   },
+   "nested": {
+    "classical": 0.7095588235294117,
+    "neural": 0.875,
+    "rules": 0.26102941176470584
+   },
+   "nested_of_two": {
+    "classical": 0.37797619047619047,
+    "neural": 0.7352941176470588,
+    "rules": 0.26102941176470584
+   },
+   "retrospective_best": {
+    "classical": 0.7095588235294117,
+    "neural": 0.9044117647058824,
+    "rules": 0.26102941176470584
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3809523809523809,
+    "neural": 0.794607843137255,
+    "rules": 0.26102941176470584
+   }
+  },
+  "openml_40536": {
+   "average": {
+    "classical": 0.09107142857142857,
+    "neural": 0.2833333333333334,
+    "rules": 0.13125
+   },
+   "external": {
+    "classical": 0.175,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.1470238095238095,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.42500000000000004,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.1875,
+    "neural": 0.325,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.1476190476190476,
+    "neural": 0.33916666666666667,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.275,
+    "neural": 0.42500000000000004,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.15654761904761902,
+    "neural": 0.35750000000000004,
+    "rules": 0.2625
+   }
+  },
+  "openml_41486": {
+   "average": {
+    "classical": 0.1357142857142857,
+    "neural": 0.3458333333333334,
+    "rules": 0.2
+   },
+   "external": {
+    "classical": 0.3375,
+    "rules": 0.1375
+   },
+   "external_of_two": {
+    "classical": 0.22678571428571434,
+    "rules": 0.1375
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.2,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.38749999999999996,
+    "neural": 0.5,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.23154761904761909,
+    "neural": 0.38333333333333336,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.38749999999999996,
+    "neural": 0.575,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.23154761904761909,
+    "neural": 0.4366666666666667,
+    "rules": 0.2625
+   }
+  },
+  "openml_41506": {
+   "average": {
+    "classical": 0.36574074074074076,
+    "neural": 0.8549382716049383,
+    "rules": 0.5671296296296297
+   },
+   "external": {
+    "classical": 0.7592592592592592,
+    "rules": 0.5092592592592593
+   },
+   "external_of_two": {
+    "classical": 0.5901675485008818,
+    "rules": 0.5092592592592593
+   },
+   "fixed": {
+    "classical": 0.013888888888888888,
+    "neural": 0.8935185185185185,
+    "rules": 0.625
+   },
+   "nested": {
+    "classical": 0.8888888888888888,
+    "neural": 0.9907407407407407,
+    "rules": 0.625
+   },
+   "nested_of_two": {
+    "classical": 0.6007495590828924,
+    "neural": 0.9141975308641974,
+    "rules": 0.625
+   },
+   "retrospective_best": {
+    "classical": 0.8888888888888888,
+    "neural": 1.0,
+    "rules": 0.625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.6022927689594356,
+    "neural": 0.9299382716049381,
+    "rules": 0.625
+   }
+  },
+  "openml_42183": {
+   "average": {
+    "classical": 0.2089285714285714,
+    "neural": 0.45416666666666666,
+    "rules": 0.33125
+   },
+   "external": {
+    "classical": 0.5,
+    "rules": 0.175
+   },
+   "external_of_two": {
+    "classical": 0.3375,
+    "rules": 0.175
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "nested": {
+    "classical": 0.5874999999999999,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "nested_of_two": {
+    "classical": 0.3446428571428572,
+    "neural": 0.4925,
+    "rules": 0.4875
+   },
+   "retrospective_best": {
+    "classical": 0.5874999999999999,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3446428571428572,
+    "neural": 0.5191666666666666,
+    "rules": 0.4875
+   }
+  },
+  "openml_43066": {
+   "average": {
+    "classical": 0.16420515574650915,
+    "neural": 0.2788220551378446,
+    "rules": 0.17763157894736842
+   },
+   "external": {
+    "classical": 0.41165413533834583,
+    "rules": 0.14567669172932332
+   },
+   "external_of_two": {
+    "classical": 0.2755549588256355,
+    "rules": 0.14567669172932332
+   },
+   "fixed": {
+    "classical": 0.02443609022556391,
+    "neural": 0.3148496240601504,
+    "rules": 0.2095864661654135
+   },
+   "nested": {
+    "classical": 0.6127819548872181,
+    "neural": 0.5244360902255639,
+    "rules": 0.2095864661654135
+   },
+   "nested_of_two": {
+    "classical": 0.28687790905836025,
+    "neural": 0.33483709273182954,
+    "rules": 0.2095864661654135
+   },
+   "retrospective_best": {
+    "classical": 0.6127819548872181,
+    "neural": 0.5244360902255639,
+    "rules": 0.2095864661654135
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.2896079484425349,
+    "neural": 0.3560776942355889,
+    "rules": 0.2095864661654135
+   }
+  },
+  "openml_43642": {
+   "average": {
+    "classical": 0.32142857142857145,
+    "neural": 0.46875000000000006,
+    "rules": 0.125
+   },
+   "external": {
+    "classical": 0.6375,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.5053571428571428,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.025,
+    "neural": 0.875,
+    "rules": 0.25
+   },
+   "nested": {
+    "classical": 0.775,
+    "neural": 0.47500000000000003,
+    "rules": 0.25
+   },
+   "nested_of_two": {
+    "classical": 0.5130952380952382,
+    "neural": 0.5691666666666666,
+    "rules": 0.25
+   },
+   "retrospective_best": {
+    "classical": 0.775,
+    "neural": 0.875,
+    "rules": 0.25
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.5136904761904761,
+    "neural": 0.6166666666666667,
+    "rules": 0.25
+   }
+  },
+  "openml_43873": {
+   "average": {
+    "classical": 0.2659914712153518,
+    "neural": 0.5628109452736317,
+    "rules": 0.3712686567164179
+   },
+   "external": {
+    "classical": 0.585820895522388,
+    "rules": 0.2201492537313433
+   },
+   "external_of_two": {
+    "classical": 0.43585643212508884,
+    "rules": 0.2201492537313433
+   },
+   "fixed": {
+    "classical": 0.014925373134328358,
+    "neural": 0.6380597014925373,
+    "rules": 0.5223880597014925
+   },
+   "nested": {
+    "classical": 0.6753731343283582,
+    "neural": 0.8656716417910447,
+    "rules": 0.5223880597014925
+   },
+   "nested_of_two": {
+    "classical": 0.44065387348969437,
+    "neural": 0.6716417910447761,
+    "rules": 0.5223880597014925
+   },
+   "retrospective_best": {
+    "classical": 0.6753731343283582,
+    "neural": 0.8656716417910447,
+    "rules": 0.5223880597014925
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4408315565031983,
+    "neural": 0.6915422885572139,
+    "rules": 0.5223880597014925
+   }
+  },
+  "openml_43963": {
+   "average": {
+    "classical": 0.2704081632653061,
+    "neural": 0.316468253968254,
+    "rules": 0.5625
+   },
+   "external": {
+    "classical": 0.5059523809523809,
+    "rules": 0.5654761904761905
+   },
+   "external_of_two": {
+    "classical": 0.3920068027210884,
+    "rules": 0.5654761904761905
+   },
+   "fixed": {
+    "classical": 0.09523809523809523,
+    "neural": 0.24999999999999997,
+    "rules": 0.5595238095238095
+   },
+   "nested": {
+    "classical": 0.4583333333333333,
+    "neural": 0.45238095238095233,
+    "rules": 0.5595238095238095
+   },
+   "nested_of_two": {
+    "classical": 0.38718820861678,
+    "neural": 0.353968253968254,
+    "rules": 0.5595238095238095
+   },
+   "retrospective_best": {
+    "classical": 0.5535714285714285,
+    "neural": 0.4642857142857143,
+    "rules": 0.5654761904761905
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.40221088435374147,
+    "neural": 0.39325396825396836,
+    "rules": 0.5654761904761905
+   }
+  },
+  "openml_44311": {
+   "average": {
+    "classical": 0.054421768707483,
+    "neural": 0.05952380952380953,
+    "rules": 0.06547619047619047
+   },
+   "external": {
+    "classical": 0.011904761904761904,
+    "rules": 0.11904761904761904
+   },
+   "external_of_two": {
+    "classical": 0.09126984126984128,
+    "rules": 0.11904761904761904
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.17857142857142855,
+    "rules": 0.011904761904761904
+   },
+   "nested": {
+    "classical": 0.36904761904761907,
+    "neural": 0.011904761904761904,
+    "rules": 0.011904761904761904
+   },
+   "nested_of_two": {
+    "classical": 0.1082766439909297,
+    "neural": 0.08253968253968251,
+    "rules": 0.011904761904761904
+   },
+   "retrospective_best": {
+    "classical": 0.36904761904761907,
+    "neural": 0.17857142857142855,
+    "rules": 0.11904761904761904
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.1082766439909297,
+    "neural": 0.10238095238095234,
+    "rules": 0.11904761904761904
+   }
+  },
+  "openml_45580": {
+   "average": {
+    "classical": 0.026785714285714284,
+    "neural": 0.07708333333333334,
+    "rules": 0.049999999999999996
+   },
+   "external": {
+    "classical": 0.0375,
+    "rules": 0.0125
+   },
+   "external_of_two": {
+    "classical": 0.04345238095238095,
+    "rules": 0.0125
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.1125,
+    "rules": 0.0875
+   },
+   "nested": {
+    "classical": 0.0875,
+    "neural": 0.0,
+    "rules": 0.0875
+   },
+   "nested_of_two": {
+    "classical": 0.04583333333333334,
+    "neural": 0.09749999999999999,
+    "rules": 0.0875
+   },
+   "retrospective_best": {
+    "classical": 0.0875,
+    "neural": 0.325,
+    "rules": 0.0875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.04702380952380952,
+    "neural": 0.14250000000000002,
+    "rules": 0.0875
+   }
+  },
+  "openml_45918": {
+   "average": {
+    "classical": 0.2,
+    "neural": 0.40625,
+    "rules": 0.21875000000000003
+   },
+   "external": {
+    "classical": 0.4625,
+    "rules": 0.17500000000000004
+   },
+   "external_of_two": {
+    "classical": 0.33452380952380956,
+    "rules": 0.17500000000000004
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.5375000000000001,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.5,
+    "neural": 0.5,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.33630952380952384,
+    "neural": 0.4658333333333334,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.5,
+    "neural": 0.5375000000000001,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.33630952380952384,
+    "neural": 0.48000000000000004,
+    "rules": 0.2625
+   }
+  },
+  "openml_46147": {
+   "average": {
+    "classical": 0.45695970695970695,
+    "neural": 0.7574786324786325,
+    "rules": 0.35256410256410253
+   },
+   "external": {
+    "classical": 0.9166666666666666,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.6767399267399266,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.891025641025641,
+    "rules": 0.7051282051282051
+   },
+   "nested": {
+    "classical": 0.891025641025641,
+    "neural": 0.9294871794871795,
+    "rules": 0.7051282051282051
+   },
+   "nested_of_two": {
+    "classical": 0.7048229548229547,
+    "neural": 0.8568376068376067,
+    "rules": 0.7051282051282051
+   },
+   "retrospective_best": {
+    "classical": 0.9166666666666666,
+    "neural": 0.9423076923076923,
+    "rules": 0.7051282051282051
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.7060439560439559,
+    "neural": 0.884188034188034,
+    "rules": 0.7051282051282051
+   }
+  },
+  "openml_46164": {
+   "average": {
+    "classical": 0.3267857142857143,
+    "neural": 0.6333333333333334,
+    "rules": 0.64375
+   },
+   "external": {
+    "classical": 0.7000000000000001,
+    "rules": 0.625
+   },
+   "external_of_two": {
+    "classical": 0.47559523809523807,
+    "rules": 0.625
+   },
+   "fixed": {
+    "classical": 0.0875,
+    "neural": 0.575,
+    "rules": 0.6625000000000001
+   },
+   "nested": {
+    "classical": 0.7374999999999999,
+    "neural": 0.7125,
+    "rules": 0.6625000000000001
+   },
+   "nested_of_two": {
+    "classical": 0.47380952380952385,
+    "neural": 0.645,
+    "rules": 0.6625000000000001
+   },
+   "retrospective_best": {
+    "classical": 0.7374999999999999,
+    "neural": 0.7125,
+    "rules": 0.6625000000000001
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4773809523809524,
+    "neural": 0.675,
+    "rules": 0.6625000000000001
+   }
+  },
+  "openml_46340": {
+   "average": {
+    "classical": 0.2418625678119349,
+    "neural": 0.5110759493670886,
+    "rules": 0.3971518987341772
+   },
+   "external": {
+    "classical": 0.7531645569620253,
+    "rules": 0.22943037974683547
+   },
+   "external_of_two": {
+    "classical": 0.42028330319469553,
+    "rules": 0.22943037974683547
+   },
+   "fixed": {
+    "classical": 0.012658227848101266,
+    "neural": 0.40506329113924056,
+    "rules": 0.564873417721519
+   },
+   "nested": {
+    "classical": 0.7753164556962026,
+    "neural": 0.8386075949367089,
+    "rules": 0.564873417721519
+   },
+   "nested_of_two": {
+    "classical": 0.41892706449668476,
+    "neural": 0.5617088607594938,
+    "rules": 0.564873417721519
+   },
+   "retrospective_best": {
+    "classical": 0.7753164556962026,
+    "neural": 0.8386075949367089,
+    "rules": 0.564873417721519
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.42736588306208556,
+    "neural": 0.6304852320675106,
+    "rules": 0.564873417721519
+   }
+  },
+  "openml_46355": {
+   "average": {
+    "classical": 0.5771619684663163,
+    "neural": 0.7297937569676701,
+    "rules": 0.6647157190635452
+   },
+   "external": {
+    "classical": 0.9933110367892977,
+    "rules": 0.6187290969899666
+   },
+   "external_of_two": {
+    "classical": 0.7923236184105749,
+    "rules": 0.6187290969899666
+   },
+   "fixed": {
+    "classical": 0.046822742474916385,
+    "neural": 0.8260869565217391,
+    "rules": 0.7107023411371238
+   },
+   "nested": {
+    "classical": 0.9933110367892977,
+    "neural": 0.9933110367892977,
+    "rules": 0.7107023411371238
+   },
+   "nested_of_two": {
+    "classical": 0.7974597865902213,
+    "neural": 0.7919732441471571,
+    "rules": 0.7107023411371238
+   },
+   "retrospective_best": {
+    "classical": 0.9933110367892977,
+    "neural": 0.9933110367892977,
+    "rules": 0.7107023411371238
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.8143016403885969,
+    "neural": 0.8607023411371237,
+    "rules": 0.7107023411371238
+   }
+  },
+  "openml_46430": {
+   "average": {
+    "classical": 0.2805781175346393,
+    "neural": 0.4484392419175028,
+    "rules": 0.18394648829431437
+   },
+   "external": {
+    "classical": 0.5351170568561874,
+    "rules": 0.0033444816053511705
+   },
+   "external_of_two": {
+    "classical": 0.4549291288421723,
+    "rules": 0.0033444816053511705
+   },
+   "fixed": {
+    "classical": 0.006688963210702341,
+    "neural": 0.6153846153846154,
+    "rules": 0.36454849498327757
+   },
+   "nested": {
+    "classical": 0.7391304347826086,
+    "neural": 0.49498327759197325,
+    "rules": 0.36454849498327757
+   },
+   "nested_of_two": {
+    "classical": 0.4639671922280619,
+    "neural": 0.46850613154960974,
+    "rules": 0.36454849498327757
+   },
+   "retrospective_best": {
+    "classical": 0.7391304347826086,
+    "neural": 0.6153846153846154,
+    "rules": 0.36454849498327757
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4695413282369804,
+    "neural": 0.5137681159420289,
+    "rules": 0.36454849498327757
+   }
+  },
+  "openml_46467": {
+   "average": {
+    "classical": 0.08214285714285714,
+    "neural": 0.37916666666666665,
+    "rules": 0.0875
+   },
+   "external": {
+    "classical": 0.3125,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.1392857142857143,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.4125,
+    "rules": 0.175
+   },
+   "nested": {
+    "classical": 0.0,
+    "neural": 0.5375,
+    "rules": 0.175
+   },
+   "nested_of_two": {
+    "classical": 0.12440476190476189,
+    "neural": 0.41666666666666663,
+    "rules": 0.175
+   },
+   "retrospective_best": {
+    "classical": 0.3125,
+    "neural": 0.5375,
+    "rules": 0.175
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.15178571428571427,
+    "neural": 0.4291666666666666,
+    "rules": 0.175
+   }
+  },
+  "openml_46920": {
+   "average": {
+    "classical": 0.24871794871794872,
+    "neural": 0.4346153846153846,
+    "rules": 0.3314102564102564
+   },
+   "external": {
+    "classical": 0.608974358974359,
+    "rules": 0.21153846153846154
+   },
+   "external_of_two": {
+    "classical": 0.40115995115995123,
+    "rules": 0.21153846153846154
+   },
+   "fixed": {
+    "classical": 0.014102564102564103,
+    "neural": 0.5102564102564102,
+    "rules": 0.45128205128205123
+   },
+   "nested": {
+    "classical": 0.6987179487179487,
+    "neural": 0.5923076923076923,
+    "rules": 0.45128205128205123
+   },
+   "nested_of_two": {
+    "classical": 0.41092796092796097,
+    "neural": 0.47564102564102556,
+    "rules": 0.45128205128205123
+   },
+   "retrospective_best": {
+    "classical": 0.6987179487179487,
+    "neural": 0.5923076923076923,
+    "rules": 0.45128205128205123
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.41129426129426133,
+    "neural": 0.5142735042735042,
+    "rules": 0.45128205128205123
+   }
+  },
+  "openml_46939": {
+   "average": {
+    "classical": 0.05571428571428571,
+    "neural": 0.04777777777777777,
+    "rules": 0.08
+   },
+   "external": {
+    "classical": 0.07666666666666666,
+    "rules": 0.08333333333333334
+   },
+   "external_of_two": {
+    "classical": 0.08333333333333333,
+    "rules": 0.08333333333333334
+   },
+   "fixed": {
+    "classical": 0.013333333333333334,
+    "neural": 0.07333333333333332,
+    "rules": 0.07666666666666666
+   },
+   "nested": {
+    "classical": 0.13666666666666666,
+    "neural": 0.01,
+    "rules": 0.07666666666666666
+   },
+   "nested_of_two": {
+    "classical": 0.08619047619047619,
+    "neural": 0.041777777777777775,
+    "rules": 0.07666666666666666
+   },
+   "retrospective_best": {
+    "classical": 0.13666666666666666,
+    "neural": 0.08333333333333331,
+    "rules": 0.08333333333333334
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.0896825396825397,
+    "neural": 0.06933333333333332,
+    "rules": 0.08333333333333334
+   }
+  },
+  "openml_47059": {
+   "average": {
+    "classical": 0.19642857142857142,
+    "neural": 0.5,
+    "rules": 0.375
+   },
+   "external": {
+    "classical": 0.675,
+    "rules": 0.2625
+   },
+   "external_of_two": {
+    "classical": 0.35892857142857143,
+    "rules": 0.2625
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.48750000000000004,
+    "rules": 0.4875
+   },
+   "nested": {
+    "classical": 0.6875,
+    "neural": 0.6875,
+    "rules": 0.4875
+   },
+   "nested_of_two": {
+    "classical": 0.3595238095238095,
+    "neural": 0.5316666666666667,
+    "rules": 0.4875
+   },
+   "retrospective_best": {
+    "classical": 0.6875,
+    "neural": 0.6875,
+    "rules": 0.4875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3595238095238095,
+    "neural": 0.5616666666666668,
+    "rules": 0.4875
+   }
+  },
+  "openml_574": {
+   "average": {
+    "classical": 0.03571428571428571,
+    "neural": 0.02573529411764706,
+    "rules": 0.17279411764705882
+   },
+   "external": {
+    "classical": 0.07352941176470588,
+    "rules": 0.29411764705882354
+   },
+   "external_of_two": {
+    "classical": 0.056372549019607844,
+    "rules": 0.29411764705882354
+   },
+   "fixed": {
+    "classical": 0.022058823529411763,
+    "neural": 0.022058823529411763,
+    "rules": 0.05147058823529412
+   },
+   "nested": {
+    "classical": 0.125,
+    "neural": 0.0,
+    "rules": 0.05147058823529412
+   },
+   "nested_of_two": {
+    "classical": 0.05987394957983193,
+    "neural": 0.019607843137254898,
+    "rules": 0.05147058823529412
+   },
+   "retrospective_best": {
+    "classical": 0.125,
+    "neural": 0.03676470588235294,
+    "rules": 0.29411764705882354
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.06197478991596639,
+    "neural": 0.033333333333333326,
+    "rules": 0.29411764705882354
+   }
+  },
+  "openml_981": {
+   "average": {
+    "classical": 0.1142857142857143,
+    "neural": 0.2833333333333333,
+    "rules": 0.175
+   },
+   "external": {
+    "classical": 0.2125,
+    "rules": 0.175
+   },
+   "external_of_two": {
+    "classical": 0.1833333333333333,
+    "rules": 0.175
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.19999999999999998,
+    "rules": 0.175
+   },
+   "nested": {
+    "classical": 0.33749999999999997,
+    "neural": 0.41250000000000003,
+    "rules": 0.175
+   },
+   "nested_of_two": {
+    "classical": 0.18928571428571425,
+    "neural": 0.3183333333333333,
+    "rules": 0.175
+   },
+   "retrospective_best": {
+    "classical": 0.33749999999999997,
+    "neural": 0.41250000000000003,
+    "rules": 0.175
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.18928571428571425,
+    "neural": 0.3399999999999999,
+    "rules": 0.175
+   }
+  }
+ },
  "injected_complete_cells": [
   {
    "clusters": 25,
@@ -763,6 +1765,1008 @@
    "scheme": "external_of_two"
   }
  ],
+ "injected_complete_cells_by_table": {
+  "openml_197": {
+   "average": {
+    "classical": 0.05357142857142856,
+    "neural": 0.08333333333333336,
+    "rules": 0.05
+   },
+   "external": {
+    "classical": 0.0625,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.08988095238095237,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.1375,
+    "rules": 0.1
+   },
+   "nested": {
+    "classical": 0.26249999999999996,
+    "neural": 0.05,
+    "rules": 0.1
+   },
+   "nested_of_two": {
+    "classical": 0.09940476190476188,
+    "neural": 0.08916666666666669,
+    "rules": 0.1
+   },
+   "retrospective_best": {
+    "classical": 0.26249999999999996,
+    "neural": 0.1375,
+    "rules": 0.1
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.09940476190476188,
+    "neural": 0.11250000000000003,
+    "rules": 0.1
+   }
+  },
+  "openml_198": {
+   "average": {
+    "classical": 0.1892857142857143,
+    "neural": 0.3687500000000001,
+    "rules": 0.38125000000000003
+   },
+   "external": {
+    "classical": 0.36250000000000004,
+    "rules": 0.36250000000000004
+   },
+   "external_of_two": {
+    "classical": 0.28928571428571426,
+    "rules": 0.36250000000000004
+   },
+   "fixed": {
+    "classical": 0.025,
+    "neural": 0.375,
+    "rules": 0.4
+   },
+   "nested": {
+    "classical": 0.4125,
+    "neural": 0.36250000000000004,
+    "rules": 0.4
+   },
+   "nested_of_two": {
+    "classical": 0.29107142857142854,
+    "neural": 0.37416666666666665,
+    "rules": 0.4
+   },
+   "retrospective_best": {
+    "classical": 0.4125,
+    "neural": 0.4,
+    "rules": 0.4
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.2928571428571428,
+    "neural": 0.38083333333333336,
+    "rules": 0.4
+   }
+  },
+  "openml_279": {
+   "average": {
+    "classical": 0.22478991596638656,
+    "neural": 0.6053921568627451,
+    "rules": 0.13051470588235292
+   },
+   "external": {
+    "classical": 0.39338235294117646,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.3639705882352941,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.8014705882352942,
+    "rules": 0.26102941176470584
+   },
+   "nested": {
+    "classical": 0.7095588235294117,
+    "neural": 0.875,
+    "rules": 0.26102941176470584
+   },
+   "nested_of_two": {
+    "classical": 0.37797619047619047,
+    "neural": 0.7352941176470588,
+    "rules": 0.26102941176470584
+   },
+   "retrospective_best": {
+    "classical": 0.7095588235294117,
+    "neural": 0.9044117647058824,
+    "rules": 0.26102941176470584
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3809523809523809,
+    "neural": 0.794607843137255,
+    "rules": 0.26102941176470584
+   }
+  },
+  "openml_40536": {
+   "average": {
+    "classical": 0.09107142857142857,
+    "neural": 0.2833333333333334,
+    "rules": 0.13125
+   },
+   "external": {
+    "classical": 0.175,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.1470238095238095,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.42500000000000004,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.1875,
+    "neural": 0.325,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.1476190476190476,
+    "neural": 0.34166666666666673,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.275,
+    "neural": 0.42500000000000004,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.15654761904761902,
+    "neural": 0.35750000000000004,
+    "rules": 0.2625
+   }
+  },
+  "openml_41486": {
+   "average": {
+    "classical": 0.1357142857142857,
+    "neural": 0.3458333333333334,
+    "rules": 0.2
+   },
+   "external": {
+    "classical": 0.3375,
+    "rules": 0.1375
+   },
+   "external_of_two": {
+    "classical": 0.22678571428571434,
+    "rules": 0.1375
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.2,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.38749999999999996,
+    "neural": 0.5,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.23154761904761909,
+    "neural": 0.38333333333333336,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.38749999999999996,
+    "neural": 0.575,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.23154761904761909,
+    "neural": 0.4366666666666667,
+    "rules": 0.2625
+   }
+  },
+  "openml_41506": {
+   "average": {
+    "classical": 0.36574074074074076,
+    "neural": 0.8549382716049383,
+    "rules": 0.5671296296296297
+   },
+   "external": {
+    "classical": 0.7592592592592592,
+    "rules": 0.5092592592592593
+   },
+   "external_of_two": {
+    "classical": 0.5901675485008818,
+    "rules": 0.5092592592592593
+   },
+   "fixed": {
+    "classical": 0.013888888888888888,
+    "neural": 0.8935185185185185,
+    "rules": 0.625
+   },
+   "nested": {
+    "classical": 0.8888888888888888,
+    "neural": 0.9907407407407407,
+    "rules": 0.625
+   },
+   "nested_of_two": {
+    "classical": 0.6007495590828924,
+    "neural": 0.9141975308641974,
+    "rules": 0.625
+   },
+   "retrospective_best": {
+    "classical": 0.8888888888888888,
+    "neural": 1.0,
+    "rules": 0.625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.6022927689594356,
+    "neural": 0.9299382716049381,
+    "rules": 0.625
+   }
+  },
+  "openml_42183": {
+   "average": {
+    "classical": 0.2089285714285714,
+    "neural": 0.45416666666666666,
+    "rules": 0.33125
+   },
+   "external": {
+    "classical": 0.5,
+    "rules": 0.175
+   },
+   "external_of_two": {
+    "classical": 0.3375,
+    "rules": 0.175
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "nested": {
+    "classical": 0.5874999999999999,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "nested_of_two": {
+    "classical": 0.3446428571428572,
+    "neural": 0.4925,
+    "rules": 0.4875
+   },
+   "retrospective_best": {
+    "classical": 0.5874999999999999,
+    "neural": 0.5625,
+    "rules": 0.4875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3446428571428572,
+    "neural": 0.5191666666666666,
+    "rules": 0.4875
+   }
+  },
+  "openml_43066": {
+   "average": {
+    "classical": 0.16420515574650915,
+    "neural": 0.2788220551378446,
+    "rules": 0.17763157894736842
+   },
+   "external": {
+    "classical": 0.41165413533834583,
+    "rules": 0.14567669172932332
+   },
+   "external_of_two": {
+    "classical": 0.2755549588256355,
+    "rules": 0.14567669172932332
+   },
+   "fixed": {
+    "classical": 0.02443609022556391,
+    "neural": 0.3148496240601504,
+    "rules": 0.2095864661654135
+   },
+   "nested": {
+    "classical": 0.6127819548872181,
+    "neural": 0.5244360902255639,
+    "rules": 0.2095864661654135
+   },
+   "nested_of_two": {
+    "classical": 0.28687790905836025,
+    "neural": 0.3334586466165413,
+    "rules": 0.2095864661654135
+   },
+   "retrospective_best": {
+    "classical": 0.6127819548872181,
+    "neural": 0.5244360902255639,
+    "rules": 0.2095864661654135
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.2896079484425349,
+    "neural": 0.3560776942355889,
+    "rules": 0.2095864661654135
+   }
+  },
+  "openml_43642": {
+   "average": {
+    "classical": 0.32142857142857145,
+    "neural": 0.46875000000000006,
+    "rules": 0.125
+   },
+   "external": {
+    "classical": 0.6375,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.5053571428571428,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.025,
+    "neural": 0.875,
+    "rules": 0.25
+   },
+   "nested": {
+    "classical": 0.775,
+    "neural": 0.47500000000000003,
+    "rules": 0.25
+   },
+   "nested_of_two": {
+    "classical": 0.5130952380952382,
+    "neural": 0.5691666666666666,
+    "rules": 0.25
+   },
+   "retrospective_best": {
+    "classical": 0.775,
+    "neural": 0.875,
+    "rules": 0.25
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.5136904761904761,
+    "neural": 0.6166666666666667,
+    "rules": 0.25
+   }
+  },
+  "openml_43873": {
+   "average": {
+    "classical": 0.2659914712153518,
+    "neural": 0.5628109452736317,
+    "rules": 0.3712686567164179
+   },
+   "external": {
+    "classical": 0.585820895522388,
+    "rules": 0.2201492537313433
+   },
+   "external_of_two": {
+    "classical": 0.43585643212508884,
+    "rules": 0.2201492537313433
+   },
+   "fixed": {
+    "classical": 0.014925373134328358,
+    "neural": 0.6380597014925373,
+    "rules": 0.5223880597014925
+   },
+   "nested": {
+    "classical": 0.6753731343283582,
+    "neural": 0.8656716417910447,
+    "rules": 0.5223880597014925
+   },
+   "nested_of_two": {
+    "classical": 0.44065387348969437,
+    "neural": 0.6716417910447761,
+    "rules": 0.5223880597014925
+   },
+   "retrospective_best": {
+    "classical": 0.6753731343283582,
+    "neural": 0.8656716417910447,
+    "rules": 0.5223880597014925
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4408315565031983,
+    "neural": 0.6915422885572139,
+    "rules": 0.5223880597014925
+   }
+  },
+  "openml_43963": {
+   "average": {
+    "classical": 0.2704081632653061,
+    "neural": 0.316468253968254,
+    "rules": 0.5625
+   },
+   "external": {
+    "classical": 0.5059523809523809,
+    "rules": 0.5654761904761905
+   },
+   "external_of_two": {
+    "classical": 0.3920068027210884,
+    "rules": 0.5654761904761905
+   },
+   "fixed": {
+    "classical": 0.09523809523809523,
+    "neural": 0.24999999999999997,
+    "rules": 0.5595238095238095
+   },
+   "nested": {
+    "classical": 0.4583333333333333,
+    "neural": 0.45238095238095233,
+    "rules": 0.5595238095238095
+   },
+   "nested_of_two": {
+    "classical": 0.38718820861678,
+    "neural": 0.353968253968254,
+    "rules": 0.5595238095238095
+   },
+   "retrospective_best": {
+    "classical": 0.5535714285714285,
+    "neural": 0.4642857142857143,
+    "rules": 0.5654761904761905
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.40221088435374147,
+    "neural": 0.39325396825396836,
+    "rules": 0.5654761904761905
+   }
+  },
+  "openml_44311": {
+   "average": {
+    "classical": 0.054421768707483,
+    "neural": 0.05952380952380953,
+    "rules": 0.06547619047619047
+   },
+   "external": {
+    "classical": 0.011904761904761904,
+    "rules": 0.11904761904761904
+   },
+   "external_of_two": {
+    "classical": 0.09126984126984128,
+    "rules": 0.11904761904761904
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.17857142857142855,
+    "rules": 0.011904761904761904
+   },
+   "nested": {
+    "classical": 0.36904761904761907,
+    "neural": 0.011904761904761904,
+    "rules": 0.011904761904761904
+   },
+   "nested_of_two": {
+    "classical": 0.1082766439909297,
+    "neural": 0.08174603174603172,
+    "rules": 0.011904761904761904
+   },
+   "retrospective_best": {
+    "classical": 0.36904761904761907,
+    "neural": 0.17857142857142855,
+    "rules": 0.11904761904761904
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.1082766439909297,
+    "neural": 0.10238095238095234,
+    "rules": 0.11904761904761904
+   }
+  },
+  "openml_45580": {
+   "average": {
+    "classical": 0.026785714285714284,
+    "neural": 0.07708333333333334,
+    "rules": 0.049999999999999996
+   },
+   "external": {
+    "classical": 0.0375,
+    "rules": 0.0125
+   },
+   "external_of_two": {
+    "classical": 0.04345238095238095,
+    "rules": 0.0125
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.1125,
+    "rules": 0.0875
+   },
+   "nested": {
+    "classical": 0.0875,
+    "neural": 0.0,
+    "rules": 0.0875
+   },
+   "nested_of_two": {
+    "classical": 0.04583333333333334,
+    "neural": 0.09666666666666666,
+    "rules": 0.0875
+   },
+   "retrospective_best": {
+    "classical": 0.0875,
+    "neural": 0.325,
+    "rules": 0.0875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.04702380952380952,
+    "neural": 0.14250000000000002,
+    "rules": 0.0875
+   }
+  },
+  "openml_45918": {
+   "average": {
+    "classical": 0.2,
+    "neural": 0.40625,
+    "rules": 0.21875000000000003
+   },
+   "external": {
+    "classical": 0.4625,
+    "rules": 0.17500000000000004
+   },
+   "external_of_two": {
+    "classical": 0.33452380952380956,
+    "rules": 0.17500000000000004
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.5375000000000001,
+    "rules": 0.2625
+   },
+   "nested": {
+    "classical": 0.5,
+    "neural": 0.5,
+    "rules": 0.2625
+   },
+   "nested_of_two": {
+    "classical": 0.33630952380952384,
+    "neural": 0.4658333333333334,
+    "rules": 0.2625
+   },
+   "retrospective_best": {
+    "classical": 0.5,
+    "neural": 0.5375000000000001,
+    "rules": 0.2625
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.33630952380952384,
+    "neural": 0.48000000000000004,
+    "rules": 0.2625
+   }
+  },
+  "openml_46147": {
+   "average": {
+    "classical": 0.45695970695970695,
+    "neural": 0.7574786324786325,
+    "rules": 0.35256410256410253
+   },
+   "external": {
+    "classical": 0.9166666666666666,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.6767399267399266,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.891025641025641,
+    "rules": 0.7051282051282051
+   },
+   "nested": {
+    "classical": 0.891025641025641,
+    "neural": 0.9294871794871795,
+    "rules": 0.7051282051282051
+   },
+   "nested_of_two": {
+    "classical": 0.7048229548229547,
+    "neural": 0.8568376068376067,
+    "rules": 0.7051282051282051
+   },
+   "retrospective_best": {
+    "classical": 0.9166666666666666,
+    "neural": 0.9423076923076923,
+    "rules": 0.7051282051282051
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.7060439560439559,
+    "neural": 0.884188034188034,
+    "rules": 0.7051282051282051
+   }
+  },
+  "openml_46164": {
+   "average": {
+    "classical": 0.3267857142857143,
+    "neural": 0.6333333333333334,
+    "rules": 0.64375
+   },
+   "external": {
+    "classical": 0.7000000000000001,
+    "rules": 0.625
+   },
+   "external_of_two": {
+    "classical": 0.47559523809523807,
+    "rules": 0.625
+   },
+   "fixed": {
+    "classical": 0.0875,
+    "neural": 0.575,
+    "rules": 0.6625000000000001
+   },
+   "nested": {
+    "classical": 0.7374999999999999,
+    "neural": 0.7125,
+    "rules": 0.6625000000000001
+   },
+   "nested_of_two": {
+    "classical": 0.47380952380952385,
+    "neural": 0.645,
+    "rules": 0.6625000000000001
+   },
+   "retrospective_best": {
+    "classical": 0.7374999999999999,
+    "neural": 0.7125,
+    "rules": 0.6625000000000001
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.4773809523809524,
+    "neural": 0.675,
+    "rules": 0.6625000000000001
+   }
+  },
+  "openml_46340": {
+   "average": {
+    "classical": 0.2418625678119349,
+    "neural": 0.5110759493670886,
+    "rules": 0.3971518987341772
+   },
+   "external": {
+    "classical": 0.7531645569620253,
+    "rules": 0.22943037974683547
+   },
+   "external_of_two": {
+    "classical": 0.42028330319469553,
+    "rules": 0.22943037974683547
+   },
+   "fixed": {
+    "classical": 0.012658227848101266,
+    "neural": 0.40506329113924056,
+    "rules": 0.564873417721519
+   },
+   "nested": {
+    "classical": 0.7753164556962026,
+    "neural": 0.8386075949367089,
+    "rules": 0.564873417721519
+   },
+   "nested_of_two": {
+    "classical": 0.41892706449668476,
+    "neural": 0.5617088607594938,
+    "rules": 0.564873417721519
+   },
+   "retrospective_best": {
+    "classical": 0.7753164556962026,
+    "neural": 0.8386075949367089,
+    "rules": 0.564873417721519
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.42736588306208556,
+    "neural": 0.6304852320675106,
+    "rules": 0.564873417721519
+   }
+  },
+  "openml_46355": {
+   "average": {
+    "classical": 0.5771619684663163,
+    "neural": 0.7297937569676701,
+    "rules": 0.6647157190635452
+   },
+   "external": {
+    "classical": 0.9933110367892977,
+    "rules": 0.6187290969899666
+   },
+   "external_of_two": {
+    "classical": 0.7923236184105749,
+    "rules": 0.6187290969899666
+   },
+   "fixed": {
+    "classical": 0.046822742474916385,
+    "neural": 0.8260869565217391,
+    "rules": 0.7107023411371238
+   },
+   "nested": {
+    "classical": 0.9933110367892977,
+    "neural": 0.9933110367892977,
+    "rules": 0.7107023411371238
+   },
+   "nested_of_two": {
+    "classical": 0.7974597865902213,
+    "neural": 0.7919732441471571,
+    "rules": 0.7107023411371238
+   },
+   "retrospective_best": {
+    "classical": 0.9933110367892977,
+    "neural": 0.9933110367892977,
+    "rules": 0.7107023411371238
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.8143016403885969,
+    "neural": 0.8607023411371237,
+    "rules": 0.7107023411371238
+   }
+  },
+  "openml_46430": {
+   "average": {
+    "classical": 0.3337314859053989,
+    "neural": 0.4779821627647715,
+    "rules": 0.11538461538461538
+   },
+   "external": {
+    "classical": 0.5668896321070234,
+    "rules": 0.0033444816053511705
+   },
+   "external_of_two": {
+    "classical": 0.5385411689759514,
+    "rules": 0.0033444816053511705
+   },
+   "fixed": {
+    "classical": 0.006688963210702341,
+    "neural": 0.725752508361204,
+    "rules": 0.22742474916387959
+   },
+   "nested": {
+    "classical": 0.9481605351170568,
+    "neural": 0.9899665551839465,
+    "rules": 0.22742474916387959
+   },
+   "nested_of_two": {
+    "classical": 0.5559006211180123,
+    "neural": 0.6023411371237458,
+    "rules": 0.22742474916387959
+   },
+   "retrospective_best": {
+    "classical": 0.9481605351170568,
+    "neural": 0.9899665551839465,
+    "rules": 0.22742474916387959
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.566093326962892,
+    "neural": 0.6751393534002229,
+    "rules": 0.22742474916387959
+   }
+  },
+  "openml_46467": {
+   "average": {
+    "classical": 0.08214285714285714,
+    "neural": 0.37916666666666665,
+    "rules": 0.0875
+   },
+   "external": {
+    "classical": 0.3125,
+    "rules": 0.0
+   },
+   "external_of_two": {
+    "classical": 0.1392857142857143,
+    "rules": 0.0
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.4125,
+    "rules": 0.175
+   },
+   "nested": {
+    "classical": 0.0,
+    "neural": 0.5375,
+    "rules": 0.175
+   },
+   "nested_of_two": {
+    "classical": 0.12440476190476189,
+    "neural": 0.41666666666666663,
+    "rules": 0.175
+   },
+   "retrospective_best": {
+    "classical": 0.3125,
+    "neural": 0.5375,
+    "rules": 0.175
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.15178571428571427,
+    "neural": 0.4291666666666666,
+    "rules": 0.175
+   }
+  },
+  "openml_46920": {
+   "average": {
+    "classical": 0.24871794871794872,
+    "neural": 0.4346153846153846,
+    "rules": 0.3314102564102564
+   },
+   "external": {
+    "classical": 0.608974358974359,
+    "rules": 0.21153846153846154
+   },
+   "external_of_two": {
+    "classical": 0.40115995115995123,
+    "rules": 0.21153846153846154
+   },
+   "fixed": {
+    "classical": 0.014102564102564103,
+    "neural": 0.5102564102564102,
+    "rules": 0.45128205128205123
+   },
+   "nested": {
+    "classical": 0.6987179487179487,
+    "neural": 0.5923076923076923,
+    "rules": 0.45128205128205123
+   },
+   "nested_of_two": {
+    "classical": 0.41092796092796097,
+    "neural": 0.47564102564102556,
+    "rules": 0.45128205128205123
+   },
+   "retrospective_best": {
+    "classical": 0.6987179487179487,
+    "neural": 0.5923076923076923,
+    "rules": 0.45128205128205123
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.41129426129426133,
+    "neural": 0.5142735042735042,
+    "rules": 0.45128205128205123
+   }
+  },
+  "openml_46939": {
+   "average": {
+    "classical": 0.05571428571428571,
+    "neural": 0.04777777777777777,
+    "rules": 0.08
+   },
+   "external": {
+    "classical": 0.07666666666666666,
+    "rules": 0.08333333333333334
+   },
+   "external_of_two": {
+    "classical": 0.08333333333333333,
+    "rules": 0.08333333333333334
+   },
+   "fixed": {
+    "classical": 0.013333333333333334,
+    "neural": 0.07333333333333332,
+    "rules": 0.07666666666666666
+   },
+   "nested": {
+    "classical": 0.13666666666666666,
+    "neural": 0.01,
+    "rules": 0.07666666666666666
+   },
+   "nested_of_two": {
+    "classical": 0.08619047619047619,
+    "neural": 0.041777777777777775,
+    "rules": 0.07666666666666666
+   },
+   "retrospective_best": {
+    "classical": 0.13666666666666666,
+    "neural": 0.08333333333333331,
+    "rules": 0.08333333333333334
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.0896825396825397,
+    "neural": 0.06933333333333332,
+    "rules": 0.08333333333333334
+   }
+  },
+  "openml_47059": {
+   "average": {
+    "classical": 0.19642857142857142,
+    "neural": 0.5,
+    "rules": 0.375
+   },
+   "external": {
+    "classical": 0.675,
+    "rules": 0.2625
+   },
+   "external_of_two": {
+    "classical": 0.35892857142857143,
+    "rules": 0.2625
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.48750000000000004,
+    "rules": 0.4875
+   },
+   "nested": {
+    "classical": 0.6875,
+    "neural": 0.6875,
+    "rules": 0.4875
+   },
+   "nested_of_two": {
+    "classical": 0.3595238095238095,
+    "neural": 0.5316666666666667,
+    "rules": 0.4875
+   },
+   "retrospective_best": {
+    "classical": 0.6875,
+    "neural": 0.6875,
+    "rules": 0.4875
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.3595238095238095,
+    "neural": 0.5616666666666668,
+    "rules": 0.4875
+   }
+  },
+  "openml_574": {
+   "average": {
+    "classical": 0.03571428571428571,
+    "neural": 0.02573529411764706,
+    "rules": 0.17279411764705882
+   },
+   "external": {
+    "classical": 0.07352941176470588,
+    "rules": 0.29411764705882354
+   },
+   "external_of_two": {
+    "classical": 0.056372549019607844,
+    "rules": 0.29411764705882354
+   },
+   "fixed": {
+    "classical": 0.022058823529411763,
+    "neural": 0.022058823529411763,
+    "rules": 0.05147058823529412
+   },
+   "nested": {
+    "classical": 0.125,
+    "neural": 0.0,
+    "rules": 0.05147058823529412
+   },
+   "nested_of_two": {
+    "classical": 0.05987394957983193,
+    "neural": 0.019117647058823527,
+    "rules": 0.05147058823529412
+   },
+   "retrospective_best": {
+    "classical": 0.125,
+    "neural": 0.03676470588235294,
+    "rules": 0.29411764705882354
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.06197478991596639,
+    "neural": 0.033333333333333326,
+    "rules": 0.29411764705882354
+   }
+  },
+  "openml_981": {
+   "average": {
+    "classical": 0.1142857142857143,
+    "neural": 0.2833333333333333,
+    "rules": 0.175
+   },
+   "external": {
+    "classical": 0.2125,
+    "rules": 0.175
+   },
+   "external_of_two": {
+    "classical": 0.1833333333333333,
+    "rules": 0.175
+   },
+   "fixed": {
+    "classical": 0.0,
+    "neural": 0.19999999999999998,
+    "rules": 0.175
+   },
+   "nested": {
+    "classical": 0.33749999999999997,
+    "neural": 0.41250000000000003,
+    "rules": 0.175
+   },
+   "nested_of_two": {
+    "classical": 0.18928571428571425,
+    "neural": 0.32083333333333325,
+    "rules": 0.175
+   },
+   "retrospective_best": {
+    "classical": 0.33749999999999997,
+    "neural": 0.41250000000000003,
+    "rules": 0.175
+   },
+   "retrospective_best_of_two": {
+    "classical": 0.18928571428571425,
+    "neural": 0.3399999999999999,
+    "rules": 0.175
+   }
+  }
+ },
  "label_proxy": [
   {
    "clusters": 25,
@@ -1141,23 +3145,6 @@
    "scheme": "external_of_two"
   }
  ],
- "median_seconds": {
-  "ae1svm": 46.921,
-  "autoencoder": 3.47,
-  "copod": 0.368,
-  "deep_svdd": 24.805,
-  "dif": 22.458,
-  "ecod": 0.369,
-  "hbos": 1.602,
-  "iforest": 0.684,
-  "iqr": 0.311,
-  "knn": 0.83,
-  "lof": 0.909,
-  "lunar": 29.266,
-  "pca": 0.328,
-  "vae": 27.394,
-  "zscore": 0.316
- },
  "missing": [
   [
    "openml_46430",
@@ -1927,6 +3914,113 @@
    "scheme": "external_of_two"
   }
  ],
+ "seconds": {
+  "ae1svm": {
+   "completed_runs": 125,
+   "mean_completed": 114.63769599999999,
+   "mean_with_timeouts": 114.63769599999998,
+   "median_completed": 46.921,
+   "runs_without_result": 0
+  },
+  "autoencoder": {
+   "completed_runs": 125,
+   "mean_completed": 7.277887999999999,
+   "mean_with_timeouts": 7.277888,
+   "median_completed": 3.47,
+   "runs_without_result": 0
+  },
+  "copod": {
+   "completed_runs": 125,
+   "mean_completed": 1.006632,
+   "mean_with_timeouts": 1.006632,
+   "median_completed": 0.368,
+   "runs_without_result": 0
+  },
+  "deep_svdd": {
+   "completed_runs": 125,
+   "mean_completed": 50.54304799999999,
+   "mean_with_timeouts": 50.543047999999985,
+   "median_completed": 24.805,
+   "runs_without_result": 0
+  },
+  "dif": {
+   "completed_runs": 125,
+   "mean_completed": 55.14056000000001,
+   "mean_with_timeouts": 55.140559999999994,
+   "median_completed": 22.458,
+   "runs_without_result": 0
+  },
+  "ecod": {
+   "completed_runs": 125,
+   "mean_completed": 1.010072,
+   "mean_with_timeouts": 1.010072,
+   "median_completed": 0.369,
+   "runs_without_result": 0
+  },
+  "hbos": {
+   "completed_runs": 125,
+   "mean_completed": 2.1484880000000004,
+   "mean_with_timeouts": 2.148488000000001,
+   "median_completed": 1.602,
+   "runs_without_result": 0
+  },
+  "iforest": {
+   "completed_runs": 125,
+   "mean_completed": 1.295728,
+   "mean_with_timeouts": 1.2957279999999998,
+   "median_completed": 0.684,
+   "runs_without_result": 0
+  },
+  "iqr": {
+   "completed_runs": 125,
+   "mean_completed": 0.8220640000000001,
+   "mean_with_timeouts": 0.8220640000000005,
+   "median_completed": 0.311,
+   "runs_without_result": 0
+  },
+  "knn": {
+   "completed_runs": 125,
+   "mean_completed": 6.543584000000001,
+   "mean_with_timeouts": 6.543584,
+   "median_completed": 0.83,
+   "runs_without_result": 0
+  },
+  "lof": {
+   "completed_runs": 125,
+   "mean_completed": 6.647231999999999,
+   "mean_with_timeouts": 6.647232000000002,
+   "median_completed": 0.909,
+   "runs_without_result": 0
+  },
+  "lunar": {
+   "completed_runs": 123,
+   "mean_completed": 106.58021138211383,
+   "mean_with_timeouts": 119.27492799999999,
+   "median_completed": 29.266,
+   "runs_without_result": 2
+  },
+  "pca": {
+   "completed_runs": 125,
+   "mean_completed": 0.9312480000000001,
+   "mean_with_timeouts": 0.9312479999999996,
+   "median_completed": 0.328,
+   "runs_without_result": 0
+  },
+  "vae": {
+   "completed_runs": 125,
+   "mean_completed": 56.758712,
+   "mean_with_timeouts": 56.75871199999996,
+   "median_completed": 27.394,
+   "runs_without_result": 0
+  },
+  "zscore": {
+   "completed_runs": 125,
+   "mean_completed": 0.841832,
+   "mean_with_timeouts": 0.8418320000000006,
+   "median_completed": 0.316,
+   "runs_without_result": 0
+  }
+ },
  "shift_2": [
   {
    "clusters": 25,

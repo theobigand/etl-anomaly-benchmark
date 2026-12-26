@@ -28,3 +28,9 @@ def test_the_channel_that_finds_the_faults_takes_the_budget():
     model = np.zeros(40)
     model[:2] = 37.5
     assert ac.split(rules_clean, model_clean, [(silent, model, faulty)], 2) == (0, 2)
+
+
+def test_each_dataset_keeps_its_own_means():
+    row = {"budget": 0.05, "policy": "p", "false_alert_rate": 0.0}
+    out = ac.by_dataset({"a": [row | {"recall": 0.0}, row | {"recall": 1.0}]})
+    assert out == {"a": {"0.05|p": [0.5, 0.0]}}

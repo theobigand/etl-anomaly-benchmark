@@ -237,6 +237,18 @@ def summarise(rows: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
     return out
 
 
+def by_dataset(rows: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str, list[float]]]:
+    """Per cluster and ``budget|policy``: mean recall and false-alert rate."""
+    out: dict[str, dict[str, list[float]]] = {}
+    for cluster, found in rows.items():
+        cells: dict[str, list] = {}
+        for r in found:
+            key = f"{r['budget']}|{r['policy']}"
+            cells.setdefault(key, []).append((r["recall"], r["false_alert_rate"]))
+        out[cluster] = {k: np.mean(v, axis=0).tolist() for k, v in cells.items()}
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=("score", "report"))
@@ -281,7 +293,12 @@ def main(argv: list[str] | None = None) -> int:
                     k: validation[k] for k in ("seconds_per_load", "fit_seconds_per_seed")
                 }
         if args.command == "report":
-            report[arm] = {"failed": failed, "costs": costs, "summary": summarise(rows)}
+            report[arm] = {
+                "failed": failed,
+                "costs": costs,
+                "by_dataset": by_dataset(rows),
+                "summary": summarise(rows),
+            }
     if args.command == "report":
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")

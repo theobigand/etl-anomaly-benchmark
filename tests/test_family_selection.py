@@ -28,3 +28,9 @@ def test_a_missing_run_counts_as_zero_unless_only_complete_cells_are_used():
     arms = (("scale", 3.0), ("scale", 30.0))
     assert fs.score(recall, "a", "knn", arms, []) == 0.5
     assert fs.score(recall, "a", "knn", arms, [("a", ("scale", 3.0))]) == 1.0
+
+
+def test_a_run_without_a_result_is_charged_the_timeout():
+    out = fs.costs({"lunar": [100.0]}, [["t", "shift 2", "lunar"]])
+    assert out["lunar"]["mean_completed"] == 100.0
+    assert out["lunar"]["mean_with_timeouts"] == 500.0

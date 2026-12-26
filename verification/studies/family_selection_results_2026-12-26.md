@@ -30,6 +30,9 @@ recall at a 1% budget.
   timeouts) and count as recall 0 in the primary analysis.
 - Label-proxy arm: rules against classical is -0.001 under nested and -0.023 under external
   selection; the ordering there is not the injected one.
+- **Per table and cost.** The report keeps every table's value under each scheme. Charging the two
+  LUNAR timeouts at the 900 s limit raises its mean run from 107 to 119 s; no other member has a
+  run without a result.
 
 Not matched: the neural family has no external pool; defaults are not equal effort; both pools are
 injected faults on tabular data. No claim that one family is better in general.
