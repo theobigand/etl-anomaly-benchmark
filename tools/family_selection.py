@@ -28,7 +28,7 @@ TARGETS = ("exploratory_e5_2026-12-19", "exploratory_e6_2026-12-20")
 POOL = ("exploratory_e1_2026-12-04", "exploratory_e3_2026-12-05")
 CONTRASTS = (("rules", "classical"), ("classical", "neural"), ("rules", "neural"))
 INJECTED = (("scale", 3.0), ("scale", 30.0), ("shift", 2.0), ("shift", 8.0))
-PROXY = (("registered", 0.0),)
+REGISTERED = (("registered", 0.0),)  # the registered operator: a ten-fold scale fault
 SEED = 42
 TIMEOUT = 900.0  # the unit runs' registered limit, the cost charged to a run without a result
 
@@ -144,7 +144,7 @@ def analyse(recall: Recall, pool_recall: Recall, clusters: dict[str, str]) -> di
         "missing": sorted(
             [t, f"{a[0]} {a[1]:g}", d]
             for t in tables
-            for a in (*INJECTED, *PROXY)
+            for a in (*INJECTED, *REGISTERED)
             for d in detectors
             if (t, a, d) not in recall
         )
@@ -152,7 +152,7 @@ def analyse(recall: Recall, pool_recall: Recall, clusters: dict[str, str]) -> di
     selections = {
         "injected": (INJECTED, False),
         "injected_complete_cells": (INJECTED, True),
-        "label_proxy": (PROXY, False),
+        "registered": (REGISTERED, False),
         **{f"{a[0]}_{a[1]:g}": ((a,), False) for a in INJECTED},
     }
     for name, (arms, complete_only) in selections.items():

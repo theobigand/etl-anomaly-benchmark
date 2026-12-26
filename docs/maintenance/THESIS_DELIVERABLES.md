@@ -8,7 +8,7 @@ status and decisions live in `docs/thesis-remediation/` and `docs/roadmap/`; thi
 | Deliverable | Location | Tracked | Built result | Command |
 |---|---|---|---|---|
 | Manuscript (IEEEtran, 19 pages) | `paper/` | yes: sources, generators, figures, bibliography, `main.pdf` | `paper/main.pdf` | `make paper` (`paper/build.sh`) |
-| Defence deck (cobalt, 42 main slides and 8 backups) | `slides/` | yes: sources, engine, QA scripts, `deck.html`, `deck.pdf`, notes, inventory | `slides/deck.html`, `slides/deck.pdf` | `make slides` |
+| Defence deck (cobalt, 49 main slides and 9 backups) | `slides/` | yes: sources, engine, QA scripts, `deck.html`, `deck.pdf`, notes, inventory | `slides/deck.html`, `slides/deck.pdf` | `make slides` |
 
 Tracking the manuscript and the deck is a storage decision. It is not a release: nothing is deployed, hosted, given a DOI,
 published as a release or uploaded to an external service, and none of it carries analytics. Publishing needs a separate,
@@ -55,14 +55,12 @@ After any content change (datasets, protocols, detectors, architecture, results,
 
 Re-measure mutation only for modules whose source changed.
 
-## Scientific artifacts, scratch and backup
+## Scientific artifacts and scratch
 
 - Raw experiment outputs, attempt logs, scores and ground truth live in the durable store `Master Thesis Bootcamp/scientific-artifacts/`,
   outside the repository, with `MANIFEST.sha256` (`bash ../scientific-artifacts/make-manifest.sh verify`, expected
   `manifest verified: 17296 files`) and, for the exploratory study E4, `MANIFEST-e4.sha256` (`bash ../scientific-artifacts/make-manifest-e4.sh verify`,
-  expected `e4 manifest verified:    34202 files`). `make-manifest.sh` and its manifest must stay unchanged: the manifest hashes the script. A second copy on the same disk (`scientific-artifacts-backup-2026-12-05/`) protects against
-  deletion and corruption of the original, not against failure of the disk.
-- An independent backup needs a physically separate, explicitly authorized device. Nothing has been copied to one.
+  expected `e4 manifest verified:    34202 files`). `make-manifest.sh` and its manifest must stay unchanged: the manifest hashes the script.
 - Tests and mutation runs use bounded scratch (`TMPDIR` under the job directory), never copy `experiments/results`,
   `verification/evidence` or datasets, and keep at least 20 GB free before expensive runs.
 - Do not remove a worktree, branch or scratch directory before confirming that every gitignored result is in the store.
@@ -79,8 +77,9 @@ Re-measure mutation only for modules whose source changed.
 - Mutation testing is a maintenance requirement, not an objective: re-measure a governed module only when its source changes
   meaningfully, under the existing tiers; never chase 100 percent. Historical aggregate scores in the manuscript are not current
   measurements.
-- Owner actions that remain: lift the confirmatory lock only with new independent clusters and a recorded authorization; an
-  independent backup on a physically separate authorized device; any publication beyond this repository.
+- Owner actions that remain: lift the confirmatory lock only with new independent clusters and a recorded
+  authorisation; any publication beyond this repository. Dedicated backups are discontinued
+  (`../roadmap/APPROVED_DECISIONS_2026-12-26_BACKUPS.md`).
 
 ## Local notes
 

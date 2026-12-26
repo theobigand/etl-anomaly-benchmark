@@ -41,3 +41,10 @@ member (shared machine, indicative). Failures are listed.
 
 **Not matched.** Neural detectors have no external pool. Defaults are not equal effort across
 families. All selection pools and targets are injected faults on tabular data.
+
+## Correction (2026-12-26, after the run)
+
+The arm stored as `registered` is not a label proxy, as written above. It is the registered fault
+operator of the unit runs, a ten-fold scale fault on the first numeric column, and the arm the thesis
+reports first. The primary analysis stays the four scale and shift arms, as committed; the registered
+arm is reported beside it under its correct name. No value changes.

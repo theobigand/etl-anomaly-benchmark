@@ -1,5 +1,8 @@
 # Backup: artifacts waiting for synchronization (2026-12-23)
 
+> Historical record. Dedicated backups were discontinued on 2026-12-26
+> (`APPROVED_DECISIONS_2026-12-26_BACKUPS.md`); nothing below is an open obligation.
+
 The verified backup of 2026-12-22 on the USB drive keeps that status and date. The drive is not connected, so the artifacts created since then exist on the internal disk only. A single unencrypted consumer USB drive is not a complete long-term backup strategy.
 
 Waiting, under `Master Thesis Bootcamp/scientific-artifacts/`: `natural_temporal_2026-12-23`, `duplicates_2026-12-23_primary`, `duplicates_2026-12-23_replicate`, `evidence_ledger_2026-12-23`, `isolated_latency_2026-12-23`, with their manifests, run scripts, logs and registering-commit files; and the source files `data/temporal/metropt3` and `data/temporal/predist` (public, pinned by digest).

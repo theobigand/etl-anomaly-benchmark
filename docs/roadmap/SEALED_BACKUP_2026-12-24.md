@@ -1,5 +1,8 @@
 # Sealed backup: assessment and procedure (2026-12-24)
 
+> Historical record. Dedicated backups were discontinued on 2026-12-26
+> (`APPROVED_DECISIONS_2026-12-26_BACKUPS.md`); nothing below is an open obligation.
+
 ## What is at risk
 
 Two different things are protected.

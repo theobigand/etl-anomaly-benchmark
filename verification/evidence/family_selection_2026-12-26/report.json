@@ -2767,7 +2767,20 @@
    }
   }
  },
- "label_proxy": [
+ "missing": [
+  [
+   "openml_46430",
+   "scale 30",
+   "lunar"
+  ],
+  [
+   "openml_46430",
+   "shift 2",
+   "lunar"
+  ]
+ ],
+ "pool_tables": 36,
+ "registered": [
   {
    "clusters": 25,
    "family": "rules",
@@ -3145,19 +3158,6 @@
    "scheme": "external_of_two"
   }
  ],
- "missing": [
-  [
-   "openml_46430",
-   "scale 30",
-   "lunar"
-  ],
-  [
-   "openml_46430",
-   "shift 2",
-   "lunar"
-  ]
- ],
- "pool_tables": 36,
  "scale_3": [
   {
    "clusters": 25,

@@ -28,8 +28,10 @@ recall at a 1% budget.
   the autoencoder and 22 to 47 s for the other five, against under 2 s for rules and classical.
 - The complete-cells sensitivity changes no sign. Two runs are missing (LUNAR on `openml_46430`,
   timeouts) and count as recall 0 in the primary analysis.
-- Label-proxy arm: rules against classical is -0.001 under nested and -0.023 under external
-  selection; the ordering there is not the injected one.
+- **Registered operator** (ten-fold scale, the arm the thesis reports first): rules minus classical is
+  +0.188 (0.120 to 0.260) for averages, +0.583 for the fixed representative, -0.001 (-0.044 to
+  0.056) nested, -0.023 (-0.050 to 0.001) external and -0.047 (-0.079 to -0.019) for the retrospective
+  best. An earlier version of this record called this arm a label proxy; that was wrong.
 - **Per table and cost.** The report keeps every table's value under each scheme. Charging the two
   LUNAR timeouts at the 900 s limit raises its mean run from 107 to 119 s; no other member has a
   run without a result.

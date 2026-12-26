@@ -1,5 +1,8 @@
 # Independent backup: status and procedure (2026-12-22)
 
+> Historical record. Dedicated backups were discontinued on 2026-12-26
+> (`APPROVED_DECISIONS_2026-12-26_BACKUPS.md`); nothing below is an open obligation.
+
 **Status: no independent backup exists.** No external drive is mounted, `tmutil destinationinfo` reports no destination, and the scratch volume `etlcs` is on the same internal disk. Approved decision of 2026-12-22: no further substantial experimental campaign starts before an independent, verified copy exists.
 
 ## What must be copied

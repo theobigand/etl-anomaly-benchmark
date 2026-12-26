@@ -19,14 +19,8 @@ false-alert rate: `verification/studies/batch_matched_rate_results_2026-12-26.md
 
 ## Preservation (#520)
 
-- `scientific-artifacts`: the manifest verifies (17,438 files). Of 11,806 files newer than 22 December,
-  all are listed in a manifest apart from the manifest files themselves.
-- Correction: the separate copy does not date from 22 December only. The drive holds refreshes of
-  24 December (artefact store, `data/`, explorer backup), and a refresh of the artefact store was made
-  on 26 December.
-- Owner action: the encrypted `tools/sealed_backup.sh` needs a passphrase.
-- Restore rehearsal: not run. The drive was disconnected after the 26 December verification.
-- Not checked: coverage of the local-only deliverables.
+Discontinued by an approved decision: `APPROVED_DECISIONS_2026-12-26_BACKUPS.md`. The artefact store
+and its manifests are unchanged.
 
 ## Publication readiness (#325)
 

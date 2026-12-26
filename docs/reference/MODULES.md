@@ -492,8 +492,6 @@ First line of each module docstring and its public functions and classes. Module
   * `cutoff`, `split`, `score_validation`, `cluster_rows`, `interval`, `summarise`, `by_dataset`, `main`
 * `tools/assistant/evaluate.py`: Run the fixed task set with the model and with the rule based baseline, and count the outcomes.
   * `correct`, `summary`, `evaluate`, `main`
-* `tools/backup_evidence.py`: Archive evidence directories to another device and verify every archived byte.
-  * `entries`, `write_archive`, `read_archive`, `check`, `verify`, `failed`, `main`
 * `tools/batch_matched_rate.py`: Batch pilot replay with retained scores, compared at matched false-alert rates (issue #522).
   * `rank_cutoff`, `matched_cutoff`, `rates`, `replay`, `points`, `differences`, `per_dataset`, `summarise`, `main`
 * `tools/batch_pilot_analysis.py`: Estimation step of the batch-level variance pilot (design addendum of 2026-12-19).
@@ -600,6 +598,8 @@ First line of each module docstring and its public functions and classes. Module
   * `Row`, `classify`, `build`, `write_csv`, `main`
 * `tools/jhu_errata_check.py`: Check JHU CSSE errata rows against the published history (issue #521).
   * `stated_fault`, `parse_date`, `number`, `cell`, `history`, `version`, `judge`, `listed_cells`, `check`, `main`
+* `tools/jhu_pilot.py`: Redesigned single-source pilot on the JHU CSSE correction log (issue #521).
+  * `column`, `has_column`, `first_published`, `shown_wrong`, `stop_rule`, `eligibility`, `main`
 * `tools/jobs.py`: Run a list of commands with bounded workers, bounded scratch and a resumable ledger.
   * `Job`, `finished`, `attempts`, `event_reporter`, `run_jobs`, `main`
 * `tools/literature_citation_chasing.py`: Third literature round: backward and forward citation chasing through OpenAlex.
