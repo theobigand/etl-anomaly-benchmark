@@ -241,6 +241,20 @@ The flat Great Expectations suite on P-SEQ, P-REL and P-NEST is judged scientifi
 
 For temporal batches the learned detectors run on the batch profile, next to three label-free baselines. \texttt{constraint\_rules} learns declarative constraints from the reference batches in the manner of data-validation tools (schema present, null share, row-count range, freshness lag, duplicate share, column means within the range of reference means) and scores the largest normalised excess. \texttt{volume\_freshness} uses row count and freshness lag only. \texttt{distribution\_distance} standardises the per-column Kolmogorov--Smirnov distance to the pooled reference. A random scorer is the floor every detector must beat, and neural detectors are not run below $200$ reference batches and are recorded as not applicable, never as a low score.
 
+Table~\ref{tab:matrix} separates what is implemented from what was run. The \kExecuted{} cells of the first programme were run by 2026-12-05; the neural detectors and a trained Great Expectations suite were added on P-TAB afterwards. The one-class SVM appears only in the archived development studies, and temporal batches use their own detectors, listed below.
+\begin{table}[t]
+\caption{Protocol by detector. E: run in the first programme; L: run in later exploratory studies, P-TAB only; --: technical path, not run; $\times$: judged scientifically inappropriate; empty: no cell. The first seventeen rows are the generic methods, the last three the structural baselines.}
+\label{tab:coverage}
+\centering\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\ltop
+\hd{Detector} & \hd{P-TAB} & \hd{P-TS} & \hd{P-SEQ} & \hd{P-REL} & \hd{P-NEST}\\
+\lmid
+\tabCoverage
+\lbot
+\end{tabular}
+\end{table}
+
 \section{Statistical Inference and Metrics}
 \label{sec:inference}
 \subsection{Metrics}

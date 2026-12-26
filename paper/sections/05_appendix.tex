@@ -67,19 +67,19 @@ Archived studies of Section~\ref{sec:archived}, not registered results.
 \lbot
 \end{tabular}
 \end{table}
-\begin{table}[!t]
-\caption{Median detection-stage time on synthetic data with eight features for $10^4$, $10^5$ and $3\cdot10^5$ rows, the empirical growth exponent over the completed sizes, and the median resident memory added by detection in MiB at the largest size completed ($^a$ at $3\cdot10^4$ rows, $^b$ at $10^5$). $>300$\,s: budget exceeded; not run: not tried after a timeout. The LSTM autoencoder is an archived temporal study detector outside the seventeen; Great Expectations was not timed. One machine, not isolated.}
+\begin{table*}[!t]
+\caption{Median detection-stage time (fit and scoring of the same rows) in seconds on synthetic data with eight features at six sizes, the number of sizes completed, the growth exponent (least-squares slope of log time on log rows over the completed sizes) and the median resident memory added at the largest completed size. $>300$: budget exceeded; --: not tried after a timeout. The LSTM autoencoder is an archived detector outside the seventeen; Great Expectations was not timed. One machine, not isolated.}
 \label{tab:cost}
 \centering\footnotesize
-\setlength{\tabcolsep}{2.6pt}
-\begin{tabular}{@{}lrrrrr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
 \ltop
-\hd{Detector} & \hd{$10^4$} & \hd{$10^5$} & \hd{$3\cdot10^5$} & \hd{Exp.} & \hd{MiB}\\
+\hd{Detector} & \hd{$10^3$} & \hd{$3\cdot10^3$} & \hd{$10^4$} & \hd{$3\cdot10^4$} & \hd{$10^5$} & \hd{$3\cdot10^5$} & \hd{Sizes} & \hd{Exp.} & \hd{MiB}\\
 \lmid
-\tabCost
+\tabCostfull
 \lbot
 \end{tabular}
-\end{table}
+\end{table*}
 \begin{table}[!t]
 \caption{Paired mean AP differences (first minus second) on problems where both ran, with the $95\pct{}$ percentile interval of a source-level bootstrap (whole sources resampled) and the Holm-adjusted $p$-value. Exploratory, chosen after the results were known.}
 \label{tab:clustered}
