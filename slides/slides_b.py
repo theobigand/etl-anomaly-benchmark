@@ -274,13 +274,13 @@ def build(deck, d):
             v = FUS[k][dk]
             x = 360 + ci * 190
             r_ = 12 + 33 * math.sqrt(v)
-            if v < .15:
+            if round(v + 1e-9, 2) < .15:
                 row += shape("c", x, y, 22, "fault", hollow=True) + cross(x, y, 9, "fault", 4)
             else:
                 row += shape("c", x, y, r_, "data" if k == "hybrid" else "alt") + T(x, y + 8, f"{v:.2f}", 22, "t-ink", "middle", extra='style="fill:#0d0f3a"')
         row += T(1180, y + 10, f"{FT[k]['false_alert_burden_per_100']:.1f}", 34, "t-fault" if FT[k]["false_alert_burden_per_100"] > 50 else "")
         sv += G(row, ri + 1, "rise")
-    sv += G(T(0, 580, "Cross: recall below 0.15. Bubble area grows with recall.", 22, "tx m"), 1, "fade")
+    sv += G(T(0, 580, "Cross: recall below 0.15. 5% validation false-positive target; hybrid 56% on test. Always alert: recall 1.00, 100 false/100.", 22, "tx m"), 1, "fade")
     body = svg(1440, 680, sv, "Recall by signal configuration and fault domain on synthetic episodes, with false alerts per hundred", 80, 236)
     deck.add("fusion", "ink", "Evidence: AIOps, synthetic data", "On synthetic episodes, no single signal source covers every fault domain", body, [
         f"Multimodal fusion, the exploratory AIOps evaluation. The corpus is synthetic: {A2['episodes_total']} episodes, split {A2['episodes']['train']} train, {A2['episodes']['val']} validation, {A2['episodes']['test']} test, with a leakage audit. The evidence file labels it exploratory synthetic.",
@@ -365,7 +365,7 @@ def build(deck, d):
         if frac is not None:
             row += f'<rect x="320" y="{y+70}" width="760" height="22" class="k s-fg f-none" style="stroke-width:3"/>' + f'<rect x="320" y="{y+70}" width="{760*frac:.0f}" height="22" class="f-ok"/>' + T(1100, y + 90, f"{100*frac:.1f}%", 28, "t-ok")
         sv += G(row, i + 1, "rise")
-    sv += G(T(0, 520, f"{V['mutation_survived']} mutants survive. They stay visible. Thresholds are risk tiered.", 28) + T(0, 560, "Assurance for the code, not evidence that a protocol is scientifically valid.", 26, "t-fault"), 4, "rise")
+    sv += G(T(0, 520, f"{V['mutation_survived']} mutants survive. They stay visible. Thresholds are risk tiered.", 28) + T(0, 560, "Archived campaign, not rerun at the current revision. Assures code, not protocol validity.", 26, "t-fault"), 4, "rise")
     body = svg(1440, 600, sv, "Verification: tests, mutation kill rates, deliberate faults", 80, 250)
     deck.add("verify", "paper", "Evidence: verification", "Verification bounds the code, not the science", body, [
         f"This is contribution five. {V['fast_tests']} fast tests.",
@@ -452,7 +452,7 @@ def build(deck, d):
 
     # ---------------------------------------------------------------- limitations
     lim = [(f"Detector results are exploratory: {d.EVALUATED} of {n_g} groups, none confirmatory.", 1), (f"{R['clusters_outcome_exposed']} clusters were already exposed to earlier outcomes at allocation and are excluded from the confirmatory claim; the exploratory studies exposed more.", 1),
-           ("Platform evidence is synthetic: one fixture and one synthetic corpus.", 2), ("The effective sample is the source group, and groups cluster by creator.", 2),
+           ("Platform evidence is synthetic: one fixture and one synthetic corpus.", 2), ("The effective sample is the source group, and groups with declared shared lineage form one cluster.", 2),
            ("Some detector and protocol pairs do not fit; neural detectors run out of the box on CPU, so no general conclusion about neural methods.", 3),
            ("Mutation testing assures code, not design.", 3), ("All measurements come from a single laptop.", 3)]
     sv = ""
@@ -470,7 +470,7 @@ def build(deck, d):
     deck.add("limits", "paper", "Limitations", "Seven limits I would put in front of you myself", body, [
         "None of these is hidden in an appendix. They are the reason the claims on the next slide are as narrow as they are.",
         f"[step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: {R['clusters_outcome_exposed']} clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.",
-        "[step 2] Three: platform evidence is synthetic, one fixture and one synthetic corpus. Four: the effective sample is the source group, and groups cluster by creator.",
+        "[step 2] Three: platform evidence is synthetic, one fixture and one synthetic corpus. Four: the effective sample is the source group, and groups with declared shared lineage form one cluster.",
         "[step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. A second synthetic study tuned five classical detectors and moved the one-class SVM from third to first, so defaults can reorder detectors. A calibration study showed the registered relational rule raising false alerts on clean loads at 0.135 against a budget of 0.05 with forty loads, so an amendment is registered for exploratory use. On fifteen real keys with natural orphans the rate was 0.12 for the registered rule in file order and 0.075 when rows were assigned to loads at random, so the excess comes from the order of the rows, not from the rule alone. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.",
     ], steps=3, layout="ruled rows")
 

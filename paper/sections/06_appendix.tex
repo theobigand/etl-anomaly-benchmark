@@ -21,7 +21,7 @@ Domains are free text in the registry and are not a controlled vocabulary: \nDom
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/corpus.pdf}
-\caption{Provenance groups per category (a group serving two categories appears in both). The filled part is the number of groups accepted by the registered temporal-batch path. Counts come from the utilisation ledger.}
+\caption{Provenance groups per category (a group serving two categories appears in both). The filled part is the number of groups accepted by the registered temporal-batch path. Counts come from the utilisation ledger. The note in the figure that no dataset is at the ledger's evaluated stage reflects that exploratory runs are not counted there.}
 \label{fig:corpus}
 \end{figure}
 
@@ -433,6 +433,18 @@ Archived studies of Section~\ref{sec:archived}, not registered results.
 
 \section{Platform Components}
 \label{app:platform}
+\begin{table}[t]
+\caption{The live verification run on synthetic fixtures. Each step was verified with stored artifacts.}
+\label{tab:e2e}
+\centering\footnotesize
+\begin{tabular}{@{}rL{2.3cm}L{4.9cm}@{}}
+\ltop
+\hd{\#} & \hd{Step} & \hd{Content}\\
+\lmid
+\tabLive
+\lbot
+\end{tabular}
+\end{table}
 \subsection{Data engineering}
 \label{sec:de}
 An ELT run writes seeded synthetic orders to Parquet, transforms them with DuckDB and aggregates a mart by SQL. A manifest records library versions, the seed, the SQL hash, the SHA-256 and row count of every output, and the logical schema before and after, and one DuckDB thread keeps output bytes reproducible. An equivalent Spark mart runs in a container, a dbt project builds its own models on the same fixture, a PostgreSQL load enforces referential integrity, and Great Expectations validates the staged data. Airflow orchestrates the run with bounded retries for transient failures and a permanent-failure path. Outputs are written to a temporary name and renamed, so a failed run leaves nothing. At $100{,}000$ rows the DuckDB mart takes a median of \oDuck\,s and the Spark mart \oSpark\,s, with telemetry off; these are single-machine measurements and say nothing about scale.
@@ -470,18 +482,6 @@ All results here come from synthetic fixtures.
 
 \paragraph{Live run}
 The containerised stack passes \oSteps{} verification steps end to end and leaves no container behind (Table~\ref{tab:e2e}). In the controlled-fault step the schema-drift metric moves from \oDriftBefore{} to \oDriftAfter{} and freshness reaches \oFreshMillions{} million seconds, both read live from Prometheus and Grafana; the detector-contract drill covers \oDrillUnits{} synthetic units with \oDrillFaults{} injected faults and emits \oDrillSpans{} spans; after a collector outage and restart the next run resumes with \oRecovSpans{} spans; \oAlerts{} alert fires and reaches the webhook; and \oShots{} Grafana~\oGrafana{} dashboards are rendered in a browser at \oViewport.
-\begin{table}[t]
-\caption{The live verification run on synthetic fixtures. Each step was verified with stored artifacts.}
-\label{tab:e2e}
-\centering\footnotesize
-\begin{tabular}{@{}rL{2.3cm}L{4.9cm}@{}}
-\ltop
-\hd{\#} & \hd{Step} & \hd{Content}\\
-\lmid
-\tabLive
-\lbot
-\end{tabular}
-\end{table}
 
 \paragraph{Operational NLP}
 A TF-IDF word logistic regression reaches a macro-$F_1$ of \aNlpAll{} over the test split: \aNlpSeen{} on log templates seen in training and \aNlpUnseen{} on unseen ones. A likely explanation is that the model memorises phrasing; no experiment here isolates that cause. Query-excluded retrieval of similar historical incidents reaches a mean reciprocal rank of \aMrr{} for the exact fault kind and \aMrrDom{} at the level of the fault domain. Clusters found without labels are reported as exploratory structure and never as labels.

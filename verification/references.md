@@ -79,3 +79,6 @@ résultats expérimentaux de la thèse ne sont pas concernés.
 | `komeili2026adaptive` | arXiv 2612.00456v1 in full (2026-12-26) | injected labels used for selection |
 | `bates2023testing` | arXiv 2104.08279 abstract (2026-12-26) | marginal against conditional validity |
 | `cawley2010overfitting` | JMLR 11 abstract page (2026-12-26) | selection bias |
+| `lakens2022sample` | version of record, TU/e repository (2026-12-26), selected passages | resource-constraint justification, sensitivity analysis, pilot warning |
+| `cameron2006bootstrap` | UC Davis working paper 06-21 (2026-12-26), selected passages; journal version not read | few clusters and percentile bootstrap |
+| `campos2016workshop` | CEUR-WS 1670 paper 55 (2026-12-26), in full (summary) | evaluation measures for outlier detection |
