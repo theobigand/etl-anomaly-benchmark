@@ -1,4 +1,7 @@
 """Backup slides: accounting, statistics, full tables. Final states only (no sequences)."""
+import json
+from pathlib import Path
+
 from kit import *
 
 TBL = """<style>
@@ -116,3 +119,28 @@ def build(deck, d):
           ("Confirmatory run", "sealed, not started", f"0 of {d.PROG['reserved_cap']} clusters", "Nothing yet")]
     bk("b7", "paper", "Backup: evidence scope", "What each piece of evidence can support", table(["Evidence", "Level", "Scope", "Supports"], [[a, b, c_, d_] for a, b, c_, d_ in ev], "l dense", "top:215px;font-size:20px"), [
         "Every row names its level and what it can support. The last row is empty on purpose."], "table")
+
+    # later studies on already exposed data (26 December 2026)
+    ev = Path(__file__).resolve().parents[1] / "verification/evidence"
+    load = lambda name: json.loads((ev / name).read_text())
+    m = load("batch_matched_rate_2026-12-26/report.json")["summary"]["matched_0.05"]
+    cal = [r for r in load("calibration_study_2026-12-26/report.json")["short"]["summary"]
+           if r["regime"] == "all" and r["method"] == "frozen_rank" and r["n"] == 20]
+    far = [r["false_alert_rate"]["mean"] for r in cal]
+    ch = next(r for r in load("alert_channels_2026-12-26/report.json")["short"]["summary"]
+              if r["budget"] == 0.05 and r["mechanism"] == "all" and r["policy"] == "channels_knn")
+    sel = next(r for r in load("family_selection_2026-12-26/report.json")["registered"]
+               if r.get("scheme") == "nested" and r.get("contrast") == "rules - classical")
+    jhu = load("jhu_pilot_2026-12-26/eligibility.json")["stop_rule"]
+    rows = [
+        ["Batch rules at matched false alerts", f"recall {m['constraint_rules']['recall']:.2f} against {m['isolation_forest']['recall']:.2f}", "cutoffs read test labels"],
+        ["Member chosen on other tables", f"rules minus classical {100 * sel['mean']:+.1f} points [{100 * sel['low']:+.1f}, {100 * sel['high']:+.1f}]", "seven classical against two rules"],
+        ["Twenty clean loads, level 0.05", f"frozen rank alerts {min(far):.2f} to {max(far):.2f}", "no label-free method kept level and recall"],
+        ["Separate rule and model channels", f"recall {100 * ch['recall_minus_rules']['mean']:+.0f}, false alerts {100 * ch['false_alert_rate_minus_rules']['mean']:+.0f} points", "not compared at equal false alerts"],
+        ["Natural ETL faults, one source", f"{jhu['incidents']} incidents, one holds {100 * jhu['largest_share']:.0f}% of cells", "stop rule met, no detector run"],
+    ]
+    bk("b9", "paper", "Backup: later checks", "Five later checks on exposed data", table(["Question", "Result", "Limit"], rows, "l"), [
+        "Five analyses made after the main studies, each registered before it was computed, all exploratory and on injected faults except the last.",
+        "The lead of batch rules survives matched false-alert rates. The reading of rules against classical detectors depends on how the member standing for a family is chosen and on how many there are.",
+        "Short histories and separate channels gave no usable gain, and the one natural source found could not support an evaluation.",
+    ], "table")

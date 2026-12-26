@@ -518,11 +518,11 @@ Two things are supported and two are not.
 
 ## 46  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
-[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one. Neural means led classical means in one small factorial pilot; best-member readings on another panel do not separate the two. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.
+[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one. Neural means led classical means in one small factorial pilot; best-member readings on another panel do not separate the two. A later reanalysis that chooses each member on other tables finds no lead of rules over classical detectors on the registered operator. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.
 
 [step 2] Fault types. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.
 
-[step 3] Threshold and time. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
+[step 3] Threshold and time. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. With about twenty clean loads no label-free calibration held its level without losing most recall. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
 
 [step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 
@@ -595,3 +595,11 @@ Costs of the data-engineering layer, from the backend benchmark. They are single
 ## B8  What each piece of evidence can support  (table, paper, 0 steps)
 
 Every row names its level and what it can support. The last row is empty on purpose.
+
+## B9  Five later checks on exposed data  (table, paper, 0 steps)
+
+Five analyses made after the main studies, each registered before it was computed, all exploratory and on injected faults except the last.
+
+The lead of batch rules survives matched false-alert rates. The reading of rules against classical detectors depends on how the member standing for a family is chosen and on how many there are.
+
+Short histories and separate channels gave no usable gain, and the one natural source found could not support an evaluation.
