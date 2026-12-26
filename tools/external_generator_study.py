@@ -185,7 +185,7 @@ def run(group: str, directories: list[Path], store: Path, python: Path) -> None:
     profile = pe.get_profile("registered")
     parts, summary = pe.partition_units("P-TAB", raw, profile.fractions)
     test = parts["test"]
-    count = pe.registered_positives(summary.test_units, 0.01, profile)
+    count = pe.registered_positives(summary.test_units, 0.01, "registered")
     log = store / f"runs_{group}.jsonl"
     done = set()
     if log.exists():
