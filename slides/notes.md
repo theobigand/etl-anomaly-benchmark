@@ -574,7 +574,7 @@ Counts come from the utilisation ledger of 2026-11-26, before the exploratory st
 
 ## B3  Per-category ledger  (table, paper, 0 steps)
 
-The per-category ledger. Batch-path acceptance is a dry-run outcome. Natural labels count groups that carry labels from their own source.
+The per-category ledger. Batch-path acceptance is a dry-run outcome. Natural labels count groups whose source publishes fault labels, all equipment faults.
 
 ## B4  Five disjoint cohorts (design-time allocation)  (table, paper, 0 steps)
 

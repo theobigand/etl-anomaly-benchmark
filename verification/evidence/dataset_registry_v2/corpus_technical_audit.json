@@ -1104,7 +1104,7 @@
    "generating_system": "APIs.guru OpenAPI directory curation",
    "group_id": "apis_guru_openapi_directory",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -1268,7 +1268,7 @@
    "generating_system": "Austin Police Department computer-aided dispatch",
    "group_id": "austin_police_dispatch",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -3240,7 +3240,7 @@
    "generating_system": "Cincinnati ECC 911 telephony call records",
    "group_id": "cincinnati_emergency_communications_calls",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -3404,7 +3404,7 @@
    "generating_system": "Cincinnati Fire Department computer-aided dispatch",
    "group_id": "cincinnati_fire_dispatch",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -6867,7 +6867,7 @@
    "generating_system": "DOAJ journal index curation",
    "group_id": "doaj_directory_of_open_access_journals",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -9746,7 +9746,7 @@
    "generating_system": "French police and gendarmerie BAAC injury accident bulletins",
    "group_id": "france_baac_road_accidents",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -11742,7 +11742,7 @@
    "generating_system": "GitHub reviewed security advisory database",
    "group_id": "github_advisory_database",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -14348,7 +14348,7 @@
    "generating_system": "INGV ISIDe national seismic sensor detection and event catalog",
    "group_id": "ingv_seismic",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -16599,7 +16599,7 @@
    "generating_system": "MITRE ATT&CK curated adversary behaviour knowledge base",
    "group_id": "mitre_attack_knowledge_base",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -17469,7 +17469,7 @@
    "generating_system": "NASA Earthdata CMR collection metadata",
    "group_id": "nasa_common_metadata_repository",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -17828,7 +17828,7 @@
    "generating_system": "NCBI PubChem compound standardisation",
    "group_id": "ncbi_pubchem_compound_records",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -19574,7 +19574,7 @@
    "generating_system": "NOAA NHC HURDAT2 best-track post-season analysis",
    "group_id": "noaa_nhc_hurdat2_best_track",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -23300,7 +23300,7 @@
    "generating_system": "Seattle Fire Department 911 computer-aided dispatch feed",
    "group_id": "seattle_fire_911_dispatch",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -38575,7 +38575,7 @@
    "generating_system": "MediaWiki revision log of Simple English Wikipedia",
    "group_id": "wikimedia_simplewiki",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]
@@ -39605,7 +39605,7 @@
    "generating_system": "Zenodo repository record store",
    "group_id": "zenodo_repository_records",
    "native_labels": {
-    "available": true,
+    "available": false,
     "origin": [
      "controlled_injection"
     ]

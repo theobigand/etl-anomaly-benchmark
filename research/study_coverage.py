@@ -59,7 +59,8 @@ def group_rows(
         if fact.get("view"):
             row["views"].add(fact["view"])
         row["origin"].add(fact["anomaly_origin"])
-        row["natural_labels"] |= bool(fact.get("natural_labels"))
+        # free text: "none" or "none; <why>" records the absence of a label
+        row["natural_labels"] |= not str(fact.get("natural_labels") or "none").startswith("none")
         row["units_ok"] |= fact["units"] >= fact["min_units"]
     out = {}
     for group, row in sorted(rows.items()):

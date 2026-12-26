@@ -146,3 +146,15 @@ def test_the_parser_defaults_and_description():
     assert (args.evidence, args.views, args.output) == (sc.EVIDENCE, sc.VIEWS, None)
     assert sc.build_parser().description == sc.__doc__
     assert sc.EVIDENCE.name == "dataset_registry_v2"
+
+
+def test_a_source_that_records_no_label_is_not_counted_as_labelled(tmp_path):
+    ev, views = _setup(tmp_path)
+    path = ev / "readiness_facts.json"
+    data = json.loads(path.read_text())
+    data["facts"]["a"]["natural_labels"] = "none; dispositions are operational outcomes"
+    path.write_text(json.dumps(data))
+    links = json.loads((ev / "linked_sets.json").read_text())
+    manifest = json.loads((ev / "experimental_views.json").read_text())
+    rows = sc.group_rows(ev, views, links, manifest)
+    assert rows["ga"]["labels"]["natural_labels"] is False
