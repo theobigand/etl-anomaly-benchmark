@@ -53,7 +53,7 @@ by_key = {s["key"]: s for s in deck.slides}
 for name, keys in (("brief", BRIEF), ("core", CORE), ("standard", STANDARD)):
     for key in keys:
         by_key[key].setdefault("paths", []).append(name)
-css = (HERE / "engine/engine.css").read_text()
+css = ((HERE / "engine/tokens.css").read_text() + (HERE / "engine/engine.css").read_text())
 js = (HERE / "engine/engine.js").read_text()
 label = "ESILV M2 Data and AI · Thesis defence"
 (OUT / "deck.html").write_text(deck.render(css, js, label), encoding="utf-8")
