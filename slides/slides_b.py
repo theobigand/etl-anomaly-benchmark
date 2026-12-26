@@ -36,9 +36,9 @@ def build(deck, d):
             cx += w + 14
         sv += G(band, i + 1, "left" if i % 2 == 0 else "right")
     body = svg(1600, 540, sv, "Six architecture layers from data engineering to analytics", 0, 230)
-    body += D('<span class="tag" style="font-size:20px;color:var(--mut)">Free software, one laptop, containers. Each layer leaves telemetry the next one reads.</span>', 6, "fade", style="position:absolute;left:80px;top:790px")
+    body += D('<span class="tag" style="font-size:20px;color:var(--mut)">Platform path on synthetic data: engineering behaviour, not detection quality.</span>', 6, "fade", style="position:absolute;left:80px;top:790px")
     deck.add("arch", "ink", "Integrated architecture", "One data path through six layers", body, [
-        "This is the integrated architecture, one data path through six layers. Each band is a module group in the repository, named by what it does.",
+        "This is the engineering platform built around the benchmark: one data path through six layers. Its data path runs on synthetic operational data on one machine; the protocol engine and unit executor listed under MLOps belong to the benchmark. Its evidence is an end-to-end run with injected failures and recovery, so it supports claims about engineering behaviour, not about detection quality.",
         "[step 1] Data engineering: ELT in DuckDB, Spark, dbt and PostgreSQL, with contract checks.",
         "[step 2] Orchestration: an Airflow DAG with retries and recorded run state.",
         "[step 3] MLOps: the protocol engine and the unit executor, which fit and score detectors, and MLflow, which records the runs of the synthetic pipeline and links them to their output digests.",
@@ -49,7 +49,7 @@ def build(deck, d):
 
     # ---------------------------------------------------------------- data flow animation
     nodes = {
-        "src": (80, 480, 170, 84, "Source", "public tables", "fg"),
+        "src": (80, 480, 170, 84, "Source", "synthetic orders", "fg"),
         "ing": (300, 480, 170, 84, "Ingest", "snapshot, digest", "data"),
         "val": (520, 480, 190, 84, "Validate", "Great Expectations", "alt"),
         "etl_t": (790, 330, 190, 84, "Transform", "Spark", "data"),
