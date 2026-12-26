@@ -141,6 +141,19 @@ Six neural detectors of the library, at library defaults on CPU, were run on the
 \paragraph{Tuned detectors on the same tables}
 Four classical detectors were run at library defaults, with a budget of eight configurations chosen label-free on the training rows, and with the whole search grid (10 to 12 configurations), on the same \eSixClusters{} tables and five arms, under three owner seeds (rules and analysis fixed before any tuned result; \eSevenPlanned{} planned runs in the main series, 35 timeouts over all series, all of the local outlier factor on two large tables, kept as failures counted as zero). On the registered arm tuning changes the mean recall at the $1\pct{}$ budget by \eSevenTunedGain{} (90 percent interval \eSevenTunedLo{} to \eSevenTunedHi{}) and the full grid by a further \eSevenExtGain{}; \eSevenArmsFlat{} of \eSevenArmsTotal{} pooled arm and step readings are ``no detectable change'', while per detector only isolation forest gains clearly (\eSevenIforestGain{}). Table~\ref{tab:tuning} gives the registered arm both ways. Leaving out incomplete pairs raises the mean from \eSevenZeros{} to \eSevenPairs, but it selects the pairs that finished, which are exactly not the large tables on which tuning ran out of time; neither reading is free of that. All 35 timeouts are the local outlier factor, at a 900\,s limit with ten to thirteen workers on ten cores, so contention cannot be separated from the cost of the search; two of those runs left a late result file, which the last logged status excludes. The between-seed spread of the tuning gain is \eSevenSeedRatio{} of the between-table spread, and the inner selection gain correlates only weakly with the gain on the benchmark faults (rank correlation \eSevenTransfer{}). Tuning multiplies run time several-fold and leaves the planning contrast of rules against classical detectors unchanged. Exploratory; timings on a loaded machine.
 
+\begin{table*}[t]
+\caption{Sensitivity of the first study's rule-minus-classical recall by arm (with the type amendment): range of the mean when one dataset or one provider is left out, and the 95\% interval from resampling provider blocks. Post hoc reading of the stored per-cluster differences.}
+\label{tab:sensitivity}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrlll@{}}
+\ltop
+\hd{Arm} & \hd{Clusters} & \hd{Providers} & \hd{Mean} & \hd{One dataset out} & \hd{One provider out} & \hd{Provider blocks}\\
+\lmid
+\tabSensitivity
+\lbot
+\end{tabular}
+\end{table*}
+
 \begin{table}[t]
 \caption{Tuned minus default recall on the registered operator, $1\pct{}$ volume, mean [90\% cluster-bootstrap interval]: timeouts as zero (primary) and complete pairs only (sensitivity, with the number of datasets).}
 \label{tab:tuning}

@@ -80,24 +80,49 @@ The problem addressed is the data-quality check of a batch load; ordered micro-b
 
 The primary outcome is recall at a matched alert budget fixed per detection unit as a fraction of the units scored in the test partition, 1\pct{} for confirmation and $0.5$, $2$ and $5\pct{}$ as sensitivity points. Secondary outcomes are the average precision (AP) at a standardised prevalence, ROC-AUC, false-positive burden, and runtime and memory. Smallest effects of interest are recall $0.05$ (at a fixed number of alerts, five more faults found per hundred), AP $0.05$, ROC-AUC $0.02$ and a $20\pct{}$ relative change in burden and cost. No operator or cost study supports these values; they are provisional design assumptions, and the secondary ones are conventions rather than measured practical thresholds.
 
-\begin{table}[t]
-\caption{Registered families of primary contrasts. Each family is adjusted with Holm's step-down procedure~\cite{holm1979simple} at familywise $\alpha=0.05$; families are not adjusted against each other.}
+\begin{table*}[t]
+\caption{The sixteen contrasts drafted on 2026-11-21 in five families, each family to be adjusted with Holm's step-down procedure~\cite{holm1979simple} at familywise $\alpha=0.05$, with what became of them.}
 \label{tab:families}
 \centering\footnotesize
-\begin{tabular}{@{}llL{5.1cm}r@{}}
+\begin{tabular}{@{}llL{5.0cm}rL{3.6cm}L{4.6cm}@{}}
 \ltop
-\hd{Family} & \hd{RQ} & \hd{Primary contrasts} & \hd{$k$}\\
+\hd{Family} & \hd{RQ} & \hd{Contrasts} & \hd{$k$} & \hd{Status since 2026-12-04} & \hd{Exploratory evidence that bears on it}\\
 \lmid
-First & RQ1 & rules against classical, classical against neural, rules against neural; recall at the matched budget, pooled over applicable protocols & 3\\
-Second & RQ2 & rules against the best prespecified learned family inside each of the five protocols & 5\\
-Third & RQ3 & label-free budget against training-prevalence threshold; chronological against random split & 2\\
-Fourth & RQ1 & the three contrasts of the first family on false-positive burden (log ratio) & 3\\
-Fifth & RQ4 & the three contrasts of the first family on fit and score time (log ratio) & 3\\
+First & RQ1 & rules against classical, classical against neural, rules against neural; recall at the matched budget, pooled over applicable protocols & 3 & one like-for-like rules-against-classical contrast on tabular and time-series units planned for confirmation; the rest exploratory & first, repetition, small-source, newly acquired tables, neural, factorial, information access; rank fusion (post hoc)\\
+Second & RQ2 & rules against the best prespecified learned family inside each of the five protocols & 5 & exploratory & structural study, mechanism variants, ten-condition extension (2026-12-22), batch diagnostic\\
+Third & RQ3 & label-free budget against training-prevalence threshold; chronological against random split & 2 & exploratory & annotated telemetry, threshold calibration, hybrid pipelines\\
+Fourth & RQ1 & the first family's contrasts on false-positive burden (log ratio) & 3 & exploratory; at a matched budget it restates recall & false-alert shares of the studies above\\
+Fifth & RQ4 & the first family's contrasts on fit and score time (log ratio) & 3 & exploratory & isolated cost, training-size cap\\
 \lbot
 \end{tabular}
-\end{table}
+\end{table*}
 
-Table~\ref{tab:families} is the registered family structure of the design. A later approved decision narrowed the single confirmatory contrast that the sizing of Section~\ref{sec:capacity} covers to the like-for-like rule-against-classical difference on P-TAB and P-TS, and registered the all-protocol pooled contrast and the remaining family contrasts as exploratory. The two statements are therefore not the same design: the sixteen family contrasts were registered earlier and the sizing and the confirmatory claim rest on the one narrowed contrast. No sizing exists for the other contrasts, and the exploratory studies report them without confirmatory status. A simulation of single, Bonferroni, Holm, fixed-sequence and conjunctive designs kept Holm: its familywise error stayed between $0.041$ and $0.051$, and for three true effects of $0.10$ the probability of confirming all three at the $109$ clusters the rule requires is about $0.70$ to $0.76$.
+On 2026-12-04, before any detector had run on a pilot unit, the owner approved narrowing the confirmatory claim to one contrast: rules against classical detectors, like for like, on the tabular and time-series protocols. The sizing of Section~\ref{sec:capacity} covers that contrast only. A simulation of single, Bonferroni, Holm, fixed-sequence and conjunctive designs with three contrasts later found a familywise error between $0.041$ and $0.051$ under Holm and, for three true effects of $0.10$, a probability of about $0.70$ to $0.76$ of confirming all three with $109$ units. None of the sixteen contrasts, nor the narrowed one, has been tested confirmatorily.
+
+\subsection{Chronology}
+\label{sec:chronology}
+Table~\ref{tab:chronology} gives the order in which hypotheses and analyses were fixed. ``Registered'' means in this thesis that a protocol file was committed to the version-controlled repository before the runs it governs. No record was lodged with an external registry, so this is internal versioning and not preregistration in that sense.
+\begin{table*}[t]
+\caption{Order of the main decisions, with what was already known at each. Dates are those of the repository records.}
+\label{tab:chronology}
+\centering\footnotesize
+\begin{tabular}{@{}lL{8.6cm}L{6.6cm}@{}}
+\ltop
+\hd{Date} & \hd{Record} & \hd{Known at that time}\\
+\lmid
+2026-11-20 & temporal-batch protocol with its four hypotheses & no batch result\\
+2026-11-21 & sixteen contrasts in five families drafted; compact batch profile added by amendment & no unit-level pilot result; full batch profile already run for the amendment\\
+2026-12-04 & owner approval of one confirmatory contrast; pilot protocol; first and structural studies registered & no detector result on a pilot unit\\
+2026-12-04 & float amendment of the first study & that the integer columns had failed; no result of the failed runs\\
+2026-12-05 & rank fusion registered (re-ranking of stored scores) & the first study's results: post hoc\\
+2026-12-05/06 & repetition on new tables; small-source study & earlier results\\
+2026-12-11 & descriptor re-analysis & headline outcomes of the earlier studies: post hoc\\
+2026-12-19 & conditional amendment of the smallest effect to $0.10$ (not in force) & the pilot result\\
+2026-12-19/20 & newly acquired tables, neural, tuning, training-size and factorial studies & earlier results\\
+2026-12-21/24 & information access, mechanism variants, ten-condition extension (12-22), telemetry, combination and calibration studies & earlier results\\
+\lbot
+\end{tabular}
+\end{table*}
 
 The temporal-batch protocol carries four hypotheses of its own, written before its runs and treated as exploratory on the plumbing pilot:
 first, constraint rules reach a recall of at least $0.9$ at the $5\pct{}$ budget on partial load, duplicate load, stale batch, null spike and schema drop at medium and high severity;
