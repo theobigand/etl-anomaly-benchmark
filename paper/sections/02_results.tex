@@ -4,7 +4,7 @@ The results are organised by research question. None is a confirmatory estimate 
 
 \subsection{The evidence}
 \label{sec:exploratory-program}
-The group coverage matrix assigns each of the \nGroups{} groups exactly one disposition. \nEval{} groups were evaluated
+The group coverage matrix assigns each of the \nGroups{} groups exactly one disposition. \nEval{} groups (\nEvalUnits{} provenance units) were evaluated
 exploratorily (\dPilotEval{} in the pilot, \dEOneEval{} in the first study, \dETwoEval{} in the structural study, \dEThreeEval{} in the repetition on new clusters and \dEFourEval{} in the small-source study); \nReservedGr{} groups in \nReservedCl{}
 clusters form the reserve and were not evaluated, but \dReservedExposed{} of those clusters are outcome-exposed and excluded from confirmation by an approved decision, so \dUsable{} clusters remain usable (Section~\ref{sec:capacity}). The other \dOtherGroups{} groups are not part of the reserve and have no evaluation: they are described only, excluded with recorded evidence, or were attempted without a result.
 The inference unit is the provenance cluster, anomalies are injected by versioned operators, so no study here measures natural anomalies, and the
@@ -40,14 +40,55 @@ bootstrap interval; the first study has \nEOnePerArmLo{} or \nEOnePerArmHi{} clu
 \label{fig:e3-recurrence}
 \end{figure}
 
-\paragraph{Average detector or best detector}
-The first contrast compares family averages. Representing each family by its best member on a table changes the answer. On the \eSixClusters{} newly acquired tables, the average learned detector trails the value rules on the registered arm (Table~\ref{tab:efive}), while the best classical detector is ahead of the best rule: rules minus classical is \eSixAMean{} recall there. Best-of-family maxima are optimistic and taken over unequal numbers of detectors, and no deployment knows the best member in advance, so neither reading replaces the other. A statement that one family wins must say which of the two it means.
+\paragraph{Family average or best member}
+The contrast above compares family averages. Table~\ref{tab:reversal} reads the same \eSixClusters{} newly acquired datasets, at the same $1\pct{}$ alert volume, in two ways. Averaging the members, rules find \rvRegMean{} points more of the faults than classical detectors on the registered operator. Taking on each dataset the best member of each family after seeing the test results, rules minus classical is \rvRegMax{} points. These are two different estimands, and the second is optimistic: it selects on the test set, among unequal numbers of members (2 rules, 7 classical, 6 neural), and no deployment knows the best member in advance. It is not a selector and no test compares the two readings. A claim that one family wins has to say which of them it means. Within the average reading the sign also depends on the mechanism: \rvScaleMean{} points for a thirty-fold scale fault against \rvShiftMean{} for a two-standard-deviation shift.
+\begin{table*}[t]
+\caption{Recall differences in percentage points at the $1\pct{}$ alert volume on the same \eSixClusters{} datasets, with 95\% cluster-bootstrap intervals. ``Averages'': family means; ``maxima'': the best member per dataset chosen on the test results (optimistic). Negative values favour the second family. The last column counts the datasets of the maxima (one is left out where a neural run timed out).}
+\label{tab:reversal}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\ltop
+\hd{Condition} & \hd{Rules$-$classical, averages} & \hd{Rules$-$classical, maxima} & \hd{Rules$-$neural, maxima} & \hd{Classical$-$neural, maxima} & \hd{$n$}\\
+\lmid
+\tabReversal
+\lbot
+\end{tabular}
+\end{table*}
+\begin{table}[t]
+\caption{Mean recall of each family's members, in percent, at the $1\pct{}$ alert volume, with the excess over a random ranking (about $1$ point) in brackets. \eSixClusters{} datasets.}
+\label{tab:famrecall}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\ltop
+\hd{Condition} & \hd{Rules (2)} & \hd{Classical (7)} & \hd{Neural (6)}\\
+\lmid
+\tabFamrecall
+\lbot
+\end{tabular}
+\end{table}
 
 \paragraph{Neural detectors and tuning}
-Six neural detectors at library defaults on the same \eSixClusters{} tables are at least as good as the best classical detector on most arms: rules minus neural is \eSixRnMean{} on the registered arm, against \eSixAMean{} for rules minus classical. In a factorial pilot on \eTenTables{} small tables the average of two neural detectors is ahead of the average of two classical ones (classical minus neural \eTenClassNeuralEq{}, isolation forest pulling the classical average down) and of the statistical rules (\eTenNeuralStatEq{}). These are two studies of exposed tables with injected faults, not a general ranking of families. Label-free tuning within eight configurations changes mean recall by \eSevenTunedGain{} (90 percent interval \eSevenTunedLo{} to \eSevenTunedHi{}) for four classical detectors and by \eNineTunedGain{} (\eNineTunedLo{} to \eNineTunedHi{}) for four neural ones; the label-free criterion transfers weakly to the injected faults, so neither figure bounds what tuning with labels could reach.
+On the registered operator the maxima give classical minus neural \rvRegCn{} points, an interval that includes zero, and rules minus neural \rvRegRn{}. In a factorial pilot on \eTenTables{} small datasets, the mean of two neural detectors is \eTenNeuralAhead{} points (90\% interval \eTenNeuralLo{} to \eTenNeuralHi) above the mean of two classical ones over four injected conditions. The two readings differ in members, datasets and estimand; together they neither establish that neural detectors are better nor that the families are equivalent. Label-free tuning within eight configurations changes mean recall by \eSevenTunedGain{} (90 percent interval \eSevenTunedLo{} to \eSevenTunedHi{}) for four classical detectors and by \eNineTunedGain{} (\eNineTunedLo{} to \eNineTunedHi{}) for four neural ones; the label-free criterion transfers weakly to the injected faults, so neither figure bounds what tuning with labels could reach.
 
-\paragraph{Domain knowledge}
-What a method is allowed to know matters more than which family it belongs to. On \cmpTablesEq{} exposed mixed-type tables, mean recall at the $1\pct{}$ budget is \cmpGenericRecall{} for generic rules fitted on training rows, \cmpNumericRecall{} and \cmpEncodedRecall{} for learned detectors on numeric columns and on an encoded representation, and \cmpOracleRecall{} for domain rules read from the complete clean table. The last condition holds information that no other condition has and whose human cost was not measured, so it is an upper bound and not a competitor. Tuned learned detectors stay \cmpOracleAboveTuned{} below it. ``Rules'' therefore names two different things that are never merged here.
+\paragraph{Information access}
+What a method is allowed to read changes the comparison (Table~\ref{tab:info}). On \cmpTablesEq{} exposed mixed-type datasets, mean recall at the $1\pct{}$ volume is \cmpGenericRecall{} for generic rules fitted on training rows, \cmpNumericRecall{} and \cmpEncodedRecall{} for learned detectors on numeric columns and on an encoded representation, and \cmpOracleRecall{} for domain rules read from the complete clean table. The last condition holds information no other condition has, at a human cost that was not measured. It is a privileged-information reference, not a competitor and not a proven ceiling. The gap between privileged and generic rules is \cmpPerRun{} when every run counts once (\cmpOracle{} against \cmpGeneric{}) and \cmpPerData{} when every dataset counts once: \cmpRuleRuns{} of the \cmpRuleGrid{} dataset-fault cells could carry their fault (a column exchange changed no cell in the others, which are excluded, not scored as zero), so datasets with fewer eligible faults weigh differently. Tuned learned detectors stay \cmpOracleAboveTuned{} below the privileged rules.
+\begin{table}[t]
+\caption{What each condition can read. ``Yes'' means the information enters the input, not that the detector uses it well.}
+\label{tab:info}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}L{2.0cm}L{1.35cm}L{1.35cm}L{1.6cm}L{1.6cm}@{}}
+\ltop
+\hd{Information} & \hd{Numeric only} & \hd{Encoded} & \hd{Training-fitted rules} & \hd{Privileged clean-table rules}\\
+\lmid
+Missing values & imputed away & indicator & not-null check & yes\\
+Categories and formats of text & no & frequency, unseen flag, pattern & unseen category (engine rules only; not the generic suite) & allowed values and formats\\
+Exact duplicate rows & no & count in the scored batch & no & uniqueness\\
+Relations between columns & numeric values jointly & values jointly & none (per column) & ordered pairs\\
+Rows read & training & training & training & complete clean table\\
+\lbot
+\end{tabular}
+\end{table}
 
 \paragraph{Combining and selecting}
 None of the combinations tried shows a gain over a sensibly chosen single detector. Rank fusion of one rule and one learned detector at an unchanged alert budget stays below the member chosen without the evaluated cluster's labels in all \fLocoNeg{} arms. No rank combination of nine classical detectors beats $k$-nearest neighbours (ROC area \cbKnnAuc{} against \cbMaxAuc{}). Choosing a method from eight label-free table descriptors has a regret of \selRegret{} against \selBestRegret{} for always using the single best method. These are tests of particular designs on injected faults; they do not show that no combination or selector can work.
@@ -64,7 +105,30 @@ With the positives held fixed and only the generator changed (\msContrasts{} pai
 Every fault is checked by a validator independent of the injector, and a run whose labelled rows did not change is refused; the labels of the unit-level runs are therefore effective labels. In the load study an injection could leave a load unchanged, and relabelling those loads moves no method by more than 0.003. Contaminating a tenth of the training rows with the same fault lowers the autoencoder's ROC area under an additive shift from \rxShiftAeClean{} to \rxShiftAeDirty{} and the fitted rules under missing values from \rxMissRuleClean{} to \rxMissRuleDirty{}, because a missing value in training removes the not-null constraint. A within-batch duplicate match raises recall on exact duplicates from \duExactRules{} to \duExactBatch{}, by reading the whole batch.
 
 \paragraph{Loads}
-On \bSources{} exposed series, constraint rules find the visibly wrong loads (partial, duplicated, null spike, dropped column) and neither family finds silent corruption reliably. A variance pilot on \bPilotClusters{} clusters shows that a confirmatory batch contrast of $0.05$ recall would need \bPilotNeedPoint{} to \bPilotNeedUpper{} clusters against \bPilotLeft{} left, so the batch study stays exploratory.
+Three batch analyses answer different questions and are kept apart: a six-dataset diagnostic with four hypotheses written before its runs, a variance pilot on \bPilotClusters{} provenance units that sizes a confirmatory study, and the short-load follow-up of the combined pipelines (Section~\ref{sec:rq3}). All use injected faults on already exposed or unreserved tables.
+
+In the diagnostic (\bSources{} regularly sampled UCI series, $5\pct{}$ frozen threshold) the hypotheses read as follows (Table~\ref{tab:bhyp}). The false-alert rate of the rules was \bFaRules{} at the median source, so no recall below is read at the nominal $5\pct{}$.
+\begin{table}[t]
+\caption{The four batch hypotheses on the \bSources{}-dataset diagnostic (descriptive). ``Either profile'' reads the best learned variant of the full or the compact batch profile per dataset, as the protocol amendment requires; the compact profile ran on \bCompactSources{} of the datasets.}
+\label{tab:bhyp}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.9cm}L{3.9cm}L{1.2cm}@{}}
+\ltop
+\hd{Hypothesis} & \hd{Evidence} & \hd{Verdict}\\
+\lmid
+Rules reach recall $0.9$ at medium and high severity on five gross mechanisms & share of datasets: partial \bBOnePartial\pct{}, duplicate \bBOneDup\pct{}, null \bBOneNull\pct{}, schema drop \bBOneSchema\pct{}, stale \bBOneStale\pct{} & fails for stale loads; holds for four\\
+\lmid
+Rules trail the best learned detector by $0.2$ on silent corruption and low-severity shift & median per-dataset gap: silent \bBTwoSilent{} (full profile \bBTwoSilentFull); shift \bBTwoShift{} (full \bBTwoShiftFull), rule recall \bRulesShiftLow{} & shift only\\
+\lmid
+No family has the best median recall on every mechanism & rules lead on \nBatchRulesWin{} mechanisms, learned detectors on \nBatchLearnWin{} & \bBThreeHolds\\
+\lmid
+Contaminated reference lowers recall in every family & mean change of best recall: rules \bBFourRules, statistical \bBFourStat, learned \bBFourLearn{} (either profile \bBFourLearnEither) & fails: learned rises\\
+\lbot
+\end{tabular}
+\end{table}
+The best learned detector is chosen per dataset on the test outcomes, which favours it.
+
+The variance pilot's primary contrast is constraint rules minus isolation forest at the $5\pct{}$ threshold: \bPilotGapPts{} recall points, obtained at achieved false-alert rates of \bPilotFarRulesPct\pct{} and \bPilotFarForestPct\pct{}. The two detectors therefore do not operate at the same false-alert rate, and the figure is descriptive, not a ranking; per-batch scores were not stored, so no matched-rate recall can be derived from it. A post hoc threshold-free reading (ROC area and average precision) also favours the rules in every unit. A confirmatory batch contrast of $0.05$ recall would need \bPilotNeedPoint{} to \bPilotNeedUpper{} units against \bPilotLeft{} left, so the batch study stays exploratory.
 
 \subsection{Operating point and time}
 \label{sec:rq3}
@@ -75,7 +139,19 @@ On identical scores the threshold alone moves precision by an order of magnitude
 Three datasets with anomalies annotated by their producers were evaluated in time order and never pooled: cloud-service telemetry (IBM), a metro compressor (MetroPT-3) and district-heating substations (PreDist). They are operations telemetry, not ETL data, and their marked periods are not data-quality faults. Performance depends on the dataset more than on the detector: ROC area \ntMetroLo{} to \ntMetroHi{} on the compressor's raw signals, while no interval excludes chance on the cloud telemetry. Lagged and rolling representations help on one dataset and hurt on another, and neither predeclared improvement on calendar splits held. A lead on the cloud telemetry (seven-day differences of service-level signals) rests on two months and remains a hypothesis.
 
 \paragraph{Rules and learned stages together}
-A pilot of pipelines that add learned detectors to declared rules reported higher recall; its threshold was later found to be set too low. The corrected follow-up cuts \hfClusters{} exposed source clusters into short loads. Against the rules, average precision changes by \hfApLo{} to \hfApHi{}. Recall at a matched false-alert rate of 0.05, read retrospectively on the evaluation labels, changes by \hfMatchedLo{} to \hfMatchedHi{}. At the deployable threshold recall is \hfRecallLo{} to \hfRecallHi{} higher and false alerts \hfFarLo{} to \hfFarHi{} higher, and no method holds the nominal 0.05. No pipeline is shown to do better at equal false alerts. The learned stage helps where the rules are weak and loses detections where they are nearly perfect, which suggests, without testing it, separate alert channels with separate budgets.
+A pilot of pipelines that add learned detectors to declared rules reported higher recall; its threshold was later found to be set too low. The corrected follow-up cuts \hfClusters{} exposed tables into loads of 24 rows (one further table failed to load and stays listed). Table~\ref{tab:hybrid} reports three paired contrasts against the rules. At the thresholds set on validation loads, recall is \hfRecallPtsLo{} to \hfRecallPtsHi{} points higher and false alerts \hfFarPtsLo{} to \hfFarPtsHi{} points higher. Matched at a $5\pct{}$ false-alert rate on the test labels (retrospective), recall is \hfMatchedPtsLo{} to \hfMatchedPtsHi{} points, with \hfMatchedBelow{} of the three intervals below zero and one spanning it. No method held the nominal $5\pct{}$. Some injections left a load unchanged; counting them as clean, as faulty or as first run moves no figure by more than 0.003. No pipeline is shown to do better at equal false alerts. The learned stage helps where the rules are weak and loses detections where they are nearly perfect, which suggests, without testing it, separate alert channels with separate budgets.
+\begin{table*}[t]
+\caption{Short loads: hybrid pipeline minus declared rules, in percentage points, with 95\% cluster-bootstrap intervals over \hfClusters{} tables. Nine contrasts, no multiplicity correction (exploratory).}
+\label{tab:hybrid}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\ltop
+\hd{Pipeline} & \hd{Recall at matched 5\% false alerts} & \hd{Recall at validation threshold} & \hd{False-alert rate at that threshold}\\
+\lmid
+\tabHybrid
+\lbot
+\end{tabular}
+\end{table*}
 
 \subsection{What detection costs}
 \label{sec:rq4}
@@ -105,10 +181,10 @@ Table~\ref{tab:answers} states what the exploratory evidence supports for each q
 \ltop
 \hd{Question} & \hd{Supported} & \hd{Not supported} & \hd{Open}\\
 \lmid
-Which family detects more (RQ1) & It depends on the mechanism, on what each method may read, and on whether a family is judged by its average or its best member. Neural detectors are ahead on the tables of two studies; bounded tuning changes little. & A universal ranking; equivalence; any confirmatory claim. & The registered contrasts at the sample size their design needs.\\
+Which family detects more (RQ1) & It depends on the mechanism, on what each method may read, and on whether a family is judged by its average or its best member. Neural means exceeded classical means in one factorial pilot; best-member readings on another panel do not separate them. Bounded tuning changes little. & A universal ranking; equivalence; any confirmatory claim. & The registered contrasts at the sample size their design needs.\\
 Which mechanisms (RQ2) & Narrow, complementary competence; changing the generator or contaminating training changes conclusions; constraints are exact for what they declare. & Detection of natural ETL data-quality faults. & Whether the profile holds on real incidents.\\
 Operating point and time (RQ3) & The threshold rule changes decisions as much as the detector; time-ordered thresholds miss their nominal false-alert share; recalibration trades false alerts for recall. & A label-free threshold that holds its budget; an advantage of hybrid pipelines at equal false alerts. & Chronological against random split on registered units (tried once, on one telemetry system).\\
-Cost (RQ4) & Rules and light detectors cost least. Neural detectors cost more; a recall gain was seen on the tables of two studies and not established generally. & Production-scale or cross-machine rankings. & Operator cost of alerts and of writing rules.\\
+Cost (RQ4) & Rules and light detectors cost least. Neural detectors cost more; no general recall gain is established. & Production-scale or cross-machine rankings. & Operator cost of alerts and of writing rules.\\
 \lbot
 \end{tabular}
 \end{table*}

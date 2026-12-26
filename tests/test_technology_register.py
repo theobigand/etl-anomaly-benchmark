@@ -104,5 +104,5 @@ def test_a_hand_edited_corpus_count_is_rewritten():
     import generate_reference
 
     current = (ROOT / "README.md").read_text()
-    edited = current.replace("registered provenance groups", "registered groups")
+    edited = current.replace("registered dataset records", "registered records")
     assert edited != current and generate_reference.corpus_state(edited) == current

@@ -380,7 +380,7 @@ slides:
 	python slides/render.py pdf
 
 paper:
-	PYTHON=$(shell command -v python) paper/build.sh
+	PYTHON="$(shell command -v python)" paper/build.sh
 
 # Slide quality: require the committed deck to match its generator, run the content tests, then the
 # layout, motion and axe QA in headless Chromium (slides/qa.py, via pytest). Fails when no Chromium or Node

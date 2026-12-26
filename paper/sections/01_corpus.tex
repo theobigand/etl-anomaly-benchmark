@@ -7,6 +7,23 @@ Individual datasets and views are counted apart from groups. The groups are mate
 
 A source whose terms restrict use in machine-learning development is recorded as ineligible and is not used, whatever the licence of the compilation that carries it. Raw data are not redistributed. Each view is pinned by a SHA-256 digest recorded in a manifest, and views drop columns that are not needed and pseudonymise some identifiers.
 
+\paragraph{What is counted}
+Each count in this paper has one unit. A \emph{dataset record} is one registered source with all its files (\nGroups{}); a \emph{provenance unit} is a set of records that share an origin, and is the unit of inference (\nClusters{}). A record can take part in several categories (\nPart{} participations) and is materialised as a view of one or more files (\nViews{} views, \nViewFiles{} files). On the computing side a \emph{configuration} is one distinct run specification (\nConfigurations{}), an \emph{attempt} is one logged execution of it (\nAttempts{}, so repeats make the two differ), and a \emph{stored result} is a result file (\nStored{}, of which \nStoredUsed{} are not superseded). A contrast between two families uses only the units on which both ran, so each estimate states its own number.
+
+Table~\ref{tab:flow} follows every record to its current disposition. The reserve is held back from every study, but holding a record back is not the same as never having seen an outcome from it: \dReservedExposed{} reserved units are outcome-exposed. The panel of \nPanel{} newly acquired tables used by the later studies is not part of these records: all come from one provider (OpenML), \nPanelUnstated{} state no upstream origin, and its \eFiveReserved{} protected tables are not accessed. It is also separate from the later candidate inventory considered for confirmation (Section~\ref{sec:capacity}).
+\begin{table}[t]
+\caption{Flow of the registered records, coverage matrix of 23 December 2026. Unit counts of the rows do not add: the two evaluated records of the Cincinnati emergency calls fall in two studies but form one provenance unit, and the GitHub advisory unit has one evaluated record and two described ones.}
+\label{tab:flow}
+\centering\footnotesize
+\begin{tabular}{@{}L{5.2cm}rr@{}}
+\ltop
+\hd{Disposition} & \hd{Records} & \hd{Units}\\
+\lmid
+\tabFlow
+\lbot
+\end{tabular}
+\end{table}
+
 \subsection{Categories, domains and protocols}
 The seven categories follow the structure of the data (Table~\ref{tab:categories}). C1 to C3 are tabular or temporal, C4 holds event sequences and logs, C5 relational extracts with declared keys, and C6 nested documents kept unflattened. Each category maps to one protocol, with one exception: \nCFourTab{} of the \catCFourG{} C4 participations are registered under P-TAB and are evaluated as rows; the other \proPSEQG{} follow P-SEQ. Protocol group counts therefore overlap and do not add up to \nGroups{}.
 
@@ -56,7 +73,7 @@ At allocation time (2026-11), \nExposed{} of the \nClusters{} clusters carried d
 \lbot
 \end{tabular}
 \end{table}
-The allocation is a plan, not a record of use. The pilot and the exploratory panels were drawn after allocation, under the delegated decisions of Section~\ref{sec:exploratory-program}, and they used groups of several design-time cohorts (Table~\ref{tab:roleuse}): most pilot, the first study and the structural study groups carry the design-time role of confirmatory holdout, which is why the holdout that remains unexposed is much smaller than the allocated one. What remains usable for confirmation is defined by the exposure ledger and not by the design-time cohort.
+The allocation is a plan, not a record of use. The pilot and the exploratory panels were drawn after allocation, under the delegated decisions of Section~\ref{sec:exploratory-program}, and they used groups of several design-time cohorts (Table~\ref{tab:roleuse}): most pilot, the first study and the structural study groups carry the design-time role of confirmatory holdout, which is why the holdout that remains unexposed is much smaller than the allocated one. What remains usable for confirmation is defined by the exposure ledger and not by the design-time cohort. At allocation, \dAvailPilot{} unexposed holdout units met the floors of the primary contrast; the first study later used \dEOneEval{} of them for exploration, \dUsable{} remain unused and unexposed, and \dUsableStrict{} of those meet the floor strictly (Section~\ref{sec:capacity}).
 \begin{table}[t]
 \caption{Design-time cohort (P pilot candidate, H confirmatory holdout, T plumbing, F below floor, X outcome-exposed) of the groups used by each exploratory study and of the reserve, in groups. The reserve rows are the groups held in reserve.}
 \label{tab:roleuse}
@@ -135,12 +152,12 @@ A batch profile is computed against the reference batches only: relative row cou
 \section{Benchmark Design}
 \label{sec:design}
 \subsection{Partitions and leakage control}
-Within each group the units are ordered by time where an order exists and split $70/15/15$ into train, validation and test, with the hash split used where no order exists and with windows that straddle a boundary dropped. The test partition therefore always follows the training partition (Fig.~\ref{fig:partition}). The registered batch split is $40/20/40$. Preparation that could carry information from later data, such as column selection, vocabularies, imputation medians and scaling, is fitted on training units only, and labels are excluded from preparation. Raw-feature duplicates across partitions are rejected, and categories unseen in training are encoded without extending the training vocabulary.
+The split depends on the protocol (Fig.~\ref{fig:partition}). Time series (P-TS) are split in time order, $70/15/15$ into training, validation and test rows, and windows that straddle a boundary are dropped. Table rows (P-TAB), event sequences (P-SEQ), relations (P-REL) and records (P-NEST) are assigned $70/15/15$ by a SHA-256 hash of their identifier, even where a source has timestamps, so for these four protocols the test units do not follow the training units in time. The small-source profile uses $50/10/40$ by the same two rules. The temporal-batch protocol splits its loads $40/20/40$ in time order. Preparation that could carry information from other partitions, such as column selection, vocabularies, imputation medians and scaling, is fitted on training units only, and labels are excluded from preparation.
 
 \begin{figure*}[t]
 \centering
 \input{figures/partition.tex}
-\caption{Chronological partitions and threshold selection. Schematic of the design, drawn from the registered fractions; it contains no measurement. Upper: unit-level split. Lower: temporal-batch split. The threshold is fixed on clean validation units, the test partition is hatched because it is sealed until the confirmatory run.}
+\caption{Partitions and alert decisions, drawn from the implemented fractions; it contains no measurement. Upper: unit-level protocols, which alert the $k$ highest test scores and do not read the validation units for that decision. Lower: temporal batches, whose threshold is frozen on clean validation loads.}
 \label{fig:partition}
 \end{figure*}
 
@@ -149,14 +166,43 @@ A fingerprint of every partition is computed before any detector sees the data a
 
 A cluster is exposed when a detector or an injection has touched it. Exposure is recorded and never counted as utilisation, and exposed clusters are excluded from the confirmatory holdout. Exposed clusters never serve as unexposed confirmatory data, and pilot-exposed clusters leave the confirmatory pool; where groups share a generating system, duplicated records or a substantially shared population, the other members of a linked set are kept out of the confirmatory holdout when the inventory allows it.
 
-\subsection{Alert budgets}
-Detectors are compared at an equal alert volume, not at their default thresholds. For unit-level protocols the allowance is $k=\lfloor B\,N\rfloor$ alerts over $N$ eligible test units, with the same $k$ for both detectors of a pair, no exception for a minimum of one alert, and ties broken by the SHA-256 of the unit identifier. A source enters a confirmatory contrast only with at least $20$ positives and $k\ge 10$, which means $N\ge 1{,}000$ at the $1\pct{}$ budget. Recall is then at most $\min(1,k/P)$ for $P$ positives. In the exploratory studies the number of injected units is close to the budget: in the repetition study runs $P$ equals $k$ in 450 of 675 completed runs and exceeds it by 4 to 9 in the rest, so recall at $k$ is close to precision at $k$, the share of injected units that no detector finds is bounded by this design, and absolute recall levels are specific to this prevalence. For batches the registered threshold is the $0.95$ quantile of the clean validation scores, and a batch alerts when strictly above it. With $16$ to $21$ validation batches this flags exactly one validation batch, so the false-alert probability of a new clean batch is not a clean $5\pct{}$: its expectation under exchangeable continuous scores is $1-\bigl(0.95(n-1)+1\bigr)/(n+1)$, which is $9.3\pct{}$ at $n=20$. The budget is a target, and the achieved false-alert rate is reported beside every recall.
+\subsection{Alert budgets and decision rules}
+Detectors are compared at an alert volume, not at their default thresholds. Three decision rules occur in this work, and they are not interchangeable.
 
-A label-free threshold is compared with the usual one, in which a contamination equal to the training prevalence sets the flag threshold of a learned detector. The latter reads training labels. Formally, with $V_0$ the fault-free validation units and $s(b)$ the score of unit $b$, the operating threshold for an alert budget $a$ is
+\paragraph{Top-$k$ on the test units (unit-level studies)}
+Over $N$ eligible test units the detector alerts on the $k=\lfloor BN\rfloor$ highest scores, the same $k$ for both members of a pair, with ties ordered by the SHA-256 of the unit identifier and no minimum of one alert, so $k=0$ raises none. The rule reads no label, but it ranks a whole test batch at once: it fixes the number of alerts, not a threshold that could be applied to one unit on arrival. A source enters a confirmatory contrast only with at least $20$ positives and $k\ge10$, hence $N\ge1{,}000$ at the $1\pct{}$ budget.
+
+\paragraph{Frozen clean-validation threshold (temporal batches)}
+Let $v_{(1)}\le\dots\le v_{(n)}$ be the scores of the $n$ fault-free validation loads, $h=0.95\,(n-1)$ and $m=\lfloor h\rfloor$. The threshold is the linearly interpolated $0.95$ quantile
 \begin{equation}
-\tau_a=\inf\Bigl\{\tau:\ |V_0|^{-1}\sum_{b\in V_0}\mathbf 1[s(b)\ge\tau]\le a\Bigr\}.
+q=v_{(m+1)}+(h-m)\,\bigl(v_{(m+2)}-v_{(m+1)}\bigr),
 \label{eq:threshold}
 \end{equation}
+with $v_{(n+1)}=v_{(n)}$, and a later load with score $s$ alerts when $s>q$ (strictly). For validation scores $1,\dots,20$ this gives $q=19.05$, so a load scoring $19.02$ does not alert; an empirical-tail rule that allows one of the twenty validation scores above the threshold would place it at $19$ and alert. Tied validation scores at the top can leave no validation load above $q$.
+
+The nominal $5\pct{}$ is not the false-alert probability of a new clean load. For $n=20$ and independent uniform scores it is $1-19.05/21=9.29\pct{}$. Under exchangeability without ties, and no distributional assumption, it lies between $1/21$ and $2/21$, because $q$ falls between the two largest validation scores. Both statements need the new load to be exchangeable with the validation loads; a source that drifts in time breaks that, and the rate can then be far higher. A split-conformal threshold would instead take the order statistic of rank $\lceil 0.95\,(n+1)\rceil$: for $n=16$ to $18$ that rank exceeds $n$, the threshold is $+\infty$ by convention and nothing alerts, a finite cutoff requires $n\ge19$, and for $n=19$ to $21$ it is the validation maximum, with a marginal false-alert probability of $1/(n+1)$ without ties. That is an average over validation samples, not a guarantee for the realised test set. No study used this conformal rule as its registered batch threshold.
+
+\paragraph{Retrospective matching (test labels)}
+Some analyses read recall off the test ROC curve at one false-alert rate. This uses the test labels to choose the operating point; it compares rankings after the fact and is not available to a deployed system.
+
+A label-free threshold is also compared with the common shortcut in which a contamination equal to the training prevalence sets the flag threshold, which reads training labels.
+
+\paragraph{What the budget implies}
+Three false-alert quantities differ: false positives per healthy unit, $\mathrm{FP}/(N-P)$ for $P$ positives; false discoveries per alert, $\mathrm{FP}/(\mathrm{TP}+\mathrm{FP})$; and the total alert fraction, $(\mathrm{TP}+\mathrm{FP})/N$. Under top-$k$, recall is at most $\min(1,k/P)$. A random ranking has expected recall $k/N$ and expected precision $P/N$, so a recall is read against $k/N$ and reported as excess recall in percentage points (Table~\ref{tab:profiles}). The unit studies inject $P=\max(\text{floor},k)$ positives, so $P$ is close to $k$: in the repetition study $P$ equals $k$ in 450 of 675 completed runs and exceeds it by 4 to 9 in the rest. Recall at $k$ is then close to precision at $k$, and absolute recall levels are specific to this prevalence.
+\begin{table*}[t]
+\caption{Decision profiles. $N$: eligible test units; $P$: injected positives; $k$: alerts. ``Random'' is the expectation of a random ranking; it is not defined for a threshold rule, whose alert count is not fixed.}
+\label{tab:profiles}
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrll@{}}
+\ltop
+\hd{Profile} & \hd{Split} & \hd{Budget $B$} & \hd{Floor on $N$} & \hd{$P$} & \hd{$k$} & \hd{Recall ceiling} & \hd{Random recall / precision}\\
+\lmid
+Unit, registered & $70/15/15$ & $1\pct{}$ & 1,000 & $\max(20,k)$ & $\lfloor BN\rfloor\ge10$ & $\min(1,k/P)$ & $k/N$ (about $1\pct{}$) / $P/N$\\
+Small source & $50/10/40$ & $10\pct{}$ & 100 & $\max(10,k)$ & $\lfloor BN\rfloor\ge10$ & $\min(1,k/P)$ & $k/N$ (about $10\pct{}$) / $P/N$\\
+Temporal batch & $40/20/40$ & $5\pct{}$ quantile & -- & $30\pct{}$ of test loads & not fixed & 1 & not defined / $0.30$\\
+\lbot
+\end{tabular}
+\end{table*}
 
 \subsection{Unit execution lifecycle}
 \label{sec:executor}
@@ -206,35 +252,16 @@ Average precision (AP) is the primary ranking metric. At successive distinct sco
 with tied scores entering together at one cutoff. It does not interpolate and differs from the trapezoidal area under a precision-recall curve. For $m$ anomalies among $n$ units the prevalence $\pi=m/n$ is the no-skill reference precision, constant scores give AP exactly $\pi$, and raw AP values at different prevalences are not directly comparable. ROC-AUC is complementary, since its false-positive rate can be small while false alerts are numerous when the normal class is large. Threshold-dependent metrics (recall, precision, $F_1$, flagged share, false-alert rate per clean unit) are reported at the matched budget.
 
 \subsection{Unit of inference}
-The unit of inference is the independent source cluster, never a seed, a fault variant, a table, a batch or a window. Within a cluster two detectors are compared only on the same observations: the same train, validation and test partitions, the same fault realisations and the same alert-budget rule. Seeds, severities and mechanisms are averaged to one value per cluster and detector, which improves precision inside a cluster and adds no clusters. A detector that is not applicable to a protocol is recorded as not applicable and the cluster leaves that contrast; a technical failure is recorded and never imputed; the number of clusters is reported with every estimate. Contrasts between structurally incompatible detectors are not formed.
+The unit of inference is the independent source cluster, never a seed, a fault variant, a table, a batch or a window. Within a cluster two detectors are compared only on the same observations: the same train, validation and test partitions, the same fault realisations and the same alert-budget rule. Seeds, severities and mechanisms are averaged to one value per cluster and detector, which improves precision inside a cluster and adds no clusters. A detector that is not applicable to a protocol is recorded as not applicable and the cluster leaves that contrast; a technical failure is recorded and never imputed, with one registered exception: the tuning study counts a timed-out run as recall $0$ in its primary analysis and reports the complete-pair analysis beside it (Appendix~\ref{app:record}); the number of clusters is reported with every estimate. Contrasts between structurally incompatible detectors are not formed.
 
 \subsection{Estimation, correction and capacity}
 \label{sec:capacity}
-Population estimates are means of per-cluster paired differences with a cluster bootstrap interval, and a curator-block resampling is the robustness check, since a percentile bootstrap is anti-conservative at small cluster counts and residual curator dependence inflates the type~I error. A hierarchical model with domain and schema-family effects is the registered primary analysis in principle, but domain and schema family are not estimable at pilot size (Section~\ref{sec:corpus}). The sixteen primary contrasts of Table~\ref{tab:families} are adjusted with Holm's step-down procedure~\cite{holm1979simple} inside their families. The sizing of Table~\ref{tab:capacity} covers one pooled primary contrast, not the sixteen contrasts of the families. Because the arm-level contrast changes sign across mechanisms, a pooled contrast would average opposing effects, and a per-arm confirmation would need about 45 to 210 clusters per arm according to the feasibility review; neither design has been adopted. The pilot estimates variance components only and none of its results enters a confirmatory estimate.
+Population estimates are means of per-cluster paired differences with a cluster bootstrap interval, and a curator-block resampling is the robustness check, since a percentile bootstrap is anti-conservative at small cluster counts and residual curator dependence inflates the type~I error. A hierarchical model with domain and schema-family effects is the registered primary analysis in principle, but domain and schema family are not estimable at pilot size (Section~\ref{sec:corpus}). The sixteen primary contrasts of Table~\ref{tab:families} are adjusted with Holm's step-down procedure~\cite{holm1979simple} inside their families. The sizing of Table~\ref{tab:sizing} covers one pooled primary contrast, not the sixteen contrasts of the families. Because the arm-level contrast changes sign across mechanisms, a pooled contrast would average opposing effects, and a per-arm confirmation would need about 45 to 210 clusters per arm according to the feasibility review; neither design has been adopted. The pilot estimates variance components only and none of its results enters a confirmatory estimate.
 
-\paragraph{Capacity}
-Three figures have been quoted for the cluster requirement. They answer different questions and are dated here. Before the
-pilot, sample size was planned for a smallest effect $\Delta=0.05$ in recall with an \emph{assumed} standard deviation $\hat\sigma=0.10$,
-inflated by a planning ratio $r$ for the uncertainty of a pilot of $16$, $24$ or $32$ clusters, and a design effect of $1.3$.
-Table~\ref{tab:capacity} is that planning, which required $76$ to $102$ clusters for one contrast. It is superseded planning:
-the standard deviation was an assumption and not an estimate, and the table is kept because it explains why a single primary contrast was chosen.
+\paragraph{Sizing}
+The smallest effect of interest in force is a recall difference of $\Delta=0.05$: at the same number of alerts, five more faults found per hundred injected. No operator study supports that this is the smallest difference that matters, so its practical relevance is provisional. The sizing was made for one contrast, the pooled rule-against-classical difference on tabular and time-series units, and later narrowed to tabular rows as the only contrast a confirmatory study would claim. The pilot gives $15$ valid units (effective number \dPilotNEff{} for the uncertainty of its standard deviation), an observed standard deviation of \dSigmaHat{} and a registered upper ratio of \dRatio{}, hence a planning value of $\dSigmaHat\times\dRatio\approx\dSigmaPlan$. With a two-sided $\alpha=0.05$, power $0.80$, rounding up, and an assumed design effect of $1.3$, this requires \dReqReg{} units (\dReqTen{} for $\Delta=0.10$ and \dReqFifteen{} for $0.15$). The unrounded inputs reproduce the registered figure; multiplying the rounded ones gives \dReqRounded{}.
 \begin{table}[t]
-\caption{Superseded planning before the pilot: clusters required for $\Delta=0.05$ at an assumed $\hat\sigma=0.10$ (not estimated), $\alpha/k$ per contrast and design effect $1.3$, against the floor-meeting unexposed holdout at allocation time, with $k$ the number of primary confirmatory contrasts.}
-\label{tab:capacity}
-\centering\footnotesize
-\begin{tabular}{@{}rrrll@{}}
-\ltop
-\hd{Pilot} & \hd{Ratio $r$} & \hd{Holdout} & \hd{$k=1$} & \hd{$k=3$}\\
-\lmid
-\tabCapacity
-\lbot
-\end{tabular}
-\end{table}
-After the pilot, an approved decision replaced the assumption by the estimate. The \dPilotN{} valid pilot clusters give $\hat\sigma=\dSigmaHat$ and an upper standard-deviation ratio $r=\dRatio$ at $n_{\mathrm{eff}}=\dPilotNEff$, hence a planning standard deviation of $\dSigmaPlan$.
-Table~\ref{tab:sizing} gives the registered requirement, \dReqReg{} clusters at a design effect of $1.3$, and the usable unexposed clusters that remain. Recomputing from the rounded inputs
-($\dSigmaHat\times\dRatio$) gives \dReqRounded{}; the unrounded inputs reproduce \dReqRecomputed{}, which is the registered figure and is not changed.
-\begin{table}[t]
-\caption{Registered sizing after the pilot: clusters required for $\Delta=0.05$, $\alpha=0.05$, power $0.80$, one primary contrast, planning $\sigma=\dSigmaPlan$, by design effect, against the usable unexposed reserve and the deficit.}
+\caption{Units required for $\Delta=0.05$, $\alpha=0.05$, power $0.80$, one contrast, planning standard deviation \dSigmaPlan, by assumed design effect, against the \dUsable{} unused unexposed reserve units.}
 \label{tab:sizing}
 \centering\footnotesize
 \begin{tabular}{@{}rrrr@{}}
@@ -245,10 +272,12 @@ Table~\ref{tab:sizing} gives the registered requirement, \dReqReg{} clusters at 
 \lbot
 \end{tabular}
 \end{table}
-Availability fell between the two statements. When that decision was applied, \dAvailPilot{} unexposed clusters met the floors of the primary P-TAB and P-TS contrast.
-The first exploratory study evaluated \dEOneEval{} of them, which retires them from confirmation by exposure, and left the other \dUsable{} untouched.
-The later repetition study evaluated \dEThreeEval{} further clusters that were already outcome-exposed and reserved \dReservedExposed{} more of the same kind, which are also exposed and do not count.
-The small-source study evaluated \dEFourEval{} more groups, none of them from the reserve, and changes neither the usable capacity nor the requirement.
-The usable capacity is therefore \dUsable{} clusters, against \dReqReg{} required: a deficit of \dDeficit{}. One of these clusters holds two groups below the structural floor and is not strict-eligible, so only \dUsableStrict{} of them are unexposed and strict-eligible; the registered figure is kept for traceability, and the stricter count only widens the deficit. Confirmation is not feasible with the present corpus, and confirmatory execution is not authorized.
-Reaching the registered size would need new, outcome-blind acquisition under an authorization record, or a prospectively amended design approved by the owner; neither the sizing nor the design has been altered, and the completed studies are exploratory.
-Per-category confirmatory claims would have been unsupportable even at the planning stage, since holdouts of \holdMinCat{} to \holdMaxCat{} clusters per category are far below what a single contrast needs; per-category effects are exploratory.
+
+\paragraph{What the reserve could detect}
+The reserve holds \dUsable{} unused unexposed units, \dUsableStrict{} of them strict-eligible, a deficit of \dDeficit{} against \dReqReg{}. With all \dUsable{} and the same assumptions (effective number \dReserveNEff), the smallest difference detected with $80\pct{}$ power is about \dMde{} in recall (\dMdeThree{} if three contrasts share the level; a normal approximation would give the optimistic \dMdeNormal). Confirmation of a $0.05$ difference is therefore not possible with the reserve, and confirmatory execution is not authorized. The completed studies are exploratory.
+
+\paragraph{Dependence between units}
+The design effect $1.3$ is an assumption about units that share a provider. On the exploratory studies, the squared width ratio of provider-block to plain cluster intervals over the \dDeInformative{} informative intervals has median \dDeMedian, and \dDeSmall{} in the small-source study, where the largest providers weigh most. These intervals overlap and are weak evidence; a ratio of registry counts would say nothing about dependence.
+
+\paragraph{A wider candidate inventory}
+A later inventory, which already includes the registered candidates, lists $225$ units on a cautious reading of independence and $259$ on the best one; over alternative linkage rules the cautious count runs from $109$ to $225$. The strictest count exceeds the \dReqTen{} units needed for $\Delta=0.10$ by two. A $0.10$ effect size was proposed after the pilot result was known and is not in force. Neither count establishes independence, eligibility, usage rights, a frozen cohort or power for three contrasts, and \dReqReg{} is not met by any of them. No effect size or mechanism may now be chosen from the exploratory outcomes without being declared as such.

@@ -1,0 +1,3044 @@
+{
+ "date": "2026-12-26",
+ "purpose": "counts derived from the append-only attempt logs of the first study and its type amendment; no data, label or score",
+ "sources": {
+  "exploratory_e1_2026-12-04": "262a723b78ed3101be36d6eb2b2232398642d80e286217477e6882ddaccdde96",
+  "exploratory_e1b_2026-12-04": "6dda873de2f59b46019e155c06afe42b05bd23835934afd506c0fc685bfc4a34"
+ },
+ "counts": {
+  "e1_scheduled": 1530,
+  "e1_attempts": 1963,
+  "e1_completed": 1098,
+  "e1_failed": 432,
+  "e1b_scheduled": 405,
+  "e1b_attempts": 405,
+  "e1b_completed": 405,
+  "e1_failures_recovered_by_e1b_same_arm_detector_dataset_seed": 405
+ },
+ "unresolved_and_superseded": [
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "copod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "copod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "copod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "copod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "copod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "copod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "copod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "copod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "copod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "ecod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "ecod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "ecod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "ecod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "ecod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "ecod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "ecod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "ecod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "ecod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "hbos",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "hbos",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "hbos",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "hbos",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "hbos",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "hbos",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "hbos",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "hbos",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "hbos",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iforest",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iforest",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iforest",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iforest",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iforest",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iforest",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iforest",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iforest",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iforest",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iqr",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iqr",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iqr",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iqr",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iqr",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iqr",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iqr",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iqr",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "iqr",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "knn",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "knn",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "knn",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "knn",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "knn",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "knn",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "knn",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "knn",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "knn",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "lof",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "lof",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "lof",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "lof",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "lof",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "lof",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "lof",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "lof",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "lof",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "pca",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "pca",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "pca",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "pca",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "pca",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "pca",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "pca",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "pca",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "pca",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "zscore",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "zscore",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "zscore",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "zscore",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "zscore",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "zscore",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "zscore",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "zscore",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|12.0",
+   "detector": "zscore",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "copod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "copod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "copod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "copod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "copod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "copod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "copod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "copod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "copod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "ecod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "ecod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "ecod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "ecod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "ecod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "ecod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "ecod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "ecod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "ecod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "hbos",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "hbos",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "hbos",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "hbos",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "hbos",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "hbos",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "hbos",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "hbos",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "hbos",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iforest",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iforest",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iforest",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iforest",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iforest",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iforest",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iforest",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iforest",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iforest",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iqr",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iqr",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iqr",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iqr",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iqr",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iqr",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iqr",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iqr",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "iqr",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "knn",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "knn",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "knn",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "knn",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "knn",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "knn",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "knn",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "knn",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "knn",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "lof",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "lof",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "lof",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "lof",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "lof",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "lof",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "lof",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "lof",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "lof",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "pca",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "pca",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "pca",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "pca",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "pca",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "pca",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "pca",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "pca",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "pca",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "zscore",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "zscore",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "zscore",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "zscore",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "zscore",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "zscore",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "zscore",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "zscore",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|level_shift|2.0",
+   "detector": "zscore",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "copod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "copod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "copod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "copod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "copod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "copod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "copod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "copod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "copod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "ecod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "ecod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "ecod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "ecod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "ecod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "ecod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "ecod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "ecod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "ecod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "hbos",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "hbos",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "hbos",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "hbos",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "hbos",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "hbos",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "hbos",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "hbos",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "hbos",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iforest",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iforest",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iforest",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iforest",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iforest",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iforest",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iforest",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iforest",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iforest",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iqr",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iqr",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iqr",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iqr",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iqr",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iqr",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iqr",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iqr",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "iqr",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "knn",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "knn",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "knn",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "knn",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "knn",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "knn",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "knn",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "knn",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "knn",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "lof",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "lof",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "lof",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "lof",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "lof",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "lof",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "lof",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "lof",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "lof",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "pca",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "pca",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "pca",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "pca",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "pca",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "pca",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "pca",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "pca",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "pca",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "zscore",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "zscore",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "zscore",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "zscore",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "zscore",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "zscore",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "zscore",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "zscore",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|registered|0.0",
+   "detector": "zscore",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "copod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "copod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "copod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "copod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "copod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "copod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "copod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "copod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "copod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "ecod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "ecod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "ecod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "ecod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "ecod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "ecod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "ecod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "ecod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "ecod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "hbos",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "hbos",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "hbos",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "hbos",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "hbos",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "hbos",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "hbos",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "hbos",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "hbos",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iforest",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iforest",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iforest",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iforest",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iforest",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iforest",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iforest",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iforest",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iforest",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iqr",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iqr",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iqr",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iqr",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iqr",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iqr",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iqr",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iqr",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "iqr",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "knn",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "knn",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "knn",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "knn",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "knn",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "knn",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "knn",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "knn",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "knn",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "lof",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "lof",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "lof",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "lof",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "lof",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "lof",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "lof",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "lof",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "lof",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "pca",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "pca",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "pca",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "pca",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "pca",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "pca",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "pca",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "pca",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "pca",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "zscore",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "zscore",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "zscore",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "zscore",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "zscore",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "zscore",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "zscore",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "zscore",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|16.0",
+   "detector": "zscore",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "copod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "copod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "copod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "copod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "copod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "copod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "copod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "copod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "copod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "ecod",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "ecod",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "ecod",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "ecod",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "ecod",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "ecod",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "ecod",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "ecod",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "ecod",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "hbos",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "hbos",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "hbos",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "hbos",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "hbos",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "hbos",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "hbos",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "hbos",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "hbos",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iforest",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iforest",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iforest",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iforest",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iforest",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iforest",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iforest",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iforest",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iforest",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iqr",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iqr",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iqr",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iqr",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iqr",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iqr",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iqr",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iqr",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "iqr",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "knn",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "knn",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "knn",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "knn",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "knn",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "knn",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "knn",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "knn",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "knn",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "lof",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "lof",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "lof",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "lof",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "lof",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "lof",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "lof",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "lof",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "lof",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "pca",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "pca",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "pca",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "pca",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "pca",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "pca",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "pca",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "pca",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "pca",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "zscore",
+   "dataset": "cnc_five_axis_milling",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "zscore",
+   "dataset": "danish_district_heating",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "zscore",
+   "dataset": "dwd_germany",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "zscore",
+   "dataset": "german_water_demand",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "zscore",
+   "dataset": "ndbc_moored_buoys",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "zscore",
+   "dataset": "noaa_coops",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "zscore",
+   "dataset": "rki_surveillance",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "zscore",
+   "dataset": "rte_france_grid",
+   "runs": 1
+  },
+  {
+   "cause": "integer dtype",
+   "arm": "P-TS|spike|4.0",
+   "detector": "zscore",
+   "dataset": "vif_aegis",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|registered|0.0",
+   "detector": "copod",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|registered|0.0",
+   "detector": "ecod",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|registered|0.0",
+   "detector": "hbos",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|registered|0.0",
+   "detector": "iforest",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|registered|0.0",
+   "detector": "iqr",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|registered|0.0",
+   "detector": "knn",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|registered|0.0",
+   "detector": "lof",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|registered|0.0",
+   "detector": "pca",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|registered|0.0",
+   "detector": "zscore",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|3.0",
+   "detector": "copod",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|3.0",
+   "detector": "ecod",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|3.0",
+   "detector": "hbos",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|3.0",
+   "detector": "iforest",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|3.0",
+   "detector": "iqr",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|3.0",
+   "detector": "knn",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|3.0",
+   "detector": "lof",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|3.0",
+   "detector": "pca",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|3.0",
+   "detector": "zscore",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|30.0",
+   "detector": "copod",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|30.0",
+   "detector": "ecod",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|30.0",
+   "detector": "hbos",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|30.0",
+   "detector": "iforest",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|30.0",
+   "detector": "iqr",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|30.0",
+   "detector": "knn",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|30.0",
+   "detector": "lof",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|30.0",
+   "detector": "pca",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  },
+  {
+   "cause": "too few candidate rows",
+   "arm": "P-TAB|scale|30.0",
+   "detector": "zscore",
+   "dataset": "sffd_fire_incidents",
+   "runs": 1
+  }
+ ]
+}

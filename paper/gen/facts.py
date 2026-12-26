@@ -17,7 +17,10 @@ from common import BUILD, EVID, NAMES, ROOT, V2
 import publication_facts  # noqa: E402
 import full_registry_summary as frs  # noqa: E402
 import paper_tables as pt  # noqa: E402
+import pipeline_batch as pb  # noqa: E402
 import pipeline_batch_summary as pbs  # noqa: E402
+import target_framework as tf_b  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 BUILD.mkdir(exist_ok=True)
@@ -160,6 +163,21 @@ put("aVal", A2["episodes"]["val"]); put("aTest", A2["episodes"]["test"])
 put("aNlpAll", A2["nlp_word_logreg_macro_f1"], ".3f")
 put("aNlpSeen", A2["nlp_seen_macro_f1"], ".3f"); put("aNlpUnseen", A2["nlp_unseen_macro_f1"], ".3f")
 put("aMrr", A2["retrieval_mrr"], ".3f"); put("aMrrDom", A2["retrieval_domain_mrr"], ".3f")
+# trivial alerting at the test prevalence: 138 incidents and 64 healthy episodes
+from scipy.stats import hypergeom  # noqa: E402
+
+_inc, _ok = 138, 64
+assert _inc + _ok == sum((A2["episodes"]["test"],))
+_h = A2["fusion_test"]["hybrid"]
+_tph, _fph = round(_h["recall"] * _inc), round(_h["fpr"] * _ok)
+_na = _tph + _fph
+put("bsHybFp", _fph); put("bsAlerts", _na); put("bsAlwaysFone", 2 * _inc / (2 * _inc + _ok), ".3f")
+_etp = _na * _inc / (_inc + _ok)
+_q = hypergeom(_inc + _ok, _inc, _na).ppf([0.025, 0.975])
+put("bsRandRecall", _etp / _inc, ".3f"); put("bsRandPrec", _etp / _na, ".3f"); put("bsRandFone", 2 * _etp / (_na + _inc), ".3f")
+put("bsRandFab", 100 * (_na - _etp) / _ok, ".1f")
+put("bsRandFoneLo", 2 * _q[0] / (_na + _inc), ".3f"); put("bsRandFoneHi", 2 * _q[1] / (_na + _inc), ".3f")
+put("bsRandFabLo", 100 * (_na - _q[1]) / _ok, ".1f"); put("bsRandFabHi", 100 * (_na - _q[0]) / _ok, ".1f")
 ft = A2["fusion_test"]
 for cfg, tag in [("data_only", "Data"), ("logs_only", "Logs"), ("metrics_traces", "MT"),
                  ("all_telemetry", "All"), ("hybrid", "Hyb")]:
@@ -238,13 +256,34 @@ RAW["batch"] = sm
 for m_, tag in [("partial_load", "Partial"), ("duplicate_load", "Dup"), ("null_spike", "Null"),
                 ("schema_drop", "Schema"), ("stale_batch", "Stale")]:
     put(f"bB1{tag}", sm["B1_share_of_sources_recall_ge_0.9"][m_] * 100, ".0f")
-put("bB2Silent", sm["B2_rules_vs_best_learned"]["silent_corruption"]["median_gap"], "+.2f")
-put("bB2Shift", sm["B2_rules_vs_best_learned"]["distribution_shift"]["median_gap"], "+.2f")
+# B2 and B3 are read with the best learned variant of either batch profile (protocol amendment 1,
+# verification/pipeline_batch_faults.md); the full-profile reading is kept beside it.
+_compact = EVID / "pipeline_batch" / "pilot_compact"
+_both = pbs.load(EVID / "pipeline_batch" / "pilot", _compact)
+sme = pbs.summarise(_both)
+put("bCompactSources", len(list(_compact.glob("uci_*.json"))))
+assert sme["B3_best_family_by_mechanism"] == sm["B3_best_family_by_mechanism"]
+for _tag, _s in (("", sme), ("Full", sm)):
+    for _m, _n in (("silent_corruption", "Silent"), ("distribution_shift", "Shift")):
+        put("bB2" + _n + _tag, _s["B2_rules_vs_best_learned"][_m]["median_gap"], "+.2f")
+        put("bB2" + _n + "Share" + _tag, _s["B2_rules_vs_best_learned"][_m]["share_ge_0.2"] * 100, ".0f")
+put("bB4LearnEither", sme["B4_mean_recall_change_contaminated_minus_clean"]["learned"], "+.3f")
+_levels = {"silent_corruption": ("0", "1", "2"), "distribution_shift": ("0",)}
+RAW["batch_gaps"] = {}
+for _m, _lv in _levels.items():
+    for _src in _both:
+        _arm = _src["arms"]["clean_reference"]
+        _rule = pbs.recall(_arm, "constraint_rules", _m, _lv)
+        _full = max(pbs.recall(_arm, d, _m, _lv) for d in pb.LEARNED if d in _arm["detectors"])
+        _either = max(pbs.recall(_arm, d, _m, _lv) for d in (*pb.LEARNED, *pb.COMPACT) if d in _arm["detectors"])
+        RAW["batch_gaps"].setdefault(_m, []).append(
+            {"source": _src["id"].replace("uci:", "UCI "), "rule": _rule, "full": _full - _rule,
+             "either": _either - _rule, "compact": any("compact" in d for d in _arm["detectors"])})
+put("bRulesShiftLow", float(np.median([g["rule"] for g in RAW["batch_gaps"]["distribution_shift"]])), ".3f")
 put("bB3Holds", "holds" if sm["B3_holds"] else "does not hold")
 b4 = sm["B4_mean_recall_change_contaminated_minus_clean"]
 put("bB4Rules", b4["rules"], "+.3f"); put("bB4Stat", b4["statistical"], "+.3f"); put("bB4Learn", b4["learned"], "+.3f")
 tbl = sm["median_recall_at_budget"]
-import numpy as np  # noqa: E402
 def mrec(d, m_): return float(np.mean(list(tbl[d][m_].values())))
 put("bRulesSilent", mrec("constraint_rules", "silent_corruption"), ".2f")
 put("bRulesShift", mrec("constraint_rules", "distribution_shift"), ".2f")
@@ -261,8 +300,6 @@ _hc = audit["allocation_strategy"]["exposure_inventory_scenarios"]["balanced"]["
 put("holdMinCat", min(_hc.values())); put("holdMaxCat", max(_hc.values()))
 _w = list(sm["B3_best_family_by_mechanism"].values())
 put("nBatchRulesWin", _w.count("rules")); put("nBatchLearnWin", _w.count("learned")); put("nBatchStatWin", _w.count("statistical"))
-put("bB2ShiftShare", sm["B2_rules_vs_best_learned"]["distribution_shift"]["share_ge_0.2"] * 100, ".0f")
-put("bB2SilentShare", sm["B2_rules_vs_best_learned"]["silent_corruption"]["share_ge_0.2"] * 100, ".0f")
 put("synZMiss", syn.loc["zscore", "missing_value"], ".2f")
 # detection-stage time at 1e5 rows, read from the generated cost rows
 for line in (BUILD / "tab_cost.tex").read_text().splitlines():
@@ -302,6 +339,29 @@ put("dReqOne", _req[1.0]); put("dReqReg", _req[1.3]); put("dReqSixteen", _req[1.
 put("dReqRecomputed", tf.paired_sources(_sz["sd"] * _sz["ratio"], _sz["delta"], design_effect=1.3))
 put("dReqRounded", tf.paired_sources(round(_sz["sd"], 3) * round(_sz["ratio"], 3), _sz["delta"], design_effect=1.3))
 put("dAvailPilot", _d05["available_clusters"])
+# ---- sizing, recomputed from the unrounded pilot inputs
+_sd = _sz["sd"] * _sz["ratio"]
+assert [tf.paired_sources(_sd, d, design_effect=1.3) for d in (0.05, 0.10, 0.15)] == [416, 107, 50]
+put("dReqTen", 107); put("dReqFifteen", 50)
+
+
+def _mde(sigma, sources, design_effect=1.0, comparisons=1):
+    low, high = 1e-4, 3.0
+    for _ in range(60):
+        mid = (low + high) / 2
+        enough = tf.paired_power(int(sources / design_effect), sigma, mid, 0.05 / comparisons) >= 0.8
+        low, high = (low, mid) if enough else (mid, high)
+    return high
+
+
+_reserve = _cov["clusters_by_disposition"]["reserved_holdout"]
+put("dReserveNEff", int(_reserve / 1.3))
+put("dMde", _mde(_sd, _reserve, 1.3), ".3f"); put("dMdeThree", _mde(_sd, _reserve, 1.3, 3), ".3f")
+put("dMdeNormal", tf.normal_factor(0.05, 0.8) ** 0.5 * _sd * (1.3 / _reserve) ** 0.5, ".3f")
+_de = (ROOT / "docs/roadmap/DESIGN_EFFECT_EMPIRICAL_2026-12-20.md").read_text()
+put("dDeInformative", int(re.search(r"(\d+) do\.", _de).group(1)))
+put("dDeMedian", float(re.search(r"\| all \| \d+ \| [\d.]+ \| ([\d.]+) \|", _de).group(1)), ".2f")
+put("dDeSmall", float(re.search(r"\| small-source study \| \d+ \| [\d.]+ \| ([\d.]+) \|", _de).group(1)), ".2f")
 _usable = _cov["clusters_by_disposition"]["reserved_holdout"]
 _exposed = _cov["clusters_by_disposition"]["reserved_outcome_exposed"]
 _ca = j(V2 / "corpus_technical_audit.json")["groups"]
@@ -384,6 +444,13 @@ put("bPilotLeft", _bp["clusters_left_for_confirmation"])
 put("bPilotFarRules", _bp["achieved_false_alert_rate"]["constraint_rules"], ".2f")
 put("bPilotFarForest", _bp["achieved_false_alert_rate"]["isolation_forest"], ".2f")
 assert _bp["decision"]["confirmatory_supported"] is False
+assert [tf_b.paired_sources(x, 0.05) for x in (_bpp["sigma_hat"], _bpp["sigma_interval"][1])] == [
+    _bpp["required_sources_at_sigma_hat"], _bpp["required_sources_at_sigma_upper"]]
+put("bPilotNeedDeLo", tf_b.paired_sources(_bpp["sigma_hat"], 0.05, design_effect=1.3))
+put("bPilotNeedDeHi", tf_b.paired_sources(_bpp["sigma_interval"][1], 0.05, design_effect=1.3))
+put("bPilotGapPts", 100 * _bpp["bootstrap"]["mean"], ".0f")
+put("bPilotFarRulesPct", 100 * _bp["achieved_false_alert_rate"]["constraint_rules"], ".0f")
+put("bPilotFarForestPct", 100 * _bp["achieved_false_alert_rate"]["isolation_forest"], ".0f")
 # ---- E5 (newly acquired non-UCI tables, exploratory, 2026-12-19): every figure comes from the committed evidence
 _e5 = ROOT / "verification/evidence/exploratory-e5-non-uci-2026-12-19"
 _e5x, _e5c = j(_e5 / "analysis/extension_report_best_case.json"), j(_e5 / "analysis/campaign_report_best_case.json")
@@ -400,6 +467,47 @@ put("eSixTimeouts", sum(_e6s["not_completed_attempts"].values()))
 put("eSixClusters", _e6p["clusters"]); put("eSixK", _e6p["ratio"]["k"], ".2f"); put("eSixKUp", _e6p["ratio"]["upper90"], ".2f")
 put("eSixAMean", _e6p["means"]["a"][0], ".3f"); put("eSixBMean", _e6p["means"]["b"][0], ".3f"); put("eSixRnMean", _e6p["means"]["rn"][0], ".3f")
 put("eSixArmsPassing", sum(a["ratio"]["upper90"] <= 1.5 for a in _e6c.values()))
+# ---- ranking reversals on the 25-dataset panel: family averages (fifth study) against retrospective maxima (neural study)
+_e5arms = j(_e5 / "analysis/campaign_report_best_case.json")
+_keys = [("registered|0.0", "registered:0.0", "registered operator"), ("scale|3.0", "scale:3.0", "scale $\\times3$"),
+         ("scale|30.0", "scale:30.0", "scale $\\times30$"), ("shift|2.0", "shift:2.0", "shift 2 SD"),
+         ("shift|8.0", "shift:8.0", "shift 8 SD")]
+_rules, _classical = ("zscore", "iqr"), ("copod", "ecod", "hbos", "iforest", "knn", "lof", "pca")
+_neural = _e6s["recall_mean_by_detector_and_arm"]
+RAW["reversal"], RAW["family_recall"] = [], []
+for _e5k, _e6k, _label in _keys:
+    _a = _e5arms["arms"][f"P-TAB|{_e5k}|pooled"]["analysis"]
+    _m = _e6c[_e6k]["means"]
+    RAW["reversal"].append({"label": _label, "mean": [_a["mean"], *_a["bootstrap_ci95"]], "max": _m["a"], "rn": _m["rn"],
+                            "cn": _m["b"], "n": _e6c[_e6k]["complete"]})
+    _curve = _e5arms["severity_curve"]["P-TAB|" + _e5k.split("|")[0] + "|pooled"]
+    _sev = _e5k.split("|")[1]
+    _fam = {n: statistics.mean(_curve[d][_sev] for d in ds) for n, ds in (("rules", _rules), ("classical", _classical))}
+    assert abs(_fam["rules"] - _fam["classical"] - _a["mean"]) < 1e-9
+    _fam["neural"] = statistics.mean(v[_e6k][0] for v in _neural.values())
+    RAW["family_recall"].append({"label": _label, **_fam})
+
+
+def _pts(x):
+    return format(100 * x, "+.1f").replace("-", "$-$")
+
+
+for _row, _n in ((RAW["reversal"][0], "Reg"), (RAW["reversal"][2], "Scale"), (RAW["reversal"][3], "Shift")):
+    for _k, _t in (("mean", "Mean"), ("max", "Max"), ("rn", "Rn"), ("cn", "Cn")):
+        put(f"rv{_n}{_t}", f"{_pts(_row[_k][0])} [{_pts(_row[_k][1])}, {_pts(_row[_k][2])}]")
+        put(f"rv{_n}{_t}Pt", _pts(_row[_k][0]))
+_e10x = j(ROOT / "verification/evidence/exploratory-e10-factorial-2026-12-20/analysis/factorial_report.json")[
+    "comparison_pooled_injected_arms"]["equal_resource"]["classical-neural"]
+put("eTenNeuralAhead", f"{-100 * _e10x['mean']:.0f}"); put("eTenNeuralLo", f"{-100 * _e10x['hi90']:.0f}")
+put("eTenNeuralHi", f"{-100 * _e10x['lo90']:.0f}")
+# rules against models: the per-run and the per-dataset readings of the same domain-knowledge contrast
+_eq = j(ROOT / "verification/evidence/rules-versus-models-2026-12-21/analysis/comparison_report.json")["equal_resource"]
+_cm_ = _eq["condition_means"]
+put("cmpOracle", _cm_["GE-Domain-Oracle"]["mean_recall"], ".4f"); put("cmpGeneric", _cm_["GE-Generic"]["mean_recall"], ".4f")
+put("cmpPerRun", _cm_["GE-Domain-Oracle"]["mean_recall"] - _cm_["GE-Generic"]["mean_recall"], ".4f")
+put("cmpPerData", _eq["contrasts"]["domain_knowledge_effect"]["mean"], ".4f")
+put("cmpRuleRuns", _cm_["GE-Generic"]["runs"]); put("cmpRuleGrid", 6 * len(_eq["by_operator"]))
+
 # ---- Tuned and extended-budget classical detectors (exploratory, 2026-12-20): figures come from the committed analysis report
 _e7 = ROOT / "verification/evidence/exploratory-e7-tuning-2026-12-20"
 _e7c = j(_e7 / "analysis/tuning_contrast_report.json")
@@ -410,6 +518,26 @@ put("eSevenExtGain", _e7r["d2"]["pooled"]["mean"], "+.3f"); put("eSevenIforestGa
 put("eSevenSeedRatio", _e7c["seed_sensitivity"]["registered:0.0/d1"]["ratio"], ".2f"); put("eSevenTransfer", _e7c["transfer"]["_tuned"]["spearman"], ".2f")
 put("eSevenArmsFlat", sum(a[n]["pooled"]["reading"] == "no detectable change" for a in _e7c["contrasts_recall"].values() for n in ("d1", "d2")))
 put("eSevenArmsTotal", 2 * len(_e7c["contrasts_recall"]))
+# ---- retries of the first study, and the tuning study read with and without its timeouts
+_fs = j(ROOT / "verification/evidence/first_study_failures_2026-12-26.json")["counts"]
+for _k, _n in (("e1_scheduled", "Sched"), ("e1_attempts", "Attempts"), ("e1_completed", "Completed"), ("e1_failed", "Failed"),
+               ("e1b_completed", "Recovered")):
+    put("fs" + _n, _fs[_k])
+put("fsUnresolved", _fs["e1_failed"] - _fs["e1b_completed"]); put("fsFinal", _fs["e1_completed"] + _fs["e1b_completed"])
+put("fsBothLogs", _fs["e1_attempts"] + _fs["e1b_attempts"]); put("fsEntries", _fs["e1_scheduled"] + _fs["e1b_scheduled"])
+assert _fs["e1_completed"] + _fs["e1b_completed"] + _fs["e1_failed"] - _fs["e1b_completed"] == _fs["e1_scheduled"]
+_cpairs = _e7c["contrasts_recall_complete_pairs"]["registered:0.0"]["d1"]
+
+
+def _ci(x):
+    return " ".join([format(x["mean"], "+.3f"), "[" + format(x["lo90"], "+.3f") + ", " + format(x["hi90"], "+.3f") + "]"]).replace("-", "$-$")
+
+
+RAW["tuning"] = [[n, _ci(_e7r["d1"][k]), _ci(_cpairs[k]), _cpairs[k]["n"]] for k, n in (
+    ("pooled", "mean of four"), ("iforest", "isolation forest"), ("knn", "nearest neighbours"),
+    ("hbos", "HBOS"), ("lof", "local outlier factor"))]
+put("eSevenZeros", _ci(_e7r["d1"]["pooled"])); put("eSevenPairs", _ci(_cpairs["pooled"]))
+
 # ---- Fit-cap, tuned-neural and factorial studies (exploratory, 2026-12-20): figures come from the committed analysis reports
 _ev = ROOT / "verification/evidence"
 _rec = j(_ev / "run_reconciliation_2026-12-20/reconciliation.json")
@@ -548,6 +676,13 @@ for _k, _n in (("ap", "Ap"), ("matched_5", "Matched"), ("recall", "Recall"), ("f
 put("hfRulesFar", _hm["short"]["effective", "constraint_rules"]["false_alert_rate"]["mean"], ".2f")
 put("hfRulesPairRecall", _hm["replay"]["as_run", "rules+knn"]["recall"]["mean"], ".2f")
 put("hfRulesReplayRecall", _hm["replay"]["as_run", "constraint_rules"]["recall"]["mean"], ".2f")
+RAW["hybrid"] = [{"hybrid": r["hybrid"], **{k: [r[k]["mean"], r[k]["lo95"], r[k]["hi95"], r[k]["units"]]
+                  for k in ("ap", "matched_5", "recall", "false_alert_rate")}} for r in _hs]
+put("hfFailed", len(_hf["short"]["failed_clusters"]))
+for _k, _n in (("recall", "Recall"), ("false_alert_rate", "Far"), ("matched_5", "Matched")):
+    _v = [100 * r[_k]["mean"] for r in _hs]
+    put("hf" + _n + "PtsLo", min(_v), "+.0f"); put("hf" + _n + "PtsHi", max(_v), "+.0f")
+put("hfMatchedBelow", sum(r["matched_5"]["hi95"] < 0 for r in _hs))
 _bym = {(r["method"], r["mechanism"]): r["matched_5"] for r in _hf["short"]["by_mechanism"]}
 put("hfSpreadRules", _bym["constraint_rules", "spread_change"], ".2f"); put("hfSpreadPair", _bym["rules+knn", "spread_change"], ".2f")
 put("hfSchemaRules", _bym["constraint_rules", "schema_drop"], ".2f"); put("hfSchemaPair", _bym["rules+knn", "schema_drop"], ".2f")
@@ -614,13 +749,51 @@ for _tag, _name in (("old", "EOne"), ("new", "EThree")):
     put("sd" + _name + "Lo", min(_sd), ".2f"); put("sd" + _name + "Hi", max(_sd), ".2f")
     _n = [a[_tag]["analysis"]["n"] for k, a in _e3x.items() if k.startswith("P-TAB")]
     put("n" + _name + "PerArmLo", min(_n)); put("n" + _name + "PerArmHi", max(_n))
-# the report predates the correction of 2026-12-23: two pilot groups never produced a result
-assert _e4i["groups_evaluated"] == _mx["counts"]["attempted_without_result"] + sum(_mx["counts"][k] for k in _mx["counts"] if k == "pilot_evidence" or k.startswith("exploratory_evaluation"))
-put("nEvalBeforeE4", _e4i["groups_evaluated"] - _cov["counts"]["exploratory_evaluation_e4"])
-put("nUnused", _e4i["groups"] - _e4i["groups_evaluated"])
-_rc4 = _e4i["reason_codes"]
-put("uLoadFailed", _rc4["load_failed"]); put("uBelowSmall", _rc4["below_small_source_floor"])
-put("uRepresented", _rc4["represented_in_cluster"]); put("uInjection", _rc4["injection_not_possible"]); put("uRefused", _rc4["refused_below_floor"])
+# ---- corpus flow, from the coverage matrix of 2026-12-23 (the current disposition of every record)
+# The small-source inventory of 2026-12-06 is kept unchanged: it predates the correction of 2026-12-23 and counts
+# as evaluated two records whose runs all failed, so its totals are checked against the matrix and never quoted.
+_by_disp: dict[str, list] = {}
+for _row in _mx["rows"]:
+    _by_disp.setdefault(_row["disposition"], []).append(_row)
+_before = ("pilot_evidence", "exploratory_evaluation_e1", "exploratory_evaluation_e2", "exploratory_evaluation_e3")
+_evaluated = (*_before, "exploratory_evaluation_e4")
+_reserved = ("reserved_holdout", "reserved_outcome_exposed")
+_other = ("descriptive_profile_only", "excluded_with_evidence", "attempted_without_result")
+
+
+def _records(*names):
+    return sum(len(_by_disp[n]) for n in names)
+
+
+def _units(*names):
+    return len({r["cluster"] for n in names for r in _by_disp[n]})
+
+
+put("nEvalBeforeE4", _records(*_before)); put("nEvalE4", _records("exploratory_evaluation_e4"))
+assert _e4i["groups_evaluated"] == _records(*_evaluated, "attempted_without_result")
+assert _records(*_before) + _records("exploratory_evaluation_e4") == _records(*_evaluated) == RAW["nEval"]
+assert _records(*_evaluated, *_reserved, *_other) == R["groups_acquired"]
+_flow = [
+    ("Evaluated before the small-source study", _before), ("Evaluated in the small-source study", ("exploratory_evaluation_e4",)),
+    ("\\textbf{Evaluated}", _evaluated), ("Reserved, unexposed", ("reserved_holdout",)),
+    ("Reserved, outcome-exposed", ("reserved_outcome_exposed",)), ("\\textbf{Reserved}", _reserved),
+    ("Described only", ("descriptive_profile_only",)), ("Excluded with recorded evidence", ("excluded_with_evidence",)),
+    ("Attempted without a result", ("attempted_without_result",)), ("\\textbf{Other}", _other),
+]
+RAW["flow"] = [[label, _records(*names), _units(*names)] for label, names in _flow]
+RAW["flow"].append(["\\textbf{Registered}", R["groups_acquired"], R["clusters_total"]])
+put("nEvalUnits", _units(*_evaluated)); put("nOtherGroups", _records(*_other))
+assert _units(*_evaluated, *_reserved, *_other) == R["clusters_total"]
+_ledger = (ROOT / "verification/studies/run_count_reconciliation_2026-12-23.md").read_text()
+for _label, _nm in (("logged attempt lines", "Attempts"), ("distinct attempted runs", "Configurations")):
+    put("n" + _nm, int(re.search(rf"\| {_label} \| ([\d,]+) \|", _ledger).group(1).replace(",", "")))
+_st = re.search(r"Stored results: ([\d,]+),", _ledger).group(1)
+put("nStored", int(_st.replace(",", "")))
+put("nStoredUsed", int(re.search(r"so\s+([\d,]+) configurations are used", _ledger).group(1).replace(",", "")))
+_e5w = j(EVID / "exploratory-e5-non-uci-2026-12-19/group_cluster_mapping.json")["curators"]
+put("nPanel", len(_e5w)); put("nPanelUnstated", sum(v.startswith("unstated:") for v in _e5w.values()))
+put("nPanelCurators", len(set(_e5w.values())))
+assert all(k.startswith("openml_") for k in _e5w)  # one provider
 
 # study ledger of the exploratory program (constants asserted against the cross-study synthesis)
 _syn = (ROOT / "verification/studies/cross_study_synthesis_2026-12-05.md").read_text()

@@ -6,12 +6,12 @@ natural data-quality faults are rarely labelled. This thesis builds a benchmark 
 evaluation per data structure, injects versioned and independently validated faults into real sources,
 compares detectors at a matched alert budget, and treats the source cluster as the unit of inference, on a
 corpus of \nGroups{} provenance groups in \nClusters{} clusters. All detection results are exploratory: the
-registered confirmatory design needs \dReqReg{} clusters and \dUsable{} unexposed ones remain. Within that
+registered confirmatory design needs \dReqReg{} units and \dUsable{} unused unexposed ones remain, enough to detect only a recall difference of about \dMde. Within that
 scope, no detector family is better in general. Which one finds a fault depends on the mechanism and even on
 the generator that implements it, and on what a method is allowed to read: domain rules built from the clean
 table lead by a wide margin but hold information the others lack. Whether rules or learned detectors lead
-also changes with whether a family is judged by its average or its best member. Neural detectors were ahead
-on the tables of two studies; bounded tuning changed little, and score combination, label-free method
+also changes with whether a family is judged by its average or its best member. Neural
+detectors led classical ones in one small pilot and were not separated from them on a larger panel; bounded tuning changed little, and score combination, label-free method
 selection and pipelines of rules with learned detectors showed no gain at an equal alert budget or false-alert rate. On annotated operations telemetry, which is not ETL data, results depend on the
 dataset more than on the detector and thresholds set on past rows miss their false-alert rate. Some stored
 principal-component runs carried no signal; they are reported and the conclusions checked without them. A
@@ -57,7 +57,7 @@ It does not confirm that one detector family is superior, it does not measure pe
 \paragraph{Status of the evidence}
 Scientific execution is gated by purpose. The design decisions of the exploratory programme were recorded on
 2026-12-04 and approved by the owner. The confirmatory purpose is not scopable in the executor and
-its execution is not authorized. \nEval{} of the \nGroups{} registered groups have been evaluated exploratorily,
+its execution is not authorized. \nEval{} of the \nGroups{} registered records (\nEvalUnits{} provenance units) have been evaluated exploratorily,
 none confirmatorily; the \nReservedGr{} reserve groups in \nReservedCl{} clusters are unevaluated, and only
 \nUsableCl{} clusters are unexposed and usable for confirmation, against the \dReqReg{} that the registered
 sizing needs (Section~\ref{sec:capacity}). The evidence is kept in separate classes: exploratory studies of
@@ -78,7 +78,7 @@ and Section~\ref{sec:answers} states what the exploratory evidence says about ea
 \end{description}
 The problem addressed is the data-quality check of a batch load; ordered micro-batch and row-by-row evaluation appear only as exploratory variants. A detector or rule is called \emph{deployable} here when its fit, its score and its threshold use only information available before the units it judges: no fault label, no statistic of the test units and no record of the clean table that the training rows do not hold.
 
-The primary outcome is recall at a matched alert budget fixed per detection unit as a fraction of the units scored in the test partition, 1\pct{} for confirmation and $0.5$, $2$ and $5\pct{}$ as sensitivity points. Secondary outcomes are the average precision (AP) at a standardised prevalence, ROC-AUC, false-positive burden, and runtime and memory. Smallest effects of interest are recall $0.05$, AP $0.05$, ROC-AUC $0.02$ and a $20\pct{}$ relative change in burden and cost. These are provisional design assumptions, not validated quantities.
+The primary outcome is recall at a matched alert budget fixed per detection unit as a fraction of the units scored in the test partition, 1\pct{} for confirmation and $0.5$, $2$ and $5\pct{}$ as sensitivity points. Secondary outcomes are the average precision (AP) at a standardised prevalence, ROC-AUC, false-positive burden, and runtime and memory. Smallest effects of interest are recall $0.05$ (at a fixed number of alerts, five more faults found per hundred), AP $0.05$, ROC-AUC $0.02$ and a $20\pct{}$ relative change in burden and cost. No operator or cost study supports these values; they are provisional design assumptions, and the secondary ones are conventions rather than measured practical thresholds.
 
 \begin{table}[t]
 \caption{Registered families of primary contrasts. Each family is adjusted with Holm's step-down procedure~\cite{holm1979simple} at familywise $\alpha=0.05$; families are not adjusted against each other.}
@@ -133,7 +133,7 @@ MacrOData~\cite{ding2026macrodata} & classical, deep, foundation; $2{,}446$ data
 Agyemang~\cite{agyemang2024anomaly} & $5$ detectors, one simulated set & none & accuracy, precision, recall, $F_1$ & one outlier type\\
 Chen et al.~\cite{chen2025etlautoencoder} & autoencoder against $4$ neural models & not found & AUC, accuracy, precision, recall & types named, no per-type result\\
 \lmid
-This paper & $17$ registry detectors in three families plus native constraint baselines (all but the one-class SVM ran at unit level, the neural ones on P-TAB); \nGroups{} provenance groups; synthetic generators & chronological partitions with boundary dropping; registered temporal batches & recall at a matched alert budget (the achieved alert rate is a registered companion metric, not reported in every table) & mechanisms per protocol, one matching rule per unit\\
+This paper & $17$ registry detectors in three families plus native constraint baselines (all but the one-class SVM ran at unit level, the neural ones on P-TAB); \nGroups{} provenance groups; synthetic generators & hash splits, time order for series; time-ordered temporal batches & recall at a matched alert budget (the achieved alert rate is a registered companion metric, not reported in every table) & mechanisms per protocol, one matching rule per unit\\
 \lbot
 \end{tabular}
 \end{table*}
