@@ -572,6 +572,8 @@ First line of each module docstring and its public functions and classes. Module
   * `download`, `fetch`, `check_feed`, `check`, `main`
 * `tools/gtfs_views.py`: Relational views and a separate registry of the structurally usable transit feeds.
   * `read_table`, `measure`, `build`, `main`
+* `tools/history_length_study.py`: Clean history, false alerts and time order on retained per-load scores (issue #539).
+  * `theory`, `measure`, `exchangeable`, `cluster_rows`, `summarise`, `main`
 * `tools/hybrid_followup.py`: Hybrid comparison at comparable operating points, with per-load records.
   * `excluded_groups`, `evaluated_groups`, `eligible`, `make_loads`, `profiles`, `selected_loads`, `run_table`, `hybrid_scores`, `alert_flags`, `cell_rows`, `clean_rows`, `contrasts`, `arm_report`, `report`, `ramp_series`, `ramp`, `main`
 * `tools/hybrid_pilot.py`: Hybrid load pipelines and second batch injectors on the exposed batch-pilot clusters.
