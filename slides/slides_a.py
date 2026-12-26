@@ -271,7 +271,7 @@ def build(deck, d):
         else:
             g += shape("c", cx, cy - 55, 14, "fg", hollow=True) + shape("c", cx - 55, cy, 14, "fg", hollow=True) + shape("c", cx + 55, cy, 14, "fg", hollow=True) + shape("c", cx - 85, cy + 55, 12, "fg", hollow=True) + shape("c", cx - 25, cy + 55, 12, "fg", hollow=True)
             g += f'<path d="M{cx} {cy-41}L{cx-55} {cy-14}M{cx-55} {cy+14}L{cx-25} {cy+43}" class="k s-{role}" style="stroke-width:6"/><path d="M{cx} {cy-41}L{cx+55} {cy-14}M{cx-55} {cy+14}L{cx-85} {cy+43}" class="k2 s-fg"/>'
-        g += T(x, 296, nm, 40) + T(x, 336, f"unit: {unit}", 24, "tx m") + T(x, 436, str(pp[nm]), 72, "t-" + role) + T(x + 134, 436, "participations", 21, "tx m")
+        g += T(x, 296, nm, 40) + T(x, 336, f"unit: {unit}", 24, "tx m") + T(x, 436, str(pp[nm]), 72, "t-" + role) + T(x + 146, 436, "participations", 21, "tx m")
         inner += G(g, stp, "rise", d=(i % 3) * 80)
     inner += G(f'<path d="M0 470H1440" class="k2 s-mut" style="stroke-width:2"/>' +
                T(0, 520, "Temporal batch", 40) + T(0, 560, "unit: the whole load", 24, "tx m"), 3, "rise")

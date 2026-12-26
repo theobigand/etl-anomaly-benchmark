@@ -1,9 +1,9 @@
 // Interaction and motion QA in headless Chromium: node qa_motion.mjs   (needs CH env var)
-import {createRequire} from 'module'; const {chromium}=createRequire(import.meta.url)('playwright');
+import {createRequire} from 'module'; const pw=createRequire(import.meta.url)('playwright'); const engine=process.env.BROWSER||'chromium'; // or webkit, firefox
 import path from 'path'; import fs from 'fs'; import {fileURLToPath} from 'url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const out=path.join(here,'png-steps'); fs.mkdirSync(out,{recursive:true});
-const b=await chromium.launch({executablePath:process.env.CH});
+const b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.CH}:{});
 const log=[]; const ok=(c,m)=>{log.push((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;};
 async function open(opts={}){const ctx=await b.newContext({viewport:{width:1600,height:900},...opts});const p=await ctx.newPage();const errs=[];p.on('console',m=>m.type()==='error'&&errs.push(m.text()));p.on('pageerror',e=>errs.push(String(e)));p.on('requestfailed',r=>errs.push('REQFAIL '+r.url()));p.errs=errs;return p;}
 const st=p=>p.evaluate(()=>deck.state());
@@ -40,6 +40,14 @@ await p.keyboard.press('PageUp'); s=await st(p); ok(s.cur===s.n-2,'PageUp'); awa
 await p.goto('file://'+here+'/deck.html#12.3'); await p.waitForTimeout(300); s=await st(p); ok(s.cur===11&&s.step===3,'hash #12.3 opens slide 12 at step 3');
 await p.evaluate(()=>{location.hash='#20'}); await p.waitForTimeout(200); s=await st(p); ok(s.cur===19,'hashchange to #20');
 ok((await p.evaluate(()=>location.hash)).startsWith('#20'),'hash kept in sync after navigation');
+// short path: next and previous stay on its slides, G still reaches the others
+await p.goto('file://'+here+'/deck.html?path=brief#1'); await p.waitForTimeout(300);
+const on=await p.evaluate(()=>deck.slides.map((s,i)=>(' '+s.dataset.paths+' ').includes(' brief ')?i:-1).filter(i=>i>=0));
+const seen=[0]; for(let k=0;k<200&&seen.length<on.length;k++){ await p.keyboard.press('ArrowRight'); const c=(await st(p)).cur; if(c!==seen.at(-1)) seen.push(c); }
+ok(on.length===10&&JSON.stringify(seen)===JSON.stringify(on),`brief path visits its 10 slides in order ${JSON.stringify(seen)}`);
+await p.keyboard.press('PageUp'); ok((await st(p)).cur===on.at(-2),'brief path: PageUp stays on the path');
+await p.keyboard.press('g'); await p.keyboard.type('20'); await p.keyboard.press('Enter'); ok((await st(p)).cur===19,'brief path: G still reaches any slide');
+await p.goto('file://'+here+'/deck.html#1'); await p.waitForTimeout(200);
 // go to
 await p.keyboard.press('g'); await p.keyboard.type('7'); await p.keyboard.press('Enter'); s=await st(p); ok(s.cur===6,'G 7 Enter goes to slide 7');
 await p.keyboard.press('g'); await p.keyboard.type('b3'); await p.keyboard.press('Enter'); s=await st(p); ok(await p.evaluate(()=>deck.slides[deck.state().cur].dataset.num)==='B3','G b3 goes to backup 3');

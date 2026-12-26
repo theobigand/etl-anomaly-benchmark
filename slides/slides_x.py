@@ -87,6 +87,7 @@ def build(deck, d):
         "[step 1] The first study: large multiplicative faults favour the rule detectors, small shifts favour machine learning. The sign depends on the fault mechanism, so there is no universal ranking.",
         "[step 2] The repetition reruns the design on new clusters, all from one curator. The intervals are unadjusted bootstrap intervals.",
         f"[step 3] The sign matches in {len(d.TAB_ARMS) - len(exc)} of {len(d.TAB_ARMS)} arms. After Holm correction over the five arms only the registered fault and scale times thirty are distinguishable from zero. Exploratory; an interval that contains zero is not equivalence.",
+        "Reference for questions, not spoken:",
         f"Later check on other sources (exploratory): the same arms and detectors, unchanged, on {d.E5_PANEL} newly acquired tables from other catalogues give the same sign in {d.E5_SAME} of {d.E5_ARMS} arms; every difference from the first panel has an interval that includes zero, so no replication is claimed. The {d.E5_RESERVED} protected-reserve tables were not opened.",
         f"Neural detectors on the same tables (exploratory, library defaults): six neural detectors were added to the {d.E5_PANEL} tables before any neural result existed. Three runs timed out (one detector, one table) and stay counted as failures, and that table is left out of the contrasts it is incomplete for ({d.E6_TIMEOUTS} timeouts). The variability ratio of the neural contrasts to the rule-minus-classical contrast is {d.E6_K:.2f} with an upper limit of {d.E6_KUP:.2f}, above the registered threshold of 1.5, so the single rule-versus-classical contrast stays the planning basis of any confirmatory design and the neural contrasts are secondary ({d.E6_PASSING} of five arms would have passed the rule).",
         f"Tuned detectors on the same tables (exploratory): four classical detectors at library defaults, with eight label-free configurations and with the full grid, three owner seeds. On the registered arm tuning changes mean recall by {d.E7_TUNED:+.3f} and the full grid by a further {d.E7_EXT:+.3f}; only isolation forest gains clearly ({d.E7_IFOREST:+.3f}). Thirty-five local-outlier-factor runs on two large tables timed out and count as failures. Tuning costs several times the run time and leaves the planning contrast unchanged.",
@@ -99,6 +100,38 @@ def build(deck, d):
         f"Event windows on real logs (exploratory): the proposed event-window unit was calibrated on {d.EW_LOGS} real event logs with injected faults. At 1,000 events the nearest-neighbour detector's median clean false-alert rate is {d.EW_KNN_TIME:.3f} in time order against {d.EW_KNN_RANDOM:.3f} when the windows are shuffled, so the excess belongs to the order of the windows (drift). The unit stays proposed; nothing is said about real faults.",
         f"Post hoc robustness note (exploratory): for the registered arm the mean contrast is {d.X1_E13['mean']:.3f} over {d.X1_E13['n_clusters']} clusters in the first study and its repetition and {d.X1_E4['mean']:.3f} over {d.X1_E4['n_clusters']} in the small-source study, and the sign survives removing any cluster, curator or domain. No label-free descriptor survives Holm correction, so no moderator is claimed. Curators are concentrated: {d.X1_E13['diversity']['effective_curators']:.1f} effective curators in the first two and {d.X1_E4['diversity']['effective_curators']:.1f} in the small-source study, so the intervals understate uncertainty about new sources.",
     ], steps=3, layout="dot plot")
+
+    # ------------------------------------------------------------ the central family-ranking result
+    fam = json.loads((Path(__file__).resolve().parents[1] / "verification/evidence/family_selection_2026-12-26/report.json").read_text())["registered"]
+    est = {r["scheme"]: r for r in fam if r.get("contrast") == "rules - classical"}
+    # the two headline figures and intervals are the ones the manuscript quotes
+    head = json.loads((d._E5 / "analysis/campaign_report_best_case.json").read_text())["arms"]["P-TAB|registered|0.0|pooled"]["analysis"]
+    best = d._E6C["registered:0.0"]["means"]["a"]
+    for key, (mean, low, high) in (("average", (head["mean"], *head["bootstrap_ci95"])), ("retrospective_best", best)):
+        assert abs(est[key]["mean"] - mean) < 1e-9
+        est[key] = dict(est[key], low=low, high=high)
+    px = lambda v: 560 + (v + 0.10) / 0.40 * 700
+    sv = ""
+    for v in (-0.1, 0.0, 0.1, 0.2, 0.3):
+        sv += T(px(v), 420, f"{100 * v:+.0f}" if v else "0", 22, "tx m", "middle") + line(px(v), 10, px(v), 385, "mut", sw=1)
+    sv += line(px(0), 0, px(0), 390, "fg", dash=True, sw=3)
+    for i, (key, name, sub_) in enumerate((("average", "Family averages", "every member counts equally"),
+                                           ("nested", "Member chosen on other tables", "what a deployment could do"),
+                                           ("retrospective_best", "Best member, chosen afterwards", "reads the test table; diagnostic only"))):
+        r, y = est[key], 60 + i * 130
+        sv += G(T(0, y - 4, name, 30, w=700) + T(0, y + 30, sub_, 22, "tx m") +
+                line(px(r["low"]), y, px(r["high"]), y, "data", sw=6) + shape("c", px(r["mean"]), y, 13, "data") +
+                T(1440, y + 2, f"{100 * r['mean']:+.1f}", 46, "t-data", "end") +
+                T(1440, y + 34, f"{100 * r['low']:+.1f} to {100 * r['high']:+.1f}", 22, "tx m", "end"), i + 1, "rise")
+    sv += T(px(0.1), 460, "Rules minus classical recall, percentage points; right of zero favours rules", 22, "tx m", "middle")
+    sv += G(TW(0, 530, "25 tables from one provider, registered injected fault, 1 percent alert budget, 95 percent cluster-bootstrap intervals. Two value rules against seven classical detectors. Domain rules, which also read the clean table, are in neither family. Exploratory.", 24, 112, "tx m"), 3, "rise")
+    body = svg(1440, 610, sv, "Rules minus classical recall under three ways of choosing the member that stands for a family", 80, 215)
+    deck.add("ranking", "paper", "Central result", "Which family leads depends on how its member is chosen", body, [
+        f"This is the central result, on one set of 25 tables and the same stored runs.",
+        f"[step 1] Averaging every member, rules lead classical detectors by {100 * est['average']['mean']:.1f} points, interval {100 * est['average']['low']:.1f} to {100 * est['average']['high']:.1f}.",
+        f"[step 2] Choosing each family's member on the other tables, the difference is {100 * est['nested']['mean']:+.1f} points, interval {100 * est['nested']['low']:+.1f} to {100 * est['nested']['high']:+.1f}. No lead is found. This is not evidence that the two families are equal.",
+        f"[step 3] Taking the best member after seeing the test results gives {100 * est['retrospective_best']['mean']:+.1f}. That reading is optimistic and no deployment can use it. The reversal is partly a matter of family size: seven candidates against two. With two members each, the choice on other tables gives {100 * est['nested_of_two']['mean']:+.1f}.",
+    ], steps=3, layout="dot plot", small=True)
 
     # ------------------------------------------------------------ fusion
     cells = [(f"{P['fusion_arms']} of {P['fusion_arms']}", "arms where rank fusion is below the member picked without the evaluated cluster's labels", "fault"),
@@ -117,7 +150,7 @@ def build(deck, d):
         f"[step 1] In all {P['fusion_arms']} arms fusion is below the member chosen without the labels of the evaluated cluster.",
         f"[step 2] In {P['fusion_excl_zero']} of them the interval excludes zero.",
         f"[step 3] Only {P['holm_survive']} of {P['holm_total']} co-primary contrasts survive Holm correction.",
-        f"[step 4] 'Neither detects' is the largest share of injected units in most arms, from {P['neither_range']} for tabular faults. Learned or rule-guided combination was not tested, and I do not claim it fails. The repetition shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.",
+        f"[step 4] 'Neither detects' is the largest share of injected units in most arms, from {P['neither_range']} for tabular faults. Later pipelines and separate alert channels were tested afterwards and showed no gain at equal false alerts, or were not compared there. The repetition shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.",
     ], steps=4, layout="numerals")
 
     # ------------------------------------------------------------ cost

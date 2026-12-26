@@ -412,6 +412,8 @@ This is the one figure I would keep from the exploratory program. Each row is a 
 
 [step 3] The sign matches in 4 of 5 arms. After Holm correction over the five arms only the registered fault and scale times thirty are distinguishable from zero. Exploratory; an interval that contains zero is not equivalence.
 
+Reference for questions, not spoken:
+
 Later check on other sources (exploratory): the same arms and detectors, unchanged, on 25 newly acquired tables from other catalogues give the same sign in 4 of 5 arms; every difference from the first panel has an interval that includes zero, so no replication is claimed. The 81 protected-reserve tables were not opened.
 
 Neural detectors on the same tables (exploratory, library defaults): six neural detectors were added to the 25 tables before any neural result existed. Three runs timed out (one detector, one table) and stay counted as failures, and that table is left out of the contrasts it is incomplete for (3 timeouts). The variability ratio of the neural contrasts to the rule-minus-classical contrast is 1.62 with an upper limit of 2.57, above the registered threshold of 1.5, so the single rule-versus-classical contrast stays the planning basis of any confirmatory design and the neural contrasts are secondary (3 of five arms would have passed the rule).
@@ -444,7 +446,17 @@ The injected positions and their number were held fixed. Only the code that dama
 
 [step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion.
 
-## 38  Rule and ML detectors miss different units, and plain rank fusion does not recover the difference  (numerals, blue, 4 steps)
+## 38  Which family leads depends on how its member is chosen  (dot plot, paper, 3 steps)
+
+This is the central result, on one set of 25 tables and the same stored runs.
+
+[step 1] Averaging every member, rules lead classical detectors by 18.8 points, interval 11.9 to 26.0.
+
+[step 2] Choosing each family's member on the other tables, the difference is -0.1 points, interval -4.4 to +5.6. No lead is found. This is not evidence that the two families are equal.
+
+[step 3] Taking the best member after seeing the test results gives -4.7. That reading is optimistic and no deployment can use it. The reversal is partly a matter of family size: seven candidates against two. With two members each, the choice on other tables gives +16.6.
+
+## 39  Rule and ML detectors miss different units, and plain rank fusion does not recover the difference  (numerals, blue, 4 steps)
 
 Rule and machine-learning detectors miss different faults, so combining them looks attractive. The fusion study tested the simplest combination: reciprocal-rank fusion at the same alert budget.
 
@@ -454,9 +466,9 @@ Rule and machine-learning detectors miss different faults, so combining them loo
 
 [step 3] Only 2 of 20 co-primary contrasts survive Holm correction.
 
-[step 4] 'Neither detects' is the largest share of injected units in most arms, from 0.36 to 0.83 for tabular faults. Learned or rule-guided combination was not tested, and I do not claim it fails. The repetition shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.
+[step 4] 'Neither detects' is the largest share of injected units in most arms, from 0.36 to 0.83 for tabular faults. Later pipelines and separate alert channels were tested afterwards and showed no gain at equal false alerts, or were not compared there. The repetition shows the same pattern: fusion beats the ML member where rules dominate and stays below the best member everywhere.
 
-## 39  Typical runs are cheap; nested pooled tables are the cost outlier  (numerals, paper, 2 steps)
+## 40  Typical runs are cheap; nested pooled tables are the cost outlier  (numerals, paper, 2 steps)
 
 Cost is the cost question. These figures come from a replay of the first three registered campaigns, because the raw run directories of the original execution were lost.
 
@@ -464,7 +476,7 @@ Cost is the cost question. These figures come from a replay of the first three r
 
 [step 2] Nested pooled tables are the outlier, with a median of 14.2 seconds and 6.8 gigabytes at peak, and all timeouts in the neighbour methods kNN and LOF. One machine only; this is not a statement about cloud scale.
 
-## 40  Neural detectors cost an order of magnitude more than a rule  (numerals, paper, 3 steps)
+## 41  Neural detectors cost an order of magnitude more than a rule  (numerals, paper, 3 steps)
 
 These runs were made one at a time to measure cost, not detection.
 
@@ -474,7 +486,7 @@ These runs were made one at a time to measure cost, not detection.
 
 [step 3] Label-free tuning of isolation forest multiplies its cost and brought no detectable general gain. None of this is a production throughput figure.
 
-## 41  On annotated telemetry the dataset decides more than the detector  (table, paper, 2 steps)
+## 42  On annotated telemetry the dataset decides more than the detector  (table, paper, 2 steps)
 
 A second registered study ran the same detectors in time order on three annotated datasets from different producers: cloud service telemetry, a metro air compressor and district heating substations. Each cell shows the ROC area with raw signals and then with lags and rolling statistics added.
 
@@ -482,7 +494,7 @@ A second registered study ran the same detectors in time order on three annotate
 
 [step 2] Thresholds calibrated on a past block do not keep their false-alert rate. The cloud telemetry intervals include chance, the compressor has only three failures in its evaluation block, and these are operations data, not data-quality faults.
 
-## 42  Recalibration lowers false alerts, and on one dataset the recall with them  (table, paper, 2 steps)
+## 43  Recalibration lowers false alerts, and on one dataset the recall with them  (table, paper, 2 steps)
 
 The stored scores were recalibrated with rules that only read earlier rows. No detector was refitted.
 
@@ -490,7 +502,7 @@ The stored scores were recalibrated with rules that only read earlier rows. No d
 
 [step 2] On the compressor the result is mixed. No rule held the target week after week.
 
-## 43  Neither new representation improved ranking on calendar splits  (table, paper, 2 steps)
+## 44  Neither new representation improved ranking on calendar splits  (table, paper, 2 steps)
 
 The splits were fixed by calendar month, without looking at where the anomalies are, and both improvements were declared before computing.
 
@@ -498,7 +510,7 @@ The splits were fixed by calendar month, without looking at where the anomalies 
 
 [step 2] Removing the past seven-day mean usually hurts, most on the compressor. These datasets had visible outcomes before the study.
 
-## 44  Hybrid pipelines were not better than the rules at equal false alerts  (table, paper, 2 steps)
+## 45  Hybrid pipelines were not better than the rules at equal false alerts  (table, paper, 2 steps)
 
 A registered follow-up gave each pipeline the same reference and validation loads and alert budget as each of its parts.
 
@@ -506,7 +518,7 @@ A registered follow-up gave each pipeline the same reference and validation load
 
 [step 2] Hybrids raise more alerts and so find more faulty loads, but at a matched false-alert rate they find fewer. No method held the nominal budget. An earlier pilot's recall gain came from a threshold set too low.
 
-## 45  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
+## 46  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 
 Two things are supported and two are not.
 
@@ -516,7 +528,7 @@ Two things are supported and two are not.
 
 [step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.
 
-## 46  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
+## 47  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
 [step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one. Neural means led classical means in one small factorial pilot; best-member readings on another panel do not separate the two. A later reanalysis that chooses each member on other tables finds no lead of rules over classical detectors on the registered operator. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.
 
@@ -526,7 +538,7 @@ Two things are supported and two are not.
 
 [step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 
-## 47  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
+## 48  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
 This is the one slide where I state the status in full. Exploratory studies evaluated 183 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
 
@@ -540,7 +552,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory,
 
-## 48  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
+## 49  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
 None of these is hidden in an appendix. They are the reason the claims on the next slide are as narrow as they are.
 
@@ -550,13 +562,13 @@ None of these is hidden in an appendix. They are the reason the claims on the ne
 
 [step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. A second synthetic study tuned five classical detectors and moved the one-class SVM from third to first, so defaults can reorder detectors. A calibration study showed the registered relational rule raising false alerts on clean loads at 0.135 against a budget of 0.05 with forty loads, so an amendment is registered for exploratory use. On fifteen real keys with natural orphans the rate was 0.12 for the registered rule in file order and 0.075 when rows were assigned to loads at random, so the excess comes from the order of the rows, not from the rule alone. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
 
-## 49  Conclusion  (closing, sun, 3 steps)
+## 50  Conclusion  (closing, sun, 3 steps)
 
 To conclude, three statements.
 
 [step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why there are five protocols and a temporal-batch path.
 
-[step 2] Second, the corpus of 235 groups, the protocol engine and the platform are built, checked and documented.
+[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of 235 groups, the engine and the platform behind it are built and checked.
 
 [step 3] Third, the step that would give a scientific answer, the sealed run on the confirmatory cohort, has not been taken: it is not feasible with the present corpus, which has 22 usable unexposed clusters against 416 required, and it has not been authorised. What I can show is that the instrument works and has produced exploratory evidence: a fail-closed engine, an observable pipeline, an exploratory AIOps layer, verification of the code, and cluster-level studies on part of the corpus. It is not a ranking of detectors, and I would rather you hold me to that sentence.
 

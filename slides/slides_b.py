@@ -480,11 +480,11 @@ def build(deck, d):
             + 
             D('<div style="font:700 70px/1.06 var(--head);width:1300px">The load, not only the row, is a unit of fault detection.</div>', 1, "rise") +
             D(f'<div class="lead" style="margin-top:44px;width:1000px">The corpus of {n_g} groups, the protocol engine and the platform are built, checked and documented.</div>', 2, "rise") +
-            D(f'<div class="lead" style="margin-top:20px;width:1000px">The sealed confirmatory run has not been done. The instrument works, and it has produced exploratory evidence on {d.EVALUATED} groups.</div>', 3, "rise") + '</div>')
+            D(f'<div class="lead" style="margin-top:20px;width:1000px">Which family leads depends on the fault, on the information read and on how a member is chosen. Exploratory: no confirmatory run.</div>', 3, "rise") + '</div>')
     deck.add("conclusion", "sun", "Conclusion", None, body, [
         "To conclude, three statements.",
         "[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why there are five protocols and a temporal-batch path.",
-        f"[step 2] Second, the corpus of {n_g} groups, the protocol engine and the platform are built, checked and documented.",
+        f"[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of {n_g} groups, the engine and the platform behind it are built and checked.",
         f"[step 3] Third, the step that would give a scientific answer, the sealed run on the confirmatory cohort, has not been taken: it is not feasible with the present corpus, which has {d.PROG['usable_cap']} usable unexposed clusters against {d.PROG['required']} required, and it has not been authorised. What I can show is that the instrument works and has produced exploratory evidence: a fail-closed engine, an observable pipeline, an exploratory AIOps layer, verification of the code, and cluster-level studies on part of the corpus. It is not a ranking of detectors, and I would rather you hold me to that sentence.",
         "Thank you. I am happy to take questions; the backup slides cover the statistics, the accounting and the full inventories.",
     ], steps=3, layout="closing", kicker="Conclusion", status=False)

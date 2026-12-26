@@ -8,7 +8,7 @@ status and decisions live in `docs/thesis-remediation/` and `docs/roadmap/`; thi
 | Deliverable | Location | Tracked | Built result | Command |
 |---|---|---|---|---|
 | Manuscript (IEEEtran, 19 pages) | `paper/` | yes: sources, generators, figures, bibliography, `main.pdf` | `paper/main.pdf` | `make paper` (`paper/build.sh`) |
-| Defence deck (cobalt, 49 main slides and 9 backups) | `slides/` | yes: sources, engine, QA scripts, `deck.html`, `deck.pdf`, notes, inventory | `slides/deck.html`, `slides/deck.pdf` | `make slides` |
+| Defence deck (cobalt, 50 main slides and 9 backups) | `slides/` | yes: sources, engine, QA scripts, `deck.html`, `deck.pdf`, notes, inventory | `slides/deck.html`, `slides/deck.pdf` | `make slides` |
 
 Tracking the manuscript and the deck is a storage decision. It is not a release: nothing is deployed, hosted, given a DOI,
 published as a release or uploaded to an external service, and none of it carries analytics. Publishing needs a separate,
