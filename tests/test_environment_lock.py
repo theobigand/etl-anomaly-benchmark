@@ -182,13 +182,11 @@ def test_the_command_writes_the_linux_lock_with_the_result_versions_held_to_the_
 
 
 def test_the_committed_linux_lock_is_hashed_and_agrees_with_the_macos_result_versions():
-    from verification import release
-
     text = (LOCK / lock_environment.LINUX_LOCK).read_text()
     entries = [line for line in text.splitlines() if line and not line.startswith("#")]
     assert entries and all(
         re.fullmatch(r"[\w.-]+==[\w.!+-]+ --hash=sha256:[0-9a-f]{64}", e) for e in entries
     )
     pinned = {line.split("==")[0]: line.split("==")[1].split()[0] for line in entries}
-    for package, found in release.locked_versions().items():
+    for package, found in lock_environment.locked_versions().items():
         assert pinned[package] == found, package

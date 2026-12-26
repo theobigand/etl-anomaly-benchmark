@@ -193,10 +193,8 @@ def test_the_default_environment_and_folder_are_the_repository_ones(monkeypatch,
 def test_the_linux_command_resolves_with_the_held_versions_and_writes_the_lock(
     monkeypatch, tmp_path, capsys
 ):
-    from verification import release
-
     seen = {}
-    monkeypatch.setattr(release, "locked_versions", lambda: {"numpy": "2"})
+    monkeypatch.setattr(le, "locked_versions", lambda: {"numpy": "2"})
     monkeypatch.setattr(le, "project_requirements", lambda: ["numpy"])
 
     def resolve(requirements, held, workdir):

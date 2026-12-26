@@ -549,10 +549,6 @@
    "level": "L4",
    "reason": "Carrier eligibility, typed ground truth and severity runs determine evaluated populations."
   },
-  "research/portfolio.py": {
-   "level": "L2",
-   "reason": "It builds the portfolio case study from a template whose figures are placeholders resolved from the KPI catalog and the scripted investigation, so a defect changes a presentation document, never a scientific result; an unresolved placeholder is an error, it reads no benchmark view and no scientific code imports it."
-  },
   "research/prevalence_shift.py": {
    "level": "L4",
    "reason": "Label-shift formulas, positive and negative denominators and fixed-threshold alert, precision and recall under simulated prevalence govern the T169 conclusions."
@@ -592,10 +588,6 @@
   "research/representations.py": {
    "level": "L3",
    "reason": "Builds the feature matrix the learned detectors of the rules-versus-models comparison score, from training rows only, so a defect changes what those detectors can see (text-fault signals, missing indicators, unseen levels) and would bias the comparison between conditions, or leak test statistics into the fit; it fits no detector and reads no dataset view of its own."
-  },
-  "research/roadmap_tasks.py": {
-   "level": "L2",
-   "reason": "It validates the roadmap task list that the synchronization workflow checks: a defect lets an inconsistent or incomplete roadmap pass or blocks a valid one, never a scientific result; no scientific code imports it."
   },
   "research/root_cause.py": {
    "level": "L2",
@@ -948,25 +940,13 @@
    "level": "L4",
    "reason": "Dataset-source hashes and required inventory enforce the pool integrity contract."
   },
-  "verification/protection.py": {
-   "level": "L3",
-   "reason": "Read-only protection-policy checks describe whether required verification can be bypassed. Reclassified from L4 to L3 by the owner on 2026-11-13: describes protection state and does not itself block anything."
-  },
   "verification/real_acquire.py": {
    "level": "L4",
    "reason": "Source allowlists, redirects and content hashes enforce acquired dataset identity."
   },
-  "verification/real_preflight.py": {
-   "level": "L3",
-   "reason": "Revision, dataset, environment and transfer checks determine admissible REAL execution. Reclassified from L4 to L3 by the owner on 2026-11-13: pre-flight before a REAL run; the run is re-verified by hashes and dimensions afterwards."
-  },
   "verification/refresh_profile.py": {
    "level": "L3",
    "reason": "Measured coverage and current source revision determine the reported verification profile. Reclassified from L4 to L3 by the owner on 2026-11-13: reports a measured verification profile; a wrong profile is visible in the report."
-  },
-  "verification/release.py": {
-   "level": "L4",
-   "reason": "Required evidence, lineage and policy decisions determine release certification."
   },
   "verification/reproduce.py": {
    "level": "L4",

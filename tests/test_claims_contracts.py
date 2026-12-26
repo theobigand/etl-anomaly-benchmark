@@ -116,7 +116,6 @@ def _valid_envelopes(monkeypatch):
         ("pyproject.toml", True),
         ("environment.yml", True),
         ("verification/x.py", True),
-        ("verification/release_policy.json", True),
         ("verification/mutation_scope.json", True),
         ("verification/mutation_risk_policy.json", True),
         ("verification/other.json", False),

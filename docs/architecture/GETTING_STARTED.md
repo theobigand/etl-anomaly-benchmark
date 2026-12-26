@@ -52,5 +52,5 @@ it removes its containers and volumes when it ends.
 
 ## 4. Reading order
 
-`docs/roadmap/ROADMAP.md` (the issues and their order), `docs/architecture/adr/` (one decision record per component),
+`docs/roadmap/RESEARCH_ROADMAP.md` (current priorities), `docs/architecture/adr/` (one decision record per component),
 `docs/roadmap/ELT.md`, `OBSERVABILITY_E2E.md`, `COMPONENT_CHECKS.md`.

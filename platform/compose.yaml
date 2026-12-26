@@ -190,16 +190,6 @@ services:
       timeout: 3s
       retries: 30
 
-  # core: the research tooling that needs nothing but the standard library (no platform service)
-  core:
-    <<: *hardening
-    profiles: [core]
-    build: {context: ., dockerfile: tools.Dockerfile}
-    working_dir: /repo
-    volumes: ["..:/repo:ro"]
-    command: ["python", "research/roadmap_tasks.py", "docs/thesis-remediation"]
-    mem_limit: 256m
-
   # elt: DuckDB over Parquet (ADR-0004)
   elt:
     <<: *hardening

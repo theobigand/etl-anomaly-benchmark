@@ -1,20 +1,16 @@
 # Thesis deliverables: build, maintenance and storage
 
-Last updated 2026-12-07. This page covers the manuscript, the defence deck. Scientific
-status and decisions live in `docs/thesis-remediation/` and `docs/roadmap/`; this page does not restate them.
+How to build the manuscript and the presentation decks. Both are working versions that change with the research
+(`../roadmap/RESEARCH_ROADMAP.md`).
 
 ## What is tracked
 
 | Deliverable | Location | Tracked | Built result | Command |
 |---|---|---|---|---|
-| Manuscript (IEEEtran, 19 pages) | `paper/` | yes: sources, generators, figures, bibliography, `main.pdf` | `paper/main.pdf` | `make paper` (`paper/build.sh`) |
-| Defence deck (cobalt, 50 main slides and 9 backups) | `slides/` | yes: sources, engine, QA scripts, `deck.html`, `deck.pdf`, notes, inventory | `slides/deck.html`, `slides/deck.pdf` | `make slides` |
+| Manuscript (IEEEtran) | `paper/` | yes: sources, generators, figures, bibliography, `main.pdf` | `paper/main.pdf` | `make paper` (`paper/build.sh`) |
+| Defence deck (main slides and backups) | `slides/` | yes: sources, engine, QA scripts, `deck.html`, `deck.pdf`, notes, inventory | `slides/deck.html`, `slides/deck.pdf` | `make slides` |
 
-Tracking the manuscript and the deck is a storage decision. It is not a release: nothing is deployed, hosted, given a DOI,
-published as a release or uploaded to an external service, and none of it carries analytics. Publishing needs a separate,
-explicit owner request. The repository is public, so what is tracked here is visible to anyone who can read it.
-
-outputs and are not tracked.
+Rendered images and contact sheets are regenerated outputs and are not tracked.
 
 ## Build from a clean checkout
 
@@ -26,9 +22,6 @@ outputs and are not tracked.
 3. Deck: `python slides/build.py` regenerates `deck.html`, `notes.md`, `inventory.tsv` and `facts.json`; `python slides/render.py pdf`
    writes `deck.pdf`; `python slides/qa.py` runs the layout, motion and axe-core checks (Node, Playwright 1.62, axe-core 4.14.1,
    a Chromium found by `render.py`) (`slides/README.md`).
-   `start.sh --refresh-data` re-exports its data from the repository.
-   The export fails on a broken page link, an unknown generated value, a missing source file or a study, detector or
-   technology without a page, and marks a page whose sources changed since it was last checked. After checking such pages,
 
 ## Where the numbers come from
 
@@ -41,7 +34,7 @@ deliverables only by regeneration.
 After any content change (datasets, protocols, detectors, architecture, results, metrics, limitations):
 
 1. regenerate the manuscript (`make paper`) and the deck (`make slides`);
-3. run the checks below and look at the rendered pages and slides.
+2. run the checks below and look at the rendered pages and slides.
 
 ## Checks
 
@@ -64,24 +57,3 @@ Re-measure mutation only for modules whose source changed.
 - Tests and mutation runs use bounded scratch (`TMPDIR` under the job directory), never copy `experiments/results`,
   `verification/evidence` or datasets, and keep at least 20 GB free before expensive runs.
 - Do not remove a worktree, branch or scratch directory before confirming that every gitignored result is in the store.
-
-## Integration state and remaining owner actions
-
-- Integrated through the pull request that merged `feat/corpus-utilization-extension-2026-12-06` into `main` with a merge commit
-  (find it with `git log --merges --first-parent main -3`). Published scope: the repository changes audited on 2026-12-06,
-  including `paper/legacy/` (previously published files that the evidence manifest hash-pins).
-  artifacts, restricted datasets, reserved outcomes, credentials and personal files. No Pages site, release, DOI or upload.
-- Scientific state: 235 groups in 231 clusters; 185 groups in 184 clusters evaluated (E4 added 89 in 89); 50 unevaluated, each with a
-  disposition; E4 3,363 attempts (3,243 completed, 112 failed, 8 timed out, kept as recorded). Confirmatory execution stays locked:
-  416 clusters required, 22 usable unexposed, deficit 394.
-- Mutation testing is a maintenance requirement, not an objective: re-measure a governed module only when its source changes
-  meaningfully, under the existing tiers; never chase 100 percent. Historical aggregate scores in the manuscript are not current
-  measurements.
-- Owner actions that remain: lift the confirmatory lock only with new independent clusters and a recorded
-  authorisation; any publication beyond this repository. Dedicated backups are discontinued
-  (`../roadmap/APPROVED_DECISIONS_2026-12-26_BACKUPS.md`).
-
-## Local notes
-
-Personal decision, study and defence-preparation notes are not part of the repository. They are kept in
-`Master Thesis Bootcamp/thesis-local-notes/`, outside the repository.

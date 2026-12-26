@@ -8,23 +8,23 @@ It asks when learned anomaly detectors find data-quality faults in ETL-style loa
 
 > Theo Bigand, ESILV M2 Data and AI, 2026-2027
 
-## Publications
+## Manuscript and presentations
 
-- **Manuscript (version-controlled, not a release):** [`paper/`](paper/) (IEEEtran), built PDF [`paper/main.pdf`](paper/main.pdf); numbers and tables are generated from the archived evidence (`paper/build.sh`, `make paper`).
-- **Defence deck (version-controlled, not a release):** [`slides/`](slides/) (cobalt identity), runnable [`slides/deck.html`](slides/deck.html) and [`slides/deck.pdf`](slides/deck.pdf) (`make slides`, `make verify-slides`); technical companion deck [`slides/tech/`](slides/tech/).
-- Build, maintenance and storage commands: [`docs/maintenance/THESIS_DELIVERABLES.md`](docs/maintenance/THESIS_DELIVERABLES.md). Tracking the manuscript and the deck is not a release, a DOI or a deployment.
+- **Manuscript:** [`paper/`](paper/) (IEEEtran), built PDF [`paper/main.pdf`](paper/main.pdf); numbers and tables are generated from the archived evidence (`paper/build.sh`, `make paper`).
+- **Presentation deck:** [`slides/`](slides/) (cobalt identity), runnable [`slides/deck.html`](slides/deck.html) and [`slides/deck.pdf`](slides/deck.pdf) (`make slides`, `make verify-slides`); technical companion deck [`slides/tech/`](slides/tech/).
+- Build, maintenance and storage commands: [`docs/maintenance/THESIS_DELIVERABLES.md`](docs/maintenance/THESIS_DELIVERABLES.md).
 <!-- corpus-state: written by tools/generate_reference.py -->
 - **Corpus and evidence state (2026-12-24):** 235 registered dataset records (231 provenance units); exploratory studies have stored runs on 183 records (182 units) and, separately, on 25 newly acquired tables; 23 records are reserved, unexposed and never evaluated. No confirmatory study has been run. See [`docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md`](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md).
 <!-- /corpus-state -->
 
 ## Status
 
-The manuscript, both decks and the engineering platform are built. The thesis is not submitted: the author's final reading and the submission remain.
+The research is in progress. The manuscript is a working version that changes as studies are completed.
 
-- What the results do and do not support: the [manuscript](paper/main.pdf) and the [claim-to-evidence map](docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-26.md)
-- Frozen list of studies and run counts: [exploratory evidence baseline](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md)
+- Results and their limits: the [manuscript](paper/main.pdf) and the [claim-to-evidence map](docs/roadmap/CLAIM_EVIDENCE_MAP_2026-12-26.md)
+- What comes next: the [research roadmap](docs/roadmap/RESEARCH_ROADMAP.md) and the open [issues](https://github.com/theobigand/etl-anomaly-benchmark/issues)
+- Studies and run counts up to 2026-12-24: [exploratory evidence baseline](docs/roadmap/EXPLORATORY_EVIDENCE_BASELINE_2026-12-24.md)
 - How to reproduce: [reproduction record](docs/roadmap/REPRODUCTION_2026-12-24.md)
-- What is left: [remaining obligations](docs/roadmap/REMAINING_OBLIGATIONS_2026-12-24.md) and the open [issues](https://github.com/theobigand/etl-anomaly-benchmark/issues)
 
 ## Datasets
 
@@ -51,7 +51,7 @@ The research and operational warehouse (`make warehouse`, `docs/roadmap/WAREHOUS
 (`docs/roadmap/SLO.md`) and the project workflows with and without Airflow (`docs/roadmap/ORCHESTRATION.md`) read committed
 facts, the project's own job records and synthetic data; they produce no scientific result.
 
-The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL, Kafka) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`. Ingestion connectors: `docs/roadmap/CONNECTORS.md`; processing engine comparison: `docs/roadmap/ENGINE_COMPARISON.md`; event transport: `docs/architecture/decisions/DR-0005-event-transport.md`; metrics, traces and the investigation path: `docs/roadmap/OBSERVABILITY_E2E.md`; operational model, incident diagnosis, console and MLflow: `docs/roadmap/AIOPS_SYSTEM.md`. Research governance (experiment vs. code-change DoR/DoD, audited verification layers, certification semantics, and continuous publication maintenance) is consolidated in `docs/thesis-remediation/GOVERNANCE_DOR_DOD.md`.
+The optional platform components (DuckDB, dbt, Airflow, MLflow, observability, Spark, PostgreSQL, Kafka) have their own environments and commands: `docs/architecture/GETTING_STARTED.md`. Ingestion connectors: `docs/roadmap/CONNECTORS.md`; processing engine comparison: `docs/roadmap/ENGINE_COMPARISON.md`; event transport: `docs/architecture/decisions/DR-0005-event-transport.md`; metrics, traces and the investigation path: `docs/roadmap/OBSERVABILITY_E2E.md`; operational model, incident diagnosis, console and MLflow: `docs/roadmap/AIOPS_SYSTEM.md`.
 
 ## Platform demonstration
 
@@ -101,7 +101,6 @@ make test-failed       # rerun the tests that failed last time
 make verify-deep       # managed four-root mutation campaign with per-risk thresholds
 make verify-faults     # deliberate defects on a temporary copy must fail a test
 make verify-real       # all three research datasets must match the manifest
-make verify-release    # certify the evidence required by verification/release_policy.json (local report, not an attestation)
 make clean             # remove generated artifacts
 ```
 
@@ -143,8 +142,8 @@ on Cardio, and 0.512 to 0.023 on Water Quality. The score ranking and AP
 do not change with the threshold.
 
 The [verification protocol](verification/README.md) records current coverage,
-the mutation campaign and the checks required before a thesis release. The
-repository-wide verification status is currently **INCOMPLETE**.
+and the software checks.
+Passing them does not show that a scientific conclusion is valid.
 
 ```bash
 python experiments/run_benchmark.py --dataset water_quality --seeds 42
@@ -250,7 +249,7 @@ result, and it exercises the pipeline on real missing data.
 
 ## Layout
 
-Besides the package below: `research/` holds the studies and their executor, `verification/` the registrations, reports and archived evidence, `contracts/` the shared data contracts, `platform/` the optional services, and `docs/` the roadmap and architecture records. The pipeline is split into reusable stages. The demo (`make pipeline`) and the benchmark (`make benchmark`) share them: the benchmark sends each detector through the same `detect()` stage, which is what lets it measure latency on the real pipeline path.
+Besides the package below: `research/` holds the studies and their executor, `verification/` the registrations, reports and archived evidence, `contracts/` the shared data contracts, `platform/` the optional services, and `docs/` the research roadmap, study protocols and architecture records. The pipeline is split into reusable stages. The demo (`make pipeline`) and the benchmark (`make benchmark`) share them: the benchmark sends each detector through the same `detect()` stage, which is what lets it measure latency on the real pipeline path.
 
 ```
 etl-anomaly-benchmark/
@@ -322,7 +321,3 @@ class MyDetector(Detector):
 ```
 
 Then add one line to `src/etl_benchmark/registry.py`, and both the demo and the benchmark pick it up. The PyOD wrappers (`quality/ml.py`) follow this interface through a small `PyODDetector` base; `AutoencoderDetector` reuses that base, and the LSTM-AE will do the same through `quality/windows.py`. A detector listed in the registry is checked by `tests/test_registry_contract.py`, so a new one cannot be added without passing the common fit / predict / score and leakage checks. Learned models stay opt-in (`DEEP_NAMES`) until `verification/deep_models.md` is satisfied. A PyOD neural model goes through `TorchDetector` in `quality/deep.py`, which fixes the seed and the arguments the protocol needs; if PyOD's scoring depends on the other scored rows (as it did for ECOD, COPOD, DIF and the VAE), a subclass in `quality/_torch_models.py` or a model in `quality/ml.py` fixes it, and the batch-independence contract test must pass.
-
-## License
-
-MIT (to add before any publication).

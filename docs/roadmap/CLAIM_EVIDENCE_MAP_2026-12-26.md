@@ -71,5 +71,5 @@ The manuscript does not quote the figure.
 
 97.6% (all mutants) and 95.7% (scientific scope) come from the archived campaign and are historical; they
 were not rerun at the current revision. The count of modules with a focused record matching today's source
-is recomputed at each paper build (258 of 317 on 2026-12-26). Passing software checks does not show that a
+is recomputed at each paper build (252 of 315 on 2026-12-26). Passing software checks does not show that a
 scientific conclusion is valid.

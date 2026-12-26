@@ -34,7 +34,7 @@ counts and measurements already recorded in the evidence.
   small collection and not real operations); root-cause precision is over diagnosed records and is always read with
   `aiops.root_cause_coverage`, because the slow-run kind has no record and abstentions are not counted as correct.
 * **A coverage figure names its stage.** Acquired, structurally compatible, executable, executed, evaluated and included are
-  different counts (`docs/roadmap/ROADMAP.md`); a group that is executable is not executed.
+  different counts; a group that is executable is not executed.
 * **The value is today's value.** The table is a snapshot; regenerate it with the command above. A figure moves when its
   evidence moves (for example the reproducibility KPI falls when a module changes without a new focused record).
 * **Cost and telemetry KPIs are measurements** on one machine with a stated number of repeats (`BACKEND_BENCHMARK.md`,

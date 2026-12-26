@@ -27,7 +27,6 @@ Source: [technology_register.json](../architecture/technology_register.json).
 | Grafana Alloy | demonstrated only | `platform/config/alloy.alloy` |
 | Grafana Tempo | demonstrated only | `platform/demo.sh tracing` checks it, then removes it |
 | OpenTelemetry and structlog | demonstrated only | `platform/demo.sh tracing` |
-| Command line model client | restricted | `python tools/research_assistant.py ask "..."` |
 | Apache Airflow | optional | `platform/demo.sh orchestration` |
 | Apache Superset | optional | `platform/demo.sh bi` |
 | Grafana | optional | `platform/demo.sh observability` |
@@ -313,19 +312,6 @@ Source: [technology_register.json](../architecture/technology_register.json).
 * **Resources:** negligible to about 8 % wall time at 1,000 rows
 * **Limits:** opt-in; off in scientific runs unless requested
 * **Without it:** the code runs unchanged with the packages absent
-
-## Command line model client (restricted)
-
-* **Responsibility:** Answers research-support questions from retrieved excerpts of tracked files; every answer is verified against them or withheld.
-* **Why it is present:** evidence discovery and claim checks against the project's own files
-* **Implemented in:** `tools/research_assistant.py`
-* **Inputs:** tracked documentation and paper text on an allowlist
-* **Outputs:** verdict, short answer, quotes, audit log
-* **Used by:** a person
-* **Verified by:** 17 fixed tasks against a rule baseline, three repeated runs; unit tests in CI
-* **Resources:** one call of about 4,000 input tokens per question on an existing subscription
-* **Limits:** the excerpts leave the machine to the provider; reading aid, not a review
-* **Without it:** `search` mode and the rule baseline work offline
 
 ## Apache Airflow (optional)
 

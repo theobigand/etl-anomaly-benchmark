@@ -24,6 +24,5 @@ def test_critical_label_metric_and_evidence_controls_are_not_downgraded():
         "verification/mutation_policy.py",
         "verification/mutation_catalog.py",
         "verification/evidence_schema.py",
-        "verification/release.py",
     ]:
         assert policy["units"][name]["level"] == "L4", name

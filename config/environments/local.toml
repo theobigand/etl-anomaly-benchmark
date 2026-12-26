@@ -4,4 +4,4 @@ max_workers = 2
 scratch_budget_gb = 10.0
 
 [platform]
-compose_profiles = ["core", "observability"]
+compose_profiles = ["observability"]

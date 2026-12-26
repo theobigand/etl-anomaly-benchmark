@@ -10,8 +10,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 
-from tests.test_evidence_schema import ENVIRONMENT, SOURCE, _deep, _fast, _matrix
-from verification import archive_evidence, evidence_schema, refresh_profile, release, scaling
+from tests.test_evidence_schema import _deep, _fast, _matrix
+from verification import archive_evidence, evidence_schema, refresh_profile, scaling
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -221,72 +221,6 @@ def test_result_missing_its_fields_is_malformed_not_a_crash(tmp_path):
     doc = _fast(tmp_path)
     doc["result"] = {}
     assert any("malformed" in p for p in evidence_schema.validate(doc))
-
-
-def test_archive_lineage_separates_legacy_records_from_broken_ones(tmp_path):
-    good_v2 = {
-        "fingerprint_recipe": 2,
-        "scientific_fingerprint": __import__(
-            "experiments.provenance", fromlist=["x"]
-        ).scientific_fingerprint(),
-    }
-    (tmp_path / "run_new.json").write_text(json.dumps(good_v2))
-    (tmp_path / "run_old.json").write_text(
-        json.dumps({"source_fingerprint": "0" * 64, "worktree_dirty": False})
-    )
-    (tmp_path / "run_dirty.json").write_text(json.dumps({**good_v2, "worktree_dirty": True}))
-    result = release.archive_lineage(tmp_path)
-    assert result["legacy"] == ["run_old"]
-    assert result["dirty"] == ["run_dirty"]
-    assert "run_new" not in result["problems"] and "run_dirty" not in result["problems"]
-    assert result["problems"]["run_old"]
-
-
-def test_archive_lineage_judges_performance_evidence_by_the_measurement_fingerprint(tmp_path):
-    provenance = __import__("experiments.provenance", fromlist=["x"])
-    bound = {
-        "measurement_recipe": 1,
-        "measurement_fingerprint": provenance.measurement_fingerprint(),
-    }
-    (tmp_path / "scaling.json").write_text(json.dumps(bound))
-    assert release.archive_lineage(tmp_path)["performance"] == {"scaling": ("BOUND", [])}
-    (tmp_path / "scaling.json").write_text(
-        json.dumps({**bound, "measurement_fingerprint": "0" * 64})
-    )
-    state, reasons = release.archive_lineage(tmp_path)["performance"]["scaling"]
-    assert state == "STALE" and reasons
-    (tmp_path / "scaling.json").write_text(json.dumps({"source_revision": "a" * 40}))
-    assert release.archive_lineage(tmp_path)["performance"]["scaling"] == ("LEGACY", [])
-    (tmp_path / "scaling.json").unlink()
-    assert release.archive_lineage(tmp_path)["performance"] == {}
-
-
-def test_reference_hashes_read_the_manifest(tmp_path):
-    (tmp_path / "manifest.json").write_text(
-        json.dumps({"datasets": {"a": {"sha256": "1" * 64}, "b": {}}})
-    )
-    assert release.reference_hashes(tmp_path) == {"a": "1" * 64, "b": None}
-
-
-def test_release_command_certifies_nothing_on_an_unfinished_repository(tmp_path):
-    assert ENVIRONMENT and SOURCE  # shared fixtures are importable
-    done = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "verification.release",
-            "--evidence",
-            str(tmp_path),
-            "--output",
-            str(tmp_path / "r.json"),
-        ],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert done.returncode == 1
-    assert json.loads((tmp_path / "r.json").read_text())["status"] != "CERTIFIED"
 
 
 @pytest.mark.parametrize("module", ["archive_evidence", "refresh_profile", "scaling"])

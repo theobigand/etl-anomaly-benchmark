@@ -53,7 +53,6 @@ make docs       Regenerate the technical references, the deck and the manuscript
 make mutation-focus MODULE=m  Focused mutmut run of one module (development feedback, not evidence)
 make verify-tools Enforce 100% line/branch coverage of verification/ (measured in the verify-fast pytest run)
 make verify-reproduce Controlled cardio reproduction (archive, same and locked environment), write evidence
-make verify-release Certify the evidence required by verification/release_policy.json for the current clean revision
 make verify-all   Run all three verification profiles
 make pipeline   Run the ETL pipeline demo (sorts data with one detector)
 make benchmark       Benchmark on Credit Card Fraud (5 seeds, stratified split)

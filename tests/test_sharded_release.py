@@ -11,10 +11,9 @@ import pytest
 from tests import owner_review
 from tests.test_evidence_schema import EXECUTION, SOURCE
 from tests.test_mutation_shards import _git_repository
-from tests.test_release_gate import _assess, _docs
 from tests.verifier.test_mutation_run import SOURCE as MODULE
 from tests.verifier.test_mutation_run import _repository
-from verification import evidence_schema, mutation_campaign, release
+from verification import evidence_schema, mutation_campaign
 from verification import mutation_shards as shards
 
 
@@ -83,30 +82,6 @@ def test_a_failing_sharded_campaign_is_a_failed_profile_with_its_evidence_bound(
     assert set(doc["artifacts"]) >= {"plan.json", "evidence-shard-0.json"}
 
 
-def _release(tmp_path, doc):
-    docs = _docs(tmp_path)
-    docs["deep"] = doc
-    return _assess(tmp_path, docs, policy=release.load_policy())
-
-
-@pytest.mark.parametrize("outcomes", [("killed", "killed"), ("killed", "survived")])
-def test_sharded_evidence_never_produces_a_certification_here(tmp_path, outcomes):
-    _, manifests = _campaign(tmp_path, outcomes=outcomes)
-    report = _release(tmp_path, _doc(tmp_path, manifests))
-    assert report["status"] != "CERTIFIED"
-    assert report["profiles"]["deep"] in {"INCOMPLETE", "FAIL"}
-
-
-def test_a_forged_pass_status_is_rejected_by_recomputation(tmp_path):
-    _, manifests = _campaign(tmp_path)
-    doc = _doc(tmp_path, manifests)
-    doc["status"] = "PASS"
-    problems = evidence_schema.validate(doc, root=tmp_path)
-    assert any("differs from the recomputed result" in p or "not supported" in p for p in problems)
-    report = _release(tmp_path, doc)
-    assert report["status"] == "REJECTED" and report["profiles"]["deep"] == "INVALID"
-
-
 def test_a_tampered_manifest_or_plan_is_detected_by_the_bound_hashes(tmp_path):
     _, manifests = _campaign(tmp_path)
     doc = _doc(tmp_path, manifests)
@@ -157,13 +132,6 @@ def test_a_nonzero_native_exit_or_foreign_mutmut_keeps_the_campaign_incomplete(
     assert doc["status"] == "INCOMPLETE" and "3.8.0" in doc["result"]["reason"]
 
 
-def test_historical_global_evidence_cannot_satisfy_the_current_policy(tmp_path):
-    docs = _docs(tmp_path)
-    report = _assess(tmp_path, docs, policy=release.load_policy())
-    assert report["status"] == "REJECTED"
-    assert "risk-tiered campaign evidence" in " ".join(report["reasons"])
-
-
 def test_the_reviewed_equivalence_file_is_bound_into_the_sharded_campaign(tmp_path):
     _, manifests = _campaign(tmp_path, outcomes=("killed", "survived"))
     (tmp_path / "verification/mutation_equivalence.json").write_text(
@@ -188,17 +156,6 @@ def test_the_sharded_status_rule_requires_a_controller_proof_to_pass(tmp_path):
         mutation_campaign.validate_current({**result, "paths": {"plan": "plan.json"}}, tmp_path)
 
 
-def test_a_forged_execution_binding_is_rejected_by_current_input_recomputation(tmp_path):
-    _, manifests = _campaign(tmp_path)
-    doc = _doc(tmp_path, manifests)
-    doc["result"]["execution_binding"] = "controller-proof"
-    doc["status"] = "PASS"
-    problems = evidence_schema.validate(doc, root=tmp_path)
-    assert any("does not match current inputs" in p for p in problems)
-    report = _release(tmp_path, doc)
-    assert report["status"] == "REJECTED" and report["profiles"]["deep"] == "INVALID"
-
-
 def test_the_evidence_command_wraps_a_sharded_campaign(tmp_path, capsys):
     _, manifests = _campaign(tmp_path)
     output = tmp_path / "deep.json"
@@ -220,22 +177,3 @@ def test_a_caller_supplied_environment_is_kept_unchanged(tmp_path):
     )  # fmt: skip
     assert doc["environment"] == environment
     assert any("environment differs" in p for p in evidence_schema.validate(doc, root=tmp_path))
-
-
-def test_mutation_evidence_must_come_from_the_required_platform(tmp_path, monkeypatch):
-    monkeypatch.setattr(shards.mutation_cache, "stable_platform", lambda: "Darwin-arm64")
-    _, manifests = _campaign(tmp_path)
-    report = _release(tmp_path, _doc(tmp_path, manifests))
-    assert any("must come from a Linux environment" in reason for reason in report["reasons"])
-    assert report["status"] == "REJECTED"
-
-
-def test_the_platform_requirement_is_part_of_the_release_policy():
-    assert release.load_policy()["deep_platform"] == "Linux"
-
-
-def test_linux_evidence_is_not_rejected_for_its_platform(tmp_path, monkeypatch):
-    monkeypatch.setattr(shards.mutation_cache, "stable_platform", lambda: "Linux-x86_64-glibc-2.43")
-    _, manifests = _campaign(tmp_path)
-    report = _release(tmp_path, _doc(tmp_path, manifests))
-    assert not any("must come from" in reason for reason in report["reasons"])

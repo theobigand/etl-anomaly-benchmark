@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start one runtime profile alone, check that it works, restart it, and shut it down cleanly (#142).
-# Usage: platform/smoke.sh core|elt|etl|relational|mlops|orchestration|observability [--keep]
+# Usage: platform/smoke.sh elt|etl|relational|mlops|orchestration|observability [--keep]
 # Credentials are generated for this run only and never written to disk.
 set -euo pipefail
 profile="${1:?profile}"; keep="${2:-}"
@@ -18,7 +18,7 @@ wait_http() { # url, seconds
 ok() { echo "ok: $*"; }
 
 case "$profile" in
-core|elt|etl) ;; # one-shot tools: run by the checks below
+elt|etl) ;; # one-shot tools: run by the checks below
 *) "${compose[@]}" up -d --wait --wait-timeout 300 ;;
 esac
 "${compose[@]}" config --format json | python3 -c '
@@ -99,10 +99,6 @@ import json, sys
 names = sorted(d["name"] for d in json.load(sys.stdin))
 assert names == ["Loki", "Prometheus", "Tempo"], names
 ' ; ok "grafana provisioned its three data sources"
-  ;;
-core)
-  out="$("${compose[@]}" run --rm core 2>/dev/null | tail -1)"
-  echo "$out" | grep -q '^Verified [0-9]* tasks$' ; ok "the research tooling runs with no platform service: $out"
   ;;
 elt)
   "${compose[@]}" run --rm elt python -c '

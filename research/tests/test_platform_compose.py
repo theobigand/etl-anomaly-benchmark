@@ -10,7 +10,6 @@ COMPOSE = yaml.safe_load((ROOT / "platform" / "compose.yaml").read_text())
 SERVICES = COMPOSE["services"]
 EXPECTED = set(
     [
-        "core",
         "etl",
         "elt",
         "relational",
