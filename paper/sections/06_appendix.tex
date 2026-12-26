@@ -1,3 +1,5 @@
+\renewcommand{\arraystretch}{1.0}% appendix: standard row spacing and tighter float gaps
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}\setlength{\dbltextfloatsep}{10pt plus 2pt minus 3pt}
 \section{Corpus Inventory}
 \label{app:matrix}
 \subsection{Categories, domains and protocols}
@@ -49,7 +51,7 @@ At allocation time (2026-11), \nExposed{} of the \nClusters{} clusters carried d
 \lbot
 \end{tabular}
 \end{table}
-The allocation is a plan, not a record of use. The pilot and the exploratory panels were drawn after allocation, under the delegated decisions of Section~\ref{sec:exploratory-program}, and they used groups of several design-time cohorts (Table~\ref{tab:roleuse}): most pilot, the first study and the structural study groups carry the design-time role of confirmatory holdout, which is why the holdout that remains unexposed is much smaller than the allocated one. What remains usable for confirmation is defined by the exposure ledger and not by the design-time cohort. At allocation, \dAvailPilot{} unexposed holdout units met the floors of the primary contrast; the first study later used \dEOneEval{} of them for exploration, \dUsable{} remain unused and unexposed, and \dUsableStrict{} of those meet the floor strictly (Section~\ref{sec:capacity}).
+The allocation is a plan, not a record of use. The pilot and the exploratory panels were drawn after allocation, under the delegated decisions of Section~\ref{sec:exploratory-program}, and they used groups of several design-time cohorts (Table~\ref{tab:roleuse}): most pilot, the first study and the structural study groups carry the design-time role of confirmatory holdout, which is why the holdout that remains unexposed is much smaller than the allocated one. What remains usable for confirmation is defined by the exposure ledger and not by the design-time cohort. At allocation, \dAvailPilot{} unexposed holdout units met the floors of the primary contrast; the first study later used \dEOneEval{} of them for exploration, \dUsable{} remain unused and unexposed, and \dUsableStrict{} of those are strictly eligible (Section~\ref{sec:capacity}).
 \begin{table}[t]
 \caption{Design-time cohort (P pilot candidate, H confirmatory holdout, T plumbing, F below floor, X outcome-exposed) of the groups used by each exploratory study and of the reserve, in groups. The reserve rows are the groups held in reserve.}
 \label{tab:roleuse}
@@ -437,7 +439,7 @@ Archived studies of Section~\ref{sec:archived}, not registered results.
 \caption{The live verification run on synthetic fixtures. Each step was verified with stored artifacts.}
 \label{tab:e2e}
 \centering\footnotesize
-\begin{tabular}{@{}rL{2.3cm}L{4.9cm}@{}}
+\begin{tabular}{@{}rL{2.6cm}L{5.4cm}@{}}
 \ltop
 \hd{\#} & \hd{Step} & \hd{Content}\\
 \lmid

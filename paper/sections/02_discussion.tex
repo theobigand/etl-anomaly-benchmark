@@ -1,5 +1,26 @@
 \section{Discussion}
 \label{sec:discussion}
+\paragraph{Why the comparisons depend}
+Four choices move the result as much as the detector does: which mechanism and generator produce the fault, what information a method reads, whether a family is judged by its average or its best member, and where the threshold sits. A benchmark that fixes one generator, gives rules domain knowledge without saying so, or picks a threshold with test labels can reach a clear ranking that these data do not support.
+
+\paragraph{Relation to earlier work}
+That no family wins in general agrees in kind with benchmarks of tabular and time-series detectors, where the leading method depends on the anomaly type or the dataset~\cite{han2022adbench,goldstein2016comparative,paparrizos2022tsbuad}. Bouman et al.\ recommend a nearest-neighbour detector when the anomaly type is unknown~\cite{bouman2024howmany}; here no rank combination of classical detectors beat it either, on a different corpus and a different measure. Wu and Keogh's warning that benchmark anomalies can be trivial~\cite{wu2021current} applies to injected faults, and the generator sensitivity above is a form of it. REIN's point that cleaning tools differ by the signals they are given~\cite{abdelaal2023rein} recurs as the information-access gap. Conformal theory explains why a finite clean sample guarantees a false-alert rate only on average~\cite{bates2023testing}. None of these agreements is numerical: prevalence, injection, unit and operating point differ, so a ROC area, an $F_2$ value or a recall at another alert volume cannot be set beside the figures here.
+
+\paragraph{Why negative results matter here}
+Fusion, rank combination, method selection, temporal representations, recalibration and hybrid pipelines were each a reasonable way to do better. None did under its registered reading, and in two cases an apparent gain disappeared once the false-alert rate was held equal or a threshold defect was corrected. These are results about specific designs, sample sizes and injected faults, not proofs that no design can work: an unobserved benefit, with these sample sizes, is not evidence that the benefit is impossible, and no equivalence margin was tested.
+
+\paragraph{Alternative readings}
+The strength of value rules on large faults can be read as a property of the injectors, which change magnitude, rather than of rules. The weakness of learned detectors on loads can come from the profile features they were given. The poor separation on cloud telemetry can come from the selected features and imprecise annotation times rather than from the detectors.
+
+\paragraph{Operational use}
+The evidence suggests, and does not establish, declared constraints first, learned detectors for what cannot be declared, alert budgets and achieved false-alert rates reported together, and no added model without a measured gain at equal false alerts.
+
+\paragraph{What the platform adds}
+On synthetic episodes in which silent data faults were generated to leave logs unchanged, data checks and runtime telemetry each catch faults the other misses, partly by construction; a text channel calibrated on one set of log templates does not carry over to another.
+
+\subsection{Threats to validity and limitations}
+\label{sec:threats}
+\label{sec:limits}
 \begin{figure*}[t]
 \centering
 \input{figures/arch.tex}
@@ -24,27 +45,6 @@
 \lbot
 \end{tabular}
 \end{table*}
-\paragraph{Why the comparisons depend}
-Four choices move the result as much as the detector does: which mechanism and generator produce the fault, what information a method reads, whether a family is judged by its average or its best member, and where the threshold sits. A benchmark that fixes one generator, gives rules domain knowledge without saying so, or picks a threshold with test labels can reach a clear ranking that these data do not support.
-
-\paragraph{Relation to earlier work}
-That no family wins in general agrees in kind with benchmarks of tabular and time-series detectors, where the leading method depends on the anomaly type or the dataset~\cite{han2022adbench,goldstein2016comparative,paparrizos2022tsbuad}. Bouman et al.\ recommend a nearest-neighbour detector when the anomaly type is unknown~\cite{bouman2024howmany}; here no rank combination of classical detectors beat it either, on a different corpus and a different measure. Wu and Keogh's warning that benchmark anomalies can be trivial~\cite{wu2021current} applies to injected faults, and the generator sensitivity above is a form of it. REIN's point that cleaning tools differ by the signals they are given~\cite{abdelaal2023rein} recurs as the information-access gap. Conformal theory explains why a finite clean sample guarantees a false-alert rate only on average~\cite{bates2023testing}. None of these agreements is numerical: prevalence, injection, unit and operating point differ, so a ROC area, an $F_2$ value or a recall at another alert volume cannot be set beside the figures here.
-
-\paragraph{Why negative results matter here}
-Fusion, rank combination, method selection, temporal representations, recalibration and hybrid pipelines were each a reasonable way to do better. None did under its registered reading, and in two cases an apparent gain disappeared once the false-alert rate was held equal or a threshold defect was corrected. These are results about specific designs, sample sizes and injected faults, not proofs that no design can work: an unobserved benefit, with these sample sizes, is not evidence that the benefit is impossible, and no equivalence margin was tested.
-
-\paragraph{Alternative readings}
-The strength of value rules on large faults can be read as a property of the injectors, which change magnitude, rather than of rules. The weakness of learned detectors on loads can come from the profile features they were given. The poor separation on cloud telemetry can come from the selected features and imprecise annotation times rather than from the detectors.
-
-\paragraph{Operational use}
-The evidence suggests, and does not establish, declared constraints first, learned detectors for what cannot be declared, alert budgets and achieved false-alert rates reported together, and no added model without a measured gain at equal false alerts.
-
-\paragraph{What the platform adds}
-On synthetic episodes in which silent data faults were generated to leave logs unchanged, data checks and runtime telemetry each catch faults the other misses, partly by construction; a text channel calibrated on one set of log templates does not carry over to another.
-
-\subsection{Threats to validity and limitations}
-\label{sec:threats}
-\label{sec:limits}
 \paragraph{Construct validity}
 Injected faults are controlled and artificial, tied to a plausible mechanism but not observed in production, and severity ranges are design ranges and not measured failure frequencies. The labels of the archived labelled problems are rare-class proxies, and the annotated periods of the telemetry datasets are operational incidents and failures; neither is a data-quality fault. A detector that reads a structure through a lifting is measured on the lifting as much as on the detector. Several source tables publish anonymised or transformed columns, where a fault has no domain meaning and no business constraint can be written. \emph{This prevents any claim about detecting real ETL faults. Testing it needs independently annotated faults from production loads.}
 
@@ -55,7 +55,7 @@ Detectors receive unequal information: rules read nulls in every column, learned
 The corpus is a public, licensed set of sources and not a sample of industrial pipelines. Domain labels are free text and \nDomainsSingle{} of \nDomains{} occur once, so a domain effect cannot be estimated. The UCI repository supplies \nUciGroups{} of the \nGroups{} datasets, and the newly acquired tables come from one provider. The three telemetry datasets are single systems, and the platform runs on synthetic fixtures on one machine. The five unit definitions have been exercised on real datasets only for exploratory purposes, and relational loads, document batches and event windows have too few valid clusters for inference. \emph{This prevents generalisation to other organisations or structures. Testing it needs sources drawn from several independent providers and pipelines.}
 
 \paragraph{Statistical conclusion validity}
-No result is confirmatory: the registered design needs \dReqReg{} units and \dUsable{} unused unexposed units remain, enough to detect only a recall difference of about \dMde{} (Section~\ref{sec:capacity}). Loads, windows and rows of one source are not independent, and seeds add no independent evidence. Clusters of one curator are related and most newly acquired tables state no origin, so independence is not shown. Percentile bootstraps are anti-conservative with few clusters. Several studies were designed after earlier results, and many report several contrasts without a multiplicity correction. \emph{This prevents any claim of statistical significance or equivalence across the studies. Testing it needs a prospectively registered study on enough unexposed independent sources.}
+No result is confirmatory: the registered design needs \dReqReg{} units and \dUsable{} unused unexposed units remain (\dUsableStrict{} strictly eligible; shortfall \dDeficit{}, strictly \dDeficitStrict), enough to detect only a recall difference of about \dMde{} (Section~\ref{sec:capacity}). Loads, windows and rows of one source are not independent, and seeds add no independent evidence. Clusters of one curator are related and most newly acquired tables state no origin, so independence is not shown. Percentile bootstraps are anti-conservative with few clusters. Several studies were designed after earlier results, and many report several contrasts without a multiplicity correction. \emph{This prevents any claim of statistical significance or equivalence across the studies. Testing it needs a prospectively registered study on enough unexposed independent sources.}
 
 \paragraph{Not measured}
 The human cost of writing domain rules and of handling a false alert was not measured, so no total-cost superiority is claimed. Cost figures are serial measurements on one machine.
