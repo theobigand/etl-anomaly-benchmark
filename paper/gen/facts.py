@@ -503,6 +503,26 @@ put("eSevenExtGain", _e7r["d2"]["pooled"]["mean"], "+.3f"); put("eSevenIforestGa
 put("eSevenSeedRatio", _e7c["seed_sensitivity"]["registered:0.0/d1"]["ratio"], ".2f"); put("eSevenTransfer", _e7c["transfer"]["_tuned"]["spearman"], ".2f")
 put("eSevenArmsFlat", sum(a[n]["pooled"]["reading"] == "no detectable change" for a in _e7c["contrasts_recall"].values() for n in ("d1", "d2")))
 put("eSevenArmsTotal", 2 * len(_e7c["contrasts_recall"]))
+# ---- retries of the first study, and the tuning study read with and without its timeouts
+_fs = j(ROOT / "verification/evidence/first_study_failures_2026-12-26.json")["counts"]
+for _k, _n in (("e1_scheduled", "Sched"), ("e1_attempts", "Attempts"), ("e1_completed", "Completed"), ("e1_failed", "Failed"),
+               ("e1b_completed", "Recovered")):
+    put("fs" + _n, _fs[_k])
+put("fsUnresolved", _fs["e1_failed"] - _fs["e1b_completed"]); put("fsFinal", _fs["e1_completed"] + _fs["e1b_completed"])
+put("fsBothLogs", _fs["e1_attempts"] + _fs["e1b_attempts"]); put("fsEntries", _fs["e1_scheduled"] + _fs["e1b_scheduled"])
+assert _fs["e1_completed"] + _fs["e1b_completed"] + _fs["e1_failed"] - _fs["e1b_completed"] == _fs["e1_scheduled"]
+_cpairs = _e7c["contrasts_recall_complete_pairs"]["registered:0.0"]["d1"]
+
+
+def _ci(x):
+    return " ".join([format(x["mean"], "+.3f"), "[" + format(x["lo90"], "+.3f") + ", " + format(x["hi90"], "+.3f") + "]"]).replace("-", "$-$")
+
+
+RAW["tuning"] = [[n, _ci(_e7r["d1"][k]), _ci(_cpairs[k]), _cpairs[k]["n"]] for k, n in (
+    ("pooled", "mean of four"), ("iforest", "isolation forest"), ("knn", "nearest neighbours"),
+    ("hbos", "HBOS"), ("lof", "local outlier factor"))]
+put("eSevenZeros", _ci(_e7r["d1"]["pooled"])); put("eSevenPairs", _ci(_cpairs["pooled"]))
+
 # ---- Fit-cap, tuned-neural and factorial studies (exploratory, 2026-12-20): figures come from the committed analysis reports
 _ev = ROOT / "verification/evidence"
 _rec = j(_ev / "run_reconciliation_2026-12-20/reconciliation.json")
