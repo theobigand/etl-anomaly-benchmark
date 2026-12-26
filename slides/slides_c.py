@@ -52,7 +52,7 @@ def build(deck, d):
     rows.append(["__tot__", f"Participations / groups", f"{R['participations']} / {g}", c, R["groups_executable"], L["summary"]["total"]["previous_exposure"], L["summary"]["total"]["natural_labels"]])
     bk("b2", "paper", "Backup: accounting", "Per-category ledger", table(["Category", "Groups", "Clusters", "Batch path", "Plumbing exposure", "Natural labels"], rows) +
        '<div class="abs mut" style="left:80px;top:770px;width:1400px;font-size:22px">Totals are not column sums: categories overlap through multi-category groups and clusters. Batch path: groups accepted by the temporal-batch dry run, not executed.</div>', [
-        "The per-category ledger. Batch-path acceptance is a dry-run outcome. Natural labels count groups that carry labels from their own source."], "table")
+        "The per-category ledger. Batch-path acceptance is a dry-run outcome. Natural labels count groups whose source publishes fault labels, all equipment faults."], "table")
 
     # cohorts
     co = R["allocation_cohorts"]

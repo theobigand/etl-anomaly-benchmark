@@ -786,7 +786,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C6",
@@ -910,7 +910,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C4",
@@ -2529,7 +2529,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C4",
@@ -2653,7 +2653,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C4",
@@ -5440,7 +5440,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C6",
@@ -7681,7 +7681,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C5",
@@ -9272,7 +9272,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C6",
@@ -11300,7 +11300,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C4",
@@ -13098,7 +13098,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C6",
@@ -13778,7 +13778,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C6",
@@ -14069,7 +14069,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C6",
@@ -15481,7 +15481,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C4",
@@ -18375,7 +18375,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C4",
@@ -30404,7 +30404,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C4",
@@ -31184,7 +31184,7 @@
      "fn"
     ]
    },
-   "natural_labels": true,
+   "natural_labels": false,
    "participations": [
     {
      "category": "C6",
@@ -31410,7 +31410,7 @@
    "C4": {
     "clusters": 27,
     "groups": 28,
-    "natural_labels": 7,
+    "natural_labels": 0,
     "previous_exposure": 0,
     "stage_clusters": {
      "acquired": 27,
@@ -31434,7 +31434,7 @@
    "C5": {
     "clusters": 36,
     "groups": 36,
-    "natural_labels": 1,
+    "natural_labels": 0,
     "previous_exposure": 0,
     "stage_clusters": {
      "acquired": 36,
@@ -31458,7 +31458,7 @@
    "C6": {
     "clusters": 28,
     "groups": 30,
-    "natural_labels": 7,
+    "natural_labels": 0,
     "previous_exposure": 0,
     "stage_clusters": {
      "acquired": 28,
@@ -31484,7 +31484,7 @@
    "P-NEST": {
     "clusters": 28,
     "groups": 30,
-    "natural_labels": 7,
+    "natural_labels": 0,
     "previous_exposure": 0,
     "stage_clusters": {
      "acquired": 28,
@@ -31508,7 +31508,7 @@
    "P-REL": {
     "clusters": 36,
     "groups": 36,
-    "natural_labels": 1,
+    "natural_labels": 0,
     "previous_exposure": 0,
     "stage_clusters": {
      "acquired": 36,
@@ -31532,7 +31532,7 @@
    "P-SEQ": {
     "clusters": 24,
     "groups": 25,
-    "natural_labels": 7,
+    "natural_labels": 0,
     "previous_exposure": 0,
     "stage_clusters": {
      "acquired": 24,
@@ -32169,7 +32169,7 @@
   "total": {
    "clusters": 231,
    "groups": 235,
-   "natural_labels": 18,
+   "natural_labels": 3,
    "previous_exposure": 5,
    "stage_clusters": {
     "acquired": 231,

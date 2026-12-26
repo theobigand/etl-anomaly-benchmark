@@ -217,7 +217,7 @@
    "cluster": "apis_guru_openapi_directory",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -259,7 +259,7 @@
    "cluster": "austin_police_dispatch",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -685,7 +685,7 @@
    "cluster": "cincinnati_emergency_communications_calls",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -727,7 +727,7 @@
    "cluster": "cincinnati_emergency_communications_calls",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -1511,7 +1511,7 @@
    "cluster": "doaj_directory_of_open_access_journals",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -2199,7 +2199,7 @@
    "cluster": "france_baac_road_accidents",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -2645,7 +2645,7 @@
    "cluster": "github_advisory_database",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -3311,7 +3311,7 @@
    "cluster": "ingv_seismic",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -3841,7 +3841,7 @@
    "cluster": "mitre_attack_knowledge_base",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -4048,7 +4048,7 @@
    "cluster": "nasa_common_metadata_repository",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -4128,7 +4128,7 @@
    "cluster": "ncbi_pubchem_compound_records",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -4524,7 +4524,7 @@
    "cluster": "noaa_nhc_hurdat2_best_track",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -5417,7 +5417,7 @@
    "cluster": "seattle_fire_911_dispatch",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -9028,7 +9028,7 @@
    "cluster": "wikimedia_simplewiki",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -9275,7 +9275,7 @@
    "cluster": "zenodo_repository_records",
    "exposed": false,
    "labels": {
-    "natural_labels": true,
+    "natural_labels": false,
     "origin": [
      "controlled_injection"
     ]
@@ -9304,7 +9304,7 @@
   "batch_approved_clusters": 46,
   "clusters": 231,
   "groups": 235,
-  "natural_labels": 18,
+  "natural_labels": 3,
   "per_category": {
    "C1": {
     "batch_approved": 1,
