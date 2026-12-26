@@ -598,6 +598,8 @@ First line of each module docstring and its public functions and classes. Module
   * `Row`, `classify`, `build`, `write_csv`, `main`
 * `tools/jhu_errata_check.py`: Check JHU CSSE errata rows against the published history (issue #521).
   * `stated_fault`, `parse_date`, `number`, `cell`, `history`, `version`, `judge`, `listed_cells`, `check`, `main`
+* `tools/jhu_pilot.py`: Redesigned single-source pilot on the JHU CSSE correction log (issue #521).
+  * `column`, `has_column`, `first_published`, `shown_wrong`, `stop_rule`, `eligibility`, `main`
 * `tools/jobs.py`: Run a list of commands with bounded workers, bounded scratch and a resumable ledger.
   * `Job`, `finished`, `attempts`, `event_reporter`, `run_jobs`, `main`
 * `tools/literature_citation_chasing.py`: Third literature round: backward and forward citation chasing through OpenAlex.
