@@ -1,58 +1,50 @@
-import json
-from types import SimpleNamespace
+"""Cutoffs of the calibration study (issue #523), on hand-made scores."""
+
+import math
 
 import numpy as np
 
 from tools import calibration_study as cs
 
 
-def test_weekly_shares_and_returns():
-    alerts = np.array([1, 0, 1, 1, 0, 0, 1, 1], dtype=bool)
-    label = np.zeros(8, dtype=bool)
-    assert cs.weekly(alerts, label, 2) == [0.5, 1.0, 0.0, 1.0]
-    assert cs.weeks_to_return([0.5, 1.0, 0.0, 1.0]) == [2, None]
+def test_rank_cutoffs_exist_from_nineteen_observations():
+    assert [cs.rank_index(n) for n in (16, 18, 19, 20, 21)] == [None, None, 19, 20, 21]
+    assert cs.rank_index(40) == 39
+    assert cs.rank_cutoff(np.arange(18.0)) == math.inf
 
 
-def test_block_difference_is_the_mean_gap_on_the_chosen_rows():
-    a, b = np.ones(100, dtype=bool), np.zeros(100, dtype=bool)
-    assert cs.block_difference(a, b, ~b, 10) == {"mean": 1.0, "lo95": 1.0, "hi95": 1.0}
-    assert cs.block_difference(a, b, b, 10) == {}
+def test_online_cutoffs_never_read_the_scored_load_or_later():
+    history = np.random.default_rng(0).random(80)
+    changed = history.copy()
+    changed[50:] = 100.0
+    for method in (
+        lambda h: cs.rolling(h, 40, 20, "rank"),
+        lambda h: cs.rolling(h, 40, 20, "linear"),
+        lambda h: cs.censored(h, 40, 20),
+        lambda h: cs.weighted(h, 40, 20),
+        lambda h: cs.adaptive(h[:40], h[40:]),
+    ):
+        assert np.array_equal(method(history)[:11], method(changed)[:11])
 
 
-def test_stored_arms_are_recalibrated_without_refitting(tmp_path):
-    rng = np.random.default_rng(0)
-    for dataset in ("ibm", "predist"):
-        folder = tmp_path / dataset
-        folder.mkdir()
-        entries = []
-        for series in ("a-fault1", "b-fault2", "c-fault3"):
-            score = rng.normal(size=900)
-            label = np.arange(900) % 90 == 0
-            arm = {
-                "protocol": "batch",
-                "adaptation": "frozen",
-                "split": "primary",
-                "detector": "knn",
-                "representation": "raw",
-                "seed": 1,
-            }
-            entries.append(
-                {"status": "completed", "arm": arm, "series": series, "unit": series, "id": "x"}
-            )
-            np.savez(folder / f"{series}--x.npz", score=score, alert=score > 2.3, label=label)
-        (folder / "s.jsonl").write_text("".join(json.dumps(e) + "\n" for e in entries))
-    table = cs.collect(tmp_path)
-    assert len(table) == 6 * len(cs.METHODS)
-    out = cs.summarise(table)
-    assert {r["method"] for r in out["single_series"]} == set(cs.METHODS)
-    assert out["predist"][0]["recall"]["units"] == 3
-    assert json.dumps(out, default=float)
+def test_the_rolling_window_is_the_n_scores_before_the_load():
+    history = np.arange(30.0)
+    assert cs.rolling(history, 25, 20, "rank").tolist() == [24.0, 25.0, 26.0, 27.0, 28.0]
 
 
-def test_calibration_blocks_report_size_and_labelled_share():
-    series = SimpleNamespace(
-        dataset="d", name="s", bounds={"primary": (2, 6)}, y=np.array([0, 0, 1, 0, 0, 0, 1], bool)
-    )
-    assert cs.calibration_blocks([series]) == [
-        {"dataset": "d", "series": "s", "split": "primary", "rows": 4, "positive_share": 0.25}
-    ]
+def test_weighted_with_a_very_long_half_life_is_the_rank_cutoff():
+    history = np.random.default_rng(1).permutation(60).astype(float)
+    got = cs.weighted(history, 40, 10**9)
+    assert got[0] == cs.rank_cutoff(history[:40])
+
+
+def test_adaptive_tightens_after_quiet_loads_and_loosens_after_alerts():
+    validation = np.arange(1.0, 101.0)
+    quiet = cs.adaptive(validation, np.zeros(200))
+    loud = cs.adaptive(validation, np.full(10, 1000.0))
+    assert quiet[-1] < quiet[0] and loud[-1] > loud[0]
+
+
+def test_measure_reports_abstention_as_no_alert():
+    cut = np.full(4, math.inf)
+    assert cs.measure(cut, np.arange(4.0), np.array([True, False, False, False])) == [0.0, 0.0, 1.0]
