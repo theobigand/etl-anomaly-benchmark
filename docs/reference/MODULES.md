@@ -648,6 +648,8 @@ First line of each module docstring and its public functions and classes. Module
   * `labelled`, `numeric`, `encode`, `scores`, `measure`, `summary`, `main`
 * `tools/pudl_eligibility.py`: Reconstruct labelled processing faults from public PUDL releases (issue #521).
   * `fetch`, `primary_key`, `differs`, `settled`, `compare`, `verdict`, `main`
+* `tools/pudl_release_diff.py`: Would a release-over-release comparison have touched each PUDL fault (issue #521)?
+  * `reached`, `main`
 * `tools/registry_loadability.py`: Check that the executor can load each registered group of a registry (structure only).
   * `check`, `main`
 * `tools/relational_calibration_study.py`: Compare threshold calibrations of the relational load rule on seeded synthetic tables.

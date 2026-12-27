@@ -1,0 +1,50 @@
+{
+ "allocation_to_retired": {
+  "faulty": "v2026.3.0",
+  "faulty_rows": 323419,
+  "noise": 4.245245722782271e-06,
+  "previous": "v2026.2.0",
+  "reached": 0.0003834035724555453,
+  "reading": "inherited"
+ },
+ "cash_flow_metadata_override": {
+  "faulty": "v2026.9.0",
+  "faulty_rows": 12750,
+  "noise": 0.0,
+  "previous": "v2026.8.0",
+  "reached": 0.0,
+  "reading": "inherited"
+ },
+ "linkage_nulled_ids": {
+  "faulty": "v2026.8.0",
+  "faulty_rows": 122,
+  "noise": 0.0007637165223126725,
+  "previous": "v2026.7.2",
+  "reached": 0.32786885245901637,
+  "reading": "mixed"
+ },
+ "metering_column_map": {
+  "faulty": "v2026.10.0",
+  "faulty_rows": 22608,
+  "noise": 0.0,
+  "previous": "v2026.9.0",
+  "reached": 0.0,
+  "reading": "inherited"
+ },
+ "owner_replaced_by_operator": {
+  "faulty": "v2026.8.0",
+  "faulty_rows": 171438,
+  "noise": 0.0005488302076146271,
+  "previous": "v2026.7.2",
+  "reached": 0.002893174208751852,
+  "reading": "inherited"
+ },
+ "swapped_balances": {
+  "faulty": "v2024.11.0",
+  "faulty_rows": 37494,
+  "noise": 0.0,
+  "previous": "v2024.10.0",
+  "reached": 0.0,
+  "reading": "inherited"
+ }
+}

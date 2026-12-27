@@ -31,4 +31,5 @@ store. ROC AUC, mean of five seeds (chance 0.5):
 
 One producer, one domain, six incidents chosen by a rule applied to its release notes; no interval and no ranking
 of arms. Labels are differences between two releases. No domain rule and no comparison with the previous release
-was tested, and both could catch several of these faults.
+was tested here. A later [release comparison](pudl_release_diff_results_2026-12-27.md) found that five of the six faults were
+already in the previous release.
