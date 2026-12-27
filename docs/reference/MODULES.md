@@ -500,6 +500,8 @@ First line of each module docstring and its public functions and classes. Module
   * `build`, `main`
 * `tools/case_study.py`: Write the duplicate-detection case study from its committed report; ``--check`` compares only.
   * `render`, `main`
+* `tools/chronological_calibration.py`: Change over long spans against local dependence, on retained per-load scores.
+  * `block_order`, `rates`, `shuffled`, `source_rows`, `summarise`, `main`
 * `tools/combination_study.py`: Combine stored detector scores (COMBINATION_PROTOCOL_2026-12-24). Post hoc, no refit.
   * `measures`, `block`, `jobs`, `per_cluster`, `add_choices`, `report`, `main`
 * `tools/comparison_analysis.py`: Registered analysis of the four-condition rules-versus-models comparison (exploratory).
@@ -560,6 +562,8 @@ First line of each module docstring and its public functions and classes. Module
   * `pvalues`, `rejections`, `criteria`, `smallest`, `run`, `main`
 * `tools/fault_inventory.py`: Machine-readable inventory of the fault operators and of the taxonomy coverage, read from source.
   * `operators`, `coverage`, `build`, `main`
+* `tools/feasibility_sizing.py`: Clusters needed by candidate confirmatory contrasts, from exposed stored runs only (issue #331).
+  * `clusters_needed`, `sizing`, `per_table`, `report`, `main`
 * `tools/fit_cap_analysis.py`: Registered analysis of the fit-cap study (exploratory_e8_fit_cap_2026-12-20).
   * `load`, `table`, `pooled`, `reading`, `contrasts`, `slope`, `variance_shares`, `share_intervals`, `rankings`, `cost`, `convergence`, `seed_stability`, `reproducibility`, `scalability_limits`, `analyse`, `main`
 * `tools/fit_cap_study_spec.py`: Write the study specifications of the fit-cap ablation (registration: verification/studies).
@@ -640,6 +644,10 @@ First line of each module docstring and its public functions and classes. Module
   * `interval`, `base_runs`, `per_cluster`, `complete`, `cells`, `thirds`, `cluster_descriptors`, `descriptor_maps`, `variant_pairs`, `origin_note`, `build`, `main`
 * `tools/phase_memory.py`: Per-phase peak memory of this process on macOS, from the kernel's own counters.
   * `read`, `reset_peak`, `Phases`
+* `tools/pudl_detector_study.py`: Run generic detectors on PUDL tables with faults fixed by a later release (issue #521).
+  * `labelled`, `numeric`, `encode`, `scores`, `measure`, `summary`, `main`
+* `tools/pudl_eligibility.py`: Reconstruct labelled processing faults from public PUDL releases (issue #521).
+  * `fetch`, `primary_key`, `differs`, `settled`, `compare`, `verdict`, `main`
 * `tools/registry_loadability.py`: Check that the executor can load each registered group of a registry (structure only).
   * `check`, `main`
 * `tools/relational_calibration_study.py`: Compare threshold calibrations of the relational load rule on seeded synthetic tables.
@@ -684,6 +692,8 @@ First line of each module docstring and its public functions and classes. Module
   * `cell`, `at_budget`, `summarise`, `study`, `main`
 * `tools/tuning_contrast_analysis.py`: Registered analysis of the engine-tuning exploratory study (exploratory_e7_tuning_2026-12-20).
   * `arm_of`, `inner_gain`, `cheapest_within`, `score_metrics`, `load`, `table`, `interval`, `reading`, `paired`, `diminishing`, `contrasts`, `seed_sensitivity`, `transfer`, `costs`, `counterfactual`, `reproducibility`, `contrast_a`, `analyse`, `load_earlier`, `main`
+* `tools/value_swap_study.py`: Values that are legal for their column and wrong for their row.
+  * `eligible`, `swap`, `Encoder`, `model`, `surprise`, `rank_against`, `lift`, `recall`, `run`, `band`, `per_table`, `summary_of`, `report`, `main`
 * `tools/zenodo_acquire.py`: Outcome-blind acquisition of single-file open tables from Zenodo, with stated authors.
   * `admission`, `clusters`, `discover`, `select`, `fetch`, `register`, `main`
 * `tools/zenodo_linkage.py`: Independence signals for Zenodo candidates from public record metadata, never from data.
