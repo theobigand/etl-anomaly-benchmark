@@ -1,0 +1,130 @@
+{
+ "core_eia923__monthly_generation_fuel": {
+  "loads": 2378,
+  "records_changed": 2253942,
+  "records_added": 295549,
+  "loads_unchanged": 0.82,
+  "median_share_of_changed_loads": 0.6969,
+  "largest_share": 0.8421,
+  "changes_in_top_tenth_of_loads": 0.8356,
+  "pairs": 8,
+  "pairs_holding_90pct": 1,
+  "by_pair": {
+   "v2025.11.0..v2026.2.0": {
+    "records": 3323700,
+    "changed": 48,
+    "added": 48
+   },
+   "v2025.2.0..v2025.5.0": {
+    "records": 3129240,
+    "changed": 204,
+    "added": 59
+   },
+   "v2025.5.0..v2025.8.0": {
+    "records": 3146018,
+    "changed": 1068,
+    "added": 129457
+   },
+   "v2025.8.0..v2025.11.0": {
+    "records": 3291726,
+    "changed": 15480,
+    "added": 15306
+   },
+   "v2026.11.0..v2026.12.0": {
+    "records": 3544362,
+    "changed": 0,
+    "added": 0
+   },
+   "v2026.2.0..v2026.5.0": {
+    "records": 3340901,
+    "changed": 284,
+    "added": 99
+   },
+   "v2026.5.0..v2026.8.0": {
+    "records": 3346792,
+    "changed": 2223278,
+    "added": 137444
+   },
+   "v2026.8.0..v2026.11.0": {
+    "records": 3513520,
+    "changed": 13580,
+    "added": 13136
+   }
+  },
+  "post_hoc_material": {
+   "loads": 2378,
+   "records_changed": 25160,
+   "records_added": 295549,
+   "loads_unchanged": 0.931,
+   "median_share_of_changed_loads": 0.003,
+   "largest_share": 0.0639,
+   "changes_in_top_tenth_of_loads": 1.0,
+   "pairs": 8,
+   "pairs_holding_90pct": 2
+  }
+ },
+ "core_eia923__monthly_boiler_fuel": {
+  "loads": 1740,
+  "records_changed": 1047357,
+  "records_added": 49927,
+  "loads_unchanged": 0.8138,
+  "median_share_of_changed_loads": 0.4891,
+  "largest_share": 0.9897,
+  "changes_in_top_tenth_of_loads": 0.765,
+  "pairs": 8,
+  "pairs_holding_90pct": 1,
+  "by_pair": {
+   "v2025.11.0..v2026.2.0": {
+    "records": 1804051,
+    "changed": 18166,
+    "added": 156
+   },
+   "v2025.2.0..v2025.5.0": {
+    "records": 1708583,
+    "changed": 6173,
+    "added": 500
+   },
+   "v2025.5.0..v2025.8.0": {
+    "records": 1781579,
+    "changed": 19365,
+    "added": 17082
+   },
+   "v2025.8.0..v2025.11.0": {
+    "records": 1797245,
+    "changed": 18499,
+    "added": 7334
+   },
+   "v2026.11.0..v2026.12.0": {
+    "records": 1898779,
+    "changed": 0,
+    "added": 0
+   },
+   "v2026.2.0..v2026.5.0": {
+    "records": 1803659,
+    "changed": 6121,
+    "added": 620
+   },
+   "v2026.5.0..v2026.8.0": {
+    "records": 1804219,
+    "changed": 960995,
+    "added": 18420
+   },
+   "v2026.8.0..v2026.11.0": {
+    "records": 1893372,
+    "changed": 18038,
+    "added": 5815
+   }
+  },
+  "post_hoc_material": {
+   "loads": 1740,
+   "records_changed": 86592,
+   "records_added": 49927,
+   "loads_unchanged": 0.931,
+   "median_share_of_changed_loads": 0.0054,
+   "largest_share": 0.9897,
+   "changes_in_top_tenth_of_loads": 1.0,
+   "pairs": 8,
+   "pairs_holding_90pct": 5
+  }
+ }
+}

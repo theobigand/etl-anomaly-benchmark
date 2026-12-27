@@ -65,7 +65,7 @@ The unknown business rule matters where it excludes many records: a 1% loss is f
 ## Limits
 
 Injected faults; three tables, no interval. The imperfections are drawn independently per load, uniformly and
-independently of the fault; real delays and corrections cluster, and may correlate with the faults. Records carry a
+independently of the fault; real revisions cluster (see [observed revisions](observed_revisions_results_2026-12-27.md)) and may correlate with the faults. Records carry a
 stable key, which many sources lack. The monitors are simple and untuned: the result says that these did not see
 these faults against this variation. A run that stopped on the property mapping is recorded in the protocol's
 amendment.
