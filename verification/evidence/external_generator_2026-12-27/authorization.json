@@ -1,0 +1,20 @@
+{
+ "study": "external-generator-2026-12-27",
+ "purpose": "exploratory",
+ "evidence_class": "injected",
+ "approved": "owner approved, 2026-12-27",
+ "protocol": "docs/roadmap/EXTERNAL_GENERATOR_PROTOCOL_2026-12-27.md",
+ "protocol_sha256": "06695daa80477b3366492feadb78f04b52f7c267a03a68a536d1ce7c45235502",
+ "commit": "66a65393ad9dc2c1f6ce94fdaa04128e49555294",
+ "tables": [
+  "openml_40536",
+  "openml_981",
+  "openml_43642",
+  "openml_43963",
+  "openml_46147",
+  "openml_46939"
+ ],
+ "reserve_access": false,
+ "protocol_commit": "14281b7e53d8e76f077dea8573ee2daf0d0b68ab",
+ "note": "the first launch stopped after the reproduction gate, before any generated table, on a wrong argument"
+}

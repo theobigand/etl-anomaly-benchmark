@@ -291,6 +291,17 @@ def report(directories: list[Path], store: Path) -> dict[str, Any]:
                 "external": external.mean(axis=1).to_dict(),
                 "internal": internal.mean(axis=1).to_dict(),
             },
+            # added after the run, descriptive: the aggregate split by kind of fault
+            "by_kind": {
+                source: {
+                    kind: by_kind(table_, {kind: types}).mean(axis=1).to_dict()
+                    for kind, types in grouping.items()
+                }
+                for source, table_, grouping in (
+                    ("external", cells, KINDS),
+                    ("internal", internal_cells(directory, store), INTERNAL_KINDS),
+                )
+            },
             "by_type": cells.groupby(["type", "arm"])["recall"].mean().unstack().to_dict("index"),
         }
     runs = frame.drop_duplicates(["seeds", "group", "type", "draw"])

@@ -859,6 +859,18 @@ for _n, _nm in ((20, "Twenty"), (40, "Forty"), (140, "Long")):
         put("hl" + _cn + _nm + "Lo", 100 * min(_v), ".0f"); put("hl" + _cn + _nm + "Hi", 100 * max(_v), ".0f")
 _v = [r["false_alert_rate_minus_exchangeable"]["mean"] for r in _hl.values() if r["condition"] == "recent"]
 put("hlCostLo", min(_v), ".2f"); put("hlCostHi", max(_v), ".2f")
+_eg = j(_ev / "external_generator_2026-12-27/report.json")
+_egS = list(_eg["seeds"].values())
+for _k, _n in (("encoded_minus_numeric", "Encoding"), ("encoded_minus_generic", "Generic"),
+               ("domain_full_minus_generic", "Domain"), ("domain_train_minus_encoded", "Train")):
+    for _src, _sn in (("external", "Out"), ("internal", "In")):
+        _v = [s["contrasts"][_k][_src]["mean"] for s in _egS]
+        put("eg" + _n + _sn + "Lo", min(_v), ".2f"); put("eg" + _n + _sn + "Hi", max(_v), ".2f")
+for _a, _n in (("encoded", "Enc"), ("numeric_only", "Num")):
+    for _src, _sn in (("external", "Out"), ("internal", "In")):
+        _v = [s["by_kind"][_src]["numeric"][_a] for s in _egS]
+        put("egNumeric" + _n + _sn + "Lo", min(_v), ".2f"); put("egNumeric" + _n + _sn + "Hi", max(_v), ".2f")
+put("egIdle", _eg["cells"]["not_applicable"]); put("egRuns", _eg["cells"]["planned"])
 put("csClusters", _cs["knn", "frozen_rank", 20]["recall"]["clusters"])
 put("csLinearSixteenFar", _cs["constraint_rules", "frozen_linear", 16]["false_alert_rate"]["mean"], ".3f")
 put("csAdjRecall", _cs["constraint_rules", "adaptive_adjudicated", 20]["recall"]["mean"], ".3f")

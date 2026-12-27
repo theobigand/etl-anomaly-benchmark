@@ -444,7 +444,7 @@ The injected positions and their number were held fixed. Only the code that dama
 
 [step 2] So does a reversed ordered pair instead of a column exchange.
 
-[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion.
+[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion. The main contrasts between rules and learned detectors did survive a generator written by others, on the same six tables; that is one library, not natural faults.
 
 ## 38  Which family leads depends on how its member is chosen  (dot plot, paper, 3 steps)
 
