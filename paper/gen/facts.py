@@ -878,6 +878,17 @@ put("tcSources", _tc["knn"]["sources"])
 for _k, _n in (("recorded", "Recorded"), ("exchangeable", "Mixed"), ("long_range_b10", "Long"), ("local_b10", "Local")):
     put("tc" + _n + "Lo", min(e[_k]["mean"] for e in _tc.values()), ".3f")
     put("tc" + _n + "Hi", max(e[_k]["mean"] for e in _tc.values()), ".3f")
+_vs = j(_ev / "value_swap_2026-12-27/report.json")
+_vss = list(_vs["seeds"].values())
+for _n, _f in (("Cond", lambda s: s["all"]["recall"]["conditional"]), ("Learned", lambda s: s["all"]["recall"]["learned"]),
+               ("Told", lambda s: s["all"]["recall"]["told_column"]),
+               ("Gain", lambda s: s["all"]["conditional_minus_learned"]["mean"]),
+               ("PredCond", lambda s: s["predictable"]["recall"]["conditional"]),
+               ("PredLearned", lambda s: s["predictable"]["recall"]["learned"]),
+               ("UnpredTold", lambda s: s["unpredictable"]["recall"]["told_column"])):
+    put("vs" + _n + "Lo", min(_f(s) for s in _vss), ".2f")
+    put("vs" + _n + "Hi", max(_f(s) for s in _vss), ".2f")
+put("vsRuns", _vs["runs"])
 _pd = j(_ev / "pudl_detectors_2026-12-27/report.json")
 put("pdIncidents", len(_pd["missing_count"]["incidents"]))
 put("pdAucLo", min(a["mean_auc"] for a in _pd.values()), ".2f")
