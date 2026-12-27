@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -124,7 +125,13 @@ def fetch(release: str, name: str, cache: Path) -> Path:
 
 
 def primary_key(release: str, table: str, cache: Path) -> list[str]:
-    package = json.loads(fetch(release, "pudl_parquet_datapackage.json", cache).read_text())
+    try:
+        path = fetch(release, "pudl_parquet_datapackage.json", cache)
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        return []  # early releases ship no data package: the protocol's fallback applies
+    package = json.loads(path.read_text())
     for resource in package["resources"]:
         if resource["name"] == table:
             key = resource.get("schema", {}).get("primaryKey", [])
