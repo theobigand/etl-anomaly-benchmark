@@ -530,6 +530,8 @@ First line of each module docstring and its public functions and classes. Module
   * `data`, `run`, `draw`, `one`, `summarise`, `study`, `main`
 * `tools/document_batch_pilot.py`: Synthetic validation pilot of the proposed document-batch unit (no real data, no registry).
   * `simulate_batch`, `inject`, `profile`, `run_one`, `study`, `main`
+* `tools/dpc_eligibility.py`: Eligibility count on the Italian Civil Protection repository (issue #521).
+  * `segments`, `fault_notes`, `number`, `table`, `marks`, `git`, `versions`, `main`
 * `tools/duplicate_spec.py`: Specification of the focused duplicate-detection study (DUPLICATE_DETECTION_PROTOCOL_2026-12-23).
   * `build`
 * `tools/duplication_audit.py`: Content-based search for duplicated or derived tables, to protect the confirmatory reserve.
