@@ -48,11 +48,11 @@ To study detectors you need faults you control. The registry defines eight batch
 
 ## 5  Four research and two platform questions  (ruled rows, paper, 3 steps)
 
-[step 1] The four research questions are the benchmark half. The first compares the three detector families behind one interface. The second asks which fault types each family sees and whether that profile holds when the generator, the magnitude or the data changes. The third asks how much the answer depends on the operating point and on time. The fourth asks what a detector costs inside a pipeline.
+[step 1] Four questions belong to the benchmark: which detector family leads, which fault types each family sees, how much the answer depends on the threshold and on time, and what a detector costs.
 
-[step 2] Two further questions belong to the platform. The first: do telemetry signals stay correlated across real containerised services under faults and collector outages. The second: can local text models and signal fusion separate silent data faults from infrastructure faults.
+[step 2] Two belong to the platform: whether telemetry signals stay correlated under faults, and whether local models can separate data faults from infrastructure faults.
 
-[step 3] Look at the markers. For the four research questions, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and on it the answers so far are exploratory, with no confirmatory result. For the two platform questions evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.
+[step 3] The four benchmark answers are exploratory, with no confirmatory result. The two platform questions have evidence only on synthetic data.
 
 ## 6  Five contributions on two separated planes  (two-plane diagram, blue, 4 steps)
 
@@ -530,13 +530,13 @@ Two things are supported and two are not.
 
 ## 47  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
-[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one. Neural means led classical means in one small factorial pilot; best-member readings on another panel do not separate the two. A later reanalysis that chooses each member on other tables finds no lead of rules over classical detectors on the registered operator. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.
+[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one, and choosing members on other tables finds no lead of rules over classical detectors. The neural runs are exploratory and secondary.
 
-[step 2] Fault types. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.
+[step 2] Fault types. Large multiplicative faults and spikes favour value-reading rules; small shifts mildly favour learned detectors. Multivariate and drift cells do not transfer from synthetic to real tables.
 
-[step 3] Threshold and time. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. With about twenty clean loads no label-free calibration held its level without losing most recall. A later study redrew the same clean loads at random: the rank cutoff then behaved as theory says, and 40 loads were enough; in their real order, mostly row order, no length up to 140 was. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
+[step 3] Threshold and time. The operating point alone can move recall several-fold on the same scores. With clean loads redrawn at random, 40 are enough to hold the false-alert level; in recorded order, no length up to 140 was.
 
-[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
+[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. None of these answers is a confirmatory estimate.
 
 ## 48  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
@@ -554,13 +554,13 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 ## 49  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
-None of these is hidden in an appendix. They are the reason the claims on the next slide are as narrow as they are.
+These limits are why the claims on the next slide are narrow.
 
 [step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: 57 clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.
 
 [step 2] Three: platform evidence is synthetic, one fixture and one synthetic corpus. Four: the effective sample is the source group, and groups with declared shared lineage form one cluster.
 
-[step 3] Five: some detector and protocol pairs do not fit, and the neural detectors are run out of the box on CPU, so I draw no general conclusion about neural methods; a synthetic check showed the default Deep SVDD short of convergence and the autoencoder and VAE unstable across seeds. A second synthetic study tuned five classical detectors and moved the one-class SVM from third to first, so defaults can reorder detectors. A calibration study showed the registered relational rule raising false alerts on clean loads at 0.135 against a budget of 0.05 with forty loads, so an amendment is registered for exploratory use. On fifteen real keys with natural orphans the rate was 0.12 for the registered rule in file order and 0.075 when rows were assigned to loads at random, so the excess comes from the order of the rows, not from the rule alone. Six: mutation testing assures code, not design. Seven: all measurements come from a single laptop.
+[step 3] Five: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Six: mutation testing assures code, not design. Seven: all measurements come from one laptop.
 
 ## 50  Conclusion  (closing, sun, 3 steps)
 
@@ -570,7 +570,7 @@ To conclude, three statements.
 
 [step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of 235 groups, the engine and the platform behind it are built and checked.
 
-[step 3] Third, the step that would give a scientific answer, the sealed run on the confirmatory cohort, has not been taken: it is not feasible with the present corpus, which has 22 usable unexposed clusters against 416 required, and it has not been authorised. What I can show is that the instrument works and has produced exploratory evidence: a fail-closed engine, an observable pipeline, an exploratory AIOps layer, verification of the code, and cluster-level studies on part of the corpus. It is not a ranking of detectors, and I would rather you hold me to that sentence.
+[step 3] Third, the sealed confirmatory run has not been taken: the corpus has 22 usable unexposed clusters against 416 required, and it has not been authorised. The instrument works and has produced exploratory evidence. It is not a ranking of detectors, and I would rather you hold me to that sentence.
 
 Thank you. I am happy to take questions; the backup slides cover the statistics, the accounting and the full inventories.
 
