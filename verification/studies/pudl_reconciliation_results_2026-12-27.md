@@ -52,8 +52,28 @@ The other three wrong-value faults have no constraint that could be written with
 | **mean** | **0.556** | |
 
 It finds none of the six. The "best generic" column picks the best arm after the fact and is only a yardstick. The
-gain seen on [swapped categories injected at random](value_swap_results_2026-12-27.md) does not carry over: these
-faults are numerous and systematic, so the model learns them as part of the relationship between columns.
+gain seen on [swapped categories injected at random](value_swap_results_2026-12-27.md) does not carry over.
+
+### Is the faulty fitting table the reason?
+
+The first explanation offered, that systematic faults are learned as part of the relationship between columns, was
+tested under its own [protocol](../../docs/roadmap/CONDITIONAL_CONTAMINATION_PROTOCOL_2026-12-27.md): the same model
+fitted on rows of the corrected release outside the draw, which a detector in use would not have.
+
+| Incident | Fitted on the faulty table | Fitted on corrected rows |
+|---|---:|---:|
+| cash-flow row metadata | 0.52 | 0.96 |
+| metering column map | 0.50 | 0.76 |
+| record linkage nulled identifiers | 0.69 | 0.76 |
+| owner replaced by operator | 0.63 | 0.67 |
+| swapped balances | 0.55 | 0.58 |
+| allocation to retired generators | 0.45 | 0.44 |
+
+**The registered reading is not met**: the area rises by 0.1 or more on two incidents, and three were required.
+Contamination is why the model misses the cash-flow and metering faults; it is not a general explanation. For the
+other four, why the model fails is not established. Without clean rows the changed code reproduces the stored
+figure exactly (0.5033, cash flow, seed 13). Output:
+`verification/evidence/conditional_contamination_2026-12-27/report.json`.
 
 ## Reading
 
@@ -63,7 +83,10 @@ faults are numerous and systematic, so the model learns them as part of the rela
   these.
 - **A reconciliation check is not precise by itself.** Conservation finds every lost plant-year but one alert in
   eighty is real, because the two tables differ for other reasons far more often than for this one.
-- **Volume and key counts inside the table found nothing** for these faults.
+- **Counting rows inside the table found none of the three losses.** Key coverage is not such a count: it reads the
+  input table. It found neither balance-sheet loss (0.00 and 0.005 recall), and it did find the generation loss by
+  the registered rule, with 53% of the affected plant-years and 0.2% of corrected units flagged, at a precision of
+  0.07 (13 of 14 alerts false). The plant-years it misses kept at least one row.
 
 ## Corrections made during the run
 
