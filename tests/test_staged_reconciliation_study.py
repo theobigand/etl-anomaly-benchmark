@@ -29,7 +29,7 @@ def test_clean_output_reconciles_exactly_and_shuffled_sums_leave_no_residue() ->
     assert st.reconcile(back, out) == (0.0, 0.0, 0.0)
 
 
-@pytest.mark.parametrize("kind", ["missing_random", "missing_tail", "duplicates"])
+@pytest.mark.parametrize("kind", [*st.MISSING, "duplicates"])
 def test_lost_or_repeated_records_move_all_three_checks(kind: str) -> None:
     assert min(scores(kind)) > 0
 
