@@ -5,7 +5,7 @@ information** (corrected values and fault labels). Seen before: the model's ROC 
 on the faulty draw (mean 0.556) and on corrected rows outside the draw (0.697). The second comparison changed two
 things at once: the faulty values left the fitting data, and the fitting rows changed.
 
-Same incidents, draws (10,000 rows), seeds, encoding, model and score as the
+Same incidents, draws (at most 50,000 rows, at most 10,000 per fit), seeds, encoding, model and score as the
 [contamination check](CONDITIONAL_CONTAMINATION_PROTOCOL_2026-12-27.md).
 
 | Comparison | Fitted on | Isolates |

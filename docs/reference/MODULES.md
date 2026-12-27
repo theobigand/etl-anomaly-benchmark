@@ -502,6 +502,8 @@ First line of each module docstring and its public functions and classes. Module
   * `render`, `main`
 * `tools/chronological_calibration.py`: Change over long spans against local dependence, on retained per-load scores.
   * `block_order`, `rates`, `shuffled`, `source_rows`, `summarise`, `main`
+* `tools/clustered_revision_study.py`: Reconciliation when the reference has been revised as a real source revises (#521).
+  * `Month`, `months`, `faulted`, `apartness`, `disagrees`, `score`, `logs_of`, `scores`, `summarise`, `over_pairs`, `main`
 * `tools/combination_study.py`: Combine stored detector scores (COMBINATION_PROTOCOL_2026-12-24). Post hoc, no refit.
   * `measures`, `block`, `jobs`, `per_cluster`, `add_choices`, `report`, `main`
 * `tools/comparison_analysis.py`: Registered analysis of the four-condition rules-versus-models comparison (exploratory).
