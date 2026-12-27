@@ -92,3 +92,10 @@ A method **finds** a fault at a share when its mean recall is at least 0.5 and i
 4. Under persistence, the monitors of the output alert on faulted loads no more often than on clean ones.
 
 Each reading is reported as met or not met. No method is ranked, and no result says anything about natural faults.
+
+## Amendment 1 (2026-12-27, before any result was read)
+
+The first run stopped on the property sales: the extract covers one department, so "commune to department" gives a
+single group and no other group exists to misjoin to. The mapping for that source becomes commune to commune number
+modulo 10, constructed like that of the fines. The run had written raw scores for the other two sources; they were
+not opened, and all three sources are run again. The owner approved the amendment on 2026-12-27.

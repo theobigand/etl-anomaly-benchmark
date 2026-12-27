@@ -86,7 +86,7 @@ def fines(root: Path) -> tuple[list[Load], np.ndarray]:
 def sales(root: Path) -> tuple[list[Load], np.ndarray]:
     t = pd.read_csv(root / "dgfip_dvf/sales.csv", dtype={"commune": str})
     ref, names = pd.factorize(t["commune"])
-    group = pd.factorize(pd.Series(names).str[:2])[0]
+    group = np.arange(len(names)) % 10  # amendment 1: the extract covers a single department
     keep = (t["nature"] == "Vente") & (t["value_eur"] > 0)
     return loads_of(pd.to_datetime(t["date"]), pd.Series(ref), t["value_eur"], keep), group
 
@@ -109,7 +109,7 @@ def other_group(values: np.ndarray, groups: int, rng: np.random.Generator) -> np
 def faulted(
     load: Load, group: np.ndarray, kind: str, share: float, rng: np.random.Generator
 ) -> tuple[Load, Out]:
-    """The source and the output of a load with one fault; only the upstream one changes the source."""
+    """Source and output of a load with one fault. Only the upstream fault changes the source."""
     if kind == "upstream_scaled":
         kept = np.flatnonzero(load.keep)
         at = rng.choice(kept, max(1, round(share * len(kept))), replace=False)
