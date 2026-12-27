@@ -894,6 +894,8 @@ assert abs(_sel["registered"]["average", "rules - classical"]["mean"] - RAW["rev
 assert abs(_sel["registered"]["retrospective_best", "rules - classical"]["mean"] - RAW["reversal"][0]["max"][0]) < 1e-9
 _jc = j(_ev / "jhu_errata_check_2026-12-26/report.json")
 _je = j(_ev / "jhu_pilot_2026-12-26/eligibility.json")["stop_rule"]
+_dp = j(_ev / "dpc_eligibility_2026-12-27/eligibility.json")["stop_rule"]
+put("dpcIncidents", _dp["incidents"]); put("dpcCells", _dp["cells"])
 put("jhuRows", _jc["rows_with_stated_fault"]); put("jhuReconstructed", _jc["verdicts"]["reconstructed"])
 put("jhuValued", _jc["verdicts"]["reconstructed"] + _jc["verdicts"]["cell not found"])
 put("jhuIncidents", _je["incidents"]); put("jhuCells", _je["cells"]); put("jhuShare", 100 * _je["largest_share"], ".0f")
