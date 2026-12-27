@@ -45,7 +45,7 @@ def build(deck, d):
                  "The injected positions and their number were held fixed. Only the code that damages the value changed.",
                  "[step 1] A multiplicative factor instead of an additive shift raises recall.",
                  "[step 2] So does a reversed ordered pair instead of a column exchange.",
-                 "[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion. The main contrasts between rules and learned detectors did survive a generator written by others, on the same six tables; that is one library, not natural faults.",
+                 "[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion. The main contrasts between rules and learned detectors did survive a generator written by others, on the same six tables; that is one library, not natural faults. A legal value put in the wrong row escapes almost every method; modelling each column from the others recovers part of it.",
              ], steps=3, layout="numerals")
 
     cmp_ = d.COST["comparisons"]
