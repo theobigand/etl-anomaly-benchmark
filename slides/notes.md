@@ -524,9 +524,17 @@ These are processing faults that one open pipeline fixed, rebuilt from its publi
 
 Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
-A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; losses of a few per cent are invisible in the totals. One producer of cell-level faults supports no ranking of detectors.
+A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. One producer of cell-level faults supports no ranking of detectors.
 
-## 47  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
+## 47  A reconciliation is only as good as its copy of the source  (table, paper, 0 steps)
+
+One pipeline, three transaction tables, faults placed at each stage. The check compares the output with its own copy of the source. With an exact copy it finds everything the pipeline changed, which is true by definition, and nothing that was already wrong upstream.
+
+With a late, corrected or incomplete copy, a calibrated cutoff keeps false alerts near five percent and hides losses smaller than the usual disagreement.
+
+A burst of corrections then alerts on 99% of clean loads, and a fault present since the first load is absorbed by the calibration. All faults here are injected.
+
+## 48  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 
 Two things are supported and two are not.
 
@@ -536,17 +544,17 @@ Two things are supported and two are not.
 
 [step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.
 
-## 48  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
+## 49  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
 [step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one, and choosing members on other tables finds no lead of rules over classical detectors. The neural runs are exploratory and secondary.
 
-[step 2] Fault types. Large multiplicative faults and spikes favour value-reading rules; small shifts mildly favour learned detectors. Multivariate and drift cells do not transfer from synthetic to real tables.
+[step 2] Fault types. Large multiplicative faults and spikes favour value-reading rules; small shifts mildly favour learned detectors. Multivariate and drift cells do not transfer from synthetic to real tables. On real pipeline faults, from one producer of cell-level truth, no comparison of families is possible.
 
 [step 3] Threshold and time. The operating point alone can move recall several-fold on the same scores. With clean loads redrawn at random, 40 are enough to hold the false-alert level; in recorded order, no length up to 140 was, and on time-stamped sources slow change is a large part of the reason.
 
 [step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. None of these answers is a confirmatory estimate.
 
-## 49  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
+## 50  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
 This is the one slide where I state the status in full. Exploratory studies evaluated 183 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
 
@@ -560,7 +568,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory,
 
-## 50  Eight limits I would put in front of you myself  (ruled rows, paper, 3 steps)
+## 51  Eight limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
 These limits are why the claims on the next slide are narrow.
 
@@ -570,7 +578,7 @@ These limits are why the claims on the next slide are narrow.
 
 [step 3] Six: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Seven: mutation testing assures code, not design. Eight: all measurements come from one laptop.
 
-## 51  Conclusion  (closing, sun, 3 steps)
+## 52  Conclusion  (closing, sun, 3 steps)
 
 To conclude, three statements.
 

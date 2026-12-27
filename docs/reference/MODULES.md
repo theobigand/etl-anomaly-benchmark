@@ -648,8 +648,10 @@ First line of each module docstring and its public functions and classes. Module
   * `labelled`, `numeric`, `encode`, `scores`, `measure`, `summary`, `main`
 * `tools/pudl_eligibility.py`: Reconstruct labelled processing faults from public PUDL releases (issue #521).
   * `fetch`, `primary_key`, `differs`, `settled`, `compare`, `verdict`, `main`
+* `tools/pudl_prospective.py`: Record the alerts of the frozen PUDL checks on a release, before its faults are known (#521).
+  * `alerts`, `main`
 * `tools/pudl_reconciliation.py`: Lost records and source-to-target checks on the PUDL faults (issue #521).
-  * `read`, `judge`, `units_of`, `short_of_mode`, `fewer_rows`, `balance_sheets`, `broken_identities`, `raw_balance_sheets`, `carried`, `lost_balance_lines`, `rate_base`, `plant_years`, `apart`, `lost_generation`, `wrong_owner_name`, `broken_roll_forward`, `labelled`, `cell_checks`, `conditional_scores`, `conditional`, `main`
+  * `read`, `judge`, `units_of`, `short_of_mode`, `fewer_rows`, `balance_sheets`, `broken_identities`, `raw_balance_sheets`, `carried`, `lost_balance_lines`, `rate_base`, `plant_years`, `apart`, `lost_generation`, `wrong_owner_name`, `broken_roll_forward`, `labelled`, `cell_checks`, `conditional_scores`, `conditional`, `contamination`, `main`
 * `tools/pudl_release_diff.py`: Would a release-over-release comparison have touched each PUDL fault (issue #521)?
   * `reached`, `main`
 * `tools/registry_loadability.py`: Check that the executor can load each registered group of a registry (structure only).
@@ -680,6 +682,8 @@ First line of each module docstring and its public functions and classes. Module
   * `complete_table`, `mean_by_method`, `ranks_against`, `select`, `evaluate`, `build`, `main`
 * `tools/settings.py`: Layered platform and tooling settings (config/): defaults, environment file, environment.
   * `Settings`, `load`, `main`
+* `tools/staged_reconciliation_study.py`: Faults at pipeline stages, checked against imperfect references (issue #521).
+  * `Load`, `Out`, `loads_of`, `retail`, `fines`, `sales`, `pipeline`, `other_group`, `faulted`, `expected`, `reconcile`, `profile`, `Watch`, `cutoff`, `rates`, `evaluate`, `summarise`, `mean_of`, `main`
 * `tools/stored_score_metrics.py`: Threshold-free metrics of stored runs, read from their scores and ground truth (post hoc).
   * `summarise`
 * `tools/structural_pilot.py`: Synthetic pilots: the detail and aggregate unit, and a ramp against a step.

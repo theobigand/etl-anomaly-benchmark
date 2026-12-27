@@ -83,7 +83,7 @@ def build(deck, d):
         ["Operator written as owner", "missed by all four",
          f"entity table: {pct(cell['owner_replaced_by_operator']['recall'])} of rows"],
         ["Two balances swapped", "missed by all four",
-         f"roll-forward: {pct(cell['swapped_balances']['recall'])}, {pct(cell['swapped_balances']['flagged_share_fixed'])} false"],
+         f"roll-forward: {pct(cell['swapped_balances']['recall'])}, {100 * cell['swapped_balances']['flagged_share_fixed']:.1f}% flagged when fixed"],
         ["Generation moved between units", "missed by all four", "nothing: totals are unchanged"],
     ]
     w = wm["summary"]["seasonal_deficit"]
@@ -93,6 +93,26 @@ def build(deck, d):
              + f"Generic detectors, mean ROC area over six wrong-value faults: {min(auc):.3f} to {max(auc):.3f} (0.5 is chance).</div>", [
                  "These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there.",
                  "Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.",
-                 f"A second producer documents lost loads. A volume monitor noticed {w['noticed']} of {len(wm['incidents'])} incidents; losses of a few per cent are invisible in the totals. One producer of cell-level faults supports no ranking of detectors.",
+                 f"A second producer documents lost loads. A volume monitor noticed {w['noticed']} of {len(wm['incidents'])} incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. One producer of cell-level faults supports no ranking of detectors.",
              ], layout="table")
-    return {"protocol": after_partition, "generator": "recurrence", "isolated-cost": "cost1", "etl-faults": "hybrid"}
+    mean = load("staged_reconciliation_2026-12-27")["mean"]
+    rows = []
+    for label, condition in (("Exact copy", "exact"), ("Records arrived late (5%)", "late_arrivals:0.05"),
+                             ("Amounts corrected later (5%)", "corrections:0.05"),
+                             ("Copy incomplete (5%)", "incomplete_copy:0.05"),
+                             ("Mapping out of date (5%)", "outdated_mapping:0.05")):
+        cells = [mean[condition][f"missing_random:{s}"]["record_reconciliation@calibrated"] for s in ("0.01", "0.05", "0.2")]
+        rows.append([label, *(pct(c["recall"]) for c in cells), pct(cells[-1]["false_alerts"])])
+    burst = min(e["record_reconciliation@calibrated"]["false_alerts_in_burst"]
+                for c, v in mean.items() if c.startswith("burst") for e in v.values())
+    volume = mean["any"]["missing_random:0.2"]["volume@calibrated"]
+    deck.add("reference", "paper", "Injected faults", "A reconciliation is only as good as its copy of the source",
+             table(["Checker's copy", "1% lost", "5% lost", "20% lost", "False alerts"], rows, "l")
+             + '<div class="abs" style="left:80px;top:640px;font-size:24px">'
+             + f"Records lost, share of faulted loads found. Volume monitor on the output alone, 20% lost: {pct(volume['recall'])}.</div>", [
+                 "One pipeline, three transaction tables, faults placed at each stage. The check compares the output with its own copy of the source. With an exact copy it finds everything the pipeline changed, which is true by definition, and nothing that was already wrong upstream.",
+                 "With a late, corrected or incomplete copy, a calibrated cutoff keeps false alerts near five percent and hides losses smaller than the usual disagreement.",
+                 f"A burst of corrections then alerts on {pct(burst)} of clean loads, and a fault present since the first load is absorbed by the calibration. All faults here are injected.",
+             ], layout="table")
+    return {"protocol": after_partition, "generator": "recurrence", "isolated-cost": "cost1", "etl-faults": "hybrid",
+            "reference": "etl-faults"}

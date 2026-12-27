@@ -46,7 +46,7 @@ for slide in new:
     deck.slides.insert(at, slide)
 # Shorter oral paths: open deck.html?path=<name>; next and previous stay on these slides, G still reaches every slide.
 BRIEF = ["title", "silent", "rq", "protocols", "design", "ranking", "generator", "hybrid", "etl-faults", "rqanswers", "limits", "conclusion"]
-CORE = BRIEF + ["arch", "gap", "fitscore", "inference", "recurrence", "natural", "status"]
+CORE = BRIEF + ["arch", "gap", "fitscore", "inference", "recurrence", "natural", "status", "reference"]
 STANDARD = CORE + ["faults", "contrib", "categories", "detectors", "visibility", "dataflow", "executor",
                    "program", "fusion1", "recalibration", "isolated-cost", "verify", "program_limits"]
 by_key = {s["key"]: s for s in deck.slides}
