@@ -51,7 +51,7 @@ make verify-slides                 # --check, content tests, then the QA in Chro
 | ? | help |
 | URL `#12` or `#12.3` | open slide 12 (at step 3) |
 
-Shorter oral paths: open `deck.html?path=brief` (11 slides), `?path=core` (18) or `?path=standard` (31). Next and previous
+Shorter oral paths: open `deck.html?path=brief` (12 slides), `?path=core` (19) or `?path=standard` (32). Next and previous
 stay on the path; `G`, Home, End and the overview still reach every slide, so the rest serves as reference for questions.
 The lists are in `build.py`.
 

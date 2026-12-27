@@ -44,7 +44,7 @@ ok((await p.evaluate(()=>location.hash)).startsWith('#20'),'hash kept in sync af
 await p.goto('file://'+here+'/deck.html?path=brief#1'); await p.waitForTimeout(300);
 const on=await p.evaluate(()=>deck.slides.map((s,i)=>(' '+s.dataset.paths+' ').includes(' brief ')?i:-1).filter(i=>i>=0));
 const seen=[0]; for(let k=0;k<200&&seen.length<on.length;k++){ await p.keyboard.press('ArrowRight'); const c=(await st(p)).cur; if(c!==seen.at(-1)) seen.push(c); }
-ok(on.length===11&&JSON.stringify(seen)===JSON.stringify(on),`brief path visits its 11 slides in order ${JSON.stringify(seen)}`);
+ok(on.length===12&&JSON.stringify(seen)===JSON.stringify(on),`brief path visits its 12 slides in order ${JSON.stringify(seen)}`);
 await p.keyboard.press('PageUp'); ok((await st(p)).cur===on.at(-2),'brief path: PageUp stays on the path');
 await p.keyboard.press('g'); await p.keyboard.type('20'); await p.keyboard.press('Enter'); ok((await st(p)).cur===19,'brief path: G still reaches any slide');
 await p.goto('file://'+here+'/deck.html#1'); await p.waitForTimeout(200);

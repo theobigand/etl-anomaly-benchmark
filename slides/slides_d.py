@@ -1,5 +1,9 @@
 """Injection protocol, generator sensitivity and isolated cost. Each slide names the key it follows."""
+import json
+from pathlib import Path
+
 from kit import *
+from slides_c import table
 
 
 def build(deck, d):
@@ -64,4 +68,31 @@ def build(deck, d):
                  "[step 2] LUNAR takes about seventy times as long.",
                  "[step 3] Label-free tuning of isolation forest multiplies its cost and brought no detectable general gain. None of this is a production throughput figure.",
              ], steps=3, layout="numerals")
-    return {"protocol": after_partition, "generator": "recurrence", "isolated-cost": "cost1"}
+    ev = Path(__file__).resolve().parents[1] / "verification/evidence"
+    load = lambda name: json.loads((ev / name / "report.json").read_text())
+    rc, wm = load("pudl_reconciliation_2026-12-27"), load("wikimedia_loss_2026-12-27")
+    pudl = load("pudl_detectors_2026-12-27")
+    auc = [arm["mean_auc"] for arm in pudl.values()]
+    nu, rb, cell = rc["non_utility_property"], rc["rate_base_dropped"], rc["cell_faults"]
+    pct = lambda x: f"{100 * x:.0f}%"
+    rows = [
+        ["Balance-sheet line never loaded", "no row to score",
+         f"form additions: all {nu['form_identities']['affected']} reports"],
+        ["Values dropped by a new defect", "no row to score",
+         f"previous release, input lines: {100 * rb['line_coverage']['recall']:.1f}%"],
+        ["Operator written as owner", "missed by all four",
+         f"entity table: {pct(cell['owner_replaced_by_operator']['recall'])} of rows"],
+        ["Two balances swapped", "missed by all four",
+         f"roll-forward: {pct(cell['swapped_balances']['recall'])}, {pct(cell['swapped_balances']['flagged_share_fixed'])} false"],
+        ["Generation moved between units", "missed by all four", "nothing: totals are unchanged"],
+    ]
+    w = wm["summary"]["seasonal_deficit"]
+    deck.add("etl-faults", "paper", "Natural faults", "Real pipeline faults persist and look plausible",
+             table(["Fault found in a public pipeline", "Generic detectors", "What found it"], rows, "l")
+             + '<div class="abs" style="left:80px;top:640px;font-size:24px">'
+             + f"Generic detectors, mean ROC area over six wrong-value faults: {min(auc):.3f} to {max(auc):.3f} (0.5 is chance).</div>", [
+                 "These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there.",
+                 "Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.",
+                 f"A second producer documents lost loads. A volume monitor noticed {w['noticed']} of {len(wm['incidents'])} incidents; losses of a few per cent are invisible in the totals. One producer of cell-level faults supports no ranking of detectors.",
+             ], layout="table")
+    return {"protocol": after_partition, "generator": "recurrence", "isolated-cost": "cost1", "etl-faults": "hybrid"}

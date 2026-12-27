@@ -1,0 +1,220 @@
+{
+ "files": {
+  "cache_host_install.json": "2ca53d87df46b344278a8b84ab7156a29dea6eed1ec026041aeb89b8f806de17",
+  "firewall_rule.json": "aab7b2149210bc9051748123b3b74cb87b4e6cb31867583830c41919d52f1848",
+  "ipsec_enabling.json": "487c9f252c93d17de39dd78e8bed17a7e448309771f3dc4b35c942998e40f3a8",
+  "kafka_failover.json": "8cd0bbdcbd6fc11e59454762fb3d11bb2538e13d510ed4382c1a03f4713c25f8",
+  "kafka_upgrade_1.json": "ef7f2a71d780e4d99e6c2d04caf8d96a148f99fbc599fba108da55a624ec0b8b",
+  "kafka_upgrade_2.json": "d2d767c85ee85ad134bcfaf460fe0384efa14a81b307fbb203e81b7a31a57148",
+  "silent_log_shipper.json": "adbd027f1c73646740182451a8b7f1a683d8d7d412ebc9171d9afb428a8eaee8",
+  "singapore_data_centre.json": "7446fb71237f65d64d5e39dc45830f05cfc59ccccfb7a64b90deb56cdac8942d"
+ },
+ "incidents": {
+  "cache_host_install": {
+   "seasonal_deficit": {
+    "affected_hours": 5712,
+    "auc": 0.4862,
+    "chance_of_noticing": 0.214,
+    "control_hours": 2688,
+    "delay_hours": 45,
+    "finds": false,
+    "flagged_share": 0.0201,
+    "notices": false,
+    "threshold": 0.0893
+   },
+   "sudden_deficit": {
+    "affected_hours": 5712,
+    "auc": 0.5003,
+    "chance_of_noticing": 0.214,
+    "control_hours": 2687,
+    "delay_hours": 210,
+    "finds": false,
+    "flagged_share": 0.0156,
+    "notices": false,
+    "threshold": 0.0406
+   }
+  },
+  "firewall_rule": {
+   "seasonal_deficit": {
+    "affected_hours": 2,
+    "auc": 0.9174,
+    "chance_of_noticing": 0.02,
+    "control_hours": 2687,
+    "delay_hours": null,
+    "finds": false,
+    "flagged_share": 0.0,
+    "notices": false,
+    "threshold": 0.2091
+   },
+   "sudden_deficit": {
+    "affected_hours": 2,
+    "auc": 0.4231,
+    "chance_of_noticing": 0.02,
+    "control_hours": 2686,
+    "delay_hours": null,
+    "finds": false,
+    "flagged_share": 0.0,
+    "notices": false,
+    "threshold": 0.0503
+   }
+  },
+  "ipsec_enabling": {
+   "seasonal_deficit": {
+    "affected_hours": 1,
+    "auc": 0.997,
+    "chance_of_noticing": 0.01,
+    "control_hours": 2686,
+    "delay_hours": 0,
+    "finds": true,
+    "flagged_share": 1.0,
+    "notices": true,
+    "threshold": 0.2091
+   },
+   "sudden_deficit": {
+    "affected_hours": 1,
+    "auc": 1.0,
+    "chance_of_noticing": 0.01,
+    "control_hours": 2685,
+    "delay_hours": 0,
+    "finds": true,
+    "flagged_share": 1.0,
+    "notices": true,
+    "threshold": 0.0504
+   }
+  },
+  "kafka_failover": {
+   "seasonal_deficit": {
+    "affected_hours": 1,
+    "auc": 1.0,
+    "chance_of_noticing": 0.01,
+    "control_hours": 2688,
+    "delay_hours": 0,
+    "finds": true,
+    "flagged_share": 1.0,
+    "notices": true,
+    "threshold": 0.1154
+   },
+   "sudden_deficit": {
+    "affected_hours": 1,
+    "auc": 0.9993,
+    "chance_of_noticing": 0.01,
+    "control_hours": 2687,
+    "delay_hours": 0,
+    "finds": true,
+    "flagged_share": 1.0,
+    "notices": true,
+    "threshold": 0.0519
+   }
+  },
+  "kafka_upgrade_1": {
+   "seasonal_deficit": {
+    "affected_hours": 24,
+    "auc": 0.9041,
+    "chance_of_noticing": 0.214,
+    "control_hours": 1440,
+    "delay_hours": 11,
+    "finds": false,
+    "flagged_share": 0.2917,
+    "notices": true,
+    "threshold": 0.0686
+   },
+   "sudden_deficit": {
+    "affected_hours": 24,
+    "auc": 0.5656,
+    "chance_of_noticing": 0.214,
+    "control_hours": 1439,
+    "delay_hours": 11,
+    "finds": false,
+    "flagged_share": 0.25,
+    "notices": true,
+    "threshold": 0.0528
+   }
+  },
+  "kafka_upgrade_2": {
+   "seasonal_deficit": {
+    "affected_hours": 24,
+    "auc": 0.6068,
+    "chance_of_noticing": 0.214,
+    "control_hours": 1608,
+    "delay_hours": 16,
+    "finds": false,
+    "flagged_share": 0.25,
+    "notices": true,
+    "threshold": 0.0693
+   },
+   "sudden_deficit": {
+    "affected_hours": 24,
+    "auc": 0.4868,
+    "chance_of_noticing": 0.214,
+    "control_hours": 1607,
+    "delay_hours": 15,
+    "finds": false,
+    "flagged_share": 0.0833,
+    "notices": true,
+    "threshold": 0.0495
+   }
+  },
+  "silent_log_shipper": {
+   "seasonal_deficit": {
+    "affected_hours": 1776,
+    "auc": 0.5586,
+    "chance_of_noticing": 0.214,
+    "control_hours": 2688,
+    "delay_hours": null,
+    "finds": false,
+    "flagged_share": 0.0,
+    "notices": false,
+    "threshold": 0.21
+   },
+   "sudden_deficit": {
+    "affected_hours": 1776,
+    "auc": 0.5015,
+    "chance_of_noticing": 0.214,
+    "control_hours": 2687,
+    "delay_hours": 81,
+    "finds": false,
+    "flagged_share": 0.0203,
+    "notices": false,
+    "threshold": 0.0802
+   }
+  },
+  "singapore_data_centre": {
+   "seasonal_deficit": {
+    "affected_hours": 7,
+    "auc": 0.0753,
+    "chance_of_noticing": 0.068,
+    "control_hours": 2674,
+    "delay_hours": null,
+    "finds": false,
+    "flagged_share": 0.0,
+    "notices": false,
+    "threshold": 0.1331
+   },
+   "sudden_deficit": {
+    "affected_hours": 7,
+    "auc": 0.5681,
+    "chance_of_noticing": 0.068,
+    "control_hours": 2659,
+    "delay_hours": null,
+    "finds": false,
+    "flagged_share": 0.0,
+    "notices": false,
+    "threshold": 0.051
+   }
+  }
+ },
+ "summary": {
+  "seasonal_deficit": {
+   "found": 2,
+   "mean_auc": 0.693,
+   "mean_flagged_share": 0.32,
+   "noticed": 4
+  },
+  "sudden_deficit": {
+   "found": 2,
+   "mean_auc": 0.631,
+   "mean_flagged_share": 0.296,
+   "noticed": 4
+  }
+ }
+}

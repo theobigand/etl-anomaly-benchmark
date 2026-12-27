@@ -451,13 +451,14 @@ def build(deck, d):
     ], steps=4, layout="statement + chain")
 
     # ---------------------------------------------------------------- limitations
-    lim = [(f"Detector results are exploratory: {d.EVALUATED} of {n_g} groups, none confirmatory.", 1), (f"{R['clusters_outcome_exposed']} clusters were already exposed to earlier outcomes at allocation and are excluded from the confirmatory claim; the exploratory studies exposed more.", 1),
+    lim = [(f"Detector results are exploratory: {d.EVALUATED} of {n_g} groups, none confirmatory.", 1), (f"{R['clusters_outcome_exposed']} clusters exposed to earlier outcomes are excluded from the confirmatory claim.", 1),
+           ("Natural faults come from two public pipelines, read after the fact; no detector ranking follows.", 2),
            ("Platform evidence is synthetic: one fixture and one synthetic corpus.", 2), ("The effective sample is the source group, and groups with declared shared lineage form one cluster.", 2),
-           ("Some detector and protocol pairs do not fit; neural detectors run out of the box on CPU, so no general conclusion about neural methods.", 3),
+           ("Some detector and protocol pairs do not fit; neural detectors ran untuned, on CPU only.", 3),
            ("Mutation testing assures code, not design.", 3), ("All measurements come from a single laptop.", 3)]
     sv = ""
     for i, (t_, st) in enumerate(lim):
-        y = i * 86
+        y = i * 78
         words = t_.split()
         l1, l2, n = [], [], 0
         cur = l1
@@ -466,12 +467,12 @@ def build(deck, d):
                 cur = l2; n = 0
             cur.append(w); n += len(w) + 1
         sv += G(f'<path d="M0 {y-8}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 48, str(i + 1), 44, "t-fault") + T(80, y + 34, " ".join(l1), 26, "tx") + (T(80, y + 64, " ".join(l2), 26, "tx") if l2 else ""), st, "rise", d=(i % 2) * 70)
-    body = svg(1440, 640, sv, "Seven limitations", 80, 240)
-    deck.add("limits", "paper", "Limitations", "Seven limits I would put in front of you myself", body, [
+    body = svg(1440, 640, sv, "Eight limitations", 80, 240)
+    deck.add("limits", "paper", "Limitations", "Eight limits I would put in front of you myself", body, [
         "These limits are why the claims on the next slide are narrow.",
         f"[step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: {R['clusters_outcome_exposed']} clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.",
-        "[step 2] Three: platform evidence is synthetic, one fixture and one synthetic corpus. Four: the effective sample is the source group, and groups with declared shared lineage form one cluster.",
-        "[step 3] Five: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Six: mutation testing assures code, not design. Seven: all measurements come from one laptop.",
+        "[step 2] Three: the natural faults come from two public pipelines and were read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.",
+        "[step 3] Six: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Seven: mutation testing assures code, not design. Eight: all measurements come from one laptop.",
     ], steps=3, layout="ruled rows")
 
     # ---------------------------------------------------------------- conclusion

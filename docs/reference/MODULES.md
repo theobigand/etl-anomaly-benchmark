@@ -648,6 +648,8 @@ First line of each module docstring and its public functions and classes. Module
   * `labelled`, `numeric`, `encode`, `scores`, `measure`, `summary`, `main`
 * `tools/pudl_eligibility.py`: Reconstruct labelled processing faults from public PUDL releases (issue #521).
   * `fetch`, `primary_key`, `differs`, `settled`, `compare`, `verdict`, `main`
+* `tools/pudl_reconciliation.py`: Lost records and source-to-target checks on the PUDL faults (issue #521).
+  * `read`, `judge`, `units_of`, `short_of_mode`, `fewer_rows`, `balance_sheets`, `broken_identities`, `raw_balance_sheets`, `carried`, `lost_balance_lines`, `rate_base`, `plant_years`, `apart`, `lost_generation`, `wrong_owner_name`, `broken_roll_forward`, `labelled`, `cell_checks`, `conditional_scores`, `conditional`, `main`
 * `tools/pudl_release_diff.py`: Would a release-over-release comparison have touched each PUDL fault (issue #521)?
   * `reached`, `main`
 * `tools/registry_loadability.py`: Check that the executor can load each registered group of a registry (structure only).
@@ -696,6 +698,8 @@ First line of each module docstring and its public functions and classes. Module
   * `arm_of`, `inner_gain`, `cheapest_within`, `score_metrics`, `load`, `table`, `interval`, `reading`, `paired`, `diminishing`, `contrasts`, `seed_sensitivity`, `transfer`, `costs`, `counterfactual`, `reproducibility`, `contrast_a`, `analyse`, `load_earlier`, `main`
 * `tools/value_swap_study.py`: Values that are legal for their column and wrong for their row.
   * `eligible`, `swap`, `Encoder`, `model`, `surprise`, `rank_against`, `lift`, `recall`, `run`, `band`, `per_table`, `summary_of`, `report`, `main`
+* `tools/wikimedia_loss_study.py`: Volume monitors on documented Wikimedia page-view losses (issue #521).
+  * `fetch`, `monitors`, `measure`, `main`
 * `tools/zenodo_acquire.py`: Outcome-blind acquisition of single-file open tables from Zenodo, with stated authors.
   * `admission`, `clusters`, `discover`, `select`, `fetch`, `register`, `main`
 * `tools/zenodo_linkage.py`: Independence signals for Zenodo candidates from public record metadata, never from data.

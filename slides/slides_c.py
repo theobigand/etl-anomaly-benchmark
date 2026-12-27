@@ -141,7 +141,7 @@ def build(deck, d):
         ["Twenty clean loads, level 0.05", f"frozen rank alerts {min(far):.2f} to {max(far):.2f}", "no label-free method kept level and recall"],
         ["Separate rule and model channels", f"recall {100 * ch['recall_minus_rules']['mean']:+.0f}, false alerts {100 * ch['false_alert_rate_minus_rules']['mean']:+.0f} points", "not compared at equal false alerts"],
         ["Natural ETL faults, a correction log", f"{jhu['incidents']} incidents, one holds {100 * jhu['largest_share']:.0f}% of cells", "stop rule met, no detector run"],
-        ["Natural faults, public PUDL releases", f"mean ROC area {min(pd_auc):.2f} to {max(pd_auc):.2f} over {pd_n} incidents", "one producer, generic detectors only"],
+        ["Natural faults, public PUDL releases", f"mean ROC area {min(pd_auc):.3f} to {max(pd_auc):.3f} over {pd_n} incidents", "one producer, generic detectors only"],
     ]
     bk("b9", "paper", "Backup: later checks", "Six later checks, all exploratory", table(["Question", "Result", "Limit"], rows, "l"), [
         "Six analyses made after the main studies, each registered before it was computed, all exploratory and on injected faults except the last two.",

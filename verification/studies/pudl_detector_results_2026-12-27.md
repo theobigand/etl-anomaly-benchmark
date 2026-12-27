@@ -12,11 +12,11 @@ store. ROC AUC, mean of five seeds (chance 0.5):
 | owner replaced by operator | 14% | 0.43 | 0.63 | 0.59 | 0.61 |
 | swapped balances | 76% | 0.34 | 0.50 | 0.41 | 0.50 |
 | allocation to retired generators | 4% | 0.47 | 0.32 | 0.28 | 0.38 |
-| **mean** | | 0.55 | 0.61 | 0.52 | 0.55 |
+| **mean** | | 0.550 | 0.605 | 0.521 | 0.545 |
 
 ## Reading, as registered
 
-- **Negative result.** No arm averages above 0.61. Each finds one or two incidents of six (AUC at least 0.7). Owner replaced,
+- **Negative result.** No arm averages above 0.605. Each finds one or two incidents of six (AUC at least 0.7). Owner replaced,
   swapped balances and allocation are found by none.
 - The faults that were found show themselves as **missing values** (cash-flow metadata, metering). Counting
   missing values did as well as or better than the learned detectors there.
