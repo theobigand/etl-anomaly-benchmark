@@ -179,7 +179,8 @@ vendor support records and non-English sources.
 **Second producer counted (2026-12-27).** The Italian Civil Protection repository, not screened before, was
 counted under a registered rule (`DPC_ELIGIBILITY_PROTOCOL_2026-12-27.md`): 14 incidents but 23 cells against 30
 required, **no-go** (`verification/studies/dpc_eligibility_results_2026-12-27.md`, with the current acquisition
-proposals).
+proposals). The New York Times repository was then screened from its commit messages: at most four
+qualifying incidents against five, no-go without a count.
 
 ## Acquisition and collaboration strategy
 

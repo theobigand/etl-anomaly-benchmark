@@ -27,11 +27,24 @@ exploratory. Output: `verification/evidence/dpc_eligibility_2026-12-27/eligibili
 Two producers have now been counted under the same thresholds and neither passed: Johns Hopkins (one incident
 held 71% of the cells) and Italy (too few cells). There is still no comparative panel.
 
-## Screened, not yet counted
+## Third candidate screened out from its commit messages
 
-| Source | What it offers | What is missing |
-|---|---|---|
-| [nytimes/covid-19-data](https://github.com/nytimes/covid-19-data) | independent collection; full history; some commit messages state the publisher's own handling errors; free for non-commercial use | incidents must be coded from commit messages, separating its own processing errors from source revisions; a registered coding rule and count |
+[nytimes/covid-19-data](https://github.com/nytimes/covid-19-data) (independent collection, full history, free for
+non-commercial use) was read at the level of commit messages only; no value was compared. Of 4,101 commits, 18
+messages contain a fault word (error, incorrect, inadvertent, typo, duplicate, mismatch and similar). Those
+stating a fault in the publisher's own handling that left a named published value wrong:
+
+| Commit | Stated fault |
+|---|---|
+| `bf69d9d` (2020-04-03) | error in handling unknown and out-of-state counts, Tennessee |
+| `689cade` (2020-06-19) | state and county deaths mismatch, Pennsylvania |
+| `d5652f1` (2020-05-18) | 40 incorrectly tabulated cases, New Mexico |
+| `f8fd55d` (2020-08-22) | Friday's data published as Thursday's, Maryland, Virginia, District of Columbia |
+
+That is **at most four incidents against five required**, so no cell was counted: no-go at screening. Two other
+messages state publisher faults that add or remove rows without making a value wrong (an accidental push,
+inadvertent zero rows), and the rest are source revisions or do not say whose fault it was. The limit of this
+screen is the word list: a fault described without any of those words is missed.
 
 ## Proposals for review (nothing has been sent)
 
