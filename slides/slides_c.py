@@ -132,15 +132,19 @@ def build(deck, d):
     sel = next(r for r in load("family_selection_2026-12-26/report.json")["registered"]
                if r.get("scheme") == "nested" and r.get("contrast") == "rules - classical")
     jhu = load("jhu_pilot_2026-12-26/eligibility.json")["stop_rule"]
+    pudl = load("pudl_detectors_2026-12-27/report.json")
+    pd_auc = [arm["mean_auc"] for arm in pudl.values()]
+    pd_n = len(pudl["missing_count"]["incidents"])
     rows = [
         ["Batch rules at matched false alerts", f"recall {m['constraint_rules']['recall']:.2f} against {m['isolation_forest']['recall']:.2f}", "cutoffs read test labels"],
         ["Member chosen on other tables", f"rules minus classical {100 * sel['mean']:+.1f} points [{100 * sel['low']:+.1f}, {100 * sel['high']:+.1f}]", "seven classical against two rules"],
         ["Twenty clean loads, level 0.05", f"frozen rank alerts {min(far):.2f} to {max(far):.2f}", "no label-free method kept level and recall"],
         ["Separate rule and model channels", f"recall {100 * ch['recall_minus_rules']['mean']:+.0f}, false alerts {100 * ch['false_alert_rate_minus_rules']['mean']:+.0f} points", "not compared at equal false alerts"],
-        ["Natural ETL faults, one source", f"{jhu['incidents']} incidents, one holds {100 * jhu['largest_share']:.0f}% of cells", "stop rule met, no detector run"],
+        ["Natural ETL faults, a correction log", f"{jhu['incidents']} incidents, one holds {100 * jhu['largest_share']:.0f}% of cells", "stop rule met, no detector run"],
+        ["Natural faults, public PUDL releases", f"mean ROC area {min(pd_auc):.2f} to {max(pd_auc):.2f} over {pd_n} incidents", "one producer, generic detectors only"],
     ]
-    bk("b9", "paper", "Backup: later checks", "Five later checks on exposed data", table(["Question", "Result", "Limit"], rows, "l"), [
-        "Five analyses made after the main studies, each registered before it was computed, all exploratory and on injected faults except the last.",
+    bk("b9", "paper", "Backup: later checks", "Six later checks, all exploratory", table(["Question", "Result", "Limit"], rows, "l"), [
+        "Six analyses made after the main studies, each registered before it was computed, all exploratory and on injected faults except the last two.",
         "The lead of batch rules survives matched false-alert rates. The reading of rules against classical detectors depends on how the member standing for a family is chosen and on how many there are.",
-        "Short histories and separate channels gave no usable gain, and the one natural source found could not support an evaluation.",
+        "Short histories and separate channels gave no usable gain. Natural faults rebuilt from public releases of one pipeline were mostly missed by generic detectors, which is not a comparison of families.",
     ], "table")

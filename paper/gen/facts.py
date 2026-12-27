@@ -871,6 +871,19 @@ for _a, _n in (("encoded", "Enc"), ("numeric_only", "Num")):
         _v = [s["by_kind"][_src]["numeric"][_a] for s in _egS]
         put("egNumeric" + _n + _sn + "Lo", min(_v), ".2f"); put("egNumeric" + _n + _sn + "Hi", max(_v), ".2f")
 put("egIdle", _eg["cells"]["not_applicable"]); put("egRuns", _eg["cells"]["planned"])
+put("egChangedShare", 100 * _eg["cells"]["changed_share_of_requested"], ".0f")
+_ch = {e["detector"]: e for e in j(_ev / "chronological_calibration_2026-12-27/report.json")["summary"]
+       if (e["class"], e["measure"], e["n"]) == ("observation_time", "false_alert_rate", 40)}
+put("chSources", _ch["knn"]["sources"])
+for _k, _n in (("recorded", "Recorded"), ("exchangeable", "Mixed"), ("long_range_b10", "Long"), ("local_b10", "Local")):
+    put("ch" + _n + "Lo", min(e[_k]["mean"] for e in _ch.values()), ".3f")
+    put("ch" + _n + "Hi", max(e[_k]["mean"] for e in _ch.values()), ".3f")
+_pd = j(_ev / "pudl_detectors_2026-12-27/report.json")
+put("pdIncidents", len(_pd["missing_count"]["incidents"]))
+put("pdAucLo", min(a["mean_auc"] for a in _pd.values()), ".2f")
+put("pdAucHi", max(a["mean_auc"] for a in _pd.values()), ".2f")
+put("pdFoundLo", min(a["incidents_found"] for a in _pd.values()))
+put("pdFoundHi", max(a["incidents_found"] for a in _pd.values()))
 put("csClusters", _cs["knn", "frozen_rank", 20]["recall"]["clusters"])
 put("csLinearSixteenFar", _cs["constraint_rules", "frozen_linear", 16]["false_alert_rate"]["mean"], ".3f")
 put("csAdjRecall", _cs["constraint_rules", "adaptive_adjudicated", 20]["recall"]["mean"], ".3f")

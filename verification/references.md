@@ -84,3 +84,5 @@ résultats expérimentaux de la thèse ne sont pas concernés.
 | `campos2016workshop` | CEUR-WS 1670 paper 55 (2026-12-26), in full (summary) | evaluation measures for outlier detection |
 | `arocena2015bart` | PVLDB 9(2) PDF, vldb.org (2026-12-27), abstract and introduction; Crossref record | errors introduced into clean databases under denial constraints, with control over detectability |
 | `jung2025errormodels` | Crossref record and abstract (2026-12-27); article body not read | error sampling mechanisms decoupled from error types; earlier models called oversimplified |
+| `song2007conditional` | publisher metadata and abstract through a web search (2026-12-27); article body not read | scoring some attributes given the others |
+| `rekatsinas2017holoclean` | bibliographic record and abstract through a web search (2026-12-27); article body not read | repair from constraints, external data and statistics |
