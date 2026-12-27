@@ -6,6 +6,28 @@ Four choices move the result as much as the detector does: which mechanism and g
 \paragraph{Relation to earlier work}
 That no family wins in general agrees in kind with benchmarks of tabular and time-series detectors, where the leading method depends on the anomaly type or the dataset~\cite{han2022adbench,goldstein2016comparative,paparrizos2022tsbuad}. Bouman et al.\ recommend a nearest-neighbour detector when the anomaly type is unknown~\cite{bouman2024howmany}; here no rank combination of classical detectors beat it either, on a different corpus and a different measure. Wu and Keogh's warning that benchmark anomalies can be trivial~\cite{wu2021current} applies to injected faults, and the generator sensitivity above is a form of it. REIN's point that cleaning tools differ by the signals they are given~\cite{abdelaal2023rein} recurs as the information-access gap. Conformal theory explains why a finite clean sample guarantees a false-alert rate only on average~\cite{bates2023testing}. None of these agreements is numerical: prevalence, injection, unit and operating point differ, so a ROC area, an $F_2$ value or a recall at another alert volume cannot be set beside the figures here.
 
+\paragraph{What a check has to read}
+A detector is a function of what it is given. If a faulty state and a legitimate one give it the same inputs, no detector separates them, however it is built: a correction that was applied and a value that was damaged look alike without a record of the correction, and an error already in the source is invisible to every comparison with that source. Table~\ref{tab:reads} sets the faults met in this work against this argument. Its second column is necessary by construction; its third is sufficient only under the stated assumption; its fourth is what was measured. Above the necessary information, performance depends on the fault's size relative to the disagreement or variation that is normal: load-to-load variation hid a fifth of the records from the volume monitor, and reference noise of $5\pct{}$ hid most $1\pct{}$ losses from a reconciliation. This is the relation reported for gross errors in balance equations~\cite{iordache1985performance}; that it carries over to ETL pipelines in general is a conjecture.
+\begin{table*}[t]
+\caption{What has to be read to see each fault. ``Necessary'' follows from the definitions; ``sufficient'' holds only under the assumption given; ``measured'' is exploratory evidence of this work.}
+\label{tab:reads}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{3.0cm}L{3.4cm}L{5.0cm}L{5.0cm}@{}}
+\ltop
+\hd{Fault} & \hd{Necessary} & \hd{Sufficient, under an assumption} & \hd{Measured}\\
+\lmid
+Records lost & something that bounds which records should exist: source keys, a previous release, a form total & key comparison, if keys are stable and the source copy is complete & form additions found a line never loaded; a previous release or input lines found a new loss; volume monitors found neither injected nor small natural losses\\
+Records repeated & an identity for a record & a key constraint, if keys are unique by design & every repeated record found, with no false alert\\
+Wrong value in a legal range & the record's source value, or a constraint linking it to others & recomputation, if the transformation and source are exact; a roll-forward identity, if it holds on clean data & generic detectors near chance on natural faults; the roll-forward found about half of the swapped balances\\
+Value moved, totals kept & record- or group-level source, not totals & comparison at a finer level than the total that is preserved & conservation blind to allocation between generators\\
+Wrong upstream & a reference independent of the source & an independent source or domain constraint & no reconciliation sees it\\
+Present since the first load & a reference independent of the pipeline's own past & form or source comparison with an alert on any difference & history-based cutoffs and release comparison absorb it\\
+Legitimate change & a record of the change & a versioned mapping or correction log & a burst of corrections alerted on nearly every load\\
+\lbot
+\end{tabular}
+\end{table*}
+
 \paragraph{Why negative results matter here}
 Fusion, rank combination, method selection, temporal representations, recalibration and hybrid pipelines were each a reasonable way to do better. None did under its registered reading, and in two cases an apparent gain disappeared once the false-alert rate was held equal or a threshold defect was corrected. Separate alert channels for rules and a learned detector raised recall and false alerts together and were not compared at equal false alerts. These are results about specific designs, sample sizes and injected faults, not proofs that no design can work: an unobserved benefit, with these sample sizes, is not evidence that the benefit is impossible, and no equivalence margin was tested.
 

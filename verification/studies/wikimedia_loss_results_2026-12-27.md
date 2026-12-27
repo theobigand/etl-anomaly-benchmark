@@ -22,11 +22,13 @@ one except on the Kafka upgrades; per-incident figures are in the report.
 
 ## Reading
 
-- **The losses stated at 2 to 4% are invisible** in the total series: the flag rate inside them is the background
-  rate or lower, over seven hours as over eight months.
+- **Neither monitor reliably detected the losses stated at 2 to 4%** in the total series: the flag rate inside them
+  is the background rate or lower, over seven hours as over eight months. This is a result about these two monitors
+  on this series. It does not show that the losses cannot be detected from finer series or with other methods.
 - **The losses found are short and deep**, or the Kafka upgrades, where only part of the named day was flagged. The
   day is the finest boundary the producer gives there, so the unflagged hours may well have been complete.
-- A loss of months moves the monitor's own baseline, so it can at best be seen at its onset.
+- Probable explanation, not tested: a loss of months moves the monitor's own baseline, so it could at best be seen
+  at its onset.
 - The producer finds such losses by checking host sequence numbers against what arrived. That needs records that
   are not public and was not tested.
 

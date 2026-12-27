@@ -1,0 +1,16 @@
+{
+ "online_retail": {
+  "cutoff": 0.621,
+  "false_alerts": 0.087,
+  "recall_missing_1": 0.087,
+  "recall_missing_5": 0.076,
+  "recall_missing_20": 0.065
+ },
+ "property_sales": {
+  "cutoff": 1.409,
+  "false_alerts": 0.013,
+  "recall_missing_1": 0.013,
+  "recall_missing_5": 0.013,
+  "recall_missing_20": 0.013
+ }
+}

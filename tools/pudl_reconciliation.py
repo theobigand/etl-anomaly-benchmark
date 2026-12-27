@@ -388,8 +388,16 @@ def cell_checks(cache: Path) -> dict[str, Any]:
 # --- conditional relationships ----------------------------------------------------------------
 
 
-def conditional_scores(table: pd.DataFrame, seed: int) -> np.ndarray:
-    """The largest, over columns, of the rank of the surprise given all the other columns."""
+def conditional_scores(
+    table: pd.DataFrame, seed: int, clean: pd.DataFrame | None = None
+) -> np.ndarray:
+    """The largest, over columns, of the rank of the surprise given all the other columns.
+
+    Each half is predicted by a model fitted on the other half, or on ``clean`` when given.
+    """
+    scored = len(table)
+    if clean is not None:
+        table = pd.concat([table, clean[table.columns]], ignore_index=True)
     encoded = vs.Encoder(table)(table).astype("float64").replace([np.inf, -np.inf], np.nan)
     targets = [
         c
@@ -397,12 +405,16 @@ def conditional_scores(table: pd.DataFrame, seed: int) -> np.ndarray:
         if encoded[c].nunique() >= 2 and (table[c].dtype.kind in "iuf" or table[c].nunique() <= 50)
     ]
     rng = np.random.default_rng(seed)
-    halves = np.array_split(rng.permutation(len(table)), 2)
-    best = np.zeros(len(table))
+    if clean is None:
+        halves = np.array_split(rng.permutation(scored), 2)
+        folds = [(halves[0], halves[1]), (halves[1], halves[0])]
+    else:
+        folds = [(np.arange(scored), scored + rng.permutation(len(table) - scored))]
+    best = np.zeros(scored)
     for column in targets:
         x, y = encoded.drop(columns=column), encoded[column].to_numpy()
-        surprise = np.full(len(table), np.nan)
-        for held, other in (halves, halves[::-1]):
+        surprise = np.full(scored, np.nan)
+        for held, other in folds:
             fit = other[: ds.REFERENCE]
             fit = fit[~np.isnan(y[fit])]
             # a column wholly missing in the fitting half cannot be split on, and breaks the binning
@@ -459,6 +471,44 @@ def conditional(cache: Path, store: Path) -> dict[str, Any]:
         "incidents": per.round(4).to_dict(),
         "mean_auc": round(float(per.mean()), 3),
         "incidents_found": int((per >= ds.FOUND).sum()),
+    }
+
+
+def contamination(cache: Path, store: Path) -> dict[str, Any]:
+    """The conditional model fitted on corrected rows outside the draw.
+
+    Protocol: docs/roadmap/CONDITIONAL_CONTAMINATION_PROTOCOL_2026-12-27.md.
+    """
+    store.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for name, (old, new, tables) in pl.INCIDENTS.items():
+        ((table, named),) = list(tables.items())[:1]
+        paths = [cache / r / f"{table}.parquet" for r in (old, new)]
+        if len(tables) != 1 or not all(p.exists() for p in paths):
+            continue
+        before, after = (pd.read_parquet(p) for p in paths)
+        key = pl.primary_key(new, table, cache)
+        marks = pl.compare(before, after, key, named)
+        if sum(marks["marked_cells"].values()) < pl.MIN_CELLS:
+            continue
+        data, faulty = ds.labelled(before, after, key, named)
+        on, fixed = marks["key"], pl.settled(after).reset_index(drop=True)
+        for seed in ds.SEEDS:
+            rng = np.random.default_rng(seed)
+            drawn = np.sort(rng.choice(len(data), size=min(ds.ROWS, len(data)), replace=False))
+            part, truth = data.iloc[drawn].reset_index(drop=True), faulty[drawn]
+            used = fixed.merge(part[on].drop_duplicates(), on=on, how="left", indicator=True)
+            pool = fixed[(used["_merge"] == "left_only").to_numpy()]
+            pool = pool.sample(min(len(pool), ds.REFERENCE), random_state=seed)
+            auc = float(roc_auc_score(truth, conditional_scores(part, seed, pool)))
+            rows.append({"incident": name, "seed": seed, "auc": auc, "fit_rows": len(pool)})
+            print(name, seed, round(auc, 3), flush=True)
+    (store / "clean_fit.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    per = pd.DataFrame(rows).groupby("incident")[["auc", "fit_rows"]].mean()
+    return {
+        "auc": per["auc"].round(4).to_dict(),
+        "fit_rows": per["fit_rows"].round().to_dict(),
+        "mean_auc": round(float(per["auc"].mean()), 3),
     }
 
 

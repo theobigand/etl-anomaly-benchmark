@@ -1,0 +1,25 @@
+{
+ "auc": {
+  "allocation_to_retired": 0.4442,
+  "cash_flow_metadata_override": 0.9639,
+  "linkage_nulled_ids": 0.76,
+  "metering_column_map": 0.76,
+  "owner_replaced_by_operator": 0.6735,
+  "swapped_balances": 0.5804
+ },
+ "fit_rows": {
+  "allocation_to_retired": 10000.0,
+  "cash_flow_metadata_override": 10000.0,
+  "linkage_nulled_ids": 8523.0,
+  "metering_column_map": 10000.0,
+  "owner_replaced_by_operator": 10000.0,
+  "swapped_balances": 3788.0
+ },
+ "mean_auc": 0.697,
+ "reproduction": {
+  "again": 0.5033426579390187,
+  "incident": "cash_flow_metadata_override",
+  "seed": 13,
+  "stored": 0.5033426579390187
+ }
+}

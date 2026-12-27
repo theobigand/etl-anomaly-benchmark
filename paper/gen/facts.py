@@ -903,6 +903,8 @@ put("rcRateLineage", 100 * _rb["line_coverage"]["recall"], ".1f")
 put("rcRateRelease", 100 * _rb["release_comparison"]["recall"], ".1f")
 put("rcRateReleaseFalse", 100 * _rb["release_comparison"]["flagged_share_fixed"], ".1f")
 put("rcGenUnits", _gl["conservation"]["affected"])
+put("rcGenKeyRecall", 100 * _gl["key_coverage"]["recall"], ".0f")
+put("rcGenKeyPrecision", 100 * _gl["key_coverage"]["precision"], ".0f")
 put("rcGenFalse", 100 * _gl["conservation"]["flagged_share_fixed"], ".1f")
 put("rcGenPrecision", 100 * _gl["conservation"]["precision"], ".1f")
 for _k, _n in (("owner_replaced_by_operator", "Owner"), ("swapped_balances", "Swap")):
@@ -910,10 +912,38 @@ for _k, _n in (("owner_replaced_by_operator", "Owner"), ("swapped_balances", "Sw
     put("rc" + _n + "False", 100 * _rc["cell_faults"][_k]["flagged_share_fixed"], ".1f")
 put("rcCondAuc", _rc["conditional"]["mean_auc"], ".3f")
 put("rcCondFound", _rc["conditional"]["incidents_found"])
+_cc = j(_ev / "conditional_contamination_2026-12-27/report.json")
+put("ccAuc", _cc["mean_auc"], ".3f")
+put("ccRose", sum(v - _rc["conditional"]["incidents"][k] >= 0.1 for k, v in _cc["auc"].items()))
 _wm = j(_ev / "wikimedia_loss_2026-12-27/report.json")
 put("wmIncidents", len(_wm["incidents"]))
 put("wmFound", _wm["summary"]["seasonal_deficit"]["found"])
 put("wmNoticed", _wm["summary"]["seasonal_deficit"]["noticed"])
+_sr = j(_ev / "staged_reconciliation_2026-12-27/report.json")
+_sm = _sr["mean"]
+for _n, _k in (("Retail", "online_retail"), ("Fines", "road_fines"), ("Sales", "property_sales")):
+    put("sr" + _n + "Loads", _sr["sources"][_k]["test_loads"])
+_vol = _sm["any"]["missing_random:0.2"]["volume@calibrated"]
+put("srVolRecall", _vol["recall"], ".2f"); put("srVolFar", _vol["false_alerts"], ".2f")
+_zt = [e["record_reconciliation@zero_tolerance"]["false_alerts"] for c, v in _sm.items() if ":" in c
+       for e in v.values() if "record_reconciliation@zero_tolerance" in e]
+put("srZeroFarLo", min(_zt), ".2f")
+_persist = [e["record_reconciliation@calibrated"]["recall"] for f, e in _sm["exact"].items() if f.startswith("persistent")]
+put("srPersistLo", min(_persist), ".2f"); put("srPersistHi", max(_persist), ".2f")
+_burst = [e["record_reconciliation@calibrated"] for c, v in _sm.items() if c.startswith("burst") for e in v.values()]
+put("srBurstFarLo", min(e["false_alerts_in_burst"] for e in _burst), ".2f")
+_rows = []
+for _lab, _c in (("Exact", "exact"), ("Late arrivals, 1\\%", "late_arrivals:0.01"), ("Late arrivals, 5\\%", "late_arrivals:0.05"),
+                 ("Later corrections, 5\\%", "corrections:0.05"), ("Incomplete copy, 5\\%", "incomplete_copy:0.05"),
+                 ("Outdated mapping, 5\\%", "outdated_mapping:0.05"), ("Business rule unknown", "unknown_rule")):
+    _cells = []
+    for _s in ("0.01", "0.05", "0.2"):
+        _e = _sm[_c]["missing_random:" + _s]["record_reconciliation@calibrated"]
+        _cells.append(f"{_e['recall']:.2f}")
+    _k1 = _sm[_c]["missing_random:0.01"]["key_reconciliation@calibrated"]
+    _rows.append(f"{_lab} & " + " & ".join(_cells) + f" & {_e['false_alerts']:.2f} & {_k1['recall']:.2f} / {_k1['false_alerts']:.2f}\\\\")
+# a macro, as for the cost table: \input inside a tabular breaks the closing rule
+(BUILD / "tab_staged.tex").write_text("\\newcommand{\\stagedRows}{%\n" + "\n".join(_rows) + "}\n")
 put("csClusters", _cs["knn", "frozen_rank", 20]["recall"]["clusters"])
 put("csLinearSixteenFar", _cs["constraint_rules", "frozen_linear", 16]["false_alert_rate"]["mean"], ".3f")
 put("csAdjRecall", _cs["constraint_rules", "adaptive_adjudicated", 20]["recall"]["mean"], ".3f")

@@ -2,6 +2,9 @@
 \setlength{\textfloatsep}{10pt plus 2pt minus 3pt}\setlength{\dbltextfloatsep}{10pt plus 2pt minus 3pt}
 \section{Corpus Inventory}
 \label{app:matrix}
+\paragraph{An earlier chronological study on benchmark series}
+An archived study compared chronological with label-stratified random splits on series of SKAB~\cite{katser2020skab} and NAB~\cite{lavin2015nab}, with \skDetectors{} detectors. Only \skEval{} of \skTotal{} series, from \skGroups{} sources, have at least $20$ anomalous and $20$ normal rows in the test part; a series without them was not scored, which may select the series with long or late anomalies. Chronological average precision was below the stratified one for \skLower\pct{} of the \skPairs{} series-detector pairs (\skLowerLift\pct{} once each is read against its prevalence), and the median rank correlation of detectors between the two splits was \skRank. The time split therefore did not systematically lower scores here, and it did change which detector leads. The evidence is secondary: the SKAB anomalies were induced on a testbed, a NAB label is a tolerance window around an event and counts every row inside it, and the reuse terms of the third-party NAB series are not individually stated. It is kept apart from the IBM, MetroPT-3 and PreDist results.
+
 \subsection{Categories, domains and protocols}
 The seven categories follow the structure of the data (Table~\ref{tab:categories}). C1 to C3 are tabular or temporal, C4 holds event sequences and logs, C5 relational extracts with declared keys, and C6 nested documents kept unflattened. Each category maps to one protocol, with one exception: \nCFourTab{} of the \catCFourG{} C4 participations are registered under P-TAB and are evaluated as rows; the other \proPSEQG{} follow P-SEQ. Protocol group counts therefore overlap and do not add up to \nGroups{}.
 
