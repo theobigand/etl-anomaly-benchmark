@@ -18,11 +18,15 @@ from tools import pudl_eligibility as pl
 
 TABLES = ("core_eia923__monthly_generation_fuel", "core_eia923__monthly_boiler_fuel")
 RELEASES = tuple(
-    f"v{v}.0" for v in "2025.2 2025.5 2025.8 2025.11 2026.2 2026.5 2026.8 2026.11 2026.12".split()
-)
+    f"v{v}.0" for v in ("2025.2", "2025.5", "2025.8", "2025.11", "2026.2", "2026.5", "2026.8")
+) + ("v2026.11.0", "v2026.12.0")
+# post hoc: one release changed the storage type, moving nearly every value by rounding only
+MATERIAL = 0.001
 
 
-def per_load(before: pd.DataFrame, after: pd.DataFrame, key: list[str]) -> pd.DataFrame:
+def per_load(
+    before: pd.DataFrame, after: pd.DataFrame, key: list[str], material: float = 0.0
+) -> pd.DataFrame:
     """Per report month of both releases: records, changed or gone, and added."""
     measures = [
         c for c in before.columns if c in after and c not in key and before[c].dtype.kind == "f"
@@ -31,7 +35,12 @@ def per_load(before: pd.DataFrame, after: pd.DataFrame, key: list[str]) -> pd.Da
     matched = (both["_merge"] == "both").to_numpy()
     changed = np.zeros(len(both), dtype=bool)
     for c in measures:
-        changed |= pl.differs(both[f"{c}__a"], both[f"{c}__b"])
+        a, b = both[f"{c}__a"], both[f"{c}__b"]
+        differs = pl.differs(a, b)
+        if material:
+            x, y = a.to_numpy(float, na_value=np.nan), b.to_numpy(float, na_value=np.nan)
+            differs &= ~np.isclose(x, y, rtol=material, atol=0)  # a null on one side stays
+        changed |= differs
     gone = (both["_merge"] == "left_only").to_numpy()
     frame = pd.DataFrame(
         {
@@ -72,18 +81,22 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     report = {}
     for table in TABLES:
-        parts = []
+        parts, material = [], []
         for old, new in zip(RELEASES, RELEASES[1:], strict=False):
             before, after = (
                 pd.read_parquet(pl.fetch(r, f"{table}.parquet", args.cache)) for r in (old, new)
             )
             loads = per_load(before, after, pl.primary_key(new, table, args.cache))
             parts.append(loads.assign(pair=f"{old}..{new}"))
+            loads = per_load(before, after, pl.primary_key(new, table, args.cache), MATERIAL)
+            material.append(loads.assign(pair=f"{old}..{new}"))
         loads = pd.concat(parts, ignore_index=True)
         report[table] = spread(loads) | {
             "by_pair": loads.groupby("pair")[["records", "changed", "added"]].sum().to_dict("index")
         }
-        print(table, json.dumps({k: v for k, v in report[table].items() if k != "by_pair"}))
+        report[table]["post_hoc_material"] = spread(pd.concat(material, ignore_index=True))
+        shown = {k: v for k, v in report[table].items() if k != "by_pair"}
+        print(table, json.dumps(shown))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1) + "\n")
     return 0
