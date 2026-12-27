@@ -28,7 +28,7 @@ alert channels, family selection away from the test table, temporal representati
 
 | Priority | Question | State | Depends on | Record |
 |---:|---|---|---|---|
-| 1 | Can natural ETL faults be evaluated from public data alone, by load or incident as well as by cell? (#521) | open | a public source with stated incidents and the data as published | eligibility records below |
+| 1 | Can natural ETL faults be evaluated from public data alone? (#521) | yes, one producer: six incidents; generic detectors mostly fail | a second producer for any comparative claim; record-level and release-level protocols | [count](../../verification/studies/pudl_eligibility_results_2026-12-27.md), [detectors](../../verification/studies/pudl_detector_results_2026-12-27.md) |
 | 2 | Is a valid but wrong value invisible because of the method or because of the data? | running | exposed tables | `VALID_VALUE_SWAP_PROTOCOL_2026-12-27.md` |
 | 3 | How much of the drop in calibration is slow change, on sources ordered by observation time? | answered: the larger part where it can be separated | retained scores | [results](../../verification/studies/chronological_calibration_results_2026-12-27.md) |
 | 4 | Is one prospective confirmatory contrast defensible? (#331) | assessed: no-go for now | question 1, which could supply faults that do not decide the answer in advance | `CONFIRMATORY_FEASIBILITY_2026-12-27.md` |
