@@ -15,7 +15,7 @@ threshold. All results are exploratory, on injected faults, mostly on sources th
 
 | Gap | Why it matters | What exists already |
 |---|---|---|
-| Natural ETL faults | nothing is validated on a real data-quality fault | three searches; one conditionally eligible source that could not support a pilot |
+| Natural ETL faults | only one pipeline gives cell-level truth; its faults were read after the fact | six wrong-value and three record-loss incidents (PUDL); eight lost-load incidents (Wikimedia); checks frozen for later releases |
 | Information access | the largest rule advantage belongs to rules that read the clean table, test rows included | four-condition comparison of 2026-12-21 |
 | Generator independence | the strength of value rules may be a property of the injectors | own variants only (generator sensitivity and severity studies) |
 | Operating point | thresholds do not hold their false-alert level on short or drifting histories | calibration at about 20 clean loads; matched comparisons for one contrast |
@@ -28,10 +28,11 @@ alert channels, family selection away from the test table, temporal representati
 
 | Priority | Question | State | Depends on | Record |
 |---:|---|---|---|---|
-| 1 | Can natural ETL faults be evaluated from public data alone? (#521) | yes, one producer: six incidents; generic detectors mostly fail and five were already in the previous release | a second producer for any comparative claim; record-level faults | [count](../../verification/studies/pudl_eligibility_results_2026-12-27.md), [detectors](../../verification/studies/pudl_detector_results_2026-12-27.md) |
+| 1 | What finds a natural fault that a row detector misses? (#521) | answered retrospectively: a reference outside the table (previous release for a new loss; inputs or form for an old one) | a prospective test on releases published after 2026-12-27 | [reconciliation](../../verification/studies/pudl_reconciliation_results_2026-12-27.md), [detectors](../../verification/studies/pudl_detector_results_2026-12-27.md), [lost loads](../../verification/studies/wikimedia_loss_results_2026-12-27.md) |
+| 2 | Is there a second producer with cell-level truth? (#521) | none found; the second producer found has loss windows only | a public source keeping faulty and corrected values | [count](../../verification/studies/pudl_eligibility_results_2026-12-27.md) |
 | done | Is a valid but wrong value invisible because of the method or because of the data? | partly the method: a conditional model recovers much of it on predictable columns | | [results](../../verification/studies/value_swap_results_2026-12-27.md) |
 | 3 | How much of the drop in calibration is slow change, on sources ordered by observation time? | answered: the larger part where it can be separated | retained scores | [results](../../verification/studies/chronological_calibration_results_2026-12-27.md) |
-| 4 | Is one prospective confirmatory contrast defensible? (#331) | assessed: no-go for now | question 1, which could supply faults that do not decide the answer in advance | `CONFIRMATORY_FEASIBILITY_2026-12-27.md` |
+| 4 | Is one prospective confirmatory contrast defensible? (#331) | assessed: no-go for now | question 2, which could supply faults that do not decide the answer in advance | `CONFIRMATORY_FEASIBILITY_2026-12-27.md` |
 | done | Does the domain-rule advantage come from reading test rows? | no; range constraints carry most | | [results](../../verification/studies/knowledge_source_results_2026-12-26.md) |
 | done | Do the main contrasts hold under a generator written by others? | four hold under one library | | [results](../../verification/studies/external_generator_results_2026-12-27.md) |
 | done | How many clean loads does a label-free cutoff need? | 40 if loads are exchangeable | | [results](../../verification/studies/history_length_results_2026-12-27.md) |
@@ -71,10 +72,10 @@ One deck source, several paths (`slides/build.py`), plus the backup slides for q
 
 | Format | Path | Slides |
 |---|---|---:|
-| about 10 minutes | `deck.html?path=brief` | 11 |
-| 15 to 20 minutes | `deck.html?path=core` | 18 |
-| about 30 minutes | `deck.html?path=standard` | 31 |
-| comprehensive | full deck and `slides/tech/` | 50 |
+| about 10 minutes | `deck.html?path=brief` | 12 |
+| 15 to 20 minutes | `deck.html?path=core` | 19 |
+| about 30 minutes | `deck.html?path=standard` | 32 |
+| comprehensive | full deck and `slides/tech/` | 51 |
 | questions | backups `B1` onwards | 9 |
 
 Durations are targets: none has been rehearsed. Next: time each path aloud (needs the speaker), check that each reads as a

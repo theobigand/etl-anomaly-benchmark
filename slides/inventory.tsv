@@ -44,11 +44,12 @@ num	key	theme	layout	steps	frames	section	title
 43	recalibration	paper	table	2		Exploratory evidence	Recalibration lowers false alerts, and on one dataset the recall with them
 44	calendar	paper	table	2		Exploratory evidence	Neither new representation improved ranking on calendar splits
 45	hybrid	paper	table	2		Exploratory evidence	Hybrid pipelines were not better than the rules at equal false alerts
-46	program_limits	ink	ruled rows	3		Exploratory evidence	What the exploratory program supports, and what it does not
-47	rqanswers	paper	ruled rows	4		Research questions	What the exploratory evidence answers, and what it leaves open
-48	status	ink	statement + chain	4		Scientific status	No confirmatory result yet, by design
-49	limits	paper	ruled rows	3		Limitations	Seven limits I would put in front of you myself
-50	conclusion	sun	closing	3		Conclusion	
+46	etl-faults	paper	table	0		Natural faults	Real pipeline faults persist and look plausible
+47	program_limits	ink	ruled rows	3		Exploratory evidence	What the exploratory program supports, and what it does not
+48	rqanswers	paper	ruled rows	4		Research questions	What the exploratory evidence answers, and what it leaves open
+49	status	ink	statement + chain	4		Scientific status	No confirmatory result yet, by design
+50	limits	paper	ruled rows	3		Limitations	Eight limits I would put in front of you myself
+51	conclusion	sun	closing	3		Conclusion	
 B1	b0	sun	section	0		Backup	
 B2	b1	paper	bar list	0		Backup: accounting	Seven stages per group, counted from the ledger
 B3	b2	paper	table	0		Backup: accounting	Per-category ledger

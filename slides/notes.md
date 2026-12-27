@@ -518,7 +518,15 @@ A registered follow-up gave each pipeline the same reference and validation load
 
 [step 2] Hybrids raise more alerts and so find more faulty loads, but at a matched false-alert rate they find fewer. No method held the nominal budget. An earlier pilot's recall gain came from a threshold set too low.
 
-## 46  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
+## 46  Real pipeline faults persist and look plausible  (table, paper, 0 steps)
+
+These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there.
+
+Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
+
+A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; losses of a few per cent are invisible in the totals. One producer of cell-level faults supports no ranking of detectors.
+
+## 47  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 
 Two things are supported and two are not.
 
@@ -528,7 +536,7 @@ Two things are supported and two are not.
 
 [step 3] One caveat on provenance: the raw files of the first runs were lost with a work directory and replayed at the registering commits. The replay reproduces the committed analysis quantities exactly, but a byte-level comparison with the originals is not possible.
 
-## 47  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
+## 48  What the exploratory evidence answers, and what it leaves open  (ruled rows, paper, 4 steps)
 
 [step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one, and choosing members on other tables finds no lead of rules over classical detectors. The neural runs are exploratory and secondary.
 
@@ -538,7 +546,7 @@ Two things are supported and two are not.
 
 [step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. None of these answers is a confirmatory estimate.
 
-## 48  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
+## 49  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
 This is the one slide where I state the status in full. Exploratory studies evaluated 183 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
 
@@ -552,17 +560,17 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory,
 
-## 49  Seven limits I would put in front of you myself  (ruled rows, paper, 3 steps)
+## 50  Eight limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
 These limits are why the claims on the next slide are narrow.
 
 [step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: 57 clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.
 
-[step 2] Three: platform evidence is synthetic, one fixture and one synthetic corpus. Four: the effective sample is the source group, and groups with declared shared lineage form one cluster.
+[step 2] Three: the natural faults come from two public pipelines and were read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.
 
-[step 3] Five: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Six: mutation testing assures code, not design. Seven: all measurements come from one laptop.
+[step 3] Six: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Seven: mutation testing assures code, not design. Eight: all measurements come from one laptop.
 
-## 50  Conclusion  (closing, sun, 3 steps)
+## 51  Conclusion  (closing, sun, 3 steps)
 
 To conclude, three statements.
 

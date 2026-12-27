@@ -54,8 +54,11 @@ reading, not any one row. These are analytic figures for one contrast, without m
   batch pilot of 2026-12-19 and three later batch studies ran detectors on it. It should be removed: 224
   cautious clusters, not 225 (258, not 259, in the best case). No other candidate appears in a later study's
   per-table results.
-- The count falls to 152 if a shared uploader or community name counts as a link, and to 109 under the
-  strictest duplication rule tried. These counts were not recomputed for the one removal.
+- **Counts after the removal.** The removed table is alone in its cluster, has no record-metadata link and was not
+  matched by content under the original duplication rule. So the count with every shared uploader or community
+  name linked is 151 (was 152), and under the original duplication rule 188 cautious and 218 best case (were 189
+  and 219). The lowest of the 36 rules gave 109: **not recomputed**; it is 108 or 109, since the stored record does
+  not say whether that rule had already removed the table. Earlier dated documents keep their own figures.
 - Upstream terms were not read for the Zenodo candidates.
 - **A different source of clusters** would give independence by construction: open-data portals, one cluster per
   publishing organisation, with stated licences. Catalogue metadata read on 2026-12-27 (no file opened):
@@ -75,5 +78,4 @@ reading, not any one row. These are analytic figures for one contrast, without m
    about a fault mix.
 
 A confirmatory study is worth reopening if a second producer of natural faults appears (#521), because then
-the faults would not decide the answer in advance. Recorded as the recommendation for the April 2027 decision;
-the reserve stays sealed.
+the faults would not decide the answer in advance. It is reopened by that evidence, not by a date; the reserve stays sealed.
