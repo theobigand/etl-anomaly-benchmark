@@ -1,8 +1,10 @@
-# Research roadmap, January to July 2027
+# Research roadmap
 
-The programme for the rest of the Master's year: research on ETL anomaly detection and data quality,
+Research on ETL anomaly detection and data quality,
 experiments, the manuscript and the presentations. Publication, licensing and release work is out of scope
-for this phase. The open [issues](https://github.com/theobigand/etl-anomaly-benchmark/issues) are the task
+for this phase. The only date is the end of the Master's programme. Work is ordered by scientific priority,
+dependencies and feasibility, never by month: a valuable and feasible task starts when its inputs exist, and no
+work is added to fill time. New evidence may open a new direction. The open [issues](https://github.com/theobigand/etl-anomaly-benchmark/issues) are the task
 list; this page gives the order and the reasons.
 
 ## Where the evidence stands
@@ -22,39 +24,43 @@ threshold. All results are exploratory, on injected faults, mostly on sources th
 Not to be repeated without new evidence: tuning, score fusion, method selection, hybrid pipelines, separate
 alert channels, family selection away from the test table, temporal representations.
 
-## Questions, in order
+## Questions, by priority
 
-| Order | Question | Value | Feasibility | Window | Depends on |
-|---:|---|---|---|---|---|
-| 1 | How much of the domain-rule advantage comes from reading test rows, and which constraint class carries it? | removes the main internal-validity objection | high: rules only, stored runs reused | done 2026-12-26: not mainly test rows; range constraints | [results](../../verification/studies/knowledge_source_results_2026-12-26.md) |
-| 2 | Can natural ETL faults from two independent producers be evaluated? (#521) | the largest gap | uncertain: depends on finding a second source | January to March | public correction logs; contacting a producer is a separate decision |
-| 3 | Does the main contrast hold under a fault generator written by others? | external validity of every injected result | medium: needs a published corruption library mapped to the units | done 2026-12-27: four contrasts hold under one external library | [results](../../verification/studies/external_generator_results_2026-12-27.md) |
-| 4 | How many clean loads does a label-free threshold need, and what does drift cost? | turns a negative result into usable guidance | high: retained scores | done 2026-12-27: 40 if order does not matter; none tested in recorded order | [results](../../verification/studies/history_length_results_2026-12-27.md) |
-| 5 | Is one prospective confirmatory contrast defensible? (#331) | the only route to a confirmatory claim | low to medium | decision in April | results 1 and 3 fix the estimand |
+| Priority | Question | State | Depends on | Record |
+|---:|---|---|---|---|
+| 1 | Can natural ETL faults be evaluated from public data alone, by load or incident as well as by cell? (#521) | open | a public source with stated incidents and the data as published | eligibility records below |
+| 2 | Is a valid but wrong value invisible because of the method or because of the data? | running | exposed tables | `VALID_VALUE_SWAP_PROTOCOL_2026-12-27.md` |
+| 3 | How much of the drop in calibration is slow change, on sources ordered by observation time? | answered: the larger part where it can be separated | retained scores | [results](../../verification/studies/chronological_calibration_results_2026-12-27.md) |
+| 4 | Is one prospective confirmatory contrast defensible? (#331) | assessed: no-go for now | question 1, which could supply faults that do not decide the answer in advance | `CONFIRMATORY_FEASIBILITY_2026-12-27.md` |
+| done | Does the domain-rule advantage come from reading test rows? | no; range constraints carry most | | [results](../../verification/studies/knowledge_source_results_2026-12-26.md) |
+| done | Do the main contrasts hold under a generator written by others? | four hold under one library | | [results](../../verification/studies/external_generator_results_2026-12-27.md) |
+| done | How many clean loads does a label-free cutoff need? | 40 if loads are exchangeable | | [results](../../verification/studies/history_length_results_2026-12-27.md) |
 
 Each study follows the same steps: protocol committed before any run, unit and table list, authorisation
 record, run at the registering commit, raw outputs in the durable store, negative results kept.
 
-### Stop rules
+### Stopping criteria
 
-- **Natural faults:** if no second producer with published and corrected states is found by 31 March 2027,
-  record the no-go, and report at most single-producer episodes as case studies, with no family ranking.
-- **Confirmation:** in April, run it only if the estimand is fixed by questions 1 and 3, origin and licence have
-  been read for at least 107 unopened clusters, and an effect of 0.10 can be justified on grounds other than
-  feasibility. Otherwise the thesis stays exploratory and says so. The reserve is not opened in either case
-  before an explicit authorisation.
+They depend on evidence, not on dates.
+
+- **Natural faults:** stop when the public sources worth a reason have each been counted or ruled out and none
+  gives two evaluable producers. Then record the no-go and report single-producer episodes only as case studies,
+  with no family ranking. Contacting a producer is a last resort and needs the author's approval.
+- **Confirmation:** run only if the estimand is fixed beforehand, the faults do not decide the answer by
+  construction, origin and licence have been read for enough unopened clusters at an effect of 0.05 (416 for the
+  registered contrast), and the author authorises it. Otherwise the thesis stays exploratory and says so.
+- **A new study** starts only if its contribution is substantial and not already answered here.
 - **Operational AIOps and agents:** not part of this programme (#362 closed, #493 deferred).
 
 ## Manuscript (#315)
 
 The current 38-page manuscript is the baseline, not a final version. It changes when evidence changes:
 
-| When | Work |
+| Trigger | Work |
 |---|---|
-| Each completed study | result, limitation and claim-map row in the same pull request |
-| January to February | related work on data-quality benchmarking and error generation; positioning of the four dependencies |
-| March to April | methods and discussion on information access and generator independence |
-| May to June | restructure around the answered questions; figures; threats to validity; full critical reading |
+| each completed study | result, limitation and claim-map row in the same pull request |
+| whenever new literature bears on a claim | related work on data-quality benchmarking, error generation and the four dependencies |
+| the questions above are answered | restructure around them; figures; threats to validity; full critical reading |
 
 Constraints: British English, IMRaD, dataset terms as defined in the manuscript, every claim traceable in the
 [claim-to-evidence map](CLAIM_EVIDENCE_MAP_2026-12-26.md), numbers generated from evidence. No fixed length.
@@ -71,7 +77,7 @@ One deck source, several paths (`slides/build.py`), plus the backup slides for q
 | comprehensive | full deck and `slides/tech/` | 50 |
 | questions | backups `B1` onwards | 9 |
 
-Durations are targets: none has been rehearsed. Next work: time each path aloud, check that each reads as a
+Durations are targets: none has been rehearsed. Next: time each path aloud (needs the speaker), check that each reads as a
 complete argument (question, method, evidence, limits, conclusion), and update all of them from the same facts
 after each study.
 
