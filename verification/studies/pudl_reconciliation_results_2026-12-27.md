@@ -75,6 +75,11 @@ other four, why the model fails is not established. Without clean rows the chang
 figure exactly (0.5033, cash flow, seed 13). Output:
 `verification/evidence/conditional_contamination_2026-12-27/report.json`.
 
+**Later correction.** The swapped-balances row above was fitted on rows with duplicated keys, the only ones left
+outside the draw. The [controlled comparisons](conditional_failure_results_2026-12-27.md) fit on the same rows with
+corrected values instead: contamination alone then gains 0.1 or more on three incidents (cash flow, metering,
+swapped balances).
+
 ## Reading
 
 - **What finds a fault is the reference it is compared with.** A newly introduced loss shows against the previous

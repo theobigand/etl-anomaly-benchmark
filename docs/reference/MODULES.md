@@ -566,6 +566,8 @@ First line of each module docstring and its public functions and classes. Module
   * `pvalues`, `rejections`, `criteria`, `smallest`, `run`, `main`
 * `tools/fault_inventory.py`: Machine-readable inventory of the fault operators and of the taxonomy coverage, read from source.
   * `operators`, `coverage`, `build`, `main`
+* `tools/fault_revision_cooccurrence.py`: Other revisions on the records of known natural faults (#521).
+  * `shares`, `main`
 * `tools/feasibility_sizing.py`: Clusters needed by candidate confirmatory contrasts, from exposed stored runs only (issue #331).
   * `clusters_needed`, `sizing`, `per_table`, `report`, `main`
 * `tools/fit_cap_analysis.py`: Registered analysis of the fit-cap study (exploratory_e8_fit_cap_2026-12-20).

@@ -6,6 +6,7 @@ Run with the etl-benchmark interpreter from anywhere:  python gen/facts.py
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import statistics
@@ -912,9 +913,12 @@ for _k, _n in (("owner_replaced_by_operator", "Owner"), ("swapped_balances", "Sw
     put("rc" + _n + "False", 100 * _rc["cell_faults"][_k]["flagged_share_fixed"], ".1f")
 put("rcCondAuc", _rc["conditional"]["mean_auc"], ".3f")
 put("rcCondFound", _rc["conditional"]["incidents_found"])
-_cc = j(_ev / "conditional_contamination_2026-12-27/report.json")
-put("ccAuc", _cc["mean_auc"], ".3f")
-put("ccRose", sum(v - _rc["conditional"]["incidents"][k] >= 0.1 for k, v in _cc["auc"].items()))
+_cf = j(_ev / "conditional_failure_2026-12-27/report.json")
+put("cfGained", sum(v["B"] - v["A"] >= 0.1 for v in _cf.values()))
+put("cfMeanA", statistics.mean(v["A"] for v in _cf.values()), ".2f")
+put("cfMeanB", statistics.mean(v["B"] for v in _cf.values()), ".2f")
+put("cfOwnerSeparationComplement",
+    100 * (1 - _cf["owner_replaced_by_operator"]["columns"]["utility_id_pudl"]["separation"]), ".0f")
 _wm = j(_ev / "wikimedia_loss_2026-12-27/report.json")
 put("wmIncidents", len(_wm["incidents"]))
 put("wmFound", _wm["summary"]["seasonal_deficit"]["found"])
@@ -948,6 +952,38 @@ _or = list(j(_ev / "observed_revisions_2026-12-27/report.json").values())
 put("orLoads", sum(t["loads"] for t in _or))
 put("orUnchanged", 100 * min(t["post_hoc_material"]["loads_unchanged"] for t in _or), ".0f")
 put("orMedian", 100 * max(t["post_hoc_material"]["median_share_of_changed_loads"] for t in _or), ".1f")
+with (_ev / "clustered_revisions_2026-12-27/over_pairs.csv").open() as _fh:
+    _cr = [r for r in csv.DictReader(_fh) if not r["world"] and float(r["tau"]) == 1e-3]
+
+
+def _replay(table, method, point, fault="missing_random", share=0.01):
+    (row,) = [r for r in _cr if r["table"].endswith(table) and (r["method"], r["point"]) == (method, point)
+              and (r["fault"], float(r["share"])) == (fault, share)]
+    return {k: float(v) for k, v in row.items() if v and k not in ("table", "world", "method", "point", "fault")}
+
+
+_ref = []
+for _lab, _c in (("Exact", "exact"), ("Late arrivals in every load, 1\\%", "late_arrivals:0.01"),
+                 ("Later corrections in every load, 5\\%", "corrections:0.05")):
+    _e = _sm[_c]["missing_random:0.01"]
+    _z, _k = _e["record_reconciliation@zero_tolerance"], _e["record_reconciliation@calibrated"]
+    _ref.append(f"{_lab} & {_z['recall']:.2f} & {_z['false_alerts']:.2f} & {_k['recall']:.2f} & {_k['false_alerts']:.2f}\\\\")
+for _lab, _t in (("Observed revisions, generation and fuel", "generation_fuel"), ("Observed revisions, boiler fuel", "boiler_fuel")):
+    _z, _k = _replay(_t, "record", "strict"), _replay(_t, "record", "all_earlier")
+    _ref.append(f"{_lab} & {_z['recall']:.2f} & {_z['far']:.2f} & {_k['recall']:.2f} & {_k['far']:.2f}\\\\")
+(BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
+_b = "boiler_fuel"
+put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")
+put("crStrictFarMax", max(_replay(t, "record", "strict")["far_high"] for t in ("generation_fuel", _b)), ".2f")
+_persist = [float(r["recall"]) for r in csv.DictReader((_ev / "clustered_revisions_2026-12-27/over_pairs.csv").open())
+            if r["world"] and r["point"] in ("all_earlier", "previous") and float(r["tau"]) == 1e-3]
+put("crPersistHi", max(_persist), ".2f")
+_logs = [_replay(t, "log", "three_state", share=0.05) for t in ("generation_fuel", _b)]
+put("crAbstain", 100 * max(x["abstain_clean"] for x in _logs), ".0f")
+put("crLogRecall", min(_replay(t, "log", "three_state", f, 0.05)["recall"] for t in ("generation_fuel", _b)
+                       for f in ("missing_random", "missing_tail", "duplicates", "swapped", "scaled")), ".2f")
+_lossy = [_replay(t, "lossy_log", "three_state", share=0.05) for t in ("generation_fuel", _b)]
+put("crLossyFar", max(x["far"] for x in _lossy), ".2f")
 put("csClusters", _cs["knn", "frozen_rank", 20]["recall"]["clusters"])
 put("csLinearSixteenFar", _cs["constraint_rules", "frozen_linear", 16]["false_alert_rate"]["mean"], ".3f")
 put("csAdjRecall", _cs["constraint_rules", "adaptive_adjudicated", 20]["recall"]["mean"], ".3f")

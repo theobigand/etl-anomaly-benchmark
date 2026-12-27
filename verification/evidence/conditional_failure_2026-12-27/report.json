@@ -1,0 +1,346 @@
+{
+ "metering_column_map": {
+  "rows": 50000.0,
+  "prevalence": 0.1646,
+  "A": 0.5019,
+  "B": 0.7683,
+  "D1": 0.6082,
+  "D1_rows": 50000.0,
+  "D10": 0.611,
+  "D10_rows": 50000.0,
+  "D50": 0.2757,
+  "D50_rows": 45216.0,
+  "columns": {
+   "entity_type": {
+    "faulty_rows": 8232.0,
+    "modelled": 1.0,
+    "other_columns_changed": 0.0,
+    "predictability": -0.059,
+    "separation": 0.5546
+   }
+  }
+ },
+ "owner_replaced_by_operator": {
+  "rows": 50000.0,
+  "prevalence": 0.1439,
+  "A": 0.6298,
+  "B": 0.6749,
+  "D1": 0.7531,
+  "D1_rows": 50000.0,
+  "D10": 0.6573,
+  "D10_rows": 50000.0,
+  "D50": 0.4767,
+  "D50_rows": 50000.0,
+  "columns": {
+   "utility_id_pudl": {
+    "faulty_rows": 7044.2,
+    "modelled": 1.0,
+    "other_columns_changed": 0.9956,
+    "predictability": 0.6886,
+    "separation": 0.2013
+   },
+   "utility_name_eia": {
+    "faulty_rows": 7163.0,
+    "modelled": 0.0,
+    "other_columns_changed": 0.9791
+   }
+  }
+ },
+ "linkage_nulled_ids": {
+  "rows": 50000.0,
+  "prevalence": 0.0022,
+  "A": 0.687,
+  "B": 0.7574,
+  "D1": 0.5984,
+  "D1_rows": 12200.0,
+  "D10": 0.4521,
+  "D10_rows": 1220.0,
+  "D50": 0.3485,
+  "D50_rows": 244.0,
+  "columns": {
+   "record_id_eia": {
+    "faulty_rows": 109.4,
+    "modelled": 0.0,
+    "other_columns_changed": 1.0
+   },
+   "match_type": {
+    "faulty_rows": 63.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.5295,
+    "separation": 0.0
+   },
+   "plant_name_ppe": {
+    "faulty_rows": 100.0,
+    "modelled": 0.0,
+    "other_columns_changed": 1.0
+   },
+   "plant_part": {
+    "faulty_rows": 92.6,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.1257,
+    "separation": 0.3922
+   },
+   "ownership_record_type": {
+    "faulty_rows": 91.4,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.5124,
+    "separation": 0.0
+   },
+   "plant_name_eia": {
+    "faulty_rows": 71.2,
+    "modelled": 0.0,
+    "other_columns_changed": 1.0
+   },
+   "plant_id_eia": {
+    "faulty_rows": 71.2,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.6699,
+    "separation": 0.0789
+   },
+   "generator_id": {
+    "faulty_rows": 55.8,
+    "modelled": 0.0,
+    "other_columns_changed": 1.0
+   },
+   "prime_mover_code": {
+    "faulty_rows": 65.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.1152,
+    "separation": 0.3774
+   },
+   "energy_source_code_1": {
+    "faulty_rows": 63.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.0218,
+    "separation": 0.3407
+   },
+   "technology_description": {
+    "faulty_rows": 63.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.1452,
+    "separation": 0.3348
+   },
+   "ferc_acct_name": {
+    "faulty_rows": 63.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.5462,
+    "separation": 0.0
+   },
+   "generator_operating_year": {
+    "faulty_rows": 62.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.9998,
+    "separation": 0.0
+   },
+   "utility_id_eia": {
+    "faulty_rows": 101.2,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.9099,
+    "separation": 0.1161
+   },
+   "utility_id_pudl": {
+    "faulty_rows": 85.8,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": -0.3624,
+    "separation": 0.5003
+   },
+   "true_gran": {
+    "faulty_rows": 63.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.4453,
+    "separation": 0.0
+   },
+   "appro_part_label": {
+    "faulty_rows": 92.6,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.178,
+    "separation": 0.3879
+   },
+   "appro_record_id_eia": {
+    "faulty_rows": 109.4,
+    "modelled": 0.0,
+    "other_columns_changed": 1.0
+   },
+   "record_count": {
+    "faulty_rows": 91.6,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "separation": 0.0194
+   },
+   "fraction_owned": {
+    "faulty_rows": 92.4,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "separation": 0.0108
+   },
+   "ownership_dupe": {
+    "faulty_rows": 63.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.4453,
+    "separation": 0.0
+   },
+   "operational_status": {
+    "faulty_rows": 63.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.2433,
+    "separation": 0.238
+   },
+   "operational_status_pudl": {
+    "faulty_rows": 63.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.3075,
+    "separation": 0.0936
+   },
+   "net_generation_mwh_eia": {
+    "faulty_rows": 86.2,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.8487,
+    "separation": 0.1436
+   },
+   "capacity_mw_eia": {
+    "faulty_rows": 72.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.9177,
+    "separation": 0.0327
+   },
+   "capacity_factor_eia": {
+    "faulty_rows": 83.8,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.951,
+    "separation": 0.1313
+   },
+   "fuel_type_code_pudl_eia": {
+    "faulty_rows": 63.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.1981,
+    "separation": 0.3487
+   },
+   "installation_year_eia": {
+    "faulty_rows": 63.8,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.979,
+    "separation": 0.003
+   },
+   "plant_part_id_eia": {
+    "faulty_rows": 109.4,
+    "modelled": 0.0,
+    "other_columns_changed": 1.0
+   },
+   "construction_year_eia": {
+    "faulty_rows": 84.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.974,
+    "separation": 0.0
+   }
+  }
+ },
+ "cash_flow_metadata_override": {
+  "rows": 50000.0,
+  "prevalence": 0.0418,
+  "A": 0.5229,
+  "B": 0.9659,
+  "D1": 0.783,
+  "D1_rows": 50000.0,
+  "D10": 0.4064,
+  "D10_rows": 50000.0,
+  "D50": 0.2646,
+  "D50_rows": 25500.0,
+  "columns": {
+   "balance": {
+    "faulty_rows": 2091.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.499,
+    "separation": 0.9287
+   },
+   "row_type_xbrl": {
+    "faulty_rows": 2091.0,
+    "modelled": 1.0,
+    "other_columns_changed": 1.0,
+    "predictability": 0.1482,
+    "separation": 0.9043
+   }
+  }
+ },
+ "swapped_balances": {
+  "rows": 49227.0,
+  "prevalence": 0.7617,
+  "A": 0.5462,
+  "B": 0.6641,
+  "D1": 0.8551,
+  "D1_rows": 11851.0,
+  "D10": 0.7448,
+  "D10_rows": 13036.0,
+  "D50": 0.616,
+  "D50_rows": 23466.0,
+  "columns": {
+   "ending_balance": {
+    "faulty_rows": 37494.0,
+    "modelled": 0.0,
+    "other_columns_changed": 1.0
+   },
+   "starting_balance": {
+    "faulty_rows": 37494.0,
+    "modelled": 0.0,
+    "other_columns_changed": 1.0
+   }
+  }
+ },
+ "allocation_to_retired": {
+  "rows": 50000.0,
+  "prevalence": 0.0408,
+  "A": 0.4473,
+  "B": 0.4472,
+  "D1": 0.4718,
+  "D1_rows": 50000.0,
+  "D10": 0.4215,
+  "D10_rows": 50000.0,
+  "D50": 0.3462,
+  "D50_rows": 50000.0,
+  "columns": {
+   "net_generation_mwh": {
+    "faulty_rows": 1752.0,
+    "modelled": 1.0,
+    "other_columns_changed": 0.9841,
+    "predictability": 0.0262,
+    "separation": 0.4644
+   },
+   "fuel_consumed_mmbtu": {
+    "faulty_rows": 2011.0,
+    "modelled": 1.0,
+    "other_columns_changed": 0.9974,
+    "predictability": 0.601,
+    "separation": 0.3947
+   },
+   "fuel_consumed_for_electricity_mmbtu": {
+    "faulty_rows": 2006.2,
+    "modelled": 1.0,
+    "other_columns_changed": 0.9993,
+    "predictability": 0.7901,
+    "separation": 0.5441
+   }
+  }
+ }
+}

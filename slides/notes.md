@@ -520,19 +520,19 @@ A registered follow-up gave each pipeline the same reference and validation load
 
 ## 46  Real pipeline faults persist and look plausible  (table, paper, 0 steps)
 
-These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there.
+These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there. Refitting one of them on corrected values helps on three of six; where an operator was written in place of an owner, the wrong row looks more normal than the right one.
 
 Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
 A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. One producer of cell-level faults supports no ranking of detectors.
 
-## 47  A reconciliation is only as good as its copy of the source  (table, paper, 0 steps)
+## 47  How the reference disagrees decides where to alert  (table, paper, 0 steps)
 
-One pipeline, three transaction tables, faults placed at each stage. The check compares the output with its own copy of the source. With an exact copy it finds everything the pipeline changed, which is true by definition, and nothing that was already wrong upstream.
+The check compares the output with its own copy of the source. If every load disagrees a little, alerting on any difference alerts on everything, so a calibrated cutoff is needed, and it hides losses smaller than the usual disagreement.
 
-With a late, corrected or incomplete copy, a calibrated cutoff keeps false alerts near five percent and hides losses smaller than the usual disagreement.
+One real source does not revise like that: most months do not change and a few change a great deal. Replaying those revisions, a strict comparison alerts on few clean loads, and a percentile cutoff is set by the heavily revised ones and can miss the fault.
 
-A burst of corrections then alerts on 99% of clean loads, and a fault present since the first load is absorbed by the calibration. All faults here are injected.
+A log of revised keys lets the check say it cannot tell instead of alerting; losing one entry in ten brings the alerts back. All faults here are injected, one producer's revisions, releases a quarter apart.
 
 ## 48  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 
@@ -556,7 +556,7 @@ Two things are supported and two are not.
 
 ## 50  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
-This is the one slide where I state the status in full. Exploratory studies evaluated 183 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394.
+This is the one slide where I state the status in full. Exploratory studies evaluated 183 of 235 groups. None of the 31 reserve clusters was evaluated; 9 of them are outcome-exposed and excluded, leaving 22 unexposed clusters against the 416 that the registered sizing needs. The deficit is 394. Recorded alerts awaiting a later release are a prospective test, not a confirmatory one.
 
 Four conditions stand before a confirmatory result, and the first two are about data, not code.
 
