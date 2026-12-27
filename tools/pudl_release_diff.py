@@ -35,7 +35,7 @@ def reached(
     old = pl.settled(previous)
     old = old[~old.duplicated(on, keep=False)]
     both = faulty.merge(old, on=on, how="left", suffixes=("", "__p"), indicator=True)
-    changed = (both["_merge"] != "both").to_numpy()
+    changed = np.array(both["_merge"] != "both", dtype=bool)
     for column in named:
         if f"{column}__p" in both:
             changed |= pl.differs(both[column], both[f"{column}__p"]) & (both["_merge"] == "both")
