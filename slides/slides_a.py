@@ -132,9 +132,9 @@ def build(deck, d):
     leg = G(T(0, 596, "Filled square: evidence exists, archived. Hollow dashed square: exploratory only, not confirmed.", 22, "tx m"), 3, "fade")
     body = svg(1440, 640, inner + leg, "Four research questions and two platform questions with evidence status", 80, 232)
     deck.add("rq", "paper", "Research questions", "Four research and two platform questions", body, [
-        "[step 1] The four research questions are the benchmark half. The first compares the three detector families behind one interface. The second asks which fault types each family sees and whether that profile holds when the generator, the magnitude or the data changes. The third asks how much the answer depends on the operating point and on time. The fourth asks what a detector costs inside a pipeline.",
-        "[step 2] Two further questions belong to the platform. The first: do telemetry signals stay correlated across real containerised services under faults and collector outages. The second: can local text models and signal fusion separate silent data faults from infrastructure faults.",
-        "[step 3] Look at the markers. For the four research questions, earlier studies on a pool of tables exist and are archived. The protocol corpus I describe next is the planned replacement for that pool, and on it the answers so far are exploratory, with no confirmatory result. For the two platform questions evidence exists, but only on synthetic fixtures and a synthetic corpus, and I will keep saying so.",
+        "[step 1] Four questions belong to the benchmark: which detector family leads, which fault types each family sees, how much the answer depends on the threshold and on time, and what a detector costs.",
+        "[step 2] Two belong to the platform: whether telemetry signals stay correlated under faults, and whether local models can separate data faults from infrastructure faults.",
+        "[step 3] The four benchmark answers are exploratory, with no confirmatory result. The two platform questions have evidence only on synthetic data.",
     ], steps=3, layout="ruled rows")
 
     # ---------------------------------------------------------------- 6 contributions
