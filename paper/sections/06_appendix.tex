@@ -214,6 +214,20 @@ The same scores give very different decisions at different thresholds (Table~\re
 Detection cost splits the families (Table~\ref{tab:cost}, Appendix~\ref{app:dev}). At $10^5$ rows the Z-score takes \costHundredKZ, ECOD \costHundredKECOD, Isolation Forest \costHundredKIF{} and LOF \costHundredKLOF; the VAE takes \costHundredKVAE{} and DIF \costHundredKDIF, and the one-class SVM and LUNAR exceed the budget of $300$\,s. These are detection-stage times; reading, cleaning and writing are timed apart. They come from synthetic matrices of eight features on one machine that was not isolated, so they are indicative.
 
 \subsection{Exploratory studies}
+\input{build/tab_staged}
+\begin{table}[t]
+\caption{Records missing at random: recall of calibrated record reconciliation at three shares of a load, its false-alert rate, and key reconciliation at $1\pct{}$ (recall / false alerts). The rate is the share of records or keys on which the checker's copy differs, on average. Means over three tables and two seeds (exploratory, injected).}
+\label{tab:staged}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\ltop
+\hd{Checker's copy} & \hd{$1\pct{}$} & \hd{$5\pct{}$} & \hd{$20\pct{}$} & \hd{FA} & \hd{Keys, $1\pct{}$}\\
+\lmid
+\stagedRows
+\lbot
+\end{tabular}
+\end{table}
 \label{sec:exploratory-studies}
 \paragraph{Pilot, scaling study and type amendment}
 The pilot ran \dPilotN{} valid primary clusters; the merged rule-minus-ML difference is $+0.044$ with a Student-$t$ $95\pct{}$ interval of $[-0.056, +0.145]$ and a permutation $p$ of $0.364$, which is inconclusive and supplied only the variance estimate for the sizing. The secondary analysis, which pools every protocol that produced a rule and a learned member (\dPilotSecN{} clusters), gives $+\dPilotSecMean$ (median $+0.155$, one flagged outlier cluster, \texttt{cordis\_horizon\_europe}, and a skewed distribution) with a bootstrap interval of $[\dPilotSecLo, \dPilotSecHi]$ and a permutation $p$ of $\dPilotSecP$; it mixes protocols whose rule members differ, so it measures the ceiling of the harness more than the superiority of a detector family, was not the registered primary contrast, and is reported so that no pilot result is omitted.

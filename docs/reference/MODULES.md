@@ -502,12 +502,16 @@ First line of each module docstring and its public functions and classes. Module
   * `render`, `main`
 * `tools/chronological_calibration.py`: Change over long spans against local dependence, on retained per-load scores.
   * `block_order`, `rates`, `shuffled`, `source_rows`, `summarise`, `main`
+* `tools/clustered_revision_study.py`: Reconciliation when the reference has been revised as a real source revises (#521).
+  * `Month`, `months`, `faulted`, `apartness`, `disagrees`, `score`, `logs_of`, `scores`, `summarise`, `over_pairs`, `main`
 * `tools/combination_study.py`: Combine stored detector scores (COMBINATION_PROTOCOL_2026-12-24). Post hoc, no refit.
   * `measures`, `block`, `jobs`, `per_cluster`, `add_choices`, `report`, `main`
 * `tools/comparison_analysis.py`: Registered analysis of the four-condition rules-versus-models comparison (exploratory).
   * `condition_of`, `base_of`, `reading`, `load`, `applicable`, `cells`, `contrast`, `contrasts`, `condition_means`, `by_operator`, `by_detector`, `oracle_reference`, `dimensionality`, `failures`, `replicate`, `analyse`, `main`
 * `tools/comparison_spec.py`: Specifications of the rules-versus-models comparison of the four conditions (exploratory).
   * `participations`, `arm`, `equal_resource_arms`, `best_achievable_arms`, `build`
+* `tools/conditional_failure_study.py`: Why the conditional model misses natural faults: controlled comparisons (#521).
+  * `targets_of`, `halves`, `fitted`, `crossed_auc`, `columns_report`, `at_prevalence`, `run`, `summarise`, `main`
 * `tools/confirmatory_candidates.py`: Candidate list of independent unexposed clusters for the tabular confirmatory contrast.
   * `earlier`, `openml`, `zenodo`, `build`, `main`
 * `tools/confirmatory_designs.py`: Compare confirmatory designs and multiplicity rules by simulation, before any outcome exists.
@@ -562,6 +566,8 @@ First line of each module docstring and its public functions and classes. Module
   * `pvalues`, `rejections`, `criteria`, `smallest`, `run`, `main`
 * `tools/fault_inventory.py`: Machine-readable inventory of the fault operators and of the taxonomy coverage, read from source.
   * `operators`, `coverage`, `build`, `main`
+* `tools/fault_revision_cooccurrence.py`: Other revisions on the records of known natural faults (#521).
+  * `shares`, `main`
 * `tools/feasibility_sizing.py`: Clusters needed by candidate confirmatory contrasts, from exposed stored runs only (issue #331).
   * `clusters_needed`, `sizing`, `per_table`, `report`, `main`
 * `tools/fit_cap_analysis.py`: Registered analysis of the fit-cap study (exploratory_e8_fit_cap_2026-12-20).

@@ -1,0 +1,42 @@
+{
+ "metering_column_map": {
+  "records": 136840,
+  "faulty": 22608,
+  "other_columns": 1,
+  "revised_among_faulty": 0.0,
+  "revised_among_rest": 0.0
+ },
+ "owner_replaced_by_operator": {
+  "records": 1191790,
+  "faulty": 171438,
+  "other_columns": 10,
+  "revised_among_faulty": 0.0001,
+  "revised_among_rest": 0.0
+ },
+ "linkage_nulled_ids": {
+  "records": 57735,
+  "faulty": 122,
+  "other_columns": 75,
+  "revised_among_faulty": 0.9262,
+  "revised_among_rest": 0.0206
+ },
+ "cash_flow_metadata_override": {
+  "records": 307521,
+  "faulty": 12750,
+  "other_columns": 1,
+  "revised_among_faulty": 0.0,
+  "revised_among_rest": 0.0
+ },
+ "swapped_balances": {
+  "records": 49227,
+  "faulty": 37494,
+  "other_columns": 2,
+  "revised_among_faulty": 0.0,
+  "revised_among_rest": 0.0
+ },
+ "allocation_to_retired": {
+  "records": 7861263,
+  "faulty": 323419,
+  "other_columns": 0
+ }
+}
