@@ -444,7 +444,7 @@ The injected positions and their number were held fixed. Only the code that dama
 
 [step 2] So does a reversed ordered pair instead of a column exchange.
 
-[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion. The main contrasts between rules and learned detectors did survive a generator written by others, on the same six tables; that is one library, not natural faults.
+[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion. The main contrasts between rules and learned detectors did survive a generator written by others, on the same six tables; that is one library, not natural faults. A legal value put in the wrong row escapes almost every method; modelling each column from the others recovers part of it.
 
 ## 38  Which family leads depends on how its member is chosen  (dot plot, paper, 3 steps)
 
@@ -534,7 +534,7 @@ Two things are supported and two are not.
 
 [step 2] Fault types. Large multiplicative faults and spikes favour value-reading rules; small shifts mildly favour learned detectors. Multivariate and drift cells do not transfer from synthetic to real tables.
 
-[step 3] Threshold and time. The operating point alone can move recall several-fold on the same scores. With clean loads redrawn at random, 40 are enough to hold the false-alert level; in recorded order, no length up to 140 was.
+[step 3] Threshold and time. The operating point alone can move recall several-fold on the same scores. With clean loads redrawn at random, 40 are enough to hold the false-alert level; in recorded order, no length up to 140 was, and on time-stamped sources slow change is a large part of the reason.
 
 [step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. None of these answers is a confirmatory estimate.
 
@@ -608,10 +608,10 @@ Costs of the data-engineering layer, from the backend benchmark. They are single
 
 Every row names its level and what it can support. The last row is empty on purpose.
 
-## B9  Five later checks on exposed data  (table, paper, 0 steps)
+## B9  Six later checks, all exploratory  (table, paper, 0 steps)
 
-Five analyses made after the main studies, each registered before it was computed, all exploratory and on injected faults except the last.
+Six analyses made after the main studies, each registered before it was computed, all exploratory and on injected faults except the last two.
 
 The lead of batch rules survives matched false-alert rates. The reading of rules against classical detectors depends on how the member standing for a family is chosen and on how many there are.
 
-Short histories and separate channels gave no usable gain, and the one natural source found could not support an evaluation.
+Short histories and separate channels gave no usable gain. Natural faults rebuilt from public releases of one pipeline were mostly missed by generic detectors, which is not a comparison of families.

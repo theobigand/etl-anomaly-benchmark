@@ -1,0 +1,186 @@
+{
+ "rules_versus_models_2026-12-21_equal": {
+  "encoded_minus_numeric_classical": {
+   "external": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 85,
+     "raw": 111
+    },
+    "effect_0.1": {
+     "effective": 23,
+     "raw": 30
+    },
+    "mean": 0.08595010952473858,
+    "planning_sd": 0.16241883546697186,
+    "sd": 0.09254634499542556
+   },
+   "internal": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 12,
+     "raw": 16
+    },
+    "effect_0.1": {
+     "effective": 5,
+     "raw": 7
+    },
+    "mean": 0.019031847781847775,
+    "planning_sd": 0.05386894070464266,
+    "sd": 0.0306945531080585
+   }
+  },
+  "training_rows_constraint_rules_minus_encoded_classical": {
+   "external": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 363,
+     "raw": 472
+    },
+    "effect_0.1": {
+     "effective": 93,
+     "raw": 121
+    },
+    "mean": 0.03918590700496666,
+    "planning_sd": 0.3388205186855472,
+    "sd": 0.1930601246071494
+   },
+   "internal": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 366,
+     "raw": 476
+    },
+    "effect_0.1": {
+     "effective": 93,
+     "raw": 121
+    },
+    "mean": -0.006205229955229953,
+    "planning_sd": 0.3404345282636882,
+    "sd": 0.19397978818443773
+   }
+  },
+  "training_rows_domain_rules_minus_encoded_classical": {
+   "external": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 301,
+     "raw": 392
+    },
+    "effect_0.1": {
+     "effective": 77,
+     "raw": 101
+    },
+    "mean": 0.3517035836463733,
+    "planning_sd": 0.3083996584605811,
+    "sd": 0.17572630111714024
+   },
+   "internal": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 168,
+     "raw": 219
+    },
+    "effect_0.1": {
+     "effective": 44,
+     "raw": 58
+    },
+    "mean": 0.46039326414326415,
+    "planning_sd": 0.22937220920492624,
+    "sd": 0.13069641550138247
+   }
+  }
+ },
+ "rules_versus_models_2026-12-21_seed2": {
+  "encoded_minus_numeric_classical": {
+   "external": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 58,
+     "raw": 76
+    },
+    "effect_0.1": {
+     "effective": 17,
+     "raw": 23
+    },
+    "mean": 0.06436278370254989,
+    "planning_sd": 0.13349688788204978,
+    "sd": 0.07606660278179475
+   },
+   "internal": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 29,
+     "raw": 38
+    },
+    "effect_0.1": {
+     "effective": 9,
+     "raw": 12
+    },
+    "mean": 0.020683760683760696,
+    "planning_sd": 0.09212099211091901,
+    "sd": 0.05249059379539545
+   }
+  },
+  "training_rows_constraint_rules_minus_encoded_classical": {
+   "external": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 254,
+     "raw": 331
+    },
+    "effect_0.1": {
+     "effective": 65,
+     "raw": 85
+    },
+    "mean": 0.07506169987223794,
+    "planning_sd": 0.28309108262545396,
+    "sd": 0.16130546018544387
+   },
+   "internal": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 272,
+     "raw": 354
+    },
+    "effect_0.1": {
+     "effective": 70,
+     "raw": 91
+    },
+    "mean": -0.03106939356939357,
+    "planning_sd": 0.2931456192434617,
+    "sd": 0.16703454087946537
+   }
+  },
+  "training_rows_domain_rules_minus_encoded_classical": {
+   "external": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 125,
+     "raw": 163
+    },
+    "effect_0.1": {
+     "effective": 33,
+     "raw": 43
+    },
+    "mean": 0.4561755107986814,
+    "planning_sd": 0.19789409873277805,
+    "sd": 0.11276017021810716
+   },
+   "internal": {
+    "clusters": 6,
+    "effect_0.05": {
+     "effective": 121,
+     "raw": 158
+    },
+    "effect_0.1": {
+     "effective": 32,
+     "raw": 42
+    },
+    "mean": 0.45527370777370774,
+    "planning_sd": 0.19455178924641017,
+    "sd": 0.11085572036832489
+   }
+  }
+ }
+}

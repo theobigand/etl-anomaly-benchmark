@@ -1,0 +1,150 @@
+{
+ "column_profile": {
+  "incidents": {
+   "allocation_to_retired": {
+    "auc": 0.3214,
+    "lift": 0.1171,
+    "prevalence": 0.0408
+   },
+   "cash_flow_metadata_override": {
+    "auc": 0.887,
+    "lift": 0.6234,
+    "prevalence": 0.0418
+   },
+   "linkage_nulled_ids": {
+    "auc": 0.6664,
+    "lift": 1.8298,
+    "prevalence": 0.0022
+   },
+   "metering_column_map": {
+    "auc": 0.622,
+    "lift": 0.4567,
+    "prevalence": 0.1646
+   },
+   "owner_replaced_by_operator": {
+    "auc": 0.6343,
+    "lift": 1.5957,
+    "prevalence": 0.1439
+   },
+   "swapped_balances": {
+    "auc": 0.5015,
+    "lift": 1.028,
+    "prevalence": 0.7617
+   }
+  },
+  "incidents_found": 1,
+  "mean_auc": 0.605,
+  "mean_lift": 0.94
+ },
+ "isolation_forest": {
+  "incidents": {
+   "allocation_to_retired": {
+    "auc": 0.28,
+    "lift": 0.0787,
+    "prevalence": 0.0408
+   },
+   "cash_flow_metadata_override": {
+    "auc": 0.8958,
+    "lift": 2.7812,
+    "prevalence": 0.0418
+   },
+   "linkage_nulled_ids": {
+    "auc": 0.6822,
+    "lift": 0.9202,
+    "prevalence": 0.0022
+   },
+   "metering_column_map": {
+    "auc": 0.2626,
+    "lift": 0.0049,
+    "prevalence": 0.1646
+   },
+   "owner_replaced_by_operator": {
+    "auc": 0.5949,
+    "lift": 2.1622,
+    "prevalence": 0.1439
+   },
+   "swapped_balances": {
+    "auc": 0.4119,
+    "lift": 1.0807,
+    "prevalence": 0.7617
+   }
+  },
+  "incidents_found": 1,
+  "mean_auc": 0.521,
+  "mean_lift": 1.17
+ },
+ "missing_count": {
+  "incidents": {
+   "allocation_to_retired": {
+    "auc": 0.4693,
+    "lift": 0.0,
+    "prevalence": 0.0408
+   },
+   "cash_flow_metadata_override": {
+    "auc": 0.987,
+    "lift": 15.6792,
+    "prevalence": 0.0418
+   },
+   "linkage_nulled_ids": {
+    "auc": 0.3028,
+    "lift": 0.0,
+    "prevalence": 0.0022
+   },
+   "metering_column_map": {
+    "auc": 0.7725,
+    "lift": 2.4047,
+    "prevalence": 0.1646
+   },
+   "owner_replaced_by_operator": {
+    "auc": 0.428,
+    "lift": 0.4528,
+    "prevalence": 0.1439
+   },
+   "swapped_balances": {
+    "auc": 0.3417,
+    "lift": 0.3137,
+    "prevalence": 0.7617
+   }
+  },
+  "incidents_found": 2,
+  "mean_auc": 0.55,
+  "mean_lift": 3.14
+ },
+ "nearest_neighbour": {
+  "incidents": {
+   "allocation_to_retired": {
+    "auc": 0.3769,
+    "lift": 0.4511,
+    "prevalence": 0.0408
+   },
+   "cash_flow_metadata_override": {
+    "auc": 0.6964,
+    "lift": 2.1505,
+    "prevalence": 0.0418
+   },
+   "linkage_nulled_ids": {
+    "auc": 0.7782,
+    "lift": 1.8298,
+    "prevalence": 0.0022
+   },
+   "metering_column_map": {
+    "auc": 0.3047,
+    "lift": 0.571,
+    "prevalence": 0.1646
+   },
+   "owner_replaced_by_operator": {
+    "auc": 0.6131,
+    "lift": 1.5904,
+    "prevalence": 0.1439
+   },
+   "swapped_balances": {
+    "auc": 0.5012,
+    "lift": 1.0045,
+    "prevalence": 0.7617
+   }
+  },
+  "incidents_found": 1,
+  "mean_auc": 0.545,
+  "mean_lift": 1.27
+ }
+}

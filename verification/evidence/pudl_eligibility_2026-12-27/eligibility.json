@@ -1,0 +1,432 @@
+{
+ "clean_incidents": 6,
+ "evaluable": true,
+ "incidents": {
+  "allocation_to_retired": {
+   "counts": true,
+   "files": {
+    "v2026.3.0/out_eia923__monthly_generation_fuel_by_generator_energy_source.parquet": "075356583fc598d9e479c3db2d08201e6c8493fc6d2eb00b0caf171f2002b873",
+    "v2026.4.0/out_eia923__monthly_generation_fuel_by_generator_energy_source.parquet": "ba1cec9025788944805d287da189ccf625ca4140d1af281910bfad49e7c22912"
+   },
+   "marked_cells": 911855,
+   "missing_records": 643,
+   "noise_share": 0.0,
+   "releases": [
+    "v2026.3.0",
+    "v2026.4.0"
+   ],
+   "tables": {
+    "out_eia923__monthly_generation_fuel_by_generator_energy_source": {
+     "key": [
+      "report_date",
+      "plant_id_eia",
+      "generator_id",
+      "prime_mover_code",
+      "energy_source_code"
+     ],
+     "marked_cells": {
+      "fuel_consumed_for_electricity_mmbtu": 317466,
+      "fuel_consumed_mmbtu": 318573,
+      "net_generation_mwh": 275816
+     },
+     "matched_rows": 7861263,
+     "only_after": 643,
+     "only_before": 372449,
+     "other_cells": 7861263,
+     "other_changed": 0
+    }
+   }
+  },
+  "annual_reporters": {
+   "counts": false,
+   "files": {
+    "v2026.11.0/core_eia923__monthly_boiler_fuel.parquet": "74e2b356ceb432fcb844648caed230f47a93ea6fe1ac7af68086775dd0c85f54",
+    "v2026.11.0/core_eia923__monthly_generation.parquet": "f1d9ae116ac87c3444c4c7ad2a4845ab9515090bfbcbc9feef75147bb9f1ba47",
+    "v2026.12.0/core_eia923__monthly_boiler_fuel.parquet": "2bb39fd915f1b59184691780f69b19173f2527625cdcc9c4c28ac5c4085d77be",
+    "v2026.12.0/core_eia923__monthly_generation.parquet": "ca2fd5d17075ffdfdfc30c8e3fabcb856a49b0e0ad393efc67af78d530da9904"
+   },
+   "marked_cells": 0,
+   "missing_records": 0,
+   "noise_share": 0.0,
+   "releases": [
+    "v2026.11.0",
+    "v2026.12.0"
+   ],
+   "tables": {
+    "core_eia923__monthly_boiler_fuel": {
+     "key": [
+      "plant_id_eia",
+      "boiler_id",
+      "energy_source_code",
+      "prime_mover_code",
+      "report_date"
+     ],
+     "marked_cells": {
+      "ash_content_pct": 0,
+      "fuel_consumed_units": 0,
+      "fuel_mmbtu_per_unit": 0,
+      "sulfur_content_pct": 0
+     },
+     "matched_rows": 1634020,
+     "only_after": 0,
+     "only_before": 0,
+     "other_cells": 3268040,
+     "other_changed": 0
+    },
+    "core_eia923__monthly_generation": {
+     "key": [
+      "plant_id_eia",
+      "generator_id",
+      "report_date"
+     ],
+     "marked_cells": {
+      "net_generation_mwh": 0
+     },
+     "matched_rows": 693564,
+     "only_after": 0,
+     "only_before": 0,
+     "other_cells": 693564,
+     "other_changed": 0
+    }
+   }
+  },
+  "cash_flow_metadata_override": {
+   "counts": true,
+   "files": {
+    "v2026.10.0/core_ferc1__yearly_cash_flows_sched120.parquet": "eb9e4d68ef38660a4aa0c088e1cb94e86bbb17d40e9c51c48634bcff9348dfb2",
+    "v2026.9.0/core_ferc1__yearly_cash_flows_sched120.parquet": "387b6b7a87cc75d943a378a084b4645a870ec662608432de392abcd382487ad1"
+   },
+   "marked_cells": 25500,
+   "missing_records": 0,
+   "noise_share": 0.0,
+   "releases": [
+    "v2026.9.0",
+    "v2026.10.0"
+   ],
+   "tables": {
+    "core_ferc1__yearly_cash_flows_sched120": {
+     "key": [
+      "utility_id_ferc1",
+      "report_year",
+      "amount_type"
+     ],
+     "marked_cells": {
+      "balance": 12750,
+      "row_type_xbrl": 12750
+     },
+     "matched_rows": 307521,
+     "only_after": 0,
+     "only_before": 0,
+     "other_cells": 615042,
+     "other_changed": 0
+    }
+   }
+  },
+  "checkbox_read_as_null": {
+   "counts": false,
+   "files": {
+    "v2026.10.0/core_eia861__yearly_dynamic_pricing.parquet": "918ad98008687547f9cfe93921a7ececf9460bf99bcfb0629f71d5e1cace1e71",
+    "v2026.11.0/core_eia861__yearly_dynamic_pricing.parquet": "6f7ee2b0c4f5ea3d8d998766de1001b10fd302f8f543e59832a0c6b289a18702"
+   },
+   "marked_cells": 4,
+   "missing_records": 7,
+   "noise_share": 0.0,
+   "releases": [
+    "v2026.10.0",
+    "v2026.11.0"
+   ],
+   "tables": {
+    "core_eia861__yearly_dynamic_pricing": {
+     "key": [
+      "balancing_authority_code_eia",
+      "critical_peak_rebate",
+      "customer_class",
+      "customers",
+      "report_date",
+      "short_form",
+      "state",
+      "utility_id_eia",
+      "utility_name_eia",
+      "data_maturity"
+     ],
+     "marked_cells": {
+      "critical_peak_pricing": 0,
+      "real_time_pricing": 0,
+      "time_of_use_pricing": 4,
+      "variable_peak_pricing": 0
+     },
+     "matched_rows": 32289,
+     "only_after": 7,
+     "only_before": 7,
+     "other_cells": 0,
+     "other_changed": 0
+    }
+   }
+  },
+  "linkage_nulled_ids": {
+   "counts": true,
+   "files": {
+    "v2026.8.0/out_pudl__yearly_assn_eia_ferc1_plant_parts.parquet": "87fee7f26a34d4a0d62caeb654df75b0dc864261e3698f9e84f44add29102c48",
+    "v2026.9.0/out_pudl__yearly_assn_eia_ferc1_plant_parts.parquet": "0e855809a52f0b52e75bcbaeccb2a0671ae23a099a10a0a1e84d4338e084ac44"
+   },
+   "marked_cells": 122,
+   "missing_records": 788,
+   "noise_share": 0.003076920718786092,
+   "releases": [
+    "v2026.8.0",
+    "v2026.9.0"
+   ],
+   "tables": {
+    "out_pudl__yearly_assn_eia_ferc1_plant_parts": {
+     "key": [
+      "record_id_ferc1"
+     ],
+     "marked_cells": {
+      "plant_id_pudl": 27,
+      "report_date": 0,
+      "report_year": 0,
+      "utility_id_pudl": 95
+     },
+     "matched_rows": 57735,
+     "only_after": 788,
+     "only_before": 0,
+     "other_cells": 6524055,
+     "other_changed": 20074
+    }
+   }
+  },
+  "metering_column_map": {
+   "counts": true,
+   "files": {
+    "v2026.10.0/core_eia861__yearly_advanced_metering_infrastructure.parquet": "3062035bb6318dd64e6fd6bf433121dac65dd2666875f41d70ab0ffb3d691937",
+    "v2026.11.0/core_eia861__yearly_advanced_metering_infrastructure.parquet": "d6686c34eeb8186efd1ecdee7f5242530c3da262dddd0f7399b8321627626928"
+   },
+   "marked_cells": 22608,
+   "missing_records": 0,
+   "noise_share": 0.0,
+   "releases": [
+    "v2026.10.0",
+    "v2026.11.0"
+   ],
+   "tables": {
+    "core_eia861__yearly_advanced_metering_infrastructure": {
+     "key": [
+      "balancing_authority_code_eia",
+      "customer_class",
+      "report_date",
+      "state",
+      "utility_id_eia"
+     ],
+     "marked_cells": {
+      "entity_type": 22608,
+      "short_form": 0
+     },
+     "matched_rows": 136840,
+     "only_after": 0,
+     "only_before": 0,
+     "other_cells": 1231560,
+     "other_changed": 0
+    }
+   }
+  },
+  "non_utility_property_typo": {
+   "counts": false,
+   "files": {
+    "v2026.10.0/core_rus12__yearly_balance_sheet_assets.parquet": "649c0576797eb7b84c2d84cdb19bde3f346dc05bc9748bf820ffbf67563d5726",
+    "v2026.10.0/core_rus7__yearly_balance_sheet_assets.parquet": "5517503d0b08e0b95c1a30b4aaa3c51e238ee83e2349a4f1dd5fd6df8582c473",
+    "v2026.11.0/core_rus12__yearly_balance_sheet_assets.parquet": "757c39ee59ef221fbfe59ddbe58456a840bf97a5052f7a1e786b63386e144f09",
+    "v2026.11.0/core_rus7__yearly_balance_sheet_assets.parquet": "0f7a7eda8756f62637f3bc5414808bec4407322babd253196d0148d9bce4cda4"
+   },
+   "marked_cells": 0,
+   "missing_records": 9262,
+   "noise_share": 0.0,
+   "releases": [
+    "v2026.10.0",
+    "v2026.11.0"
+   ],
+   "tables": {
+    "core_rus12__yearly_balance_sheet_assets": {
+     "key": [
+      "report_date",
+      "borrower_id_rus",
+      "asset_type"
+     ],
+     "marked_cells": {
+      "ending_balance": 0
+     },
+     "matched_rows": 24149,
+     "only_after": 779,
+     "only_before": 0,
+     "other_cells": 24149,
+     "other_changed": 0
+    },
+    "core_rus7__yearly_balance_sheet_assets": {
+     "key": [
+      "report_date",
+      "borrower_id_rus",
+      "asset_type"
+     ],
+     "marked_cells": {
+      "ending_balance": 0
+     },
+     "matched_rows": 237524,
+     "only_after": 8483,
+     "only_before": 0,
+     "other_cells": 237524,
+     "other_changed": 0
+    }
+   }
+  },
+  "owner_replaced_by_operator": {
+   "counts": true,
+   "files": {
+    "v2026.8.0/out_eia__yearly_generators_by_ownership.parquet": "e6ebd0429678ecf98fd4a83a378e3fd62f71b0920658a180921e283d29168d57",
+    "v2026.9.0/out_eia__yearly_generators_by_ownership.parquet": "9a0f27238c643b3b3c3e85ebdfb6bb3d5567d8644112566e01eef77db03c638f"
+   },
+   "marked_cells": 338516,
+   "missing_records": 434,
+   "noise_share": 9.061999177707481e-06,
+   "releases": [
+    "v2026.8.0",
+    "v2026.9.0"
+   ],
+   "tables": {
+    "out_eia__yearly_generators_by_ownership": {
+     "key": [
+      "plant_id_eia",
+      "generator_id",
+      "report_date",
+      "unit_id_pudl",
+      "plant_id_pudl",
+      "plant_name_eia",
+      "utility_id_eia",
+      "technology_description",
+      "energy_source_code_1",
+      "prime_mover_code",
+      "generator_operating_date",
+      "generator_retirement_date",
+      "operational_status",
+      "fuel_type_code_pudl",
+      "planned_generator_retirement_date",
+      "fuel_cost_per_mmbtu_source",
+      "ferc_acct_name",
+      "generator_operating_year",
+      "operational_status_pudl",
+      "ownership_record_type"
+     ],
+     "marked_cells": {
+      "utility_id_pudl": 167920,
+      "utility_name_eia": 170596
+     },
+     "matched_rows": 1191790,
+     "only_after": 434,
+     "only_before": 434,
+     "other_cells": 11917900,
+     "other_changed": 108
+    }
+   }
+  },
+  "rate_base_dropped": {
+   "counts": false,
+   "files": {
+    "v2025.2.0/out_ferc1__yearly_rate_base.parquet": "eda15e2d2bcb6f13a24f393446551a54a08fe453f49c4c349ce6f0b8c5eb9262",
+    "v2025.5.0/out_ferc1__yearly_rate_base.parquet": "75f21447502432aa7fe39ee73324d0d4bca76f48b729b59cc1f01111fca74bc1"
+   },
+   "marked_cells": 12,
+   "missing_records": 411358,
+   "noise_share": 0.0,
+   "releases": [
+    "v2025.2.0",
+    "v2025.5.0"
+   ],
+   "tables": {
+    "out_ferc1__yearly_rate_base": {
+     "key": [
+      "report_year",
+      "utility_id_ferc1",
+      "utility_type",
+      "plant_function",
+      "plant_status",
+      "xbrl_factoid",
+      "utility_type_other",
+      "rate_base_category",
+      "ferc_account",
+      "row_type_xbrl",
+      "record_id",
+      "is_disaggregated_utility_type",
+      "is_disaggregated_in_rate_base",
+      "table_name"
+     ],
+     "marked_cells": {
+      "ending_balance": 12
+     },
+     "matched_rows": 6350,
+     "only_after": 411358,
+     "only_before": 111,
+     "other_cells": 0,
+     "other_changed": 0
+    }
+   }
+  },
+  "state_code_without_state": {
+   "counts": false,
+   "files": {
+    "v2026.10.0/core_eia__entity_plants.parquet": "89450fe58af915a7be9b756439df422781ce1ab12356c6c38d097852b867bca4",
+    "v2026.9.0/core_eia__entity_plants.parquet": "0fdb2a1f8fe9190292b45677f70f1cd6ca86df22d7cd0a886e0f0ade431e3d92"
+   },
+   "marked_cells": 0,
+   "missing_records": 42,
+   "noise_share": 0.011477889988667259,
+   "releases": [
+    "v2026.9.0",
+    "v2026.10.0"
+   ],
+   "tables": {
+    "core_eia__entity_plants": {
+     "key": [
+      "plant_id_eia"
+     ],
+     "marked_cells": {},
+     "matched_rows": 19903,
+     "only_after": 42,
+     "only_before": 1,
+     "other_cells": 179127,
+     "other_changed": 2056
+    }
+   }
+  },
+  "swapped_balances": {
+   "counts": true,
+   "files": {
+    "v2024.11.0/core_ferc1__yearly_other_regulatory_liabilities_sched278.parquet": "768857137090ceb14511a3b75968ff8b772d4e7ba7b4fbbe208d4cd1d9fbbc9f",
+    "v2025.2.0/core_ferc1__yearly_other_regulatory_liabilities_sched278.parquet": "1f0fe5d11a764784e75d6d04690e811e640214b494176efe5b587e22781a52bb"
+   },
+   "marked_cells": 74988,
+   "missing_records": 0,
+   "noise_share": 0.0,
+   "releases": [
+    "v2024.11.0",
+    "v2025.2.0"
+   ],
+   "tables": {
+    "core_ferc1__yearly_other_regulatory_liabilities_sched278": {
+     "key": [
+      "utility_id_ferc1",
+      "report_year",
+      "description",
+      "account_detail"
+     ],
+     "marked_cells": {
+      "ending_balance": 37494,
+      "starting_balance": 37494
+     },
+     "matched_rows": 49227,
+     "only_after": 0,
+     "only_before": 0,
+     "other_cells": 98454,
+     "other_changed": 0
+    }
+   }
+  }
+ }
+}
