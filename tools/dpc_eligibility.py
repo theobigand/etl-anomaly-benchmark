@@ -81,7 +81,10 @@ def number(value: str | None) -> int | None:
 
 
 def table(text: str) -> dict[str, dict[str, int | None]]:
-    rows = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
+    text = text.lstrip("\ufeff")
+    # at least one published version uses semicolons
+    delimiter = ";" if ";" in text.split("\n", 1)[0] else ","
+    rows = csv.DictReader(io.StringIO(text), delimiter=delimiter)
     out = {}
     for row in rows:
         out[row["denominazione_regione"]] = {

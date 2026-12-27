@@ -29,3 +29,8 @@ def test_a_stated_correction_marks_the_previous_day():
     notes = [(DAY + dt.timedelta(days=1), "Lazio", "errore, n corretto 8")]
     (mark,) = dp.marks(notes, {DAY: (first, first)})
     assert mark["route"] == "stated" and mark["corrected"] == 8
+
+
+def test_a_version_published_with_semicolons_reads_like_any_other():
+    text = "denominazione_regione;totale_casi;deceduti\nLazio;10;1\n"
+    assert dp.table(text)["Lazio"]["totale_casi"] == 10
