@@ -18,7 +18,7 @@ natural-fault studies are retrospective case studies.
 |---|---|---|
 | Natural ETL faults | only one pipeline gives cell-level truth; its faults were read after the fact | six wrong-value and three record-loss incidents (PUDL); eight lost-load incidents (Wikimedia); alerts of the frozen checks recorded on v2026.12.0, not yet scorable |
 | References in use | checks against a source or a history depend on its quality | staged study with late, corrected, incomplete and outdated copies (injected, independent noise) |
-| Realistic imperfection | delays and corrections cluster and may correlate with faults | none: no public record of both found |
+| Realistic imperfection | real revisions cluster in a few loads, unlike the noise assumed, and may correlate with faults | one descriptive count of PUDL revisions; calibration under it untested |
 | Generator independence | the strength of value rules may be a property of the injectors | four contrasts hold under one externally written library; other libraries and relational faults untried |
 | Operating point | thresholds do not hold their false-alert level on short or drifting histories | calibration at about 20 clean loads; matched comparisons for one contrast |
 | Confirmation | no comparative claim is confirmed | decision brief; reserve sealed; 0.05 is out of reach |
@@ -32,11 +32,12 @@ alert channels, family selection away from the test table, temporal representati
 |---:|---|---|---|---|
 | 1 | What finds a natural fault that a row detector misses? (#521) | answered retrospectively: a reference outside the table (previous release for a new loss; inputs or form for an old one) | a prospective test on releases published after 2026-12-27 | [reconciliation](../../verification/studies/pudl_reconciliation_results_2026-12-27.md), [detectors](../../verification/studies/pudl_detector_results_2026-12-27.md), [lost loads](../../verification/studies/wikimedia_loss_results_2026-12-27.md) |
 | 2 | Do the recorded alerts hold against later PUDL fixes? (#521) | recorded, waiting on a producer release; nothing to do until one exists | a release with fixes to the same tables | [record](PUDL_PROSPECTIVE_RECORD_2026-12-27.md) |
-| 3 | Is there a second producer with cell-level truth? (#521) | none found; one unscreened candidate (ONS superseded files: aggregate tables only) | a public source keeping faulty and corrected records | [count](../../verification/studies/pudl_eligibility_results_2026-12-27.md) |
+| 4 | Is there a second producer with cell-level truth? (#521) | none found; one unscreened candidate (ONS superseded files: aggregate tables only) | a public source keeping faulty and corrected records | [count](../../verification/studies/pudl_eligibility_results_2026-12-27.md) |
+| 3 | How does a calibrated reconciliation behave under revisions that cluster as real ones do? | open: the next study, under its own protocol | the per-load counts | [counts](../../verification/studies/observed_revisions_results_2026-12-27.md) |
 | done | What does reconciliation lose when its reference is imperfect? | answered for injected, independent noise | | [results](../../verification/studies/staged_reconciliation_results_2026-12-27.md) |
 | done | Is a valid but wrong value invisible because of the method or because of the data? | partly the method: a conditional model recovers much of it on predictable columns | | [results](../../verification/studies/value_swap_results_2026-12-27.md) |
 | done | How much of the drop in calibration is slow change, on sources ordered by observation time? | answered: the larger part where it can be separated | retained scores | [results](../../verification/studies/chronological_calibration_results_2026-12-27.md) |
-| 4 | Is one prospective confirmatory contrast defensible? (#331) | assessed: no-go for now | question 3, which could supply faults that do not decide the answer in advance | `CONFIRMATORY_FEASIBILITY_2026-12-27.md` |
+| 5 | Is one prospective confirmatory contrast defensible? (#331) | assessed: no-go for now | question 4, which could supply faults that do not decide the answer in advance | `CONFIRMATORY_FEASIBILITY_2026-12-27.md` |
 | done | Does the domain-rule advantage come from reading test rows? | no; range constraints carry most | | [results](../../verification/studies/knowledge_source_results_2026-12-26.md) |
 | done | Do the main contrasts hold under a generator written by others? | four hold under one library | | [results](../../verification/studies/external_generator_results_2026-12-27.md) |
 | done | How many clean loads does a label-free cutoff need? | 40 if loads are exchangeable | | [results](../../verification/studies/history_length_results_2026-12-27.md) |

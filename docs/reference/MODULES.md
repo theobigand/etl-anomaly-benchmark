@@ -654,6 +654,8 @@ First line of each module docstring and its public functions and classes. Module
   * `read`, `judge`, `units_of`, `short_of_mode`, `fewer_rows`, `balance_sheets`, `broken_identities`, `raw_balance_sheets`, `carried`, `lost_balance_lines`, `rate_base`, `plant_years`, `apart`, `lost_generation`, `wrong_owner_name`, `broken_roll_forward`, `labelled`, `cell_checks`, `conditional_scores`, `conditional`, `contamination`, `main`
 * `tools/pudl_release_diff.py`: Would a release-over-release comparison have touched each PUDL fault (issue #521)?
   * `reached`, `main`
+* `tools/pudl_revisions.py`: How revisions between successive PUDL releases spread over monthly loads (#521).
+  * `per_load`, `spread`, `main`
 * `tools/registry_loadability.py`: Check that the executor can load each registered group of a registry (structure only).
   * `check`, `main`
 * `tools/relational_calibration_study.py`: Compare threshold calibrations of the relational load rule on seeded synthetic tables.

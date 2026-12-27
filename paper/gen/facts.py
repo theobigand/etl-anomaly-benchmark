@@ -944,6 +944,10 @@ for _lab, _c in (("Exact", "exact"), ("Late arrivals, 1\\%", "late_arrivals:0.01
     _rows.append(f"{_lab} & " + " & ".join(_cells) + f" & {_e['false_alerts']:.2f} & {_k1['recall']:.2f} / {_k1['false_alerts']:.2f}\\\\")
 # a macro, as for the cost table: \input inside a tabular breaks the closing rule
 (BUILD / "tab_staged.tex").write_text("\\newcommand{\\stagedRows}{%\n" + "\n".join(_rows) + "}\n")
+_or = list(j(_ev / "observed_revisions_2026-12-27/report.json").values())
+put("orLoads", sum(t["loads"] for t in _or))
+put("orUnchanged", 100 * min(t["post_hoc_material"]["loads_unchanged"] for t in _or), ".0f")
+put("orMedian", 100 * max(t["post_hoc_material"]["median_share_of_changed_loads"] for t in _or), ".1f")
 put("csClusters", _cs["knn", "frozen_rank", 20]["recall"]["clusters"])
 put("csLinearSixteenFar", _cs["constraint_rules", "frozen_linear", 16]["false_alert_rate"]["mean"], ".3f")
 put("csAdjRecall", _cs["constraint_rules", "adaptive_adjudicated", 20]["recall"]["mean"], ".3f")
