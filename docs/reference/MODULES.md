@@ -510,6 +510,8 @@ First line of each module docstring and its public functions and classes. Module
   * `condition_of`, `base_of`, `reading`, `load`, `applicable`, `cells`, `contrast`, `contrasts`, `condition_means`, `by_operator`, `by_detector`, `oracle_reference`, `dimensionality`, `failures`, `replicate`, `analyse`, `main`
 * `tools/comparison_spec.py`: Specifications of the rules-versus-models comparison of the four conditions (exploratory).
   * `participations`, `arm`, `equal_resource_arms`, `best_achievable_arms`, `build`
+* `tools/conditional_failure_study.py`: Why the conditional model misses natural faults: controlled comparisons (#521).
+  * `targets_of`, `halves`, `fitted`, `crossed_auc`, `columns_report`, `at_prevalence`, `run`, `summarise`, `main`
 * `tools/confirmatory_candidates.py`: Candidate list of independent unexposed clusters for the tabular confirmatory contrast.
   * `earlier`, `openml`, `zenodo`, `build`, `main`
 * `tools/confirmatory_designs.py`: Compare confirmatory designs and multiplicity rules by simulation, before any outcome exists.
