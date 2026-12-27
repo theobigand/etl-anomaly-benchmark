@@ -28,8 +28,8 @@ alert channels, family selection away from the test table, temporal representati
 |---:|---|---|---|---|---|
 | 1 | How much of the domain-rule advantage comes from reading test rows, and which constraint class carries it? | removes the main internal-validity objection | high: rules only, stored runs reused | done 2026-12-26: not mainly test rows; range constraints | [results](../../verification/studies/knowledge_source_results_2026-12-26.md) |
 | 2 | Can natural ETL faults from two independent producers be evaluated? (#521) | the largest gap | uncertain: depends on finding a second source | January to March | public correction logs; contacting a producer is a separate decision |
-| 3 | Does the main contrast hold under a fault generator written by others? | external validity of every injected result | medium: needs a published corruption library mapped to the units | February to March | protocol; exposed tables only |
-| 4 | How many clean loads does a label-free threshold need, and what does drift cost? | turns a negative result into usable guidance | high: retained scores | March to April | the calibration study |
+| 3 | Does the main contrast hold under a fault generator written by others? | external validity of every injected result | medium: needs a published corruption library mapped to the units | done 2026-12-27: four contrasts hold under one external library | [results](../../verification/studies/external_generator_results_2026-12-27.md) |
+| 4 | How many clean loads does a label-free threshold need, and what does drift cost? | turns a negative result into usable guidance | high: retained scores | done 2026-12-27: 40 if order does not matter; none tested in recorded order | [results](../../verification/studies/history_length_results_2026-12-27.md) |
 | 5 | Is one prospective confirmatory contrast defensible? (#331) | the only route to a confirmatory claim | low to medium | decision in April | results 1 and 3 fix the estimand |
 
 Each study follows the same steps: protocol committed before any run, unit and table list, authorisation

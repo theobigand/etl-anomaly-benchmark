@@ -444,7 +444,7 @@ The injected positions and their number were held fixed. Only the code that dama
 
 [step 2] So does a reversed ordered pair instead of a column exchange.
 
-[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion.
+[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion. The main contrasts between rules and learned detectors did survive a generator written by others, on the same six tables; that is one library, not natural faults.
 
 ## 38  Which family leads depends on how its member is chosen  (dot plot, paper, 3 steps)
 
@@ -534,7 +534,7 @@ Two things are supported and two are not.
 
 [step 2] Fault types. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.
 
-[step 3] Threshold and time. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. With about twenty clean loads no label-free calibration held its level without losing most recall. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
+[step 3] Threshold and time. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. With about twenty clean loads no label-free calibration held its level without losing most recall. A later study redrew the same clean loads at random: the rank cutoff then behaved as theory says, and 40 loads were enough; in their real order, mostly row order, no length up to 140 was. A later variance pilot on 12 clusters found a between-cluster SD of 0.13 for the main contrast; confirming it would need 152 clusters at the upper end of the interval against 34 left, so the batch study stays exploratory.
 
 [step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.
 

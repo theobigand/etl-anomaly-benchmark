@@ -45,8 +45,8 @@ for slide in new:
     at = next(i for i, s in enumerate(deck.slides) if s["key"] == places[slide["key"]]) + 1
     deck.slides.insert(at, slide)
 # Shorter oral paths: open deck.html?path=<name>; next and previous stay on these slides, G still reaches every slide.
-BRIEF = ["title", "silent", "rq", "protocols", "design", "arch", "ranking", "generator", "hybrid", "limits", "conclusion"]
-CORE = BRIEF + ["gap", "fitscore", "inference", "recurrence", "natural", "rqanswers", "status"]
+BRIEF = ["title", "silent", "rq", "protocols", "design", "ranking", "generator", "hybrid", "rqanswers", "limits", "conclusion"]
+CORE = BRIEF + ["arch", "gap", "fitscore", "inference", "recurrence", "natural", "status"]
 STANDARD = CORE + ["faults", "contrib", "categories", "detectors", "visibility", "dataflow", "executor",
                    "program", "fusion1", "recalibration", "isolated-cost", "verify", "program_limits"]
 by_key = {s["key"]: s for s in deck.slides}

@@ -1,0 +1,239 @@
+{
+ "repository_commit": "fc82987b9ebda01fe8e5b59d5667e3e00721edb9",
+ "fault_note_segments": 242,
+ "routes": {
+  "restated": 18,
+  "stated": 5
+ },
+ "stop_rule": {
+  "incidents": 14,
+  "cells": 23,
+  "largest_share": 0.17391304347826086,
+  "per_incident": {
+   "Abruzzo 2022-01-08": 2,
+   "Campania 2022-04-11": 2,
+   "Emilia-Romagna 2020-06-26": 4,
+   "Emilia-Romagna 2020-07-30": 1,
+   "Emilia-Romagna 2020-08-02": 2,
+   "Emilia-Romagna 2020-08-25": 1,
+   "Emilia-Romagna 2020-08-28": 1,
+   "Emilia-Romagna 2020-09-22": 1,
+   "Emilia-Romagna 2021-06-11": 1,
+   "Lazio 2020-12-23": 1,
+   "Lazio 2021-12-29": 1,
+   "Marche 2021-01-26": 1,
+   "Puglia 2020-07-01": 4,
+   "Veneto 2021-11-08": 1
+  },
+  "evaluable": false
+ },
+ "marks": [
+  {
+   "day": "2020-06-25",
+   "region": "Emilia-Romagna",
+   "variable": "deceduti",
+   "route": "restated",
+   "incident": "Emilia-Romagna 2020-06-26",
+   "published": 345,
+   "corrected": 4249
+  },
+  {
+   "day": "2020-06-25",
+   "region": "Emilia-Romagna",
+   "variable": "dimessi_guariti",
+   "route": "restated",
+   "incident": "Emilia-Romagna 2020-06-26",
+   "published": 2907,
+   "corrected": 23034
+  },
+  {
+   "day": "2020-06-25",
+   "region": "Emilia-Romagna",
+   "variable": "tamponi",
+   "route": "restated",
+   "incident": "Emilia-Romagna 2020-06-26",
+   "published": 180978,
+   "corrected": 474450
+  },
+  {
+   "day": "2020-06-25",
+   "region": "Emilia-Romagna",
+   "variable": "totale_casi",
+   "route": "restated",
+   "incident": "Emilia-Romagna 2020-06-26",
+   "published": 3305,
+   "corrected": 28351
+  },
+  {
+   "day": "2020-06-25",
+   "region": "Puglia",
+   "variable": "deceduti",
+   "route": "restated",
+   "incident": "Puglia 2020-07-01",
+   "published": 4071,
+   "corrected": 543
+  },
+  {
+   "day": "2020-06-25",
+   "region": "Puglia",
+   "variable": "dimessi_guariti",
+   "route": "restated",
+   "incident": "Puglia 2020-07-01",
+   "published": 25544,
+   "corrected": 3814
+  },
+  {
+   "day": "2020-06-25",
+   "region": "Puglia",
+   "variable": "tamponi",
+   "route": "restated",
+   "incident": "Puglia 2020-07-01",
+   "published": 402181,
+   "corrected": 170284
+  },
+  {
+   "day": "2020-06-25",
+   "region": "Puglia",
+   "variable": "totale_casi",
+   "route": "restated",
+   "incident": "Puglia 2020-07-01",
+   "published": 31296,
+   "corrected": 4530
+  },
+  {
+   "day": "2020-07-29",
+   "region": "Emilia-Romagna",
+   "variable": "totale_casi",
+   "route": "stated",
+   "incident": "Emilia-Romagna 2020-07-30",
+   "published": 29603,
+   "corrected": 29599
+  },
+  {
+   "day": "2020-07-31",
+   "region": "Emilia-Romagna",
+   "variable": "tamponi",
+   "route": "restated",
+   "incident": "Emilia-Romagna 2020-08-02",
+   "published": 662830,
+   "corrected": 655330
+  },
+  {
+   "day": "2020-08-01",
+   "region": "Emilia-Romagna",
+   "variable": "totale_casi",
+   "route": "stated",
+   "incident": "Emilia-Romagna 2020-08-02",
+   "published": 29726,
+   "corrected": 29725
+  },
+  {
+   "day": "2020-08-24",
+   "region": "Emilia-Romagna",
+   "variable": "totale_casi",
+   "route": "stated",
+   "incident": "Emilia-Romagna 2020-08-25",
+   "published": 31031,
+   "corrected": 31029
+  },
+  {
+   "day": "2020-08-27",
+   "region": "Emilia-Romagna",
+   "variable": "totale_casi",
+   "route": "stated",
+   "incident": "Emilia-Romagna 2020-08-28",
+   "published": 31385,
+   "corrected": 31383
+  },
+  {
+   "day": "2020-09-21",
+   "region": "Emilia-Romagna",
+   "variable": "totale_casi",
+   "route": "stated",
+   "incident": "Emilia-Romagna 2020-09-22",
+   "published": 34456,
+   "corrected": 34455
+  },
+  {
+   "day": "2020-12-22",
+   "region": "Lazio",
+   "variable": "tamponi",
+   "route": "restated",
+   "incident": "Lazio 2020-12-23",
+   "published": 2599384,
+   "corrected": 2590884
+  },
+  {
+   "day": "2021-01-25",
+   "region": "Marche",
+   "variable": "tamponi",
+   "route": "restated",
+   "incident": "Marche 2021-01-26",
+   "published": 675266,
+   "corrected": 659081
+  },
+  {
+   "day": "2021-06-10",
+   "region": "Emilia-Romagna",
+   "variable": "tamponi",
+   "route": "restated",
+   "incident": "Emilia-Romagna 2021-06-11",
+   "published": 6418861,
+   "corrected": 6401646
+  },
+  {
+   "day": "2021-11-07",
+   "region": "Veneto",
+   "variable": "deceduti",
+   "route": "restated",
+   "incident": "Veneto 2021-11-08",
+   "published": 11854,
+   "corrected": 11848
+  },
+  {
+   "day": "2021-12-28",
+   "region": "Lazio",
+   "variable": "deceduti",
+   "route": "restated",
+   "incident": "Lazio 2021-12-29",
+   "published": 9255,
+   "corrected": 9243
+  },
+  {
+   "day": "2022-01-01",
+   "region": "Abruzzo",
+   "variable": "tamponi",
+   "route": "restated",
+   "incident": "Abruzzo 2022-01-08",
+   "published": 3536959,
+   "corrected": 3583600
+  },
+  {
+   "day": "2022-01-01",
+   "region": "Abruzzo",
+   "variable": "totale_casi",
+   "route": "restated",
+   "incident": "Abruzzo 2022-01-08",
+   "published": 110499,
+   "corrected": 110595
+  },
+  {
+   "day": "2022-04-06",
+   "region": "Campania",
+   "variable": "deceduti",
+   "route": "restated",
+   "incident": "Campania 2022-04-11",
+   "published": 10079,
+   "corrected": 10078
+  },
+  {
+   "day": "2022-04-06",
+   "region": "Campania",
+   "variable": "dimessi_guariti",
+   "route": "restated",
+   "incident": "Campania 2022-04-11",
+   "published": 1267066,
+   "corrected": 1267496
+  }
+ ]
+}

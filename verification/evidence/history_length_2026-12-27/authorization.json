@@ -1,0 +1,11 @@
+{
+ "study": "history-length-2026-12-27",
+ "purpose": "exploratory",
+ "evidence_class": "injected",
+ "approved": "owner approved, 2026-12-27",
+ "protocol": "docs/roadmap/HISTORY_LENGTH_PROTOCOL_2026-12-27.md",
+ "protocol_sha256": "15437e5ffec7c70ecbe44bf4f06999deb14807ac081ea3f8fb8c353bae0375ca",
+ "commit": "3b0e0e0078064c9a898bc585f8699276da5434ca",
+ "data": "retained scores, hybrid_followup_2026-12-24 short arm",
+ "reserve_access": false
+}

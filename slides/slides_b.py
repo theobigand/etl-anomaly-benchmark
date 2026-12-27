@@ -404,9 +404,9 @@ def build(deck, d):
     ], steps=4, frames=(2, 4), layout="lifecycle")
 
     # ---------------------------------------------------------------- answers to the research questions
-    ans = [("Families", "No family wins in general: it depends on the mechanism, on what a method reads and on how the member standing for a family is chosen."),
+    ans = [("Families", "No family wins in general: it depends on the mechanism, on what a method reads and on the member chosen. Rules given domain knowledge lead by the widest margin."),
            ("Faults", "Mechanism and severity decide the sign. The profile holds in outline from synthetic to real tables, but not for multivariate and drift cells."),
-           ("Threshold", "On two proxy-labelled tables the operating point moves recall several-fold. A chronological against a random split was tried on one system only."),
+           ("Threshold", "Clean loads in their recorded order raise false alerts above the level set. Redrawn in random order, about 40 loads are enough, as theory says."),
            ("Cost", "Typical runs take about a second; nested pooled paths are the cost outlier. No claim about production scale.")]
     sv = ""
     for i, (rid, t_) in enumerate(ans):
@@ -419,12 +419,12 @@ def build(deck, d):
                 cur = l2; n = 0
             cur.append(w); n += len(w) + 1
         sv += G(f'<path d="M0 {y-8}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 58, rid, 34, "t-data") + T(230, y + 44, " ".join(l1), 28, "tx") + (T(230, y + 84, " ".join(l2), 28, "tx") if l2 else ""), i + 1, "rise")
-    sv += G(T(0, 560, "All four answers are exploratory, on injected faults, with the source group as the unit of inference.", 24, "tx m"), 4, "fade")
+    sv += G(T(0, 560, "All four answers are exploratory and on injected faults. The two platform questions are not answered here.", 24, "tx m"), 4, "fade")
     body = svg(1440, 600, sv, "Answers to the four research questions", 80, 240)
     deck.add("rqanswers", "paper", "Research questions", "What the exploratory evidence answers, and what it leaves open", body, [
         "[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one. Neural means led classical means in one small factorial pilot; best-member readings on another panel do not separate the two. A later reanalysis that chooses each member on other tables finds no lead of rules over classical detectors on the registered operator. The neural runs are on exposed tables with defaults or a bounded search, so they are exploratory and secondary.",
         "[step 2] Fault types. Large multiplicative faults and large spikes favour value-reading rules; small shifts mildly favour learned detectors. The profile holds in outline from synthetic to real tables, but multivariate and drift cells do not transfer.",
-        f"[step 3] Threshold and time. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. With about twenty clean loads no label-free calibration held its level without losing most recall. Whether a chronological split changes conclusions on the registered units is not tested outside the batch pilot. A later variance pilot on {d.BP_CLUSTERS} clusters found a between-cluster SD of {d.BP_SIGMA:.2f} for the main contrast; confirming it would need {d.BP_NEED_UPPER} clusters at the upper end of the interval against {d.BP_LEFT} left, so the batch study stays exploratory.",
+        f"[step 3] Threshold and time. For one detector on two proxy-labelled tables, the operating point alone moves recall several-fold and, on one table, precision by an order of magnitude on the same scores. With about twenty clean loads no label-free calibration held its level without losing most recall. A later study redrew the same clean loads at random: the rank cutoff then behaved as theory says, and 40 loads were enough; in their real order, mostly row order, no length up to 140 was. A later variance pilot on {d.BP_CLUSTERS} clusters found a between-cluster SD of {d.BP_SIGMA:.2f} for the main contrast; confirming it would need {d.BP_NEED_UPPER} clusters at the upper end of the interval against {d.BP_LEFT} left, so the batch study stays exploratory.",
         "[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay. These are single-machine measurements. Every answer here is exploratory; none is a confirmatory estimate.",
     ], steps=4, layout="ruled rows")
 

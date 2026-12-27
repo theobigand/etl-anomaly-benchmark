@@ -530,6 +530,8 @@ First line of each module docstring and its public functions and classes. Module
   * `data`, `run`, `draw`, `one`, `summarise`, `study`, `main`
 * `tools/document_batch_pilot.py`: Synthetic validation pilot of the proposed document-batch unit (no real data, no registry).
   * `simulate_batch`, `inject`, `profile`, `run_one`, `study`, `main`
+* `tools/dpc_eligibility.py`: Eligibility count on the Italian Civil Protection repository (issue #521).
+  * `segments`, `fault_notes`, `number`, `table`, `marks`, `git`, `versions`, `main`
 * `tools/duplicate_spec.py`: Specification of the focused duplicate-detection study (DUPLICATE_DETECTION_PROTOCOL_2026-12-23).
   * `build`
 * `tools/duplication_audit.py`: Content-based search for duplicated or derived tables, to protect the confirmatory reserve.
@@ -544,6 +546,10 @@ First line of each module docstring and its public functions and classes. Module
   * `load_log`, `cut`, `run`, `study`, `summarise`, `main`
 * `tools/evidence_ledger.py`: One table of every stored experimental run, rebuilt from the durable store (post hoc).
   * `method_of`, `read_run`, `origin`, `attempts`, `run_directories`, `build`, `main`
+* `tools/external_generator/generate.py`: Faults from tab_err for one test partition. Runs in the pinned environment of requirements.txt,
+  * `frame`, `plain`, `generate`
+* `tools/external_generator_study.py`: The four-condition comparison with faults from a library written by others (issue #538).
+  * `payload`, `same`, `apply`, `evaluate`, `seeds`, `load`, `gate`, `run`, `by_kind`, `contrasts`, `internal_cells`, `report`, `main`
 * `tools/factorial_analysis.py`: Registered analysis of the factorial pilot (exploratory_e10_factorial_2026-12-20).
   * `reading`, `load`, `family_values`, `comparison_contrasts`, `resource_interaction`, `operator_effects`, `variance_shares`, `rankings`, `cost`, `replicate`, `analyse`, `main`
 * `tools/factorial_pilot_spec.py`: Write the study specifications of the factorial pilot (registration: verification/studies).
@@ -568,6 +574,8 @@ First line of each module docstring and its public functions and classes. Module
   * `download`, `fetch`, `check_feed`, `check`, `main`
 * `tools/gtfs_views.py`: Relational views and a separate registry of the structurally usable transit feeds.
   * `read_table`, `measure`, `build`, `main`
+* `tools/history_length_study.py`: Clean history, false alerts and time order on retained per-load scores (issue #539).
+  * `theory`, `measure`, `exchangeable`, `cluster_rows`, `summarise`, `main`
 * `tools/hybrid_followup.py`: Hybrid comparison at comparable operating points, with per-load records.
   * `excluded_groups`, `evaluated_groups`, `eligible`, `make_loads`, `profiles`, `selected_loads`, `run_table`, `hybrid_scores`, `alert_flags`, `cell_rows`, `clean_rows`, `contrasts`, `arm_report`, `report`, `ramp_series`, `ramp`, `main`
 * `tools/hybrid_pilot.py`: Hybrid load pipelines and second batch injectors on the exposed batch-pilot clusters.

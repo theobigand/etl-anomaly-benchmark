@@ -82,3 +82,5 @@ résultats expérimentaux de la thèse ne sont pas concernés.
 | `lakens2022sample` | version of record, TU/e repository (2026-12-26), selected passages | resource-constraint justification, sensitivity analysis, pilot warning |
 | `cameron2006bootstrap` | UC Davis working paper 06-21 (2026-12-26), selected passages; journal version not read | few clusters and percentile bootstrap |
 | `campos2016workshop` | CEUR-WS 1670 paper 55 (2026-12-26), in full (summary) | evaluation measures for outlier detection |
+| `arocena2015bart` | PVLDB 9(2) PDF, vldb.org (2026-12-27), abstract and introduction; Crossref record | errors introduced into clean databases under denial constraints, with control over detectability |
+| `jung2025errormodels` | Crossref record and abstract (2026-12-27); article body not read | error sampling mechanisms decoupled from error types; earlier models called oversimplified |

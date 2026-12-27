@@ -42,6 +42,6 @@ the detectors had, reach 0.519 against 0.345.
 
 ## What this does not show
 
-Rules learnt from a short history lose recall and flag many healthy rows, so the result assumes a long, clean
+Rules learnt from a short history lose recall and many healthy rows violate them (a count taken before the alert budget, not a count of rows alerted), so the result assumes a long, clean
 history. The rule language is itself prior knowledge. The faults mostly change what a range or a value list can
 express. Nothing here measures the human cost of rules or concerns natural ETL faults.

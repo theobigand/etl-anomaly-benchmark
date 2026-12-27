@@ -176,6 +176,11 @@ cleaned EIA-930 data; machine-readable correction logs; pipeline diagnosis bench
 corpora on Hugging Face; COVID Tracking Project annotations. Not searched: sources behind a login,
 vendor support records and non-English sources.
 
+**Second producer counted (2026-12-27).** The Italian Civil Protection repository, not screened before, was
+counted under a registered rule (`DPC_ELIGIBILITY_PROTOCOL_2026-12-27.md`): 14 incidents but 23 cells against 30
+required, **no-go** (`verification/studies/dpc_eligibility_results_2026-12-27.md`, with the current acquisition
+proposals).
+
 ## Acquisition and collaboration strategy
 
 One eligible source is not a panel. Two routes remain.

@@ -39,12 +39,13 @@ def build(deck, d):
         y = 140 + 110 * i
         sv += G(T(0, y, name, 30) + T(1240, y, f"{value:+.2f}", 52, "t-data", "middle"), i + 1, "rise")
     sv += T(0, 520, f"{d.MS_N} paired contrasts on six tables, two seeds, same sign in {d.MS_SAME}. Exploratory; injected faults.", 24, "tx m")
+    sv += T(0, 556, "With faults from a library written by others, the four main contrasts between methods keep their sign.", 24, "tx")
     deck.add("generator", "ink", "Exploratory evidence", "The generator of a fault is part of the result",
              svg(1440, 560, sv, "Change in mean recall when only the fault generator changes", 80, 220), [
                  "The injected positions and their number were held fixed. Only the code that damages the value changed.",
                  "[step 1] A multiplicative factor instead of an additive shift raises recall.",
                  "[step 2] So does a reversed ordered pair instead of a column exchange.",
-                 "[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion.",
+                 "[step 3] A true blank instead of a placeholder lowers it. One injector per fault type would have led to a different conclusion. The main contrasts between rules and learned detectors did survive a generator written by others, on the same six tables; that is one library, not natural faults.",
              ], steps=3, layout="numerals")
 
     cmp_ = d.COST["comparisons"]

@@ -851,6 +851,26 @@ for _meth, _n in (("frozen_rank", "Frozen"), ("rolling_rank", "Rolling"), ("weig
     for _k, _t in (("false_alert_rate", "Far"), ("recall", "Recall")):
         _v = [_cs[d, _meth, 20][_k]["mean"] for d in _dets]
         put("cs" + _n + _t + "Lo", min(_v), ".3f"); put("cs" + _n + _t + "Hi", max(_v), ".3f")
+_hl = {(r["detector"], r["condition"], r["n"]): r for r in j(_ev / "history_length_2026-12-27/report.json")["summary"]}
+_hlCont = ("distribution_distance", "knn", "isolation_forest")
+for _n, _nm in ((20, "Twenty"), (40, "Forty"), (140, "Long")):
+    for _cond, _cn in (("exchangeable", "Mix"), ("recent", "Order")):
+        _v = [_hl[d, _cond, _n]["within_limit"]["mean"] for d in _hlCont]
+        put("hl" + _cn + _nm + "Lo", 100 * min(_v), ".0f"); put("hl" + _cn + _nm + "Hi", 100 * max(_v), ".0f")
+_v = [r["false_alert_rate_minus_exchangeable"]["mean"] for r in _hl.values() if r["condition"] == "recent"]
+put("hlCostLo", min(_v), ".2f"); put("hlCostHi", max(_v), ".2f")
+_eg = j(_ev / "external_generator_2026-12-27/report.json")
+_egS = list(_eg["seeds"].values())
+for _k, _n in (("encoded_minus_numeric", "Encoding"), ("encoded_minus_generic", "Generic"),
+               ("domain_full_minus_generic", "Domain"), ("domain_train_minus_encoded", "Train")):
+    for _src, _sn in (("external", "Out"), ("internal", "In")):
+        _v = [s["contrasts"][_k][_src]["mean"] for s in _egS]
+        put("eg" + _n + _sn + "Lo", min(_v), ".2f"); put("eg" + _n + _sn + "Hi", max(_v), ".2f")
+for _a, _n in (("encoded", "Enc"), ("numeric_only", "Num")):
+    for _src, _sn in (("external", "Out"), ("internal", "In")):
+        _v = [s["by_kind"][_src]["numeric"][_a] for s in _egS]
+        put("egNumeric" + _n + _sn + "Lo", min(_v), ".2f"); put("egNumeric" + _n + _sn + "Hi", max(_v), ".2f")
+put("egIdle", _eg["cells"]["not_applicable"]); put("egRuns", _eg["cells"]["planned"])
 put("csClusters", _cs["knn", "frozen_rank", 20]["recall"]["clusters"])
 put("csLinearSixteenFar", _cs["constraint_rules", "frozen_linear", 16]["false_alert_rate"]["mean"], ".3f")
 put("csAdjRecall", _cs["constraint_rules", "adaptive_adjudicated", 20]["recall"]["mean"], ".3f")
@@ -886,6 +906,8 @@ assert abs(_sel["registered"]["average", "rules - classical"]["mean"] - RAW["rev
 assert abs(_sel["registered"]["retrospective_best", "rules - classical"]["mean"] - RAW["reversal"][0]["max"][0]) < 1e-9
 _jc = j(_ev / "jhu_errata_check_2026-12-26/report.json")
 _je = j(_ev / "jhu_pilot_2026-12-26/eligibility.json")["stop_rule"]
+_dp = j(_ev / "dpc_eligibility_2026-12-27/eligibility.json")["stop_rule"]
+put("dpcIncidents", _dp["incidents"]); put("dpcCells", _dp["cells"])
 put("jhuRows", _jc["rows_with_stated_fault"]); put("jhuReconstructed", _jc["verdicts"]["reconstructed"])
 put("jhuValued", _jc["verdicts"]["reconstructed"] + _jc["verdicts"]["cell not found"])
 put("jhuIncidents", _je["incidents"]); put("jhuCells", _je["cells"]); put("jhuShare", 100 * _je["largest_share"], ".0f")
