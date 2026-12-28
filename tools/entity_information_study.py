@@ -107,31 +107,14 @@ def part_b(data, corrected, faulty, groups, seed: int) -> dict:
     return row
 
 
-def incidents(cache: Path):
-    """(name, faulty table, corrected rows aligned with it, faulty flags, entity, year)."""
-    for name, (old, new, tables) in pl.INCIDENTS.items():
-        ((table, named),) = list(tables.items())[:1]
-        paths = [cache / r / f"{table}.parquet" for r in (old, new)]
-        if len(tables) != 1 or not all(p.exists() for p in paths):
-            continue
-        before, after = (pd.read_parquet(p) for p in paths)
-        key = pl.primary_key(new, table, cache)
-        marks = pl.compare(before, after, key, named)
-        if sum(marks["marked_cells"].values()) < pl.MIN_CELLS:
-            continue
-        data, faulty = ds.labelled(before, after, key, named)
-        on, fixed = marks["key"], pl.settled(after).reset_index(drop=True)
-        fixed = fixed[~fixed.duplicated(on, keep=False)]
-        corrected = data[on].merge(fixed, on=on, how="left")[data.columns]
-        yield name, data, corrected, faulty, ab.entities(data, on), years(data, on)
-
-
 def run(cache: Path, log: Path) -> None:
     done = set()
     if log.exists():
         rows = map(json.loads, log.read_text().splitlines())
         done = {(r["incident"], r["part"], r["seed"]) for r in rows}
-    for name, data, corrected, faulty, groups, year in incidents(cache):
+    for name, data, corrected, faulty, groups in ab.loaded(cache):
+        _, new, tables = pl.INCIDENTS[name]
+        year = years(data, pl.primary_key(new, next(iter(tables)), cache))
         encoded = vs.Encoder(data)(data).astype("float64").replace([np.inf, -np.inf], np.nan)
         for seed in ds.SEEDS:
             applicable = {"a": year is not None, "b": name in CORRECTED}
