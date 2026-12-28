@@ -44,7 +44,7 @@ def build(deck, d):
         gv, cv = T_["stages"][st], T_["stage_clusters"][st]
         sv += T(0, y + 36, st.replace("_", " "), 26) + (rect(420, y + 6, 700 * gv / g, 40, "data") if gv else rect(420, y + 6, 700, 40, "fault", hollow=True, dash=True, sw=3)) + \
             T(420 + 700 * max(gv / g, 1) + 16 if False else 420 + 700 * (gv / g if gv else 1) + 16, y + 38, f"{gv}" + ("  none" if not gv else ""), 26, "t-fault" if not gv else "") + T(1300, y + 38, f"{cv} clusters", 22, "tx m")
-    sv += T(0, len(stg) * 62 + 30, "A later stage is refused unless the earlier one it needs is recorded. Ingestion and loading are never counted as evaluation.", 22, "tx m")
+    sv += T(0, len(stg) * 62 + 30, "A stage needs the earlier one. Exploratory runs (183 groups) are not ledger entries, hence the zeros.", 22, "tx m")
     bk("b1", "paper", "Backup: accounting", "Seven stages per group, counted from the ledger", svg(1440, 560, sv, "Groups per ledger stage", 80, 240), [
         "Each group moves through seven stages in the ledger: from acquired to evaluated. A group can be technically executable while nothing is scientifically authorised.",
         "Counts come from the utilisation ledger of 2026-11-26, before the exploratory studies of 2026-12-05; the empty bars were empty at that date. Current dispositions are on slide 34."], "bar list")

@@ -406,7 +406,7 @@ def build(deck, d):
     # ---------------------------------------------------------------- answers to the research questions
     ans = [("Families", "No family wins in general: it depends on the mechanism, on what a method reads and on the member chosen. Rules given domain knowledge lead by the widest margin."),
            ("Faults", "Mechanism and severity decide the sign. On real pipeline faults, a reference outside the table finds what generic detectors miss."),
-           ("Threshold", "Clean loads in their recorded order raise false alerts above the level set. Redrawn in random order, about 40 loads are enough, as theory says."),
+           ("Threshold", "Time order raises false alerts above the level set; in random order about 40 loads suffice. With a revised reference, no one rule suits all."),
            ("Cost", "Typical runs take about a second; nested pooled paths are the cost outlier. No claim about production scale.")]
     sv = ""
     for i, (rid, t_) in enumerate(ans):
@@ -452,7 +452,7 @@ def build(deck, d):
 
     # ---------------------------------------------------------------- limitations
     lim = [(f"Detector results are exploratory: {d.EVALUATED} of {n_g} groups, none confirmatory.", 1), (f"{R['clusters_outcome_exposed']} clusters exposed to earlier outcomes are excluded from the confirmatory claim.", 1),
-           ("Natural faults come from two public pipelines, read after the fact; no detector ranking follows.", 2),
+           ("Natural faults: one pipeline with several, isolated incidents elsewhere, all read after the fact.", 2),
            ("Platform evidence is synthetic: one fixture and one synthetic corpus.", 2), ("The effective sample is the source group, and groups with declared shared lineage form one cluster.", 2),
            ("Some detector and protocol pairs do not fit; neural detectors ran untuned, on CPU only.", 3),
            ("Mutation testing assures code, not design.", 3), ("All measurements come from a single laptop.", 3)]
