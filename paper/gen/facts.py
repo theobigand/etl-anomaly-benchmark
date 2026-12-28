@@ -1042,6 +1042,10 @@ put("saGroupMissing", _size("LEHD", "group_totals"), ".2f")
 put("saGroupMissingFar", _size("LEHD", "group_totals", "far"), ".2f")
 put("saGroupScaled", _size("LEHD", "group_totals", fault="change_0.1", share=0.05), ".2f")
 put("saJhuGroupMissing", _size("JHU", "group_totals"), ".2f")
+_cc = j(_ev / "covidcast_incident_2026-12-28/report.json")["smoothed_tested_14d"]["checks"]["within"]
+put("ccWithin", _cc["faulty"], ".2f")
+put("ccWithinCorrect", _cc["correct"], ".2f")
+put("ccWithinBefore", _cc["earlier_max"], ".2f")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")
