@@ -60,9 +60,10 @@ def part_a(data, encoded, faulty, groups, year, seed: int) -> dict:
     fits = {}
     for name, pool in pools.items():
         fits[name] = ab.arm(pool, faulty, None, size, np.random.default_rng([seed, size]))
-        fits[f"{name}_correct"] = ab.arm(
-            pool, faulty, 0.0, clean_size, np.random.default_rng([seed, clean_size])
-        )
+        if clean_size >= 2:  # a fault can cover every earlier record: no correct arm then
+            fits[f"{name}_correct"] = ab.arm(
+                pool, faulty, 0.0, clean_size, np.random.default_rng([seed, clean_size])
+            )
     row = {"cut": cut, "N": size, "N_correct": clean_size, "evaluation_rows": len(evaluate)}
     row |= {"evaluation_faulty": int(faulty[evaluate].sum())}
     row |= {f"{k}_fit_faulty_share": float(faulty[v].mean()) for k, v in fits.items()}
@@ -99,7 +100,9 @@ def part_b(data, corrected, faulty, groups, seed: int) -> dict:
         part = seen[mask]
         row[f"missing_{label}"] = {c: float(part[c].isna().mean()) for c in part.columns}
         row[f"zero_{label}"] = {
-            c: float((part[c] == 0).mean()) for c in part.columns if part[c].dtype.kind in "iuf"
+            c: float((part[c].astype("float64") == 0).mean())
+            for c in part.columns
+            if part[c].dtype.kind in "iuf"
         }
     return row
 
@@ -158,7 +161,7 @@ def summarise(rows: list[dict]) -> dict:
                 if isinstance(v, dict):
                     entry[k] = {c: round(float(np.mean([r[k][c] for r in mine])), 4) for c in v}
                     continue
-                values = [r[k] for r in mine]
+                values = [r[k] for r in mine if k in r]
                 entry[k] = {"mean": round(float(np.mean(values)), 4)}
                 entry[k] |= {
                     "low": round(float(min(values)), 4),
