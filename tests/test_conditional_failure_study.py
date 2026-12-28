@@ -28,3 +28,16 @@ def test_a_draw_has_the_asked_share() -> None:
     truth = np.arange(1000) < 100
     at = cf.at_prevalence(truth, 0.5, 1)
     assert len(at) == 200 and truth[at].sum() == 100
+
+
+def test_given_folds_are_not_truncated_in_table_order(monkeypatch):
+    """Sorted fold positions would make the reference cap keep only the start of the table."""
+    seen = []
+    real = cf.fitted
+    monkeypatch.setattr(
+        cf, "fitted", lambda x, y, rows, *a: seen.append(rows) or real(x, y, rows, *a)
+    )
+    table = pd.DataFrame({"u": np.arange(200.0), "v": np.arange(200.0) * 2})
+    halves = np.arange(100), np.arange(100, 200)
+    cf.crossed_auc(table, table, np.arange(200) % 7 == 0, 1, [halves, halves[::-1]])
+    assert seen and all((np.diff(rows) < 0).any() for rows in seen)
