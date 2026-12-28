@@ -47,7 +47,9 @@ def fitted(x: pd.DataFrame, y: np.ndarray, rows: np.ndarray, numeric: bool, seed
     return model.fit(x[used].iloc[fit], y[fit]), used
 
 
-def crossed_auc(scored: pd.DataFrame, fit_on: pd.DataFrame, truth: np.ndarray, seed: int) -> float:
+def crossed_auc(
+    scored: pd.DataFrame, fit_on: pd.DataFrame, truth: np.ndarray, seed: int, folds=None
+) -> float:
     """Area when the model of each half of ``scored`` is fitted on the other half of ``fit_on``.
 
     ``fit_on`` is ``scored`` itself, or the same rows with their corrected values.
@@ -60,7 +62,7 @@ def crossed_auc(scored: pd.DataFrame, fit_on: pd.DataFrame, truth: np.ndarray, s
         numeric = scored[column].dtype.kind in "iuf"
         x, y = encoded.drop(columns=column), encoded[column].to_numpy()
         surprise = np.full(n, np.nan)
-        for held, other in halves(n, seed):
+        for held, other in folds or halves(n, seed):
             got = fitted(x, y, n + other, numeric, seed)
             if got is None:
                 continue
