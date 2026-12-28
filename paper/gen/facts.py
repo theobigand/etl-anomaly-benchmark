@@ -7,6 +7,7 @@ Run with the etl-benchmark interpreter from anywhere:  python gen/facts.py
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 import re
 import statistics
@@ -971,6 +972,47 @@ for _lab, _c in (("Exact", "exact"), ("Late arrivals in every load, 1\\%", "late
 for _lab, _t in (("Observed revisions, generation and fuel", "generation_fuel"), ("Observed revisions, boiler fuel", "boiler_fuel")):
     _z, _k = _replay(_t, "record", "strict"), _replay(_t, "record", "all_earlier")
     _ref.append(f"{_lab} & {_z['recall']:.2f} & {_z['far']:.2f} & {_k['recall']:.2f} & {_k['far']:.2f}\\\\")
+_rp = _ev / "producer_replication_2026-12-28"
+with gzip.open(_rp / "over_pairs.csv.gz", "rt") as _fh:
+    _pr = [r for r in csv.DictReader(_fh) if not r["world"] and float(r["tau"]) == 1e-3]
+with (_rp / "revisions.csv").open() as _fh:
+    _rv = list(csv.DictReader(_fh))
+
+
+def _producer(name, method, point, col, fault="missing_random", share=0.01):
+    # LEHD has one series per state: the figure is the mean over states
+    return float(np.mean([float(r[col]) for r in _pr if r["producer"] == name and (r["method"], r["point"]) ==
+                          (method, point) and (r["fault"], float(r["share"])) == (fault, share)]))
+
+
+for _lab, _n in (("Observed revisions, workforce indicators", "LEHD"), ("Observed revisions, county series", "JHU"),
+                 ("Observed revisions, province series", "DPC")):
+    _ref.append(f"{_lab} & " + " & ".join(f"{_producer(_n, 'record', p, k):.2f}"
+                for p in ("strict", "percentile_5") for k in ("recall", "far")) + "\\\\")
+
+
+def _loads(producer):
+    return 100 * float(np.mean([float(r["loads_any_material"]) for r in _rv if r["producer"] == producer]))
+
+
+put("prLehdLoads", _loads("LEHD"), ".0f")
+put("prJhuLoads", _loads("JHU"), ".0f")
+put("prLehdRecords", 100 * float(np.mean([float(r["material_records"]) for r in _rv if r["producer"] == "LEHD"])), ".0f")
+for _k, _name in (("Lehd", "LEHD"), ("Jhu", "JHU")):
+    put(f"pr{_k}PctFar", _producer(_name, "record", "percentile_5", "far"), ".2f")
+    put(f"pr{_k}PctRecall", _producer(_name, "record", "percentile_5", "recall"), ".2f")
+put("prLehdAggRecall", _producer("LEHD", "aggregate", "strict", "recall"), ".2f")
+put("prLehdAggFar", _producer("LEHD", "aggregate", "strict", "far"), ".2f")
+put("prLehdAggScaled", _producer("LEHD", "aggregate", "strict", "recall", "scaled"), ".2f")
+put("prPublishedFar", _producer("JHU", "published", "three_state", "far", "scaled", 0.05), ".2f")
+_ph = j(_rp / "posthoc.json")["jhu_log"]
+put("prLogListed", 100 * max(x["revised_listed"] for x in _ph), ".0f")
+put("prLogChanged", 100 * min(x["listed_changed"] for x in _ph if x["listed_changed"] is not None), ".0f")
+_li = j(_ev / "lehd_incident_2026-12-28/report.json")
+put("liCells", _li["Sep"]["cells"])
+put("liChanged", 100 * min(_li[m]["share_changed_by_correction"] for m in ("Sep", "Emp")), ".0f")
+put("liSep", 100 * _li["Sep"]["median_change"], ".1f")
+put("liEmp", -100 * _li["Emp"]["median_change"], ".1f")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")

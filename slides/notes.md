@@ -524,15 +524,15 @@ These are processing faults that one open pipeline fixed, rebuilt from its publi
 
 Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
-A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. One producer of cell-level faults supports no ranking of detectors.
+A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At another producer one documented fault in workforce data is visible after correction, but history could not see it. That single incident and one pipeline support no ranking of detectors.
 
 ## 47  How the reference disagrees decides where to alert  (table, paper, 0 steps)
 
 The check compares the output with its own copy of the source. If every load disagrees a little, alerting on any difference alerts on everything, so a calibrated cutoff is needed, and it hides losses smaller than the usual disagreement.
 
-One real source does not revise like that: most months do not change and a few change a great deal. Replaying those revisions, a strict comparison alerts on few clean loads, and a percentile cutoff is set by the heavily revised ones and can miss the fault.
+Real sources do not revise alike. Two publishers revise few loads, so alerting on any difference works. Two revise almost every load: then it alerts on everything, and the calibrated cutoff misses its budget and finds little. On the workforce data, comparing totals by age group still finds the loss, because revisions cancel in totals.
 
-A log of revised keys lets the check say it cannot tell instead of alerting; losing one entry in ten brings the alerts back. All faults here are injected, one producer's revisions, releases a quarter apart.
+A log of revised keys lets the check say it cannot tell, but it can never call a fault on a revised record, and one producer's published list covers under a quarter of the changes. All faults here are injected.
 
 ## 48  What the exploratory program supports, and what it does not  (ruled rows, ink, 3 steps)
 

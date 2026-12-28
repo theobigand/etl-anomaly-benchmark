@@ -1,7 +1,10 @@
 """Injection protocol, generator sensitivity and isolated cost. Each slide names the key it follows."""
 import csv
+import gzip
 import json
 from pathlib import Path
+
+import numpy as np
 
 from kit import *
 from slides_c import table
@@ -94,29 +97,33 @@ def build(deck, d):
              + f"Generic detectors, mean ROC area over six wrong-value faults: {min(auc):.3f} to {max(auc):.3f} (0.5 is chance).</div>", [
                  "These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there. Refitting one of them on corrected values helps on three of six; where an operator was written in place of an owner, the wrong row looks more normal than the right one.",
                  "Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.",
-                 f"A second producer documents lost loads. A volume monitor noticed {w['noticed']} of {len(wm['incidents'])} incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. One producer of cell-level faults supports no ranking of detectors.",
+                 f"A second producer documents lost loads. A volume monitor noticed {w['noticed']} of {len(wm['incidents'])} incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At another producer one documented fault in workforce data is visible after correction, but history could not see it. That single incident and one pipeline support no ranking of detectors.",
              ], layout="table")
     mean = load("staged_reconciliation_2026-12-27")["mean"]
     with (ev / "clustered_revisions_2026-12-27" / "over_pairs.csv").open() as handle:
         replay = {(r["table"], r["method"], r["point"]): r for r in csv.DictReader(handle)
                   if not r["world"] and float(r["tau"]) == 1e-3 and r["fault"] == "missing_random" and float(r["share"]) == 0.01}
     rows = []
-    for label, condition in (("Exact copy", "exact"), ("Late records in every load", "late_arrivals:0.01"),
-                             ("Corrections in every load", "corrections:0.05")):
-        got = mean[condition]["missing_random:0.01"]
-        rows.append([label, *(pct(got[f"record_reconciliation@{point}"][k])
-                              for point in ("zero_tolerance", "calibrated") for k in ("recall", "false_alerts"))])
-    for label, table_ in (("Real revisions, generation", "core_eia923__monthly_generation_fuel"),
-                          ("Real revisions, boiler fuel", "core_eia923__monthly_boiler_fuel")):
+    got = mean["corrections:0.05"]["missing_random:0.01"]
+    rows.append(["Simulated: corrections in every load", *(pct(got[f"record_reconciliation@{point}"][k])
+                 for point in ("zero_tolerance", "calibrated") for k in ("recall", "false_alerts"))])
+    for label, table_ in (("Energy generation", "core_eia923__monthly_generation_fuel"),
+                          ("Energy boiler fuel", "core_eia923__monthly_boiler_fuel")):
         rows.append([label, *(pct(float(replay[table_, "record", point][k]))
                               for point in ("strict", "all_earlier") for k in ("recall", "far"))])
+    with gzip.open(ev / "producer_replication_2026-12-28" / "over_pairs.csv.gz", "rt") as handle:
+        others = [r for r in csv.DictReader(handle) if not r["world"] and float(r["tau"]) == 1e-3
+                  and r["method"] == "record" and r["fault"] == "missing_random" and float(r["share"]) == 0.01]
+    for label, producer in (("Workforce indicators", "LEHD"), ("COVID counties", "JHU"), ("COVID provinces", "DPC")):
+        rows.append([label, *(pct(np.mean([float(r[k]) for r in others if (r["producer"], r["point"]) == (producer, point)]))
+                              for point in ("strict", "percentile_5") for k in ("recall", "far"))])
     deck.add("reference", "paper", "Injected faults", "How the reference disagrees decides where to alert",
              table(["1% of records lost", "Any difference: found", "False alerts", "Calibrated: found", "False alerts"], rows, "l")
-             + '<div class="abs" style="left:80px;top:640px;font-size:24px">'
-             + "Top: simulated disagreement, three tables. Bottom: replayed revisions of two PUDL tables.</div>", [
+             + '<div class="abs" style="left:80px;top:700px;font-size:22px">'
+             + "Top: simulated disagreement. Below: published revisions of four producers, replayed.</div>", [
                  "The check compares the output with its own copy of the source. If every load disagrees a little, alerting on any difference alerts on everything, so a calibrated cutoff is needed, and it hides losses smaller than the usual disagreement.",
-                 "One real source does not revise like that: most months do not change and a few change a great deal. Replaying those revisions, a strict comparison alerts on few clean loads, and a percentile cutoff is set by the heavily revised ones and can miss the fault.",
-                 "A log of revised keys lets the check say it cannot tell instead of alerting; losing one entry in ten brings the alerts back. All faults here are injected, one producer's revisions, releases a quarter apart.",
+                 "Real sources do not revise alike. Two publishers revise few loads, so alerting on any difference works. Two revise almost every load: then it alerts on everything, and the calibrated cutoff misses its budget and finds little. On the workforce data, comparing totals by age group still finds the loss, because revisions cancel in totals.",
+                 "A log of revised keys lets the check say it cannot tell, but it can never call a fault on a revised record, and one producer's published list covers under a quarter of the changes. All faults here are injected.",
              ], layout="table")
     return {"protocol": after_partition, "generator": "recurrence", "isolated-cost": "cost1", "etl-faults": "hybrid",
             "reference": "etl-faults"}
