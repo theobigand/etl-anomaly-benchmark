@@ -45,7 +45,7 @@ num	key	theme	layout	steps	frames	section	title
 44	calendar	paper	table	2		Exploratory evidence	Neither new representation improved ranking on calendar splits
 45	hybrid	paper	table	2		Exploratory evidence	Hybrid pipelines were not better than the rules at equal false alerts
 46	etl-faults	paper	table	0		Natural faults	Real pipeline faults persist and look plausible
-47	reference	paper	table	0		Injected faults	How the reference disagrees decides where to alert
+47	reference	paper	table	0		Injected faults	How revisions decide where to alert
 48	program_limits	ink	ruled rows	3		Exploratory evidence	What the exploratory program supports, and what it does not
 49	rqanswers	paper	ruled rows	4		Research questions	What the exploratory evidence answers, and what it leaves open
 50	status	ink	statement + chain	4		Scientific status	No confirmatory result yet, by design

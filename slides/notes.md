@@ -526,7 +526,7 @@ Five of the six wrong-value faults were already published one release earlier. W
 
 A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At another producer one documented fault in workforce data is visible after correction, but history could not see it. That single incident and one pipeline support no ranking of detectors.
 
-## 47  How the reference disagrees decides where to alert  (table, paper, 0 steps)
+## 47  How revisions decide where to alert  (table, paper, 0 steps)
 
 The check compares the output with its own copy of the source. If every load disagrees a little, alerting on any difference alerts on everything, so a calibrated cutoff is needed, and it hides losses smaller than the usual disagreement.
 

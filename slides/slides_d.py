@@ -117,7 +117,7 @@ def build(deck, d):
     for label, producer in (("Workforce indicators", "LEHD"), ("COVID counties", "JHU"), ("COVID provinces", "DPC")):
         rows.append([label, *(pct(np.mean([float(r[k]) for r in others if (r["producer"], r["point"]) == (producer, point)]))
                               for point in ("strict", "percentile_5") for k in ("recall", "far"))])
-    deck.add("reference", "paper", "Injected faults", "How the reference disagrees decides where to alert",
+    deck.add("reference", "paper", "Injected faults", "How revisions decide where to alert",
              table(["1% of records lost", "Any difference: found", "False alerts", "Calibrated: found", "False alerts"], rows, "l")
              + '<div class="abs" style="left:80px;top:700px;font-size:22px">'
              + "Top: simulated disagreement. Below: published revisions of four producers, replayed.</div>", [
