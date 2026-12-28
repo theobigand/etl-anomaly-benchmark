@@ -39,3 +39,15 @@ surprising for that reason alone; this is a hypothesis, not tested.
 **Limits.** The linkage evaluation set holds about 22 faulty rows. Fitting on correct or corrected rows needs labels a
 detector would not have. The lookup is one simple representation; columns with names that no other column determines
 were not testable. Nothing here bounds what another model could do.
+
+## Amendment, 2026-12-28 (later the same day)
+
+The registered readings above are kept as first reported. Two statements are withdrawn:
+
+* the entity-fold column and reading were produced by a defect (the fitting rows were the first 10,000 of the table).
+  With the defect fixed, entity folds stay within 0.02 of random folds on all six incidents, so the correction to the
+  earlier comparisons does not hold, and the "not explained" gap disappears on metering. See
+  [known and unseen entities](entity_information_results_2026-12-28.md);
+* "lowers the area on every incident" overstates the prevalence result. Half faulty rows give a lower area than
+  correct rows only on all six (by 0.10 to 0.48), but the decline is not monotonic: at 10% metering is above its 1%
+  value, and at 1% swapped balances is above its correct-rows value.

@@ -1,0 +1,26 @@
+{
+ "metering_column_map": {
+  "random": 0.7685,
+  "entity": 0.7634
+ },
+ "owner_replaced_by_operator": {
+  "random": 0.6732,
+  "entity": 0.668
+ },
+ "linkage_nulled_ids": {
+  "random": 0.7724,
+  "entity": 0.7643
+ },
+ "cash_flow_metadata_override": {
+  "random": 0.9661,
+  "entity": 0.965
+ },
+ "swapped_balances": {
+  "random": 0.6641,
+  "entity": 0.6617
+ },
+ "allocation_to_retired": {
+  "random": 0.4462,
+  "entity": 0.4412
+ }
+}

@@ -56,3 +56,6 @@ detect these faults.
 
 **Correction, 2026-12-28.** These folds were random. With no entity in both fitting and evaluation, the gains on
 metering and swapped balances disappear: see [the ablations](conditional_ablation_results_2026-12-28.md).
+
+**Second correction, 2026-12-28.** The entity-fold result behind the correction above came from a defect. With it fixed,
+the gains hold under entity folds: see [known and unseen entities](entity_information_results_2026-12-28.md).

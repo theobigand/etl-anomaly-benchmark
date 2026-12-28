@@ -1,0 +1,545 @@
+{
+ "a": {
+  "metering_column_map": {
+   "seeds": 5,
+   "cut": {
+    "mean": 2009.0,
+    "low": 2009.0,
+    "high": 2009.0
+   },
+   "N": {
+    "mean": 3224.0,
+    "low": 3164.0,
+    "high": 3254.0
+   },
+   "N_correct": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "evaluation_rows": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_faulty": {
+    "mean": 4949.6,
+    "low": 4921.0,
+    "high": 4996.0
+   },
+   "known_fit_faulty_share": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "unseen_fit_faulty_share": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "known": {
+    "mean": 0.3799,
+    "low": 0.3729,
+    "high": 0.3936
+   },
+   "unseen": {
+    "mean": 0.404,
+    "low": 0.3993,
+    "high": 0.4112
+   }
+  },
+  "owner_replaced_by_operator": {
+   "seeds": 5,
+   "cut": {
+    "mean": 2014.0,
+    "low": 2014.0,
+    "high": 2014.0
+   },
+   "N": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "N_correct": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_rows": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_faulty": {
+    "mean": 1212.6,
+    "low": 1146.0,
+    "high": 1258.0
+   },
+   "known_fit_faulty_share": {
+    "mean": 0.143,
+    "low": 0.1363,
+    "high": 0.1497
+   },
+   "known_correct_fit_faulty_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "unseen_fit_faulty_share": {
+    "mean": 0.1429,
+    "low": 0.1384,
+    "high": 0.1486
+   },
+   "unseen_correct_fit_faulty_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "known": {
+    "mean": 0.6271,
+    "low": 0.6166,
+    "high": 0.6367
+   },
+   "known_correct": {
+    "mean": 0.7209,
+    "low": 0.7061,
+    "high": 0.7318
+   },
+   "unseen": {
+    "mean": 0.6262,
+    "low": 0.5925,
+    "high": 0.6466
+   },
+   "unseen_correct": {
+    "mean": 0.7109,
+    "low": 0.7009,
+    "high": 0.724
+   }
+  },
+  "cash_flow_metadata_override": {
+   "seeds": 5,
+   "cut": {
+    "mean": 2008.0,
+    "low": 2008.0,
+    "high": 2008.0
+   },
+   "N": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "N_correct": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_rows": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_faulty": {
+    "mean": 401.8,
+    "low": 362.0,
+    "high": 437.0
+   },
+   "known_fit_faulty_share": {
+    "mean": 0.0441,
+    "low": 0.0418,
+    "high": 0.0476
+   },
+   "known_correct_fit_faulty_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "unseen_fit_faulty_share": {
+    "mean": 0.0436,
+    "low": 0.0405,
+    "high": 0.0468
+   },
+   "unseen_correct_fit_faulty_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "known": {
+    "mean": 0.4061,
+    "low": 0.391,
+    "high": 0.4173
+   },
+   "known_correct": {
+    "mean": 0.8229,
+    "low": 0.7971,
+    "high": 0.8669
+   },
+   "unseen": {
+    "mean": 0.4166,
+    "low": 0.3821,
+    "high": 0.4586
+   },
+   "unseen_correct": {
+    "mean": 0.8104,
+    "low": 0.7652,
+    "high": 0.8469
+   }
+  },
+  "swapped_balances": {
+   "seeds": 5,
+   "cut": {
+    "mean": 2011.0,
+    "low": 2011.0,
+    "high": 2011.0
+   },
+   "N": {
+    "mean": 9977.0,
+    "low": 9885.0,
+    "high": 10000.0
+   },
+   "N_correct": {
+    "mean": 1185.8,
+    "low": 1178.0,
+    "high": 1206.0
+   },
+   "evaluation_rows": {
+    "mean": 2309.4,
+    "low": 2189.0,
+    "high": 2394.0
+   },
+   "evaluation_faulty": {
+    "mean": 2093.2,
+    "low": 1976.0,
+    "high": 2175.0
+   },
+   "known_fit_faulty_share": {
+    "mean": 0.8826,
+    "low": 0.877,
+    "high": 0.8893
+   },
+   "known_correct_fit_faulty_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "unseen_fit_faulty_share": {
+    "mean": 0.8796,
+    "low": 0.8736,
+    "high": 0.8846
+   },
+   "unseen_correct_fit_faulty_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "known": {
+    "mean": 0.5043,
+    "low": 0.4913,
+    "high": 0.5217
+   },
+   "known_correct": {
+    "mean": 0.6352,
+    "low": 0.6062,
+    "high": 0.6835
+   },
+   "unseen": {
+    "mean": 0.5055,
+    "low": 0.4614,
+    "high": 0.5288
+   },
+   "unseen_correct": {
+    "mean": 0.5955,
+    "low": 0.5666,
+    "high": 0.6186
+   }
+  },
+  "allocation_to_retired": {
+   "seeds": 5,
+   "cut": {
+    "mean": 2016.0,
+    "low": 2016.0,
+    "high": 2016.0
+   },
+   "N": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "N_correct": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_rows": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_faulty": {
+    "mean": 608.6,
+    "low": 583.0,
+    "high": 640.0
+   },
+   "known_fit_faulty_share": {
+    "mean": 0.0332,
+    "low": 0.0319,
+    "high": 0.0347
+   },
+   "known_correct_fit_faulty_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "unseen_fit_faulty_share": {
+    "mean": 0.0324,
+    "low": 0.0288,
+    "high": 0.0351
+   },
+   "unseen_correct_fit_faulty_share": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "known": {
+    "mean": 0.4245,
+    "low": 0.3904,
+    "high": 0.4499
+   },
+   "known_correct": {
+    "mean": 0.4412,
+    "low": 0.3982,
+    "high": 0.5125
+   },
+   "unseen": {
+    "mean": 0.4262,
+    "low": 0.36,
+    "high": 0.4917
+   },
+   "unseen_correct": {
+    "mean": 0.4544,
+    "low": 0.4067,
+    "high": 0.5047
+   }
+  }
+ },
+ "b": {
+  "metering_column_map": {
+   "seeds": 5,
+   "N": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_rows": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_faulty": {
+    "mean": 1652.2,
+    "low": 1633.0,
+    "high": 1669.0
+   },
+   "corrected_share": {
+    "mean": 0.1643,
+    "low": 0.156,
+    "high": 0.1703
+   },
+   "correct": {
+    "mean": 0.7245,
+    "low": 0.6873,
+    "high": 0.7508
+   },
+   "corrected": {
+    "mean": 0.7578,
+    "low": 0.7478,
+    "high": 0.7705
+   },
+   "missing_faulty": {
+    "advanced_metering_infrastructure": 0.7307,
+    "automated_meter_reading": 0.4185,
+    "balancing_authority_code_eia": 0.0,
+    "customer_class": 0.0,
+    "daily_digital_access_customers": 1.0,
+    "direct_load_control_customers": 1.0,
+    "energy_served_ami_mwh": 0.7531,
+    "entity_type": 1.0,
+    "home_area_network": 1.0,
+    "non_amr_ami": 1.0,
+    "report_date": 0.0,
+    "short_form": 1.0,
+    "state": 0.0,
+    "utility_id_eia": 0.0,
+    "utility_name_eia": 0.0,
+    "data_maturity": 0.0
+   },
+   "zero_faulty": {
+    "advanced_metering_infrastructure": 0.1297,
+    "automated_meter_reading": 0.0995,
+    "daily_digital_access_customers": 0.0,
+    "direct_load_control_customers": 0.0,
+    "energy_served_ami_mwh": 0.1106,
+    "home_area_network": 0.0,
+    "non_amr_ami": 0.0,
+    "utility_id_eia": 0.0
+   },
+   "missing_sound": {
+    "advanced_metering_infrastructure": 0.5541,
+    "automated_meter_reading": 0.4919,
+    "balancing_authority_code_eia": 0.0,
+    "customer_class": 0.0,
+    "daily_digital_access_customers": 0.7388,
+    "direct_load_control_customers": 0.8125,
+    "energy_served_ami_mwh": 0.5744,
+    "entity_type": 0.5223,
+    "home_area_network": 0.8354,
+    "non_amr_ami": 0.678,
+    "report_date": 0.0,
+    "short_form": 0.7229,
+    "state": 0.0,
+    "utility_id_eia": 0.0,
+    "utility_name_eia": 0.0,
+    "data_maturity": 0.0
+   },
+   "zero_sound": {
+    "advanced_metering_infrastructure": 0.13,
+    "automated_meter_reading": 0.1662,
+    "daily_digital_access_customers": 0.118,
+    "direct_load_control_customers": 0.1539,
+    "energy_served_ami_mwh": 0.1111,
+    "home_area_network": 0.156,
+    "non_amr_ami": 0.1188,
+    "utility_id_eia": 0.0
+   }
+  },
+  "cash_flow_metadata_override": {
+   "seeds": 5,
+   "N": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_rows": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_faulty": {
+    "mean": 425.6,
+    "low": 413.0,
+    "high": 444.0
+   },
+   "corrected_share": {
+    "mean": 0.0409,
+    "low": 0.0379,
+    "high": 0.0435
+   },
+   "correct": {
+    "mean": 0.8364,
+    "low": 0.8187,
+    "high": 0.8598
+   },
+   "corrected": {
+    "mean": 0.9678,
+    "low": 0.9645,
+    "high": 0.9706
+   },
+   "missing_faulty": {
+    "record_id": 0.0,
+    "report_year": 0.0,
+    "utility_id_ferc1": 0.0,
+    "amount_type": 0.0,
+    "amount": 0.0762,
+    "balance": 1.0,
+    "row_type_xbrl": 1.0
+   },
+   "zero_faulty": {
+    "report_year": 0.0,
+    "utility_id_ferc1": 0.0,
+    "amount": 0.0009
+   },
+   "missing_sound": {
+    "record_id": 0.0,
+    "report_year": 0.0,
+    "utility_id_ferc1": 0.0,
+    "amount_type": 0.0,
+    "amount": 0.5464,
+    "balance": 0.0473,
+    "row_type_xbrl": 0.0183
+   },
+   "zero_sound": {
+    "report_year": 0.0,
+    "utility_id_ferc1": 0.0,
+    "amount": 0.0009
+   }
+  },
+  "swapped_balances": {
+   "seeds": 5,
+   "N": {
+    "mean": 5886.2,
+    "low": 5781.0,
+    "high": 5964.0
+   },
+   "evaluation_rows": {
+    "mean": 10000.0,
+    "low": 10000.0,
+    "high": 10000.0
+   },
+   "evaluation_faulty": {
+    "mean": 7600.4,
+    "low": 7576.0,
+    "high": 7632.0
+   },
+   "corrected_share": {
+    "mean": 0.7572,
+    "low": 0.7465,
+    "high": 0.7665
+   },
+   "correct": {
+    "mean": 0.757,
+    "low": 0.7467,
+    "high": 0.7633
+   },
+   "corrected": {
+    "mean": 0.6655,
+    "low": 0.6504,
+    "high": 0.6855
+   },
+   "missing_faulty": {
+    "utility_id_ferc1": 0.0,
+    "report_year": 0.0,
+    "description": 0.0,
+    "ending_balance": 0.358,
+    "starting_balance": 0.0944,
+    "increase_in_other_regulatory_liabilities": 0.2494,
+    "account_detail": 0.0,
+    "decrease_in_other_regulatory_liabilities": 0.2211
+   },
+   "zero_faulty": {
+    "utility_id_ferc1": 0.0,
+    "report_year": 0.0,
+    "ending_balance": 0.0,
+    "starting_balance": 0.0,
+    "increase_in_other_regulatory_liabilities": 0.0,
+    "decrease_in_other_regulatory_liabilities": 0.0
+   },
+   "missing_sound": {
+    "utility_id_ferc1": 0.0,
+    "report_year": 0.0,
+    "description": 0.0258,
+    "ending_balance": 0.2593,
+    "starting_balance": 0.272,
+    "increase_in_other_regulatory_liabilities": 0.3747,
+    "account_detail": 0.2389,
+    "decrease_in_other_regulatory_liabilities": 0.3062
+   },
+   "zero_sound": {
+    "utility_id_ferc1": 0.0,
+    "report_year": 0.0,
+    "ending_balance": 0.019,
+    "starting_balance": 0.0156,
+    "increase_in_other_regulatory_liabilities": 0.0097,
+    "decrease_in_other_regulatory_liabilities": 0.0076
+   }
+  }
+ }
+}
