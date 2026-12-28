@@ -179,6 +179,46 @@ def run(cache: Path, log: Path, only: str | None = None) -> None:
             print(name, seed, {k: round(v, 3) for k, v in row.items() if k in arms}, flush=True)
 
 
+def folds_again(cache: Path, out: Path) -> None:
+    """Only the corrected-values comparison, rerun after the fold truncation fix (2026-12-28)."""
+    report: dict = {}
+    for name, data, corrected, faulty, groups in loaded(cache):
+        got = []
+        for seed in ds.SEEDS:
+            rng = np.random.default_rng(seed)
+            first, _ = split(groups, seed)
+            rng.choice(first, min(ds.REFERENCE, len(first)), replace=False)  # as in run()
+            drawn = np.sort(rng.choice(len(data), min(ds.ROWS, len(data)), replace=False))
+            part, truth = data.iloc[drawn].reset_index(drop=True), faulty[drawn]
+            fixed = corrected.iloc[drawn].reset_index(drop=True)
+            a, b = split(groups[drawn], seed)
+            row = {"random": cf.crossed_auc(part, fixed, truth, seed)}
+            row["entity"] = cf.crossed_auc(part, fixed, truth, seed, [(a, b), (b, a)])
+            got.append(row)
+            print(name, seed, {k: round(v, 3) for k, v in row.items()}, flush=True)
+        report[name] = {k: round(float(np.mean([r[k] for r in got])), 4) for k in got[0]}
+    out.write_text(json.dumps(report, indent=1) + "\n")
+
+
+def loaded(cache: Path):
+    """(name, faulty table, its corrected rows, faulty flags, entities) of the six incidents."""
+    for name, (old, new, tables) in pl.INCIDENTS.items():
+        ((table, named),) = list(tables.items())[:1]
+        paths = [cache / r / f"{table}.parquet" for r in (old, new)]
+        if len(tables) != 1 or not all(p.exists() for p in paths):
+            continue
+        before, after = (pd.read_parquet(p) for p in paths)
+        key = pl.primary_key(new, table, cache)
+        marks = pl.compare(before, after, key, named)
+        if sum(marks["marked_cells"].values()) < pl.MIN_CELLS:
+            continue
+        data, faulty = ds.labelled(before, after, key, named)
+        on, fixed = marks["key"], pl.settled(after).reset_index(drop=True)
+        fixed = fixed[~fixed.duplicated(on, keep=False)]
+        corrected = data[on].merge(fixed, on=on, how="left")[data.columns]
+        yield name, data, corrected, faulty, entities(data, on)
+
+
 def summarise(rows: list[dict]) -> dict:
     out: dict[str, dict] = {}
     for name in dict.fromkeys(r["incident"] for r in rows):
@@ -206,8 +246,13 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("cache", "store", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--only", help="one incident, so that several can run side by side")
+    parser.add_argument("--folds-only", action="store_true", help=folds_again.__doc__)
     args = parser.parse_args(argv)
     args.store.mkdir(parents=True, exist_ok=True)
+    if args.folds_only:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        folds_again(args.cache, args.out)
+        return 0
     run(args.cache, args.store / f"arms{'-' + args.only if args.only else ''}.jsonl", args.only)
     if args.only:
         return 0

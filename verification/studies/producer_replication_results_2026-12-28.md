@@ -98,3 +98,11 @@ Four producers, chosen for public version history, not at random; two report the
 pair per state. Releases are about a quarter apart. Faults are injected. The reference is always a later version of
 the same source, so for new records there is nothing to compare with (9 to 45% of records of later Johns Hopkins and
 Civil Protection versions have no earlier version). Nothing estimates how real faults and revisions coincide.
+
+## Amendment, 2026-12-28
+
+Two of the ten Johns Hopkins pairs use an older location format and match no log entry: an identifier-matching failure,
+not an incomplete log. Over the **eight pairs that match**, the log lists at most 23% of the materially changed records
+(under 1% in four pairs), and used as published it gives false faults on 0.93 of clean loads (0.91 with the unmatched
+evaluated pair included). "Concentration did not generalise" means it held for the PUDL tables and not for the three
+other producers evaluated; it does not show that it is particular to PUDL.

@@ -1010,15 +1010,42 @@ put("prLogListed", 100 * max(x["revised_listed"] for x in _ph), ".0f")
 put("prLogChanged", 100 * min(x["listed_changed"] for x in _ph if x["listed_changed"] is not None), ".0f")
 _li = j(_ev / "lehd_incident_2026-12-28/report.json")
 put("liCells", _li["Sep"]["cells"])
+put("liCellsEmp", _li["Emp"]["cells"])
 put("liChanged", 100 * min(_li[m]["share_changed_by_correction"] for m in ("Sep", "Emp")), ".0f")
 put("liSep", 100 * _li["Sep"]["median_change"], ".1f")
 put("liEmp", -100 * _li["Emp"]["median_change"], ".1f")
-_ab = j(_ev / "conditional_ablation_2026-12-28/report.json")
+_fo = j(_ev / "entity_information_2026-12-28/folds_fixed.json")
 for _k, _n in (("Cash", "cash_flow_metadata_override"), ("Meter", "metering_column_map"), ("Swap", "swapped_balances")):
-    put(f"ab{_k}Random", _ab[_n]["B_random"]["mean"], ".2f")
-    put(f"ab{_k}Entity", _ab[_n]["B_entity"]["mean"], ".2f")
-    put(f"ab{_k}Clean", _ab[_n]["clean"]["mean"], ".2f")
-    put(f"ab{_k}One", _ab[_n]["1pct"]["mean"], ".2f")
+    put(f"ab{_k}Entity", _fo[_n]["entity"], ".2f")
+_ei = j(_ev / "entity_information_2026-12-28/report.json")["a"]
+put("eiGapHi", max(v[f"known{a}"]["mean"] - v[f"unseen{a}"]["mean"] for v in _ei.values()
+                   for a in ("", "_correct") if f"known{a}" in v), ".2f")
+_an = j(_ev / "conditional_ablation_2026-12-28/report.json")
+for _k, _n in (("Cash", "cash_flow_metadata_override"), ("Meter", "metering_column_map"), ("Swap", "swapped_balances")):
+    put(f"ab{_k}Found", _an[_n]["natural"]["mean"], ".2f")
+put("eiIncidents", len(_ei))
+# the published log, over the release pairs whose entries can be matched at all
+_match = {x["pair"] for x in _rv if x["series"] == "jhu_us" and float(x["matched"]) > 0}
+put("prLogMatchedPairs", len(_match))
+_pp = pd.read_csv(_rp / "published_log_matched.csv")
+put("prPublishedMatchedFar", float(_pp[_pp["pair"].isin(_match)]["far"].mean()), ".2f")
+with gzip.open(_ev / "size_aware_2026-12-28/over_pairs.csv.gz", "rt") as _h:
+    _sa = {(r["unit"], r["score"], r["point"], r["fault"], float(r["share"])): r for r in csv.DictReader(_h)}
+
+
+def _size(unit, score, col="recall", fault="missing", share=0.01):
+    return float(_sa[unit, score, "percentile_5", fault, share][col])
+
+
+put("saKeyMissing", _size("LEHD", "key"), ".2f")
+put("saGroupMissing", _size("LEHD", "group_totals"), ".2f")
+put("saGroupMissingFar", _size("LEHD", "group_totals", "far"), ".2f")
+put("saGroupScaled", _size("LEHD", "group_totals", fault="change_0.1", share=0.05), ".2f")
+put("saJhuGroupMissing", _size("JHU", "group_totals"), ".2f")
+_cc = j(_ev / "covidcast_incident_2026-12-28/report.json")["smoothed_tested_14d"]["checks"]["within"]
+put("ccWithin", _cc["faulty"], ".2f")
+put("ccWithinCorrect", _cc["correct"], ".2f")
+put("ccWithinBefore", _cc["earlier_max"], ".2f")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")

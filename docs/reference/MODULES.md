@@ -511,7 +511,7 @@ First line of each module docstring and its public functions and classes. Module
 * `tools/comparison_spec.py`: Specifications of the rules-versus-models comparison of the four conditions (exploratory).
   * `participations`, `arm`, `equal_resource_arms`, `best_achievable_arms`, `build`
 * `tools/conditional_ablation_study.py`: Prevalence, fitting size, leakage and representation in the conditional model (#521).
-  * `entities`, `split`, `arm`, `common_size`, `auc`, `lookup`, `representation`, `read_logs`, `run`, `summarise`, `main`
+  * `entities`, `split`, `arm`, `common_size`, `auc`, `lookup`, `representation`, `read_logs`, `run`, `folds_again`, `loaded`, `summarise`, `main`
 * `tools/conditional_failure_study.py`: Why the conditional model misses natural faults: controlled comparisons (#521).
   * `targets_of`, `halves`, `fitted`, `crossed_auc`, `columns_report`, `at_prevalence`, `run`, `summarise`, `main`
 * `tools/confirmatory_candidates.py`: Candidate list of independent unexposed clusters for the tabular confirmatory contrast.
@@ -520,6 +520,8 @@ First line of each module docstring and its public functions and classes. Module
   * `decide`, `power`, `study`, `main`
 * `tools/confirmatory_freeze_draft.py`: Draft, unsigned freeze record and authorization template for the tabular confirmatory contrast.
   * `draft`, `main`
+* `tools/covidcast_incident_study.py`: One documented COVIDcast processing fault: visibility and checks with a specificity test (#521).
+  * `read`, `relative`, `median`, `prepared`, `latest_days`, `statistics`, `readings`, `main`
 * `tools/dataset_descriptors.py`: Label-free descriptors of the training partition of each dataset (performance-map spec).
   * `describe`, `load`, `main`
 * `tools/design_assessment.py`: Confirmatory design sizing at the neural variability measured in the exploratory neural study.
@@ -546,6 +548,8 @@ First line of each module docstring and its public functions and classes. Module
   * `sketch`, `jaccard`, `table_sketches`, `related`, `load`, `audit`, `main`
 * `tools/duplication_sensitivity.py`: Sensitivity of the duplication audit to its matching rule, including the first (original) rule.
   * `column_sketches`, `pair_index`, `evaluate`, `cluster_impact`, `build`, `read_all`, `main`
+* `tools/entity_information_study.py`: Known and unseen entities, and what corrected fitting values add (#521).
+  * `years`, `temporal`, `evaluate_arms`, `part_a`, `part_b`, `run`, `summarise`, `main`
 * `tools/equivalence_report.py`: Equivalence comparison of the rule and classical families on the stored cluster differences.
   * `report`, `main`
 * `tools/event_window_pilot.py`: Synthetic validation pilot of the proposed event-window unit (no real data, no registry change).
@@ -696,6 +700,8 @@ First line of each module docstring and its public functions and classes. Module
   * `complete_table`, `mean_by_method`, `ranks_against`, `select`, `evaluate`, `build`, `main`
 * `tools/settings.py`: Layered platform and tooling settings (config/): defaults, environment file, environment.
   * `Settings`, `load`, `main`
+* `tools/size_aware_study.py`: Size-aware reconciliation where loads are revised (#552).
+  * `cell_size`, `sizes`, `scores`, `cases`, `replay`, `summarise`, `over_pairs`, `loads_of`, `main`
 * `tools/staged_reconciliation_study.py`: Faults at pipeline stages, checked against imperfect references (issue #521).
   * `Load`, `Out`, `loads_of`, `retail`, `fines`, `sales`, `pipeline`, `other_group`, `faulted`, `expected`, `reconcile`, `profile`, `Watch`, `cutoff`, `rates`, `evaluate`, `summarise`, `mean_of`, `main`
 * `tools/stored_score_metrics.py`: Threshold-free metrics of stored runs, read from their scores and ground truth (post hoc).

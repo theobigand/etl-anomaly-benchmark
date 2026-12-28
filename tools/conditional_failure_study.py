@@ -58,6 +58,9 @@ def crossed_auc(
     joined = pd.concat([scored, fit_on], ignore_index=True)
     encoded = vs.Encoder(joined)(joined).astype("float64").replace([np.inf, -np.inf], np.nan)
     best = np.zeros(n)
+    if folds:  # sorted positions would let the reference cap keep only the start of the table
+        rng = np.random.default_rng(seed)
+        folds = [(held, rng.permutation(other)) for held, other in folds]
     for column in targets_of(scored, encoded.iloc[:n]):
         numeric = scored[column].dtype.kind in "iuf"
         x, y = encoded.drop(columns=column), encoded[column].to_numpy()

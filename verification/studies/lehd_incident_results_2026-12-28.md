@@ -33,3 +33,10 @@ beside the PUDL incidents. It is one incident: it does not meet the thresholds f
 (five incidents, none above 60% of cells), which are unchanged, and no family is ranked. Later releases also
 re-estimate history, so a single cell's difference is not by itself the fault. North Carolina was left out because
 the same release relocates its state-government jobs.
+
+## Amendment, 2026-12-28: what "faulty" means here
+
+The producer attributes one processing fault to the named measures and quarters. It does not certify each cell.
+A later release also re-estimates history, so the 96% of cells that change include ordinary revision: in other
+quarters the 95th percentile of the share of cells changed is 80 to 84%. What separates the named quarters is the size
+and direction of the median change (+9.9%, -2.4%, against 0.0 to 0.2%). No cell is treated as verified ground truth.

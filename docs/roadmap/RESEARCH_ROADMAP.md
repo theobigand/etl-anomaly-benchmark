@@ -16,7 +16,7 @@ natural-fault studies are retrospective case studies.
 
 | Gap | Why it matters | What exists already |
 |---|---|---|
-| Natural ETL faults | only one pipeline gives cell-level truth; its faults were read after the fact | six wrong-value and three record-loss incidents (PUDL); eight lost-load incidents (Wikimedia); alerts of the frozen checks recorded on v2026.12.0, not yet scorable |
+| Natural ETL faults | a comparison of detector families needs several documented incidents with both versions; only one pipeline gives that today | six wrong-value and three record-loss incidents (PUDL); eight lost-load incidents (Wikimedia); isolated incidents with recoverable faulty and corrected values at other producers; alerts recorded on v2026.12.0, not yet scorable |
 | References in use | checks against a source or a history depend on its quality | staged study with late, corrected, incomplete and outdated copies (injected, independent noise) |
 | Realistic imperfection | revision patterns differ by producer and may correlate with faults | replayed for four producers; association with faults not estimable |
 | Generator independence | the strength of value rules may be a property of the injectors | four contrasts hold under one externally written library; other libraries and relational faults untried |
@@ -32,10 +32,11 @@ alert channels, family selection away from the test table, temporal representati
 |---:|---|---|---|---|
 | 1 | What finds a natural fault that a row detector misses? (#521) | answered retrospectively: a reference outside the table (previous release for a new loss; inputs or form for an old one) | a prospective test on releases published after 2026-12-27 | [reconciliation](../../verification/studies/pudl_reconciliation_results_2026-12-27.md), [detectors](../../verification/studies/pudl_detector_results_2026-12-27.md), [lost loads](../../verification/studies/wikimedia_loss_results_2026-12-27.md) |
 | 2 | Do the recorded alerts hold against later PUDL fixes? (#521) | recorded, waiting on a producer release; nothing to do until one exists | a release with fixes to the same tables | [record](PUDL_PROSPECTIVE_RECORD_2026-12-27.md) |
-| 3 | Is there a second producer with cell-level truth? (#521) | one documented incident found (US Census workforce indicators, 2020); a comparison still needs several incidents from it or another producer | more documented faults with both versions retrievable | [incident](../../verification/studies/lehd_incident_results_2026-12-28.md) |
+| 3 | Is there a second producer with cell-level truth? (#521) | two isolated documented incidents found (US Census workforce indicators and Delphi survey signals, 2020); a comparison still needs several incidents from one producer | more documented faults with both versions retrievable | [incident](../../verification/studies/lehd_incident_results_2026-12-28.md) |
 | done | How does reconciliation behave under revisions that cluster as real ones do? | on PUDL a strict comparison is as good or better than a percentile cutoff, with a trade on boiler fuel; two of five readings not met | one producer's replay | [results](../../verification/studies/clustered_revisions_results_2026-12-27.md) |
 | done | Do the replay findings hold for other producers? | concentration and the use of a strict comparison did not generalise; invisibility below tolerance and absorption of persistent faults did | four producers | [results](../../verification/studies/producer_replication_results_2026-12-28.md) |
-| 5 | Can a check that reads the size of disagreements find small faults where every load is revised? | open | the retained replay inputs | this page |
+| done | Does history of the same entity help the conditional model, and was the entity-fold correction right? | no help from earlier records of the same entity; the correction was produced by a defect and is withdrawn | | [results](../../verification/studies/entity_information_results_2026-12-28.md) |
+| done | Can a check that reads the size of disagreements find small faults where every load is revised? (#552) | no: per-record size summaries did not help (the primary score was mis-specified and not retuned); keys and group totals help for some faults on one producer | | [results](../../verification/studies/size_aware_results_2026-12-28.md) |
 | done | What does reconciliation lose when its reference is imperfect? | answered for injected, independent noise | | [results](../../verification/studies/staged_reconciliation_results_2026-12-27.md) |
 | done | Is a valid but wrong value invisible because of the method or because of the data? | partly the method: a conditional model recovers much of it on predictable columns | | [results](../../verification/studies/value_swap_results_2026-12-27.md) |
 | done | How much of the drop in calibration is slow change, on sources ordered by observation time? | answered: the larger part where it can be separated | retained scores | [results](../../verification/studies/chronological_calibration_results_2026-12-27.md) |
@@ -62,7 +63,7 @@ They depend on evidence, not on dates.
 
 ## Manuscript (#315)
 
-The current 38-page manuscript is the baseline, not a final version. It changes when evidence changes:
+The current 43-page manuscript is the baseline, not a final version. It changes when evidence changes:
 
 | Trigger | Work |
 |---|---|
