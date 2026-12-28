@@ -1,0 +1,135 @@
+{
+ "lehd": {
+  "Sep": {
+   "previous_to_faulty": {
+    "median": 0.0,
+    "apart": 0.7093639575971732,
+    "others_median_abs_95th": 0.0
+   },
+   "previous_to_corrected": {
+    "median": 0.09920286238480519,
+    "apart": 0.9580388692579506,
+    "others_median_abs_95th": 0.0
+   },
+   "faulty_to_corrected": {
+    "median": 0.09865312700226558,
+    "apart": 0.9567137809187279,
+    "others_median_abs_95th": 0.0
+   }
+  },
+  "Emp": {
+   "previous_to_faulty": {
+    "median": 0.0,
+    "apart": 0.753968253968254,
+    "others_median_abs_95th": 0.0
+   },
+   "previous_to_corrected": {
+    "median": -0.02362927680700008,
+    "apart": 0.9563492063492064,
+    "others_median_abs_95th": 0.0009300181957479348
+   },
+   "faulty_to_corrected": {
+    "median": -0.023997177134791815,
+    "apart": 0.9554673721340388,
+    "others_median_abs_95th": 0.0016974745510922227
+   }
+  }
+ },
+ "jhu_log": [
+  {
+   "pair": "2020-07-01..2020-10-01",
+   "entries": 40,
+   "matched": 0,
+   "listed_in_both": 0,
+   "listed_changed": null,
+   "revised": 2812,
+   "revised_listed": 0.0
+  },
+  {
+   "pair": "2020-10-01..2021-01-01",
+   "entries": 13,
+   "matched": 0,
+   "listed_in_both": 0,
+   "listed_changed": null,
+   "revised": 54139,
+   "revised_listed": 0.0
+  },
+  {
+   "pair": "2021-01-01..2021-04-01",
+   "entries": 13434,
+   "matched": 13433,
+   "listed_in_both": 9830,
+   "listed_changed": 1.0,
+   "revised": 42507,
+   "revised_listed": 0.23125602841884865
+  },
+  {
+   "pair": "2021-04-01..2021-07-01",
+   "entries": 2679,
+   "matched": 2679,
+   "listed_in_both": 1365,
+   "listed_changed": 1.0,
+   "revised": 11739,
+   "revised_listed": 0.11627906976744186
+  },
+  {
+   "pair": "2021-07-01..2021-10-01",
+   "entries": 707,
+   "matched": 707,
+   "listed_in_both": 91,
+   "listed_changed": 1.0,
+   "revised": 30408,
+   "revised_listed": 0.002992633517495396
+  },
+  {
+   "pair": "2021-10-01..2022-01-01",
+   "entries": 2715,
+   "matched": 2715,
+   "listed_in_both": 1834,
+   "listed_changed": 0.9776444929116684,
+   "revised": 65253,
+   "revised_listed": 0.027477663862197906
+  },
+  {
+   "pair": "2022-01-01..2022-04-01",
+   "entries": 911,
+   "matched": 911,
+   "listed_in_both": 11,
+   "listed_changed": 1.0,
+   "revised": 248446,
+   "revised_listed": 4.4275214734791464e-05
+  },
+  {
+   "pair": "2022-04-01..2022-07-01",
+   "entries": 16000,
+   "matched": 16000,
+   "listed_in_both": 4481,
+   "listed_changed": 1.0,
+   "revised": 131503,
+   "revised_listed": 0.03407526824483092
+  },
+  {
+   "pair": "2022-07-01..2022-10-01",
+   "entries": 505,
+   "matched": 505,
+   "listed_in_both": 152,
+   "listed_changed": 1.0,
+   "revised": 171821,
+   "revised_listed": 0.0008846415746620029
+  },
+  {
+   "pair": "2022-10-01..2023-01-01",
+   "entries": 54,
+   "matched": 54,
+   "listed_in_both": 35,
+   "listed_changed": 1.0,
+   "revised": 81754,
+   "revised_listed": 0.00042811360912004307
+  }
+ ],
+ "jhu_comments": {
+  "us_entries": 43531,
+  "fault_word": 0.0004824148308102272,
+  "rows_all_files": 70192
+ }
+}

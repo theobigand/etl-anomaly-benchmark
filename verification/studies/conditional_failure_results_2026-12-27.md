@@ -53,3 +53,6 @@ which has no clean fitting rows. Several changed columns (names, record identifi
 
 This concerns one model with these columns. It does not show that another model, or more information, could not
 detect these faults.
+
+**Correction, 2026-12-28.** These folds were random. With no entity in both fitting and evaluation, the gains on
+metering and swapped balances disappear: see [the ablations](conditional_ablation_results_2026-12-28.md).

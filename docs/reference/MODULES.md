@@ -510,6 +510,8 @@ First line of each module docstring and its public functions and classes. Module
   * `condition_of`, `base_of`, `reading`, `load`, `applicable`, `cells`, `contrast`, `contrasts`, `condition_means`, `by_operator`, `by_detector`, `oracle_reference`, `dimensionality`, `failures`, `replicate`, `analyse`, `main`
 * `tools/comparison_spec.py`: Specifications of the rules-versus-models comparison of the four conditions (exploratory).
   * `participations`, `arm`, `equal_resource_arms`, `best_achievable_arms`, `build`
+* `tools/conditional_ablation_study.py`: Prevalence, fitting size, leakage and representation in the conditional model (#521).
+  * `entities`, `split`, `arm`, `common_size`, `auc`, `lookup`, `representation`, `read_logs`, `run`, `summarise`, `main`
 * `tools/conditional_failure_study.py`: Why the conditional model misses natural faults: controlled comparisons (#521).
   * `targets_of`, `halves`, `fitted`, `crossed_auc`, `columns_report`, `at_prevalence`, `run`, `summarise`, `main`
 * `tools/confirmatory_candidates.py`: Candidate list of independent unexposed clusters for the tabular confirmatory contrast.
@@ -612,6 +614,8 @@ First line of each module docstring and its public functions and classes. Module
   * `Job`, `finished`, `attempts`, `event_reporter`, `run_jobs`, `main`
 * `tools/knowledge_study.py`: Where the domain-rule advantage comes from: constraint source and constraint class.
   * `variants`, `evaluate`, `stored_runs`, `interval`, `summarise`, `study`, `main`
+* `tools/lehd_incident_study.py`: One documented QWI processing fault, Michigan 2020 (#521).
+  * `read`, `by_quarter`, `yearly_change`, `place`, `study`, `main`
 * `tools/literature_citation_chasing.py`: Third literature round: backward and forward citation chasing through OpenAlex.
   * `short`, `aggregate`, `backward`, `forward`, `describe`, `main`
 * `tools/literature_search.py`: Run the registered literature queries against OpenAlex and log every query and result.
@@ -650,6 +654,8 @@ First line of each module docstring and its public functions and classes. Module
   * `interval`, `base_runs`, `per_cluster`, `complete`, `cells`, `thirds`, `cluster_descriptors`, `descriptor_maps`, `variant_pairs`, `origin_note`, `build`, `main`
 * `tools/phase_memory.py`: Per-phase peak memory of this process on macOS, from the kernel's own counters.
   * `read`, `reset_peak`, `Phases`
+* `tools/producer_replication_study.py`: Reference revisions across producers: replay, operating points and revision logs (#521).
+  * `get`, `commit_before`, `keyed`, `qwi`, `jhu`, `dpc`, `series`, `published_log`, `cases`, `logs_of`, `replay`, `matched_cut`, `states`, `summarise`, `break_even`, `over_pairs`, `main`
 * `tools/pudl_detector_study.py`: Run generic detectors on PUDL tables with faults fixed by a later release (issue #521).
   * `labelled`, `numeric`, `encode`, `scores`, `measure`, `summary`, `main`
 * `tools/pudl_eligibility.py`: Reconstruct labelled processing faults from public PUDL releases (issue #521).

@@ -1,0 +1,63 @@
+{
+ "Sep": {
+  "quarter": "2020Q1",
+  "cells": 2264,
+  "share_changed_by_correction": 0.9567137809187279,
+  "median_change": 0.09865312700226558,
+  "other_quarters_share_95th": 0.7953134315208292,
+  "other_quarters_change_95th": 0.0,
+  "visible": true,
+  "against_previous_release": {
+   "value": 0.7093639575971732,
+   "rank": 10,
+   "quarters": 85,
+   "found": false
+  },
+  "previous_to_corrected_share": 0.9580388692579506,
+  "within_release_yearly_change": {
+   "value": 0.4228395061728395,
+   "rank": 1,
+   "quarters": 81,
+   "found": true
+  },
+  "corrected_yearly_change": {
+   "value": 0.5943433544303798,
+   "rank": 1,
+   "quarters": 81,
+   "found": true
+  }
+ },
+ "Emp": {
+  "quarter": "2020Q2",
+  "cells": 2268,
+  "share_changed_by_correction": 0.9554673721340388,
+  "median_change": -0.023997177134791815,
+  "other_quarters_share_95th": 0.839484126984127,
+  "other_quarters_change_95th": 0.0016974745510922227,
+  "visible": true,
+  "against_previous_release": {
+   "value": 0.753968253968254,
+   "rank": 14,
+   "quarters": 85,
+   "found": false
+  },
+  "previous_to_corrected_share": 0.9563492063492064,
+  "within_release_yearly_change": {
+   "value": 0.09098869606750518,
+   "rank": 2,
+   "quarters": 81,
+   "found": true
+  },
+  "corrected_yearly_change": {
+   "value": 0.11803548393354218,
+   "rank": 2,
+   "quarters": 81,
+   "found": true
+  }
+ },
+ "files": {
+  "R2024Q3": "9683357d465120f782573297a978ee606b2f1d88d4dc35948ef8fb6c089d0dea",
+  "R2024Q4": "7165e9d5919280f3e20ce09d34cef800b7f89000b6e3d901e2432344b21970c0",
+  "R2025Q1": "b4fb3997bf6034dabb6662f5260f9f23b70933a65e6762b344ffaecc08c3996d"
+ }
+}
