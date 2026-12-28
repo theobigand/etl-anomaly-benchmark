@@ -113,9 +113,22 @@ def representation(
     return out
 
 
-def run(cache: Path, log: Path) -> list[dict]:
-    rows: list[dict] = []
+def read_logs(store: Path) -> list[dict]:
+    """Every finished (incident, seed), from all logs, in the registered incident order."""
+    found = {}
+    for log in sorted(store.glob("arms*.jsonl")):
+        for line in log.read_text().splitlines():
+            row = json.loads(line)
+            found[row["incident"], row["seed"]] = row
+    order = list(pl.INCIDENTS)
+    return sorted(found.values(), key=lambda r: (order.index(r["incident"]), r["seed"]))
+
+
+def run(cache: Path, log: Path, only: str | None = None) -> None:
+    done = {(r["incident"], r["seed"]) for r in read_logs(log.parent)}
     for name, (old, new, tables) in pl.INCIDENTS.items():
+        if (only and name != only) or all((name, seed) in done for seed in ds.SEEDS):
+            continue
         ((table, named),) = list(tables.items())[:1]
         paths = [cache / r / f"{table}.parquet" for r in (old, new)]
         if len(tables) != 1 or not all(p.exists() for p in paths):
@@ -131,6 +144,8 @@ def run(cache: Path, log: Path) -> list[dict]:
         groups = entities(data, on)
         encoded = vs.Encoder(data)(data).astype("float64").replace([np.inf, -np.inf], np.nan)
         for seed in ds.SEEDS:
+            if (name, seed) in done:
+                continue
             rng = np.random.default_rng(seed)
             first, second = split(groups, seed)
             evaluate = np.sort(rng.choice(first, min(ds.REFERENCE, len(first)), replace=False))
@@ -159,11 +174,9 @@ def run(cache: Path, log: Path) -> list[dict]:
             truthful = observed[on].merge(fixed, on=on, how="left")[observed.columns]
             clean_fit = data.iloc[second[~faulty[second]]]
             row["columns"] = representation(clean_fit, observed, truthful, faulty[evaluate])
-            rows.append(row)
             with log.open("a") as handle:
                 handle.write(json.dumps(row, default=float) + "\n")
             print(name, seed, {k: round(v, 3) for k, v in row.items() if k in arms}, flush=True)
-    return rows
 
 
 def summarise(rows: list[dict]) -> dict:
@@ -192,9 +205,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in ("cache", "store", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--only", help="one incident, so that several can run side by side")
     args = parser.parse_args(argv)
     args.store.mkdir(parents=True, exist_ok=True)
-    report = summarise(run(args.cache, args.store / "arms.jsonl"))
+    run(args.cache, args.store / f"arms{'-' + args.only if args.only else ''}.jsonl", args.only)
+    if args.only:
+        return 0
+    report = summarise(read_logs(args.store))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1) + "\n")
     return 0
