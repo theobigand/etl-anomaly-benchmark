@@ -1013,6 +1013,12 @@ put("liCells", _li["Sep"]["cells"])
 put("liChanged", 100 * min(_li[m]["share_changed_by_correction"] for m in ("Sep", "Emp")), ".0f")
 put("liSep", 100 * _li["Sep"]["median_change"], ".1f")
 put("liEmp", -100 * _li["Emp"]["median_change"], ".1f")
+_ab = j(_ev / "conditional_ablation_2026-12-28/report.json")
+for _k, _n in (("Cash", "cash_flow_metadata_override"), ("Meter", "metering_column_map"), ("Swap", "swapped_balances")):
+    put(f"ab{_k}Random", _ab[_n]["B_random"]["mean"], ".2f")
+    put(f"ab{_k}Entity", _ab[_n]["B_entity"]["mean"], ".2f")
+    put(f"ab{_k}Clean", _ab[_n]["clean"]["mean"], ".2f")
+    put(f"ab{_k}One", _ab[_n]["1pct"]["mean"], ".2f")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")

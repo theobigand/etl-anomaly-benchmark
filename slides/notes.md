@@ -520,7 +520,7 @@ A registered follow-up gave each pipeline the same reference and validation load
 
 ## 46  Real pipeline faults persist and look plausible  (table, paper, 0 steps)
 
-These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there. Refitting one of them on corrected values helps on three of six; where an operator was written in place of an owner, the wrong row looks more normal than the right one.
+These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there. Corrected values in the fitting data help clearly on one incident; two earlier gains came from related rows. Where an operator was written in place of an owner, the wrong row looks more normal than the right one.
 
 Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 

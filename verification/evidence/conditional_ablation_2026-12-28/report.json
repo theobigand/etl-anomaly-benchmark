@@ -1,0 +1,528 @@
+{
+ "metering_column_map": {
+  "entities": {
+   "mean": 21240.0,
+   "seeds": 5,
+   "low": 21240.0,
+   "high": 21240.0
+  },
+  "evaluation_rows": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N_large": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "evaluation_faulty": {
+   "mean": 1652.2,
+   "seeds": 5,
+   "low": 1633.0,
+   "high": 1669.0
+  },
+  "natural": {
+   "mean": 0.4968,
+   "seeds": 5,
+   "low": 0.4718,
+   "high": 0.5078
+  },
+  "clean": {
+   "mean": 0.7245,
+   "seeds": 5,
+   "low": 0.6873,
+   "high": 0.7508
+  },
+  "1pct": {
+   "mean": 0.5159,
+   "seeds": 5,
+   "low": 0.4428,
+   "high": 0.7071
+  },
+  "10pct": {
+   "mean": 0.5758,
+   "seeds": 5,
+   "low": 0.5541,
+   "high": 0.5968
+  },
+  "50pct": {
+   "mean": 0.3692,
+   "seeds": 5,
+   "low": 0.3558,
+   "high": 0.3873
+  },
+  "clean_large": {
+   "mean": 0.7245,
+   "seeds": 5,
+   "low": 0.6873,
+   "high": 0.7508
+  },
+  "1pct_large": {
+   "mean": 0.5159,
+   "seeds": 5,
+   "low": 0.4428,
+   "high": 0.7071
+  },
+  "B_random": {
+   "mean": 0.7685,
+   "seeds": 5,
+   "low": 0.7559,
+   "high": 0.7823
+  },
+  "B_entity": {
+   "mean": 0.388,
+   "seeds": 5,
+   "low": 0.3702,
+   "high": 0.4168
+  },
+  "columns": {}
+ },
+ "owner_replaced_by_operator": {
+  "entities": {
+   "mean": 178626.0,
+   "seeds": 5,
+   "low": 178626.0,
+   "high": 178626.0
+  },
+  "evaluation_rows": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N_large": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "evaluation_faulty": {
+   "mean": 1423.4,
+   "seeds": 5,
+   "low": 1352.0,
+   "high": 1487.0
+  },
+  "natural": {
+   "mean": 0.6291,
+   "seeds": 5,
+   "low": 0.6225,
+   "high": 0.6346
+  },
+  "clean": {
+   "mean": 0.7001,
+   "seeds": 5,
+   "low": 0.6906,
+   "high": 0.7056
+  },
+  "1pct": {
+   "mean": 0.6908,
+   "seeds": 5,
+   "low": 0.6818,
+   "high": 0.6977
+  },
+  "10pct": {
+   "mean": 0.6474,
+   "seeds": 5,
+   "low": 0.6394,
+   "high": 0.6591
+  },
+  "50pct": {
+   "mean": 0.5218,
+   "seeds": 5,
+   "low": 0.512,
+   "high": 0.539
+  },
+  "clean_large": {
+   "mean": 0.7001,
+   "seeds": 5,
+   "low": 0.6906,
+   "high": 0.7056
+  },
+  "1pct_large": {
+   "mean": 0.6908,
+   "seeds": 5,
+   "low": 0.6818,
+   "high": 0.6977
+  },
+  "B_random": {
+   "mean": 0.6732,
+   "seeds": 5,
+   "low": 0.6694,
+   "high": 0.6788
+  },
+  "B_entity": {
+   "mean": 0.6559,
+   "seeds": 5,
+   "low": 0.6411,
+   "high": 0.6663
+  },
+  "columns": {
+   "utility_name_eia": {
+    "faulty_rows": 1418.4,
+    "predictability": 0.965,
+    "separation": 0.6446,
+    "determinant": [
+     "utility_id_eia"
+    ],
+    "seeds": 5
+   }
+  }
+ },
+ "linkage_nulled_ids": {
+  "entities": {
+   "mean": 57735.0,
+   "seeds": 5,
+   "low": 57735.0,
+   "high": 57735.0
+  },
+  "evaluation_rows": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N": {
+   "mean": 120.0,
+   "seeds": 5,
+   "low": 106.0,
+   "high": 130.0
+  },
+  "N_large": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "evaluation_faulty": {
+   "mean": 21.8,
+   "seeds": 5,
+   "low": 16.0,
+   "high": 27.0
+  },
+  "natural": {
+   "mean": 0.6781,
+   "seeds": 5,
+   "low": 0.587,
+   "high": 0.7197
+  },
+  "clean": {
+   "mean": 0.6348,
+   "seeds": 5,
+   "low": 0.5725,
+   "high": 0.6714
+  },
+  "1pct": {
+   "mean": 0.6304,
+   "seeds": 5,
+   "low": 0.5543,
+   "high": 0.6918
+  },
+  "10pct": {
+   "mean": 0.6011,
+   "seeds": 5,
+   "low": 0.5159,
+   "high": 0.6563
+  },
+  "50pct": {
+   "mean": 0.4289,
+   "seeds": 5,
+   "low": 0.2658,
+   "high": 0.5591
+  },
+  "clean_large": {
+   "mean": 0.7354,
+   "seeds": 5,
+   "low": 0.7192,
+   "high": 0.7591
+  },
+  "B_random": {
+   "mean": 0.7724,
+   "seeds": 5,
+   "low": 0.758,
+   "high": 0.7876
+  },
+  "B_entity": {
+   "mean": 0.7083,
+   "seeds": 5,
+   "low": 0.7003,
+   "high": 0.7211
+  },
+  "columns": {}
+ },
+ "cash_flow_metadata_override": {
+  "entities": {
+   "mean": 20858.0,
+   "seeds": 5,
+   "low": 20858.0,
+   "high": 20858.0
+  },
+  "evaluation_rows": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N_large": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "evaluation_faulty": {
+   "mean": 425.6,
+   "seeds": 5,
+   "low": 413.0,
+   "high": 444.0
+  },
+  "natural": {
+   "mean": 0.4567,
+   "seeds": 5,
+   "low": 0.4262,
+   "high": 0.4821
+  },
+  "clean": {
+   "mean": 0.8364,
+   "seeds": 5,
+   "low": 0.8187,
+   "high": 0.8598
+  },
+  "1pct": {
+   "mean": 0.5739,
+   "seeds": 5,
+   "low": 0.5323,
+   "high": 0.6019
+  },
+  "10pct": {
+   "mean": 0.3906,
+   "seeds": 5,
+   "low": 0.368,
+   "high": 0.4084
+  },
+  "50pct": {
+   "mean": 0.3521,
+   "seeds": 5,
+   "low": 0.3267,
+   "high": 0.3679
+  },
+  "clean_large": {
+   "mean": 0.8364,
+   "seeds": 5,
+   "low": 0.8187,
+   "high": 0.8598
+  },
+  "1pct_large": {
+   "mean": 0.5739,
+   "seeds": 5,
+   "low": 0.5323,
+   "high": 0.6019
+  },
+  "B_random": {
+   "mean": 0.9661,
+   "seeds": 5,
+   "low": 0.9624,
+   "high": 0.9701
+  },
+  "B_entity": {
+   "mean": 0.9517,
+   "seeds": 5,
+   "low": 0.945,
+   "high": 0.9554
+  },
+  "columns": {}
+ },
+ "swapped_balances": {
+  "entities": {
+   "mean": 23595.0,
+   "seeds": 5,
+   "low": 23595.0,
+   "high": 23595.0
+  },
+  "evaluation_rows": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N": {
+   "mean": 5886.2,
+   "seeds": 5,
+   "low": 5781.0,
+   "high": 5964.0
+  },
+  "N_large": {
+   "mean": 5886.2,
+   "seeds": 5,
+   "low": 5781.0,
+   "high": 5964.0
+  },
+  "evaluation_faulty": {
+   "mean": 7600.4,
+   "seeds": 5,
+   "low": 7576.0,
+   "high": 7632.0
+  },
+  "natural": {
+   "mean": 0.5431,
+   "seeds": 5,
+   "low": 0.5366,
+   "high": 0.5525
+  },
+  "clean": {
+   "mean": 0.757,
+   "seeds": 5,
+   "low": 0.7467,
+   "high": 0.7633
+  },
+  "1pct": {
+   "mean": 0.7663,
+   "seeds": 5,
+   "low": 0.7587,
+   "high": 0.7743
+  },
+  "10pct": {
+   "mean": 0.7101,
+   "seeds": 5,
+   "low": 0.7041,
+   "high": 0.717
+  },
+  "50pct": {
+   "mean": 0.6001,
+   "seeds": 5,
+   "low": 0.5911,
+   "high": 0.6054
+  },
+  "clean_large": {
+   "mean": 0.757,
+   "seeds": 5,
+   "low": 0.7467,
+   "high": 0.7633
+  },
+  "1pct_large": {
+   "mean": 0.7663,
+   "seeds": 5,
+   "low": 0.7587,
+   "high": 0.7743
+  },
+  "B_random": {
+   "mean": 0.6641,
+   "seeds": 5,
+   "low": 0.6582,
+   "high": 0.669
+  },
+  "B_entity": {
+   "mean": 0.3588,
+   "seeds": 5,
+   "low": 0.3512,
+   "high": 0.365
+  },
+  "columns": {}
+ },
+ "allocation_to_retired": {
+  "entities": {
+   "mean": 52903.0,
+   "seeds": 5,
+   "low": 52903.0,
+   "high": 52903.0
+  },
+  "evaluation_rows": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "N_large": {
+   "mean": 10000.0,
+   "seeds": 5,
+   "low": 10000.0,
+   "high": 10000.0
+  },
+  "evaluation_faulty": {
+   "mean": 422.0,
+   "seeds": 5,
+   "low": 403.0,
+   "high": 477.0
+  },
+  "natural": {
+   "mean": 0.4461,
+   "seeds": 5,
+   "low": 0.4343,
+   "high": 0.4542
+  },
+  "clean": {
+   "mean": 0.4768,
+   "seeds": 5,
+   "low": 0.4672,
+   "high": 0.4927
+  },
+  "1pct": {
+   "mean": 0.4682,
+   "seeds": 5,
+   "low": 0.4425,
+   "high": 0.4817
+  },
+  "10pct": {
+   "mean": 0.436,
+   "seeds": 5,
+   "low": 0.4156,
+   "high": 0.4734
+  },
+  "50pct": {
+   "mean": 0.379,
+   "seeds": 5,
+   "low": 0.3531,
+   "high": 0.4027
+  },
+  "clean_large": {
+   "mean": 0.4768,
+   "seeds": 5,
+   "low": 0.4672,
+   "high": 0.4927
+  },
+  "1pct_large": {
+   "mean": 0.4682,
+   "seeds": 5,
+   "low": 0.4425,
+   "high": 0.4817
+  },
+  "B_random": {
+   "mean": 0.4462,
+   "seeds": 5,
+   "low": 0.4276,
+   "high": 0.4618
+  },
+  "B_entity": {
+   "mean": 0.4126,
+   "seeds": 5,
+   "low": 0.4023,
+   "high": 0.4223
+  },
+  "columns": {}
+ }
+}
