@@ -21,9 +21,11 @@ Previous release against publication alone, classical: **+0.027 [-0.044, +0.101]
 - Sensitivity, classical minus rules alone: notices not merged +0.036 [+0.008, +0.064]; datasets resampled +0.034
   [+0.005, +0.059]; high-confidence subset (9 incidents) +0.029 [-0.024, +0.083].
 
-## At an alert budget
+## At a nominal false-alert rate
 
-Means over incidents; thresholds calibrated on the previous release.
+This is not a fixed number of alerts. Each threshold is the quantile of scores on held-out cells of the previous release
+that should be exceeded by 1% of unchanged cells; the number of alerts then follows from the faulty file. Means over
+incidents.
 
 | Reads | Family | Recall | False alerts | Precision | Recall at matched 1% (retrospective) |
 |---|---|---:|---:|---:|---:|
@@ -72,6 +74,28 @@ A strata row counts an incident if any of its notices is in it, so counts can ad
 | revisions raise false alerts of comparisons with a reference (replayed) | recurs: calibrated rates 7 to 16 times nominal |
 | propagation from partial to complete (Delphi, injected WDI) | not testable: no intermediate states |
 | an outside measurement sees what the release accepts (Federal Reserve) | not testable: no outside reference |
+
+## Counts, independence and information (checked afterwards, 2026-12-29)
+
+- **39, 37, 32.** 39 notices are eligible; for 37 the faulty and corrected files differ. Four labour-market notices
+  about series not updated merge into one incident (-3), two about the same output weights into one (-1) and two about
+  the same labour-market back series into one (-1): 32.
+- **Independence is an assumption, not a finding.** The 32 come from one producer and nine datasets and share staff,
+  software and release days; neighbouring releases of one dataset recur. Resampling datasets instead of incidents widens
+  the interval for the family difference only slightly (+0.005 to +0.059), but no resampling can remove what one
+  producer has in common.
+- **Some reference releases are themselves faulty.** The release before the fault is another documented faulty release
+  for `lms_v88`; the calibration comparison reaches a documented faulty release for `lms_v53` and `ct_v17`; and the
+  "corrected" file of `lms_v87` is the faulty release of `lms_v88`. The data are what a monitor would have had.
+- **"The publication alone" describes scoring only.** Every method is fitted on 5,000 cells of the previous release and
+  calibrated on 20,000 others, whichever information it reads when scoring.
+
+## Stricter subset beside the full cohort (AUC)
+
+| Cohort | Incidents | Rules alone | Classical alone | Rules with previous | Classical with previous | Classical minus rules alone [95%] |
+|---|---:|---:|---:|---:|---:|---|
+| all proxy labels | 32 | 0.571 | 0.605 | 0.599 | 0.632 | +0.034 [+0.005, +0.062] |
+| stricter subset | 9 | 0.582 | 0.611 | 0.621 | 0.685 | +0.029 [-0.024, +0.083] |
 
 ## Limits
 

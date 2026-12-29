@@ -215,6 +215,7 @@ def score_incident(case: dict, text: str, tables: dict, found: list[dict]) -> di
         "covered_wrong": len(positive),
         "covered_cells": len(published),
         "results": {},
+        "relations_broken": diagnose(tables, version, found, wrong, moved),
     }
     if not len(positive) or not len(unchanged):
         return out
@@ -229,16 +230,6 @@ def score_incident(case: dict, text: str, tables: dict, found: list[dict]) -> di
     if not len(calibration):
         calibration = train
     negatives_in_population = len(unchanged)
-    broken = {
-        kind: [
-            int((positive[kind] > np.log1p(1)).sum()),
-            int((positive[kind] > 0).sum()),
-            int((corrected.loc[pairs, kind] > np.log1p(1)).sum()),
-        ]
-        for kind in KINDS
-        if positive[kind].gt(0).any() or positive[kind].notna().any()
-    }
-    out["violated_faulty_exact_corrected"] = broken
 
     def measure(scorer, limit: float | None) -> dict:
         pos, neg = scorer(positive), scorer(negative)
@@ -275,6 +266,44 @@ def score_incident(case: dict, text: str, tables: dict, found: list[dict]) -> di
         lambda f: f["relative_revision"].to_numpy(), None
     )
     return out
+
+
+def diagnose(tables: dict, version: int, found: list[dict], wrong, moved) -> dict:
+    """Which wrong values break a relation, and (post hoc) the check without relations the
+    previous release already violated."""
+    faulty, right, before = tables[version], tables[version + 1], tables[version - 1]
+    now = residuals(faulty, found)
+    fixed = {
+        k: f.reindex(index=faulty.index, columns=faulty.columns)
+        for k, f in residuals(right, found).items()
+    }
+    held = {k: (f > 1).any(axis=0) for k, f in residuals(before, found).items()}
+    bad = wrong.to_numpy()
+    changed = moved.reindex(index=faulty.index, columns=faulty.columns, fill_value=False).to_numpy()
+
+    def stack(frames: dict) -> np.ndarray:
+        return np.stack([frames[k].to_numpy() for k in KINDS])
+
+    def count(residual: np.ndarray, corrected: np.ndarray) -> dict:
+        covered = (~np.isnan(residual)).any(axis=0)
+        over = residual > 1
+        breaks = over.any(axis=0)
+        # newly broken: over the allowance here and not on the same cell and relation once corrected
+        new = (over & ~(corrected > 1)).any(axis=0)
+        clean = covered & ~changed
+        return {
+            "covered_wrong": int((covered & bad).sum()),
+            "breaks": int((breaks & bad).sum()),
+            "breaks_only_when_faulty": int((new & bad).sum()),
+            "unchanged_covered": int(clean.sum()),
+            "unchanged_flagged": int((breaks & clean).sum()),
+        }
+
+    base, after = stack(now), stack(fixed)
+    screened = base.copy()
+    for i, kind in enumerate(KINDS):
+        screened[i][:, held[kind].reindex(faulty.columns, fill_value=False).to_numpy()] = np.nan
+    return {"as_registered": count(base, after), "post_hoc_screened": count(screened, after)}
 
 
 def family(results: dict, name: str, metric: str) -> float:
