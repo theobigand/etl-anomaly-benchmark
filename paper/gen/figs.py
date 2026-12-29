@@ -138,8 +138,6 @@ def fig_corpus():
     ax.set_xlabel("provenance groups (participations by category)")
     ax.text(0, 1.20, f"filled: accepted by the temporal-batch path ({FACT['nTBgroups']}); light: all groups",
             transform=ax.transAxes, fontsize=7, color=MUTED, va="bottom")
-    ax.text(0, 1.06, f"ledger evaluated stage, exploratory runs excluded: {FACT['nExecuted']} of {FACT['nGroups']}",
-            transform=ax.transAxes, fontsize=7, color=ACCENT, fontweight="bold", va="bottom")
     save(fig, "corpus")
 
 
@@ -147,7 +145,7 @@ def fig_cohorts():
     c = FACT["cohorts"]
     parts = [("strict_confirmatory_holdout", "confirmatory holdout", INK, None, 0),
              ("unit_pilot_candidate", "pilot", "#8f8d84", None, 0),
-             ("technical_plumbing_calibration", "plumbing", "#d9d6cb", None, 1),
+             ("technical_plumbing_calibration", "software checks", "#d9d6cb", None, 1),
              ("below_floor_descriptive_or_sensitivity", "below\nfloor", "#ffffff", "", 0),
              ("outcome_exposed_exploratory", "outcome-\nexposed", "#ffffff", "//////", 0)]
     fig, ax = plt.subplots(figsize=(3.5, 1.0))
@@ -157,13 +155,13 @@ def fig_cohorts():
         n = c[k]["clusters"]
         ax.barh(0, n, left=x, height=0.5, color=col, ec=INK, lw=0.5, hatch=hatch or None)
         if row:
-            ax.plot([x + n / 2] * 2, [0.27, 0.62], color=MUTED, lw=0.4)
-            ax.text(x + n / 2, 0.66, f"{lab}, {n}", ha="center", va="bottom", fontsize=7, color=MUTED)
+            ax.plot([x + n / 2] * 2, [0.27, 0.90], color=MUTED, lw=0.4)
+            ax.text(x + n / 2, 0.94, f"{lab}, {n}", ha="center", va="bottom", fontsize=7, color=MUTED)
         else:
             ax.text(x + n / 2, 0.40, f"{n}", ha="center", va="bottom", fontsize=7)
             ax.text(x + n / 2, -0.36, lab, ha="center", va="top", fontsize=7, color=MUTED, linespacing=1.1)
         x += n
-    ax.set_xlim(0, total); ax.set_ylim(-0.95, 1.2)
+    ax.set_xlim(0, total); ax.set_ylim(-0.95, 1.45)
     ax.axis("off")
     save(fig, "cohorts")
 
@@ -213,28 +211,16 @@ def fig_costq():
         ax.plot(times[m], r["median"], marker=mk[fam[m]], ms=3.6, color=col,
                 mfc=col if fam[m] != "rule" else "white", mew=0.7, ls="")
         pts[m] = (times[m], r["median"])
-    ax.set_xscale("log"); ax.set_xlim(1.5e-3, 300); ax.set_ylim(0.10, 0.37)
-    fig.canvas.draw()
-    rend = fig.canvas.get_renderer()
-    placed = []
-    cands = [(4, 3, "left"), (4, -9, "left"), (-4, 3, "right"), (-4, -9, "right"), (4, 10, "left"), (-4, 10, "right"),
-             (4, -17, "left"), (-4, -17, "right"), (4, 17, "left")]
-    order = sorted(pts, key=lambda k: -pts[k][1])
-    for m in order:
-        for dx, dy, ha in cands:
-            t = ax.annotate(short.get(m, NAMES[m]), pts[m], xytext=(dx, dy), textcoords="offset points",
-                            fontsize=7, ha=ha)
-            bb = t.get_window_extent(rend).expanded(1.02, 1.1)
-            hit = any(bb.overlaps(o) for o in placed)
-            pbb = [ax.transData.transform(p) for p in pts.values()]
-            hit = hit or any(bb.x0 - 2 < x < bb.x1 + 2 and bb.y0 - 2 < y < bb.y1 + 2 and (x, y) != tuple(ax.transData.transform(pts[m])) for x, y in pbb)
-            if not hit:
-                placed.append(bb)
-                break
-            t.remove()
-        else:
-            t = ax.annotate(short.get(m, NAMES[m]), pts[m], xytext=cands[0][:2], textcoords="offset points", fontsize=7)
-            placed.append(t.get_window_extent(rend))
+    ax.set_xscale("log"); ax.set_xlim(8e-4, 500); ax.set_ylim(0.10, 0.37)
+    # hand-placed offsets (points): the sixteen labels are too dense for automatic placement
+    off = {"zscore": (3, -11), "iqr": (6, -3), "hbos": (-6, 2), "pca": (6, -7), "ecod": (6, 4), "copod": (-6, 2),
+           "isolation_forest": (6, 6), "knn": (-5, -13), "lof": (6, -8), "autoencoder": (-4, 40), "ocsvm": (6, 24),
+           "vae": (-6, 2), "deep_svdd": (4, -24), "ae1svm": (9, -3), "dif": (8, 7), "lunar": (8, -8)}
+    for m, xy in pts.items():
+        dx, dy = off.get(m, (5, 4))
+        ax.annotate(short.get(m, NAMES[m]), xy, xytext=(dx, dy), textcoords="offset points", fontsize=7,
+                    ha="right" if dx < 0 else "left", bbox=dict(fc="white", ec="none", pad=0.2),
+                    arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.3, shrinkA=0, shrinkB=2) if abs(dy) > 10 else None)
     ax.set_xlabel("detection-stage time at 10$^4$ rows (s, synthetic)")
     ax.set_ylabel("median AP, labelled problems")
     ax.text(0.02, 0.97, "circle: rule; square: classical; triangle: neural\noxblood: the two highest medians",

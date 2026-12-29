@@ -44,27 +44,27 @@ def build(deck, d):
         gv, cv = T_["stages"][st], T_["stage_clusters"][st]
         sv += T(0, y + 36, st.replace("_", " "), 26) + (rect(420, y + 6, 700 * gv / g, 40, "data") if gv else rect(420, y + 6, 700, 40, "fault", hollow=True, dash=True, sw=3)) + \
             T(420 + 700 * max(gv / g, 1) + 16 if False else 420 + 700 * (gv / g if gv else 1) + 16, y + 38, f"{gv}" + ("  none" if not gv else ""), 26, "t-fault" if not gv else "") + T(1300, y + 38, f"{cv} clusters", 22, "tx m")
-    sv += T(0, len(stg) * 62 + 30, "A stage needs the earlier one. Exploratory runs (183 groups) are not ledger entries, hence the zeros.", 22, "tx m")
-    bk("b1", "paper", "Backup: accounting", "Seven stages per group, counted from the ledger", svg(1440, 560, sv, "Groups per ledger stage", 80, 240), [
-        "Each group moves through seven stages in the ledger: from acquired to evaluated. A group can be technically executable while nothing is scientifically authorised.",
-        "Counts come from the utilisation ledger of 2026-11-26, before the exploratory studies of 2026-12-05; the empty bars were empty at that date. Current dispositions are on slide 35."], "bar list")
+    sv += T(0, len(stg) * 62 + 30, "A stage needs the earlier one. Exploratory runs (183 groups) are recorded separately, hence the zeros.", 22, "tx m")
+    bk("b1", "paper", "Backup: accounting", "Seven stages per group, counted from the registry", svg(1440, 560, sv, "Groups per registry stage", 80, 240), [
+        "Each group moves through seven stages in the registry: from acquired to evaluated. A group can be technically executable while no scientific evaluation has been run on it.",
+        "Counts come from the dataset registry of 2026-11-26, before the exploratory studies of 2026-12-05; the empty bars were empty at that date. The coverage after those studies is larger."], "bar list")
 
     # per category
     bc = L["summary"]["by_category"]
     rows = [[f"{k} <span style='color:var(--mut)'>{d.CAT_NAME[k]}</span>", bc[k]["groups"], bc[k]["clusters"], bc[k]["stages"]["executable"], bc[k]["previous_exposure"], bc[k]["natural_labels"]] for k in d.CATS]
     rows.append(["__tot__", f"Participations / groups", f"{R['participations']} / {g}", c, R["groups_executable"], L["summary"]["total"]["previous_exposure"], L["summary"]["total"]["natural_labels"]])
-    bk("b2", "paper", "Backup: accounting", "Per-category ledger", table(["Category", "Groups", "Clusters", "Batch path", "Plumbing exposure", "Natural labels"], rows) +
+    bk("b2", "paper", "Backup: accounting", "Per-category counts", table(["Category", "Groups", "Clusters", "Batch path", "Used in software checks", "Natural labels"], rows) +
        '<div class="abs mut" style="left:80px;top:770px;width:1400px;font-size:22px">Totals are not column sums: categories overlap through multi-category groups and clusters. Batch path: groups accepted by the temporal-batch dry run, not executed.</div>', [
-        "The per-category ledger. Batch-path acceptance is a dry-run outcome. Natural labels count groups whose source publishes fault labels, all equipment faults."], "table")
+        "The counts per category. Batch-path acceptance is a dry-run outcome. Natural labels count groups whose source publishes fault labels, all equipment faults."], "table")
 
     # cohorts
     co = R["allocation_cohorts"]
     order = [("strict_confirmatory_holdout", "Strict confirmatory holdout"), ("outcome_exposed_exploratory", "Outcome-exposed, exploratory"), ("below_floor_descriptive_or_sensitivity", "Below floor, descriptive or sensitivity"),
-             ("unit_pilot_candidate", "Unit pilot candidate"), ("technical_plumbing_calibration", "Technical plumbing and calibration")]
+             ("unit_pilot_candidate", "Unit pilot candidate"), ("technical_plumbing_calibration", "Software checks and calibration")]
     rows = [[lab, co[k]["groups"], co[k]["clusters"], co[k]["temporal_batch_overlap_groups"]] for k, lab in order]
     rows.append(["__tot__", "Corpus", g, c, sum(co[k]["temporal_batch_overlap_groups"] for k, _ in order)])
     bk("b3", "paper", "Backup: accounting", "Five disjoint cohorts (design-time allocation)", table(["Cohort", "Groups", "Clusters", "Overlap with temporal batch"], rows) +
-       '<div class="abs mut" style="left:80px;top:700px;font-size:22px;width:1400px">Policy: a balanced unit-level pilot excluding outcome-exposed clusters, a strict unexposed confirmatory holdout, a disjoint plumbing panel and a separate outcome-exposed cohort.</div>', [
+       '<div class="abs mut" style="left:80px;top:700px;font-size:22px;width:1400px">Policy: a balanced unit-level pilot excluding outcome-exposed clusters, a strict unexposed confirmatory holdout, a disjoint panel for software checks and a separate outcome-exposed cohort.</div>', [
         "The cohort table behind the stacked bar."], "table")
 
     # statistics
@@ -108,16 +108,16 @@ def build(deck, d):
         "Costs of the data-engineering layer, from the backend benchmark. They are single-machine measurements and say nothing about cloud-scale behaviour."], "numerals")
 
     # evidence scope
-    ev = [("Corpus registry and ledger", "metadata and adapter dry run", f"{g} groups", "Counts and readiness, not detection"),
+    ev = [("Corpus registry", "metadata and adapter dry run", f"{g} groups", "Counts and readiness, not detection"),
           ("Detector applicability matrix", "design, synthetic fixtures", f"{R['detector_cells_total']} cells", "Technical feasibility only"),
           ("Observability run", "synthetic end to end", f"{O['e2e_steps_verified']} steps, one fixture", "The platform observes faults"),
           ("AIOps corpus v2", "synthetic, exploratory", f"{A2['episodes_total']} episodes", "Machinery, not field performance"),
           ("Earlier pool studies", "archived, historical", f"{d.OLD['labelled']} labelled problems, {d.OLD['detectors']} detectors", "Answers to the research questions on that pool"),
           ("Verification", "code assurance", f"{V['mutation_total']} mutants", "Code behaviour, not validity"),
           ("Unit executor", "software validation, synthetic", "seeded fixtures", "The lifecycle runs; no scientific result"),
-          ("Exploratory program", "scientific execution, exploratory", f"{d.EVALUATED} groups, cluster level", "Fault-dependent contrasts; no ranking"),
+          ("Exploratory programme", "scientific execution, exploratory", f"{d.EVALUATED} groups, cluster level", "Fault-dependent contrasts; no ranking"),
           ("Confirmatory run", "sealed, not started", f"0 of {d.PROG['reserved_cap']} clusters", "Nothing yet")]
-    bk("b7", "paper", "Backup: evidence scope", "What each piece of evidence can support", table(["Evidence", "Level", "Scope", "Supports"], [[a, b, c_, d_] for a, b, c_, d_ in ev], "l dense", "top:215px;font-size:20px"), [
+    bk("b7", "paper", "Backup: evidence scope", "What each piece of evidence can support", table(["Evidence", "Level", "Scope", "Supports"], [[a, b, c_, d_] for a, b, c_, d_ in ev], "l dense", "top:200px;font-size:19px"), [
         "Every row names its level and what it can support. The last row is empty on purpose."], "table")
 
     # later studies on already exposed data (26 December 2026)

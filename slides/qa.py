@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Run the deck QA scripts (layout, motion, axe) with a located Chromium and a global Node install.
 
-    python3 slides/qa.py [layout|motion|axe ...]     (default: all three)
+    python3 slides/qa.py [layout|motion|axe|standalone ...]     (default: all)
+
+standalone needs the built presentations/.
 
 Needs node, the npm packages ``playwright`` and ``axe-core`` (pinned in slides/package.json; install
 them with ``cd slides && bun install --frozen-lockfile``, or provide them globally or on NODE_PATH)
@@ -18,7 +20,12 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from render import find_chrome  # noqa: E402
 
-SCRIPTS = {"layout": "qa_layout.mjs", "motion": "qa_motion.mjs", "axe": "qa_axe.mjs"}
+SCRIPTS = {
+    "layout": "qa_layout.mjs",
+    "motion": "qa_motion.mjs",
+    "axe": "qa_axe.mjs",
+    "standalone": "qa_standalone.mjs",
+}
 
 
 def main(argv):

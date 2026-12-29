@@ -373,7 +373,10 @@ severity:
 
 slides:
 	python slides/build.py
+	python slides/build_tech.py
 	python slides/render.py pdf
+	DECK_DIR=slides/tech python slides/render.py pdf
+	python slides/render.py standalone
 
 paper:
 	PYTHON="$(shell command -v python)" paper/build.sh

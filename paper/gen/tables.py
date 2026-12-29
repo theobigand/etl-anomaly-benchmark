@@ -38,7 +38,7 @@ lines.append(f"\\multicolumn{{3}}{{l}}{{Distinct groups, clusters}} & {F['nGroup
 coh = F["cohorts"]
 names = [("strict_confirmatory_holdout", "Confirmatory holdout", "unexposed, floor met; sealed until confirmation"),
          ("unit_pilot_candidate", "Pilot", "unexposed, floor met; variance estimate only"),
-         ("technical_plumbing_calibration", "Plumbing", "unexposed; software calibration only"),
+         ("technical_plumbing_calibration", "Software checks", "unexposed; software calibration only"),
          ("below_floor_descriptive_or_sensitivity", "Below floor", "descriptive and sensitivity analyses"),
          ("outcome_exposed_exploratory", "Outcome-exposed", "exploratory, external validity")]
 L = [f"{n} & {coh[k]['groups']} & {coh[k]['clusters']} & {coh[k]['temporal_batch_overlap_groups']} & {d} \\\\"
@@ -165,22 +165,22 @@ for de, key in ((1.0, "dReqOne"), (1.3, "dReqReg"), (1.6, "dReqSixteen"), (2.0, 
     req = F[key]
     L.append(f"{de:.1f} & {req} & {F['dUsable']} & {req - F['dUsable']} \\\\")
 (BUILD / "tab_sizing.tex").write_text("\n".join(L) + "\n")
-# ---- study ledger of the exploratory program (counts asserted against the cross-study synthesis in facts.py)
+# ---- study counts of the exploratory programme (counts asserted against the cross-study synthesis in facts.py)
 LEDGER = [
-    ("Pilot (rule v1, rule-v2 rerun)", "24 clusters, 26 participations", "285 attempts", "215", "68 failed (62 re-run to completion), 2 timed out"),
-    ("Per-series scaling", "4 clusters", "36", "36", "0"),
-    ("First study", "34 clusters, 10 arms", "1\\,530", "1\\,098", "432 (405 integer dtype)"),
-    ("Type amendment", "9 clusters, 5 P-TS arms", "405", "405", "0"),
-    ("Structural study", "P-REL 17, P-SEQ 4, P-NEST 2", "296", "268", "16 failed, 12 timed out"),
-    ("Repetition, new clusters", "15 clusters, 10 arms", "675", "675", "0"),
-    ("Rank fusion (re-ranking)", "34 clusters, 10 arms", "167", "167", "0"),
+    ("Pilot (two rule versions)", "24 clusters, 26 participations", "285", "215", "68", "2"),
+    ("Per-series scaling", "4 clusters", "36", "36", "0", "0"),
+    ("First study", "34 clusters, 10 arms", "1\\,530", "1\\,098", "432", "0"),
+    ("Type amendment", "9 clusters, 5 P-TS arms", "405", "405", "0", "0"),
+    ("Structural study", "P-REL 17, P-SEQ 4, P-NEST 2", "296", "268", "16", "12"),
+    ("Repetition, new clusters", "15 clusters, 10 arms", "675", "675", "0", "0"),
+    ("Rank fusion (re-ranking)", "34 clusters, 10 arms", "167", "167", "0", "0"),
 ]
 _e4a = json.loads((V2.parent / "exploratory-e4-small-sources-2026-12-06" / "analysis" / "e4_report.json").read_text())
 _n = {k: sum(v.get(k, 0) for v in _e4a["attempts"]["by_protocol"].values()) for k in ("completed", "timeout")}
 _tot = _e4a["attempts"]["attempted"]
 LEDGER.insert(6, ("Small sources (10\\pct{} budget)", f"{_e4a['clusters_with_a_completed_run']} clusters, five protocols",
                   f"{_tot:,}".replace(",", "\\,"), f"{_n['completed']:,}".replace(",", "\\,"),
-                  f"{_tot - _n['completed'] - _n['timeout']} failed, {_n['timeout']} timed out"))
+                  f"{_tot - _n['completed'] - _n['timeout']}", f"{_n['timeout']}"))
 (BUILD / "tab_ledger.tex").write_text("\n".join(" & ".join(r) + " \\\\" for r in LEDGER) + "\n")
 def _signed(x):
     return ("$-$" if x < 0 else "$+$") + f"{abs(x):.3f}"

@@ -3,7 +3,7 @@
 The methods are given in the order data, splits, injected faults, detectors, decision rules, metrics and inference, followed by the registered hypotheses.
 
 \paragraph{Terms}
-A \emph{dataset} is one registered record with all its files. A \emph{provenance unit} (or cluster) is the set of datasets that share an origin, and a \emph{curator} is the publisher of a dataset. A dataset is \emph{exposed} once a detector outcome on it has been seen. An \emph{arm} is one protocol, fault and setting of a study. The \emph{ledger} is the registry that records each dataset's state. The \emph{owner} is the owner of the repository, who approves registered decisions. A \emph{lifting} rewrites a structure into columns a row detector can read. A \emph{fingerprint} is a hash of the code that produces scientific results.
+A \emph{dataset} is one registered record with all its files. A \emph{provenance unit} (or cluster) is the set of datasets that share an origin, and a \emph{curator} is the publisher of a dataset. A dataset is \emph{exposed} once a detector outcome on it has been seen. An \emph{arm} is one protocol, fault and setting of a study. The \emph{registry} records the state of each dataset. A \emph{lifting} rewrites a structure into columns a row detector can read. A \emph{fingerprint} is a hash of the code that produces scientific results.
 
 \subsection{Data}
 \label{sec:corpus}
@@ -17,14 +17,14 @@ A source whose terms restrict use in machine-learning development is recorded as
 \paragraph{What is counted}
 Each count in this thesis has one unit. A \emph{dataset record} is one registered source with all its files (\nGroups{}); a \emph{provenance unit} is a set of records that share an origin, and is the unit of inference (\nClusters{}). A record can take part in several categories (\nPart{} participations) and is materialised as a view of one or more files (\nViews{} views, \nViewFiles{} files). On the computing side a \emph{configuration} is one distinct run specification (\nConfigurations{}), an \emph{attempt} is one logged execution of it (\nAttempts{}, so repeats make the two differ), and a \emph{stored result} is a result file (\nStored{}, of which \nStoredUsed{} are not superseded). A contrast between two families uses only the units on which both ran, so each estimate states its own number.
 
-Table~\ref{tab:flow} follows every record to its current disposition. The reserve is held back from every study, but holding a record back is not the same as never having seen an outcome from it: \dReservedExposed{} reserved units are outcome-exposed. The panel of \nPanel{} newly acquired tables used by the later studies is not part of these records: all come from one provider (OpenML), \nPanelUnstated{} state no upstream origin, and its \eFiveReserved{} protected tables are not accessed. It is also separate from the later candidate inventory considered for confirmation (Section~\ref{sec:capacity}).
+Table~\ref{tab:flow} follows every record to its current status. The reserve is held back from every study, but holding a record back is not the same as never having seen an outcome from it: \dReservedExposed{} reserved units are outcome-exposed. The panel of \nPanel{} newly acquired tables used by the later studies is not part of these records: all come from one provider (OpenML), \nPanelUnstated{} state no upstream origin, and its \eFiveReserved{} protected tables are not accessed. It is also separate from the later candidate inventory considered for confirmation (Section~\ref{sec:capacity}).
 \begin{table}[t]
 \caption{Flow of the registered records, coverage matrix of 23 December 2026. Unit counts of the rows do not add: the two evaluated records of the Cincinnati emergency calls fall in two studies but form one provenance unit, and the GitHub advisory unit has one evaluated record and two described ones.}
 \label{tab:flow}
 \centering\footnotesize
 \begin{tabular}{@{}L{5.2cm}rr@{}}
 \ltop
-\hd{Disposition} & \hd{Records} & \hd{Units}\\
+\hd{Status} & \hd{Records} & \hd{Units}\\
 \lmid
 \tabFlow
 \lbot
@@ -47,7 +47,7 @@ The split depends on the protocol (Fig.~\ref{fig:partition}). Time series (P-TS)
 \end{figure*}
 
 \subsubsection{Sealing, fingerprints and exposure}
-A fingerprint of every partition is computed before any detector sees the data and is stored beside the seed and the configuration. A result without a matching fingerprint is rejected, not restamped. Two cryptographic fingerprints bind the scientific code and the measurement code (\fpSci{} and \fpMeas{}, truncated), and the industrial platform is not allowed to change either. If scientific behaviour changes, the affected experiments are replayed. Negative and null results are retained in the same ledger as positive ones.
+A fingerprint of every partition is computed before any detector sees the data and is stored beside the seed and the configuration. A result without a matching fingerprint is rejected, not restamped. Two cryptographic fingerprints bind the scientific code and the measurement code (\fpSci{} and \fpMeas{}, truncated), and the industrial platform is not allowed to change either. If scientific behaviour changes, the affected experiments are replayed. Negative and null results are retained in the same records as positive ones.
 
 A cluster is exposed when a detector or an injection has touched it. Exposure is recorded and never counted as utilisation, and exposed clusters are excluded from the confirmatory holdout. Exposed clusters never serve as unexposed confirmatory data, and pilot-exposed clusters leave the confirmatory pool; where datasets share a generating system, duplicated records or a substantially shared population, the other members of a linked set are kept out of the confirmatory holdout when the inventory allows it.
 
@@ -117,11 +117,11 @@ A batch profile is computed against the reference batches only: relative row cou
 \label{sec:detectors}
 Seventeen detectors sit behind one \texttt{fit}, \texttt{predict} and \texttt{score} interface modelled on PyOD~\cite{zhao2019pyod}. Three are rules: a Z-score rule, an interquartile-range rule, and an automated Great Expectations suite of not-null checks and fitted percentile ranges~\cite{greatexpectations}. Eight are classical: Isolation Forest, LOF, the one-class SVM, ECOD~\cite{li2023ecod}, COPOD~\cite{li2020copod}, HBOS~\cite{goldstein2012hbos}, KNN~\cite{ramaswamy2000efficient} and a PCA reconstruction score. Six are neural and run on the CPU: an MLP autoencoder from scikit-learn, and five models from PyOD (four of them listed in the PyOD~2 paper~\cite{chen2025pyod2}), namely a variational autoencoder~\cite{kingma2014auto}, Deep SVDD~\cite{ruff2018deep}, Deep Isolation Forest~\cite{xu2023deep}, AE1SVM~\cite{nguyen2019scalable} and LUNAR~\cite{goodge2022lunar}, with the protocol adaptations described next. No hyperparameter search is performed, base estimator defaults are kept unless a recorded protocol overrides them, and results describe default settings.
 
-The ETL row-level contract requires a fitted model to score a unit without using the other evaluation units. Where upstream implementations recompute statistics on the evaluated batch, the repository uses inductive variants that freeze training statistics (ECOD and COPOD), decode the latent mean instead of drawing a code (the VAE), and fit one representation scaler on training rows (Deep Isolation Forest). These are algorithm-changing adaptations and not corrections that establish equivalence to the unmodified libraries, and a test compares each of the seventeen row-level detectors scored alone and in a batch. Neural models are fitted on at most $20{,}000$ rows to bound duration; LOF, KNN and the one-class SVM are skipped above fitted-row limits and the skip is recorded.
+The ETL row-level contract requires a fitted model to score a unit without using the other evaluation units. Where upstream implementations recompute statistics on the evaluated batch, this implementation uses inductive variants that freeze training statistics (ECOD and COPOD), decode the latent mean instead of drawing a code (the VAE), and fit one representation scaler on training rows (Deep Isolation Forest). These are algorithm-changing adaptations and not corrections that establish equivalence to the unmodified libraries, and a test compares each of the seventeen row-level detectors scored alone and in a batch. Neural models are fitted on at most $20{,}000$ rows to bound duration; LOF, KNN and the one-class SVM are skipped above fitted-row limits and the skip is recorded.
 
 Detectors differ in what they can see, and the protocol states it (Table~\ref{tab:access}). Great Expectations checks nulls in every column, whereas the learned detectors receive numeric features only. This unequal access is a limitation of the comparison and not a ranking of families. It also bounds the type-specific findings: a fault type that lives in a categorical or missing cell (missing values, formats, duplicates) is visible to rules and invisible to detectors fed numeric features, so a rule advantage on those types is partly a statement about access, and a learned-detector result on numeric types says nothing about the cells it never received. For P-SEQ, P-REL and P-NEST a native deterministic baseline replaces the flat-column Great Expectations suite, which is judged scientifically inappropriate on those units.
 
-The counts need explicit denominators. The registry holds \kDetectors{} detectors (3 rules, 8 classical, 6 neural). The protocol matrix adds \kNative{} native constraint baselines (sequence constraints, foreign-key integrity and schema-path rules), so \kNames{} distinct detector names appear in it, and it holds \kCells{} detector-protocol cells: the \kDetectors{} detectors on each of the five protocols, plus the native baselines on their own protocols. Of these cells, \kTechnical{} have an implemented technical path (\kExisting{} through the existing tabular adapter and \kAdapters{} through protocol adapters) and \kInappropriate{} are judged scientifically inappropriate. \kExecuted{} cells have been executed in the exploratory program: nine detectors on P-TAB and on P-TS (Z-score, IQR, Isolation Forest, HBOS, ECOD, COPOD, PCA, KNN and LOF), and seven learned detectors plus the native baseline on each structural protocol. The \kExecuted{} executed cells predate the later exploratory studies, which also ran the six neural detectors and a Great Expectations suite fitted on training rows on P-TAB through the unit executor (Section~\ref{sec:exploratory-program}); no one-class-SVM cell has run. Compatibility, implementation and execution are three different states, and only the last has produced a scientific estimate.
+The counts need explicit denominators. The registry holds \kDetectors{} detectors (3 rules, 8 classical, 6 neural). The protocol matrix adds \kNative{} native constraint baselines (sequence constraints, foreign-key integrity and schema-path rules), so \kNames{} distinct detector names appear in it, and it holds \kCells{} detector-protocol cells: the \kDetectors{} detectors on each of the five protocols, plus the native baselines on their own protocols. Of these cells, \kTechnical{} have an implemented technical path (\kExisting{} through the existing tabular adapter and \kAdapters{} through protocol adapters) and \kInappropriate{} are judged scientifically inappropriate. \kExecuted{} cells have been executed in the exploratory programme: nine detectors on P-TAB and on P-TS (Z-score, IQR, Isolation Forest, HBOS, ECOD, COPOD, PCA, KNN and LOF), and seven learned detectors plus the native baseline on each structural protocol. The \kExecuted{} executed cells predate the later exploratory studies, which also ran the six neural detectors and a Great Expectations suite fitted on training rows on P-TAB through the unit executor (Section~\ref{sec:exploratory-program}); no one-class-SVM cell has run. Compatibility, implementation and execution are three different states, and only the last has produced a scientific estimate.
 
 \begin{table}[t]
 \caption{Feature access per unit. Rule and learned detectors score the same featuriser output; the native baseline reads the structure directly.}
@@ -140,7 +140,6 @@ P-NEST & path & presence, type, depth, number and size of each leaf path & schem
 \end{tabular}
 \end{table}
 
-The flat Great Expectations suite on P-SEQ, P-REL and P-NEST is judged scientifically inappropriate (the counts are given above). The readiness ledger of the matrix lists \nCellsApproved{} cells as scientifically approved, a record made before the five units were approved on 2026-12-04; the executed cells are counted above.
 
 For temporal batches the learned detectors run on the batch profile, next to three label-free baselines. \texttt{constraint\_rules} learns declarative constraints from the reference batches in the manner of data-validation tools (schema present, null share, row-count range, freshness lag, duplicate share, column means within the range of reference means) and scores the largest normalised excess. \texttt{volume\_freshness} uses row count and freshness lag only. \texttt{distribution\_distance} standardises the per-column Kolmogorov--Smirnov distance to the pooled reference. A random scorer is the floor every detector must beat, and neural detectors are not run below $200$ reference batches and are recorded as not applicable, never as a low score.
 
@@ -227,60 +226,62 @@ The smallest effect of interest in force is a recall difference of $\Delta=0.05$
 \end{table}
 
 \paragraph{What the reserve could detect}
-The reserve holds \dUsable{} unused unexposed units, \dUsableStrict{} of them strictly eligible. Against \dReqReg{} required units this is a shortfall of \dDeficit{} counting all \dUsable{} (optimistic) and of \dDeficitStrict{} counting only the strictly eligible. With all \dUsable{} and the same assumptions (effective number \dReserveNEff), the smallest difference detected with $80\pct{}$ power is about \dMde{} in recall (\dMdeThree{} if three contrasts share the level; a normal approximation would give the optimistic \dMdeNormal). This is a sensitivity analysis for a sample size set by available resources, in the sense of Lakens~\cite{lakens2022sample}. The same source warns that effect estimates from small pilots are unreliable; the pilot is used here for the standard deviation, not to choose $\Delta$. Confirmation of a $0.05$ difference is therefore not possible with the reserve, and confirmatory execution is not authorised. The completed studies are exploratory.
+The reserve holds \dUsable{} unused unexposed units, \dUsableStrict{} of them strictly eligible. Against \dReqReg{} required units this is a shortfall of \dDeficit{} counting all \dUsable{} (optimistic) and of \dDeficitStrict{} counting only the strictly eligible. With all \dUsable{} and the same assumptions (effective number \dReserveNEff), the smallest difference detected with $80\pct{}$ power is about \dMde{} in recall (\dMdeThree{} if three contrasts share the level; a normal approximation would give the optimistic \dMdeNormal). This is a sensitivity analysis for a sample size set by available resources, in the sense of Lakens~\cite{lakens2022sample}. The same source warns that effect estimates from small pilots are unreliable; the pilot is used here for the standard deviation, not to choose $\Delta$. Confirmation of a $0.05$ difference is therefore not possible with the reserve, and the confirmatory study has not been conducted. The completed studies are exploratory.
 
 \paragraph{Dependence between units}
 The design effect $1.3$ is an assumption about units that share a provider. On the exploratory studies, the squared width ratio of provider-block to plain cluster intervals over the \dDeInformative{} informative intervals has median \dDeMedian, and \dDeSmall{} in the small-source study, where the largest providers weigh most. These intervals overlap and are weak evidence; a ratio of registry counts would say nothing about dependence.
 
 \subsection{Registered hypotheses}
 \label{sec:hypotheses}
-Each research question has a registered family of contrasts for the confirmatory design, which is locked (Table~\ref{tab:families}). Smallest effects of interest are recall $0.05$ (five more faults per hundred at a fixed number of alerts), average precision $0.05$, area under the ROC curve $0.02$ and a $20\pct{}$ relative change in burden and cost; no operator or cost study supports them, and they are provisional assumptions. Secondary alert budgets are $0.5$, $2$ and $5\pct{}$, and the secondary outcomes are the average precision (AP) at a standardised prevalence, ROC-AUC, false-positive burden, runtime and memory.
+Each research question has a registered family of contrasts for the confirmatory design, fixed before any confirmatory run (Table~\ref{tab:families}). Smallest effects of interest are recall $0.05$ (five more faults per hundred at a fixed number of alerts), average precision $0.05$, area under the ROC curve $0.02$ and a $20\pct{}$ relative change in burden and cost; no operator or cost study supports them, and they are provisional assumptions. Secondary alert budgets are $0.5$, $2$ and $5\pct{}$, and the secondary outcomes are the average precision (AP) at a standardised prevalence, ROC-AUC, false-positive burden, runtime and memory.
 
 \begin{table*}[t]
 \caption{The sixteen contrasts drafted on 2026-11-21 in five families, each family to be adjusted with Holm's step-down procedure~\cite{holm1979simple} at familywise $\alpha=0.05$, with what became of them.}
 \label{tab:families}
 \centering\footnotesize
-\begin{tabular}{@{}llL{5.0cm}rL{3.6cm}L{4.6cm}@{}}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llL{5.6cm}rL{3.8cm}L{4.8cm}@{}}
 \ltop
-\hd{Family} & \hd{RQ} & \hd{Contrasts} & \hd{$k$} & \hd{Status since 2026-12-04} & \hd{Exploratory evidence that bears on it}\\
+\hd{Family} & \hd{RQ} & \hd{Contrasts} & \hd{$k$} & \hd{Status after 2026-12-04} & \hd{Related exploratory evidence}\\
 \lmid
-First & RQ1 & rules against classical, classical against neural, rules against neural; recall at the matched budget, pooled over applicable protocols & 3 & one like-for-like rules-against-classical contrast on tabular and time-series units planned for confirmation; the rest exploratory & first, repetition, small-source, newly acquired tables, neural, factorial, information access; rank fusion (post hoc)\\
-Second & RQ2 & rules against the best prespecified learned family inside each of the five protocols & 5 & exploratory & structural study, mechanism variants, ten-condition extension (2026-12-22), batch diagnostic\\
-Third & RQ3 & label-free budget against training-prevalence threshold; chronological against random split & 2 & exploratory & annotated telemetry, threshold calibration, hybrid pipelines\\
-Fourth & RQ1 & the first family's contrasts on false-positive burden (log ratio) & 3 & exploratory; at a matched budget it restates recall & false-alert shares of the studies above\\
-Fifth & RQ4 & the first family's contrasts on fit and score time (log ratio) & 3 & exploratory & isolated cost, training-size cap\\
+First & RQ1 & Pairwise recall contrasts between rules, classical and neural detectors at the matched budget, pooled over applicable protocols & 3 & One rules-against-classical contrast (tabular and time series) kept for confirmation; others exploratory & First study, repetition, small sources, new tables, neural, factorial and information-access studies; rank fusion (post hoc)\\
+Second & RQ2 & Rules against the best prespecified learned family within each protocol & 5 & Exploratory & Structural study, mechanism variants, ten-condition extension, batch diagnostic\\
+Third & RQ3 & Label-free budget against training-prevalence threshold; chronological against random split & 2 & Exploratory & Annotated telemetry, threshold calibration, hybrid pipelines\\
+Fourth & RQ1 & First-family contrasts on false-positive burden (log ratio) & 3 & Exploratory; at a matched budget it restates recall & False-alert shares of the studies above\\
+Fifth & RQ4 & First-family contrasts on fitting and scoring time (log ratio) & 3 & Exploratory & Isolated-cost study, training-size cap\\
 \lbot
 \end{tabular}
 \end{table*}
 
-On 2026-12-04, before any detector had run on a pilot unit, the owner approved narrowing the confirmatory claim to one contrast: rules against classical detectors, like for like, on the tabular and time-series protocols. The sizing of Section~\ref{sec:capacity} covers that contrast only. A simulation of single, Bonferroni, Holm, fixed-sequence and conjunctive designs with three contrasts later found a familywise error between $0.041$ and $0.051$ under Holm and, for three true effects of $0.10$, a probability of about $0.70$ to $0.76$ of confirming all three with $109$ units. None of the sixteen contrasts, nor the narrowed one, has been tested confirmatorily.
+On 2026-12-04, before any detector had run on a pilot unit, the confirmatory analysis was narrowed to a single contrast: rules against classical detectors, like for like, on the tabular and time-series protocols. The sizing of Section~\ref{sec:capacity} covers that contrast only. A simulation of single, Bonferroni, Holm, fixed-sequence and conjunctive designs with three contrasts later found a familywise error between $0.041$ and $0.051$ under Holm and, for three true effects of $0.10$, a probability of about $0.70$ to $0.76$ of confirming all three with $109$ units. None of the sixteen contrasts, nor the narrowed one, has been tested confirmatorily.
 
 \subsubsection{Chronology}
 \label{sec:chronology}
-Table~\ref{tab:chronology} gives the order in which hypotheses and analyses were fixed. ``Registered'' means in this thesis that a protocol file was committed to the version-controlled repository before the runs it governs. No record was lodged with an external registry, so this is internal versioning and not preregistration in that sense.
+Table~\ref{tab:chronology} gives the order in which hypotheses and analyses were fixed. ``Registered'' means in this thesis that a protocol file was recorded under version control before the runs it governs. No record was lodged with an external registry, so this is internal versioning and not preregistration in that sense.
 \begin{table*}[t]
-\caption{Order of the main decisions, with what was already known at each. Dates are those of the repository records.}
+\caption{Order of the main decisions, with what was already known at each. Dates are those of the version-controlled records.}
 \label{tab:chronology}
 \centering\footnotesize
-\begin{tabular}{@{}lL{8.6cm}L{6.6cm}@{}}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lL{9.4cm}L{5.8cm}@{}}
 \ltop
-\hd{Date} & \hd{Record} & \hd{Known at that time}\\
+\hd{Date} & \hd{Decision or registration} & \hd{Outcomes already known}\\
 \lmid
-2026-11-20 & temporal-batch protocol with its four hypotheses & no batch result\\
-2026-11-21 & sixteen contrasts in five families drafted; compact batch profile added by amendment & no unit-level pilot result; full batch profile already run for the amendment\\
-2026-12-04 & owner approval of one confirmatory contrast; pilot protocol; first and structural studies registered & no detector result on a pilot unit\\
-2026-12-04 & float amendment of the first study & that the integer columns had failed; no result of the failed runs\\
-2026-12-05 & rank fusion registered (re-ranking of stored scores) & the first study's results: post hoc\\
-2026-12-05/06 & repetition on new tables; small-source study & earlier results\\
-2026-12-11 & descriptor re-analysis & headline outcomes of the earlier studies: post hoc\\
-2026-12-19 & conditional amendment of the smallest effect to $0.10$ (not in force) & the pilot result\\
-2026-12-19/20 & newly acquired tables, neural, tuning, training-size and factorial studies & earlier results\\
-2026-12-21/24 & information access, mechanism variants, ten-condition extension (12-22), telemetry, combination and calibration studies & earlier results\\
+2026-11-20 & Temporal-batch protocol with its four hypotheses & No batch result\\
+2026-11-21 & Sixteen contrasts drafted in five families; compact batch profile added by amendment & No unit-level pilot result; full batch-profile results\\
+2026-12-04 & Single confirmatory contrast selected; pilot protocol, first study and structural study registered & No detector result on a pilot unit\\
+2026-12-04 & Data-type amendment of the first study & Runs on integer columns had failed without a result\\
+2026-12-05 & Rank fusion of stored scores registered & First-study results (post hoc analysis)\\
+2026-12-05/06 & Repetition on new tables; small-source study & Earlier results\\
+2026-12-11 & Descriptor re-analysis & Headline outcomes of earlier studies (post hoc)\\
+2026-12-19 & Conditional amendment of the smallest effect to $0.10$ (not in force) & Pilot result\\
+2026-12-19/20 & New-table, neural, tuning, training-size and factorial studies & Earlier results\\
+2026-12-21/24 & Information-access, mechanism-variant, ten-condition, telemetry, combination and calibration studies & Earlier results\\
 \lbot
 \end{tabular}
 \end{table*}
 
-The temporal-batch protocol carries four hypotheses of its own, written before its runs and treated as exploratory on the plumbing pilot:
+The temporal-batch protocol carries four hypotheses of its own, written before its runs and treated as exploratory on the batch diagnostic:
 first, constraint rules reach a recall of at least $0.9$ at the $5\pct{}$ budget on partial load, duplicate load, stale batch, null spike and schema drop at medium and high severity;
 second, constraint rules find silent corruption and low-severity distribution shift less often than the best learned detector, by a recall gap of at least $0.2$;
 third, no single family has the best median recall for every mechanism;

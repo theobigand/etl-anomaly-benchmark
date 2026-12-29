@@ -85,3 +85,5 @@ data/experimental/
 slides/tech/png/
 slides/tech/contact-*.png
 slides/node_modules/
+# standalone presentations, rebuilt by `make slides`
+slides/presentations/

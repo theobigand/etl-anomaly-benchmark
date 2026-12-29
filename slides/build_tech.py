@@ -12,6 +12,7 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from kit import *  # noqa: E402,F403
+import standalone  # noqa: E402
 
 REGISTER = json.loads((HERE.parent / "docs/architecture/technology_register.json").read_text())["technologies"]
 
@@ -65,15 +66,15 @@ def build():
         ("Provenance group", "All files derived from one upstream source. Linked groups form a cluster, the unit of inference."),
         ("Pinned views", "Each view carries a SHA-256 digest in a manifest; a rebuild is accepted only if the digest matches."),
         ("Licence record", "A source whose terms forbid this use is recorded as ineligible. Raw data are not redistributed."),
-        ("Exposure ledger", "A cluster that a detector or injection has touched can no longer serve confirmation."),
-    ], ["The catalog answers where each number came from.", "[step 1] Counting is by origin, not by file.", "[step 2] A changed file is refused.",
+        ("Exposure record", "A cluster that a detector or injection has touched can no longer serve confirmation."),
+    ], ["The catalogue answers where each number came from.", "[step 1] Counting is by origin, not by file.", "[step 2] A changed file is refused.",
         "[step 3] Licences are checked per source.", "[step 4] Exposure is what protects the reserve."])
-    chain(deck, "engine", "paper", "Execution", "The unit executor fails closed", [
-        ("Before any data is opened", ["Validate configuration", "Check scope registry", "Check unit approval", "Match authorization digest"]),
+    chain(deck, "engine", "paper", "Execution", "The unit executor stops on any mismatch", [
+        ("Before any data is opened", ["Validate configuration", "Check study purpose", "Check registered unit", "Match configuration digest"]),
         ("Run", ["Verify view digest", "Partition", "Inject into test", "Fit and score", "Persist once"]),
-    ], "One group per run. A finished run with the same configuration digest is returned unchanged; a failed run writes a failure record. The confirmatory purpose cannot be scoped.", [
-        "One entry point runs the whole lifecycle, so there is no second path that skips a gate.",
-        "[step 1] A request from a front end is not an approval.",
+    ], "One group per run. A finished run with the same configuration digest is returned unchanged; a failed run writes a failure record. No confirmatory configuration is registered.", [
+        "One entry point runs the whole lifecycle, so there is no second path that skips a check.",
+        "[step 1] A request from a front end cannot change the registered configuration.",
         "[step 2] Failures stay in the attempt log and are never turned into numbers.",
     ])
     rows(deck, "contracts", "ink", "Execution", "Detectors and faults meet through two contracts", [
@@ -98,12 +99,12 @@ def build():
         "The scenario is synthetic orders, chosen so that every failure can be injected on purpose.",
         "[step 1] Four connectors.", "[step 2] The batch path.", "[step 3] The streaming path.",
     ])
-    rows(deck, "orchestration", "ink", "Data processing", "Orchestration runs work; it grants no permission", [
-        ("Apache Airflow", f"Schedules the pipeline and job stages with bounded retries and a permanent-failure path. Register status: {status('Apache Airflow')}."),
+    rows(deck, "orchestration", "ink", "Data processing", "Orchestration schedules work and changes no result", [
+        ("Apache Airflow", f"Schedules the pipeline and job stages with bounded retries and a permanent-failure path. Status: {status('Apache Airflow')}."),
         ("DuckDB and dbt", "DuckDB is the default engine; dbt models the research and operational warehouse with declared grains and data tests."),
         ("Spark, PostgreSQL", f"Compared on synthetic workloads under one memory limit with identical results. Status: {status('Apache Spark (local mode)')}; no automatic engine choice."),
         ("Why", "The smallest engine that fits one laptop; the larger ones are shown to work, not assumed to be needed."),
-    ], ["Choice of engine is an engineering question here, not a result.", "[step 1] Airflow cannot authorize a scientific run.",
+    ], ["Choice of engine is an engineering question here, not a result.", "[step 1] Airflow schedules work; it does not decide what may be evaluated.",
         "[step 2] The warehouse copies values and computes no scientific result.", "[step 3] Single-machine checks, not benchmarks of the engines.", "[step 4] No scale claim."])
     chain(deck, "observability", "paper", "Observability", "A failed run leads to its trace", [
         ("Signal path", ["Services", "OpenTelemetry", "Grafana Alloy", "Loki, Tempo, Prometheus", "Grafana dashboards and alerts"]),
@@ -128,7 +129,7 @@ def build():
         "[step 4] These limits come with the feature."])
     rows(deck, "numbers", "ink", "Analytics", "Numbers reach readers only through generators", [
         ("Publication facts", "The manuscript and both decks read generated values; tests compare them with stored evidence."),
-        ("KPI catalog", "Each ratio names its denominator; a missing source shows as not available."),
+        ("KPI catalogue", "Each ratio names its denominator; a missing source shows as not available."),
     ], ["One path from evidence to page.", "[step 1] No hand-typed results.", "[step 2] No silent zeros."])
     groups = {}
     for tech in REGISTER:
@@ -167,6 +168,8 @@ def main(argv):
         md += [p + "\n" for p in s["notes"]]
         tsv.append("\t".join(map(str, [s["num"], s["key"], s["theme"], s["layout"], s["steps"], "", s["section"], s["title"] or ""])))
     files = {"deck.html": html_, "notes.md": "\n".join(md), "inventory.tsv": "\n".join(tsv) + "\n"}
+    standalone.write((out if check else HERE) / "presentations", "technical", "Thesis technical companion", deck.slides, css, js,
+                     "ESILV M2 Data and AI · Technical companion")
     for name, text in files.items():
         (out / name).write_text(text, encoding="utf-8")
     print(f"tech/deck.html: {len(deck.slides)} slides")

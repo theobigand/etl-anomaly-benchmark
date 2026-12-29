@@ -90,10 +90,10 @@ def build(deck, d):
             st += G(ic + T(x + 52, y, op.replace("_", " "), 28, "t-fault" if foc else "") + T(x + 52, y + 32, gl, 22, "tx m"), i + 1, "rise", d=60 + kx * 70)
         inner += st
         hl = G(f'<rect x="{(cw+gap)-12}" y="{160+3*96-40}" width="{cw+24}" height="88" rx="14" class="k s-fault" style="stroke-width:4"/>', 4, "pop")
-    cap = G(T(0, 540, "Placement on the ETL path is the author's reading, for orientation. Operators are those registered for the temporal-batch path.", 22, "tx m"), 1, "fade")
+    cap = G(T(0, 540, "Placement on the ETL path is indicative, for orientation. Operators are those registered for the temporal-batch path.", 22, "tx m"), 1, "fade")
     body = svg(1440, 560, inner + hl + cap + G(T(0, 584, "The ringed one is the hardest to see: nothing in any single row betrays it.", 26, "t-fault"), 4, "rise"), "Eight batch-level fault operators placed on extract, transform and load", 80, 236)
     deck.add("faults", "paper", "Motivation", "Eight batch-level faults enter at three ETL stages", body, [
-        "To study detectors you need faults you control. The registry defines eight batch-level operators. I placed them where in an ETL path they would typically arise. That placement is my own reading, to give you a picture, not a measured classification.",
+        "To study detectors you need faults you control. The registry defines eight batch-level operators. I placed them where in an ETL path they would typically arise. The placement is an interpretation that gives orientation, not a measured classification.",
         "[step 1] Extract: a stale batch is loaded again, or the source population shifts.",
         "[step 2] Transform: nulls spike, a column disappears, units change, or values are corrupted while the form stays intact.",
         "[step 3] Load: part of the batch is lost, or the batch lands twice.",
@@ -139,7 +139,7 @@ def build(deck, d):
 
     # ---------------------------------------------------------------- 6 contributions
     V, O = F["verification"], F["observability"]
-    contrib = [("1", "A provenance-grouped corpus with a stage-by-stage readiness ledger", 1),
+    contrib = [("1", "A provenance-grouped corpus with a stage-by-stage readiness registry", 1),
                ("2", f"A protocol engine and an {R['detector_cells_total']}-cell detector applicability matrix", 1),
                ("3", "A platform around it: data engineering, orchestration, MLOps, observability, AIOps, analytics", 2),
                ("4", f"A live {O['e2e_steps_verified']}-step observability run and exploratory AIOps on {F['aiops_v2']['episodes_total']} synthetic episodes", 3),
@@ -240,7 +240,7 @@ def build(deck, d):
         "[step 1] The tabular categories: flat, categorical or mixed, and transactional.",
         "[step 2] Time series and event sequences, the two where order matters.",
         "[step 3] Relational and nested records, the two where structure matters.",
-        f"Adding the columns gives {n_p}. The category tells you which protocol reads the data, which is the next slide.",
+        f"Adding the columns gives {n_p}. The category tells you which protocol reads the data.",
     ], steps=3, layout="dot field")
 
     # ---------------------------------------------------------------- 10 protocols
@@ -271,7 +271,7 @@ def build(deck, d):
         else:
             g += shape("c", cx, cy - 55, 14, "fg", hollow=True) + shape("c", cx - 55, cy, 14, "fg", hollow=True) + shape("c", cx + 55, cy, 14, "fg", hollow=True) + shape("c", cx - 85, cy + 55, 12, "fg", hollow=True) + shape("c", cx - 25, cy + 55, 12, "fg", hollow=True)
             g += f'<path d="M{cx} {cy-41}L{cx-55} {cy-14}M{cx-55} {cy+14}L{cx-25} {cy+43}" class="k s-{role}" style="stroke-width:6"/><path d="M{cx} {cy-41}L{cx+55} {cy-14}M{cx-55} {cy+14}L{cx-85} {cy+43}" class="k2 s-fg"/>'
-        g += T(x, 296, nm, 40) + T(x, 336, f"unit: {unit}", 24, "tx m") + T(x, 436, str(pp[nm]), 72, "t-" + role) + T(x + 146, 436, "participations", 21, "tx m")
+        g += T(x, 296, nm, 40) + T(x, 336, f"unit: {unit}", 24, "tx m") + T(x, 416, str(pp[nm]), 72, "t-" + role) + T(x, 460, "participations", 21, "tx m")
         inner += G(g, stp, "rise", d=(i % 3) * 80)
     inner += G(f'<path d="M0 470H1440" class="k2 s-mut" style="stroke-width:2"/>' +
                T(0, 520, "Temporal batch", 40) + T(0, 560, "unit: the whole load", 24, "tx m"), 3, "rise")
@@ -295,7 +295,7 @@ def build(deck, d):
             ("outcome_exposed_exploratory", "Outcome-exposed", "fault", "solid"),
             ("below_floor_descriptive_or_sensitivity", "Below structural floor", "alt", "solid"),
             ("unit_pilot_candidate", "Unit pilot candidates", "ok", "hatch"),
-            ("technical_plumbing_calibration", "Plumbing", "fg", "solid")]
+            ("technical_plumbing_calibration", "Software checks", "fg", "solid")]
     assert sum(co[k]["groups"] for k, *_ in segs) == n_g
     sc = 1440 / n_g
     x = 0
@@ -309,7 +309,7 @@ def build(deck, d):
         pos, lx, anc = lab_pos[i]
         lx = x if lx is None else lx
         col = "t-" + role if role != "fg" else ""
-        off = 0 if anc == "end" else len(num) * 32 + 14
+        off = 0 if anc == "end" else len(num) * 34 + 22
         sgn = -1 if anc == "end" else 1
         if pos == "up":
             txt = T(lx, -70, num, 56, col, anc) + T(lx + off, -66, nm, 24, "tx", anc) + T(lx + off, -38, f"{co[k]['clusters']} clusters", 21, "tx m", anc)
@@ -326,7 +326,7 @@ def build(deck, d):
                 conn = f'<path d="M{x+w/2-2:.0f} 120V{y0-52}" class="k2 s-fg"/>'
         inner += G(shp + txt + conn, i + 1, "rise")
         x += w
-    inner += G(T(0, 440, "Disjoint cohorts as allocated, before any detector result; later studies exposed more. Coverage is on slide 35.", 24, "tx m"), 5, "fade")
+    inner += G(T(0, 440, "Disjoint cohorts as allocated, before any detector result; later studies exposed more.", 24, "tx m"), 5, "fade")
     body = svg(1440, 560, '<g transform="translate(0,120)">' + inner + "</g>", f"Stacked bar of {n_g} groups in five disjoint cohorts", 80, 250)
     deck.add("cohorts", "ink", "Corpus", "Data that designs a protocol stays apart from data that confirms it", body, [
         f"A corpus of this size is useful only if the data used to design a protocol is kept apart from the data that confirms it. The allocation policy splits the {n_g} groups into five disjoint cohorts.",
@@ -334,7 +334,7 @@ def build(deck, d):
         f"[step 2] At allocation time, {co['outcome_exposed_exploratory']['groups']} outcome-exposed groups, kept for external validity and never mixed into the confirmatory claim.",
         f"[step 3] {co['below_floor_descriptive_or_sensitivity']['groups']} groups fall below a structural floor and are descriptive or sensitivity only.",
         f"[step 4] {co['unit_pilot_candidate']['groups']} are candidates for a unit pilot; the hatching marks that they are still candidates.",
-        f"[step 5] {co['technical_plumbing_calibration']['groups']} are plumbing groups used to calibrate the machinery. This is a design, and it does not depend on any detector result, because none existed when it was made.",
+        f"[step 5] {co['technical_plumbing_calibration']['groups']} groups are used only to check and calibrate the software. This is a design, and it does not depend on any detector result, because none existed when it was made.",
     ], steps=5, layout="stacked bar")
 
     # ---------------------------------------------------------------- 12 experimental design (partition + injection)
@@ -359,7 +359,7 @@ def build(deck, d):
            f'<rect x="{14*56+60-10}" y="{uy-14}" width="{3*56-6+8}" height="72" rx="10" class="k s-ok f-none"/>' + T(14 * 56 + 60, uy - 30, "validation: 15%", 24, "t-ok") +
            f'<rect x="{17*56+120-10}" y="{uy-14}" width="{3*56-6+8}" height="72" rx="10" class="k s-alt f-none"/>' + T(17 * 56 + 120, uy - 30, "test: 15%", 24, "t-alt"), 2, "fade")
     seal = G(f'<rect x="{17*56+120-6}" y="{uy-8}" width="{3*56-6}" height="60" fill="url(#hatch-white)" opacity=".9"/>' +
-             T(17 * 56 + 120 - 6, uy + 100, "sealed until the run is authorised", 22, "tx"), 3, "rise")
+             T(17 * 56 + 120 - 6, uy + 100, "sealed until the confirmatory run", 22, "tx"), 3, "rise")
     inj = ""
     for u in (17, 19):
         x = u * 56 + dx_units[u] + 22
@@ -375,7 +375,7 @@ def build(deck, d):
         "The experimental design has three rules that I fix before any run.",
         "[step 1] The units of one source group, in order. For a table these are rows, for a time series windows, and so on. Twenty units here for illustration.",
         "[step 2] First, the partition: seventy, fifteen, fifteen, leak-free. For the temporal-batch path the split is by time instead.",
-        "[step 3] The test part is sealed. It is not read until the run is authorised.",
+        "[step 3] The test part is sealed. It is not read before the confirmatory run.",
         "[step 4] Second, injection happens after the split. The faults go into the test units only; train and validation stay clean.",
         "[step 5] Third, decisions. In the unit studies a detector alerts on the highest test scores, a number fixed by the budget, without reading a label. On temporal batches the threshold is the 0.95 quantile of clean validation scores.",
     ], steps=5, frames=(2, 4, 5), layout="partition animation")
@@ -403,7 +403,7 @@ def build(deck, d):
         "Each protocol has its own set of fault mechanisms, because a fault that makes sense in a table is not a fault in a graph of relationships.",
         f"[step 1] Tabular, time-series and sequence mechanisms: {len(ops['P-TAB'])}, {len(ops['P-TS'])} and {len(ops['P-SEQ'])}. Missing values and duplicate rows for tables, level shifts and gradual drift for time series, order violations and missing events for sequences.",
         f"[step 2] Relational, nested and batch mechanisms: {len(ops['P-REL'])}, {len(ops['P-NEST'])} and {len(ops['Batch'])}. Referential violations for relations, missing required fields for nested records, partial and duplicate loads for batches.",
-        f"Together they make {tot}. They are read from the ledger, not typed in. Detectors are compared on how many of them they can see, not on one pooled score.",
+        f"Together they make {tot}. They are read from the registry, not typed in. Detectors are compared on how many of them they can see, not on one pooled score.",
     ], steps=2, layout="columns of chips")
 
     # ---------------------------------------------------------------- 14 visibility ceiling
@@ -557,5 +557,5 @@ def build(deck, d):
         "[step 2] Those inner units are repeated measures. They tighten the estimate for the group and nothing more.",
         "[step 3] So the comparison is paired. For each source cluster I compute one metric difference between two detector families at a matched alert budget. The sample size is the number of groups within a stratum.",
         "[step 4] Groups with declared shared lineage form a cluster; clusters that share a curator remain dependent, so the effective sample is smaller than the group count.",
-        "[step 5] Multiple comparisons are handled with Holm or Bonferroni. The backup slides give the formulae.",
+        "[step 5] Multiple comparisons are handled with Holm or Bonferroni.",
     ], steps=5, layout="hierarchy")

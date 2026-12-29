@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Render deck.html with headless Chrome (local only).  python3 slides/render.py [png|pdf|sheet|all] [slide numbers]
+"""Render deck.html with headless Chrome (local only).  python3 slides/render.py [png|pdf|sheet|standalone|all] [slide numbers]
 png: one 1600x900 PNG per slide (final state) in png/ ; pdf: deck.pdf with the final state of every slide plus selected
-sequence frames ; sheet: contact sheets (ImageMagick montage) ; all: png + sheet + pdf."""
+sequence frames ; sheet: contact sheets (ImageMagick montage) ;
+standalone: presentations/presentation-*.pdf from the files build.py and build_tech.py write ; all: png + sheet + pdf."""
 import pathlib, subprocess, sys, shutil
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -58,6 +59,12 @@ def pdf():
     chrome("--virtual-time-budget=6000", "--no-pdf-header-footer", f"--print-to-pdf={DECK / 'deck.pdf'}", f"{URI}?print")
 
 
+def standalone():
+    """One PDF per standalone presentation, one page per slide."""
+    for page in sorted((HERE / "presentations").glob("presentation-*.html")):
+        chrome("--virtual-time-budget=6000", "--no-pdf-header-footer", f"--print-to-pdf={page.with_suffix('.pdf')}", f"{page.as_uri()}?print")
+
+
 def sheet():
     files = sorted(PNG.glob("slide-*.png"))
     for part, chunk in enumerate([files[i:i + 12] for i in range(0, len(files), 12)], 1):
@@ -73,3 +80,5 @@ if __name__ == "__main__":
         sheet()
     if mode in ("pdf", "all"):
         pdf()
+    if mode == "standalone":
+        standalone()

@@ -61,7 +61,7 @@ def test_authored_text_has_no_em_dash():
 
 
 @pytest.mark.browser
-@pytest.mark.parametrize("script", ["layout", "motion", "axe"])
+@pytest.mark.parametrize("script", ["layout", "motion", "axe", "standalone"])
 def test_rendered_deck_passes_the_qa_scripts(script):
     done = subprocess.run(
         [sys.executable, str(SLIDES / "qa.py"), script],
@@ -84,6 +84,22 @@ def test_each_oral_path_fits_its_duration():
     text = (SLIDES / "deck.html").read_text(encoding="utf-8")
     found = r"data-paths=\"([^\"]*)\".*?<aside class=\"notes\" hidden>(.*?)</aside>"
     slides = re.findall(found, text, re.S)
-    for path, minutes in (("brief", 10), ("core", 20), ("standard", 31)):
+    for path, minutes in (("brief", 10), ("core", 20), ("standard", 30)):
         words = sum(len(re.sub("<[^>]+>", " ", n).split()) for p, n in slides if path in p.split())
         assert 0 < words <= 150 * minutes, (path, words)
+
+
+def test_each_standalone_presentation_holds_only_its_slides_within_its_budget():
+    for script in ("build.py", "build_tech.py"):
+        cmd = [sys.executable, str(SLIDES / script)]
+        subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True)
+    slide = r'<section class="slide [^>]*id="s-([\w-]+)"'
+    built = (SLIDES / "presentations").glob("*.html")
+    decks = {p.stem.removeprefix("presentation-"): re.findall(slide, p.read_text()) for p in built}
+    timed = {name: len(keys) for name, keys in decks.items() if name.endswith("min")}
+    assert timed == {"10min": 10, "20min": 19, "30min": 30}
+    assert set(decks["10min"]) <= set(decks["20min"]) <= set(decks["30min"]) <= set(decks["full"])
+    assert len(decks["full"]) == len(ROWS)
+    assert set(decks) == {"10min", "20min", "30min", "full", "technical"}
+    for keys in decks.values():
+        assert keys[0] == "title" and len(set(keys)) == len(keys)

@@ -16,7 +16,7 @@ Why two planes: an operational convenience must never be able to change a scient
 
 ## 3  Every source is pinned before it is used
 
-The catalog answers where each number came from.
+The catalogue answers where each number came from.
 
 [step 1] Counting is by origin, not by file.
 
@@ -26,11 +26,11 @@ The catalog answers where each number came from.
 
 [step 4] Exposure is what protects the reserve.
 
-## 4  The unit executor fails closed
+## 4  The unit executor stops on any mismatch
 
-One entry point runs the whole lifecycle, so there is no second path that skips a gate.
+One entry point runs the whole lifecycle, so there is no second path that skips a check.
 
-[step 1] A request from a front end is not an approval.
+[step 1] A request from a front end cannot change the registered configuration.
 
 [step 2] Failures stay in the attempt log and are never turned into numbers.
 
@@ -68,11 +68,11 @@ The scenario is synthetic orders, chosen so that every failure can be injected o
 
 [step 3] The streaming path.
 
-## 8  Orchestration runs work; it grants no permission
+## 8  Orchestration schedules work and changes no result
 
 Choice of engine is an engineering question here, not a result.
 
-[step 1] Airflow cannot authorize a scientific run.
+[step 1] Airflow schedules work; it does not decide what may be evaluated.
 
 [step 2] The warehouse copies values and computes no scientific result.
 

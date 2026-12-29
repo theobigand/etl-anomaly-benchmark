@@ -81,7 +81,7 @@ def build(deck, d):
     pct = lambda x: f"{100 * x:.0f}%"
     rows = [
         ["Balance-sheet line never loaded", "no row to score",
-         f"form additions: all {nu['form_identities']['affected']} reports"],
+         f"form additions: all {nu['form_identities']['affected']:,} reports"],
         ["Values dropped by a new defect", "no row to score",
          f"previous release, input lines: {100 * rb['line_coverage']['recall']:.1f}%"],
         ["Operator written as owner", "missed by all four",
