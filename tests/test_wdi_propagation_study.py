@@ -1,4 +1,4 @@
-"""A uniform scale fault shows at its joint, and not when only affected years are read."""
+"""A uniform unit fault shows at its joint, and not when only affected years are read."""
 
 import io
 import zipfile
