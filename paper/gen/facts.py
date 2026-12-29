@@ -1075,6 +1075,14 @@ put("wdStepFull", _wg["all_years", "components", 1000.0]["step"], ".2f")
 put("wdAllInternal", max(_wg["all_years", "every_amount", 1000.0][c]
                          for c in ("step", "parts_and_whole", "second_calculation")), ".2f")
 put("wdAllHistory", _wg["all_years", "every_amount", 1000.0]["previous_release"], ".2f")
+_cal = _wd["calibration"]
+for _k, _n in (("other_countries", "Other"), ("earlier_years", "Past")):
+    _f = [v for r in _cal[_k] for v in r["false_alerts"].values()]
+    put(f"wdCal{_n}Lo", min(_f), ".2f")
+    put(f"wdCal{_n}Hi", max(_f), ".2f")
+_f = [r["detected"]["parts_and_whole"] for r in _cal["earlier_years_contaminated"]]
+put("wdCalDirtyPartsLo", min(_f), ".2f")
+put("wdCalDirtyPartsHi", max(_f), ".2f")
 import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
@@ -1097,6 +1105,10 @@ with plt.rc_context({"font.size": 7}):
                                ("parts against GDP", "parts_and_whole", "ks-"),
                                ("peer comparison", "peer_comparison", "C0^--")):
         _b2.plot([r["year"] for r in _time], [r[_key] for r in _time], _style, label=_lab, ms=3.5)
+    _a.axhline(0.05, color="0.5", lw=0.8, ls=":", label="background alert rate (0.05)")
+    _b2.axhline(0.05, color="0.5", lw=0.8, ls=":")
+    _b2.annotate("recovery", (2014, 1.0), (2014.35, 0.72), arrowprops={"arrowstyle": "->", "lw": 0.6})
+    _b2.annotate("onset", (2010, 1.0), (2008.3, 0.72), arrowprops={"arrowstyle": "->", "lw": 0.6})
     _b2.axvspan(2009.5, 2013.5, color="0.9", zorder=0)
     _b2.set(xlabel="year; every country faulty in 2010 to 2013 (shaded)", ylabel="share flagged",
             ylim=(-0.04, 1.08))

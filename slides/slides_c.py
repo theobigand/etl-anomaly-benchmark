@@ -47,7 +47,7 @@ def build(deck, d):
     sv += T(0, len(stg) * 62 + 30, "A stage needs the earlier one. Exploratory runs (183 groups) are not ledger entries, hence the zeros.", 22, "tx m")
     bk("b1", "paper", "Backup: accounting", "Seven stages per group, counted from the ledger", svg(1440, 560, sv, "Groups per ledger stage", 80, 240), [
         "Each group moves through seven stages in the ledger: from acquired to evaluated. A group can be technically executable while nothing is scientifically authorised.",
-        "Counts come from the utilisation ledger of 2026-11-26, before the exploratory studies of 2026-12-05; the empty bars were empty at that date. Current dispositions are on slide 34."], "bar list")
+        "Counts come from the utilisation ledger of 2026-11-26, before the exploratory studies of 2026-12-05; the empty bars were empty at that date. Current dispositions are on slide 35."], "bar list")
 
     # per category
     bc = L["summary"]["by_category"]

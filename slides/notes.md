@@ -116,7 +116,7 @@ A corpus of this size is useful only if the data used to design a protocol is ke
 
 [step 4] 24 are candidates for a unit pilot; the hatching marks that they are still candidates.
 
-[step 5] 5 are plumbing groups used to calibrate the machinery. This is a design, and it does not depend on any detector result, because none exists.
+[step 5] 5 are plumbing groups used to calibrate the machinery. This is a design, and it does not depend on any detector result, because none existed when it was made.
 
 ## 12  Partition first, inject second, fit on train only  (partition animation, blue, 5 steps)
 
@@ -598,7 +598,7 @@ Backup material for questions. Nothing here adds a claim beyond the main slides.
 
 Each group moves through seven stages in the ledger: from acquired to evaluated. A group can be technically executable while nothing is scientifically authorised.
 
-Counts come from the utilisation ledger of 2026-11-26, before the exploratory studies of 2026-12-05; the empty bars were empty at that date. Current dispositions are on slide 34.
+Counts come from the utilisation ledger of 2026-11-26, before the exploratory studies of 2026-12-05; the empty bars were empty at that date. Current dispositions are on slide 35.
 
 ## B3  Per-category ledger  (table, paper, 0 steps)
 
