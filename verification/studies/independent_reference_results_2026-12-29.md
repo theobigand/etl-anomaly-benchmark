@@ -20,6 +20,10 @@ exploratory, one incident.
 | largest earlier disagreement | 9 of 19 | 0 of 81 | 0 of 20 | 12 of 5,000 |
 | 99th percentile | 15 of 19 | 1 of 81 | 0 of 20 | 91 of 5,000 |
 
+- Three quantities differ: **coverage** 19 of 22 wrong currencies (0.86); **recall where a reference exists** 9 and 15 of
+  19 (0.47, 0.79); **recall over all wrong currencies** 9 and 15 of 22 (0.41, 0.68).
+- The share of flags on wrong cells describes a five-day window chosen around a known fault. It is not a precision that a
+  deployed check could expect.
 - Inside the Federal Reserve's own publication the jump check flagged 3 of the 25 wrong cells and the index checks
   none. An outside measurement of the same market reaches wrong values that every internal relation accepted.
 - Localisation: all 9, and 15 of 16, flags of 3 to 7 August fall on wrong cells. This is state detection of the day,

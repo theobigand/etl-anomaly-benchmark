@@ -1135,6 +1135,7 @@ with plt.rc_context({"font.size": 7}):
 # Outside reference for the August exchange rates.
 _er = j(_ev / "independent_reference_2026-12-29/report.json")["european_central_bank"]["currencies"]
 put("extRef", _er["largest"]["affected_with_reference"], "d")
+put("extAffected", len(j(_ev / "independent_reference_2026-12-29/report.json")["european_central_bank"]["affected_currencies"]), "d")
 put("extOther", _er["largest"]["unaffected_cells"], "d")
 for _p, _n in (("largest", "Largest"), ("q99", "Q")):
     put(f"ext{_n}Hit", len(_er[_p]["affected_flagged"]), "d")
