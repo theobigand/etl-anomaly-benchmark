@@ -306,7 +306,7 @@ def injected(country: pd.DataFrame, series: str, years: list[int], factor: float
 
 
 def countries(current: pd.DataFrame, previous: pd.DataFrame) -> dict:
-    """Countries with GDP and its value-added components in every year, with their earlier values."""
+    """Countries with GDP and value added in every year, with their earlier values."""
     tables = {}
     for name, part in current.reindex(columns=YEARS).groupby(level="country"):
         part = part.droplevel("country")
