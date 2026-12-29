@@ -524,13 +524,13 @@ These are processing faults that one open pipeline fixed, rebuilt from its publi
 
 Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
-A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At two other producers, one documented fault each: history could not see the one in workforce data; in a survey signal a check saw the joint between wrong and right days. Isolated cases, no ranking of detectors.
+A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At two other producers, one documented fault each: history could not see the one in workforce data; in a survey signal a check saw the joint between wrong and right days. Impossible values and half-applied faults show in one publication; uniform small ones do not. Isolated cases, no ranking.
 
 ## 47  How revisions decide where to alert  (table, paper, 0 steps)
 
 The check compares the output with its own copy of the source. If every load disagrees a little, alerting on any difference alerts on everything, so a calibrated cutoff is needed, and it hides losses smaller than the usual disagreement.
 
-Real sources do not revise alike. Two publishers revise few loads, so alerting on any difference works. Two revise almost every load: then it alerts on everything, and the calibrated cutoff misses its budget and finds little. On the workforce data, comparing totals by age group still finds the loss, because revisions cancel in totals. Scoring how large each record's difference is did not help.
+Real sources do not revise alike. Two publishers revise few loads, so alerting on any difference works. Two revise almost every load: then it alerts on everything, and the calibrated cutoff misses its budget and finds little. On the workforce data, comparing totals by age group still finds the loss, because revisions cancel in totals. The size of a change reveals zeroed values, not moderate ones.
 
 A log of revised keys lets the check say it cannot tell, but it can never call a fault on a revised record, and one producer's published list covers under a quarter of the changes. All faults here are injected.
 
@@ -574,7 +574,7 @@ These limits are why the claims on the next slide are narrow.
 
 [step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: 57 clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.
 
-[step 2] Three: the natural faults come from two public pipelines and were read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.
+[step 2] Three: natural faults come from one pipeline with several incidents and isolated cases elsewhere, all read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.
 
 [step 3] Six: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Seven: mutation testing assures code, not design. Eight: all measurements come from one laptop.
 
@@ -584,7 +584,7 @@ To conclude, three statements.
 
 [step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why there are five protocols and a temporal-batch path.
 
-[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of 235 groups, the engine and the platform behind it are built and checked.
+[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of 235 groups, the engine and the platform behind it are built and checked. On real pipeline faults, what found them was a reference from outside the table.
 
 [step 3] Third, the sealed confirmatory run has not been taken: the corpus has 22 usable unexposed clusters against 416 required, and it has not been authorised. The instrument works and has produced exploratory evidence. It is not a ranking of detectors, and I would rather you hold me to that sentence.
 

@@ -1046,6 +1046,16 @@ _cc = j(_ev / "covidcast_incident_2026-12-28/report.json")["smoothed_tested_14d"
 put("ccWithin", _cc["faulty"], ".2f")
 put("ccWithinCorrect", _cc["correct"], ".2f")
 put("ccWithinBefore", _cc["earlier_max"], ".2f")
+_vs = pd.read_csv(_ev / "value_size_2026-12-29/over_pairs.csv.gz")
+_vs = _vs[(_vs.score == "unusual") & (_vs.point == "percentile_5") & (_vs.share == 0.01)]
+for _n, _f in (("Change", "change_0.1"), ("Zero", "zeroed")):
+    for _u, _s in (("LEHD", "Lehd"), ("JHU", "Jhu")):
+        put(f"vs{_n}{_s}", _vs[(_vs.unit == _u) & (_vs.fault == _f)].recall.iloc[0], ".2f")
+_dp = j(_ev / "delphi_incidents_2026-12-29/report.json")
+_nat = _dp["national"]["large_errors"]
+put("dpNatFound", len(_nat["checks"]["within_states"]["fired"]), "d")
+put("dpNatIssues", len(_nat["issues"]), "d")
+put("dpStatesDown", max(v[0] for v in _dp["cumulative"]["regions_decreasing"].values()), "d")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")

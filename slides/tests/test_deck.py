@@ -77,3 +77,13 @@ def test_the_technical_companion_matches_its_generator():
     command = [sys.executable, str(SLIDES / "build_tech.py"), "--check"]
     done = subprocess.run(command, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr
+
+
+def test_each_oral_path_fits_its_duration():
+    """Words of the speaker notes on a path, at 150 words a minute at most, fit the format."""
+    text = (SLIDES / "deck.html").read_text(encoding="utf-8")
+    found = r"data-paths=\"([^\"]*)\".*?<aside class=\"notes\" hidden>(.*?)</aside>"
+    slides = re.findall(found, text, re.S)
+    for path, minutes in (("brief", 10), ("core", 20), ("standard", 31)):
+        words = sum(len(re.sub("<[^>]+>", " ", n).split()) for p, n in slides if path in p.split())
+        assert 0 < words <= 150 * minutes, (path, words)

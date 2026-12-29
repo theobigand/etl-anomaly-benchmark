@@ -49,3 +49,13 @@ coarser unit, or on keys alone, helps for some faults on one producer. The quest
 **Limits.** One evaluated pair per workforce state, so nothing about stability over time. Faults are injected. Additional
 and repeated records are indistinguishable to these scores and reported once. Categorical attributes were not evaluated:
 the retained inputs compare numeric measures only.
+
+## Amendment, 2026-12-29: the secondary maximum and 95th percentile were saturated too
+
+The size-1 ceiling given to missing and added records affects every size summary, not only the primary. On clean
+loads the maximum equals 1 in all workforce loads and 44% of Johns Hopkins loads, the 95th percentile in 81% and 15%.
+Their recall of 0.00 is therefore a property of the specification, **not** evidence that change sizes carry no
+information. The sentence above that no per-record summary finds these faults stands for the sum and median only, and
+the closing answer is narrowed accordingly. The follow-up registered on 2026-12-29, without absent records or a
+ceiling, is in `value_size_results_2026-12-29.md`: moderate changes are still missed; zeroed values are found. Original
+text and outputs are unchanged.
