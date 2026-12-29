@@ -654,6 +654,8 @@ First line of each module docstring and its public functions and classes. Module
   * `features`, `keys`, `auc`, `load`, `describe`, `score_incident`, `families`, `interval`, `summarise`, `members_chosen_elsewhere`, `analyse`, `main`
 * `tools/ons_incident_study.py`: Processing corrections at the Office for National Statistics, read as superseded files (#521).
   * `case`, `notices`, `download`, `urls`, `parse`, `years`, `frequency`, `ordered`, `change`, `steps`, `quarters_against_annual`, `relation`, `labels`, `evaluate`, `panel`, `main`
+* `tools/ons_recount.py`: Recount the wrong-cell figures of the statistics-office incidents from the raw files (#521).
+  * `read`, `moved`, `count`, `main`
 * `tools/openml_candidates.py`: Outcome-blind candidate discovery of flat tables in the OpenML catalogue.
   * `listing`, `quality`, `decide`, `run`, `known_names`, `main`
 * `tools/openml_disposition.py`: One explicit disposition for every table selected in the confirmatory acquisition.
