@@ -66,6 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         got = sa.summarise(pd.read_parquet(path), NAMES)
         per_pair.append(got.assign(unit=unit, series=name))
     if not args.only:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
         sa.over_pairs(pd.concat(per_pair)).round(4).to_csv(args.out, index=False)
     return 0
 
