@@ -62,14 +62,18 @@ rebuilds them.
 | What has to be read to see each fault (synthesis) | argument plus the studies above; the generalisation beyond them is a conjecture | the faults met in this work | none: a matrix, not a measurement | `tab:reads` sources | discussion |
 | Two volume monitors did not reliably detect documented losses of 2 to 4% in an hourly total (second producer) | registered before the series were fetched; retrospective, thresholds set in hindsight | eight incidents, one series | share of affected hours flagged at 1% of control hours | `tools/wikimedia_loss_study.py`; `wikimedia_loss_2026-12-27/report.json` | `wm*`; lost-loads paragraph |
 | On time-stamped sources slow change is a large part of the calibration excess (operating point) | registered before computation; exploratory, retained scores | 12 sources ordered by observation time | 40 clean loads, level 0.05; block redraws; larger in 8 of 16 detector and length cells | `tools/chronological_calibration.py`; `chronological_calibration_2026-12-27/report.json` | `tc*`; history paragraph |
+| A second producer's documented accounting relations could not be used as a detection study | eligibility screen; no detector was run | education performance statistics (England) | none: not eligible | `verification/studies/education_constraints_results_2026-12-29.md`; `education_constraints_2026-12-29/` | not quantified in the manuscript |
+| The conditions for detecting a fault form an ordered list in which a later step cannot restore what an earlier one removed | synthesis of the studies above; not a validated model and predicts no detection rate | the faults met in this work | none | `docs/roadmap/DETECTABILITY_FRAMEWORK_2026-12-29.md` | conditions figure and discussion, `detectability` slide |
 
 Evidence paths without a directory prefix are under `verification/evidence/`.
+
+Presentation wording and layout were revised on 2026-12-29. No protocol, run, number or claim changed.
 
 ## Originals, replays and what cannot be recovered
 
 | Study | State of the raw runs |
 |---|---|
-| Plumbing pilot (first rule version and rerun) | originals lost with a removed working copy; replayed 2026-12-05 from the registering commits; every committed analysis quantity reproduced; no byte comparison possible |
+| Pilot (first rule version and rerun) | originals lost with a removed working copy; replayed 2026-12-05 from the registering commits; every committed analysis quantity reproduced; no byte comparison possible |
 | Scaling study | replayed; original files unrecoverable |
 | Structural, first and amendment studies | replayed; original files unrecoverable. The structural replay has 8 timeouts, the committed original report 12: the replay completed four nested-path runs that first timed out. The 900 s limit is wall-clock, so completion depends on machine load; the two counts are not merged |
 | Repetition study and later | original run directories are in the durable store |

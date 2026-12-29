@@ -4,24 +4,24 @@ The results are organised by research question. None is a confirmatory estimate 
 
 \subsection{The evidence}
 \label{sec:exploratory-program}
-The group coverage matrix assigns each of the \nGroups{} datasets exactly one disposition. \nEval{} datasets (\nEvalUnits{} provenance units) were evaluated
+Each of the \nGroups{} datasets has exactly one coverage status. \nEval{} datasets (\nEvalUnits{} provenance units) were evaluated
 exploratorily (\dPilotEval{} in the pilot, \dEOneEval{} in the first study, \dETwoEval{} in the structural study, \dEThreeEval{} in the repetition on new clusters and \dEFourEval{} in the small-source study); \nReservedGr{} datasets in \nReservedCl{}
-clusters form the reserve and were not evaluated, but \dReservedExposed{} of those clusters are outcome-exposed and excluded from confirmation by an approved decision, so \dUsable{} unexposed clusters remain, \dUsableStrict{} of them strictly eligible (Section~\ref{sec:capacity}). The other \dOtherGroups{} datasets are not part of the reserve and have no evaluation: they are described only, excluded with recorded evidence, or were attempted without a result.
+clusters form the reserve and were not evaluated, but \dReservedExposed{} of those clusters are outcome-exposed and therefore excluded from confirmation, so \dUsable{} unexposed clusters remain, \dUsableStrict{} of them strictly eligible (Section~\ref{sec:capacity}). The other \dOtherGroups{} datasets are not part of the reserve and have no evaluation: they are described only, excluded with recorded evidence, or were attempted without a result.
 The inference unit is the provenance cluster, anomalies are injected by versioned operators, so no study here measures natural anomalies, and the
 families compared are the rule family and the classical machine-learning family; neural detectors enter only the later studies on exposed P-TAB tables reported below. The contrast of a cluster, protocol and arm is the mean recall at the alert budget of the rule detectors minus the mean recall of the classical detectors that ran (the Z-score and IQR rules against up to seven classical detectors; on some protocols fewer classical detectors completed because of size limits and timeouts, and native constraint baselines replace the Z-score and IQR rules on structural protocols). These unit-level rules are value thresholds and structural constraints, not a fitted declarative suite, so statements about a ``constraint layer'' are statements about such rules.
 Each study was registered before it ran. Table~\ref{tab:ledger} keeps the denominators of every study apart.
-\begin{table}[t]
-\caption{Studies of the exploratory program: scheduled and completed runs, and failures kept in the attempt logs (exploratory evidence).}
+\begin{table*}[t]
+\caption{Studies of the exploratory programme: scheduled and completed runs, with failures and timeouts kept in the attempt logs (exploratory evidence). The pilot counts attempts; 62 of its failed runs were re-run to completion. In the first study, 405 of the failures came from integer data types and were repeated by the type amendment.}
 \label{tab:ledger}
 \centering\footnotesize
-\begin{tabular}{@{}L{2.0cm}L{2.2cm}rrL{1.4cm}@{}}
+\begin{tabular}{@{}L{4.6cm}L{5.4cm}rrrr@{}}
 \ltop
-\hd{Study} & \hd{Scope} & \hd{Sched.} & \hd{Compl.} & \hd{Failed}\\
+\hd{Study} & \hd{Scope} & \hd{Scheduled} & \hd{Completed} & \hd{Failed} & \hd{Timed out}\\
 \lmid
 \tabLedger
 \lbot
 \end{tabular}
-\end{table}
+\end{table*}
 
 Further studies, each registered or specified before it ran, add neural detectors, tuning, domain knowledge, fault mechanisms, ordered evaluation on annotated telemetry, combined pipelines and isolated cost. Their counts have different units (runs, arms, loads) and are not added together.
 
@@ -116,23 +116,23 @@ On the registered operator the maxima give classical minus neural \rvRegCn{} poi
 What a method is allowed to read changes the comparison (Table~\ref{tab:info}). On \cmpTablesEq{} exposed mixed-type datasets, mean recall at the $1\pct{}$ volume is \cmpGenericRecall{} for generic rules fitted on training rows, \cmpNumericRecall{} and \cmpEncodedRecall{} for learned detectors on numeric columns and on an encoded representation, and \cmpOracleRecall{} for domain rules read from the complete clean table. The last condition holds information no other condition has, at a human cost that was not measured. It is a privileged-information reference, not a competitor and not a proven ceiling. The gap between privileged and generic rules is \cmpPerRun{} when every run counts once (\cmpOracle{} against \cmpGeneric{}) and \cmpPerData{} when every dataset counts once: \cmpRuleRuns{} of the \cmpRuleGrid{} dataset-fault cells could carry their fault (a column exchange changed no cell in the others, which are excluded, not scored as zero), so datasets with fewer eligible faults weigh differently. Tuned learned detectors stay \cmpOracleAboveTuned{} below the privileged rules.
 
 A later registered study asked how much of that lead comes from reading test rows. It kept the tables, faults and seeds and changed only the table from which the constraints are read. From the training rows alone the rules reach \ksTrainRecall{} instead of \ksFullRecall{}, a loss of \ksTestMean{} (90 percent interval \ksTestLo{} to \ksTestHi{}), and stay \ksLeadMean{} (\ksLeadLo{} to \ksLeadHi{}) above the encoded detectors; the replicate seed reads the same. Range constraints carry most of the lead (leaving them out costs \ksRangeMean{}). The advantage therefore does not come mainly from the privileged rows, but it does depend on a long clean history: from 2,000 training rows recall is \ksTwoKRecall{}, and from 100 it is \ksHundredRecall{} with \ksHundredFlagged{}\pct{} of unaltered test rows violating a constraint. That share counts violations before any budget; the alerts scored here remain the top 1\pct{} of rows, so it is not the share of rows alerted. The comparison is not exactly equal, since these rules read the whole training partition while the detectors were fitted on at most 5,000 rows. A comparison made after the run, not part of its protocol, points the same way: the tuned detectors of the earlier study, fitted without that cap, remain below. These readings hold for the six exposed datasets and the injected mechanisms evaluated, and for no others.
-\begin{table}[t]
-\caption{What each condition can read. ``Yes'' means the information enters the input, not that the detector uses it well.}
+\begin{table*}[t]
+\caption{What each condition can read. ``Yes'' means that the information enters the input, not that the detector uses it well.}
 \label{tab:info}
-\centering\scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{@{}L{2.0cm}L{1.35cm}L{1.35cm}L{1.6cm}L{1.6cm}@{}}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{3.6cm}L{2.6cm}L{3.4cm}L{4.0cm}L{3.0cm}@{}}
 \ltop
-\hd{Information} & \hd{Numeric only} & \hd{Encoded} & \hd{Training-fitted rules} & \hd{Privileged clean-table rules}\\
+\hd{Information} & \hd{Numeric only} & \hd{Encoded} & \hd{Rules fitted on training rows} & \hd{Rules from the clean table}\\
 \lmid
-Missing values & imputed away & indicator & not-null check & yes\\
-Categories and formats of text & no & frequency, unseen flag, pattern & unseen category (engine rules only; not the generic suite) & allowed values and formats\\
-Exact duplicate rows & no & count in the scored batch & no & uniqueness\\
-Relations between columns & numeric values jointly & values jointly & none (per column) & ordered pairs\\
-Rows read & training & training & training & complete clean table\\
+Missing values & Imputed away & Indicator & Not-null check & Yes\\
+Categories and text formats & No & Frequency, unseen flag, pattern & Unseen category (engine rules only, not the generic suite) & Allowed values and formats\\
+Exact duplicate rows & No & Count in the scored batch & No & Uniqueness\\
+Relations between columns & Numeric values jointly & Values jointly & None (column by column) & Ordered pairs\\
+Rows read & Training & Training & Training & Complete clean table\\
 \lbot
 \end{tabular}
-\end{table}
+\end{table*}
 
 \paragraph{Combining and selecting}
 None of the combinations tried shows a gain over a sensibly chosen single detector. Rank fusion of one rule and one learned detector at an unchanged alert budget stays below the member chosen without the evaluated cluster's labels in all \fLocoNeg{} arms. No rank combination of nine classical detectors beats $k$-nearest neighbours (ROC area \cbKnnAuc{} against \cbMaxAuc{}). Choosing a method from eight label-free table descriptors has a regret of \selRegret{} against \selBestRegret{} for always using the single best method. These are tests of particular designs on injected faults; they do not show that no combination or selector can work.
@@ -156,24 +156,22 @@ Every fault is checked by a validator independent of the injector, and a run who
 Three batch analyses answer different questions and are kept apart: a six-dataset diagnostic with four hypotheses written before its runs, a variance pilot on \bPilotClusters{} provenance units that sizes a confirmatory study, and the short-load follow-up of the combined pipelines (Section~\ref{sec:rq3}). All use injected faults on already exposed or unreserved tables.
 
 In the diagnostic (\bSources{} regularly sampled UCI series, $5\pct{}$ frozen threshold) the hypotheses read as follows (Table~\ref{tab:bhyp}). The false-alert rate of the rules was \bFaRules{} at the median source, so no recall below is read at the nominal $5\pct{}$.
-\begin{table}[t]
+\begin{table*}[t]
 \caption{The four batch hypotheses on the \bSources{}-dataset diagnostic (descriptive). ``Either profile'' reads the best learned variant of the full or the compact batch profile per dataset, as the protocol amendment requires; the compact profile ran on \bCompactSources{} of the datasets.}
 \label{tab:bhyp}
 \centering\footnotesize
-\begin{tabular}{@{}L{2.9cm}L{3.9cm}L{1.2cm}@{}}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{5.6cm}L{8.2cm}L{3.0cm}@{}}
 \ltop
-\hd{Hypothesis} & \hd{Evidence} & \hd{Verdict}\\
+\hd{Hypothesis} & \hd{Evidence} & \hd{Outcome}\\
 \lmid
-Rules reach recall $0.9$ at medium and high severity on five gross mechanisms & share of datasets: partial \bBOnePartial\pct{}, duplicate \bBOneDup\pct{}, null \bBOneNull\pct{}, schema drop \bBOneSchema\pct{}, stale \bBOneStale\pct{} & fails for stale loads; holds for four\\
-\lmid
-Rules trail the best learned detector by $0.2$ on silent corruption and low-severity shift & median per-dataset gap: silent \bBTwoSilent{} (full profile \bBTwoSilentFull); shift \bBTwoShift{} (full \bBTwoShiftFull), rule recall \bRulesShiftLow{} & shift only\\
-\lmid
-No family has the best median recall on every mechanism & rules lead on \nBatchRulesWin{} mechanisms, learned detectors on \nBatchLearnWin{} & \bBThreeHolds\\
-\lmid
-Contaminated reference lowers recall in every family & mean change of best recall: rules \bBFourRules, statistical \bBFourStat, learned \bBFourLearn{} (either profile \bBFourLearnEither) & fails: learned rises\\
+Rules reach recall $0.9$ at medium and high severity on five gross mechanisms & Share of datasets: partial load \bBOnePartial\pct{}, duplicate load \bBOneDup\pct{}, null spike \bBOneNull\pct{}, schema drop \bBOneSchema\pct{}, stale batch \bBOneStale\pct{} & Holds for four; fails for stale batches\\
+Rules trail the best learned detector by $0.2$ on silent corruption and low-severity shift & Median per-dataset gap: silent corruption \bBTwoSilent{} (full profile \bBTwoSilentFull{}); shift \bBTwoShift{} (full \bBTwoShiftFull{}), with rule recall \bRulesShiftLow{} & Holds for shift only\\
+No family has the best median recall on every mechanism & Rules lead on \nBatchRulesWin{} mechanisms, learned detectors on \nBatchLearnWin{} & \expandafter\MakeUppercase\bBThreeHolds\\
+A contaminated reference lowers recall in every family & Mean change of best recall: rules \bBFourRules{}, statistical \bBFourStat{}, learned \bBFourLearn{} (either profile \bBFourLearnEither{}) & Fails: recall of learned detectors rises\\
 \lbot
 \end{tabular}
-\end{table}
+\end{table*}
 The best learned detector is chosen per dataset on the test outcomes, which favours it.
 
 The variance pilot's primary contrast is constraint rules minus isolation forest at the $5\pct{}$ threshold: \bPilotGapPts{} recall points, obtained at achieved false-alert rates of \bPilotFarRulesPct\pct{} and \bPilotFarForestPct\pct{}. The two detectors therefore do not operate at the same false-alert rate, and the figure is descriptive, not a ranking. The original run stored no per-batch scores. A later replay, registered before it was run, reproduced every archived recall and false-alert rate, stored the scores and compared the two detectors at matched rates (Table~\ref{tab:matched}). At a target of $0.05$, rules recall \mrRulesRecall{} at a false-alert rate of \mrRulesFar{} and Isolation Forest \mrForestRecall{} at \mrForestFar{}, a paired difference of \mrDiff{} (95\% cluster-bootstrap interval \mrDiffLo{} to \mrDiffHi{}; rules ahead on \mrAhead{} of \mrClusters{} datasets). The matched cutoffs are chosen on the test labels: the comparison is retrospective and cannot be deployed. It shows that the advantage in this pilot is not explained by the higher false-alert rate of the rules. A post hoc threshold-free reading (ROC area and average precision) also favours the rules in every unit. A confirmatory batch contrast of $0.05$ recall would need \bPilotNeedPoint{} to \bPilotNeedUpper{} units against \bPilotLeft{} left, so the batch study stays exploratory.
@@ -216,7 +214,7 @@ A third source does. Catalyst Cooperative publishes every versioned release of P
 A detector that scores rows cannot flag a missing one, so three PUDL incidents that lose records or totals were studied by filing or by plant-year, under a registered protocol. Each check comes from the source form or from the declared inputs of a table and was also run on the corrected release, but the faults were known when it was written. A balance-sheet line that a mistyped column name kept out of the published tables since their first release is found in all \rcReports{} affected reports by the form's own additions, with no alert on the corrected release; comparing releases finds none of them. Rate-base values dropped by a newly introduced defect are the opposite case: comparison with the previous release finds \rcRateRelease{}\pct{} of the \rcRateUnits{} affected utility-years, and coverage of the input lines finds \rcRateLineage{}\pct{}. For generation lost while being allocated to generators, a conservation check against the reported totals finds all \rcGenUnits{} affected plant-years but also flags \rcGenFalse{}\pct{} of correct ones, so only \rcGenPrecision{}\pct{} of its alerts are real. Coverage of the input's keys, which also reads the input, finds \rcGenKeyRecall{}\pct{} of them, the plant-years left with no row, with \rcGenKeyPrecision{}\pct{} of its alerts real; counting rows inside the table finds none of the three losses.
 
 \paragraph{The wrong values, against inputs and constraints}
-Comparing owner names with the entity table finds \rcOwnerRecall{}\pct{} of the rows where the operator replaced the owner, and flags \rcOwnerFalse{}\pct{} of corrected rows. The schedule's roll-forward identity finds \rcSwapRecall{}\pct{} of the swapped balances and flags \rcSwapFalse{}\pct{}, above the registered limit of $5\pct{}$. Conservation cannot see generation moved between generators, as predicted. Predicting each column from the others, without any external reference, reaches a mean ROC area of \rcCondAuc{} and the $0.7$ mark on \rcCondFound{} of the six incidents. Controlled comparisons then separated the causes. Fitting on corrected values, which a detector in use would not have, raises the area by at least $0.1$ on three of the six incidents, with fitting and evaluation rows from different entities: cash-flow metadata from \abCashFound{} on records as published to \abCashEntity{}, metering from \abMeterFound{} to \abMeterEntity{}, swapped balances from \abSwapFound{} to \abSwapEntity{}. A first entity-disjoint run reported that two of these gains disappeared; it was a defect of that run, which fitted on the start of the table, and the withdrawal is withdrawn. Fitting on earlier records only, history of the evaluated entity adds at most \eiGapHi{} over that of other entities on the \eiIncidents{} incidents with a time column, for this model, which does not compare a record with its own past value. At a fixed number of fitting rows, half faulty rows give a lower area than correct rows on every incident; the decline is not monotonic on every one. Where the operator was written in place of the owner, the faulty value is less surprising than the correct one in \cfOwnerSeparationComplement\pct{} of rows, so telling them apart takes information from outside the row. Across these cases, what is found depends first on what the data are compared with: the previous release, the inputs, the form, or only the table itself.
+Comparing owner names with the entity table finds \rcOwnerRecall{}\pct{} of the rows where the operator replaced the owner, and flags \rcOwnerFalse{}\pct{} of corrected rows. The schedule's roll-forward identity finds \rcSwapRecall{}\pct{} of the swapped balances and flags \rcSwapFalse{}\pct{}, above the registered limit of $5\pct{}$. Conservation cannot see generation moved between generators, as predicted. Predicting each column from the others, without any external reference, reaches a mean ROC area of \rcCondAuc{} and the $0.7$ mark on \rcCondFound{} of the six incidents. Controlled comparisons then separated the causes. Fitting on corrected values, which a detector in use would not have, raises the area by at least $0.1$ on three of the six incidents, with fitting and evaluation rows from different entities: cash-flow metadata from \abCashFound{} on records as published to \abCashEntity{}, metering from \abMeterFound{} to \abMeterEntity{}, swapped balances from \abSwapFound{} to \abSwapEntity{}. A first entity-disjoint run reported that two of these gains disappeared; that run was defective, having fitted on the start of the table, and its reading is discarded. Fitting on earlier records only, history of the evaluated entity adds at most \eiGapHi{} over that of other entities on the \eiIncidents{} incidents with a time column, for this model, which does not compare a record with its own past value. At a fixed number of fitting rows, half faulty rows give a lower area than correct rows on every incident; the decline is not monotonic on every one. Where the operator was written in place of the owner, the faulty value is less surprising than the correct one in \cfOwnerSeparationComplement\pct{} of rows, so telling them apart takes information from outside the row. Across these cases, what is found depends first on what the data are compared with: the previous release, the inputs, the form, or only the table itself.
 
 \paragraph{Isolated faults at two other producers}
 The Census Bureau states that a processing error made its workforce indicators for Michigan and North Carolina use imputed wage records in 2020. Under a protocol registered before the files were downloaded, the faulty and corrected releases for Michigan were recovered from a web archive. The correction changes at least \liChanged\pct{} of the cells of the two named quarters (\liCells{} and \liCellsEmp{}), separations in the first quarter of 2020 by a median of $+\liSep\pct{}$ and employment in the second by $-\liEmp\pct{}$, and leaves the median of other quarters unmoved. The previous release already carried the error, so comparing releases could not see it. A change-from-a-year-earlier check ranks those quarters first and second, but does so for the corrected release too: it sees the pandemic, not the fault. A later release also re-estimates history, so a changed cell is not by itself a verified fault: the attribution to the processing error is the producer's, for the quarters it names.
@@ -312,7 +310,8 @@ Table~\ref{tab:answers} states what the exploratory evidence supports for each q
 \caption{Answers to the research questions. All entries are exploratory and on injected faults unless telemetry or natural faults are named. Differences are in percentage points; brackets are 95\% cluster-bootstrap intervals.}
 \label{tab:answers}
 \centering\footnotesize
-\begin{tabular}{@{}L{1.7cm}L{4.6cm}L{3.0cm}L{4.9cm}L{2.0cm}@{}}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}L{2.0cm}L{5.6cm}L{2.5cm}L{4.6cm}L{2.0cm}@{}}
 \ltop
 \hd{Question} & \hd{Answer and estimate} & \hd{Denominator} & \hd{Limitation} & \hd{Evidence}\\
 \lmid

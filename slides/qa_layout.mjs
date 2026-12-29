@@ -5,7 +5,7 @@ const here=path.resolve(process.env.DECK_DIR||path.dirname(fileURLToPath(import.
 const b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.CH}:{});
 const p=await b.newPage({viewport:{width:1600,height:900}});
 const errs=[];p.on('console',m=>m.type()==='error'&&errs.push(m.text()));p.on('pageerror',e=>errs.push(String(e)));p.on('requestfailed',r=>errs.push('REQFAIL '+r.url()));
-await p.goto('file://'+here+'/deck.html?static');
+await p.goto('file://'+(process.env.DECK_FILE?path.resolve(process.env.DECK_FILE):here+'/deck.html')+'?static');
 await p.waitForTimeout(300);
 const n=await p.evaluate(()=>deck.state().n);
 const out=[];

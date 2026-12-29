@@ -9,7 +9,7 @@
   if (mode !== 'live' || q.has('s')) body.classList.add('static');
   var stage = document.getElementById('stage');
   var slides = [].slice.call(stage.querySelectorAll('.slide'));
-  var N = slides.length, cur = 0, step = 0, timer = null;
+  var N = slides.length, cur = 0, step = 0, timer = null, name = document.title;
   function max(s) { return +s.dataset.steps || 0; }
   function min(s) { return s.hasAttribute('data-intro') ? 1 : 0; }
   function pick(map, st) { var best = null; map.split(';').forEach(function (kv) { var i = kv.indexOf(':'), k = +kv.slice(0, i); if (k <= st) best = kv.slice(i + 1); }); return best; }
@@ -36,7 +36,7 @@
     var pos = document.getElementById('pos'); if (pos) pos.textContent = label();
     var h = '#' + (cur + 1) + (mode === 'live' && max(s) ? '.' + step : '');
     if (location.hash !== h) history.replaceState(null, '', h);
-    document.title = 'Thesis defence ' + (s.dataset.num || '');
+    document.title = name + ' · ' + (s.dataset.num || '');
   }
   function stop() { if (timer) { clearTimeout(timer); timer = null; } }
   function go(i, st) {

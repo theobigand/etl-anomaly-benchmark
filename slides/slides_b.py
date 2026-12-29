@@ -23,7 +23,7 @@ def build(deck, d):
            ("MLOps", "fit, score, lineage", ["protocol engine", "unit executor", "MLflow (pipeline runs)"], "ok"),
            ("Observability", "logs, traces, metrics", ["OpenTelemetry", "Loki", "Tempo", "Prometheus", "Grafana"], "alt"),
            ("AIOps", "incidents, fusion", ["incident correlation", "multimodal fusion", "root cause"], "data"),
-           ("Analytics", "KPIs, dashboards", ["KPI catalog", "dashboards"], "fg")]
+           ("Analytics", "KPIs, dashboards", ["KPI catalogue", "dashboards"], "fg")]
     sv = ""
     for i, (nm, sub, comps, role) in enumerate(lay):
         y = i * 90
@@ -45,7 +45,7 @@ def build(deck, d):
         "[step 3] MLOps: the protocol engine and the unit executor, which fit and score detectors, and MLflow, which records the runs of the synthetic pipeline and links them to their output digests.",
         "[step 4] Observability: OpenTelemetry signals from the code, collected into Loki for logs, Tempo for traces, Prometheus for metrics and Grafana for dashboards.",
         "[step 5] AIOps: correlating signals into incidents, fusing modalities and proposing a root cause.",
-        "[step 6] Analytics: a KPI catalog and dashboards. All components are free software running on one laptop in containers, so the whole platform is reproducible without paid services. Grafana, Loki and Tempo are AGPL, used unmodified for academic purposes; any hosted or redistributed use would need a licence review.",
+        "[step 6] Analytics: a KPI catalogue and dashboards. All components are free software running on one laptop in containers, so the whole platform is reproducible without paid services. Grafana, Loki and Tempo are AGPL, used unmodified for academic purposes; any hosted or redistributed use would need a licence review.",
     ], steps=6, frames=(3,), layout="layer bands")
 
     # ---------------------------------------------------------------- data flow animation
@@ -173,7 +173,7 @@ def build(deck, d):
     body = ('<div class="abs" style="left:80px;top:230px;width:760px;height:475px;overflow:hidden;border:3px solid var(--line)"><img src="assets/grafana_pipeline_reliability_alerting.png" alt="Grafana reliability dashboard from the end-to-end run" style="width:760px;display:block"></div>'
             + D('<div style="width:700px;height:475px;overflow:hidden;border:4px solid var(--data)"><img src="assets/grafana_pipeline_reliability_alerting.png" alt="Enlarged crop of the bottom-left log panel" style="width:2250px;margin-left:-64px;margin-top:-876px;display:block"></div>', 2, "right", style="position:absolute;left:860px;top:230px")
             + D('<div class="txt" style="font-size:24px;width:1440px">Left: the reliability dashboard from the run. Right: the same pixels enlarged, a log record with failure class <b>data quality</b>, stage <b>detector guard</b>, a run id and a trace id.</div>', 1, "fade", style="position:absolute;left:80px;top:730px")
-            + D('<div class="txt mut" style="font-size:22px;width:1440px">Captured 2026-11-29 with headless Chromium, Grafana 13.3.2. Synthetic fixture; the scientific freeze was active.</div>', 3, "fade", style="position:absolute;left:80px;top:810px"))
+            + D('<div class="txt mut" style="font-size:22px;width:1440px">Captured 2026-11-29 with headless Chromium, Grafana 13.3.2. Synthetic fixture.</div>', 3, "fade", style="position:absolute;left:80px;top:810px"))
     deck.add("grafana", "paper", "Evidence: observability", "A failed detector guard, read from the log line", body, [
         "A real render from the live platform, captured by headless Chromium on the 29th of November. It is the reliability dashboard from the end-to-end run.",
         "[step 1] Counters for failed runs and failed stage attempts, two time series, and at the bottom a structured log record.",
@@ -348,7 +348,7 @@ def build(deck, d):
     sv += G(TW(0, 560, f"{len(k)} KPIs, each a numerator and a denominator from committed evidence. {na} not available, with the reason, never shown as zero.", 24, 100), 3, "rise")
     body = svg(1440, 620, sv, f"{len(k)} KPIs grouped by area", 80, 240)
     deck.add("analytics", "ink", "Analytics", "Every KPI has a denominator or a stated reason", body, [
-        f"The analytics layer is a KPI catalog with {len(k)} indicators across {len(d.KPI_AREAS)} areas, computed from committed evidence.",
+        f"The analytics layer is a KPI catalogue with {len(k)} indicators across {len(d.KPI_AREAS)} areas, computed from recorded evidence.",
         "[step 1] Coverage, execution, faults and detector indicators come first. Each has a numerator, a denominator, a unit and a source file.",
         "[step 2] Cost, telemetry, reproducibility and AIOps indicators follow. The AIOps ones come from the seeded synthetic collection and are never presented as real operations.",
         f"[step 3] A ratio is never given without its denominator. A KPI whose source does not exist yet is marked not available, with the reason; currently {na}. A log error is not an incident, so incident indicators count incident records, not log lines.",
@@ -377,7 +377,7 @@ def build(deck, d):
     ], steps=4, layout="readout bars")
 
     # ---------------------------------------------------------------- executor lifecycle
-    stages = [("Validate config", "any mode", 1), ("Bind authorisation", "real mode only", 1), ("Resolve source", "digest, real only", 1),
+    stages = [("Validate config", "any mode", 1), ("Match registration", "real mode only", 1), ("Resolve source", "digest, real only", 1),
               ("Partition", "protocol-native", 2), ("Featurise", "train only", 2), ("Inject faults", "after the split", 2),
               ("Fit and score", "per detector", 3), ("Budget metrics", "equal volume", 3), ("Measure runtime", "time, memory", 3), ("Persist artifacts", "atomic, resumable", 4)]
     sv = ""
@@ -394,14 +394,14 @@ def build(deck, d):
     sv += G(f'<g class="tr" {tr({1: tokpos[1], 2: tokpos[2], 3: tokpos[3], 4: tokpos[4]})}><circle r="14" class="f-fg" style="stroke:var(--bg);stroke-width:4"/></g>', 1, "pop", u=4)
     sv += G(f'<rect x="0" y="320" width="1440" height="130" rx="16" class="f-panel"/>' + T(24, 366, "Synthetic mode", 30, "t-ok") + T(24, 404, "Seeded fixtures. No registered view is read. The output is software validation, never a scientific result.", 24, "tx") +
             T(24, 436, "Hollow stages belong to real mode and are skipped here.", 22, "tx m"), 4, "rise")
-    sv += G(shape("s", 30, 500, 16, "fault") + T(64, 510, "Real mode is fail-closed", 30, "t-fault") + TW(64, 548, "The scope registry, the unit approval and an authorisation record bound to study, protocol, groups, detectors and configuration digest are checked before any view is opened.", 24, 100), 4, "rise")
+    sv += G(shape("s", 30, 500, 16, "fault") + T(64, 510, "Real mode stops on any mismatch", 30, "t-fault") + TW(64, 548, "Study, protocol, groups, detectors and configuration digest must match the registered record before any data is opened.", 24, 100), 4, "rise")
     body = svg(1440, 640, sv, "Ten-stage lifecycle of the unit executor; synthetic mode runs, real mode is closed", 80, 236)
     deck.add("executor", "blue", "Evidence: software validation", "The unit executor is validated on synthetic fixtures; real runs are exploratory and scoped", body, [
-        "This slide shows the lifecycle in synthetic mode, which is software validation and not a scientific result. The unit executor is the one entry point that runs the whole evaluation lifecycle for the five protocols; the exploratory studies on the next slides used it in real mode under scoped authorisation.",
-        "[step 1] Configuration validation first. Authorisation binding and source resolution with digest checks apply to real mode only, which is why they are drawn hollow here.",
+        "This slide shows the lifecycle in synthetic mode, which is software validation and not a scientific result. The unit executor is the one entry point that runs the whole evaluation lifecycle for the five protocols; the exploratory studies used it in real mode, each with a registered configuration.",
+        "[step 1] Configuration validation first. Matching the registered configuration and resolving the source with digest checks apply to real mode only, which is why they are drawn hollow here.",
         "[step 2] Protocol-native partitioning, train-only featurisation and post-split fault injection.",
         "[step 3] Detector fit and score, alert-budget metrics and runtime measurement.",
-        "[step 4] Atomic artifact persistence, and a finished run with the same configuration digest is returned as it is, so runs are resumable. Synthetic mode uses seeded fixtures and never reads a registered view. Real mode is fail-closed: the purpose scope registry, the unit approval and an authorisation record bound to the exact configuration are all checked before any view is opened. A request from a frontend is not approval.",
+        "[step 4] Atomic artefact persistence, and a finished run with the same configuration digest is returned as it is, so runs are resumable. Synthetic mode uses seeded fixtures and never reads a registered view. Real mode runs only a registered configuration: the study purpose and the exact configuration are checked before any data is opened.",
     ], steps=4, frames=(2, 4), layout="lifecycle")
 
     # ---------------------------------------------------------------- answers to the research questions
@@ -430,24 +430,24 @@ def build(deck, d):
     ], steps=4, layout="ruled rows")
 
     # ---------------------------------------------------------------- status: pending result
-    gates = [f"Enough unexposed clusters: {d.PROG['required']} needed", "Outcome-blind acquisition or an amended design", "Owner authorisation of the confirmatory purpose", "One sealed run on the confirmatory cohort"]
+    gates = [f"Enough unexposed clusters: {d.PROG['required']} needed", "Outcome-blind acquisition or an amended design", "A registered confirmatory protocol", "One sealed run on the confirmatory cohort"]
     sv = ""
     sv += T(0, 140, f"0 of {d.PROG['reserved_cap']}", 130, "t-data") + TW(0, 222, f"reserve clusters evaluated, yet {d.PROG['required']} are needed and only {d.PROG['usable_cap']} are unexposed. {d.EVALUATED} groups were evaluated exploratorily.", 32, 64, lh=40)
     for i, g_ in enumerate(gates):
         x = i * 365
         ls = wrap(g_, 19)
-        sv += G(rect(x, 290, 340, 150, "fg", hollow=True, rx=14, dash=True, sw=3) + T(x + 18, 346, f"{i+1}", 44, "t-data") + TL(x + 66, 332, ls, 24, 30), i + 1, "rise")
+        sv += G(rect(x, 312, 340, 140, "fg", hollow=True, rx=14, dash=True, sw=3) + T(x + 18, 366, f"{i+1}", 44, "t-data") + TL(x + 66, 352, ls, 24, 30), i + 1, "rise")
         if i < 3:
-            sv += G(arrow(x + 343, 365, x + 362, 365, "fg", 3, dash=True), i + 1, "fade")
-    sv += G(TW(0, 520, f"Shortfall: {d.PROG['required'] - d.PROG['usable_cap']} counting all {d.PROG['usable_cap']} unexposed clusters (optimistic), {d.PROG['required'] - d.PROG['strict_cap']} counting the {d.PROG['strict_cap']} strictly eligible. Confirmation is not feasible or authorised.", 26, 100), 4, "rise")
+            sv += G(arrow(x + 343, 382, x + 362, 382, "fg", 3, dash=True), i + 1, "fade")
+    sv += G(TW(0, 520, f"Shortfall: {d.PROG['required'] - d.PROG['usable_cap']} counting all {d.PROG['usable_cap']} unexposed clusters (optimistic), {d.PROG['required'] - d.PROG['strict_cap']} counting the {d.PROG['strict_cap']} strictly eligible. Confirmation is not currently feasible.", 26, 100), 4, "rise")
     sv += G(TW(0, 612, "Expected: one figure per protocol, recall at a given alert budget for each detector family, with uncertainty.", 24, 110, "tx m"), 4, "rise")
     body = svg(1440, 680, sv, "No reserve cluster evaluated; four conditions stand before a sealed confirmatory run", 80, 196)
     deck.add("status", "ink", "Scientific status", "No confirmatory result yet, by design", body, [
         f"This is the one slide where I state the status in full. Exploratory studies evaluated {d.EVALUATED} of {n_g} groups. None of the {d.PROG['reserved_cap']} reserve clusters was evaluated; {d.PROG['reserved_cap'] - d.PROG['usable_cap']} of them are outcome-exposed and excluded, leaving {d.PROG['usable_cap']} unexposed clusters against the {d.PROG['required']} that the registered sizing needs. The deficit is {d.PROG['required'] - d.PROG['usable_cap']}. Recorded alerts awaiting a later release are a prospective test, not a confirmatory one.",
         "Four conditions stand before a confirmatory result, and the first two are about data, not code.",
         f"[step 1] Enough unexposed clusters: {d.PROG['required']} are needed and {d.PROG['usable_cap']} remain, because the exploratory studies exposed the rest.",
-        "[step 2] Outcome-blind acquisition under an authorisation record, or a prospectively amended design approved by the owner. The sizing and the protocol have not been changed.",
-        "[step 3] The owner authorises the confirmatory purpose. It is not scopable in the executor until the sizing is satisfied.",
+        "[step 2] Outcome-blind acquisition under a record registered in advance, or a prospectively amended design. The sizing and the protocol have not been changed.",
+        "[step 3] The confirmatory protocol is registered only once the sizing can be satisfied.",
         "[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory.",
     ], steps=4, layout="statement + chain")
 
@@ -473,7 +473,7 @@ def build(deck, d):
            ("Mutation testing assures code, not design.", 3), ("All measurements come from a single laptop.", 3)]
     sv = ""
     for i, (t_, st) in enumerate(lim):
-        y = i * 78
+        y = i * 74
         words = t_.split()
         l1, l2, n = [], [], 0
         cur = l1
@@ -483,8 +483,8 @@ def build(deck, d):
             cur.append(w); n += len(w) + 1
         sv += G(f'<path d="M0 {y-8}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 48, str(i + 1), 44, "t-fault") + T(80, y + 34, " ".join(l1), 26, "tx") + (T(80, y + 64, " ".join(l2), 26, "tx") if l2 else ""), st, "rise", d=(i % 2) * 70)
     body = svg(1440, 640, sv, "Eight limitations", 80, 240)
-    deck.add("limits", "paper", "Limitations", "Eight limits I would put in front of you myself", body, [
-        "These limits are why the claims on the next slide are narrow.",
+    deck.add("limits", "paper", "Limitations", "Eight limitations bound the claims", body, [
+        "These limits are why the conclusions are narrow.",
         f"[step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: {R['clusters_outcome_exposed']} clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.",
         "[step 2] Three: natural faults come from several producers, one of which supplies most incidents, all read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.",
         "[step 3] Six: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Seven: mutation testing assures code, not design. Eight: all measurements come from one laptop.",
@@ -501,6 +501,6 @@ def build(deck, d):
         "To conclude, three statements.",
         "[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why tables, time series, sequences, related records, nested records and whole loads are each scored as their own unit.",
         f"[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of {n_g} groups, the engine and the platform behind it are built and checked. On real pipeline faults, what found them was a reference from outside the table.",
-        f"[step 3] Third, the sealed confirmatory run has not been taken: the corpus has {d.PROG['usable_cap']} usable unexposed clusters against {d.PROG['required']} required, and it has not been authorised. The instrument works and has produced exploratory evidence. It is not a ranking of detectors, and I would rather you hold me to that sentence.",
-        "Thank you. I am happy to take questions; the backup slides cover the statistics, the accounting and the full inventories.",
+        f"[step 3] Third, the sealed confirmatory run has not been taken: the corpus has {d.PROG['usable_cap']} usable unexposed clusters against {d.PROG['required']} required, and the confirmatory study has not been conducted. The instrument works and has produced exploratory evidence. It is not a ranking of detectors, and the thesis does not present it as one.",
+        "Thank you. I am happy to take questions.",
     ], steps=3, layout="closing", kicker="Conclusion", status=False)

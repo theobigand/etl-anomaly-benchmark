@@ -114,7 +114,7 @@ OLD = dict(detectors=17, labelled=100, typed=58)
 snapshot = OUT / "facts.json"
 snapshot.write_text(json.dumps(F, indent=2, sort_keys=True) + "\n")
 
-# Exploratory program (pilot, E1, E3, F1): group matrix and E1 against E3 recurrence, from committed evidence
+# Exploratory programme (pilot, E1, E3, F1): group matrix and E1 against E3 recurrence, from committed evidence
 X1 = json.loads(
     (ROOT / "verification/studies/exploratory_x1_report_a1_2026-12-11.json").read_text()
 )["arms"]

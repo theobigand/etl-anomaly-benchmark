@@ -4,7 +4,7 @@ import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 const here=path.resolve(process.env.DECK_DIR||path.dirname(fileURLToPath(import.meta.url))); // DECK_DIR=slides/tech checks the companion
 const axeSrc=fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'),'utf8');
 const b=await pw[engine].launch(engine==='chromium'?{executablePath:process.env.CH}:{});const p=await b.newPage({viewport:{width:1600,height:900}});
-await p.goto('file://'+here+'/deck.html?static');await p.waitForTimeout(300);await p.evaluate(axeSrc);await p.waitForTimeout(3200);
+await p.goto('file://'+(process.env.DECK_FILE?path.resolve(process.env.DECK_FILE):here+'/deck.html')+'?static');await p.waitForTimeout(300);await p.evaluate(axeSrc);await p.waitForTimeout(3200);
 const n=await p.evaluate(()=>deck.state().n);const agg={};
 for(let i=0;i<n;i++){
   await p.evaluate(i=>deck.go(i,0),i);
