@@ -60,9 +60,18 @@ def test_authored_text_has_no_em_dash():
     assert "—" not in NOTES
 
 
+def _build_standalone():
+    """The standalone presentations are not committed, so a fresh clone has to build them."""
+    for script in ("build.py", "build_tech.py"):
+        cmd = [sys.executable, str(SLIDES / script)]
+        subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True)
+
+
 @pytest.mark.browser
 @pytest.mark.parametrize("script", ["layout", "motion", "axe", "standalone"])
 def test_rendered_deck_passes_the_qa_scripts(script):
+    if script == "standalone":
+        _build_standalone()
     done = subprocess.run(
         [sys.executable, str(SLIDES / "qa.py"), script],
         cwd=ROOT,
@@ -90,9 +99,7 @@ def test_each_oral_path_fits_its_duration():
 
 
 def test_each_standalone_presentation_holds_only_its_slides_within_its_budget():
-    for script in ("build.py", "build_tech.py"):
-        cmd = [sys.executable, str(SLIDES / script)]
-        subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True)
+    _build_standalone()
     slide = r'<section class="slide [^>]*id="s-([\w-]+)"'
     built = (SLIDES / "presentations").glob("*.html")
     decks = {p.stem.removeprefix("presentation-"): re.findall(slide, p.read_text()) for p in built}
