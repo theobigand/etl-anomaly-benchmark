@@ -1,0 +1,2388 @@
+{
+ "cases": [
+  {
+   "key": "ct_v50",
+   "dataset": "ct",
+   "version": 50,
+   "first": 1985,
+   "last": 1997,
+   "group": "ct_v50",
+   "notice": " (2.7 MB) Correction See correction We have corrected a processing error in the Consumer trends time series dataset affecting chained volume estimates and the associated growths for the data period of 1985 to 1997. The series with the Classification of Individual Consumption According to Purpose (COICOP) codes and associated aggregate series 03.1.2, 03.2.2, 04.1.2, 04.4.2, 05.1.3, 07.1.1, 07.2.2, 08.2, 09.1.2, 09.1.3, 11.1.1, 12.1.2, have been updated. All other series and data periods from 1998 onwards are unaffected. We apologise for this correction. 3 February 2026 10:00",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 72,
+   "scope_from_notice": false,
+   "primary_cells": 3743,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 3474,
+     "wrong_flagged": 0,
+     "corrected_flagged": 793,
+     "unchanged_evaluable": 937,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 195208,
+     "untouched_flagged": 56
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 1432,
+     "untouched_flagged": 11
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 731,
+     "wrong_flagged": 0,
+     "corrected_flagged": 38,
+     "unchanged_evaluable": 38693,
+     "unchanged_flagged": 1
+    }
+   },
+   "wrong_as_before": 3474,
+   "wrong_held_before": 3743,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     131
+    ],
+    "both": [
+     0,
+     600
+    ]
+   }
+  },
+  {
+   "key": "ct_v30",
+   "dataset": "ct",
+   "version": 30,
+   "first": 1985,
+   "last": 1996,
+   "group": "ct_v30",
+   "notice": " (2.4 MB) Correction See correction Due to a processing error some time series data in household consumption final expenditure were not updated with the latest data. In the 30 September 2021 release of Consumer Trends an error has been identified in the calculation of annual household expenditure chain volume measures for selected periods between 1985 and 1996. Quarterly figures are unaffected. Current price data are not impacted by this error. This error has now been rectified. We apologise for any inconvenience caused. 16 November 2021 15:20",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 34,
+   "scope_from_notice": false,
+   "primary_cells": 407,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 407,
+     "wrong_flagged": 333,
+     "corrected_flagged": 147,
+     "unchanged_evaluable": 1633,
+     "unchanged_flagged": 593,
+     "untouched_evaluable": 178492,
+     "untouched_flagged": 40921
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 1348,
+     "untouched_flagged": 9
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 407,
+     "wrong_flagged": 407,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 34993,
+     "unchanged_flagged": 498
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 407,
+   "sides": {
+    "annual_only": [
+     407,
+     407
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "ct_v17",
+   "dataset": "ct",
+   "version": 17,
+   "first": 1985,
+   "last": 1996,
+   "group": "ct_v17",
+   "notice": " (2.2 MB) Correction See correction ONS identified a processing error that caused Households Individual consumption expenditure (ABJQ) to be incorrect in the quarterly, current price, seasonally adjusted data for 1985 Q1 to 1986 Q4 published in the consumer trends time series dataset. A related issue was identified for Household final consumption expenditure by purpose and goods and services data for 1985 Q1 to 1996 Q4. The affected series were all current price, seasonally adjusted, quarterly data. We have corrected these errors. You can see all previous versions of this data on the previous versions page. We apologise for any inconvenience. 22 October 2018 13:47",
+   "held": true,
+   "named_series": 1,
+   "series_in_scope": 1,
+   "scope_from_notice": true,
+   "primary_cells": 5,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 5,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 55,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 148791,
+     "untouched_flagged": 86
+    },
+    "jump": {
+     "wrong_evaluable": 5,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 55,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 966,
+     "untouched_flagged": 1
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 2,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 32566,
+     "unchanged_flagged": 14
+    }
+   },
+   "wrong_as_before": 5,
+   "wrong_held_before": 5,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     2
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "ct_v15",
+   "dataset": "ct",
+   "version": 15,
+   "first": 1948,
+   "last": 1984,
+   "group": "ct_v15",
+   "notice": " (2.2 MB) Correction See correction A small processing error in two data series has been identified impacting historical estimates from 1948 to 1984 which prevented them from being updated on 29 June 2018. The series are: ABPF - Household final consumption expenditure :National concept, chained volume measure, non-seasonally adjusted ABJR - Household final consumption expenditure :National concept, chained volume measure, seasonally adjusted Both annual and quarterly data for these series has now been updated. We apologise for any inconvenience. 26 July 2018 15:02",
+   "held": true,
+   "named_series": 2,
+   "series_in_scope": 2,
+   "scope_from_notice": true,
+   "primary_cells": 314,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 314,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 165734,
+     "untouched_flagged": 6433
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 0,
+     "untouched_flagged": 0
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 60,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 32550,
+     "unchanged_flagged": 328
+    }
+   },
+   "wrong_as_before": 314,
+   "wrong_held_before": 314,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     60
+    ]
+   }
+  },
+  {
+   "key": "ct_v39",
+   "dataset": "ct",
+   "version": 39,
+   "first": 1985,
+   "last": 1996,
+   "group": "ct_v39",
+   "notice": " (2.5 MB) Correction See correction We have corrected an error in the Consumer Trends time series dataset. The previous version had incorrect implied deflator (IDEF) data for the following series between 1985 and 1996 inclusive: UTJW, LLPG, LLPH, LLOF, LLOJ, LLOI, LLOH, LLOG, LLOM, LLOL, LLOK, and ABJS. These have now been corrected and updated during the 29th September 2023 publication. All other series and time periods were unaffected. We apologise for any inconvenience caused. 2 October 2023 10:17",
+   "held": true,
+   "named_series": 12,
+   "series_in_scope": 12,
+   "scope_from_notice": true,
+   "primary_cells": 671,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 671,
+     "wrong_flagged": 0,
+     "corrected_flagged": 120,
+     "unchanged_evaluable": 49,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 194369,
+     "untouched_flagged": 6345
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 1388,
+     "untouched_flagged": 12
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 95,
+     "wrong_flagged": 0,
+     "corrected_flagged": 6,
+     "unchanged_evaluable": 37317,
+     "unchanged_flagged": 224
+    }
+   },
+   "wrong_as_before": 671,
+   "wrong_held_before": 671,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     8
+    ],
+    "both": [
+     0,
+     87
+    ]
+   }
+  },
+  {
+   "key": "cxnv_v97",
+   "dataset": "cxnv",
+   "version": 97,
+   "first": null,
+   "last": null,
+   "group": "cxnv_v97",
+   "notice": " (538.2 kB) Correction See correction Because of an internal processing error, the incorrect reference year was used to calculate EE74 and EED6. This has now been corrected and data have been updated. We apologise for any inconvenience caused. No other data have been affected. 23 October 2025 08:39",
+   "held": true,
+   "named_series": 2,
+   "series_in_scope": 2,
+   "scope_from_notice": true,
+   "primary_cells": 216,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 216,
+     "wrong_flagged": 216,
+     "corrected_flagged": 216,
+     "unchanged_evaluable": 10,
+     "unchanged_flagged": 10,
+     "untouched_evaluable": 41221,
+     "untouched_flagged": 37441
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 1428,
+     "untouched_flagged": 0
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 5376,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 216,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "cxnv_v44",
+   "dataset": "cxnv",
+   "version": 44,
+   "first": null,
+   "last": null,
+   "group": "cxnv_v44",
+   "notice": " (458.1 kB) Correction See correction We have identified errors in two lower level GFCF series General Government CP NSA (NNBF) and General Government CP SA (RPZG) which have led to revisions for periods for which we have not been open to revision since September 2019. The largest impacts are in the following periods \u2013 NNBF quarterly data in 2006 Q4 has a \u00a37m discrepancy and RPZG annual data in 2006 has an \u00a38m discrepancy over the year. Other periods affected are showing differences of no greater than \u00a31m. These errors arose during the production process and so we have now corrected these series. No other data are affected by this issue and there are no changes to top level GFCF as a result of these errors. We apologise for any inconvenience this may have caused. 25 June 2020 15:40",
+   "held": true,
+   "named_series": 2,
+   "series_in_scope": 0,
+   "scope_from_notice": false,
+   "primary_cells": 0,
+   "checks": {}
+  },
+  {
+   "key": "cxnv_v39",
+   "dataset": "cxnv",
+   "version": 39,
+   "first": null,
+   "last": null,
+   "group": "cxnv_v39",
+   "notice": " (436.9 kB) Correction See correction On 10 October 2019 we notified our users that an error had been discovered in the calculation of chained volume measure (CVM) estimates published as part of the business investment by industry and asset publication. During the quality assurance process we discovered some instances of current price (CP) seasonally adjusted data (SA) were affected. We have now resolved this issue and have published the corrected data. Top level estimates of business investment, GFCF and GDP remain unaffected. We apologise for any inconvenience caused. A list of affected CDID\u2019s is available on request. We identified following the provisional Business Investment release of 11th November 2019 that annual gross fixed capital formation (GFCF) data for 1948 to 1996 and quarterly headline GFCF data for 1955 to 1996 had been removed from the website in error. These data were consistent with our 30 September 2019 publication. The affected CDIDs are NPQX, NPQS, NPQR, NPQT We have now restored these data to our website as published on 30 September 2019. We apologise for any inconvenience caused. 26 November 2019 13:12",
+   "held": true,
+   "named_series": 4,
+   "series_in_scope": 73,
+   "scope_from_notice": false,
+   "primary_cells": 6920,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 6920,
+     "wrong_flagged": 0,
+     "corrected_flagged": 16,
+     "unchanged_evaluable": 1245,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 23599,
+     "untouched_flagged": 0
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 0,
+     "untouched_flagged": 0
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 1527,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 2521,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 6920,
+   "wrong_held_before": 6920,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     358
+    ],
+    "both": [
+     0,
+     1169
+    ]
+   }
+  },
+  {
+   "key": "diop_v142",
+   "dataset": "diop",
+   "version": 142,
+   "first": 1996,
+   "last": 1997,
+   "group": "diop_v142",
+   "notice": " (5.8 MB) Correction See correction We have corrected an error in the Index of Production time series dataset because of a processing error. The previous version had incorrect data for a selection of series in 1996 and 1997. We apologise for this error. 21 October 2026 10:14",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 420,
+   "scope_from_notice": false,
+   "primary_cells": 7106,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 1147,
+     "wrong_flagged": 377,
+     "corrected_flagged": 119,
+     "unchanged_evaluable": 1899,
+     "unchanged_flagged": 92,
+     "untouched_evaluable": 283118,
+     "untouched_flagged": 107007
+    },
+    "jump": {
+     "wrong_evaluable": 6858,
+     "wrong_flagged": 104,
+     "corrected_flagged": 177,
+     "unchanged_evaluable": 2340,
+     "unchanged_flagged": 85,
+     "untouched_evaluable": 154109,
+     "untouched_flagged": 10621
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 9653,
+     "unchanged_flagged": 161
+    }
+   },
+   "wrong_as_before": 22,
+   "wrong_held_before": 1167,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "diop_v129",
+   "dataset": "diop",
+   "version": 129,
+   "first": 1948,
+   "last": 1968,
+   "group": "diop_v129",
+   "notice": " (5.3 MB) Correction See correction We have corrected two errors in the Index of Production time series dataset due to a processing error. The previous version was incorrect because it had: 1. Incorrect Gross Value Added Weights (GVA). These were not updated to be consistent with the Blue Book 2025 GVA weights and still displayed Blue Book 2024 GVA weights. All calculations which require GVA weights are not impacted as latest weights have been used in these calculations. Therefore no estimates are impacted. 2. Incorrect monthly IoP data from 1948 to 1968. These were not rebased to a 2023&#x3D;100 basis and were still displayed a 2022&#x3D;100 basis as per the previous monthly publication. Please note periods after 1968 are not impacted and the annual and quarterly data are correct. We apologise for any inconvenience caused. 20 October 2025 12:16",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 17,
+   "scope_from_notice": false,
+   "primary_cells": 4064,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 4064,
+     "wrong_flagged": 0,
+     "corrected_flagged": 3404,
+     "unchanged_evaluable": 2005,
+     "unchanged_flagged": 1655,
+     "untouched_evaluable": 423662,
+     "untouched_flagged": 148025
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 0,
+     "untouched_flagged": 0
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 300,
+     "wrong_flagged": 14,
+     "corrected_flagged": 14,
+     "unchanged_evaluable": 9263,
+     "unchanged_flagged": 363
+    }
+   },
+   "wrong_as_before": 4064,
+   "wrong_held_before": 4064,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "diop_v111",
+   "dataset": "diop",
+   "version": 111,
+   "first": 2024,
+   "last": 2024,
+   "group": "diop_v111",
+   "notice": " (4.9 MB) Correction See correction We have corrected an error in this dataset due to a processing error. The previous version had incorrect export turnover data for UK SIC 2007 industry &#x27;10.5 - Manufacture of Dairy Products&#x27; for February 2024 and March 2024. No other industries or months are impacted by this error and it does not impact headline aggregates. 10 May 2024 15:17",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 2,
+   "scope_from_notice": false,
+   "primary_cells": 6,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 2,
+     "wrong_flagged": 2,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 2,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 428566,
+     "untouched_flagged": 154
+    },
+    "jump": {
+     "wrong_evaluable": 6,
+     "wrong_flagged": 1,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 2,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 427990,
+     "untouched_flagged": 3
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 8541,
+     "unchanged_flagged": 2
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 2,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "diop_v87",
+   "dataset": "diop",
+   "version": 87,
+   "first": null,
+   "last": null,
+   "group": "diop_v87",
+   "notice": " (4.5 MB) Correction See correction We have corrected an error in the index of production time series. The previous version contained incorrect growth rates for non-seasonally adjusted data. This was because of a technical fault during processing. This error did not affect the seasonally adjusted data of the time series. 15 June 2022 10:54",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 305,
+   "scope_from_notice": false,
+   "primary_cells": 632,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 632,
+     "wrong_flagged": 7,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 90091,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 296415,
+     "untouched_flagged": 123
+    },
+    "jump": {
+     "wrong_evaluable": 627,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 90021,
+     "unchanged_flagged": 2,
+     "untouched_evaluable": 295589,
+     "untouched_flagged": 13
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 8111,
+     "unchanged_flagged": 5
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 632,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "diop_v83",
+   "dataset": "diop",
+   "version": 83,
+   "first": 2021,
+   "last": 2022,
+   "group": "diop_v83",
+   "notice": " (4.5 MB) Correction See correction We have corrected issues identified in the 2021 and 2022 January calculations of growth for non-seasonally adjusted variables. Apologies for any inconvenience caused. 11 March 2022 10:13",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 0,
+   "scope_from_notice": false,
+   "primary_cells": 0,
+   "checks": {}
+  },
+  {
+   "key": "ios_v124",
+   "dataset": "ios",
+   "version": 124,
+   "first": null,
+   "last": null,
+   "group": "ios_v124",
+   "notice": " (2.0 MB) Correction See correction We have corrected an error in the Index of Services time series dataset due to a processing error. The previous version was incorrect because it had incorrect Gross Value Added Weights (GVA). These were not updated to be consistent with the Blue Book 2025 GVA weights. All calculations which require GVA weights aware not impacted as latest weights have been used in these calculations. Therefore no estimates are impacted. We apologise for any inconvenience caused. 20 October 2025 12:21",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 90,
+   "scope_from_notice": false,
+   "primary_cells": 1944,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 1944,
+     "wrong_flagged": 0,
+     "corrected_flagged": 1944,
+     "unchanged_evaluable": 576,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 171134,
+     "untouched_flagged": 62314
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 0,
+     "untouched_flagged": 0
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 871,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 1944,
+   "wrong_held_before": 1944,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "ios_v50",
+   "dataset": "ios",
+   "version": 50,
+   "first": null,
+   "last": null,
+   "group": "ios_v50",
+   "notice": " (1.7 MB) Correction See correction A minor error occured in the processing of the annual Index of Services (IoS) weights update. The new weights were not copied over at the time of release but this has now been corrected and the new weights have been added to the dataset. Please note all other series within IoS were unaffected. Apologies for any inconveniance. Please also note that the following CDIDs: L4WA, S2LK, S2C6, S22Q, S27G, S2GU that all relate to industry 65.3: Pension Funding will no longer be updated and do not feed into the Index of Services as the industry weight is zero. For more information please see the [IoS release][1]. [1]: https://www.ons.gov.uk/economy/economicoutputandproductivity/output/bulletins/indexofservices/august2019#blue-book-2019 10 October 2019 11:46",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 90,
+   "scope_from_notice": false,
+   "primary_cells": 1881,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 1881,
+     "wrong_flagged": 0,
+     "corrected_flagged": 1881,
+     "unchanged_evaluable": 99,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 133769,
+     "untouched_flagged": 38224
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 0,
+     "untouched_flagged": 0
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 652,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 1881,
+   "wrong_held_before": 1881,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "lms_v84",
+   "dataset": "lms",
+   "version": 84,
+   "first": null,
+   "last": null,
+   "group": "lms_v84",
+   "notice": " (7.4 MB) Correction See correction Due to a processing error the vacancies time series data in LMS and UNEM were not updated with the latest data. However data were available in published datasets VACS01, VACS02 and VACS03. This error has now been rectified. We apologise for any inconvenience caused. 12 October 2021 12:14",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 33,
+   "scope_from_notice": false,
+   "primary_cells": 112,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 112,
+     "wrong_flagged": 0,
+     "corrected_flagged": 15,
+     "unchanged_evaluable": 9906,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 624918,
+     "untouched_flagged": 6
+    },
+    "jump": {
+     "wrong_evaluable": 112,
+     "wrong_flagged": 29,
+     "corrected_flagged": 28,
+     "unchanged_evaluable": 9833,
+     "unchanged_flagged": 117,
+     "untouched_evaluable": 621262,
+     "untouched_flagged": 805
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 27197,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 112,
+   "wrong_held_before": 112,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "lms_v128",
+   "dataset": "lms",
+   "version": 128,
+   "first": null,
+   "last": null,
+   "group": "lms_v84",
+   "notice": " (9.3 MB) Correction See correction Due to a processing error the vacancies per 100 employee jobs time series data in LMS and UNEM were not updated with the latest data at publication time. However, these data were available in published dataset VACS02. This problem has now been resolved. We apologise for any inconvenience caused. 17 December 2024 14:05",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 13,
+   "scope_from_notice": false,
+   "primary_cells": 18,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 18,
+     "wrong_flagged": 0,
+     "corrected_flagged": 8,
+     "unchanged_evaluable": 3635,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 794159,
+     "untouched_flagged": 115568
+    },
+    "jump": {
+     "wrong_evaluable": 18,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 3622,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 790353,
+     "untouched_flagged": 422
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 32736,
+     "unchanged_flagged": 203
+    }
+   },
+   "wrong_as_before": 18,
+   "wrong_held_before": 18,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "lms_v87",
+   "dataset": "lms",
+   "version": 87,
+   "first": null,
+   "last": null,
+   "group": "lms_v84",
+   "notice": " (7.5 MB) Correction See correction The Public Sector Employment series within the LMS dataset were not updated at 7am on 14 December 2021. The issue has now been resolved. We apologise for any inconvenience caused. 14 December 2021 12:42",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 14,
+   "scope_from_notice": false,
+   "primary_cells": 80,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 80,
+     "wrong_flagged": 0,
+     "corrected_flagged": 32,
+     "unchanged_evaluable": 1502,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 637161,
+     "untouched_flagged": 1823
+    },
+    "jump": {
+     "wrong_evaluable": 80,
+     "wrong_flagged": 6,
+     "corrected_flagged": 6,
+     "unchanged_evaluable": 1474,
+     "unchanged_flagged": 66,
+     "untouched_evaluable": 632119,
+     "untouched_flagged": 7464
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 4,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 27191,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 80,
+   "wrong_held_before": 80,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     4
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "lms_v92",
+   "dataset": "lms",
+   "version": 92,
+   "first": null,
+   "last": null,
+   "group": "lms_v84",
+   "notice": " (7.8 MB) Correction See correction The regional workforce jobs time series within the LMS dataset were not updated with the latest September 2021 data on 15 March 2022. The December 2021 data were published correctly within the LMS time series dataset. The issues has now been resolved. We apologise for any inconvenience caused. 17 March 2022 09:33",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 9,
+   "scope_from_notice": false,
+   "primary_cells": 9,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 9,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 1152,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 643830,
+     "untouched_flagged": 102
+    },
+    "jump": {
+     "wrong_evaluable": 9,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 1143,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 656109,
+     "untouched_flagged": 210
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 28149,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 9,
+   "wrong_held_before": 9,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "lms_v88",
+   "dataset": "lms",
+   "version": 88,
+   "first": null,
+   "last": null,
+   "group": "lms_v88",
+   "notice": " (7.5 MB) Correction See correction The regional workforce jobs time series within the LMS dataset were not rounded to the nearest thousands on the 14th December 2021 The issue has now been resolved. We apologise for any inconvenience caused. 16 December 2021 10:54",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 13,
+   "scope_from_notice": false,
+   "primary_cells": 1677,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 1677,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 638435,
+     "untouched_flagged": 321
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 561549,
+     "untouched_flagged": 15739
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 27195,
+     "unchanged_flagged": 1
+    }
+   },
+   "wrong_as_before": 1677,
+   "wrong_held_before": 1677,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "lms_v73",
+   "dataset": "lms",
+   "version": 73,
+   "first": null,
+   "last": null,
+   "group": "lms_v73",
+   "notice": " (6.8 MB) Correction See correction A minor processing error occurred that caused data to be attached to the incorrect series headings for the following series: FV2A, FV2B, FV2C, FV2D, FV2E, FV2F. This has now been corrected. 1 February 2021 10:07",
+   "held": true,
+   "named_series": 6,
+   "series_in_scope": 6,
+   "scope_from_notice": true,
+   "primary_cells": 1805,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 569436,
+     "untouched_flagged": 32
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 57175,
+     "untouched_flagged": 255
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 23431,
+     "unchanged_flagged": 1
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 0,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "lms_v57",
+   "dataset": "lms",
+   "version": 57,
+   "first": 2019,
+   "last": 2019,
+   "group": "lms_v57",
+   "notice": " (6.5 MB) Correction See correction A minor error has been identified and corrected in the Labour market time series data. The error affected the August figure for the following CDIDs: LF9L, LF9W. The error did not affect any of the release tables or other release products. We apologise for any inconvenience. 12 November 2019 15:03",
+   "held": true,
+   "named_series": 2,
+   "series_in_scope": 2,
+   "scope_from_notice": true,
+   "primary_cells": 2,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 18,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 545072,
+     "untouched_flagged": 85
+    },
+    "jump": {
+     "wrong_evaluable": 2,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 20,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 543310,
+     "untouched_flagged": 27
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 22616,
+     "unchanged_flagged": 3
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 0,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "lms_v53",
+   "dataset": "lms",
+   "version": 53,
+   "first": null,
+   "last": null,
+   "group": "lms_v53",
+   "notice": " (6.5 MB) Correction See correction A minor processing error has been identified and corrected in the Labour market time series data. The error affects some of the historical back-series for each of the following CDIDs: JF6G, LF9L, LF9W, JF6I, MGSP, MGSV, YBTG, LF2P, LF23, LF25, AIXU. The error was due to a processing issue and did not affect any of the release tables or other release products. We apologise for any inconvenience. 13 September 2019 11:16",
+   "held": true,
+   "named_series": 11,
+   "series_in_scope": 9,
+   "scope_from_notice": true,
+   "primary_cells": 114,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 114,
+     "wrong_flagged": 0,
+     "corrected_flagged": 114,
+     "unchanged_evaluable": 5134,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 538282,
+     "untouched_flagged": 122
+    },
+    "jump": {
+     "wrong_evaluable": 114,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 5108,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 535520,
+     "untouched_flagged": 746
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 27,
+     "wrong_flagged": 0,
+     "corrected_flagged": 11,
+     "unchanged_evaluable": 22590,
+     "unchanged_flagged": 1
+    }
+   },
+   "wrong_as_before": 114,
+   "wrong_held_before": 114,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     18
+    ],
+    "both": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "key": "lms_v51",
+   "dataset": "lms",
+   "version": 51,
+   "first": 2019,
+   "last": 2019,
+   "group": "lms_v51",
+   "notice": " (6.4 MB) Correction See correction A minor processing error has been identified and corrected in the Labour market time series data. The error affected all employment by country of birth and nationality time series data for April to June 2019. The error was due to a processing issue and did not affect any of the release tables or other release products. We apologise for any inconvenience. 14 August 2019 14:06",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 64,
+   "scope_from_notice": false,
+   "primary_cells": 64,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 64,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 534635,
+     "untouched_flagged": 17
+    },
+    "jump": {
+     "wrong_evaluable": 64,
+     "wrong_flagged": 0,
+     "corrected_flagged": 2,
+     "unchanged_evaluable": 64,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 532925,
+     "untouched_flagged": 11
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 22617,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 0,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "lms_v44",
+   "dataset": "lms",
+   "version": 44,
+   "first": null,
+   "last": null,
+   "group": "lms_v44",
+   "notice": " (6.3 MB) Correction See correction A small error occurred in the Labour market statistics time series dataset affecting annual data for series YBUS, YBUT and YBUU only due to a minor processing error. We have corrected this error. You can see all previous versions of this data on the previous versions page. We apologise for any inconvenience. 20 February 2019 15:23",
+   "held": true,
+   "named_series": 3,
+   "series_in_scope": 3,
+   "scope_from_notice": true,
+   "primary_cells": 81,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 78,
+     "wrong_flagged": 78,
+     "corrected_flagged": 16,
+     "unchanged_evaluable": 2355,
+     "unchanged_flagged": 316,
+     "untouched_evaluable": 526669,
+     "untouched_flagged": 70945
+    },
+    "jump": {
+     "wrong_evaluable": 81,
+     "wrong_flagged": 6,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 2352,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 52644,
+     "untouched_flagged": 227
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 81,
+     "wrong_flagged": 81,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 22260,
+     "unchanged_flagged": 157
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 78,
+   "sides": {
+    "annual_only": [
+     81,
+     81
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "mm22_v93",
+   "dataset": "mm22",
+   "version": 93,
+   "first": 2022,
+   "last": 2022,
+   "group": "mm22_v93",
+   "notice": " (2.5 MB) Correction See correction We have identified and corrected an error in the Office for National Statistics (ONS) Producer Price Indices (PPI) affecting data from January to October 2022. The error was because of diesel fuel not being allocated a correct weight within the output price index, which resulted in Petroleum Products being around half the correct weight of 6.5% since the start of the year. This error does not affect the overall trend, but it has led to the headline 12-month output price rate being revised up by an average of 1.8 percentage points between January and October 2022. The 12-month output price rate now stands at 17.2% in October 2022. The peak was revised up to 19.7% in July 2022. The correction in Output PPI weights, and the inclusion of diesel prices within the data, now mean that from January to October 2022 Petroleum Products has the largest positive contribution to the 12-month rate of output inflation. For October 2022, Petroleum Products contributed 6.1 percentage points to the 12-month rate (revised from 0.0). This is notably higher than the second main contributor, Food Products, which has a revised contribution of 3.5 percentage points in October. The Input PPI weights were less affected. Although the upwardly revised Output PPI indices are used to estimate domestic inputs, the effect of the higher price was offset by a lower contribution from imported fuels, which was already reflected in diesel prices. The average impact on the input 12-month rate was 0.1 percentage points. In October 2022, the 12-month input price rate stood at 19.5%, with the peak in June 2022 now standing at 24.5%. This issue occurred because of a processing error. All the affected datasets from January to October 2022 have been corrected. However, the commentary within the statistical bulletins has not been amended. Users should therefore refer to the datasets for the corrected figures. We are adopting additional system checks to ensure that this does n",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 49,
+   "scope_from_notice": false,
+   "primary_cells": 397,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 350,
+     "wrong_flagged": 9,
+     "corrected_flagged": 81,
+     "unchanged_evaluable": 238,
+     "unchanged_flagged": 9,
+     "untouched_evaluable": 189441,
+     "untouched_flagged": 429
+    },
+    "jump": {
+     "wrong_evaluable": 397,
+     "wrong_flagged": 11,
+     "corrected_flagged": 14,
+     "unchanged_evaluable": 240,
+     "unchanged_flagged": 2,
+     "untouched_evaluable": 187818,
+     "untouched_flagged": 178
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 7647,
+     "unchanged_flagged": 3
+    }
+   },
+   "wrong_as_before": 201,
+   "wrong_held_before": 350,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "mm23_v43",
+   "dataset": "mm23",
+   "version": 43,
+   "first": 2019,
+   "last": 2019,
+   "group": "mm23_v43",
+   "notice": " (9.8 MB) Correction See correction We have corrected an error to the CPI contributions to the monthly change (between December 2018 and January 2019) published on 13 February 2019. Only the following contributions to the monthly change in the CPI series are affected: (identified by CDID&#x27;s) WULK; WULL; WULM; WULO; WULP; WULQ; WULS; WULY; and E8PR. The CPI headline rate or any other series are unaffected by this error. The error occurred in updating the CPI divisional weights within the contribution calculation. We apologise for any inconvenience. Following feedback from users, we have also removed some inconsistencies in the labelling of the following series: L5N7; L5N8; L5NA; L5N6; L5N9; CDKO; and CDSI. We hope that their labelling is now clearer. 26 February 2019 15:36",
+   "held": true,
+   "named_series": 16,
+   "series_in_scope": 9,
+   "scope_from_notice": true,
+   "primary_cells": 9,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 761775,
+     "untouched_flagged": 5
+    },
+    "jump": {
+     "wrong_evaluable": 8,
+     "wrong_flagged": 1,
+     "corrected_flagged": 1,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 754521,
+     "untouched_flagged": 39
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 14759,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 0,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "mm23_v129",
+   "dataset": "mm23",
+   "version": 129,
+   "first": 2026,
+   "last": 2026,
+   "group": "mm23_v129",
+   "notice": " (13.9 MB) Correction See correction We have identified and corrected a data input error affecting CDIDs KYHJ, KYHK, KYHL, KYHM and KYHQ. During initial stages of aggregate construction, double linked indices were mistakenly used instead of single linked indices. The underlying data have now been corrected, and the revised series republished. This only affects these special aggregate indices for January 2026 and there is no impact on any of the headline CPI estimates. We apologise for any inconvenience. For further information, please contact the Consumer Price Inflation team. 18 February 2026 09:55",
+   "held": true,
+   "named_series": 5,
+   "series_in_scope": 4,
+   "scope_from_notice": true,
+   "primary_cells": 4,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 1149513,
+     "untouched_flagged": 0
+    },
+    "jump": {
+     "wrong_evaluable": 4,
+     "wrong_flagged": 1,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 1140909,
+     "untouched_flagged": 19
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 23792,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 0,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "qna_v7",
+   "dataset": "qna",
+   "version": 7,
+   "first": 2014,
+   "last": 2014,
+   "group": "qna_v7",
+   "notice": " (1.5 MB) Correction See correction A minor error was identified in table K1, in the Quarterly National Accounts Q1 2016 released at 9:30am on 30 June 2016. A processing error led to the publication of incorrect data for 2014 for series CAGD and CAED. These series have now been corrected, along with the associated growth rates (KH5C, KH5D, KH5E, KH5F, KH5G and KH5H) derived from these series. We apologise for any inconvenience. 28 July 2016 12:00",
+   "held": true,
+   "named_series": 8,
+   "series_in_scope": 8,
+   "scope_from_notice": true,
+   "primary_cells": 24,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 24,
+     "wrong_flagged": 0,
+     "corrected_flagged": 3,
+     "unchanged_evaluable": 4,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 105527,
+     "untouched_flagged": 0
+    },
+    "jump": {
+     "wrong_evaluable": 22,
+     "wrong_flagged": 1,
+     "corrected_flagged": 1,
+     "unchanged_evaluable": 4,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 107071,
+     "untouched_flagged": 38
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 2,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 9083,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 24,
+   "wrong_held_before": 24,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "key": "qna_v15",
+   "dataset": "qna",
+   "version": 15,
+   "first": 1997,
+   "last": 1997,
+   "group": "qna_v15",
+   "notice": " (1.3 MB) Correction See correction A small error occurred in the UK quarterly national accounts: October to December 2017 excel reference tables and associated time series due to a processing error. The error impacted 1997 growth rates in Table B1, and did not impact on any GDP growth rates quoted in the bulletin. This index series has now been corrected and ONS apologises for any inconvenience this may have caused. You can see all previous versions of this data on the previous versions page. 29 March 2018 15:09",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 24,
+   "scope_from_notice": false,
+   "primary_cells": 69,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 68,
+     "wrong_flagged": 0,
+     "corrected_flagged": 3,
+     "unchanged_evaluable": 39,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 88386,
+     "untouched_flagged": 970
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 67818,
+     "untouched_flagged": 430
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 6302,
+     "unchanged_flagged": 9
+    }
+   },
+   "wrong_as_before": 68,
+   "wrong_held_before": 69,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "qna_v46",
+   "dataset": "qna",
+   "version": 46,
+   "first": 1997,
+   "last": 2022,
+   "group": "qna_v46",
+   "notice": " (2.2 MB) Correction See correction We have corrected an error that meant that low level trade data within this output was not updated for the period 2020Q1-2022Q4 for CP data and the period 1997Q1-2022Q4 for CVM data. This does not impact on the total trade aggregate series and has no impact on total GDP. This was due to a manual error and we apologise for any inconvenience caused. 3 October 2024 13:01",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 156,
+   "scope_from_notice": false,
+   "primary_cells": 14894,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 14885,
+     "wrong_flagged": 6,
+     "corrected_flagged": 6310,
+     "unchanged_evaluable": 5181,
+     "unchanged_flagged": 68,
+     "untouched_evaluable": 132825,
+     "untouched_flagged": 12654
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 97162,
+     "untouched_flagged": 1564
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 3359,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 11846,
+     "unchanged_flagged": 42
+    }
+   },
+   "wrong_as_before": 14253,
+   "wrong_held_before": 14894,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     1156
+    ],
+    "both": [
+     0,
+     2203
+    ]
+   }
+  },
+  {
+   "key": "ukea_v71",
+   "dataset": "ukea",
+   "version": 71,
+   "first": 2024,
+   "last": 2026,
+   "group": "ukea_v71",
+   "notice": " (13.5 MB) Correction See correction A processing error has been identified in the calculation of four indices&#x27; published values, from 2024 to the latest. OSXR - Real Households&#x27; and NPISH disposable income: Index (reference year 2023 &#x3D; 100) Not seasonally adjusted OSXS - Real Households&#x27; and NPISH disposable income: Index (reference year 2023 &#x3D; 100) Seasonally adjusted DG2Z - Real Households&#x27; disposable income: Index (reference year 2023 &#x3D; 100) Not seasonally adjusted DG43 - Real Households&#x27; disposable income: Index (reference year 2023 &#x3D; 100) Seasonally adjusted These have now been corrected. We apologise for this error. Please note: Data for 2023 onwards for these series were also affected by the same processing error for the following earlier editions of the dataset, which have not been corrected: July to September 2024, October to December 2024, and January to March 2025. Please use the most recent dataset if you are interested in these series. 16 January 2026 09:30",
+   "held": true,
+   "named_series": 4,
+   "series_in_scope": 4,
+   "scope_from_notice": true,
+   "primary_cells": 32,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 28,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 958499,
+     "untouched_flagged": 5176
+    },
+    "jump": {
+     "wrong_evaluable": 32,
+     "wrong_flagged": 2,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 951251,
+     "untouched_flagged": 111
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 4,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 130547,
+     "unchanged_flagged": 34
+    }
+   },
+   "wrong_as_before": 0,
+   "wrong_held_before": 28,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "key": "ukea_v67",
+   "dataset": "ukea",
+   "version": 67,
+   "first": null,
+   "last": null,
+   "group": "ukea_v67",
+   "notice": " (13.4 MB) Correction See correction We have corrected an error with dataset identifiers MWB6, MWB7 and CRSF and their associated growth rates in Table 1.1.5B of our UK Economic Accounts dataset, published on 30 September 2025. This happened because of a processing issue. We apologise for any inconvenience caused. 3 October 2025 15:16",
+   "held": true,
+   "named_series": 3,
+   "series_in_scope": 3,
+   "scope_from_notice": true,
+   "primary_cells": 378,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 378,
+     "wrong_flagged": 218,
+     "corrected_flagged": 378,
+     "unchanged_evaluable": 45,
+     "unchanged_flagged": 45,
+     "untouched_evaluable": 948655,
+     "untouched_flagged": 85817
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 810043,
+     "untouched_flagged": 19064
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 78,
+     "wrong_flagged": 3,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 129895,
+     "unchanged_flagged": 123
+    }
+   },
+   "wrong_as_before": 4,
+   "wrong_held_before": 378,
+   "sides": {
+    "annual_only": [
+     3,
+     3
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     75
+    ]
+   }
+  },
+  {
+   "key": "ukea_v55",
+   "dataset": "ukea",
+   "version": 55,
+   "first": 1987,
+   "last": 1997,
+   "group": "ukea_v55",
+   "notice": " (12.8 MB) Correction See correction Because of processing issues, the calculation of the statistical discrepancy of net lending (+) and net borrowing (-) between financial and capital accounts was not calculated correctly for the time period 1987 to 1997 in the Quarter 2 (Apr to June) 2023 release. This has now been rectified and the tables and data are now available. The series affected are as follows. - NYVK: United Kingdom (S1) - NYOY: Financial corporations except monetary financial institutions and insurance corporations and pension funds (S124 to S127) - NYPB: Insurance corporations and pension funds (S128 &amp; S129) - NYOX: Financial corporations (S12) - NZDW: Central government (S1311) - NYOZ: General government (S13) - NYPA: Households (S14) - NYPH: Non-profit institutions serving households (S15) - NZDV: Households and Non-profit institutions serving households (S14 and S15) All series are \u00a3million. current price, not seasonally adjusted We apologise for any inconvenience caused. 23 October 2023 15:00",
+   "held": true,
+   "named_series": 9,
+   "series_in_scope": 9,
+   "scope_from_notice": true,
+   "primary_cells": 85,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 85,
+     "wrong_flagged": 0,
+     "corrected_flagged": 1,
+     "unchanged_evaluable": 410,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 910225,
+     "untouched_flagged": 279
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 163735,
+     "untouched_flagged": 1853
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 35,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 124353,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 85,
+   "wrong_held_before": 85,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     17
+    ],
+    "both": [
+     0,
+     18
+    ]
+   }
+  },
+  {
+   "key": "ukea_v47",
+   "dataset": "ukea",
+   "version": 47,
+   "first": null,
+   "last": null,
+   "group": "ukea_v47",
+   "notice": " (12.5 MB) Correction See correction Due to system issues some balance of payments and gross fixed capital formation data within the UK Economic Accounts time series dataset published on the 30th September 2022 were incorrectly populated. This has now been updated with data consistent with Pink and Blue Books 2022. 10 November 2022 13:00",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 34,
+   "scope_from_notice": false,
+   "primary_cells": 2181,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 2164,
+     "wrong_flagged": 0,
+     "corrected_flagged": 58,
+     "unchanged_evaluable": 6035,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 867129,
+     "untouched_flagged": 98
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 0,
+     "untouched_flagged": 0
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 212,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 120962,
+     "unchanged_flagged": 0
+    }
+   },
+   "wrong_as_before": 2164,
+   "wrong_held_before": 2181,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     212
+    ]
+   }
+  },
+  {
+   "key": "ukea_v32",
+   "dataset": "ukea",
+   "version": 32,
+   "first": 2016,
+   "last": 2016,
+   "group": "ukea_v32",
+   "notice": " (11.8 MB) Correction See correction An error has been identified regarding the calculation of the Real disposable income implied deflator for both the households sector and households and non-profit institutions serving households combined sectors published with the Quarterly Sector Accounts statistical bulletin (Table HH2 and HH Alt) and UK Economic Accounts (Tables 6.1.4, 6.2.4 and 6.2.14) 2019 Quarter three releases. The error only affects 2016 quarterly data and corresponding growth rates and is annually neutral. This error has no impact upon any other series to those cited below. CRXB \u2013 Real households and non-profit institutions serving households (S.14 + S.15) expenditure implied deflator: Index (Reference year 2016): Not seasonally adjusted YBFS \u2013 Real households and non-profit institutions serving households (S.14 + S.15) expenditure implied deflator: Index (Reference year 2016): Seasonally adjusted CRXA \u2013 Real households (S.14) expenditure implied deflator: Index (Reference year 2016): Not seasonally adjusted DG2Q \u2013 Real households (S.14) expenditure implied deflator: Index (Reference year 2016): Seasonally adjusted CSC8 - Real households (S.14) expenditure implied deflator: Y/Y-1 growth percent: Seasonally adjusted CSEZ - Real households (S.14) expenditure implied deflator: Q/Q-1 growth percent: Seasonally adjusted CSGE - Real households (S.14) expenditure implied deflator: Q/Q-4 percent: Seasonally adjusted CSK9 \u2013 Cash Basis Real Households (S.14) Expenditure implied deflator: Index (ref year &#x3D; 2016): Seasonally adjusted CSJ6 - CASH BASIS Real Households (S.14) disposable income: \u00a3Million: Seasonally adjusted CSJ7 \u2013 CASH BASIS Real Households (S.14) disposable income: growth t/t-1 percent: Seasonally adjusted CSK4 \u2013 CASH BASIS Real Households (S.14) disposable income: growth t/t-4 percent: Seasonally adjusted CSK2 \u2013 CASH BASIS Real households (S.14) disposable income: Per head \u00a3: SA Seasonally adjusted CSK3 \u2013 CASH BASIS Real households (S.14) dispo",
+   "held": true,
+   "named_series": 14,
+   "series_in_scope": 13,
+   "scope_from_notice": true,
+   "primary_cells": 36,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 35,
+     "wrong_flagged": 0,
+     "corrected_flagged": 1,
+     "unchanged_evaluable": 24,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 821545,
+     "untouched_flagged": 2343
+    },
+    "jump": {
+     "wrong_evaluable": 34,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 25,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 813149,
+     "untouched_flagged": 488
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 3,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 111052,
+     "unchanged_flagged": 117
+    }
+   },
+   "wrong_as_before": 35,
+   "wrong_held_before": 36,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     3
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "ukea_v29",
+   "dataset": "ukea",
+   "version": 29,
+   "first": 1990,
+   "last": 1997,
+   "group": "ukea_v29",
+   "notice": " (11.7 MB) Correction See correction A processing error was discovered in the historical data (1990 to 1997) within the following outputs: - Table 1.1.6 of the UK Economic Accounts publication - Tables AA, AE, B1 and B2 and GDP(O) low-level aggregates of the quarterly national accounts publication - the time series datasets associated with these publications This error affected the industry breakdown of output gross value added (GVA) for these years, but the totals were correct. Please note that top level estimates of gross domestic product (GDP) are unaffected by this error. This error has now been corrected. We apologise for any inconvenience caused. 10 October 2019 09:30",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 63,
+   "scope_from_notice": false,
+   "primary_cells": 1605,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 1593,
+     "wrong_flagged": 800,
+     "corrected_flagged": 632,
+     "unchanged_evaluable": 568,
+     "unchanged_flagged": 97,
+     "untouched_evaluable": 784453,
+     "untouched_flagged": 138458
+    },
+    "jump": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 234574,
+     "untouched_flagged": 2290
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 147,
+     "wrong_flagged": 20,
+     "corrected_flagged": 16,
+     "unchanged_evaluable": 110967,
+     "unchanged_flagged": 270
+    }
+   },
+   "wrong_as_before": 236,
+   "wrong_held_before": 1605,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     1,
+     1
+    ],
+    "both": [
+     19,
+     146
+    ]
+   }
+  },
+  {
+   "key": "ukea_v25",
+   "dataset": "ukea",
+   "version": 25,
+   "first": 2017,
+   "last": 2018,
+   "group": "ukea_v25",
+   "notice": " (11.1 MB) Correction See correction A minor processing error has been identified and corrected in the current account balance as a percentage of GDP data. The error affected 2017 and 2018 quarters up to and including 2018 Q3. The error was due to a processing issue and did not affect the underlying current account balance or GDP estimates or any other outputs within the release. 8 January 2019 14:57",
+   "held": true,
+   "named_series": 0,
+   "series_in_scope": 6,
+   "scope_from_notice": false,
+   "primary_cells": 11,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 7,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 35,
+     "unchanged_flagged": 8,
+     "untouched_evaluable": 764241,
+     "untouched_flagged": 8176
+    },
+    "jump": {
+     "wrong_evaluable": 11,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 37,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 765901,
+     "untouched_flagged": 172
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 0,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 104881,
+     "unchanged_flagged": 1
+    }
+   },
+   "wrong_as_before": 1,
+   "wrong_held_before": 7,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "key": "ukea_v21",
+   "dataset": "ukea",
+   "version": 21,
+   "first": 2017,
+   "last": 2018,
+   "group": "ukea_v21",
+   "notice": " (10.8 MB) Correction See correction A minor error has been identified in Switzerland service exports. The error fed through to the below series and affects 2017 (quarters and annual) and Quarter 1 (Jan to Mar) 2018. The error was due to a processing issue and does not affect any other outputs within the release. All affected series have now been corrected. D38G in table B6B, Switzerland services exports, seasonally adjusted, D38F in table B6B, Switzerland goods and services exports, seasonally adjusted, D3N5 in table B6B, Switzerland total credits, seasonally adjusted, D39A in table B6B_3, Switzerland services balances, seasonally adjusted, D399 in table B6B_3, Switzerland goods and services balances, seasonally adjusted, D3N7 in table B6B_3, Switzerland current account balances, seasonally adjusted, FYVU in table B6C, Switzerland services exports, not seasonally adjusted, LGIL in table B6C, Switzerland goods and services exports, not seasonally adjusted, LEOY in table B6C, Switzerland total credits, not seasonally adjusted, GGRO in table B6C_3, Switzerland services balances, not seasonally adjusted, LGMV in table B6C_3, Switzerland goods and services balances, not seasonally adjusted, LEPA in table B6C_3, Switzerland current account balances, not seasonally adjusted 25 July 2018 14:34",
+   "held": true,
+   "named_series": 12,
+   "series_in_scope": 12,
+   "scope_from_notice": true,
+   "primary_cells": 72,
+   "checks": {
+    "previous_release": {
+     "wrong_evaluable": 72,
+     "wrong_flagged": 0,
+     "corrected_flagged": 9,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 754703,
+     "untouched_flagged": 1
+    },
+    "jump": {
+     "wrong_evaluable": 72,
+     "wrong_flagged": 2,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 0,
+     "unchanged_flagged": 0,
+     "untouched_evaluable": 748532,
+     "untouched_flagged": 123
+    },
+    "annual_against_quarters": {
+     "wrong_evaluable": 12,
+     "wrong_flagged": 0,
+     "corrected_flagged": 0,
+     "unchanged_evaluable": 105056,
+     "unchanged_flagged": 70
+    }
+   },
+   "wrong_as_before": 72,
+   "wrong_held_before": 72,
+   "sides": {
+    "annual_only": [
+     0,
+     0
+    ],
+    "quarters_only": [
+     0,
+     0
+    ],
+    "both": [
+     0,
+     12
+    ]
+   }
+  }
+ ],
+ "panel": {
+  "by_notice": {
+   "incidents": 37,
+   "primary_cells": 51668,
+   "largest_share": 0.28826352868313077,
+   "passes": true
+  },
+  "by_defect": {
+   "incidents": 34,
+   "primary_cells": 51668,
+   "largest_share": 0.28826352868313077,
+   "passes": true
+  }
+ },
+ "files": {
+  "ct_v45.csv": "f6de3fab9d0acea9697766d54f9b3fcc31138d95f94428fd978f48e89c661b4f",
+  "ct_v46.csv": "01d2d539af874882c58eb993d24e57802a2b603a52ef1b2e45a63f7a7b4207a5",
+  "ct_v47.csv": "e5ca08f6e8c87e694398538f40e050ff6015436190bf6e984dd55ce7e99dd58e",
+  "ct_v48.csv": "a10102607482be59cf72bf4d3f4b95ce929740850c1bb97211dda56cc9dfddbd",
+  "ct_v49.csv": "1e43cf99ff6135d844b671b4c4ae68b52ba390eee45353439a41f5eddb651dbb",
+  "ct_v50.csv": "6b46bcad4fababee6c45e5f9fdf27949a3be6618e93eb850d8bb80a4dacafa4e",
+  "ct_v51.csv": "1569f9c1eb89007e71fc07befcaeadcc9c444f62a4a0a3d4b2d773ccce4e4dbc",
+  "ct_v25.csv": "3796c0f42251217a4f8c3bef5b4cc3772fe3f55344233952679fb5b398b3c0d2",
+  "ct_v26.csv": "a0431db485cfa7ccc3f700cb840b736157508bfa8caf2835af7f3336b3f3a880",
+  "ct_v27.csv": "41cd9057a3513c824b5e621eb2a38005f3a4e614684992429eb6a93ca89e58a8",
+  "ct_v28.csv": "5f393f24e36c44b8650db5e8b5146b8b4250808597511c8fd0737977e8336d82",
+  "ct_v29.csv": "fb7ea05a83f24153fbc20d2bccb1a146145ac0aa5b9d4b19f65112d517ff26c7",
+  "ct_v30.csv": "7eb3a886462786dccf0cd5f58226fe87f113754d9d7ef396f22e46b9b755fbc2",
+  "ct_v31.csv": "52271efd361f4d5ca1c04089fee958783e8e33afff1173b30c6aad69335ffddf",
+  "ct_v12.csv": "3f86a9a839d3e6a9445023d7300771799ef6f419e4ad5dd11d43937bb2b34e0c",
+  "ct_v13.csv": "2512a3adbb755b1011ec52e4ada16718ea9225763e42b362f6731b8374aae0b8",
+  "ct_v14.csv": "198b937b124cc04e11136bc4c3f27a61b2eb02f374792ee4a2314ba6dddec065",
+  "ct_v15.csv": "56a95ea65985dfd834648375a11c89cca426e29685992adefdf808d4623b780d",
+  "ct_v16.csv": "a1d56b63316a564bb245f7ca3957a27b7a32534af9910059edb2c82673423837",
+  "ct_v17.csv": "c5f67b06b1c6de58087d3987caf3defca0787bca81b0bfdfa44c45699e9df60c",
+  "ct_v18.csv": "4203ff258a363968aecd394f3c2a1de0f3bb7b0118113187a51c3ffa5b255c7e",
+  "ct_v10.csv": "ff91e0cdb0121d1c456aeff9017c332248ea4321aaab293a13a248f6a9025e29",
+  "ct_v11.csv": "1355ad92cbb0ab5c633e7d847a169b234af786126a44b67b0564464673a32503",
+  "ct_v34.csv": "c219d7ecf1f23af52292e55a554c1659c15021d3d5ebe16c4f829353318d5e50",
+  "ct_v35.csv": "ec99271f8f8c47dfbe46accb658ee19217fda4ab5593ed2c1a019e499aeeb2d2",
+  "ct_v36.csv": "901c4bbe68ac919613b12664cf8fec92ff6c48197d7c3d9e7e8c9a4c8e301e75",
+  "ct_v37.csv": "85c4a27ea6fbe77d8ed2ca6cbf197b067d9eeca5e847105ec5d8329c18ecc84c",
+  "ct_v38.csv": "026c87739221b610a8e3817b1971413aac15b2b9dd060709d3b28bdeba484007",
+  "ct_v39.csv": "09b532ca06a8c1b3f62a89aa03f39d13d9724d1792fb57e8cc6f0250aaf946a5",
+  "ct_v40.csv": "f4ff523198fb9673a3e929f51d1c6e6fb9afd34b572739d11cb23222ad23a54d",
+  "cxnv_v92.csv": "f3b892fcd6f74ce53d58345e65cc8632b61c0fbb24bbd165c4825a54b1c6d8d3",
+  "cxnv_v93.csv": "1eb6a9517db6c14c901fd14ac750efae0ff84012feb321cd1ec9e90a40af6689",
+  "cxnv_v94.csv": "2c197371aa3a04a5bb3fcfae270c9a580605e15eb0f508d3b92e1269908da9bd",
+  "cxnv_v95.csv": "68d96acce5b960fc9eec637b0d37fca0c73036a1a8bdd922e5df559cb7624709",
+  "cxnv_v96.csv": "1424306aa28e0166b5f59eed3b181dc05b48b6d0e2e6238722439218605b25c3",
+  "cxnv_v97.csv": "a44b1ed7724702985114556b96b3aa2adaa75b8e1d8e89af15887ecbaf494daf",
+  "cxnv_v98.csv": "83eca3a0bf19a7fcdf083fd068d0b2a68c6840ac8a36d2b01f2a211afad97e5b",
+  "cxnv_v39.csv": "f0093ecaa535f5d8002763e4bc2e058e841dbcc538422bc89cc2833049df8a21",
+  "cxnv_v40.csv": "d38c8c38583580ebf1cb09d5ade3aeecf2b42cac63eeeb5f7edc99a1ceafccb8",
+  "cxnv_v41.csv": "2362b6d61ea1e615333889bd9fc97141e1432e686cb15cb7bb0ac6bfdb92e66b",
+  "cxnv_v42.csv": "56a6404d6257685249c8a8dd11aab540f8d177683cf08908a88234f7aa230e3a",
+  "cxnv_v43.csv": "b2678ba8d15adc7dfa571eeef1e663ff4181e8e43105fac5cb2e5ee9831ca052",
+  "cxnv_v44.csv": "d1f4a3dbf69e59a295f1e0a0af19d4635fff68bdcf354011d3a070fd88336d64",
+  "cxnv_v45.csv": "1cfc4596d8b014941f5d41466948859249d563846a5cfbbe6240b6c4e84fc401",
+  "cxnv_v34.csv": "03c8e3148c0031a08d02fe5df4547679df516245cb75c0f6f26ef7e0371d8344",
+  "cxnv_v35.csv": "a0f5d7d260b01628460d13c0089081bf5d3e7966bdc9a3960bcd29e231a772d8",
+  "cxnv_v36.csv": "d64800bdb95cc5fbaf52a8eda96e33c233c367227c74e91bbe3edcc5bbe5a592",
+  "cxnv_v37.csv": "34db9085c7f1b16f850c17bb8964198be46b81e253084970f8836a23dd131505",
+  "cxnv_v38.csv": "2e084f0d151cb352f4e4a991e71d9644354abcf0e82e608b3ddef3fffcf3e3be",
+  "diop_v137.csv": "1fee73bf7124277ba8647120136f9e15babae81b78e8e4937f45000ccc018c9e",
+  "diop_v138.csv": "31aa7bf21e8caea66ae740615b1c92a3021a0642c6ecf5ca8beb94ead6e74be9",
+  "diop_v139.csv": "c820925c7026f409cb644090100aea847b39ab0be299e429146c78157026d2b1",
+  "diop_v140.csv": "f2c205770f54be3b3215423ce55b01cd5c05ff44a291de17fc187f42bcec2262",
+  "diop_v141.csv": "489229b1f690bf9458de6d97cd50042d397882f26005d35a164cf6c9f0cb8e74",
+  "diop_v142.csv": "64ac85c632351fe9027f5dc9bb14b27549578d365ad23c7a9d650c3052cfc54a",
+  "diop_v143.csv": "9ccd31271f98f97340a62f6ac207c8fbf2ef83f5c0a2c11d054e612b7a76e7a0",
+  "diop_v124.csv": "2b56e59098919b626b552f56dd6dbb7cf5dcfa932eb0886fde8eed7fff3ed55c",
+  "diop_v125.csv": "2c009746fe1fba173c83a8aef08e0ea393b4fd7f62eef7b01f51044d75d5059d",
+  "diop_v126.csv": "49e6f1c22b33648dd074e817c66a76933dc57e11d2a67baedba822c520661a07",
+  "diop_v127.csv": "482cab82369c930cce029324fdf86f43d8535e1072c0529f3e4c6acdc760115c",
+  "diop_v128.csv": "f3a5038bd25ec212be5534df52e51f324f9d083722b4cadd37fb753c86a79e22",
+  "diop_v129.csv": "2a251cf625dcde8558a6c419cb0b7b91d307801b8a30dd1445d7ff09bb9a8826",
+  "diop_v130.csv": "44f66312b0a475f5dc5e4c173eb7aebf94c666dd92ec6a54ddc772b0055ce129",
+  "diop_v106.csv": "32ecdae1c15da655e5dc6b81eedaec2afd8d9c1e7215fbdcd1f58f588600323d",
+  "diop_v107.csv": "2dbb6daac371fd0576d4ca283655831f07f780e7dee51a5ac4174a1ea7956911",
+  "diop_v108.csv": "154b3b64e446dfcf1227133a83f717ecf4292befefa2799f2a375296a88cb022",
+  "diop_v109.csv": "a2af389296d36aee4f1e43ac37b048155095ea46098bc0c67656cc4fb469e443",
+  "diop_v110.csv": "d39cb7ffbb04a6a8fe6e5d5164caff71d4113215ebeadc0b2e8056ba41d26909",
+  "diop_v111.csv": "43697aef42d3cefce76e385f5da225836538811da8fc4b9cc91367a33f2f8857",
+  "diop_v112.csv": "4c5c832534d51a9513bc31945aa559c90b9efc1e2667b800e81da199e21139e7",
+  "diop_v82.csv": "bb426da390f35a664eb5e5767a841d7ccb7075bc354b626edec965ba6bbb036a",
+  "diop_v83.csv": "40bea39447455882cff5fe10dad38b49215df2891a539436f2ce5cdb80a889cb",
+  "diop_v84.csv": "40bea39447455882cff5fe10dad38b49215df2891a539436f2ce5cdb80a889cb",
+  "diop_v85.csv": "ebe6b390c31c732042226061613232c40201742e3f79f01a76c76882da768596",
+  "diop_v86.csv": "66d55bf3fa9e1b5ad30f40e67af336469be0422c31edcc0d9daa21fd54854c8c",
+  "diop_v87.csv": "95c46435d67d7010395d28d836b268fc9ba1d9349721966532b90919577fc7bf",
+  "diop_v88.csv": "fd7b9f16559bd42133ac14c42d8c6125122d804d206d4727a8d91d76040666e9",
+  "diop_v78.csv": "b52c8fb6fd9af1967ab766e17f118d882f441f698fbf65db9b0e32f662cdde47",
+  "diop_v79.csv": "8662ff08a5c94996fe9f814f2649ee3ca09f6fb05e7e3ed9a3a68f43df193b01",
+  "diop_v80.csv": "b37a34016c90dc80bbad0f94e26d3df9dcd710121f25f5b83a092d7e3f49c509",
+  "diop_v81.csv": "5a81185ad23464f264663c31abc1eda8ad176067ed2a2fc387e31adb494241ae",
+  "ios_v119.csv": "5a208c1198e78128727a339ce0cfa61b223adf8bc85545a2623790e541a294b1",
+  "ios_v120.csv": "5deb9fddda9b4be320325ab9a6c5c86f8b4627984dc94ef71e4677802fdc0730",
+  "ios_v121.csv": "643925e3a9c02373e67172e2d65687204e96598dc787350d088b9149029319d4",
+  "ios_v122.csv": "f4a0dccc032d702ebee18c39e9032daeed0f8b4c917430b7560e8ad9f2a81fbe",
+  "ios_v123.csv": "7c2e4465bf7532f5b4c5d3ae850a9c90d748e0bad13a403af2640ca6490a7859",
+  "ios_v124.csv": "3ad7dd4e67fd3bf9442cc1bd26f0adee03ad4876e1f14fd6f7524f345ec14daa",
+  "ios_v125.csv": "414f1c9f1271b6c8e129c2f31b7d948cd52e9978c78b913616ebeca3ca10ea0f",
+  "ios_v45.csv": "0c31f1f07637566f46e7cff3fa0ef100b844a3715b13ddda5d6b71638d733bcf",
+  "ios_v46.csv": "a8576ef7ffa9f7fa27839200f60d4d30d1d86eee1e4ae1e0763da0a17b485cce",
+  "ios_v47.csv": "bd2f14f0a6c8d4f3259dddb5e81c170da3fcd555e6a0d8487f4ca6acc636323a",
+  "ios_v48.csv": "6068f42e226ba7b37a01a4682919540f855e21d19fbacb9a8a4444e7b654292f",
+  "ios_v49.csv": "03f2cb168025b0275c962f6ea7e5f1a174488245b52fba50a0771eec94affef9",
+  "ios_v50.csv": "1903f26d5031d94ec7fc2e32ac4c5adfd9c0880a6135b1a129599bb608dfb082",
+  "ios_v51.csv": "276d9d0b68deeaab9f69fba884670f2f87ee40b4b66de1ae3ca53bb7e596d9d3",
+  "lms_v79.csv": "2950f707a7f68f18ae5e95af38c330e197445439b6ea22ac6adc6c0b7f316b18",
+  "lms_v80.csv": "d077a94b54cdb715b71169d68d3249a617f2616f0ecb2c7b2d05839113da1e2d",
+  "lms_v81.csv": "c101613b90335f3f8b81047a390ff055a2ac363fcf3d6fe5193fce32de4ea63a",
+  "lms_v82.csv": "75dcc231d2b6fae3bd1e13e100ae61d4c3e34c08678b38e7fa0f5936ef49e6e7",
+  "lms_v83.csv": "2f7a643fa0d5cbacc7dca9f784d4aab33d7a41fa8e91348f5e3f158f52a7aa99",
+  "lms_v84.csv": "facad8b195841e2e433e5da7bf72105408390f1536e59f537b07852a83ca152d",
+  "lms_v85.csv": "a1334b7aa691601a5d2e3e72a0e4fad414e7696fb10adf652dd98eeba2c35602",
+  "lms_v123.csv": "cd828a9cb38c4053235309ce15f135027c91c6f49973f9d44d0effe0bc2de9aa",
+  "lms_v124.csv": "748511dab38fa6fc8ee86c58902eed40199b3d6b5d2f062bcd8909defa083311",
+  "lms_v125.csv": "b64eebac06d1b242023ff5c6c241abbf600d0a66252f6a7a8b6882cdc18e45a7",
+  "lms_v126.csv": "aa686903c4d91aecced63c3d9d51504c433ad748ffddf026ba726edaf42f7161",
+  "lms_v127.csv": "cddc9f8c09f48c5d0d1c460f8f82cf3bb0d53776f99b1c70f2d59e5549f9473d",
+  "lms_v128.csv": "a05a2bc5f1e804ac65851521d78afee976532f07c919518d1ec374b17bbc7cc3",
+  "lms_v129.csv": "f2d1721a7e0f9dae9a23bc9eb73e7946b2983ff5e5e9d639d627ba8f653f8593",
+  "lms_v86.csv": "089b31aeeb73ec1b80ae6544d63257b654f2549f6b1ad8e328c387bd34d3691b",
+  "lms_v87.csv": "4125427110d64d730363269a8105316e889cdfb1fb78f7ac09c60e18d3f0b5e3",
+  "lms_v88.csv": "fbeebfa831c8e7d547426757c4fc3e5eab7643502730892a2bfcd21855f1e275",
+  "lms_v89.csv": "b9b6ab16f6e03c4df86fa02b145ff732f6665e92c0981e3408546e93f580852a",
+  "lms_v90.csv": "8cc72dd0fe45945dd7cf532ff2588608daa0ba7ece2772c9720094ebf1058c1c",
+  "lms_v91.csv": "f9aa3e2f5689cea6046848a93bb9ef4f1bdee7e21d98c3c9252310df68c6e949",
+  "lms_v92.csv": "a9033fb0c6ac78462021eab1d8bb12d307777e6926a7e104c331ef3627b50129",
+  "lms_v93.csv": "b75f6ef8efd76c00e8511a4ac8c62eca99e9e741ed6365e2b6f6c6438dbc9ba7",
+  "lms_v68.csv": "92d3e7dfda801f4d698100392abd928df9c4537e79aa403ec3d6ff9037f5e6a0",
+  "lms_v69.csv": "622a76cc416f2f96bfb5a6e5bf7ddd6f4b03e39e1fd7d77f9d61b7d6bc0cfcc1",
+  "lms_v70.csv": "538bddbbec238990fc28b09e687b2922d7c9be41c41f3d764fd243ec6cf66223",
+  "lms_v71.csv": "a69b429d5c9829b0bd6ab7222d732f04796c1801e5ef284648127b1ad175a3db",
+  "lms_v72.csv": "10f5019c62ed5140eeea980908b73fac484931d24baf4ac0693747d9660bdb2a",
+  "lms_v73.csv": "6df636ade7a0f0bbd9241e5896574acf5cc521c3c2405409751dd26515988c27",
+  "lms_v74.csv": "582eb42073e471eec52625c73d3fe90a10e11580bef1ce3ae04bd61a2934a672",
+  "lms_v52.csv": "ccb6a55cc96bf6dcf5884be9dd0e0d7a764824f9313fa3b48063dee2b77e5604",
+  "lms_v53.csv": "59240d04f7af50c3fc91be28bbd54d333b36155cf3fbb4e062b14efd12c6b8fb",
+  "lms_v54.csv": "65a6950289cbca7f4c9f180dfd47d6751c878081791885c673066914a31af50b",
+  "lms_v55.csv": "bc423275b35af71d42fd0f66009ba658f496e6d7b380dded08951c6b75f72df7",
+  "lms_v56.csv": "805ed30bbf74ba56a9f4773abc3837d22f68705801e12107ec3238601cb48023",
+  "lms_v57.csv": "8dc9f2c96b1c1f298e2fd17373a1f93cc42d5e4657fd25823cb664128e50c0c5",
+  "lms_v58.csv": "9776c630364d5412dd5ae508d37441fd47f022b6dc50d1166154edfe7be7806a",
+  "lms_v48.csv": "2f2a879896f66bde0c4a6b4deba4ad4ab84885df757edd417391989a8ad041dc",
+  "lms_v49.csv": "dcb42109125af2a4e1771bfcedbd5f136dda26070db38f165816b8e9f9243015",
+  "lms_v50.csv": "25794e0460909a533e40dbd1a40d64fecae5ce21ee555f16c46e8a705c56c4c6",
+  "lms_v51.csv": "f3e648df28554a3d73cd1da6eaca3795fc17cb2ec97913428a769dad3ec7bebe",
+  "lms_v46.csv": "f43e99f6eb58be41df6e382cb2998a0a6051505163a9b43015996b68885d8c70",
+  "lms_v47.csv": "aca5c600acb1c59b6272b86c055b88b5c782c60e7fc82e225490a76e50c1ae03",
+  "lms_v39.csv": "ee92d29d146433867f55a9f5cb446fb0d34d01307cb3dbea509980bbb898af53",
+  "lms_v40.csv": "0883c3d00fefea57d66388b563b4c7cd1673adc1d1bc252c49ff8eb6f486dc1c",
+  "lms_v41.csv": "a01e73cda034fc19df260a69aaf7efc089d3dd5afaa329f6af93a3f3b113c2d2",
+  "lms_v42.csv": "13f6537b53f4203f2fc7fd1b70fbf7d674e3cdbac5c30349b392ad63252a3245",
+  "lms_v43.csv": "6658c6c85e8039fb633e87d12cbe95471ef25269539fe4ebc9d52d0a57347b0c",
+  "lms_v44.csv": "03319ab266b8d4a58f8b77343a51bc0674bf2e22bd3df8dd2c42a5fd5b3b2f75",
+  "lms_v45.csv": "7bff68f4c4d962f49687434620696be38cbd5657cae69cd2989ba80a338f9110",
+  "mm22_v88.csv": "1d05885a74010a2c7072e640ca0fcf652dbb2e5fa8b18b8c606af1a270c8bef7",
+  "mm22_v89.csv": "fbcfbd7d4be74761e928842ddbefa0d674a5391d0a25f8369974044e8d62f7b6",
+  "mm22_v90.csv": "9a2f43b51fa938d0663200dab5616306418aaa2ecefd04bee9726cc95e7738de",
+  "mm22_v91.csv": "0cb39349d5d0f471a1b9f1c4b0532909af3e8da2dace2fef4f3f8ee90584d112",
+  "mm22_v92.csv": "24babbaf8883ceadac6eb67b2647bc6977c0cb245d60276d0dd01a66c3f58f11",
+  "mm22_v93.csv": "ad1c8bc9e8afef733cab605ee2db772d262b38f4ef4e9ad7a1f57b2e0b312abf",
+  "mm22_v94.csv": "61aa410c37feee7125230a7a1cf84d1e036c3f7632c77ac0d927a837dfefc290",
+  "mm23_v38.csv": "dfde0a4c9efa681ce20e5a3ccbefa1f4c0474e9e4ae3f3743354e8b997860b33",
+  "mm23_v39.csv": "71aa4b4475a3c8c9d81cd6f72a8fa3678597938a0ff26e0ae54143f5297bb75b",
+  "mm23_v40.csv": "4bf5939701e132872d3fb88991f40d6677b05665c35007877b478c984c664693",
+  "mm23_v41.csv": "9861a37f7d27c767b755c83d5f5c9bb3c3c0d82c9b9f506ad0f5af088ee19ed3",
+  "mm23_v42.csv": "bf79382e141525d0417423af7bcc2bc7d0ae9a6defe3088b420ab3eabe59e361",
+  "mm23_v43.csv": "d3937369161025b347cf43108a9bad3e0b82dd8a479b02018bb185f3c54e3551",
+  "mm23_v44.csv": "8709e090dd18dc0cfdfc25602776ba3e8097be06237ac319c76377db83ba4508",
+  "mm23_v124.csv": "9ab35b614098c3bfb78f16b0a4e286b61d6282605b20801756957d52a9b8249e",
+  "mm23_v125.csv": "c466db16619cb0abc7e41a84dc06b618b2a01d72807e72c057f2cb9a881e6be9",
+  "mm23_v126.csv": "94e700f9524b6997a893099af496db182ad0caa4a75beb83c531b6f9f5c2bd27",
+  "mm23_v127.csv": "80b26692043b4b7c32a1e9545dc6cba3749afbb2ddd74d365df60df9182b1079",
+  "mm23_v128.csv": "bb4c843ee538ea9936225999b719b13ed1a3726c75b14be9dfe3c293d68f5c94",
+  "mm23_v129.csv": "ff4b72ee769c44b59be16730c4007b72a2598765860e5282116cac115b95eeea",
+  "mm23_v130.csv": "66d1dd6a5d25af955c719fff27b938f85c94a6fe198dd356630cc4c746fa1078",
+  "qna_v2.csv": "9d06e7c47fb19f130490d34a0513b3a64e09a65a64815e08f96bd41b8a5f69e5",
+  "qna_v3.csv": "55e91c2d8d5243ecb248153185afe0946b2be9ca36cac8c7666193576158dbe5",
+  "qna_v4.csv": "60be7d70258441618e074f0b6ab1900ff955b33f849d5d4674955b3e8c553051",
+  "qna_v5.csv": "60be7d70258441618e074f0b6ab1900ff955b33f849d5d4674955b3e8c553051",
+  "qna_v6.csv": "0578124c8a44d7f64f10d337118e4db7de9627a1f20f1e49e780fce3e5e35b3a",
+  "qna_v7.csv": "411521333a7ad8888ed0be3902ba94caabb6cca4bbbd3ab8cbd72e71841d8df2",
+  "qna_v8.csv": "6124d1f09c7291755c3fcfa782f71bd25aff35227d6a092ed24bf09ee71e4bf0",
+  "qna_v10.csv": "d25c6b1e7ac8e5abd1ac1c32c204d1058fc1f5831a253d99e93a0e72d1902dbd",
+  "qna_v11.csv": "5ec663eedfb31e7f3ebd825fae478701056e6cb9b128e2fcb2524751636378ba",
+  "qna_v12.csv": "bac66b49267eb3d3a019a3988d0828e1df63248158d77eee8f2e008d698b8925",
+  "qna_v13.csv": "d58a2375a9137e61e7f2ae2c34554f8664de5327f7ebb29afbde0ae1d8e31cc0",
+  "qna_v14.csv": "1a5498a5c98adfdca07dda4b3154c5a1bd8e75186ebc2958f9f87f6d860b883d",
+  "qna_v15.csv": "df405b5da64ebdc1c7608ea04ebd4b0dd272817c3a81aaae9195bec264edc284",
+  "qna_v16.csv": "b05ac9a478887ed11f6a1ad76c6081dc6ab08953031932dbb8a7b72a6d2d4201",
+  "qna_v41.csv": "9f15545a60aabb567eb456a4ac3a7bf8ad65588302d1029c12c084479aa6b76d",
+  "qna_v42.csv": "e9b975e382b3481611fb484245bb0a2661dfce9101df3a1215fe9985f5b91502",
+  "qna_v43.csv": "123f155a190df5725ef1295711e7be0941cccbcae049d1c7ec5ea08ef5ea05ca",
+  "qna_v44.csv": "dca948cd06b6aa87c22cc74052ec859381723d5b2ca2c152d98e8f82384589ee",
+  "qna_v45.csv": "d013251866b77a960eb21c5dc254a3c7e19d4d730c2affe8d13a8e5e437bb2d1",
+  "qna_v46.csv": "d4d9b353a5da304565f53b3d5dae7ea1f27af0def48e77c19348275ff5ff95b5",
+  "qna_v47.csv": "ddeeda89938cf44813781282fcd0e7367d28dd863db8a985206e3093b27ffe80",
+  "ukea_v66.csv": "dc0c6f2295cbb2d6634f152b691b16d57f5bc6d6f6b93bb7368db1cc42cb1caa",
+  "ukea_v67.csv": "fb4522645b0134abef61e25347f7fe3f1b63f7eabcfb6bc93a8b31296c0ed3cd",
+  "ukea_v68.csv": "ac51f7abe546ad0640d4522c692a3098c266eb0ddbad30c94f24c1d3617e23c0",
+  "ukea_v69.csv": "fd567a49339f25de5069e988ea2ed935db1312e82cfb4de76f5259fa252f1e10",
+  "ukea_v70.csv": "b93c21e75a27a899530c28394707f40d0c1dd1aac04c4b2841d5c313597c73a0",
+  "ukea_v71.csv": "91fbd24dda021b4fd399316592e48686280e962b40da5f217a002759603ede66",
+  "ukea_v72.csv": "f8a26600cb2a88d8915aa93666b54b6a50679feca771b18799b03233612fa0b2",
+  "ukea_v62.csv": "9d1193dfb2f497fe75dd639d29583648b2a34c3735bb88762285b5226b45f981",
+  "ukea_v63.csv": "ffa33a76c5c6f19335cf873364ef21f6debecc38099eb53a30b5d2e80c4b25cf",
+  "ukea_v64.csv": "8494d2afd18c70b2e58a6be9aa04cba0ec6309e6bd22785e9ced78aca7a56688",
+  "ukea_v65.csv": "1da0336c31074fcf54436ee0e3c211013541924faf860ddc14e61b23e4c98b95",
+  "ukea_v50.csv": "e586a9289c62855b28db6bb739375b3779f8d347b767da4389527f846138f222",
+  "ukea_v51.csv": "b114adcdafef0b2337c5b9f1ce3a629236929c0546c517e6fe2e4aa4f0355338",
+  "ukea_v52.csv": "4ac31fd2e24aa54ae81358e31fb2fb1868598b358c79a8a9f6d7b960d80f6ae5",
+  "ukea_v53.csv": "6931d1b39ab4771718bc3e858546633f552dcab53a1e54cac59eea1dc68c25c8",
+  "ukea_v54.csv": "f2587901121a7866cb57fd82e15f72a7b7eb3d0a3126395741187e98b2ca4bf7",
+  "ukea_v55.csv": "2a18d361bb6b5d2d9c70f1541cf9310b1d04f99e380f3ba172404904a9bf2eaa",
+  "ukea_v56.csv": "2fe3d0c8692c5de336d0bc9017c15f8b9b0dc5b2b7d39800c8f652d2c1c5678d",
+  "ukea_v42.csv": "dcc865151772f1811d11448df3605234c7857103c20a909a9f767477966f7a03",
+  "ukea_v43.csv": "cecbe5d3c337256f81318e7985c20391883cdae7957dd161b570bc00e24ccc35",
+  "ukea_v44.csv": "1e50650521159a3066632b1adba15e435cece21b56140edb5e8d0beb852291fe",
+  "ukea_v45.csv": "1fb26a7e46878c0918a3a14a3593fc6bdf49a4961ce64f8528dcb81957bb6fc2",
+  "ukea_v46.csv": "1f6abc47657a224975c8d455c510c64ba876aac3a9bc335a4eb13c034f5bbaef",
+  "ukea_v47.csv": "04909c4216a01a52c788b4053cc0c000d762a76c320ea5b3d09fd88459a75c25",
+  "ukea_v48.csv": "194ecfc9bae250816ff8128c32896b296cf0fd07c39d39c6379ee5cf73107a22",
+  "ukea_v27.csv": "45d49fd4479e4fc3476551b6a448cae954f214ff247561a09c264e7285a83c3a",
+  "ukea_v28.csv": "49ad077e8235c12fb45a36e844d0d76cae93c14895ea36221298d6f3f7066e08",
+  "ukea_v29.csv": "17fd5a93dd970aad5be33efd987d98669bde4a22cdab03d82909126d2f2a88d4",
+  "ukea_v30.csv": "ffc054c802b8b2c611eed3c16e9544017307de9fcf638ad34833d220bc835225",
+  "ukea_v31.csv": "e3e2268d489dc86076d37f3bcdd2fbf19e4ed0a0ca44a4448eee806c8fef7966",
+  "ukea_v32.csv": "f2c26648c2dfaddb00cc716137f0ab284a266ba695ed9931538e42fb96beef64",
+  "ukea_v33.csv": "77ac8fdab79087270725388883ccab10a559a41b56fba61e45a9d408d0754f95",
+  "ukea_v24.csv": "85cb22a31448f143510b9927e60be17d323572b7ff1ad0bfb7b8628d71b4790f",
+  "ukea_v25.csv": "1289feb880fa4bd523bcc7b0033fab1b51a719f89ae8ae899a3190f722ac1965",
+  "ukea_v26.csv": "14d1974f8764f75715b0f582e7bbb7339f84ac4878b322411a66389ef780a344",
+  "ukea_v20.csv": "5da93a4c6e6b33b95ebd9127de46bf0b98d95c77a1eb04656193d5283ac10e53",
+  "ukea_v21.csv": "fddd85bcc8e1ace1018b07faad6c4e9473016731641b823af1a732f38f221347",
+  "ukea_v22.csv": "7b19bd7cd632ab92424576a9cd19af2bbac3764bd7f668327166ce583161bcb5",
+  "ukea_v23.csv": "80ae1463c8918d6dff75d7621dfb9dc32ae4fa76190b798b9f82bd270947f51e",
+  "ukea_v16.csv": "b478fab19f24fa9eba4e43c1bad31a3fe1e4d30daaa158330bd795ec7933fcdd",
+  "ukea_v17.csv": "136e73cb95eb9cf8858e837c399b035d1a354e8a240d8c9a178e7eddaadffd03",
+  "ukea_v18.csv": "c70c54bb070898b6d9c54bd793c9ab021c48cb9cb700a41bcc5848520e833134",
+  "ukea_v19.csv": "ae77916637b7f69a60c46c08e47eb1a2e42224caba6a82820da342387d0dbbff"
+ }
+}

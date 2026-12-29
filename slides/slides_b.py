@@ -452,7 +452,7 @@ def build(deck, d):
 
     # ---------------------------------------------------------------- limitations
     lim = [(f"Detector results are exploratory: {d.EVALUATED} of {n_g} groups, none confirmatory.", 1), (f"{R['clusters_outcome_exposed']} clusters exposed to earlier outcomes are excluded from the confirmatory claim.", 1),
-           ("Natural faults: one pipeline with several, isolated incidents elsewhere, all read after the fact.", 2),
+           ("Natural faults: several producers, one dominating the count, all read after the fact.", 2),
            ("Platform evidence is synthetic: one fixture and one synthetic corpus.", 2), ("The effective sample is the source group, and groups with declared shared lineage form one cluster.", 2),
            ("Some detector and protocol pairs do not fit; neural detectors ran untuned, on CPU only.", 3),
            ("Mutation testing assures code, not design.", 3), ("All measurements come from a single laptop.", 3)]
@@ -471,7 +471,7 @@ def build(deck, d):
     deck.add("limits", "paper", "Limitations", "Eight limits I would put in front of you myself", body, [
         "These limits are why the claims on the next slide are narrow.",
         f"[step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: {R['clusters_outcome_exposed']} clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.",
-        "[step 2] Three: natural faults come from one pipeline with several incidents and isolated cases elsewhere, all read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.",
+        "[step 2] Three: natural faults come from several producers, one of which supplies most incidents, all read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.",
         "[step 3] Six: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Seven: mutation testing assures code, not design. Eight: all measurements come from one laptop.",
     ], steps=3, layout="ruled rows")
 

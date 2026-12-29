@@ -524,7 +524,7 @@ These are processing faults that one open pipeline fixed, rebuilt from its publi
 
 Five of the six wrong-value faults were already published one release earlier. What found these faults was a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
-A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At other producers, a check saw a fault while it was partial or broke a bound. It was missed where history or computed fields carried it: a stale rate already sat in the previous release, and indexes computed from wrong rates agreed with them. An injected study shows the condition: a check sees a complete fault only through something not changed with it. Isolated cases, no ranking.
+A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At other producers, a check saw a fault while it was partial or broke a bound. It was missed where history or computed fields carried it, as when a statistics office's wrong values already sat in its previous release. An injected study shows the condition: a check sees a complete fault only through something not changed with it. Isolated cases, no ranking.
 
 ## 47  How revisions decide where to alert  (table, paper, 0 steps)
 
@@ -574,7 +574,7 @@ These limits are why the claims on the next slide are narrow.
 
 [step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: 57 clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.
 
-[step 2] Three: natural faults come from one pipeline with several incidents and isolated cases elsewhere, all read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.
+[step 2] Three: natural faults come from several producers, one of which supplies most incidents, all read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.
 
 [step 3] Six: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Seven: mutation testing assures code, not design. Eight: all measurements come from one laptop.
 

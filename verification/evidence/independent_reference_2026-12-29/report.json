@@ -1,0 +1,439 @@
+{
+ "european_central_bank": {
+  "affected_currencies": [
+   "DEXBZUS",
+   "DEXCAUS",
+   "DEXCHUS",
+   "DEXDNUS",
+   "DEXINUS",
+   "DEXJPUS",
+   "DEXKOUS",
+   "DEXMAUS",
+   "DEXMXUS",
+   "DEXNOUS",
+   "DEXSDUS",
+   "DEXSFUS",
+   "DEXSIUS",
+   "DEXSLUS",
+   "DEXSZUS",
+   "DEXTAUS",
+   "DEXTHUS",
+   "DEXUSAL",
+   "DEXUSEU",
+   "DEXUSNZ",
+   "DEXUSUK",
+   "DEXVZUS"
+  ],
+  "without_reference": [
+   "DEXSLUS",
+   "DEXTAUS",
+   "DEXVZUS"
+  ],
+  "currencies": {
+   "largest": {
+    "affected_with_reference": 19,
+    "affected_flagged": [
+     "DEXUSEU",
+     "DEXUSNZ",
+     "DEXUSUK",
+     "DEXJPUS",
+     "DEXSZUS",
+     "DEXKOUS",
+     "DEXSDUS",
+     "DEXDNUS",
+     "DEXSIUS"
+    ],
+    "affected_missed": [
+     "DEXUSAL",
+     "DEXCAUS",
+     "DEXCHUS",
+     "DEXMXUS",
+     "DEXINUS",
+     "DEXBZUS",
+     "DEXNOUS",
+     "DEXSFUS",
+     "DEXTHUS",
+     "DEXMAUS"
+    ],
+    "unaffected_cells": 81,
+    "unaffected_flagged": 0,
+    "corrected_cells": 20,
+    "corrected_flagged": 0,
+    "background_cells": 5000,
+    "background_flagged": 12,
+    "tolerance": {
+     "DEXUSEU": 0.013154072675918296,
+     "DEXUSAL": 0.011361028168034068,
+     "DEXUSNZ": 0.011639174187831176,
+     "DEXUSUK": 0.008388084644948491,
+     "DEXJPUS": 0.02152651760391536,
+     "DEXCAUS": 0.006949181371820666,
+     "DEXCHUS": 0.0022635238092502674,
+     "DEXSZUS": 0.012019192840736792,
+     "DEXMXUS": 0.013587642928120893,
+     "DEXKOUS": 0.015378558969236367,
+     "DEXINUS": 0.007896803947502693,
+     "DEXBZUS": 0.021712505434792244,
+     "DEXSDUS": 0.014831963269964233,
+     "DEXNOUS": 0.014008734396849389,
+     "DEXDNUS": 0.013059529449334221,
+     "DEXHKUS": 0.001958098183063854,
+     "DEXSIUS": 0.006763758520829288,
+     "DEXSFUS": 0.01961309121116719,
+     "DEXTHUS": 0.010707918481628872,
+     "DEXMAUS": 0.0036161771976246583
+    }
+   },
+   "q99": {
+    "affected_with_reference": 19,
+    "affected_flagged": [
+     "DEXUSEU",
+     "DEXUSNZ",
+     "DEXUSUK",
+     "DEXJPUS",
+     "DEXCAUS",
+     "DEXCHUS",
+     "DEXSZUS",
+     "DEXKOUS",
+     "DEXSDUS",
+     "DEXNOUS",
+     "DEXDNUS",
+     "DEXSIUS",
+     "DEXSFUS",
+     "DEXTHUS",
+     "DEXMAUS"
+    ],
+    "affected_missed": [
+     "DEXUSAL",
+     "DEXMXUS",
+     "DEXINUS",
+     "DEXBZUS"
+    ],
+    "unaffected_cells": 81,
+    "unaffected_flagged": 1,
+    "corrected_cells": 20,
+    "corrected_flagged": 0,
+    "background_cells": 5000,
+    "background_flagged": 91,
+    "tolerance": {
+     "DEXUSEU": 0.00741303414001759,
+     "DEXUSAL": 0.008698629513315697,
+     "DEXUSNZ": 0.008123035927524625,
+     "DEXUSUK": 0.007288722256876822,
+     "DEXJPUS": 0.010302006986271409,
+     "DEXCAUS": 0.00539714350689112,
+     "DEXCHUS": 0.0018036511333344267,
+     "DEXSZUS": 0.008613203235631032,
+     "DEXMXUS": 0.007747450244483872,
+     "DEXKOUS": 0.010702934623679163,
+     "DEXINUS": 0.0062300276957110105,
+     "DEXBZUS": 0.015573753541716926,
+     "DEXSDUS": 0.011602726502617199,
+     "DEXNOUS": 0.009361415824555998,
+     "DEXDNUS": 0.007520568390133886,
+     "DEXHKUS": 0.0007268816189307316,
+     "DEXSIUS": 0.004774804078872689,
+     "DEXSFUS": 0.014197932027339284,
+     "DEXTHUS": 0.007643305244388666,
+     "DEXMAUS": 0.001843692784001883
+    }
+   }
+  },
+  "advanced_index": {
+   "largest": {
+    "affected_with_reference": 1,
+    "affected_flagged": [
+     "DTWEXAFEGS"
+    ],
+    "affected_missed": [],
+    "unaffected_cells": 4,
+    "unaffected_flagged": 1,
+    "corrected_cells": 1,
+    "corrected_flagged": 0,
+    "background_cells": 250,
+    "background_flagged": 0,
+    "tolerance": {
+     "DTWEXAFEGS": 0.012471764393737397
+    }
+   },
+   "q99": {
+    "affected_with_reference": 1,
+    "affected_flagged": [
+     "DTWEXAFEGS"
+    ],
+    "affected_missed": [],
+    "unaffected_cells": 4,
+    "unaffected_flagged": 1,
+    "corrected_cells": 1,
+    "corrected_flagged": 0,
+    "background_cells": 250,
+    "background_flagged": 0,
+    "tolerance": {
+     "DTWEXAFEGS": 0.010182371868105704
+    }
+   }
+  },
+  "score_on_day": {
+   "DEXUSEU": [
+    0.013880018564831958,
+    0.0022565536393629212
+   ],
+   "DEXUSAL": [
+    0.00194589723214805,
+    0.0008025499588173533
+   ],
+   "DEXUSNZ": [
+    0.016202685739670663,
+    0.0010925081432213925
+   ],
+   "DEXUSUK": [
+    0.01242061284823005,
+    0.00269654789418396
+   ],
+   "DEXJPUS": [
+    0.04389316365037443,
+    0.0017875896011770188
+   ],
+   "DEXCAUS": [
+    0.00584685007872283,
+    0.000802255203814382
+   ],
+   "DEXCHUS": [
+    0.0019412081894307073,
+    0.0005508810907485843
+   ],
+   "DEXSZUS": [
+    0.01318570032848243,
+    0.0029959368805537357
+   ],
+   "DEXMXUS": [
+    0.0069801466969982235,
+    0.0006050209714047512
+   ],
+   "DEXKOUS": [
+    0.027979474469616038,
+    0.002408987801622475
+   ],
+   "DEXINUS": [
+    0.0059807158343239695,
+    1.9913871143915156e-05
+   ],
+   "DEXBZUS": [
+    0.007189909816772435,
+    0.001846610589737417
+   ],
+   "DEXSDUS": [
+    0.02075839749233958,
+    0.0031394474918235147
+   ],
+   "DEXNOUS": [
+    0.012917154395992593,
+    0.00031884153948018794
+   ],
+   "DEXDNUS": [
+    0.01396173939581682,
+    0.002298103833680942
+   ],
+   "DEXHKUS": [
+    8.493794564670245e-05,
+    0.00011044229413933704
+   ],
+   "DEXSIUS": [
+    0.007247669237290876,
+    0.000797287439389796
+   ],
+   "DEXSFUS": [
+    0.01650636472678699,
+    0.0031954402519745865
+   ],
+   "DEXTHUS": [
+    0.008213730165115783,
+    0.0025446115953493987
+   ],
+   "DEXMAUS": [
+    0.003065423472360454,
+    0.0007169709032075897
+   ]
+  }
+ },
+ "bank_of_canada": {
+  "affected_currencies": [
+   "DEXBZUS",
+   "DEXCAUS",
+   "DEXCHUS",
+   "DEXDNUS",
+   "DEXINUS",
+   "DEXJPUS",
+   "DEXKOUS",
+   "DEXMAUS",
+   "DEXMXUS",
+   "DEXNOUS",
+   "DEXSDUS",
+   "DEXSFUS",
+   "DEXSIUS",
+   "DEXSLUS",
+   "DEXSZUS",
+   "DEXTAUS",
+   "DEXTHUS",
+   "DEXUSAL",
+   "DEXUSEU",
+   "DEXUSNZ",
+   "DEXUSUK",
+   "DEXVZUS"
+  ],
+  "without_reference": [
+   "DEXDNUS",
+   "DEXSLUS",
+   "DEXVZUS"
+  ],
+  "currencies": {
+   "largest": {
+    "affected_with_reference": 0,
+    "affected_flagged": [],
+    "affected_missed": [],
+    "unaffected_cells": 0,
+    "unaffected_flagged": 0,
+    "corrected_cells": 0,
+    "corrected_flagged": 0,
+    "background_cells": 0,
+    "background_flagged": 0,
+    "tolerance": {}
+   },
+   "q99": {
+    "affected_with_reference": 0,
+    "affected_flagged": [],
+    "affected_missed": [],
+    "unaffected_cells": 0,
+    "unaffected_flagged": 0,
+    "corrected_cells": 0,
+    "corrected_flagged": 0,
+    "background_cells": 0,
+    "background_flagged": 0,
+    "tolerance": {}
+   }
+  },
+  "advanced_index": {
+   "largest": {
+    "affected_with_reference": 0,
+    "affected_flagged": [],
+    "affected_missed": [],
+    "unaffected_cells": 0,
+    "unaffected_flagged": 0,
+    "corrected_cells": 0,
+    "corrected_flagged": 0,
+    "background_cells": 0,
+    "background_flagged": 0,
+    "tolerance": {}
+   },
+   "q99": {
+    "affected_with_reference": 0,
+    "affected_flagged": [],
+    "affected_missed": [],
+    "unaffected_cells": 0,
+    "unaffected_flagged": 0,
+    "corrected_cells": 0,
+    "corrected_flagged": 0,
+    "background_cells": 0,
+    "background_flagged": 0,
+    "tolerance": {}
+   }
+  },
+  "score_on_day": {
+   "DEXUSEU": [
+    NaN,
+    NaN
+   ],
+   "DEXUSAL": [
+    NaN,
+    NaN
+   ],
+   "DEXUSNZ": [
+    NaN,
+    NaN
+   ],
+   "DEXUSUK": [
+    NaN,
+    NaN
+   ],
+   "DEXJPUS": [
+    NaN,
+    NaN
+   ],
+   "DEXCAUS": [
+    NaN,
+    NaN
+   ],
+   "DEXCHUS": [
+    NaN,
+    NaN
+   ],
+   "DEXSZUS": [
+    NaN,
+    NaN
+   ],
+   "DEXMXUS": [
+    NaN,
+    NaN
+   ],
+   "DEXKOUS": [
+    NaN,
+    NaN
+   ],
+   "DEXINUS": [
+    NaN,
+    NaN
+   ],
+   "DEXBZUS": [
+    NaN,
+    NaN
+   ],
+   "DEXSDUS": [
+    NaN,
+    NaN
+   ],
+   "DEXNOUS": [
+    NaN,
+    NaN
+   ],
+   "DEXHKUS": [
+    NaN,
+    NaN
+   ],
+   "DEXSIUS": [
+    NaN,
+    NaN
+   ],
+   "DEXSFUS": [
+    NaN,
+    NaN
+   ],
+   "DEXTHUS": [
+    NaN,
+    NaN
+   ],
+   "DEXTAUS": [
+    NaN,
+    NaN
+   ],
+   "DEXMAUS": [
+    NaN,
+    NaN
+   ]
+  }
+ },
+ "weights": {
+  "DEXUSAL": 0.02916387416478807,
+  "DEXCAUS": 0.2593269562744978,
+  "DEXJPUS": 0.10524177988992466,
+  "DEXSDUS": 0.01267288125266557,
+  "DEXSZUS": 0.06041958610044883,
+  "DEXUSUK": 0.10654156258250573,
+  "DEXUSEU": 0.42663335973516925
+ },
+ "files": {
+  "boc.csv": "d384feb7f8b95f55ba6dc470622f2c602b7e9dd0c5df486bff4f020133782abf",
+  "ecb.zip": "ee0ce280658ac50803f1d27239b7e0d54bd5452a5da13a29adce80a74164927a",
+  "eurofxref-hist.csv": "7936632222127e59854bd0ee110eecbdeb839cbd8b82d433f10c54f8794b032d",
+  "weights.html": "7adf11ad4a6b87d37225585d429368c4233dc9b1c7b0548d8c0121251a3fb2cb"
+ }
+}
