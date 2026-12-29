@@ -405,7 +405,7 @@ def build(deck, d):
 
     # ---------------------------------------------------------------- answers to the research questions
     ans = [("Families", "No family wins in general: it depends on the mechanism, on what a method reads and on the member chosen. Rules given domain knowledge lead by the widest margin."),
-           ("Faults", "Mechanism and severity decide the sign. On real pipeline faults, a reference outside the table finds what generic detectors miss."),
+           ("Faults", "Mechanism and severity decide the sign. On real pipeline faults, a reference outside the table found what generic detectors missed."),
            ("Threshold", "Time order raises false alerts above the level set; in random order about 40 loads suffice. With a revised reference, no one rule suits all."),
            ("Cost", "Typical runs take about a second; nested pooled paths are the cost outlier. No claim about production scale.")]
     sv = ""
@@ -419,13 +419,13 @@ def build(deck, d):
                 cur = l2; n = 0
             cur.append(w); n += len(w) + 1
         sv += G(f'<path d="M0 {y-8}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 58, rid, 34, "t-data") + T(230, y + 44, " ".join(l1), 28, "tx") + (T(230, y + 84, " ".join(l2), 28, "tx") if l2 else ""), i + 1, "rise")
-    sv += G(T(0, 560, "Exploratory; injected faults except where stated. The two platform questions are not answered here.", 24, "tx m"), 4, "fade")
+    sv += G(T(0, 560, "Exploratory; injected faults except where stated. The two platform questions have synthetic evidence only.", 24, "tx m"), 4, "fade")
     body = svg(1440, 600, sv, "Answers to the four research questions", 80, 240)
     deck.add("rqanswers", "paper", "Research questions", "What the exploratory evidence answers, and what it leaves open", body, [
         "[step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one, and choosing members on other tables finds no lead of rules over classical detectors. The neural runs are exploratory and secondary.",
-        "[step 2] Fault types. Large multiplicative faults and spikes favour value-reading rules; small shifts mildly favour learned detectors. Multivariate and drift cells do not transfer from synthetic to real tables. On real pipeline faults, from one producer of cell-level truth, no comparison of families is possible.",
+        "[step 2] Fault types. Large multiplicative faults and spikes favour value-reading rules; small shifts mildly favour learned detectors. What the synthetic tables showed for multivariate and drift faults did not carry over to real ones. On real pipeline faults, from one producer of cell-level truth, no comparison of families is possible.",
         "[step 3] Threshold and time. The operating point alone can move recall several-fold on the same scores. With clean loads redrawn at random, 40 are enough to hold the false-alert level; in recorded order, no length up to 140 was, and on time-stamped sources slow change is a large part of the reason.",
-        "[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. None of these answers is a confirmatory estimate.",
+        "[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. On the two platform questions there is evidence on synthetic data only: no single signal source covers every fault domain, and the local text model scores far lower on log templates it has not seen. None of these answers is a confirmatory estimate.",
     ], steps=4, layout="ruled rows")
 
     # ---------------------------------------------------------------- status: pending result
@@ -447,7 +447,7 @@ def build(deck, d):
         f"[step 1] Enough unexposed clusters: {d.PROG['required']} are needed and {d.PROG['usable_cap']} remain, because the exploratory studies exposed the rest.",
         "[step 2] Outcome-blind acquisition under an authorisation record, or a prospectively amended design approved by the owner. The sizing and the protocol have not been changed.",
         "[step 3] The owner authorises the confirmatory purpose. It is not scopable in the executor until the sizing is satisfied.",
-        "[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory,",
+        "[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory.",
     ], steps=4, layout="statement + chain")
 
     # ---------------------------------------------------------------- limitations
@@ -484,7 +484,7 @@ def build(deck, d):
             D(f'<div class="lead" style="margin-top:20px;width:1000px">Which family leads depends on the fault, on the information read and on how a member is chosen. Exploratory: no confirmatory run.</div>', 3, "rise") + '</div>')
     deck.add("conclusion", "sun", "Conclusion", None, body, [
         "To conclude, three statements.",
-        "[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why there are five protocols and a temporal-batch path.",
+        "[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why tables, time series, sequences, related records, nested records and whole loads are each scored as their own unit.",
         f"[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of {n_g} groups, the engine and the platform behind it are built and checked. On real pipeline faults, what found them was a reference from outside the table.",
         f"[step 3] Third, the sealed confirmatory run has not been taken: the corpus has {d.PROG['usable_cap']} usable unexposed clusters against {d.PROG['required']} required, and it has not been authorised. The instrument works and has produced exploratory evidence. It is not a ranking of detectors, and I would rather you hold me to that sentence.",
         "Thank you. I am happy to take questions; the backup slides cover the statistics, the accounting and the full inventories.",

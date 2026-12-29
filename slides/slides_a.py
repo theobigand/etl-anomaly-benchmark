@@ -373,7 +373,7 @@ def build(deck, d):
     body += D('<span class="tag t-data" style="font-size:22px">One group, one run. Illustration with twenty units.</span>', 1, "fade", style="position:absolute;left:80px;top:760px")
     deck.add("design", "blue", "Experimental design", "Partition first, inject second, fit on train only", body, [
         "The experimental design has three rules that I fix before any run.",
-        "[step 1] The units of one source group, in order. For P-TAB these are rows, for P-TS windows, and so on. Twenty units here for illustration.",
+        "[step 1] The units of one source group, in order. For a table these are rows, for a time series windows, and so on. Twenty units here for illustration.",
         "[step 2] First, the partition: seventy, fifteen, fifteen, leak-free. For the temporal-batch path the split is by time instead.",
         "[step 3] The test part is sealed. It is not read until the run is authorised.",
         "[step 4] Second, injection happens after the split. The faults go into the test units only; train and validation stay clean.",
@@ -481,7 +481,7 @@ def build(deck, d):
         f"[step 1] Rules: schema and constraint checks, simple statistics such as z-score or IQR, and protocol-specific checks. Classical machine learning: isolation forest, ECOD, COPOD, HBOS, PCA, k-nearest neighbours, LOF and one-class SVM. Neural: autoencoder, variational autoencoder, deep SVDD, DIF, LUNAR and AE-1SVM, all used out of the box. That is {len(d.detectors)} detectors in the protocol matrix: the 17 compared in the pool studies, plus three rules written for the protocols (schema and path, sequence constraints, foreign-key integrity).",
         f"[step 2] The matrix counts detector by protocol cells: {R['detector_cells_total']} in total, one square each. {R['detector_cells_technical']} have a technical path: an adapter exists and passes on synthetic fixtures.",
         "[step 3] Three cells are different. Great Expectations on the sequence, relational and nested protocols is judged scientifically inappropriate, because generic expectation rules do not express those structures.",
-        f"[step 4] Three counts, three states. Compatible and implemented is engineering: {R['detector_cells_technical']} cells. Scientifically executed is a different state: {d.CELLS_EXECUTED} cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.",
+        f"[step 4] Three counts, three states. Compatible and implemented is engineering: {R['detector_cells_technical']} cells. Scientifically executed is a different state: {d.CELLS_EXECUTED} cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables.",
     ], steps=4, layout="matrix")
 
     # ---------------------------------------------------------------- 17 fit, score, alert budget

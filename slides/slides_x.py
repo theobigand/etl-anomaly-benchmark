@@ -59,7 +59,7 @@ def build(deck, d):
     sv += G(T(0, 578, "Counts are groups and clusters from the coverage matrix; each group has exactly one disposition.", 22, "tx m"), 3, "rise")
     body = svg(1440, 600, sv, f"{d.EVALUATED} of {n_g} groups evaluated exploratorily, {cnt['reserved_holdout']} reserved", 80, 236)
     deck.add("program", "ink", "Exploratory evidence", f"Exploratory studies cover {d.EVALUATED} of {n_g} groups", body, [
-        f"Since the status slide was first drafted, an exploratory program has run on part of the corpus. {d.EVALUATED} of the {n_g} groups were evaluated, with the cluster as the unit of inference.",
+        f"An exploratory programme has run on part of the corpus. {d.EVALUATED} of the {n_g} groups were evaluated, with the cluster as the unit of inference.",
         f"[step 1] A pilot, a first multi-mechanism study, a structural study (descriptive for two protocols), a repetition and a small-source study. The repetition ran the first design on clusters made eligible later; it checks recurrence and is not a test. The small-source study gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.",
         f"[step 2] {cnt['reserved_holdout']} groups in {P['reserved_cap']} clusters are unevaluated, but nine clusters are outcome-exposed and excluded from confirmation, so {P['usable_cap']} are usable. The sizing asks for {P['required']} clusters, so that capacity is not met.",
         "[step 3] The rest is reserved, excluded with a recorded reason (load failure, below even the small-source floor, no fault could be injected) or represented by a larger group of its cluster. Everything on this slide is exploratory.",
