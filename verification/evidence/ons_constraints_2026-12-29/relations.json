@@ -1,0 +1,111 @@
+{
+ "relations": {
+  "ct_v50": {
+   "temporal_sum": 772,
+   "deflator": 346,
+   "classification": 79
+  },
+  "ct_v30": {
+   "temporal_sum": 772,
+   "deflator": 344,
+   "classification": 79
+  },
+  "ct_v17": {
+   "temporal_sum": 772,
+   "deflator": 344,
+   "classification": 80
+  },
+  "ct_v15": {
+   "temporal_sum": 772,
+   "deflator": 344,
+   "classification": 80
+  },
+  "ct_v39": {
+   "temporal_sum": 772,
+   "deflator": 346,
+   "classification": 79
+  },
+  "cxnv_v97": {
+   "temporal_sum": 298
+  },
+  "cxnv_v39": {
+   "temporal_sum": 296
+  },
+  "diop_v142": {},
+  "diop_v129": {},
+  "diop_v111": {},
+  "diop_v87": {},
+  "ios_v124": {},
+  "ios_v50": {},
+  "lms_v84": {
+   "labour_force": 6
+  },
+  "lms_v128": {
+   "labour_force": 6
+  },
+  "lms_v87": {
+   "labour_force": 6
+  },
+  "lms_v92": {
+   "labour_force": 6
+  },
+  "lms_v88": {
+   "labour_force": 6
+  },
+  "lms_v73": {
+   "labour_force": 6
+  },
+  "lms_v57": {
+   "labour_force": 6
+  },
+  "lms_v53": {
+   "labour_force": 6
+  },
+  "lms_v51": {
+   "labour_force": 6
+  },
+  "lms_v44": {
+   "labour_force": 6
+  },
+  "mm22_v93": {},
+  "mm23_v43": {
+   "temporal_mean": 633
+  },
+  "mm23_v129": {
+   "temporal_mean": 633
+  },
+  "qna_v7": {
+   "temporal_sum": 156
+  },
+  "qna_v15": {
+   "temporal_sum": 112
+  },
+  "qna_v46": {
+   "temporal_sum": 321
+  },
+  "ukea_v71": {
+   "temporal_sum": 2639
+  },
+  "ukea_v67": {
+   "temporal_sum": 2637
+  },
+  "ukea_v55": {
+   "temporal_sum": 2435
+  },
+  "ukea_v47": {
+   "temporal_sum": 2421
+  },
+  "ukea_v32": {
+   "temporal_sum": 2399
+  },
+  "ukea_v29": {
+   "temporal_sum": 2397
+  },
+  "ukea_v25": {
+   "temporal_sum": 2284
+  },
+  "ukea_v21": {
+   "temporal_sum": 2246
+  }
+ }
+}

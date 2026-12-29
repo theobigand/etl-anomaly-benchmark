@@ -1177,6 +1177,26 @@ put("ondRecall", _oa["recall_1pct"]["mean"]["alone/classical"], ".2f")
 put("ondPrecision", 100 * _oa["precision_1pct"]["mean"]["alone/classical"], ".1f")
 put("ondFalseLo", 100 * _oa["false_alerts_1pct"]["mean"]["with_previous/rules"], ".0f")
 put("ondFalseHi", 100 * _oa["false_alerts_1pct"]["mean"]["with_previous/classical"], ".0f")
+_h = _od["analysis"]["sensitivity"]["high_confidence"]
+put("ondStrictUnits", _h["units"], "d")
+put("ondStrictRules", _h["mean"]["alone/rules"], ".2f")
+put("ondStrictClassical", _h["mean"]["alone/classical"], ".2f")
+
+# Documented relations on the same corrections.
+_oc2 = j(_ev / "ons_constraints_2026-12-29/report.json")
+_a = _oc2["analysis"]["all"]
+put("ocUnits", _a["units"], "d")
+put("ocCheck", _a["auc"]["mean"]["constraints"], ".2f")
+put("ocClassical", _a["auc"]["mean"]["generic/classical"], ".2f")
+_c = _a["auc"]["contrasts"]["residuals_minus_generic_classical"]
+put("ocResidLo", _c["interval"][0], "+.2f")
+put("ocResidHi", _c["interval"][1], "+.2f")
+for _k, _n in (("as_registered", "Raw"), ("post_hoc_screened", "Screened")):
+    _d = [i["relations_broken"][_k] for i in _oc2["incidents"]]
+    put(f"oc{_n}False", 100 * sum(x["unchanged_flagged"] for x in _d) / sum(x["unchanged_covered"] for x in _d),
+        ".1f" if _n == "Raw" else ".2f")
+put("ocBreaking", sum(i["relations_broken"]["as_registered"]["breaks_only_when_faulty"] > 0
+                      for i in _oc2["incidents"]), "d")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")
