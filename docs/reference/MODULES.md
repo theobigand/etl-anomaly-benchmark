@@ -646,6 +646,8 @@ First line of each module docstring and its public functions and classes. Module
   * `worker`, `tasks`, `task_id`, `run`, `spearman`, `compare`, `load_runs`, `vectors`, `cross_config`, `analyse`, `main`
 * `tools/neural_study_summary.py`: Per-detector summary of the neural exploratory study (registration, item 5).
   * `arm_of`, `summarise`, `main`
+* `tools/ons_ablation_study.py`: What the annual-quarter relation contributes to the generic detectors (#565).
+  * `score_incident`, `summarise`, `main`
 * `tools/ons_constraint_study.py`: Documented relations against detectors on the ONS processing corrections (#563).
   * `metadata`, `adjustment`, `stem`, `relations`, `units`, `residuals`, `with_residuals`, `score_incident`, `diagnose`, `family`, `summarise`, `main`
 * `tools/ons_detector_study.py`: Detector families on the Office for National Statistics corrections (#560).

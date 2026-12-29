@@ -24,6 +24,7 @@ study or producer; **H** untested. Evidence files are under `verification/studie
 | Representation and detector | generic detectors are weak on natural wrong values | R (two producers) | PUDL; ONS | missing values were found by simple counts (PUDL) |
 | | wrong values can look more ordinary than correct ones | R (two producers) | PUDL; ONS areas below 0.5 | |
 | | which family leads depends on the member standing for it | R | benchmark; ONS | |
+| | a feature that encodes a relation can decide a family comparison | S | ONS ablation | absent on the stricter subset |
 | Calibration | a nominal false-alert level set on quieter data is not held | R | batch loads; chronological pilot; ONS | a fixed number of alerts holds by construction, at the price of no alarm semantics |
 | Objective | state, event and localisation results are not evidence for one another | D, shown in injected data | step detector | |
 | | a violated identity does not say which term is wrong | D | | hierarchies with several identities per term could narrow it (H) |

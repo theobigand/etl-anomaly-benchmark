@@ -1,5 +1,6 @@
 """Slides 17 to 36: platform, evidence, verification, executor, status, limitations, conclusion."""
 from kit import *
+from slides_c import table
 import math
 
 
@@ -449,6 +450,20 @@ def build(deck, d):
         "[step 3] The owner authorises the confirmatory purpose. It is not scopable in the executor until the sizing is satisfied.",
         "[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory.",
     ], steps=4, layout="statement + chain")
+
+    # ---------------------------------------------------------------- conditions of detection
+    rows = [
+        ["How the fault is made", "kind, size, share, persistence", "which family leads changes with the kind"],
+        ["What is read", "at fitting, calibration, scoring", "clean-table rules read what others lack"],
+        ["What escaped the fault", "a reference or a relation it did not move", "history fails on errors it already holds"],
+        ["How a decision is taken", "representation, detector, operating point", "a nominal false-alert level is not held"],
+        ["What is claimed", "state, onset or wrong value", "a violated identity does not name the value"],
+    ]
+    deck.add("detectability", "paper", "Synthesis", "Five conditions, in order, before a fault is detected",
+             table(["Condition", "Ask", "Seen in this work"], rows, "l")
+             + '<div class="abs" style="left:80px;top:700px;font-size:24px">A later step cannot restore a difference an earlier one removed. Not a validated model.</div>', [
+                 "This orders the evidence; it does not predict a detection rate. Some difference has to survive in what is read, the thing that shows it must not have moved with the fault, and the decision rule has to hold its operating point. Each row is backed by exploratory studies, some by one producer only.",
+             ], layout="table")
 
     # ---------------------------------------------------------------- limitations
     lim = [(f"Detector results are exploratory: {d.EVALUATED} of {n_g} groups, none confirmatory.", 1), (f"{R['clusters_outcome_exposed']} clusters exposed to earlier outcomes are excluded from the confirmatory claim.", 1),
