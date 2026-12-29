@@ -58,3 +58,7 @@ affected window that are faulty). **Negative controls:** the same cells in the c
 250 before the affected dates (background rate, zero by construction for the cut-off itself, so read on the 250 before
 those where they exist); series the notice does not name, where the release has them. Every counted incident is
 reported; nothing is pooled into a ranking.
+
+**Amendment, before any result was computed (the first run stopped while reading an empty file):** three series
+identifiers in the tool did not exist. Separate car and truck assembly series were dropped (total assemblies remain),
+and the mutual-fund bill holdings are read from BOGZ1FL653061113Q.

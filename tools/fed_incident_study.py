@@ -86,14 +86,14 @@ CASES = [
          ["IPB50001N", "IPG3121N", "IPGMFN"], "2006-01-01", "2006-04-01",
          controls=["INDPRO", "IPMAN"]),
     case("assemblies_may_2016", "2016-05-17", "2016-05-24",
-         ["MVATOTASSS", "MVAAUTOASSS", "MVATRUCKSASSS"], "2015-01-01", "2016-04-01"),
+         ["MVATOTASSS"], "2015-01-01", "2016-04-01"),
     case("assemblies_june_2024", "2024-07-17", "2024-07-24",
-         ["MVATOTASSS", "MVAAUTOASSS", "MVATRUCKSASSS"], "2024-06-01", "2024-06-01"),
+         ["MVATOTASSS"], "2024-06-01", "2024-06-01"),
     case("car_loan_rate_2008", "2008-01-08", "2008-01-15", ["TERMCBAUTO48NS"], "2007-11-01",
          "2007-11-01"),
     case("accounts_march_2007", "2007-03-08", "2007-03-12", ["FGSDODNS", "TCMDO"], "1970-01-01"),
     case("accounts_june_2016", "2016-06-09", "2016-09-16",
-         ["BOGZ1FL653061110Q", "BOGZ1FL653061703Q"], "2010-01-01", "2016-01-01"),
+         ["BOGZ1FL653061113Q", "BOGZ1FL653061703Q"], "2010-01-01", "2016-01-01"),
     case("accounts_house_prices_2021", "2021-03-11", "2021-04-02",
          ["TNWBSHNO", "BOGZ1FL075035243Q", "HNOREMQ027S"], "2020-10-01", "2020-10-01"),
     case("accounts_memo_2021", "2021-06-10", "2021-09-23",
@@ -129,7 +129,7 @@ def download(series: str, vintage: str, folder: Path, pause: float = 0.5) -> Pat
 
 def parse(body: bytes) -> pd.Series:
     if not body:
-        return pd.Series(dtype=float)
+        return pd.Series(dtype=float, index=pd.DatetimeIndex([]))
     table = pd.read_csv(io.BytesIO(body), index_col=0, parse_dates=True, na_values=".")
     return table.iloc[:, 0].astype(float).dropna()
 
