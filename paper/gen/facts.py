@@ -1151,6 +1151,11 @@ put("onsDefects", _on["panel"]["by_defect"]["incidents"], "d")
 put("onsCells", _on["panel"]["by_notice"]["primary_cells"])
 put("onsSame", sum(c["wrong_as_before"] for c in _oc))
 put("onsHeld", sum(c["wrong_held_before"] for c in _oc))
+_orc = j(_ev / "ons_recount_2026-12-30/report.json")
+assert _orc["0.001"]["repeated_before"] == sum(c["wrong_as_before"] for c in _oc)
+_shares = [100 * v["repeated_before"] / v["present_before"] for v in _orc.values()]
+put("onsShareLo", min(_shares), ".0f")
+put("onsShareHi", max(_shares), ".0f")
 for _side, _n in (("annual_only", "Annual"), ("quarters_only", "Quarter"), ("both", "Both")):
     _v = [c["sides"][_side] for c in _oc if "sides" in c]
     put(f"ons{_n}Hit", sum(a for a, _ in _v))

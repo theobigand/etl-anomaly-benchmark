@@ -29,6 +29,12 @@ study or producer; **H** untested. Evidence files are under `verification/studie
 | Objective | state, event and localisation results are not evidence for one another | D, shown in injected data | step detector | |
 | | a violated identity does not say which term is wrong | D | | hierarchies with several identities per term could narrow it (H) |
 
+## Checks of the load-bearing counts
+
+The statistics-office counts behind the persistence statement were recounted by a second implementation and hold at
+difference thresholds from zero to 5% (`verification/studies/ons_recount_results_2026-12-30.md`). This tests the
+counting, not the labels: the cells are still unverified differences from one producer.
+
 ## Recurrence
 
 - **Across producers:** history carrying the fault; weakness of generic detectors on natural wrong values; dependence
