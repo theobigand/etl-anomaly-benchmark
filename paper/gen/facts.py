@@ -1154,6 +1154,28 @@ for _side, _n in (("annual_only", "Annual"), ("quarters_only", "Quarter"), ("bot
     _v = [c["sides"][_side] for c in _oc if "sides" in c]
     put(f"ons{_n}Hit", sum(a for a, _ in _v))
     put(f"ons{_n}All", sum(b for _, b in _v))
+
+# Detector families on those corrections.
+_od = j(_ev / "ons_detectors_2026-12-29/report.json")
+_oa = _od["analysis"]["primary"]
+put("ondUnits", _oa["auc"]["units"], "d")
+for _k, _n in (("alone/rules", "AloneRules"), ("alone/classical", "AloneClassical"),
+               ("with_previous/classical", "PrevClassical")):
+    put(f"ond{_n}", _oa["auc"]["mean"][_k], ".2f")
+_c = _oa["auc"]["contrasts"]["classical_minus_rules_alone"]
+put("ondGap", _c["mean"], ".3f")
+put("ondGapLo", _c["interval"][0], ".3f")
+put("ondGapHi", _c["interval"][1], ".3f")
+_c = _oa["auc"]["contrasts"]["previous_release_minus_alone_classical"]
+put("ondPrevGapLo", _c["interval"][0], "+.2f")
+put("ondPrevGapHi", _c["interval"][1], "+.2f")
+for _k, _n in (("persistent", "Held"), ("new", "Fresh")):
+    put(f"ond{_n}", _od["analysis"]["strata"][_k]["auc"]["mean"]["with_previous/classical"], ".2f")
+    put(f"ond{_n}Units", _od["analysis"]["strata"][_k]["auc"]["units"], "d")
+put("ondRecall", _oa["recall_1pct"]["mean"]["alone/classical"], ".2f")
+put("ondPrecision", 100 * _oa["precision_1pct"]["mean"]["alone/classical"], ".1f")
+put("ondFalseLo", 100 * _oa["false_alerts_1pct"]["mean"]["with_previous/rules"], ".0f")
+put("ondFalseHi", 100 * _oa["false_alerts_1pct"]["mean"]["with_previous/classical"], ".0f")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")
