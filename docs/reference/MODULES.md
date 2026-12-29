@@ -726,6 +726,8 @@ First line of each module docstring and its public functions and classes. Module
   * `cell_size`, `sizes`, `scores`, `main`
 * `tools/value_swap_study.py`: Values that are legal for their column and wrong for their row.
   * `eligible`, `swap`, `Encoder`, `model`, `surprise`, `rank_against`, `lift`, `recall`, `run`, `band`, `per_table`, `summary_of`, `report`, `main`
+* `tools/wdi_propagation_study.py`: Partial and complete scale faults in World Development Indicators (#521).
+  * `column`, `rows`, `data_of`, `read`, `apart`, `levels`, `step`, `of`, `outside_parts`, `second`, `share`, `accounts`, `bound`, `losses`, `largest_log`, `statistics`, `injected`, `countries`, `controlled`, `per_year`, `flags`, `coverage`, `main`
 * `tools/wikimedia_loss_study.py`: Volume monitors on documented Wikimedia page-view losses (issue #521).
   * `fetch`, `monitors`, `measure`, `main`
 * `tools/zenodo_acquire.py`: Outcome-blind acquisition of single-file open tables from Zenodo, with stated authors.

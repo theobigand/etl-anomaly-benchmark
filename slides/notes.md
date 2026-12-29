@@ -122,7 +122,7 @@ A corpus of this size is useful only if the data used to design a protocol is ke
 
 The experimental design has three rules that I fix before any run.
 
-[step 1] The units of one source group, in order. For P-TAB these are rows, for P-TS windows, and so on. Twenty units here for illustration.
+[step 1] The units of one source group, in order. For a table these are rows, for a time series windows, and so on. Twenty units here for illustration.
 
 [step 2] First, the partition: seventy, fifteen, fifteen, leak-free. For the temporal-batch path the split is by time instead.
 
@@ -178,7 +178,7 @@ The detectors come in three families behind one interface.
 
 [step 3] Three cells are different. Great Expectations on the sequence, relational and nested protocols is judged scientifically inappropriate, because generic expectation rules do not express those structures.
 
-[step 4] Three counts, three states. Compatible and implemented is engineering: 85 cells. Scientifically executed is a different state: 42 cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables. The readiness ledger still lists 0 approved cells because it predates the unit approvals of 2026-12-04.
+[step 4] Three counts, three states. Compatible and implemented is engineering: 85 cells. Scientifically executed is a different state: 42 cells have run in the exploratory studies, nine detectors on tabular and time-series units and seven learned detectors plus the native baseline on the structural units, and no neural cell of this matrix had run at unit level when it was drawn; six neural detectors have since run in exploratory studies on tables.
 
 ## 18  The alert budget fixes the number of alerts  (two-panel chart, blue, 5 steps)
 
@@ -394,7 +394,7 @@ This slide shows the lifecycle in synthetic mode, which is software validation a
 
 ## 35  Exploratory studies cover 183 of 235 groups  (stacked bar, ink, 3 steps)
 
-Since the status slide was first drafted, an exploratory program has run on part of the corpus. 183 of the 235 groups were evaluated, with the cluster as the unit of inference.
+An exploratory programme has run on part of the corpus. 183 of the 235 groups were evaluated, with the cluster as the unit of inference.
 
 [step 1] A pilot, a first multi-mechanism study, a structural study (descriptive for two protocols), a repetition and a small-source study. The repetition ran the first design on clusters made eligible later; it checks recurrence and is not a test. The small-source study gave the groups below the registered size floors an exploratory pathway under a separate small-source profile, never pooled with the registered studies.
 
@@ -522,9 +522,9 @@ A registered follow-up gave each pipeline the same reference and validation load
 
 These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there. Fitting on corrected values, which a detector in use would not have, helps on three of the six. Where an operator was written in place of an owner, the wrong row looks more normal than the right one.
 
-Five of the six wrong-value faults were already published one release earlier. What finds a fault is a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
+Five of the six wrong-value faults were already published one release earlier. What found these faults was a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
-A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At two other producers, one documented fault each: history could not see the one in workforce data; in a survey signal a check saw the joint between wrong and right days. Impossible values and half-applied faults show in one publication; uniform small ones do not. Isolated cases, no ranking.
+A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At two other producers, one documented fault each: history could not see the one in workforce data; in a survey signal a check saw the joint between wrong and right days. In one publication, the checks tried saw impossible values and half-applied faults, not a uniformly halved rate or a few per cent from duplicate weights. Isolated cases, no ranking. An injected study at a third producer shows the condition: once a fault has reached every record, a check still sees it only if something it compares with was not changed with it.
 
 ## 47  How revisions decide where to alert  (table, paper, 0 steps)
 
@@ -548,11 +548,11 @@ Two things are supported and two are not.
 
 [step 1] Families. No family wins in general. The average learned detector trails the value rules on several arms, yet the best detector of a table is often a learned one, and choosing members on other tables finds no lead of rules over classical detectors. The neural runs are exploratory and secondary.
 
-[step 2] Fault types. Large multiplicative faults and spikes favour value-reading rules; small shifts mildly favour learned detectors. Multivariate and drift cells do not transfer from synthetic to real tables. On real pipeline faults, from one producer of cell-level truth, no comparison of families is possible.
+[step 2] Fault types. Large multiplicative faults and spikes favour value-reading rules; small shifts mildly favour learned detectors. What the synthetic tables showed for multivariate and drift faults did not carry over to real ones. On real pipeline faults, from one producer of cell-level truth, no comparison of families is possible.
 
 [step 3] Threshold and time. The operating point alone can move recall several-fold on the same scores. With clean loads redrawn at random, 40 are enough to hold the false-alert level; in recorded order, no length up to 140 was, and on time-stamped sources slow change is a large part of the reason.
 
-[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. None of these answers is a confirmatory estimate.
+[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. On the two platform questions there is evidence on synthetic data only: no single signal source covers every fault domain, and the local text model scores far lower on log templates it has not seen. None of these answers is a confirmatory estimate.
 
 ## 50  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 
@@ -566,7 +566,7 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 3] The owner authorises the confirmatory purpose. It is not scopable in the executor until the sizing is satisfied.
 
-[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory,
+[step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory.
 
 ## 51  Eight limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
@@ -582,7 +582,7 @@ These limits are why the claims on the next slide are narrow.
 
 To conclude, three statements.
 
-[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why there are five protocols and a temporal-batch path.
+[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why tables, time series, sequences, related records, nested records and whole loads are each scored as their own unit.
 
 [step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of 235 groups, the engine and the platform behind it are built and checked. On real pipeline faults, what found them was a reference from outside the table.
 

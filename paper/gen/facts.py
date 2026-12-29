@@ -14,7 +14,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-from common import BUILD, EVID, NAMES, ROOT, V2
+from common import BUILD, EVID, FIGS, NAMES, ROOT, V2
 
 import publication_facts  # noqa: E402
 import full_registry_summary as frs  # noqa: E402
@@ -1056,6 +1056,54 @@ _nat = _dp["national"]["large_errors"]
 put("dpNatFound", len(_nat["checks"]["within_states"]["fired"]), "d")
 put("dpNatIssues", len(_nat["issues"]), "d")
 put("dpStatesDown", max(v[0] for v in _dp["cumulative"]["regions_decreasing"].values()), "d")
+_wrong = {str(i) for i in _dp["cumulative"]["large_errors"]["issues"]}
+_other = [v[0] for k, v in _dp["cumulative"]["regions_decreasing"].items() if k not in _wrong]
+put("dpOtherFired", sum(n > 0 for n in _other), "d")
+put("dpOtherIssues", len(_other), "d")
+put("dpOtherStates", max(_other), "d")
+
+# Injected scale faults at a second producer: partial and complete propagation.
+_wd = j(_ev / "wdi_propagation_2026-12-29/report.json")
+_wg = {(r["years"], r["series"], r["factor"]): r for r in _wd["controlled"]["scenarios"]}
+_wt = _wd["controlled"]["thresholds"]["all_years"]
+put("wdCountries", _wd["controlled"]["countries"], "d")
+put("wdStepFold", float(np.exp(_wt["step"])), ".0f")
+put("wdHistoryFold", float(np.exp(_wt["previous_release"])), ".1f")
+put("wdPartsTwo", _wg["all_years", "components", 2.0]["parts_and_whole"], ".2f")
+put("wdStepPartial", _wg["last_six", "components", 1000.0]["step"], ".2f")
+put("wdStepFull", _wg["all_years", "components", 1000.0]["step"], ".2f")
+put("wdAllInternal", max(_wg["all_years", "every_amount", 1000.0][c]
+                         for c in ("step", "parts_and_whole", "second_calculation")), ".2f")
+put("wdAllHistory", _wg["all_years", "every_amount", 1000.0]["previous_release"], ".2f")
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+_n = _wd["coverage"]["countries"]
+_cov = [r for r in _wd["coverage"]["by_coverage"] if r["factor"] == 10.0]
+_time = [r for r in _wd["coverage"]["over_time"] if r["factor"] == 10.0]
+with plt.rc_context({"font.size": 7}):
+    _fig, (_a, _b2) = plt.subplots(2, 1, figsize=(3.4, 3.9), constrained_layout=True)
+    _x = [100 * r["countries_affected"] / _n for r in _cov]
+    for _lab, _key, _who, _style in (
+            ("parts against GDP, affected", "parts_and_whole", "affected", "ks-"),
+            ("peer comparison, affected", "peer_comparison", "affected", "C0o-"),
+            ("peer comparison, unaffected", "peer_comparison", "unaffected", "C3^--")):
+        _a.plot([x for x, r in zip(_x, _cov) if r[_who]], [r[_who][_key] for r in _cov if r[_who]],
+                _style, label=_lab, ms=3.5)
+    _a.set(xlabel="countries affected (%), one year", ylabel="share flagged", ylim=(-0.04, 1.08))
+    for _lab, _key, _style in (("step from the year before", "step", "C1o-"),
+                               ("parts against GDP", "parts_and_whole", "ks-"),
+                               ("peer comparison", "peer_comparison", "C0^--")):
+        _b2.plot([r["year"] for r in _time], [r[_key] for r in _time], _style, label=_lab, ms=3.5)
+    _b2.axvspan(2009.5, 2013.5, color="0.9", zorder=0)
+    _b2.set(xlabel="year; every country faulty in 2010 to 2013 (shaded)", ylabel="share flagged",
+            ylim=(-0.04, 1.08))
+    for _ax in (_a, _b2):
+        _ax.legend(frameon=False, fontsize=6, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
+    _fig.savefig(FIGS / "propagation.png", dpi=300, metadata={"Software": None})
+    plt.close(_fig)
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")

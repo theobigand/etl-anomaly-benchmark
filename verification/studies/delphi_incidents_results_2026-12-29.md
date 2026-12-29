@@ -42,12 +42,16 @@ Constraint checks over all issues so defined (fires on faulty / on corrected val
 
 ## Reading
 
-| What reveals the fault | Halved rate | Inflated national rate | Survey weights |
+| Comparison tried | Halved rate | Inflated national rate | Survey weights |
 |---|---|---|---|
-| the publication alone | only while partial | yes, by a physical bound | no |
-| another part of the output | not tested | yes: parts against whole | not available |
-| the previous issue | at onset and spread only | not specific | not tested |
-| external information | needed once uniform | not needed | needed |
+| checks within one publication | fired only while partial | a physical bound fired | the tested statistic did not fire |
+| against another part of the output | not tested | parts against whole fired | not available |
+| against the previous issue | at onset and spread only | not specific | not tested |
+| against an outside reference | not tested | not tested | not tested |
+
+That the uniform halving and the duplicate weights would need outside information is not shown: only the checks above
+were tried. The detection of the faulty values in the corrected history (by comparing releases) is how they were
+identified, not an evaluated control.
 
 Three incidents of one producer: the table describes them and ranks no method. The duplicate-weight attribution is the
 weakest of the four eligible incidents.
