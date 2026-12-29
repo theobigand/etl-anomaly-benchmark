@@ -94,6 +94,27 @@ def calibrated(table: pd.DataFrame) -> dict:
     return got
 
 
+def regions_down(known: pd.DataFrame, column: str) -> int:
+    """How many regions have a cumulative value below the previous reference day's."""
+    return sum(decreases(part, column) for _, part in known.groupby("geo_value"))
+
+
+def large_errors(table: pd.DataFrame, checks: dict) -> dict:
+    """Added after the registered tallies: issues with a value more than 25% wrong."""
+    large = set(table.loc[table["apart"] > 0.25, "issue"].astype(int))
+    issues = sorted(int(i) for i in table["issue"].unique())
+    out: dict = {"issues": sorted(large), "checks": {}}
+    for name, fires in checks.items():
+        got = {i: (fires(i, "value"), fires(i, "correct")) for i in issues}
+        out["checks"][name] = {
+            "fired": [i for i in issues if i in large and got[i][0]],
+            "fired_corrected": sum(got[i][1] for i in large),
+            "other_issues": len(issues) - len(large),
+            "fired_other": sum(got[i][0] for i in issues if i not in large),
+        }
+    return out
+
+
 def study(folder: Path) -> dict:
     load = {
         n: cc.prepared(cc.read(folder, n))
@@ -110,23 +131,25 @@ def study(folder: Path) -> dict:
     nation, count, states = load["nation_prop"], load["nation_num"], load["nation_states"]
     out = {"cumulative": {}, "national": {}, "weights": {}}
     out["cumulative"]["calibrated"] = calibrated(prop)
-    out["cumulative"]["constraints"] = constraints(
-        {"prop": prop},
-        {
-            "never_decreases": lambda i, c: decreases(as_of(prop, i), c),
-            "rate_ceiling": lambda i, c: above_ceiling(as_of(prop, i), c),
-            "rate_over_count": lambda i, c: ratio_moved(prop, num, i, c),
-        },
-    )
+    cumulative = {
+        "never_decreases": lambda i, c: decreases(as_of(prop, i), c),
+        "rate_ceiling": lambda i, c: above_ceiling(as_of(prop, i), c),
+        "rate_over_count": lambda i, c: ratio_moved(prop, num, i, c),
+    }
+    out["cumulative"]["constraints"] = constraints({"prop": prop}, cumulative)
+    out["cumulative"]["large_errors"] = large_errors(prop, cumulative)
+    out["cumulative"]["regions_decreasing"] = {
+        int(i): [regions_down(as_of(prop, i), "value"), regions_down(as_of(prop, i), "correct")]
+        for i in sorted(prop["issue"].unique())
+    }
     out["national"]["calibrated"] = calibrated(nation)
-    out["national"]["constraints"] = constraints(
-        {"prop": nation},
-        {
-            "rate_ceiling": lambda i, c: above_ceiling(as_of(nation, i), c),
-            "within_states": lambda i, c: outside_parts(as_of(nation, i), as_of(states, i), c),
-            "rate_over_count": lambda i, c: ratio_moved(nation, count, i, c),
-        },
-    )
+    national = {
+        "rate_ceiling": lambda i, c: above_ceiling(as_of(nation, i), c),
+        "within_states": lambda i, c: outside_parts(as_of(nation, i), as_of(states, i), c),
+        "rate_over_count": lambda i, c: ratio_moved(nation, count, i, c),
+    }
+    out["national"]["constraints"] = constraints({"prop": nation}, national)
+    out["national"]["large_errors"] = large_errors(nation, national)
     out["weights"]["calibrated"] = calibrated(load["weights"])
     for name, table in load.items():
         bad = table["apart"] > TOLERANCE

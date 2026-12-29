@@ -524,6 +524,8 @@ First line of each module docstring and its public functions and classes. Module
   * `read`, `relative`, `median`, `prepared`, `latest_days`, `statistics`, `readings`, `main`
 * `tools/dataset_descriptors.py`: Label-free descriptors of the training partition of each dataset (performance-map spec).
   * `describe`, `load`, `main`
+* `tools/delphi_fault_study.py`: Which faults a publication reveals by itself, and which need more (#521).
+  * `as_of`, `decreases`, `above_ceiling`, `outside_parts`, `ratio_moved`, `tally`, `constraints`, `calibrated`, `regions_down`, `large_errors`, `study`, `main`
 * `tools/design_assessment.py`: Confirmatory design sizing at the neural variability measured in the exploratory neural study.
   * `raw_clusters`, `run`, `main`
 * `tools/design_effect_empirical.py`: Empirical design effect from the exploratory studies: curator-block against plain bootstrap.
@@ -720,6 +722,8 @@ First line of each module docstring and its public functions and classes. Module
   * `cell`, `at_budget`, `summarise`, `study`, `main`
 * `tools/tuning_contrast_analysis.py`: Registered analysis of the engine-tuning exploratory study (exploratory_e7_tuning_2026-12-20).
   * `arm_of`, `inner_gain`, `cheapest_within`, `score_metrics`, `load`, `table`, `interval`, `reading`, `paired`, `diminishing`, `contrasts`, `seed_sensitivity`, `transfer`, `costs`, `counterfactual`, `reproducibility`, `contrast_a`, `analyse`, `load_earlier`, `main`
+* `tools/value_size_study.py`: Sizes of value changes only, without missing or added records (#521).
+  * `cell_size`, `sizes`, `scores`, `main`
 * `tools/value_swap_study.py`: Values that are legal for their column and wrong for their row.
   * `eligible`, `swap`, `Encoder`, `model`, `surprise`, `rank_against`, `lift`, `recall`, `run`, `band`, `per_table`, `summary_of`, `report`, `main`
 * `tools/wikimedia_loss_study.py`: Volume monitors on documented Wikimedia page-view losses (issue #521).
