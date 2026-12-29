@@ -55,3 +55,24 @@ at least five times larger or smaller than in the corrected one. Differences alo
 - A check that fires at the same rate on controls is not specific.
 
 All results are reported per incident; no detector family is compared or ranked.
+
+## Outcome of the natural study, and a controlled replication (registered before it was run)
+
+Neither incident is recoverable. No archive holds the 2016 fault: the June archive predates the release it concerns and
+the July archive was rebuilt after the correction (no named cell differs by a factor of five). For 2012, the December
+archive was rebuilt after the correction; eleven cells of the September archive differ by that factor, but the median
+ratio is 1 and they are scattered single years, so they are revisions and not the named scale fault. **No natural
+replication results from this producer.**
+
+**Controlled replication, injected faults.** It takes its shape from the 2016 notice and is not natural evidence.
+Corrected archive `2016_08`; unit: one country; countries with GDP and its value-added components in current local
+currency for 2000 to 2015. A fault multiplies cells of one country at a time by a factor of 1,000, 10, 2 or 1.1:
+
+- **years**: 2013 only; 2010 to 2015; all years;
+- **series**: components only; components and GDP in local currency; every amount, local currency and US dollars.
+
+Checks, each a country statistic (largest absolute log ratio): step between consecutive years of a series; the same
+reading only the affected years; parts against GDP (value added, expenditure); US dollars against local currency over
+the official rate; current-price cells against the June 2016 archive. Each threshold is the 95th percentile of that
+statistic over the same countries without a fault, so the false-alert level is fixed at 5% by construction. Measured:
+share of countries whose statistic with the fault exceeds it. All cells of the grid are reported.
