@@ -646,8 +646,10 @@ First line of each module docstring and its public functions and classes. Module
   * `worker`, `tasks`, `task_id`, `run`, `spearman`, `compare`, `load_runs`, `vectors`, `cross_config`, `analyse`, `main`
 * `tools/neural_study_summary.py`: Per-detector summary of the neural exploratory study (registration, item 5).
   * `arm_of`, `summarise`, `main`
+* `tools/ons_detector_study.py`: Detector families on the Office for National Statistics corrections (#560).
+  * `features`, `keys`, `auc`, `load`, `describe`, `score_incident`, `families`, `interval`, `summarise`, `members_chosen_elsewhere`, `analyse`, `main`
 * `tools/ons_incident_study.py`: Processing corrections at the Office for National Statistics, read as superseded files (#521).
-  * `case`, `notices`, `download`, `urls`, `parse`, `years`, `frequency`, `ordered`, `change`, `steps`, `quarters_against_annual`, `relation`, `evaluate`, `panel`, `main`
+  * `case`, `notices`, `download`, `urls`, `parse`, `years`, `frequency`, `ordered`, `change`, `steps`, `quarters_against_annual`, `relation`, `labels`, `evaluate`, `panel`, `main`
 * `tools/openml_candidates.py`: Outcome-blind candidate discovery of flat tables in the OpenML catalogue.
   * `listing`, `quality`, `decide`, `run`, `known_names`, `main`
 * `tools/openml_disposition.py`: One explicit disposition for every table selected in the confirmatory acquisition.

@@ -205,13 +205,8 @@ def relation(before: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
     return pd.Series(kinds, dtype=object), pd.Series(limits, dtype=float)
 
 
-def evaluate(case_: dict, text: str, files: dict[int, pd.DataFrame]) -> dict:
-    version = case_["version"]
-    faulty, right = files[version], files.get(version + 1, pd.DataFrame())
-    before = [files[v] for v in sorted(files) if v < version and len(files[v])]
-    out = {**case_, "notice": text[:2000], "held": bool(len(faulty) and len(right) and before)}
-    if not out["held"]:
-        return out
+def labels(case_: dict, text: str, faulty: pd.DataFrame, right: pd.DataFrame) -> tuple:
+    """The registered scope and primary cells of one superseded file."""
     in_period = np.ones(len(faulty), dtype=bool)
     if case_["first"]:
         in_period = (years(faulty.index) >= case_["first"]) & (years(faulty.index) <= case_["last"])
@@ -221,6 +216,17 @@ def evaluate(case_: dict, text: str, files: dict[int, pd.DataFrame]) -> dict:
     scope = [c for c in changed if c in named] or changed
     wrong = pd.DataFrame(False, index=faulty.index, columns=faulty.columns)
     wrong.loc[in_period, scope] = moved.loc[in_period, scope]
+    return in_period, moved, named, changed, scope, wrong
+
+
+def evaluate(case_: dict, text: str, files: dict[int, pd.DataFrame]) -> dict:
+    version = case_["version"]
+    faulty, right = files[version], files.get(version + 1, pd.DataFrame())
+    before = [files[v] for v in sorted(files) if v < version and len(files[v])]
+    out = {**case_, "notice": text[:2000], "held": bool(len(faulty) and len(right) and before)}
+    if not out["held"]:
+        return out
+    in_period, moved, named, changed, scope, wrong = labels(case_, text, faulty, right)
     cells = int(wrong.to_numpy().sum())
     untouched = [c for c in faulty.columns if not moved[c].any()]
     out |= {
