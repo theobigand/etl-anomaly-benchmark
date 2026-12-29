@@ -1,0 +1,625 @@
+{
+ "cases": [
+  {
+   "key": "bond_rates_2016",
+   "merge": "bond_rates_2016",
+   "series_held": 1,
+   "series": 1,
+   "primary_cells": 5,
+   "series_wrong": [
+    "WSLB20"
+   ],
+   "checks": {
+    "jump|faulty": {
+     "series_evaluated": 1,
+     "faulty_cells": 5,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 7,
+     "background_cells": 250
+    },
+    "repeat|faulty": {
+     "series_evaluated": 1,
+     "faulty_cells": 5,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 0,
+     "background_cells": 250
+    },
+    "previous_version|faulty": {
+     "series_evaluated": 1,
+     "faulty_cells": 5,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "jump|corrected": {
+     "series_evaluated": 1,
+     "faulty_cells": 5,
+     "faulty_flagged": 1,
+     "flagged_in_window": 1,
+     "series_onset_flagged": 1,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 7,
+     "background_cells": 250
+    },
+    "repeat|corrected": {
+     "series_evaluated": 1,
+     "faulty_cells": 5,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 250
+    },
+    "previous_version|corrected": {
+     "series_evaluated": 1,
+     "faulty_cells": 5,
+     "faulty_flagged": 4,
+     "flagged_in_window": 4,
+     "series_onset_flagged": 1,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 0
+    }
+   },
+   "unnamed_series": {
+    "WAAA|jump": [
+     0,
+     4
+    ],
+    "WAAA|repeat": [
+     0,
+     4
+    ],
+    "WBAA|jump": [
+     0,
+     4
+    ],
+    "WBAA|repeat": [
+     0,
+     4
+    ]
+   }
+  },
+  {
+   "key": "rates_3_aug_2026",
+   "merge": "rates_3_aug_2026",
+   "series_held": 26,
+   "series": 26,
+   "primary_cells": 25,
+   "series_wrong": [
+    "DEXBZUS",
+    "DEXCAUS",
+    "DEXCHUS",
+    "DEXDNUS",
+    "DEXINUS",
+    "DEXJPUS",
+    "DEXKOUS",
+    "DEXMAUS",
+    "DEXMXUS",
+    "DEXNOUS",
+    "DEXSDUS",
+    "DEXSFUS",
+    "DEXSIUS",
+    "DEXSLUS",
+    "DEXSZUS",
+    "DEXTAUS",
+    "DEXTHUS",
+    "DEXUSAL",
+    "DEXUSEU",
+    "DEXUSNZ",
+    "DEXUSUK",
+    "DEXVZUS",
+    "DTWEXAFEGS",
+    "DTWEXBGS",
+    "DTWEXEMEGS"
+   ],
+   "checks": {
+    "jump|faulty": {
+     "series_evaluated": 25,
+     "faulty_cells": 25,
+     "faulty_flagged": 3,
+     "flagged_in_window": 7,
+     "series_onset_flagged": 3,
+     "series_recovery_flagged": 4,
+     "series_with_a_right_date_after": 25,
+     "background_flagged": 79,
+     "background_cells": 6250
+    },
+    "repeat|faulty": {
+     "series_evaluated": 25,
+     "faulty_cells": 25,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 25,
+     "background_flagged": 4,
+     "background_cells": 6250
+    },
+    "previous_version|faulty": {
+     "series_evaluated": 25,
+     "faulty_cells": 25,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 25,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "across_series|faulty": {
+     "series_evaluated": 3,
+     "faulty_cells": 3,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 3,
+     "background_flagged": 23,
+     "background_cells": 750
+    },
+    "jump|corrected": {
+     "series_evaluated": 25,
+     "faulty_cells": 25,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 25,
+     "background_flagged": 79,
+     "background_cells": 6250
+    },
+    "repeat|corrected": {
+     "series_evaluated": 25,
+     "faulty_cells": 25,
+     "faulty_flagged": 0,
+     "flagged_in_window": 1,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 25,
+     "background_flagged": 4,
+     "background_cells": 6250
+    },
+    "previous_version|corrected": {
+     "series_evaluated": 25,
+     "faulty_cells": 25,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 25,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "across_series|corrected": {
+     "series_evaluated": 3,
+     "faulty_cells": 3,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 3,
+     "background_flagged": 23,
+     "background_cells": 750
+    }
+   },
+   "unnamed_series": {}
+  },
+  {
+   "key": "monthly_july_2024",
+   "merge": "monthly_exchange",
+   "series_held": 26,
+   "series": 26,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "monthly_november_2026",
+   "merge": "monthly_exchange",
+   "series_held": 26,
+   "series": 26,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "indexes_october_2024",
+   "merge": "index_history",
+   "series_held": 3,
+   "series": 3,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "indexes_january_2025",
+   "merge": "index_history",
+   "series_held": 3,
+   "series": 3,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "indexes_may_2026",
+   "merge": "index_history",
+   "series_held": 3,
+   "series": 3,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "indexes_january_2020",
+   "merge": "indexes_january_2020",
+   "series_held": 2,
+   "series": 2,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "goods_indexes_2019",
+   "merge": "goods_indexes_2019",
+   "series_held": 3,
+   "series": 3,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "nominal_indexes_april_2012",
+   "merge": "indexes_2012",
+   "series_held": 1,
+   "series": 3,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "real_indexes_august_2012",
+   "merge": "indexes_2012",
+   "series_held": 2,
+   "series": 4,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "bolivar_january_2019",
+   "merge": "bolivar_january_2019",
+   "series_held": 1,
+   "series": 1,
+   "primary_cells": 1,
+   "series_wrong": [
+    "EXVZUS"
+   ],
+   "checks": {
+    "jump|faulty": {
+     "series_evaluated": 1,
+     "faulty_cells": 1,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 0,
+     "background_cells": 36
+    },
+    "repeat|faulty": {
+     "series_evaluated": 1,
+     "faulty_cells": 1,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 0,
+     "background_cells": 37
+    },
+    "previous_version|faulty": {
+     "series_evaluated": 1,
+     "faulty_cells": 1,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "jump|corrected": {
+     "series_evaluated": 1,
+     "faulty_cells": 1,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 36
+    },
+    "repeat|corrected": {
+     "series_evaluated": 1,
+     "faulty_cells": 1,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 37
+    },
+    "previous_version|corrected": {
+     "series_evaluated": 1,
+     "faulty_cells": 1,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 0
+    }
+   },
+   "unnamed_series": {}
+  },
+  {
+   "key": "prime_march_2020",
+   "merge": "prime",
+   "series_held": 1,
+   "series": 1,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "prime_june_2022",
+   "merge": "prime",
+   "series_held": 1,
+   "series": 1,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "production_may_2006",
+   "merge": "production_may_2006",
+   "series_held": 0,
+   "series": 3,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "assemblies_may_2016",
+   "merge": "assemblies_may_2016",
+   "series_held": 1,
+   "series": 1,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "assemblies_june_2024",
+   "merge": "assemblies_june_2024",
+   "series_held": 1,
+   "series": 1,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "car_loan_rate_2008",
+   "merge": "car_loan_rate_2008",
+   "series_held": 0,
+   "series": 1,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "accounts_march_2007",
+   "merge": "accounts_march_2007",
+   "series_held": 0,
+   "series": 2,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "accounts_june_2016",
+   "merge": "accounts_june_2016",
+   "series_held": 0,
+   "series": 2,
+   "primary_cells": 0,
+   "series_wrong": []
+  },
+  {
+   "key": "accounts_house_prices_2021",
+   "merge": "accounts_house_prices_2021",
+   "series_held": 3,
+   "series": 3,
+   "primary_cells": 2,
+   "series_wrong": [
+    "BOGZ1FL075035243Q",
+    "TNWBSHNO"
+   ],
+   "checks": {
+    "jump|faulty": {
+     "series_evaluated": 2,
+     "faulty_cells": 2,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 4,
+     "background_cells": 31
+    },
+    "repeat|faulty": {
+     "series_evaluated": 2,
+     "faulty_cells": 2,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 0,
+     "background_cells": 32
+    },
+    "previous_version|faulty": {
+     "series_evaluated": 2,
+     "faulty_cells": 2,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "jump|corrected": {
+     "series_evaluated": 2,
+     "faulty_cells": 2,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 4,
+     "background_cells": 31
+    },
+    "repeat|corrected": {
+     "series_evaluated": 2,
+     "faulty_cells": 2,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 0,
+     "background_cells": 32
+    },
+    "previous_version|corrected": {
+     "series_evaluated": 2,
+     "faulty_cells": 2,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 0,
+     "background_flagged": 0,
+     "background_cells": 0
+    }
+   },
+   "unnamed_series": {}
+  },
+  {
+   "key": "accounts_memo_2021",
+   "merge": "accounts_memo_2021",
+   "series_held": 4,
+   "series": 4,
+   "primary_cells": 15,
+   "series_wrong": [
+    "BOGZ1FL103164106A",
+    "BOGZ1FL104104006A",
+    "BOGZ1FL104104016A",
+    "BOGZ1FL114104006A"
+   ],
+   "checks": {
+    "jump|faulty": {
+     "series_evaluated": 4,
+     "faulty_cells": 15,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "repeat|faulty": {
+     "series_evaluated": 4,
+     "faulty_cells": 15,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "previous_version|faulty": {
+     "series_evaluated": 4,
+     "faulty_cells": 15,
+     "faulty_flagged": 12,
+     "flagged_in_window": 12,
+     "series_onset_flagged": 4,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "jump|corrected": {
+     "series_evaluated": 4,
+     "faulty_cells": 15,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "repeat|corrected": {
+     "series_evaluated": 4,
+     "faulty_cells": 15,
+     "faulty_flagged": 0,
+     "flagged_in_window": 0,
+     "series_onset_flagged": 0,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 0
+    },
+    "previous_version|corrected": {
+     "series_evaluated": 4,
+     "faulty_cells": 15,
+     "faulty_flagged": 12,
+     "flagged_in_window": 12,
+     "series_onset_flagged": 4,
+     "series_recovery_flagged": 0,
+     "series_with_a_right_date_after": 1,
+     "background_flagged": 0,
+     "background_cells": 0
+    }
+   },
+   "unnamed_series": {}
+  },
+  {
+   "key": "accounts_money_funds_2023",
+   "merge": "accounts_money_funds_2023",
+   "series_held": 2,
+   "series": 2,
+   "primary_cells": 0,
+   "series_wrong": []
+  }
+ ],
+ "panel": {
+  "by_notice": {
+   "incidents": 5,
+   "primary_cells": 48,
+   "largest_share": 0.5208333333333334,
+   "passes": true
+  },
+  "merged": {
+   "incidents": 5,
+   "primary_cells": 48,
+   "largest_share": 0.5208333333333334,
+   "passes": true
+  }
+ },
+ "inputs_sha256": "108b4254f103a2ab165f75dc99166c622820340e5538e9df506bc8b04660b7e9"
+}

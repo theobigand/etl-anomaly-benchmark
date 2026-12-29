@@ -1083,6 +1083,21 @@ for _k, _n in (("other_countries", "Other"), ("earlier_years", "Past")):
 _f = [r["detected"]["parts_and_whole"] for r in _cal["earlier_years_contaminated"]]
 put("wdCalDirtyPartsLo", min(_f), ".2f")
 put("wdCalDirtyPartsHi", max(_f), ".2f")
+# Federal Reserve incidents read as issued.
+_fr = j(_ev / "fed_incidents_2026-12-29/report.json")
+_fc = {c["key"]: c for c in _fr["cases"]}
+put("frCandidates", len(_fr["cases"]), "d")
+put("frIncidents", _fr["panel"]["by_notice"]["incidents"], "d")
+put("frCells", _fr["panel"]["by_notice"]["primary_cells"], "d")
+_aug = _fc["rates_3_aug_2026"]["checks"]
+put("frAugCells", _aug["jump|faulty"]["faulty_cells"], "d")
+put("frAugJump", _aug["jump|faulty"]["faulty_flagged"], "d")
+put("frAugBack", _aug["jump|faulty"]["series_recovery_flagged"], "d")
+put("frBondCells", _fc["bond_rates_2016"]["primary_cells"], "d")
+put("frMemoCells", _fc["accounts_memo_2021"]["primary_cells"], "d")
+put("frMemoFaulty", _fc["accounts_memo_2021"]["checks"]["previous_version|faulty"]["faulty_flagged"], "d")
+put("frMemoCorrected", _fc["accounts_memo_2021"]["checks"]["previous_version|corrected"]["faulty_flagged"], "d")
+
 import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")

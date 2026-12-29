@@ -524,7 +524,7 @@ These are processing faults that one open pipeline fixed, rebuilt from its publi
 
 Five of the six wrong-value faults were already published one release earlier. What found these faults was a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
-A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At two other producers, one documented fault each: history could not see the one in workforce data; in a survey signal a check saw the joint between wrong and right days. In one publication, the checks tried saw impossible values and half-applied faults, not a uniformly halved rate or a few per cent from duplicate weights. Isolated cases, no ranking. An injected study at a third producer shows the condition: once a fault has reached every record, a check still sees it only if something it compares with was not changed with it.
+A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At other producers, a check saw a fault while it was partial or broke a bound. It was missed where history or computed fields carried it: a stale rate already sat in the previous release, and indexes computed from wrong rates agreed with them. An injected study shows the condition: a check sees a complete fault only through something not changed with it. Isolated cases, no ranking.
 
 ## 47  How revisions decide where to alert  (table, paper, 0 steps)
 
