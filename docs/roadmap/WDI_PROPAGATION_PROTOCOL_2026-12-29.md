@@ -93,3 +93,19 @@ Same data and injection (value-added and expenditure components only, factors 1,
 
 The peer and step results at full coverage follow largely from arithmetic; the measured content is the fault size each
 check resolves at this false-alert level and where coverage turns the peer comparison round.
+
+## Calibration on other observations (registered before it was run)
+
+Every threshold above was set on the same fault-free countries it was then read on, so its 5% level holds by
+construction and says nothing about new data. The one-year checks (step, parts against GDP, peer comparison) are
+read again, year by year from 2008 to 2015, with the same 120 countries and factor 10 in value added and expenditure:
+
+- **other countries:** threshold from a random half of the countries, false alerts and detection on the other half
+  (200 draws, seed 0; countries are kept whole, so their years do not cross the split);
+- **earlier years:** threshold from the pooled country-years 2001 to 2007, read on each year from 2008 to 2015;
+- **earlier years, contaminated:** the same, with a tenth of the countries carrying the factor-10 fault throughout
+  2001 to 2007 (20 draws, seed 0). The first two assume a clean reference; this is closer to what a deployed check has,
+  where no one has certified the history.
+
+Measured: share of fault-free countries flagged and share of faulty countries detected, per year. The peer comparison
+takes its median from the year being read; only its threshold comes from elsewhere.

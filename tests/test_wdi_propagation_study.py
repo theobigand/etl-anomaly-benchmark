@@ -53,3 +53,13 @@ def test_the_peer_comparison_turns_round_once_most_countries_are_affected():
     )
     rows = clean.assign(change=clean["change"] + [7.0, 7.0, 7.0, 7.0, 0.0])
     assert wdi.flags(rows, clean)["peer_comparison"].tolist() == [False] * 4 + [True]
+
+
+def test_a_persistent_fault_in_the_history_moves_the_ratio_check_and_not_the_step():
+    codes = ["NY.GDP.MKTP.CN", *wdi.PARTS["value_added"][0], *wdi.PARTS["expenditure"][0]]
+    values = [[100.0] * 16] + [[v] * 16 for v in (20, 30, 50, 70, 25, 5)]
+    country = pd.DataFrame(values, index=codes, columns=wdi.YEARS)
+    tables = {"a": (country, country), "b": (country, country)}
+    clean, dirty = wdi.history(tables, set()), wdi.history(tables, {"a"})
+    assert dirty["parts_and_whole"].max() > 2 > clean["parts_and_whole"].max()
+    assert dirty.loc["a", "step"].iloc[-1] == 0.0

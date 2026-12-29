@@ -116,7 +116,7 @@ A corpus of this size is useful only if the data used to design a protocol is ke
 
 [step 4] 24 are candidates for a unit pilot; the hatching marks that they are still candidates.
 
-[step 5] 5 are plumbing groups used to calibrate the machinery. This is a design, and it does not depend on any detector result, because none exists.
+[step 5] 5 are plumbing groups used to calibrate the machinery. This is a design, and it does not depend on any detector result, because none existed when it was made.
 
 ## 12  Partition first, inject second, fit on train only  (partition animation, blue, 5 steps)
 
@@ -524,7 +524,7 @@ These are processing faults that one open pipeline fixed, rebuilt from its publi
 
 Five of the six wrong-value faults were already published one release earlier. What found these faults was a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
-A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At two other producers, one documented fault each: history could not see the one in workforce data; in a survey signal a check saw the joint between wrong and right days. In one publication, the checks tried saw impossible values and half-applied faults, not a uniformly halved rate or a few per cent from duplicate weights. Isolated cases, no ranking. An injected study at a third producer shows the condition: once a fault has reached every record, a check still sees it only if something it compares with was not changed with it.
+A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At other producers, a check saw a fault while it was partial or broke a bound. It was missed where history or computed fields carried it: a stale rate already sat in the previous release, and indexes computed from wrong rates agreed with them. An injected study shows the condition: a check sees a complete fault only through something not changed with it. Isolated cases, no ranking.
 
 ## 47  How revisions decide where to alert  (table, paper, 0 steps)
 
@@ -598,7 +598,7 @@ Backup material for questions. Nothing here adds a claim beyond the main slides.
 
 Each group moves through seven stages in the ledger: from acquired to evaluated. A group can be technically executable while nothing is scientifically authorised.
 
-Counts come from the utilisation ledger of 2026-11-26, before the exploratory studies of 2026-12-05; the empty bars were empty at that date. Current dispositions are on slide 34.
+Counts come from the utilisation ledger of 2026-11-26, before the exploratory studies of 2026-12-05; the empty bars were empty at that date. Current dispositions are on slide 35.
 
 ## B3  Per-category ledger  (table, paper, 0 steps)
 

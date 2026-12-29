@@ -1075,6 +1075,29 @@ put("wdStepFull", _wg["all_years", "components", 1000.0]["step"], ".2f")
 put("wdAllInternal", max(_wg["all_years", "every_amount", 1000.0][c]
                          for c in ("step", "parts_and_whole", "second_calculation")), ".2f")
 put("wdAllHistory", _wg["all_years", "every_amount", 1000.0]["previous_release"], ".2f")
+_cal = _wd["calibration"]
+for _k, _n in (("other_countries", "Other"), ("earlier_years", "Past")):
+    _f = [v for r in _cal[_k] for v in r["false_alerts"].values()]
+    put(f"wdCal{_n}Lo", min(_f), ".2f")
+    put(f"wdCal{_n}Hi", max(_f), ".2f")
+_f = [r["detected"]["parts_and_whole"] for r in _cal["earlier_years_contaminated"]]
+put("wdCalDirtyPartsLo", min(_f), ".2f")
+put("wdCalDirtyPartsHi", max(_f), ".2f")
+# Federal Reserve incidents read as issued.
+_fr = j(_ev / "fed_incidents_2026-12-29/report.json")
+_fc = {c["key"]: c for c in _fr["cases"]}
+put("frCandidates", len(_fr["cases"]), "d")
+put("frIncidents", _fr["panel"]["by_notice"]["incidents"], "d")
+put("frCells", _fr["panel"]["by_notice"]["primary_cells"], "d")
+_aug = _fc["rates_3_aug_2026"]["checks"]
+put("frAugCells", _aug["jump|faulty"]["faulty_cells"], "d")
+put("frAugJump", _aug["jump|faulty"]["faulty_flagged"], "d")
+put("frAugBack", _aug["jump|faulty"]["series_recovery_flagged"], "d")
+put("frBondCells", _fc["bond_rates_2016"]["primary_cells"], "d")
+put("frMemoCells", _fc["accounts_memo_2021"]["primary_cells"], "d")
+put("frMemoFaulty", _fc["accounts_memo_2021"]["checks"]["previous_version|faulty"]["faulty_flagged"], "d")
+put("frMemoCorrected", _fc["accounts_memo_2021"]["checks"]["previous_version|corrected"]["faulty_flagged"], "d")
+
 import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
@@ -1097,6 +1120,10 @@ with plt.rc_context({"font.size": 7}):
                                ("parts against GDP", "parts_and_whole", "ks-"),
                                ("peer comparison", "peer_comparison", "C0^--")):
         _b2.plot([r["year"] for r in _time], [r[_key] for r in _time], _style, label=_lab, ms=3.5)
+    _a.axhline(0.05, color="0.5", lw=0.8, ls=":", label="background alert rate (0.05)")
+    _b2.axhline(0.05, color="0.5", lw=0.8, ls=":")
+    _b2.annotate("recovery", (2014, 1.0), (2014.35, 0.72), arrowprops={"arrowstyle": "->", "lw": 0.6})
+    _b2.annotate("onset", (2010, 1.0), (2008.3, 0.72), arrowprops={"arrowstyle": "->", "lw": 0.6})
     _b2.axvspan(2009.5, 2013.5, color="0.9", zorder=0)
     _b2.set(xlabel="year; every country faulty in 2010 to 2013 (shaded)", ylabel="share flagged",
             ylim=(-0.04, 1.08))

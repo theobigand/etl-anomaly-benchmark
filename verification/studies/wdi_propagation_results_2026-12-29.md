@@ -48,17 +48,33 @@ fault-free statistic between countries. Share of countries detected with a facto
 
 The figures are the same for factors of 1,000 and 10. Step, parts against GDP and the earlier release stay at 0.99 to
 1.00 at every coverage. **Detection is not a smooth function of propagation:** the comparison between countries is
-complete up to a quarter, flags everyone at half, points at the healthy countries beyond it and is silent at all.
-The turn at half follows from the median; the study only shows it on real dispersion.
+complete up to a quarter, flags everyone at half, points at the healthy countries beyond it and, with every country
+affected, returns to about its background rate. The turn at half belongs to this comparison with a median under these
+conditions, not to detectors in general.
 
 Over time, with the fault in every country from 2010 to 2013: the step check flags the onset (2010) and the recovery
 (2014) and nothing in between, so it responds to the discontinuity; parts against GDP and the earlier release flag each
-faulted year, so they respond to the value; the peer comparison never rises above 0.05. A step read over a single year
+faulted year, so they respond to the value; the peer comparison stays at its background rate, 0.05. A step read over a single year
 does detect the ten-fold fault that the 16-year maximum misses: the observation unit changes what is detectable at the
 same false-alert level.
 
+## Calibration on other observations
+
+The thresholds above were set on the countries they were read on. Read again on other observations (one-year checks,
+factor 10, 2008 to 2015; ranges over the years):
+
+| Threshold from | false alerts: step | parts | peer | faulty detected: step | parts | peer |
+|---|---|---|---|---|---|---|
+| other countries, clean | 0.06 to 0.07 | 0.06 to 0.07 | 0.06 to 0.07 | 1.00 | 1.00 | 1.00 |
+| 2001 to 2007, clean | 0.02 to 0.07 | 0.05 to 0.09 | 0.01 to 0.06 | 1.00 | 1.00 | 1.00 |
+| 2001 to 2007, a tenth of countries faulty throughout | 0.01 to 0.06 | 0.00 | 0.00 to 0.06 | 1.00 | 0.17 to 0.31 | 1.00 |
+
+The nominal 5% is approximately kept out of sample and drifts with the period. A persistent fault in the history moved
+the cut-off of the check that sees it (parts against GDP, which fell to under a third of the faulty countries) and not
+of the checks to which a constant factor is invisible (the step and the comparison of steps). The clean rows describe
+an ideal: a deployed check has no certified clean history.
+
 ## Limits
 
-Injected, multiplicative faults in one dataset; one fault form; thresholds calibrated between countries on the corrected
-release, which assumes a clean calibration sample that a deployed control would not be sure to have; the earlier
-release is taken to be right. No detector family is compared.
+Injected, multiplicative faults in one dataset; one fault form; the coverage and controlled tables set thresholds on the countries
+they are read on, so their 5% is by construction; the earlier release is taken to be right. No detector family is compared.

@@ -424,6 +424,93 @@ def coverage(current: pd.DataFrame, previous: pd.DataFrame, draws: int = 20, see
     return out
 
 
+ONE_YEAR = ["step", "parts_and_whole", "peer_comparison"]
+EARLIER = range(2001, 2008)
+READ = range(2008, 2016)
+
+
+def one_year(tables: dict, year: int, hit: set[str], factor: float = 10.0) -> pd.DataFrame:
+    """Each country's one-year statistics, the countries in ``hit`` carrying the fault."""
+    rows = pd.DataFrame(
+        [
+            per_year(injected(t, "components", [year], factor) if n in hit else t, p, year)
+            for n, (t, p) in tables.items()
+        ],
+        index=list(tables),
+    )
+    # a persistent fault does not move the step from the year before
+    rows["peer_comparison"] = (rows["change"] - rows["change"].median()).abs()
+    return rows[ONE_YEAR]
+
+
+def history(tables: dict, hit: set[str]) -> pd.DataFrame:
+    """Pooled country-years of the calibration period, a fault in ``hit`` throughout it."""
+    faulty = {
+        n: (injected(t, "components", list(EARLIER), 10.0) if n in hit else t, p)
+        for n, (t, p) in tables.items()
+    }
+    return pd.concat([one_year(faulty, year, set()) for year in EARLIER])
+
+
+def calibration(current: pd.DataFrame, previous: pd.DataFrame, seed: int = 0) -> dict:
+    tables = countries(current, previous)
+    names = list(tables)
+    clean = {y: one_year(tables, y, set()) for y in READ}
+    faulty = {y: one_year(tables, y, set(names)) for y in READ}
+    rng = np.random.default_rng(seed)
+    out: dict = {"other_countries": [], "earlier_years": [], "earlier_years_contaminated": []}
+
+    def rates(limit: pd.Series, year: int, rows) -> dict:
+        # one country faulty at a time for the peer comparison: its median is that of the clean year
+        return {
+            "false_alerts": (clean[year].loc[rows] > limit).mean().to_dict(),
+            "detected": (lone[year].loc[rows] > limit).mean().to_dict(),
+        }
+
+    lone = {}
+    for year in READ:
+        rows = faulty[year].copy()
+        at = per_year_changes(tables, year, 1.0)
+        moved = per_year_changes(tables, year, 10.0)
+        rows["peer_comparison"] = (moved - at.median()).abs()
+        lone[year] = rows
+    for year in READ:
+        got = []
+        for _ in range(200):
+            order = rng.permutation(names)
+            fit, read = order[: len(names) // 2], order[len(names) // 2 :]
+            got.append(rates(clean[year].loc[fit].quantile(0.95), year, read))
+        out["other_countries"].append({"year": year} | mean_rates(got))
+    limit = history(tables, set()).quantile(0.95)
+    out["earlier_years_limits"] = limit.to_dict()
+    for year in READ:
+        out["earlier_years"].append({"year": year} | rates(limit, year, names))
+    limits = [
+        history(tables, set(rng.choice(names, len(names) // 10, replace=False))).quantile(0.95)
+        for _ in range(20)
+    ]
+    for year in READ:
+        got = [rates(value, year, names) for value in limits]
+        out["earlier_years_contaminated"].append({"year": year} | mean_rates(got))
+    return out
+
+
+def per_year_changes(tables: dict, year: int, factor: float) -> pd.Series:
+    return pd.Series(
+        {
+            n: per_year(injected(t, "components", [year], factor), p, year)["change"]
+            for n, (t, p) in tables.items()
+        }
+    )
+
+
+def mean_rates(got: list[dict]) -> dict:
+    return {
+        key: pd.DataFrame([g[key] for g in got]).mean().to_dict()
+        for key in ("false_alerts", "detected")
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in ("files", "out"):
@@ -447,6 +534,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     out["controlled"] = controlled(corrected, archive("WDI_excel_2016_06"))
     out["coverage"] = coverage(corrected, archive("WDI_excel_2016_06"))
+    out["calibration"] = calibration(corrected, archive("WDI_excel_2016_06"))
     out["files"] = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.files.glob("*.zip"))
     }

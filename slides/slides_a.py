@@ -326,7 +326,7 @@ def build(deck, d):
                 conn = f'<path d="M{x+w/2-2:.0f} 120V{y0-52}" class="k2 s-fg"/>'
         inner += G(shp + txt + conn, i + 1, "rise")
         x += w
-    inner += G(T(0, 440, "Disjoint cohorts as allocated, before any detector result; later studies exposed more. Coverage is on slide 34.", 24, "tx m"), 5, "fade")
+    inner += G(T(0, 440, "Disjoint cohorts as allocated, before any detector result; later studies exposed more. Coverage is on slide 35.", 24, "tx m"), 5, "fade")
     body = svg(1440, 560, '<g transform="translate(0,120)">' + inner + "</g>", f"Stacked bar of {n_g} groups in five disjoint cohorts", 80, 250)
     deck.add("cohorts", "ink", "Corpus", "Data that designs a protocol stays apart from data that confirms it", body, [
         f"A corpus of this size is useful only if the data used to design a protocol is kept apart from the data that confirms it. The allocation policy splits the {n_g} groups into five disjoint cohorts.",
@@ -334,7 +334,7 @@ def build(deck, d):
         f"[step 2] At allocation time, {co['outcome_exposed_exploratory']['groups']} outcome-exposed groups, kept for external validity and never mixed into the confirmatory claim.",
         f"[step 3] {co['below_floor_descriptive_or_sensitivity']['groups']} groups fall below a structural floor and are descriptive or sensitivity only.",
         f"[step 4] {co['unit_pilot_candidate']['groups']} are candidates for a unit pilot; the hatching marks that they are still candidates.",
-        f"[step 5] {co['technical_plumbing_calibration']['groups']} are plumbing groups used to calibrate the machinery. This is a design, and it does not depend on any detector result, because none exists.",
+        f"[step 5] {co['technical_plumbing_calibration']['groups']} are plumbing groups used to calibrate the machinery. This is a design, and it does not depend on any detector result, because none existed when it was made.",
     ], steps=5, layout="stacked bar")
 
     # ---------------------------------------------------------------- 12 experimental design (partition + injection)
