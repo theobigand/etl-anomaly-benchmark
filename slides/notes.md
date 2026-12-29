@@ -574,7 +574,7 @@ These limits are why the claims on the next slide are narrow.
 
 [step 1] One: detector results are exploratory, on part of the corpus, and none is confirmatory. Two: 57 clusters were exposed to earlier outcomes, so they are excluded from the confirmatory claim.
 
-[step 2] Three: the natural faults come from two public pipelines and were read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.
+[step 2] Three: natural faults come from one pipeline with several incidents and isolated cases elsewhere, all read after the fact. Four: platform evidence is synthetic. Five: the effective sample is the source group, and groups with declared shared lineage form one cluster.
 
 [step 3] Six: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Seven: mutation testing assures code, not design. Eight: all measurements come from one laptop.
 
@@ -584,7 +584,7 @@ To conclude, three statements.
 
 [step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why there are five protocols and a temporal-batch path.
 
-[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of 235 groups, the engine and the platform behind it are built and checked.
+[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of 235 groups, the engine and the platform behind it are built and checked. On real pipeline faults, what found them was a reference from outside the table.
 
 [step 3] Third, the sealed confirmatory run has not been taken: the corpus has 22 usable unexposed clusters against 416 required, and it has not been authorised. The instrument works and has produced exploratory evidence. It is not a ranking of detectors, and I would rather you hold me to that sentence.
 
