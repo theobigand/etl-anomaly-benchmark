@@ -21,6 +21,9 @@ Previous release against publication alone, classical: **+0.027 [-0.044, +0.101]
 - Sensitivity, classical minus rules alone: notices not merged +0.036 [+0.008, +0.064]; datasets resampled +0.034
   [+0.005, +0.059]; high-confidence subset (9 incidents) +0.029 [-0.024, +0.083].
 
+**Later qualification (#565):** the features include one accounting relation, the gap between quarters and their year.
+Without it the difference between families is +0.010 [-0.014, +0.031]; see `ons_ablation_results_2026-12-29.md`.
+
 ## At a nominal false-alert rate
 
 This is not a fixed number of alerts. Each threshold is the quantile of scores on held-out cells of the previous release

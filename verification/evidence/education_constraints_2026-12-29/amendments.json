@@ -1,0 +1,955 @@
+[
+ {
+  "id": "019d4320-2bde-7059-8d7a-b685013eb1e6",
+  "pub": "outcomes-for-children-in-need-including-children-looked-after-by-local-authorities-in-england",
+  "release": "2025",
+  "title": "National - Key Stage 4 (KS4) - API",
+  "version": "1.0.1",
+  "date": "2026-05-06",
+  "updates": [
+   "Updated with revised national file for KS4 (API file only)"
+  ]
+ },
+ {
+  "id": "d42e9901-ffd5-0871-87a4-5c99e5ae1f62",
+  "pub": "key-stage-2-attainment",
+  "release": "2025-26-revised",
+  "title": "Attainment by region, local authority and pupil characteristics",
+  "version": "2.0.2",
+  "date": "2026-12-18",
+  "updates": [
+   "Update to back series",
+   "Update to underlying meta data files"
+  ]
+ },
+ {
+  "id": "d42e9901-ffd5-0871-87a4-5c99e5ae1f62",
+  "pub": "key-stage-2-attainment",
+  "release": "2025-26-revised",
+  "title": "Attainment by region, local authority and pupil characteristics",
+  "version": "2.0.1",
+  "date": "2026-12-16",
+  "updates": [
+   "Update to back series",
+   "Update to underlying meta data files"
+  ]
+ },
+ {
+  "id": "c62e9901-7b35-7272-9fd1-30ab9a527e10",
+  "pub": "key-stage-2-attainment",
+  "release": "2025-26-revised",
+  "title": "Attainment by region and local authority",
+  "version": "2.0.1",
+  "date": "2026-12-18",
+  "updates": [
+   "Update to back series",
+   "Update to underlying meta data files"
+  ]
+ },
+ {
+  "id": "0e2f9901-d9c6-fe73-9ed6-9c824e64c7fe",
+  "pub": "key-stage-2-attainment",
+  "release": "2025-26-revised",
+  "title": "Attainment by school location and pupil characteristics",
+  "version": "2.0.1",
+  "date": "2026-12-16",
+  "updates": [
+   "Update to back series",
+   "Update to underlying meta data files"
+  ]
+ },
+ {
+  "id": "019afee4-e5d0-72f9-9a8f-d7a1a56eac1d",
+  "pub": "key-stage-2-attainment",
+  "release": "2025-26-revised",
+  "title": "Key stage 2 institutional level  - Schools (performance)",
+  "version": "2.0.1",
+  "date": "2026-12-16",
+  "updates": [
+   "Update to back series",
+   "Update to underlying meta data files"
+  ]
+ },
+ {
+  "id": "019afee4-e5d0-72f9-9a8f-d7a1a56eac1d",
+  "pub": "key-stage-2-attainment",
+  "release": "2024-25-revised",
+  "title": "Key stage 2 institutional level  - Schools (performance)",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": []
+ },
+ {
+  "id": "0e2f9901-af3b-9f77-9e7d-3a93fd7c015e",
+  "pub": "key-stage-2-attainment",
+  "release": "2025-26-revised",
+  "title": "Attainment by school characteristics",
+  "version": "2.0.1",
+  "date": "2026-12-16",
+  "updates": [
+   "Update to back series",
+   "Update to underlying meta data files"
+  ]
+ },
+ {
+  "id": "c62e9901-42f1-1e75-b95e-cd874bbf569b",
+  "pub": "key-stage-2-attainment",
+  "release": "2025-26-revised",
+  "title": "Attainment by pupil residency and pupil characteristics",
+  "version": "2.0.1",
+  "date": "2026-12-16",
+  "updates": [
+   "Update to back series",
+   "Update to underlying meta data files"
+  ]
+ },
+ {
+  "id": "c52e9901-e8ef-0376-b9e9-59abfb4db747",
+  "pub": "key-stage-2-attainment",
+  "release": "2025-26-revised",
+  "title": "Attainment by parliamentary constituency",
+  "version": "2.0.1",
+  "date": "2026-12-16",
+  "updates": [
+   "Update to back series",
+   "Update to underlying meta data files"
+  ]
+ },
+ {
+  "id": "019afee5-4791-7467-a788-c163fd9b57de",
+  "pub": "key-stage-2-attainment",
+  "release": "2025-26-revised",
+  "title": "Key stage 2 institutional level - Local authority (performance)",
+  "version": "2.0.1",
+  "date": "2026-12-10",
+  "updates": [
+   "First published",
+   "Update to Key stage 2 institutional level - Local authority (performance) underlying data file."
+  ]
+ },
+ {
+  "id": "019afee5-4791-7467-a788-c163fd9b57de",
+  "pub": "key-stage-2-attainment",
+  "release": "2024-25-revised",
+  "title": "Key stage 2 institutional level - Local authority (performance)",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": []
+ },
+ {
+  "id": "019afee5-21ef-7739-b322-011e3ca98089",
+  "pub": "key-stage-2-attainment",
+  "release": "2024-25-revised",
+  "title": "Key stage 2 institutional level - Local authority (LA information)",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": []
+ },
+ {
+  "id": "019afee4-ba17-73cb-85e0-f88c101bb734",
+  "pub": "key-stage-2-attainment",
+  "release": "2024-25-revised",
+  "title": "Key stage 2 institution level - Schools (School information)",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": []
+ },
+ {
+  "id": "019b02dc-a9e9-7338-9500-0996ee82d91a",
+  "pub": "key-stage-2-attainment",
+  "release": "2024-25-revised",
+  "title": "Key stage 2 institution level - Multi-academy trusts (trust information)",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": []
+ },
+ {
+  "id": "019b02dc-78f6-74b5-8af9-19f0b1f978d3",
+  "pub": "key-stage-2-attainment",
+  "release": "2024-25-revised",
+  "title": "Key stage 2 institution level - Multi-academy trusts (performance)",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": []
+ },
+ {
+  "id": "1d419801-a90e-f970-9335-a13623faccbe",
+  "pub": "apprenticeships",
+  "release": "2025-26",
+  "title": "Headline Full year - Starts, Achievements, Participation by Level, Levy, Age, Region, Provider type",
+  "version": "2.0.2",
+  "date": "2026-07-16",
+  "updates": [
+   "Updated to add links to the interactive dashboard",
+   "Updated with data covering the first three quarters of 2025/26."
+  ]
+ },
+ {
+  "id": "1d419801-a90e-f970-9335-a13623faccbe",
+  "pub": "apprenticeships",
+  "release": "2025-26",
+  "title": "Headline Full year - Starts, Achievements, Participation by Level, Levy, Age, Region, Provider type",
+  "version": "2.0.1",
+  "date": "2026-03-26",
+  "updates": [
+   "Updated to add links to the interactive dashboard",
+   "Updated with data covering the first two quarters of 2025/26. Achievement rate data also added covering 2024/25"
+  ]
+ },
+ {
+  "id": "1d419801-a90e-f970-9335-a13623faccbe",
+  "pub": "apprenticeships",
+  "release": "2025-26",
+  "title": "Headline Full year - Starts, Achievements, Participation by Level, Levy, Age, Region, Provider type",
+  "version": "2.0.3",
+  "date": "2026-12-10",
+  "updates": [
+   "Updated to add links to the interactive dashboard",
+   "Updated with final data covering August 2025 to July 2026"
+  ]
+ },
+ {
+  "id": "1d419801-a90e-f970-9335-a13623faccbe",
+  "pub": "apprenticeships",
+  "release": "2024-25",
+  "title": "Headline Full year - Starts, Achievements, Participation by Level, Levy, Age, Region, Provider type",
+  "version": "1.0.1",
+  "date": "2025-10-08",
+  "updates": [
+   "Adding Age youth / adult as filter options in API data sets"
+  ]
+ },
+ {
+  "id": "1d419801-a90e-f970-9335-a13623faccbe",
+  "pub": "apprenticeships",
+  "release": "2024-25",
+  "title": "Headline Full year - Starts, Achievements, Participation by Level, Levy, Age, Region, Provider type",
+  "version": "1.0.2",
+  "date": "2025-11-27",
+  "updates": [
+   "Updated to add links to the interactive dashboard",
+   "Updated with final data covering August 2024 to July 2025"
+  ]
+ },
+ {
+  "id": "1d419801-435d-c676-b428-1217e08290c3",
+  "pub": "apprenticeships",
+  "release": "2025-26",
+  "title": "Headline In year - Starts, Achievements, Participation by Level, Levy, Age, Region, Provider type",
+  "version": "2.0.2",
+  "date": "2026-07-16",
+  "updates": [
+   "Updated to add links to the interactive dashboard",
+   "Updated with data covering the first three quarters of 2025/26."
+  ]
+ },
+ {
+  "id": "1d419801-435d-c676-b428-1217e08290c3",
+  "pub": "apprenticeships",
+  "release": "2025-26",
+  "title": "Headline In year - Starts, Achievements, Participation by Level, Levy, Age, Region, Provider type",
+  "version": "2.0.1",
+  "date": "2026-03-26",
+  "updates": [
+   "Updated to add links to the interactive dashboard",
+   "Updated with data covering the first two quarters of 2025/26. Achievement rate data also added covering 2024/25"
+  ]
+ },
+ {
+  "id": "1d419801-435d-c676-b428-1217e08290c3",
+  "pub": "apprenticeships",
+  "release": "2025-26",
+  "title": "Headline In year - Starts, Achievements, Participation by Level, Levy, Age, Region, Provider type",
+  "version": "2.0.3",
+  "date": "2026-12-10",
+  "updates": [
+   "Updated to add links to the interactive dashboard",
+   "Updated with final data covering August 2025 to July 2026"
+  ]
+ },
+ {
+  "id": "1d419801-435d-c676-b428-1217e08290c3",
+  "pub": "apprenticeships",
+  "release": "2024-25",
+  "title": "Headline In year - Starts, Achievements, Participation by Level, Levy, Age, Region, Provider type",
+  "version": "1.0.1",
+  "date": "2025-10-08",
+  "updates": [
+   "Adding Age youth / adult as filter options in API data sets"
+  ]
+ },
+ {
+  "id": "019ac0fb-e082-7202-871f-439d6d036893",
+  "pub": "early-years-foundation-stage-profile-results",
+  "release": "2024-25",
+  "title": "1 Headline measures by child characteristics",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "Update to public API data set meta data to allow category groupings to be supplied.",
+   "The statistics (specifically data set 4, the statistical commentary and the methodology page) for 2021/22 to 2024/25 were updated on 5 February 2026 to be based on the 2025 version of IDACI (having been initially based on the 2019 version)."
+  ]
+ },
+ {
+  "id": "019ac0fc-29f3-77d7-ae85-73e6d61a4648",
+  "pub": "early-years-foundation-stage-profile-results",
+  "release": "2024-25",
+  "title": "4 Headline measures by deprivation",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "Update to public API data set meta data to allow category groupings to be supplied.",
+   "The statistics (specifically data set 4, the statistical commentary and the methodology page) for 2021/22 to 2024/25 were updated on 5 February 2026 to be based on the 2025 version of IDACI (having been initially based on the 2019 version)."
+  ]
+ },
+ {
+  "id": "19e39901-a96c-be76-b9c2-6af54ae076d2",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "Performance tables schools data",
+  "version": "2.0.2",
+  "date": "2026-11-17",
+  "updates": [
+   "This update has additional columns in the school level performance data. These columns are entries, 9-1, 9-4 and 9-5 variables for English, maths, science, humanities and languages."
+  ]
+ },
+ {
+  "id": "19e39901-a96c-be76-b9c2-6af54ae076d2",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "Performance tables schools data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "19e39901-a96c-be76-b9c2-6af54ae076d2",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Performance tables schools data",
+  "version": "1.0.3",
+  "date": "2026-08-04",
+  "updates": [
+   "Additional API data added to include all that is published on Compare School and College Performance website"
+  ]
+ },
+ {
+  "id": "19e39901-a96c-be76-b9c2-6af54ae076d2",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Performance tables schools data",
+  "version": "1.0.2",
+  "date": "2026-04-23",
+  "updates": [
+   "The school level performance data and school level entries and grades files have been updated with Final data."
+  ]
+ },
+ {
+  "id": "19e39901-a96c-be76-b9c2-6af54ae076d2",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Performance tables schools data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "b3e19901-5d2b-b676-bb4c-e60937d74725",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "All state-funded pupil characteristics and geography data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "b3e19901-5d2b-b676-bb4c-e60937d74725",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "All state-funded pupil characteristics and geography data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "01a135be-ad6c-74ba-873d-1ec469ec2d1f",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "Key stage 4 accountability metrics by SEN provision in LA maintained school and academies to local authority level",
+  "version": "1.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "18e39901-6f20-1676-bfb3-a581063b3a0a",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "Alternative provision by LA data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "18e39901-6f20-1676-bfb3-a581063b3a0a",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Alternative provision by LA data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "19e39901-3093-c874-a688-9f9eeee6e840",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "Rurality and IDACI of region data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "19e39901-3093-c874-a688-9f9eeee6e840",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Rurality and IDACI of region data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "19e39901-9533-5f75-aafe-c98bb510cb28",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "Parliamentary constituency data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "19e39901-9533-5f75-aafe-c98bb510cb28",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Parliamentary constituency data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "18e39901-7fe3-8372-8b2b-33f7ae1e1d12",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "National characteristics by school types data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "18e39901-7fe3-8372-8b2b-33f7ae1e1d12",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "National characteristics by school types data",
+  "version": "1.0.1",
+  "date": "2025-10-16",
+  "updates": [
+   "Breakdown information added to \"national characteristics by school type\" data and time series extended in \"subject time series\" data",
+   "First published"
+  ]
+ },
+ {
+  "id": "18e39901-7fe3-8372-8b2b-33f7ae1e1d12",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "National characteristics by school types data",
+  "version": "1.0.2",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "19e39901-560d-f972-b6f3-dd085539c095",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "National characteristics summary data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "19e39901-560d-f972-b6f3-dd085539c095",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "National characteristics summary data",
+  "version": "1.0.2",
+  "date": "2026-08-04",
+  "updates": [
+   "Additional API data added to include all that is published on Compare School and College Performance website"
+  ]
+ },
+ {
+  "id": "19e39901-560d-f972-b6f3-dd085539c095",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "National characteristics summary data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "18e39901-9dc2-d872-9121-5284f9af111e",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "National academies data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "18e39901-9dc2-d872-9121-5284f9af111e",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "National academies data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "18e39901-e1a0-3b70-aeae-b3fe542fcf1c",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "Local authority district data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "18e39901-e1a0-3b70-aeae-b3fe542fcf1c",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Local authority district data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "18e39901-b47f-4a75-9c4b-d529e590d916",
+  "pub": "key-stage-4-performance",
+  "release": "2025-26",
+  "title": "Geography by school types data",
+  "version": "2.0.1",
+  "date": "2026-10-28",
+  "updates": [
+   "This update has a new school file in the supporting document section, as well as small changes to the metadata"
+  ]
+ },
+ {
+  "id": "18e39901-b47f-4a75-9c4b-d529e590d916",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Geography by school types data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "1ae39901-dc7f-3870-b08a-d398a5ecd5c4",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Subject timeseries data",
+  "version": "1.0.1",
+  "date": "2025-10-16",
+  "updates": [
+   "Breakdown information added to \"national characteristics by school type\" data and time series extended in \"subject time series\" data",
+   "First published"
+  ]
+ },
+ {
+  "id": "1ae39901-dc7f-3870-b08a-d398a5ecd5c4",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Subject timeseries data",
+  "version": "1.0.2",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "1ae39901-b462-df76-b108-640a078d7944",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Subject school level exam data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "1ae39901-b462-df76-b108-640a078d7944",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Subject school level exam data",
+  "version": "1.0.2",
+  "date": "2026-04-23",
+  "updates": [
+   "The school level performance data and school level entries and grades files have been updated with Final data."
+  ]
+ },
+ {
+  "id": "1ae39901-7d3f-d373-a257-1b63c3bc7c7d",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Subject pupil level school type data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "1ae39901-c621-a274-a84b-393929221b9f",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Subject pupil level local authority data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "19e39901-93ff-4d76-950f-4689d6c361fe",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Subject pupil level characteristic data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "19e39901-2ada-4d77-9406-415502a508cc",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Subject entry level data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "1ae39901-a99d-e576-86d9-a376eff7f9af",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Subject year of entry data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "18e39901-f753-4d74-be23-064fce842619",
+  "pub": "key-stage-4-performance",
+  "release": "2024-25",
+  "title": "Disadvantaged gap data",
+  "version": "1.0.1",
+  "date": "2026-02-05",
+  "updates": [
+   "This release has been updated with revised data. This means the data now includes late results and reviews of marking, as well as any accepted amendments schools have requested in the autumn checking exercise. Added section on \"Attainment in Multi-academy trusts\"."
+  ]
+ },
+ {
+  "id": "019d015a-342c-741d-9c0f-704971228b32",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - national performance",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": [
+   "Updated with final institution level data in line with Compare School and College Performance (CSCP) updates. Updated all revised underlying files for compatibility with the EES API. Added a link to the new 'English and maths progress matrix' dashboard."
+  ]
+ },
+ {
+  "id": "019d015a-342c-741d-9c0f-704971228b32",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - national performance",
+  "version": "1.0.2",
+  "date": "2026-07-24",
+  "updates": [
+   "Some institutions' retention measures redacted following reports from institutions that data had been provided incorrectly. \n\nDisadvantage comparators added to English and maths progress measures.\n\nCorrections to pupil counts in the \u201cAttainment and other performance measures - student characteristics and region\u201d and \u201cAttainment and other performance measures - rurality, local authority district, and parliamentary constituency\u201d datasets. This results in a reduction in approximately 10k pupils in 2024/25 only and has had a small impact on average point scores in these files. No changes to commentary."
+  ]
+ },
+ {
+  "id": "019c2960-81e3-70c2-8d65-72c3718ae4fd",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - performance",
+  "version": "1.0.1",
+  "date": "2026-03-26",
+  "updates": [
+   "Updated with data for retention measures."
+  ]
+ },
+ {
+  "id": "019c2960-81e3-70c2-8d65-72c3718ae4fd",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - performance",
+  "version": "1.0.2",
+  "date": "2026-04-23",
+  "updates": [
+   "Updated with final institution level data in line with Compare School and College Performance (CSCP) updates. Updated all revised underlying files for compatibility with the EES API. Added a link to the new 'English and maths progress matrix' dashboard."
+  ]
+ },
+ {
+  "id": "019c2960-81e3-70c2-8d65-72c3718ae4fd",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - performance",
+  "version": "1.0.3",
+  "date": "2026-07-24",
+  "updates": [
+   "Some institutions' retention measures redacted following reports from institutions that data had been provided incorrectly. \n\nDisadvantage comparators added to English and maths progress measures.\n\nCorrections to pupil counts in the \u201cAttainment and other performance measures - student characteristics and region\u201d and \u201cAttainment and other performance measures - rurality, local authority district, and parliamentary constituency\u201d datasets. This results in a reduction in approximately 10k pupils in 2024/25 only and has had a small impact on average point scores in these files. No changes to commentary."
+  ]
+ },
+ {
+  "id": "019c2960-34d9-71c0-976c-3540602f2669",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - institution information",
+  "version": "1.0.2",
+  "date": "2026-04-23",
+  "updates": [
+   "Updated with final institution level data in line with Compare School and College Performance (CSCP) updates. Updated all revised underlying files for compatibility with the EES API. Added a link to the new 'English and maths progress matrix' dashboard."
+  ]
+ },
+ {
+  "id": "019c2960-34d9-71c0-976c-3540602f2669",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - institution information",
+  "version": "1.0.1",
+  "date": "2026-03-26",
+  "updates": [
+   "Updated with data for retention measures."
+  ]
+ },
+ {
+  "id": "019c2960-df54-772f-8ad4-a2bc3d3b134f",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - subject entries and grades",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": [
+   "Updated with final institution level data in line with Compare School and College Performance (CSCP) updates. Updated all revised underlying files for compatibility with the EES API. Added a link to the new 'English and maths progress matrix' dashboard."
+  ]
+ },
+ {
+  "id": "019c2960-abc0-700e-91ed-bb9823c0feed",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - qualification and subject value added",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": [
+   "Updated with final institution level data in line with Compare School and College Performance (CSCP) updates. Updated all revised underlying files for compatibility with the EES API. Added a link to the new 'English and maths progress matrix' dashboard."
+  ]
+ },
+ {
+  "id": "019c2960-5ba9-705a-badb-73986507cd4c",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - national comparator subject entries and grades",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": [
+   "Updated with final institution level data in line with Compare School and College Performance (CSCP) updates. Updated all revised underlying files for compatibility with the EES API. Added a link to the new 'English and maths progress matrix' dashboard."
+  ]
+ },
+ {
+  "id": "019d9133-665e-77fc-8492-b8131d4b1f4f",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Attainment and other performance measures - student characteristics and region",
+  "version": "1.0.1",
+  "date": "2026-07-24",
+  "updates": [
+   "Some institutions' retention measures redacted following reports from institutions that data had been provided incorrectly. \n\nDisadvantage comparators added to English and maths progress measures.\n\nCorrections to pupil counts in the \u201cAttainment and other performance measures - student characteristics and region\u201d and \u201cAttainment and other performance measures - rurality, local authority district, and parliamentary constituency\u201d datasets. This results in a reduction in approximately 10k pupils in 2024/25 only and has had a small impact on average point scores in these files. No changes to commentary."
+  ]
+ },
+ {
+  "id": "019d9133-0674-74bc-9595-b89899d33aa8",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Attainment and other performance measures - rurality, local authority district, and parliamentary constituency",
+  "version": "1.0.1",
+  "date": "2026-07-24",
+  "updates": [
+   "Some institutions' retention measures redacted following reports from institutions that data had been provided incorrectly. \n\nDisadvantage comparators added to English and maths progress measures.\n\nCorrections to pupil counts in the \u201cAttainment and other performance measures - student characteristics and region\u201d and \u201cAttainment and other performance measures - rurality, local authority district, and parliamentary constituency\u201d datasets. This results in a reduction in approximately 10k pupils in 2024/25 only and has had a small impact on average point scores in these files. No changes to commentary."
+  ]
+ },
+ {
+  "id": "019c295f-d056-7357-9f0f-412f4a779749",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - MAT information",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": [
+   "Updated with final institution level data in line with Compare School and College Performance (CSCP) updates. Updated all revised underlying files for compatibility with the EES API. Added a link to the new 'English and maths progress matrix' dashboard."
+  ]
+ },
+ {
+  "id": "019c295f-9422-76b6-bdac-a844e6992850",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - A level maths and science",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": [
+   "Updated with final institution level data in line with Compare School and College Performance (CSCP) updates. Updated all revised underlying files for compatibility with the EES API. Added a link to the new 'English and maths progress matrix' dashboard."
+  ]
+ },
+ {
+  "id": "019c295f-fd7d-70bf-b1b0-2b470ae0b0c7",
+  "pub": "16-to-19-performance",
+  "release": "2024-25",
+  "title": "Schools and colleges - MAT performance",
+  "version": "1.0.1",
+  "date": "2026-04-23",
+  "updates": [
+   "Updated with final institution level data in line with Compare School and College Performance (CSCP) updates. Updated all revised underlying files for compatibility with the EES API. Added a link to the new 'English and maths progress matrix' dashboard."
+  ]
+ },
+ {
+  "id": "019d4e73-6440-7523-b60c-bfab1ad4a30d",
+  "pub": "16-19-destination-measures",
+  "release": "2023-24",
+  "title": "16-18 study leavers destinations",
+  "version": "1.0.1",
+  "date": "2026-07-24",
+  "updates": [
+   "3 year time series added to institution data"
+  ]
+ },
+ {
+  "id": "019d4f41-22d1-71b2-a1a7-f3b91026815b",
+  "pub": "key-stage-4-destination-measures",
+  "release": "2023-24",
+  "title": "Key stage 4 leavers destinations",
+  "version": "1.0.1",
+  "date": "2026-07-24",
+  "updates": [
+   "3 year time series added to institution data"
+  ]
+ },
+ {
+  "id": "63629501-d3ca-c471-9780-ec4cb6fdf172",
+  "pub": "pupil-attendance-in-schools",
+  "release": "2026-week-39",
+  "title": "Reasons for absence and attendance",
+  "version": "4.1.1",
+  "date": "2026-10-09",
+  "updates": [
+   "Amended \"Reasons for absence and attendance\" file to show correct week number for year-to-date figures",
+   "First published"
+  ]
+ },
+ {
+  "id": "55629501-e98b-0c75-adba-f95a0cfbb5e9",
+  "pub": "pupil-attendance-in-schools",
+  "release": "2026-week-2",
+  "title": "Persistent absence in schools",
+  "version": "1.12.1",
+  "date": "2026-02-04",
+  "updates": []
+ },
+ {
+  "id": "019d4f39-da2c-77a6-8deb-caf00018466d",
+  "pub": "progression-to-higher-education-or-training",
+  "release": "2023-24",
+  "title": "Progression to higher education and training destinations (API format)",
+  "version": "1.0.1",
+  "date": "2026-07-24",
+  "updates": [
+   "Added data to API"
+  ]
+ },
+ {
+  "id": "019e3a7a-8431-7425-ada0-60f29ab17f58",
+  "pub": "longer-term-destinations",
+  "release": "2023-24",
+  "title": "Local authority longer term destinations",
+  "version": "1.0.1",
+  "date": "2026-07-24",
+  "updates": [
+   "Added institution level data to API"
+  ]
+ },
+ {
+  "id": "019bb854-d8d5-707a-bc53-e0de9ac70891",
+  "pub": "children-missing-education",
+  "release": "2025-26-autumn-term",
+  "title": "Children missing education at census date",
+  "version": "1.0.1",
+  "date": "2026-01-29",
+  "updates": [
+   "Minor amendment to metadata file"
+  ]
+ },
+ {
+  "id": "019bb857-0b36-7011-8d52-15ea8c0d18b0",
+  "pub": "elective-home-education",
+  "release": "2025-26-autumn-term",
+  "title": "Elective home education at census date",
+  "version": "1.0.1",
+  "date": "2026-01-29",
+  "updates": [
+   "Minor amendment to metadata file"
+  ]
+ }
+]

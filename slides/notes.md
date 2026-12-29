@@ -524,7 +524,7 @@ These are processing faults that one open pipeline fixed, rebuilt from its publi
 
 Five of the six wrong-value faults were already published one release earlier. What found these faults was a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
-A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At other producers, a check saw a fault while it was partial or broke a bound. It was missed where history or computed fields carried it: on a statistics office's 32 incidents, detectors ranked wrong cells weakly, worst where the previous release already held them, and its accounting identities broke for only two. An injected study shows the condition: a check sees a complete fault only through something not changed with it. Isolated cases, no ranking.
+A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At other producers, a check saw a fault while it was partial or broke a bound. It was missed where history or computed fields carried it: on a statistics office's 32 incidents, detectors ranked wrong cells weakly, worst where the previous release already held them, and its accounting identities broke for only two. The small lead of learned detectors there came from a feature comparing quarters with their year. An injected study shows the condition: a check sees a complete fault only through something not changed with it. Isolated cases, no ranking.
 
 ## 47  How revisions decide where to alert  (table, paper, 0 steps)
 
@@ -568,7 +568,11 @@ Four conditions stand before a confirmatory result, and the first two are about 
 
 [step 4] One sealed run on the confirmatory cohort. Until then every finding is exploratory.
 
-## 51  Eight limits I would put in front of you myself  (ruled rows, paper, 3 steps)
+## 51  Five conditions, in order, before a fault is detected  (table, paper, 0 steps)
+
+This orders the evidence; it does not predict a detection rate. Some difference has to survive in what is read, the thing that shows it must not have moved with the fault, and the decision rule has to hold its operating point. Each row is backed by exploratory studies, some by one producer only.
+
+## 52  Eight limits I would put in front of you myself  (ruled rows, paper, 3 steps)
 
 These limits are why the claims on the next slide are narrow.
 
@@ -578,7 +582,7 @@ These limits are why the claims on the next slide are narrow.
 
 [step 3] Six: some detector and protocol pairs do not fit, and the neural detectors run out of the box on CPU, so I draw no general conclusion about neural methods; tuning can reorder detectors. Seven: mutation testing assures code, not design. Eight: all measurements come from one laptop.
 
-## 52  Conclusion  (closing, sun, 3 steps)
+## 53  Conclusion  (closing, sun, 3 steps)
 
 To conclude, three statements.
 

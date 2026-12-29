@@ -49,6 +49,29 @@ Precision is a mean over the incidents where a method raised any alert. Operatin
   by +0.058 on the other ten, because the check sits at chance there and the generic detectors can fall below it.
 - **Stricter subset: 2 incidents have any wrong value read.** Nothing is found by any method; no conclusion.
 
+## Over the whole eligible population (computed afterwards)
+
+All 32 incidents, a wrong value that no relation reads counted as missed. "Macro" is the mean over incidents, "pooled"
+the share of all 51,668 wrong values.
+
+| Share of wrong values | Macro | Pooled |
+|---|---:|---:|
+| read by any relation | 0.267 | 0.522 |
+| flagged by the check | 0.077 | 0.021 |
+| breaking a relation only while faulty | 0.054 | 0.017 |
+| the same, screened reading | 0.042 | 0.012 |
+
+Across the population the check flags no larger a share of wrong values than generic detectors at their nominal 1% rate
+(0.077 rules and 0.097 classical from the publication alone; operating points differ). Its recall of 0.251 above applies
+only to the 12 incidents and cells it reads. One incident in sixteen (2 of 32) has a fault that breaks a relation.
+
+The screened reading changes the denominator: 11 incidents instead of 12, 4,596,150 unchanged values instead of
+4,926,140. One of the two breaking incidents, the deflators, is a fault mostly present in the previous release, and the
+screen removed part of it (543 flagged wrong values to 283).
+
+The generic features of this comparison include one relation, the annual-quarter gap; see
+`ons_ablation_results_2026-12-29.md`.
+
 ## Expectations
 
 | Expectation | Outcome |

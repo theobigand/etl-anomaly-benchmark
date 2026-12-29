@@ -48,7 +48,7 @@ for slide in new:
 BRIEF = ["title", "silent", "rq", "design", "generator", "ranking", "etl-faults", "rqanswers", "limits", "conclusion"]
 CORE = BRIEF + ["protocols", "hybrid", "arch", "gap", "fitscore", "inference", "natural", "status", "reference"]
 STANDARD = CORE + ["faults", "contrib", "detectors", "visibility", "dataflow", "executor",
-                   "program", "fusion1", "recalibration", "isolated-cost", "verify"]
+                   "program", "fusion1", "recalibration", "isolated-cost", "verify", "detectability"]
 by_key = {s["key"]: s for s in deck.slides}
 for name, keys in (("brief", BRIEF), ("core", CORE), ("standard", STANDARD)):
     for key in keys:

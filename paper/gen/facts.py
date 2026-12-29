@@ -1182,6 +1182,24 @@ put("ondStrictUnits", _h["units"], "d")
 put("ondStrictRules", _h["mean"]["alone/rules"], ".2f")
 put("ondStrictClassical", _h["mean"]["alone/classical"], ".2f")
 
+# The same detectors without the annual-quarter feature.
+_oab = j(_ev / "ons_ablation_2026-12-29/report.json")["incidents"]
+_keys = {c["key"]: c["cluster"] for c in _od["cohort"]} if "cohort" in _od else {
+    c["key"]: c["cluster"] for c in j(_ev / "ons_detectors_2026-12-29/cohort.json")["cohort"]}
+_fam = {}
+for _i in _oab:
+    if _i["results"]:
+        _r = _i["results"]
+        _d = (np.mean([v["auc"] for k, v in _r.items() if k.startswith("semantic_free/") and k.split("/")[1] not in ("zscore", "iqr")])
+              - np.mean([_r[f"semantic_free/{m}"]["auc"] for m in ("zscore", "iqr")]))
+        _fam.setdefault(_keys.get(_i["key"], _i["key"]), []).append(_d)
+_v = np.array([np.mean(x) for _, x in sorted(_fam.items())])
+_rng = np.random.default_rng(20261229)
+_boot = _v[_rng.integers(0, len(_v), (10_000, len(_v)))].mean(axis=1)
+put("oaFreeGap", _v.mean(), ".3f")
+put("oaFreeLo", np.quantile(_boot, 0.025), "+.3f")
+put("oaFreeHi", np.quantile(_boot, 0.975), "+.3f")
+
 # Documented relations on the same corrections.
 _oc2 = j(_ev / "ons_constraints_2026-12-29/report.json")
 _a = _oc2["analysis"]["all"]
@@ -1195,6 +1213,11 @@ for _k, _n in (("as_registered", "Raw"), ("post_hoc_screened", "Screened")):
     _d = [i["relations_broken"][_k] for i in _oc2["incidents"]]
     put(f"oc{_n}False", 100 * sum(x["unchanged_flagged"] for x in _d) / sum(x["unchanged_covered"] for x in _d),
         ".1f" if _n == "Raw" else ".2f")
+_allw = {}
+for _i in _oc2["incidents"]:
+    _v = _i["results"]["constraints"]["recall"] * _i["covered_wrong"] / _i["wrong_cells"] if _i["results"] else 0.0
+    _allw.setdefault(_keys.get(_i["key"], _i["key"]), []).append(_v)
+put("ocAllRecall", sum(sum(v) / len(v) for v in _allw.values()) / len(_allw), ".2f")
 put("ocBreaking", sum(i["relations_broken"]["as_registered"]["breaks_only_when_faulty"] > 0
                       for i in _oc2["incidents"]), "d")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
