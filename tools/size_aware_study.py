@@ -110,12 +110,14 @@ def cases(m: cr.Month, rng_of):
             yield kind, share, present, a, copies, at
 
 
-def replay(pairs, seeds=st.SEEDS) -> pd.DataFrame:
+def replay(pairs, seeds=st.SEEDS, measure=None) -> pd.DataFrame:
     """One row per evaluated pair, seed, load and case. ``pairs`` yields (pair, loads, summed).
 
     The unusual-size score of earlier clean loads is recomputed with the evaluated pair's own
-    percentile, so calibration and judged loads are read alike.
+    percentile, so calibration and judged loads are read alike. ``measure`` replaces the size of
+    a record, the sizes of an output and its scores (default: those of this protocol).
     """
+    cell_size_, sizes_, scores_, names = measure or (cell_size, sizes, scores, SCORES)
     rows: list[dict] = []
     history: list[tuple[np.ndarray, int]] = []  # clean sizes and reference records, earlier loads
     for p, (pair, loads, summed) in enumerate(pairs):
@@ -125,12 +127,12 @@ def replay(pairs, seeds=st.SEEDS) -> pd.DataFrame:
             for f, n in history:
                 row = {"pair": pair, "role": "calibration", "fault": "none", "share": 0.0}
                 rows.append(row | {"seed": 0, "unusual": float((f > q99).sum()) / n})
-        fresh, calibrated = [], {c: [] for c in SCORES if c != "unusual"}
+        fresh, calibrated = [], {c: [] for c in names if c != "unusual"}
         for i, (month, m) in enumerate(loads):
-            base = cell_size(m.a, m.b)
+            base = cell_size_(m.a, m.b)
             none = np.zeros(len(m.old), dtype=int)
-            clean = scores(m, m.old, m.a, none, base, summed, q99)
-            fresh.append((sizes(m, m.old, m.a, none, base)[0], max(int(m.new.sum()), 1)))
+            clean = scores_(m, m.old, m.a, none, base, summed, q99)
+            fresh.append((sizes_(m, m.old, m.a, none, base)[0], max(int(m.new.sum()), 1)))
             for name, values in calibrated.items():
                 values.append(clean[name])
             if not p:
@@ -146,8 +148,8 @@ def replay(pairs, seeds=st.SEEDS) -> pd.DataFrame:
                     changed = base
                     if a is not m.a:
                         changed = base.copy()
-                        changed[at] = cell_size(a[at], m.b[at])
-                    got = scores(m, present, a, copies, changed, summed, q99)
+                        changed[at] = cell_size_(a[at], m.b[at])
+                    got = scores_(m, present, a, copies, changed, summed, q99)
                     rows.append(head | {"fault": fault, "share": share, "seed": seed} | got)
         # earlier clean loads of the other scores do not depend on the evaluated pair
         rows += [
@@ -160,7 +162,7 @@ def replay(pairs, seeds=st.SEEDS) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def summarise(raw: pd.DataFrame) -> pd.DataFrame:
+def summarise(raw: pd.DataFrame, names=SCORES) -> pd.DataFrame:
     """Recall and false alerts per evaluated pair, score and operating point, seeds averaged."""
     pairs = list(dict.fromkeys(raw["pair"]))
     out: list[dict] = []
@@ -168,7 +170,7 @@ def summarise(raw: pd.DataFrame) -> pd.DataFrame:
         now = raw[(raw["pair"] == pair) & (raw["role"] == "judged")]
         clean = now[now["fault"] == "none"]
         faults = now[now["fault"] != "none"].groupby(["fault", "share"])
-        for score in ("strict", *SCORES):
+        for score in ("strict", *names):
             column = "count" if score == "strict" else score
             if score == "strict":
                 points = {"strict": 0.0}
