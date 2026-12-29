@@ -10,13 +10,17 @@ def weekly(values):
 
 
 def test_a_stale_value_is_found_by_its_run_and_scored_by_objective():
-    truth = [3.0 + 0.1 * (i % 3) for i in range(60)]
+    truth = [3.0 + 0.01 * i for i in range(60)]
     stale = truth[:50] + [truth[49]] * 6 + truth[56:]
     values = weekly(stale)
     dates = values.index[fed.differs(values, weekly(truth)).to_numpy()]
     got, _, limit = fed.flags(fed.runs(values), dates.min())
     row = fed.score(got, dates, values.index[values.index >= dates.min()])
-    assert limit == 1.0 and row["faulty_flagged"] == row["faulty_cells"] == len(dates)
+    assert (
+        limit == 1.0
+        and len(dates) == 6
+        and row["faulty_flagged"] == row["faulty_cells"] == len(dates)
+    )
     assert row["flagged"] == len(dates) and not row["recovery_flagged"]
 
 

@@ -27,7 +27,7 @@ AT_LEAST = 30
 # Exchange rates of the H.10 release; True where the quote is US dollars per unit of the currency.
 DAILY = {
     f"DEX{c}": c.startswith("US")
-    for c in (
+    for c in (  # noqa: SIM905
         "USEU USAL USNZ USUK JPUS CAUS CHUS SZUS MXUS KOUS INUS BZUS SDUS NOUS DNUS HKUS SIUS "
         "SFUS THUS TAUS SLUS MAUS VZUS"
     ).split()
