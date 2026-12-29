@@ -44,3 +44,12 @@ def test_scaling_every_amount_in_every_year_leaves_the_internal_checks_unmoved()
     assert got["step"] == 0.0 and got["previous_release"] > 6
     before = wdi.statistics(country, country, wdi.YEARS)
     assert got["parts_and_whole"] == before["parts_and_whole"]
+
+
+def test_the_peer_comparison_turns_round_once_most_countries_are_affected():
+    clean = pd.DataFrame(
+        {"change": [0.0, 0.1, 0.0, 0.1, 0.0], "step": [0.1] * 5},
+        index=list("abcde"),
+    )
+    rows = clean.assign(change=clean["change"] + [7.0, 7.0, 7.0, 7.0, 0.0])
+    assert wdi.flags(rows, clean)["peer_comparison"].tolist() == [False] * 4 + [True]

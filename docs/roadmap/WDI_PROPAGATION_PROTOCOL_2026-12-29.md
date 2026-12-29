@@ -76,3 +76,20 @@ reading only the affected years; parts against GDP (value added, expenditure); U
 the official rate; current-price cells against the June 2016 archive. Each threshold is the 95th percentile of that
 statistic over the same countries without a fault, so the false-alert level is fixed at 5% by construction. Measured:
 share of countries whose statistic with the fault exceeds it. All cells of the grid are reported.
+
+## Coverage across countries and over time (registered after the controlled replication above, before this was run)
+
+Same data and injection (value-added and expenditure components only, factors 1,000 and 10, so GDP is left right).
+
+- **Coverage:** in 2013, the fault reaches one country, then 10%, 25%, 50%, 75%, 90% and 100% of the countries
+  (20 random draws of the set, seed 0; one country: each in turn).
+- **Checks, per country:** step from 2012 to 2013 of the components (responds to a discontinuity); **peer comparison**,
+  the distance of that step from the median step of all countries (responds to disagreement between countries);
+  parts against GDP in 2013 (responds to the defect); current values against the June 2016 archive.
+- Thresholds: the 95th percentile over countries of the fault-free statistic. Measured: share of affected and of
+  unaffected countries flagged.
+- **Over time:** the fault reaches all countries from 2010 to 2013 and is gone in 2014; each check's share of countries
+  flagged in each year from 2008 to 2015.
+
+The peer and step results at full coverage follow largely from arithmetic; the measured content is the fault size each
+check resolves at this false-alert level and where coverage turns the peer comparison round.

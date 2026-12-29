@@ -305,7 +305,8 @@ def injected(country: pd.DataFrame, series: str, years: list[int], factor: float
     return out
 
 
-def controlled(current: pd.DataFrame, previous: pd.DataFrame) -> dict:
+def countries(current: pd.DataFrame, previous: pd.DataFrame) -> dict:
+    """Countries with GDP and its value-added components in every year, with their earlier values."""
     tables = {}
     for name, part in current.reindex(columns=YEARS).groupby(level="country"):
         part = part.droplevel("country")
@@ -314,6 +315,11 @@ def controlled(current: pd.DataFrame, previous: pd.DataFrame) -> dict:
             old = previous.reindex(columns=YEARS)
             have = name in old.index.get_level_values("country")
             tables[name] = (part, old.xs(name, level="country") if have else part.iloc[:0])
+    return tables
+
+
+def controlled(current: pd.DataFrame, previous: pd.DataFrame) -> dict:
+    tables = countries(current, previous)
     out: dict = {"countries": len(tables), "scenarios": [], "thresholds": {}}
     for span, years in SPANS.items():
         clean = pd.DataFrame([statistics(t, p, years) for t, p in tables.values()])
@@ -341,6 +347,83 @@ def controlled(current: pd.DataFrame, previous: pd.DataFrame) -> dict:
     return out
 
 
+def per_year(table: pd.DataFrame, previous: pd.DataFrame, year: int) -> dict:
+    """One country's statistics at ``year``; components carry the step and history checks."""
+    parts = table.loc[table.index.isin(COMPONENTS)]
+    before = previous.reindex_like(parts)
+    gdp = table.loc["NY.GDP.MKTP.CN", year]
+    shares = [
+        table.reindex(list(c))[year].sum(min_count=len(c)) / gdp for c, _, _ in PARTS.values()
+    ]
+    change = parts[year] / parts[year - 1]
+    logs = np.log(change.where(change > 0))
+    return {
+        "change": float(logs.median()),
+        "step": largest_log(change),
+        "parts_and_whole": largest_log(shares),
+        "previous_release": largest_log(parts[year] / before[year]),
+    }
+
+
+def flags(rows: pd.DataFrame, clean: pd.DataFrame) -> pd.DataFrame:
+    """Each check against the 95th percentile of its fault-free value over countries."""
+    peer = (rows["change"] - rows["change"].median()).abs()
+    usual = (clean["change"] - clean["change"].median()).abs()
+    got = rows.drop(columns="change").assign(peer_comparison=peer)
+    limit = clean.drop(columns="change").assign(peer_comparison=usual).quantile(0.95)
+    return got > limit[got.columns]
+
+
+def coverage(current: pd.DataFrame, previous: pd.DataFrame, draws: int = 20, seed: int = 0) -> dict:
+    tables = countries(current, previous)
+    names = list(tables)
+
+    def at(year: int, hit: set[str], factor: float, years: list[int]) -> pd.DataFrame:
+        return pd.DataFrame(
+            [
+                per_year(
+                    injected(t, "components", years, factor) if n in hit else t, tables[n][1], year
+                )
+                for n, (t, _) in tables.items()
+            ],
+            index=names,
+        )
+
+    rng = np.random.default_rng(seed)
+    clean = at(2013, set(), 1.0, [2013])
+    out: dict = {"countries": len(names), "by_coverage": [], "over_time": []}
+    for factor in (1000.0, 10.0):
+        # one faulted row per country; a set of affected countries is a choice between the two
+        faulted = at(2013, set(names), factor, [2013])
+        for fraction in (None, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0):
+            size = 1 if fraction is None else round(fraction * len(names))
+            sets = (
+                [[n] for n in names]
+                if fraction is None
+                else [rng.choice(names, size, replace=False) for _ in range(draws)]
+            )
+            hit_rate, other_rate = [], []
+            for chosen in sets:
+                mask = clean.index.isin(chosen)
+                got = flags(faulted.where(pd.Series(mask, clean.index), clean, axis=0), clean)
+                hit_rate.append(got[mask].mean())
+                if (~mask).any():
+                    other_rate.append(got[~mask].mean())
+            out["by_coverage"].append(
+                {
+                    "factor": factor,
+                    "countries_affected": size,
+                    "affected": pd.DataFrame(hit_rate).mean().to_dict(),
+                    "unaffected": pd.DataFrame(other_rate).mean().to_dict() if other_rate else None,
+                }
+            )
+        for year in range(2008, 2016):
+            baseline = at(year, set(), 1.0, [year])
+            got = flags(at(year, set(names), factor, list(range(2010, 2014))), baseline)
+            out["over_time"].append({"factor": factor, "year": year} | got.mean().to_dict())
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in ("files", "out"):
@@ -363,6 +446,7 @@ def main(argv: list[str] | None = None) -> int:
         for v in ("2011_12", "2011_09")
     }
     out["controlled"] = controlled(corrected, archive("WDI_excel_2016_06"))
+    out["coverage"] = coverage(corrected, archive("WDI_excel_2016_06"))
     out["files"] = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.files.glob("*.zip"))
     }
