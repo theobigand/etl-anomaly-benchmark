@@ -1140,6 +1140,20 @@ for _p, _n in (("largest", "Largest"), ("q99", "Q")):
     put(f"ext{_n}Hit", len(_er[_p]["affected_flagged"]), "d")
     put(f"ext{_n}False", _er[_p]["unaffected_flagged"], "d")
 put("wdCalOtherNominal", next(r for r in _time if r["year"] == 2011)["step"], ".2f")
+
+# Office for National Statistics corrections read as superseded files.
+_on = j(_ev / "ons_incidents_2026-12-29/report.json")
+_oc = [c for c in _on["cases"] if c.get("primary_cells")]
+put("onsEligible", len(_on["cases"]), "d")
+put("onsIncidents", _on["panel"]["by_notice"]["incidents"], "d")
+put("onsDefects", _on["panel"]["by_defect"]["incidents"], "d")
+put("onsCells", _on["panel"]["by_notice"]["primary_cells"])
+put("onsSame", sum(c["wrong_as_before"] for c in _oc))
+put("onsHeld", sum(c["wrong_held_before"] for c in _oc))
+for _side, _n in (("annual_only", "Annual"), ("quarters_only", "Quarter"), ("both", "Both")):
+    _v = [c["sides"][_side] for c in _oc if "sides" in c]
+    put(f"ons{_n}Hit", sum(a for a, _ in _v))
+    put(f"ons{_n}All", sum(b for _, b in _v))
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")

@@ -604,6 +604,8 @@ First line of each module docstring and its public functions and classes. Module
   * `kappa`, `best_fit`, `compare`, `main`
 * `tools/incident_quote_check.py`: Check that every quoted passage of the incident records occurs in the raw source page.
   * `normal`, `page_text`, `quotes`, `check`, `fetch`, `main`
+* `tools/independent_reference_study.py`: Outside references for the Federal Reserve exchange rates of 3 August 2026 (#521).
+  * `ecb`, `boc`, `quoted`, `weights`, `limits`, `evaluate`, `study`, `main`
 * `tools/isolated_cost.py`: Run an isolated cost campaign: quiet-machine check, randomised order, one process per run.
   * `tasks`, `load_state`, `quiet`, `wait_until_quiet`, `probe`, `provenance`, `run_task`, `main`
 * `tools/isolated_cost_analysis.py`: Summarise an isolated cost campaign: medians, spread, instability flags, failures, ratios.

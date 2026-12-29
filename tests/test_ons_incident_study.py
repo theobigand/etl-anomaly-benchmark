@@ -24,3 +24,4 @@ def test_a_wrong_quarter_is_found_by_the_release_before_and_by_its_year():
     assert got["checks"]["previous_release"]["corrected_flagged"] == 0
     assert got["checks"]["annual_against_quarters"]["wrong_flagged"] == 1
     assert got["checks"]["jump"]["wrong_flagged"] == 1
+    assert got["checks"]["annual_against_quarters"]["unchanged_flagged"] == 0

@@ -249,6 +249,14 @@ def evaluate(case_: dict, text: str, files: dict[int, pd.DataFrame]) -> dict:
 
     # previous release
     previous = before[-1]
+    # A reading added after the results: wrong cells that only repeat the release before.
+    same = change(faulty, previous) == 0
+    out["wrong_as_before"] = int((wrong & same).to_numpy().sum())
+    out["wrong_held_before"] = int(
+        (wrong & previous.reindex(index=faulty.index, columns=faulty.columns).notna())
+        .to_numpy()
+        .sum()
+    )
     earlier = [change(b, a).max() for a, b in zip(before[:-1], before[1:], strict=True)]
     if earlier:
         limit = pd.concat(earlier, axis=1).max(axis=1).reindex(faulty.columns)
@@ -278,13 +286,30 @@ def evaluate(case_: dict, text: str, files: dict[int, pd.DataFrame]) -> dict:
 
         def discrepancy(table: pd.DataFrame) -> pd.DataFrame:
             total, mean = quarters_against_annual(table.reindex(columns=names))
-            return total.where(kinds[names] == "sum", mean, axis=1)
+            return pd.DataFrame({n: (total if kinds[n] == "sum" else mean)[n] for n in names})
 
         now, then = discrepancy(faulty), discrepancy(right)
         wrong_year = (
             wrong[names].groupby(years(faulty.index)).any().reindex(now.index, fill_value=False)
         )
         flag = now.gt(limit[names])
+        # Which side of the relation the fault reached; a reading added after the results.
+        annual = wrong[names][frequency(faulty.index) == "A"]
+        annual.index = years(annual.index)
+        quarterly = wrong[names][frequency(faulty.index) == "Q"]
+        quarterly = quarterly.groupby(years(quarterly.index)).any()
+        sides = {
+            side: table.reindex(now.index, fill_value=False).astype(bool)
+            for side, table in (("annual", annual), ("quarters", quarterly))
+        }
+        out["sides"] = {
+            key: [int((mask & flag).to_numpy().sum()), int((mask & now.notna()).to_numpy().sum())]
+            for key, mask in (
+                ("annual_only", sides["annual"] & ~sides["quarters"]),
+                ("quarters_only", sides["quarters"] & ~sides["annual"]),
+                ("both", sides["annual"] & sides["quarters"]),
+            )
+        }
         out["checks"]["annual_against_quarters"] = {
             "wrong_evaluable": int((wrong_year & now.notna()).to_numpy().sum()),
             "wrong_flagged": int((wrong_year & flag).to_numpy().sum()),
