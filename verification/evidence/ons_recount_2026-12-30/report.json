@@ -1,0 +1,30 @@
+{
+ "0.0": {
+  "notices": 38,
+  "wrong_cells": 46864,
+  "present_before": 38941,
+  "repeated_before": 33370,
+  "mostly_repeated": 23
+ },
+ "0.001": {
+  "notices": 37,
+  "wrong_cells": 51668,
+  "present_before": 43783,
+  "repeated_before": 38448,
+  "mostly_repeated": 22
+ },
+ "0.01": {
+  "notices": 36,
+  "wrong_cells": 44025,
+  "present_before": 36199,
+  "repeated_before": 31179,
+  "mostly_repeated": 21
+ },
+ "0.05": {
+  "notices": 31,
+  "wrong_cells": 33323,
+  "present_before": 25595,
+  "repeated_before": 21749,
+  "mostly_repeated": 17
+ }
+}
