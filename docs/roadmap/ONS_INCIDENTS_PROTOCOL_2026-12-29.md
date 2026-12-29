@@ -36,3 +36,11 @@ A file that does not differ as the notice says is reported as not holding the fa
 Cut-offs are fixed as written. Controls: the corrected file on the same cells, unchanged cells of the faulty file in
 the same series and periods, and series the correction did not change. State detection and localisation are reported
 per incident; no onset or recovery is claimed. No outside reference exists for these compilations and none is assumed.
+
+## Eligible notices (2026-12-29, after reading the notices, before any data file)
+
+The pages of all twelve datasets were read. The notices judged eligible, with the years each names, are the list in
+`tools/ons_incident_study.py`; repeats of one notice across datasets are listed once. Excluded: notices stating no
+cause, removals of series published by mistake, spreadsheet-only and labelling errors, test data, methodology changes
+and supplier data. Four "series not updated" notices are also counted as one defect (`by_defect`). Where a notice
+names series, the scope is those that differ; otherwise every series that differs in the named years.
