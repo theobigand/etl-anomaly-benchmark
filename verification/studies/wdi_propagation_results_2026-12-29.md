@@ -53,7 +53,7 @@ affected, returns to about its background rate. The turn at half belongs to this
 conditions, not to detectors in general.
 
 Over time, with the fault in every country from 2010 to 2013: the step check flags the onset (2010) and the recovery
-(2014) and nothing in between, so it responds to the discontinuity; parts against GDP and the earlier release flag each
+(2014), and in between only the background share, 0.05, so it responds to the discontinuity; parts against GDP and the earlier release flag each
 faulted year, so they respond to the value; the peer comparison stays at its background rate, 0.05. A step read over a single year
 does detect the ten-fold fault that the 16-year maximum misses: the observation unit changes what is detectable at the
 same false-alert level.

@@ -137,7 +137,7 @@ def build():
          [(f"{k.capitalize()} ({len(groups[k])})", ", ".join(n for n in groups[k] if len(n) < 40)) for k in ("used", "demonstrated", "removed", "candidate")],
          ["The technology register is the record; a test checks it.", "[step 1] Used by a consumer in the repository.",
           "[step 2] Shown to work, not relied on.", "[step 3] Replaced or dropped.", "[step 4] Listed so nobody thinks they are integrated."],
-         size=20, chars=100, step=135)
+         size=18, chars=112, step=140)
     rows(deck, "demo", "ink", "Demonstration", "Demonstrations show engineering, not science", [
         ("make pipeline", "Runs the clean, detect and write flow on a sample table."),
         ("make aiops", "Re-evaluates detection, diagnosis and the model lifecycle on simulated incidents."),

@@ -1131,6 +1131,15 @@ with plt.rc_context({"font.size": 7}):
         _ax.legend(frameon=False, fontsize=6, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
     _fig.savefig(FIGS / "propagation.png", dpi=300, metadata={"Software": None})
     plt.close(_fig)
+
+# Outside reference for the August exchange rates.
+_er = j(_ev / "independent_reference_2026-12-29/report.json")["european_central_bank"]["currencies"]
+put("extRef", _er["largest"]["affected_with_reference"], "d")
+put("extOther", _er["largest"]["unaffected_cells"], "d")
+for _p, _n in (("largest", "Largest"), ("q99", "Q")):
+    put(f"ext{_n}Hit", len(_er[_p]["affected_flagged"]), "d")
+    put(f"ext{_n}False", _er[_p]["unaffected_flagged"], "d")
+put("wdCalOtherNominal", next(r for r in _time if r["year"] == 2011)["step"], ".2f")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")
