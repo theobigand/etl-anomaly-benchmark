@@ -15,6 +15,7 @@ import json
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -103,7 +104,7 @@ CASES = [
 ]  # fmt: skip
 
 
-def download(series: str, vintage: str, folder: Path, pause: float = 1.5) -> Path:
+def download(series: str, vintage: str, folder: Path, pause: float = 0.5) -> Path:
     """The series as known on ``vintage``; an empty file records that ALFRED holds nothing."""
     path = folder / f"{series}_{vintage}.csv"
     if path.exists():
@@ -295,6 +296,12 @@ def main(argv: list[str] | None = None) -> int:
     def read(series: str, vintage: str) -> pd.Series:
         return parse(download(series, vintage, args.files).read_bytes())
 
+    wanted = {
+        (s, item[v]) for item in CASES for s in item["series"] for v in ("faulty", "corrected")
+    }
+    # the archive answers in about ten seconds; a few requests at a time is still a light load
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda w: download(*w, args.files), sorted(wanted)))
     results = []
     for item in CASES:
         results.append(evaluate(item, read))
