@@ -4,7 +4,7 @@ num	key	theme	layout	steps	frames	section	title
 3	gap	ink	venn	4		Motivation	Three practices each see part of the problem
 4	faults	paper	stage diagram	4		Motivation	Eight batch-level faults enter at three ETL stages
 5	rq	paper	ruled rows	3		Research questions	Four research and two platform questions
-6	contrib	blue	two-plane diagram	4		Contributions	Five contributions on two separated planes
+6	contrib	blue	two-plane diagram	4		Contributions	Four findings, from a benchmark kept apart from its platform
 7	sec1	sun	section	0		Part one	
 8	counting	paper	grid + readouts	3		Corpus	Three counts answer three different questions
 9	categories	blue	dot field	3		Corpus	246 category participations across seven categories

@@ -500,6 +500,8 @@ First line of each module docstring and its public functions and classes. Module
   * `build`, `main`
 * `tools/case_study.py`: Write the duplicate-detection case study from its committed report; ``--check`` compares only.
   * `render`, `main`
+* `tools/causal_objectives.py`: Event and state detection at thresholds set from past scores only.
+  * `past_alerts`, `per_episode`, `compare`, `evaluate`, `verdict`, `main`
 * `tools/chronological_calibration.py`: Change over long spans against local dependence, on retained per-load scores.
   * `block_order`, `rates`, `shuffled`, `source_rows`, `summarise`, `main`
 * `tools/clustered_revision_study.py`: Reconciliation when the reference has been revised as a real source revises (#521).

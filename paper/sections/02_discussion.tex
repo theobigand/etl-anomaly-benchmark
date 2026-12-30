@@ -1,7 +1,7 @@
 \section{Discussion}
 \label{sec:discussion}
 \paragraph{Why the comparisons depend}
-Four choices move the result as much as the detector does: which mechanism and generator produce the fault, what information a method reads, how the member that stands for a family is chosen, and where the threshold sits. The member rule alone reverses the reading of rules against classical detectors (Table~\ref{tab:selection}), and family size is part of that effect. A benchmark that fixes one generator, gives rules domain knowledge without saying so, or picks a threshold with test labels can reach a clear ranking that these data do not support.
+Four choices can change the result as much as a change of detector: which mechanism and generator produce the fault, what information a method reads, how the member that stands for a family is chosen, and where the threshold sits. The member rule alone reverses the reading of rules against classical detectors (Table~\ref{tab:selection}), and family size is part of that effect. A benchmark that fixes one generator, gives rules domain knowledge without saying so, or picks a threshold with test labels can reach a clear ranking that these data do not support.
 
 \paragraph{Relation to earlier work}
 That no family wins in general agrees in kind with benchmarks of tabular and time-series detectors, where the leading method depends on the anomaly type or the dataset~\cite{han2022adbench,goldstein2016comparative,paparrizos2022tsbuad}. Bouman et al.\ recommend a nearest-neighbour detector when the anomaly type is unknown~\cite{bouman2024howmany}; here no rank combination of classical detectors beat it either, on a different corpus and a different measure. Wu and Keogh's warning that benchmark anomalies can be trivial~\cite{wu2021current} applies to injected faults, and the generator sensitivity above is a form of it. REIN's point that cleaning tools differ by the signals they are given~\cite{abdelaal2023rein} recurs as the information-access gap. Conformal theory explains why a finite clean sample guarantees a false-alert rate only on average~\cite{bates2023testing}. None of these agreements is numerical: prevalence, injection, unit and operating point differ, so a ROC area, an $F_2$ value or a recall at another alert volume cannot be set beside the figures here.
@@ -69,7 +69,7 @@ Seen across the datasets and producers evaluated & the leading detector family d
 Depends on generator or unit & which family leads under one injector or another; whether rows, records or totals reveal a loss or survive revision\\
 Depends on information or reference & domain rules that read clean data; a strict or percentile operating point; abstention with a complete log\\
 Retrospective observation & natural faults of an open pipeline, a statistics office, a central bank and isolated cases elsewhere, read after they were known; earlier records of the same entity no better than those of other entities for one model; an internal check saw a halved rate only while the halving was partial\\
-Open hypothesis & that these relations carry to other ETL pipelines; how real faults coincide with revisions; whether any check finds small faults where almost every load is revised and only totals or keys are comparable\\
+Open hypothesis & that these relations carry to other ETL pipelines; that fuller declared metadata would let constraints cover natural wrong values (undecided on unread incidents); how real faults coincide with revisions; whether any check finds small faults where almost every load is revised and only totals or keys are comparable\\
 \lbot
 \end{tabular}
 \end{table*}
@@ -81,7 +81,7 @@ Fusion, rank combination, method selection, temporal representations, recalibrat
 The strength of value rules on large faults can be read as a property of the injectors, which change magnitude, rather than of rules. The weakness of learned detectors on loads can come from the profile features they were given. The poor separation on cloud telemetry can come from the selected features and imprecise annotation times rather than from the detectors.
 
 \paragraph{Operational use}
-The evidence suggests, and does not establish, declared constraints first, learned detectors for what cannot be declared, alert budgets and achieved false-alert rates reported together, no reliance on a threshold calibrated on about twenty loads to hold its level, and no added model without a measured gain at equal false alerts.
+The evidence suggests, and does not establish, declared constraints first for the faults they can express, learned detectors for what cannot be declared, alert budgets and achieved false-alert rates reported together, no reliance on a threshold calibrated on about twenty loads to hold its level, and no added model without a measured gain at equal false alerts.
 
 \paragraph{What the platform adds}
 On synthetic episodes in which silent data faults were generated to leave logs unchanged, data checks and runtime telemetry each catch faults the other misses, partly by construction; a text channel calibrated on one set of log templates does not carry over to another.

@@ -54,17 +54,17 @@ To study detectors you need faults you control. The registry defines eight batch
 
 [step 3] The four benchmark answers are exploratory, with no confirmatory result. The two platform questions have evidence only on synthetic data.
 
-## 6  Five contributions on two separated planes  (two-plane diagram, blue, 4 steps)
+## 6  Four findings, from a benchmark kept apart from its platform  (two-plane diagram, blue, 4 steps)
 
-I claim five contributions, and the diagram shows where each one lives.
+I claim four contributions, all exploratory. The diagram shows the machinery behind them, which is not itself a finding.
 
-[step 1] The benchmark plane is the scientific part: a corpus registry with provenance, a protocol engine that fixes the evaluation unit, and the detectors evaluated under an alert budget. The scientific core is fingerprinted, and platform packages stay outside its dependency lock, so adding a platform component should not silently change a scientific result.
+[step 1] First, family rankings depend on the protocol. The benchmark that shows it has a corpus registry with provenance, a protocol engine that fixes the evaluation unit, and detectors compared under an alert budget.
 
-[step 2] The platform plane is the engineering part: data engineering, orchestration, MLOps, observability, AIOps and analytics.
+[step 2] Second, what a method reads bounds what it finds. The scientific core is fingerprinted, and the platform packages stay outside its dependency lock.
 
-[step 3] The fourth contribution is evidence for the platform: a live observability run of eleven verified steps and an exploratory AIOps study on synthetic episodes.
+[step 3] Third, references, constraints and calibration fail in identifiable ways. The platform, on synthetic data only, is engineering context.
 
-[step 4] The fifth is verification. It runs across both planes and gives bounded assurance about the code. It is not evidence that the science is valid, and I keep those two things separate.
+[step 4] Fourth, an account of the conditions of detection, partly from definitions, not validated as a predictor. Verification runs across both planes; it assures the code, not the science.
 
 ## 7  Part one  (section, sun, 0 steps)
 
@@ -522,7 +522,7 @@ A registered follow-up gave each pipeline the same reference and validation load
 
 These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there. Fitting on corrected values, which a detector in use would not have, helps on three of the six. Where an operator was written in place of an owner, the wrong row looks more normal than the right one.
 
-Five of the six wrong-value faults were already published one release earlier. What found these faults was a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
+Five of the six wrong-value faults were already published one release earlier. What found the lost records was a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.
 
 A second producer documents lost loads. A volume monitor noticed 4 of 8 incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At other producers, a check saw a fault while it was partial or broke a bound. It was missed where history or computed fields carried it: on a statistics office's 32 incidents, detectors ranked wrong cells weakly, worst where the previous release already held them, and its accounting identities broke for only two. Unread incidents could not settle it: relations covered too few values. The small lead of learned detectors there came from a feature comparing quarters with their year. An injected study shows the condition: a check sees a complete fault only through something not changed with it. Isolated cases, no ranking.
 
@@ -586,11 +586,11 @@ These limits are why the conclusions are narrow.
 
 To conclude, three statements.
 
-[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why tables, time series, sequences, related records, nested records and whole loads are each scored as their own unit.
+[step 1] First, a check finds only what it can read, and which detector looks best depends on the protocol: the fault, the information read, the member chosen and the threshold. The evaluation unit follows the data shape, so a whole load can be the unit, not only a row.
 
-[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of 235 groups, the engine and the platform behind it are built and checked. On real pipeline faults, what found them was a reference from outside the table.
+[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of 235 groups, the engine and the platform behind it are built and checked. On real pipeline faults generic detectors were weak, and a reference from outside the table helped with some, not all.
 
-[step 3] Third, the sealed confirmatory run has not been taken: the corpus has 22 usable unexposed clusters against 416 required, and the confirmatory study has not been conducted. The instrument works and has produced exploratory evidence. It is not a ranking of detectors, and the thesis does not present it as one.
+[step 3] Third, the sealed confirmatory run has not been taken: the corpus has 22 usable unexposed clusters against 416 required, and the confirmatory study has not been conducted. The instrument works and has produced exploratory evidence. It gives no general ranking of detectors, and its account of the conditions of detection is not a validated predictor.
 
 Thank you. I am happy to take questions.
 
