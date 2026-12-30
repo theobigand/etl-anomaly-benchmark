@@ -16,6 +16,7 @@ study or producer; **H** untested. Evidence files are under `verification/studie
 | Constraint coverage | a relation sees only faults that move some of its terms and not the others | D | | |
 | | few natural faults of one statistics office broke a documented relation | S | ONS relations (titles and producer tables) | the published tables show only part of each release; weighted aggregations are not available |
 | | evaluated relations were preserved or absent for almost all wrong values; 1.6% broke a relation that held once corrected | S, exploratory | ONS table mapping | tables of the current vintage, obtained retrospectively; says nothing about metadata not evaluated; incidents read before |
+| | on unread incidents, relations covered too few wrong values to decide the question (35%; 1.5% specific) | inconclusive | frozen study of eight unread ONS datasets | identity rules from titles, several wrong |
 | Applicability | a documented relation attached to the wrong series raises false alerts | S | ONS relations (titles) | no second producer to compare |
 | | screening relations on the previous release removes most of them | S, post hoc | ONS relations | the same screen removes checks on faults already present |
 | Reference | what passed through the faulty step is not independent of it | D | | |

@@ -648,6 +648,8 @@ First line of each module docstring and its public functions and classes. Module
   * `arm_of`, `summarise`, `main`
 * `tools/ons_ablation_study.py`: What the annual-quarter relation contributes to the generic detectors (#565).
   * `score_incident`, `summarise`, `main`
+* `tools/ons_attribution.py`: Whether a broken relation is specific to the faulty state. Post hoc and descriptive.
+  * `classify`, `main`
 * `tools/ons_constraint_study.py`: Documented relations against detectors on the ONS processing corrections (#563).
   * `metadata`, `adjustment`, `stem`, `relations`, `units`, `residuals`, `with_residuals`, `score_incident`, `diagnose`, `family`, `summarise`, `main`
 * `tools/ons_detector_study.py`: Detector families on the Office for National Statistics corrections (#560).
@@ -742,6 +744,8 @@ First line of each module docstring and its public functions and classes. Module
   * `arm_of`, `inner_gain`, `cheapest_within`, `score_metrics`, `load`, `table`, `interval`, `reading`, `paired`, `diminishing`, `contrasts`, `seed_sensitivity`, `transfer`, `costs`, `counterfactual`, `reproducibility`, `contrast_a`, `analyse`, `load_earlier`, `main`
 * `tools/unseen_constraint_cases.py`: Eligible notices of datasets not read before, decided from notice texts alone.
   * `fetch`
+* `tools/unseen_constraint_study.py`: Documented constraints on natural faults not read before.
+  * `squash`, `relation`, `codes`, `balances`, `public_sector`, `claimants`, `capital`, `declared`, `temporal`, `inferred`, `temporal_frame`, `residual_frames`, `evaluate`, `summarise`, `verdict`, `main`
 * `tools/value_size_study.py`: Sizes of value changes only, without missing or added records (#521).
   * `cell_size`, `sizes`, `scores`, `main`
 * `tools/value_swap_study.py`: Values that are legal for their column and wrong for their row.
