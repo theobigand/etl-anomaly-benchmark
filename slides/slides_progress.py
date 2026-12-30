@@ -28,10 +28,11 @@ def build(by_key, d):
         (r["detector"], r["condition"], r["n"]): r["within_limit"]["mean"]
         for r in _report("history_length_2026-12-27")["summary"]
     }
-    span = lambda cond: [
-        100 * f(hl[k, cond, 40] for k in ("distribution_distance", "knn", "isolation_forest"))
-        for f in (min, max)
-    ]
+
+    def span(cond):
+        found = [hl[k, cond, 40] for k in ("distribution_distance", "knn", "isolation_forest")]
+        return 100 * min(found), 100 * max(found)
+
     mix, order = span("exchangeable"), span("recent")
     unread = _report("unseen_constraints_2026-12-30")["summary"]["kept"]
 
