@@ -1,0 +1,1203 @@
+{
+ "wrong_values": 35824,
+ "summary": {
+  "kept": {
+   "clusters": 26,
+   "incidents": 27,
+   "coverage": {
+    "mean": 0.35494372941745944,
+    "interval": [
+     0.22191054498436538,
+     0.49538936827170654
+    ],
+    "clusters": 26
+   },
+   "violated": {
+    "mean": 0.04782373315292327,
+    "interval": [
+     0.008477119051531583,
+     0.09646843637215702
+    ],
+    "clusters": 26
+   },
+   "specific": {
+    "mean": 0.01532983453630925,
+    "interval": [
+     0.0,
+     0.043070915805753
+    ],
+    "clusters": 26
+   },
+   "false_alerts": {
+    "mean": 0.03505959035112575,
+    "interval": [
+     0.011816303954842951,
+     0.06653844153950163
+    ],
+    "clusters": 26
+   },
+   "localisation": {
+    "mean": 0.03567273360585626,
+    "interval": [
+     0.00488375190458653,
+     0.07940326717821326
+    ],
+    "clusters": 26
+   },
+   "history_recall_same_rate": {
+    "mean": 0.08169579126269726,
+    "interval": [
+     0.027401151598075553,
+     0.14738233733194564
+    ],
+    "clusters": 25
+   }
+  },
+  "dropped": {
+   "clusters": 26,
+   "incidents": 27,
+   "coverage": {
+    "mean": 0.3386267131004431,
+    "interval": [
+     0.205558320207295,
+     0.48106589944574263
+    ],
+    "clusters": 26
+   },
+   "violated": {
+    "mean": 0.030982241311431426,
+    "interval": [
+     0.00043516100957354225,
+     0.0741170778906628
+    ],
+    "clusters": 26
+   },
+   "specific": {
+    "mean": 0.01532983453630925,
+    "interval": [
+     0.0,
+     0.043070915805753
+    ],
+    "clusters": 26
+   },
+   "false_alerts": {
+    "mean": 0.007966305880478051,
+    "interval": [
+     0.0001649606014298338,
+     0.020846664069838244
+    ],
+    "clusters": 26
+   },
+   "localisation": {
+    "mean": 0.04012655682557657,
+    "interval": [
+     0.006568600335901142,
+     0.08380413560249837
+    ],
+    "clusters": 26
+   },
+   "history_recall_same_rate": {
+    "mean": 0.03588693345383946,
+    "interval": [
+     0.0043338772845953,
+     0.07460897435897434
+    ],
+    "clusters": 25
+   }
+  },
+  "declared only": {
+   "clusters": 26,
+   "incidents": 27,
+   "coverage": {
+    "mean": 0.09291829097140704,
+    "interval": [
+     0.02366863905325444,
+     0.17334620635065032
+    ],
+    "clusters": 26
+   },
+   "violated": {
+    "mean": 0.01684149184149184,
+    "interval": [
+     0.0,
+     0.0465034965034965
+    ],
+    "clusters": 26
+   },
+   "specific": {
+    "mean": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "clusters": 26
+   },
+   "false_alerts": {
+    "mean": 0.027094501723502765,
+    "interval": [
+     0.0074563725447125,
+     0.05700054348242764
+    ],
+    "clusters": 26
+   },
+   "localisation": {
+    "mean": 0.007670634514364061,
+    "interval": [
+     0.0035275190267724035,
+     0.012459195355741824
+    ],
+    "clusters": 26
+   },
+   "history_recall_same_rate": {
+    "mean": 0.07086858974358974,
+    "interval": [
+     0.019509615384615386,
+     0.13559388111888113
+    ],
+    "clusters": 25
+   }
+  }
+ },
+ "verdict": {
+  "kept": "inconclusive: coverage below one half",
+  "dropped": "inconclusive: coverage below one half",
+  "declared only": "inconclusive: coverage below one half"
+ },
+ "incidents": [
+  {
+   "key": "balanceofpayments_v22",
+   "group": "balanceofpayments_v22",
+   "held": true,
+   "wrong_values": 727,
+   "relations": {
+    "codes": 0,
+    "identities": 21,
+    "broken on the preceding release": 0,
+    "period aggregations": 243
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.9931224209078404,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.9931224209078404,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.5570839064649243,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.014697260689376327,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "balanceofpayments_v18",
+   "group": "balanceofpayments_v18",
+   "held": true,
+   "wrong_values": 11,
+   "relations": {
+    "codes": 0,
+    "identities": 15,
+    "broken on the preceding release": 0,
+    "period aggregations": 243
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.5454545454545454,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.5454545454545454,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.00022792258920061332,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "capitalstock_v12",
+   "group": "capitalstock_v12",
+   "held": true,
+   "wrong_values": 234,
+   "relations": {
+    "codes": 0,
+    "identities": 36,
+    "broken on the preceding release": 31,
+    "period aggregations": 0
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.3333333333333333,
+     "violated": 0.3333333333333333,
+     "specific": 0.0,
+     "false_alerts": 0.3436257424770507,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.38461538461538464
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.3333333333333333,
+     "violated": 0.3333333333333333,
+     "specific": 0.0,
+     "false_alerts": 0.3436257424770507,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.38461538461538464
+    }
+   }
+  },
+  {
+   "key": "claimantcountandvacanciesdataset_v126",
+   "group": "claimantcountandvacanciesdataset_v126",
+   "held": true,
+   "wrong_values": 66,
+   "relations": {
+    "codes": 0,
+    "identities": 57,
+    "broken on the preceding release": 15,
+    "period aggregations": 551
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.022938401303470246,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.12121212121212122
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.00015807008584421586,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.02278033121762603,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.12121212121212122
+    }
+   }
+  },
+  {
+   "key": "claimantcountandvacanciesdataset_v114",
+   "group": "claimantcountandvacanciesdataset_v114",
+   "held": true,
+   "wrong_values": 925,
+   "relations": {
+    "codes": 0,
+    "identities": 57,
+    "broken on the preceding release": 16,
+    "period aggregations": 551
+   },
+   "arms": {
+    "kept": {
+     "coverage": 1.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0235715267452176,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 1.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.027773125237913972,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.4918918918918919,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0235715267452176,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "claimantcountandvacanciesdataset_v27",
+   "group": "claimantcountandvacanciesdataset_v27",
+   "held": true,
+   "wrong_values": 1280,
+   "relations": {
+    "codes": 0,
+    "identities": 1,
+    "broken on the preceding release": 0,
+    "period aggregations": 547
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.8484375,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.01171875,
+     "history_recall_same_rate": 0.103125
+    },
+    "dropped": {
+     "coverage": 0.8484375,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.01171875,
+     "history_recall_same_rate": 0.103125
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.004019787440760051,
+     "history_recall_same_rate": 0.103125
+    }
+   }
+  },
+  {
+   "key": "labourproductivity_v53",
+   "group": "labourproductivity_v53",
+   "held": true,
+   "wrong_values": 10,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 33
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0002402344688415894,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0002402344688415894,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.00048023819814628054,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "labourproductivity_v34",
+   "group": "labourproductivity_v34",
+   "held": true,
+   "wrong_values": 387,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 40
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.04909560723514212,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.00016032321159457466,
+     "localisation": 0.0036979615274188916,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.04909560723514212,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.00016032321159457466,
+     "localisation": 0.0036979615274188916,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.012256920250839298,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "labourproductivity_v33",
+   "group": "labourproductivity_v33",
+   "held": true,
+   "wrong_values": 1149,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 41
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.22541340295909487,
+     "violated": 0.011314186248912098,
+     "specific": 0.004351610095735422,
+     "false_alerts": 0.0010517666392769105,
+     "localisation": 0.04270380040615027,
+     "history_recall_same_rate": 0.0017406440382941688
+    },
+    "dropped": {
+     "coverage": 0.22541340295909487,
+     "violated": 0.011314186248912098,
+     "specific": 0.004351610095735422,
+     "false_alerts": 0.0010517666392769105,
+     "localisation": 0.04270380040615027,
+     "history_recall_same_rate": 0.0017406440382941688
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.03639070120985621,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "labourproductivity_v12",
+   "group": "labourproductivity_v12",
+   "held": true,
+   "wrong_values": 439,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 87
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.49430523917995445,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0001735568745878024,
+     "localisation": 0.004555808656036446,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.49430523917995445,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0001735568745878024,
+     "localisation": 0.004555808656036446,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.01500957330415755,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "labourproductivity_v6",
+   "group": "labourproductivity_v6",
+   "held": true,
+   "wrong_values": 398,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 71
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.314070351758794,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.014767716131678803,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.314070351758794,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.014767716131678803,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.01423716687533536,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "labourproductivity_v5",
+   "group": "labourproductivity_v6",
+   "held": true,
+   "wrong_values": 1290,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 71
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.5387596899224806,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0003788022273570969,
+     "localisation": 0.06793677246673231,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.5387596899224806,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0003788022273570969,
+     "localisation": 0.06793677246673231,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.04658889811838636,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "labourproductivity_v3",
+   "group": "labourproductivity_v3",
+   "held": true,
+   "wrong_values": 159,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 71
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.36477987421383645,
+     "violated": 0.3270440251572327,
+     "specific": 0.3270440251572327,
+     "false_alerts": 0.0008415044636323723,
+     "localisation": 0.3522012578616352
+    },
+    "dropped": {
+     "coverage": 0.36477987421383645,
+     "violated": 0.3270440251572327,
+     "specific": 0.3270440251572327,
+     "false_alerts": 0.0008415044636323723,
+     "localisation": 0.3522012578616352
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.005783711032701612
+    }
+   }
+  },
+  {
+   "key": "publicsectorfinances_v81",
+   "group": "publicsectorfinances_v81",
+   "held": true,
+   "wrong_values": 440,
+   "relations": {
+    "codes": 0,
+    "identities": 11,
+    "broken on the preceding release": 9,
+    "period aggregations": 720
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.7431818181818182,
+     "violated": 0.10454545454545454,
+     "specific": 0.0,
+     "false_alerts": 0.07013719656929455,
+     "localisation": 0.02727272727272727,
+     "history_recall_same_rate": 0.4727272727272727
+    },
+    "dropped": {
+     "coverage": 0.6522727272727272,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.00035604646010697216,
+     "localisation": 0.0013827105868223731,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.41818181818181815,
+     "violated": 0.10454545454545454,
+     "specific": 0.0,
+     "false_alerts": 0.06981279868341932,
+     "localisation": 0.02727272727272727,
+     "history_recall_same_rate": 0.47045454545454546
+    }
+   }
+  },
+  {
+   "key": "publicsectorfinances_v60",
+   "group": "publicsectorfinances_v60",
+   "held": true,
+   "wrong_values": 19,
+   "relations": {
+    "codes": 0,
+    "identities": 11,
+    "broken on the preceding release": 9,
+    "period aggregations": 526
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.04626097262861587,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.00010052271813429835,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.04626097262861587,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "publicsectorfinances_v15",
+   "group": "publicsectorfinances_v15",
+   "held": true,
+   "wrong_values": 85,
+   "relations": {
+    "codes": 0,
+    "identities": 9,
+    "broken on the preceding release": 8,
+    "period aggregations": 556
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.7647058823529411,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.05318032368614853,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.7647058823529411,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0004926508091065053,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.05318032368614853,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "publicsectorfinances_v14",
+   "group": "publicsectorfinances_v15",
+   "held": true,
+   "wrong_values": 0
+  },
+  {
+   "key": "secondestimateofgdp_v24",
+   "group": "secondestimateofgdp_v24",
+   "held": true,
+   "wrong_values": 4,
+   "relations": {
+    "codes": 0,
+    "identities": 3,
+    "broken on the preceding release": 0,
+    "period aggregations": 119
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 5.0975544482534504e-05,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "secondestimateofgdp_v13",
+   "group": "secondestimateofgdp_v13",
+   "held": true,
+   "wrong_values": 7,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 188
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.00010022335490521732,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v147",
+   "group": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v147",
+   "held": true,
+   "wrong_values": 2,
+   "relations": {
+    "codes": 0,
+    "identities": 209,
+    "broken on the preceding release": 0,
+    "period aggregations": 2846
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0001806698429183107,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0001806698429183107,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 2.526844564946854e-06,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v109",
+   "group": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v109",
+   "held": true,
+   "wrong_values": 52,
+   "relations": {
+    "codes": 0,
+    "identities": 211,
+    "broken on the preceding release": 0,
+    "period aggregations": 2862
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.6153846153846154,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.19230769230769232
+    },
+    "dropped": {
+     "coverage": 0.6153846153846154,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.19230769230769232
+    },
+    "declared only": {
+     "coverage": 0.6153846153846154,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 7.242672713369835e-05,
+     "history_recall_same_rate": 0.19230769230769232
+    }
+   }
+  },
+  {
+   "key": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v78",
+   "group": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v78",
+   "held": true,
+   "wrong_values": 0
+  },
+  {
+   "key": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v45",
+   "group": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v45",
+   "held": true,
+   "wrong_values": 100,
+   "relations": {
+    "codes": 0,
+    "identities": 53,
+    "broken on the preceding release": 1,
+    "period aggregations": 2370
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.44,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0024369020266794693,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.44,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.00019289461952607935,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0022440074071533897,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v42",
+   "group": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v42",
+   "held": true,
+   "wrong_values": 3,
+   "relations": {
+    "codes": 0,
+    "identities": 50,
+    "broken on the preceding release": 0,
+    "period aggregations": 2225
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.002750705515682474,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.002750705515682474,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 6.905489173343891e-06,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v39",
+   "group": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v39",
+   "held": true,
+   "wrong_values": 2157,
+   "relations": {
+    "codes": 0,
+    "identities": 44,
+    "broken on the preceding release": 0,
+    "period aggregations": 909
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0025427592462904385,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0025427592462904385,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.005056294348061519,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v35",
+   "group": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v35",
+   "held": true,
+   "wrong_values": 12,
+   "relations": {
+    "codes": 14,
+    "identities": 37,
+    "broken on the preceding release": 12,
+    "period aggregations": 1552
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.06862969667861234,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.5
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.3333333333333333
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.06862969667861234,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.5
+    }
+   }
+  },
+  {
+   "key": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v13",
+   "group": "tradeingoodsmretsallbopeu2013timeseriesspreadsheet_v13",
+   "held": true,
+   "wrong_values": 25841,
+   "relations": {
+    "codes": 14,
+    "identities": 50,
+    "broken on the preceding release": 12,
+    "period aggregations": 1536
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.9849077048101854,
+     "violated": 0.06718006269107232,
+     "specific": 0.06718006269107232,
+     "false_alerts": 0.14062935722253206,
+     "localisation": 0.04144576448279865,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.9849077048101854,
+     "violated": 0.06718006269107232,
+     "specific": 0.06718006269107232,
+     "false_alerts": 0.06627771193530396,
+     "localisation": 0.15476888611627704,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.07435164528722811,
+     "localisation": 0.036834661597022006,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "unitlabourcostandunitwagecosttimeseries_v12",
+   "group": "unitlabourcostandunitwagecosttimeseries_v12",
+   "held": true,
+   "wrong_values": 15,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 6
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.4,
+     "violated": 0.4,
+     "specific": 0.0,
+     "false_alerts": 0.13455106766143554,
+     "localisation": 0.4,
+     "history_recall_same_rate": 0.26666666666666666
+    },
+    "dropped": {
+     "coverage": 0.4,
+     "violated": 0.4,
+     "specific": 0.0,
+     "false_alerts": 0.13455106766143554,
+     "localisation": 0.4,
+     "history_recall_same_rate": 0.26666666666666666
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0038441824705279346,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  },
+  {
+   "key": "unitlabourcostandunitwagecosttimeseries_v6",
+   "group": "unitlabourcostandunitwagecosttimeseries_v6",
+   "held": true,
+   "wrong_values": 12,
+   "relations": {
+    "codes": 0,
+    "identities": 0,
+    "broken on the preceding release": 0,
+    "period aggregations": 6
+   },
+   "arms": {
+    "kept": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "dropped": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0,
+     "history_recall_same_rate": 0.0
+    },
+    "declared only": {
+     "coverage": 0.0,
+     "violated": 0.0,
+     "specific": 0.0,
+     "false_alerts": 0.0,
+     "localisation": 0.0069164265129683,
+     "history_recall_same_rate": 0.0
+    }
+   }
+  }
+ ]
+}

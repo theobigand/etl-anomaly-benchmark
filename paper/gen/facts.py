@@ -1236,6 +1236,20 @@ put("omNew", sum(_added.values()), "d")
 put("omNewBroken", _added["unavailable>broken"], "d")
 for _k, _n in (("preserved", "Preserved"), ("unavailable", "None"), ("broken", "Broken")):
     put(f"om{_n}", 100 * _t["status"]["both"][_k] / _wrong, ".0f")
+_oa = json.loads((ROOT / "verification/evidence/ons_attribution_2026-12-30/report.json").read_text())["both"]
+put("omSpecific", _oa["broken, clears when corrected"], "d")
+put("omAlsoBroken", _oa["broken, also when corrected"], "d")
+put("omBrokenCount", _t["status"]["both"]["broken"], "d")
+put("omSpecificShare", 100 * _oa["broken, clears when corrected"] / _wrong, ".1f")
+_un = json.loads((ROOT / "verification/evidence/unseen_constraints_2026-12-30/report.json").read_text())
+_uk = _un["summary"]["kept"]
+put("unNotices", len(_un["incidents"]), "d")
+put("unDatasets", len({i["key"].rsplit("_v", 1)[0] for i in _un["incidents"]}), "d")
+put("unClusters", _uk["clusters"], "d")
+put("unCoverage", 100 * _uk["coverage"]["mean"], ".0f")
+put("unViolated", 100 * _uk["violated"]["mean"], ".1f")
+put("unSpecific", 100 * _uk["specific"]["mean"], ".1f")
+put("unDeclared", 100 * _un["summary"]["declared only"]["coverage"]["mean"], ".0f")
 _c = _om["analysis"]["common"]
 put("omCommonUnits", _c["units"], "d")
 put("omCommonFarTables", 100 * _c["false_alerts"]["mean"]["check/tables"], ".1f")
