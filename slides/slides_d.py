@@ -81,20 +81,20 @@ def build(deck, d):
     pct = lambda x: f"{100 * x:.0f}%"
     rows = [
         ["Balance-sheet line never loaded", "no row to score",
-         f"form additions: all {nu['form_identities']['affected']:,} reports"],
+         f"the form's own totals: all {nu['form_identities']['affected']:,} affected reports"],
         ["Values dropped by a new defect", "no row to score",
          f"previous release, input lines: {100 * rb['line_coverage']['recall']:.1f}%"],
         ["Operator written as owner", "missed by all four",
          f"entity table: {pct(cell['owner_replaced_by_operator']['recall'])} of rows"],
         ["Two balances swapped", "missed by all four",
-         f"roll-forward: {pct(cell['swapped_balances']['recall'])}, {100 * cell['swapped_balances']['flagged_share_fixed']:.1f}% flagged even after the fix"],
-        ["Generation moved between units", "missed by all four", "no check tried: totals are unchanged"],
+         f"opening + flows = closing: {pct(cell['swapped_balances']['recall'])}, {100 * cell['swapped_balances']['flagged_share_fixed']:.1f}% flagged even after the fix"],
+        ["Generation moved between units", "missed by all four", "conservation cannot see it: totals unchanged"],
     ]
     w = wm["summary"]["seasonal_deficit"]
     deck.add("etl-faults", "paper", "Natural faults", "Real pipeline faults persist and look plausible",
              table(["Fault found in a public pipeline", "Generic detectors", "What found it (check written afterwards)"], rows, "l")
              + '<div class="abs" style="left:80px;top:640px;font-size:24px">'
-             + f"Generic detectors, mean ROC area over six incidents: {min(auc):.3f} to {max(auc):.3f} (0.5 is chance). Each finds one or two, mostly missing values. Labels are differences between releases.</div>", [
+             + f"Six row-level incidents of one energy pipeline: generic detectors' mean ROC area {min(auc):.3f} to {max(auc):.3f} (0.5 is chance); each passes 0.7 on only one or two, via missing values. The first two rows are lost records, outside the six. Labels are differences between releases.</div>", [
                  "These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there. Fitting on corrected values, which a detector in use would not have, helps on three of the six. Where an operator was written in place of an owner, the wrong row looks more normal than the right one.",
                  "Five of the six wrong-value faults were already published one release earlier. What found the lost records was a reference from outside the table: the previous release for a new loss, the input tables or the form for an old one. These checks were written after the faults were known, so they are case studies.",
                  f"A second producer documents lost loads. A volume monitor noticed {w['noticed']} of {len(wm['incidents'])} incidents; the monitors tested did not reliably detect losses of 2 to 4% in the totals. At other producers, a check saw a fault while it was partial or broke a bound. It was missed where history or computed fields carried it: on a statistics office's 32 incidents, detectors ranked wrong cells weakly, worst where the previous release already held them, and its accounting identities broke for only two. Unread incidents could not settle it: relations covered too few values. The small lead of learned detectors there came from a feature comparing quarters with their year. An injected study shows the condition: a check sees a complete fault only through something not changed with it. Isolated cases, no ranking.",

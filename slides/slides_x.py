@@ -118,8 +118,8 @@ def build(deck, d):
         sv += T(px(v), 420, f"{100 * v:+.0f}" if v else "0", 22, "tx m", "middle") + line(px(v), 10, px(v), 385, "mut", sw=1)
     sv += line(px(0), 0, px(0), 390, "fg", dash=True, sw=3)
     for i, (key, name, sub_) in enumerate((("average", "Family averages", "every member counts equally"),
-                                           ("nested", "Member chosen on other tables", "what a deployment could do"),
-                                           ("retrospective_best", "Best member, chosen afterwards", "reads the test table; diagnostic only"))):
+                                           ("nested", "Detector chosen on other tables", "what a deployment could do"),
+                                           ("retrospective_best", "Best detector on the test", "reads the test table; diagnostic only"))):
         r, y = est[key], 60 + i * 130
         sv += G(T(0, y - 4, name, 30, w=700) + T(0, y + 30, sub_, 22, "tx m") +
                 line(px(r["low"]), y, px(r["high"]), y, "data", sw=6) + shape("c", px(r["mean"]), y, 13, "data") +

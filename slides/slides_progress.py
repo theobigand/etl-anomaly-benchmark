@@ -35,7 +35,7 @@ def build(by_key, d):
     def alerts(order):
         values = [
             100 * chrono[k, "false_alert_rate"][order]["mean"]
-            for k in ("distribution_distance", "knn", "isolation_forest")
+            for k in ("distribution_distance", "knn", "isolation_forest", "constraint_rules")
         ]
         return f"{min(values):.0f} to {max(values):.0f}%"
 
@@ -48,7 +48,7 @@ def build(by_key, d):
 
     title = by_key["title"]["body"]
     for old, new in (
-        ("Master thesis defence", "Thesis progress report · December 2026"),
+        ("Master thesis defence", "Progress report · December 2026"),
         (
             "A benchmark protocol and an observable data platform, with the scientific evidence kept apart from the engineering.",
             "What has been built, what the evidence supports so far, what it does not, and what comes next.",
@@ -80,7 +80,7 @@ def build(by_key, d):
     rows = [
         [
             "Data validation",
-            "Deequ, Redyuk et al., Gate",
+            "Deequ; Redyuk et al.; Shankar et al.",
             "checks and alerts on new batches",
         ],
         [
@@ -100,7 +100,7 @@ def build(by_key, d):
         ],
         [
             "Error generation",
-            "BART; Jung et al.",
+            "BART error generator; Jung et al.",
             "how errors are made shapes results",
         ],
     ]
@@ -110,7 +110,7 @@ def build(by_key, d):
         "State of the art",
         "Each line of work answers part of the question",
         table(["Line of work", "Examples", "What it shows"], rows, "l")
-        + '<div class="abs" style="left:80px;top:740px;width:1440px;font-size:24px">No ingredient is new. Brought together here, as far as the works read show: rules and detectors compared at the same number of alerts, what each reads stated, and documented faults of real pipelines examined. The search is not yet systematic.</div>',
+        + '<div class="abs" style="left:80px;top:740px;width:1440px;font-size:24px">No single ingredient is new. New in combination, as far as the works read show: an equal number of alerts, explicit inputs for each method, and documented real faults. Search not yet systematic.</div>',
         [
             "What is already known. Tools such as Deequ validate data as it arrives, and some research learns checks from past batches. Work on error detection finds that no single tool wins, and that tools differ by what they are allowed to read.",
             "Large detector benchmarks show that the best method depends on the data. Other work, on supervised learning, shows that rankings change with the tasks chosen, and for outlier detection that choosing a model without labels did not work well. Finally, when real labels are missing, how you create errors shapes what you measure.",
@@ -126,13 +126,13 @@ def build(by_key, d):
         ],
         [
             "Which fault mechanisms does each family see?",
-            "Inject versioned faults into real data; read natural faults",
+            "Inject controlled faults into real data; study faults producers corrected",
         ],
         [
-            "Can a threshold set on past data be kept?",
-            "Evaluate in time order and on revised references",
+            "Does a threshold set on past data still hold later?",
+            "Evaluate in time order and against sources that revise themselves",
         ],
-        ["What does detection cost?", "Time runs one at a time"],
+        ["What does detection cost?", "Measure run time, one job at a time"],
     ]
     deck.add(
         "questions",
@@ -151,15 +151,19 @@ def build(by_key, d):
     rows = [
         [
             "Corpus",
-            f"{n_g} datasets ({n_c} clusters), {d.EVALUATED} evaluated in the first studies; later studies add 25 tables and public release histories",
+            f"{n_g} datasets in {n_c} clusters of shared origin, {d.EVALUATED} evaluated in the first studies; later studies add 25 tables and public release histories",
             "built",
         ],
         [
             "Benchmark",
-            "five evaluation protocols: rows, time windows, event sequences, relations, nested paths; plus whole loads",
+            "five evaluation protocols: rows, time windows, event sequences, relations, document paths; plus whole loads",
             "built",
         ],
-        ["Detectors", "rules, classical and neural methods behind one interface", "built"],
+        [
+            "Detectors",
+            "rules (z-score, IQR), classical (Isolation Forest, LOF, kNN, ECOD) and neural (autoencoder, LUNAR), one interface",
+            "built",
+        ],
         [
             "Platform",
             "data engineering, orchestration, MLOps, observability, incident analysis, analytics",
@@ -167,7 +171,7 @@ def build(by_key, d):
         ],
         [
             "Assurance",
-            f"{d.F['verification']['fast_tests']} fast tests and mutation testing on the code",
+            f"{d.F['verification']['fast_tests']:,} fast tests and mutation testing on the code",
             "code, not science",
         ],
         ["Writing", "full manuscript draft and presentations", "draft"],
@@ -190,9 +194,9 @@ def build(by_key, d):
     short = TW(
         0,
         530,
-        "25 tables, one platform; one column multiplied by ten; top 1% of rows flagged; descriptive 95% intervals. "
-        "Two value rules against seven classical detectors: with two members each, rules lead by 16.6 points however the member is chosen. "
-        "Neural detectors matched or beat the rules, at much higher cost. Exploratory.",
+        "25 OpenML tables; one column multiplied by ten; top 1% of rows flagged; 95% intervals. "
+        "Two value rules (z-score, IQR) against seven classical detectors: with two each, rules lead by 16.6 to 17.5 points however chosen. "
+        "Neural averages beat rules (58 against 46% recall); two cost 13 and 74 times a z-score rule. Exploratory.",
         24,
         112,
         "tx m",
@@ -205,10 +209,10 @@ def build(by_key, d):
             "First finding: no family wins in general. These are the same tables and the same fault, one column multiplied by ten, read three ways.",
             "[step 1] Averaging every member of each family, rules lead classical detectors by about nineteen points of recall.",
             "[step 2] Choosing each family's member on other tables, as a deployment would, there is no clear difference, which does not show that the two are equivalent.",
-            "[step 3] Picking the best member after seeing the results, classical detectors lead, but that is mostly the best of seven against the best of two. With two members per family, rules lead by about seventeen points whichever way the member is chosen. So which family leads depends on how the comparison is set up.",
-            "Neural detectors at default settings did as well as the rules or better here, but they cost far more, about thirteen times a simple rule for an autoencoder and seventy times for LUNAR, timed on other tables.",
+            "[step 3] Picking the best member after seeing the results, classical detectors lead, but this compares the best of seven with the best of two. With two members per family, rules lead by about seventeen points under each way of choosing. Family size is part of the result.",
+            "On average the neural detectors, at default settings, found more than the rules here, but they cost far more, about thirteen times a simple rule for an autoencoder and seventy times for LUNAR, timed on other tables.",
         ],
-        title="Finding 1: the lead depends on how members are chosen, and how many",
+        title="Finding 1: which family leads depends on which detectors represent it",
         body=ranking.replace(foot, short),
     )
 
@@ -224,27 +228,27 @@ def build(by_key, d):
     rows = [
         [
             "A history that already holds the fault",
-            f"of {held:,} corrected values present in the previous release, {same:,} ({100 * same / held:.0f}%) were identical there (one statistics office)",
+            f"{same:,} of {held:,} later-corrected values ({100 * same / held:.0f}%) were already wrong, unchanged, in the previous release (one statistics office)",
         ],
         [
             "A threshold set on 40 clean past loads, for 5% false alerts",
-            f"on {n_time} time-ordered sources: {alerts('recorded')} false alerts in time order, {alerts('exchangeable')} when shuffled",
+            f"on {n_time} time-ordered sources, four detectors: {alerts('recorded')} false alerts in time order, {alerts('exchangeable')} when shuffled",
         ],
         [
             "Accounting relations: declared, plus period sums inferred from history",
-            f"reach on average {100 * unread['coverage']['mean']:.0f}% of an incident's corrected values (declared alone {declared:.0f}%), over {unread['coverage']['clusters']} incident groups not examined before; inconclusive",
+            f"cover on average {100 * unread['coverage']['mean']:.0f}% of an incident's corrected values (declared alone {declared:.0f}%), over {unread['coverage']['clusters']} unseen incident groups; inconclusive",
         ],
         [
             "A copy of the source that is later revised",
-            "alerting on any difference works where revisions are rare and alerts on every load where they are constant (injected losses, four producers)",
+            "flagging any difference works where revisions are rare, but fires on every load where they are routine (injected losses, four producers)",
         ],
         ["Combining or selecting detectors", "no gain shown at the same number of alerts"],
     ]
     deck.add(
         "limits-found",
         "paper",
-        "Finding 3",
-        "Finding 3: references, thresholds and combinations have clear limits",
+        "What checks rely on",
+        "Finding 3: references, thresholds and combinations fail in identifiable ways",
         table(["What was relied on", "What happened"], rows, "l")
         + '<div class="abs" style="left:80px;top:745px;font-size:22px">Exploratory, with different data per row; some rest on a single producer.</div>',
         [
@@ -269,10 +273,10 @@ def build(by_key, d):
             "Supported so far",
             "data",
             [
-                "Rankings depend on the protocol",
+                "Rankings depend on how the comparison is set up",
                 "What is read bounds what is found",
                 "References and thresholds can fail",
-                "Together: detection needs a readable difference, an intact reference, a stable threshold",
+                "Detection depends on inputs, references and thresholds",
             ],
         ),
         (
@@ -302,7 +306,7 @@ def build(by_key, d):
         T(
             0,
             600,
-            f"Confirmation needs about {d.PROG['required']} independent clusters; {d.PROG['usable_cap']} unused remain (detectable gap: about 24 points).",
+            f"A test for a 5-point recall gap needs about {d.PROG['required']} independent clusters; only {d.PROG['usable_cap']} unused remain, so they are held back.",
             26,
             "tx",
         ),
@@ -326,15 +330,23 @@ def build(by_key, d):
     )
 
     rows = [
-        ["1", "Test finding 1 where it is weakest", "equal family sizes, a second platform"],
+        [
+            "1",
+            "Test finding 1 where it is weakest",
+            "a registered equal-size test, a second repository",
+        ],
         ["2", "Find more independently documented real faults", "the main evidence gap"],
         [
             "3",
-            "Test fuller declared relations on incidents not yet examined",
-            "the open constraint question",
+            "Test fuller accounting relations on unseen incidents",
+            "finding 3 left this open",
         ],
-        ["4", "Score alerts already recorded, when fixes are published", "a genuine forward test"],
-        ["5", "Decide on confirmation, or state the limit", "currently not feasible"],
+        [
+            "4",
+            "Score alerts recorded before any fix, once fixes are published",
+            "a genuine forward test",
+        ],
+        ["5", "Decide on confirmation, or state the limit", "416 clusters needed, 22 available"],
         ["6", "Complete the literature search; revise with your feedback", "scope and framing"],
     ]
     deck.add(
