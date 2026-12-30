@@ -46,13 +46,11 @@ To study detectors you need faults you control. The registry defines eight batch
 
 [step 4] Silent corruption is the one to remember. The eight operators are not equally hard to see, and that is by design.
 
-## 5  Four research and two platform questions  (ruled rows, paper, 3 steps)
+## 5  Four research questions  (ruled rows, paper, 2 steps)
 
-[step 1] Four questions belong to the benchmark: which detector family leads, which fault types each family sees, how much the answer depends on the threshold and on time, and what a detector costs.
+[step 1] Four questions: which detector family leads, which fault types each family sees, how much the answer depends on the threshold and on time, and what a detector costs.
 
-[step 2] Two belong to the platform: whether telemetry signals stay correlated under faults, and whether local models can separate data faults from infrastructure faults.
-
-[step 3] The four benchmark answers are exploratory, with no confirmatory result. The two platform questions have evidence only on synthetic data.
+[step 2] All four answers are exploratory, with no confirmatory result.
 
 ## 6  Four findings, from a benchmark kept apart from its platform  (two-plane diagram, blue, 4 steps)
 
@@ -552,7 +550,7 @@ Two things are supported and two are not.
 
 [step 3] Threshold and time. The operating point alone can move recall several-fold on the same scores. With clean loads redrawn at random, 40 are enough to hold the false-alert level; in recorded order, no length up to 140 was, and on time-stamped sources slow change is a large part of the reason.
 
-[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. On the two platform questions there is evidence on synthetic data only: no single signal source covers every fault domain, and the local text model scores far lower on log templates it has not seen. None of these answers is a confirmatory estimate.
+[step 4] Cost. Typical runs are cheap; nested pooled paths are expensive and timed out in replay, on one machine. On the platform there is evidence on synthetic data only: no single signal source covers every fault domain, and the local text model scores far lower on log templates it has not seen. None of these answers is a confirmatory estimate.
 
 ## 50  No confirmatory result yet, by design  (statement + chain, ink, 4 steps)
 

@@ -2,7 +2,7 @@
 
 ![ci](https://github.com/theobigand/etl-anomaly-benchmark/actions/workflows/ci.yml/badge.svg)
 
-Code and evidence for my master's thesis at ESILV, *When Detector Rankings Change in ETL Data Quality Benchmarks: Fault Mechanisms, Information Access, and Alert Budgets*.
+Code and evidence for my master's thesis at ESILV, *Detector Rankings and Fault Detectability in ETL Data Quality: An Exploratory Benchmark Study*.
 
 It asks when learned anomaly detectors find data-quality faults in ETL-style loads better than rules, for which kinds of faults, and at what cost. Faults are injected under fixed protocols, the unit of analysis is the group of related sources, and every result so far is **exploratory**: no confirmatory study has been run.
 

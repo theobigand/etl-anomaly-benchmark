@@ -454,6 +454,174 @@ Archived studies of Section~\ref{sec:archived}, not registered results.
 \end{tabular}
 \end{table}
 
+\section{Results in Detail}
+\label{app:results}
+This appendix keeps the supporting analyses behind Section~\ref{sec:results}, with their negative findings.
+
+\subsection{Family comparisons}
+\paragraph{A detector that sometimes carried no signal}
+A retrospective check of the stored runs found that the principal-component detector returned floating-point rounding, not a reconstruction error, in \nPcaNoise{} of \nPcaRuns{} stored runs on \nPcaGroups{} datasets: when the retained components include every column the reconstruction is exact. Such a run can still show high recall, because rounding grows with the size of the values. The two studies behind the first contrast of Section~\ref{sec:rq1} hold no such run. Leaving the \nPcaNoise{} runs out moves no contrast's sign, and one arm of the small-source study, event sequences under a strong event drop, changes from an interval just above zero to one that includes it. The archived development studies kept no per-row scores, so their principal-component figures are unverified on this point.
+
+\begin{table*}[t]
+\caption{Studies of the exploratory programme: scheduled and completed runs, with failures and timeouts kept in the attempt logs (exploratory evidence). The pilot counts attempts; 62 of its failed runs were re-run to completion. In the first study, 405 of the failures came from integer data types and were repeated by the type amendment.}
+\label{tab:ledger}
+\centering\footnotesize
+\begin{tabular}{@{}L{4.6cm}L{5.4cm}rrrr@{}}
+\ltop
+\hd{Study} & \hd{Scope} & \hd{Scheduled} & \hd{Completed} & \hd{Failed} & \hd{Timed out}\\
+\lmid
+\tabLedger
+\lbot
+\end{tabular}
+\end{table*}
+\paragraph{Newly acquired tables, and multiplicity}
+Table~\ref{tab:efive} gives the registered rules-minus-classical contrast on the newly acquired tables arm by arm, and Table~\ref{tab:holm} shows how the adjusted $p$-values depend on which family of contrasts an arm is counted in.
+\begin{table}[t]
+\caption{Newly acquired tables, rule minus ML recall at the $1\pct{}$ budget, cluster mean with cluster-bootstrap interval, Holm over the five arms; last column: sign against the first study contrast (descriptive; exploratory).}
+\label{tab:efive}
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}L{2.3cm}rrrrl@{}}
+\ltop
+\hd{Arm} & \hd{Clus.} & \hd{Mean} & \hd{95\pct{} interval} & \hd{Holm $p$} & \hd{Sign}\\
+\lmid
+\tabEfive
+\lbot
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\caption{Rule-minus-ML contrast at the $1\pct{}$ budget: permutation $p$ of the repetition study and Holm-adjusted $p$ by family. A: registered new-study family (the repetition study only, five P-TAB arms); B: pooled first-study and repetition P-TAB family (five arms, adjusted here from the stored permutation $p$; descriptive); C: unregistered ten-arm family adding the five P-TS arms (pooled first-study and repetition). Exploratory; values are bounded below by the permutation resolution.}
+\label{tab:holm}
+\centering\footnotesize
+\begin{tabular}{@{}L{2.6cm}rrrr@{}}
+\ltop
+\hd{Arm} & \hd{$p$} & \hd{A} & \hd{B} & \hd{C}\\
+\lmid
+\tabHolm
+\lbot
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Mean recall of each family's members, in percent, at the $1\pct{}$ alert volume, with the excess over a random ranking (about $1$ point) in brackets. \eSixClusters{} datasets.}
+\label{tab:famrecall}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\ltop
+\hd{Condition} & \hd{Rules (2)} & \hd{Classical (7)} & \hd{Neural (6)}\\
+\lmid
+\tabFamrecall
+\lbot
+\end{tabular}
+\end{table}
+
+\paragraph{Combining and selecting}
+None of the combinations tried shows a gain over a sensibly chosen single detector. Rank fusion of one rule and one learned detector at an unchanged alert budget stays below the member chosen without the evaluated cluster's labels in all \fLocoNeg{} arms. No rank combination of nine classical detectors beats $k$-nearest neighbours (ROC area \cbKnnAuc{} against \cbMaxAuc{}). Choosing a method from eight label-free table descriptors has a regret of \selRegret{} against \selBestRegret{} for always using the single best method. These are tests of particular designs on injected faults; they do not show that no combination or selector can work.
+
+\subsection{Faults and natural incidents}
+\paragraph{Validity and contamination}
+Every fault is checked by a validator independent of the injector, and a run whose labelled rows did not change is refused; the labels of the unit-level runs are therefore effective labels. In the load study an injection could leave a load unchanged, and relabelling those loads moves no method by more than 0.003. Contaminating a tenth of the training rows with the same fault lowers the autoencoder's ROC area under an additive shift from \rxShiftAeClean{} to \rxShiftAeDirty{} and the fitted rules under missing values from \rxMissRuleClean{} to \rxMissRuleDirty{}, because a missing value in training removes the not-null constraint. A within-batch duplicate match raises recall on exact duplicates from \duExactRules{} to \duExactBatch{}, by reading the whole batch.
+
+\paragraph{Loads}
+Three batch analyses answer different questions and are kept apart: a six-dataset diagnostic with four hypotheses written before its runs, a variance pilot on \bPilotClusters{} provenance units that sizes a confirmatory study, and the short-load follow-up of the combined pipelines (Section~\ref{sec:rq3}). All use injected faults on already exposed or unreserved tables.
+
+In the diagnostic (\bSources{} regularly sampled UCI series, $5\pct{}$ frozen threshold) the hypotheses read as follows (Table~\ref{tab:bhyp}). The false-alert rate of the rules was \bFaRules{} at the median source, so no recall below is read at the nominal $5\pct{}$.
+\begin{table*}[t]
+\caption{The four batch hypotheses on the \bSources{}-dataset diagnostic (descriptive). ``Either profile'' reads the best learned variant of the full or the compact batch profile per dataset, as the protocol amendment requires; the compact profile ran on \bCompactSources{} of the datasets.}
+\label{tab:bhyp}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{5.6cm}L{8.2cm}L{3.0cm}@{}}
+\ltop
+\hd{Hypothesis} & \hd{Evidence} & \hd{Outcome}\\
+\lmid
+Rules reach recall $0.9$ at medium and high severity on five gross mechanisms & Share of datasets: partial load \bBOnePartial\pct{}, duplicate load \bBOneDup\pct{}, null spike \bBOneNull\pct{}, schema drop \bBOneSchema\pct{}, stale batch \bBOneStale\pct{} & Holds for four; fails for stale batches\\
+Rules trail the best learned detector by $0.2$ on silent corruption and low-severity shift & Median per-dataset gap: silent corruption \bBTwoSilent{} (full profile \bBTwoSilentFull{}); shift \bBTwoShift{} (full \bBTwoShiftFull{}), with rule recall \bRulesShiftLow{} & Holds for shift only\\
+No family has the best median recall on every mechanism & Rules lead on \nBatchRulesWin{} mechanisms, learned detectors on \nBatchLearnWin{} & \expandafter\MakeUppercase\bBThreeHolds\\
+A contaminated reference lowers recall in every family & Mean change of best recall: rules \bBFourRules{}, statistical \bBFourStat{}, learned \bBFourLearn{} (either profile \bBFourLearnEither{}) & Fails: recall of learned detectors rises\\
+\lbot
+\end{tabular}
+\end{table*}
+The best learned detector is chosen per dataset on the test outcomes, which favours it.
+
+The variance pilot's primary contrast is constraint rules minus isolation forest at the $5\pct{}$ threshold: \bPilotGapPts{} recall points, obtained at achieved false-alert rates of \bPilotFarRulesPct\pct{} and \bPilotFarForestPct\pct{}. The two detectors therefore do not operate at the same false-alert rate, and the figure is descriptive, not a ranking. The original run stored no per-batch scores. A later replay, registered before it was run, reproduced every archived recall and false-alert rate, stored the scores and compared the two detectors at matched rates (Table~\ref{tab:matched}). At a target of $0.05$, rules recall \mrRulesRecall{} at a false-alert rate of \mrRulesFar{} and Isolation Forest \mrForestRecall{} at \mrForestFar{}, a paired difference of \mrDiff{} (95\% cluster-bootstrap interval \mrDiffLo{} to \mrDiffHi{}; rules ahead on \mrAhead{} of \mrClusters{} datasets). The matched cutoffs are chosen on the test labels: the comparison is retrospective and cannot be deployed. It shows that the advantage in this pilot is not explained by the higher false-alert rate of the rules. A post hoc threshold-free reading (ROC area and average precision) also favours the rules in every unit. A confirmatory batch contrast of $0.05$ recall would need \bPilotNeedPoint{} to \bPilotNeedUpper{} units against \bPilotLeft{} left, so the batch study stays exploratory.
+\begin{table*}[t]
+\caption{Batch pilot replayed: recall and achieved false-alert rate on the same \mrClusters{} exposed datasets, with the paired recall difference and its 95\% cluster-bootstrap interval. The matched rows choose each cutoff on the test labels (retrospective).}
+\label{tab:matched}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\ltop
+\hd{Operating point} & \hd{Rules recall} & \hd{Rules false alerts} & \hd{Forest recall} & \hd{Forest false alerts} & \hd{Difference} \\
+\lmid
+\tabMatched
+\lbot
+\end{tabular}
+\end{table*}
+
+\paragraph{The wrong values, against inputs and constraints}
+Comparing owner names with the entity table finds \rcOwnerRecall{}\pct{} of the rows where the operator replaced the owner, and flags \rcOwnerFalse{}\pct{} of corrected rows. The schedule's roll-forward identity finds \rcSwapRecall{}\pct{} of the swapped balances and flags \rcSwapFalse{}\pct{}, above the registered limit of $5\pct{}$. Conservation cannot see generation moved between generators, as predicted. Predicting each column from the others, without any external reference, reaches a mean ROC area of \rcCondAuc{} and the $0.7$ mark on \rcCondFound{} of the six incidents. Controlled comparisons then separated the causes. Fitting on corrected values, which a detector in use would not have, raises the area by at least $0.1$ on three of the six incidents, with fitting and evaluation rows from different entities: cash-flow metadata from \abCashFound{} on records as published to \abCashEntity{}, metering from \abMeterFound{} to \abMeterEntity{}, swapped balances from \abSwapFound{} to \abSwapEntity{}. A first entity-disjoint run reported that two of these gains disappeared; that run was defective, having fitted on the start of the table, and its reading is discarded. Fitting on earlier records only, history of the evaluated entity adds at most \eiGapHi{} over that of other entities on the \eiIncidents{} incidents with a time column, for this model, which does not compare a record with its own past value. At a fixed number of fitting rows, half faulty rows give a lower area than correct rows on every incident; the decline is not monotonic on every one. Where the operator was written in place of the owner, the faulty value is less surprising than the correct one in \cfOwnerSeparationComplement\pct{} of rows, so telling them apart takes information from outside the row. Across these cases, what is found depends first on what the data are compared with: the previous release, the inputs, the form, or only the table itself.
+
+\paragraph{Isolated faults at two other producers}
+The Census Bureau states that a processing error made its workforce indicators for Michigan and North Carolina use imputed wage records in 2020. Under a protocol registered before the files were downloaded, the faulty and corrected releases for Michigan were recovered from a web archive. The correction changes at least \liChanged\pct{} of the cells of the two named quarters (\liCells{} and \liCellsEmp{}), separations in the first quarter of 2020 by a median of $+\liSep\pct{}$ and employment in the second by $-\liEmp\pct{}$, and leaves the median of other quarters unmoved. The previous release already carried the error, so comparing releases could not see it. A change-from-a-year-earlier check ranks those quarters first and second, but does so for the corrected release too: it sees the pandemic, not the fault. A later release also re-estimates history, so a changed cell is not by itself a verified fault: the attribution to the processing error is the producer's, for the quarters it names.
+
+Delphi states that its COVID-19 survey signals on testing once counted an answer of ``no'' as missing, and its public archive still serves every issue. Under a protocol registered before the series were downloaded, the first faulty issue republished a month of values with the older days wrong and the newest day right. A check reading only that issue, the change between its two latest days, rises to \ccWithin{} against at most \ccWithinBefore{} on earlier issues and \ccWithinCorrect{} with the correct values of the same cells, so it passes a specificity test. It does so because the fault was partial: it sees the joint, and stops seeing the fault once both days are affected. Revisions of published values also changed sharply, but nothing had been revised before, so no threshold could be calibrated. These cases support no comparison of detectors.
+
+A screening of the same survey producer's other notices, under eligibility rules registered first, found four incidents with both versions served where five are required, so no detector ran. Three of them show what a publication can reveal. A combined rate was published halved: while older and newer days had been computed differently, a cumulative series fell in \dpStatesDown{} states, and once every day was halved it fell in none. As registered, that check also fired on \dpOtherFired{} of \dpOtherIssues{} other publications, ordinary source revisions, in at most \dpOtherStates{} states; setting them apart by the number of states is a choice made afterwards. A national rate came out thousands of times too large: a physical bound and a comparison with the state rates, computed by a separate path, found \dpNatFound{} of the \dpNatIssues{} affected publications without any history (only one unaffected publication serves as a negative control). Duplicate survey weights moved values by a few per cent, and the tested statistic did not show it. These readings were broken down after the registered tallies and describe three incidents of one producer.
+
+\paragraph{A second producer read as issued}
+The ALFRED archive keeps what the Federal Reserve Board published on each day. Of \frCandidates{} notices screened under rules registered first, \frIncidents{} were recovered (\frCells{} cells that differ between versions), meeting the five-incident rule by notice count but not on the three that plainly place the fault in the Board's processing. A bond rate stayed stale for \frBondCells{} weekly releases, each already holding the earlier weeks. On one day every exchange rate was wrong and the dollar indexes computed from them moved alike; a jump check flagged \frAugJump{} of \frAugCells{} wrong cells, and an outside source saw more (Section~\ref{sec:discussion}). These are natural cases of history and computed fields carrying the fault, not a natural version of the propagation study.
+
+\paragraph{Partial and complete propagation}
+The halved rate could not be checked on an independent natural fault: two World Bank errata state a wrong scale, but neither faulty state is recoverable from the public archives: those dated before the correction either precede the affected release or were rebuilt afterwards. A registered replication therefore injected scale faults into the value added and expenditure series of \wdCountries{} countries (World Development Indicators; this is injected, not natural, evidence), with thresholds at the fault-free 95th percentile between countries. Detection followed which fields were scaled more than how many years. With value added and expenditure scaled by $1000$ and GDP left right, the largest year-on-year step found \wdStepPartial{} of countries while some years were still right and \wdStepFull{} once all were wrong, whereas the parts against GDP found every country throughout, also at a factor of $2$ (\wdPartsTwo{}). With every amount scaled in every year, the tested relations are preserved (\wdAllInternal{} flagged, the false-alert level) and an earlier correct release found \wdAllHistory{}; this follows from multiplication and assumes that release does not already hold the fault. Calibration set the magnitude that could be seen: the largest step over sixteen years has a fault-free cut-off of about a \wdStepFold{}-fold change, the earlier release about \wdHistoryFold{}-fold.
+
+Propagation across countries need not lower detection smoothly (Figure~\ref{fig:propagation}). A comparison of each country's change with the median change of all found every affected country up to a quarter affected, flagged every country at half, pointed at the unaffected ones beyond it and, with all affected, flagged them at the background rate only. Over time, a step from the year before flagged the onset and the recovery, and between them only the background share: it answers to the discontinuity, not to the wrong value. The turn at half is a property of a comparison with a median under these conditions, not of detectors in general.
+
+These thresholds were set on the countries they were read on. Set instead on other countries, the one-year checks alerted on \wdCalOtherLo{} to \wdCalOtherHi{} of fault-free countries; set on 2001 to 2007 and read on 2008 to 2015, on \wdCalPastLo{} to \wdCalPastHi{}, with the ten-fold fault still found in every faulty country. Both assume a clean calibration sample. With a tenth of the countries faulty throughout the calibration years, the check that sees a constant factor (parts against GDP) fell to \wdCalDirtyPartsLo{}--\wdCalDirtyPartsHi{}, whereas the step and the comparison of steps, to which such a factor is invisible, were unaffected.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/propagation.png}
+\caption{Injected ten-fold scale fault in value added and expenditure series, GDP left right. Top: by share of countries affected. Bottom: with every country affected for four years. Peer comparison: distance from the median change of all countries.}
+\label{fig:propagation}
+\end{figure}
+
+\paragraph{Documented relations on the same incidents}
+After the detector comparison of Section~\ref{sec:rq2}, a second registered comparison stated what the producer documents: quarters summing and months averaging to the year, the implied deflator, sub-items summing to items and the labour-force identity, applied to series identified by their titles. A relation read a wrong value in \ocUnits{} incidents and was broken by the fault alone in \ocBreaking{}; the other faults preserved every relation that read them. Counted over all wrong values, those no relation reads being missed, the check flagged a mean \ocAllRecall{} per incident, which is no more than generic detectors reach. On the cells the relations cover, a check with nothing fitted ranked wrong values better than classical detectors (\ocCheck{} against \ocClassical{}), partly because those fell below chance, and giving the detectors the residuals showed no clear gain in ranking (\ocResidLo{} to \ocResidHi{}). The check also flagged \ocRawFalse\pct{} of unchanged values, against an expectation of almost none: titles had attached flow identities to balance-sheet positions. Dropping relations that the previous release already violated, a reading chosen after the results, left \ocScreenedFalse\pct{} and kept both detections in part. Documented knowledge therefore helped only where it was also assigned to the right series and the fault did not move all of a relation's terms together.
+
+A third registered comparison asked whether the titles themselves were the weakness. Relations were rebuilt from the office's published tables (classification codes, accounting codes and the structure of the labour-market and national-accounts tables) and committed with the protocol before any incident file was read with them. The tables attached a relation to far fewer wrong values than the titles did (\omTables\pct{} against \omTitles\pct{}), because they show only part of each release. They covered \omNew{} wrong values that the titles did not, of which \omNewBroken{} broke a relation. Under both mappings together, \omPreserved\pct{} of all wrong values left every relation true, \omNone\pct{} took part in none and \omBroken\pct{} broke one. A broken relation is not yet a detected fault: counted after the results, \omSpecific{} of the \omBrokenCount{} values in a broken relation were in one that held once the value was corrected (\omSpecificShare\pct{} of all wrong values), and \omAlsoBroken{} were in one that stayed broken. The values in no relation may have relations that fuller metadata would declare, so this comparison does not show that assignment was harmless. The tables are current editions, obtained after the incidents, and not metadata that a check running at the time could be assumed to have had. On the values that both mappings covered (\omCommonUnits{} incident clusters), the table relations flagged about as large a share of wrong values as the titles and fewer unchanged ones (\omCommonFarTables\pct{} against \omCommonFarTitles\pct{}). Keeping only relations that the preceding release satisfied lowered false alerts further but lost recall (\omRecallBoth{} to \omRecallScreened{}). The comparison is retrospective and exploratory, on incidents already read.
+
+A protocol frozen before the data files were downloaded then applied the question to \unNotices{} correction notices of \unDatasets{} datasets that had not been read before (\unClusters{} incident clusters with wrong values). The identity rules were written from series titles only, and period aggregations were kept where the preceding release satisfied them. On average over clusters, \unCoverage\pct{} of wrong values took part in a relation, \unViolated\pct{} in a broken one and \unSpecific\pct{} in one that held once the value was corrected. The verdict fixed in advance is inconclusive: the specific share is low, but the relations cover fewer than half of the wrong values, and several identity rules were already broken on the preceding release, so a missing relation cannot be told from an incomplete mapping. With declared identities alone, coverage was \unDeclared\pct{} and no violation was specific to a fault.
+
+\subsection{Calibration, references and pipelines}
+\paragraph{Calibration with short histories}
+A further registered study recalibrated the retained load scores of \csClusters{} exposed tables with $148$ to $200$ validation loads, at a level of $0.05$ and without refitting a detector. A split-conformal rank cutoff is finite only from $19$ clean observations at this level; below that the standard rule must abstain. This limit is specific to the rank rule: a linear quantile returns a threshold from fewer observations, but its false-alert rate for rules was \csLinearSixteenFar{} at $16$. At $20$ observations, across four detectors, a frozen rank cutoff alerted on \csFrozenFarLo{} to \csFrozenFarHi{} of unchanged loads; rolling and weighted cutoffs alerted on \csRollingFarLo{} to \csRollingFarHi{} and \csWeightedFarLo{} to \csWeightedFarHi{}, but recalled only \csRollingRecallLo{} to \csRollingRecallHi{} and \csWeightedRecallLo{} to \csWeightedRecallHi{}, because faulted loads entered their history. An adaptive level updated only on loads later confirmed unchanged gave rules \csAdjRecall{} recall at \csAdjFar{} false alerts (retrospective matched reading: \csMatchedRecall{} at \csMatchedFar), abstaining on \csAdjAbstain\pct{} of loads; it needs labels after scoring that a deployment may not have. No method without labels kept both the level and most of the recall. No distribution-free statement holds under drift, and these are injected faults.
+
+A second registered study separated the two causes of the excess, using the same retained scores. When the clean loads are redrawn without regard to their order, they are exchangeable by construction and the rank cutoff behaves as theory predicts: the share of single histories whose false-alert rate stays within twice the level is \hlMixTwentyLo{} to \hlMixTwentyHi{}\pct{} with 20 loads and \hlMixFortyLo{} to \hlMixFortyHi{}\pct{} with 40, across the three detectors with continuous scores. Read in their actual order, the same loads give \hlOrderFortyLo{} to \hlOrderFortyHi{}\pct{} with 40 loads and still only \hlOrderLongLo{} to \hlOrderLongHi{}\pct{} with 140. Time order adds \hlCostLo{} to \hlCostHi{} to the mean false-alert rate, with an interval above zero for every detector, rules included, and every length. A longer history lowers the excess and does not remove it. The loads are mostly cut from tables, so their order is row order and the effect mixes drift with dependence between neighbouring loads.
+
+A further registered analysis therefore kept apart the \tcSources{} sources whose order is the time of observation, and redrew blocks of neighbouring loads to separate dependence within a block from change over longer distances. On those sources, with 40 clean loads, the mean false-alert rate is \tcRecordedLo{} to \tcRecordedHi{} in recorded order against \tcMixedLo{} to \tcMixedHi{} when exchangeable, across four detectors. At blocks of ten loads, slow change adds \tcLongLo{} to \tcLongHi{} and local dependence \tcLocalLo{} to \tcLocalHi{}. Slow change was present and the larger part in half of the sixteen combinations of detector and history length; local dependence was never the larger. The split depends on the block length, twelve sources give wide intervals, and nothing here identifies why a source changes. Sources whose sorting column is not a load history also exceed the level, which cannot be called drift.
+
+\paragraph{Faults at pipeline stages, with an imperfect reference}
+A further registered study ran one pipeline (filter, join, amount) over three transaction tables, put a fault at the extract, transform or load stage, or upstream of the source, and gave reconciliation checks a copy of the source and mapping that was late, corrected, incomplete or out of date. All faults are injected. Test loads are \srRetailLoads{} retail days, \srFinesLoads{} weeks of road fines and \srSalesLoads{} days of property sales. Cutoffs hold a nominal $5\pct{}$ false-alert rate on calibration loads. Volume, profile and isolation-forest monitors of the output alerted on faulted loads about as often as on clean ones, even with a fifth of the records missing (volume monitor: recall \srVolRecall{}, false alerts \srVolFar{}), because loads differ by large factors from one period to the next; a declared key constraint did find every repeated record. With an exact reference record reconciliation finds what the pipeline changed and nothing upstream, which follows from its definition. With an imperfect one (Table~\ref{tab:staged}, in the appendix), alerting on any difference raises false alerts to at least \srZeroFarLo{} wherever every load holds an imperfection. A calibrated cutoff restores the rate and hides faults smaller than the usual disagreement; a burst of corrections at ten times the usual rate then alerts on at least \srBurstFarLo{} of the clean burst loads; and a fault present in every load, calibration included, is absorbed (recall \srPersistLo{} to \srPersistHi{} with an exact reference, against $1.00$ when any difference alerts). Comparing keys only is unaffected by late corrections and mappings and sees no wrong value.
+
+The assumed disagreement, a small share of every load, is not what one real source does. Across successive releases of two monthly PUDL tables (\orLoads{} loads), at least \orUnchanged\pct{} of loads had no change above $0.1\pct{}$, and one release changed storage types and moved nearly every value by rounding. A registered replay took the earlier release as the output, the later one as the reference and injected faults into the output (Table~\ref{tab:reference}; threshold $0.1\pct{}$, chosen retrospectively). A strict comparison alerts on exactly the loads that hold a disagreement, here at most \crStrictFarMax{} in any release pair. A $5\pct{}$ cutoff calibrated on earlier pairs keeps the recall on generation with fewer false alerts, and on boiler fuel saves little and loses much: it is set by the few heavily revised loads and finds $1\pct{}$ of values multiplied by $1.1$ in only \crBoilerCalScaled{} of them. With exact equality, a cutoff that has seen the storage change finds $5\pct{}$ faults in almost no later load. A fault present in every load is again absorbed (recall at most \crPersistHi{}). A rule with a third answer, ``cannot tell'' when every disagreement falls on keys a revision log lists, finds at least \crLogRecall{} of $5\pct{}$ faults and abstains on at most \crAbstain\pct{} of clean loads. Its false alerts are zero by construction with a complete log; losing one entry in ten brings them back to as much as \crLossyFar{}. That log is privileged: it is built from both releases.
+
+A second registered replay covered three further producers with public version history: the Census Bureau's workforce indicators (six states), the Johns Hopkins county series and the Italian Civil Protection province series. \emph{The concentration of revisions did not generalise.} A material disagreement appears in \prLehdLoads\pct{} of workforce loads (\prLehdRecords\pct{} of records) and \prJhuLoads\pct{} of county loads, and almost never in the province series. Where every load is revised, a strict comparison alerts on every clean load and a percentile cutoff misses its $5\pct{}$ budget (false alerts \prLehdPctFar{} and \prJhuPctFar{}) with a recall of \prLehdPctRecall{} and \prJhuPctRecall{}: counting disagreeing records then detects nothing useful at $1\pct{}$. Changing the unit helps on one of them: strict comparison of totals by age group finds $1\pct{}$ lost records in \prLehdAggRecall{} of workforce loads with false alerts of \prLehdAggFar{}, revisions largely cancelling in totals, though it finds $1\pct{}$ multiplied values in only \prLehdAggScaled{}. On every producer a change below the tolerance is invisible, and a change just above it is found as often as a far larger one, since the score counts records. With a complete log, a fault placed on revised records is never recognised: the rule abstains. Johns Hopkins also publishes its own list of corrections. Two of the ten release pairs use an older location format and match no entry, a failure of identifier matching and not of the list. Over the \prLogMatchedPairs{} pairs that match, at least \prLogChanged\pct{} of the listed records present in both versions did change (checked after the results), but the list holds at most \prLogListed\pct{} of the records that changed, and used as published it leaves false faults at \prPublishedMatchedFar{}.
+
+A further registered replay asked whether reading the size of disagreements helps where almost every load is revised. It did not, for the scores tried. The primary score, the share of records that differ by more than the 99th percentile of earlier differences, finds nothing on either producer: absent records count as the largest size and are numerous enough to set that percentile, a fault of its specification, which was not then retuned. The maximum and upper percentile of sizes saturate for the same reason, so their failure says nothing either. A second protocol, registered afterwards, measured only the values present on both sides, without a ceiling. A $10\pct{}$ change of $1\pct{}$ of records is still not found by this measure (recall \vsChangeLehd{} on workforce data and \vsChangeJhu{} on the county series), because ordinary revisions are larger; values set to zero are found (\vsZeroLehd{} and \vsZeroJhu{}). What helps on workforce data is the unit compared: keys alone find $1\pct{}$ lost records in \saKeyMissing{} of loads, and totals by group, calibrated to $5\pct{}$, in \saGroupMissing{} (false alerts \saGroupMissingFar{}) and $5\pct{}$ of values multiplied by $1.1$ in \saGroupScaled{}. On the county series a deployable cutoff on totals finds \saJhuGroupMissing{} of the lost-record loads.
+
+\paragraph{Rules and learned stages together}
+A pilot of pipelines that add learned detectors to declared rules reported higher recall; its threshold was later found to be set too low. The corrected follow-up cuts \hfClusters{} exposed tables into loads of 24 rows (one further table failed to load and stays listed). Table~\ref{tab:hybrid} reports three paired contrasts against the rules. At the thresholds set on validation loads, recall is \hfRecallPtsLo{} to \hfRecallPtsHi{} points higher and false alerts \hfFarPtsLo{} to \hfFarPtsHi{} points higher. Matched at a $5\pct{}$ false-alert rate on the test labels (retrospective), recall is \hfMatchedPtsLo{} to \hfMatchedPtsHi{} points, with \hfMatchedBelow{} of the three intervals below zero and one spanning it. No method held the nominal $5\pct{}$. Some injections left a load unchanged; counting them as clean, as faulty or as first run moves no figure by more than 0.003. No pipeline is shown to do better at equal false alerts. The learned stage helps where the rules are weak and loses detections where they are nearly perfect. A later registered study gave rules and a nearest-neighbour detector separate alert channels, their shares of a $5\pct{}$ validation budget chosen on faulted validation loads. On \chClusters{} tables recall rose from \chRulesRecall{} to \chRecall{} (difference \chGain, interval \chGainLo{} to \chGainHi) and the false-alert rate from \chRulesFar{} to \chFar{} (difference \chCost, \chCostLo{} to \chCostHi). No benefit is therefore shown; the channels were not compared at equal false-alert rates, so none is excluded there either.
+\begin{table*}[t]
+\caption{Short loads: hybrid pipeline minus declared rules, in percentage points, with 95\% cluster-bootstrap intervals over \hfClusters{} tables. Nine contrasts, no multiplicity correction (exploratory).}
+\label{tab:hybrid}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\ltop
+\hd{Pipeline} & \hd{Recall at matched 5\% false alerts} & \hd{Recall at validation threshold} & \hd{False-alert rate at that threshold}\\
+\lmid
+\tabHybrid
+\lbot
+\end{tabular}
+\end{table*}
+
 \section{Platform Components}
 \label{app:platform}
 \begin{table}[t]
