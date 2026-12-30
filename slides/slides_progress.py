@@ -72,6 +72,48 @@ def build(by_key, d):
 
     rows = [
         [
+            "Data validation",
+            "Deequ, Redyuk et al., Gate",
+            "checks and alerts on new batches",
+        ],
+        [
+            "Error detection",
+            "Abedjan et al., Raha, REIN",
+            "no single tool dominates",
+        ],
+        [
+            "Detector benchmarks",
+            "ADBench; TSB-AD; Bouman et al.",
+            "the best method depends on the data",
+        ],
+        [
+            "Rankings and selection",
+            "Dehghani et al.; Ma et al.",
+            "rankings can follow the tasks chosen",
+        ],
+        [
+            "Error generation",
+            "BART; Jung et al.",
+            "how errors are made shapes results",
+        ],
+    ]
+    deck.add(
+        "related",
+        "paper",
+        "State of the art",
+        "Each line of work answers part of the question",
+        table(["Line of work", "Examples", "What it shows"], rows, "l")
+        + '<div class="abs" style="left:80px;top:740px;width:1440px;font-size:24px">This thesis combines them for data-quality checks: a unit per data shape, the information each method reads, a stated operating point and the source as the unit of inference. The literature search was not systematic.</div>',
+        [
+            "What is already known. Tools such as Deequ validate data as it arrives, and some research learns checks from past batches. Work on error detection finds that no single tool wins, and that tools differ by what they are allowed to read.",
+            "Large detector benchmarks show that the best method depends on the data, and other work shows that rankings can change with the tasks chosen. Finally, when real labels are missing, how you create errors shapes what you measure.",
+            "What I add is not a new detector. It is putting these together for data-quality checks and stating, for each comparison, what was read and at which operating point. I did not run a systematic review, and I read several of these works only in part.",
+        ],
+        layout="table",
+    )
+
+    rows = [
+        [
             "Which detector family finds more faults: rules, classical or neural?",
             "Compare at the same number of alerts",
         ],
@@ -182,20 +224,12 @@ def build(by_key, d):
         "Finding 3",
         "Finding 3: references and thresholds fail in identifiable ways",
         table(["What was relied on", "What happened"], rows, "l")
-        + '<div class="abs" style="left:80px;top:700px;font-size:22px">Exploratory, with different data per row; some rest on a single producer.</div>',
+        + '<div class="abs" style="left:80px;top:745px;font-size:22px">Exploratory, with different data per row; some rest on a single producer.</div>',
         [
             "Third finding: the things a check relies on can fail, and we can say how.",
             "A history that already contains the error makes the error look normal. A threshold set on past loads does not hold as well when loads are read in their recorded order. Documented accounting relations help only where they cover the wrong value. Sources that revise their own figures break a simple comparison. And combining detectors did not help. These negative results are part of the contribution. Each rests on limited data, sometimes a single producer.",
         ],
         layout="table",
-    )
-
-    reuse(
-        "detectability",
-        [
-            "Putting the findings together gives an order of questions to ask about any check. How is the fault made. What does the check read. Did anything it relies on escape the fault. How is the decision taken. And what exactly is claimed.",
-            "If an early condition fails, no later step can repair it. This is a way of organising the evidence. It is not a validated predictive model, and I do not present it as one.",
-        ],
     )
 
     cols = [
@@ -216,6 +250,7 @@ def build(by_key, d):
                 "Rankings depend on the protocol",
                 "What is read bounds what is found",
                 "References and thresholds can fail",
+                "A way to order the conditions of detection",
             ],
         ),
         (
