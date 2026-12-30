@@ -39,7 +39,9 @@ def build(by_key, d):
         return min(values), max(values)
 
     mix, order = span("exchangeable"), span("recorded")
-    unread = _report("unseen_constraints_2026-12-30")["summary"]["kept"]
+    summary = _report("unseen_constraints_2026-12-30")["summary"]
+    unread = summary["kept"]
+    declared = 100 * summary["declared only"]["coverage"]["mean"]
 
     def reuse(key, notes, **over):
         deck.slides.append(dict(by_key[key], notes=notes, **over))
@@ -83,7 +85,7 @@ def build(by_key, d):
         ],
         [
             "Error detection",
-            "Abedjan et al., Raha, REIN",
+            "Abedjan et al., REIN",
             "no single tool dominates",
         ],
         [
@@ -94,7 +96,7 @@ def build(by_key, d):
         [
             "Rankings and selection",
             "Dehghani et al.; Ma et al.",
-            "rankings can follow the tasks chosen",
+            "rankings depend on tasks; label-free selection is hard",
         ],
         [
             "Error generation",
@@ -111,7 +113,7 @@ def build(by_key, d):
         + '<div class="abs" style="left:80px;top:740px;width:1440px;font-size:24px">This thesis combines them for data-quality checks: a unit per data shape, the information each method reads, a stated operating point and the source as the unit of inference. The literature search was not systematic.</div>',
         [
             "What is already known. Tools such as Deequ validate data as it arrives, and some research learns checks from past batches. Work on error detection finds that no single tool wins, and that tools differ by what they are allowed to read.",
-            "Large detector benchmarks show that the best method depends on the data, and other work shows that rankings can change with the tasks chosen. Finally, when real labels are missing, how you create errors shapes what you measure.",
+            "Large detector benchmarks show that the best method depends on the data. Other work, on supervised learning, shows that rankings change with the tasks chosen, and for outlier detection that choosing a model without labels did not work well. Finally, when real labels are missing, how you create errors shapes what you measure.",
             "What I add is not a new detector. It is putting these together for data-quality checks and stating, for each comparison, what was read and at which operating point. I did not run a systematic review, and I read several of these works only in part.",
         ],
         layout="table",
@@ -190,7 +192,7 @@ def build(by_key, d):
             "First finding: no family wins in general. These are the same tables and faults, read three ways.",
             "[step 1] Averaging every member of each family, rules lead classical detectors by about nineteen points of recall.",
             "[step 2] Choosing each family's member on other tables, as a deployment would, there is no clear difference, which does not show that the two are equivalent.",
-            "[step 3] Picking the best member after seeing the results, classical detectors lead. So the conclusion depends on how the question is asked. With family averages the fault mechanism changes it too: a thirty-fold scale error favours rules, a small shift favours learned detectors. Twenty-five tables, from one platform, several with no stated origin, so the intervals are descriptive. Injected faults, exploratory.",
+            "[step 3] Picking the best member after seeing the results, classical detectors lead. Part of this is family size, seven classical detectors against two rules: with two members per family, rules lead whichever way the member is chosen. So the conclusion depends on how the question is asked. With family averages the fault mechanism changes it too: a thirty-fold scale error favours rules, a small shift favours learned detectors. Twenty-five tables, from one platform, several with no stated origin, so the intervals are descriptive. Injected faults, exploratory.",
         ],
         title="Finding 1: the ranking depends on how it is asked",
     )
@@ -199,7 +201,7 @@ def build(by_key, d):
         "etl-faults",
         [
             "Second finding: on real faults, generic detectors are weak. These are processing errors that an open energy pipeline fixed, recovered from its public releases. Averaged over six incidents, four generic detectors stay close to chance; each finds one or two, mostly where values are missing, and none can score a row that is not there. The labels are differences between two releases of one producer.",
-            "What helped was something to compare with: the previous release, the source form, the input tables. Those checks were written after the faults were known, so they are case studies. On a second producer, a statistics office, detectors were weak as well, and worst where the previous release already held the error.",
+            "What helped was something to compare with: the previous release, the source form, the input tables. Those checks were written after the faults were known, so they are case studies. On a second producer, a statistics office, detectors were weak as well, and, when they were also given the previous release, worst where that release already held the error.",
         ],
         title="Finding 2: generic detectors are weak on real pipeline faults",
     )
@@ -211,11 +213,11 @@ def build(by_key, d):
         ],
         [
             "Threshold set on 40 clean loads",
-            f"false alerts within twice the target in {mix[0]:.0f} to {mix[1]:.0f}% of sources if order is shuffled, {order[0]:.0f} to {order[1]:.0f}% in time order ({n_time} time-ordered sources)",
+            f"false alerts within twice the target in {mix[0]:.0f} to {mix[1]:.0f}% of shuffled histories, {order[0]:.0f} to {order[1]:.0f}% in time order ({n_time} sources; three learned or distance detectors)",
         ],
         [
-            "The producer's accounting relations",
-            f"reach only part of the wrong values: {100 * unread['coverage']['mean']:.0f}% on average over {unread['coverage']['clusters']} incidents not examined before; inconclusive",
+            "Accounting relations: declared, plus period sums inferred from history",
+            f"cover on average {100 * unread['coverage']['mean']:.0f}% of an incident's wrong values over {unread['coverage']['clusters']} incidents not examined before (declared alone {declared:.0f}%); inconclusive",
         ],
         [
             "Sources that are later revised",

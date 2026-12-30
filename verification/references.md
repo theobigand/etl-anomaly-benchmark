@@ -73,7 +73,7 @@ résultats expérimentaux de la thèse ne sont pas concernés.
 | `shankar2023gate` | arXiv 2303.06094 in full, CIKM title page (2026-12-26) | partition unit, precision at 90 percent recall |
 | `mahdavi2019raha` | author copy (2026-12-26): abstract and method passages | cell unit, about 20 labelled tuples |
 | `abdelaal2023rein` | arXiv 2302.04702 (2026-12-26): introduction to method, result summaries | cell-level metrics, 14 datasets |
-| `bouman2024howmany` | arXiv 2305.00735v1 (2026-12-26), most of the preprint; journal text not read | 32 algorithms, 52 datasets |
+| `bouman2024howmany` | arXiv 2305.00735v1 (2026-12-26), most of the preprint; JMLR 25 version (2026-12-30), abstract and results passages | 33 algorithms, 52 datasets (journal version); Extended Isolation Forest recommended when the type is unknown |
 | `jiang2023adgym` | arXiv 2309.15376 (2026-12-26), most of the paper | design-choice study |
 | `liu2024tsbad` | NeurIPS 2024 paper (2026-12-26): abstract and evaluation passages | 1,070 series, main finding |
 | `komeili2026adaptive` | arXiv 2612.00456v1 in full (2026-12-26) | injected labels used for selection |
@@ -83,6 +83,8 @@ résultats expérimentaux de la thèse ne sont pas concernés.
 | `cameron2006bootstrap` | UC Davis working paper 06-21 (2026-12-26), selected passages; journal version not read | few clusters and percentile bootstrap |
 | `campos2016workshop` | CEUR-WS 1670 paper 55 (2026-12-26), in full (summary) | evaluation measures for outlier detection |
 | `arocena2015bart` | PVLDB 9(2) PDF, vldb.org (2026-12-27), abstract and introduction; Crossref record | errors introduced into clean databases under denial constraints, with control over detectability |
+| `emmott2015meta` | arXiv 1503.01158 (2026-12-30): abstract and introduction | benchmark construction varied; design affects results |
+| `gargouri2026oracles` | arXiv 2612.23535, 15 December 2026 preprint (2026-12-30): abstract and first three pages | same-observation and total-variation propositions for validation; concurrent work |
 | `jung2025errormodels` | Crossref record and abstract (2026-12-27); article body not read | error sampling mechanisms decoupled from error types; earlier models called oversimplified |
 | `song2007conditional` | publisher metadata and abstract through a web search (2026-12-27); article body not read | scoring some attributes given the others |
 | `rekatsinas2017holoclean` | arXiv 1702.00820 (2026-12-27): introduction, the worked example and passages on external data; other sections not read | repair combining integrity constraints, external dictionaries and statistics; external sources have limited coverage | |
