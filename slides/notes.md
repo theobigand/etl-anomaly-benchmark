@@ -412,7 +412,7 @@ This is the clearest figure of the exploratory programme. Each row is a fault ar
 
 Reference for questions, not spoken:
 
-Later check on other sources (exploratory): the same arms and detectors, unchanged, on 25 newly acquired tables from other catalogues give the same sign in 4 of 5 arms; every difference from the first panel has an interval that includes zero, so no replication is claimed. The 81 protected-reserve tables were not opened.
+Later check on other sources (exploratory): the same arms and detectors, unchanged, on 25 newly acquired tables from another repository (OpenML) give the same sign in 4 of 5 arms; every difference from the first panel has an interval that includes zero, so no replication is claimed. The 81 protected-reserve tables were not opened.
 
 Neural detectors on the same tables (exploratory, library defaults): six neural detectors were added to the 25 tables before any neural result existed. Three runs timed out (one detector, one table) and stay counted as failures, and that table is left out of the contrasts it is incomplete for (3 timeouts). The variability ratio of the neural contrasts to the rule-minus-classical contrast is 1.62 with an upper limit of 2.57, above the registered threshold of 1.5, so the single rule-versus-classical contrast stays the planning basis of any confirmatory design and the neural contrasts are secondary (3 of five arms would have passed the rule).
 

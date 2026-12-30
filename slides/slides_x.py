@@ -11,6 +11,8 @@ from kit import *
 AX0, AX1, VMIN, VMAX = 400, 1380, -0.15, 0.5
 
 
+RANKING_FOOT = "25 tables from one platform (OpenML), injected ten-fold scale error, 1 percent alert budget, 95 percent cluster-bootstrap intervals. Two value rules against seven classical detectors. Domain rules, which also read the clean table, are in neither family. With two members per family, rules lead under every choice. Exploratory."
+
 def _x(v):
     return AX0 + (v - VMIN) / (VMAX - VMIN) * (AX1 - AX0)
 
@@ -88,7 +90,7 @@ def build(deck, d):
         "[step 2] The repetition reruns the design on new clusters, all from one curator. The intervals are unadjusted bootstrap intervals.",
         f"[step 3] The sign matches in {len(d.TAB_ARMS) - len(exc)} of {len(d.TAB_ARMS)} arms. After Holm correction over the five arms only the registered fault and scale times thirty are distinguishable from zero. Exploratory; an interval that contains zero is not equivalence.",
         "Reference for questions, not spoken:",
-        f"Later check on other sources (exploratory): the same arms and detectors, unchanged, on {d.E5_PANEL} newly acquired tables from other catalogues give the same sign in {d.E5_SAME} of {d.E5_ARMS} arms; every difference from the first panel has an interval that includes zero, so no replication is claimed. The {d.E5_RESERVED} protected-reserve tables were not opened.",
+        f"Later check on other sources (exploratory): the same arms and detectors, unchanged, on {d.E5_PANEL} newly acquired tables from another repository (OpenML) give the same sign in {d.E5_SAME} of {d.E5_ARMS} arms; every difference from the first panel has an interval that includes zero, so no replication is claimed. The {d.E5_RESERVED} protected-reserve tables were not opened.",
         f"Neural detectors on the same tables (exploratory, library defaults): six neural detectors were added to the {d.E5_PANEL} tables before any neural result existed. Three runs timed out (one detector, one table) and stay counted as failures, and that table is left out of the contrasts it is incomplete for ({d.E6_TIMEOUTS} timeouts). The variability ratio of the neural contrasts to the rule-minus-classical contrast is {d.E6_K:.2f} with an upper limit of {d.E6_KUP:.2f}, above the registered threshold of 1.5, so the single rule-versus-classical contrast stays the planning basis of any confirmatory design and the neural contrasts are secondary ({d.E6_PASSING} of five arms would have passed the rule).",
         f"Tuned detectors on the same tables (exploratory): four classical detectors at library defaults, with eight label-free configurations and with the full grid, three predefined random seeds. On the registered arm tuning changes mean recall by {d.E7_TUNED:+.3f} and the full grid by a further {d.E7_EXT:+.3f}; only isolation forest gains clearly ({d.E7_IFOREST:+.3f}). Thirty-five local-outlier-factor runs on two large tables timed out and count as failures. Tuning costs several times the run time and leaves the planning contrast unchanged.",
         f"Cap, tuned neural detectors and factorial pilot (exploratory, three studies registered before their runs): on the eight largest exposed tables a cap of 5,000 training rows changes the classical detectors' mean recall by {d.E8_CLASS_FIVE:+.3f}; the detector explains {d.E8_DET_SHARE:.0f} percent of the variance and the cap {d.E8_CAP_SHARE:.1f} percent. Label-free tuning of four neural detectors changes mean recall by {d.E9_TUNED:+.3f} on the registered arm and {d.E9_SHIFT:+.3f} on the small-shift arm, without showing the best achievable neural performance. In the factorial pilot classical minus neural is {d.E10_CN_EQ:+.3f} at equal resources and {d.E10_CN_BEST:+.3f} at best achievable, and {d.E10_CHANGES} pairs of families change reading between the two. Rules are train-derived in this pilot; the domain-informed comparison is the next note and human cost is not measured.",
@@ -116,15 +118,15 @@ def build(deck, d):
         sv += T(px(v), 420, f"{100 * v:+.0f}" if v else "0", 22, "tx m", "middle") + line(px(v), 10, px(v), 385, "mut", sw=1)
     sv += line(px(0), 0, px(0), 390, "fg", dash=True, sw=3)
     for i, (key, name, sub_) in enumerate((("average", "Family averages", "every member counts equally"),
-                                           ("nested", "Member chosen on other tables", "what a deployment could do"),
-                                           ("retrospective_best", "Best member, chosen afterwards", "reads the test table; diagnostic only"))):
+                                           ("nested", "Detector chosen on other tables", "what a deployment could do"),
+                                           ("retrospective_best", "Best detector on the test", "reads the test table; diagnostic only"))):
         r, y = est[key], 60 + i * 130
         sv += G(T(0, y - 4, name, 30, w=700) + T(0, y + 30, sub_, 22, "tx m") +
                 line(px(r["low"]), y, px(r["high"]), y, "data", sw=6) + shape("c", px(r["mean"]), y, 13, "data") +
                 T(1440, y + 2, f"{100 * r['mean']:+.1f}", 46, "t-data", "end") +
                 T(1440, y + 34, f"{100 * r['low']:+.1f} to {100 * r['high']:+.1f}", 22, "tx m", "end"), i + 1, "rise")
     sv += T(px(0.1), 460, "Rules minus classical recall, percentage points; right of zero favours rules", 22, "tx m", "middle")
-    sv += G(TW(0, 530, "25 tables from one provider, registered injected fault, 1 percent alert budget, 95 percent cluster-bootstrap intervals. Two value rules against seven classical detectors. Domain rules, which also read the clean table, are in neither family. Exploratory.", 24, 112, "tx m"), 3, "rise")
+    sv += G(TW(0, 530, RANKING_FOOT, 24, 112, "tx m"), 3, "rise")
     body = svg(1440, 610, sv, "Rules minus classical recall under three ways of choosing the member that stands for a family", 80, 215)
     deck.add("ranking", "paper", "Central result", "Which family leads depends on how its member is chosen", body, [
         f"This is the central result, on one set of 25 tables and the same stored runs.",
