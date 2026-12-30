@@ -492,7 +492,7 @@ A second registered study ran the same detectors in time order on three annotate
 
 [step 1] The temporal representation helps the substations and hurts the compressor. Adopting it from a single dataset would have been wrong for another.
 
-[step 2] Thresholds calibrated on a past block do not keep their false-alert rate. The cloud telemetry intervals include chance, the compressor has only three failures in its evaluation block, and these are operations data, not data-quality faults.
+[step 2] Thresholds calibrated on a past block do not keep their false-alert rate. The cloud telemetry intervals include chance, the compressor has only three failures in its evaluation block, and these are operations data, not data-quality faults. Judged as events, onsets or states, the same alerts score very differently; a different detector order at equal false alerts is not shown.
 
 ## 43  Recalibration lowers false alerts, and on one dataset the recall with them  (table, paper, 2 steps)
 

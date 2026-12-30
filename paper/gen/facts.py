@@ -1250,6 +1250,11 @@ put("unCoverage", 100 * _uk["coverage"]["mean"], ".0f")
 put("unViolated", 100 * _uk["violated"]["mean"], ".1f")
 put("unSpecific", 100 * _uk["specific"]["mean"], ".1f")
 put("unDeclared", 100 * _un["summary"]["declared only"]["coverage"]["mean"], ".0f")
+_do = json.loads((ROOT / "verification/evidence/detection_objectives_2026-12-30/report.json").read_text())
+for _d, _n in (("predist", "Predist"), ("ibm", "Ibm")):
+    _a = [a for a in _do[_d]["stored"]["arms"] if (a["unit"], a["input"], a["mode"]) == ("batch", "raw", "frozen")]
+    for _k, _m in (("event", "Event"), ("state", "State"), ("event_chance", "Chance")):
+        put(f"do{_n}{_m}", sum(a[_k] for a in _a) / len(_a), ".2f")
 _c = _om["analysis"]["common"]
 put("omCommonUnits", _c["units"], "d")
 put("omCommonFarTables", 100 * _c["false_alerts"]["mean"]["check/tables"], ".1f")
