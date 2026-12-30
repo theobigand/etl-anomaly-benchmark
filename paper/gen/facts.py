@@ -1255,6 +1255,11 @@ for _d, _n in (("predist", "Predist"), ("ibm", "Ibm")):
     _a = [a for a in _do[_d]["stored"]["arms"] if (a["unit"], a["input"], a["mode"]) == ("batch", "raw", "frozen")]
     for _k, _m in (("event", "Event"), ("state", "State"), ("event_chance", "Chance")):
         put(f"do{_n}{_m}", sum(a[_k] for a in _a) / len(_a), ".2f")
+_co = json.loads((ROOT / "verification/evidence/causal_objectives_2026-12-30/report.json").read_text())
+_pairs = [p for d in _co["datasets"].values() for p in d.values()]
+put("coLo", 100 * min(p["achieved_rates"][0] for p in _pairs), ".1f")
+put("coHi", 100 * max(p["achieved_rates"][1] for p in _pairs), ".0f")
+put("coUnequal", sum(not p["comparable"] for p in _pairs), "d")
 _c = _om["analysis"]["common"]
 put("omCommonUnits", _c["units"], "d")
 put("omCommonFarTables", 100 * _c["false_alerts"]["mean"]["check/tables"], ".1f")

@@ -139,11 +139,10 @@ def build(deck, d):
 
     # ---------------------------------------------------------------- 6 contributions
     V, O = F["verification"], F["observability"]
-    contrib = [("1", "A provenance-grouped corpus with a stage-by-stage readiness registry", 1),
-               ("2", f"A protocol engine and an {R['detector_cells_total']}-cell detector applicability matrix", 1),
-               ("3", "A platform around it: data engineering, orchestration, MLOps, observability, AIOps, analytics", 2),
-               ("4", f"A live {O['e2e_steps_verified']}-step observability run and exploratory AIOps on {F['aiops_v2']['episodes_total']} synthetic episodes", 3),
-               ("5", f"Risk-tiered verification: {V['fast_tests']} tests, {V['faults']} deliberate faults", 4)]
+    contrib = [("1", "Family rankings depend on the protocol: fault, member chosen, threshold", 1),
+               ("2", "What a method reads bounds what it finds", 2),
+               ("3", "References, constraints and calibration fail in identifiable ways", 3),
+               ("4", "An account of the conditions of detection, not a validated predictor", 4)]
     lst = ""
     for i, (a, b, st) in enumerate(contrib):
         lst += D(f'<div style="display:flex;gap:22px"><div style="font:700 54px/1 var(--head);width:48px;color:var(--data)">{a}</div><div class="txt" style="width:560px;font-size:25px">{esc(b)}</div></div>',
@@ -163,12 +162,12 @@ def build(deck, d):
         pl += G(pill(c_ * 250, 350 + r_ * 86, 232, 72, lab, role, 22), 2 if i < 3 else 3, "rise", d=c_ * 50)
     pl += G(f'<rect x="0" y="530" width="740" height="70" rx="12" class="k s-ok" style="stroke-width:4"/>' + T(370, 575, "Risk-tiered verification across both planes", 24, "", "middle"), 4, "rise")
     body = lst + svg(780, 610, pl, "Two planes: benchmark and platform, with verification across both", 760, 232)
-    deck.add("contrib", "blue", "Contributions", "Five contributions on two separated planes", body, [
-        "I claim five contributions, and the diagram shows where each one lives.",
-        "[step 1] The benchmark plane is the scientific part: a corpus registry with provenance, a protocol engine that fixes the evaluation unit, and the detectors evaluated under an alert budget. The scientific core is fingerprinted, and platform packages stay outside its dependency lock, so adding a platform component should not silently change a scientific result.",
-        "[step 2] The platform plane is the engineering part: data engineering, orchestration, MLOps, observability, AIOps and analytics.",
-        "[step 3] The fourth contribution is evidence for the platform: a live observability run of eleven verified steps and an exploratory AIOps study on synthetic episodes.",
-        "[step 4] The fifth is verification. It runs across both planes and gives bounded assurance about the code. It is not evidence that the science is valid, and I keep those two things separate.",
+    deck.add("contrib", "blue", "Contributions", "Four findings, from a benchmark kept apart from its platform", body, [
+        "I claim four contributions, all exploratory. The diagram shows the machinery behind them, which is not itself a finding.",
+        "[step 1] First, family rankings depend on the protocol. The benchmark that shows it has a corpus registry with provenance, a protocol engine that fixes the evaluation unit, and detectors compared under an alert budget.",
+        "[step 2] Second, what a method reads bounds what it finds. The scientific core is fingerprinted, and the platform packages stay outside its dependency lock.",
+        "[step 3] Third, references, constraints and calibration fail in identifiable ways. The platform, on synthetic data only, is engineering context.",
+        "[step 4] Fourth, an account of the conditions of detection, partly from definitions, not validated as a predictor. Verification runs across both planes; it assures the code, not the science.",
     ], steps=4, layout="two-plane diagram")
 
     # ---------------------------------------------------------------- 7 section: corpus

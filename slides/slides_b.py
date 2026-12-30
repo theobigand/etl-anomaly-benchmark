@@ -406,7 +406,7 @@ def build(deck, d):
 
     # ---------------------------------------------------------------- answers to the research questions
     ans = [("Families", "No family wins in general: it depends on the mechanism, on what a method reads and on the member chosen. Rules given domain knowledge lead by the widest margin."),
-           ("Faults", "Mechanism and severity decide the sign. On real pipeline faults, a reference outside the table found what generic detectors missed."),
+           ("Faults", "Mechanism and severity decide the sign. On real pipeline faults generic detectors were weak; a reference outside the table found some of the rest."),
            ("Threshold", "Time order raises false alerts above the level set; in random order about 40 loads suffice. With a revised reference, no one rule suits all."),
            ("Cost", "Typical runs take about a second; nested pooled paths are the cost outlier. No claim about production scale.")]
     sv = ""
@@ -494,13 +494,13 @@ def build(deck, d):
     body = (svg(1600, 900, G('<circle cx="1420" cy="560" r="250" style="fill:#0d0f3a"/>', 1, "pop") + G('<circle cx="1420" cy="560" r="135" style="fill:#ff6f4f"/>', 2, "pop") + G('<circle cx="1420" cy="560" r="50" style="fill:#2326c9"/>', 3, "pop"), "Concentric ink, coral and blue circles", 0, 0) +
             '<div class="abs" style="left:80px;top:160px;width:1400px">'
             + 
-            D('<div style="font:700 70px/1.06 var(--head);width:1300px">The load, not only the row, is a unit of fault detection.</div>', 1, "rise") +
+            D('<div style="font:700 70px/1.06 var(--head);width:1300px">A check finds only what it can read, and rankings follow the protocol.</div>', 1, "rise") +
             D(f'<div class="lead" style="margin-top:44px;width:1000px">The corpus of {n_g} groups, the protocol engine and the platform are built, checked and documented.</div>', 2, "rise") +
             D(f'<div class="lead" style="margin-top:20px;width:1000px">Which family leads depends on the fault, on the information read and on how a member is chosen. Exploratory: no confirmatory run.</div>', 3, "rise") + '</div>')
     deck.add("conclusion", "sun", "Conclusion", None, body, [
         "To conclude, three statements.",
-        "[step 1] First, the thesis argues that the load, not only the row, is a unit of fault detection, and that the evaluation unit must follow the data shape. That is why tables, time series, sequences, related records, nested records and whole loads are each scored as their own unit.",
-        f"[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of {n_g} groups, the engine and the platform behind it are built and checked. On real pipeline faults, what found them was a reference from outside the table.",
-        f"[step 3] Third, the sealed confirmatory run has not been taken: the corpus has {d.PROG['usable_cap']} usable unexposed clusters against {d.PROG['required']} required, and the confirmatory study has not been conducted. The instrument works and has produced exploratory evidence. It is not a ranking of detectors, and the thesis does not present it as one.",
+        "[step 1] First, a check finds only what it can read, and which detector looks best depends on the protocol: the fault, the information read, the member chosen and the threshold. The evaluation unit follows the data shape, so a whole load can be the unit, not only a row.",
+        f"[step 2] Second, the main finding: rules lead classical detectors by 18.8 points on family averages, by nothing measurable when members are chosen on other tables, and trail by 4.7 when the best member is picked afterwards. The corpus of {n_g} groups, the engine and the platform behind it are built and checked. On real pipeline faults generic detectors were weak, and a reference from outside the table helped with some, not all.",
+        f"[step 3] Third, the sealed confirmatory run has not been taken: the corpus has {d.PROG['usable_cap']} usable unexposed clusters against {d.PROG['required']} required, and the confirmatory study has not been conducted. The instrument works and has produced exploratory evidence. It gives no general ranking of detectors, and its account of the conditions of detection is not a validated predictor.",
         "Thank you. I am happy to take questions.",
     ], steps=3, layout="closing", kicker="Conclusion", status=False)

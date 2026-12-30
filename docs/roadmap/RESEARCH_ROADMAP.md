@@ -66,7 +66,7 @@ They depend on evidence, not on dates.
 
 ## Manuscript (#315)
 
-The current 43-page manuscript is the baseline, not a final version. It changes when evidence changes:
+The current manuscript is the baseline, not a final version. It changes when evidence changes:
 
 | Trigger | Work |
 |---|---|
@@ -76,6 +76,16 @@ The current 43-page manuscript is the baseline, not a final version. It changes 
 
 Constraints: British English, IMRaD, dataset terms as defined in the manuscript, every claim traceable in the
 [claim-to-evidence map](CLAIM_EVIDENCE_MAP_2026-12-26.md), numbers generated from evidence. No fixed length.
+
+## Backlog by need (2026-12-30)
+
+| Class | Investigations |
+|---|---|
+| Needed for the current thesis | critical reading and consolidation of the manuscript (#315); presentations carrying the same argument (#272). No further experiment is needed for the claims as worded |
+| Would improve it, optional | fuller producer metadata for the statistics-office relations on unread incidents; a second producer with cell-level truth (#521); independently annotated ETL faults (#521) |
+| Waiting on evidence that does not exist yet | scoring the recorded PUDL alerts (#548); the frozen prospective semantic-mapping method; the SEC source, without compliant access |
+| Unlikely to change the conclusions | further tuning, fusion, method selection, hybrid pipelines, temporal representations; more re-analyses of the three telemetry datasets |
+| No-go for now | a confirmatory study (#331); the reserve stays sealed |
 
 ## Presentations (#272)
 
