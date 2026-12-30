@@ -11,6 +11,7 @@ from pathlib import Path
 import kit
 from kit import *
 from slides_c import table
+from slides_x import RANKING_FOOT
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "verification/evidence"
 
@@ -29,16 +30,15 @@ def build(by_key, d):
         for r in _report("chronological_calibration_2026-12-27")["summary"]
         if r["n"] == 40 and r["class"] == "observation_time"
     }
-    found = [
-        chrono[k, "within_limit"] for k in ("distribution_distance", "knn", "isolation_forest")
-    ]
-    n_time = found[0]["sources"]
+    n_time = chrono["knn", "false_alert_rate"]["sources"]
 
-    def span(order):
-        values = [100 * r[order]["mean"] for r in found]
-        return min(values), max(values)
+    def alerts(order):
+        values = [
+            100 * chrono[k, "false_alert_rate"][order]["mean"]
+            for k in ("distribution_distance", "knn", "isolation_forest")
+        ]
+        return f"{min(values):.0f} to {max(values):.0f}%"
 
-    mix, order = span("exchangeable"), span("recorded")
     summary = _report("unseen_constraints_2026-12-30")["summary"]
     unread = summary["kept"]
     declared = 100 * summary["declared only"]["coverage"]["mean"]
@@ -60,7 +60,7 @@ def build(by_key, d):
         "title",
         [
             "Good morning. This is a progress report on my master's thesis, about which faults in the data of an ETL pipeline can be detected, and how far a benchmark of detectors can be trusted.",
-            "[step 1] About six to seven months remain, so this is a stage, not a conclusion. I will cover the question, what is built, three findings, where the work stands and what comes next.",
+            "[step 1] About six to seven months remain, so this is a stage, not a conclusion. I will cover the problem, existing work, the questions, what is built, three findings, where the work stands and what comes next.",
         ],
         body=title,
     )
@@ -110,11 +110,11 @@ def build(by_key, d):
         "State of the art",
         "Each line of work answers part of the question",
         table(["Line of work", "Examples", "What it shows"], rows, "l")
-        + '<div class="abs" style="left:80px;top:740px;width:1440px;font-size:24px">This thesis combines them for data-quality checks: a unit per data shape, the information each method reads, a stated operating point and the source as the unit of inference. The literature search was not systematic.</div>',
+        + '<div class="abs" style="left:80px;top:740px;width:1440px;font-size:24px">No ingredient is new. Brought together here, as far as the works read show: rules and detectors compared at the same number of alerts, what each reads stated, and documented faults of real pipelines examined. The search is not yet systematic.</div>',
         [
             "What is already known. Tools such as Deequ validate data as it arrives, and some research learns checks from past batches. Work on error detection finds that no single tool wins, and that tools differ by what they are allowed to read.",
             "Large detector benchmarks show that the best method depends on the data. Other work, on supervised learning, shows that rankings change with the tasks chosen, and for outlier detection that choosing a model without labels did not work well. Finally, when real labels are missing, how you create errors shapes what you measure.",
-            "What I add is not a new detector. It is putting these together for data-quality checks and stating, for each comparison, what was read and at which operating point. I did not run a systematic review, and I read several of these works only in part.",
+            "What I add is not a new detector. It is putting these together for data-quality checks and stating, for each comparison, what was read and at which operating point. The search was not systematic; completing it is in my plan.",
         ],
         layout="table",
     )
@@ -140,7 +140,7 @@ def build(by_key, d):
         "Questions and method",
         "Four research questions",
         table(["Question", "How it is studied"], rows, "l")
-        + '<div class="abs" style="left:80px;top:660px;font-size:24px">Protocols are recorded before runs; negative results are kept; the source, not the row, is the unit of inference.</div>',
+        + '<div class="abs" style="left:80px;top:660px;font-size:24px">Protocols are recorded before runs; negative results are kept; results are averaged per source, so a large table does not count more.</div>',
         [
             "There are four questions. Which family of detectors finds more faults. Which fault mechanisms each one sees. Whether a threshold chosen on past data still holds later. And what it costs.",
             "Because real labelled ETL faults are rare, most experiments inject controlled faults into real public data. Detectors are compared at the same number of alerts, so none wins by alerting more. Protocols are written before runs, and results that go against the idea are kept.",
@@ -151,7 +151,7 @@ def build(by_key, d):
     rows = [
         [
             "Corpus",
-            f"{n_g} public datasets in {n_c} linked clusters; {d.EVALUATED} evaluated",
+            f"{n_g} datasets ({n_c} clusters), {d.EVALUATED} evaluated in the first studies; later studies add 25 tables and public release histories",
             "built",
         ],
         [
@@ -186,15 +186,30 @@ def build(by_key, d):
         layout="table",
     )
 
+    foot = TW(0, 530, RANKING_FOOT, 24, 112, "tx m")
+    short = TW(
+        0,
+        530,
+        "25 tables, one platform; one column multiplied by ten; top 1% of rows flagged; descriptive 95% intervals. "
+        "Two value rules against seven classical detectors: with two members each, rules lead by 16.6 points however the member is chosen. "
+        "Neural detectors matched or beat the rules, at much higher cost. Exploratory.",
+        24,
+        112,
+        "tx m",
+    )
+    ranking = by_key["ranking"]["body"]
+    assert foot in ranking
     reuse(
         "ranking",
         [
-            "First finding: no family wins in general. These are the same tables and faults, read three ways.",
+            "First finding: no family wins in general. These are the same tables and the same fault, one column multiplied by ten, read three ways.",
             "[step 1] Averaging every member of each family, rules lead classical detectors by about nineteen points of recall.",
             "[step 2] Choosing each family's member on other tables, as a deployment would, there is no clear difference, which does not show that the two are equivalent.",
-            "[step 3] Picking the best member after seeing the results, classical detectors lead. Part of this is family size, seven classical detectors against two rules: with two members per family, rules lead whichever way the member is chosen. So the conclusion depends on how the question is asked. With family averages the fault mechanism changes it too: a thirty-fold scale error favours rules, a small shift favours learned detectors. Twenty-five tables, from one platform, several with no stated origin, so the intervals are descriptive. Injected faults, exploratory.",
+            "[step 3] Picking the best member after seeing the results, classical detectors lead, but that is mostly the best of seven against the best of two. With two members per family, rules lead by about seventeen points whichever way the member is chosen. So which family leads depends on how the comparison is set up.",
+            "Neural detectors at default settings did as well as the rules or better here, but they cost far more, about thirteen times a simple rule for an autoencoder and seventy times for LUNAR, timed on other tables.",
         ],
-        title="Finding 1: the ranking depends on how it is asked",
+        title="Finding 1: the lead depends on how members are chosen, and how many",
+        body=ranking.replace(foot, short),
     )
 
     reuse(
@@ -203,25 +218,25 @@ def build(by_key, d):
             "Second finding: on real faults, generic detectors are weak. These are processing errors that an open energy pipeline fixed, recovered from its public releases. Averaged over six incidents, four generic detectors stay close to chance; each finds one or two, mostly where values are missing, and none can score a row that is not there. The labels are differences between two releases of one producer.",
             "What helped was something to compare with: the previous release, the source form, the input tables. Those checks were written after the faults were known, so they are case studies. On a second producer, a statistics office, detectors were weak as well, and, when they were also given the previous release, worst where that release already held the error.",
         ],
-        title="Finding 2: generic detectors are weak on real pipeline faults",
+        title="Finding 2: on documented faults of real producers, generic detectors were weak",
     )
 
     rows = [
         [
             "A history that already holds the fault",
-            f"{same:,} of {held:,} wrong values that existed one release earlier were already the same there (one statistics office)",
+            f"of {held:,} corrected values present in the previous release, {same:,} ({100 * same / held:.0f}%) were identical there (one statistics office)",
         ],
         [
-            "Threshold set on 40 clean loads",
-            f"false alerts within twice the target in {mix[0]:.0f} to {mix[1]:.0f}% of shuffled histories, {order[0]:.0f} to {order[1]:.0f}% in time order ({n_time} sources; three learned or distance detectors)",
+            "A threshold set on 40 clean past loads, for 5% false alerts",
+            f"on {n_time} time-ordered sources: {alerts('recorded')} false alerts in time order, {alerts('exchangeable')} when shuffled",
         ],
         [
             "Accounting relations: declared, plus period sums inferred from history",
-            f"cover on average {100 * unread['coverage']['mean']:.0f}% of an incident's wrong values over {unread['coverage']['clusters']} incidents not examined before (declared alone {declared:.0f}%); inconclusive",
+            f"reach on average {100 * unread['coverage']['mean']:.0f}% of an incident's corrected values (declared alone {declared:.0f}%), over {unread['coverage']['clusters']} incident groups not examined before; inconclusive",
         ],
         [
-            "Sources that are later revised",
-            "no single threshold rule worked for all four producers",
+            "A copy of the source that is later revised",
+            "alerting on any difference works where revisions are rare and alerts on every load where they are constant (injected losses, four producers)",
         ],
         ["Combining or selecting detectors", "no gain shown at the same number of alerts"],
     ]
@@ -229,12 +244,12 @@ def build(by_key, d):
         "limits-found",
         "paper",
         "Finding 3",
-        "Finding 3: references and thresholds fail in identifiable ways",
+        "Finding 3: references, thresholds and combinations have clear limits",
         table(["What was relied on", "What happened"], rows, "l")
         + '<div class="abs" style="left:80px;top:745px;font-size:22px">Exploratory, with different data per row; some rest on a single producer.</div>',
         [
             "Third finding: the things a check relies on can fail, and we can say how.",
-            "A history that already contains the error makes the error look normal. A threshold set on past loads does not hold as well when loads are read in their recorded order. Documented accounting relations help only where they cover the wrong value. Sources that revise their own figures break a simple comparison. And combining detectors did not help. These negative results are part of the contribution. Each rests on limited data, sometimes a single producer.",
+            "A history that already contains the error makes the error look normal. A threshold set on past loads raises more false alerts than planned when the data change over time. Documented accounting relations help only where they cover the wrong value. Sources that revise their own figures break a simple comparison. And combining detectors did not help. These negative results are part of the contribution. Each rests on limited data, sometimes a single producer.",
         ],
         layout="table",
     )
@@ -257,7 +272,7 @@ def build(by_key, d):
                 "Rankings depend on the protocol",
                 "What is read bounds what is found",
                 "References and thresholds can fail",
-                "A way to order the conditions of detection",
+                "Together: detection needs a readable difference, an intact reference, a stable threshold",
             ],
         ),
         (
@@ -267,7 +282,7 @@ def build(by_key, d):
                 "Any confirmed result",
                 "That one family is better",
                 "Performance in production",
-                "The account as a predictor",
+                "That these conditions predict detection rates",
             ],
         ),
     ]
@@ -287,7 +302,7 @@ def build(by_key, d):
         T(
             0,
             600,
-            f"The planned confirmatory test needs about {d.PROG['required']} independent clusters; at most {d.PROG['usable_cap']} unused ones remain ({d.PROG['strict_cap']} strictly eligible). The reserve stays sealed.",
+            f"Confirmation needs about {d.PROG['required']} independent clusters; {d.PROG['usable_cap']} unused remain (detectable gap: about 24 points).",
             26,
             "tx",
         ),
@@ -303,7 +318,7 @@ def build(by_key, d):
         [
             "Where I stand.",
             "[step 1] Built: the corpus, the protocols, the detectors, many studies, the platform and a draft.",
-            "[step 2] Supported, at an exploratory level: the three findings.",
+            "[step 2] Supported, at an exploratory level: the three findings, and a synthesis that puts them in order.",
             f"[step 3] Not established: nothing is confirmed. The planned test, for a difference of five points of recall, needs about {d.PROG['required']} independent clusters under its assumptions; at most {d.PROG['usable_cap']} unused ones remain, {d.PROG['strict_cap']} strictly eligible, so I kept that data sealed instead of running an underpowered test.",
         ],
         steps=3,
@@ -311,15 +326,16 @@ def build(by_key, d):
     )
 
     rows = [
-        ["1", "Read and tighten the whole manuscript", "clear argument, no overclaim"],
+        ["1", "Test finding 1 where it is weakest", "equal family sizes, a second platform"],
+        ["2", "Find more independently documented real faults", "the main evidence gap"],
         [
-            "2",
-            "Take in feedback on scope and framing; rehearse",
-            "this presentation is a first step",
+            "3",
+            "Test fuller declared relations on incidents not yet examined",
+            "the open constraint question",
         ],
-        ["3", "Look for more independently documented real faults", "the main evidence gap"],
         ["4", "Score alerts already recorded, when fixes are published", "a genuine forward test"],
-        ["5", "Decide whether a confirmatory study is feasible", "currently it is not"],
+        ["5", "Decide on confirmation, or state the limit", "currently not feasible"],
+        ["6", "Complete the literature search; revise with your feedback", "scope and framing"],
     ]
     deck.add(
         "next",
@@ -327,10 +343,10 @@ def build(by_key, d):
         "Next steps",
         "What comes next, in order of priority",
         table(["", "Work", "Why"], rows, "l")
-        + '<div class="abs" style="left:80px;top:700px;font-size:24px">Your view is welcome: is an exploratory study of when rankings change a sound scope for the thesis?</div>',
+        + '<div class="abs" style="left:80px;top:700px;font-size:24px">Your view is welcome: is an exploratory account of when ETL faults are detectable, and when rankings hold, a sound scope?</div>',
         [
-            "In the months that remain, in order of priority. First, read and tighten the manuscript myself. Second, take in your feedback and rehearse. Third, the main gap: more real, documented faults from independent producers. Fourth, I have recorded the alerts of my checks on one public release, before any fix was known; when fixes are published I can score them. Fifth, decide whether a confirmatory study is possible; today it is not.",
-            "I would welcome your view on one question: is an exploratory study of when detector rankings change a sound scope for this thesis? Thank you.",
+            "In the months that remain, in order of priority. First, test the ranking result where it is weakest, with equal family sizes and a second platform. Second, the main gap: more real, documented faults from independent producers. Third, fuller producer relations on new incidents. Fourth, score the alerts I recorded on a public release before any fix was known. Then decide on a confirmatory study, finish the literature search and revise the manuscript with your feedback.",
+            "I would welcome your view on one question: is an exploratory account of when faults are detectable, and when rankings hold, a sound scope for this thesis? Thank you.",
         ],
         layout="table",
     )

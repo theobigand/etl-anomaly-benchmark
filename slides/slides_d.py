@@ -87,12 +87,12 @@ def build(deck, d):
         ["Operator written as owner", "missed by all four",
          f"entity table: {pct(cell['owner_replaced_by_operator']['recall'])} of rows"],
         ["Two balances swapped", "missed by all four",
-         f"roll-forward: {pct(cell['swapped_balances']['recall'])}, {100 * cell['swapped_balances']['flagged_share_fixed']:.1f}% flagged when fixed"],
-        ["Generation moved between units", "missed by all four", "nothing: totals are unchanged"],
+         f"roll-forward: {pct(cell['swapped_balances']['recall'])}, {100 * cell['swapped_balances']['flagged_share_fixed']:.1f}% flagged even after the fix"],
+        ["Generation moved between units", "missed by all four", "no check tried: totals are unchanged"],
     ]
     w = wm["summary"]["seasonal_deficit"]
     deck.add("etl-faults", "paper", "Natural faults", "Real pipeline faults persist and look plausible",
-             table(["Fault found in a public pipeline", "Generic detectors", "What found it"], rows, "l")
+             table(["Fault found in a public pipeline", "Generic detectors", "What found it (check written afterwards)"], rows, "l")
              + '<div class="abs" style="left:80px;top:640px;font-size:24px">'
              + f"Generic detectors, mean ROC area over six incidents: {min(auc):.3f} to {max(auc):.3f} (0.5 is chance). Each finds one or two, mostly missing values. Labels are differences between releases.</div>", [
                  "These are processing faults that one open pipeline fixed, rebuilt from its public releases, not injected ones. Generic detectors, fitted on the faulty table alone, mostly miss the wrong values, and cannot score a row that is not there. Fitting on corrected values, which a detector in use would not have, helps on three of the six. Where an operator was written in place of an owner, the wrong row looks more normal than the right one.",
