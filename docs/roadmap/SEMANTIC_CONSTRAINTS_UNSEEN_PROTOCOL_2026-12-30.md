@@ -77,3 +77,19 @@ Fixed before any count:
 
 A result never extends to metadata that was not evaluated. Another implementation or another dataset of the same
 producer is not independent confirmation.
+
+## Amendment 1 (2026-12-30, after the notices, before any data file)
+
+Eligible notices are listed in `tools/unseen_constraint_cases.py` with the exclusions and their grounds. Two changes:
+
+1. **Metadata before values.** Series titles are needed to write the identity rules. The files are downloaded, only
+   their header rows (identifiers and titles) are read, and the mapping and evaluation code is committed before any
+   value is read.
+2. **A low share needs adequate coverage.** If fewer than half of the wrong values are in an evaluable relation, an
+   upper limit below 25% is reported as **inconclusive**: a missing relation cannot then be told from an incomplete
+   mapping. A lower limit above 25% still challenges the claim.
+
+No second producer with superseded files, a stated processing error and series codes, all public without registration,
+was found in the searches made (statistical agency errata pages of the United States Census Bureau, Bureau of Labor
+Statistics and National Center for Science and Engineering Statistics show reissued tables without the superseded
+file). The search was short and is not exhaustive.
