@@ -140,10 +140,10 @@ def build(by_key, d):
         "Questions and method",
         "Four research questions",
         table(["Question", "How it is studied"], rows, "l")
-        + '<div class="abs" style="left:80px;top:660px;font-size:24px">Protocols are recorded before runs; negative results are kept; results are averaged per source, so a large table does not count more.</div>',
+        + '<div class="abs" style="left:80px;top:660px;font-size:24px">Protocols are generally recorded before runs; later analyses are identified; negative results are kept; results are averaged per source.</div>',
         [
             "There are four questions. Which family of detectors finds more faults. Which fault mechanisms each one sees. Whether a threshold chosen on past data still holds later. And what it costs.",
-            "Because real labelled ETL faults are rare, most experiments inject controlled faults into real public data. Detectors are compared at the same number of alerts, so none wins by alerting more. Protocols are written before runs, and results that go against the idea are kept.",
+            "Because real labelled ETL faults are rare, most experiments inject controlled faults into real public data. Detectors are compared at the same number of alerts, so none wins by alerting more. Protocols are generally written before runs, later analyses are identified as such, and results that go against the idea are kept.",
         ],
         layout="table",
     )
@@ -220,15 +220,15 @@ def build(by_key, d):
         "etl-faults",
         [
             "Second finding: on real faults, generic detectors are weak. These are processing errors that an open energy pipeline fixed, recovered from its public releases. Averaged over six incidents, four generic detectors stay close to chance; each finds one or two, mostly where values are missing, and none can score a row that is not there. The labels are differences between two releases of one producer.",
-            "What helped was something to compare with: the previous release, the source form, the input tables. Those checks were written after the faults were known, so they are case studies. On a second producer, a statistics office, detectors were weak as well, and, when they were also given the previous release, worst where that release already held the error.",
+            "What helped was something to compare with: the previous release, the source form, the input tables. Those checks were written after the faults were known, so they are case studies. On a second producer, a statistics office, detectors were weak as well, and, when they were also given the previous release, worst where that release contained the same value.",
         ],
         title="Finding 2: on documented faults of real producers, generic detectors were weak",
     )
 
     rows = [
         [
-            "A history that already holds the fault",
-            f"{same:,} of {held:,} later-corrected values ({100 * same / held:.0f}%) were already wrong, unchanged, in the previous release (one statistics office)",
+            "A history containing the same value",
+            f"{same:,} of {held:,} later-corrected values ({100 * same / held:.0f}%) were unchanged from the previous release (one statistics office)",
         ],
         [
             "A threshold set on 40 clean past loads, for 5% false alerts",
@@ -253,7 +253,7 @@ def build(by_key, d):
         + '<div class="abs" style="left:80px;top:745px;font-size:22px">Exploratory, with different data per row; some rest on a single producer.</div>',
         [
             "Third finding: the things a check relies on can fail, and we can say how.",
-            "A history that already contains the error makes the error look normal. A threshold set on past loads raises more false alerts than planned when the data change over time. Documented accounting relations help only where they cover the wrong value. Sources that revise their own figures break a simple comparison. And combining detectors did not help. These negative results are part of the contribution. Each rests on limited data, sometimes a single producer.",
+            "A comparison with the previous release cannot flag a value that has remained unchanged, even if it is corrected later. A threshold set on past loads raises more false alerts than planned when the data change over time. Documented accounting relations help only where they cover the wrong value. Sources that revise their own figures break a simple comparison. And combining detectors did not help. These negative results are part of the contribution. Each rests on limited data, sometimes a single producer.",
         ],
         layout="table",
     )
@@ -306,7 +306,7 @@ def build(by_key, d):
         T(
             0,
             600,
-            f"A test for a 5-point recall gap needs about {d.PROG['required']} independent clusters; only {d.PROG['usable_cap']} unused remain, so they are held back.",
+            f"A 5-point recall test needs about {d.PROG['required']} clusters; the reserve has at most {d.PROG['usable_cap']} unexposed. Later candidates: still too few.",
             26,
             "tx",
         ),
@@ -323,7 +323,7 @@ def build(by_key, d):
             "Where I stand.",
             "[step 1] Built: the corpus, the protocols, the detectors, many studies, the platform and a draft.",
             "[step 2] Supported, at an exploratory level: the three findings, and a synthesis that puts them in order.",
-            f"[step 3] Not established: nothing is confirmed. The planned test, for a difference of five points of recall, needs about {d.PROG['required']} independent clusters under its assumptions; at most {d.PROG['usable_cap']} unused ones remain, {d.PROG['strict_cap']} strictly eligible, so I kept that data sealed instead of running an underpowered test.",
+            f"[step 3] Not established: nothing is confirmed. The planned test, for a difference of five points of recall, needs about {d.PROG['required']} independent clusters under its assumptions. The reserve set aside for it has at most {d.PROG['usable_cap']} unused and unexposed, {d.PROG['strict_cap']} strictly eligible. A later list of candidates is larger, about two hundred, but their independence and eligibility are not established, and it is still far short, so I kept the reserve sealed instead of running an underpowered test.",
         ],
         steps=3,
         layout="three columns",
@@ -346,7 +346,7 @@ def build(by_key, d):
             "Score alerts recorded before any fix, once fixes are published",
             "a genuine forward test",
         ],
-        ["5", "Decide on confirmation, or state the limit", "416 clusters needed, 22 available"],
+        ["5", "Decide on confirmation, or state the limit", "416 needed; candidates still too few"],
         ["6", "Complete the literature search; revise with your feedback", "scope and framing"],
     ]
     deck.add(
