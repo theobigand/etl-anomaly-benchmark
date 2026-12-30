@@ -173,7 +173,9 @@ def residuals(table: pd.DataFrame, found: list[dict]) -> dict[str, pd.DataFrame]
         if None in cols:
             continue
         parts = values[:, cols]
-        difference = np.abs(values[:, c] - parts.sum(axis=1))
+        difference = np.abs(
+            values[:, c] - parts @ np.asarray(relation.get("signs", [1] * len(cols)))
+        )
         bound = 0.5 * (u + unit.iloc[cols].sum())
         for r in np.flatnonzero(~np.isnan(difference)):
             mark(kind, [r], [c, *cols], difference[r] / bound)

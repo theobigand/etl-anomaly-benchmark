@@ -78,6 +78,45 @@ def count(files: list[tuple], cut: float) -> dict:
     return total
 
 
+def fixed_scope(files: list[tuple], cuts: tuple = CUTS, registered: float = 0.001) -> dict:
+    """The same notices, series and periods at every cut-off: only the cut-off varies."""
+    frozen = []
+    for first, last, text, faulty, right, previous in files:
+        period = faulty.index.get_level_values(0).str[:4].astype(int)
+        series = faulty.index.get_level_values(1)
+        inside = pd.Series(True, index=faulty.index)
+        if first is not None:
+            inside &= (period >= first) & (period <= last)
+        differs = moved(faulty, right, registered) & inside
+        changed = set(series[differs.to_numpy()])
+        named = {s for s in changed if re.search(rf"\b{re.escape(s)}\b", text)}
+        scope = named or changed
+        if not scope:
+            continue
+        old = right.reindex(faulty.index)
+        inside &= series.isin(scope) & old.notna() & (old != 0)
+        cells = faulty[inside]
+        frozen.append((cells, right, previous.reindex(cells.index)))
+    out = {}
+    for cut in cuts:
+        total = dict.fromkeys(
+            ("eligible_cells", "wrong_cells", "present_before", "repeated_before"), 0
+        )
+        total |= {"notices": len(frozen), "notices_with_wrong_cells": 0, "mostly_repeated": 0}
+        for cells, right, before in frozen:
+            wrong = moved(cells, right, cut)
+            held = int((wrong & before.notna()).sum())
+            same = int((wrong & (cells == before) & (before != 0)).sum())
+            total["eligible_cells"] += len(cells)
+            total["wrong_cells"] += int(wrong.sum())
+            total["notices_with_wrong_cells"] += bool(wrong.any())
+            total["present_before"] += held
+            total["repeated_before"] += same
+            total["mostly_repeated"] += bool(held and same / held > 0.5)
+        out[str(cut)] = total
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--files", type=Path, required=True)
@@ -100,6 +139,7 @@ def main(argv: list[str] | None = None) -> int:
                 (case["first"], case["last"], found[dataset, version][1], faulty, right, previous)
             )
     out = {str(cut): count(files, cut) for cut in CUTS}
+    out["fixed_scope"] = fixed_scope(files)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

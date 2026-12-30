@@ -22,3 +22,21 @@ after the results.**
 
 The case list, the judgement of which notices are eligible and the labels are unchanged: a wrong cell is still a
 difference between two files, from one producer.
+
+## Fixed scope and fixed population (added the same day)
+
+The table above reruns the whole labelling procedure at each threshold, so the series in scope can change with it. Here
+the 37 notices, their series and periods are fixed at the registered threshold, and the eligible population is the
+187,030 cells in that scope with a non-zero corrected value. Only the threshold varies.
+
+| Threshold | Wrong / eligible | Repeated / present in the previous release | Notices with a wrong cell | Mostly repeated |
+|---|---:|---:|---:|---:|
+| any difference | 53,762 / 187,030 (28.7%) | 40,425 / 45,875 (88.1%) | 37 | 22 |
+| 0.1% (registered) | 51,668 / 187,030 (27.6%) | 38,448 / 43,783 (87.8%) | 37 | 22 |
+| 1% | 43,489 / 187,030 (23.3%) | 30,643 / 35,663 (85.9%) | 35 | 20 |
+| 5% | 33,274 / 187,030 (17.8%) | 21,700 / 25,546 (84.9%) | 30 | 16 |
+
+- With the procedure held still, fewer differences are counted as the threshold rises, as they must be. The rise from
+  46,864 to 51,668 cells between "any difference" and 0.1% in the first table came from the series selection, not from
+  the threshold.
+- The repeated share stays between 84.9 and 88.1%.

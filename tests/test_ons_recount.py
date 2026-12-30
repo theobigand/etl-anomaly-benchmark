@@ -1,6 +1,6 @@
 import pandas as pd
 
-from tools.ons_recount import count, moved, read
+from tools.ons_recount import count, fixed_scope, moved, read
 
 
 def series(values):
@@ -27,3 +27,13 @@ def test_recount_rules(tmp_path):
     path = tmp_path / "x.csv"
     path.write_text('"CDID","AAAA"\n"2016","1.5"\n"note","x"\n')
     assert read(path).to_dict() == {("2016", "AAAA"): 1.5}
+
+
+def test_fixed_scope_varies_only_the_cut_off():
+    index = pd.MultiIndex.from_tuples([("2000", "AAAA"), ("2000", "BBBB")])
+    faulty = pd.Series([1.0005, 2.0], index=index)
+    right = pd.Series([1.0, 1.0], index=index)
+    out = fixed_scope([(None, None, "", faulty, right, faulty)], cuts=(0.0, 0.001))
+    assert [out[c]["eligible_cells"] for c in ("0.0", "0.001")] == [1, 1]
+    assert [out[c]["wrong_cells"] for c in ("0.0", "0.001")] == [1, 1]
+    assert out["0.001"]["repeated_before"] == 1
