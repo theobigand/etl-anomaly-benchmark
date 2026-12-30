@@ -14,7 +14,8 @@ study or producer; **H** untested. Evidence files are under `verification/studie
 | Information | a method cannot separate states that give it identical inputs | D | theory section | says nothing about success when inputs differ |
 | | stated domain rules read from clean data lead by a wide margin on injected faults | S | benchmark panel | on natural ONS faults documented relations saw two incidents; the injected margin does not transfer |
 | Constraint coverage | a relation sees only faults that move some of its terms and not the others | D | | |
-| | few natural faults of one statistics office broke a documented relation | S | ONS relations | other relations than the five may exist |
+| | few natural faults of one statistics office broke a documented relation | S | ONS relations (titles and producer tables) | the published tables show only part of each release; weighted aggregations are not available |
+| | misses came from preserved or absent relations far more than from wrongly assigned ones | S, exploratory | ONS table mapping | tables of the current vintage; incidents read before |
 | Applicability | a documented relation attached to the wrong series raises false alerts | S | ONS relations (titles) | no second producer to compare |
 | | screening relations on the previous release removes most of them | S, post hoc | ONS relations | the same screen removes checks on faults already present |
 | Reference | what passed through the faulty step is not independent of it | D | | |
@@ -31,7 +32,7 @@ study or producer; **H** untested. Evidence files are under `verification/studie
 
 ## Checks of the load-bearing counts
 
-The statistics-office counts behind the persistence statement were recounted by a second implementation and hold at
+The statistics-office counts behind the persistence statement were recounted by a second implementation and hold, with series and periods fixed, at
 difference thresholds from zero to 5% (`verification/studies/ons_recount_results_2026-12-30.md`). This tests the
 counting, not the labels: the cells are still unverified differences from one producer.
 
@@ -40,7 +41,8 @@ counting, not the labels: the cells are still unverified differences from one pr
 - **Across producers:** history carrying the fault; weakness of generic detectors on natural wrong values; dependence
   of family ranking on choices; calibration not transferring.
 - **One producer or study only:** everything about documented relations; independent reference; screening.
-- **Open:** whether applicability from a published hierarchy behaves like applicability read from titles; how often
+- **Read once, one producer:** relations assigned from published tables cover much less than titles and raise fewer false alerts (`verification/studies/ons_mapping_results_2026-12-30.md`).
+- **Open:** whether a complete declared hierarchy, with weights, would cover the unreached values; how often
   natural faults preserve the relations in other pipelines; co-occurrence of faults and revisions.
 
 ## Results that the ordering does not explain

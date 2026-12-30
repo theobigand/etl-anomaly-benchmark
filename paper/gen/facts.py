@@ -1153,7 +1153,7 @@ put("onsSame", sum(c["wrong_as_before"] for c in _oc))
 put("onsHeld", sum(c["wrong_held_before"] for c in _oc))
 _orc = j(_ev / "ons_recount_2026-12-30/report.json")
 assert _orc["0.001"]["repeated_before"] == sum(c["wrong_as_before"] for c in _oc)
-_shares = [100 * v["repeated_before"] / v["present_before"] for v in _orc.values()]
+_shares = [100 * v["repeated_before"] / v["present_before"] for v in _orc["fixed_scope"].values()]
 put("onsShareLo", min(_shares), ".0f")
 put("onsShareHi", max(_shares), ".0f")
 for _side, _n in (("annual_only", "Annual"), ("quarters_only", "Quarter"), ("both", "Both")):
@@ -1225,6 +1225,23 @@ for _i in _oc2["incidents"]:
 put("ocAllRecall", sum(sum(v) / len(v) for v in _allw.values()) / len(_allw), ".2f")
 put("ocBreaking", sum(i["relations_broken"]["as_registered"]["breaks_only_when_faulty"] > 0
                       for i in _oc2["incidents"]), "d")
+# Relations read from the producer's tables against relations read from titles.
+_om = j(_ev / "ons_mapping_2026-12-30/report.json")
+_t = _om["totals"]
+_wrong = _t["wrong_cells"]
+put("omTitles", 100 * _t["coverage"]["titles"] / _wrong, ".0f")
+put("omTables", 100 * _t["coverage"]["tables"] / _wrong, ".0f")
+_added = {k: v for k, v in _t["titles_to_tables"].items() if k.startswith("unavailable>") and not k.endswith(">unavailable")}
+put("omNew", sum(_added.values()), "d")
+put("omNewBroken", _added["unavailable>broken"], "d")
+for _k, _n in (("preserved", "Preserved"), ("unavailable", "None"), ("broken", "Broken")):
+    put(f"om{_n}", 100 * _t["status"]["both"][_k] / _wrong, ".0f")
+_c = _om["analysis"]["common"]
+put("omCommonUnits", _c["units"], "d")
+put("omCommonFarTables", 100 * _c["false_alerts"]["mean"]["check/tables"], ".1f")
+put("omCommonFarTitles", 100 * _c["false_alerts"]["mean"]["check/titles"], ".1f")
+put("omRecallBoth", _om["analysis"]["complete"]["recall"]["mean"]["check/both"], ".2f")
+put("omRecallScreened", _om["analysis"]["complete"]["recall"]["mean"]["check/screened"], ".2f")
 (BUILD / "tab_reference.tex").write_text("\\newcommand{\\referenceRows}{%\n" + "\n".join(_ref) + "}\n")
 _b = "boiler_fuel"
 put("crBoilerCalScaled", _replay(_b, "record", "all_earlier", "scaled")["recall"], ".2f")
