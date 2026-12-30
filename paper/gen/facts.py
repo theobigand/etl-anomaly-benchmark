@@ -1236,6 +1236,11 @@ put("omNew", sum(_added.values()), "d")
 put("omNewBroken", _added["unavailable>broken"], "d")
 for _k, _n in (("preserved", "Preserved"), ("unavailable", "None"), ("broken", "Broken")):
     put(f"om{_n}", 100 * _t["status"]["both"][_k] / _wrong, ".0f")
+_oa = json.loads((ROOT / "verification/evidence/ons_attribution_2026-12-30/report.json").read_text())["both"]
+put("omSpecific", _oa["broken, clears when corrected"], "d")
+put("omAlsoBroken", _oa["broken, also when corrected"], "d")
+put("omBrokenCount", _t["status"]["both"]["broken"], "d")
+put("omSpecificShare", 100 * _oa["broken, clears when corrected"] / _wrong, ".1f")
 _c = _om["analysis"]["common"]
 put("omCommonUnits", _c["units"], "d")
 put("omCommonFarTables", 100 * _c["false_alerts"]["mean"]["check/tables"], ".1f")

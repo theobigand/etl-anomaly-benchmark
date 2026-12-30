@@ -1,0 +1,30 @@
+{
+ "titles": {
+  "no relation": 24688,
+  "every relation true": 25909,
+  "broken, clears when corrected": 795,
+  "broken, also when corrected": 276,
+  "broken, corrected value not testable": 0
+ },
+ "tables": {
+  "no relation": 48655,
+  "every relation true": 2860,
+  "broken, clears when corrected": 115,
+  "broken, also when corrected": 38,
+  "broken, corrected value not testable": 0
+ },
+ "both": {
+  "no relation": 23923,
+  "every relation true": 26649,
+  "broken, clears when corrected": 802,
+  "broken, also when corrected": 294,
+  "broken, corrected value not testable": 0
+ },
+ "screened": {
+  "no relation": 24229,
+  "every relation true": 26749,
+  "broken, clears when corrected": 631,
+  "broken, also when corrected": 59,
+  "broken, corrected value not testable": 0
+ }
+}

@@ -67,3 +67,19 @@ Fault specificity rests on only two units for the checks and is not interpreted.
   were not among them, so the tables mapping misses sums that the titles rightly assign.
 - Sector-account relations follow the classification codes; those without table values to test them are unchecked.
 - One producer, labels from differences between releases, incidents read before.
+
+## Addition after the results: is a violation specific to the fault?
+
+Post hoc and descriptive (`tools/ons_attribution.py`, `ons_attribution_2026-12-30/report.json`).
+
+| Mapping | Broken, holds when corrected | Broken in both files | Specific share of all wrong values |
+|---|---:|---:|---:|
+| Titles | 795 | 276 | 1.5% |
+| Tables | 115 | 38 | 0.2% |
+| Both | 802 | 294 | 1.6% |
+| Both, screened on history | 631 | 59 | 1.2% |
+
+A quarter of the violations under both mappings are not evidence of the fault. Localising the erroneous term is a
+separate question, measured above as localisation and weak on the complete population. "No relation" means none
+among those evaluated: the tables are current editions, obtained retrospectively and showing part of each release, so
+the counts do not describe what complete metadata available at publication would cover.

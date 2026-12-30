@@ -740,6 +740,8 @@ First line of each module docstring and its public functions and classes. Module
   * `cell`, `at_budget`, `summarise`, `study`, `main`
 * `tools/tuning_contrast_analysis.py`: Registered analysis of the engine-tuning exploratory study (exploratory_e7_tuning_2026-12-20).
   * `arm_of`, `inner_gain`, `cheapest_within`, `score_metrics`, `load`, `table`, `interval`, `reading`, `paired`, `diminishing`, `contrasts`, `seed_sensitivity`, `transfer`, `costs`, `counterfactual`, `reproducibility`, `contrast_a`, `analyse`, `load_earlier`, `main`
+* `tools/unseen_constraint_cases.py`: Eligible notices of datasets not read before, decided from notice texts alone.
+  * `fetch`
 * `tools/value_size_study.py`: Sizes of value changes only, without missing or added records (#521).
   * `cell_size`, `sizes`, `scores`, `main`
 * `tools/value_swap_study.py`: Values that are legal for their column and wrong for their row.
