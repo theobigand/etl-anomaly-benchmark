@@ -51,7 +51,7 @@ def build(by_key, d):
         ("Master thesis defence", "Progress report · December 2026"),
         (
             "A benchmark protocol and an observable data platform, with the scientific evidence kept apart from the engineering.",
-            "What has been built, what the evidence supports so far, what it does not, and what comes next.",
+            "What I have built, what I have found so far and what I still have to do.",
         ),
     ):
         assert old in title, old
@@ -60,7 +60,7 @@ def build(by_key, d):
         "title",
         [
             "Good morning. This is a progress report on my master's thesis, about which faults in the data of an ETL pipeline can be detected, and how far a benchmark of detectors can be trusted.",
-            "[step 1] About six to seven months remain, so this is a stage, not a conclusion. I will cover the problem, existing work, the questions, what is built, three findings, where the work stands and what comes next.",
+            "[step 1] About six to seven months remain, so I am showing where I am so far. I will cover the problem, existing work, the questions, what is built, three findings, where the work stands and what comes next.",
         ],
         body=title,
     )
@@ -71,7 +71,7 @@ def build(by_key, d):
             "The starting point. Many data-quality checks look at rows: a value out of range, a missing field, a bad code. But a load can be wrong while every row in it is valid.",
             "[step 1] Here are fourteen loads seen row by row. Each dot looks fine. The dashed circles are rows that never arrived.",
             "[step 2] The same loads, summarised by how many rows arrived.",
-            "[step 3] One load is short. What you read decides which faults you can see. That is the thread of the thesis. This is a schematic, not data.",
+            "[step 3] One load is short. Which faults you can see depends on what you read. That is a central theme of the thesis. This is a schematic, not data.",
         ],
         section="Problem",
         kicker="Problem",
@@ -108,13 +108,13 @@ def build(by_key, d):
         "related",
         "paper",
         "State of the art",
-        "Each line of work answers part of the question",
+        "What previous work shows",
         table(["Line of work", "Examples", "What it shows"], rows, "l")
-        + '<div class="abs" style="left:80px;top:740px;width:1440px;font-size:24px">No single ingredient is new. New in combination, as far as the works read show: an equal number of alerts, explicit inputs for each method, and documented real faults. Search not yet systematic.</div>',
+        + '<div class="abs" style="left:80px;top:740px;width:1440px;font-size:24px">None of these ideas is new alone. In the works I read, I did not find them combined: the same number of alerts, stated inputs for each method and documented real faults. My search is not yet systematic.</div>',
         [
             "What is already known. Tools such as Deequ validate data as it arrives, and some research learns checks from past batches. Work on error detection finds that no single tool wins, and that tools differ by what they are allowed to read.",
             "Large detector benchmarks show that the best method depends on the data. Other work, on supervised learning, shows that rankings change with the tasks chosen, and for outlier detection that choosing a model without labels did not work well. Finally, when real labels are missing, how you create errors shapes what you measure.",
-            "What I add is not a new detector. It is putting these together for data-quality checks and stating, for each comparison, what was read and at which operating point. The search was not systematic; completing it is in my plan.",
+            "I do not propose a new detector. I bring these together for data-quality checks, and for each comparison I say what was read and at which operating point. The search was not systematic; completing it is in my plan.",
         ],
         layout="table",
     )
@@ -185,7 +185,7 @@ def build(by_key, d):
         [
             f"What exists today. A corpus of {n_g} public datasets, grouped into {n_c} clusters so that datasets with an identified common origin are not counted as independent. Unknown origins can still link some of them. {d.EVALUATED} of them have been evaluated.",
             "A benchmark with a protocol for each shape of data, because a flat table fails by row and a log fails by sequence. Around it, a platform that shows the engineering side: pipelines, orchestration, model tracking, observability and incident analysis. It runs on synthetic data, so it is not a source of scientific findings.",
-            "The code is tested, which says something about the software and nothing about the science. There is also a complete draft of the manuscript.",
+            "I have tested the code; those tests do not validate the science. There is also a complete draft of the manuscript.",
         ],
         layout="table",
     )
@@ -209,10 +209,10 @@ def build(by_key, d):
             "First finding: no family wins in general. These are the same tables and the same fault, one column multiplied by ten, read three ways.",
             "[step 1] Averaging every member of each family, rules lead classical detectors by about nineteen points of recall.",
             "[step 2] Choosing each family's member on other tables, as a deployment would, there is no clear difference, which does not show that the two are equivalent.",
-            "[step 3] Picking the best member after seeing the results, classical detectors lead, but this compares the best of seven with the best of two. With two members per family, rules lead by about seventeen points under each way of choosing. Family size is part of the result.",
+            "[step 3] Picking the best member after seeing the results, classical detectors lead, but this compares the best of seven with the best of two. With two members per family, rules lead by about seventeen points under each way of choosing. The number of detectors in each family is part of the result.",
             "On average the neural detectors, at default settings, found more than the rules here, but they cost far more, about thirteen times a simple rule for an autoencoder and seventy times for LUNAR, timed on other tables.",
         ],
-        title="Finding 1: which family leads depends on which detectors represent it",
+        title="Finding 1: the leading family depends on the detectors chosen",
         body=ranking.replace(foot, short),
     )
 
@@ -220,7 +220,7 @@ def build(by_key, d):
         "etl-faults",
         [
             "Second finding: on real faults, generic detectors are weak. These are processing errors that an open energy pipeline fixed, recovered from its public releases. Averaged over six incidents, four generic detectors stay close to chance; each finds one or two, mostly where values are missing, and none can score a row that is not there. The labels are differences between two releases of one producer.",
-            "What helped was something to compare with: the previous release, the source form, the input tables. Those checks were written after the faults were known, so they are case studies. On a second producer, a statistics office, detectors were weak as well, and, when they were also given the previous release, worst where that release contained the same value.",
+            "Comparisons helped: with the previous release, the source form and the input tables. Those checks were written after the faults were known, so they are case studies. On a second producer, a statistics office, detectors were weak as well, and, when they were also given the previous release, worst where that release contained the same value.",
         ],
         title="Finding 2: on documented faults of real producers, generic detectors were weak",
     )
@@ -248,12 +248,12 @@ def build(by_key, d):
         "limits-found",
         "paper",
         "What checks rely on",
-        "Finding 3: references, thresholds and combinations fail in identifiable ways",
+        "Finding 3: how references, thresholds and combinations can fail",
         table(["What was relied on", "What happened"], rows, "l")
         + '<div class="abs" style="left:80px;top:745px;font-size:22px">Exploratory, with different data per row; some rest on a single producer.</div>',
         [
-            "Third finding: the things a check relies on can fail, and we can say how.",
-            "A comparison with the previous release cannot flag a value that has remained unchanged, even if it is corrected later. A threshold set on past loads raises more false alerts than planned when the data change over time. Documented accounting relations help only where they cover the wrong value. Sources that revise their own figures break a simple comparison. And combining detectors did not help. These negative results are part of the contribution. Each rests on limited data, sometimes a single producer.",
+            "Third, I can show how the things a check relies on can fail.",
+            "A comparison with the previous release cannot flag a value that has remained unchanged, even if it is corrected later. A threshold set on past loads raises more false alerts than planned when the data change over time. Documented accounting relations help only where they cover the wrong value. Sources that revise their own figures break a simple comparison. And combining detectors did not help. I keep these negative results. Each rests on limited data, sometimes a single producer.",
         ],
         layout="table",
     )
@@ -274,7 +274,7 @@ def build(by_key, d):
             "data",
             [
                 "Rankings depend on how the comparison is set up",
-                "What is read bounds what is found",
+                "A check only finds what its inputs show",
                 "References and thresholds can fail",
                 "Detection depends on inputs, references and thresholds",
             ],
@@ -322,7 +322,7 @@ def build(by_key, d):
         [
             "Where I stand.",
             "[step 1] Built: the corpus, the protocols, the detectors, many studies, the platform and a draft.",
-            "[step 2] Supported, at an exploratory level: the three findings, and a synthesis that puts them in order.",
+            "[step 2] I have exploratory support for the three findings, and I have brought them together.",
             f"[step 3] Not established: nothing is confirmed. The planned test, for a difference of five points of recall, needs about {d.PROG['required']} independent clusters under its assumptions. The reserve set aside for it has at most {d.PROG['usable_cap']} unused and unexposed, {d.PROG['strict_cap']} strictly eligible. A later list of candidates is larger, about two hundred, but their independence and eligibility are not established, and it is still far short, so I kept the reserve sealed instead of running an underpowered test.",
         ],
         steps=3,
@@ -357,8 +357,8 @@ def build(by_key, d):
         table(["", "Work", "Why"], rows, "l")
         + '<div class="abs" style="left:80px;top:700px;font-size:24px">Your view is welcome: is an exploratory account of when ETL faults are detectable, and when rankings hold, a sound scope?</div>',
         [
-            "In the months that remain, in order of priority. First, test the ranking result where it is weakest, with equal family sizes and a second platform. Second, the main gap: more real, documented faults from independent producers. Third, fuller producer relations on new incidents. Fourth, score the alerts I recorded on a public release before any fix was known. Then decide on a confirmatory study, finish the literature search and revise the manuscript with your feedback.",
-            "I would welcome your view on one question: is an exploratory account of when faults are detectable, and when rankings hold, a sound scope for this thesis? Thank you.",
+            "In the months that remain, in order of priority. First, test the ranking result where it is weakest, with equal family sizes and a second platform. Second, the main gap: more real, documented faults from independent producers. Third, test more of the relations that producers document, on new incidents. Fourth, score the alerts I recorded on a public release before any fix was known. Then decide on a confirmatory study, finish the literature search and revise the manuscript with your feedback.",
+            "I have one question for you: do you think my thesis can focus on exploring when faults are detectable and when rankings hold? Thank you.",
         ],
         layout="table",
     )
