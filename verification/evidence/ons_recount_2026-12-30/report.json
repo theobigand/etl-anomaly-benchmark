@@ -26,5 +26,43 @@
   "present_before": 25595,
   "repeated_before": 21749,
   "mostly_repeated": 17
+ },
+ "fixed_scope": {
+  "0.0": {
+   "eligible_cells": 187030,
+   "wrong_cells": 53762,
+   "present_before": 45875,
+   "repeated_before": 40425,
+   "notices": 37,
+   "notices_with_wrong_cells": 37,
+   "mostly_repeated": 22
+  },
+  "0.001": {
+   "eligible_cells": 187030,
+   "wrong_cells": 51668,
+   "present_before": 43783,
+   "repeated_before": 38448,
+   "notices": 37,
+   "notices_with_wrong_cells": 37,
+   "mostly_repeated": 22
+  },
+  "0.01": {
+   "eligible_cells": 187030,
+   "wrong_cells": 43489,
+   "present_before": 35663,
+   "repeated_before": 30643,
+   "notices": 37,
+   "notices_with_wrong_cells": 35,
+   "mostly_repeated": 20
+  },
+  "0.05": {
+   "eligible_cells": 187030,
+   "wrong_cells": 33274,
+   "present_before": 25546,
+   "repeated_before": 21700,
+   "notices": 37,
+   "notices_with_wrong_cells": 30,
+   "mostly_repeated": 16
+  }
  }
 }
