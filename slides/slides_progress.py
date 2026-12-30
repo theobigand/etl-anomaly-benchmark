@@ -1,0 +1,294 @@
+"""The ten-minute progress report: where the thesis stands and what comes next.
+
+Built as its own presentation (presentation-10min). Figures shared with the full deck are reused by key;
+every number is read from committed evidence.
+"""
+# ruff: noqa: E501, F403, F405  (deck authoring style, as the other slide sources)
+
+import json
+from pathlib import Path
+
+import kit
+from kit import *
+from slides_c import table
+
+EVIDENCE = Path(__file__).resolve().parents[1] / "verification/evidence"
+
+
+def _report(name):
+    return json.loads((EVIDENCE / name / "report.json").read_text())
+
+
+def build(by_key, d):
+    deck = kit.Deck()
+    n_g, n_c = d.R["groups_acquired"], d.R["clusters_total"]
+    ons = [c for c in _report("ons_incidents_2026-12-29")["cases"] if c.get("primary_cells")]
+    same, held = sum(c["wrong_as_before"] for c in ons), sum(c["wrong_held_before"] for c in ons)
+    hl = {
+        (r["detector"], r["condition"], r["n"]): r["within_limit"]["mean"]
+        for r in _report("history_length_2026-12-27")["summary"]
+    }
+    span = lambda cond: [
+        100 * f(hl[k, cond, 40] for k in ("distribution_distance", "knn", "isolation_forest"))
+        for f in (min, max)
+    ]
+    mix, order = span("exchangeable"), span("recent")
+    unread = _report("unseen_constraints_2026-12-30")["summary"]["kept"]
+
+    def reuse(key, notes, **over):
+        deck.slides.append(dict(by_key[key], notes=notes, **over))
+
+    title = by_key["title"]["body"]
+    for old, new in (
+        ("Master thesis defence", "Thesis progress report · December 2026"),
+        (
+            "A benchmark protocol and an observable data platform, with the scientific evidence kept apart from the engineering.",
+            "What has been built, what the evidence supports so far, what it does not, and what comes next.",
+        ),
+    ):
+        assert old in title, old
+        title = title.replace(old, new)
+    reuse(
+        "title",
+        [
+            "Good morning. This is a progress report on my master's thesis, about which faults in the data of an ETL pipeline can be detected, and how far a benchmark of detectors can be trusted.",
+            "[step 1] About six to seven months remain, so this is a stage, not a conclusion. I will cover the question, what is built, three findings, where the work stands and what comes next.",
+        ],
+        body=title,
+    )
+
+    reuse(
+        "silent",
+        [
+            "The starting point. Many data-quality checks look at rows: a value out of range, a missing field, a bad code. But a load can be wrong while every row in it is valid.",
+            "[step 1] Here are fourteen loads seen row by row. Each dot looks fine. The dashed circles are rows that never arrived.",
+            "[step 2] The same loads, summarised by how many rows arrived.",
+            "[step 3] One load is short. What you read decides which faults you can see. That is the thread of the thesis. This is a schematic, not data.",
+        ],
+        section="Problem",
+        kicker="Problem",
+    )
+
+    rows = [
+        [
+            "Which detector family finds more faults: rules, classical or neural?",
+            "Compare at the same number of alerts",
+        ],
+        [
+            "Which fault mechanisms does each family see?",
+            "Inject versioned faults into real data; read natural faults",
+        ],
+        [
+            "Can a threshold set on past data be kept?",
+            "Evaluate in time order and on revised references",
+        ],
+        ["What does detection cost?", "Time runs one at a time"],
+    ]
+    deck.add(
+        "questions",
+        "paper",
+        "Questions and method",
+        "Four research questions",
+        table(["Question", "How it is studied"], rows, "l")
+        + '<div class="abs" style="left:80px;top:660px;font-size:24px">Protocols are recorded before runs; negative results are kept; the source, not the row, is the unit of inference.</div>',
+        [
+            "There are four questions. Which family of detectors finds more faults. Which fault mechanisms each one sees. Whether a threshold chosen on past data still holds later. And what it costs.",
+            "Because real labelled ETL faults are rare, most experiments inject controlled faults into real public data. Detectors are compared at the same number of alerts, so none wins by alerting more. Protocols are written before runs, and results that go against the idea are kept.",
+        ],
+        layout="table",
+    )
+
+    rows = [
+        [
+            "Corpus",
+            f"{n_g} public datasets in {n_c} linked clusters; {d.EVALUATED} evaluated",
+            "built",
+        ],
+        [
+            "Benchmark",
+            "five evaluation protocols: rows, time windows, event sequences, relations, nested paths; plus whole loads",
+            "built",
+        ],
+        ["Detectors", "rules, classical and neural methods behind one interface", "built"],
+        [
+            "Platform",
+            "data engineering, orchestration, MLOps, observability, incident analysis, analytics",
+            "synthetic data only",
+        ],
+        [
+            "Assurance",
+            f"{d.F['verification']['fast_tests']} fast tests and mutation testing on the code",
+            "code, not science",
+        ],
+        ["Writing", "full manuscript draft and presentations", "draft"],
+    ]
+    deck.add(
+        "built",
+        "paper",
+        "What exists",
+        "A benchmark, a platform around it and a draft manuscript",
+        table(["Part", "Content", "State"], rows, "l"),
+        [
+            f"What exists today. A corpus of {n_g} public datasets, grouped into {n_c} clusters so that two files with a common origin are never treated as independent. {d.EVALUATED} of them have been evaluated.",
+            "A benchmark with a protocol for each shape of data, because a flat table fails by row and a log fails by sequence. Around it, a platform that shows the engineering side: pipelines, orchestration, model tracking, observability and incident analysis. It runs on synthetic data, so it is not a source of scientific findings.",
+            "The code is tested, which says something about the software and nothing about the science. There is also a complete draft of the manuscript.",
+        ],
+        layout="table",
+    )
+
+    reuse(
+        "ranking",
+        [
+            "First finding: no family wins in general. These are the same tables and faults, read three ways.",
+            "[step 1] Averaging every member of each family, rules lead classical detectors by about nineteen points of recall.",
+            "[step 2] Choosing each family's member on other tables, as a deployment would, the difference is about zero.",
+            "[step 3] Picking the best member after seeing the results, classical detectors lead. So the conclusion depends on how the question is asked. The fault mechanism changes it too: a large scale error favours rules, a small shift favours learned detectors. Twenty-five tables, one provider, injected faults, exploratory.",
+        ],
+        title="Finding 1: the ranking depends on how it is asked",
+    )
+
+    reuse(
+        "etl-faults",
+        [
+            "Second finding: on real faults, generic detectors are weak. These are processing errors that an open energy pipeline fixed, recovered from its public releases. Four generic detectors stay close to chance on the wrong values, and cannot score a row that is missing.",
+            "What helped was something to compare with: the previous release, the source form, the input tables. Those checks were written after the faults were known, so they are case studies. On a second producer, a statistics office, detectors were weak as well, and worst where the previous release already held the error.",
+        ],
+        title="Finding 2: generic detectors are weak on real pipeline faults",
+    )
+
+    rows = [
+        [
+            "A history that already holds the fault",
+            f"{same:,} of {held:,} wrong values already published one release earlier were identical there (one statistics office)",
+        ],
+        [
+            "Threshold set on about 40 clean loads",
+            f"false alerts within twice the target in {mix[0]:.0f} to {mix[1]:.0f}% of histories if order is shuffled, {order[0]:.0f} to {order[1]:.0f}% in their recorded order",
+        ],
+        [
+            "The producer's accounting relations",
+            f"cover only part of the wrong values; on unread incidents {100 * unread['coverage']['mean']:.0f}%, too few to conclude",
+        ],
+        [
+            "Sources that are later revised",
+            "no single threshold rule worked for all four producers",
+        ],
+        ["Combining or selecting detectors", "no gain shown at the same number of alerts"],
+    ]
+    deck.add(
+        "limits-found",
+        "paper",
+        "Finding 3",
+        "Finding 3: references and thresholds fail in identifiable ways",
+        table(["What was relied on", "What happened"], rows, "l")
+        + '<div class="abs" style="left:80px;top:700px;font-size:22px">Exploratory, with different data per row; some rest on a single producer.</div>',
+        [
+            "Third finding: the things a check relies on can fail, and we can say how.",
+            "A history that already contains the error makes the error look normal. A threshold set on past loads does not hold as well when loads are read in their recorded order. Documented accounting relations help only where they cover the wrong value. Sources that revise their own figures break a simple comparison. And combining detectors did not help. These negative results are part of the contribution. Each rests on limited data, sometimes a single producer.",
+        ],
+        layout="table",
+    )
+
+    reuse(
+        "detectability",
+        [
+            "Putting the findings together gives an order of questions to ask about any check. How is the fault made. What does the check read. Did anything it relies on escape the fault. How is the decision taken. And what exactly is claimed.",
+            "If an early condition fails, no later step can repair it. This is a way of organising the evidence. It is not a validated predictive model, and I do not present it as one.",
+        ],
+    )
+
+    cols = [
+        (
+            "Done",
+            "ok",
+            [
+                "Corpus, protocols and detectors",
+                "Exploratory studies, injected and natural faults",
+                "Platform on synthetic data",
+                "Draft manuscript",
+            ],
+        ),
+        (
+            "Supported so far",
+            "data",
+            [
+                "Rankings depend on the protocol",
+                "What is read bounds what is found",
+                "References and thresholds can fail",
+            ],
+        ),
+        (
+            "Not established",
+            "fault",
+            [
+                "Any confirmed result",
+                "That one family is better",
+                "Performance in production",
+                "The account as a predictor",
+            ],
+        ),
+    ]
+    sv = ""
+    for i, (head, role, items) in enumerate(cols):
+        x = i * 490
+        sv += G(
+            rect(x, 0, 460, 8, role)
+            + T(x, 70, head, 38, f"t-{role}", w=700)
+            + "".join(
+                TW(x, 140 + 104 * k, item, 27, 30, "tx", lh=34) for k, item in enumerate(items)
+            ),
+            i + 1,
+            "rise",
+        )
+    sv += G(
+        T(
+            0,
+            600,
+            f"Confirmation would need {d.PROG['required']} independent clusters; {d.PROG['usable_cap']} unused ones remain. The reserve stays sealed.",
+            26,
+            "tx",
+        ),
+        3,
+        "fade",
+    )
+    deck.add(
+        "standing",
+        "paper",
+        "Where it stands",
+        "All findings so far are exploratory",
+        svg(1440, 620, sv, "What is done, supported and not established", 80, 230),
+        [
+            "Where I stand.",
+            "[step 1] Built: the corpus, the protocols, the detectors, many studies, the platform and a draft.",
+            "[step 2] Supported, at an exploratory level: the three findings.",
+            f"[step 3] Not established: nothing is confirmed. A confirmatory test of the planned size needs {d.PROG['required']} independent clusters and only {d.PROG['usable_cap']} unused ones remain, so I kept that data sealed instead of running an underpowered test.",
+        ],
+        steps=3,
+        layout="three columns",
+    )
+
+    rows = [
+        ["1", "Read and tighten the whole manuscript", "clear argument, no overclaim"],
+        [
+            "2",
+            "Take in feedback on scope and framing; rehearse",
+            "this presentation is a first step",
+        ],
+        ["3", "Look for more independently documented real faults", "the main evidence gap"],
+        ["4", "Score alerts already recorded, when fixes are published", "a genuine forward test"],
+        ["5", "Decide whether a confirmatory study is feasible", "currently it is not"],
+    ]
+    deck.add(
+        "next",
+        "paper",
+        "Next steps",
+        "What comes next, in order of priority",
+        table(["", "Work", "Why"], rows, "l")
+        + '<div class="abs" style="left:80px;top:700px;font-size:24px">Your view is welcome: is an exploratory study of when rankings change a sound scope for the thesis?</div>',
+        [
+            "In the months that remain, in order of priority. First, read and tighten the manuscript myself. Second, take in your feedback and rehearse. Third, the main gap: more real, documented faults from independent producers. Fourth, I have recorded the alerts of my checks on one public release, before any fix was known; when fixes are published I can score them. Fifth, decide whether a confirmatory study is possible; today it is not.",
+            "I would welcome your view on one question: is an exploratory study of when detector rankings change a sound scope for this thesis? Thank you.",
+        ],
+        layout="table",
+    )
+    return deck.slides
