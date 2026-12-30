@@ -530,6 +530,8 @@ First line of each module docstring and its public functions and classes. Module
   * `raw_clusters`, `run`, `main`
 * `tools/design_effect_empirical.py`: Empirical design effect from the exploratory studies: curator-block against plain bootstrap.
   * `intervals`, `summarise`, `build`, `main`
+* `tools/detection_objectives.py`: The same fault episodes under event, onset, state, recovery and healthy-period measures.
+  * `episodes`, `tenth`, `measure`, `chance`, `run`, `arms`, `evaluate`, `orders`, `verdict`, `main`
 * `tools/detector_checks.py`: Applicability and reliability checks of every registered detector on seeded synthetic fixtures.
   * `fixtures`, `constructor`, `scores`, `attempt`, `numeric_checks`, `rule_checks`, `run`, `main`
 * `tools/detector_convergence.py`: Convergence and reproducibility check of the learned detectors on seeded synthetic data.
