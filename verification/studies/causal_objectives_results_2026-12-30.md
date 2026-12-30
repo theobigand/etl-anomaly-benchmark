@@ -15,6 +15,6 @@ Exploratory: operations telemetry, not ETL data.
 
 **Frozen rule: inconclusive.** A nominal target set on past scores is not held, by amounts that differ between
 detectors, so the detectors are not compared at equal false alerts. This repeats the calibration finding on these
-data and leaves the question about objectives open. The only comparable pair has the same first detector.
+data and leaves the question about objectives open. The only comparable pair (within a factor of two, not equal rates) has the same first detector.
 
 Limits: 3, 5 and 17 episodes; raw representation only; window labels.

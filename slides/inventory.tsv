@@ -3,7 +3,7 @@ num	key	theme	layout	steps	frames	section	title
 2	silent	blue	two-lane schematic	3	1,2	Research problem	A load can fail while every row looks plausible
 3	gap	ink	venn	4		Motivation	Three practices each see part of the problem
 4	faults	paper	stage diagram	4		Motivation	Eight batch-level faults enter at three ETL stages
-5	rq	paper	ruled rows	3		Research questions	Four research and two platform questions
+5	rq	paper	ruled rows	2		Research questions	Four research questions
 6	contrib	blue	two-plane diagram	4		Contributions	Four findings, from a benchmark kept apart from its platform
 7	sec1	sun	section	0		Part one	
 8	counting	paper	grid + readouts	3		Corpus	Three counts answer three different questions

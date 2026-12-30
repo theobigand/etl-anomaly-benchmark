@@ -14,7 +14,7 @@ def build(deck, d):
              G(f'<circle cx="1370" cy="470" r="125" style="fill:#0d0f3a"/>', 1, "pop", d=240))
     body = (svg(1600, 900, rings, "Concentric yellow, coral and ink circles", 0, 0) +
             '<div class="abs" style="left:80px;top:140px;width:800px"><div class="tag t-data">ESILV M2 Data and AI · Master thesis defence</div>'
-            '<div style="font:700 66px/1.04 var(--head);letter-spacing:-.02em;margin-top:34px">When detector rankings change in ETL data quality benchmarks</div>'
+            '<div style="font:700 66px/1.04 var(--head);letter-spacing:-.02em;margin-top:34px">Detector rankings and fault detectability in ETL data quality</div>'
             '<div class="lead" style="margin-top:40px;width:760px">A benchmark protocol and an observable data platform, with the scientific evidence kept apart from the engineering.</div>'
             '<div class="mono" style="margin-top:58px;font-size:22px;color:var(--mut)">Théo Bigand</div></div>')
     deck.add("title", "blue", "Thesis defence", None, body, [
@@ -104,14 +104,11 @@ def build(deck, d):
     rq = [("Families", "Behind one interface, how do rule, classical and neural detectors compare, and does a larger registry change the answer?"),
           ("Faults", "Which fault types does each family see, and does that profile survive a new generator, other magnitudes and real tables?"),
           ("Threshold", "How far do conclusions depend on the operating point and on time?"),
-          ("Cost", "What does a detector cost inside the pipeline, in time and memory?"),
-          ("Telemetry", "Do telemetry signals from real containerised ETL services stay correlated under faults and collector outages?"),
-          ("Text", "Can local text models and signal fusion separate silent data faults from infrastructure faults?")]
-    ev = ["Earlier pool studies archived; protocol corpus exploratory only"] * 4 + ["Live run on a synthetic fixture", "Exploratory, synthetic corpus"]
+          ("Cost", "What does a detector cost inside the pipeline, in time and memory?")]
     inner = ""
     for i, (rid, q) in enumerate(rq):
-        y = i * 92 + (22 if i >= 4 else 0)
-        stp = 1 if i < 4 else 2
+        y = i * 130
+        stp = 1
         words = q.split()
         l1, l2 = [], []
         cur = l1
@@ -121,21 +118,17 @@ def build(deck, d):
                 cur = l2; n = 0
             cur.append(w); n += len(w) + 1
         txt = T(230, y + 36, " ".join(l1), 25, "tx") + (T(230, y + 66, " ".join(l2), 25, "tx") if l2 else "")
-        row = f'<path d="M0 {y-14}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 46, rid, 34, "t-data" if i < 4 else "t-alt") + txt
+        row = f'<path d="M0 {y-14}H1440" class="k2 s-mut" style="stroke-width:2"/>' + T(0, y + 46, rid, 34, "t-data") + txt
         row += G("", None)
         inner += G(row, stp, "rise", d=(i % 4) * 70)
-        if i >= 4:
-            inner += G(rect(1090, y + 20, 22, 22, "ok") + T(1126, y + 40, ev[i], 21, "tx"), 3, "fade")
-        else:
-            inner += G(rect(1090, y + 8, 22, 22, "ok") + T(1126, y + 27, "Earlier pool studies, archived", 21, "tx") +
-                       rect(1090, y + 42, 22, 22, "fg", hollow=True, dash=True, sw=3) + T(1126, y + 61, "Protocol corpus: exploratory", 21, "tx m"), 3, "fade")
-    leg = G(T(0, 596, "Filled square: evidence exists, archived. Hollow dashed square: exploratory only, not confirmed.", 22, "tx m"), 3, "fade")
-    body = svg(1440, 640, inner + leg, "Four research questions and two platform questions with evidence status", 80, 232)
-    deck.add("rq", "paper", "Research questions", "Four research and two platform questions", body, [
-        "[step 1] Four questions belong to the benchmark: which detector family leads, which fault types each family sees, how much the answer depends on the threshold and on time, and what a detector costs.",
-        "[step 2] Two belong to the platform: whether telemetry signals stay correlated under faults, and whether local models can separate data faults from infrastructure faults.",
-        "[step 3] The four benchmark answers are exploratory, with no confirmatory result. The two platform questions have evidence only on synthetic data.",
-    ], steps=3, layout="ruled rows")
+        inner += G(rect(1090, y + 8, 22, 22, "ok") + T(1126, y + 27, "Earlier pool studies, archived", 21, "tx") +
+                   rect(1090, y + 42, 22, 22, "fg", hollow=True, dash=True, sw=3) + T(1126, y + 61, "Protocol corpus: exploratory", 21, "tx m"), 2, "fade")
+    leg = G(T(0, 596, "Filled square: evidence exists, archived. Hollow dashed square: exploratory only, not confirmed.", 22, "tx m"), 2, "fade")
+    body = svg(1440, 640, inner + leg, "Four research questions with evidence status", 80, 232)
+    deck.add("rq", "paper", "Research questions", "Four research questions", body, [
+        "[step 1] Four questions: which detector family leads, which fault types each family sees, how much the answer depends on the threshold and on time, and what a detector costs.",
+        "[step 2] All four answers are exploratory, with no confirmatory result.",
+    ], steps=2, layout="ruled rows")
 
     # ---------------------------------------------------------------- 6 contributions
     V, O = F["verification"], F["observability"]

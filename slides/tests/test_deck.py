@@ -105,7 +105,10 @@ def test_each_standalone_presentation_holds_only_its_slides_within_its_budget():
     decks = {p.stem.removeprefix("presentation-"): re.findall(slide, p.read_text()) for p in built}
     timed = {name: len(keys) for name, keys in decks.items() if name.endswith("min")}
     assert timed == {"10min": 10, "20min": 19, "30min": 30}
-    assert set(decks["10min"]) <= set(decks["20min"]) <= set(decks["30min"]) <= set(decks["full"])
+    # the ten-minute version is the progress report, with slides of its own
+    notes = (SLIDES / "presentations/presentation-10min-notes.md").read_text(encoding="utf-8")
+    assert len(notes.split()) <= 150 * 10
+    assert set(decks["20min"]) <= set(decks["30min"]) <= set(decks["full"])
     assert len(decks["full"]) == len(ROWS)
     assert set(decks) == {"10min", "20min", "30min", "full", "technical"}
     for keys in decks.values():

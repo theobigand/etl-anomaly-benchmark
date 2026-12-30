@@ -33,7 +33,7 @@ alert channels, family selection away from the test table, temporal representati
 | 1 | What finds a natural fault that a row detector misses? (#521) | on the PUDL faults, retrospectively: a reference outside the table (previous release for a new loss; inputs or form for an old one) | a prospective test on releases published after 2026-12-27 | [reconciliation](../../verification/studies/pudl_reconciliation_results_2026-12-27.md), [detectors](../../verification/studies/pudl_detector_results_2026-12-27.md), [lost loads](../../verification/studies/wikimedia_loss_results_2026-12-27.md) |
 | 2 | Do the recorded alerts hold against later PUDL fixes? (#521) | recorded, waiting on a producer release; nothing to do until one exists | a release with fixes to the same tables | [record](PUDL_PROSPECTIVE_RECORD_2026-12-27.md) |
 | 3 | Is there a second producer with cell-level truth? (#521) | US Census workforce indicators: one documented incident; Delphi: four eligible of five required; Federal Reserve: five by notice count, three with plain attribution (2026-12-29); Office for National Statistics: 37 with plain attribution, rule met, comparison run (2026-12-29) | more documented faults with both versions retrievable | [incident](../../verification/studies/lehd_incident_results_2026-12-28.md) |
-| 3 | Which checks and detectors see a producer's own processing faults? (#521, #560) | answered for one producer: generic detectors weak; earlier releases help only for errors they do not hold | declared constraints compared (#563): two of twelve readable incidents broken; open: series assigned from the producer's own aggregation tables; education-statistics producer screened, no-go for now (#565) | [screening](../../verification/studies/ons_incidents_results_2026-12-29.md), [comparison](../../verification/studies/ons_detectors_results_2026-12-29.md) |
+| 3 | Which checks and detectors see a producer's own processing faults? (#521, #560) | answered for one producer: generic detectors weak; earlier releases help only for errors they do not hold | declared constraints compared (#563): two of twelve readable incidents broken; relations from the producer's own aggregation tables and unread incidents evaluated (inconclusive); education-statistics producer screened, no-go for now (#565) | [screening](../../verification/studies/ons_incidents_results_2026-12-29.md), [comparison](../../verification/studies/ons_detectors_results_2026-12-29.md) |
 | 3 | Does a fault that is visible while partial stay visible once it has reached everything, on an independent natural fault? (#521) | partly: natural cases where history or computed fields carried the fault (Federal Reserve, five incidents, two of weaker attribution); no natural scale fault followed through its propagation | an archived partial-reprocessing fault with intermediate states | [Federal Reserve](../../verification/studies/fed_incidents_results_2026-12-29.md), [injected](../../verification/studies/wdi_propagation_results_2026-12-29.md) |
 | 3 | Does an independent reference see natural faults that internal relations accept? (#521) | partly: yes for large errors on one day of exchange rates; no comparable reference for the other incidents | a second incident with a separately measured reference | [outside reference](../../verification/studies/independent_reference_results_2026-12-29.md) |
 | done | How does reconciliation behave under revisions that cluster as real ones do? | on PUDL a strict comparison is as good or better than a percentile cutoff, with a trade on boiler fuel; two of five readings not met | one producer's replay | [results](../../verification/studies/clustered_revisions_results_2026-12-27.md) |
@@ -89,15 +89,15 @@ Constraints: British English, IMRaD, dataset terms as defined in the manuscript,
 
 ## Presentations (#272)
 
-One deck source, several paths (`slides/build.py`), plus the backup slides for questions.
+One source builds five standalone presentations (`make slides`, in `slides/presentations/`), each as HTML, PDF and notes.
 
-| Format | Path | Slides |
+| Format | Files | Slides |
 |---|---|---:|
-| about 10 minutes | `deck.html?path=brief` | 12 |
-| 15 to 20 minutes | `deck.html?path=core` | 20 |
-| about 30 minutes | `deck.html?path=standard` | 33 |
-| comprehensive | full deck and `slides/tech/` | 52 |
-| questions | backups `B1` onwards | 9 |
+| about 10 minutes | `presentation-10min` | 10 |
+| 15 to 20 minutes | `presentation-20min` | 19 |
+| about 30 minutes | `presentation-30min` | 30 |
+| comprehensive, with backups | `presentation-full` | 62 |
+| technical companion | `presentation-technical` | 15 |
 
 Durations are targets: none has been rehearsed. Next: time each path aloud (needs the speaker), check that each reads as a
 complete argument (question, method, evidence, limits, conclusion), and update all of them from the same facts

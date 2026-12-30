@@ -51,7 +51,8 @@ make verify-slides                 # --check, content tests, then the QA in Chro
 | ? | help |
 | URL `#12` or `#12.3` | open slide 12 (at step 3) |
 
-Shorter oral paths: open `deck.html?path=brief` (10 slides, about 10 minutes), `?path=core` (19, 15 to 20 minutes) or `?path=standard`
+The ten-minute presentation (`presentations/presentation-10min`) is the thesis progress report, built from
+`slides_progress.py`; the 20- and 30-minute versions are still the defence talk. Shorter oral paths: open `deck.html?path=brief` (10 slides, about 10 minutes), `?path=core` (19, 15 to 20 minutes) or `?path=standard`
 (30, about 30 minutes); minutes are estimated from the speaker notes at 130 to 150 words a minute, not rehearsed. Next and previous
 stay on the path; `G`, Home, End and the overview still reach every slide, so the rest serves as reference for questions.
 The lists are in `build.py`.

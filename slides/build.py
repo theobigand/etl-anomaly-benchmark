@@ -24,7 +24,7 @@ os.environ["DECK_OUT"] = str(OUT)
 sys.path.insert(0, str(HERE))
 import data as d  # noqa: E402
 import kit  # noqa: E402
-import slides_a, slides_b, slides_c, slides_d, slides_x  # noqa: E402
+import slides_a, slides_b, slides_c, slides_d, slides_x, slides_progress  # noqa: E402
 import standalone  # noqa: E402
 
 deck = kit.Deck()
@@ -64,7 +64,10 @@ for s in deck.slides:
 (OUT / "notes.md").write_text(standalone.notes_md(deck.slides), encoding="utf-8")
 (OUT / "inventory.tsv").write_text("\n".join(tsv) + "\n", encoding="utf-8")
 # The same slides as separate presentations; the short ones keep their slide budgets (10, 19, 30).
-for name, title, keys in (("10min", "Thesis defence, 10 minutes", BRIEF), ("20min", "Thesis defence, 20 minutes", CORE),
+# The ten-minute version is the progress report, with its own slides and notes.
+standalone.write(OUT / "presentations", "10min", "Thesis progress report, 10 minutes", slides_progress.build(by_key, d),
+                 css, js, "ESILV M2 Data and AI · Thesis progress")
+for name, title, keys in (("20min", "Thesis defence, 20 minutes", CORE),
                           ("30min", "Thesis defence, 30 minutes", STANDARD), ("full", "Thesis defence, full", list(by_key))):
     chosen = [s for s in deck.slides if s["key"] in keys]
     standalone.write(OUT / "presentations", name, title, chosen, css, js, label)
