@@ -14,11 +14,11 @@ ASSETS = pathlib.Path(__file__).resolve().parent / "assets"
 
 
 def notes_md(slides, heading="Speaker notes"):
-    md = [f"# {heading}\n", "Generated from the slide sources; do not edit by hand.\n"]
+    md = [f"# {heading}\n"]
     for s in slides:
         head = s["title"] or s["kicker"] or s["key"]
-        md.append(f"## {s['num']}  {head}  ({s['layout']}, {s['theme']}, {s['steps']} steps)\n")
-        md += [p + "\n" for p in s["notes"]]
+        md.append(f"## {s['num']}  {head}\n")
+        md += [re.sub(r"^\[step \d+\]", "(click)", p) + "\n" for p in s["notes"]]
     return "\n".join(md)
 
 
