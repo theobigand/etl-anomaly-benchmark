@@ -124,7 +124,7 @@ def build(deck, d):
                 T(1440, y + 2, f"{100 * r['mean']:+.1f}", 46, "t-data", "end") +
                 T(1440, y + 34, f"{100 * r['low']:+.1f} to {100 * r['high']:+.1f}", 22, "tx m", "end"), i + 1, "rise")
     sv += T(px(0.1), 460, "Rules minus classical recall, percentage points; right of zero favours rules", 22, "tx m", "middle")
-    sv += G(TW(0, 530, "25 tables from one provider, registered injected fault, 1 percent alert budget, 95 percent cluster-bootstrap intervals. Two value rules against seven classical detectors. Domain rules, which also read the clean table, are in neither family. Exploratory.", 24, 112, "tx m"), 3, "rise")
+    sv += G(TW(0, 530, "25 tables from one platform (OpenML), injected ten-fold scale error, 1 percent alert budget, 95 percent cluster-bootstrap intervals. Two value rules against seven classical detectors. Domain rules, which also read the clean table, are in neither family. Exploratory.", 24, 112, "tx m"), 3, "rise")
     body = svg(1440, 610, sv, "Rules minus classical recall under three ways of choosing the member that stands for a family", 80, 215)
     deck.add("ranking", "paper", "Central result", "Which family leads depends on how its member is chosen", body, [
         f"This is the central result, on one set of 25 tables and the same stored runs.",

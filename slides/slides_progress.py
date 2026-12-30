@@ -24,16 +24,21 @@ def build(by_key, d):
     n_g, n_c = d.R["groups_acquired"], d.R["clusters_total"]
     ons = [c for c in _report("ons_incidents_2026-12-29")["cases"] if c.get("primary_cells")]
     same, held = sum(c["wrong_as_before"] for c in ons), sum(c["wrong_held_before"] for c in ons)
-    hl = {
-        (r["detector"], r["condition"], r["n"]): r["within_limit"]["mean"]
-        for r in _report("history_length_2026-12-27")["summary"]
+    chrono = {
+        (r["detector"], r["measure"]): r
+        for r in _report("chronological_calibration_2026-12-27")["summary"]
+        if r["n"] == 40 and r["class"] == "observation_time"
     }
+    found = [
+        chrono[k, "within_limit"] for k in ("distribution_distance", "knn", "isolation_forest")
+    ]
+    n_time = found[0]["sources"]
 
-    def span(cond):
-        found = [hl[k, cond, 40] for k in ("distribution_distance", "knn", "isolation_forest")]
-        return 100 * min(found), 100 * max(found)
+    def span(order):
+        values = [100 * r[order]["mean"] for r in found]
+        return min(values), max(values)
 
-    mix, order = span("exchangeable"), span("recent")
+    mix, order = span("exchangeable"), span("recorded")
     unread = _report("unseen_constraints_2026-12-30")["summary"]["kept"]
 
     def reuse(key, notes, **over):
@@ -172,7 +177,7 @@ def build(by_key, d):
         "A benchmark, a platform around it and a draft manuscript",
         table(["Part", "Content", "State"], rows, "l"),
         [
-            f"What exists today. A corpus of {n_g} public datasets, grouped into {n_c} clusters so that two files with a common origin are never treated as independent. {d.EVALUATED} of them have been evaluated.",
+            f"What exists today. A corpus of {n_g} public datasets, grouped into {n_c} clusters so that datasets with an identified common origin are not counted as independent. Unknown origins can still link some of them. {d.EVALUATED} of them have been evaluated.",
             "A benchmark with a protocol for each shape of data, because a flat table fails by row and a log fails by sequence. Around it, a platform that shows the engineering side: pipelines, orchestration, model tracking, observability and incident analysis. It runs on synthetic data, so it is not a source of scientific findings.",
             "The code is tested, which says something about the software and nothing about the science. There is also a complete draft of the manuscript.",
         ],
@@ -184,8 +189,8 @@ def build(by_key, d):
         [
             "First finding: no family wins in general. These are the same tables and faults, read three ways.",
             "[step 1] Averaging every member of each family, rules lead classical detectors by about nineteen points of recall.",
-            "[step 2] Choosing each family's member on other tables, as a deployment would, the difference is about zero.",
-            "[step 3] Picking the best member after seeing the results, classical detectors lead. So the conclusion depends on how the question is asked. The fault mechanism changes it too: a large scale error favours rules, a small shift favours learned detectors. Twenty-five tables, one provider, injected faults, exploratory.",
+            "[step 2] Choosing each family's member on other tables, as a deployment would, there is no clear difference, which does not show that the two are equivalent.",
+            "[step 3] Picking the best member after seeing the results, classical detectors lead. So the conclusion depends on how the question is asked. With family averages the fault mechanism changes it too: a thirty-fold scale error favours rules, a small shift favours learned detectors. Twenty-five tables, from one platform, several with no stated origin, so the intervals are descriptive. Injected faults, exploratory.",
         ],
         title="Finding 1: the ranking depends on how it is asked",
     )
@@ -193,7 +198,7 @@ def build(by_key, d):
     reuse(
         "etl-faults",
         [
-            "Second finding: on real faults, generic detectors are weak. These are processing errors that an open energy pipeline fixed, recovered from its public releases. Four generic detectors stay close to chance on the wrong values, and cannot score a row that is missing.",
+            "Second finding: on real faults, generic detectors are weak. These are processing errors that an open energy pipeline fixed, recovered from its public releases. Averaged over six incidents, four generic detectors stay close to chance; each finds one or two, mostly where values are missing, and none can score a row that is not there. The labels are differences between two releases of one producer.",
             "What helped was something to compare with: the previous release, the source form, the input tables. Those checks were written after the faults were known, so they are case studies. On a second producer, a statistics office, detectors were weak as well, and worst where the previous release already held the error.",
         ],
         title="Finding 2: generic detectors are weak on real pipeline faults",
@@ -202,15 +207,15 @@ def build(by_key, d):
     rows = [
         [
             "A history that already holds the fault",
-            f"{same:,} of {held:,} wrong values already published one release earlier were identical there (one statistics office)",
+            f"{same:,} of {held:,} wrong values that existed one release earlier were already the same there (one statistics office)",
         ],
         [
-            "Threshold set on about 40 clean loads",
-            f"false alerts within twice the target in {mix[0]:.0f} to {mix[1]:.0f}% of histories if order is shuffled, {order[0]:.0f} to {order[1]:.0f}% in their recorded order",
+            "Threshold set on 40 clean loads",
+            f"false alerts within twice the target in {mix[0]:.0f} to {mix[1]:.0f}% of sources if order is shuffled, {order[0]:.0f} to {order[1]:.0f}% in time order ({n_time} time-ordered sources)",
         ],
         [
             "The producer's accounting relations",
-            f"cover only part of the wrong values; on unread incidents {100 * unread['coverage']['mean']:.0f}%, too few to conclude",
+            f"reach only part of the wrong values: {100 * unread['coverage']['mean']:.0f}% on average over {unread['coverage']['clusters']} incidents not examined before; inconclusive",
         ],
         [
             "Sources that are later revised",
@@ -280,7 +285,7 @@ def build(by_key, d):
         T(
             0,
             600,
-            f"Confirmation would need {d.PROG['required']} independent clusters; {d.PROG['usable_cap']} unused ones remain. The reserve stays sealed.",
+            f"The planned confirmatory test needs about {d.PROG['required']} independent clusters; at most {d.PROG['usable_cap']} unused ones remain ({d.PROG['strict_cap']} strictly eligible). The reserve stays sealed.",
             26,
             "tx",
         ),
@@ -297,7 +302,7 @@ def build(by_key, d):
             "Where I stand.",
             "[step 1] Built: the corpus, the protocols, the detectors, many studies, the platform and a draft.",
             "[step 2] Supported, at an exploratory level: the three findings.",
-            f"[step 3] Not established: nothing is confirmed. A confirmatory test of the planned size needs {d.PROG['required']} independent clusters and only {d.PROG['usable_cap']} unused ones remain, so I kept that data sealed instead of running an underpowered test.",
+            f"[step 3] Not established: nothing is confirmed. The planned test, for a difference of five points of recall, needs about {d.PROG['required']} independent clusters under its assumptions; at most {d.PROG['usable_cap']} unused ones remain, {d.PROG['strict_cap']} strictly eligible, so I kept that data sealed instead of running an underpowered test.",
         ],
         steps=3,
         layout="three columns",
